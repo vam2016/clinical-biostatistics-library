@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书目首页 · 临床试验设计的统计方法</title>
+<style>
+:root{--fg:#17171a;--muted:#6b6b72;--line:#e4e4e8;--bg:#fbfbfd;--card:#fff;--accent:#2f6feb;
+ --accent-soft:#eef2fb;--maxw:60rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-size:16px;
+ font-family:-apple-system,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:1.6rem 1.4rem 3rem}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.hero{display:flex;gap:1.8rem;align-items:flex-start;background:var(--card);
+ border:1px solid var(--line);border-radius:16px;padding:1.6rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hero .cover{flex:0 0 auto;width:9.5rem}
+.hero .cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.kicker{margin:0;font-size:.78rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:.3rem 0 .2rem;font-size:1.7rem;line-height:1.35}
+.orig{margin:0;color:var(--muted);font-size:.92rem;font-style:italic}
+.by{margin:.5rem 0 0;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.stats li{background:var(--accent-soft);color:#33507f;border-radius:99px;padding:.15rem .7rem;
+ font-size:.8rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.btn{display:inline-block;border:1px solid #d6e0f5;background:var(--accent-soft);color:#2b4d95;
+ border-radius:8px;padding:.4rem .9rem;font-size:.9rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.note{margin:1rem 0 0;font-size:.82rem;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:3;background:var(--bg);padding:.9rem 0 .6rem;
+ border-bottom:1px solid var(--line);margin:1.4rem 0 0}
+#q{width:100%;max-width:24rem;font:inherit;font-size:.9rem;padding:.45rem .7rem;
+ border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.hint{display:block;font-size:.78rem;color:var(--muted);margin-top:.3rem}
+h2{font-size:1.15rem;margin:1.8rem 0 .2rem}
+h2+p.sub{margin:.1rem 0 .8rem;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.7rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:.7rem .85rem;color:var(--fg)}
+.card:hover{border-color:#c7d6f5;box-shadow:0 1px 4px rgba(0,0,0,.06);text-decoration:none}
+.card .no{font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+.card .zh{display:block;font-size:1rem;font-weight:600;line-height:1.4;margin-top:.1rem}
+.card .en{display:block;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:.15rem;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .meta{display:block;font-size:.75rem;color:var(--muted);margin-top:.35rem}
+.card.full .meta{color:#2f6b3a}
+.empty{margin:1rem 0;color:var(--muted);font-size:.88rem}
+footer{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.8rem;
+ color:var(--muted)}
+footer code{background:#f1f2f4;padding:.05rem .3rem;border-radius:4px;font-size:.76rem}
+@media (max-width:640px){.hero{flex-direction:column}.hero .cover{width:7rem}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+ 
+ <div>
+  <p class="kicker">中文原书 · MinerU 识别整理</p>
+  <h1>临床试验设计的统计方法</h1>
+  
+  <p class="by">尹国圣 石昊伦 著 · 高等教育出版社 · 2018.12（ISBN 978-7-04-050829-1）</p>
+  <ul class="stats">
+   <li>356 页</li>
+   <li>18 个一级页面</li>
+   <li>原书中文照录，无翻译环节</li>
+   <li>1054 张插图</li>
+   <li>本地 KaTeX 离线排版</li>
+  </ul>
+  <div class="actions"><a class="btn primary" href="chapter05.html">开始阅读</a>
+   <a class="btn" href="#body">跳到正文</a>
+   <a class="btn" href="index.html">总目录与流水线进度</a></div>
+  <p class="note">本书原为中文著作，此处按章整理成离线 HTML：正文、公式与表格均由 MinerU 从原 PDF 识别而来，与纸书可能存在个别出入；发现疑处以原 PDF 为准。</p>
+  <p class="note">最近一次 QA（2026-11-05 15:15:46）：错误 0 · 警告 0 · 公式在本地渲染，无需联网。</p>
+ </div>
+</header>
+<div class="toolbar">
+ <input id="q" type="search" placeholder="筛选页面：输入中文或英文标题片段…" autocomplete="off">
+ <span class="hint"><span id="count"></span>共 18 个一级页面；标题取自正文里的章标题，与侧栏、页面标题同源。</span>
+</div>
+<main><section class="grp" id="front"><h2>前置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （4）</span></h2><p class="sub">4 页（封面、扉页、版权页、目录、前言）</p><div class="grid"><a class="card" href="chapter01.html" data-keys="版权页 版权页"><span class="no">01</span><span class="zh">版权页</span><span class="meta">PDF 第 1 页 · 31 块</span></a><a class="card" href="chapter02.html" data-keys="序 序"><span class="no">02</span><span class="zh">序</span><span class="meta">PDF 第 2–3 页 · 9 块</span></a><a class="card" href="chapter03.html" data-keys="前言 前言"><span class="no">03</span><span class="zh">前言</span><span class="meta">PDF 第 4–6 页 · 12 块</span></a><a class="card" href="chapter04.html" data-keys="目录 目录"><span class="no">04</span><span class="zh">目录</span><span class="meta">PDF 第 7–14 页 · 9 块</span></a></div></section><section class="grp" id="body"><h2>正文<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （13）</span></h2><p class="sub">13 章</p><div class="grid"><a class="card" href="chapter05.html" data-keys="第一章 统计学基础 第一章 统计学基础"><span class="no">05</span><span class="zh">第一章 统计学基础</span><span class="meta">PDF 第 15–36 页 · 311 块</span></a><a class="card" href="chapter06.html" data-keys="第二章 贝叶斯统计方法 第二章 贝叶斯统计方法"><span class="no">06</span><span class="zh">第二章 贝叶斯统计方法</span><span class="meta">PDF 第 37–85 页 · 533 块</span></a><a class="card" href="chapter07.html" data-keys="第三章 广义线性模型 第三章 广义线性模型"><span class="no">07</span><span class="zh">第三章 广义线性模型</span><span class="meta">PDF 第 86–96 页 · 145 块</span></a><a class="card" href="chapter08.html" data-keys="第四章 生存分析 第四章 生存分析"><span class="no">08</span><span class="zh">第四章 生存分析</span><span class="meta">PDF 第 97–110 页 · 168 块</span></a><a class="card" href="chapter09.html" data-keys="第五章 临床试验的简介及相关概念 第五章 临床试验的简介及相关概念"><span class="no">09</span><span class="zh">第五章 临床试验的简介及相关概念</span><span class="meta">PDF 第 111–123 页 · 133 块</span></a><a class="card" href="chapter10.html" data-keys="第六章 适应性随机化方法 第六章 适应性随机化方法"><span class="no">10</span><span class="zh">第六章 适应性随机化方法</span><span class="meta">PDF 第 124–154 页 · 309 块</span></a><a class="card" href="chapter11.html" data-keys="第七章 一期临床试验设计的统计方法 第七章 一期临床试验设计的统计方法"><span class="no">11</span><span class="zh">第七章 一期临床试验设计的统计方法</span><span class="meta">PDF 第 155–185 页 · 291 块</span></a><a class="card" href="chapter12.html" data-keys="第八章 延迟型毒性结果的剂量探寻方法 第八章 延迟型毒性结果的剂量探寻方法"><span class="no">12</span><span class="zh">第八章 延迟型毒性结果的剂量探寻方法</span><span class="meta">PDF 第 186–192 页 · 55 块</span></a><a class="card" href="chapter13.html" data-keys="第九章 联合用药的剂量探寻方法 第九章 联合用药的剂量探寻方法"><span class="no">13</span><span class="zh">第九章 联合用药的剂量探寻方法</span><span class="meta">PDF 第 193–227 页 · 338 块</span></a><a class="card" href="chapter14.html" data-keys="第十章 二期临床试验设计的统计方法 第十章 二期临床试验设计的统计方法"><span class="no">14</span><span class="zh">第十章 二期临床试验设计的统计方法</span><span class="meta">PDF 第 228–265 页 · 394 块</span></a><a class="card" href="chapter15.html" data-keys="第十一章 三期临床试验的统计方法 第十一章 三期临床试验的统计方法"><span class="no">15</span><span class="zh">第十一章 三期临床试验的统计方法</span><span class="meta">PDF 第 266–290 页 · 311 块</span></a><a class="card" href="chapter16.html" data-keys="第十二章 成组序贯设计 第十二章 成组序贯设计"><span class="no">16</span><span class="zh">第十二章 成组序贯设计</span><span class="meta">PDF 第 291–327 页 · 370 块</span></a><a class="card" href="chapter17.html" data-keys="第十三章 适应性试验设计 第十三章 适应性试验设计"><span class="no">17</span><span class="zh">第十三章 适应性试验设计</span><span class="meta">PDF 第 328–336 页 · 92 块</span></a></div></section><section class="grp" id="back"><h2>后置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （1）</span></h2><p class="sub">1 页（封底、参考文献与索引按原文照录）</p><div class="grid"><a class="card" href="chapter18.html" data-keys="参考文献 参考文献"><span class="no">18</span><span class="zh">参考文献</span><span class="meta">PDF 第 337–356 页 · 333 块</span></a></div></section>
+<p class="empty" id="empty" style="display:none">没有匹配的页面。换个关键词试试，例如"风险"、"Cox"、"Bayesian"。</p></main>
+<footer>
+ 本页由 <code>.venv/bin/python tools/landing_page.py</code> 从 <code>project.db</code> 生成；
+ 重跑 <code>pipeline.py render</code> 之后再执行一次即可同步标题。源文件：
+ <code>/Users/lerist/work/翻译/books/临床试验设计的统计方法/临床试验设计的统计方法 (尹国圣，石昊伦) .pdf</code>
+</footer>
+</div>
+<script>
+(function(){
+ var q=document.getElementById('q');
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var secs=[].slice.call(document.querySelectorAll('section.grp'));
+ function apply(){
+  var w=(q.value||'').trim().toLowerCase();
+  var shown=0;
+  cards.forEach(function(c){
+   var hit=!w||c.getAttribute('data-keys').indexOf(w)>=0;
+   c.style.display=hit?'':'none'; if(hit)shown++;
+  });
+  secs.forEach(function(s){
+   var any=[].slice.call(s.querySelectorAll('.card')).some(function(c){return c.style.display!=='none';});
+   s.style.display=any?'':'none';
+  });
+  var e=document.getElementById('empty');
+  e.style.display=shown?'none':'block';
+  document.getElementById('count').textContent=w?('筛选到 '+shown+' 个页面'):'';
+ }
+ q.addEventListener('input',apply);
+ apply();
+})();
+</script>
+</body></html>

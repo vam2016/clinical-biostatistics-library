@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>译文首页 · Handbook of Survival Analysis</title>
+<style>
+:root{--fg:#17171a;--muted:#6b6b72;--line:#e4e4e8;--bg:#fbfbfd;--card:#fff;--accent:#2f6feb;
+ --accent-soft:#eef2fb;--maxw:60rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-size:16px;
+ font-family:-apple-system,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:1.6rem 1.4rem 3rem}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.hero{display:flex;gap:1.8rem;align-items:flex-start;background:var(--card);
+ border:1px solid var(--line);border-radius:16px;padding:1.6rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hero .cover{flex:0 0 auto;width:9.5rem}
+.hero .cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.kicker{margin:0;font-size:.78rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:.3rem 0 .2rem;font-size:1.7rem;line-height:1.35}
+.orig{margin:0;color:var(--muted);font-size:.92rem;font-style:italic}
+.by{margin:.5rem 0 0;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.stats li{background:var(--accent-soft);color:#33507f;border-radius:99px;padding:.15rem .7rem;
+ font-size:.8rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.btn{display:inline-block;border:1px solid #d6e0f5;background:var(--accent-soft);color:#2b4d95;
+ border-radius:8px;padding:.4rem .9rem;font-size:.9rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.note{margin:1rem 0 0;font-size:.82rem;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:3;background:var(--bg);padding:.9rem 0 .6rem;
+ border-bottom:1px solid var(--line);margin:1.4rem 0 0}
+#q{width:100%;max-width:24rem;font:inherit;font-size:.9rem;padding:.45rem .7rem;
+ border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.hint{display:block;font-size:.78rem;color:var(--muted);margin-top:.3rem}
+h2{font-size:1.15rem;margin:1.8rem 0 .2rem}
+h2+p.sub{margin:.1rem 0 .8rem;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.7rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:.7rem .85rem;color:var(--fg)}
+.card:hover{border-color:#c7d6f5;box-shadow:0 1px 4px rgba(0,0,0,.06);text-decoration:none}
+.card .no{font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+.card .zh{display:block;font-size:1rem;font-weight:600;line-height:1.4;margin-top:.1rem}
+.card .en{display:block;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:.15rem;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .meta{display:block;font-size:.75rem;color:var(--muted);margin-top:.35rem}
+.card.full .meta{color:#2f6b3a}
+.empty{margin:1rem 0;color:var(--muted);font-size:.88rem}
+footer{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.8rem;
+ color:var(--muted)}
+footer code{background:#f1f2f4;padding:.05rem .3rem;border-radius:4px;font-size:.76rem}
+@media (max-width:640px){.hero{flex-direction:column}.hero .cover{width:7rem}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+ 
+ <div>
+  <p class="kicker">中文译本 · 中英对照</p>
+  <h1>Handbook of Survival Analysis</h1>
+  
+  <p class="by">John P. Klein · Hans C. van Houwelingen · Joseph G. Ibrahim · Thomas H. Scheike 主编（Chapman &amp; Hall/CRC，2014）</p>
+  <ul class="stats">
+   <li>635 页</li>
+   <li>44 个一级页面</li>
+   <li>需译 4278 块，已译 4278</li>
+   <li>318 个翻译片全部入库</li>
+   <li>1173 张插图</li>
+   <li>本地 KaTeX 离线排版</li>
+  </ul>
+  <div class="actions"><a class="btn primary" href="chapter09.html">开始读第 1 章</a>
+   <a class="btn" href="#body">跳到正文</a>
+   <a class="btn" href="index.html">总目录与流水线进度</a></div>
+  <p class="note">每章页面顶部是中文标题，下方保留英文原标题；正文段落"英文原文在上、中文译文在下"，
+   章节页右上角按钮可一键隐藏英文（偏好记在浏览器本地）。参考文献与目录页按学术译本惯例保留英文原文。</p>
+  <p class="note">最近一次 QA（2026-10-06 10:51:53）：错误 0 · 警告 2 · 公式在本地渲染，无需联网。</p>
+ </div>
+</header>
+<div class="toolbar">
+ <input id="q" type="search" placeholder="筛选页面：输入中文或英文标题片段…" autocomplete="off">
+ <span class="hint"><span id="count"></span>共 44 个一级页面；标题取自正文里已翻译的章标题，与侧栏、页面标题同源。</span>
+</div>
+<main><section class="grp" id="front"><h2>前置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （7）</span></h2><p class="sub">7 页（封面、扉页、版权页、目录、前言）</p><div class="grid"><a class="card full" href="chapter01.html" data-keys="封面 front cover"><span class="no">01</span><span class="zh">封面</span><span class="en">Front Cover</span><span class="meta">原书第 1–3 页 · 已译 16/16</span></a><a class="card full" href="chapter02.html" data-keys="《生存分析手册》（handbook of survival analysis） handbook of survival analysis"><span class="no">02</span><span class="zh">《生存分析手册》（Handbook of Survival Analysis）</span><span class="en">Handbook of Survival Analysis</span><span class="meta">原书第 4 页 · 已译 2/2</span></a><a class="card full" href="chapter03.html" data-keys="版权页 copyright"><span class="no">03</span><span class="zh">版权页</span><span class="en">Copyright</span><span class="meta">原书第 5 页 · 已译 10/10</span></a><a class="card full" href="chapter04.html" data-keys="目录 table of contents"><span class="no">04</span><span class="zh">目录</span><span class="en">Table of Contents</span><span class="meta">原书第 6–8 页 · 已译 1/1</span></a><a class="card full" href="chapter05.html" data-keys="前言 preface"><span class="no">05</span><span class="zh">前言</span><span class="en">Preface</span><span class="meta">原书第 9 页 · 已译 13/13</span></a><a class="card full" href="chapter06.html" data-keys="主编简介 about the editors"><span class="no">06</span><span class="zh">主编简介</span><span class="en">About the Editors</span><span class="meta">原书第 10–11 页 · 已译 15/15</span></a><a class="card full" href="chapter07.html" data-keys="撰稿人名单 list of contributors"><span class="no">07</span><span class="zh">撰稿人名单</span><span class="en">List of Contributors</span><span class="meta">原书第 12–15 页 · 已译 71/71</span></a></div></section><section class="grp" id="body"><h2>正文<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （36）</span></h2><p class="sub">6 个部分 · 第 1–30 章</p><div class="grid"><a class="card full" href="chapter08.html" data-keys="右删失数据的回归模型 part i: regression models for right censoring"><span class="no">08</span><span class="zh">右删失数据的回归模型</span><span class="en">Part I: Regression Models for Right Censoring</span><span class="meta">原书第 16–165 页 · 已译 19/19</span></a><a class="card full" href="chapter09.html" data-keys="cox 回归模型 1. cox regression model"><span class="no">09</span><span class="zh">Cox 回归模型</span><span class="en">1. Cox Regression Model</span><span class="meta">原书第 20–41 页 · 已译 166/166</span></a><a class="card full" href="chapter10.html" data-keys="cox 模型的贝叶斯分析 2. bayesian analysis of the cox model"><span class="no">10</span><span class="zh">Cox 模型的贝叶斯分析</span><span class="en">2. Bayesian Analysis of the Cox Model</span><span class="meta">原书第 42–63 页 · 已译 136/136</span></a><a class="card full" href="chapter11.html" data-keys="cox 模型的替代模型 3. alternatives to the cox model"><span class="no">11</span><span class="zh">Cox 模型的替代模型</span><span class="en">3. Alternatives to the Cox Model</span><span class="meta">原书第 64–90 页 · 已译 192/192</span></a><a class="card full" href="chapter12.html" data-keys="变换模型 4. transformation models"><span class="no">12</span><span class="zh">变换模型</span><span class="en">4. Transformation Models</span><span class="meta">原书第 91–105 页 · 已译 104/104</span></a><a class="card full" href="chapter13.html" data-keys="高维回归模型 5. high-dimensional regression models"><span class="no">13</span><span class="zh">高维回归模型</span><span class="en">5. High-Dimensional Regression Models</span><span class="meta">原书第 106–125 页 · 已译 106/106</span></a><a class="card full" href="chapter14.html" data-keys="治愈模型 6. cure models"><span class="no">14</span><span class="zh">治愈模型</span><span class="en">6. Cure Models</span><span class="meta">原书第 126–147 页 · 已译 131/131</span></a><a class="card full" href="chapter15.html" data-keys="因果模型 7. causal models"><span class="no">15</span><span class="zh">因果模型</span><span class="en">7. Causal Models</span><span class="meta">原书第 148–165 页 · 已译 115/115</span></a><a class="card full" href="chapter16.html" data-keys="part ii: competing risks part ii: competing risks"><span class="no">16</span><span class="zh">Part II: Competing Risks</span><span class="en">Part II: Competing Risks</span><span class="meta">原书第 166–273 页 · 已译 17/17</span></a><a class="card full" href="chapter17.html" data-keys="竞争风险的经典回归模型 8. classical regression models for competing risks"><span class="no">17</span><span class="zh">竞争风险的经典回归模型</span><span class="en">8. Classical Regression Models for Competing Risks</span><span class="meta">原书第 170–190 页 · 已译 161/161</span></a><a class="card full" href="chapter18.html" data-keys="竞争风险的贝叶斯回归模型 9. bayesian regression models for competing risks"><span class="no">18</span><span class="zh">竞争风险的贝叶斯回归模型</span><span class="en">9. Bayesian Regression Models for Competing Risks</span><span class="meta">原书第 191–210 页 · 已译 140/140</span></a><a class="card full" href="chapter19.html" data-keys="伪观测值回归模型 10. pseudo-value regression models"><span class="no">19</span><span class="zh">伪观测值回归模型</span><span class="en">10. Pseudo-Value Regression Models</span><span class="meta">原书第 211–231 页 · 已译 136/136</span></a><a class="card full" href="chapter20.html" data-keys="二项回归模型 11. binomial regression models"><span class="no">20</span><span class="zh">二项回归模型</span><span class="en">11. Binomial Regression Models</span><span class="meta">原书第 232–253 页 · 已译 164/164</span></a><a class="card full" href="chapter21.html" data-keys="骨髓移植中的回归模型——案例研究 12. regression models in bone marrow transplantation – a case study"><span class="no">21</span><span class="zh">骨髓移植中的回归模型——案例研究</span><span class="en">12. Regression Models in Bone Marrow Transplantation – A Case Study</span><span class="meta">原书第 254–273 页 · 已译 141/141</span></a><a class="card full" href="chapter22.html" data-keys="part iii: model selection and validation part iii: model selection and validation"><span class="no">22</span><span class="zh">Part III: Model Selection and Validation</span><span class="en">Part III: Model Selection and Validation</span><span class="meta">原书第 274–348 页 · 已译 8/8</span></a><a class="card full" href="chapter23.html" data-keys="经典模型选择 13. classical model selection"><span class="no">23</span><span class="zh">经典模型选择</span><span class="en">13. Classical Model Selection</span><span class="meta">原书第 276–294 页 · 已译 173/173</span></a><a class="card full" href="chapter24.html" data-keys="贝叶斯模型选择 14. bayesian model selection"><span class="no">24</span><span class="zh">贝叶斯模型选择</span><span class="en">14. Bayesian Model Selection</span><span class="meta">原书第 295–309 页 · 已译 92/92</span></a><a class="card full" href="chapter25.html" data-keys="高维模型的模型选择 15. model selection for high-dimensional models"><span class="no">25</span><span class="zh">高维模型的模型选择</span><span class="en">15. Model Selection for High-Dimensional Models</span><span class="meta">原书第 310–331 页 · 已译 130/130</span></a><a class="card full" href="chapter26.html" data-keys="比例风险回归的稳健性 16. robustness of proportional hazards regression"><span class="no">26</span><span class="zh">比例风险回归的稳健性</span><span class="en">16. Robustness of Proportional Hazards Regression</span><span class="meta">原书第 332–348 页 · 已译 104/104</span></a><a class="card full" href="chapter27.html" data-keys="part iv: other censoring schemes part iv: other censoring schemes"><span class="no">27</span><span class="zh">Part IV: Other Censoring Schemes</span><span class="en">Part IV: Other Censoring Schemes</span><span class="meta">原书第 349–419 页 · 已译 7/7</span></a><a class="card full" href="chapter28.html" data-keys="嵌套病例对照与病例队列研究 17. nested case-control and case-cohort studies"><span class="no">28</span><span class="zh">嵌套病例对照与病例队列研究</span><span class="en">17. Nested Case-Control and Case-Cohort Studies</span><span class="meta">原书第 351–375 页 · 已译 175/175</span></a><a class="card full" href="chapter29.html" data-keys="区间删失 18. interval censoring"><span class="no">29</span><span class="zh">区间删失</span><span class="en">18. Interval Censoring</span><span class="meta">原书第 376–397 页 · 已译 100/100</span></a><a class="card full" href="chapter30.html" data-keys="现况数据：以雪崩遇难者的数据为例 19. current status data: an illustration with data on avalanche victims"><span class="no">30</span><span class="zh">现况数据：以雪崩遇难者的数据为例</span><span class="en">19. Current Status Data: An Illustration with Data on Avalanche Victims</span><span class="meta">原书第 398–419 页 · 已译 103/103</span></a><a class="card full" href="chapter31.html" data-keys="part v: multivariate/multistate models part v: multivariate/multistate models"><span class="no">31</span><span class="zh">Part V: Multivariate/Multistate Models</span><span class="en">Part V: Multivariate/Multistate Models</span><span class="meta">原书第 420–571 页 · 已译 14/14</span></a><a class="card full" href="chapter32.html" data-keys="多状态模型 20. multistate models"><span class="no">32</span><span class="zh">多状态模型</span><span class="en">20. Multistate Models</span><span class="meta">原书第 423–445 页 · 已译 189/189</span></a><a class="card full" href="chapter33.html" data-keys="地标分析 21. landmarking"><span class="no">33</span><span class="zh">地标分析</span><span class="en">21. Landmarking</span><span class="meta">原书第 446–461 页 · 已译 93/93</span></a><a class="card full" href="chapter34.html" data-keys="脆弱性模型 22. frailty models"><span class="no">34</span><span class="zh">脆弱性模型</span><span class="en">22. Frailty Models</span><span class="meta">原书第 462–478 页 · 已译 146/146</span></a><a class="card full" href="chapter35.html" data-keys="脆弱性模型的贝叶斯分析 23. bayesian analysis of frailty models"><span class="no">35</span><span class="zh">脆弱性模型的贝叶斯分析</span><span class="en">23. Bayesian Analysis of Frailty Models</span><span class="meta">原书第 479–492 页 · 已译 79/79</span></a><a class="card full" href="chapter36.html" data-keys="copula 模型 24. copula models"><span class="no">36</span><span class="zh">Copula 模型</span><span class="en">24. Copula Models</span><span class="meta">原书第 493–514 页 · 已译 145/145</span></a><a class="card full" href="chapter37.html" data-keys="聚类竞争风险 25. clustered competing risks"><span class="no">37</span><span class="zh">聚类竞争风险</span><span class="en">25. Clustered Competing Risks</span><span class="meta">原书第 515–526 页 · 已译 90/90</span></a><a class="card full" href="chapter38.html" data-keys="纵向数据与生存数据的联合模型 26. joint models of longitudinal and survival data"><span class="no">38</span><span class="zh">纵向数据与生存数据的联合模型</span><span class="en">26. Joint Models of Longitudinal and Survival Data</span><span class="meta">原书第 527–551 页 · 已译 142/142</span></a><a class="card full" href="chapter39.html" data-keys="家族研究 27. familial studies"><span class="no">39</span><span class="zh">家族研究</span><span class="en">27. Familial Studies</span><span class="meta">原书第 552–571 页 · 已译 93/93</span></a><a class="card full" href="chapter40.html" data-keys="part vi: clinical trials part vi: clinical trials"><span class="no">40</span><span class="zh">Part VI: Clinical Trials</span><span class="en">Part VI: Clinical Trials</span><span class="meta">原书第 572–634 页 · 已译 7/7</span></a><a class="card full" href="chapter41.html" data-keys="临床试验的样本量计算 28. sample size calculations for clinical trials"><span class="no">41</span><span class="zh">临床试验的样本量计算</span><span class="en">28. Sample Size Calculations for Clinical Trials</span><span class="meta">原书第 574–597 页 · 已译 226/226</span></a><a class="card full" href="chapter42.html" data-keys="生存数据的成组序贯设计 29. group sequential designs for survival data"><span class="no">42</span><span class="zh">生存数据的成组序贯设计</span><span class="en">29. Group Sequential Designs for Survival Data</span><span class="meta">原书第 598–616 页 · 已译 148/148</span></a><a class="card full" href="chapter43.html" data-keys="配对生存数据的推断 30. inference for paired survival data"><span class="no">43</span><span class="zh">配对生存数据的推断</span><span class="en">30. Inference for Paired Survival Data</span><span class="meta">原书第 617–634 页 · 已译 146/146</span></a></div></section><section class="grp" id="back"><h2>后置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （1）</span></h2><p class="sub">1 页（封底、参考文献与索引按原文照录）</p><div class="grid"><a class="card full" href="chapter44.html" data-keys="封底 back cover"><span class="no">44</span><span class="zh">封底</span><span class="en">Back Cover</span><span class="meta">原书第 635 页 · 已译 12/12</span></a></div></section>
+<p class="empty" id="empty" style="display:none">没有匹配的页面。换个关键词试试，例如"风险"、"Cox"、"Bayesian"。</p></main>
+<footer>
+ 本页由 <code>.venv/bin/python tools/landing_page.py</code> 从 <code>project.db</code> 生成；
+ 重跑 <code>pipeline.py render</code> 之后再执行一次即可同步标题。源文件：
+ <code>/Users/lerist/work/翻译/books/Handbook of Survival Analysis/Handbook of Survival Analysis.pdf</code>
+</footer>
+</div>
+<script>
+(function(){
+ var q=document.getElementById('q');
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var secs=[].slice.call(document.querySelectorAll('section.grp'));
+ function apply(){
+  var w=(q.value||'').trim().toLowerCase();
+  var shown=0;
+  cards.forEach(function(c){
+   var hit=!w||c.getAttribute('data-keys').indexOf(w)>=0;
+   c.style.display=hit?'':'none'; if(hit)shown++;
+  });
+  secs.forEach(function(s){
+   var any=[].slice.call(s.querySelectorAll('.card')).some(function(c){return c.style.display!=='none';});
+   s.style.display=any?'':'none';
+  });
+  var e=document.getElementById('empty');
+  e.style.display=shown?'none':'block';
+  document.getElementById('count').textContent=w?('筛选到 '+shown+' 个页面'):'';
+ }
+ q.addEventListener('input',apply);
+ apply();
+})();
+</script>
+</body></html>

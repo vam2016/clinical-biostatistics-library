@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>译文首页 · Statistical Issues in Drug Development（药物开发中的统计学议题）</title>
+<style>
+:root{--fg:#17171a;--muted:#6b6b72;--line:#e4e4e8;--bg:#fbfbfd;--card:#fff;--accent:#2f6feb;
+ --accent-soft:#eef2fb;--maxw:60rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-size:16px;
+ font-family:-apple-system,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:1.6rem 1.4rem 3rem}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.hero{display:flex;gap:1.8rem;align-items:flex-start;background:var(--card);
+ border:1px solid var(--line);border-radius:16px;padding:1.6rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hero .cover{flex:0 0 auto;width:9.5rem}
+.hero .cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.kicker{margin:0;font-size:.78rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:.3rem 0 .2rem;font-size:1.7rem;line-height:1.35}
+.orig{margin:0;color:var(--muted);font-size:.92rem;font-style:italic}
+.by{margin:.5rem 0 0;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.stats li{background:var(--accent-soft);color:#33507f;border-radius:99px;padding:.15rem .7rem;
+ font-size:.8rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.btn{display:inline-block;border:1px solid #d6e0f5;background:var(--accent-soft);color:#2b4d95;
+ border-radius:8px;padding:.4rem .9rem;font-size:.9rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.note{margin:1rem 0 0;font-size:.82rem;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:3;background:var(--bg);padding:.9rem 0 .6rem;
+ border-bottom:1px solid var(--line);margin:1.4rem 0 0}
+#q{width:100%;max-width:24rem;font:inherit;font-size:.9rem;padding:.45rem .7rem;
+ border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.hint{display:block;font-size:.78rem;color:var(--muted);margin-top:.3rem}
+h2{font-size:1.15rem;margin:1.8rem 0 .2rem}
+h2+p.sub{margin:.1rem 0 .8rem;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.7rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:.7rem .85rem;color:var(--fg)}
+.card:hover{border-color:#c7d6f5;box-shadow:0 1px 4px rgba(0,0,0,.06);text-decoration:none}
+.card .no{font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+.card .zh{display:block;font-size:1rem;font-weight:600;line-height:1.4;margin-top:.1rem}
+.card .en{display:block;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:.15rem;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .meta{display:block;font-size:.75rem;color:var(--muted);margin-top:.35rem}
+.card.full .meta{color:#2f6b3a}
+.empty{margin:1rem 0;color:var(--muted);font-size:.88rem}
+footer{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.8rem;
+ color:var(--muted)}
+footer code{background:#f1f2f4;padding:.05rem .3rem;border-radius:4px;font-size:.76rem}
+@media (max-width:640px){.hero{flex-direction:column}.hero .cover{width:7rem}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+ 
+ <div>
+  <p class="kicker">中文译本 · 中英对照</p>
+  <h1>Statistical Issues in Drug Development（药物开发中的统计学议题）</h1>
+  <p class="orig">Statistical Issues in Drug Development</p>
+  <p class="by">Stephen Senn 著</p>
+  <ul class="stats">
+   <li>620 页</li>
+   <li>36 个一级页面</li>
+   <li>需译 3603 块，已译 3603</li>
+   <li>371 个翻译片全部入库</li>
+   <li>382 张插图</li>
+   <li>本地 KaTeX 离线排版</li>
+  </ul>
+  <div class="actions"><a class="btn primary" href="index.html">开始阅读</a>
+   <a class="btn" href="#body">跳到正文</a>
+   <a class="btn" href="index.html">总目录与流水线进度</a></div>
+  <p class="note">每章页面顶部是中文标题，下方保留英文原标题；正文段落"英文原文在上、中文译文在下"，
+   章节页右上角按钮可一键隐藏英文（偏好记在浏览器本地）。参考文献与目录页按学术译本惯例保留英文原文。</p>
+  <p class="note">尚未运行 QA · 公式在本地渲染，无需联网。</p>
+ </div>
+</header>
+<div class="toolbar">
+ <input id="q" type="search" placeholder="筛选页面：输入中文或英文标题片段…" autocomplete="off">
+ <span class="hint"><span id="count"></span>共 36 个一级页面；标题取自正文里已翻译的章标题，与侧栏、页面标题同源。</span>
+</div>
+<main><section class="grp" id="front"><h2>前置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （6）</span></h2><p class="sub">6 页（封面、扉页、版权页、目录、前言）</p><div class="grid"><a class="card full" href="chapter01.html" data-keys="封面 cover"><span class="no">01</span><span class="zh">封面</span><span class="en">Cover</span><span class="meta">原书第 1–5 页 · 已译 47/47</span></a><a class="card" href="chapter02.html" data-keys="目录 contents"><span class="no">02</span><span class="zh">目录</span><span class="en">Contents</span><span class="meta">原书第 6–9 页 · 已译 0/5</span></a><a class="card full" href="chapter03.html" data-keys="第三版序 preface to the third edition"><span class="no">03</span><span class="zh">第三版序</span><span class="en">Preface to the Third Edition</span><span class="meta">原书第 10–13 页 · 已译 14/14</span></a><a class="card full" href="chapter04.html" data-keys="第二版序 preface to the second edition"><span class="no">04</span><span class="zh">第二版序</span><span class="en">Preface to the Second Edition</span><span class="meta">原书第 14–17 页 · 已译 22/22</span></a><a class="card full" href="chapter05.html" data-keys="第一版序 preface to the first edition"><span class="no">05</span><span class="zh">第一版序</span><span class="en">Preface to the First Edition</span><span class="meta">原书第 18–20 页 · 已译 10/10</span></a><a class="card full" href="chapter06.html" data-keys="致谢 acknowledgements"><span class="no">06</span><span class="zh">致谢</span><span class="en">Acknowledgements</span><span class="meta">原书第 21 页 · 已译 10/10</span></a></div></section><section class="grp" id="body"><h2>正文<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （27）</span></h2><p class="sub">2 个部分 · 第 1–25 章</p><div class="grid"><a class="card full" href="chapter07.html" data-keys="引言 1 introduction"><span class="no">07</span><span class="zh">引言</span><span class="en">1 Introduction</span><span class="meta">原书第 22–29 页 · 已译 43/43</span></a><a class="card full" href="chapter08.html" data-keys="药物开发统计学的四种视角：历史的、方法论的、技术的与职业的 part 1 four views of statistics in drug development: historical, methodological, technical and professional"><span class="no">08</span><span class="zh">药物开发统计学的四种视角：历史的、方法论的、技术的与职业的</span><span class="en">Part 1 Four Views of Statistics in Drug Development: Historical, Methodological, Technical and Professional</span><span class="meta">原书第 30 页 · 已译 4/4</span></a><a class="card full" href="chapter09.html" data-keys="面向药物开发者的统计学简史与浅史 2 a brief and superficial history of statistics for drug developers"><span class="no">09</span><span class="zh">面向药物开发者的统计学简史与浅史</span><span class="en">2 A Brief and Superficial History of Statistics for Drug Developers</span><span class="meta">原书第 31–50 页 · 已译 98/98</span></a><a class="card full" href="chapter10.html" data-keys="统计学家眼中的临床试验设计与解读 3 design and interpretation of clinical trials as seen by a statistician"><span class="no">10</span><span class="zh">统计学家眼中的临床试验设计与解读</span><span class="en">3 Design and Interpretation of Clinical Trials as Seen by a Statistician</span><span class="meta">原书第 51–68 页 · 已译 104/104</span></a><a class="card full" href="chapter11.html" data-keys="概率、贝叶斯、p 值、假设检验与置信区间 4 probability, bayes, p-values, tests of hypotheses and confidence intervals"><span class="no">11</span><span class="zh">概率、贝叶斯、P 值、假设检验与置信区间</span><span class="en">4 Probability, Bayes, P-values, Tests of Hypotheses and Confidence Intervals</span><span class="meta">原书第 69–80 页 · 已译 87/87</span></a><a class="card full" href="chapter12.html" data-keys="制药业统计学家的工作 5 the work of the pharmaceutical statistician"><span class="no">12</span><span class="zh">制药业统计学家的工作</span><span class="en">5 The Work of the Pharmaceutical Statistician</span><span class="meta">原书第 81–93 页 · 已译 82/82</span></a><a class="card full" href="chapter13.html" data-keys="统计学议题：药物开发中的可辩与争议主题 part 2 statistical issues: debatable and controversial topics in drug development"><span class="no">13</span><span class="zh">统计学议题：药物开发中的可辩与争议主题</span><span class="en">Part 2 Statistical Issues: Debatable and Controversial Topics in Drug Development</span><span class="meta">原书第 94 页 · 已译 3/3</span></a><a class="card full" href="chapter14.html" data-keys="临床试验中为患者分配治疗 6 allocating treatments to patients in clinical trials"><span class="no">14</span><span class="zh">临床试验中为患者分配治疗</span><span class="en">6 Allocating Treatments to Patients in Clinical Trials</span><span class="meta">原书第 95–126 页 · 已译 191/191</span></a><a class="card full" href="chapter15.html" data-keys="基线与协变量信息 7 baselines and covariate information"><span class="no">15</span><span class="zh">基线与协变量信息</span><span class="en">7 Baselines and Covariate Information</span><span class="meta">原书第 127–149 页 · 已译 137/137</span></a><a class="card full" href="chapter16.html" data-keys="治疗效应的度量 8 the measurement of treatment effects"><span class="no">16</span><span class="zh">治疗效应的度量</span><span class="en">8 The Measurement of Treatment Effects</span><span class="meta">原书第 150–174 页 · 已译 145/145</span></a><a class="card full" href="chapter17.html" data-keys="人口学亚组：代表性与分析 9 demographic subgroups: representation and analysis"><span class="no">17</span><span class="zh">人口学亚组：代表性与分析</span><span class="en">9 Demographic Subgroups: Representation and Analysis</span><span class="meta">原书第 175–195 页 · 已译 126/126</span></a><a class="card full" href="chapter18.html" data-keys="多重性（multiplicity） 10 multiplicity"><span class="no">18</span><span class="zh">多重性（multiplicity）</span><span class="en">10 Multiplicity</span><span class="meta">原书第 196–217 页 · 已译 135/135</span></a><a class="card full" href="chapter19.html" data-keys="意向治疗、缺失数据与相关议题 11 intention-to-treat, missing data and related matters"><span class="no">19</span><span class="zh">意向治疗、缺失数据与相关议题</span><span class="en">11 Intention-to-Treat, Missing Data and Related Matters</span><span class="meta">原书第 218–238 页 · 已译 129/129</span></a><a class="card full" href="chapter20.html" data-keys="单侧检验与双侧检验，以及显著性与 p 值相关的其他议题 12 one-sided and two-sided tests and other issues to do with significance and p-values"><span class="no">20</span><span class="zh">单侧检验与双侧检验，以及显著性与 P 值相关的其他议题</span><span class="en">12 One-Sided and Two-Sided Tests and Other Issues to Do with Significance and P-values</span><span class="meta">原书第 239–253 页 · 已译 91/91</span></a><a class="card full" href="chapter21.html" data-keys="样本量的确定 13 determining the sample size"><span class="no">21</span><span class="zh">样本量的确定</span><span class="en">13 Determining the Sample Size</span><span class="meta">原书第 254–277 页 · 已译 150/150</span></a><a class="card full" href="chapter22.html" data-keys="多中心试验 14 multicentre trials"><span class="no">22</span><span class="zh">多中心试验</span><span class="en">14 Multicentre Trials</span><span class="meta">原书第 278–301 页 · 已译 157/157</span></a><a class="card full" href="chapter23.html" data-keys="阳性对照等效性研究 15 active control equivalence studies"><span class="no">23</span><span class="zh">阳性对照等效性研究</span><span class="en">15 Active Control Equivalence Studies</span><span class="meta">原书第 302–318 页 · 已译 96/96</span></a><a class="card full" href="chapter24.html" data-keys="荟萃分析 16 meta-analysis"><span class="no">24</span><span class="zh">荟萃分析</span><span class="en">16 Meta-Analysis</span><span class="meta">原书第 319–349 页 · 已译 187/187</span></a><a class="card full" href="chapter25.html" data-keys="交叉试验 17 cross-over trials"><span class="no">25</span><span class="zh">交叉试验</span><span class="en">17 Cross-Over Trials</span><span class="meta">原书第 350–364 页 · 已译 98/98</span></a><a class="card full" href="chapter26.html" data-keys="n-of-1 试验 18 n-of-1 trials"><span class="no">26</span><span class="zh">n-of-1 试验</span><span class="en">18 n-of-1 Trials</span><span class="meta">原书第 365–375 页 · 已译 66/66</span></a><a class="card full" href="chapter27.html" data-keys="序贯与灵活试验 19 sequential and flexible trials"><span class="no">27</span><span class="zh">序贯与灵活试验</span><span class="en">19 Sequential and Flexible Trials</span><span class="meta">原书第 376–400 页 · 已译 129/129</span></a><a class="card full" href="chapter28.html" data-keys="剂量探索 20 dose-finding"><span class="no">28</span><span class="zh">剂量探索</span><span class="en">20 Dose-Finding</span><span class="meta">原书第 401–425 页 · 已译 132/132</span></a><a class="card full" href="chapter29.html" data-keys="关于药代动力学与药效动力学 21 concerning pharmacokinetics and pharmacodynamics"><span class="no">29</span><span class="zh">关于药代动力学与药效动力学</span><span class="en">21 Concerning Pharmacokinetics and Pharmacodynamics</span><span class="meta">原书第 426–453 页 · 已译 141/141</span></a><a class="card full" href="chapter30.html" data-keys="生物等效性研究 22 bioequivalence studies"><span class="no">30</span><span class="zh">生物等效性研究</span><span class="en">22 Bioequivalence Studies</span><span class="meta">原书第 454–478 页 · 已译 128/128</span></a><a class="card full" href="chapter31.html" data-keys="安全性数据、危害、药物监测与药物流行病学 23 safety data, harms, drug monitoring and pharmaco-epidemiology"><span class="no">31</span><span class="zh">安全性数据、危害、药物监测与药物流行病学</span><span class="en">23 Safety Data, Harms, Drug Monitoring and Pharmaco-Epidemiology</span><span class="meta">原书第 479–512 页 · 已译 196/196</span></a><a class="card full" href="chapter32.html" data-keys="药物经济学与项目组合管理 24 pharmaco-economics and portfolio management"><span class="no">32</span><span class="zh">药物经济学与项目组合管理</span><span class="en">24 Pharmaco-economics and Portfolio Management</span><span class="meta">原书第 513–545 页 · 已译 177/177</span></a><a class="card full" href="chapter33.html" data-keys="关于药物遗传学、药物基因组学与个体化医学 25 concerning pharmacogenetics, pharmacogenomics and personalized medicine"><span class="no">33</span><span class="zh">关于药物遗传学、药物基因组学与个体化医学</span><span class="en">25 Concerning Pharmacogenetics, Pharmacogenomics and Personalized Medicine</span><span class="meta">原书第 546–574 页 · 已译 162/162</span></a></div></section><section class="grp" id="back"><h2>后置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （3）</span></h2><p class="sub">3 页（封底、参考文献与索引按原文照录）</p><div class="grid"><a class="card full" href="chapter34.html" data-keys="术语表 glossary"><span class="no">34</span><span class="zh">术语表</span><span class="en">Glossary</span><span class="meta">原书第 575–604 页 · 已译 306/306</span></a><a class="card" href="chapter35.html" data-keys="索引 index"><span class="no">35</span><span class="zh">索引</span><span class="en">Index</span><span class="meta">原书第 605–618 页 · 已译 0/30</span></a><a class="card" href="chapter36.html" data-keys="丛书书目 wiley series in statistics in practice"><span class="no">36</span><span class="zh">丛书书目</span><span class="en">Wiley Series in Statistics in Practice</span><span class="meta">原书第 619–620 页 · 已译 0/35</span></a></div></section>
+<p class="empty" id="empty" style="display:none">没有匹配的页面。换个关键词试试，例如"风险"、"Cox"、"Bayesian"。</p></main>
+<footer>
+ 本页由 <code>.venv/bin/python tools/landing_page.py</code> 从 <code>project.db</code> 生成；
+ 重跑 <code>pipeline.py render</code> 之后再执行一次即可同步标题。源文件：
+ <code>/Users/lerist/work/翻译/books/Statistical Issues in Drug Development/Statistical Issues in Drug Development.pdf</code>
+</footer>
+</div>
+<script>
+(function(){
+ var q=document.getElementById('q');
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var secs=[].slice.call(document.querySelectorAll('section.grp'));
+ function apply(){
+  var w=(q.value||'').trim().toLowerCase();
+  var shown=0;
+  cards.forEach(function(c){
+   var hit=!w||c.getAttribute('data-keys').indexOf(w)>=0;
+   c.style.display=hit?'':'none'; if(hit)shown++;
+  });
+  secs.forEach(function(s){
+   var any=[].slice.call(s.querySelectorAll('.card')).some(function(c){return c.style.display!=='none';});
+   s.style.display=any?'':'none';
+  });
+  var e=document.getElementById('empty');
+  e.style.display=shown?'none':'block';
+  document.getElementById('count').textContent=w?('筛选到 '+shown+' 个页面'):'';
+ }
+ q.addEventListener('input',apply);
+ apply();
+})();
+</script>
+</body></html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>译文首页 · 前言</title>
+<style>
+:root{--fg:#17171a;--muted:#6b6b72;--line:#e4e4e8;--bg:#fbfbfd;--card:#fff;--accent:#2f6feb;
+ --accent-soft:#eef2fb;--maxw:60rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-size:16px;
+ font-family:-apple-system,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:1.6rem 1.4rem 3rem}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.hero{display:flex;gap:1.8rem;align-items:flex-start;background:var(--card);
+ border:1px solid var(--line);border-radius:16px;padding:1.6rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.hero .cover{flex:0 0 auto;width:9.5rem}
+.hero .cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.kicker{margin:0;font-size:.78rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:.3rem 0 .2rem;font-size:1.7rem;line-height:1.35}
+.orig{margin:0;color:var(--muted);font-size:.92rem;font-style:italic}
+.by{margin:.5rem 0 0;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.stats li{background:var(--accent-soft);color:#33507f;border-radius:99px;padding:.15rem .7rem;
+ font-size:.8rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.btn{display:inline-block;border:1px solid #d6e0f5;background:var(--accent-soft);color:#2b4d95;
+ border-radius:8px;padding:.4rem .9rem;font-size:.9rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.note{margin:1rem 0 0;font-size:.82rem;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:3;background:var(--bg);padding:.9rem 0 .6rem;
+ border-bottom:1px solid var(--line);margin:1.4rem 0 0}
+#q{width:100%;max-width:24rem;font:inherit;font-size:.9rem;padding:.45rem .7rem;
+ border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.hint{display:block;font-size:.78rem;color:var(--muted);margin-top:.3rem}
+h2{font-size:1.15rem;margin:1.8rem 0 .2rem}
+h2+p.sub{margin:.1rem 0 .8rem;font-size:.85rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.7rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+ padding:.7rem .85rem;color:var(--fg)}
+.card:hover{border-color:#c7d6f5;box-shadow:0 1px 4px rgba(0,0,0,.06);text-decoration:none}
+.card .no{font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+.card .zh{display:block;font-size:1rem;font-weight:600;line-height:1.4;margin-top:.1rem}
+.card .en{display:block;font-size:.78rem;color:var(--muted);font-style:italic;margin-top:.15rem;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .meta{display:block;font-size:.75rem;color:var(--muted);margin-top:.35rem}
+.card.full .meta{color:#2f6b3a}
+.empty{margin:1rem 0;color:var(--muted);font-size:.88rem}
+footer{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.8rem;
+ color:var(--muted)}
+footer code{background:#f1f2f4;padding:.05rem .3rem;border-radius:4px;font-size:.76rem}
+@media (max-width:640px){.hero{flex-direction:column}.hero .cover{width:7rem}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+ <div class="cover"><img src="assets/images/page_0_image_2.jpg" alt="原书封面"></div>
+ <div>
+  <p class="kicker">中文译本 · 中英对照</p>
+  <h1>前言</h1>
+  <p class="orig">Bayesian Designs for Phase I–II Clinical Trials</p>
+  
+  <ul class="stats">
+   <li>316 页</li>
+   <li>19 个一级页面</li>
+   <li>需译 1604 块，已译 1604</li>
+   <li>150 个翻译片全部入库</li>
+   <li>516 张插图</li>
+   <li>本地 KaTeX 离线排版</li>
+  </ul>
+  <div class="actions"><a class="btn primary" href="index.html">开始阅读</a>
+   <a class="btn" href="#body">跳到正文</a>
+   <a class="btn" href="index.html">总目录与流水线进度</a></div>
+  <p class="note">每章页面顶部是中文标题，下方保留英文原标题；正文段落"英文原文在上、中文译文在下"，
+   章节页右上角按钮可一键隐藏英文（偏好记在浏览器本地）。参考文献与目录页按学术译本惯例保留英文原文。</p>
+  <p class="note">最近一次 QA（2026-10-20 09:26:38）：错误 0 · 警告 0 · 公式在本地渲染，无需联网。</p>
+ </div>
+</header>
+<div class="toolbar">
+ <input id="q" type="search" placeholder="筛选页面：输入中文或英文标题片段…" autocomplete="off">
+ <span class="hint"><span id="count"></span>共 19 个一级页面；标题取自正文里已翻译的章标题，与侧栏、页面标题同源。</span>
+</div>
+<main><section class="grp" id="front"><h2>前置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （3）</span></h2><p class="sub">3 页（封面、扉页、版权页、目录、前言）</p><div class="grid"><a class="card full" href="chapter01.html" data-keys="front cover front cover"><span class="no">01</span><span class="zh">Front Cover</span><span class="en">Front Cover</span><span class="meta">原书第 1–9 页 · 已译 18/18</span></a><a class="card" href="chapter02.html" data-keys="目录 contents"><span class="no">02</span><span class="zh">目录</span><span class="en">Contents</span><span class="meta">原书第 10–13 页 · 照录不译 · 5 块</span></a><a class="card full" href="chapter03.html" data-keys="前言 preface"><span class="no">03</span><span class="zh">前言</span><span class="en">Preface</span><span class="meta">原书第 14–15 页 · 已译 7/7</span></a></div></section><section class="grp" id="body"><h2>正文<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （14）</span></h2><p class="sub">14 章</p><div class="grid"><a class="card full" href="chapter04.html" data-keys="第 1 章 为什么要开展 ⅰ–ⅱ 期试验？ chapter 1: why conduct phase i–ii trials?"><span class="no">04</span><span class="zh">第 1 章 为什么要开展 Ⅰ–Ⅱ 期试验？</span><span class="en">Chapter 1: Why Conduct Phase I–II Trials?</span><span class="meta">原书第 16–43 页 · 已译 136/136</span></a><a class="card full" href="chapter05.html" data-keys="第 2 章 ⅰ–ⅱ 期范式 chapter 2: the phase i–ii paradigm"><span class="no">05</span><span class="zh">第 2 章 Ⅰ–Ⅱ 期范式</span><span class="en">Chapter 2: The Phase I–II Paradigm</span><span class="meta">原书第 44–57 页 · 已译 73/73</span></a><a class="card full" href="chapter06.html" data-keys="第 3 章 设定先验 chapter 3: establishing priors"><span class="no">06</span><span class="zh">第 3 章 设定先验</span><span class="en">Chapter 3: Establishing Priors</span><span class="meta">原书第 58–73 页 · 已译 89/89</span></a><a class="card full" href="chapter07.html" data-keys="第 4 章 基于疗效–毒性权衡的设计 chapter 4: efficacy—toxicity trade-off-based designs"><span class="no">07</span><span class="zh">第 4 章 基于疗效–毒性权衡的设计</span><span class="en">Chapter 4: Efficacy—Toxicity Trade-Off-Based Designs</span><span class="meta">原书第 74–103 页 · 已译 169/169</span></a><a class="card full" href="chapter08.html" data-keys="第 5 章 含迟发性结局的设计 chapter 5: designs with late-onset outcomes"><span class="no">08</span><span class="zh">第 5 章 含迟发性结局的设计</span><span class="en">Chapter 5: Designs with Late-Onset Outcomes</span><span class="meta">原书第 104–119 页 · 已译 81/81</span></a><a class="card full" href="chapter09.html" data-keys="第 6 章 基于效用的设计 chapter 6: utility-based designs"><span class="no">09</span><span class="zh">第 6 章 基于效用的设计</span><span class="en">Chapter 6: Utility-Based Designs</span><span class="meta">原书第 120–143 页 · 已译 122/122</span></a><a class="card full" href="chapter10.html" data-keys="第 7 章 个体化剂量探索 chapter 7: personalized dose finding"><span class="no">10</span><span class="zh">第 7 章 个体化剂量探索</span><span class="en">Chapter 7: Personalized Dose Finding</span><span class="meta">原书第 144–163 页 · 已译 115/115</span></a><a class="card full" href="chapter11.html" data-keys="第 8 章 药物联合试验 chapter 8: combination trials"><span class="no">11</span><span class="zh">第 8 章 药物联合试验</span><span class="en">Chapter 8: Combination Trials</span><span class="meta">原书第 164–193 页 · 已译 190/190</span></a><a class="card full" href="chapter12.html" data-keys="第 9 章 分子靶向药物的优化 chapter 9: optimizing molecularly targeted agents"><span class="no">12</span><span class="zh">第 9 章 分子靶向药物的优化</span><span class="en">Chapter 9: Optimizing Molecularly Targeted Agents</span><span class="meta">原书第 194–217 页 · 已译 137/137</span></a><a class="card full" href="chapter13.html" data-keys="第 10 章 两个周期中的剂量优化 chapter 10: optimizing doses in two cycles"><span class="no">13</span><span class="zh">第 10 章 两个周期中的剂量优化</span><span class="en">Chapter 10: Optimizing Doses in Two Cycles</span><span class="meta">原书第 218–237 页 · 已译 106/106</span></a><a class="card full" href="chapter14.html" data-keys="第 11 章 剂量与给药方案的最优化 chapter 11: optimizing dose and schedule"><span class="no">14</span><span class="zh">第 11 章 剂量与给药方案的最优化</span><span class="en">Chapter 11: Optimizing Dose and Schedule</span><span class="meta">原书第 238–259 页 · 已译 127/127</span></a><a class="card full" href="chapter15.html" data-keys="第 12 章 处理退出 chapter 12: dealing with dropouts"><span class="no">15</span><span class="zh">第 12 章 处理退出</span><span class="en">Chapter 12: Dealing with Dropouts</span><span class="meta">原书第 260–267 页 · 已译 49/49</span></a><a class="card full" href="chapter16.html" data-keys="第 13 章 动脉内 tpa 的优化 chapter 13: optimizing intra-arterial tpa"><span class="no">16</span><span class="zh">第 13 章 动脉内 tPA 的优化</span><span class="en">Chapter 13: Optimizing Intra-Arterial tPA</span><span class="meta">原书第 268–281 页 · 已译 80/80</span></a><a class="card full" href="chapter17.html" data-keys="第 14 章 早产儿镇静剂剂量的优化 chapter 14: optimizing sedative dose in preterm infants"><span class="no">17</span><span class="zh">第 14 章 早产儿镇静剂剂量的优化</span><span class="en">Chapter 14: Optimizing Sedative Dose in Preterm Infants</span><span class="meta">原书第 282–297 页 · 已译 92/92</span></a></div></section><section class="grp" id="back"><h2>后置<span class="no" style="font-weight:400;color:var(--muted);font-size:.8rem"> （2）</span></h2><p class="sub">2 页（封底、参考文献与索引按原文照录）</p><div class="grid"><a class="card" href="chapter18.html" data-keys="参考文献 bibliography"><span class="no">18</span><span class="zh">参考文献</span><span class="en">Bibliography</span><span class="meta">原书第 298–315 页 · 照录不译 · 224 块</span></a><a class="card full" href="chapter19.html" data-keys="back cover back cover"><span class="no">19</span><span class="zh">Back Cover</span><span class="en">Back Cover</span><span class="meta">原书第 316 页 · 已译 13/13</span></a></div></section>
+<p class="empty" id="empty" style="display:none">没有匹配的页面。换个关键词试试，例如"风险"、"Cox"、"Bayesian"。</p></main>
+<footer>
+ 本页由 <code>.venv/bin/python tools/landing_page.py</code> 从 <code>project.db</code> 生成；
+ 重跑 <code>pipeline.py render</code> 之后再执行一次即可同步标题。源文件：
+ <code>/Users/lerist/work/翻译/books/Bayesian Designs for Phase I-II Clinical Trials/Bayesian designs for phase I-II clinical trials.pdf</code>
+</footer>
+</div>
+<script>
+(function(){
+ var q=document.getElementById('q');
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var secs=[].slice.call(document.querySelectorAll('section.grp'));
+ function apply(){
+  var w=(q.value||'').trim().toLowerCase();
+  var shown=0;
+  cards.forEach(function(c){
+   var hit=!w||c.getAttribute('data-keys').indexOf(w)>=0;
+   c.style.display=hit?'':'none'; if(hit)shown++;
+  });
+  secs.forEach(function(s){
+   var any=[].slice.call(s.querySelectorAll('.card')).some(function(c){return c.style.display!=='none';});
+   s.style.display=any?'':'none';
+  });
+  var e=document.getElementById('empty');
+  e.style.display=shown?'none':'block';
+  document.getElementById('count').textContent=w?('筛选到 '+shown+' 个页面'):'';
+ }
+ q.addEventListener('input',apply);
+ apply();
+})();
+</script>
+</body></html>

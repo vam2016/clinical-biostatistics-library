@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>目录</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/bilingual.js"></script>
+</head>
+<body><div class="wrap">
+<nav class="side"><a href="landing.html">首页</a><a href="index.html">总目录</a><a title="Cover" href="chapter01.html">封面</a><a title="Half Title" href="chapter02.html">半扉页</a><a title="Series Page" href="chapter03.html">丛书页</a><a title="Title Page" href="chapter04.html">扉页</a><a title="Copyright Page" href="chapter05.html">版权页</a><a class="active" title="Contents" href="chapter06.html">目录</a><a title="Preface" href="chapter07.html">前言</a><a title="Author Biography" href="chapter08.html">作者简介</a><a title="1. Survival analysis" href="chapter09.html">生存分析</a><a title="2. Some non-parametric procedures" href="chapter10.html">若干非参数方法</a><a title="3. The Cox regression model" href="chapter11.html">Cox 回归模型</a><a title="4. Model checking in the Cox regression model" href="chapter12.html">Cox 回归模型中的模型检验</a><a title="5. Parametric regression models" href="chapter13.html">参数回归模型</a><a title="6. Flexible parametric models" href="chapter14.html">灵活参数模型</a><a title="7. Model checking in parametric models" href="chapter15.html">参数模型中的模型检验</a><a title="8. Time-dependent variables" href="chapter16.html">时变变量</a><a title="9. Interval-censored survival data" href="chapter17.html">区间删失的生存数据</a><a title="10. Frailty models" href="chapter18.html">脆弱性模型</a><a title="11. Non-proportional hazards and institutional comparisons" href="chapter19.html">非比例风险与机构间比较</a><a title="12. Competing risks" href="chapter20.html">竞争风险</a><a title="13. Multiple events and event history modelling" href="chapter21.html">多重事件与事件史建模</a><a title="14. Dependent censoring" href="chapter22.html">依赖性删失</a><a title="15. Sample size requirements for a survival study" href="chapter23.html">生存研究的样本量要求</a><a title="16. Bayesian survival analysis" href="chapter24.html">贝叶斯生存分析</a><a title="17. Survival analysis with R" href="chapter25.html">利用 R 进行生存分析</a><a title="A. Maximum likelihood estimation" href="chapter26.html">极大似然估计</a><a title="B. Additional data sets" href="chapter27.html">附加数据集</a><a title="Bibliography" href="chapter28.html">参考文献</a><a title="Index of examples" href="chapter29.html">示例索引</a><a title="Index" href="chapter30.html">索引</a></nav>
+<main>
+<h1>目录</h1>
+<p class="bi-src">Contents</p>
+<p class="meta">Modelling Survival Data in Medical Research · 原书第 6–13 页 · 9 块 · 已译 1/1（需译） · 对照 1 段</p>
+<button class="bi-toggle" id="bi-toggle" type="button">隐藏英文原文</button>
+<p id="p6-b1">- Preface xiii
+- Author Biography xv
+- 1 Survival analysis 1
+- 1.1 Applications of survival analysis 1
+- 1.2 Special features of survival data 3
+- 1.2.1 Censoring 3
+- 1.2.2 Independent censoring 4
+- 1.2.3 Study time and patient time 4
+- 1.3 Some examples 5
+- 1.4 Survivor, hazard, and cumulative hazard functions 11
+- 1.4.1 The survivor function 11
+- 1.4.2 The hazard function 11
+- 1.4.3 The cumulative hazard function 12
+- 1.5 Computer software for survival analysis 13
+- 1.6 Further reading 13
+- 2 Some non-parametric procedures 15
+- 2.1 Estimating the survivor function 15
+- 2.1.1 Life-table estimate of the survivor function 16
+- 2.1.2 Kaplan-Meier estimate of the survivor function 18
+- 2.1.3 Nelson-Aalen estimate of the survivor function 21
+- 2.2 Standard error of the estimated survivor function 21
+- 2.2.1 Standard error of the Kaplan-Meier estimate 22
+- 2.2.2 Standard error of other estimates 23
+- 2.2.3 Confidence intervals for values of the survivor function 24
+- 2.3 Estimating the hazard function 26
+- 2.3.1 Life-table estimate of the hazard function 26
+- 2.3.2 Kaplan-Meier type estimate 27
+- 2.3.3 Estimating the cumulative hazard function 30
+- 2.4 Estimating the median and percentiles of survival times 30
+- 2.5 Confidence intervals for the median and percentiles 32
+- 2.6 Comparison of two groups of survival data 33
+- 2.6.1 Hypothesis testing 34
+- 2.6.2 The log-rank test 37
+- 2.6.3 The Wilcoxon test 40
+- 2.6.4 The Peto-Peto test 41
+- 2.6.5 Comparison of the log-rank, Wilcoxon, and Peto-Peto tests 41
+- 2.7 Comparison of three or more groups of survival data 43
+- 2.8 Stratified tests 44
+- 2.9 Log-rank test for trend 46
+- 2.10 Further reading 47<span class="pagemark">p.6</span></p><p id="p7-b2">- The Cox regression model 49
+- 3.1 Modelling the hazard function 49
+- 3.1.1 A model for the comparison of two groups 50
+- 3.1.2 The general proportional hazards model 51
+- 3.2 The linear component of the model 51
+- 3.2.1 Including a variate 52
+- 3.2.2 Including a factor 52
+- 3.2.3 Including an interaction 53
+- 3.2.4 Including a mixed term 54
+- 3.3 Fitting the Cox regression model 55
+- 3.3.1 Likelihood function for the model 56
+- 3.3.2 Treatment of ties 58
+- 3.3.3 The Newton-Raphson procedure 60
+- 3.4 Confidence intervals and hypothesis tests 60
+- 3.4.1 Confidence intervals for hazard ratios 61
+- 3.4.2 Two examples 62
+- 3.5 Comparing alternative models 64
+- 3.5.1 The statistic $-2\log \hat{L}$ 65
+- 3.5.2 Comparing nested models 65
+- 3.6 Strategy for model selection 69
+- 3.6.1 Variable selection procedures 70
+- 3.7 Variable selection using the lasso 75
+- 3.7.1 The lasso in Cox regression modelling 75
+- 3.7.2 Data preparation 76
+- 3.8 Non-linear terms 79
+- 3.8.1 Testing for non-linearity 79
+- 3.8.2 Modelling non-linearity 80
+- 3.8.3 Fractional polynomials 80
+- 3.9 Interpretation of parameter estimates 82
+- 3.9.1 Models with a variate 82
+- 3.9.2 Models with a factor 82
+- 3.9.3 Models with combinations of terms 86
+- 3.10 Estimating the hazard and survivor functions 88
+- 3.10.1 The special case of no covariates 90
+- 3.10.2 Some approximations to estimates of baseline functions 90
+- 3.11 Risk-adjusted survivor function 95
+- 3.11.1 Risk-adjusted survivor function for groups of individuals 96
+- 3.12 Concordance, predictive ability, and explained variation 98
+- 3.12.1 Measures of concordance 99
+- 3.12.2 Predictive ability 100
+- 3.12.3 Explained variation in the Cox regression model 100
+- 3.12.4 Measures of explained variation 101
+- 3.12.5 Model validation 102
+- 3.13 Time-dependent ROC curves 103
+- 3.13.1 Sensitivity and specificity 103
+- 3.13.2 Modelling the probability of disease 104
+- 3.13.3 ROC curves 105
+- 3.13.4 Time-dependent ROC curves 106
+- 3.14 Proportional hazards and the log-rank test 110
+- 3.15 Further reading 112<span class="pagemark">p.7</span></p><p id="p8-b0">- CONTENTS vii
+- 4 Model checking in the Cox regression model 115
+- 4.1 Residuals for the Cox regression model 115
+- 4.1.1 Cox-Snell residuals 116
+- 4.1.2 Modified Cox-Snell residuals 117
+- 4.1.3 Martingale residuals 118
+- 4.1.4 Deviance residuals 119
+- 4.1.5 Schoenfeld residuals 120
+- 4.1.6 Score residuals 121
+- 4.2 Assessment of model fit 123
+- 4.2.1 Plots based on the Cox-Snell residuals 124
+- 4.2.2 Plots based on the martingale and deviance residuals 126
+- 4.2.3 Checking the functional form of covariates 127
+- 4.3 Identification of influential observations 132
+- 4.3.1 Influence of observations on a parameter estimate 132
+- 4.3.2 Influence of observations on the set of parameter estimates 134
+- 4.3.3 Treatment of influential observations 137
+- 4.4 Testing the assumption of proportional hazards 139
+- 4.4.1 The log-cumulative hazard plot 139
+- 4.4.2 Use of Schoenfeld residuals 141
+- 4.4.3 Tests for non-proportional hazards 141
+- 4.4.4 Adding a time-dependent variable 143
+- 4.5 Recommendations 145
+- 4.6 Further reading 145
+- 5 Parametric regression models 147
+- 5.1 Models for the hazard function 147
+- 5.1.1 The exponential distribution 148
+- 5.1.2 The Weibull distribution 149
+- 5.1.3 The log-logistic distribution 151
+- 5.1.4 The lognormal distribution 152
+- 5.1.5 The Gompertz distribution 153
+- 5.1.6 The gamma distribution 155
+- 5.1.7 The inverse Gaussian distribution 155
+- 5.1.8 Some other distributions 156
+- 5.2 Assessing the suitability of a parametric model 157
+- 5.3 Fitting a parametric model to a single sample 159
+- 5.3.1 Likelihood function for randomly censored data 161
+- 5.4 Fitting exponential and Weibull models 162
+- 5.4.1 Fitting the exponential distribution 162
+- 5.4.2 Fitting the Weibull distribution 165
+- 5.4.3 Standard error of a percentile of the Weibull distribution 167
+- 5.5 Comparison of two groups 170
+- 5.5.1 Exploratory analysis 171
+- 5.5.2 Fitting the model 172
+- 5.6 The Weibull proportional hazards model 176
+- 5.6.1 Fitting the model 177
+- 5.6.2 Standard error of a percentile in the Weibull model 178
+- 5.6.3 Log-linear form of the model 179
+- 5.6.4 Exploratory analysis 180
+- 5.7 Comparing alternative Weibull proportional hazards models 183
+- 5.8 The Gompertz proportional hazards model 189
+- 5.9 Model choice 190<span class="pagemark">p.8</span></p><p id="p9-b2">- 5.10 Accelerated failure model for two groups 190
+- 5.10.1 Comparison with the proportional hazards model 191
+- 5.10.2 The percentile-percentile plot 192
+- 5.11 The general accelerated failure time model 195
+- 5.11.1 Log-linear form of the accelerated failure time model 196
+- 5.12 Parametric accelerated failure time models 197
+- 5.12.1 The Weibull accelerated failure time model 197
+- 5.12.2 The log-logistic accelerated failure time model 199
+- 5.12.3 The lognormal accelerated failure time model 200
+- 5.13 Fitting and comparing accelerated failure time models 201
+- 5.14 Explained variation in parametric models 206
+- 5.14.1 Predictive ability of a parametric model 208
+- 5.15 The proportional odds model 208
+- 5.15.1 The log-logistic proportional odds model 209
+- 5.16 Modelling cure rates 211
+- 5.17 Effect of covariate adjustment 213
+- 5.18 Further reading 214
+- 6 Flexible parametric models 217
+- 6.1 Piecewise exponential model 217
+- 6.2 Modelling using spline functions 220
+- 6.2.1 B-splines 220
+- 6.2.2 Restricted cubic splines 222
+- 6.2.3 Number and position of the knots 224
+- 6.3 Flexible models for the hazard function 225
+- 6.4 Flexible models for the log-cumulative hazard function 226
+- 6.5 Flexible proportional odds models 233
+- 6.6 Further reading 234
+- 7 Model checking in parametric models 235
+- 7.1 Residuals for parametric models 235
+- 7.1.1 Standardised residuals 235
+- 7.1.2 Cox-Snell residuals 236
+- 7.1.3 Martingale residuals 236
+- 7.1.4 Deviance residuals 237
+- 7.1.5 Score residuals 237
+- 7.2 Residuals for particular parametric models 238
+- 7.2.1 Weibull distribution 238
+- 7.2.2 Log-logistic distribution 239
+- 7.2.3 Lognormal distribution 239
+- 7.2.4 Analysis of residuals 239
+- 7.3 Comparing observed and fitted survivor functions 241
+- 7.4 Identification of influential observations 244
+- 7.4.1 Influence of observations on a parameter estimate 245
+- 7.4.2 Influence of observations on the set of parameter estimates 245
+- 7.5 Testing proportional hazards in the Weibull model 249
+- 7.6 Further reading 250<span class="pagemark">p.9</span></p><p id="p10-b0">- CONTENTS ix
+- 8 Time-dependent variables 251
+- 8.1 Types of time-dependent variables 251
+- 8.1.1 Time-dependent coefficients 252
+- 8.2 Modelling with time-dependent variables 252
+- 8.2.1 Fitting models with time-dependent variables 253
+- 8.3 Coding of time-dependent variables 256
+- 8.4 Estimation of the survivor function 257
+- 8.5 Model comparison and validation 258
+- 8.5.1 Comparison of treatments 259
+- 8.5.2 Assessing model adequacy 259
+- 8.6 Some applications of time-dependent variables 260
+- 8.6.1 Some examples 261
+- 8.7 Joint modelling of longitudinal and survival data 269
+- 8.7.1 Longitudinal modelling 270
+- 8.7.2 A joint model 275
+- 8.7.3 Some extensions to the joint model 278
+- 8.8 Further reading 282
+- 9 Interval-censored survival data 285
+- 9.1 Interval censoring 285
+- 9.1.1 Current status data 288
+- 9.2 Estimating the survivor function 289
+- 9.2.1 Derivation of the estimated survivor function 290
+- 9.3 Semi-parametric proportional hazards models 293
+- 9.3.1 Semi-parametric Turnbull model 294
+- 9.3.2 Piecewise exponential model for interval-censored data 296
+- 9.4 Parametric models 298
+- 9.5 Further reading 299
+- 10 Frailty models 301
+- 10.1 Introduction to frailty 301
+- 10.1.1 Random effects 302
+- 10.1.2 Individual frailty 302
+- 10.1.3 Shared frailty 303
+- 10.2 Modelling individual frailty 303
+- 10.2.1 Frailty distributions 304
+- 10.2.2 Observable survivor and hazard functions 306
+- 10.3 The gamma frailty distribution 307
+- 10.3.1 Impact of frailty on an observable hazard function 307
+- 10.3.2 Impact of frailty on an observable hazard ratio 308
+- 10.4 Fitting parametric frailty models 309
+- 10.4.1 Gamma frailty 311
+- 10.5 Fitting semi-parametric frailty models 314
+- 10.5.1 Lognormal frailty effects 316
+- 10.5.2 Gamma frailty effects 317
+- 10.6 Comparing models with frailty 318
+- 10.6.1 Testing for the presence of frailty 319
+- 10.7 The shared frailty model 323
+- 10.7.1 Fitting the shared frailty model 324
+- 10.7.2 Comparing shared frailty models 325
+- 10.8 Some other aspects of frailty modelling 327
+- 10.8.1 Model checking 327<span class="pagemark">p.10</span></p><p id="p11-b2">- 10.8.2 Correlated frailty models 328
+- 10.8.3 Dependence measures 328
+- 10.8.4 Numerical problems in model fitting 328
+- 10.9 Further reading 329
+- 11 Non-proportional hazards and institutional comparisons 331
+- 11.1 Non-proportional hazards 331
+- 11.1.1 Modelling the probability of an event at a given time 333
+- 11.2 Stratified proportional hazards models 335
+- 11.2.1 Non-proportional hazards between treatments 336
+- 11.3 Restricted mean survival 339
+- 11.3.1 Use of pseudo-values 341
+- 11.4 Institutional comparisons 342
+- 11.4.1 Interval estimate for the RAFR 345
+- 11.4.2 Use of the Poisson regression model 348
+- 11.4.3 Random institution effects 349
+- 11.5 Further reading 351
+- 12 Competing risks 353
+- 12.1 Introduction to competing risks 353
+- 12.2 Summarising competing risks data 354
+- 12.2.1 Kaplan-Meier estimate of survivor function 355
+- 12.3 Hazard and cumulative incidence functions 356
+- 12.3.1 Cause-specific hazard function 356
+- 12.3.2 Cause-specific cumulative incidence function 357
+- 12.3.3 Some other functions of interest 360
+- 12.4 Modelling cause-specific hazards 361
+- 12.4.1 Likelihood functions for competing risks models 361
+- 12.4.2 Parametric models for cumulative incidence functions 364
+- 12.5 Modelling cause-specific incidence 364
+- 12.5.1 The Fine and Gray competing risks model 365
+- 12.6 Model checking 367
+- 12.7 Further reading 372
+- 13 Multiple events and event history modelling 373
+- 13.1 Introduction to counting processes 373
+- 13.1.1 Modelling the intensity function 374
+- 13.1.2 Survival data as a counting process 375
+- 13.1.3 Survival data in the counting process format 376
+- 13.1.4 Robust estimation of the variance-covariance matrix 377
+- 13.2 Modelling recurrent event data 377
+- 13.2.1 The Anderson and Gill model 378
+- 13.2.2 The Prentice, Williams, and Peterson model 379
+- 13.3 Multiple events 384
+- 13.3.1 The Wei, Lin, and Weissfeld model 384
+- 13.4 Event history analysis 388
+- 13.4.1 Models for event history analysis 389
+- 13.5 Further reading 393<span class="pagemark">p.11</span></p><p id="p12-b0">- CONTENTS xi
+- 14 Dependent censoring 395
+- 14.1 Identifying dependent censoring 395
+- 14.2 Sensitivity to dependent censoring 396
+- 14.2.1 A sensitivity analysis 396
+- 14.2.2 Impact of dependent censoring 398
+- 14.3 Modelling with dependent censoring 400
+- 14.3.1 Cox regression model with dependent censoring 401
+- 14.4 Further reading 405
+- 15 Sample size requirements for a survival study 407
+- 15.1 Distinguishing between two treatment groups 407
+- 15.2 Calculating the required number of deaths 408
+- 15.2.1 Derivation of the required number of deaths 409
+- 15.3 Calculating the required number of patients 413
+- 15.3.1 Derivation of the required number of patients 414
+- 15.3.2 An approximate procedure 417
+- 15.4 Further reading 417
+- 16 Bayesian survival analysis 419
+- 16.1 Bayes' theorem 419
+- 16.2 Bayesian inference 420
+- 16.3 Bayesian models for survival data 421
+- 16.3.1 Bayesian version of the simple exponential model 422
+- 16.4 Incorporating prior knowledge 424
+- 16.4.1 Non-informative prior information 424
+- 16.4.2 Vague prior information 425
+- 16.4.3 Substantial prior information 426
+- 16.5 Summarising posterior information 426
+- 16.5.1 Point estimates 426
+- 16.5.2 Interval estimates 426
+- 16.5.3 Bayesian hypothesis tests 428
+- 16.6 Evaluating a posterior distribution 429
+- 16.6.1 Rejection sampling 429
+- 16.6.2 Sampling from a posterior distribution using MCMC 432
+- 16.7 Predictive distributions 436
+- 16.8 Bayesian model comparison 438
+- 16.8.1 DIC statistic for comparing models 439
+- 16.8.2 WAIC statistic for comparing models 440
+- 16.9 Commentary 444
+- 16.10 Further reading 445
+- 17 Survival analysis with R 447
+- 17.1 Introduction to R 447
+- 17.2 Data input and editing 448
+- 17.2.1 Reading and manipulating data from a file 449
+- 17.2.2 R packages 450
+- 17.3 Non-parametric procedures 450
+- 17.4 The Cox regression model 452
+- 17.4.1 Variable selection and the lasso 454
+- 17.4.2 Measures of predictive ability and explained variation 455
+- 17.4.3 Time-dependent ROC curves 456
+- 17.5 Model checking in the Cox regression model 457<span class="pagemark">p.12</span></p><p id="p13-b2">- 17.5.1 Analysis of residuals 457
+- 17.5.2 Identification of influential observations 459
+- 17.5.3 Testing the assumption of proportional hazards 460
+- 17.6 Parametric survival models 460
+- 17.7 Flexible parametric models 462
+- 17.7.1 Piecewise exponential model 462
+- 17.7.2 Models for the hazard function 463
+- 17.7.3 Models for the log-cumulative hazard function 464
+- 17.8 Model checking in parametric models 465
+- 17.8.1 Influential values 465
+- 17.8.2 Comparing observed and fitted survivor functions 465
+- 17.9 Time-dependent variables 466
+- 17.9.1 Time-varying coefficients 469
+- 17.9.2 Joint modelling of longitudinal and survival data 471
+- 17.10 Interval-censored data 474
+- 17.10.1 NPMLE of the survivor function 474
+- 17.10.2 Semi-parametric models for interval-censored data 476
+- 17.10.3 Parametric models for interval-censored data 477
+- 17.11 Frailty modelling 477
+- 17.11.1 Fitting parametric frailty models with individual frailty 477
+- 17.11.2 Fitting parametric frailty models with shared frailty 479
+- 17.11.3 Fitting semi-parametric models with individual lognormal frailty 480
+- 17.11.4 Fitting semi-parametric models with individual gamma frailty 481
+- 17.11.5 Fitting semi-parametric models with shared frailty 483
+- 17.12 Competing risks 483
+- 17.12.1 Estimating and modelling cause-specific hazard functions 484
+- 17.12.2 Estimating the cumulative incidence function 484
+- 17.12.3 The Fine and Gray model for cumulative incidence 485
+- 17.13 Multiple events and event history modelling 486
+- 17.14 Dependent censoring 487
+- 17.15 Bayesian survival analysis 488
+- 17.15.1 Bayesian parametric modelling 489
+- 17.15.2 Bayesian semi-parametric modelling 491
+- 17.15.3 Flexible models for the hazard function 492
+- 17.16 Further reading 493
+- Maximum likelihood estimation 495
+- A.1 Inference about a single unknown parameter 495
+- A.2 Inference about a vector of unknown parameters 496
+- Additional data sets 499
+- B.1 Chronic active hepatitis 499
+- B.2 Recurrence of bladder cancer 499
+- B.3 Survival of black ducks 500
+- B.4 Bone marrow transplantation 500
+- B.5 Chronic granulomatous disease 503
+- bibliography 507
+- index of examples 529
+- index 531<span class="pagemark">p.13</span></p>
+<hr>
+<p class="meta"><a href="index.html">← 返回总目录</a></p>
+</main>
+</div></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>符号与记号</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/bilingual.js"></script>
+</head>
+<body><div class="wrap">
+<nav class="side"><a href="landing.html">首页</a><a href="index.html">总目录</a><a title="Cover" href="chapter01.html">封面</a><a title="Clinical Trials with Missing Data" href="chapter02.html">书名页</a><a title="Contents" href="chapter03.html">目录</a><a title="Preface" href="chapter04.html">前言</a><a title="Acknowledgments" href="chapter05.html">致谢</a><a class="active" title="Notation" href="chapter06.html">符号与记号</a><a title="Table of SAS code fragments" href="chapter07.html">SAS 代码片段一览</a><a title="Contributors" href="chapter08.html">撰稿人名单</a><a title="1 Whats the problem with missing data?" href="chapter09.html">缺失数据的问题何在？</a><a title="2 The prevention of missing data" href="chapter10.html">缺失数据的预防</a><a title="3 Regulatory guidance – a quicktour" href="chapter11.html">监管指南速览</a><a title="4 A guide to planning for missing data" href="chapter12.html">缺失数据的规划指南</a><a title="5 Mixed models for repeated measures using categorical time effects (MMRM)" href="chapter13.html">基于分类时间效应的混合效应重复测量模型（MMRM）</a><a title="6 Multiple imputation" href="chapter14.html">多重填补</a><a title="7 Analyses under missing-not-at-random assumptions" href="chapter15.html">非随机缺失假设下的分析</a><a title="8 Doubly robust estimation" href="chapter16.html">双重稳健估计</a><a title="Bibliography" href="chapter17.html">参考文献</a><a title="Index" href="chapter18.html">索引</a><a title="Statistics in Practice" href="chapter19.html">丛书书目</a></nav>
+<main>
+<h1>符号与记号</h1>
+<p class="bi-src">Notation</p>
+<p class="meta">Statistics in Practice : Clinical Trials with Missing Data : A Guide for Practitioners · 原书第 23–26 页 · 16 块 · 已译 16/16（需译） · 对照 14 段</p>
+<button class="bi-toggle" id="bi-toggle" type="button">隐藏英文原文</button>
+<div class="bi"><div class="bi-src"><p>Throughout this book, algebraic notation will be as described below. Occasionally, the same symbol may be used for different purposes in different chapters following well-established conventions in respective domains. We will define specific meanings of such symbols in each relevant chapter; we note some variants in use here.</p></div><p id="p23-b1">全书所用代数记号如下所述。偶尔，同一符号会依各领域的既有惯例在不同章节用于不同目的。我们将在每一相关章节定义此类符号的具体含义；此处列出若干在用变体。<span class="pagemark">p.23</span></p></div><div class="bi"><div class="bi-src"><h3>Notation conventions</h3></div><h3 id="p23-b2">记号约定<span class="pagemark">p.23</span></h3></div><figure id="p23-b3"><img src="assets/images/page_22_table_3.jpg" alt="| 索引 |  |  |
+| --- | --- | --- |
+| 字母 | 索引范围 | 描述 |
+| i | 1,…,N | 受试者 |
+| t | 1,…,T | 分配给个体受试者的治疗 |
+| j | 1,…,J | 时间点或访视编号 |
+| c | 1,…,T | 参照或对照治疗，必要时用于区分对照组与试验组 |
+| l | 0,…,L | 退出访视：个体受试者最后一次观测所在的访视（无基线后观测数据者为 0，数据完整者 L = J） |
+| p | 1,…,P | 模式：受试者分组；依分析不同可有多种定义方式 |
+| s | 0,…,S | 时间不变（基线）协变量；依语境可扩展为在多重填补中包含辅助协变量 |
+| v | 1,…,V | 基线后协变量；V 在第 5 章中还用于表示方差-协方差矩阵 |
+| m | 1,…,M | 多重填补的填补次数 |
+| k | 语境 | 用于标记模型参数；其范围可为 0,…,S， |
+|  | 相关 | 0,…,V 或 0,…,S + V，依语境而定 |" loading="lazy"><table><tr><th>索引</th><th></th><th></th></tr><tr><td>字母</td><td>索引范围</td><td>描述</td></tr><tr><td>i</td><td>1,…,N</td><td>受试者</td></tr><tr><td>t</td><td>1,…,T</td><td>分配给个体受试者的治疗</td></tr><tr><td>j</td><td>1,…,J</td><td>时间点或访视编号</td></tr><tr><td>c</td><td>1,…,T</td><td>参照或对照治疗，必要时用于区分对照组与试验组</td></tr><tr><td>l</td><td>0,…,L</td><td>退出访视：个体受试者最后一次观测所在的访视（无基线后观测数据者为 0，数据完整者 L = J）</td></tr><tr><td>p</td><td>1,…,P</td><td>模式：受试者分组；依分析不同可有多种定义方式</td></tr><tr><td>s</td><td>0,…,S</td><td>时间不变（基线）协变量；依语境可扩展为在多重填补中包含辅助协变量</td></tr><tr><td>v</td><td>1,…,V</td><td>基线后协变量；V 在第 5 章中还用于表示方差-协方差矩阵</td></tr><tr><td>m</td><td>1,…,M</td><td>多重填补的填补次数</td></tr><tr><td>k</td><td>语境</td><td>用于标记模型参数；其范围可为 0,…,S，</td></tr><tr><td></td><td>相关</td><td>0,…,V 或 0,…,S + V，依语境而定</td></tr></table><span class="pagemark">p.23</span></figure><figure id="p24-b2"><img src="assets/images/page_23_table_3.jpg" alt="| 变量 | 最高下标 |  |
+| --- | --- | --- |
+| 字母 | 数目 | 描述 |
+| Y | N 和 J | 一组结局变量，例如 Y&lt;sub&gt;j&lt;/sub&gt; 表示时间点 j 处的结局；在多重填补的填补模型语境下，可指主要结局，也可指基线后辅助变量 |
+| X | S | 一组协变量；通常为基线协变量，但依语境亦可包含观测到的基线后协变量 |
+| W | 依语境而定 | 纳入统计模型的效应；可包含 X、Y 及其交互作用 |
+| β | 依语境而定 | 回归模型系数 |
+| θ | 依语境而定 | 统计模型的参数，通常出现在一个联合概率分布中 |
+| R | N 和 J | 一组缺失情况指示变量，例如 R&lt;sub&gt;j&lt;/sub&gt; = 0 表示时间点 j 处的观测缺失，R&lt;sub&gt;j&lt;/sub&gt; = 1 表示时间点 j 处的观测可得；R 在第 5 章中还用于表示残差协方差矩阵 |
+| F | 无 | 一组缺失模型的协变量 |
+| ψ | 无 | 缺失模型的回归系数 |" loading="lazy"><table><tr><th>变量</th><th>最高下标</th><th></th></tr><tr><td>字母</td><td>数目</td><td>描述</td></tr><tr><td>Y</td><td>N 和 J</td><td>一组结局变量，例如 Y<sub>j</sub> 表示时间点 j 处的结局；在多重填补的填补模型语境下，可指主要结局，也可指基线后辅助变量</td></tr><tr><td>X</td><td>S</td><td>一组协变量；通常为基线协变量，但依语境亦可包含观测到的基线后协变量</td></tr><tr><td>W</td><td>依语境而定</td><td>纳入统计模型的效应；可包含 X、Y 及其交互作用</td></tr><tr><td>β</td><td>依语境而定</td><td>回归模型系数</td></tr><tr><td>θ</td><td>依语境而定</td><td>统计模型的参数，通常出现在一个联合概率分布中</td></tr><tr><td>R</td><td>N 和 J</td><td>一组缺失情况指示变量，例如 R<sub>j</sub> = 0 表示时间点 j 处的观测缺失，R<sub>j</sub> = 1 表示时间点 j 处的观测可得；R 在第 5 章中还用于表示残差协方差矩阵</td></tr><tr><td>F</td><td>无</td><td>一组缺失模型的协变量</td></tr><tr><td>ψ</td><td>无</td><td>缺失模型的回归系数</td></tr></table><span class="pagemark">p.24</span></figure><div class="bi"><div class="bi-src"><h3>Additional conventions:</h3></div><h3 id="p24-b3">其他约定：<span class="pagemark">p.24</span></h3></div><div class="bi"><div class="bi-src"><p>\- Letter in upper case with an index refers to a variable at an individual visit (not its value), for example, in a context of a model, $Y _ { 1 } , \ldots , Y _ { J }$</p></div><p id="p24-b4">\- 带下标的大写字母，表示某一次单独访视处的变量（而非其取值），例如在模型语境下，$Y _ { 1 } , \ldots , Y _ { J }$<span class="pagemark">p.24</span></p></div><div class="bi"><div class="bi-src"><p>\- Letter in upper case without indices refers to a set of variables (not their values), for example, $Y = ( Y _ { 1 } , \ldots , Y _ { J } )$</p></div><p id="p24-b5">\- 不带下标的大写字母，表示一组变量（而非其取值），例如 $Y = ( Y _ { 1 } , \ldots , Y _ { J } )$<span class="pagemark">p.24</span></p></div><div class="bi"><div class="bi-src"><p>\- Letter in lower case with indices refers to a value of an individual variable for an individual subject, for example, $y _ { i j } - \mathrm { v a l u e }$ of a variable $Y _ { j }$ for subject i.</p></div><p id="p24-b6">\- 带下标的小写字母，表示某个变量在某个个体受试者处的取值，例如受试者 i 的变量 $Y _ { j }$ 的取值 $y _ { i j } - \mathrm { v a l u e }$。<span class="pagemark">p.24</span></p></div><div class="bi"><div class="bi-src"><p>\- Letter in lower case, with an index, and bolded refers either to</p></div><p id="p24-b7">\- 加粗且带下标的小写字母，表示以下两者之一：<span class="pagemark">p.24</span></p></div><div class="bi"><div class="bi-src"><p>◦ values of an individual variable for a set of subjects, for example, $\mathbf { y } _ { j } =$ $( y _ { 1 j } , \dots , y _ { N j } )$ – values of a variable $Y _ { j }$ for subjects $i = 1 , \ldots , N$ or</p></div><p id="p24-b8">◦ 某个变量在一组受试者上的取值，例如 $\mathbf { y } _ { j } =$ $( y _ { 1 j } , \dots , y _ { N j } )$ ——变量 $Y _ { j }$ 在受试者 $i = 1 , \ldots , N$ 上的取值；或<span class="pagemark">p.24</span></p></div><div class="bi"><div class="bi-src"><p>◦ values of a set of variables for a subject, for example, $\boldsymbol { y } _ { i } = ( y _ { i 1 } , \dots , y _ { i J } ) -$ values at all time points $j = 1 , \ldots , J$ for subject i.</p></div><p id="p24-b9">◦ 一组变量在某个受试者身上的取值，例如 $\boldsymbol { y } _ { i } = ( y _ { i 1 } , \dots , y _ { i J } ) -$ 受试者 i 在所有时间点 $j = 1 , \ldots , J$ 处的取值。<span class="pagemark">p.24</span></p></div><div class="bi"><div class="bi-src"><p>Specific meaning is described in each context where this notation is used.</p></div><p id="p24-b10">具体含义在使用该记号的每个语境中另行说明。<span class="pagemark">p.24</span></p></div><div class="bi"><div class="bi-src"><figcaption>Notation conventions</figcaption></div><figcaption id="p24-b2001">记号约定</figcaption></div><div class="bi"><div class="bi-src"><p>\- Letter in either upper or lower case, without indices, and bolded refers to values of a set of variables for a set of subjects, for example, Y or $\boldsymbol { y } = \left( \boldsymbol { y } _ { 1 } , \ldots , \boldsymbol { y } _ { J } \right) -$ data matrix, values of all variables Y for all subjects.</p></div><p id="p25-b2">\- 加粗但不带下标的字母（无论大写或小写），表示一组变量在一组受试者上的取值，例如 Y 或 $\boldsymbol { y } = \left( \boldsymbol { y } _ { 1 } , \ldots , \boldsymbol { y } _ { J } \right) -$ 数据矩阵，即所有受试者所有变量 Y 的取值。<span class="pagemark">p.25</span></p></div><div class="bi"><div class="bi-src"><p>$Y _ { o b s }$ and $Y _ { m i s }$ refer to the set of observed values and the set of missing values of a data matrix Y, respectively.</p></div><p id="p25-b3">$Y _ { o b s }$ 与 $Y _ { m i s }$ 分别表示数据矩阵 Y 的观测值集合与缺失值集合。<span class="pagemark">p.25</span></p></div>
+<hr>
+<p class="meta"><a href="index.html">← 返回总目录</a></p>
+</main>
+</div></body></html>

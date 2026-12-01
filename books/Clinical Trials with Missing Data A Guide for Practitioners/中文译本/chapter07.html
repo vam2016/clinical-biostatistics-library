@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAS 代码片段一览</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/bilingual.js"></script>
+</head>
+<body><div class="wrap">
+<nav class="side"><a href="landing.html">首页</a><a href="index.html">总目录</a><a title="Cover" href="chapter01.html">封面</a><a title="Clinical Trials with Missing Data" href="chapter02.html">书名页</a><a title="Contents" href="chapter03.html">目录</a><a title="Preface" href="chapter04.html">前言</a><a title="Acknowledgments" href="chapter05.html">致谢</a><a title="Notation" href="chapter06.html">符号与记号</a><a class="active" title="Table of SAS code fragments" href="chapter07.html">SAS 代码片段一览</a><a title="Contributors" href="chapter08.html">撰稿人名单</a><a title="1 Whats the problem with missing data?" href="chapter09.html">缺失数据的问题何在？</a><a title="2 The prevention of missing data" href="chapter10.html">缺失数据的预防</a><a title="3 Regulatory guidance – a quicktour" href="chapter11.html">监管指南速览</a><a title="4 A guide to planning for missing data" href="chapter12.html">缺失数据的规划指南</a><a title="5 Mixed models for repeated measures using categorical time effects (MMRM)" href="chapter13.html">基于分类时间效应的混合效应重复测量模型（MMRM）</a><a title="6 Multiple imputation" href="chapter14.html">多重填补</a><a title="7 Analyses under missing-not-at-random assumptions" href="chapter15.html">非随机缺失假设下的分析</a><a title="8 Doubly robust estimation" href="chapter16.html">双重稳健估计</a><a title="Bibliography" href="chapter17.html">参考文献</a><a title="Index" href="chapter18.html">索引</a><a title="Statistics in Practice" href="chapter19.html">丛书书目</a></nav>
+<main>
+<h1>SAS 代码片段一览</h1>
+<p class="bi-src">Table of SAS code fragments</p>
+<p class="meta">Statistics in Practice : Clinical Trials with Missing Data : A Guide for Practitioners · 原书第 27–30 页 · 4 块 · 已译 1/1（需译） · 对照 1 段</p>
+<button class="bi-toggle" id="bi-toggle" type="button">隐藏英文原文</button>
+<p id="p27-b1">- 5.1 Standard MMRM SAS code for Parkinson's disease example. 149
+- 5.2 MMRM with spatial power, random subject effect and sandwich estimator. 158
+- 5.3 GEE with compound symmetry working correlation matrix. 161
+- 5.4 MMRM SAS code for Parkinson's disease treatment $\times$ gender interaction at Visit 8. 162
+- 5.5 MMRM SAS code for Parkinson's disease cLDA model with baseline as a repeated measurement. 167
+- 5.6 Logistic GLMM SAS code for the mania study. 173
+- 5.7 Logistic GEE SAS code for the mania study. 176
+- 6.1 Using PROC MI to examine patterns of missingness of TST in the insomnia example. 193
+- 6.2 Imputation using monotone regression with a default model for each imputed variable corresponding to TST assessments in the insomnia example. 201
+- 6.3 Imputation using monotone regression with a user-specified model for each imputed variable corresponding to a TST assessment in the insomnia example. 203
+- 6.4 Imputation of TST using MSS assessments as ancillary variables in the insomnia example using monotone regression with a default model. 204
+- 6.5 Full imputation with the MCMC method for the UPDRS score in the Parkinson's disease example. 210
+- 6.6 Partial imputation using the MCMC method with the remaining imputations done by monotone regression for the UPDRS score in the Parkinson's disease example. 210
+- 6.7 An ANCOVA analysis by time point on multiply-imputed data for the insomnia example. 214
+- 6.8 MMRM analysis on multiply-imputed data for the insomnia example. 216
+- 6.9 Combining results from ANCOVA analysis of multiply-imputed data for the insomnia example. 219<span class="pagemark">p.27</span></p><p id="p28-b2">- 6.10 Combining results from ANCOVA analysis of multiply-imputed data using adjusted degrees of freedom for the insomnia example. 221
+- 6.11 Combining results from an MMRM analysis of multiply-imputed data for the insomnia example. 222
+- 6.12 Combining results from a logistic regression analysis on multiply-imputed responder status at Visit 5 (study Day 28) for the mania example. 223
+- 6.13 Combining results from a CMH test on multiply-imputed responder status at Visit 5 (study Day 28) for the mania example. 226
+- 6.14 Combining Mantel–Haenszel estimates of the common odds ratio for multiply-imputed responder status at Visit 5 (study Day 28) in the mania example. 227
+- 6.15 Combining estimates of responder proportions in each treatment arm and difference in proportions from multiply-imputed responder status at Visit 5 (study Day 28) in the mania example. 228
+- 6.16 Tests for no difference in baseline characteristics between completers and dropouts for the insomnia example. 232
+- 6.17 Longitudinal logistic model of dropout to explore the effects of baseline and post-baseline values on discontinuation in the insomnia example. 233
+- 6.18 Imputation using monotone regression with a model for each imputed variable corresponding to TST assessments in the insomnia example including treatment by outcome interactions for post-baseline visits used as predictors. 236
+- 6.19 Diagnostic plots of MCMC convergence for the insomnia example. 241
+- 6.20 Imputation using monotone regression and predictive mean matching methods for TST and MSS in the insomnia example. 247
+- 7.1 Simplified MI model to illustrate interaction by visit. 270
+- 7.2 Simplified direct likelihood MMRM model to illustrate interaction by visit. 270
+- 7.3 Use MCMC to impute non-monotone missing values. 285
+- 7.4 Use regression imputation to complete the MAR imputation, to match an MMRM where covariances are estimated across all treatment groups. 286
+- 7.5 Use regression imputation to complete the MAR imputation; the inclusion of interactions with treatment is consistent with an MMRM where covariances are estimated separately for each treatment group (as with the GROUP=trt option in PROC MIXED). 287
+- 7.6 Select observations so as to impute Visit 1 using model based on control arm. 290
+- 7.7 Impute Visit 1 using model based on control arm. 290
+- 7.8 Re-assemble the dataset to impute missing values at the next visit. 290
+- 7.9 Impute Visit 2 using model-based control arm. 291
+- 7.10 Create dataset with missing values for reference treatment imputed assuming MAR, as preparation for J2R. 293<span class="pagemark">p.28</span></p><p id="p29-b2">- Impute distribution of control to Visit 2 value in experimental arm with baseline as the only covariable.
+- Perform the MI assuming MAR for the control arm.
+- Prepare to model the distribution of baseline values for BOCF-like imputation.
+- Impute baseline-like values for the subject visits with missing outcomes.
+- Transpose imputed values to obtain a dataset with one record per subject with all imputed values for a subject on the same record.
+- Use baseline-distributed values for imputing the subject visits with missing post-baseline assessments.
+- Select subjects with last observation at Visit 1 to impute LOCF values for Visits 2, 3, 4 and 5 for these subjects.
+- Create LOCF-like values for subjects whose last observation was at Visit 1.
+- Imputing last observation-distributed values, adapting the code from SAS Code Fragment 7.14.
+- Imputing baseline-like values for subjects with reason for discontinuation = “AE.”
+- Imputing a base imputation before imposing a delta adjustment.
+- Adjust imputed value by an amount δ.
+- Imposing a delta adjustment after all subjects have been imputed based on MAR assumption via MI with joint modeling as implemented by Roger.
+- Imposing an adjustment to imputed binary response with a probability δ.
+- Call the run\_tdelta macro repeatedly to implement a tipping point analysis.
+- Take a bootstrap sample.
+- Simple macro to create missingness indicators.
+- Code to calculate the probability of being observed at the first visit.
+- Code to calculate the probability of being observed at the first or the second visit.
+- Code to calculate the unconditional probability of being observed at each visit.
+- Calculate the inverse probability of being observed.
+- Convert the dataset to vertical format and run the weighted imputation model.
+- Set the predicted outcome from the imputation model as the new response and run the final analysis model.
+- Use LSMEANS to get the treatment effect at the final visit for each bootstrap sample and PROC MEANS to get the overall estimate of treatment effect.
+- Imputation model for each bootstrap sample.
+- Final analysis model to calculate the treatment change from baseline.<span class="pagemark">p.29</span></p>
+<hr>
+<p class="meta"><a href="index.html">← 返回总目录</a></p>
+</main>
+</div></body></html>

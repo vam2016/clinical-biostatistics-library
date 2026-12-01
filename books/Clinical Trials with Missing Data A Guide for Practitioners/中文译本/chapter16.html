@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双重稳健估计</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/bilingual.js"></script>
+</head>
+<body><div class="wrap">
+<nav class="side"><a href="landing.html">首页</a><a href="index.html">总目录</a><a title="Cover" href="chapter01.html">封面</a><a title="Clinical Trials with Missing Data" href="chapter02.html">书名页</a><a title="Contents" href="chapter03.html">目录</a><a title="Preface" href="chapter04.html">前言</a><a title="Acknowledgments" href="chapter05.html">致谢</a><a title="Notation" href="chapter06.html">符号与记号</a><a title="Table of SAS code fragments" href="chapter07.html">SAS 代码片段一览</a><a title="Contributors" href="chapter08.html">撰稿人名单</a><a title="1 Whats the problem with missing data?" href="chapter09.html">缺失数据的问题何在？</a><a title="2 The prevention of missing data" href="chapter10.html">缺失数据的预防</a><a title="3 Regulatory guidance – a quicktour" href="chapter11.html">监管指南速览</a><a title="4 A guide to planning for missing data" href="chapter12.html">缺失数据的规划指南</a><a title="5 Mixed models for repeated measures using categorical time effects (MMRM)" href="chapter13.html">基于分类时间效应的混合效应重复测量模型（MMRM）</a><a title="6 Multiple imputation" href="chapter14.html">多重填补</a><a title="7 Analyses under missing-not-at-random assumptions" href="chapter15.html">非随机缺失假设下的分析</a><a class="active" title="8 Doubly robust estimation" href="chapter16.html">双重稳健估计</a><a title="Bibliography" href="chapter17.html">参考文献</a><a title="Index" href="chapter18.html">索引</a><a title="Statistics in Practice" href="chapter19.html">丛书书目</a></nav>
+<main>
+<h1>双重稳健估计</h1>
+<p class="bi-src">8 Doubly robust estimation</p>
+<p class="meta">Statistics in Practice : Clinical Trials with Missing Data : A Guide for Practitioners · 原书第 401–440 页 · 218 块 · 已译 156/156（需译） · 对照 153 段</p>
+<button class="bi-toggle" id="bi-toggle" type="button">隐藏英文原文</button>
+<div class="bi"><div class="bi-src"><p><strong>Belinda Hernandez, Ilya Lipkovich</strong> ´ <strong>and Michael O’Kelly</strong></p></div><p id="p401-b2"><strong>本章由以下三位作者撰写：Belinda Hernandez、Ilya Lipkovich 与 Michael O’Kelly</strong><span class="pagemark">p.401</span></p></div><div class="bi"><div class="bi-src"><h3>Key points</h3></div><h3 id="p401-b3">要点<span class="pagemark">p.401</span></h3></div><div class="bi"><div class="bi-src"><p>\- Inverse probability weighting (IPW) weights subjects by the inverse probability of their being observed. In this way, subjects that are fully observed but have a small probability of being fully observed are treated as being representative of those with missing values. Such subjects are given a larger weight to compensate for missing data on subjects who would have similar outcome profiles, but whose data is not available because they dropped out. - Doubly robust (DR) estimators augment the IPW estimator by making use not only of subjects with fully observed data but also the subjects with partially observed data which are used to predict (or impute) missing outcome values. - DR estimators use three models: one, which models the probability of being observed (the missingness model), another which estimates missing values by modeling the relationship between the observed data and the response (the imputation model), and an analysis model which models the overall scientific question of interest. - With DR estimators, if the imputation model or the missingness model are misspecified (but not both) the resulting estimates will still be unbiased. This</p></div><p id="p401-b4">\- 逆概率加权（IPW）按受试者被观测到的概率的倒数为受试者赋权。这样一来，那些数据被完全观测到、但被完全观测到的概率很小的受试者，就被当作有缺失值的受试者的代表。这类受试者会被赋予更大的权重，以弥补这样一批受试者的缺失数据：他们本应有相似的结局特征，却因退出而使数据不可得。- 双重稳健（DR）估计量对 IPW 估计量作了增广，不仅利用数据被完全观测到的受试者，还利用数据部分观测的受试者，后者用于预测（或填补）缺失的结局值。- DR 估计量用到三个模型：一个对“被观测到的概率”建模（缺失数据模型），一个通过对观测数据与应答之间的关系建模来估计缺失值（填补模型），还有一个分析模型，它对整体的科学问题建模。- 就 DR 估计量而言，若填补模型与缺失数据模型之中有一个被误设（但不是两个都被误设），所得的估计仍然无偏。这<span class="pagemark">p.401</span></p></div><div class="bi"><div class="bi-src"><p>provides the statistician with two opportunities to specify a correct model and obtain consistent unbiased estimates.</p></div><p id="p402-b2">为统计师提供了两次指定正确模型、获得相合无偏估计的机会。<span class="pagemark">p.402</span></p></div><div class="bi"><div class="bi-src"><p>\- Vansteelandt et al. (2010) propose a DR method for dealing with missingness in the response variable, which will be described in this chapter.</p></div><p id="p402-b3">\- Vansteelandt et al. (2010) 提出了一种处理反应变量缺失的 DR 方法，本章将加以描述。<span class="pagemark">p.402</span></p></div><div class="bi"><div class="bi-src"><h3>8.1 Introduction</h3></div><h3 id="p402-b4">8.1 引言<span class="pagemark">p.402</span></h3></div><div class="bi"><div class="bi-src"><p>Doubly robust (DR) estimators combine three models: an imputation model which models the response variables Y on the covariates X; a missingness model which calculates $\pi _ { i j }$ , the probability of being observed for each subject i at trial visit $j ;$ and a final analysis model which is the model that would have been used if there were no missing values in the dataset or, in other words, the model which answers the overall scientific question of interest. With DR methods, either the imputation model or the missingness model, but not both, can be misspecified and the trialist will still obtain unbiased estimates, thus giving the analyst two opportunities to correctly specify a model and get valid, consistent results. DR estimators augment the inverse probability weighted estimator by adding a term based on an imputation model that has an expected value of zero, if the inverse probability weighting (IPW) model is correctly specified. DR estimators can be more efficient than IPW estimators, which is not surprising because they make use of not only the fully observed subjects but also the information contained in partially observed subjects. We will first introduce the concept of IPW estimators before going on to describe DR estimation. We will also discuss the assumptions, advantages and limitations of each of these methods in turn.</p></div><p id="p402-b5">双重稳健（DR）估计量结合三个模型：一个填补模型，它根据协变量 X 对反应变量 Y 建模；一个缺失数据模型，它计算 $\pi _ { i j }$ ，即每位受试者 i 在试验访视 $j ;$ 被观测到的概率；还有一个最终分析模型，也就是数据集中没有缺失值时本应使用的模型，换言之，即回答整体科学问题的那个模型。采用 DR 方法时，填补模型与缺失数据模型中可以有一个被误设，但不能两个都被误设，试验人员仍然会得到无偏估计，这就给了分析者两次正确指定模型、得到有效且相合的结果的机会。DR 估计量在逆概率加权估计量的基础上增加一项，该项基于一个期望值为零的填补模型，前提是逆概率加权（IPW）模型正确设定。DR 估计量可以比 IPW 估计量更有效，这并不令人意外，因为它们不仅利用被完全观测的受试者，还利用了部分观测受试者中所含的信息。我们先介绍 IPW 估计量的概念，再进而描述 DR 估计，并依次讨论这两种方法各自的假定、优点与局限。<span class="pagemark">p.402</span></p></div><div class="bi"><div class="bi-src"><p>The chapter will then focus on a particular implementation of DR estimation proposed by Vansteelandt et al. (2010) before finally providing example code showing how to implement this method in SAS. The code described here can also be implemented using a macro called “Vansteelandt\_method.sas” which is available at the Drug Information Association (DIA) Special Working Group on Missing Data web page on the <a href="http://www.missingdata.org.uk">www.missingdata.org.uk si</a>te. As explained in Chapter 7, we feel that it is useful to provide sample code to show the reader how to implement this method using standard SAS procedures not only for ease of interpretation but also for use if an independent programmed quality control (QC) check is needed to support the validity of the analysis performed using the macro. Section 8.5 will provide SAS code fragments and results obtained from the analysis of two illustrative clinical trial datasets referred to throughout the book: the illustrative insomnia and mania datasets.</p></div><p id="p402-b6">本章随后重点介绍 Vansteelandt et al. (2010) 提出的 DR 估计的某种具体实现，最后给出示例代码，说明如何在 SAS 中实现这一方法。此处描述的代码也可以用一个名为 “Vansteelandt\_method.sas” 的宏来实现，该宏可在 <a href="http://www.missingdata.org.uk">www.missingdata.org.uk</a> 站点上药物信息协会（DIA）缺失数据特别工作组网页取得。如第 7 章所解释，我们认为提供示例代码是有用的，它向读者展示如何用标准 SAS 程序实现这一方法：这不仅便于解读，而且当需要用一次独立的程序化质量控制（QC）核查来支持用该宏所作的分析的有效性时也可用。8.5 节将给出 SAS 代码片段，以及分析本书通篇使用的两个示例临床试验数据集（即失眠症数据集与躁狂症数据集）所得的结果。<span class="pagemark">p.402</span></p></div><div class="bi"><div class="bi-src"><h3>8.2 Inverse probability weighted estimation</h3></div><h3 id="p402-b7">8.2 逆概率加权估计<span class="pagemark">p.402</span></h3></div><div class="bi"><div class="bi-src"><p>Inverse probability weighted estimators are a form of complete case analysis that can give unbiased estimates when the missing at random (MAR) assumption holds. Here, $\pi _ { i j }$ , the probability of subject i being observed at the jth occurrence, is calculated separately for each visit j and the inverse of this probability is then applied to</p></div><p id="p402-b8">逆概率加权估计量是完整病例分析的一种形式，在随机缺失（MAR）假定成立时可给出无偏估计。这里，$\pi _ { i j }$ ，即受试者 i 在第 j 次访视被观测到的概率，对每次访视 j 分别计算，然后该概率的倒数再用于<span class="pagemark">p.402</span></p></div><figure id="p403-b2"><img src="assets/images/page_402_table_3.jpg" alt="| x&lt;sub&gt;i&lt;/sub&gt; | A | A | A | B | B | B | C | C | C |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| y&lt;sub&gt;i&lt;/sub&gt; | 1 | 1 | 1 | 2 | 2 | 2 | 3 | 3 | 3 |
+| r&lt;sub&gt;i&lt;/sub&gt; | 1 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 0 |
+| π&lt;sub&gt;i&lt;/sub&gt; | 1/3 |  |  | 1 | 1 | 1 | 2/3 | 2/3 |  |
+| ri/πi | 3 | 0 | 0 | 1 | 1 | 1 | 1.5 | 1.5 | 0 |" loading="lazy"><table><tr><th>x<sub>i</sub></th><th>A</th><th>A</th><th>A</th><th>B</th><th>B</th><th>B</th><th>C</th><th>C</th><th>C</th></tr><tr><td>y<sub>i</sub></td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td></tr><tr><td>r<sub>i</sub></td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>π<sub>i</sub></td><td>1/3</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>2/3</td><td>2/3</td><td></td></tr><tr><td>ri/πi</td><td>3</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1.5</td><td>1.5</td><td>0</td></tr></table><span class="pagemark">p.403</span></figure><div class="bi"><div class="bi-src"><p>the outcome model for subject i. As often is the case, we are interested in estimating parameters which will be valid for the entire population of interest, extending inference not only for populations of subjects represented by those subjects fully observed, but also to those with missing data. Weighting subjects with the inverse of the probability of being observed results in constructing a “pseudo-population” in which subjects with certain covariate profiles who were under-represented in the observed data receive higher weights. Conversely, those kinds of subjects that were over-represented in the observed data receive lower weight. With IPW, then, patients who were actually observed, but had low probability of being observed, are treated as being representative of subjects with missing outcomes in the data, who would have similar outcome profiles, had they been observed, and as such receive a higher weight (Robins et al., 1994).</p></div><p id="p403-b3">受试者 i 的结局模型。情况常常是这样：我们所关心的是对那些对整个目标人群都有效的参数作估计，也就是把推断从完全观测的受试者所代表的人群，扩展到有缺失数据的受试者。按被观测到的概率的倒数为受试者赋权，得到的结果是构造出一个“伪人群”，其中具有某些协变量特征、在观测数据中代表性不足的受试者获得更高的权重。反过来，在观测数据中代表性过强的那一类受试者则获得较低的权重。因此在 IPW 中，那些实际被观测到、但被观测到的概率很低的患者，就被当作数据中结局缺失的受试者的代表：这些受试者若被观测到，本应有相似的结局特征，于是这些患者获得更高的权重（Robins et al., 1994）。<span class="pagemark">p.403</span></p></div><div class="bi"><div class="bi-src"><p>The intuition behind IPW methods is very clearly explained in a simple example by Carpenter and Kenward (2006), which we will reiterate here. In this example, the target for the inference is the mean of the response, and the IPW estimator is defined in Equation 8.1.</p></div><p id="p403-b4">Carpenter and Kenward (2006) 用一个简单示例把 IPW 方法背后的直觉讲得非常清楚，我们在此重述一遍。该示例中，推断的目标是应答的均值，IPW 估计量由式 (8.1) 定义。<span class="pagemark">p.403</span></p></div><div class="math-display" id="p403-b5">\[\mu_ {\mathrm{ipw}} = \frac {\sum_ {\mathrm{i} = 1} ^ {\mathrm{N}} (r _ {i} / \pi_ {i}) y _ {i}}{\sum_ {\mathrm{i} = 1} ^ {\mathrm{N}} r _ {i} / \pi_ {i}}\tag{8.1}\]<span class="pagemark">p.403</span></div><div class="bi"><div class="bi-src"><p>Here $r _ { i }$ is an indicator variable which is 1 when the ith subject is observed and 0 otherwise; $y _ { i }$ is the outcome or response for ith subject and $\pi _ { i }$ is the probability of being observed that is computed based on some fully observed covariate X with 3 possible levels (A, B and C). Example data is illustrated in Table 8.1.</p></div><p id="p403-b6">这里 $r _ { i }$ 是指示变量，第 i 位受试者被观测到时取 1，否则取 0；$y _ { i }$ 是第 i 位受试者的结局或应答；$\pi _ { i }$ 是被观测到的概率，它根据某个完全观测的协变量 X 计算，X 有 3 个可能的水平（A、B 和 C）。示例数据如表 8.1 所示。<span class="pagemark">p.403</span></p></div><div class="bi"><div class="bi-src"><p>Table 8.1 presents $\pi _ { i }$ , the probability of being observed for each level of the covariate $x _ { i }$ . As can be seen, the mean of the outcome variable $y _ { i }$ is 2 for the full data (including both complete and incomplete cases). This “full data mean” is an unbiased estimate of the true mean in the population. If complete cases only are used, the estimated mean would be 2 1/6, which probably overestimates the true mean. The bias is caused by the fact that subjects with $x _ { i } = \mathrm { { } ^ { c }   A ^ { * } }$ (which has lower expected outcome) are represented in the observed sample by a single subject, whereas the category $x _ { i }   = \mathrm { { } ^ { \circ } C ^ { \circ } }$ with higher expected outcome is represented by two subjects (overrepresented compared with the group with $x _ { i } = \mathrm { { } ^ { \circ }   A ^ { \circ } ) }$ . However, if for the observed cases, the outcome is weighted by $r _ { i } / \pi _ { i }$ (the inverse probability of being observed),</p></div><p id="p403-b7">表 8.1 给出了 $\pi _ { i }$ ，即协变量 $x _ { i }$ 每个水平下被观测到的概率。可以看到，结局变量 $y _ { i }$ 在全数据（既包括完整病例也包括非完整病例）上的均值为 2。这一“全数据均值”是人群中真实均值的无偏估计。若只使用完整病例，估计的均值将是 2 1/6，很可能高估真实均值。偏倚产生的原因是：$x _ { i } = \mathrm { { } ^ { c }   A ^ { * } }$ （期望结局较低）在观测样本中只由一位受试者代表，而期望结局较高的水平 $x _ { i }   = \mathrm { { } ^ { \circ } C ^ { \circ } }$ 却由两位受试者代表（相对于 $x _ { i } = \mathrm { { } ^ { \circ }   A ^ { \circ } ) }$ 的那一组而言被过度代表）。然而，若对观测病例，把结局按 $r _ { i } / \pi _ { i }$ （被观测到的概率的倒数）加权，<span class="pagemark">p.403</span></p></div><div class="bi"><div class="bi-src"><figcaption>Table 8.1 IPW example used in Carpenter and Kenward (2006).</figcaption></div><figcaption id="p403-b2001">表 8.1 Carpenter and Kenward (2006) 中所用的 IPW 示例。</figcaption></div><div class="bi"><div class="bi-src"><p>we see that the estimated mean is $2 \left( ( 3 + 2 + 2 + 2 + 4 . 5 + 4 . 5 ) / 9 \right)$ , and the bias is removed.</p></div><p id="p404-b2">我们看到，估计的均值是 $2 \left( ( 3 + 2 + 2 + 2 + 4 . 5 + 4 . 5 ) / 9 \right)$ ，偏倚由此被消除。<span class="pagemark">p.404</span></p></div><div class="bi"><div class="bi-src"><p>Of course, the example above is a very simple one. However, we can still see how IPW estimators, by weighting the outcome by the inverse probability, put higher importance on the observations that have a low probability of being observed. In this way, we can estimate the true parameter of interest in the entire population of observed and missing observations.</p></div><p id="p404-b3">当然，上面的示例非常简单。但我们仍能看出，IPW 估计量通过按被观测概率的倒数对结局加权，把更高的重要性赋予了那些被观测到的概率很低的观测。这样，我们就能在观测到的与缺失的观测值所构成的整个人群中估计真正感兴趣的参数。<span class="pagemark">p.404</span></p></div><div class="bi"><div class="bi-src"><h4>8.2.1 Inverse probability weighting estimators for estimating equations</h4></div><h4 id="p404-b4">8.2.1 用于估计方程的逆概率加权估计量<span class="pagemark">p.404</span></h4></div><div class="bi"><div class="bi-src"><p>The objective of most clinical trials is not to estimate a simple population mean but rather to estimate some (functions of) model parameters, so as to quantify, for example, the effect of treatment versus control. We can show that for such functions the same logic applies with regard to IPW estimators.</p></div><p id="p404-b5">多数临床试验的目标并不是估计一个简单的总体均值，而是要估计某些模型参数（或参数的函数），以便量化例如治疗与对照的效应。对这样的函数，我们可以说明 IPW 估计量同样适用上述逻辑。<span class="pagemark">p.404</span></p></div><div class="bi"><div class="bi-src"><p>In the following explanation we use a similar notation to Daniel and Kenward (2012). For a parametric or non-parametric model, the form of the IPW estimator is as shown in Equation 8.2.</p></div><p id="p404-b6">下面的说明所用记号与 Daniel and Kenward (2012) 类似。对参数模型或非参数模型，IPW 估计量的形式如式 (8.2) 所示。<span class="pagemark">p.404</span></p></div><div class="math-display" id="p404-b7">\[\left| \sum_ {i = 1} ^ {\mathrm{N}} \frac {r _ {i}}{\hat {\pi} _ {i}} \mathrm{U} _ {\theta} \left(\boldsymbol {W} _ {i}, \boldsymbol {\theta} ^ {i p w}\right) = 0 \right|\tag{8.2}\]<span class="pagemark">p.404</span></div><div class="bi"><div class="bi-src"><p>where $W _ { i }$ is the complete data vector $W _ { i } = ( X _ { i } ^ { \mathrm { T } } , Y _ { i } ^ { \mathrm { T } } ) ^ { \mathrm { T } } ;   X _ { i }$ are the fully observed baseline and post-baseline covariates; $\theta ^ { i _ { i p w } }$ is the vector of parameters which we wish to estimate; $r _ { i }$ is an indicator variable which takes the value 1 when $y _ { i }$ is observed and 0 otherwise, $\hat{\pi}_{i}$ is the estimated probability of $y _ { i }$ being observed, and $U _ { \theta } \left( . \right)$ is the score function. If we take the Gaussian case then the IPW estimation of the parameters $\beta$ are the solution to the following normal estimating equations for $\beta$ over the observed cases:</p></div><p id="p404-b8">其中 $W _ { i }$ 是完全数据向量，$W _ { i } = ( X _ { i } ^ { \mathrm { T } } , Y _ { i } ^ { \mathrm { T } } ) ^ { \mathrm { T } } ;   X _ { i }$ 是完全观测到的基线与基线后协变量；$\theta ^ { i _ { i p w } }$ 是我们希望估计的参数向量；$r _ { i }$ 是指示变量，当 $y _ { i }$ 被观测到时取值 1，否则取 0；$\hat{\pi}_{i}$ 是 $y _ { i }$ 被观测到的估计概率；$U _ { \theta } \left( . \right)$ 是得分函数。若取高斯情形，则参数 $\beta$ 的 IPW 估计是下列关于 $\beta$ 的正态估计方程在观测病例上的解：<span class="pagemark">p.404</span></p></div><div class="math-display" id="p404-b9">\[\left. \sum_ {i = 1} ^ {N} \frac {r _ {i}}{\hat {\pi} _ {i}} \boldsymbol {X} _ {i} \left(y _ {i} - \boldsymbol {X} _ {i} ^ {T} \hat {\boldsymbol {\beta}}\right) = 0 \right|\tag{8.3}\]<span class="pagemark">p.404</span></div><div class="bi"><div class="bi-src"><p>For Equation 8.3 we can see that the parameter estimates $\hat { \beta }$ are consistent as long as the estimates for $\pi _ { i }$ are consistent, that is, as long as the missingness model for $\pi _ { i }$ is correctly specified (Robins et al., 1994).</p></div><p id="p404-b10">由式 (8.3) 可以看到，只要 $\pi _ { i }$ 的估计是相合的，参数估计 $\hat { \beta }$ 就是相合的，也就是说，只要 $\pi _ { i }$ 的缺失数据模型正确设定即可（Robins et al., 1994）。<span class="pagemark">p.404</span></p></div><div class="bi"><div class="bi-src"><p>With repeated measures, such as a clinical trial with more than one post-baseline visit, $\pi _ { i j }$ (the probability for subject i being observed at visit $j )$ , is estimated by creating dichotomous variables $R _ { i j }$ which indicate patient i being observed at visit $j$ and then performing a separate logistic regression for each visit $j$ using $R _ { i j }$ as the response. These probabilities can then be transformed into the vertical format of one observation per subject/visit to give the overall weight $\frac { r _ { i j } } { \hat { \pi } _ { i j } }$  in  the IPW model.</p></div><p id="p404-b11">对于重复测量，例如有多次基线后访视的临床试验，$\pi _ { i j }$ （受试者 i 在访视 $j )$ 被观测到的概率）这样估计：先构造指示变量 $R _ { i j }$ ，用以表示患者 i 在访视 $j$ 是否被观测到，然后对每个访视 $j$ 各自进行一次 logistic 回归，以 $R _ { i j }$ 作为反应变量。随后，可把这些概率变换为每位受试者每次访视一条观测的纵向格式，以给出 IPW 模型中的总权重 $\frac { r _ { i j } } { \hat { \pi } _ { i j } }$ 。<span class="pagemark">p.404</span></p></div><div class="bi"><div class="bi-src"><p>Of course, as mentioned above, the obvious limitation to this approach is that the model for the probability of being observed has to be correct in order for the resulting estimator to be unbiased. If the wrong model is used for estimating $\pi _ { i } ,$ then the observations will be weighted incorrectly and so will not be able to properly represent the missing data. As, in practice, there is no way of knowing if the probability model is correct, this assumption may be rather strong, thus limiting the use of the IPW method. Also, if an observation has a very small estimated probability of being observed, the inverse weight on this observation will be extremely large and so could unduly dominate the analysis. This concept is slightly counterintuitive, as it means that the more accurately the IPW model predicts the probability of subjects who are the most representative of the missing observations, the more unstable the IPW solution becomes. However, it is hard to adjust for bias caused by missing subjects when there are only very few corresponding observed representatives in the sample, as it is hard to make inference based on small sample size in general, and it is impossible in the extreme case when there are no observed representatives corresponding to certain kinds of missing data. Note that probabilities estimated close to the boundaries (0 or 1) may simply reflect the non-probabilistic mechanism behind generation of missing values. This may happen if there is a provision in the protocol that investigators should discontinue a subject from the study once a certain criteria has been met as in this case, the logic of IPW does not apply. Because of these issues great care needs to be taken by the trialist when using IPW estimation to ensure that one or a small number of cases are not receiving extremely large weights or zero probability. Kang and Schafer (2007) suggest techniques such as the truncation of large weights to avoid a small subset of subjects dominating the analysis, or revision of the missingness model if either of these situations is encountered. They also advise against the removal of subjects which receive extreme weights, which is a warning we would like to reiterate here. Although removal of outliers may be a valid approach in other modeling methods, in the case of IPW estimation, the subjects who receive the highest weights are likely to be the subjects we are most interested in modeling, as they are the most representative of the missing subjects and so their removal could result in a biased model.</p></div><p id="p405-b2">当然，如上所述，这一途径显而易见的局限在于：被观测概率的模型必须正确，所得估计量才能无偏。若估计 $\pi _ { i } ,$ 时用了错误的模型，观测值就会被错误地加权，从而无法恰当地代表缺失数据。由于实践中无从知晓这个概率模型是否正确，该假定可能相当强，因而限制了 IPW 方法的使用。另外，若某条观测的被观测概率估计得非常小，这条观测上的逆权重就会极大，因而可能不适当地主导分析。这一点多少有些违反直觉，因为它意味着：对于最能代表缺失观测的那类受试者，IPW 模型对其概率的预测越准确，IPW 的解就越不稳定。然而，当样本中只有极少数与之对应的观测代表时，由缺失受试者造成的偏倚就很难校正，因为一般而言基于小样本量作推断本就困难，而当某一类缺失数据完全没有对应的观测代表时，这种极端情形下更是无从做起。需要注意的是，估计得接近界限（0 或 1）的概率，可能只反映了缺失值产生机制的非概率性质。若方案中规定研究者一旦某条标准达到就应让受试者退出研究，就可能出现这种情形，因为此时 IPW 的逻辑并不适用。由于这些问题，试验人员在使用 IPW 估计时须格外小心，确保不是一个或少数几个病例获得了极大的权重或零概率。Kang and Schafer (2007) 建议采用一些技术，例如对大权重作截断，以免一小部分受试者主导分析；若遇到上述任一情形，则应修订缺失数据模型。他们也不赞成剔除获得极端权重的受试者，这一告诫我们想在此重申。虽然在其他建模方法中剔除离群值可能是可行的做法，但就 IPW 估计而言，获得最高权重的受试者恰恰很可能就是我们最希望纳入模型的对象，因为他们最能代表缺失的受试者，剔除他们就会使模型有偏。<span class="pagemark">p.405</span></p></div><div class="bi"><div class="bi-src"><h4>8.2.2 Summary of inverse probability weighting advantages</h4></div><h4 id="p405-b3">8.2.2 逆概率加权的优点小结<span class="pagemark">p.405</span></h4></div><div class="bi"><div class="bi-src"><p>\- IPW is designed to correct for the bias inherent in available cases or complete cases analysis by incorporating a missingness model, and weighting cases according to their probability of being observed.</p></div><p id="p405-b4">\- IPW 的立意在于纠正可用数据案例分析或完整病例分析固有的偏倚，其手段是引入一个缺失数据模型，并按各病例被观测到的概率为其加权。<span class="pagemark">p.405</span></p></div><div class="bi"><div class="bi-src"><p>\- When the model for missingness is correctly specified and the missingness mechanism is MAR, this method will give unbiased estimates.</p></div><p id="p405-b5">\- 当缺失数据模型正确设定且缺失机制为 MAR 时，这一方法将给出无偏估计。<span class="pagemark">p.405</span></p></div><div class="bi"><div class="bi-src"><h4>8.2.3 Inverse probability weighting disadvantages</h4></div><h4 id="p405-b6">8.2.3 逆概率加权的缺点<span class="pagemark">p.405</span></h4></div><div class="bi"><div class="bi-src"><p>\- The model for missingness must be correctly specified. If this model is misspecified then the resulting estimates may be biased. This is because if the</p></div><p id="p405-b7">\- 缺失数据模型必须正确设定。若该模型被误设，所得的估计就可能有偏。这是因为，若<span class="pagemark">p.405</span></p></div><div class="bi"><div class="bi-src"><p>model is incorrect then the resulting probabilities of being observed will also be misspecified, which will result in the incorrect weights being given to the observations.</p></div><p id="p406-b2">模型不正确，那么被观测到的概率也会误设，其结果便是赋给观测值的权重不正确。<span class="pagemark">p.406</span></p></div><div class="bi"><div class="bi-src"><p>\- If the model is approximately correct but some observations have a very low probability of being observed, those observations will receive a very large weight which, while approximately correctly estimated, may inappropriately dominate the analysis.</p></div><p id="p406-b3">\- 若模型大致正确，但有些观测值的被观测概率很低，这些观测值将获得极大的权重；该权重虽估计得大致正确，却可能不适当地主导分析。<span class="pagemark">p.406</span></p></div><div class="bi"><div class="bi-src"><p>\- As with all missing data approaches, the analysis model (the model that would have been used in the event of no missingness) must also be correctly specified in order to give unbiased estimates.</p></div><p id="p406-b4">\- 与所有缺失数据方法一样，分析模型（即没有缺失情况时本应使用的模型）也必须正确设定，才能给出无偏估计。<span class="pagemark">p.406</span></p></div><div class="bi"><div class="bi-src"><h3>8.3 Doubly robust estimation</h3></div><h3 id="p406-b5">8.3 双重稳健估计<span class="pagemark">p.406</span></h3></div><div class="bi"><div class="bi-src"><p>We describe double robustness in the framework used by Robins et al. (1994) for estimating regression coefficients pertaining to the population from incomplete data. We also follow the framework of Vansteelandt et al. (2010).</p></div><p id="p406-b6">我们在 Robins et al. (1994) 用于从非完全数据估计与总体有关的回归系数的框架下描述双重稳健性，同时也沿用 Vansteelandt et al. (2010) 的框架。<span class="pagemark">p.406</span></p></div><div class="bi"><div class="bi-src"><p>DR methods require three models to be specified: one that explains the missingness in the data $( \pi _ { i }$ or missingness model), one which describes the population of responses (imputation model) and the model that would have been used if there were no missing values in the data (analysis model). As mentioned in the previous section, in order for the IPW estimator to be consistent, the model for the probability of being observed $\pi _ { i }$ has to be correctly specified. The final analysis model must also be correctly specified. Equally, for imputation methods such as multiple imputation, (MI, described in Chapter 6) both the model for imputing the missing values and the final analysis model must be correctly specified in order to obtain consistent estimators. DR methods build on the IPW estimator to include a model for the missing data given the observed (which could be, e.g., a linear regression, generalized estimating equations (GEEs) and so on or even MI) and are more robust to model misspecification than IPW or imputation methods alone.</p></div><p id="p406-b7">DR 方法需要指定三个模型：一个解释数据中的缺失情况（$( \pi _ { i }$ 或称缺失数据模型），一个描述应答的总体（填补模型），以及数据中没有缺失值时本应使用的模型（分析模型）。如上一节所述，要使 IPW 估计量相合，被观测概率的模型 $\pi _ { i }$ 必须正确设定；最终的分析模型也必须正确设定。同样，对多重填补（MI，见第 6 章）一类的填补方法，填补缺失值的模型与最终分析模型都必须正确设定，才能得到相合估计量。DR 方法在 IPW 估计量的基础上再加入一个给定观测数据时缺失数据的模型（它可以是线性回归、广义估计方程（GEE）等等，甚至可以是 MI），因而比单独使用 IPW 或单独使用填补方法对模型误设更为稳健。<span class="pagemark">p.406</span></p></div><div class="bi"><div class="bi-src"><p>Because the main section of this chapter describes the implementation of the method proposed in Section 4.2 of Vansteelandt et al. (2010), we will explain DR methods following Vansteelandt et al. (2010), where the assumption is that all baseline and post-baseline covariates are fully observed and so missingness is only permissible in the response variable Y. Their paper also describes an extension of this estimator where the covariates can contain missing values as long as the response is fully observed. Note that there are many possible ways of obtaining a DR estimator. For example, Teshome et al. (2011) suggested novel DR methods that combine MI with GEEs, Daniel and Kenward (2012) proposed a DR version of MI where missingness is confined to the response variable and Tchetgen (2009) implemented a likelihood-based approach to double robustness. We describe the implementation of Vansteelandt et al. as it can be implemented using standard SAS procedures and provides DR estimates which are calculated in a transparent manner and can be easily reproduced if a QC check is required.</p></div><p id="p406-b8">由于本章主体描述的是 Vansteelandt et al. (2010) 第 4.2 节所提方法的实现，我们将循 Vansteelandt et al. (2010) 来解释 DR 方法，其假定是所有基线协变量与基线后协变量都被完全观测，因此只允许反应变量 Y 存在缺失。该文还描述了该估计量的一个扩展，其中协变量可以含缺失值，只要应答被完全观测即可。需要注意，得到 DR 估计量的方式有很多种。例如，Teshome et al. (2011) 提出了把 MI 与 GEE 相结合的新型 DR 方法，Daniel and Kenward (2012) 提出了 MI 的一个 DR 版本，其缺失仅限于反应变量，Tchetgen (2009) 则实现了基于似然的 双重稳健途径。我们之所以描述 Vansteelandt et al. 的实现，是因为它可以用标准 SAS 程序实现，所给出的 DR 估计以透明的方式算出，若需要 QC 核查也容易复现。<span class="pagemark">p.406</span></p></div><div class="bi"><div class="bi-src"><h4>8.3.1 Doubly robust methods explained</h4></div><h4 id="p407-b2">8.3.1 双重稳健方法的解释<span class="pagemark">p.407</span></h4></div><div class="bi"><div class="bi-src"><p>This section will explain how DR estimators offer greater protection against model misspecification than other methods. A formal description of the DR method can be seen in the formula below:</p></div><p id="p407-b3">本节将说明 DR 估计量何以能比其他方法更好地防范模型误设。DR 方法的正式描述见下面的公式：<span class="pagemark">p.407</span></p></div><div class="math-display" id="p407-b4">\[\sum_ {i = 1} ^ {n} \left[ \overbrace {\frac {r _ {i}}{\hat {\pi} _ {i}} U _ {\theta} \left(\boldsymbol {W} _ {i} , \boldsymbol {\theta} ^ {D R}\right)} ^ {\text {first term}} - \overbrace {\left(\frac {r _ {i}}{\hat {\pi} _ {i}} - 1\right) \Psi \left(r _ {i} , \boldsymbol {W} ^ {o b s} , \boldsymbol {\theta} ^ {D R}\right)} ^ {\text {second term}} \right] = 0\tag{8.4}\]<span class="pagemark">p.407</span></div><div class="bi"><div class="bi-src"><p>where $W ^ { o b s }$ refers to the observed part of the complete data W and $\theta ^ { D R }$ to the vector of parameter estimates estimated using this approach. Note that $U _ { \theta } ( \cdot )$ is the score function for the full data, not just the observed data. Only the observed cases are used because this function is multiplied by $r _ { i } ,$ and $r _ { i } = 1$ only when the data is observed.</p></div><p id="p407-b5">其中 $W ^ { o b s }$ 指完全数据 W 中被观测的部分，$\theta ^ { D R }$ 指用这一途径估计得到的参数估计向量。请注意，$U _ { \theta } ( \cdot )$ 是全数据的得分函数，而不只是观测数据的得分函数。之所以只使用观测病例，是因为该函数要乘以 $r _ { i } ,$ ，而 $r _ { i } = 1$ 仅在数据被观测到时才成立。<span class="pagemark">p.407</span></p></div><div class="bi"><div class="bi-src"><p>Equation 8.4 above has two parts which we will hereafter refer to as the first term and the second term. The first term of this DR estimator is the IPW estimator described in Section 8.2, which inversely weights the observed responses in the dataset. $U _ { \theta } ( \cdot )$ is the final analysis model or in other words the model that would have been used if the data had been fully observed. In the second term, $\Psi ( \cdot )$ represents the model for the missing data given the observed. We refer to $\Psi ( \cdot )$ as the imputation model; in the literature this is also referred to as the probability of data (POD) model or the propensity model (Daniel and Kenward, 2012; Kang and Schafer, 2007). The model in the second term includes data from both fully observed subjects and those with missing values and thus has the potential to improve the efficiency of the IPW estimator. Because its expectation is zero (provided the model for missingness is correct) the overall estimator remains consistent (Molenberghs and Kenward, 2007, pp. 130–132).</p></div><p id="p407-b6">上面的式 (8.4) 有两部分，此后我们称之为第一项与第二项。这一 DR 估计量的第一项就是 8.2 节描述的 IPW 估计量，它对数据集中观测到的应答作逆加权。$U _ { \theta } ( \cdot )$ 是最终分析模型，或者说，是数据被完全观测时本应使用的模型。在第二项中，$\Psi ( \cdot )$ 表示给定观测数据时缺失数据的模型。我们把 $\Psi ( \cdot )$ 称作填补模型；文献中它也称作数据概率（POD）模型或倾向模型（Daniel and Kenward, 2012; Kang and Schafer, 2007）。第二项里的模型既纳入完全观测的受试者的数据，也纳入有缺失值的受试者的数据，因而有可能提高 IPW 估计量的效率。由于其期望为零（前提是缺失数据模型正确），整体估计量仍保持相合（Molenberghs and Kenward, 2007, pp. 130–132）。<span class="pagemark">p.407</span></p></div><div class="bi"><div class="bi-src"><h5>8.3.1.1 Linear regression example</h5></div><h5 id="p407-b7">8.3.1.1 线性回归示例<span class="pagemark">p.407</span></h5></div><div class="bi"><div class="bi-src"><p>The general DR case described in Equation 8.4 can be re-written as in Equation 8.5 for the case of linear regression. To simplify notation, we omit the visit index j in the equations below for outcomes $y _ { i j }$ and missingness indicators $r _ { i j } ,$ with the understanding that each specified model is a linear regression model for a particular visit. In Equation 8.5, X is an $N   \times   ( S + 1 )$ matrix which has N observations and S parameters where the first column of X is a column of 1s to allow for an intercept term. The 0 on the right-hand side of the equation is also a vector of zeros which has N elements. Note that Equation 8.5 can be evaluated using only observed data and each of the N observations contributes non-trivially to Equation 8.5: the missing cases contribute 0 to the first term because $r _ { i } = 0$ , but have non-zero contributions to the augmented part. Non-missing cases contribute to both terms.</p></div><p id="p407-b8">式 (8.4) 所描述的 DR 一般情形，在线性回归下可改写为式 (8.5)。为简化记号，下面的公式中对结局 $y _ { i j }$ 与缺失指示变量 $r _ { i j } ,$ 略去访视下标 j，但应理解为所设定的每个模型都是某一特定访视的线性回归模型。在式 (8.5) 中，X 是一个 $N   \times   ( S + 1 )$ 矩阵，有 N 条观测和 S 个参数，其中 X 的第一列是全 1 列，用以容纳截距项。等式右端的 0 同样是一个含 N 个元素的零向量。请注意，式 (8.5) 只用观测数据即可求值，而且 N 条观测中的每一条都非平凡地贡献于式 (8.5)：缺失病例对第一项的贡献为 0，因为 $r _ { i } = 0$ ，但它们对增广部分有非零贡献。非缺失病例则对两项都有贡献。<span class="pagemark">p.407</span></p></div><div class="math-display" id="p407-b9">\[\sum_ {i = 1} ^ {N} \left[ \frac {r _ {i}}{\hat {\pi} _ {i}} \boldsymbol {X} _ {i} \left(y _ {i} - \boldsymbol {X} _ {i} ^ {T} \boldsymbol {\beta}\right) - \left(\frac {r _ {i}}{\hat {\pi} _ {i}} - 1\right) \left\{\hat {E} \left\{\boldsymbol {X} _ {i} \left(y _ {i} - \boldsymbol {X} _ {i} ^ {T} \boldsymbol {\beta}\right) | \boldsymbol {X} \right\} \right\} \right] = 0\tag{8.5}\]<span class="pagemark">p.407</span></div><div class="bi"><div class="bi-src"><p>If we assume that the missingness model is correctly specified, we can see that the expected value of the second term is zero because</p></div><p id="p408-b2">若假定缺失数据模型正确设定，我们就可以看到第二项的期望值为零，因为<span class="pagemark">p.408</span></p></div><div class="math-display" id="p408-b3">\[\begin{array}{r l} &amp; {\left| E \left(\left(\frac {r _ {i}}{\hat {\pi} _ {i}} - 1\right) \hat {E} \left(\boldsymbol {X} _ {i} \left\{y _ {i} - \boldsymbol {X} _ {i} ^ {T} \boldsymbol {\beta} \right\}\right)\right) = E \left(E \left\{\left(\frac {r _ {i}}{\hat {\pi} _ {i}} - 1\right) \hat {E} \left(\boldsymbol {X} _ {i} (y _ {i} - \boldsymbol {X} _ {i} ^ {T} \boldsymbol {\beta})\right) | y _ {i}, \boldsymbol {X} _ {i} \right\}\right) \right.} \\ &amp; {\qquad = E \left(\frac {r _ {i}}{\hat {\pi} _ {i}} - 1 | \boldsymbol {X} _ {i}\right) E \left(\hat {E} \left(\boldsymbol {X} _ {i} (y _ {i} - \boldsymbol {X} _ {i} ^ {T} \boldsymbol {\beta})\right)\right)} \end{array}\]<span class="pagemark">p.408</span></div><div class="bi"><div class="bi-src"><p>Note that we can separate the first expectation and drop its conditioning on y because of MAR. Under the weak law of large numbers $\hat { \pi } _ { \mathrm { i } }   \stackrel { \mathrm { P } } { \rightarrow } \pi _ { \mathrm { i } }$ and the first expectation tends to <code>$\begin{array} { r } { E \left( \frac { r _ { i } } { \pi _ { i } } - 1 | X _ { i } \right) = \frac { P r o b ( r _ { i } = 1 | X _ { i } ) - \pi _ { i } } { \pi _ { i } } = \frac { \pi _ { i } - \pi _ { i } } { \pi _ { i } } = 0 } \end{array}$</code> (Kang and Schafer, 2007). Because the second term of Equation 8.5 is zero in expectation, we are now just left with the first term which we already noted is the IPW estimator and provides consistent estimates as long as the missingness model is correctly specified. Thus we see from Equation 8.5 that when the missingness model is correctly specified we get unbiased estimates of the parameter estimates β regardless of the imputation model used.</p></div><p id="p408-b4">需要注意的是，由于 MAR 成立，我们可以把第一个期望分离出来，并去掉它对 y 的条件化。根据弱大数定律 $\hat { \pi } _ { \mathrm { i } }   \stackrel { \mathrm { P } } { \rightarrow } \pi _ { \mathrm { i } }$，第一个期望趋于 <code>$\begin{array} { r } { E \left( \frac { r _ { i } } { \pi _ { i } } - 1 | X _ { i } \right) = \frac { P r o b ( r _ { i } = 1 | X _ { i } ) - \pi _ { i } } { \pi _ { i } } = \frac { \pi _ { i } - \pi _ { i } } { \pi _ { i } } = 0 } \end{array}$</code>（Kang and Schafer, 2007）。由于式 8.5 的第二项期望为零，剩下的就只有第一项；我们此前已经指出，这一项就是 IPW 估计量，只要缺失数据模型设定正确，它就给出相合估计。因此由式 8.5 可以看到，当缺失数据模型设定正确时，无论使用什么样的填补模型，我们都能得到参数估计 β 的无偏估计。<span class="pagemark">p.408</span></p></div><div class="bi"><div class="bi-src"><p>Now, if we multiply out the second term of Equation 8.5, we can see that Equation 8.5 can be written as in Equation 8.6.</p></div><p id="p408-b5">现在，把式 8.5 的第二项乘开，就可以看到式 8.5 能够写成式 8.6 的形式。<span class="pagemark">p.408</span></p></div><div class="math-display" id="p408-b6">\[\sum_ {i = 1} ^ {N} \left[ \frac {r _ {i}}{\hat {\pi} _ {i} (\boldsymbol {X})} \boldsymbol {X} _ {i} \left(y _ {i} - \hat {E} \left\{y _ {i} | \boldsymbol {X} \right\}\right) + \boldsymbol {X} _ {i} \left\{\hat {E} \left\{y _ {i} | \boldsymbol {X} \right\} - \boldsymbol {X} _ {i} ^ {T} \boldsymbol {\beta} \right\} \right] = 0\tag{8.6}\]<span class="pagemark">p.408</span></div><div class="bi"><div class="bi-src"><p>If we now assume that the imputation model $\hat { E } \left\{ y _ { i } | X \right\}$ is correctly specified we can see that the expected value of the residual term in the first term of Equation 8.6, which amounts to the residual of a linear regression, is zero and only the second term remains. Because the imputation model is correctly specified, the predicted values of $y _ { i }$ will be consistent and so the solution to the equation described by the second term of Equation 8.6 will provide consistent estimates regardless of the missingness model. Hence, DR estimators provide consistent estimates when either the missingness model or the imputation model or both are correctly specified.</p></div><p id="p408-b7">若现在假定填补模型 $\hat { E } \left\{ y _ { i } | X \right\}$ 设定正确，就可以看到式 8.6 第一项中的残差项——它相当于一个线性回归的残差——期望为零，只剩下第二项。由于填补模型设定正确，$y _ { i }$ 的预测值将是相合的，因此式 8.6 第二项所描述方程的解会给出相合估计，而与缺失数据模型无关。由此可见，只要缺失数据模型与填补模型之中有一个正确，或者两者都正确，DR 估计量就能给出相合估计。<span class="pagemark">p.408</span></p></div><div class="bi"><div class="bi-src"><h4>8.3.2 Advantages of doubly robust methods</h4></div><h4 id="p408-b8">8.3.2 双重稳健方法的优点<span class="pagemark">p.408</span></h4></div><div class="bi"><div class="bi-src"><p>\- DR methods provide consistent estimates, if either the missingness model or the imputation model (model of the observed data given the missingness) is correct. This offers more protection against model misspecification than other missing data approaches such as IPW, mixed models for repeated measures with categorical time effects (MMRM) or imputation alone.</p></div><p id="p408-b9">• DR 方法只要缺失数据模型或填补模型（即在给定缺失情况的条件下观测数据的模型）之一正确，就给出相合估计。与 IPW、具分类时间效应的混合效应重复测量模型（MMRM）或单独使用填补等其他缺失数据方法相比，这为模型误设提供了更多的保护。<span class="pagemark">p.408</span></p></div><div class="bi"><div class="bi-src"><h4>8.3.3 Limitations of doubly robust methods</h4></div><h4 id="p408-b10">8.3.3 双重稳健方法的局限<span class="pagemark">p.408</span></h4></div><div class="bi"><div class="bi-src"><p>\- As with all missing data methods, the final analysis model, that is, the model that would have been used if there were no missingness, must be correctly specified if the resulting estimates are to be unbiased.</p></div><p id="p408-b11">• 与所有缺失数据方法一样，最终分析模型——即在没有缺失数据时本应使用的模型——必须设定正确，所得的估计才无偏。<span class="pagemark">p.408</span></p></div><div class="bi"><div class="bi-src"><p>\- The missingness mechanism is assumed to be MAR.</p></div><p id="p409-b2">• 假定缺失数据机制为 MAR。<span class="pagemark">p.409</span></p></div><div class="bi"><div class="bi-src"><p>\- As DR methods incorporate the IPW estimator in their methodology they attract the limitations mentioned in Section 8.2, mainly that subjects with a very low probability of being observed will receive large weights which may dominate the analysis. Because of this, care must also be taken when implementing DR methods.</p></div><p id="p409-b3">• 由于 DR 方法在其方法中纳入了 IPW 估计量，8.2 节提到的那些局限同样适用于它，主要是观测概率很低的受试者会被赋予很大的权重，从而可能主导整个分析。有鉴于此，实施 DR 方法时也必须格外小心。<span class="pagemark">p.409</span></p></div><div class="bi"><div class="bi-src"><h3>8.4 Vansteelandt et al. method for doubly robust estimation</h3></div><h3 id="p409-b4">8.4 Vansteelandt 等用于双重稳健估计的方法<span class="pagemark">p.409</span></h3></div><div class="bi"><div class="bi-src"><p>Section 4.2 of Vansteelandt et al. (2010) describes a form of DR estimation that can easily be performed using standard statistical techniques such as logistic regression and GLM, and can be implemented in SAS using standard procedures such as PROC LOGISTIC and PROC MIXED. Vansteelandt et al. (2010) describe their DR method for the non-longitudinal case only. Hernandez and O’Kelly have implemented ´ an extension of this method for use on longitudinal data, available as the Vansteelandt\_method.sas macro from the <a href="http://www.missingdata.org.uk">www.missingdata.org.uk si</a>te. We first describe the Vansteelandt et al. method. We then explain the extended method used to provide consistent estimates for longitudinal analysis.</p></div><p id="p409-b5">Vansteelandt et al.（2010）的第 4.2 节描述了 DR 估计的一种形式，它很容易用 logistic 回归和 GLM 等标准统计技术完成，并可在 SAS 中通过 PROC LOGISTIC 和 PROC MIXED 等标准程序实现。Vansteelandt et al.（2010）只针对非纵向数据的情形描述了其 DR 方法。Hernandez 与 O’Kelly 实现了该方法的一个扩展，可用于纵向数据，它以 Vansteelandt\_method.sas 宏的形式提供，可从 <a href="http://www.missingdata.org.uk">www.missingdata.org.uk</a> 网站获取。我们先描述 Vansteelandt 等的方法，然后说明用于在纵向分析中给出相合估计的扩展方法。<span class="pagemark">p.409</span></p></div><div class="bi"><div class="bi-src"><p>As stated in Section 8.3, the Vansteelandt et al. method is valid when there is missingness in the response variable only. It is assumed that all covariates are fully observed and estimates will only be consistent if this is the case.</p></div><p id="p409-b6">如 8.3 节所述，Vansteelandt 等的方法只在缺失发生于反应变量时才有效。它假定所有协变量都被完全观测，只有在这一条件成立时估计才是相合的。<span class="pagemark">p.409</span></p></div><div class="bi"><div class="bi-src"><p>Vansteelandt et al. (2010) divide all the available covariates X into two sets. The first, which we will refer to as Z, are the covariates whose coefficients we wish to estimate (e.g., the measure of treatment effect); these variables are to be included in the final analysis model. The second group of covariates, F, explains the relationship between the response variable, Y, and the missingness in the data. We are not directly interested in evaluating the relationship between F and Y. Because F helps explain the missingness in the data, these variables should be included in the missingness and imputation models but not the final analysis model. In the description of the Vansteelandt et al. method below, we see that in computing the IPW estimator in step 1 both the covariates F and Z are used to model the missingness in Y and they are also used in the model which imputes the values of Y (the imputation model). However, only the covariates Z are used in the final model described in step 3 as these are the only covariates of primary interest. Note that some variables in which we are directly interested may also predict the missingness in Y. If this is the case, these variables should be included in the subset Z, so that they will be used in all the three models described below. Only variables whose relationship with Y we are not directly interested in calculating, but which predict the missingness in Y, should be included in F.</p></div><p id="p409-b7">Vansteelandt et al.（2010）把全部可用的协变量 X 划分为两组。第一组我们记作 Z，是我们希望估计其系数的协变量（例如治疗效应的度量）；这些变量要纳入最终分析模型。第二组协变量记作 F，用于解释反应变量 Y 与数据缺失之间的关系。我们并不直接关心评价 F 与 Y 之间的关系。由于 F 有助于解释数据中的缺失，这些变量应当纳入缺失数据模型和填补模型，而不纳入最终分析模型。在下文对 Vansteelandt 等方法的描述中可以看到，在第 1 步计算 IPW 估计量时，协变量 F 与 Z 都用来对 Y 的缺失建模，也用在为 Y 的取值作填补的模型（即填补模型）之中；但在第 3 步所描述的最终模型中只使用协变量 Z，因为这些才是我们首要关心的协变量。请注意，我们直接关心的某些变量也可能预测 Y 的缺失。若是如此，这些变量就应归入子集 Z，从而在下文所述的三个模型中都被使用。只有那些我们并不直接关心其与 Y 的关系、却能预测 Y 的缺失的变量，才应归入 F。<span class="pagemark">p.409</span></p></div><div class="bi"><div class="bi-src"><p>The procedure as laid out in Section 4.2 of Vansteelandt et al. (2010) for calculating a DR estimator is as follows:</p></div><p id="p409-b8">Vansteelandt et al.（2010）第 4.2 节给出的计算 DR 估计量的程序如下：<span class="pagemark">p.409</span></p></div><div class="bi"><div class="bi-src"><p>1. Fit a logistic regression model for the probability of being observed as a function of F and Z. Let $\pi _ { i }$ denote the fitted probability for each subject i.</p></div><p id="p409-b9">1. 拟合一个 logistic 回归模型，把被观测的概率表示为 F 和 Z 的函数。用 $\pi _ { i }$ 表示每个受试者 i 的拟合概率。<span class="pagemark">p.409</span></p></div><div class="bi"><div class="bi-src"><p>2. Fit a generalized linear model (GLM) to the response $y _ { i }$ using all covariates F and Z for the data where $y _ { i }$ is observed. This GLM should be a weighted regression using the weights $\pi _ { i } ^ { - 1 }$ as calculated in step 1. Let $m ^ { * } ( \pmb { F } , \pmb { Z } )$ denote the fitted values of the response $y _ { i }$ for all subjects, that is, those which were fully observed and also those who had missing values for $y _ { i }$</p></div><p id="p410-b2">2. 在 $y _ { i }$ 被观测到的数据上，使用全部协变量 F 和 Z，对反应 $y _ { i }$ 拟合一个广义线性模型（GLM）。该 GLM 应是以第 1 步算得的权重 $\pi _ { i } ^ { - 1 }$ 加权的回归。用 $m ^ { * } ( \pmb { F } , \pmb { Z } )$ 表示全体受试者的反应 $y _ { i }$ 的拟合值，这里所说的全体受试者既包括被完全观测者，也包括 $y _ { i }$ 缺失者。<span class="pagemark">p.410</span></p></div><div class="bi"><div class="bi-src"><p>3. Replace the values of the response $y _ { i }$ with the fitted values $m ^ { * } ( \pmb { F } , \pmb { Z } )$ as calculated in step 2. Fit another GLM for all subjects (both fully observed and those that had a missing outcome) to the new response $m ^ { * } ( \pmb { F } , \pmb { Z } )$ using only the covariates Z.</p></div><p id="p410-b3">3. 用第 2 步算得的拟合值 $m ^ { * } ( \pmb { F } , \pmb { Z } )$ 替换反应 $y _ { i }$ 的取值。对全体受试者（既包括完全观测者，也包括结局缺失者）再拟合一个 GLM，使用新的反应 $m ^ { * } ( \pmb { F } , \pmb { Z } )$，并且只纳入协变量 Z。<span class="pagemark">p.410</span></p></div><div class="bi"><div class="bi-src"><p>4. The resulting coefficient estimates will be consistent if either the model in step 1 or the model in step 2 is correctly specified, provided that the model in step 3 is correctly specified.</p></div><p id="p410-b4">4. 只要第 3 步中的模型设定正确，并且第 1 步的模型与第 2 步的模型之中至少有一个设定正确，所得的系数估计就是相合的。<span class="pagemark">p.410</span></p></div><div class="bi"><div class="bi-src"><h4>8.4.1 Theoretical justification for the Vansteelandt et al. method</h4></div><h4 id="p410-b5">8.4.1 Vansteelandt 等方法的理论依据<span class="pagemark">p.410</span></h4></div><div class="bi"><div class="bi-src"><p>Equation 8.7 is a reiteration of Equation 8.6 showing the covariate space spanned by X split into the two subspaces: Z (covariates whose relationship with response we are interested in evaluating) and F (covariates which further help to explain the relationship between the response Y and the missingness) described in the previous section.</p></div><p id="p410-b6">式 8.7 是式 8.6 的重述，其中把 X 所张成的协变量空间拆分为上一节所描述的两个子空间：Z（我们关心其与反应之间关系的协变量）与 F（进一步有助于解释反应 Y 与缺失情况之间关系的协变量）。<span class="pagemark">p.410</span></p></div><div class="math-display" id="p410-b7">\[\sum_ {i = 1} ^ {n} \left[ \frac {r _ {i}}{\hat {\pi} _ {i} (\boldsymbol {F} , \boldsymbol {Z})} \boldsymbol {Z} _ {i} \left(y _ {i} - \hat {E} \left\{y _ {i} | \boldsymbol {F}, \boldsymbol {Z} \right\}\right) + \boldsymbol {Z} _ {i} \left\{\hat {E} \left\{y _ {i} | \boldsymbol {F}, \boldsymbol {Z} \right\} - \boldsymbol {Z} _ {i} ^ {T} \boldsymbol {\beta} \right\} \right]\tag{8.7}\]<span class="pagemark">p.410</span></div><div class="bi"><div class="bi-src"><p>Here $\hat { \pi } _ { i } ( \pmb { F } , \pmb { Z } )$ refers to the model for the probability of being observed, and again $\hat { E } \left\{ y _ { i } | \dot { \boldsymbol { F } } , \mathbf { Z } \right\}$ refers to the imputation model, both of which may be estimated using all available covariates F and Z.</p></div><p id="p410-b8">这里 $\hat { \pi } _ { i } ( \pmb { F } , \pmb { Z } )$ 指被观测概率的模型，$\hat { E } \left\{ y _ { i } | \dot { \boldsymbol { F } } , \mathbf { Z } \right\}$ 仍指填补模型，两者都可以用全部可得协变量 F 和 Z 来估计。<span class="pagemark">p.410</span></p></div><div class="bi"><div class="bi-src"><p>The Vansteelandt et al. method proposes a special case of Equation 8.7 and suggests the use of the IPW estimator to calculate $\left[ \hat { E } \left\{ y _ { i } | \pmb { F } , \pmb { Z } \right\} \right.$ . This can be seen in Equation 8.8 where S describes the full covariate space enhanced by a column of 1s to allow for an intercept term in the models $( 1 , F , \mathbf { Z } )$ . In this case we can see that when $\hat { E } \left\{ Y _ { i } | \pmb { F } , \pmb { Z } \right\} \equiv \hat { E } ^ { I P W } \left\{ y _ { i } | \pmb { F } , \pmb { Z } \right\}$ , the first term in Equation 8.8 is zero. This is because $\hat { E } ^ { \dot { I P W } } \left\{ y _ { i } | \dot { \pmb { F } } , \pmb { Z } \right\} = \mu ^ { \dot { I P W } }$ , therefore the first sum in Equation 8.8 comprises estimating equations for the IPW model evaluated at its solution $\mu ^ { I P W }$ , which of course is 0; therefore the first term of Equation 8.8 vanishes.</p></div><p id="p410-b9">Vansteelandt 等的方法提出的是式 8.7 的一个特例，并建议用 IPW 估计量来计算 $\left[ \hat { E } \left\{ y _ { i } | \pmb { F } , \pmb { Z } \right\} \right.$。这可以从式 8.8 看出，其中 S 描述完整的协变量空间，并增补一列 1，使模型 $( 1 , F , \mathbf { Z } )$ 中包含截距项。在这种情况下可以看到，当 $\hat { E } \left\{ Y _ { i } | \pmb { F } , \pmb { Z } \right\} \equiv \hat { E } ^ { I P W } \left\{ y _ { i } | \pmb { F } , \pmb { Z } \right\}$ 时，式 8.8 的第一项为零。这是因为 $\hat { E } ^ { \dot { I P W } } \left\{ y _ { i } | \dot { \pmb { F } } , \pmb { Z } \right\} = \mu ^ { \dot { I P W } }$，因此式 8.8 中的第一个求和项就是在其解 $\mu ^ { I P W }$ 处求值的 IPW 模型估计方程，而它显然为 0；于是式 8.8 的第一项消失。<span class="pagemark">p.410</span></p></div><div class="math-display" id="p410-b10">\[\sum_ {i = 1} ^ {N} \left[ \frac {r _ {i}}{\hat {\pi} _ {i} (\boldsymbol {S})} \boldsymbol {S} _ {i} \left(y _ {i} - \mu_ {i} ^ {i p w} (\boldsymbol {S})\right) \right] + \sum_ {i = 1} ^ {N} \left[ \boldsymbol {Z} _ {i} \left\{\mu_ {i} ^ {i p w} (\boldsymbol {S}) - \boldsymbol {Z} _ {i} ^ {T} \boldsymbol {\beta} \right\} \right] = 0\tag{8.8}\]<span class="pagemark">p.410</span></div><div class="bi"><div class="bi-src"><p>Because of the above, Equation 8.8 can then be simplified to the unweighted equations described in Equation 8.9 where both the fully observed subjects and</p></div><p id="p410-b11">基于上述理由，式 8.8 可以简化为式 8.9 所描述的不加权方程，其中完全观测的受试者与<span class="pagemark">p.410</span></p></div><div class="bi"><div class="bi-src"><p>subjects with missing outcomes whose values have been predicted through $\mu _ { i } ^ { i p w } ( S )$ all contribute to the overall coefficient estimates.</p></div><p id="p411-b2">结局缺失、其取值已由 $\mu _ { i } ^ { i p w } ( S )$ 预测出的受试者，都对总体的系数估计有所贡献。<span class="pagemark">p.411</span></p></div><div class="math-display" id="p411-b3">\[\left| \sum_ {i = 1} ^ {N} \left[ \mathbf {Z} _ {i} \left\{\mu_ {i} ^ {i p w} (\boldsymbol {S}) - \mathbf {Z} _ {i} ^ {T} \boldsymbol {\beta} \right\} \right] = 0 \right|\tag{8.9}\]<span class="pagemark">p.411</span></div><div class="bi"><div class="bi-src"><p>As we can see, Equation 8.9 is exactly the estimating procedure in Vansteelandt et al. whereby the IPW estimator is calculated for the full covariate space $S = ( 1 , F , Z )$ The fitted values from this are then used as the response for an unweighted regression on all the observations for the covariates of interest Z. This last model is the one that must also be correct if the estimate is to be DR.</p></div><p id="p411-b4">可以看到，式 8.9 正是 Vansteelandt 等提出的估计程序：先对完整协变量空间 $S = ( 1 , F , Z )$ 计算 IPW 估计量，再以由此得到的拟合值作为反应，在全部观测上对感兴趣的协变量 Z 作不加权回归。若所得估计要是双重稳健的，最后这个模型也必须正确。<span class="pagemark">p.411</span></p></div><div class="bi"><div class="bi-src"><p>As noted in Vansteelandt et al. (2010), this method will also work in a more general framework of GEEs where $E \left\{ y _ { i } \right\} = g ( \pmb { Z } _ { i } ^ { T } \pmb { \beta } )$ and $g ( \cdot )$ is an inverse link function.</p></div><p id="p411-b5">如 Vansteelandt et al.（2010）所指出的，在 GEE 的更一般框架下该方法同样适用，其中 $E \left\{ y _ { i } \right\} = g ( \pmb { Z } _ { i } ^ { T } \pmb { \beta } )$，而 $g ( \cdot )$ 是一个逆链接函数。<span class="pagemark">p.411</span></p></div><div class="bi"><div class="bi-src"><h4>8.4.2 Implementation of the Vansteelandt et al. method for doubly robust estimation</h4></div><h4 id="p411-b6">8.4.2 用于双重稳健估计的 Vansteelandt 等方法的实现<span class="pagemark">p.411</span></h4></div><div class="bi"><div class="bi-src"><p>The macro to implement the Vansteelandt et al. method was written with the aim of facilitating DR estimation in longitudinal clinical trials. Missingness for a visit is estimated given baseline and available post-baseline data. In addition, the overall results from the macro provide the trialist with a report showing the estimated change from baseline by treatment group for each visit, as well as the difference between treatment and control effects for each visit. This report indicates the mean, standard error and the upper and lower 95% confidence limits of each estimate as well as the p-value for the significance of the difference between treatment levels at each visit compared to baseline. In the case of a binary response, the macro will report both the log odds and the odds for treatment effects for each visit as well as the difference in log odds and the odds ratio for each visit.</p></div><p id="p411-b7">编写实现 Vansteelandt 等方法的宏，目的是便于在纵向临床试验中进行 DR 估计。某次访视是否被观测的概率，依据基线数据和可用的基线后数据来估计。此外，宏的总体输出向临床试验专家提供一份报告，给出各访视按治疗组划分的基线变化值估计，以及各访视试验组与对照组效应之差。该报告列出每个估计的均值、标准误以及 95% 置信限的上下限，以及各访视相比基线时不同治疗水平之间差异显著性的 p 值。对于二分类应答，宏会报告各访视治疗效应的对数优势与优势，以及各访视的对数优势之差与比值比。<span class="pagemark">p.411</span></p></div><div class="bi"><div class="bi-src"><p>Thus the SAS macro extends the DR method outlined in Vansteelandt et al. (2010) to allow for longitudinal analysis; it also provides bootstrap estimates of the standard errors of estimated treatment effects.</p></div><p id="p411-b8">因此，这个 SAS 宏把 Vansteelandt et al.（2010）概述的 DR 方法扩展到了纵向分析；它还用自助法给出所估计治疗效应标准误的估计。<span class="pagemark">p.411</span></p></div><div class="bi"><div class="bi-src"><h5>8.4.2.1 Bootstrap estimates of the variance</h5></div><h5 id="p411-b9">8.4.2.1 方差的自助法估计<span class="pagemark">p.411</span></h5></div><div class="bi"><div class="bi-src"><p>It is clear that the standard SAS output for the variance of the estimators using the Vansteelandt et al. method will underestimate the true variance, as the response values for the final analysis GLM (step 3, Section 8.4) are the predicted values from a previous, often very similar, weighted GLM (step 2, Section 8.4). Because of this, the estimate of the standard error from the standard output could not be used. The standard errors of the estimated treatment effect are obtained using non-parametric bootstrap procedure: the procedure is run on multiple datasets, each dataset consisting of a sample with replacement from the original set of subjects. The mean of the parameter estimates denoted $\hat { \boldsymbol { \theta } } ^ { * } ( . )$ is then calculated as: $\hat { \boldsymbol { \theta } } ^ { * } \left( . \right) = \frac { 1 } { B } \sum _ { b = 1 } ^ { B } \hat { \boldsymbol { \theta } } ^ { * } ( b )$ where $\hat { \boldsymbol { \theta } } ^ { * } ( \boldsymbol { b } )$ refers</p></div><p id="p411-b10">很清楚，对采用 Vansteelandt 等方法的估计量的方差，标准的 SAS 输出会低估真实方差，因为最终分析 GLM（8.4 节第 3 步）所用的反应值是前面那个往往极为相似的加权 GLM（8.4 节第 2 步）的预测值。正因如此，标准输出给出的标准误估计不能采用。所估计治疗效应的标准误由非参数自助法程序得到：把该程序运行于多个数据集之上，每个数据集都由从原始受试者集合中有放回抽出的一份样本构成。随后按下式计算参数估计的平均值，记作 $\hat { \boldsymbol { \theta } } ^ { * } ( . )$：$\hat { \boldsymbol { \theta } } ^ { * } \left( . \right) = \frac { 1 } { B } \sum _ { b = 1 } ^ { B } \hat { \boldsymbol { \theta } } ^ { * } ( b )$ 其中 $\hat { \boldsymbol { \theta } } ^ { * } ( \boldsymbol { b } )$ 指<span class="pagemark">p.411</span></p></div><div class="bi"><div class="bi-src"><p>to the parameter estimate for the bootstrap sample b. Note that this estimate is produced by applying the entire four-step DR procedure as described earlier in this section, including re-estimation of IP weights, to each bootstrap sample. The standard</p></div><p id="p412-b2">自助法样本 b 的参数估计。请注意，这一估计是把本节前述的完整四步 DR 程序——包括 IPW 权重的重新估计——应用于每个自助法样本而产生的。标准<span class="pagemark">p.412</span></p></div><div class="bi"><div class="bi-src"><p>error of the parameter estimate is calculated as $\left\{ \sum_{b = 1}^{B} \left[ \hat{\boldsymbol{\theta}}^{*} \left( b \right) - \hat{\boldsymbol{\theta}}^{*} \left( . \right) \right]^{2} / \left( B - 1 \right) \right\}^{\frac{1}{2}}$ where B denotes the total number of bootstrap samples. In addition to capturing all the sources of variability in the estimated parameters, the bootstrap estimate of the standard error has the advantage that no assumptions about the distribution of the data are made. The procedure is non-parametric and it mimics the true sampling distribution of the test statistic with the distribution of the estimates from multiple bootstrap (re)samples. The confidence interval for $\hat { \boldsymbol { \theta } } ^ { * } \left( . \right)$ is then calculated using a normal approximation based on the bootstrap estimate of the standard error. The random seed used to generate the bootstrapped datasets and also the number of bootstrap samples required can be specified by the trialist in the macro call to ensure fully reproducible results.</p></div><p id="p412-b3">误按下式计算：$\left\{ \sum_{b = 1}^{B} \left[ \hat{\boldsymbol{\theta}}^{*} \left( b \right) - \hat{\boldsymbol{\theta}}^{*} \left( . \right) \right]^{2} / \left( B - 1 \right) \right\}^{\frac{1}{2}}$，其中 B 表示自助法样本的总数。除了能够涵盖所估计参数中的所有变异来源之外，标准误的自助法估计还有一个优点，即不对数据的分布作任何假定。该程序是非参数性的，它用多个自助法（重）样本的估计值的分布来模拟检验统计量的真实抽样分布。随后以标准误的自助法估计为基础，用正态近似计算 $\hat { \boldsymbol { \theta } } ^ { * } \left( . \right)$ 的置信区间。为生成自助法数据集所用的随机种子，以及所需要的自助法样本个数，都可由临床试验专家在宏调用中指定，以确保结果完全可重现。<span class="pagemark">p.412</span></p></div><div class="bi"><div class="bi-src"><p>Bootstrap theory states that the estimates of the standard error are asymptotically unbiased, meaning that estimates are valid under the assumption of infinite bootstrap samples. If too few samples are taken, the estimate of the standard error is not guaranteed to be unbiased. Efron and Tibshirani (1993, pp. 50–53) suggest that for the majority of examples between 50 and 200 bootstrap samples will provide satisfactory results. They also suggest that the number of bootstrap samples needed to obtain acceptable results can be effectively estimated by calculating the coefficient of variation (the ratio of the standard deviation to the expected value of the standard deviation). In this way the statistician can calculate the difference between the true standard error to its estimated value and can decide whether a larger number of bootstrap samples B are needed (the smaller the coefficient of variation the better). Because of this we recommend that care be taken when deciding the number of bootstrap samples used to calculate the standard error of estimates $\hat { \boldsymbol { \theta } } ^ { * } \left( . \right)$ and in particular we caution against using too few samples.</p></div><p id="p412-b4">自助法理论指出，标准误的估计是渐近无偏的，这就是说只有在自助法样本数无穷的假定下估计才是有效的。如果抽取的样本太少，标准误的估计并不保证无偏。Efron and Tibshirani（1993, pp. 50–53）建议，对多数示例而言，50 到 200 个自助法样本就能给出满意的结果。他们还建议，可通过计算变异系数（标准差与该标准差期望值之比）来有效估计取得可接受结果所需的自助法样本数。这样，统计师就能算出真实标准误差与其估计值之间的差异，并判断是否需要更多的自助法样本 B（变异系数越小越好）。因此我们建议，在确定用于计算估计 $\hat { \boldsymbol { \theta } } ^ { * } \left( . \right)$ 的标准误的自助法样本数时要谨慎，特别是要避免样本数过少。<span class="pagemark">p.412</span></p></div><div class="bi"><div class="bi-src"><h5>8.4.2.2 Missingness model for longitudinal data</h5></div><h5 id="p412-b5">8.4.2.2 纵向数据的缺失数据模型<span class="pagemark">p.412</span></h5></div><div class="bi"><div class="bi-src"><p>Recall that for each subject i at visit $j ,   \pi _ { i j }$ is the probability of being observed. In order to calculate $\pi _ { i j }$ , a separate logistic regression is run for each visit, $j ,$ where the response $R _ { i j }$ is an indicator variable with value 1 if the outcome is observed for subject i at visit $j ,$ and 0 otherwise. The default missingness model implemented by the macro for visit $i j$ includes baseline covariates plus, if available, post-baseline and response variables for visits 0 to j − 1. Monotone missingness, where data is missing for a subject after a given time point, is assumed. In other words, it is assumed that once data is missing for a subject at a particular visit, data for all subsequent visits are also missing. For each visit, the probability of being observed is conditional on being observed at previous visits and so any subject that is missing at visit j will not be included in the probability calculation in subsequent visits. To calculate the full unconditional probability of being observed at visit $i j ,$ the product of the probabilities</p></div><p id="p412-b6">回想一下，对每个受试者 i，在访视 $j ,   \pi _ { i j }$ 是其被观测的概率。为计算 $\pi _ { i j }$，对每一次访视 $j ,$ 都单独运行一个 logistic 回归，其中反应 $R _ { i j }$ 是一个指示变量：若受试者 i 在访视 $j ,$ 的结局被观测到则取值为 1，否则取值为 0。宏针对访视 $i j$ 所实现的默认缺失数据模型包含基线协变量，再加上（若可获得）第 0 至 j − 1 次访视的基线后变量与反应变量。这里假定缺失情况是单调的，即受试者在某一时间点之后的数据缺失。换言之，假定一旦受试者在某次访视的数据缺失，其后所有访视的数据也都缺失。对每一次访视而言，被观测的概率以在先前的访视被观测为条件，因此在访视 j 缺失的受试者不会被纳入后续访视的概率计算。为计算在访视 $i j ,$ 被观测的完整无条件概率，需要把<span class="pagemark">p.412</span></p></div><div class="bi"><div class="bi-src"><p>for the current and previous visits for each subject i are calculated: $\pi _ { i j } = \prod _ { a = 1 } ^ { j } \hat { \pi } _ { i a }$ . It is the inverse of this product that is used as the weights for the first GLM (described in step 2 of Section 8.4).</p></div><p id="p413-b2">每个受试者 i 在当前访视与各先前访视上的概率连乘起来：$\pi _ { i j } = \prod _ { a = 1 } ^ { j } \hat { \pi } _ { i a }$。第一个 GLM（见 8.4 节第 2 步）所用的权重，正是这一乘积的倒数。<span class="pagemark">p.413</span></p></div><div class="bi"><div class="bi-src"><p>It is possible for the response variable for some bootstrap samples at a particular post-baseline visit to be either fully observed or contain only missing values. If this is the case then the response variable for that visit will only have one level (it will contain either 1 for every subject or 0 for every subject) and so PROC LOGISTIC will fail, as it will only have one group, not two, to model. The macro will automatically check if a visit is fully observed for the original or any bootstrap dataset. If it is, then the $\hat { \pi } _ { i j }$ for visit j will be updated with the probability for the previous visit. As there was no change in subject dropout between the visits, there is thus no change in the estimate of the cumulative probability of being observed. If the response variable for a given bootstrap dataset contains only missing values, that bootstrap dataset will be deleted, as the weighted GLM (described in step 2 of Section 8.4) will not run for a dataset with no response values.</p></div><p id="p413-b3">在某个基线后访视上，某些自助法样本的反应变量有可能全部被观测，也可能全部取值缺失。若是如此，该访视的反应变量就只有一个水平（对每个受试者都取 1，或都取 0），于是 PROC LOGISTIC 会失败，因为它只有一组而不是两组可供建模。宏会自动检查某次访视在原始数据集或任何自助法数据集中是否被完全观测。如果是，则访视 j 的 $\hat { \pi } _ { i j }$ 将用上一次访视的概率来更新。由于两次访视之间受试者的退出情况没有变化，被观测的累积概率的估计也就没有变化。如果某个自助法数据集的反应变量全部为缺失值，该自助法数据集就会被删除，因为对没有反应值的数据集，加权 GLM（见 8.4 节第 2 步）无法运行。<span class="pagemark">p.413</span></p></div><div class="bi"><div class="bi-src"><p>Another common issue addressed by the macro is non-convergence of PROC LOGISTIC due to quasi or complete separation of data points, which can result in unreliable predicted values for $\hat { \pi } _ { i j }$ . If this issue is encountered at a particular visit – and with the bootstrap sampling we find in practice that it does occur – the macro will continue to the next calculable visit and calculate the probability of being observed at the current visit conditional on all the previous fully observed/non-converging visits. The probability of being observed is then pooled across the current visit j and previous $q - 1$ fully observed/non-converging visits as $\hat { \mathbb { V } } ^ { \sqrt { \hat { \pi } _ { i j } } }$ . The unconditional probability of being observed at each visit is then calculated by calculating the product of the $\hat{\pi}_{ij}$ over the j visits as before. More details on the calculation of these models can be found in the “Users Guidebook for Vansteelandt” also available on the <a href="http://www.missingdata.org.uk">www.missingdata.org.uk w</a>ebsite.</p></div><p id="p413-b4">宏所处理的另一个常见问题，是 PROC LOGISTIC 因数据点发生准分离或完全分离而不收敛，这会使 $\hat { \pi } _ { i j }$ 的预测值不可靠。如果在某次访视遇到这一问题——就自助法抽样而言，实践中我们发现它确实会发生——宏就继续计算下一个可以计算的访视，并在以先前所有完全观测／未收敛的访视为条件的条件下，计算当前访视被观测的概率。被观测的概率随后按 $\hat { \mathbb { V } } ^ { \sqrt { \hat { \pi } _ { i j } } }$ 的形式，在当前访视 j 与先前 $q - 1$ 次完全观测／未收敛的访视之间合并。随后照此前的做法，把 $\hat{\pi}_{ij}$ 在 j 次访视上连乘，得到每次访视被观测的无条件概率。这些模型计算的更多细节可参见《Vansteelandt 方法用户指南》，该文档同样可在 <a href="http://www.missingdata.org.uk">www.missingdata.org.uk</a> 网站上找到。<span class="pagemark">p.413</span></p></div><div class="bi"><div class="bi-src"><h5>8.4.2.3 Final analysis model</h5></div><h5 id="p413-b5">8.4.2.3 最终分析模型<span class="pagemark">p.413</span></h5></div><div class="bi"><div class="bi-src"><p>As discussed in Section 8.4 the final analysis model should only include covariates which are needed to gain the desired estimate, usually an estimate of treatment effect. The Vansteelandt et al. method macro calculates least-squares means for each treatment group effect at each visit, and the differences between these leastsquared means. The statistician can specify other explanatory covariables for this analysis model, for example, baseline and demographic or medical history variables. We would, in general, advise against the addition of any post-baseline variables in this model as they may dilute the estimated treatment effect and render it difficult to interpret. For example, if a post-baseline variable were related to the response and also to treatment then its inclusion would lead to underestimating the effect of treatment (Vansteelandt et al., 2010). Also, including too many coefficients in the final analysis model can lead to model over-specification which may inflate the variance of the estimates (Freund et al., 2006, pp. 238–240).</p></div><p id="p413-b6">如 8.4 节所讨论的，最终分析模型只应纳入获得所需估计（通常是治疗效应的估计）所必需的协变量。Vansteelandt 等方法的宏计算每次访视各治疗组效应的最小二乘均值，以及这些最小二乘均值之间的差。统计师可以为该分析模型指定其他解释性协变量，例如基线变量以及人口学变量或病史变量。一般而言，我们建议不要在模型中加入任何基线后变量，因为它们可能稀释所估计的治疗效应，使其难以解释。例如，若某个基线后变量既与反应有关又与治疗有关，那么将其纳入就会导致低估治疗效应（Vansteelandt et al., 2010）。此外，在最终分析模型中纳入过多的系数会造成模型过度设定，可能使估计的方差膨胀（Freund et al., 2006, pp. 238–240）。<span class="pagemark">p.413</span></p></div><div class="bi"><div class="bi-src"><h5>8.4.2.4 Characteristics of Vansteelandt et al. method macro for calculating doubly robust estimates of treatment effects</h5></div><h5 id="p414-b2">8.4.2.4 用于计算治疗效应双重稳健估计的 Vansteelandt 等方法宏的特性<span class="pagemark">p.414</span></h5></div><div class="bi"><div class="bi-src"><p>Here we will summarize the main characteristics of the Vansteelandt et al. method macro.</p></div><p id="p414-b3">这里我们概括 Vansteelandt 等方法宏的主要特性。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>Non-monotone missing data</h3></div><h3 id="p414-b4">非单调缺失数据<span class="pagemark">p.414</span></h3></div><div class="bi"><div class="bi-src"><p>1. This method assumes monotone missingness; if the trial data are non-monotone the macro cannot be used.</p></div><p id="p414-b5">1. 本方法假定缺失情况是单调的；若试验数据为非单调缺失，则不能使用宏。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>How regression parameters are estimated</h3></div><h3 id="p414-b6">回归参数如何估计<span class="pagemark">p.414</span></h3></div><div class="bi"><div class="bi-src"><p>2. All trial data are used to calculate the predicted values of the response described in step 2 of the Vansteelandt et al. method in Section 8.4. The statistician can also specify which covariates that are desired to be included in the final analysis model.</p></div><p id="p414-b7">2. 计算 8.4 节 Vansteelandt 等方法第 2 步所描述的反应预测值时，使用全部试验数据。统计师也可指定希望在最终分析模型中纳入哪些协变量。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>Restrictions on regression parameters</h3></div><h3 id="p414-b8">对回归参数的限制<span class="pagemark">p.414</span></h3></div><div class="bi"><div class="bi-src"><p>3. The statistician may specify which variables should be included in each of the imputation and final analysis models. They can also specify their own missingness models for any or all of the post-baseline visits if the default model is not desirable. An option is also included to revert to the default model if the user specified model does not converge.</p></div><p id="p414-b9">3. 统计师可以指定填补模型与最终分析模型各自应纳入哪些变量；若不希望采用默认模型，也可为部分或全部基线后访视自行指定缺失数据模型。宏还包含一个选项，在用户指定的模型不收敛时回退到默认模型。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>Missing covariates</h3></div><h3 id="p414-b10">协变量中的缺失<span class="pagemark">p.414</span></h3></div><div class="bi"><div class="bi-src"><p>4. No covariates can contain missing values.</p></div><p id="p414-b11">4. 任何协变量都不得含有缺失值。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>Binary covariates</h3></div><h3 id="p414-b12">二元协变量<span class="pagemark">p.414</span></h3></div><div class="bi"><div class="bi-src"><p>5. The macro allows categorical or continuous covariates.</p></div><p id="p414-b13">5. 宏允许使用类别型或连续型协变量。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>Binary responses</h3></div><h3 id="p414-b14">二分类应答<span class="pagemark">p.414</span></h3></div><div class="bi"><div class="bi-src"><p>6. The macro allows binary or continuous outcomes. For the imputation and final analysis models, the macro will automatically use a sequential linear regression imputation if the response is continuous and a logistic regression if the response is binary.</p></div><p id="p414-b15">6. 宏允许结局为二分类或连续型。对于填补模型和最终分析模型，若反应为连续型，宏会自动使用序贯线性回归填补；若反应为二分类，则使用 logistic 回归。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>Auxiliary variables</h3></div><h3 id="p414-b16">辅助变量<span class="pagemark">p.414</span></h3></div><div class="bi"><div class="bi-src"><p>7. Auxiliary variables can be included in the missingness and imputation models in a straightforward manner.</p></div><p id="p414-b17">7. 可以简便地把辅助变量纳入缺失数据模型和填补模型。<span class="pagemark">p.414</span></p></div><div class="bi"><div class="bi-src"><h3>8.5 Implementing the Vansteelandt et al. method via SAS</h3></div><h3 id="p415-b2">8.5 通过 SAS 实现 Vansteelandt 等的方法<span class="pagemark">p.415</span></h3></div><div class="bi"><div class="bi-src"><p>This section will provide code fragments showing how to calculate the Vansteelandt et al. method for two illustrative clinical trial datasets referred to throughout the book: mania (a binary outcome) and insomnia (a continuous outcome).</p></div><p id="p415-b3">本节将给出若干代码片段，展示如何对全书反复使用的两个示例临床试验数据集计算 Vansteelandt 等的方法：躁狂症试验（二分类结局）与失眠症试验（连续型结局）。<span class="pagemark">p.415</span></p></div><div class="bi"><div class="bi-src"><h4>8.5.1 Mania dataset</h4></div><h4 id="p415-b4">8.5.1 躁狂症数据集<span class="pagemark">p.415</span></h4></div><div class="bi"><div class="bi-src"><p>As mentioned previously, the mania dataset is an illustrative dataset that is patterned after typical clinical data studying mania in an adult population with bipolar disorder (see Section 1.10.3). The response variable in this trial data is a binary variable derived from the Young Mania Rating Scale (YMRS). For the YMRS scale, lower scores are better. We suppose that the purpose of the trial in the case of this dataset is to compare the treatment effect of a mania treatment of a type similar to valproate to a control drug such as lithium.</p></div><p id="p415-b5">如前所述，躁狂症数据集是一个示例数据集，仿照针对双相情感障碍成人人群开展躁狂症研究获得的典型临床数据构造而成（见 1.10.3 节）。本试验数据中的反应变量是一个源自 Young 躁狂量表（YMRS）的二分类变量。就 YMRS 量表而言，评分越低越好。在本数据集的情形下，我们假定试验的目的是比较一类类似丙戊酸盐的躁狂症治疗与一种对照药物（如锂盐）的治疗效应。<span class="pagemark">p.415</span></p></div><div class="bi"><div class="bi-src"><p>As in Chapter 7, the code excerpts in this section will refer to the example data in both vertical (one observation per subject and visit) and horizontal formats (one observation per subject). See Section 1.10.3 for a description of variables included in the dataset.</p></div><p id="p415-b6">与第 7 章一样，本节中的代码摘录将同时涉及纵向格式（每位受试者每次访视一条观测）与横向格式（每位受试者一条观测）的示例数据。数据集中所含变量的描述见 1.10.3 节。<span class="pagemark">p.415</span></p></div><div class="bi"><div class="bi-src"><h5>8.5.1.1 Implementing the Vansteelandt et al. method for the illustrative mania dataset</h5></div><h5 id="p415-b7">8.5.1.1 在示例躁狂症数据集上实现 Vansteelandt 等的方法<span class="pagemark">p.415</span></h5></div><div class="bi"><div class="bi-src"><p>The following section will show the equivalent analysis for a continuous response. A full implementation of the Vansteelandt et al. method for the mania trial data can be seen in Appendix 8.A. Appendix 8.A also gives code implementing the equivalent analysis using the macro described in Section 8.4 above. We assume that the data are monotone missing and the dataset in its horizontal format is called maniah.</p></div><p id="p415-b8">下一节将展示针对连续型反应的等效分析。Vansteelandt 等的方法在躁狂症试验数据上的完整实现可见附录 8.A；附录 8.A 还给出了用前述 8.4 节所述宏实施等效分析的代码。我们假定数据为单调缺失，且数据集的横向格式版本名为 maniah。<span class="pagemark">p.415</span></p></div><div class="bi"><div class="bi-src"><p>As we estimate the variance of the DR estimates using the bootstrap, all calculations are done on a set of bootstrap samples of the original data. Bootstrap samples are drawn in SAS Code Fragment 8.1. One hundred bootstrap samples equal to the number of subjects in the original data (1100 subjects) are taken. As stated in Section 8.4 we would recommend that at least 100 samples be taken to ensure that the estimates of the standard error are consistent and unbiased.</p></div><p id="p415-b9">由于我们用自助法估计 DR 估计量的方差，所有计算都在一组原始数据的自助法样本上进行。自助法样本在 SAS 代码片段 8.1 中抽取。共抽取 100 个自助法样本，每个样本的受试者数与原始数据相同（1100 名受试者）。如 8.4 节所述，我们建议至少抽取 100 个样本，以确保标准误的估计是相合且无偏的。<span class="pagemark">p.415</span></p></div><pre id="p415-b10"><code>ODS LISTING CLOSE;
+PROC SURVEYSELECT DATA=maniah  METHOD = urs SAMPSIZE=1100
+    REP=100 SEED=883960001 OUT=ymrs_boot_samples OUTHITS;
+RUN;
+ODS LISTING;</code><span class="pagemark">p.415</span></pre><pre id="p416-b2"><code>*Create missingness indicators for each visit Rij which take the value 1 if the response is observed and 0 if not;
+
+%MACRO create_missing_indicators();
+DATA ymrs_boot_samples;
+    SET ymrs_boot_samples;
+    %DO i=1 %TO 5;
+        IF resp_&amp;i EQ . THEN r_&amp;i = 0;ELSE r_&amp;i = 1;
+    %END;
+    OUTPUT;
+RUN;
+%MEND create_missing_indicators;
+
+%create_missing_indicators();</code><span class="pagemark">p.416</span></pre><div class="bi"><div class="bi-src"><p>We then create the missingness indicators $R _ { i j }$ which are 1 if the response (resp\_1,…,resp\_5) is observed for subject i at visit j and 0 if the response is missing (see SAS Code Fragment 8.2).</p></div><p id="p416-b3">我们随后创建缺失情况指示变量 $R _ { i j }$ ，若受试者 i 在第 j 次访视的反应（resp\_1,…,resp\_5）被观测到，其取值为 1；若反应缺失，则取值为 0（见 SAS 代码片段 8.2）。<span class="pagemark">p.416</span></p></div><div class="bi"><div class="bi-src"><p>A logistic regression is then run for each visit separately. For each visit, only subjects who were observed at previous visits are included in the model. Hence the model for each visit calculates the conditional probability of being observed at the current visit given the subject was observed at previous visits.</p></div><p id="p416-b4">随后对每次访视分别运行一次 logistic 回归。对每次访视而言，模型中只纳入在先前各次访视被观测到的受试者。因此，每次访视的模型计算的是在以受试者先前各次访视被观测为条件的条件下，其在当前访视被观测的条件概率。<span class="pagemark">p.416</span></p></div><div class="bi"><div class="bi-src"><p>When the logistic regression shown in SAS Code Fragment 8.3 was run on the original data (maniah dataset) for the first visit the following warning message was received.</p></div><p id="p416-b5">将 SAS 代码片段 8.3 所示的 logistic 回归运行于原始数据（maniah 数据集）的首次访视时，收到了如下警告信息。<span class="pagemark">p.416</span></p></div><div class="bi"><div class="bi-src"><p>WARNING: There is possibly a quasi-complete separation of data points. The maximum likelihood estimate may not exist.</p></div><p id="p416-b6">警告：数据点之间可能存在准完全分离。极大似然估计可能不存在。<span class="pagemark">p.416</span></p></div><pre id="p416-b7"><code>*Run logistic regression for being observed at visits 1;
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA=maniah DESCENDING;
+    CLASS trt resp_0 country;
+    MODEL r_1=base_ymrs resp_0 trt country;
+    BY replicate;
+    OUTPUT OUT=p_1 P=prob_1;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;</code><span class="pagemark">p.416</span></pre><div class="bi"><div class="bi-src"><p><strong>SAS Code Fragment 8.3</strong> Code to calculate the probability of being observed at the first visit.</p></div><p id="p416-b8"><strong>SAS 代码片段 8.3</strong> 计算首次访视被观测概率的代码。<span class="pagemark">p.416</span></p></div><div class="bi"><div class="bi-src"><figcaption>SAS Code Fragment 8.2 Simple macro to create missingness indicators.</figcaption></div><figcaption id="p416-b2001">SAS 代码片段 8.2 创建缺失情况指示变量的简单宏。</figcaption></div><pre id="p417-b2"><code>*Run logistic regression for being observed at visits 1 or 2;
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA=ymrs_boot_samples DESCENDING;
+    CLASS trt resp_0 country;
+    MODEL r_2=base_ymrs resp_0 trt country;
+    BY replicate;
+    OUTPUT OUT=p_2 P=prob_2;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;</code><span class="pagemark">p.417</span></pre><div class="bi"><div class="bi-src"><p><strong>SAS Code Fragment 8.4</strong> Code to calculate the probability of being observed at the first or the second visit.</p></div><p id="p417-b3"><strong>SAS 代码片段 8.4</strong> 计算首次或第二次访视被观测概率的代码。<span class="pagemark">p.417</span></p></div><div class="bi"><div class="bi-src"><p>This warning can occur because a linear combination of covariates exists that can perfectly predict the response and so PROC LOGISTIC will not give reliable estimates, as the maximum likelihood cannot be calculated if there is no overlap in the distribution of the two groups. Thus, the predicted probabilities from an analysis with this warning message cannot be used. In the case of non-convergence, such as this, we continue to the next visit which did converge for the original dataset (maniah), which in our example is Visit 2. The code to implement the logistic regression on the bootstrapped datasets for Visit 2 can be seen in SAS Code Fragment 8.4.</p></div><p id="p417-b4">出现这一警告的原因，可能是存在某个协变量的线性组合能够完美预测反应，此时两组分布没有重叠，极大似然无法计算，PROC LOGISTIC 便不能给出可靠的估计。因此，产生这一警告信息的分析所得的预测概率不可采用。遇到如此这般的不收敛情形时，我们转向原始数据集（maniah）中能够收敛的下一次访视，在本例中即访视 2。在自助法抽得的数据集上对访视 2 实施 logistic 回归的代码见 SAS 代码片段 8.4。<span class="pagemark">p.417</span></p></div><div class="bi"><div class="bi-src"><p>The analysis performed in SAS Code Fragment 8.4 calculates the probability of a subject being observed at either Visit 1 or Visit 2. Since some subjects will have missing values for Visit 1, no covariates relating to Visit 1 were included in the model. To approximate the probability of being observed at Visit 1, we apportion the predicted probability of being observed at Visits 1 or 2 by estimating each visit’s probability as $\hat { \mathbb { V } } ^ { \sqrt { \hat { \pi } _ { i j } } } ,$ where $q$ is the number of visits we are pooling across (two in this case). The unconditional probability of being observed at Visit 2 is then $\hat { \pi } _ { i 1 } * \hat { \pi } _ { i 2 }$ The probabilities for Visits 3, 4 and 5 are calculated similarly to those for Visits 1 and 2. SAS Code Fragment 8.5 describes how to calculate the overall probability of being observed at Visits 1, 2 and 3.</p></div><p id="p417-b5">SAS 代码片段 8.4 所执行的分析计算受试者在访视 1 或访视 2 被观测的概率。由于部分受试者在访视 1 的取值缺失，模型中没有纳入与访视 1 相关的任何协变量。为近似在访视 1 被观测的概率，我们把在访视 1 或 2 被观测的预测概率分摊开来：将每次访视的概率估计为 $\hat { \mathbb { V } } ^ { \sqrt { \hat { \pi } _ { i j } } } ,$ 其中 $q$ 是我们跨之以合并的访视数（本例为 2 次）。于是在访视 2 被观测的无条件概率即为 $\hat { \pi } _ { i 1 } * \hat { \pi } _ { i 2 }$ 访视 3、4、5 的概率与访视 1、2 的算法类似。SAS 代码片段 8.5 说明如何计算在访视 1、2、3 均被观测的总体概率。<span class="pagemark">p.417</span></p></div><div class="bi"><div class="bi-src"><p>Once the probability of being observed at each visit has been calculated, the inverse of this probability needs to be obtained (SAS Code Fragment 8.6). The inverse probability weight each subject will receive at each visit has now been calculated, and it is these weights which will be used in the GLM referred to in step 2 of the description of the Vansteelandt et al. method in Section 8.4.</p></div><p id="p417-b6">每次访视被观测的概率计算完毕后，需要取该概率的倒数（SAS 代码片段 8.6）。至此，每位受试者在每次访视将获得的逆概率权重均已算出，而正是这些权重将用于 8.4 节 Vansteelandt 等方法描述中第 2 步所提到的 GLM。<span class="pagemark">p.417</span></p></div><div class="bi"><div class="bi-src"><p>Before the GLM can be performed the data must first be converted to vertical format, one record per visit per subject. SAS Code Fragment 8.7 shows how to do this for our example. Once the data are in vertical format, a weighted logistic regression is performed using PROC GLIMMIX (although the model does not include a random effect). This step models the binary response, resp, on all available covariates: base\_ymrs, country and trt. Note that the IPW is included in this model by use of the “WEIGHT inverse\_prob”; statement.</p></div><p id="p417-b7">在执行 GLM 之前，必须先把数据转换为纵向格式，即每位受试者每次访视一条记录。SAS 代码片段 8.7 给出了本例的做法。数据转为纵向格式后，用 PROC GLIMMIX 执行一次加权 logistic 回归（尽管模型中并不含随机效应）。这一步把二分类应答 resp 对全部可得协变量建模：base\_ymrs、country 与 trt。注意，IPW 是通过 “WEIGHT inverse\_prob;” 语句纳入本模型的。<span class="pagemark">p.417</span></p></div><pre id="p418-b2"><code>*Calculate the product of the probabilities of being observed from visits 1 to j-1;
+
+*PROC LOGISTIC for visit 1 didn&#x27;t converge so pooled probability is sqrt(prob_2);
+DATA p_2;
+    SET p_2;
+    prob_2=SQRT(prob_2);
+RUN;
+
+*The unconditional probability of being observed at visit 2 is prob(observed at visit 1) * prob(observed at visit 2),since the data are monotone missing;
+
+DATA overall_probability;
+    SET p_2;
+    prob_1=prob_2;
+    prob_2 = prob_1*prob_2;
+RUN;
+
+*Likewise for visit 3 the overall probability of being observed at visit 3 is the probability of being observed at visit 1*visit 2*visit3 as the data are monotone missing;
+
+DATA overall_probability;
+    MERGE overall_probability p_3;
+    BY replicate subjid trt;
+    *prob 2 is now prob_1*prob2;
+    prob_3 = prob_2*prob_3;
+RUN;</code><span class="pagemark">p.418</span></pre><div class="bi"><div class="bi-src"><p><strong>SAS Code Fragment 8.5</strong> Code to calculate the unconditional probability of being observed at each visit.</p></div><p id="p418-b3"><strong>SAS 代码片段 8.5</strong> 计算每次访视被观测的无条件概率的代码。<span class="pagemark">p.418</span></p></div><pre id="p418-b4"><code>*Get the inverse probability of being observed at each visit;
+    %MACRO get_inverse_prob();
+    DATA overall_probability;
+    SET overall_probability;
+        %DO i = 1 %TO 5;
+            inverse_prob_&amp;i = 1/prob_&amp;i;
+        %END;
+    RUN;
+    %MEND get_inverse_prob;
+    %get_inverse_prob();</code><span class="pagemark">p.418</span></pre><div class="bi"><div class="bi-src"><p><strong>SAS Code Fragment 8.6</strong> Calculate the inverse probability of being observed.</p></div><p id="p418-b5"><strong>SAS 代码片段 8.6</strong> 计算被观测的逆概率。<span class="pagemark">p.418</span></p></div><pre id="p419-b2"><code>*Convert the data back to vertical format;
+
+DATA ymrs_boot_vert;
+  SET ymrs_boot_samples;
+  %MACRO makevert();
+    %DO i=1 %TO 5;
+      resp=resp_&amp;i;
+      r=r_&amp;i;
+      inverse_prob=inverse_prob_&amp;i;
+      visit=&amp;i;
+      OUTPUT;
+      DROP resp_&amp;i r_&amp;i inverse_prob_&amp;i;
+    %END;
+  %MEND makevert;
+  %makevert();
+RUN;
+
+*Sort the data appropriately;
+PROC SORT DATA=ymrs_boot_vert;
+  BY replicate DESCENDING trt DESCENDING visit;
+RUN;
+
+*Run a weighted GLM (to get the IPW predictions). This model can
+make use of both baseline and post-baseline variables;
+
+ODS LISTING CLOSE;
+PROC GLIMMIX DATA=ymrs_boot_vert;
+  CLASS trt visit country;
+  MODEL resp=base_ymrs country trt trt*visit/DIST=binomial
+  LINK=logit;
+  BY replicate;
+  WEIGHT inverse_prob;
+  OUTPUT OUT=first_glm_out PRED(ILINK)=pred;
+RUN;
+ODS LISTING;</code><span class="pagemark">p.419</span></pre><div class="bi"><div class="bi-src"><p><strong>SAS Code Fragment 8.7</strong> Convert the dataset to vertical format and run the weighted imputation model.</p></div><p id="p419-b3"><strong>SAS 代码片段 8.7</strong> 把数据集转换为纵向格式并运行加权填补模型。<span class="pagemark">p.419</span></p></div><div class="bi"><div class="bi-src"><p>The predicted probability obtained from the logistic regression shown in SAS Code Fragment 8.7 is then used as the new response for a second logistic regression (the final analysis model) as described in Section 8.4. Because the mania dataset has a binary response, the final analysis model uses the equivalent binominal notation where the response is written in the form of $\frac { n u m b e r \; o f \; s u c c e s s e s } { n u m b e r \; o f \; t r i a l s }$ , where the number of successes is the probability of being a responder on the mania scale (the response from the model in SAS Code Fragment 8.7) and the number of trials for each subject/visit is one. SAS Code Fragment 8.8 runs the final analysis model. Note that</p></div><p id="p419-b4">SAS 代码片段 8.7 所示 logistic 回归得到的预测概率，随后被用作第二个 logistic 回归（即最终分析模型）的新反应，如 8.4 节所述。由于躁狂症数据集是二分类应答，最终分析模型采用与之等效的二项表示法，把反应写成 $\frac { n u m b e r \; o f \; s u c c e s s e s } { n u m b e r \; o f \; t r i a l s }$ 的形式，其中成功数是在躁狂量表上成为应答者的概率（即 SAS 代码片段 8.7 中模型所得的应答），而每位受试者/每次访视的试验次数为 1。SAS 代码片段 8.8 运行最终分析模型。注意，<span class="pagemark">p.419</span></p></div><pre id="p420-b2"><code>*set new response to be the predicted response from the previous GLM;
+DATA ymrs_boot_vert;
+    MERGE ymrs_boot_vert first_glm_out(KEEP=pred replicate subjid visit);
+    BY replicate visit subjid;
+    resp=pred;
+    DROP pred;
+RUN;
+
+PROC SORT DATA= ymrs_boot_vert;
+    BY replicate DESCENDING trt DESCENDING visit;
+RUN;
+
+*Run the second logistic regression using the predicted probability of being observed obtained from the first logistic regression. To do this, need to use the binomial notation where the probability is the number of successes and 1 is the number of trials;
+DATA ymrs_boot_vert;
+    SET ymrs_boot_vert;
+    denom=1;
+RUN;
+
+*Run final analysis model using only the covariates for which coefficient are required(in this case treatment effects are each visit);
+
+ODS LISTING CLOSE;
+PROC GLIMMIX DATA= ymrs_boot_vert;
+    CLASS trt visit;
+    MODEL resp/denom=trt visit trt*visit/DIST=binomial LINK=logit;
+    BY replicate;
+    LSMEANS trt*visit /odds ODDSRATIO cl DIFF=control(&quot;1&quot; &quot;5&quot;);
+    OUTPUT OUT=YMRS_Final_Analysis_out PRED(ILINK)=pred;
+    ODS OUTPUT DIFFS=diffs LSMEANS=lsms;
+RUN;
+QUIT;
+ODS LISTING;</code><span class="pagemark">p.420</span></pre><div class="bi"><div class="bi-src"><p><strong>SAS Code Fragment 8.8</strong> Set the predicted outcome from the imputation model as the new response and run the final analysis model.</p></div><p id="p420-b3"><strong>SAS 代码片段 8.8</strong> 把填补模型得到的预测结局设为新反应并运行最终分析模型。<span class="pagemark">p.420</span></p></div><div class="bi"><div class="bi-src"><p>the covariates in this model are only those for which we are directly interested in calculating coefficients, in this case trt and visit. The LSMEANS statement with the DIFFS qualifier provides estimates of the expected log odds of response for each treatment group, and of the difference between two groups at each visit for each bootstrap dataset. The “/ODDS ODDSRATIO” in the LSMEANS statement provides these results on the odds scale as well as the log odds scale.</p></div><p id="p420-b4">本模型中的协变量只是那些我们直接需要为其计算系数的变量，本例即 trt 与 visit。带 DIFFS 限定词的 LSMEANS 语句给出各治疗组期望应答的对数优势估计，以及每个自助法数据集中各访视两组之差的估计。LSMEANS 语句中的 “/ODDS ODDSRATIO” 则在优势尺度上以及对数优势尺度上同时给出这些结果。<span class="pagemark">p.420</span></p></div><pre id="p421-b2"><code>*Get overall estimates of mean and standard error of treatment effect at final visit;
+*Dataset &quot;lsms&quot; contains the estimates of the treatment effect for each visit over the 100 bootstrap samples
+Here, we are interested in the final visit;
+
+DATA lsms;
+    SET lsms;
+    IF visit NE 5 THEN DELETE;
+RUN;
+
+PROC SORT DATA=lsms;
+    BY trt;
+RUN;
+
+*Get the mean and standard error of estimates over the bootstrap samples to get the overall bootstrapped estimate;
+
+PROC MEANS DATA=lsms;
+    VAR estimate;
+    BY trt;
+    *stddev gives the bootstrap standard error of the overall estimate(arithmetically identical to that specified in section 8.4);
+    OUTPUT OUT=lsm_estimates MEAN=lsm STDDEV=se;
+RUN;</code><span class="pagemark">p.421</span></pre><div class="bi"><div class="bi-src"><p><strong>SAS Code Fragment 8.9</strong> Use LSMEANS to get the treatment effect at the final visit for each bootstrap sample and PROC MEANS to get the overall estimate of treatment effect.</p></div><p id="p421-b3"><strong>SAS 代码片段 8.9</strong> 用 LSMEANS 得到每个自助法样本在最后一次访视上的治疗效应，并用 PROC MEANS 得到治疗效应的总体估计。<span class="pagemark">p.421</span></p></div><div class="bi"><div class="bi-src"><p>The DR estimate of the mean and standard error of the effect of valproate over lithium for the mania dataset is calculated as the mean and standard deviation of the estimates over all the bootstrap datasets. SAS Code Fragment 8.9 shows how to obtain the overall DR estimates of the mean and standard error of the effects of valproate and lithium at the final visit, which are easily calculated using PROC MEANS (see Appendix 8.B for SAS code which shows that this is equivalent to calculating the formula described in Section 8.4).</p></div><p id="p421-b4">躁狂症数据集上丙戊酸盐相对锂盐的效应，其均值与标准误的 DR 估计按全部自助法数据集上各估计值的均值与标准差来计算。SAS 代码片段 8.9 展示了如何得到最后一次访视上丙戊酸盐与锂盐效应的均值和标准误的总体 DR 估计，这些用 PROC MEANS 即可轻松算出（说明这一做法与计算 8.4 节所述公式等价，其 SAS 代码见附录 8.B）。<span class="pagemark">p.421</span></p></div><div class="bi"><div class="bi-src"><p>The DR estimates for the effect of experimental and control treatment groups, as well as the difference between these at the final visit, can be seen in Table 8.2. The code to perform the equivalent analysis using the Vansteelandt et al. method macro can also be seen in Appendix 8.A. From Table 8.2 we can see that the results of this analysis are in line with the MI analysis on this dataset shown in Table 6.5 which reports a treatment difference in the LSMEANS estimate of 0.1 and also shows no evidence of a significant difference between treatments at the final visit (p-value = 0.0849).</p></div><p id="p421-b5">试验组与对照组效应、以及二者在最后一次访视上之差的 DR 估计见表 8.2。用 Vansteelandt 等方法的宏执行等效分析的代码同样可见附录 8.A。由表 8.2 可见，本分析的结果与该数据集上表 6.5 所示的 MI 分析相一致：表 6.5 报告的 LSMEANS 估计的治疗差异为 0.1，同样显示两种治疗在最后一次访视上没有显著差异的证据（p 值 = 0.0849）。<span class="pagemark">p.421</span></p></div><figure id="p422-b2"><img src="assets/images/page_421_table_3.jpg" alt="| TRT 水平 | LSMEANS TRT 估计（对数优势） | TRT 标准误 | 优势 | TRT 差异，LSMEANS 估计 | 标准误 | 比值比 | p 值 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.5 | 0.1 | 1.7 |  |  |  |  |
+| 2 | 0.7 | 0.1 | 2.1 | 0.2 | 0.1 | 1.2 | 0.1454 |" loading="lazy"><table><tr><th>TRT 水平</th><th>LSMEANS TRT 估计（对数优势）</th><th>TRT 标准误</th><th>优势</th><th>TRT 差异，LSMEANS 估计</th><th>标准误</th><th>比值比</th><th>p 值</th></tr><tr><td>1</td><td>0.5</td><td>0.1</td><td>1.7</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td>0.7</td><td>0.1</td><td>2.1</td><td>0.2</td><td>0.1</td><td>1.2</td><td>0.1454</td></tr></table><span class="pagemark">p.422</span></figure><div class="bi"><div class="bi-src"><p>The results of the DR approach are reasonably consistent with those of MI in Table 6.5 $( p = 0 . 0 8 4 9 )$ , given that a different model was used for Table 6.5.</p></div><p id="p422-b3">鉴于表 6.5 使用的是另一个模型，DR 方法所得结果与表 6.5 中 MI 的结果 $( p = 0 . 0 8 4 9 )$ 已经相当一致。<span class="pagemark">p.422</span></p></div><div class="bi"><div class="bi-src"><h4>8.5.2 Insomnia dataset</h4></div><h4 id="p422-b4">8.5.2 失眠症数据集<span class="pagemark">p.422</span></h4></div><div class="bi"><div class="bi-src"><p>This section will show the equivalent DR analysis for data with a continuous response and will use the insomnia trial data described as an illustrative example in Section 1.10.2. The primary efficacy variable for the insomnia data is the total sleep time (TST). The insomnia trial contains data for six visits in total, one baseline and five post-baseline visits. Two secondary efficacy variables: sleep quality score (SQS) and morning sleepiness score (MSS) were also measured as part of this trial. However, because the values for SQS and MSS contain missing values they cannot be used in the Vansteelandt et al. analysis, as it is an assumption of this method that all covariates are fully observed. Because of this, analysis for this data will model the primary efficacy TST based on the baseline MSS score and the treatment by visit effect only. Section 1.10.2 includes a description of all variables in the dataset.</p></div><p id="p422-b5">本节将展示反应为连续型的数据的等效 DR 分析，所用数据是 1.10.2 节作为示例加以描述的失眠症试验数据。失眠症数据的主要疗效变量是每夜平均总睡眠时间（TST）。失眠症试验共包含六次访视的数据，一次基线访视和五次基线后访视。作为该试验的一部分，还测量了两个次要疗效变量：睡眠质量评分（SQS）与晨起嗜睡评分（MSS）。然而，由于 SQS 与 MSS 的取值中含有缺失值，它们不能用于 Vansteelandt 等的分析，因为该方法的一个假定是所有协变量都被完全观测。有鉴于此，这批数据的分析将只基于基线 MSS 评分与治疗×访视效应对主要疗效变量 TST 建模。1.10.2 节给出了数据集中全部变量的说明。<span class="pagemark">p.422</span></p></div><div class="bi"><div class="bi-src"><p>Again, the following is given as an illustrative example only. It should be noted that if a dataset has a high number of explanatory variables with missing values, this implementation of the Vansteelandt et al. method will be at a disadvantage compared to, for example, MI. This is because MI can, for example, make use of post-baseline data from incompletely observed subjects to give potentially less biased or more precise estimates of the response.</p></div><p id="p422-b6">同样，下文所给出的只是一个示例。应当注意，若一个数据集中有许多解释变量含缺失值，则 Vansteelandt 等方法的这一实现就会处于不利地位，例如不及 MI。这是因为 MI 例如可以利用被不完全观测的受试者的基线后数据，从而对反应给出可能偏倚更小或更精确的估计。<span class="pagemark">p.422</span></p></div><div class="bi"><div class="bi-src"><p>Since this implementation uses the bootstrap to estimate variance, the procedure is repeated for a number of bootstrap samples. As a first step, therefore, a number of bootstrap samples of the dataset should be taken with replacement, each sample having the same number of subjects per treatment group as the original dataset. The probability of being observed at each visit, $\hat { \pi } _ { i j } ,$ should then be calculated using PROC LOGISTIC and the overall probabilities for each subject i of being observed at visit j should be calculated as $\pi _ { i j } = \prod _ { a = 1 } ^ { j } \hat { \pi } _ { i a }$ . The inverse of the unconditional probabilities, $\pi _ { i j } ,$ , are the weights that should be used in the first GLM. The SAS code to perform this analysis for the insomnia data is provided in Appendix 8.C. It is similar to that for the mania example in Section 8.5 and so will not be repeated here.</p></div><p id="p422-b7">由于这一实现用自助法来估计方差，上述程序要对若干个自助法样本重复执行。因此，第一步应当对数据集有放回地抽取若干个自助法样本，每个样本中各治疗组的受试者数都与原始数据集相同。随后，每次访视被观测的概率 $\hat { \pi } _ { i j } ,$ 用 PROC LOGISTIC 来计算，而每位受试者 i 在第 j 次访视被观测的总概率应按 $\pi _ { i j } = \prod _ { a = 1 } ^ { j } \hat { \pi } _ { i a }$ 来计算。无条件概率的倒数，即 $\pi _ { i j } ,$ ，就是第一个 GLM 中应当使用的权重。对失眠症数据执行这一分析所需的 SAS 代码见附录 8.C。它与 8.5 节躁狂症示例所用的代码相仿，故此处不再重复。<span class="pagemark">p.422</span></p></div><div class="bi"><div class="bi-src"><figcaption>Table 8.2 Results for Vansteelandt et al. method for mania dataset: least-squares means (LSMEANS) estimate of treatment (TRT) effects and the difference between treatments in the logit of the probability of response at Visit 5.</figcaption></div><figcaption id="p422-b2001">表 8.2 躁狂症数据集上 Vansteelandt 等方法的结果：治疗（TRT）效应的最小二乘均值（LSMEANS）估计，以及第 5 次访视上两组治疗在应答概率的 logit 尺度上的差异。</figcaption></div><pre id="p423-b2"><code>*The response of interest is the change from baseline;
+
+DATA tst_boot_vert;
+    SET tst_boot_vert;
+    tstc= tst - tst_0;
+RUN;
+
+*Step 2: Run a weighted GLM (to get the IPW predictions) this model should be based on all variables if dataset has (fully observed) baseline and post-baseline variables;
+
+ODS LISTING CLOSE;
+PROC MIXED DATA= tst_boot_vert ORDER=data;
+    CLASS trt visit;
+    MODEL tstc=base_mss trt visit trt*visit/SOLUTION
+    OUTP=first_glm_out;
+    BY replicate;
+    WEIGHT prob;
+RUN;
+QUIT;
+ODS LISTING;</code><span class="pagemark">p.423</span></pre><div class="bi"><div class="bi-src"><p>Because the response for the insomnia data is continuous we can control for random differences between the two treatment groups at baseline by including the baseline TST score in our models. As often in clinical trials, we will use as the efficacy parameter the change from baseline in the response variable. SAS Code Fragment 8.10 shows how the change in TST from baseline (called tstc below) and the imputation model is calculated for the insomnia data.</p></div><p id="p423-b3">由于失眠症数据的反应是连续型的，我们可以在模型中纳入基线 TST 评分，以控制两个治疗组在基线处的随机差异。与临床试验中的常见做法一样，我们把反应变量的基线变化值用作疗效参数。SAS 代码片段 8.10 展示了失眠症数据中 TST 相对基线的变化（下文记作 tstc）以及填补模型是如何计算的。<span class="pagemark">p.423</span></p></div><div class="bi"><div class="bi-src"><p>Both the imputation and final analysis models can be calculated using, for example, PROC MIXED (although the model is a linear regression and not a mixed model). As in the mania example, the predicted change in tst from baseline should be used as the new response variable for the final analysis model (see SAS Code Fragment 8.11).</p></div><p id="p423-b4">填补模型与最终分析模型都可以用 PROC MIXED 等过程来计算（尽管该模型是线性回归而非混合模型）。与躁狂症示例一样，应把 tst 相对基线的预测变化用作最终分析模型的新反应变量（见 SAS 代码片段 8.11）。<span class="pagemark">p.423</span></p></div><div class="bi"><div class="bi-src"><p>The DR estimates of the mean and standard error of the treatment effects and difference in the change of these effects from baseline can be calculated at the final visit using PROC MEANS as shown in Section 8.5. The results of this analysis for the insomnia data at the final visit can be seen in Table 8.3.</p></div><p id="p423-b5">各治疗效应（效应相对基线的变化）及其差值的均值与标准误，其 DR 估计可以在最后一次访视上用 PROC MEANS 来计算，如 8.5 节所示。失眠症数据这一分析在最后一次访视上的结果见表 8.3。<span class="pagemark">p.423</span></p></div><div class="bi"><div class="bi-src"><p>Comparing these results with those of the MI Method 3 performed in Chapter 6 (see Table 6.2), we can see that overall both mean estimates are quite close with the DR method estimating a mean difference of 21.3 and MI a difference of 19.3. Both analyses also conclude that there is evidence to suggest a significant difference in treatment levels at the final visit (p-value = 0.0039 and 0.0025 for DR and MI, respectively).</p></div><p id="p423-b6">把这些结果与第 6 章所执行的 MI 填补方法 3 的结果（见表 6.2）相比较，可以看到两个均值估计整体上颇为接近：DR 方法估计的均值差为 21.3，MI 的差为 19.3。两个分析也都得出结论：有证据表明最后一次访视上不同治疗水平之间存在显著差异（DR 与 MI 的 p 值分别为 0.0039 与 0.0025）。<span class="pagemark">p.423</span></p></div><div class="bi"><div class="bi-src"><figcaption>SAS Code Fragment 8.10 Imputation model for each bootstrap sample.</figcaption></div><figcaption id="p423-b2001">SAS 代码片段 8.10 每个自助法样本的填补模型。</figcaption></div><pre id="p424-b2"><code>*set new response to be the predicted response from the previous GLM;
+
+DATA tst_boot_vert;
+    MERGE tst_boot_vert first_glm_out(KEEP=pred replicate subjid visit);
+    BY replicate visit subjid;
+    tstc=pred;
+    DROP pred;
+RUN;
+
+PROC SORT DATA=tst_boot_vert;
+    BY replicate DESCENDING trt DESCENDING visit;
+RUN;
+*Run final analysis model using only the relevant covariates;
+
+ODS LISTING CLOSE;
+PROC MIXED DATA=tst_boot_vert order=data;
+    CLASS trt visit;
+    MODEL tstc= base_mss trt visit trt*visit /SOLUTION
+    OUTP=final_analysis_out;
+    BY replicate;
+    LSMEANS trt*visit /CL DIFF=CONTROL(&quot;1&quot; &quot;5&quot;);
+    ODS OUTPUT DIFFS=diffs LSMEANS=lsms;
+RUN;
+QUIT;
+ODS LISTING;</code><span class="pagemark">p.424</span></pre><figure id="p424-b3"><img src="assets/images/page_423_table_5.jpg" alt="| TRT 水平 | LSMEANS TRT 估计 | TRT 标准误 | TRT 差异，LSMEANS 估计 | 标准误 | p 值 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 62.4 | 4.7 |  |  |  |
+| 2 | 83.6 | 5.3 | 21.3 | 7.4 | 0.0039 |" loading="lazy"><table><tr><th>TRT 水平</th><th>LSMEANS TRT 估计</th><th>TRT 标准误</th><th>TRT 差异，LSMEANS 估计</th><th>标准误</th><th>p 值</th></tr><tr><td>1</td><td>62.4</td><td>4.7</td><td></td><td></td><td></td></tr><tr><td>2</td><td>83.6</td><td>5.3</td><td>21.3</td><td>7.4</td><td>0.0039</td></tr></table><span class="pagemark">p.424</span></figure><div class="bi"><div class="bi-src"><h2>Appendix 8.A How to implement Vansteelandt et al. method for mania dataset (binary response)</h2></div><h2 id="p424-b4">附录 8.A 如何在躁狂症数据集（二分类应答）上实现 Vansteelandt 等方法<span class="pagemark">p.424</span></h2></div><div class="bi"><div class="bi-src"><p><strong>Mania dataset: Vansteelandt et al. method “by hand”</strong></p></div><p id="p424-b5"><strong>躁狂症数据集：Vansteelandt 等方法的“手工”实现</strong><span class="pagemark">p.424</span></p></div><div class="bi"><div class="bi-src"><p>\*The following code will run the Vansteelandt et al. method for the Mania Dataset with binary response;</p></div><p id="p424-b6">\*以下代码将针对带二分类应答的躁狂症数据集运行 Vansteelandt 等方法;<span class="pagemark">p.424</span></p></div><div class="bi"><div class="bi-src"><figcaption>SAS Code Fragment 8.11 Final analysis model to calculate the treatment change from baseline.</figcaption></div><figcaption id="p424-b2001">SAS 代码片段 8.11 用于计算治疗基线变化的最终分析模型。</figcaption></div><div class="bi"><div class="bi-src"><figcaption>Table 8.3 Results for Vansteelandt et al. method for insomnia dataset: least-squares means (LSMEANS) estimate of treatment effects (change from baseline in TST) and the difference between treatments at Visit 5.</figcaption></div><figcaption id="p424-b3001">表 8.3 失眠症数据集上 Vansteelandt 等方法的结果：治疗效应的最小二乘均值（LSMEANS）估计（TST 相对基线的变化值），以及第 5 次访视上两组治疗之差。</figcaption></div><pre id="p425-b2"><code>*Create 100 bootstrap samples with replacement. Each bootstrap sample is the same size as the original data;
+
+ODS LISTING CLOSE;
+PROC SURVEYSELECT DATA=maniah METHOD = urs SAMPSIZE= 1100
+    REP=100 SEED=883960001 OUT=ymrs_boot_samples OUTHITS;
+RUN;
+ODS LISTING;
+
+DATA ymrs_boot_samples;
+    SET ymrs_boot_samples;
+    DROP numberhits;
+RUN;
+
+*Create missingness indicators for each visit rij which take the value 1 if the response is observed and 0 if not;
+
+%MACRO create_missing_indicators();
+    DATA ymrs_boot_samples;
+    SET ymrs_boot_samples;
+    %DO i=1 %TO 5;
+        IF resp_&amp;i NE . THEN r_&amp;i = 1;ELSE r_&amp;i = 0;
+    %END;
+    OUTPUT;
+RUN;
+%mend create_missing_indicators;
+%create_missing_indicators();
+
+*Run logistic regression for each visit;
+
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA=ymrs_boot_samples DESCENDING;
+    CLASS trt resp_0 country;
+    MODEL r_2=base_ymrs resp_0 trt country;
+    BY replicate;
+    OUTPUT OUT=p_2 P=prob_2;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+*if subject was missing at previous visit then delete that observation, probability at Visit 2 is conditional on being observed at Visit 1;
+
+DATA ymrs_boot_temp;
+    SET ymrs_boot_samples;
+    IF r_2 EQ 0 THEN DELETE;
+RUN;</code><span class="pagemark">p.425</span></pre><pre id="p426-b0"><code>394 CLINICAL TRIALS WITH MISSING DATA
+*Estimate the probability of being observed at Visit 3;
+ODS LISTING CLOSE;
+
+PROC LOGISTIC DATA= ymrs_boot_temp DESCENDING;
+    CLASS trt resp_0 resp_1 country;
+    MODEL r_3= base_ymrs resp_0 resp_2 trt country;
+    BY replicate;
+    OUTPUT OUT=p_3 P=prob_3;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+DATA ymrs_boot_temp;
+    SET ymrs_boot_temp;
+    IF r_3 EQ 0 THEN DELETE;
+RUN;
+
+*Estimate the probability of being observed at Visit 4;
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA= ymrs_boot_temp DESCENDING;
+    CLASS resp_0 resp_2 resp_3 trt country;
+    MODEL r_4= base_ymrs resp_0 resp_2 resp_3 trt country;
+    BY replicate;
+    OUTPUT OUT=p_4 P=prob_4;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+*The default model for the final visit doesn&#x27;t converge so instead we
+use baseline values and trt only;
+
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA= ymrs_boot_temp DESCENDING;
+    CLASS resp_0;
+    MODEL r_5= base_ymrs resp_0;
+    BY replicate;
+    OUTPUT OUT=p_5 P=prob_5;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+*Before merging probabilities for each visit first need to sort them;
+
+%MACRO sortdata();
+%DO i = 2 %TO 5;</code><span class="pagemark">p.426</span></pre><pre id="p427-b2"><code>PROC SORT DATA = p_&amp;i;
+    BY replicate subjid trt;
+RUN;
+
+DATA p_&amp;i;
+    SET p_&amp;i;
+    KEEP replicate subjid trt prob_&amp;i;
+RUN;
+%END;
+%MEND sortdata;
+%sortdata();
+
+*Calculate the product of the probabilities of being observed from Visits 1 to j-1;
+
+*PROC LOGISTIC for Visit 1 didn&#x27;t converge so pooled probability is sqrt(prob_2). Perform this calculation;
+
+DATA p_2;
+    SET p_2;
+    prob_2=SQRT(prob_2);
+RUN;
+
+*Start with the probability of being observed at the first visit. The overall probability of being observed at Visit 2 is the probability of being observed at Visit 1*Visit 2 as the data are monotone missing;
+
+DATA overall_probability;
+    SET p_2;
+    prob_1=prob_2;
+    prob_2 = prob_1*prob_2;
+RUN;
+
+*Likewise for Visit 3 the overall probability of being observed at Visit 3 is the probability of being observed at Visit 1*Visit 2*Visit3 as the data are monotone missing;
+
+DATA overall_probability;
+    MERGE overall_probability p_3;
+    BY replicate subjid trt;
+    *prob 2 is now prob_1*prob2;
+    prob_3 = prob_2*prob_3;
+RUN;
+
+*The same applies for visit 4;
+DATA overall_probability;
+    MERGE overall_probability p_4;</code><span class="pagemark">p.427</span></pre><pre id="p428-b0"><code>BY replicate subjid trt;
+ *prob 3 is now prob_1*prob2*prob_3;
+ prob_4 = prob_3*prob_4;
+RUN;
+
+*And also for visit 5;
+DATA overall_probability;
+    MERGE overall_probability p_5;
+    BY replicate subjid trt;
+    *prob 4 is now prob_1*prob2*prob_3*prob_4;
+    prob_5 = prob_4*prob_5;
+RUN;
+
+*Calculate the inverse probability of being observed at each
+%MACRO get_inverse_prob();
+DATA overall_probability;
+SET overall_probability;
+    %DO i = 1 %TO 5;
+        prob_&amp;i = 1/prob_&amp;i;
+    %END;
+RUN;
+%MEND get_inverse_prob;
+%get_inverse_prob();
+
+*Append inverse probabilities to the original dataset;
+PROC SORT DATA=YMRS_BOOT_SAMPLES;
+    BY replicate subjid trt;
+RUN;
+PROC SORT DATA=overall_probability;
+    BY replicate subjid trt;
+RUN;
+
+DATA ymrs_boot_samples;
+    MERGE ymrs_boot_samples overall_probability;
+    BY replicate subjid trt;
+RUN;
+
+*Convert the data back to vertical format;
+DATA ymrs_boot_vert;
+    SET ymrs_boot_samples;
+    %MACRO makevert();
+    %DO i=1 %TO 5;
+        resp=resp_&amp;i;
+            r=r_&amp;i;
+        prob=prob_&amp;i;
+    visit=&amp;i;
+    OUTPUT;
+        DROP resp_&amp;i R_&amp;i prob_&amp;i;</code><span class="pagemark">p.428</span></pre><pre id="p429-b2"><code>%END;
+%MEND makevert;
+%makevert();
+RUN;
+
+*Make sure data are sorted appropriately;
+PROC SORT DATA=ymrs_boot_vert;
+    BY replicate descending trt descending visit;
+RUN;
+
+*Run a weighted GLM (to get the IPW predictions) this model should be based on all variables if dataset has (fully observed) baseline and post-baseline variables;
+
+ODS LISTING CLOSE;
+PROC GLIMMIX DATA=ymrs_boot_vert;
+    CLASS trt visit country;
+    MODEL resp=base_ymrs country trt trt*visit/DIST=binomial LINK=logit;
+    BY replicate;
+    WEIGHT prob;
+    OUTPUT OUT=first_glm_out PRED(ILINK)=pred ;
+RUN;
+ODS LISTING;
+
+*Now take the predicted response from dataset &quot;first_glm_out&quot; and use it as the new response;
+
+PROC SORT DATA=first_glm_out;
+    BY replicate visit subjid;
+RUN;
+
+PROC SORT DATA= ymrs_boot_vert;
+    BY replicate visit subjid;
+RUN;
+
+*set new response to be the predicted response from the previous GLM;
+
+DATA ymrs_boot_vert;
+    MERGE ymrs_boot_vert first_glm_out(keep=pred replicate subjid visit);
+    BY replicate visit subjid;
+    resp=pred;
+    DROP pred;
+RUN;
+
+PROC SORT DATA=ymrs_boot_vert;
+    BY replicate DESCENDING trt DESCENDING visit;
+RUN;</code><span class="pagemark">p.429</span></pre><pre id="p430-b2"><code>*Run the second logistic regression using the predicted probability of being observed obtained from the first logistic regression. To do this, need to use the binomial notation where the probability is the number of successes and 1 is the number of trials;
+
+DATA ymrs_boot_vert;
+    SET ymrs_boot_vert;
+    denom=1;
+RUN;
+
+*Run final analysis model using only the covariates for which coefficient are required (in this case treatment effects are each visit);
+
+ODS LISTING CLOSE;
+PROC GLIMMIX DATA=ymrs_boot_vert;
+    CLASS trt visit;
+    MODEL resp/denom=trt visit trt*visit/DIST=binomial LINK=logit;
+    BY replicate;
+    LSMEANS trt*visit /odds ODDSRATIO CL DIFF=control(&quot;1&quot; &quot;5&quot;);
+    OUTPUT OUT=YMRS_Final_Analysis_out PRED(ILINK)=pred;
+    ODS OUTPUT DIFFS=diffs LSMEANS=lsms;
+RUN;
+QUIT;
+ODS LISTING;
+
+*Calculate overall estimates of mean and standard error of treatment effect at final visit;
+*Dataset &quot;lsms&quot; contains the estimates of the treatment effect for each visit over the 100 bootstrap samples. We are interested in the final visit;
+
+DATA lsms;
+    SET lsms;
+    IF visit NE 5 THEN DELETE;
+RUN;
+
+PROC SORT DATA=lsms;
+    BY trt;
+RUN;
+
+*Get the mean and standard error of estimates over the bootstrap samples to get the overall bootstrapped estimate;
+
+PROC MEANS DATA=lsms;
+    VAR estimate;
+    BY trt;</code><span class="pagemark">p.430</span></pre><pre id="p431-b2"><code>*stddev gives the bootstrap standard error of the overall est
+(this is the same as working out the formula given in section
+See appendix 8.B for proof.;
+OUTPUT OUT=lsm_estimates MEAN=lsm STDDEV=se;
+RUN;
+
+*Show estimates of the difference in the treatment groups;
+DATA diffs;
+    SET diffs;
+    IF visit NE 5 THEN DELETE;
+RUN;
+
+PROC MEANS DATA=diffs;
+    VAR estimate;
+    OUTPUT OUT=trt_diff_estimates MEAN=trt_diff STDDEV=diff_SE;
+RUN;
+
+*calculate the p-value of treatment difference at last visit;
+DATA trt_diff_estimates;
+    SET trt_diff_estimates;
+    t_Value= trt_diff/diff_SE;
+    p_value=(1-probt(abs(t_value),5490))*2;
+RUN;
+
+*odds ratio of estimates;
+DATA lsm_estimates;
+    SET lsm_estimates;
+    or=exp(lsm);
+RUN;
+
+DATA trt_diff_estimates;
+    SET trt_diff_estimates;
+    or =exp(trt_diff);
+RUN;</code><span class="pagemark">p.431</span></pre><div class="bi"><div class="bi-src"><p><strong>Identical implementation via a SAS macro by the authors, available from DIA pages at missingdata.org.uk</strong></p></div><p id="p431-b3"><strong>由作者本人给出的等效 SAS 宏实现，可在 missingdata.org.uk 的 DIA 页面获取</strong><span class="pagemark">p.431</span></p></div><pre id="p431-b4"><code>%INCLUDE &quot;vansteelandt_method.sas&quot;;
+%INCLUDE &quot;VansteelandtSubMacros.sas&quot;;
+%vansteelandt_method(datain=maniav, trtname=trt, subjname=subjid,
+    visname=visit, basecont=%str(base_YMRS), baseclass=%str(country),
+    postclass=%str(),seed=883960001,nboot=100,visit_basecont_5=%str
+    (base_YMRS,visit_baseclass_5=%str(RESP_0),primaryname=resp,
+    analcovarcont=%str(), analcovarclass=%str(),trtref=1,
+    dataout=test_vans_predicted, resout=test_vans_results
+);</code><span class="pagemark">p.431</span></pre><pre id="p432-b0"><code>/\*ASIDE: The following code will show the estimate of the standard error using the formula in section 8.4 is the same as that from using the stddev option in PROC MEANS for the LS means of treatment at the final visit\*/
+
+DATA bootse;
+    MERGE lsm\_estimates (KEEP=trt lsm) lsms;
+    BY trt;
+RUN;
+
+DATA bootse;
+    SET bootse;
+    diff=estimate-lsm;
+    \*to calculate the numerator[$\theta$\hat(b)- $\theta$\hat(.)]^2;
+    diff2=diff\*diff;
+    KEEP trt lsm estimate diff diff2;
+RUN;
+
+PROC MEANS DATA=bootse;
+    VAR diff2;
+    BY trt;
+    \*Calculate $\Sigma_-(b=1)^B[\theta$\hat(b)- $\theta$\hat(.)]^2;\)
+    OUTPUT OUT=lsm\_sum SUM=sumls;
+RUN;
+
+DATA lsm\_sum;
+    SET lsm\_sum;
+    \*Calculate $\Sigma_-(b=1)^B[\theta$\hat(b)- $\theta$\hat(.)]^2/B-1\)
+    B is 10;
+    sumls=sumls/9;
+RUN;
+
+DATA lsm\_sum;
+    SET lsm\_sum;
+\*Calculate the standard error of the estimates [$\Sigma_-(b=1)^B[\theta$\hat(b)- $\theta$\hat(.)]^2/B-1]^1/2;
+    sumls=sqrt(sumls);
+    \*sumls gives the same estimate of the standard error as above in proc means (See dataset &quot;lsm\_estimates&quot;);
+RUN;</code><span class="pagemark">p.432</span></pre><div class="bi"><div class="bi-src"><h2>Appendix 8.B SAS code to calculate estimates from the bootstrapped datasets</h2></div><h2 id="p432-b3">附录 8.B 从自助法数据集计算估计值的 SAS 代码<span class="pagemark">p.432</span></h2></div><div class="bi"><div class="bi-src"><p><strong>Bootstrap SE as per equation in Section 8.4.2.1 are equivalent to PROC MEANS using the option “STDDEV” for mania example</strong></p></div><p id="p432-b4"><strong>就躁狂症示例而言，按 8.4.2.1 节公式计算的自助法 SE 与使用 PROC MEANS 的“STDDEV”选项所得的结果等效</strong><span class="pagemark">p.432</span></p></div><div class="bi"><div class="bi-src"><h2>Appendix 8.C How to implement Vansteelandt et al. method for insomnia dataset</h2></div><h2 id="p433-b2">附录 8.C 如何在失眠症数据集上实现 Vansteelandt 等方法<span class="pagemark">p.433</span></h2></div><div class="bi"><div class="bi-src"><p><strong>Insomnia dataset: Vansteelandt et al. method “by hand” (continuous response)</strong></p></div><p id="p433-b3"><strong>失眠症数据集：Vansteelandt 等方法的“手工”实现（连续型反应）</strong><span class="pagemark">p.433</span></p></div><pre id="p433-b4"><code>*The following code will run the Vansteelandt et al. method for the Mania dataset;</code><span class="pagemark">p.433</span></pre><pre id="p433-b5"><code>Mania dataset;
+
+*Create 100 bootstrap samples with replacement. Each bootstrap sample is the same size as the original data (640 observations);
+
+ODS LISTING CLOSE;
+PROC SURVEYSELECT DATA=sleeph  METHOD = urs SAMPSIZE= 640
+    REP=100 SEED=883960001 OUT=tst_boot_samples OUTHITS;
+RUN;
+ODS LISTING;
+
+DATA tst_boot_samples;
+    SET tst_boot_samples;
+    DROP numberhits;
+RUN;
+
+*Create missingness indicators for each visit Rij which take the value 1 if the response is observed and 0 if not;
+%MACRO create_missing_indicators();
+DATA tst_boot_samples;
+    SET tst_boot_samples;
+    %DO i=1 %TO 5;
+        IF tst_&amp;i NE . THEN r_&amp;i = 1;ELSE r_&amp;i = 0;
+    %END;
+    OUTPUT;
+RUN;
+%MEND create_missing_indicators;
+
+%create_missing_indicators();
+
+*First visit was fully observed and so proc logistic cannot be run, so the probability of being observed at visit 1 is 1 the first logistic regression is for visit 2;
+
+*Run logistic regression for each visit;
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA=tst_boot_samples DESCENDING;
+    CLASS trt;
+    MODEL r_2=tst_0 base_mss trt;
+    BY replicate;
+    OUTPUT OUT=p_2 P=prob_2;</code><span class="pagemark">p.433</span></pre><div class="bi"><div class="bi-src"><h2>402 CLINICAL TRIALS WITH MISSING DATA</h2></div><h2 id="p434-b0">402 临床试验中的缺失数据<span class="pagemark">p.434</span></h2></div><pre id="p434-b1"><code>ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+*if subject was missing at previous visit then c
+probability at visit 3 is conditional on being
+and visit 2;
+
+DATA tst_boot_temp;
+    SET tst_boot_samples;
+    IF r_2 EQ 0 THEN DELETE;
+RUN;
+
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA=tst_boot_temp DESCENDING;
+    CLASS trt;
+    MODEL r_3= tst_0 tst_2 base_mss trt;
+    BY replicate;
+    OUTPUT OUT=p_3 P=prob_3;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+DATA tst_boot_temp;
+    SET tst_boot_temp;
+    IF r_3 EQ 0 THEN DELETE;
+RUN;
+
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA=tst_boot_temp DESCENDING;
+    CLASS trt;
+    MODEL r_4= tst_0 tst_2 tst_3 base_mss trt;
+    BY replicate;
+    OUTPUT OUT=p_4 P=prob_4;
+    ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+DATA tst_boot_temp;
+    SET tst_boot_temp;
+    IF r_4 EQ 0 THEN DELETE;
+RUN;
+
+ODS LISTING CLOSE;
+PROC LOGISTIC DATA=tst_boot_temp DESCENDING;</code><span class="pagemark">p.434</span></pre><pre id="p435-b2"><code>CLASS trt;
+MODEL r_5= tst_0 tst_2 tst_3 tst_4 base_mss trt;
+BY replicate;
+OUTPUT OUT=p_5 P=prob_5;
+ODS OUTPUT CONVERGENCESTATUS =convstat;
+RUN;
+QUIT;
+ODS LISTING;
+
+*Before merging probabilities for each visit first need to sort them;
+
+%MACRO sortdata();
+%DO i = 2 %TO 5;
+PROC SORT DATA = p_&amp;i;
+BY replicate subjid trt;
+RUN;
+
+DATA p_&amp;i;
+SET p_&amp;i;
+KEEP replicate subjid trt prob_&amp;i;
+RUN;
+%END;
+%MEND sortdata;
+%sortdata();
+
+*Calculate the product of the probabilities of being observed from visits 1 to j-1;
+
+*As the first visit was fully observed, give each subject a probability of 1 make a dataset with probabilities 1 for each subject;
+
+DATA p_1;
+SET p_2 (KEEP=replicate subjid trt);
+prob_1=1;
+RUN;
+
+DATA overall_probability;
+MERGE p_1 p_2;
+BY replicate subjid trt;
+*the overall probability of being observed at visit 2 is the probability of being observed at visit 1*visit 2, as the data are monotone missing;
+prob_2 = prob_1*prob_2;
+RUN;
+
+*Likewise for visit 3 the overall probability of being observed at visit 3 is the probability of being observed at visit 1*visit 2*visit3 as the data are monotone missing;</code><span class="pagemark">p.435</span></pre><pre id="p436-b1"><code>DATA overall_probability;
+    MERGE overall_probability p_3;
+    BY replicate subjid trt;
+    *prob 2 is now prob_1*prob2;
+    prob_3 = prob_2*prob_3;
+RUN;
+
+*The same applies for visit 4;
+DATA overall_probability;
+    MERGE overall_probability p_4;
+    BY replicate subjid trt;
+    *prob 3 is now prob_1*prob2*prob_3;
+    prob_4 = prob_3*prob_4;
+RUN;
+
+*And also for visit 5;
+DATA overall_probability;
+    MERGE overall_probability p_5;
+    BY replicate subjid trt;
+    *prob 4 is now prob_1*prob2*prob_3*prob_4;
+    prob_5 = prob_4*prob_5;
+RUN;
+
+*Calculate the inverse probability of being observed at ea
+
+%MACRO get_inverse_prob();
+DATA overall_probability;
+SET overall_probability;
+    %DO i = 1 %TO 5;
+        prob_&amp;i = 1/prob_&amp;i;
+    %END;
+RUN;
+%MEND get_inverse_prob;
+%get_inverse_prob();
+
+*Append inverse probabilities to the original dataset;
+
+PROC SORT DATA=tst_boot_samples;
+    BY replicate subjid trt;
+RUN;
+PROC SORT DATA=overall_probability;
+    BY replicate subjid trt;
+RUN;
+DATA tst_boot_samples;
+    MERGE tst_boot_samples overall_probability;
+    BY replicate subjid trt;
+RUN;</code><span class="pagemark">p.436</span></pre><pre id="p437-b2"><code>*Convert the data back to vertical format;
+
+DATA tst_boot_vert;
+  SET tst_boot_samples;
+  %MACRO makevert();
+    %DO i=1 %TO 5;
+      tst=tst_&amp;i;
+        r=r_&amp;i;
+        prob=prob_&amp;i;
+      visit=&amp;i;
+      OUTPUT;
+      DROP tst_&amp;i r_&amp;i prob_&amp;i;
+    %END;
+  %MEND makevert;
+  %makevert();
+RUN;
+
+*Make sure data are sorted appropriately;
+
+PROC SORT DATA=tst_boot_vert;
+  BY replicate descending trt descending visit;
+RUN;
+
+*The response of interest is the change from baseline;
+DATA tst_boot_vert;
+  SET tst_boot_vert;
+  tstc= tst - tst_0;
+RUN;
+
+*Run a weighted GLM (to get the IPW predictions) this model should be based on all variables if dataset has (fully observed) baseline and post-baseline variables;
+
+ODS LISTING CLOSE;
+PROC MIXED DATA= tst_boot_vert ORDER=data;
+  CLASS trt visit;
+  MODEL tstc=base_mss trt visit trt*visit/SOLUTION OUTP=first_glm_out;
+  BY replicate;
+  WEIGHT prob;
+RUN;
+QUIT;
+ODS LISTING;
+
+*Now take the predicted response from dataset &quot;first_glm_out&quot; and use it as the new response;
+
+PROC SORT DATA=first_glm_out;
+  BY replicate visit subjid;
+RUN;</code><span class="pagemark">p.437</span></pre><div class="bi"><div class="bi-src"><h2>406 CLINICAL TRIALS WITH MISSING DATA</h2></div><h2 id="p438-b0">406 临床试验中的缺失数据<span class="pagemark">p.438</span></h2></div><pre id="p438-b1"><code>PROC SORT DATA=tst_boot_vert;
+    BY replicate visit subjid;
+RUN;
+
+*set new response to be the predicted response from the previous GLM;
+
+DATA tst_boot_vert;
+    MERGE tst_boot_vert first_glm_out(keep=pred replicate subjid visit);
+    BY replicate visit subjid;
+    tstc=pred;
+    DROP pred;
+RUN;
+
+PROC SORT DATA=tst_boot_vert;
+    BY replicate DESCENDING trt DESCENDING visit;
+RUN;
+
+*Run final analysis model using only the covariates for which coefficient are required (in this case treatment effects are each visit);
+
+ODS LISTING CLOSE;
+PROC MIXED DATA=tst_boot_vert order=data;
+    CLASS trt visit;
+    MODEL tstc= base_mss trt visit trt*visit /SOLUTION
+    OUTP=final_analysis_out;
+    BY replicate;
+    LSMEANS trt*visit /CL DIFF=control(&quot;1&quot; &quot;5&quot;);
+    ODS OUTPUT DIFFS=diffs LSMEANS=lsms;
+RUN;
+QUIT;
+ODS LISTING;
+
+*Get overall estimates of mean and variance of treatment effect at final visit;
+
+*Dataset &quot;lsms&quot; contains the estimates of the treatment effect for each visit over the 100 bootstrap samples. We are interested in the final visit;
+
+DATA lsms;
+    SET lsms;
+    IF visit NE 5 THEN DELETE;
+RUN;
+
+PROC SORT DATA=lsms;
+    BY trt;
+RUN;</code><span class="pagemark">p.438</span></pre><pre id="p439-b2"><code>*Get the mean and standard error of estimates over the bootstrap samples to get the overall bootstrapped estimate;
+
+PROC MEANS DATA=lsms;
+    VAR estimate;
+    BY trt;
+    *stddev gives the bootstrap standard error of the overall estimate
+    (this is the exact same as working out the formula given in section 8.4) See appendix 8.B for proof.;
+    OUTPUT OUT=lsm_estimates MEAN=lsm STDDEV=se;
+RUN;
+
+*Show estimates of the difference in the treatment groups;
+
+DATA diffs;
+    SET diffs;
+    IF visit NE 5 THEN DELETE;
+RUN;
+
+PROC MEANS DATA=diffs;
+    VAR estimate;
+    OUTPUT OUT=trt_diff_estimates MEAN=trt_diff STDDEV=diff_SE;
+RUN;
+
+*calculate the p-value of treatment difference at last visit;
+
+DATA trt_diff_estimates;
+    SET trt_diff_estimates;
+    t_Value= trt_diff/diff_SE;
+    p_value=(1-probt(abs(t_value),5490))*2;
+RUN;
+
+PROC CONTENTS DATA = trt_diff_estimates; RUN;</code><span class="pagemark">p.439</span></pre><div class="bi"><div class="bi-src"><p><strong>Identical implementation via a SAS macro by the authors, available from DIA pages at missingdata.org.uk</strong></p></div><p id="p439-b3"><strong>由作者本人给出的等效 SAS 宏实现，可在 missingdata.org.uk 的 DIA 页面获取</strong><span class="pagemark">p.439</span></p></div><pre id="p439-b4"><code>%INCLUDE &quot;vansteelandt_method.sas&quot;;
+%INCLUDE &quot;VansteelandtSubMacros.sas&quot;;
+%vansteelandt_method(
+    datain=sleepv, trtname=trt, subjname=subjid, visname=visit,
+    basecont=%str(base_mss),   seed=883960001, nboot=100,debug=0,
+    primaryname=tst, analcovarcont=%str(base_mss), trtref=1,
+    dataout=Sleep_vans_predicted, resout=Sleep_vans_results
+);</code><span class="pagemark">p.439</span></pre><h3 id="p440-b2">References<span class="pagemark">p.440</span></h3><p id="p440-b3">Carpenter JR, Kenward MG (2006) A comparison of multiple imputation and doubly robust estimation for analyses with missing data. Journal of the Royal Statistical Society Series A 169: 571–584.<span class="pagemark">p.440</span></p><p id="p440-b4">Daniel R, Kenward MG (2012) A method for increasing the robustness of multiple imputation. Computational Statistics and Data Analysis 56: 1624–1643.<span class="pagemark">p.440</span></p><p id="p440-b5">Efron B, Tibshirani RJ (1993) An Introduction to the Bootstrap. Chapman and Hall/CRC, Boca Raton, FL.<span class="pagemark">p.440</span></p><p id="p440-b6">Freund RJ, Wilson WJ, Sa P (2006) Regression Analysis: Statistical Modelling of a Response Variable. Academic Press, San Diego, CA.<span class="pagemark">p.440</span></p><p id="p440-b7">Kang JDY, Schafer JL (2007) Demystifying double robustness: a comparison of alternative strategies for estimating a population mean from incomplete data. Statistical Science 22(4): 523–539.<span class="pagemark">p.440</span></p><p id="p440-b8">Molenberghs G, Kenward MG (2007) Missing Data in Clinical Studies. John Wiley &amp; Sons Ltd., West Sussex.<span class="pagemark">p.440</span></p><p id="p440-b9">Robins J, Rotnitzky A, Zhao L (1994) Estimation of regression coefficients when some regressors are not always observed. Journal of the American Statistical Association 89(427): 846–866.<span class="pagemark">p.440</span></p><p id="p440-b10">Tchetgen E (2009) A simple implementation of doubly robust estimation in logistic regression with covariates missing at random. Journal of Epidemiology 20: 391–394.<span class="pagemark">p.440</span></p><p id="p440-b11">Teshome B, Molenberghs G, Sotto C, Kenward MG (2011) Doubly robust and multipleimputation-based generalized estimating equations. Journal of Biopharmaceutical Statistics 21: 202–225.<span class="pagemark">p.440</span></p><p id="p440-b12">Vansteelandt S, Carpenter J, Kenward MG (2010) Analysis of incomplete data using inverse probability weighting and doubly robust estimators. Methodology: European Journal of Research Methods for the Behavioral and Social Sciences 6(1): 37–48.<span class="pagemark">p.440</span></p><h3 id="p440-b13">Table of SAS Code Fragments<span class="pagemark">p.440</span></h3><p id="p440-b14">8.1 Take a bootstrap sample.<span class="pagemark">p.440</span></p><p id="p440-b15">8.2 Simple macro to create missingness indicators.<span class="pagemark">p.440</span></p><p id="p440-b16">8.3 Code to calculate the probability of being observed at the first visit.<span class="pagemark">p.440</span></p><p id="p440-b17">8.4 Code to calculate the probability of being observed at the first or the second visit.<span class="pagemark">p.440</span></p><p id="p440-b18">8.5 Code to calculate the unconditional probability of being observed at each visit.<span class="pagemark">p.440</span></p><p id="p440-b19">8.6 Calculate the inverse probability of being observed.<span class="pagemark">p.440</span></p><p id="p440-b20">8.7 Convert the dataset to vertical format and run the weighted imputation model.<span class="pagemark">p.440</span></p><p id="p440-b21">8.8 Set the predicted outcome from the imputation model as the new response and run the final analysis model.<span class="pagemark">p.440</span></p><p id="p440-b22">8.9 Use LSMEANS to get the treatment effect at the final visit for each bootstrap sample and PROC MEANS to get the overall estimate of treatment effect.<span class="pagemark">p.440</span></p><p id="p440-b23">8.10 Imputation model for each bootstrap sample.<span class="pagemark">p.440</span></p><p id="p440-b24">8.11 Final analysis model to calculate the treatment change from baseline.<span class="pagemark">p.440</span></p>
+<hr>
+<p class="meta"><a href="index.html">← 返回总目录</a></p>
+</main>
+</div></body></html>
