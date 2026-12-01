@@ -1,0 +1,967 @@
+[
+  {
+    "chapter": 1,
+    "title": "预备知识",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter07.html",
+    "source_page_labels": "25–34",
+    "tutorial": "course/chapter-01.html",
+    "english_title": "PRELIMINARIES",
+    "source_page_label_kind": "html_page_mark",
+    "verified_pdf_pages": {
+      "start": 25,
+      "end": 34,
+      "numbering": "1-based file page order",
+      "verified_on": "2026-10-17"
+    },
+    "legacy_tutorial": "chapter-01.html",
+    "legacy_tutorial_markdown": "chapter-01.md",
+    "tutorial_source": "course/chapter-01.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources.html",
+      "reading": "完整重读中文译文；按需回查英文与PDF；历史中英通读核验记录保留",
+      "original_figures": 1,
+      "interactive_labs": 3,
+      "answered_exercises": 8
+    }
+  },
+  {
+    "chapter": 2,
+    "title": "作为研究的临床试验",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter08.html",
+    "source_page_labels": "35–64",
+    "tutorial": "course/chapter-02.html",
+    "english_title": "CLINICAL TRIALS AS RESEARCH",
+    "source_page_label_kind": "html_page_mark",
+    "material_verification": {
+      "reviewed_on": "2026-10-17",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_text_pages": [
+        45,
+        55,
+        56,
+        57,
+        58
+      ],
+      "pdf_image_pages": [
+        56,
+        57,
+        58
+      ],
+      "record": "maintenance/核验记录-02-04.html"
+    },
+    "legacy_tutorial": "chapter-02.html",
+    "legacy_tutorial_markdown": "chapter-02.md",
+    "tutorial_source": "course/chapter-02.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources.html",
+      "reading": "完整重读中文译文；按需回查英文与PDF；历史中英通读核验记录保留",
+      "original_figures": 3,
+      "interactive_labs": 3,
+      "answered_exercises": 8
+    }
+  },
+  {
+    "chapter": 3,
+    "title": "临床试验为何符合伦理",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter09.html",
+    "source_page_labels": "65–104",
+    "tutorial": "course/chapter-03.html",
+    "english_title": "WHY CLINICAL TRIALS ARE ETHICAL",
+    "source_page_label_kind": "html_page_mark",
+    "material_verification": {
+      "reviewed_on": "2026-10-17",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_text_pages": [
+        67,
+        79,
+        80,
+        82,
+        83,
+        86,
+        89,
+        90,
+        97,
+        102
+      ],
+      "pdf_image_pages": [
+        79,
+        89,
+        102
+      ],
+      "record": "maintenance/核验记录-02-04.html"
+    },
+    "legacy_tutorial": "chapter-03.html",
+    "legacy_tutorial_markdown": "chapter-03.md",
+    "tutorial_source": "course/chapter-03.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources.html",
+      "reading": "完整重读中文译文；按需回查英文与PDF；历史中英通读核验记录保留",
+      "original_figures": 1,
+      "interactive_labs": 2,
+      "answered_exercises": 8
+    }
+  },
+  {
+    "chapter": 4,
+    "title": "临床试验的情境",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter10.html",
+    "source_page_labels": "105–148",
+    "tutorial": "course/chapter-04.html",
+    "english_title": "CONTEXTS FOR CLINICAL TRIALS",
+    "source_page_label_kind": "html_page_mark",
+    "material_verification": {
+      "reviewed_on": "2026-10-17",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_text_pages": [
+        105,
+        108,
+        112,
+        113,
+        123,
+        137,
+        138,
+        139,
+        140,
+        141,
+        143,
+        144,
+        145,
+        146,
+        148
+      ],
+      "pdf_image_pages": [
+        108,
+        138,
+        139,
+        140,
+        141
+      ],
+      "record": "maintenance/核验记录-02-04.html"
+    },
+    "legacy_tutorial": "chapter-04.html",
+    "legacy_tutorial_markdown": "chapter-04.md",
+    "tutorial_source": "course/chapter-04.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources.html",
+      "reading": "完整重读中文译文；按需回查英文与PDF；历史中英通读核验记录保留",
+      "original_figures": 4,
+      "interactive_labs": 4,
+      "answered_exercises": 10
+    }
+  },
+  {
+    "chapter": 5,
+    "title": "测量",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter11.html",
+    "source_page_labels": "149–181",
+    "tutorial": "course/chapter-05.html",
+    "english_title": "MEASUREMENT",
+    "source_page_label_kind": "html_page_mark",
+    "material_verification": {
+      "reviewed_on": "2026-10-17",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_image_pages": [
+        152,
+        153,
+        158,
+        159,
+        161,
+        162,
+        164,
+        165,
+        174,
+        175,
+        179,
+        180
+      ],
+      "pdf_text_pages": [],
+      "record": "maintenance/核验记录-05-08.html",
+      "r_script": "code/chapter-05.R",
+      "r_executed": true,
+      "r_version": "4.6.0",
+      "html_verification": "static structure and local links; no browser visual preview"
+    },
+    "legacy_tutorial": "chapter-05.html",
+    "legacy_tutorial_markdown": "chapter-05.md",
+    "tutorial_source": "course/chapter-05.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-05-09.html",
+      "reading": "完整中文重读；重点英文和PDF选页核对",
+      "original_images": 8,
+      "interactive_labs": 4,
+      "answered_exercises": 10,
+      "r_script": "course/code/chapter-05-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 6,
+    "title": "随机误差与偏倚",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter12.html",
+    "source_page_labels": "182–205",
+    "tutorial": "course/chapter-06.html",
+    "english_title": "RANDOM ERROR AND BIAS",
+    "source_page_label_kind": "html_page_mark",
+    "material_verification": {
+      "reviewed_on": "2026-10-17",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_image_pages": [
+        190,
+        194,
+        200,
+        201,
+        203,
+        204
+      ],
+      "pdf_text_pages": [],
+      "record": "maintenance/核验记录-05-08.html",
+      "r_script": "code/chapter-06.R",
+      "r_executed": true,
+      "r_version": "4.6.0",
+      "html_verification": "static structure and local links; no browser visual preview"
+    },
+    "legacy_tutorial": "chapter-06.html",
+    "legacy_tutorial_markdown": "chapter-06.md",
+    "tutorial_source": "course/chapter-06.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-05-09.html",
+      "reading": "完整中文重读；重点英文和PDF选页核对",
+      "original_images": 3,
+      "interactive_labs": 5,
+      "answered_exercises": 10,
+      "r_script": "course/code/chapter-06-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 7,
+    "title": "统计学视角",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter13.html",
+    "source_page_labels": "206–224",
+    "tutorial": "course/chapter-07.html",
+    "english_title": "STATISTICAL PERSPECTIVES",
+    "source_page_label_kind": "html_page_mark",
+    "material_verification": {
+      "reviewed_on": "2026-10-17",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_image_pages": [
+        212,
+        217,
+        218,
+        220,
+        221
+      ],
+      "pdf_text_pages": [
+        212,
+        218
+      ],
+      "record": "maintenance/核验记录-05-08.html",
+      "r_script": "code/chapter-07.R",
+      "r_executed": true,
+      "r_version": "4.6.0",
+      "html_verification": "static structure and local links; no browser visual preview"
+    },
+    "legacy_tutorial": "chapter-07.html",
+    "legacy_tutorial_markdown": "chapter-07.md",
+    "tutorial_source": "course/chapter-07.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-05-09.html",
+      "reading": "完整中文重读；重点英文和PDF选页核对",
+      "original_images": 3,
+      "interactive_labs": 4,
+      "answered_exercises": 10,
+      "r_script": "course/code/chapter-07-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 8,
+    "title": "临床试验中的实验设计",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter14.html",
+    "source_page_labels": "225–257",
+    "tutorial": "course/chapter-08.html",
+    "english_title": "EXPERIMENT DESIGN IN CLINICAL TRIALS",
+    "source_page_label_kind": "html_page_mark",
+    "material_verification": {
+      "reviewed_on": "2026-10-17",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_image_pages": [
+        229,
+        237,
+        240,
+        244,
+        245,
+        246,
+        253
+      ],
+      "pdf_text_pages": [
+        245,
+        246,
+        247
+      ],
+      "record": "maintenance/核验记录-05-08.html",
+      "r_script": "code/chapter-08.R",
+      "r_executed": true,
+      "r_version": "4.6.0",
+      "html_verification": "static structure and local links; no browser visual preview"
+    },
+    "legacy_tutorial": "chapter-08.html",
+    "legacy_tutorial_markdown": "chapter-08.md",
+    "tutorial_source": "course/chapter-08.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-05-09.html",
+      "reading": "完整中文重读；重点英文和PDF选页核对",
+      "original_images": 4,
+      "interactive_labs": 4,
+      "answered_exercises": 10,
+      "r_script": "course/code/chapter-08-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 9,
+    "title": "试验队列",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter15.html",
+    "source_page_labels": "258–279",
+    "tutorial": "course/chapter-09.html",
+    "english_title": "TRIAL COHORTS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-09.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-05-09.html",
+      "reading": "完整中文重读；重点英文和PDF选页核对",
+      "original_images": 4,
+      "interactive_labs": 4,
+      "answered_exercises": 10,
+      "r_script": "course/code/chapter-09-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 10,
+    "title": "开发范式",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter16.html",
+    "source_page_labels": "280–302",
+    "tutorial": "course/chapter-10.html",
+    "english_title": "DEVELOPMENT PARADIGMS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-10.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-10-15.html",
+      "reading": "完整中文逐章阅读；重点英文及PDF选页核对",
+      "interactive_labs": 3,
+      "original_images": 2,
+      "answered_exercises": 8,
+      "r_script": "course/code/chapter-10-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 11,
+    "title": "转化性临床试验",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter17.html",
+    "source_page_labels": "303–330",
+    "tutorial": "course/chapter-11.html",
+    "english_title": "TRANSLATIONAL CLINICAL TRIALS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-11.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-10-15.html",
+      "reading": "完整中文逐章阅读；重点英文及PDF选页核对",
+      "interactive_labs": 3,
+      "original_images": 3,
+      "answered_exercises": 8,
+      "r_script": "course/code/chapter-11-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 12,
+    "title": "早期开发与剂量探索",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter18.html",
+    "source_page_labels": "331–376",
+    "tutorial": "course/chapter-12.html",
+    "english_title": "EARLY DEVELOPMENT AND DOSE FINDING",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-12.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-10-15.html",
+      "reading": "完整中文逐章阅读；重点英文及PDF选页核对",
+      "interactive_labs": 5,
+      "original_images": 4,
+      "answered_exercises": 10,
+      "r_script": "course/code/chapter-12-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 13,
+    "title": "中期开发",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter19.html",
+    "source_page_labels": "377–401",
+    "tutorial": "course/chapter-13.html",
+    "english_title": "MIDDLE DEVELOPMENT",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-13.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-10-15.html",
+      "reading": "完整中文逐章阅读；重点英文及PDF选页核对",
+      "interactive_labs": 4,
+      "original_images": 2,
+      "answered_exercises": 8,
+      "r_script": "course/code/chapter-13-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 14,
+    "title": "比较性试验",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter20.html",
+    "source_page_labels": "402–418",
+    "tutorial": "course/chapter-14.html",
+    "english_title": "COMPARATIVE TRIALS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-14.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-10-15.html",
+      "reading": "完整中文逐章阅读；重点英文及PDF选页核对",
+      "interactive_labs": 4,
+      "original_images": 4,
+      "answered_exercises": 8,
+      "r_script": "course/code/chapter-14-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 15,
+    "title": "自适应设计特征",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter21.html",
+    "source_page_labels": "419–433",
+    "tutorial": "course/chapter-15.html",
+    "english_title": "ADAPTIVE DESIGN FEATURES",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-15.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-10-15.html",
+      "reading": "完整中文逐章阅读；重点英文及PDF选页核对",
+      "interactive_labs": 5,
+      "original_images": 2,
+      "answered_exercises": 8,
+      "r_script": "course/code/chapter-15-course.R",
+      "r_executed": true
+    }
+  },
+  {
+    "chapter": 16,
+    "title": "精密度、样本量与检验效能",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter22.html",
+    "source_page_labels": "434–506",
+    "tutorial": "course/chapter-16.html",
+    "english_title": "PRECISION, SAMPLE SIZE, AND POWER",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-16.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-16-20.html",
+      "reading": "完整中文正文；关键英文与PDF选页核对，非完整英文/PDF通读",
+      "teaching_priority": "增加逐节讲解、推导、案例与条件；练习精简为3项",
+      "original_figures": 3,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 18898
+    }
+  },
+  {
+    "chapter": 17,
+    "title": "治疗分配",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter23.html",
+    "source_page_labels": "507–535",
+    "tutorial": "course/chapter-17.html",
+    "english_title": "TREATMENT ALLOCATION",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-17.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-16-20.html",
+      "reading": "完整中文正文；关键英文与PDF选页核对，非完整英文/PDF通读",
+      "teaching_priority": "增加逐节讲解、推导、案例与条件；练习精简为3项",
+      "original_figures": 3,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 12707
+    }
+  },
+  {
+    "chapter": 18,
+    "title": "治疗效应的监查",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter24.html",
+    "source_page_labels": "536–586",
+    "tutorial": "course/chapter-18.html",
+    "english_title": "MONITORING TREATMENT EFFECTS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-18.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-16-20.html",
+      "reading": "完整中文正文；关键英文与PDF选页核对，非完整英文/PDF通读",
+      "teaching_priority": "增加逐节讲解、推导、案例与条件；练习精简为3项",
+      "original_figures": 4,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 14986
+    }
+  },
+  {
+    "chapter": 19,
+    "title": "受试者与事件的计数",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter25.html",
+    "source_page_labels": "587–600",
+    "tutorial": "course/chapter-19.html",
+    "english_title": "COUNTING SUBJECTS AND EVENTS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-19.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-16-20.html",
+      "reading": "完整中文正文；关键英文与PDF选页核对，非完整英文/PDF通读",
+      "teaching_priority": "增加逐节讲解、推导、案例与条件；练习精简为3项",
+      "original_figures": 2,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 10147
+    }
+  },
+  {
+    "chapter": 20,
+    "title": "临床效应的估计",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter26.html",
+    "source_page_labels": "601–662",
+    "tutorial": "course/chapter-20.html",
+    "english_title": "ESTIMATING CLINICAL EFFECTS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-20.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-16-20.html",
+      "reading": "完整中文正文；关键英文与PDF选页核对，非完整英文/PDF通读",
+      "teaching_priority": "增加逐节讲解、推导、案例与条件；练习精简为3项",
+      "original_figures": 5,
+      "interactive_labs": 3,
+      "answered_exercises": 3,
+      "main_text_characters": 20083
+    }
+  },
+  {
+    "chapter": 21,
+    "title": "临床试验结果的推广",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter27.html",
+    "source_page_labels": "663–674",
+    "tutorial": "course/chapter-21.html",
+    "english_title": "GENERALIZING RESULTS FROM CLINICAL TRIALS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-21.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-21-25.html",
+      "reading": "完整中文译文阅读；关键英文与PDF选页核对；按课程设计以原生HTML为正文源",
+      "original_figures": 3,
+      "interactive_labs": 1,
+      "answered_exercises": 3,
+      "main_text_characters": 8188
+    },
+    "material_verification": {
+      "record": "maintenance/verification-21-25.json",
+      "reviewed_on": "2026-10-18",
+      "reading": "完整中文译文；必要英文核对",
+      "pdf_numbering": "1-based file page order",
+      "scope": "selected pages only"
+    }
+  },
+  {
+    "chapter": 22,
+    "title": "预后因素分析",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter28.html",
+    "source_page_labels": "675–701",
+    "tutorial": "course/chapter-22.html",
+    "english_title": "PROGNOSTIC FACTOR ANALYSES",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-22.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-21-25.html",
+      "reading": "完整中文译文阅读；关键英文与PDF选页核对；按课程设计以原生HTML为正文源",
+      "original_figures": 6,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 13002
+    },
+    "material_verification": {
+      "record": "maintenance/verification-21-25.json",
+      "reviewed_on": "2026-10-18",
+      "reading": "完整中文译文；必要英文核对",
+      "pdf_numbering": "1-based file page order",
+      "scope": "selected pages only"
+    }
+  },
+  {
+    "chapter": 23,
+    "title": "析因设计",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter29.html",
+    "source_page_labels": "702–713",
+    "tutorial": "course/chapter-23.html",
+    "english_title": "FACTORIAL DESIGNS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-23.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-21-25.html",
+      "reading": "完整中文译文阅读；关键英文与PDF选页核对；按课程设计以原生HTML为正文源",
+      "original_figures": 1,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 7973
+    },
+    "material_verification": {
+      "record": "maintenance/verification-21-25.json",
+      "reviewed_on": "2026-10-18",
+      "reading": "完整中文译文；必要英文核对",
+      "pdf_numbering": "1-based file page order",
+      "scope": "selected pages only"
+    }
+  },
+  {
+    "chapter": 24,
+    "title": "交叉设计",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter30.html",
+    "source_page_labels": "714–726",
+    "tutorial": "course/chapter-24.html",
+    "english_title": "CROSSOVER DESIGNS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-24.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-21-25.html",
+      "reading": "完整中文译文阅读；关键英文与PDF选页核对；按课程设计以原生HTML为正文源",
+      "original_figures": 2,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 7957
+    },
+    "material_verification": {
+      "record": "maintenance/verification-21-25.json",
+      "reviewed_on": "2026-10-18",
+      "reading": "完整中文译文；必要英文核对",
+      "pdf_numbering": "1-based file page order",
+      "scope": "selected pages only"
+    }
+  },
+  {
+    "chapter": 25,
+    "title": "运行特性",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter31.html",
+    "source_page_labels": "727–741",
+    "tutorial": "course/chapter-25.html",
+    "english_title": "OPERATING CHARACTERISTICS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-25.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-21-25.html",
+      "reading": "完整中文译文阅读；关键英文与PDF选页核对；按课程设计以原生HTML为正文源",
+      "original_figures": 2,
+      "interactive_labs": 4,
+      "answered_exercises": 3,
+      "main_text_characters": 10132
+    },
+    "material_verification": {
+      "record": "maintenance/verification-21-25.json",
+      "reviewed_on": "2026-10-18",
+      "reading": "完整中文译文；必要英文核对",
+      "pdf_numbering": "1-based file page order",
+      "scope": "selected pages only"
+    }
+  },
+  {
+    "chapter": 26,
+    "title": "荟萃分析",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter32.html",
+    "source_page_labels": "742–750",
+    "tutorial": "course/chapter-26.html",
+    "english_title": "META-ANALYSES",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-26.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-26.html",
+      "reading": "完整中英对照通读，PDF选页核验",
+      "original_figures": 2,
+      "interactive_labs": 3,
+      "answered_exercises": 3,
+      "main_text_characters": 13213
+    },
+    "material_verification": {
+      "record": "maintenance/verification-26.json",
+      "reviewed_on": "2026-10-18",
+      "reading": "complete Chinese and English chapter",
+      "pdf_text_pages": [
+        747,
+        748,
+        750
+      ],
+      "pdf_image_pages": [
+        747,
+        748
+      ],
+      "pdf_numbering": "1-based file page order"
+    }
+  },
+  {
+    "chapter": 27,
+    "title": "报告与作者署名",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter33.html",
+    "source_page_labels": "751–772",
+    "tutorial": "course/chapter-27.html",
+    "english_title": "REPORTING AND AUTHORSHIP",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-27.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-27.html",
+      "reading": "完整中英内容阅读，关键表格与规范引文PDF选页核验",
+      "original_figures": 3,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 17525
+    },
+    "material_verification": {
+      "record": "maintenance/verification-27.json",
+      "reviewed_on": "2026-10-18",
+      "reading": "complete Chinese and English chapter",
+      "pdf_rendered_pages_viewed": [
+        757,
+        758,
+        759,
+        764,
+        767,
+        768,
+        771
+      ],
+      "pdf_numbering": "1-based file page order"
+    }
+  },
+  {
+    "chapter": 28,
+    "title": "临床研究中的不端行为与欺诈",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter34.html",
+    "source_page_labels": "773–797",
+    "tutorial": "course/chapter-28.html",
+    "english_title": "MISCONDUCT AND FRAUD IN CLINICAL RESEARCH",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-28.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-28-30.html",
+      "reading": "完整中文与英文内容阅读；PDF核验范围见来源记录",
+      "original_figures": 1,
+      "interactive_labs": 1,
+      "answered_exercises": 3,
+      "main_text_characters": 10587
+    },
+    "material_verification": {
+      "reviewed_on": "2026-10-18",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_text_pages": [
+        777,
+        778,
+        795,
+        796
+      ],
+      "pdf_image_pages": [
+        778,
+        795
+      ],
+      "record": "maintenance/sources-28-30.html"
+    }
+  },
+  {
+    "chapter": 29,
+    "title": "新冠疫情大流行中的临床试验",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter35.html",
+    "source_page_labels": "798–824",
+    "tutorial": "course/chapter-29.html",
+    "english_title": "CLINICAL TRIALS IN THE COVID-19 PANDEMIC",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-29.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-28-30.html",
+      "reading": "完整中文与英文内容阅读；PDF核验范围见来源记录",
+      "original_figures": 3,
+      "interactive_labs": 3,
+      "answered_exercises": 3,
+      "main_text_characters": 13266
+    },
+    "material_verification": {
+      "reviewed_on": "2026-10-18",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_text_pages": [
+        801,
+        802,
+        803,
+        804,
+        805,
+        812,
+        822
+      ],
+      "pdf_image_pages": [
+        801,
+        802,
+        803,
+        805,
+        812
+      ],
+      "record": "maintenance/sources-28-30.html"
+    }
+  },
+  {
+    "chapter": 30,
+    "title": "真实世界临床试验",
+    "source_html": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter36.html",
+    "source_page_labels": "825–830",
+    "tutorial": "course/chapter-30.html",
+    "english_title": "REAL-WORLD CLINICAL TRIALS",
+    "source_page_label_kind": "html_page_mark",
+    "tutorial_source": "course/chapter-30.html",
+    "tutorial_format": "native_html_course",
+    "course_revision": {
+      "version": 2,
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-28-30.html",
+      "reading": "完整中文与英文内容阅读；PDF核验范围见来源记录",
+      "original_figures": 0,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 8350
+    },
+    "material_verification": {
+      "reviewed_on": "2026-10-18",
+      "bilingual_reading": "complete",
+      "pdf_numbering": "1-based file page order",
+      "pdf_text_pages": [],
+      "pdf_image_pages": [],
+      "record": "maintenance/sources-28-30.html"
+    }
+  }
+]

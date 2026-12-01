@@ -1,0 +1,213 @@
+{
+  "book": "An Introduction to Categorical Data Analysis",
+  "edition": 3,
+  "pdf_physical_page_count": 390,
+  "page_rule": "正文和后置材料：PDF physical page = printed Arabic page + 15；译稿页头数字为 PDF 物理页标记。",
+  "materials": [
+    {
+      "html": "chapter01.html",
+      "kind": "front_matter",
+      "title": "封面",
+      "pdf_physical_start": 1,
+      "pdf_physical_end": 2,
+      "printed_range": null
+    },
+    {
+      "html": "chapter02.html",
+      "kind": "front_matter",
+      "title": "丛书页",
+      "pdf_physical_start": 3,
+      "pdf_physical_end": 3,
+      "printed_range": null
+    },
+    {
+      "html": "chapter03.html",
+      "kind": "front_matter",
+      "title": "扉页",
+      "pdf_physical_start": 4,
+      "pdf_physical_end": 4,
+      "printed_range": null
+    },
+    {
+      "html": "chapter04.html",
+      "kind": "front_matter",
+      "title": "版权页",
+      "pdf_physical_start": 5,
+      "pdf_physical_end": 5,
+      "printed_range": null
+    },
+    {
+      "html": "chapter05.html",
+      "kind": "contents",
+      "title": "目录",
+      "pdf_physical_start": 6,
+      "pdf_physical_end": 9,
+      "printed_range": "v–viii"
+    },
+    {
+      "html": "chapter06.html",
+      "kind": "preface",
+      "title": "前言",
+      "pdf_physical_start": 10,
+      "pdf_physical_end": 13,
+      "printed_range": "ix–xii"
+    },
+    {
+      "html": "chapter07.html",
+      "kind": "front_matter",
+      "title": "配套网站说明",
+      "pdf_physical_start": 14,
+      "pdf_physical_end": 15,
+      "printed_range": "xiii–xiv"
+    },
+    {
+      "html": "chapter08.html",
+      "kind": "chapter",
+      "source_chapter": 1,
+      "title": "Introduction",
+      "pdf_physical_start": 16,
+      "pdf_physical_end": 39,
+      "printed_range": "1–24"
+    },
+    {
+      "html": "chapter09.html",
+      "kind": "chapter",
+      "source_chapter": 2,
+      "title": "Analyzing Contingency Tables",
+      "pdf_physical_start": 40,
+      "pdf_physical_end": 79,
+      "printed_range": "25–64"
+    },
+    {
+      "html": "chapter10.html",
+      "kind": "chapter",
+      "source_chapter": 3,
+      "title": "Generalized Linear Models",
+      "pdf_physical_start": 80,
+      "pdf_physical_end": 103,
+      "printed_range": "65–88"
+    },
+    {
+      "html": "chapter11.html",
+      "kind": "chapter",
+      "source_chapter": 4,
+      "title": "Logistic Regression",
+      "pdf_physical_start": 104,
+      "pdf_physical_end": 137,
+      "printed_range": "89–122"
+    },
+    {
+      "html": "chapter12.html",
+      "kind": "chapter",
+      "source_chapter": 5,
+      "title": "Building and Applying Logistic Regression Models",
+      "pdf_physical_start": 138,
+      "pdf_physical_end": 173,
+      "printed_range": "123–158"
+    },
+    {
+      "html": "chapter13.html",
+      "kind": "chapter",
+      "source_chapter": 6,
+      "title": "Multicategory Logit Models",
+      "pdf_physical_start": 174,
+      "pdf_physical_end": 207,
+      "printed_range": "159–192"
+    },
+    {
+      "html": "chapter14.html",
+      "kind": "chapter",
+      "source_chapter": 7,
+      "title": "Loglinear Models for Contingency Tables and Counts",
+      "pdf_physical_start": 208,
+      "pdf_physical_end": 241,
+      "printed_range": "193–226"
+    },
+    {
+      "html": "chapter15.html",
+      "kind": "chapter",
+      "source_chapter": 8,
+      "title": "Models for Matched Pairs",
+      "pdf_physical_start": 242,
+      "pdf_physical_end": 267,
+      "printed_range": "227–252"
+    },
+    {
+      "html": "chapter16.html",
+      "kind": "chapter",
+      "source_chapter": 9,
+      "title": "Marginal Modeling of Correlated, Clustered Responses",
+      "pdf_physical_start": 268,
+      "pdf_physical_end": 287,
+      "printed_range": "253–272"
+    },
+    {
+      "html": "chapter17.html",
+      "kind": "chapter",
+      "source_chapter": 10,
+      "title": "Random Effects: Generalized Linear Mixed Models",
+      "pdf_physical_start": 288,
+      "pdf_physical_end": 313,
+      "printed_range": "273–298"
+    },
+    {
+      "html": "chapter18.html",
+      "kind": "chapter",
+      "source_chapter": 11,
+      "title": "Classification and Smoothing",
+      "pdf_physical_start": 314,
+      "pdf_physical_end": 339,
+      "printed_range": "299–324"
+    },
+    {
+      "html": "chapter19.html",
+      "kind": "chapter",
+      "source_chapter": 12,
+      "title": "A Historical Tour of Categorical Data Analysis",
+      "pdf_physical_start": 340,
+      "pdf_physical_end": 345,
+      "printed_range": "325–330"
+    },
+    {
+      "html": "chapter20.html",
+      "kind": "appendix",
+      "source_chapter": "appendix",
+      "title": "Software for Categorical Data Analysis",
+      "pdf_physical_start": 346,
+      "pdf_physical_end": 363,
+      "printed_range": "331–348"
+    },
+    {
+      "html": "chapter21.html",
+      "kind": "exercise_solutions",
+      "title": "奇数题简答",
+      "pdf_physical_start": 364,
+      "pdf_physical_end": 377,
+      "printed_range": "349–362"
+    },
+    {
+      "html": "chapter22.html",
+      "kind": "bibliography",
+      "title": "参考文献",
+      "pdf_physical_start": 378,
+      "pdf_physical_end": 379,
+      "printed_range": "363–364"
+    },
+    {
+      "html": "chapter23.html",
+      "kind": "index",
+      "title": "案例索引",
+      "pdf_physical_start": 380,
+      "pdf_physical_end": 383,
+      "printed_range": "365–368"
+    },
+    {
+      "html": "chapter24.html",
+      "kind": "index",
+      "title": "主题索引",
+      "pdf_physical_start": 384,
+      "pdf_physical_end": 390,
+      "printed_range": "369–375"
+    }
+  ]
+}

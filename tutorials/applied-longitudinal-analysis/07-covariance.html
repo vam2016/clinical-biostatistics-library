@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章 协方差建模 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分 · 连续结局 · 第 7 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#7-1-为什么均值和协方差都要建模">7.1 为什么均值和协方差都要建模</a><a class="toc-l2" href="#7-2-相关对不同目标的影响方向不同">7.2 相关对不同目标的影响方向不同</a><a class="toc-l2" href="#7-3-无结构协方差-灵活不等于无条件适用">7.3 无结构协方差：灵活不等于无条件适用</a><a class="toc-l2" href="#7-4-协方差模式模型">7.4 协方差模式模型</a><a class="toc-l3" href="#一个统一分解-方差与相关分开指定">一个统一分解：方差与相关分开指定</a><a class="toc-l3" href="#7-4-1-cs-同样相关的强约束">7.4.1 CS：同样相关的强约束</a><a class="toc-l3" href="#7-4-2-toeplitz-同滞后同相关">7.4.2 Toeplitz：同滞后同相关</a><a class="toc-l3" href="#7-4-3-ar-1-从递推误差到协方差">7.4.3 AR(1)：从递推误差到协方差</a><a class="toc-l3" href="#7-4-4-带状-直接把远间隔相关设为0">7.4.4 带状：直接把远间隔相关设为0</a><a class="toc-l3" href="#7-4-5-指数-按实际时间差计算">7.4.5 指数：按实际时间差计算</a><a class="toc-l3" href="#7-4-6-混合型-稳定差异-时间过程-测量误差">7.4.6 混合型：稳定差异、时间过程、测量误差</a><a class="toc-l2" href="#7-5-如何在候选协方差之间选择">7.5 如何在候选协方差之间选择</a><a class="toc-l3" href="#7-5-1-先保护均值-再比较协方差">7.5.1 先保护均值，再比较协方差</a><a class="toc-l3" href="#7-5-2-嵌套且常规-reml-lrt">7.5.2 嵌套且常规：REML LRT</a><a class="toc-l3" href="#7-5-3-边界-零方差不是普通内部点">7.5.3 边界：零方差不是普通内部点</a><a class="toc-l3" href="#7-5-4-非嵌套与信息准则">7.5.4 非嵌套与信息准则</a><a class="toc-l3" href="#7-5-5-三明治标准误-稳健的边界在哪里">7.5.5 三明治标准误：稳健的边界在哪里</a><a class="toc-l2" href="#7-6-原书案例-运动疗法试验">7.6 原书案例：运动疗法试验</a><a class="toc-l3" href="#不等间隔让ar-1-与exp不同">不等间隔让AR(1)与EXP不同</a><a class="toc-l3" href="#依据原书表7-5比较">依据原书表7.5比较</a><a class="toc-l2" href="#7-7-模式模型的收益-限制与作者建议">7.7 模式模型的收益、限制与作者建议</a><a class="toc-l2" href="#7-8-计算-时间变量承担不同职责">7.8 计算：时间变量承担不同职责</a><a class="toc-l2" href="#7-9-延伸阅读与牙齿生长习题">7.9 延伸阅读与牙齿生长习题</a><a class="toc-l2" href="#综合案例-审核一份纵向协方差分析">综合案例：审核一份纵向协方差分析</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分 · 连续结局</div>
+      <h1>第 7 章 协方差建模</h1>
+      <p class="subtitle">让方差、相关、时间安排与模型选择相互吻合</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>完成本章后，你应能：</p>
+<ol>
+<li>说明协方差怎样影响精度、GLS权重与缺失资料的似然推断。</li>
+<li>区分原始相关、给定协变量的残差相关，以及相关与方差的不同角色。</li>
+<li>写出UN、CS、Toeplitz、AR(1)、带状、指数和混合型协方差。</li>
+<li>根据共同访视、等间隔、缺访与任意实际时间选择可定义的模型。</li>
+<li>用$\Sigma_i=D_iR_iD_i$构造异质方差版本并数清参数。</li>
+<li>解释指数模型在零间隔和长间隔上的限制，以及测量误差和随机截距的作用。</li>
+<li>建立足够丰富的均值模型，再在相同固定效应和数据下比较协方差。</li>
+<li>区分常规嵌套LRT、边界检验及非嵌套信息准则比较。</li>
+<li>阅读运动疗法案例，理解AIC与LRT可能给出不同取舍。</li>
+<li>使用R复算候选模型，并说明稳健标准误能解决和不能解决的问题。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>需要第2章的二阶矩、第4章GLS和REML、第6章曲线及均值误设。设$Y_i$为第$i$人的响应向量，$\mu_i=X_i\beta$，$\Sigma_i=\operatorname{Cov}(Y_i\mid X_i)$；不同人相互独立，群内允许相关。这里的协方差是给定均值模型协变量后的条件协方差。</p>
+<p><strong>矩阵补充。</strong> 正定要求任意非零向量$a$都有$a'\Sigma_i a&gt;0$，意味着任何非零线性组合仍有正方差。各相关数分别位于−1到1并不足以保证整个矩阵正定；构造模型或数值估计时必须整体检查。</p>
+<p><strong>阅读范围。</strong> 覆盖原书7.1–7.9、文献注记及习题主题，纸书165–187页。协方差公式、边界混合分布、表7.1–7.5与PDF核对。作者关于BIC、恒定方差和显著性阈值的立场明确作为作者建议转述；条件辨析与额外推导为教学补充。</p>
+<p><a href="../../books-unavailable.html">本章中英对照原文</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="7-1-为什么均值和协方差都要建模">7.1 为什么均值和协方差都要建模</h2>
+<p>纵向模型包含“平均如何变化”和“同一个人的偏离怎样一起出现”两个方面。研究目标通常是前者，但后者决定标准误和估计效率。GLS使用</p>
+<div class="formula">$$
+\widehat\beta=\left(\sum_iX_i'\Sigma_i^{-1}X_i\right)^{-1}\sum_iX_i'\Sigma_i^{-1}Y_i.
+$$</div>
+<p>协方差改变信息权重，因此可以改变系数估计；完整平衡、饱和剖面等特殊情形下，均值估计可能对共同协方差不敏感，但标准误仍然依赖它。尤其在MAR而非MCAR的缺失下，似然通过观测到的结局关系为未观测部分提供信息，协方差误设可能进一步影响均值估计的有效性。</p>
+<p>原始结局相关还可能包含组间均值、时间趋势、年龄等结构。把所有人的结局直接求相关，不能代替给定均值后的群内残差结构。第6章已经看到，错误直线会把系统曲线偏离留进用于协方差拟合的残差二阶矩。</p>
+<p><strong>准确的数学表述。</strong> 对固定的$X$，单纯减去一个确定均值不会改变真实$\operatorname{Cov}(Y\mid X)$；错误均值影响的是拟合残差二阶矩与由此估计的协方差。若偏差向量为$b=\mu_{\rm true}-\mu_{\rm fit}$，则$E\{(Y-\mu_{\rm fit})(Y-\mu_{\rm fit})'\mid X\}=\Sigma_{\rm true}+bb'$。这一额外项说明为何选协方差前应先避免明显的均值不足。</p>
+<h2 id="7-2-相关对不同目标的影响方向不同">7.2 相关对不同目标的影响方向不同</h2>
+<p>对两个时点：</p>
+<div class="formula">$$
+\operatorname{Var}(Y_{i2}-Y_{i1})=\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2.
+$$</div>
+<p>若方差相等，变为$2\sigma^2(1-\rho)$；平均值$(Y_{i1}+Y_{i2})/2$的方差则为$\sigma^2(1+\rho)/2$。因此正相关让<strong>变化</strong>更精确，却让<strong>水平平均</strong>比独立假定下更不精确。</p>
+<p>对$N$名独立且完整受试者，平均变化方差再除以$N$。若忽略真实正相关，对这个配对变化的朴素SE往往偏大；对跨多次测量的总体水平或某些个体间效应，朴素SE却可能偏小。不能记成“忽略相关永远夸大显著性”或“永远保守”。方向取决于目标对比。</p>
+<p>两次配对变化与两组不同人差值的理想方差比是$1-\rho$，前提是对应边际方差、观测模式可比。这是对相关带来的精度收益的说明，不是纵向设计天然具备因果识别的证明；单组前后比较仍可能受时间趋势和其他共同变化影响。</p>
+<p><div class="viz" data-viz id="v7-precision">
+<div class="viz-head"><p class="viz-title">图7.1 同一相关，提高哪一种精度</p><p class="viz-sub">教学计算：两个时点SD均为4，N=50；比较平均变化与两时点水平平均的SE。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>相关ρ <output></output><input aria-label="精度相关" type="range" min="0" max="0.95" step="0.01" value="0.6"></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div><p>实线：平均变化的SE；虚线：两时点水平平均的SE，二者目标不同。</p></div></div>
+</p>
+<p>本章区分三条协方差建模路径：UN直接估计任意合适矩阵；模式模型用少量参数约束矩阵；随机效应通过个体偏离结构诱导协方差。第三条留到第8章，本章先解释前两条及其联系。</p>
+<h2 id="7-3-无结构协方差-灵活不等于无条件适用">7.3 无结构协方差：灵活不等于无条件适用</h2>
+<p>对$n$个共同访视，UN估计$n$个方差与$n(n-1)/2$个协方差，总计$q=n(n+1)/2$。$n=3,5,10$时$q=6,15,55$。矩阵仍要对称正定，若各人用同一总体矩阵，还隐含相应的跨人共享假设。</p>
+<p>优势是不强迫方差恒定或相关按某种速度衰减，适合作为少量访视的参考模型。限制是参数增长快、独立受试者有限时不稳定、某些时点配对信息不足时难估计。不能单凭“总记录数大于参数数”判定可靠，也没有一个通用于所有设计的$N/q$合格门槛。</p>
+<p><strong>缺访与不等日期。</strong> 共同的0、1、4、6周计划允许UN；它不要求时间等间隔。某人缺4周，应取0、1、6周对应子矩阵，不能把6周当“第3次计划访视”。如果每人日期各不相同，按序号定义UN通常不再描述同一实际时间过程；可以明确按计划访视近似，但应承认忽略实际日期偏移的假设。任意时点通常更适合连续时间协方差函数。</p>
+<h2 id="7-4-协方差模式模型">7.4 协方差模式模型</h2>
+<h3 id="一个统一分解-方差与相关分开指定">一个统一分解：方差与相关分开指定</h3>
+<div class="formula">$$
+\Sigma_i=D_iR_iD_i,\qquad D_i=\operatorname{diag}(\sigma_{i1},\ldots,\sigma_{in_i}).
+$$</div>
+<p>$R_i$指定相关，$D_i$指定各观测SD。一个相关模型好，并不代表恒定方差也合理；一个异质方差模型也不能自动修复错误的相关模式。下表先列同方差版本，再说明异质扩展。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模式</th>
+  <th>协方差，$j\ne k$</th>
+  <th style="text-align:right">共同$n$访视的参数数</th>
+  <th>时间条件及主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>UN</td>
+  <td>任意$\sigma_{jk}$</td>
+  <td style="text-align:right">$n(n+1)/2$</td>
+  <td>需明确共同访视标签；正定及信息充足</td>
+</tr>
+<tr>
+  <td>CS复合对称</td>
+  <td>$\sigma^2\rho$</td>
+  <td style="text-align:right">2</td>
+  <td>不依赖间隔；方差恒定、任意两次相关相同</td>
+</tr>
+<tr>
+  <td>Toeplitz</td>
+  <td>$\sigma^2\rho_{|j-k|}$</td>
+  <td style="text-align:right">$n$</td>
+  <td>按共同等间隔网格的滞后；不强制指数衰减</td>
+</tr>
+<tr>
+  <td>AR(1)</td>
+  <td>$\sigma^2\rho^{|j-k|}$</td>
+  <td style="text-align:right">2</td>
+  <td>离散等间隔网格；相关按滞后几何衰减</td>
+</tr>
+<tr>
+  <td>带宽$b$的Toeplitz</td>
+  <td>$|j-k|\ge b$时为0</td>
+  <td style="text-align:right">$b$，$b\le n$</td>
+  <td>1方差加$b-1$个滞后相关；需正定</td>
+</tr>
+<tr>
+  <td>指数EXP</td>
+  <td>$\sigma^2e^{-\theta|t_{ij}-t_{ik}|}$</td>
+  <td style="text-align:right">2</td>
+  <td>实际时间；同方差、相关最终趋0</td>
+</tr>
+<tr>
+  <td>截距+指数+误差</td>
+  <td>$\tau^2+\omega^2e^{-\theta d}$</td>
+  <td style="text-align:right">4</td>
+  <td>实际时间，另有对角测量误差方差</td>
+</tr>
+</tbody>
+</table></div>
+<p>上述参数计数不包括均值参数。特殊参数边界、仅少数不同时间差以及缺失布局可能影响可识别性，不能只数符号。</p>
+<h3 id="7-4-1-cs-同样相关的强约束">7.4.1 CS：同样相关的强约束</h3>
+<div class="formula">$$
+\Sigma=\sigma^2\{(1-\rho)I_n+\rho J_n\}.
+$$</div>
+<p>特征值为$\sigma^2(1-\rho)$，重数$n-1$，及$\sigma^2\{1+(n-1)\rho\}$，所以一般数学上的CS正定范围为$-1/(n-1)&lt;\rho&lt;1$，$\sigma^2&gt;0$。<strong>原书主要讨论$\rho\ge0$的纵向应用及随机截距解释</strong>；不能把其非负限制误读成任意CS矩阵都不允许负相关。</p>
+<p>随机截距模型$Y_{ij}=x_{ij}'\beta+b_i+\epsilon_{ij}$，若$\operatorname{Var}(b_i)=\tau^2$、独立误差方差$\sigma_e^2$，则总方差$\tau^2+\sigma_e^2$、协方差$\tau^2$、相关$\tau^2/(\tau^2+\sigma_e^2)\ge0$。这是CS的非负相关子类。治疗随机化不代表测量时间可以随机重排，不能据此自动推出CS。</p>
+<h3 id="7-4-2-toeplitz-同滞后同相关">7.4.2 Toeplitz：同滞后同相关</h3>
+<p>5次测量的第一行相关为$(1,\rho_1,\rho_2,\rho_3,\rho_4)$，其余行沿各条副对角线保持相同。它允许不同滞后具有独立相关值，但不强迫$\rho_k$递减。参数仍须共同使矩阵正定。</p>
+<p>常见应用以等时间间隔的访视网格定义滞后。若保留原网格的访视编号，即使缺一访也应保留实际滞后：第1次与第3次相距两个单位，不能在删去第2次后当作相邻。若网格本来不等间隔，仅按序号的同滞后就不再表示同样时间距离，必须明确这是访视索引模型而非实际时间平稳模型。</p>
+<h3 id="7-4-3-ar-1-从递推误差到协方差">7.4.3 AR(1)：从递推误差到协方差</h3>
+<p>设$e_{ij}=\rho e_{i,j-1}+w_{ij}$，独立创新$w_{ij}$方差$\sigma^2(1-\rho^2)$，初始误差具有稳态方差$\sigma^2$，则递推得</p>
+<div class="formula">$$
+\operatorname{Var}(e_{ij})=\sigma^2,\qquad \operatorname{Cov}(e_{ij},e_{ik})=\sigma^2\rho^{|j-k|}.
+$$</div>
+<p>证明要点是$\rho^2\sigma^2+\sigma^2(1-\rho^2)=\sigma^2$维持方差不变，再由独立创新使滞后协方差每步乘$\rho$。数学上$|\rho|&lt;1$可产生正定AR(1)，原书聚焦$0\le\rho&lt;1$的非负衰减。负相关离散AR(1)可以定义，但不能对任意实数时间差直接取负数的实数次幂来构造连续时间指数模型。</p>
+<p>AR(1)的$\rho$对应一个<strong>时间网格单位</strong>。若网格为每2天，$\rho=0.8$表示2天相关，4天应为$0.8^2=0.64$。每两条相邻记录都取0.8，可能因为缺访把真正相隔4天的人当作2天。</p>
+<p>异质AR(1)把$\Sigma_{jk}$写为$\sigma_j\sigma_k\rho^{|j-k|}$，有$n$个方差及1个相关参数，总计$n+1$。异质CS也有$n+1$个参数；异质Toeplitz在充分一般的共同网格上有$2n-1$个。指定了$D$后，只要$R$正定且各$\sigma_j&gt;0$，$DRD$就正定。</p>
+<h3 id="7-4-4-带状-直接把远间隔相关设为0">7.4.4 带状：直接把远间隔相关设为0</h3>
+<p>原书带宽$b$的约定是滞后$k\ge b$置零，因此带宽2仅保留一阶滞后相关，不是“保留到滞后2”。其他实现的命名可能不同，报告时最好直接说明哪些滞后被置零。</p>
+<p>带状化是精确的零约束，远强于“远处相关很小”。如果存在稳定个体差异，长间隔相关可能仍明显大于0，此时带状模型并不合理。把一个合法矩阵远处的数机械清零也不一定保持正定；应在受约束模型内估计。</p>
+<h3 id="7-4-5-指数-按实际时间差计算">7.4.5 指数：按实际时间差计算</h3>
+<p>对距离$d=|t_{ij}-t_{ik}|$，</p>
+<div class="formula">$$
+R_{ijk}=\rho^d=e^{-\theta d},\qquad \theta=-\log\rho&gt;0,\quad0&lt;\rho&lt;1.
+$$</div>
+<p>这使相隔相同真实时长的测量具有相同相关，无论它们是第几次记录。若$t'=a+bt$且$b\ne0$，为保持同一相关，应令$\theta'=\theta/|b|$。例如周改成天，距离乘7、衰减参数除7；数值参数不保持原值，保持的是协方差函数形式和预测相关。</p>
+<p>纯指数模型对同人同一时点的两个<strong>不同重复测量</strong>给出相关1；若这些测量各自含独立仪器误差，这一假设不合理，并可能使协方差奇异。随着$d\to\infty$相关趋0，也可能忽略稳定个体差异。原书称其衰减过快的经验问题；严格说衰减快慢由$\theta$决定，理论上可很慢，真正固定的限制是最终趋零及没有测量误差导致的零间隔跳跃。</p>
+<p><div class="viz" data-viz id="v7-patterns">
+<div class="viz-head"><p class="viz-title">图7.2 把同一个相关数放进不同时间结构</p><p class="viz-sub">教学矩阵：时间0、4、6、8、12天；EXP先把4天相关校准为与索引AR(1)的一步相关相同。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>结构 <select aria-label="协方差结构"><option value="cs">CS</option><option value="ar">按访视序号AR(1)</option><option value="exp" selected>按实际天数EXP</option><option value="het">异质方差EXP协方差</option></select></label><label>4天/索引一步相关 <output></output><input aria-label="结构相关" type="range" min="0.1" max="0.95" step="0.01" value="0.8"></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div></div>
+</p>
+</div>
+
+<h3 id="7-4-6-混合型-稳定差异-时间过程-测量误差">7.4.6 混合型：稳定差异、时间过程、测量误差</h3>
+<p>原书把CS与实际时间指数结构相加。用更便于解释的教学重参数化：</p>
+<div class="formula">$$
+\Sigma_i=\tau^2J+\omega^2R_{\theta,i}+\sigma_e^2I,\qquad
+(R_{\theta,i})_{jk}=e^{-\theta|t_{ij}-t_{ik}|}.
+$$</div>
+<p>总方差$V=\tau^2+\omega^2+\sigma_e^2$。对两个不同观测，即使时间相同，协方差为$\tau^2+\omega^2e^{-\theta d}$。因此相关在$d\downarrow0$时趋向$(\tau^2+\omega^2)/V$，可以小于1；远处趋向$\tau^2/V$，可以大于0。某个观测与自身的相关仍严格为1。误差的$I$按<strong>观测身份</strong>区分，不是只按时间相不相同区分。</p>
+<p>这一形式与原书$\Sigma_1+\Sigma_2$相容：CS部分拆为随机截距$\tau^2J$和测量误差$\sigma_e^2I$，指数部分为$\omega^2R_\theta$。参数是非负方差和正衰减率；并非所有数据都能清楚区分三种变异，尤其时间范围短、同时间重复少或某个方差近零时。第8章会从随机效应进一步解释个体差异。</p>
+<p><div class="viz" data-viz id="v7-hybrid">
+<div class="viz-head"><p class="viz-title">图7.3 两个端点：零间隔小于1，远处大于0</p><p class="viz-sub">教学模型：指数过程方差固定4、θ=0.4；改变个体间方差与测量误差。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>个体间方差 <output class="tau-out"></output><input aria-label="混合个体间方差" class="tau" type="range" min="0" max="8" step="0.5" value="3"></label><label>测量误差方差 <output class="err-out"></output><input aria-label="混合测量误差" class="err" type="range" min="0" max="8" step="0.5" value="1"></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div></div>
+</p>
+</div>
+
+<h2 id="7-5-如何在候选协方差之间选择">7.5 如何在候选协方差之间选择</h2>
+<h3 id="7-5-1-先保护均值-再比较协方差">7.5.1 先保护均值，再比较协方差</h3>
+<p>作者推荐从“最大均值模型”出发。它不是盲目纳入一切高阶交互，而是学科上可支持、比主要候选曲线更丰富且仍可估计的模型。两组少量访视时可以用组×分类时间饱和均值；连续协变量多或日期任意时，应选择科学上充分的曲线与必要交互。</p>
+<p>固定这套$X$及相同的观测数据，拟合候选协方差；检查估计矩阵、方差、残差相关、收敛和正定性。再进行常规或非标准模型比较，选定合理结构，最后回头简化均值并复核残差及主要效应敏感性。若某个模型因不同缺失协变量丢了更多人，似然和AIC不能当作同一数据上的直接比较。</p>
+<h3 id="7-5-2-嵌套且常规-reml-lrt">7.5.2 嵌套且常规：REML LRT</h3>
+<p>同一固定效应设计空间下，简化协方差是完整协方差的特例时，可构造</p>
+<div class="formula">$$
+G^2=2(\widehat\ell_{R,\rm full}-\widehat\ell_{R,\rm reduced})\ \dot\sim\ \chi^2_{q_{\rm full}-q_{\rm reduced}}.
+$$</div>
+<p>例如CS、AR(1)均是Toeplitz的特例，Toeplitz又是UN的特例。UN与某个常规内部点模式比较可用参数差自由度，但需足够样本、可识别性及参数不在相关边界等常规条件。</p>
+<p>改变<strong>均值固定效应</strong>时用ML比较；保持固定效应空间与数据不变而改变协方差，可用REML比较。这里“固定效应相同”指相同列空间，不能仅看参数个数相同。</p>
+<h3 id="7-5-3-边界-零方差不是普通内部点">7.5.3 边界：零方差不是普通内部点</h3>
+<p>随机截距方差$\tau^2$受到$\tau^2\ge0$约束。检验$H_0:\tau^2=0$对$H_A:\tau^2&gt;0$，原假设位于边界。在适当的单一方差分量、其余参数可识别及相应大样本条件下，LRT极限分布为</p>
+<div class="formula">$$
+\tfrac12\chi_0^2+\tfrac12\chi_1^2.
+$$</div>
+<p>$\chi_0^2$是零点质量。对观察到的$G^2&gt;0$，上尾P值为$0.5P(\chi_1^2\ge G^2)$。例如$G^2=3$，普通1自由度P约0.08326，混合分布P约0.04163。$G^2=0$的上尾处理涉及零点质量，不能机械用“普通P除2”；对无正向证据的零统计量通常报P=1。</p>
+<p><strong>不要推广过度。</strong> 多个方差分量、边界下不可识别的衰减参数、随机斜率相关约束等问题，不一定服从这一简单50:50分布。需要针对模型求合适的分布或采用校准方法，不能见到“零方差”就统一除2。</p>
+<p>作者建议在难以确定边界分布时，用普通检验$\alpha=0.1$作为避免过度简化协方差的权宜方法。教学上须区分：这是原书的经验建议，不是对任意边界问题都精确的统计修正；单一50:50情形中恰与使用正确混合分布的0.05阈值对应，也不因此可推广到所有情形。</p>
+<h3 id="7-5-4-非嵌套与信息准则">7.5.4 非嵌套与信息准则</h3>
+<p>本讲统一用越小越好的定义：</p>
+<div class="formula">$$
+\operatorname{AIC}_{\rm cov}=-2\widehat\ell_R+2q,\qquad
+\operatorname{BIC}_{\rm cov}=-2\widehat\ell_R+q\log N^*.
+$$</div>
+<p>这里$q$只数协方差参数，因为固定效应始终相同；若某软件把$p+q$都计入AIC，同一候选集排名不变，数值会整体加$2p$。须保持同一种似然常数和计数口径，不应混合不同程序输出的绝对AIC值。原书还列等价的半AIC和反号最大化形式，读表时先核实“越大还是越小”。</p>
+<p>BIC中的样本量口径在纵向问题中需说明，原书以受试者数或某种有效受试者数讨论，并不把所有观测行自动视作独立样本。作者倾向AIC，担心BIC较重惩罚导致协方差过度简化。<strong>这是选择目标与经验权衡的立场，不是BIC在所有情境都错误。</strong> 实际分析应结合独立人数、科学结构、残差、主要结果敏感性和估计稳定性，而不只追逐最低的一个数。</p>
+<p>AIC差不是检验P值，最低者也不是“正确模型”的证明。近似并列模型应保留其不确定性。反复模型选择后，普通系数区间通常未纳入选择不确定性。</p>
+<h3 id="7-5-5-三明治标准误-稳健的边界在哪里">7.5.5 三明治标准误：稳健的边界在哪里</h3>
+<p>令$W_i$为工作协方差，$r_i=Y_i-X_i\widehat\beta$，则独立受试者层面的三明治形式为</p>
+<div class="formula">$$
+A^{-1}\left\{\sum_iX_i'W_i^{-1}r_ir_i'W_i^{-1}X_i\right\}A^{-1},\qquad
+A=\sum_iX_i'W_i^{-1}X_i.
+$$</div>
+<p>它利用受试者的残差外积估计真实变异，不要求工作协方差完全正确。适用解释需要正确均值/估计方程、足够多独立受试者及合适的数据观察条件。受试者少时朴素三明治可能偏小，需要额外小样本处理；不能把一人的多行当作多个独立簇。</p>
+<p>原书后文强调协方差误设一般主要影响SE，但应与本章前面对MAR缺失的提醒一起理解：完整或满足适当观察条件、正确均值下，工作协方差误设常不破坏估计的一致性；任意MAR缺失下，普通似然和未加权工作独立估计并不自动仍然有效。三明治不修复错误均值、MNAR、混杂、错误访视标签，也不把已经偏了的系数变成无偏。</p>
+<h2 id="7-6-原书案例-运动疗法试验">7.6 原书案例：运动疗法试验</h2>
+<p>两种训练方案分别增加重复次数，或保持次数而增加重量。原书为说明时间结构，仅取0、4、6、8、12天的力量测量，故共同访视数为5但间隔不是相等的。先固定两组各5个均值的10参数饱和均值模型，再比较协方差。</p>
+<p><a href="data/strength-table-7-1-covariance.csv">表7.1协方差数据</a>的UN方差依次为9.668、12.550、10.642、13.990、13.944。表7.2基线至4天相关0.9237，基线至12天0.8102；较远间隔总体相关较低，但相关不仅由间隔单独决定。例如0至4天与8至12天同为4天，样本相关不同，既可能是抽样波动，也提示简单平稳结构需检查，不能凭一个样本表直接认定每个差异都为真实结构。</p>
+<h3 id="不等间隔让ar-1-与exp不同">不等间隔让AR(1)与EXP不同</h3>
+<p>按访视索引的AR(1)估计$\widehat\rho\approx0.9402$，会令0至4天、4至6天的相关都为0.9402。指数模型使用实际时间，表7.4对应的4天相关0.9169、2天相关0.9576。正文把每日相关舍入为0.98，直接用$0.98^4$不能精确重建表7.4；从4天相关反算每日相关约$0.9169^{1/4}=0.97855$，精度口径不同。</p>
+<p>AR(1)在这一例中是按索引结构的演示，不能因为软件能拟合，就把它当作已正确反映真实天数。若在一个等间隔实际时间网格上建AR(1)，保留网格编号并恰当处理缺访，则又是另一种有清楚含义的模型。</p>
+<h3 id="依据原书表7-5比较">依据原书表7.5比较</h3>
+<p><a href="data/strength-table-7-5-comparison.csv">下载表7.5</a>，其中似然值为原书报告，AIC可直接复算。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th style="text-align:right">协方差参数$q$</th>
+  <th style="text-align:right">REML −2logL</th>
+  <th style="text-align:right">AICcov</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>UN</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">597.3</td>
+  <td style="text-align:right">627.3</td>
+</tr>
+<tr>
+  <td>索引AR(1)</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">621.1</td>
+  <td style="text-align:right">625.1</td>
+</tr>
+<tr>
+  <td>实际时间EXP</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">618.5</td>
+  <td style="text-align:right">622.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>AR(1)对UN的LRT为23.8，13自由度，复算P=0.03302；EXP对UN为21.2，13自由度，P=0.06907。原书据0.05阈值认为EXP尚可，并且EXP的AIC最低。不能把P&gt;0.05解释为模型已被证明正确；若依据作者前面建议的0.1保护阈值，EXP与UN的比较也会被视作需要更丰富结构，说明选择规则应事先讲明，不能随例子临时切换。</p>
+<p>UN在似然上拟合最好，但多13个协方差参数，AIC会收费26，因此EXP获得最低AIC。AR(1)与EXP在这一不等间隔设计上非嵌套，参数数相同；可比较AIC，不可用参数差0做常规LRT。UN与AR的LRT显著而AIC仍略偏好AR并非算错：两条规则使用不同取舍。</p>
+<p><div class="viz" data-viz id="v7-selection">
+<div class="viz-head"><p class="viz-title">图7.4 原书病例：每个参数收多少“代价”</p><p class="viz-sub">原书表7.5的已报告REML拟合值；改变惩罚λ为教学演示，不重新拟合。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>每个协方差参数的惩罚λ <output></output><input aria-label="模型复杂度惩罚" type="range" min="0" max="4" step="0.1" value="2"></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div><p>分数=−2logL+λq，越小越好；λ=2时就是此表AICcov。</p></div></div>
+</p>
+<p>这一案例只讨论选择协方差；不能仅凭AIC最低就宣称哪种训练更有效。治疗效应需要在选定且审慎检查的模型下估计有意义的均值对比。</p>
+<h2 id="7-7-模式模型的收益-限制与作者建议">7.7 模式模型的收益、限制与作者建议</h2>
+<p>模式模型用少量参数概括重复测量协方差，能在少量访视与固定计划下稳定估计。缺访可以通过相应子矩阵处理，但本质不规则测量需要用实际时间定义结构。指数及混合型能处理任意日期，是否需要异质方差仍要另行考虑。</p>
+<p>作者特别提醒健康科学纵向资料的方差常随时间变化，倾向采用异质方差版本。教学上应将其作为值得优先检查的经验，而非“每个数据都必须异质”。独立人数少时，过多方差参数可能不稳；要同时看科学依据、残差、数值表现和目标对比的敏感性。</p>
+<p>协方差模式描述的是总体条件协方差，通常不唯一识别其来源。若关心个体间起点、速度差异与个体预测，随机效应是更直接的组织方式；同一个边际协方差也可能有多种表示，分解需要额外假设。下一章从此进入混合模型。</p>
+<h2 id="7-8-计算-时间变量承担不同职责">7.8 计算：时间变量承担不同职责</h2>
+<p>原书PROC MIXED的REPEATED TYPE=指定UN、CS、TOEP、AR(1)及异质版本等模式；R/RCORR请求输出矩阵，需留意展示的是哪个受试者及其观测子矩阵。原书的空间指数选项利用连续时间坐标构造距离，而不是只看分类访视次序。EMPIRICAL对应受试者层面的三明治估计。此处解释原书示例，未执行SAS，也不把历史默认设置作为现行规范。</p>
+<p><a href="code/chapter-07.R">R脚本</a>与<a href="code/common-05-07.R">共同脚本</a>已在R 4.6.0、nlme 3.1.169运行。所有候选模型使用同一80人教学资料、同一10参数饱和均值；AR(1)明确按访视序号，EXP按实际时间。每个模型都返回拟合结果，排名仅描述本次构造样本，不代表原书试验复现。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>教学模型</th>
+  <th style="text-align:right">$q$</th>
+  <th style="text-align:right">REML −2logL</th>
+  <th style="text-align:right">AICcov</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>UN</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">1721.110</td>
+  <td style="text-align:right">1751.110</td>
+</tr>
+<tr>
+  <td>CS</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1759.559</td>
+  <td style="text-align:right">1763.559</td>
+</tr>
+<tr>
+  <td>索引AR(1)</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1755.602</td>
+  <td style="text-align:right">1759.602</td>
+</tr>
+<tr>
+  <td>实际时间EXP</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1739.810</td>
+  <td style="text-align:right">1743.810</td>
+</tr>
+<tr>
+  <td>异质方差EXP</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">1731.739</td>
+  <td style="text-align:right">1743.739</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="data/chapter-07-teaching-comparison.csv">精确数值表</a>显示最后两者AIC差只有约0.071。不能据此宣称异质EXP明显优胜；它用了额外4个方差参数，拟合改进几乎恰好抵消惩罚。资料的生成结构实际上含稳定个体差异、指数过程与测量误差，因此这里的候选集也没有包含生成模型的完整混合型。选出“候选中最低”与识别真实机制是两回事。</p>
+<pre><code class="language-r">library(nlme)
+# d已经读入并建立group、visit、time、id
+f_exp &lt;- gls(y ~ group*visit, data=d,
+             correlation=corExp(form=~time|id), method=&quot;REML&quot;)
+f_he &lt;- gls(y ~ group*visit, data=d,
+            correlation=corExp(form=~time|id),
+            weights=varIdent(form=~1|visit), method=&quot;REML&quot;)
+# 比较时固定效应及观测集必须一致
+</code></pre>
+<p><strong>复算边界。</strong> 附件重算原书表7.5的AIC和LRT上尾概率，但未取得原试验完整个体资料，没有重新估计597.3等似然值。教学数据的模型比较是另一份资料上的实际拟合。不要把二者混在同一结果表而省略来源。</p>
+<h2 id="7-9-延伸阅读与牙齿生长习题">7.9 延伸阅读与牙齿生长习题</h2>
+<p>原书进一步讨论协方差模式、参数化协方差建模、简约模型的精度收益及边界检验理论。下一步可顺接第8章随机效应、第10章残差诊断、第13章GEE与三明治、第17–18章缺失。</p>
+<p>原书牙齿生长习题为11名女孩与16名男孩在8、10、12、14岁测量。可固定性别×分类年龄的饱和均值，比较UN、CS、异质CS、AR(1)、异质AR(1)，再讨论性别变化模式及线性年龄是否足够。ID20的12岁记录为潜在异常，适合做保留与排除的敏感性对照；不能只因去掉后更显著就删去。此处未读取dental.dat，不提供伪造的原始资料重拟合结果。</p>
+<h2 id="综合案例-审核一份纵向协方差分析">综合案例：审核一份纵向协方差分析</h2>
+<p>假设计划访视为0、4、6、8、12天，某报告只写“采用AR(1)，P&lt;0.05”。作为统计师，至少需要追问其可审核内容：时间是按序号还是实际天数定义；均值是否足以描述主要模式；各访视方差是否合理；分析使用了哪些人和哪些观测；协方差参数及矩阵是否稳定；主要目标及区间是什么；换合理结构后结论是否一致。</p>
+<p>完整说明可以写成：“固定两组各访视自由均值，在同一分析集比较若干协方差。实际时间EXP的AIC在该候选集中较低，但与异质版本近似并列；主要均值对比在两者下方向和区间相近。残差仍需检查，并保留对长间隔相关和缺失假设的敏感性。”这里的后半段是报告模板，只有实际完成对应检查才可填入具体结论，不能代替真实证据。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习7.1 相关的两个方向</div><p>两个时点方差均16，相关0.75，N=50。求平均变化和两时点水平平均的SE；独立假定分别会偏向何处？</p><details><summary>展开答案</summary><p>平均变化方差32(1−0.75)/50=0.16，SE0.4；水平平均方差16(1+0.75)/(2×50)=0.28，SE约0.5292。独立假定给变化SE0.8，偏大；给水平平均SE0.4，偏小。目标对比决定方向。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习7.2 数参数</div><p>6个共同访视，UN、CS、异质AR(1)、带宽3 Toeplitz分别有多少协方差参数？</p><details><summary>展开答案</summary><p>UN为6×7/2=21；CS为2；异质AR(1)为6+1=7；按本书带宽3约定保留滞后1、2，为1方差+2相关=3。参数都仍受正定等条件约束。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习7.3 缺访不是重排</div><p>每2天的计划为0、2、4、6，一人缺第2天。AR(1)一步相关0.8，0至4天应取0.8还是0.64？若按剩余记录直接编号会怎样？</p><details><summary>展开答案</summary><p>应为0.8²=0.64，保留原等间隔网格编号。按剩余记录重编号会把真实两步变成一步，误设协方差。连续时间模型也可按真实距离计算，但须有明确单位。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习7.4 时间单位</div><p>EXP的θ=0.2/周。改为天时θ应是多少？一周相关是否变化？</p><details><summary>展开答案</summary><p>θ为0.2/7每日；7天相关exp[−(0.2/7)×7]=exp(−0.2)，保持不变。形式不变不代表θ数值不变。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习7.5 两个端点</div><p>混合模型τ²=3，ω²=4，σe²=1。不同重复测量在同一时点、远间隔的相关极限各多少？同一观测与自身呢？</p><details><summary>展开答案</summary><p>总方差8，同时间的两个不同测量相关(3+4)/8=0.875；远处为3/8=0.375。观测与自身相关为1，因为其测量误差也与自身完全相同。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习7.6 AIC与LRT</div><p>固定均值相同，UN有15参数、−2REML=597.3；EXP有2参数、618.5。计算AIC及LRT。EXP对索引AR(1)能作0自由度检验吗？</p><details><summary>展开答案</summary><p>UN AIC=627.3，EXP=622.5，候选集中后者较低；LRT=21.2，常规内部点比较自由度13。EXP与不等间隔索引AR(1)非嵌套，不能做0自由度检验，需用相容的信息准则等比较。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习7.7 边界检验</div><p>单一非负方差分量的常规50:50混合分布适用时，G²=3的P值多少？可以对所有随机效应比较都把普通P除2吗？</p><details><summary>展开答案</summary><p>正统计量的混合上尾P约0.04163，普通χ²₁上尾约0.08326。不可以一概除2：多个分量、边界下不可识别参数、零点质量等需另作处理。简单50:50结果依赖模型与渐近条件。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习7.8 稳健标准误的反例</div><p>均值错设为直线，退出依赖未观察到的当前结局，只有12个独立受试者。加三明治SE就能修复推断吗？</p><details><summary>展开答案</summary><p>不能。三明治不修复错误均值和MNAR，也不能把偏系数改正；12簇时朴素大样本稳健SE还可能不可靠。需重新考虑均值、缺失假设及小样本推断，不能只换SE标签。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协方差模式模型</td>
+  <td>covariance pattern model</td>
+  <td>直接约束群内协方差</td>
+</tr>
+<tr>
+  <td>无结构协方差</td>
+  <td>unstructured covariance / UN</td>
+  <td>任意对称正定访视协方差</td>
+</tr>
+<tr>
+  <td>复合对称</td>
+  <td>compound symmetry / CS</td>
+  <td>等方差、相同两两相关</td>
+</tr>
+<tr>
+  <td>Toeplitz结构</td>
+  <td>Toeplitz structure</td>
+  <td>同一滞后具有同一协方差</td>
+</tr>
+<tr>
+  <td>一阶自回归</td>
+  <td>first-order autoregressive / AR(1)</td>
+  <td>滞后相关按幂衰减</td>
+</tr>
+<tr>
+  <td>带状结构</td>
+  <td>banded structure</td>
+  <td>指定滞后之外协方差为0</td>
+</tr>
+<tr>
+  <td>指数协方差</td>
+  <td>exponential covariance</td>
+  <td>相关按实际距离指数衰减</td>
+</tr>
+<tr>
+  <td>异质方差</td>
+  <td>heterogeneous variances</td>
+  <td>不同访视方差可不同</td>
+</tr>
+<tr>
+  <td>平稳性</td>
+  <td>stationarity</td>
+  <td>本章常指方差与距离相关结构不依赖绝对时间</td>
+</tr>
+<tr>
+  <td>创新</td>
+  <td>innovation</td>
+  <td>AR递推中新增独立误差</td>
+</tr>
+<tr>
+  <td>混合型协方差</td>
+  <td>hybrid covariance model</td>
+  <td>多种协方差成分之和</td>
+</tr>
+<tr>
+  <td>测量误差项</td>
+  <td>measurement error / nugget</td>
+  <td>不同观测独立的误差成分</td>
+</tr>
+<tr>
+  <td>最大均值模型</td>
+  <td>maximal mean model</td>
+  <td>保护协方差选择的充分丰富均值</td>
+</tr>
+<tr>
+  <td>参数空间边界</td>
+  <td>boundary of parameter space</td>
+  <td>如方差的0下界</td>
+</tr>
+<tr>
+  <td>零点质量</td>
+  <td>point mass at zero</td>
+  <td>χ²₀的全部概率</td>
+</tr>
+<tr>
+  <td>混合卡方分布</td>
+  <td>mixture of chi-squared distributions</td>
+  <td>非标准LRT的某些渐近分布</td>
+</tr>
+<tr>
+  <td>赤池信息准则</td>
+  <td>Akaike information criterion / AIC</td>
+  <td>拟合加参数惩罚</td>
+</tr>
+<tr>
+  <td>贝叶斯信息准则</td>
+  <td>Bayesian information criterion / BIC</td>
+  <td>惩罚依赖样本量口径</td>
+</tr>
+<tr>
+  <td>三明治估计</td>
+  <td>sandwich estimator</td>
+  <td>受试者层面稳健系数方差</td>
+</tr>
+<tr>
+  <td>工作协方差</td>
+  <td>working covariance</td>
+  <td>用于估计方程的假定协方差</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把原始相关当残差相关。</strong> 未去掉均值与协变量影响时，两者混合了不同信息。</li>
+<li><strong>把正相关等同于SE必然偏小。</strong> 对变化和水平平均的方向恰可相反。</li>
+<li><strong>UN不要求等间隔，所以任意日期都能按记录序号UN。</strong> 它仍需要明确定义共同访视对应关系。</li>
+<li><strong>各相关都小于1就保证正定。</strong> 正定是整体矩阵条件，不是逐元素检查。</li>
+<li><strong>CS只允许非负相关。</strong> 数学CS允许一定负值，随机截距解释则限于非负子类。</li>
+<li><strong>把AR一步参数当一天相关。</strong> 必须说明网格单位，缺访不能重新编号。</li>
+<li><strong>指数模型只是AR的另一个名字。</strong> 等网格可相互对应，不等日期时索引与实际距离不同。</li>
+<li><strong>把不同同时间观测与观测自身混为一谈。</strong> 测量误差使前者相关小于1，后者仍为1。</li>
+<li><strong>最低AIC就是机制正确。</strong> 它只在候选集、口径与数据范围内权衡，近似并列需谨慎。</li>
+<li><strong>用普通卡方检验任何零方差。</strong> 边界和不可识别性可能改变分布，简单除2也非通则。</li>
+<li><strong>三明治包治缺失和均值误设。</strong> 它主要处理适当条件下的方差误设，独立簇少也有局限。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分均值与协方差各自的模型职责。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释GLS权重为何随协方差改变。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用$bb'$说明错误均值对残差二阶矩的影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导两时点变化和平均的方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释正相关对不同目标的相反精度影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道MAR缺失时协方差误设可能影响均值估计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算UN参数数并解释其信息代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分共同访视缺失和任意实际时间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出$DRD$并解释方差与相关分工。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分一般CS和随机截距CS的参数范围。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从AR递推推导稳态方差与滞后协方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能在缺访时保留原始时间网格。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明本书带宽定义及精确零约束。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把EXP的时间单位从周换为天。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释纯EXP零间隔和远间隔的限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从三个方差成分求混合型相关的两个端点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能选择可估计且科学上充分的最大均值模型。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道何时可用REML比较协方差，何时需ML比较均值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释单一方差边界的50:50混合分布及其限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表7.5的AIC与LRT，并区分两者规则。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明作者对BIC和α=0.1的建议与适用边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释三明治SE不能修复的问题及小样本局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分原书报告与教学数据上的实际拟合结果。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲：</strong> <a href="08-linear-mixed-models.html">第8章《线性混合效应模型》</a>——从边际协方差走向个体起点、个体斜率与随机效应。可先返回<a href="index.html#course-map">全书目录</a>查看后续路线。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="06-parametric-curves.html"><span>上一章</span>6 · 均值建模：参数化曲线</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="08-linear-mixed-models.html"><span>下一章</span>8 · 线性混合效应模型</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

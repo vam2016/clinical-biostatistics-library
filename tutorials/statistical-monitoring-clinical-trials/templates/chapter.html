@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · 临床试验的统计监测</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/monitoring.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SM</span>
+    <span class="brand-text">临床试验的统计监测<small>Statistical Monitoring of Clinical Trials: A Unified Approach — Proschan · Lan · Wittes (2006)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">{{PART}} · 第 {{NUM}} 讲</div>
+    <nav class="toc">{{TOC}}</nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">{{PART}}</div>
+      <h1>{{TITLE}}</h1>
+      <p class="subtitle">{{SUBTITLE}}</p>
+    </div>
+
+    {{BODY}}
+
+    <nav class="pager">
+      {{PREV}}
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      {{NEXT}}
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael A. Proschan、K.K. Gordon Lan、Janet Turk Wittes，
+      <em>Statistical Monitoring of Clinical Trials: A Unified Approach</em>（Springer，2006）编写。
+      中文讲解、交互图与练习为教学增补。原书是三位作者的专著，全书围绕一条论证线展开：
+      <strong>多数监测方法共享布朗运动这一数学框架</strong>；教程顺着这条线讲，并在原书立场之外明确标注教学补充。
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医药统计中的多重检验问题 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MT</span>
+    <span class="brand-text">医药统计中的多重检验问题<small>Multiple Testing Problems in Pharmaceutical Statistics — Dmitrienko · Tamhane · Bretz (2010)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Dmitrienko · Tamhane · Bretz 编 · Chapman &amp; Hall/CRC 2010</div>
+    <h1>医药统计中的多重检验问题<br>交互式学习教程</h1>
+    <p class="subtitle">一项试验回答多个问题时，假阳性率会怎样失控；控制它的程序有哪些，
+      各自在什么条件下成立、代价是什么。规划 8 讲覆盖原书 7 章正文，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">8<span class="unit"> / 8</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">7 <span class="unit">+ 前置与文献</span></div></div>
+    <div class="stat"><div class="label">交互图表</div><div class="value" id="viz-count">19</div></div>
+    <div class="stat"><div class="label">练习与自测</div><div class="value" id="ex-count">73</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    第 1 章先给监管问题清单，第 2 章给方法语言，第 3–5 章是三类最常用的应用，第 6–7 章把同一套思想推到自适应设计与组学。</p>
+    <p style="margin-bottom:0">这本书的定位可以压成一句话：
+    <strong>它不是论战书，是操作手册</strong>。Senn 问「多重性到底该不该调」，本书问「如果调，怎么调、控制哪个误差率、在什么假设下成立」。
+    但请注意：<strong>本书是七章、二十位作者的编著</strong>，各章记号与立场并不统一；教程逐章标注作者，不把某一章的建议写成全书共识。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem">已生成 00–07 讲，全部讲次完成。每讲均为 <code>material_ready</code>：资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">七章速览、三条学习路径、编著与专著的读法差异、交互图用法、R 环境与缺包对策，以及制作流程与已核实的页码偏移</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">监管与问题</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-regulatory-perspective.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">临床试验中的多重性问题：监管视角</div>
+      <div class="road-desc">十种临床 win 标准、共同主要终点的 IUT 与样本量代价（表 1.1 复算）、次级终点三法、剂量-对照、亚组、复方、三臂试验与安全性终点；层级检验与复合终点两条「减少多重性」的路</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">方法核心</h3>
+  <div class="roadmap">
+    <a class="road-row" href="02-methodology.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">多重检验方法论</div>
+      <div class="road-desc">CWER/FWER/gFWER/FDR 的定义；union-intersection 与 intersection-union；闭检验与划分原则；Bonferroni、Holm、固定序列、fallback、Hochberg、Hommel；Dunnett、Shaffer-Royen；重抽样与软件；两张交互图（闭检验格、六程序校正 p 值）</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">临床试验专题</h3>
+  <div class="roadmap">
+    <a class="road-row" href="03-dose-response.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">剂量-反应问题中的多重检验</div>
+      <div class="road-desc">趋势检验与对比检验；沙利度胺研究；用多重检验估计最低有效剂量与最大安全剂量；效能与样本量；MCP-Mod 与哮喘剂量探索试验；三张交互图（对比功效、逐步下降路径、模型形状与最优对比）</div></div>
+    </a>
+    <a class="road-row" href="04-multiple-endpoints.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">临床试验中的多终点分析</div>
+      <div class="road-desc">四类推断目标：至少一个、全局、全或无、优效-非劣效；加权 Bonferroni、PAAS、固定序列、fallback、4A；OLS/GLS 与似然比；min 检验与 Tamhane–Logan；三张交互图（α 分配、GLS 权重、拒绝域）</div></div>
+    </a>
+    <a class="road-row" href="05-gatekeeping.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">临床试验中的门控程序</div>
+      <div class="road-desc">串联、并联、树结构门控；错误率函数与 α 传递；截断 Holm、EPHESUS、Bonferroni 树与联合治疗案例；三张交互图（门控条件、γ 权衡、树结构路径）</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">设计与组学</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-adaptive-designs.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">自适应设计与确证性假设检验</div>
+      <div class="road-desc">操作性无缝与推断性无缝；成组序贯、α 消耗函数与样本量重估；组合检验与条件错误函数；自适应闭检验、治疗选择与亚组选择案例；三张交互图（样本量比、组合边界、闭检验 C 值）</div></div>
+    </a>
+    <a class="road-row" href="07-microarray.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">药物基因组学微阵列实验的设计与分析</div>
+      <div class="road-desc">基因与亚组两重多重性；两阶段开发；外部参照样本与平台变更；置换检验为什么可能不控制误差率；Affymetrix 与 Smyth 模型、经验贝叶斯收缩；proof-of-concept 实验与表 7.1；三张交互图（假阳性概率、变异来源与功效、gFWER 阈值）</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书在第 2 章的剂量探索例子、第 3 章的沙利度胺研究与哮喘试验、第 5 章的心血管与复方试验、第 6 章的治疗选择与亚组选择案例、第 7 章的微阵列实验中给出完整算例；其余论证以方法与程序为主。
+  教程的数字分三类：<strong>原书数据</strong>（逐格转录并复算）、<strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、<strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。PDF 物理页 = 印刷页 + 本章偏移，偏移从 +15 逐章递减到 +12，章界处跳变、章内恒定；16 个锚点已逐一核实，明细见 <code>progress.json</code>。
+  译本文件头标注的「原书第 A–B 页」是 PDF 物理页，不是印刷页。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Alex Dmitrienko、Ajit C. Tamhane、Frank Bretz 编，
+    <em>Multiple Testing Problems in Pharmaceutical Statistics</em>（Chapman &amp; Hall/CRC，2010）编写。
+    中文讲解、交互图与练习为教学增补。原书是七章、二十位作者的编著，<strong>各章记号与立场并不完全统一</strong>；
+    教程逐章标注作者，不把某一章的建议写成全书共识。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("mtest-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("mtest-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

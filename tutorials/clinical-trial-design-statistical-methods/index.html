@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床试验设计的统计方法 · 逐章学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">临</span>
+    <span class="brand-text">临床试验设计的统计方法<small>尹国圣、石昊伦 · 高等教育出版社 2018 · 中文原著逐章教程</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">尹国圣 · 石昊伦 · 高等教育出版社 · 2018</div>
+    <h1>临床试验设计的统计方法<br>逐章学习教程</h1>
+    <p class="subtitle">这本书把一个新药从第一次人体试验到确证性 III 期，拆成 13 个统计设计问题。
+      <strong>前四章造工具，第五章给语言，后八章按试验阶段给设计</strong>。教程规划 14 讲（00 + 13 章），每讲一份可离线阅读的完整讲义，
+      公式、表与页码逐处回原书核对。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">14<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">13 <span class="unit">章正文</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">49</div></div>
+    <div class="stat"><div class="label">已生成练习</div><div class="value" id="ex-count">237</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复现记录 → 复习清单</strong>。
+    第 1–4 章不是可跳过的前言：第 2 章的 Beta-Binomial 会在第 7、10 章反复出现，第 4 章的生存模型会在第 6、11、12 章出现。</p>
+    <p style="margin-bottom:0">这本书的定位可以压成一句话：<strong>它不宣布贝叶斯取代频率学派，而是按试验阶段选工具</strong>。
+    同一个设计问题，贝叶斯用后验概率说话，频率学派用错误率与效能说话；教程把作者立场、领域共识与教学补充分开标注。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem">按真实章序一讲一章。每讲生成后标为 <code>material_ready</code>：资料可读、可练；掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">13 章地图、三条学习路径、符号约定、印刷页偏移 +14、R 环境、每讲骨架；图 0.1 章节依赖图、图 0.2 置信区间覆盖率</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一部分　统计基础（第 1–4 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-statistics-foundations.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">第 1 章　统计学基础</div>
+      <div class="road-desc">分布、多元与 Copula、CLT 与 Delta 方法、MLE、置信区间、假设检验</div></div>
+    </a>
+    <a class="road-row" href="02-bayesian-methods.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">第 2 章　贝叶斯统计方法</div>
+      <div class="road-desc">贝叶斯公式、六类先验、可信区间、Lindley 悖论、p 值与后验、BMA、分层、MCMC</div></div>
+    </a>
+    <a class="road-row" href="03-generalized-linear-models.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">第 3 章　广义线性模型</div>
+      <div class="road-desc">指数分布族、联接函数、MLE 与 Fisher 信息、贝叶斯 GLM、潜变量模型</div></div>
+    </a>
+    <a class="road-row" href="04-survival-analysis.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">第 4 章　生存分析</div>
+      <div class="road-desc">删失、Log-rank、Cox、可加风险、AFT、加速风险、分位数回归、治愈率模型</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二部分　设计与方法（第 5–13 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="05-clinical-trial-concepts.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">第 5 章　临床试验的简介及相关概念</div>
+      <div class="road-desc">一至四期分工、方案、目标、入组、效能与样本量、盲法、随机化、不良反应</div></div>
+    </a>
+    <a class="road-row" href="06-adaptive-randomization.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">第 6 章　适应性随机化方法</div>
+      <div class="road-desc">简单/区组/分层/协变量自适应、偏币、优者首选、最优分配、贝叶斯、疗效-毒性权衡</div></div>
+    </a>
+    <a class="road-row" href="07-phase1-dose-finding.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">第 7 章　一期临床试验设计的统计方法</div>
+      <div class="road-desc">MTD 与 DLT、3+3、CRM、BMA-CRM、控制过高剂量、BOIN/ROI、非参数方法</div></div>
+    </a>
+    <a class="road-row" href="08-delayed-toxicity.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">第 8 章　延迟型毒性结果的剂量探寻方法</div>
+      <div class="road-desc">延迟效应与缺失、分数化 CRM、删失重加权、时间跟进型 CRM</div></div>
+    </a>
+    <a class="road-row" href="09-drug-combination.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">第 9 章　联合用药的剂量探寻方法</div>
+      <div class="road-desc">分级亚组、Copula、列联表、双药 BOIN/ROI、抽样聚集 CRM、一期二期无缝</div></div>
+    </a>
+    <a class="road-row" href="10-phase2-design.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">第 10 章　二期临床试验设计的统计方法</div>
+      <div class="road-desc">Simon 两阶段、贝叶斯两阶段、后验/预测概率、随机化监控、单臂转双臂、无缝</div></div>
+    </a>
+    <a class="road-row" href="11-phase3-design.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">第 11 章　三期临床试验的统计方法</div>
+      <div class="road-desc">优效/非劣效/等效、连续/二分类/生存样本量、因果推断与目标人群</div></div>
+    </a>
+    <a class="road-row" href="12-group-sequential.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">第 12 章　成组序贯设计</div>
+      <div class="road-desc">多重检验、Pocock/OF、临界常量与膨胀、无效性边界、重复置信区间、贝叶斯决策</div></div>
+    </a>
+    <a class="road-row" href="13-adaptive-design.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">第 13 章　适应性试验设计</div>
+      <div class="road-desc">Fisher 组合检验、条件效能、适应性成组序贯、自行设计试验</div></div>
+    </a>
+  </div>
+
+  <h2>关于页码与数据</h2>
+  <p>页码引用一律用<strong>印刷页</strong>。本书 PDF 偏移恒定：<strong>PDF 物理页 = 印刷页 + 14</strong>；13 个章首与参考文献首页共 14 个锚点已逐一核实。
+  原书整理 HTML 的 <code>pagemark p.N</code> 是 PDF 物理页，不是印刷页。</p>
+  <p class="muted" style="font-size:.86rem">书中的表多为位图，教程引用时会看原图并回 PDF 复核，必要时重建为 HTML 表。模拟与交互图的数据分三类：<strong>原书数据</strong>（注明表/图与印刷页）、<strong>教学构造</strong>（不可引用为证据）、<strong>教学补充</strong>（原书未展开的推导）。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据尹国圣、石昊伦《临床试验设计的统计方法》（高等教育出版社，2018 年 12 月第 1 版，ISBN 978-7-04-050829-1）编写。
+    原书为中文原著，教程以中文正文为准；术语表附英文，便于阅读国际文献。讲解、交互图、模拟与练习为教学增补；案例数据除注明外均为教学构造，
+    不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("ctdsm-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("ctdsm-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

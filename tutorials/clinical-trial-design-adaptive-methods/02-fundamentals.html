@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章　临床试验基础 · 临床试验设计：贝叶斯与频率学派自适应方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/clinical.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CT</span>
+    <span class="brand-text">临床试验设计<small>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods — Guosheng Yin (Wiley, 2012)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">基础与统计框架 · 第 02 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#2-1-临床试验的关键要素">2.1 临床试验的关键要素</a><a class="toc-l3" href="#2-1-1-研究方案">2.1.1 研究方案</a><a class="toc-l3" href="#2-1-2-主要目标">2.1.2 主要目标</a><a class="toc-l3" href="#2-1-3-入选标准与招募">2.1.3 入选标准与招募</a><a class="toc-l3" href="#2-1-4-检验效能与样本量">2.1.4 检验效能与样本量</a><a class="toc-l3" href="#2-1-5-盲法">2.1.5 盲法</a><a class="toc-l3" href="#2-1-6-随机化">2.1.6 随机化</a><a class="toc-l3" href="#2-1-7-平行设计与交叉设计">2.1.7 平行设计与交叉设计</a><a class="toc-l3" href="#2-1-8-数据采集">2.1.8 数据采集</a><a class="toc-l3" href="#2-1-9-不良事件">2.1.9 不良事件</a><a class="toc-l3" href="#2-1-10-收尾">2.1.10 收尾</a><a class="toc-l2" href="#2-2-药代动力学与药效动力学">2.2 药代动力学与药效动力学</a><a class="toc-l3" href="#2-2-1-pk-机体对药物做了什么">2.2.1 PK：机体对药物做了什么</a><a class="toc-l3" href="#2-2-2-pd-药物对机体做了什么">2.2.2 PD：药物对机体做了什么</a><a class="toc-l2" href="#2-3-临床试验的-ⅰ-ⅳ-期">2.3 临床试验的 Ⅰ–Ⅳ 期</a><a class="toc-l3" href="#2-3-1-ⅰ-期">2.3.1 Ⅰ 期</a><a class="toc-l3" href="#2-3-2-ⅱ-期">2.3.2 Ⅱ 期</a><a class="toc-l3" href="#2-3-3-ⅲ-期">2.3.3 Ⅲ 期</a><a class="toc-l3" href="#2-3-4-ⅳ-期">2.3.4 Ⅳ 期</a><a class="toc-l2" href="#2-4-小结">2.4 小结</a><a class="toc-l2" href="#案例-一项ⅱ-期试验的方案审查">案例：一项Ⅱ 期试验的方案审查</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复现记录">复现记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">基础与统计框架</div>
+      <h1>第 2 章　临床试验基础</h1>
+      <p class="subtitle">方案、主要目标、入组、效能与样本量、盲法、随机化；PK/PD 与 Ⅰ–Ⅳ 期试验的分工</p>
+    </div>
+
+    <blockquote>
+<p>这一章是全书的“术语与结构词典”：方案、主要目标、入选标准、效能与样本量、盲法、随机化、平行/交叉设计、数据采集、不良事件、收尾，以及 PK/PD 与 Ⅰ–Ⅳ 期的分工。它不推导复杂模型，但后面每一章都会回来使用这些概念。读的时候重点抓“每个设计要素在控制什么偏倚、服务什么决策”。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出研究方案至少八项内容，并解释“统计考量”为什么必须在方案中预先写明；</li>
+<li>区分主要目标与次要目标，并判断一个目标是否“可回答、可测量、有临床意义”；</li>
+<li>说明入选标准如何同时影响安全性、内部效度、外部效度与招募可行性；</li>
+<li>写出样本量计算依赖的四个量：效应量、方差、显著性水平、功效；</li>
+<li>区分单盲、双盲、三盲，说明每种盲法主要防哪类偏倚；</li>
+<li>解释随机化与盲法各自的作用，以及为什么二者不能互相替代；</li>
+<li>比较平行设计与交叉设计，说明洗脱期、携带效应与适用条件；</li>
+<li>说出替代终点（surrogate endpoint）的使用条件与风险；</li>
+<li>解释 DSMB、IRB 与方案修正案各自的职责；</li>
+<li>写出 IV 与口服给药的 PK 曲线，解释 $C_{max}$、$T_{max}$ 与消除率；</li>
+<li>写出 Sigmoid Emax 模型，并说明它何时退化为 logistic 回归；</li>
+<li>说出 Ⅰ–Ⅳ 期试验的主要目标、典型终点与决策角色。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>本章是概念章，只需基础代数与比例。后面会用到：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪补</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>指数函数与半衰期</td>
+  <td>基础微积分/药代</td>
+  <td>$e^{-\beta t}$ 随时间衰减；半衰期 $t_{1/2}=\log 2/\beta$</td>
+</tr>
+<tr>
+  <td>假设检验与功效</td>
+  <td>3.2.5；6.1</td>
+  <td>$\alpha$ 控制假阳性，$1-\beta$ 是检出真实效应的概率</td>
+</tr>
+<tr>
+  <td>2×2 表</td>
+  <td>第 1 章案例</td>
+  <td>比例差、相对风险、优势比</td>
+</tr>
+<tr>
+  <td>随机化与盲法</td>
+  <td>第 1 章</td>
+  <td>随机化管分配，盲法管分配之后的偏倚</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-1-临床试验的关键要素">2.1 临床试验的关键要素</h2>
+<h3 id="2-1-1-研究方案">2.1.1 研究方案</h3>
+<p>研究方案（protocol）是全面描述整个研究的文件，也是研究者、受试者与科学界之间的书面约定。作者列出八项内容：</p>
+<ol>
+<li>引言与立项依据；</li>
+<li>主要目标与次要目标；</li>
+<li>总体设计与实验计划；</li>
+<li>患者人群与入组标准；</li>
+<li>治疗程序（随机化、干预、结局测量、方案偏离）；</li>
+<li>统计考量；</li>
+<li>安全性数据的收集与报告；</li>
+<li>监管、行政与法律义务。</li>
+</ol>
+<p><strong>统计考量</strong>至少应包括：样本量、概率模型、有效性与毒性的监测、优效/无效/安全性停止规则、期中分析的方法与时间、分析人群的选择、方案偏离的处理程序。任何更改都要走<strong>修正案</strong>（amendment）。</p>
+<p>方案是质量控制工具。多中心试验尤其依赖同一份集中统一的文件；否则各中心对入组、给药、终点判定的理解会分叉。作者也提醒：几乎每项试验都有方案违背，关键不是“零偏离”，而是<strong>尽量减少、记录、评估其对结论的影响</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：方案与统计分析计划（SAP）不是一回事。SAP 可以在盲态下进一步细化分析细节，但主要目标、主要终点、样本量假设与关键设计特征应在方案中固定；否则“先看数据再定分析”会破坏推断的有效性。</p>
+</blockquote>
+<h3 id="2-1-2-主要目标">2.1.2 主要目标</h3>
+<p>主要目标是研究者最关注、试验结束时应当能充分回答的核心问题。样本量围绕它计算，统计考量围绕它展开。次要目标是相关的从属问题，提供附加信息。</p>
+<p>作者给两个例子：</p>
+<ul>
+<li><strong>Ⅰ 期</strong>：主要目标是确定 MTD 及给药方案；次要目标包括描述 DLT、安全性、PK/PD、临床缓解。</li>
+<li><strong>Ⅲ 期</strong>：主要目标是比较试验组与对照组的无进展生存；次要目标包括总缓解率、临床获益、至缓解时间、缓解持续时间、总生存。</li>
+</ul>
+<p>判断一个目标是否合格，可以用三个问题：<strong>可回答吗</strong>（设计能否分离效应）、<strong>可测量吗</strong>（终点是否有明确、可重复的定义）、<strong>有临床意义吗</strong>（即使统计显著，患者是否受益）。</p>
+<h3 id="2-1-3-入选标准与招募">2.1.3 入选标准与招募</h3>
+<p>研究人群是总体人群的一个子集，必须用明确无误的入选/排除标准预先定义。标准同时影响：</p>
+<ul>
+<li><strong>安全性</strong>：排除可能因干预受到伤害的人；</li>
+<li><strong>内部效度</strong>：排除极易出现目标事件、导致难以归因的高危患者；</li>
+<li><strong>外部效度</strong>：标准越宽，结果越可推广，但异质性越大；</li>
+<li><strong>招募可行性</strong>：标准越严，招募越慢。</li>
+</ul>
+<p>入组不足时的选项：接受低于计划的数量、放宽标准、延长招募时间、增加中心。每个选项都有代价：放宽标准改变目标人群与方差；延长时间增加成本与时间趋势；增加中心引入中心间异质性。</p>
+<p>多中心试验能在合理时间内招募足够患者，也能获得更具代表性的样本；代价是方案执行、培训、监查与统计分析更复杂（中心效应、交互作用）。</p>
+<h3 id="2-1-4-检验效能与样本量">2.1.4 检验效能与样本量</h3>
+<p>样本量计算依赖四个量：</p>
+<ol>
+<li><strong>效应量</strong>：组间差异，如比例差、均值差、风险比；</li>
+<li><strong>方差/变异</strong>：越大，所需样本越多；</li>
+<li><strong>显著性水平 $\alpha$</strong>：通常双侧 0.05；</li>
+<li><strong>功效 $1-\beta$</strong>：通常 80% 或 90%。</li>
+</ol>
+<p>作者强调：设计参数可能来自既往研究或专家意见，但既往研究与当前研究的人群、条件不同，参数估计可能不准。高估效应或低估方差，会导致样本量不足、功效不够。利用期中数据做样本量重估是合理的，但需要更精密的统计方法（第 6 章）。</p>
+<blockquote>
+<p><strong>易错点</strong>：样本量不是“越多越好”，也不是“按经验取 30”。它是由效应量、方差、$\alpha$、功效共同决定的；改变主要终点或分析人群，样本量也要重算。</p>
+</blockquote>
+<h3 id="2-1-5-盲法">2.1.5 盲法</h3>
+<p>偏倚是系统性误差，即除抽样变异外任何原因造成的与真实值的偏离。盲法通过隐瞒治疗身份减少偏倚。作者分三种：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>盲法</th>
+  <th>谁不知道</th>
+  <th>主要防什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单盲</td>
+  <td>患者不知道</td>
+  <td>患者报告、依从性、行为改变</td>
+</tr>
+<tr>
+  <td>双盲</td>
+  <td>患者与负责随访的研究者都不知道</td>
+  <td>实施、终点评价、合并治疗</td>
+</tr>
+<tr>
+  <td>三盲</td>
+  <td>患者、研究者、数据分析人员都不知道</td>
+  <td>分析阶段的先入为主</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ⅲ 期通常双盲；三盲不常见，因为操作复杂，且一般认为必要性有限。作者提醒：盲底信息的知情范围应尽量小，仅限于确需知道的人员（如申办方、必要时 DSMB）。</p>
+<blockquote>
+<p><strong>教学补充</strong>：三盲的定义在不同文献中不完全一致；有的把“监查员/统计师盲态”都算三盲。读文献时要看作者具体定义，不要只记标签。</p>
+</blockquote>
+<h3 id="2-1-6-随机化">2.1.6 随机化</h3>
+<p>随机化的作用：</p>
+<ul>
+<li>消除分配阶段的系统误差与选择偏倚；</li>
+<li>使组间在已知与<strong>未知</strong>风险因素上期望可比；</li>
+<li>为统计检验的显著性水平提供概率基础。</li>
+</ul>
+<p>作者举了一个典型的选择偏倚例子：医生总把病情较轻或较年轻的患者分到试验组，把较重的分到标准治疗组，最后试验组看起来更好，但这是分配造成的，不是治疗造成的。</p>
+<p>最简单的随机化是 1:1 等比例随机化（抛硬币）。更精细的有：</p>
+<ul>
+<li><strong>协变量自适应随机化</strong>：根据组间基线特征失衡程度调整分配概率（第 7 章的最小化）；</li>
+<li><strong>应答自适应随机化</strong>：根据先前患者的结局调整分配概率，使新患者更可能接受更优治疗。</li>
+</ul>
+<p>随机化概率可以固定，也可以随累积数据改变；但改变规则必须预先规定。</p>
+<h3 id="2-1-7-平行设计与交叉设计">2.1.7 平行设计与交叉设计</h3>
+<p><strong>平行设计</strong>：每位患者随机分入一组，整个试验期间接受该治疗。这是比较治疗方案的标准做法，适用于大多数确证性试验。</p>
+<p><strong>交叉设计</strong>：患者随机分配到治疗序列（如 AB 或 BA），先后接受两种治疗。两次治疗之间设<strong>洗脱期</strong>（washout），以消除前一种治疗的携带效应（carryover）。</p>
+<p>优点：</p>
+<ul>
+<li>每位患者都接受新干预；</li>
+<li>患者自身作为对照，减少受试者间变异；</li>
+<li>可以判断每位患者对 A 与 B 的相对偏好。</li>
+</ul>
+<p>局限：</p>
+<ul>
+<li>洗脱期必须足够长；携带效应可能来自早期治疗；</li>
+<li>患者健康状况或疾病可能被前一治疗改变；</li>
+<li>只适用于两种治疗期间病情都可能相似的病症；</li>
+<li>不适用于不会复发的外科手术、急性疾病；肿瘤试验中若患者已对某治疗应答，换用疗效未卜的治疗不合理；疾病进展后特征改变，也回不到初始状态。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>：交叉设计还要考虑<strong>周期效应</strong>（period effect）与<strong>顺序效应</strong>（sequence effect）。即使没有携带效应，第二个周期的总体水平也可能与第一个不同；分析时要用能分离治疗、周期、顺序的模型，不能简单把两次测量混在一起。</p>
+</blockquote>
+<h3 id="2-1-8-数据采集">2.1.8 数据采集</h3>
+<p>数据通过医学检查、实验室检验、访谈、问卷采集。关键数据必须高质量，因为它们直接决定结论。</p>
+<p>反应变量可以是二分类（是否应答）、连续型（血压、胆固醇、生物标志物）、事件时间型（PFS、OS）。一般应确定一个“干净”的主要反应变量；变量太多，结论可能互相矛盾，难以解释与推广。</p>
+<p><strong>替代终点</strong>：在长试验中，用短期、间断测量的变量代替长期结局，例如肿瘤缩小百分比代替死亡率、CD4 计数代替 AIDS 进展、PSA 代替无病生存。替代终点必须科学上可接受，并能加快判断新干预的可能获益。风险是：替代终点与真正临床获益的关联未必成立，治疗可能改善替代终点却不改善生存，甚至有害。</p>
+<h3 id="2-1-9-不良事件">2.1.9 不良事件</h3>
+<p>不良事件（AE）与副作用始终是患者与研究者最关心的问题。试验期间必须持续监测毒性；通过剂量与给药方案的选择，把潜在获益最大化、毒性最小化；出现过度毒性时应暂停试验。</p>
+<p>需要记录：停药或取出器械的具体理由、减量/降低强度的原因、受试者主诉的类型与频次。<strong>DSMB</strong>（数据安全监查委员会）是外部独立团体，寻找压倒性获益或有害影响的早期证据；若治疗有害，应考虑提前终止；若治疗明显获益，继续把患者随机分到较差组不符合伦理。</p>
+<h3 id="2-1-10-收尾">2.1.10 收尾</h3>
+<p>收尾要提前规划：最后一名受试者入组日期、方案要求的最短随访时长。试验完成后要清洗、核实数据；统计分析要详尽正确；模型误设与方法不当会得出误导性结论。</p>
+<p>收尾时可以问：</p>
+<ol>
+<li>试验是否按原计划开展？</li>
+<li>结果与其他相关研究相比如何？</li>
+<li>发现的临床意义是什么，将如何影响实践？</li>
+</ol>
+<p>分析人群的选择要慎重：把已随机化患者排除，或按反应变量划分亚组，都可能产生大小与方向不明的偏倚。研究者有义务批判性审视自己的研究，并提供足够信息让他人评价。</p>
+<h2 id="2-2-药代动力学与药效动力学">2.2 药代动力学与药效动力学</h2>
+<h3 id="2-2-1-pk-机体对药物做了什么">2.2.1 PK：机体对药物做了什么</h3>
+<p>PK 研究药物的吸收、分布、代谢与清除，刻画剂量与体内药物浓度时间进程的关系。静脉给药后，血药浓度按指数衰减：</p>
+<div class="formula">$$C(t)=\frac{d}{V}\exp(-\beta_e t),$$</div>
+<p>其中 $d$ 是剂量，$V$ 是分布容积，$\beta_e$ 是消除率参数。半衰期 $t_{1/2}=\log 2/\beta_e$。</p>
+<p>单次口服给药后，浓度先升后降：</p>
+<div class="formula">$$C(t)=\frac{\beta_a d}{(\beta_a-\beta_e)V}\left\{\exp(-\beta_e t)-\exp(-\beta_a t)\right\},$$</div>
+<p>其中 $\beta_a$ 是吸收率。$C_{max}$ 是峰值浓度，$T_{max}$ 是达峰时间；它们由 $\beta_a$、$\beta_e$、$V$、$d$ 共同决定。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 2.1　静脉与口服给药的血药浓度曲线</p>
+    <p class="viz-sub">拖动消除率、吸收率与分布容积，观察峰值与达峰时间如何变化。参数为教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v-be">消除率 $\beta_e$ <output id="v-be-out">0.30</output></label>
+        <input type="range" id="v-be" min="0.05" max="0.8" step="0.01" value="0.3"></div>
+      <div class="ctl"><label for="v-ba">吸收率 $\beta_a$ <output id="v-ba-out">1.20</output></label>
+        <input type="range" id="v-ba" min="0.4" max="3" step="0.05" value="1.2"></div>
+      <div class="ctl"><label for="v-v">分布容积 $V$ <output id="v-v-out">20</output></label>
+        <input type="range" id="v-v" min="5" max="50" step="1" value="20"></div>
+    </div>
+    <div id="fig2"></div>
+    <div class="viz-readout" id="readout2"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig2");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var beIn = document.getElementById("v-be"), baIn = document.getElementById("v-ba"), vIn = document.getElementById("v-v");
+    var beOut = document.getElementById("v-be-out"), baOut = document.getElementById("v-ba-out"), vOut = document.getElementById("v-v-out");
+    var out = document.getElementById("readout2");
+    function draw() {
+      var be = +beIn.value, ba = +baIn.value, V = +vIn.value, d = 100;
+      beOut.textContent = be.toFixed(2); baOut.textContent = ba.toFixed(2); vOut.textContent = V;
+      var iv = [], oral = [], tmax = 0, cmax = 0, ymax = 0;
+      for (var i = 0; i <= 2400; i++) {
+        var t = i / 100;
+        var ci = (d / V) * Math.exp(-be * t);
+        var co = ba === be ? 0 : (ba * d / ((ba - be) * V)) * (Math.exp(-be * t) - Math.exp(-ba * t));
+        iv.push([t, ci]); oral.push([t, co]);
+        if (co > cmax) { cmax = co; tmax = t; }
+        ymax = Math.max(ymax, ci, co);
+      }
+      var chart = new C.Chart(host, {
+        height: 300, xLabel: "时间 t（小时）", yLabel: "浓度 C(t)",
+        xDomain: [0, 24], yDomain: [0, ymax * 1.1]
+      });
+      chart.setScales([0, 24], [0, ymax]).axes();
+      chart.line(iv, { color: "var(--series-1)", width: 2.4 });
+      chart.line(oral, { color: "var(--series-3)", width: 2.4, dash: "6 4" });
+      chart.vline(tmax, { color: "var(--ink-3)", dash: "2 4" });
+      out.innerHTML = "IV 初始浓度 " + C.fmt(d / V, 3) + "；口服 $T_{max}$ = " + C.fmt(tmax, 2) +
+        " h，$C_{max}$ = " + C.fmt(cmax, 3) + "；消除半衰期 $t_{1/2}$ = " +
+        C.fmt(Math.log(2) / be, 2) + " h。<br>实线为 IV，虚线为口服；$\\beta_a\\le\\beta_e$ 时口服曲线没有典型峰值。";
+    }
+    beIn.oninput = baIn.oninput = vIn.oninput = draw; draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>怎么读</strong>：固定 $\beta_e=0.3$，把 $\beta_a$ 从 1.2 拉到 0.5，看 $T_{max}$ 是否后移、$C_{max}$ 是否降低；再把 $V$ 拉大，看整条曲线是否被压低。注意：口服曲线只有在 $\beta_a&gt;\beta_e$ 时才有典型单峰；若吸收比消除还慢，曲线会单调下降，临床上对应“吸收受限”。</p>
+<h3 id="2-2-2-pd-药物对机体做了什么">2.2.2 PD：药物对机体做了什么</h3>
+<p>PD 研究药物到达作用部位后的效应。最常用的剂量-反应模型是 <strong>Sigmoid Emax</strong>（Hill 方程）：</p>
+<div class="formula">$$E=E_{max}\frac{C^{\alpha}}{C_{E50}^{\alpha}+C^{\alpha}},\tag{2.1}$$</div>
+<p>其中 $E_{max}$ 是最大效应，$C_{E50}$ 是效应达到 50% $E_{max}$ 时的浓度，$\alpha$ 控制曲线接近平台的快慢。当 $E_{max}=1$ 时，</p>
+<div class="formula">$$\log\frac{E}{1-E}=\alpha\{\log C-\log C_{E50}\}=\beta_0+\beta_1\log C,$$</div>
+<p>其中 $\beta_0=-\alpha\log C_{E50}$，$\beta_1=\alpha$，即 logistic 回归。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 2.2　Sigmoid Emax 曲线</p>
+    <p class="viz-sub">拖动 $C_{E50}$ 与斜率 $\alpha$，观察曲线何时陡、何时平缓；$C=C_{E50}$ 时效应恒为 50%。教学构造。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v-ce">$C_{E50}$ <output id="v-ce-out">10</output></label>
+        <input type="range" id="v-ce" min="1" max="50" step="1" value="10"></div>
+      <div class="ctl"><label for="v-al">斜率 $\alpha$ <output id="v-al-out">1.0</output></label>
+        <input type="range" id="v-al" min="0.3" max="5" step="0.1" value="1"></div>
+    </div>
+    <div id="fig3"></div>
+    <div class="viz-readout" id="readout3"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig3");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var ceIn = document.getElementById("v-ce"), alIn = document.getElementById("v-al");
+    var ceOut = document.getElementById("v-ce-out"), alOut = document.getElementById("v-al-out");
+    var out = document.getElementById("readout3");
+    function draw() {
+      var ce = +ceIn.value, al = +alIn.value, pts = [];
+      ceOut.textContent = ce; alOut.textContent = al.toFixed(1);
+      for (var i = 1; i <= 200; i++) {
+        var c = i * 100 / 200;
+        pts.push([c, Math.pow(c, al) / (Math.pow(ce, al) + Math.pow(c, al))]);
+      }
+      var chart = new C.Chart(host, {
+        height: 280, xLabel: "浓度 C", yLabel: "效应 / Emax",
+        xDomain: [0, 100], yDomain: [0, 1],
+        yFormat: function (v) { return (100 * v).toFixed(0) + "%"; }
+      });
+      chart.setScales([0, 100], [0, 1]).axes();
+      chart.line(pts, { color: "var(--series-1)", width: 2.4 });
+      chart.vline(ce, { color: "var(--ink-3)", dash: "2 4" });
+      chart.hline(0.5, { color: "var(--ink-3)", dash: "2 4" });
+      out.innerHTML = "$C=C_{E50}=" + ce + "$ 时效应为 50%；斜率 $\\alpha=" + al.toFixed(1) +
+        "$。$\\alpha$ 越大，曲线越陡；$\\alpha=1$ 时退化为标准 Emax。";
+    }
+    ceIn.oninput = alIn.oninput = draw; draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>怎么读</strong>：先把 $\alpha$ 拉到 0.3，曲线变得很平，说明低浓度就有明显效应、接近平台很慢；再拉到 5，曲线在 $C_{E50}$ 附近陡升。临床含义：$\alpha$ 大时，剂量稍变就可能从无效跳到毒性；治疗窗更窄，剂量选择要更谨慎。</p>
+<h2 id="2-3-临床试验的-ⅰ-ⅳ-期">2.3 临床试验的 Ⅰ–Ⅳ 期</h2>
+<h3 id="2-3-1-ⅰ-期">2.3.1 Ⅰ 期</h3>
+<p>Ⅰ 期是新药首次进入人体，主要了解耐受性。作者对“安全”的定义很务实：安全不等于绝对无害，而是<strong>获益大于风险</strong>；在重症、危及生命的疾病中，对风险的容忍度更高。</p>
+<p>肿瘤 Ⅰ 期的重点：</p>
+<ul>
+<li>确定 <strong>MTD</strong>：患者开始出现不可接受毒性之前能给予的最大剂量；</li>
+<li>单组研究，典型结局是是否出现 <strong>DLT</strong>；</li>
+<li>常见假设：毒性随剂量单调增加；</li>
+<li>患者按入组日期分队列，从最低剂量或医师指定剂量开始，根据累积数据递增/递减。</li>
+</ul>
+<p>Ⅰ 期的重要性在于：MTD 会被 Ⅱ/Ⅲ 期沿用。若 MTD 定得过高，大量患者暴露于过毒剂量，可能让一个有效药因毒性而终止；若定得过低，可能埋没有效药。</p>
+<h3 id="2-3-2-ⅱ-期">2.3.2 Ⅱ 期</h3>
+<p>Ⅱ 期是“概念验证”（proof-of-principle）：评估药物是否有生物学活性或有益效果，同时继续监测不良事件；为“继续或终止”（go/no-go）提供依据。</p>
+<p>设计可以是单组（与历史数据或标准应答率比较）或多臂随机（减少“试验效应”）。主要终点必须能快速判定、能令人信服地确立获益，例如：</p>
+<ul>
+<li>实体瘤缩小超过 50%；</li>
+<li>部分缓解（靶病灶最长径之和减少 30%）或完全缓解（所有靶病灶消失）；</li>
+<li>白血病患者的部分/完全缓解（血小板、原始细胞、白细胞水平）。</li>
+</ul>
+<p>Ⅱ 期规模较小、时间较短，目的是尽快决定是否进入 Ⅲ 期。</p>
+<h3 id="2-3-3-ⅲ-期">2.3.3 Ⅲ 期</h3>
+<p>Ⅲ 期规模大、随访长、成本高，用于检验最终治疗效果。标准形式是双盲、随机、安慰剂对照；对照也可以是标准治疗。作者强调：只有在没有其他最佳或标准疗法时，随机试验中使用安慰剂才可接受，且必须告知患者可能被给予安慰剂。</p>
+<p>典型终点是生存时间型测量，如无进展生存。长期确证性试验通常要考虑期中监测（第 6 章）。</p>
+<h3 id="2-3-4-ⅳ-期">2.3.4 Ⅳ 期</h3>
+<p>药物获批后开展 Ⅳ 期，作为上市后监测：密切监测不良事件与安全性，发现批准前未认识到的问题。罕见严重不良事件可能导致警示标签，甚至撤市；也可能发现新适应证。</p>
+<h2 id="2-4-小结">2.4 小结</h2>
+<p>临床试验设计的目标：</p>
+<ol>
+<li>消除偏倚，量化并减少误差；</li>
+<li>给出治疗效应及其精密度的准确估计；</li>
+<li>提供可信性、再现性、内部与外部效度；</li>
+<li>影响未来临床实践。</li>
+</ol>
+<p>图 2.5（原书）给出从设计、审查、批准、实施到最终分析的流程图，含 IRB 与 DSMB。</p>
+<h2 id="案例-一项ⅱ-期试验的方案审查">案例：一项Ⅱ 期试验的方案审查</h2>
+<p>某Ⅱ 期单组试验拟评估新药在晚期胃癌中的应答率，计划入组 40 人，主要终点为 12 周客观缓解率（ORR），历史对照 ORR 为 10%，希望检出 25% 的 ORR。方案初稿写：</p>
+<ul>
+<li>主要目标：评估新药是否有效；</li>
+<li>入选标准：病理确诊胃癌，≥18 岁；</li>
+<li>样本量：40；</li>
+<li>分析：所有完成 12 周评估的患者。</li>
+</ul>
+<p>用本章的框架审查，至少有三处需要补：</p>
+<ol>
+<li><strong>主要目标不可回答</strong>：“是否有效”没有定义效应量、对照与判定阈值。应改为“12 周 ORR 是否高于 10% 的历史对照”，并明确单侧/双侧、$\alpha$、功效。</li>
+<li><strong>样本量没有依据</strong>：40 例能否把 10% 与 25% 的差异检出？需要计算；若功效不足，应调整设计或样本量。</li>
+<li><strong>分析人群有偏</strong>：“完成 12 周评估的患者”排除了早期进展或退出者，可能高估 ORR；应预先定义分析人群（如所有入组且至少接受一剂者），并说明缺失处理。</li>
+</ol>
+<p>这个案例说明：方案不是形式文件；主要目标、样本量、分析人群三者必须一致。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 2.1　方案与统计考量</div>
+<p>研究方案的“统计考量”至少应包含哪五项？为什么这些内容不能在试验开始后随意更改？</p>
+<details><summary>展开答案</summary>
+<div><p>至少包括：样本量及其依据；主要/次要终点的分析模型；有效性与毒性的监测及停止规则；期中分析的方法与时间；分析人群与方案偏离处理。这些内容共同决定 Ⅰ 类错误的控制与结论的可解释性。试验开始后随意更改，尤其是看到数据后更改主要终点、分析人群或停止规则，会破坏预先规定的概率结构，使 p 值与置信区间失去名义意义，也损害试验的可信度与监管可接受性。更改必须走修正案，并说明对推断的影响。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.2　主要目标与次要目标</div>
+<p>把“评估新药是否有效”改写成合格的主要目标，至少包含人群、干预、对照、终点、效应量与分析框架。</p>
+<details><summary>展开答案</summary>
+<div><p>示例：在既往接受过一线治疗的 HER2 阳性晚期乳腺癌患者中，比较新药联合标准治疗与标准治疗单用，12 个月无进展生存率是否提高（预期从 30% 提高到 45%），采用双侧 $\alpha=0.05$、功效 80% 的检验。要点：人群明确、干预与对照明确、终点与时间点明确、效应量有临床依据、分析框架（显著性水平/功效）预先规定。只写“是否有效”无法计算样本量，也无法判断试验成功与否。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.3　入选标准的四个影响</div>
+<p>一项试验把入选标准从“年龄 18–70 岁、ECOG 0–1”放宽到“18 岁以上、ECOG 0–2”。分别说明对安全性、内部效度、外部效度与招募的影响。</p>
+<details><summary>展开答案</summary>
+<div><p>安全性：ECOG 2 患者耐受性更差，不良事件风险上升；内部效度：人群异质性增大，方差变大、效应可能被稀释，若亚组效应不同，平均效应更难解释；外部效度：覆盖更接近真实临床的人群，可推广性提高；招募：标准放宽，招募更快、更容易达到样本量。没有免费午餐：放宽标准要用更大的样本量、分层随机化或预设亚组分析来控制异质性与偏倚。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.4　样本量的四个输入</div>
+<p>一项两臂试验的主要终点是 12 个月缓解率，对照组预计 20%，试验组希望提高到 35%。要计算样本量，还缺哪些输入？如果实际对照是 30%，样本量会变大还是变小？</p>
+<details><summary>展开答案</summary>
+<div><p>还缺：显著性水平 $\alpha$、功效 $1-\beta$、检验的单/双侧、分配比例、是否用连续性校正或精确检验。若对照真实为 30% 而不是 20%，而试验组仍为 35%，绝对差从 15 个百分点降到 5 个百分点，所需样本量会显著变大（近似与差值的平方成反比）。这说明设计参数不能拍脑袋：对照率估错，试验可能功效不足。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.5　三种盲法</div>
+<p>分别说明单盲、双盲、三盲“谁不知道”，并各举一个盲法能减少的偏倚。三盲为什么不常见？</p>
+<details><summary>展开答案</summary>
+<div><p>单盲：患者不知道，减少患者报告、依从性与行为改变带来的偏倚；双盲：患者与负责随访的研究者都不知道，减少实施、终点评价与合并治疗偏倚；三盲：患者、研究者、数据分析人员都不知道，减少分析阶段的先入为主（如选择性模型、选择性亚组）。三盲不常见，因为操作复杂、需要额外的盲态数据流程，且多数情况下双盲已足够；定义在不同文献中也不完全统一。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.6　随机化与盲法不能互替</div>
+<p>一项试验做了中心随机化，但研究者和患者都知道分组。哪些环节仍可能产生偏倚？请举两个。</p>
+<details><summary>展开答案</summary>
+<div><p>随机化只保证分配可比；知道分组后仍可能：（1）终点评价偏倚——研究者对试验组更频繁地做影像检查、更宽松地判定进展；（2）实施偏倚——试验组获得更多支持治疗、剂量调整或随访关注；（3）患者报告偏倚——患者知道自己在试验组，可能更积极报告改善；（4）分析偏倚——若分析人员也知道分组，可能选择有利的模型或亚组。因此随机化不能替代盲法。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.7　交叉设计的适用性</div>
+<p>下列情形是否适合交叉设计？说明理由：（a）高血压患者的两种降压药比较；（b）晚期肿瘤的两种化疗方案；（c）膝关节置换术的两种康复方案。</p>
+<details><summary>展开答案</summary>
+<div><p>（a）适合，病情相对稳定、治疗可逆，设足够洗脱期可比较两种降压药，且患者自身对照能减少变异；（b）不适合，疾病进展后特征改变，患者已对一线治疗应答或进展，无法回到初始状态，且有伦理问题；（c）不适合，手术/康复可能不可逆，洗脱期无法消除已发生的结构或功能改变。交叉设计的核心条件是：两种治疗期间病情相似、治疗效应可逆、洗脱期足够。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.8　替代终点</div>
+<p>某试验用“肿瘤缩小 30%”作为总生存的替代终点。需要什么证据才能认为替代是可靠的？如果新药改善了肿瘤缩小但总生存更差，说明什么？</p>
+<details><summary>展开答案</summary>
+<div><p>需要：替代终点与真正临床获益（生存、生活质量）在同类药物/人群中有一致、可重复的关联；替代终点能捕捉治疗的全部重要效应，不仅是某一通路；最好有试验层面的证据（替代终点效应能预测最终结局），而不只是个体层面相关。若肿瘤缩小改善但总生存更差，说明替代终点遗漏了毒性、耐药或对其他器官的损害；此时不能把肿瘤缩小当作获益证据。替代终点必须谨慎使用，监管通常要求确证性终点。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.9　PK 曲线</div>
+<p>静脉给药 $C(t)=(d/V)e^{-\beta_e t}$；口服给药 $C(t)=\frac{\beta_a d}{(\beta_a-\beta_e)V}(e^{-\beta_e t}-e^{-\beta_a t})$。当 $\beta_a\le\beta_e$ 时，口服曲线会怎样？为什么？</p>
+<details><summary>展开答案</summary>
+<div><p>当 $\beta_a\le\beta_e$ 时，吸收不比消除快，甚至更慢；口服曲线不会出现典型的“先升后降”单峰，可能单调下降或峰值极早/极低。数学上，两个指数项的差在 $\beta_a=\beta_e$ 时退化为 $t e^{-\beta_e t}$ 形式；$\beta_a&lt;\beta_e$ 时吸收成为限速步骤，浓度由吸收速率主导。临床上对应“吸收受限”，此时增加剂量可能只增加毒性而不增加峰浓度。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.10　Emax 与 logistic</div>
+<p>验证：当 $E_{max}=1$ 时，$E=C^{\alpha}/(C_{E50}^{\alpha}+C^{\alpha})$ 可以写成 $\log(E/(1-E))=\alpha(\log C-\log C_{E50})$。并说明 $C=C_{E50}$ 时 $E$ 是多少。</p>
+<details><summary>展开答案</summary>
+<div><p>$1-E=C_{E50}^{\alpha}/(C_{E50}^{\alpha}+C^{\alpha})$，所以 $E/(1-E)=(C/C_{E50})^{\alpha}$，取对数得 $\alpha(\log C-\log C_{E50})$。当 $C=C_{E50}$ 时，$E=1/2$，即 50% 最大效应；这正是 $C_{E50}$ 的定义。$\alpha$ 越大，曲线在 $C_{E50}$ 附近越陡；$\alpha=1$ 时为标准 Emax，对应 logistic 斜率 1。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.11　DSMB 的职责</div>
+<p>DSMB 与 IRB 的职责有何不同？为什么 DSMB 需要独立于申办方？</p>
+<details><summary>展开答案</summary>
+<div><p>IRB（机构审查委员会）主要负责伦理审查与受试者保护，审查方案、知情同意与风险收益比；DSMB 负责试验进行中的安全性与有效性数据监查，向申办方/指导委员会建议继续、修改或终止。DSMB 需要独立，是因为它能看到未盲的组间比较；若与申办方利益绑定，可能在证据已显示危害或压倒性获益时仍建议继续，损害受试者安全与试验完整性。DSMB 的独立性、章程与会议记录是试验可信度的一部分。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.12　分析人群</div>
+<p>“完成 12 周评估的患者”作为主要分析人群有什么问题？应如何预先定义？</p>
+<details><summary>展开答案</summary>
+<div><p>这是“完成者分析”（completers），排除了早期进展、退出、因毒性停药的患者，可能高估疗效，且引入与结局相关的选择偏倚。应预先定义：意向治疗（ITT，所有随机化患者）、改良 ITT（如至少接受一剂且有基线测量）、符合方案集（per-protocol），并明确主要分析用哪一个、缺失数据如何处理。确证性试验通常以 ITT 为主要分析，敏感性分析用 per-protocol 等。</p></div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>研究方案</td>
+  <td>protocol</td>
+  <td>全面描述研究的文件</td>
+</tr>
+<tr>
+  <td>方案修正案</td>
+  <td>protocol amendment</td>
+  <td>对方案的正式更改</td>
+</tr>
+<tr>
+  <td>统计考量</td>
+  <td>statistical considerations</td>
+  <td>方案中的样本量、模型、监测、分析计划</td>
+</tr>
+<tr>
+  <td>主要目标</td>
+  <td>primary objective</td>
+  <td>试验要回答的核心问题</td>
+</tr>
+<tr>
+  <td>入选标准</td>
+  <td>eligibility criteria</td>
+  <td>定义研究人群的纳入/排除条件</td>
+</tr>
+<tr>
+  <td>招募</td>
+  <td>accrual / enrollment</td>
+  <td>患者进入试验的过程</td>
+</tr>
+<tr>
+  <td>检验效能</td>
+  <td>power</td>
+  <td>备择假设为真时正确拒绝的概率</td>
+</tr>
+<tr>
+  <td>盲法</td>
+  <td>blinding / masking</td>
+  <td>隐瞒治疗身份</td>
+</tr>
+<tr>
+  <td>开放标签</td>
+  <td>open-label</td>
+  <td>不设盲</td>
+</tr>
+<tr>
+  <td>随机化</td>
+  <td>randomization</td>
+  <td>随机分配治疗</td>
+</tr>
+<tr>
+  <td>平行设计</td>
+  <td>parallel design</td>
+  <td>每位患者固定一组治疗</td>
+</tr>
+<tr>
+  <td>交叉设计</td>
+  <td>crossover design</td>
+  <td>患者按序列接受两种治疗</td>
+</tr>
+<tr>
+  <td>洗脱期</td>
+  <td>washout period</td>
+  <td>两次治疗之间的间隔</td>
+</tr>
+<tr>
+  <td>携带效应</td>
+  <td>carryover effect</td>
+  <td>前一治疗对后一阶段的残留影响</td>
+</tr>
+<tr>
+  <td>替代终点</td>
+  <td>surrogate endpoint</td>
+  <td>代替真正临床结局的短期指标</td>
+</tr>
+<tr>
+  <td>不良事件</td>
+  <td>adverse event (AE)</td>
+  <td>用药后出现的不良医学事件</td>
+</tr>
+<tr>
+  <td>数据安全监查委员会</td>
+  <td>data safety monitoring board (DSMB)</td>
+  <td>独立监查安全性与有效性的委员会</td>
+</tr>
+<tr>
+  <td>药代动力学</td>
+  <td>pharmacokinetics (PK)</td>
+  <td>机体对药物的处理</td>
+</tr>
+<tr>
+  <td>药效动力学</td>
+  <td>pharmacodynamics (PD)</td>
+  <td>药物对机体的作用</td>
+</tr>
+<tr>
+  <td>分布容积</td>
+  <td>volume of distribution</td>
+  <td>PK 参数 V</td>
+</tr>
+<tr>
+  <td>消除率</td>
+  <td>elimination rate</td>
+  <td>PK 参数 $\beta_e$</td>
+</tr>
+<tr>
+  <td>最大效应</td>
+  <td>maximum effect</td>
+  <td>Emax 模型的平台</td>
+</tr>
+<tr>
+  <td>半数效应浓度</td>
+  <td>$C_{E50}$</td>
+  <td>效应为 50% Emax 的浓度</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把方案当成形式文件。</strong> 主要目标、样本量、分析人群不一致，试验再“规范”也无法回答核心问题。</li>
+<li><strong>认为样本量可以按经验拍。</strong> 它由效应量、方差、$\alpha$、功效共同决定；参数估错，功效不足。</li>
+<li><strong>把随机化与盲法混为一谈。</strong> 随机化管分配，盲法管分配之后的实施与评价。</li>
+<li><strong>认为双盲一定优于单盲。</strong> 要看终点类型与操作可行性；有些干预（手术、行为）难以双盲，要用盲态评价者等替代。</li>
+<li><strong>交叉设计不做洗脱期。</strong> 携带效应会污染第二周期；还要考虑周期与顺序效应。</li>
+<li><strong>把替代终点当真正获益。</strong> 替代终点可能改善而生存不变或更差。</li>
+<li><strong>用完成者分析代替 ITT。</strong> 会高估疗效并引入选择偏倚。</li>
+<li><strong>把“安全”理解为“绝对无害”。</strong> 安全是获益大于风险，尤其在大病中容忍度更高。</li>
+<li><strong>把 Ⅰ 期当疗效试验。</strong> Ⅰ 期主要看安全性与剂量；疗效是 Ⅱ 期以后的问题。</li>
+<li><strong>把 Ⅲ 期都当成安慰剂对照。</strong> 很多 Ⅲ 期用标准治疗作阳性对照，尤其是非劣效设计。</li>
+</ul>
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>“Ⅲ 期的标准形式是双盲、随机、安慰剂对照”</strong>（印刷页 26）：这是常见形式，不是唯一形式。很多 Ⅲ 期采用阳性对照（标准治疗）做优效或非劣效检验；安慰剂对照只在没有标准治疗可用的情形下才伦理可接受。作者后文也补充了这一点，但读者不要把“标准形式”读成“唯一合法形式”。</li>
+<li><strong>三盲定义不统一</strong>（印刷页 18）：作者定义为患者、研究者、数据分析人员都不知道；其他文献有时把监查员、终点评审委员会等也算入。读文献时要看具体定义。</li>
+<li><strong>交叉设计只提携带效应</strong>（印刷页 19–20）：还应有周期效应与顺序效应；即使洗脱充分，第二个周期的基线也可能不同。教程在“教学补充”中补上。</li>
+<li><strong>“样本量重估是合理的”</strong>（印刷页 17）：前提是方法正确。基于未盲数据的样本量重估会膨胀 Ⅰ 类错误；必须使用盲态数据、外部信息或专门的自适应方法（第 6 章）。作者在本章只是点到，读者不要把它当成“随时可以加样本”。</li>
+<li><strong>PK 口服公式在 $\beta_a=\beta_e$ 时退化</strong>（印刷页 23）：原式分母为 $\beta_a-\beta_e$，在相等时无定义；正确的极限形式是 $(\beta_a d/V)t e^{-\beta_e t}$。这是公式的连续延拓，不是原书错误，但数值实现时要单独处理。</li>
+</ol>
+<h2 id="复现记录">复现记录</h2>
+<ul>
+<li><code>code/chapter-02.R</code> 已用 R 4.6.0（2026-04-24）实际运行；base R，无外部包；耗时 0.011 秒。</li>
+<li>参数：$d=100$、$V=20$、$\beta_e=0.30$、$\beta_a=1.20$；Emax 验证用 $E_{max}=1$、$C_{E50}=10$、$\alpha=1.5$。均为教学构造。</li>
+<li>真实输出（节选）：</li>
+</ul>
+<pre><code>IV 初始浓度 C(0) = 5.0000
+口服 Tmax = 1.540 h，Cmax = 3.1498
+消除半衰期 t1/2 = 2.3105 h
+24 h 时 IV 浓度 = 0.003733，口服浓度 = 0.004977
+口服/静脉 峰值比 = 0.6300
+E(CE50) = 0.5000000000（应为 Emax/2 = 0.5）
+C=2,5,10,20,50 时 logit(E) 与 alpha*(logC-logCE50) 逐点相等
+两组各 137.9148 人（取整 138，共 276）
+若对照真实为 30%：每组约 1377 人（9.98 倍）
+</code></pre>
+<ul>
+<li>样本量部分用 <code>power.prop.test(p1=0.20, p2=0.35, sig.level=0.05, power=0.80)</code>，是第 6 章公式的预告，不是原书表。对照率从 20% 改为 30%、差值从 15 个百分点缩到 5 个百分点后，每组样本量约放大到 10 倍，印证“设计参数估错，功效不足”。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出研究方案的八项内容，并说出“统计考量”至少五项。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把“是否有效”改写成可计算的主要目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明入选标准对安全性、内部效度、外部效度、招募的四个影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出样本量依赖的四个量，并解释为什么对照率估错会改变样本量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分单盲、双盲、三盲，并各举一个防偏倚场景。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释随机化与盲法为什么不能互相替代。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出平行设计与交叉设计的优缺点及适用条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释洗脱期、携带效应、周期效应、顺序效应。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明替代终点的使用条件与失败风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 DSMB 与 IRB 的职责差异，以及 DSMB 为什么必须独立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 IV 与口服给药的 PK 公式，并解释 $C_{max}$、$T_{max}$、$t_{1/2}$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Sigmoid Emax 模型，并验证它在 $E_{max}=1$ 时退化为 logistic。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Ⅰ–Ⅳ 期的主要目标、典型终点与决策角色。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 MTD 与 RP2D 的区别，以及 MTD 定错的两个方向的风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Ⅱ 期“go/no-go”决策需要什么终点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出“Ⅲ 期必须安慰剂对照”这一说法的错误。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么完成者分析可能高估疗效。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出样本量重估的前提条件与风险。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="03-frequentist-bayesian.html">第 3 章　频率学派与贝叶斯统计学</a> —— 两套估计与推断工具箱：MLE、置信区间、假设检验、GLM、生存分析，以及 Bayes 定理、先验、后验、可信区间、Bayes 因子、BMA 与 MCMC。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="01-introduction.html"><span>上一章</span>1 · 引言</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>3 · 频率学派与贝叶斯（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Guosheng Yin，
+      <em>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods</em>（Wiley，2012，Wiley Series in Probability and Statistics；ISBN 978-0-470-58171-1）编写。
+      中文讲解、交互图、模拟与练习为教学增补。原书采取务实的双视角：早期试验多用贝叶斯自适应设计，确证性试验仍以频率学派的错误率控制为主；
+      <strong>教程把两条路线并列讲，逐处标明作者立场、领域共识与教学补充</strong>。
+      书中的案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

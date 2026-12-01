@@ -1,0 +1,27 @@
+R 4.6.0 survival 3.8.6 
+Public PBC rows= 418  deaths= 161  transplanted= 25  censored= 232 
+Development / holdout: 209 209 deaths 89 72 
+40 repeated development splits: 139 fitting / 70 validation. tau=8 years. Breslow ties.
+                             method     mean_C SD_across_splits median_size
+Forward_AIC             Forward_AIC 0.80070699      0.042368402           7
+Forward_event_BIC Forward_event_BIC 0.78988861      0.041322499           5
+Full16                       Full16 0.80504220      0.040140084          16
+Winner locked before holdout: Full16 
+             method variables development_apparent_C  holdout_C chosen_in_development
+1       Forward_AIC        10             0.83435546 0.76975458                 FALSE
+2 Forward_event_BIC         7             0.82545846 0.76516326                 FALSE
+3            Full16        16             0.83509376 0.77050313                  TRUE
+Selected covariates: logbili, edema, age, stage, logalb, logprotime, ast, copper, ascites, trig, hepato, spiders, male, chol, alk.phos, platelet 
+399 fixed-rule holdout bootstraps, valid= 399  percentile CI: 0.7065715 0.83110523 
+             records n.max n.start events     rmean  se(rmean)    median   0.95LCL   0.95UCL
+group=Low         81    81      81     10 7.6045605 0.14086965        NA        NA        NA
+group=Middle      80    80      80     27 6.5270789 0.28687780 9.2950034 7.6988364        NA
+group=High        48    48      48     35 3.6268638 0.40915707 2.6830938 2.3271732 4.4243669
+Prespecified group logrank P= 1.4492101e-18 
+300 pure-noise experiments, best of 20 univariate Cox fits; not stepwise full-subset search.
+      minimum_naive_P            apparent_C                test_C               best_LR       AIC_selects_one 
+          0.043289896           0.576569648           0.501556047           5.079159844           0.966666667 
+event_BIC_selects_one       training_events 
+          0.600000000          72.240000000 
+Fraction min naive P<.05: 0.68 
+Independent no-censoring C checks passed. No glmnet, UnoC package, or original 200/5000-run procedure executed.

@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章　检验效能：条件、无条件与预测 · 临床试验的统计监测</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/monitoring.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SM</span>
+    <span class="brand-text">临床试验的统计监测<small>Statistical Monitoring of Clinical Trials: A Unified Approach — Proschan · Lan · Wittes (2006)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">效能与边界 · 第 03 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#3-1-无条件效能">3.1 无条件效能</a><a class="toc-l2" href="#3-2-用于无效性监测的条件效能">3.2 用于无效性监测的条件效能</a><a class="toc-l3" href="#精确截断-最终结果已被完全决定">精确截断：最终结果已被完全决定</a><a class="toc-l3" href="#从精确枚举到-b-值近似">从精确枚举到 B 值近似</a><a class="toc-l2" href="#3-3-条件效能的其他用途">3.3 条件效能的其他用途</a><a class="toc-l3" href="#因危害而停止-cast-ii-与-whi">因危害而停止：CAST II 与 WHI</a><a class="toc-l3" href="#评估缺失数据的影响-acip">评估缺失数据的影响：ACIP</a><a class="toc-l3" href="#评估尚未裁定的终点-msh">评估尚未裁定的终点：MSH</a><a class="toc-l3" href="#因获益而停止-原假设下的条件效能">因获益而停止：原假设下的条件效能</a><a class="toc-l2" href="#3-4-条件效能的性质">3.4 条件效能的性质</a><a class="toc-l3" href="#cast-的悖论-危害证据很强-条件效能仍高">CAST 的悖论：危害证据很强，条件效能仍高</a><a class="toc-l3" href="#随机截断的误差代价-结论-3-1">随机截断的误差代价：结论 3.1</a><a class="toc-l2" href="#3-5-贝叶斯替代-预测效能">3.5 贝叶斯替代：预测效能</a><a class="toc-l3" href="#先验方差的选取-用-权重-说话">先验方差的选取：用「权重」说话</a><a class="toc-l3" href="#例-3-2-续-预测效能从-66-降到-38">例 3.2（续）：预测效能从 66% 降到 38%</a><a class="toc-l2" href="#3-6-本章小结">3.6 本章小结</a><a class="toc-l2" href="#3-7-附录要点">3.7 附录要点</a><a class="toc-l3" href="#3-7-1-结论-3-1-的证明">3.7.1 结论 3.1 的证明</a><a class="toc-l3" href="#3-7-2-相关系数与后验方差">3.7.2 相关系数与后验方差</a><a class="toc-l3" href="#3-7-3-预测效能公式的化简">3.7.3 预测效能公式的化简</a><a class="toc-l2" href="#交互图-3-1-条件效能曲线-对漂移假设有多敏感">交互图 3.1　条件效能曲线：对漂移假设有多敏感</a><a class="toc-l2" href="#案例与-r-复算">案例与 R 复算</a><a class="toc-l3" href="#案例-3-1-例-3-2-的三种条件效能">案例 3.1　例 3.2 的三种条件效能</a><a class="toc-l3" href="#案例-3-2-例-3-4-的生存计算">案例 3.2　例 3.4 的生存计算</a><a class="toc-l3" href="#案例-3-3-表-3-5-的边界复算">案例 3.3　表 3.5 的边界复算</a><a class="toc-l3" href="#案例-3-4-预测效能">案例 3.4　预测效能</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">效能与边界</div>
+      <h1>第 3 章　检验效能：条件、无条件与预测</h1>
+      <p class="subtitle">无条件效能、用于无效性监测的条件效能、预测效能：三者各回答什么问题，条件效能为什么对趋势假设极其敏感</p>
+    </div>
+
+    <div class="meta">
+<p><strong>原书</strong>：第 3 章，印刷页 43–66（PDF 56–79），24 页。</p>
+<p><strong>定位</strong>：把第 2 章的布朗运动框架用于一个具体决策——试验还要不要继续？无条件效能回答「这个试验一开始是否值得做」；条件效能回答「看到目前的数据后，最终显著的机会还有多大」；预测效能回答「把对治疗效应的先验信念也纳入后，机会有多大」。</p>
+<p><strong>读法</strong>：3.1–3.4 是核心，必须读；3.5 的预测效能是贝叶斯替代，第一遍可只读公式与例 3.2 的续例；3.7 是三个技术附录，可跳过，但要回来看结论 3.1 的误差上界。</p>
+</div>
+
+<p>本讲区分三类内容：<strong>作者观点</strong>（原书对条件效能用途与局限的立场）、<strong>领域共识</strong>（效能计算、随机截断的标准结果）、<strong>教学补充</strong>（本教程的几何解释、R 复算与跨章连接）。本章的公式大多是标准结果；「条件效能对漂移假设极其敏感，因此要同时看修正后的无条件效能」是作者反复强调的实践主张。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>写出无条件效能关系 $\theta=z_{\alpha/2}+z_\beta$，并由它反解样本量或效能。</li>
+<li>解释为什么 80% 效能对应的期望 z 分数是 2.80，其双侧 p 值约为 .005。</li>
+<li>写出条件效能公式 (3.4)，说明条件均值 $b+\theta(1-t)$ 与条件方差 $1-t$ 的来源。</li>
+<li>在三种漂移假设下计算条件效能：原假设 $\theta=0$、原设计 $\theta=z_{\alpha/2}+z_\beta$、经验趋势 $\hat\theta=B(t)/t$。</li>
+<li>区分精确截断（curtailment）与随机截断（stochastic curtailment）。</li>
+<li>解释为什么条件效能低而无条件效能高时，继续试验可能有意义。</li>
+<li>说明条件效能在 $t=0$ 处等于无条件效能，以及由此产生的「早期无法因无效停止」现象。</li>
+<li>复述结论 3.1：随机截断把 I 类或 II 类错误率至多放大到 $\alpha/(1-\epsilon)$ 或 $\beta/(1-\epsilon)$。</li>
+<li>写出预测效能的定义 (3.8)，并在正态先验下计算后验均值与预测效能。</li>
+<li>说明预测效能与条件效能的区别：前者对漂移参数取后验平均，后者固定在某个假设值。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>标准正态分位数</strong>：$z_{\alpha/2}$ 是上侧 $\alpha/2$ 分位数；$\Phi$ 是标准正态分布函数。第 2 章已反复使用。</li>
+<li><strong>布朗运动的独立增量</strong>：$B(1)-B(t)$ 与 $B(t)$ 独立，均值 $\theta(1-t)$、方差 $1-t$。这是条件效能公式的全部推导基础。</li>
+<li><strong>条件正态分布</strong>：若 $X,Y$ 联合正态，给定 $Y=y$ 时 $X$ 仍正态，均值与方差按线性回归公式更新。</li>
+<li><strong>贝叶斯后验</strong>：正态先验加正态似然得到正态后验，后验均值是先验均值与数据的加权平均。3.5 节会复习。</li>
+<li><strong>样本量公式</strong>：两组比较的 $\theta=\delta/\{2\sigma^2/N\}^{1/2}$，二分类用 $2p(1-p)/N$，生存用 $(N/4)^{1/2}\delta$。第 2 章已给出。</li>
+</ul>
+<hr />
+<h2 id="3-1-无条件效能">3.1 无条件效能</h2>
+<p>一项设计良好的试验，样本量与效能必须足够。对第 2 章的任何 z 统计量，这个计算都很容易，因为它们在备择假设下渐近服从均值 $\theta$、方差 1 的正态分布（图 3.1）。令</p>
+<div class="formula">$$\theta=z_{\alpha/2}+z_\beta,\tag{3.1}$$</div>
+<p>其中 $z_\beta$ 是标准正态的上侧 $\beta$ 分位数（若效能为 $1-\beta$，则 $z_\beta=\Phi^{-1}(1-\beta)$）。于是效能为</p>
+<div class="formula">$$1-\beta=\Phi(\theta-z_{\alpha/2}).\tag{3.2}$$</div>
+<p>图 3.1 的几何：左边是原假设下的 $N(0,1)$，右边是备择下的 $N(\theta,1)$。右侧分布是左侧平移 $\theta$ 个单位，所以右侧的 $\beta$ 分位数等于 $-z_\beta+\theta$。令它等于 $z_{\alpha/2}$，就得到 (3.1)。</p>
+<div class="box key">
+<div class="box-title">三个值得记住的数字</div>
+<p>双侧 $\alpha=.05$ 时：80% 效能对应 $\theta=1.96+0.84=2.80$，其双侧 p 值约 .005；90% 效能对应 $\theta=1.96+1.28=3.24$，p 值约 .001；50% 效能对应 $\theta=1.96$，p 值约 .05。换句话说，<strong>一个按 80% 效能设计的试验，其「典型」结果本身就落在 p≈.005</strong>；若最终 p 只是勉强小于 .05，说明数据比设计预期差了不少。</p>
+</div>
+
+<p>这个观察有实际的沟通价值。临床同事常说「我用更小的样本也做出过显著结果」。这并不矛盾：小样本试验的效能可能只有 50%，而 50% 效能下「显著」与「不显著」本来就各占一半。把 (3.1) 画给他们看，比争论「显著不等于有效」更有用。</p>
+<p><strong>例 3.1</strong>（原书例 3.1，印刷页 44–45）：一项 28 天死亡率的二分类试验，对照组预期死亡率 $p_C=0.60$，希望有 85% 效能检出治疗组降至 $p_T=0.45$（相对下降 25%）。</p>
+<p>取 $\delta=0.60-0.45=0.15$，$\bar p=(0.60+0.45)/2=0.525$。每组 $N$ 例时</p>
+<div class="formula">$$\theta=\frac{\delta}{\{2\bar p(1-\bar p)/N\}^{1/2}}.$$</div>
+<p>每组 150 例：$\theta=0.15/\{2(0.525)(0.475)/150\}^{1/2}=2.601$，效能</p>
+<div class="formula">$$\Phi(2.601-1.96)=\Phi(0.641)=0.739.$$</div>
+<p>要 85% 效能，令 $\theta=1.96+1.036=2.996$，解出</p>
+<div class="formula">$$N=\frac{2\bar p(1-\bar p)(1.96+1.036)^2}{\delta^2}\approx199.0,$$</div>
+<p>向上取整为每组 200 例。原书写「约 200」，R 复算 199.03；差 1 例来自 $z_{.15}=1.0364$ 的舍入。</p>
+<hr />
+<h2 id="3-2-用于无效性监测的条件效能">3.2 用于无效性监测的条件效能</h2>
+<p>效能回答的是「这个试验是否值得做」。效能极低意味着试验徒劳：即使备择为真，也不太可能显著。这样的试验本不该启动。但有时，徒劳是在试验进行到一半才变得明显的。</p>
+<h3 id="精确截断-最终结果已被完全决定">精确截断：最终结果已被完全决定</h3>
+<p><strong>例 3.1（续）</strong>：设对照组已评估 191 例、治疗组 193 例，数据如表 3.1。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>事件数</th>
+  <th>无事件数</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照</td>
+  <td>75</td>
+  <td>116</td>
+  <td>191</td>
+</tr>
+<tr>
+  <td>治疗</td>
+  <td>75</td>
+  <td>118</td>
+  <td>193</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td>150</td>
+  <td>234</td>
+  <td>384</td>
+</tr>
+</tbody>
+</table></div>
+<p>即使剩余 9 例对照全部发生事件、剩余 7 例治疗全部无事件，最终也只有 $\hat p_C=84/200$、$\hat p_T=75/200$，$Z=0.92$，不可能显著。既然最终结果已经完全确定，就可以立即停止。这称为<strong>截断</strong>（curtailment）。截断只能发生在试验非常接近结束时，因为只有剩余样本不足以改变结论时才成立。</p>
+<p>更早的时候，最终结果往往已经「几乎」确定。设每组各 180 例时数据如表 3.2。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>事件数</th>
+  <th>无事件数</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照</td>
+  <td>71</td>
+  <td>109</td>
+  <td>180</td>
+</tr>
+<tr>
+  <td>治疗</td>
+  <td>71</td>
+  <td>109</td>
+  <td>180</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td>142</td>
+  <td>218</td>
+  <td>360</td>
+</tr>
+</tbody>
+</table></div>
+<p>要最终显著，唯一可能是剩余 20 例对照全部发生事件、剩余 20 例治疗全部无事件。鉴于目前总事件率约 $142/360=39\%$，这个概率是 $p_C^{20}(1-p_T)^{20}$，在任何合理假定下都接近于 0。于是我们可以因为「最终结果已以极高概率确定」而停止。这种随机版本的截断称为<strong>随机截断</strong>（stochastic curtailment）。</p>
+<h3 id="从精确枚举到-b-值近似">从精确枚举到 B 值近似</h3>
+<p>上例之所以能精确计算，是因为只有一种结局能导致显著。通常有很多种结局都能导致显著，这时用第 2 章的 B 值近似。条件效能定义为：给定 $B(t)=b$，最终 $B(1)&gt;z_{\alpha/2}$ 的条件概率。</p>
+<p>把 $B(1)$ 写成 $B(t)+\{B(1)-B(t)\}$。增量与 $B(t)$ 独立，均值和方差为</p>
+<div class="formula">$$\operatorname{E}\{B(1)-B(t)\}=\theta(1-t),$$</div>
+<div class="formula">$$\operatorname{var}\{B(1)-B(t)\}=1+t-2t=1-t.$$</div>
+<p>因此给定 $B(t)=b$，</p>
+<div class="formula">$$B(1)\sim N\{b+\theta(1-t),\,1-t\},$$</div>
+<p>条件均值为</p>
+<div class="formula">$$\operatorname{E}_\theta\{B(1)\mid B(t)=b\}=b+\theta(1-t).\tag{3.3}$$</div>
+<p>双侧水平 $\alpha$（或单侧 $\alpha/2$）的条件效能为</p>
+<div class="formula">$$\mathrm{CP}_\theta(t)=1-\Phi\left(\frac{z_{\alpha/2}-\operatorname{E}_\theta\{B(1)\mid B(t)=b\}}{\sqrt{1-t}}\right).\tag{3.4}$$</div>
+<p>几何上，从 $(t,b)$ 出发作一条斜率为 $\theta$ 的线段，它在 $t=1$ 处的纵坐标就是条件均值；条件效能是 $N\{b+\theta(1-t),1-t\}$ 在 $z_{\alpha/2}$ 以上的面积（图 3.2）。</p>
+<p>三个特殊漂移：</p>
+<ul>
+<li><strong>原假设</strong> $\theta=0$：条件均值 $=b$，即</li>
+</ul>
+<div class="formula">$$\operatorname{E}_0\{B(1)\mid B(t)=b\}=b.\tag{3.5}$$</div>
+<ul>
+<li><strong>经验趋势</strong> $\hat\theta=B(t)/t=b/t$：条件均值 $=b+(b/t)(1-t)=b/t=\hat\theta$，即</li>
+</ul>
+<div class="formula">$$\operatorname{E}_{\hat\theta}\{B(1)\mid B(t)=b\}=b/t=\hat\theta.\tag{3.6}$$</div>
+<ul>
+<li><strong>原设计</strong> $\theta=z_{\alpha/2}+z_\beta$：条件均值 $=b+(z_{\alpha/2}+z_\beta)(1-t)$。</li>
+</ul>
+<p>式 (3.4) 对第 2 章的所有情形都适用，且条件效能随 $\theta$ 增大而增大。下面四个例子分别覆盖连续、二分类、生存与缺失数据。</p>
+<p><strong>例 3.2</strong>（原书例 3.2，印刷页 47–50）：一项喂养试验，比较两种饮食对舒张压从基线到第 8 周变化的影响。变化分数的标准差约为 5 mm Hg，希望有 90% 效能检出 2 mm Hg 的效应。</p>
+<p>每组样本量</p>
+<div class="formula">$$N=\frac{2(25)(1.96+1.28)^2}{2^2}\approx132.$$</div>
+<p>期中分析时对照组 98 例、治疗组 102 例已评估，$\hat\delta=0.683$、$\hat\sigma=7.750$。当前信息量与最终信息量分别为</p>
+<div class="formula">$$I(t)=\left\{\sigma^2\left(\frac1{98}+\frac1{102}\right)\right\}^{-1}=\frac{(98)(102)}{200\sigma^2},\qquad
+I(1)=\left(\frac{2\sigma^2}{132}\right)^{-1}=\frac{66}{\sigma^2}.$$</div>
+<p>信息分数</p>
+<div class="formula">$$t=\frac{(98)(102)}{(200)(66)}=0.757,$$</div>
+<p>与用平均样本量 $100/132=0.758$ 几乎相同。z 分数与 B 值：</p>
+<div class="formula">$$Z(0.757)=\frac{0.683}{\{7.750^2(1/98+1/102)\}^{1/2}}=0.623,\qquad
+B(0.757)=\sqrt{0.757}\times0.623=0.542.$$</div>
+<p>在原设计下 $\operatorname{E}\{B(t)\}=3.24t$，当前 B 值远低于预期（图 3.3）。是否应当停止？先算三种漂移假设下的条件效能。</p>
+<p><strong>（1）原设计假设</strong> $\delta=2$、$\sigma=5$，所以 $\theta=3.24$。条件均值</p>
+<div class="formula">$$0.542+3.24(1-0.757)=1.329,$$</div>
+<p>条件方差 $1-0.757=0.243$。条件效能</p>
+<div class="formula">$$\mathrm{CP}_{3.24}(0.757)=1-\Phi\left(\frac{1.96-1.329}{\sqrt{0.243}}\right)
+=1-\Phi(1.28)=0.10.$$</div>
+<p><strong>（2）经验趋势</strong> $\hat\theta=B(t)/t=0.542/0.757=0.716$。条件均值就是 0.716，条件效能</p>
+<div class="formula">$$\mathrm{CP}_{0.716}(0.757)=1-\Phi\left(\frac{1.96-0.716}{\sqrt{0.243}}\right)
+=1-\Phi(2.52)=0.006.$$</div>
+<p><strong>（3）原治疗效应 + 经验标准差</strong>：保留 $\delta=2$，但用 $\hat\sigma=7.750$，则</p>
+<div class="formula">$$\theta=\frac{2}{\{2(7.750)^2/132\}^{1/2}}=2.097,$$</div>
+<p>条件均值 $0.542+2.097(0.243)=1.052$，条件效能</p>
+<div class="formula">$$\mathrm{CP}_{2.097}(0.757)=1-\Phi\left(\frac{1.96-1.052}{\sqrt{0.243}}\right)
+=1-\Phi(1.84)=0.03.$$</div>
+<p>三种假设给出 0.10、0.006、0.03，都很低。但「条件效能低」本身不足以决定停止；还要看<strong>修正后的无条件效能</strong>：若用 $\hat\sigma=7.750$ 重新计算检出 $\delta=2$ 的效能，则 $\theta=2.097$，</p>
+<div class="formula">$$\mathrm{UP}=\Phi(2.097-1.96)=0.55.$$</div>
+<p>这意味着即使试验做到最后，也只有 55% 的机会显著；而且一个不显著的结果还排除不了 2 mm Hg 的效应。条件与无条件效能都低，支持因无效而停止。</p>
+<p>反过来，若期中结果为 $\hat\delta=0.441$、$\hat\sigma=5.000$，当前 z 仍是 $0.623$，条件效能仍是 0.10；但修正后的无条件效能为</p>
+<div class="formula">$$\mathrm{UP}=\Phi\left(\frac{2}{\sqrt{2(25)/132}}-1.96\right)=\Phi(2.097-1.96)=0.90.$$</div>
+<p>这时不显著的结果是有信息量的：它能以较高精度排除 2 mm Hg 的获益。若试验的伦理与成本允许，继续做完以证明「无效」可能是值得的。</p>
+<div class="box key">
+<div class="box-title">条件效能与无条件效能要一起看</div>
+<p>条件效能回答「最终显著的机会」；修正后的无条件效能回答「最终结果是否有信息量」。两者都低：试验注定失败，阴性结果既可能出现又说明不了问题。条件低、无条件高：继续试验可以买到一个足够精确的阴性结论。只报告条件效能而不报告无条件效能，是无效性监测中最常见的误用。</p>
+</div>
+
+<p><strong>例 3.3</strong>（原书例 3.3，印刷页 50）：回到例 3.1，第一次期中分析时对照组 44 例中 22 例、治疗组 48 例中 24 例发生事件（表 3.3）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>事件数</th>
+  <th>无事件数</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照</td>
+  <td>22</td>
+  <td>22</td>
+  <td>44</td>
+</tr>
+<tr>
+  <td>治疗</td>
+  <td>24</td>
+  <td>24</td>
+  <td>48</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td>46</td>
+  <td>46</td>
+  <td>92</td>
+</tr>
+</tbody>
+</table></div>
+<p>信息分数</p>
+<div class="formula">$$t=\frac{\{p(1-p)(1/44+1/48)\}^{-1}}{\{p(1-p)(2/200)\}^{-1}}=0.230.$$</div>
+<p>因为 $\hat p_T=\hat p_C=0.5$，所以 $Z(0.230)=B(0.230)=0$。</p>
+<ul>
+<li><strong>原设计</strong> $\theta=1.96+1.04=3$：条件均值 $0+3(0.770)=2.310$，</li>
+</ul>
+<div class="formula">$$\mathrm{CP}_3(0.230)=1-\Phi\left(\frac{1.96-2.310}{\sqrt{0.770}}\right)
+=1-\Phi(-0.40)=0.66.$$</div>
+<ul>
+<li><strong>经验趋势</strong> $\hat\theta=B/t=0$：条件均值 0，</li>
+</ul>
+<div class="formula">$$\mathrm{CP}_0(0.230)=1-\Phi\left(\frac{1.96}{\sqrt{0.770}}\right)
+=1-\Phi(2.23)=0.01.$$</div>
+<ul>
+<li><strong>原治疗降幅 + 经验合并事件率</strong>：$\hat p=(22+24)/(44+48)=0.50$。解</li>
+</ul>
+<div class="formula">$$\frac{p_C+p_T}{2}=0.50,\qquad \frac{p_T}{p_C}=0.75,$$</div>
+<p>得 $p_C=0.571$、$p_T=0.429$。漂移</p>
+<div class="formula">$$\theta=\frac{0.571-0.429}{\{2(0.5)(0.5)/200\}^{1/2}}=2.840,$$</div>
+<p>条件均值 $2.840(0.770)=2.187$，</p>
+<div class="formula">$$\mathrm{CP}_{2.840}(0.230)=1-\Phi\left(\frac{1.96-2.187}{\sqrt{0.770}}\right)
+=1-\Phi(-0.26)=0.60.$$</div>
+<p>三个值 0.66、0.01、0.60 差异巨大。原因：$t=0.230$ 还很早，经验漂移 $\hat\theta=0$ 极不可靠；原设计假设又可能过于乐观。作者的建议是：<strong>早期不要给经验估计下的条件效能过重的分量</strong>；随着 $t$ 增大，经验估计才逐渐可信。</p>
+<p><strong>例 3.4</strong>（原书例 3.4，印刷页 52–53）：比较搭桥手术与药物治疗冠心病。对照组风险率 0.05/年，平均随访 5 年，希望 80% 效能检出治疗组风险降低 30%。</p>
+<p>logrank 统计量近似</p>
+<div class="formula">$$Z\approx(N/4)^{1/2}\hat\delta,$$</div>
+<p>其中 $N$ 是死亡总数，$\hat\delta$ 估计对数风险比。要让正值对应治疗获益，把治疗标签互换，于是要检出的风险比是 $1/0.7$。所需死亡数</p>
+<div class="formula">$$N=\frac{4(1.96+0.84)^2}{\{\ln(1/0.7)\}^2}=246.8\approx247.$$</div>
+<p>为估计所需患者数，假定指数生存：对照组 5 年死亡率 $1-e^{-5(0.05)}=0.221$，治疗组 $1-e^{-5(0.7)(0.05)}=0.161$，合并 $0.191$。所需患者数约 $247/0.191=1293$，原书写 1300。</p>
+<p>期中分析时平均随访 2.6 年，对照组 654 例中 35 例死亡、治疗组 646 例中 25 例死亡。原预期 247 例死亡，现在看不再现实；假定最终只有 120 例死亡，则</p>
+<div class="formula">$$t=\frac{35+25}{120}=0.50.$$</div>
+<p>设 $\hat\delta=\ln(1.20)=0.182$、$Z(0.50)=0.706$，则 $B(0.50)=\sqrt{0.50}(0.706)=0.499$。</p>
+<ul>
+<li><strong>经验趋势</strong>：$\hat\theta=B/t=0.998$，条件均值也是 0.998，</li>
+</ul>
+<div class="formula">$$\mathrm{CP}_{0.998}(0.50)=1-\Phi\left(\frac{1.96-0.998}{\sqrt{0.50}}\right)
+=1-\Phi(1.36)=0.09.$$</div>
+<ul>
+<li><strong>原设计</strong>：$\theta=(120/4)^{1/2}\ln(1/0.7)=1.954$，条件均值 $0.499+1.954(0.50)=1.476$，</li>
+</ul>
+<div class="formula">$$\mathrm{CP}_{1.954}(0.50)=1-\Phi\left(\frac{1.96-1.476}{\sqrt{0.50}}\right)
+=1-\Phi(0.68)=0.25.$$</div>
+<ul>
+<li><strong>修正后的无条件效能</strong>：$\Phi(1.954-1.96)=0.50$。一个不显著的结果排除不了 30% 的获益。</li>
+</ul>
+<p>条件效能偏低的主因是死亡数远低于预期。除非死亡率大幅上升，否则最终很可能不显著；而且不显著还没有信息量。是否停止还要考虑：所有患者已完成随机化与治疗，剩下的只是随访，继续做的边际成本较低。</p>
+<hr />
+<h2 id="3-3-条件效能的其他用途">3.3 条件效能的其他用途</h2>
+<p>条件效能不只用于无效性监测。原书给了三类用途。</p>
+<h3 id="因危害而停止-cast-ii-与-whi">因危害而停止：CAST II 与 WHI</h3>
+<p>CAST II 在两周药物滴定阶段观察到超额死亡，条件效能计算表明确立远期获益的机会很小（条件效能 &lt; 0.08），这支持了终止决定。WHI 的雌激素/孕激素试验因浸润性乳腺癌超额与风险—获益总体不利而提前终止；就雌激素/孕激素对心脏的影响而言，多种情形下的条件效能都显示「证实获益的机会微乎其微」。</p>
+<p>注意这里的逻辑：条件效能是在<strong>原设计获益假设</strong>下算的。即使假定治疗有效，最终显著的机会也很低；再加上危害证据，停止的理由更强。</p>
+<h3 id="评估缺失数据的影响-acip">评估缺失数据的影响：ACIP</h3>
+<p><strong>例 3.5</strong>（原书例 3.5，印刷页 53–55）：ACIP 评价三种心肌缺血治疗策略，主要结局是随机化后 12 周动态心电图无缺血。三项两两比较做 Bonferroni 调整，总 I 类错误 .10，每次比较需 $p&lt;.033$，即 $|Z|&gt;2.13$。</p>
+<p>表 3.4 是 ACIP 数据。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>无缺血</th>
+  <th>有缺血</th>
+  <th>合计（含缺失）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>心绞痛导向</td>
+  <td>75</td>
+  <td>118</td>
+  <td>193 + 11 = 204</td>
+</tr>
+<tr>
+  <td>缺血导向</td>
+  <td>78</td>
+  <td>111</td>
+  <td>189 + 13 = 202</td>
+</tr>
+<tr>
+  <td>血运重建</td>
+  <td>105</td>
+  <td>87</td>
+  <td>192 + 20 = 212</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td>258</td>
+  <td>316</td>
+  <td>574 + 44 = 618</td>
+</tr>
+</tbody>
+</table></div>
+<p>心绞痛导向组与血运重建组的非缺失数据比较显著（$Z=3.112$，$p=.002$），但血运重建组缺失更多（20 vs 11）。为了评估缺失的影响，可以把缺失中的无缺血人数看作二项分布：心绞痛组 $(11,p_0)$，血运重建组 $(20,p_1)$，在最悲观的假定下计算「若全部数据被观察到，结果仍显著」的条件概率。</p>
+<p>用 B 值近似：</p>
+<div class="formula">$$t=\frac{(1/193+1/192)^{-1}}{(1/204+1/212)^{-1}}=0.926,\qquad
+B(0.926)=\sqrt{0.926}(3.112)=2.995.$$</div>
+<p>「对侧组填补」假定 $p_0=105/192=0.547$、$p_1=75/193=0.389$，合并 $\bar p=0.468$，漂移</p>
+<div class="formula">$$\theta=\frac{0.389-0.547}{\{0.468(0.532)(1/204+1/212)\}^{1/2}}=-3.234.$$</div>
+<p>条件均值 $2.995-3.234(0.074)=2.754$，条件效能</p>
+<div class="formula">$$\mathrm{CP}_{-3.234}(0.926)=1-\Phi\left(\frac{2.13-2.754}{\sqrt{0.074}}\right)
+=1-\Phi(-2.30)\approx0.99.$$</div>
+<p>即使把缺失数据按最不利的方式填补，结果仍有 99% 的机会显著。这强化了「血运重建优于心绞痛导向治疗」的结论。</p>
+<h3 id="评估尚未裁定的终点-msh">评估尚未裁定的终点：MSH</h3>
+<p>MSH 试验比较羟基脲与安慰剂在镰状细胞贫血中的疼痛危象率，主要分析是 van der Waerden 正态分数检验。因为秩检验随时间的联合分布未知，监测采用 Haybittle–Peto 程序：前四次查看若 $p\le.001$ 可宣布显著，最终查看需 $p\le.05-4(.001)=.046$。</p>
+<p>第三次期中分析越过了有效性边界，但约 22% 的发作尚未分类。DSMB 要求在第 4 次期中分析计算条件效能。由于检验非标准，改用模拟：把试验按日历时间分为三段，用第 I 段数据估计「发作最终被判为危象」的概率与未来发作数，对每位患者模拟剩余数据，重复 2000 次。结果约 99.9% 的模拟试验得到 $p&lt;.046$，平均 p 值为 .007，支持停止。</p>
+<h3 id="因获益而停止-原假设下的条件效能">因获益而停止：原假设下的条件效能</h3>
+<p>ACIP 与 MSH 的条件效能之所以高，是因为它们是在<strong>悲观假定</strong>下算的。正如「乐观假定下条件效能低」可以支持因无效停止，「悲观假定下条件效能高」可以支持因获益停止。最悲观的假定就是原假设 $\theta=0$。</p>
+<p><strong>例 3.6</strong>（原书例 3.6，印刷页 56–57）：一项阿片类药物依赖试验，随机化后 60 天做药物检测，未参加检测者按阳性计。结局二分类，但研究者想用 logistic 回归调整基线协变量。每组计划 70 例。</p>
+<p>期中分析时 A 组 55 例、B 组 57 例已评估，$\hat\delta=0.693$（A 对 B 的比值比 $e^{0.693}=2.0$），$\hat\sigma_{\hat\delta}=0.212$。信息分数、z 分数与 B 值：</p>
+<div class="formula">$$t=\frac{(1/55+1/57)^{-1}}{(2/70)^{-1}}=0.800,\qquad
+Z=\frac{0.693}{0.212}=3.269,\qquad
+B=\sqrt{0.800}(3.269)=2.923.$$</div>
+<p>在原假设 $\theta=0$ 下，条件均值就是 $B=2.923$，条件效能</p>
+<div class="formula">$$\mathrm{CP}_0(0.800)=1-\Phi\left(\frac{1.96-2.923}{\sqrt{0.200}}\right)
+=1-\Phi(-2.16)\approx0.98.$$</div>
+<p>即使假定治疗完全无效（一个与数据严重冲突的悲观假定），最终显著的机会仍有 98%。这时可以较有把握地停止并宣布 B 组优效。</p>
+<div class="box">
+<div class="box-title">教学补充：为什么「原假设下条件效能高」能支持停止</div>
+<p>若连 $\theta=0$ 都预测最终会显著，那么任何 $\theta&gt;0$ 只会让最终更显著。当前数据已经强到「即使未来完全没有治疗效应，也几乎不可能翻盘」。这不是证明治疗有效，而是证明<strong>当前证据已足够稳定</strong>。当然，前提是当前 $Z$ 确实越过了某种边界，且没有系统性偏倚。</p>
+</div>
+
+<hr />
+<h2 id="3-4-条件效能的性质">3.4 条件效能的性质</h2>
+<p>把 (3.4) 改写为</p>
+<div class="formula">$$\mathrm{CP}_\theta(t)=\Phi\left(\frac{\operatorname{E}_\theta\{Z(1)\mid B(t)=b\}-z_{\alpha/2}}{\sqrt{1-t}}\right).\tag{3.7}$$</div>
+<p>它与无条件效能公式 (3.2) 只差两点：无条件均值 $\theta$ 换成了条件均值；分母多了一个 $\sqrt{1-t}$。</p>
+<p>由此可以直接看出几条性质。</p>
+<p><strong>性质 1：$t=0$ 时条件效能等于无条件效能。</strong> 此时 $B(0)=0$，条件均值就是 $\theta$，分母为 1，于是 $\mathrm{CP}_\theta(0)=\Phi(\theta-z_{\alpha/2})=1-\beta$。这条性质有一个重要推论：<strong>在试验很早期，即使数据为负，原设计假设下的条件效能仍然不低</strong>，因此很难用条件效能因无效而早期停止。</p>
+<p><strong>性质 2：若数据按原设计推进，条件效能随时间上升。</strong> 若经验漂移恰好等于设计值 $\theta$，则条件均值始终为 $\theta$，分子固定，分母 $\sqrt{1-t}$ 随 $t$ 减小，条件效能上升。这符合直觉：越接近终点，剩余的不确定性越小。</p>
+<p><strong>性质 3：条件效能不是 $t$ 的单调函数。</strong> 对某些观察到的 z 分数，条件效能可能先升后降，或先降后升（图 3.4）。这不是计算错误，而是「当前趋势」与「剩余不确定性」两个力量竞争的结果。DSMB 上的统计学家有责任向非统计成员解释这一点，否则逐次会议的读数会让人困惑。</p>
+<p><strong>性质 4：$t$ 接近 1 时，条件效能对 z 分数极其敏感。</strong> 若当前 $z$ 略高于 $z_{\alpha/2}$，$t\to1$ 时条件效能趋于 1；若略低于，则趋于 0。因为分母 $\sqrt{1-t}\to0$，微小的 z 差异被放大。</p>
+<h3 id="cast-的悖论-危害证据很强-条件效能仍高">CAST 的悖论：危害证据很强，条件效能仍高</h3>
+<p>CAST 早期数据：576 例安慰剂中 3 例事件，571 例治疗中 19 例事件。预期最终 425 例事件，故</p>
+<div class="formula">$$t=\frac{22}{425}=0.052,\qquad Z(0.052)=-3.47,\qquad B(0.052)=\sqrt{0.052}(-3.47)=-0.79.$$</div>
+<p>假定治疗相对安慰剂降低风险 30%，最终 425 例事件下</p>
+<div class="formula">$$\theta=\ln(1/0.70)\sqrt{425/4}=3.68.$$</div>
+<p>条件均值 $-0.79+3.68(0.948)=2.70$，条件效能</p>
+<div class="formula">$$\mathrm{CP}_{3.68}(0.052)=1-\Phi\left(\frac{1.96-2.70}{\sqrt{0.948}}\right)
+=1-\Phi(-0.76)=0.78.$$</div>
+<p>即使面对强烈的危害证据，只要假定「治疗其实有 30% 获益」，条件效能仍有 78%。原因就是 $t$ 太小：未来还有 95% 的信息没有到来，任何早期趋势都可以被「未来会反转」的假设解释。这正是为什么<strong>不能只看条件效能</strong>；危害监测需要单独的下边界（第 9 章）。</p>
+<h3 id="随机截断的误差代价-结论-3-1">随机截断的误差代价：结论 3.1</h3>
+<p>随机截断不是免费的。用于获益时增加 I 类错误，用于无效时增加 II 类错误。Lan、Simon 与 Halperin（1982）证明：</p>
+<p><strong>结论 3.1</strong></p>
+<ol>
+<li>若不做监测时 I 类错误为 $\alpha$，在「原假设下条件效能超过 $1-\epsilon$」时因获益停止，则不论期中分析多少次，I 类错误至多为 $\alpha/(1-\epsilon)$；连续监测时恰好等于 $\alpha/(1-\epsilon)$。</li>
+<li>若不做监测时 II 类错误为 $\beta$，在「原设计效应下条件效能低于 $\epsilon$」时因无效停止，则 II 类错误至多为 $\beta/(1-\epsilon)$；连续监测时恰好等于 $\beta/(1-\epsilon)$。</li>
+</ol>
+<p>例如 $\alpha=.05$、$1-\epsilon=.80$（即 $\epsilon=.20$），I 类错误至多 $.05/.80=.0625$。从 .05 到 .0625 是一个不大但真实的代价。原书在 3.7.1 节给出证明，核心思想是：在停止时刻 $\tau$，条件效能恰好等于阈值，因此最终犯 II 类错误的概率被 $(1-\epsilon)$ 打折；对 $\tau$ 的分布积分即得。</p>
+<p><strong>表 3.5</strong>（印刷页 58）给出五次等间隔查看时，为因获益停止所需的 z 边界。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>信息分数 $t$</th>
+  <th>$\mathrm{CP}_0=0.50$</th>
+  <th>$\mathrm{CP}_0=0.80$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.20</td>
+  <td>4.38</td>
+  <td>6.06</td>
+</tr>
+<tr>
+  <td>0.40</td>
+  <td>3.10</td>
+  <td>4.13</td>
+</tr>
+<tr>
+  <td>0.60</td>
+  <td>2.53</td>
+  <td>3.22</td>
+</tr>
+<tr>
+  <td>0.80</td>
+  <td>2.19</td>
+  <td>2.61</td>
+</tr>
+<tr>
+  <td>1.00</td>
+  <td>1.96</td>
+  <td>1.96</td>
+</tr>
+<tr>
+  <td>总 $\alpha$</td>
+  <td>.031</td>
+  <td>.026</td>
+</tr>
+</tbody>
+</table></div>
+<p>读法：若想在 $t=0.20$ 时以「原假设下条件效能 ≥ 0.50」为标准停止，当前 z 必须超过 4.38。这个门槛比固定 ±1.96 高得多。即使 $t=0.80$，门槛仍是 2.19。随机截断的边界在早期非常高，正是为了防止「早期噪声触发停止」。</p>
+<hr />
+<h2 id="3-5-贝叶斯替代-预测效能">3.5 贝叶斯替代：预测效能</h2>
+<p>条件效能对漂移参数 $\theta$ 很敏感，而期中分析时 $\theta$ 估得很差。贝叶斯替代方案是：给 $\theta$ 一个先验分布，把条件效能对后验分布取平均。这个平均值称为<strong>预测效能</strong>（predictive power, PP）。</p>
+<p>设先验 $\theta\sim N(\theta_0,\sigma_0^2)$。给定 $B(t)=b$，后验仍为正态，均值为先验均值与数据估计 $b/t$ 的加权平均：</p>
+<div class="formula">$$\operatorname{E}(\theta\mid B(t)=b)
+=\frac{(1/\sigma_0^2)\theta_0+t(b/t)}{1/\sigma_0^2+t}
+=\frac{\theta_0+b\sigma_0^2}{1+t\sigma_0^2}.\tag{3.9}$$</div>
+<p>后验方差为</p>
+<div class="formula">$$\operatorname{var}(\theta\mid B(t)=b)=\frac{\sigma_0^2}{1+t\sigma_0^2}.$$</div>
+<p>预测效能</p>
+<div class="formula">$$\mathrm{PP}(t)=\int\mathrm{CP}_\theta(t)\pi\{\theta\mid B(t)=b\}\,d\theta.\tag{3.8}$$</div>
+<p>在正态先验下，这个积分有闭式：</p>
+<div class="formula">$$\mathrm{PP}(t)=\Phi\left[
+\frac{(b-z_{\alpha/2})(1+t\sigma_0^2)+(1-t)(\theta_0+b\sigma_0^2)}
+{\sqrt{(1-t)(1+\sigma_0^2)(1+t\sigma_0^2)}}
+\right].\tag{3.10}$$</div>
+<p>几条性质：</p>
+<ul>
+<li>当 $\sigma_0^2=0$ 时，先验退化为点质量 $\theta_0$，预测效能化为原设计假设下的条件效能 (3.4)。</li>
+<li>当 $t=0,b=0$ 时，</li>
+</ul>
+<div class="formula">$$\mathrm{PP}(0)=\Phi\left(\frac{\theta_0-z_{\alpha/2}}{\sqrt{1+\sigma_0^2}}\right).\tag{3.11}$$</div>
+<ul>
+<li>先验越弥散（$\sigma_0^2\to\infty$），$\mathrm{PP}(0)\to0.50$：对整条实轴上的 $\theta$ 取平均，正负效应各半。</li>
+</ul>
+<h3 id="先验方差的选取-用-权重-说话">先验方差的选取：用「权重」说话</h3>
+<p>把先验均值 $\theta_0$ 取为样本量计算所依据的效应。先验方差则用「先验相对于最终数据的权重」来定。试验结束时后验均值是</p>
+<div class="formula">$$\frac{(1/\sigma_0^2)\theta_0+B(1)}{1/\sigma_0^2+1},$$</div>
+<p>先验权重为</p>
+<div class="formula">$$w=\frac{1/\sigma_0^2}{1/\sigma_0^2+1}.$$</div>
+<p>若希望先验占 20% 权重，$w=0.20$，解出 $\sigma_0^2=4$；若希望占 10%，$\sigma_0^2=9$。</p>
+<h3 id="例-3-2-续-预测效能从-66-降到-38">例 3.2（续）：预测效能从 66% 降到 38%</h3>
+<p>回到喂养试验。先验均值 $\theta_0=3.24$（对应 $\delta=2$），取 $\sigma_0^2=9$（先验权重 10%）。试验开始前</p>
+<div class="formula">$$\mathrm{PP}(0)=\Phi\left(\frac{3.24-1.96}{\sqrt{1+9}}\right)
+=\Phi(0.405)=0.66.\tag{3.12}$$</div>
+<p>注意：无条件效能是 0.90，但预测效能只有 0.66。因为预测效能对先验分布取平均，而 $\sigma_0^2=9$ 相当弥散；若 $\sigma_0^2=0$，它就回到 0.90。</p>
+<p>期中分析时治疗组 52 例、对照组 50 例，$\hat\delta=1$、$\hat\sigma=6.1$。信息分数、z 分数与 B 值：</p>
+<div class="formula">$$t=\frac{(1/52+1/50)^{-1}}{(2/132)^{-1}}=0.386,\qquad
+Z=\frac{1}{\{6.1^2(1/50+1/52)\}^{1/2}}=0.828,\qquad
+B=\sqrt{0.386}(0.828)=0.514.$$</div>
+<p>代入 (3.10)：</p>
+<div class="formula">$$\mathrm{PP}(0.386)=\Phi\left[
+\frac{(0.514-1.96)(1+0.386\times9)+(1-0.386)(3.24+0.514\times9)}
+{\sqrt{(1-0.386)(1+9)(1+0.386\times9)}}
+\right]
+=\Phi(-0.313)=0.38.$$</div>
+<p>预测效能从 66% 降到 38%。下降有两个原因：当前 B 值低于预期，需要更陡的剩余轨迹；同时，较差的数据让我们下调了对 $\theta$ 的后验估计。前者条件效能也有，后者是预测效能独有的。</p>
+<p>预测效能的支持者主张：看 $\mathrm{PP}(t)$ 相对于 $\mathrm{PP}(0)$ 的下降幅度，而不是看 $\mathrm{CP}$ 的绝对值。这样，停止决定同时反映了「数据是否比预期差」与「我们对先验的坚持程度」。</p>
+<div class="box">
+<div class="box-title">教学补充：预测效能不是「客观」的替代</div>
+<p>预测效能把先验明确摆到桌面上，这是优点；但先验的选择仍然主观。$\sigma_0^2=9$ 对应「先验占最终数据 10% 权重」，这个 10% 本身没有客观依据。实际使用中应做敏感性分析：换几个 $\sigma_0^2$，看结论是否改变。若结论对先验敏感，说明数据本身不足以支持停止决定。</p>
+</div>
+
+<hr />
+<h2 id="3-6-本章小结">3.6 本章小结</h2>
+<p>条件效能是「给定当前数据，最终显著的条件概率」。它低，说明阴性结果很可能出现；但这个阴性结果是否有意义，取决于<strong>修正后的无条件效能</strong>。两者都低，试验注定失败；条件低而无条件高，继续试验可以买到精确的阴性结论。</p>
+<p>条件效能通常在四类假设下计算（表 3.6）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>假设</th>
+  <th>连续结局</th>
+  <th>二分类结局</th>
+  <th>生存结局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原设计</td>
+  <td>$\theta=z_{\alpha/2}+z_\beta$</td>
+  <td>同左</td>
+  <td>同左</td>
+</tr>
+<tr>
+  <td>原治疗效应 + 经验滋扰参数</td>
+  <td>$\delta=\delta_0,\ \sigma=s$</td>
+  <td>$RR=RR_0,\ p=\hat p$</td>
+  <td>$HR=HR_0,\ N=\hat N$</td>
+</tr>
+<tr>
+  <td>经验趋势</td>
+  <td>$\theta=B(t)/t$</td>
+  <td>同左</td>
+  <td>同左</td>
+</tr>
+<tr>
+  <td>原假设</td>
+  <td>$\theta=0$</td>
+  <td>同左</td>
+  <td>同左</td>
+</tr>
+</tbody>
+</table></div>
+<p>几何上，从 $(t,B(t))$ 出发作斜率为 $\theta$ 的线段，它在 $t=1$ 处的纵坐标就是条件均值；经验趋势对应的斜率就是原点与 $(t,B(t))$ 连线的斜率。</p>
+<p>停止规则：原设计效应下条件效能低于固定阈值（通常 0.10–0.15）时因无效停止；原假设下条件效能高于固定阈值（通常至少 0.80）时因获益停止。两者都叫随机截断。随机截断会抬高错误率，但幅度不大；结论 3.1 给出上界。</p>
+<p>预测效能是条件效能的贝叶斯版本：对 $\theta$ 的后验分布取平均。它把先验显式化，代价是先验的选择带有主观性。</p>
+<hr />
+<h2 id="3-7-附录要点">3.7 附录要点</h2>
+<h3 id="3-7-1-结论-3-1-的证明">3.7.1 结论 3.1 的证明</h3>
+<p>只证无效性部分（获益部分类似）。考虑连续监测这一最坏情形。设 $A=\{Z(1)&lt;z_{\alpha/2}\}$ 为最终犯 II 类错误的事件。若 $A$ 发生，条件效能最终会降到 0，因此存在第一次低于 $\epsilon$ 的时刻</p>
+<div class="formula">$$\tau=\inf\{t\le1:\mathrm{CP}(t)&lt;\epsilon\}.$$</div>
+<p>设 $F$ 为 $\tau$ 的分布。则</p>
+<div class="formula">$$\beta=\Pr(A)=\int_{(0,1]}\Pr(A\mid\tau=t)\,dF(t)
+=\int_{(0,1]}(1-\epsilon)\,dF(t)
+=(1-\epsilon)\Pr(\tau\le1).$$</div>
+<p>所以 $\Pr(\text{II 类错误})=\beta/(1-\epsilon)$。第三步的关键是：$\tau=t$ 只依赖 $B(s),s\le t$，且蕴含 $B(t)=b_\epsilon(t)$，此时最终不显著的概率恰好是 $1-\mathrm{CP}(t)=1-\epsilon$。严格处理需要把时间离散化再取极限。</p>
+<h3 id="3-7-2-相关系数与后验方差">3.7.2 相关系数与后验方差</h3>
+<p>由全期望公式，</p>
+<div class="formula">$$\operatorname{E}\{B(t)\theta\}=t(\sigma_0^2+\theta_0^2),\qquad
+\operatorname{E}\{B(t)\}=t\theta_0,$$</div>
+<p>所以 $\operatorname{cov}\{B(t),\theta\}=t\sigma_0^2$。又</p>
+<div class="formula">$$\operatorname{var}\{B(t)\}=t(1+t\sigma_0^2),$$</div>
+<p>故</p>
+<div class="formula">$$\rho=\frac{t^{1/2}\sigma_0}{\sqrt{1+t\sigma_0^2}}.$$</div>
+<p>联合正态下 $\operatorname{var}(\theta\mid B(t)=b)=\sigma_0^2(1-\rho^2)=\sigma_0^2/(1+t\sigma_0^2)$。</p>
+<h3 id="3-7-3-预测效能公式的化简">3.7.3 预测效能公式的化简</h3>
+<p>引入与 $(B(t),\theta)$ 独立的标准正态 $Z$，把 (3.8) 写成</p>
+<div class="formula">$$\Pr\{(1-t)^{1/2}Z-\theta(1-t)\le B(t)-z_{\alpha/2}\mid B(t)=b\}.$$</div>
+<p>在给定 $B(t)=b$ 下，左边是正态，均值 $-(1-t)(\theta_0+b\sigma_0^2)/(1+t\sigma_0^2)$，方差</p>
+<div class="formula">$$(1-t)\left\{1+\frac{(1-t)\sigma_0^2}{1+t\sigma_0^2}\right\}.$$</div>
+<p>整理即得 (3.10)。这一步说明：预测效能本质上仍是「条件均值减临界值，除以条件标准差」，只是条件均值和方差都多了一项后验不确定性。</p>
+<hr />
+<h2 id="交互图-3-1-条件效能曲线-对漂移假设有多敏感">交互图 3.1　条件效能曲线：对漂移假设有多敏感</h2>
+<p>下图把条件效能画成信息分数 $t$ 的函数，每条曲线对应一个当前观察到的 z 分数。切换「原假设」与「原备择」，可以看到同一批数据在不同漂移假设下的条件效能差多少；拖动 $t$，读数给出该时点各条曲线的条件效能。</p>
+<p>注意两点：条件效能不是 $t$ 的单调函数；当 $z$ 接近 1.96 时，$t$ 接近 1 的曲线对 $z$ 的微小变化极其敏感。</p>
+<p><div class="viz" data-viz id="viz-03-cp">
+  <div class="viz-head">
+    <p class="viz-title">图 3.1　条件效能随信息分数与当前 z 分数的变化</p>
+    <p class="viz-sub">按 $\mathrm{CP}_\theta(t)=1-\Phi\{(1.96-\sqrt{t}z-\theta(1-t))/\sqrt{1-t}\}$ 计算。五条曲线对应 $z=0,1,1.96,2.5,3$；切换假设只改变 $\theta$。<strong>教学构造，非原书数据。</strong></p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v3-theta">原备择漂移 θ₀ <output id="v3-theta-out">3.24</output></label>
+        <input type="range" id="v3-theta" min="2" max="4" step="0.01" value="3.24">
+      </div>
+      <div class="ctl">
+        <label for="v3-t">当前信息分数 t <output id="v3-t-out">0.50</output></label>
+        <input type="range" id="v3-t" min="0.05" max="0.95" step="0.01" value="0.50">
+      </div>
+      <div class="ctl" style="flex-direction:row;align-items:center;gap:8px">
+        <span style="color:var(--ink-2);font-size:.78rem;font-weight:600">假设</span>
+        <button type="button" id="v3-null" class="viz-btn is-active">原假设 θ=0</button>
+        <button type="button" id="v3-alt" class="viz-btn">原备择 θ=θ₀</button>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <p class="viz-sub" style="margin:0 0 4px">纵轴：条件效能 CP</p>
+    <div id="v3-chart" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v3-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>z=0</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>z=1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>z=1.96</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>z=2.5</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>z=3</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const thetaIn = document.getElementById("v3-theta");
+  const thetaOut = document.getElementById("v3-theta-out");
+  const tIn = document.getElementById("v3-t");
+  const tOut = document.getElementById("v3-t-out");
+  const readout = document.getElementById("v3-readout");
+  const btnNull = document.getElementById("v3-null");
+  const btnAlt = document.getElementById("v3-alt");
+  let hypothesis = "null";
+
+  const zs = [0, 1, 1.96, 2.5, 3];
+  const colors = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)", "var(--series-5)"];
+
+  function cp(t, z, theta) {
+    return 1 - Monitor.pnorm((1.959964 - Math.sqrt(t) * z - theta * (1 - t)) / Math.sqrt(1 - t));
+  }
+
+  function draw() {
+    const theta0 = +thetaIn.value;
+    const tNow = +tIn.value;
+    const theta = hypothesis === "null" ? 0 : theta0;
+    thetaOut.textContent = theta0.toFixed(2);
+    tOut.textContent = tNow.toFixed(2);
+
+    const c = new Monitor.Chart(document.getElementById("v3-chart"), {
+      height: 340,
+      margin: { top: 18, right: 20, bottom: 46, left: 64 },
+      xLabel: "信息分数 t",
+      xDomain: [0, 1], yDomain: [0, 1], xTicks: 5, yTicks: 5,
+    });
+    c.setScales([0, 1], [0, 1]).axes();
+    c.hline(0.5, { color: "var(--line-strong)", dash: "4 4", label: "0.50" });
+    c.hline(0.8, { color: "var(--line-strong)", dash: "4 4", label: "0.80" });
+
+    for (let k = 0; k < zs.length; k++) {
+      const pts = [];
+      for (let i = 1; i <= 99; i++) {
+        const t = i / 100;
+        pts.push([t, cp(t, zs[k], theta)]);
+      }
+      c.line(pts, { color: colors[k], width: 2.1 });
+    }
+    c.vline(tNow, { color: "var(--accent)", dash: "3 3" });
+
+    const parts = [];
+    for (let k = 0; k < zs.length; k++) {
+      parts.push("z=" + zs[k].toFixed(2) + "：" + cp(tNow, zs[k], theta).toFixed(3));
+    }
+    const bNow = Math.sqrt(tNow) * 1.96;
+    readout.innerHTML =
+      '<span class="k">当前假设</span>' + (hypothesis === "null" ? "原假设 $\\theta=0$" : "原备择 $\\theta=" + theta0.toFixed(2) + "$") +
+      '；在 $t=' + tNow.toFixed(2) + '$ 处，若观察到 $z=1.96$，则 $B=\\sqrt{t}z=' + bNow.toFixed(3) + '$。' +
+      '<br><span class="k">条件效能</span>' + parts.join("；") + "。" +
+      '<br><span class="k">读图</span>同一 $t$ 下，$z$ 越大条件效能越高；同一 $z$ 下，条件效能不必随 $t$ 单调。$t\\to1$ 时，若 $z$ 最终高于 1.96 则升至 1，低于 1.96 则降至 0，因此临界附近极敏感。';
+  }
+
+  function setHyp(h) {
+    hypothesis = h;
+    btnNull.classList.toggle("is-active", h === "null");
+    btnAlt.classList.toggle("is-active", h === "alt");
+    draw();
+  }
+  btnNull.addEventListener("click", function () { setHyp("null"); });
+  btnAlt.addEventListener("click", function () { setHyp("alt"); });
+  thetaIn.addEventListener("input", draw);
+  tIn.addEventListener("input", draw);
+  (window.__viz = window.__viz || []).push(draw);
+})();
+</script>
+</p>
+<p>读图要点：</p>
+<ol>
+<li>在 $t=0.5$ 处，$z=1.96$ 的 B 值是 $1.386$，低于 1.96，所以原假设下条件效能只有约 0.21；若最终要显著，剩余一半信息必须走出更陡的轨迹。</li>
+<li>原备择下，$z=0$ 的曲线在早期可以很高（因为设计漂移 $\theta_0$ 撑着），但随着 $t\to1$ 必然掉到 0。这就是「早期不能因无效停止」的图形解释。</li>
+<li>$z=1.96$ 的曲线在两种假设下都从低处上升，但在原备择下上升更快；$z=3$ 的曲线在早期就已接近 1。</li>
+</ol>
+<hr />
+<h2 id="案例与-r-复算">案例与 R 复算</h2>
+<h3 id="案例-3-1-例-3-2-的三种条件效能">案例 3.1　例 3.2 的三种条件效能</h3>
+<p><code>code/chapter-03.R</code> 复算：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>漂移假设</th>
+  <th>$\theta$</th>
+  <th>条件均值</th>
+  <th>条件效能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原设计</td>
+  <td>3.240</td>
+  <td>1.329</td>
+  <td>0.1000</td>
+</tr>
+<tr>
+  <td>经验趋势</td>
+  <td>0.716</td>
+  <td>0.716</td>
+  <td>0.0058</td>
+</tr>
+<tr>
+  <td>原治疗效应 + 经验 SD</td>
+  <td>2.097</td>
+  <td>1.051</td>
+  <td>0.0325</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书给 0.10、0.006、0.03；复算在舍入范围内一致。修正后的无条件效能 $\Phi(2.097-1.96)=0.554$，原书 0.55。</p>
+<h3 id="案例-3-2-例-3-4-的生存计算">案例 3.2　例 3.4 的生存计算</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>原书</th>
+  <th>R 复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>所需死亡数</td>
+  <td>247</td>
+  <td>246.79</td>
+</tr>
+<tr>
+  <td>5 年死亡率（对照/治疗）</td>
+  <td>0.221 / 0.161</td>
+  <td>0.2212 / 0.1605</td>
+</tr>
+<tr>
+  <td>所需患者数</td>
+  <td>约 1300</td>
+  <td>1293</td>
+</tr>
+<tr>
+  <td>$t$</td>
+  <td>0.50</td>
+  <td>0.50</td>
+</tr>
+<tr>
+  <td>经验漂移条件效能</td>
+  <td>0.09</td>
+  <td>0.0869</td>
+</tr>
+<tr>
+  <td>原设计条件效能</td>
+  <td>0.25</td>
+  <td>0.2469</td>
+</tr>
+<tr>
+  <td>修正后无条件效能</td>
+  <td>0.50</td>
+  <td>0.50</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="案例-3-3-表-3-5-的边界复算">案例 3.3　表 3.5 的边界复算</h3>
+<p>在 $t=0.2,0.4,0.6,0.8,1.0$ 处，解 $\mathrm{CP}_0(t)=0.5$ 与 $0.8$：</p>
+<ul>
+<li>0.50 边界：4.3827、3.0990、2.5303、2.1913、1.9600；</li>
+<li>0.80 边界：6.0659、4.1298、3.2175、2.6122、1.9600。</li>
+</ul>
+<p>与表 3.5 的 4.38/3.10/2.53/2.19/1.96 和 6.06/4.13/3.22/2.61/1.96 一致。用多元正态算出的总 I 类错误约 .0305 与 .0255，原书报 .031 与 .026。</p>
+<h3 id="案例-3-4-预测效能">案例 3.4　预测效能</h3>
+<p>R 复算：$\mathrm{PP}(0)=0.657$，$\mathrm{PP}(0.386)=0.377$，原书 0.66 与 0.38。若误把先验标准差当成方差（即用 $\sigma_0^2=9$ 代入本应放 $\sigma_0$ 的位置），会得到 0.556 与 0.318；这是实现时最容易犯的错。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 3.1　无条件效能</div>
+<p>双侧 $\alpha=.05$，设计效应使 $\theta=2.5$。求效能。若希望 90% 效能，$\theta$ 应是多少？</p>
+<details><summary>展开答案</summary>
+<p>效能 $=\Phi(2.5-1.96)=\Phi(0.54)=0.705$。90% 效能需 $\theta=1.96+1.282=3.242$。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.2　条件均值与条件效能</div>
+<p>$t=0.4$、$B(t)=0.8$。分别求 $\theta=0$、$\theta=2$、$\theta=B(t)/t$ 下的条件均值与条件效能（双侧 $\alpha=.05$）。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$\theta=0$：均值 0.8，$\mathrm{CP}=1-\Phi\{(1.96-0.8)/\sqrt{0.6}\}=1-\Phi(1.498)=0.067$。</p>
+<p>$\theta=2$：均值 $0.8+2(0.6)=2.0$，$\mathrm{CP}=1-\Phi\{(1.96-2.0)/0.775\}=1-\Phi(-0.052)=0.521$。</p>
+<p>$\theta=B/t=2$：同上，0.521。经验趋势恰好等于 2 时，两者一致。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.3　为什么 $t=0$ 时条件等于无条件</div>
+<p>用 (3.7) 证明 $\mathrm{CP}_\theta(0)=1-\beta$，并解释为什么这使得早期因无效停止很困难。</p>
+<details><summary>展开答案</summary>
+<p>$t=0$ 时 $B(0)=0$，条件均值 $0+\theta(1-0)=\theta$，分母 $\sqrt{1}=1$，所以 $\mathrm{CP}=\Phi(\theta-z_{\alpha/2})=1-\beta$。早期数据再差，只要还假定原设计效应为真，条件效能就仍在设计水平附近；要让它降到无效阈值，需要极端负面的数据。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.4　例 3.2 的解读</div>
+<p>三种假设下的条件效能为 0.10、0.006、0.03。哪一个假设最乐观？为什么原书说「任何合理假设都给出很低的条件效能」？</p>
+<details><summary>展开答案</summary>
+<p>原设计假设（$\theta=3.24$）最乐观，条件效能 0.10 仍最高。但它同时假定效应 2 mm Hg 与标准差 5，而观察到的标准差是 7.75、效应是 0.683，两个假定都与数据不符。用经验标准差修正后只有 0.03；用经验趋势只有 0.006。因此无论怎么修正，条件效能都低。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.5　条件低、无条件高</div>
+<p>例 3.2 的另一种期中结果：$\hat\delta=0.441$、$\hat\sigma=5.000$。条件效能仍为 0.10，但修正后的无条件效能为 0.90。解释为什么这时继续试验可能有意义。</p>
+<details><summary>展开答案</summary>
+<p>条件效能低说明最终显著的机会小；但无条件效能高说明若最终不显著，试验仍有足够精度排除 2 mm Hg 的效应。也就是说，阴性结果是<strong>有信息量</strong>的。若证明该饮食无效本身有临床或公共卫生价值，继续做完是合理的。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.6　生存试验的信息分数</div>
+<p>例 3.4 中，若期中已有 80 例死亡、预计最终 200 例，$Z=1.20$。求 $t$、$B$，并在经验漂移下求条件效能。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$t=80/200=0.40$，$B=\sqrt{0.40}(1.20)=0.759$。经验漂移 $\hat\theta=B/t=0.759/0.40=1.897$。</p>
+<p>条件均值 1.897，$\mathrm{CP}=1-\Phi\{(1.96-1.897)/\sqrt{0.60}\}=1-\Phi(0.081)=0.468$。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.7　精确截断与随机截断</div>
+<p>说明两者的区别。为什么精确截断只能发生在试验接近结束时？</p>
+<details><summary>展开答案</summary>
+<p>精确截断是最终结果已被剩余样本完全决定：无论剩余患者怎样反应，结论都不变。随机截断是最终结果尚未完全确定，但以极高概率确定。精确截断要求剩余样本不足以改变显著性，这只有在剩余样本很少、即试验接近结束时才可能。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.8　表 3.5 的边界</div>
+<p>验证 $t=0.2$、$\mathrm{CP}_0=0.5$ 的边界 4.38。若观察 $z=4.0$，原假设下条件效能是多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>边界满足 $1-\Phi\{(1.96-\sqrt{0.2}z)/\sqrt{0.8}\}=0.5$，即 $1.96-\sqrt{0.2}z=0$，$z=1.96/\sqrt{0.2}=4.383$。</p>
+<p>若 $z=4.0$：$B=1.789$，$\mathrm{CP}=1-\Phi\{(1.96-1.789)/0.894\}=1-\Phi(0.191)=0.424$，低于 0.5，不能按该规则停止。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.9　先验权重</div>
+<p>希望先验在试验结束时占 25% 权重，$\sigma_0^2$ 应取多少？若 $\sigma_0^2=1$，权重是多少？</p>
+<details><summary>展开答案</summary>
+<p>权重 $w=(1/\sigma_0^2)/(1/\sigma_0^2+1)=1/(1+\sigma_0^2)$。要 $w=0.25$，$\sigma_0^2=3$。若 $\sigma_0^2=1$，$w=0.5$，先验与数据各占一半。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.10　随机截断的误差上界</div>
+<p>$\alpha=.05$，在 $\mathrm{CP}_0\ge0.80$ 时因获益停止。I 类错误的上界是多少？若把阈值提高到 0.90，上界如何变化？</p>
+<details><summary>展开答案</summary>
+<p>$\epsilon=1-0.80=0.20$，上界 $.05/(1-0.20)=.0625$。阈值 0.90 时 $\epsilon=0.10$，上界 $.05/0.90=.0556$。阈值越高，停止越保守，误差膨胀越小。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.11　概念辨析</div>
+<p>判断对错并说明理由：（1）条件效能低就应当停止；（2）$t=0$ 时条件效能等于无条件效能；（3）预测效能是条件效能对先验分布取平均；（4）随机截断不增加 I 类错误；（5）$t$ 接近 1 时条件效能对 z 分数不敏感。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）错。还要看修正后的无条件效能；条件低而无条件高时，继续试验可能得到有信息量的阴性结果。</p>
+<p>（2）对。</p>
+<p>（3）错。是对<strong>后验</strong>分布取平均，先验只是通过后验起作用。</p>
+<p>（4）错。用于获益时增加 I 类错误，上界 $\alpha/(1-\epsilon)$。</p>
+<p>（5）错。分母 $\sqrt{1-t}\to0$，极其敏感。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>unconditional power</td>
+  <td>无条件效能</td>
+  <td>设计时假定的备择下，试验最终显著的概率</td>
+</tr>
+<tr>
+  <td>conditional power</td>
+  <td>条件效能</td>
+  <td>给定当前数据，最终显著的条件概率</td>
+</tr>
+<tr>
+  <td>predictive power</td>
+  <td>预测效能</td>
+  <td>条件效能对漂移参数后验分布的平均</td>
+</tr>
+<tr>
+  <td>drift parameter</td>
+  <td>漂移参数</td>
+  <td>$\theta=\operatorname{E}\{Z(1)\}$</td>
+</tr>
+<tr>
+  <td>curtailment</td>
+  <td>截断</td>
+  <td>最终结果已被完全确定时停止</td>
+</tr>
+<tr>
+  <td>stochastic curtailment</td>
+  <td>随机截断</td>
+  <td>最终结果以极高概率确定时停止</td>
+</tr>
+<tr>
+  <td>futility</td>
+  <td>无效性</td>
+  <td>即使备择为真也不太可能显著</td>
+</tr>
+<tr>
+  <td>nuisance parameter</td>
+  <td>滋扰参数</td>
+  <td>不直接关心但影响分布的参数，如方差、合并事件率</td>
+</tr>
+<tr>
+  <td>prior distribution</td>
+  <td>先验分布</td>
+  <td>试验前对参数的信念</td>
+</tr>
+<tr>
+  <td>posterior distribution</td>
+  <td>后验分布</td>
+  <td>结合数据后对参数的信念</td>
+</tr>
+<tr>
+  <td>Bayes factor</td>
+  <td>贝叶斯因子</td>
+  <td>数据对不同假设的相对支持度</td>
+</tr>
+<tr>
+  <td>type I error</td>
+  <td>I 类错误</td>
+  <td>原假设为真时拒绝</td>
+</tr>
+<tr>
+  <td>type II error</td>
+  <td>II 类错误</td>
+  <td>备择为真时未拒绝</td>
+</tr>
+<tr>
+  <td>information fraction</td>
+  <td>信息分数</td>
+  <td>$t=I(\tau)/I(1)$</td>
+</tr>
+<tr>
+  <td>Haybittle–Peto procedure</td>
+  <td>Haybittle–Peto 程序</td>
+  <td>期中用极严边界、最终略调α的监测方案</td>
+</tr>
+<tr>
+  <td>van der Waerden test</td>
+  <td>van der Waerden 检验</td>
+  <td>基于正态分数的秩检验</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把条件效能当成「治疗有效的概率」。</strong> 它是在某个假定 $\theta$ 下、最终显著的条件概率，不是后验概率。$\theta$ 本身不确定时，应看预测效能或做敏感性分析。</li>
+<li><strong>只算条件效能，不算修正后的无条件效能。</strong> 条件低而无条件高时，继续试验可能得到有信息量的阴性结论。</li>
+<li><strong>在 $t$ 很小时用经验漂移下的条件效能做停止决定。</strong> 例 3.3 中经验条件效能只有 0.01，但 $t=0.23$，经验漂移极不可靠；原设计下是 0.66。</li>
+<li><strong>把 $B(t)/t$ 与 $B(t)$ 混用。</strong> 经验漂移是 $B/t$；条件均值在经验假设下等于 $B/t$，不是 $B$。</li>
+<li><strong>忘记条件方差是 $1-t$。</strong> 不是 1，也不是 $t$。</li>
+<li><strong>认为随机截断免费。</strong> 它把 I 类或 II 类错误至多放大到 $\alpha/(1-\epsilon)$ 或 $\beta/(1-\epsilon)$。</li>
+<li><strong>把预测效能对先验取平均。</strong> 是对后验取平均；先验通过后验影响结果。</li>
+<li><strong>把先验标准差当成先验方差。</strong> 公式里的 $\sigma_0^2$ 是方差；若用标准差代入，会得到完全错误的结果（本教程 R 脚本第一次就犯了这个错）。</li>
+<li><strong>认为条件效能随 $t$ 单调。</strong> 图 3.4 与交互图都显示它可以非单调；$t\to1$ 时对 z 分数极敏感。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>位置</th>
+  <th>问题</th>
+  <th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>表 3.1–3.4（印刷页 45、46、50、54）</td>
+  <td>译本以图片呈现；原书 PDF 有文本层</td>
+  <td>按 PDF 文本转录为 Markdown 表，合计逐行核对</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>表 3.5（印刷页 58）</td>
+  <td>译本以图片呈现</td>
+  <td>按 PDF 文本转录；R 复算边界与总 α</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>表 3.6（印刷页 63）</td>
+  <td>译本以图片呈现</td>
+  <td>按 PDF 文本转录</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>例 3.5（印刷页 54–55）</td>
+  <td>原书 $\theta=-3.229$；用未舍入的 $p_0,p_1$ 复算为 $-3.234$</td>
+  <td>正文用原书值并注明复算差异</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>例 3.4（印刷页 52–53）</td>
+  <td>原书死亡数 247、患者数约 1300；复算 246.79、1293</td>
+  <td>正文同时给出，说明取整</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>例 3.2 续（印刷页 57）</td>
+  <td>原书 $\mathrm{PP}(0)=0.66$、$\mathrm{PP}(0.386)=0.38$；复算 0.657、0.377</td>
+  <td>一致到两位小数</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>3.7.1 译文（印刷页 65）</td>
+  <td>译文把「第 II 类错误」排成「第 $\mathcal{D}$ 类错误」</td>
+  <td>教程统一写「II 类错误」</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>例 3.5 译文（印刷页 54）</td>
+  <td>译文混入未译的「so p=...」</td>
+  <td>教程按英文原意写作「合并 $\bar p=0.468$」</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>例 3.4 译文（印刷页 53）</td>
+  <td>译文混入「is 2.995」等未译片段</td>
+  <td>教程按公式重写</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 $\theta=z_{\alpha/2}+z_\beta$ 并反解样本量</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 80%、90%、50% 效能对应的期望 z 与 p 值</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出条件均值 $b+\theta(1-t)$ 与条件方差 $1-t$</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出条件效能公式 (3.4)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分原设计、经验趋势、原假设三种漂移</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复算例 3.2 的 0.10、0.006、0.03</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释例 3.3 中 0.66 与 0.01 的巨大差异</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复算例 3.4 的 247 例死亡与约 1300 例患者</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明精确截断与随机截断的区别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么条件低、无条件高时可以继续</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 $t=0$ 时条件效能等于无条件效能</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 CAST 悖论</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述结论 3.1 的误差上界</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能读出表 3.5 的边界并复算一个</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出预测效能的定义与正态先验下的公式</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释先验权重 $w=1/(1+\sigma_0^2)$</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复算 $\mathrm{PP}(0)=0.66$ 与 $\mathrm{PP}(0.386)=0.38$</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明预测效能与条件效能的两个差别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出条件效能非单调的原因</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出随机截断的代价</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出表 3.6 的四类假设</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>第 4 章回到「如何设定边界」：Pocock、Haybittle、O'Brien–Fleming 三种历史边界，名义水平与总 α 的关系，以及监测对效能的影响。第 3 章的条件效能是「看完数据后还能不能救」；第 4 章是「事先把线画在哪里」。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="02-general-framework.html"><span>上一章</span>2 · 通用框架</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>4 · 历史边界（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael A. Proschan、K.K. Gordon Lan、Janet Turk Wittes，
+      <em>Statistical Monitoring of Clinical Trials: A Unified Approach</em>（Springer，2006）编写。
+      中文讲解、交互图与练习为教学增补。原书是三位作者的专著，全书围绕一条论证线展开：
+      <strong>多数监测方法共享布朗运动这一数学框架</strong>；教程顺着这条线讲，并在原书立场之外明确标注教学补充。
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章 均值建模：参数化曲线 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分 · 连续结局 · 第 6 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#6-1-为什么从均值剖面走向曲线">6.1 为什么从均值剖面走向曲线</a><a class="toc-l2" href="#6-2-时间的多项式趋势">6.2 时间的多项式趋势</a><a class="toc-l3" href="#6-2-1-线性趋势-组-时间是斜率差">6.2.1 线性趋势：组×时间是斜率差</a><a class="toc-l3" href="#6-2-2-二次趋势-变化率随时间改变">6.2.2 二次趋势：变化率随时间改变</a><a class="toc-l3" href="#6-2-3-区间变化与不确定性">6.2.3 区间变化与不确定性</a><a class="toc-l3" href="#6-2-4-层次原则与中心化">6.2.4 层次原则与中心化</a><a class="toc-l2" href="#6-3-线性样条-连续相接的不同斜率">6.3 线性样条：连续相接的不同斜率</a><a class="toc-l3" href="#一个节点的截断线性基">一个节点的截断线性基</a><a class="toc-l3" href="#跨过节点的变化如何计算">跨过节点的变化如何计算</a><a class="toc-l3" href="#多个节点和节点选择">多个节点和节点选择</a><a class="toc-l2" href="#6-4-一般线性模型-时间基函数组成列">6.4 一般线性模型：时间基函数组成列</a><a class="toc-l2" href="#6-5-原书案例-从参数回到研究解释">6.5 原书案例：从参数回到研究解释</a><a class="toc-l3" href="#6-5-1-肺功能-近似直线是否足够">6.5.1 肺功能：近似直线是否足够</a><a class="toc-l3" href="#6-5-2-tlc-第1周设节点的共同基线样条">6.5.2 TLC：第1周设节点的共同基线样条</a><a class="toc-l3" href="#6-5-3-模型比较-先判断是否嵌套">6.5.3 模型比较：先判断是否嵌套</a><a class="toc-l3" href="#6-5-4-均值误设为何污染协方差选择">6.5.4 均值误设为何污染协方差选择</a><a class="toc-l2" href="#6-6-计算-分别保留实际时间和访视标签">6.6 计算：分别保留实际时间和访视标签</a><a class="toc-l2" href="#6-7-延伸阅读与从大鼠试验迁移">6.7 延伸阅读与从大鼠试验迁移</a><a class="toc-l2" href="#综合案例-如何向研究者解释-先快后慢">综合案例：如何向研究者解释“先快后慢”</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分 · 连续结局</div>
+      <h1>第 6 章 均值建模：参数化曲线</h1>
+      <p class="subtitle">用斜率、曲率与分段变化解释均值轨迹</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>完成本章后，你应能：</p>
+<ol>
+<li>判断何时用分类时间、线性趋势、二次趋势或线性样条表达均值。</li>
+<li>从线性模型系数读出各组截距、斜率、某时点差异和区间变化。</li>
+<li>对二次曲线求变化率、变化率差及转折点，说明其时间范围。</li>
+<li>解释共同时间中心化如何改变系数含义而不改变拟合曲线。</li>
+<li>用截断线性基函数构建连续的分段直线，区分斜率与斜率增量。</li>
+<li>为多组、不等测量时间与不完整资料建立相应设计矩阵。</li>
+<li>构造斜率之差、后段斜率及总体趋势差的线性对比。</li>
+<li>在ML框架中比较嵌套均值模型，并正确处理非嵌套模型。</li>
+<li>解读肺功能与TLC案例，识别均值误设对残差协方差的影响。</li>
+<li>用R复算曲线模型，形成可解释的研究结论而非只罗列系数。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>第4章提供GLS、系数协方差与ML/REML；第5章提供均值剖面和差中差。本章把各访视自由均值压缩成少数具有解释的参数，但群内相关仍然存在。</p>
+<p><strong>微积分补充。</strong> $d(a+bt+ct^2)/dt=b+2ct$；它描述某时点极短时间内的变化率。区间平均变化率则为$\{\mu(b)-\mu(a)\}/(b-a)$。两者的单位都是结局单位/时间，含义不同。</p>
+<p><strong>阅读范围。</strong> 依次覆盖原书6.1–6.7、文献注记和习题主题，纸书143–164页。式(6.1)–(6.3)及表6.1–6.6的关键数字已核对PDF。所有额外推导与可操纵情景均为教学补充，原书报告与构造资料分开说明。</p>
+<p><a href="../../books-unavailable.html">本章中英对照原文</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="6-1-为什么从均值剖面走向曲线">6.1 为什么从均值剖面走向曲线</h2>
+<p>第5章对少量共同访视的每个组设自由均值。它擅长回答“是否有某种不同”，却未必能简洁描述如何变化。访视很多时，均值参数随次数增长；时间完全不规则时，为每个独特日期设均值更不现实。</p>
+<p>参数化曲线让$E(Y_{ij}\mid X_{ij})$成为实际时间$t_{ij}$的函数。只要给出合适的时间函数，就可容纳测量次数和日期不同的个体。这里的“线性模型”指对未知系数线性，允许出现$t^2$、$\max(t-k,0)$等非线性时间函数。</p>
+<p>曲线的简约性有代价：如果真实模式近似直线，斜率差检验把功效集中到有意义的方向；如果真实模式先降后升，强行只检验线性斜率可能漏掉主要差异。少几个参数不会自动让结论更可信，首先需要曲线足以描述所关心的时间范围。</p>
+<p><strong>饱和模型的限定。</strong> 完整且各组共享相同访视设计时，自由剖面拟合组×访视样本均值；有选择性缺失、协变量调整或跨时点借信息时，模型估计均值未必等于每个时点可观测者的算术均值。</p>
+<h2 id="6-2-时间的多项式趋势">6.2 时间的多项式趋势</h2>
+<h3 id="6-2-1-线性趋势-组-时间是斜率差">6.2.1 线性趋势：组×时间是斜率差</h3>
+<p>按原书式(6.1)，$g_i=1$为治疗/比较组，$0$为参照组：</p>
+<div class="formula">$$
+\mu_{ij}=\beta_1+\beta_2t_{ij}+\beta_3g_i+\beta_4t_{ij}g_i. \tag{6.1}
+$$</div>
+<p>于是$\mu_0(t)=\beta_1+\beta_2t$，$\mu_1(t)=(\beta_1+\beta_3)+(\beta_2+\beta_4)t$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>公式</th>
+  <th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>参照组斜率</td>
+  <td>$\beta_2$</td>
+  <td>每单位时间的恒定均值变化</td>
+</tr>
+<tr>
+  <td>比较组斜率</td>
+  <td>$\beta_2+\beta_4$</td>
+  <td>两个系数的和，SE需协方差</td>
+</tr>
+<tr>
+  <td>斜率差</td>
+  <td>$\beta_4$</td>
+  <td>比较组减参照组的变化率差</td>
+</tr>
+<tr>
+  <td>时点$t$组差</td>
+  <td>$\beta_3+\beta_4t$</td>
+  <td>截距差加累积斜率差</td>
+</tr>
+<tr>
+  <td>$a$至$b$的变化差</td>
+  <td>$\beta_4(b-a)$</td>
+  <td>基线差从变化中抵消</td>
+</tr>
+</tbody>
+</table></div>
+<p>斜率相同不意味着两组均值相同。检验$\beta_4=0$只问是否平行；检验$\beta_3=\beta_4=0$才问两条直线是否重合。若$t=0$远离资料范围，截距对应外推值，应考虑共同中心化。</p>
+<h3 id="6-2-2-二次趋势-变化率随时间改变">6.2.2 二次趋势：变化率随时间改变</h3>
+<p>原书式(6.2)为</p>
+<div class="formula">$$
+\mu(t,g)=\beta_1+\beta_2t+\beta_3t^2+\beta_4g+\beta_5gt+\beta_6gt^2. \tag{6.2}
+$$</div>
+<p>参照组变化率为$\beta_2+2\beta_3t$，比较组为$\beta_2+\beta_5+2(\beta_3+\beta_6)t$。因此</p>
+<div class="formula">$$
+\Delta(t)=\beta_4+\beta_5t+\beta_6t^2,\qquad
+\Delta'(t)=\beta_5+2\beta_6t.
+$$</div>
+<p><strong>总体趋势比较：</strong> $H_0:\beta_5=\beta_6=0$，2自由度，允许两组保留恒定截距差。只检验$\beta_6=0$只问曲率是否不同；两组仍可能有不同斜率。对组别完全无作用的假设要再包括$\beta_4=0$。</p>
+<p><strong>曲线是否需要二次项：</strong> 允许两组各自曲率时，检验$\beta_3=\beta_6=0$，而不是只看参考组的$\beta_3$。均值随时间完全不变则需要相应的线性与二次系数同时为零。</p>
+<p>当$\beta_3\ne0$时，参照组转折点$t_*=-\beta_2/(2\beta_3)$。$\beta_3&gt;0$是开口向上，并不保证观察范围内一定先降后升；转折点可能在范围外。曲线与直线一样，可以只在一个有限区间内近似合理。不要用短随访二次拟合预言远期“必然反弹”。</p>
+<h3 id="6-2-3-区间变化与不确定性">6.2.3 区间变化与不确定性</h3>
+<p>二次模型中，参照组$a$至$b$变化为$\beta_2(b-a)+\beta_3(b^2-a^2)$；变化之差为$\beta_5(b-a)+\beta_6(b^2-a^2)$。这仍是对$\beta$的线性对比，条件于已选定的时间端点，可直接用$c'\widehat Vc$求方差。</p>
+<p>例如在$t=4$比较变化率，用$c=(0,0,0,0,1,8)'$。其方差为$V_{55}+64V_{66}+16V_{56}$，不是两项方差简单相加。反之，转折点是系数的比值，不能直接套线性对比公式；其不确定性需要额外方法，且曲率接近0时尤其不稳定。</p>
+<p><div class="viz" data-viz id="v6-curves">
+<div class="viz-head"><p class="viz-title">图6.1 看曲线，也看当前变化率</p><p class="viz-sub">教学构造：比较组既有早期下降，也可能在后期上升。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>曲率差 <output></output><input aria-label="曲率差" type="range" min="-0.3" max="0.6" step="0.01" value="0.25"></label><label>观察时点 <select aria-label="曲线观察时点"><option>0</option><option>2</option><option selected>4</option><option>6</option></select></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div><p>实线为参照组；虚线为比较组。读数中的斜率是该时点导数。</p></div></div>
+</p>
+<h3 id="6-2-4-层次原则与中心化">6.2.4 层次原则与中心化</h3>
+<p>作者建议从高阶项开始检查，保留二次项时也保留线性项，不单凭线性项的P值删掉它。<strong>教学补充：</strong> 二次模型的线性系数可解释为时间零点处的导数，因此并非没有任何含义；只是它不再代表整个研究期间恒定的时间效应，其检验依赖零点。先定义问题，再构造相应对比，避免把某个原始系数P值当整体趋势证据。</p>
+<p>令$u=t-c$，对一条曲线$\mu=a+bt+dt^2$重新表示：</p>
+<div class="formula">$$
+\mu=(a+bc+dc^2)+(b+2dc)u+du^2.
+$$</div>
+<p>新截距是$t=c$的均值，新线性系数是$t=c$的变化率，曲率不变。在完整保留模型空间时，拟合值、残差和对应的科学对比不变，改变的是参数坐标。</p>
+<p>对$t=0,1,\ldots,10$，$\operatorname{cor}(t,t^2)=0.963143$；用$u=t-5$后，在这一对称等权时间格点上$\operatorname{cor}(u,u^2)=0$。不规则时间或不对称权重下不保证为0，但常有助于改善数值尺度与解释。中心化不是新增信息，也不能解决完全相同列造成的不可识别。</p>
+<p>时间需在<strong>所有人共同的点</strong>中心化，例如临床有意义的第4周。若改成每人自己的平均观察时间，零点因人而异，模型也可能变成另一个问题。第9章会进一步区分个体内与个体间信息，此处不要悄悄替换时间定义。</p>
+<p><div class="viz" data-viz id="v6-center">
+<div class="viz-head"><p class="viz-title">图6.2 改变零点，曲线不变</p><p class="viz-sub">教学构造：固定均值曲线20−2t+0.2t²，改变共同中心点。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>共同中心c <output></output><input aria-label="共同时间中心" type="range" min="0" max="10" step="0.5" value="5"></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div></div>
+</p>
+</div>
+
+<h2 id="6-3-线性样条-连续相接的不同斜率">6.3 线性样条：连续相接的不同斜率</h2>
+<h3 id="一个节点的截断线性基">一个节点的截断线性基</h3>
+<p>定义$h_k(t)=(t-k)_+=\max(t-k,0)$。节点之前为0，之后为$t-k$。原书式(6.3)采用</p>
+<div class="formula">$$
+\mu(t,g)=\beta_1+\beta_2t+\beta_3h_k(t)+\beta_4g+\beta_5gt+\beta_6gh_k(t). \tag{6.3}
+$$</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>区段</th>
+  <th>参照组斜率</th>
+  <th>比较组斜率</th>
+  <th>斜率差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$t&lt;k$</td>
+  <td>$\beta_2$</td>
+  <td>$\beta_2+\beta_5$</td>
+  <td>$\beta_5$</td>
+</tr>
+<tr>
+  <td>$t&gt;k$</td>
+  <td>$\beta_2+\beta_3$</td>
+  <td>$\beta_2+\beta_3+\beta_5+\beta_6$</td>
+  <td>$\beta_5+\beta_6$</td>
+</tr>
+</tbody>
+</table></div>
+<p>$\beta_3$是参照组<strong>后段相对前段斜率的改变量</strong>；$\beta_6$是这种改变量的组间差。后段斜率不是单独的$\beta_3$，后段斜率差也不是单独的$\beta_6$。节点处左右预测值都为$\beta_1+\beta_2k+\beta_4g+\beta_5gk$，所以均值连续；左右导数一般不同，节点处通常没有唯一导数。</p>
+<p>总体变化模式差检验$\beta_5=\beta_6=0$；前段斜率差检验$\beta_5=0$；后段斜率差检验$\beta_5+\beta_6=0$。如果检验“两组都不需要折点”，应检验$\beta_3=\beta_6=0$。</p>
+<h3 id="跨过节点的变化如何计算">跨过节点的变化如何计算</h3>
+<p>对一条曲线$a+bt+dh_k(t)$，$r$至$s$的变化为</p>
+<div class="formula">$$
+\mu(s)-\mu(r)=b(s-r)+d\{h_k(s)-h_k(r)\}.
+$$</div>
+<p>当$r&lt;k&lt;s$时，也可写成$b(k-r)+(b+d)(s-k)$，即前后两段“斜率×时长”之和。区间平均变化率是上述变化除以$s-r$，不应任取其中一段的斜率代替。</p>
+<p><strong>等价基函数。</strong> 写成$a+b_1\min(t,k)+b_2\max(t-k,0)$时，$b_1$直接是前段斜率，$b_2$直接是后段斜率。它与截断线性形式可相互转换，但系数名字相同不代表含义相同。报告公式或基函数定义能消除歧义。</p>
+<p><div class="viz" data-viz id="v6-spline">
+<div class="viz-head"><p class="viz-title">图6.3 斜率增量不等于后段斜率</p><p class="viz-sub">教学构造：均值26−5t+δ(t−k)₊；节点和斜率增量可改变。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>节点k <select aria-label="样条节点"><option selected>1</option><option>2</option><option>4</option></select></label><label>斜率增量δ <output></output><input aria-label="样条斜率增量" type="range" min="0" max="8" step="0.1" value="6"></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div></div>
+</p>
+</div>
+
+<h3 id="多个节点和节点选择">多个节点和节点选择</h3>
+<p>$K$个固定节点可写为$\mu(t)=a+bt+\sum_{r=1}^Kd_r(t-k_r)_+$。共有$K+1$段，第$m$段斜率为$b$加上此前经过各节点的$d_r$之和。不同组可为这些基函数添加交互。</p>
+<p>节点应结合学科知识、设计和探索性图形。例如已知治疗后早期迅速反应、随后缓慢回升，可预先设早期节点。节点附近需有数据支持；若全部测量在节点同一侧，某些参数不可识别。两个节点放得很近也可能导致不稳定。</p>
+<p>本章公式把节点视为固定已知。图中拖动节点是理解模型，不是可以不加代价地搜索最显著节点。若节点由数据反复选择，常规固定节点的P值和区间没有包含这一步不确定性；报告探索性质，必要时采用能覆盖选择步骤的验证或重抽样策略。更多平滑方法留到第19章。</p>
+<h2 id="6-4-一般线性模型-时间基函数组成列">6.4 一般线性模型：时间基函数组成列</h2>
+<p>用基函数向量$b(t)$表达$\mu(t,g)=b(t)'\alpha+g\,b(t)'\eta$。线性时$b=(1,t)'$；二次时$b=(1,t,t^2)'$；单节点样条时$b=(1,t,h_k(t))'$。对每个人，把其实际时间代入相应行，得到$X_i$。</p>
+<p>例如二次模型且$\beta$顺序为$(\beta_1,\beta_2,\beta_3,\beta_4,\beta_5,\beta_6)'$时，行向量为$(1,t,t^2,g,gt,gt^2)$。某治疗组个体仅在0、1.5、6周观测：</p>
+<div class="formula">$$
+X_i=\begin{pmatrix}1&amp;0&amp;0&amp;1&amp;0&amp;0\\1&amp;1.5&amp;2.25&amp;1&amp;1.5&amp;2.25\\1&amp;6&amp;36&amp;1&amp;6&amp;36\end{pmatrix}.
+$$</div>
+<p>其他人的$X_i$可有不同的行数，系数仍是同一总体参数。$n_i$是该人观测次数，$p$是全模型系数数目，两者不要求相等；可识别性来自全部人的信息合并，而不是要求每人单独估计全部系数。</p>
+<p>均值给定后，还须定义$\Sigma_i$。共同访视但不完整，可用UN子矩阵；每人任意日期时，UN按“第几条记录”对齐没有科学依据，应采用实际时间的协方差函数等结构。这正是下一章的内容。残差相关不是通过在均值式中写$t^2$就被处理了。</p>
+<h2 id="6-5-原书案例-从参数回到研究解释">6.5 原书案例：从参数回到研究解释</h2>
+<h3 id="6-5-1-肺功能-近似直线是否足够">6.5.1 肺功能：近似直线是否足够</h3>
+<p>Vlagtwedde–Vlaardingen流行病学研究的示例使用133名入组时36岁及以上、吸烟状态在随访期间保持不变的居民。每人有1–7次FEV₁记录，目标访视为0、3、6、9、12、15、19年。原书使用UN协方差，比较当前与既往吸烟者。</p>
+<p>表6.1估计：截距3.5073 L、当前吸烟组−0.2617 L、时间斜率−0.0332 L/年、组×时间−0.0050 L/年，后者SE0.0035。由此既往吸烟者斜率约−33.2 mL/年，当前吸烟者约−38.2 mL/年，斜率差约−5.0 mL/年。差的95%渐近区间约−11.86至1.86 mL/年，未明确排除0。</p>
+<p>“两个组各自都下降”不等于“两组下降速度不同”；交互不显著也不证明速度相同。原书线性与二次的ML −2logL为238.5与237.2，差1.3，2自由度，说明该比较未显示加入两组二次项有明显改善。与三次模型比较的统计量4.4，4自由度，也未显示明显改善。它们不证明真实过程严格线性，只是在该数据和候选范围内支持简约描述。</p>
+<p>这是观察性暴露比较，不能把吸烟组斜率系数直接解释成戒烟的因果效应。原书指出所用数据未提供年龄和性别；潜在混杂和选择入组/保持吸烟状态的影响不能由UN协方差修复。</p>
+<h3 id="6-5-2-tlc-第1周设节点的共同基线样条">6.5.2 TLC：第1周设节点的共同基线样条</h3>
+<p>血铅均值在succimer组先迅速下降后回升，单一线性斜率会抹平这一反应。原书将节点设在1周，并由于随机分组采用共同总体基线：</p>
+<div class="formula">$$
+\mu(t,g)=\beta_1+\beta_2t+\beta_3(t-1)_++\beta_4gt+\beta_5g(t-1)_+.
+$$</div>
+<p>注意这一案例只有5个均值参数，<strong>不是</strong>式(6.3)含组主效应的6参数一般形式；系数编号也随之变化。只按参数名字相似而抄用对比，容易错位。</p>
+<p><a href="data/tlc-table-6-3-coefficients.csv">表6.3系数数据</a>报告：</p>
+<div class="formula">$$
+\widehat\beta=(26.3422,-1.6296,1.4305,-11.2500,12.5822)'.
+$$</div>
+<p>因此</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>从系数计算</th>
+  <th style="text-align:right">数值，μg/dL/周</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>安慰剂0–1周斜率</td>
+  <td>$\beta_2$</td>
+  <td style="text-align:right">−1.6296</td>
+</tr>
+<tr>
+  <td>安慰剂1周后斜率</td>
+  <td>$\beta_2+\beta_3$</td>
+  <td style="text-align:right">−0.1991</td>
+</tr>
+<tr>
+  <td>succimer 0–1周斜率</td>
+  <td>$\beta_2+\beta_4$</td>
+  <td style="text-align:right">−12.8796</td>
+</tr>
+<tr>
+  <td>succimer 1周后斜率</td>
+  <td>$\beta_2+\beta_3+\beta_4+\beta_5$</td>
+  <td style="text-align:right">1.1331</td>
+</tr>
+<tr>
+  <td>早段斜率差</td>
+  <td>$\beta_4$</td>
+  <td style="text-align:right">−11.2500</td>
+</tr>
+<tr>
+  <td>后段斜率差</td>
+  <td>$\beta_4+\beta_5$</td>
+  <td style="text-align:right">1.3322</td>
+</tr>
+</tbody>
+</table></div>
+<p>后段斜率差为正，表示血铅均值在治疗组回升得更快，<strong>不代表第6周治疗组水平已经高于对照</strong>。按系数计算第6周治疗减对照的水平差为$-11.25\times6+12.5822\times5=-4.589$。共同基线下，这也等于0–6周变化差。不同均值模型会给出不同于第5章自由剖面的估计，不能把两章数值当作彼此计算错误。</p>
+<p>表6.4把预测均值四舍五入展示为治疗组26.3、13.5、16.9、19.1，安慰剂26.3、24.7、24.1、23.7；观察均值为治疗组26.5、13.5、15.5、20.8，安慰剂26.3、24.7、24.1、23.6。样条压缩了数据模式，但不是通过所有组×访视均值的插值曲线。检查4周和6周的偏离，比仅看模型显著更有意义。</p>
+<p><div class="viz" data-viz id="v6-tlc">
+<div class="viz-head"><p class="viz-title">图6.4 TLC：样条预测与观察均值</p><p class="viz-sub">原书表6.3系数、表6.4一位小数观察均值；这些不是重新取得的个体资料。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>显示对象 <select aria-label="TLC显示对象"><option value="both">两组均值与预测</option><option value="difference">治疗减对照的水平差</option></select></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div><p>均值模式：实线为安慰剂，虚线为succimer；圆点是已舍入观察均值。</p></div></div>
+</p>
+<h3 id="6-5-3-模型比较-先判断是否嵌套">6.5.3 模型比较：先判断是否嵌套</h3>
+<p>共同基线直线模型令样条模型的$\beta_3=\beta_5=0$，均值参数由5减为3，因此两模型嵌套。原书ML −2logL为2558.0与2436.2，LRT为121.8，2自由度，支持加入分段变化。</p>
+<p>二次与1周节点样条虽然各5个均值参数，通常互不嵌套；不能取似然差后按“参数差0自由度”的卡方检验。相同协方差参数数目、相同数据及ML定义下，AIC惩罚相同，可直接比较拟合优度，但不要把差值配一个常规嵌套检验P值。</p>
+<p><strong>原书数值辨析。</strong> 纸书159页正文写二次模型−2logL=2551.7，而160页表6.5为2511.7，PDF两处确有差异。这里以表6.5的2511.7展示候选模型比较，并保留此说明；两处都高于样条2436.2，所以不影响该方向的比较结论。缺少完整原始资料，不能裁定哪一个是正确重拟合值。</p>
+<h3 id="6-5-4-均值误设为何污染协方差选择">6.5.4 均值误设为何污染协方差选择</h3>
+<p>第5章自由剖面下方差为25.2、44.3、47.4、58.7；第6章不合适的线性均值模型下，表6.6为25.5、111.2、78.3、59.4。1周方差明显增加，因为原本应该由均值的快速下降解释的部分，被留在残差里。</p>
+<p>更准确地说，减去一个固定的错误均值本身不改变给定组内随机变量的理论协方差，但<strong>围绕错误拟合均值计算的残差二阶矩</strong>还包含均值偏差的乘积。正态似然的协方差拟合正是受这种残差二阶矩影响。这一教学区分可避免把“均值错误会改变真实协方差”误当数学定理。</p>
+<p>因此，应以足够丰富、科学上合理的均值起步选择协方差，再回头简化均值并复核残差。不能靠更大的UN方差让错误直线看起来“允许了足够误差”就接受它。</p>
+<h2 id="6-6-计算-分别保留实际时间和访视标签">6.6 计算：分别保留实际时间和访视标签</h2>
+<p>原书SAS示例同时使用定量time和分类t：前者构建均值曲线，后者在共同访视设计中标识重复测量位置。二次项是time²，样条项是max(time−k,0)。不要把time也声明为分类后，误以为拟合了线性时间斜率；也不要用行排序替代真实访视信息。本文说明原书语句职责，未执行SAS。</p>
+<p><a href="code/chapter-06.R">R脚本</a>与<a href="code/common-05-07.R">共同脚本</a>在R 4.6.0、nlme 3.1.169实际运行。使用独立于原研究的<a href="data/teaching-curves.csv">80人构造资料</a>，5访视0、1、2、4、6，组别真实模式在1周折转。脚本在同一UN协方差族下，先用ML比较线性、二次与样条，再以REML估计样条系数及对比。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>教学模型</th>
+  <th style="text-align:right">ML −2logL</th>
+  <th style="text-align:right">AIC，含全部均值和协方差参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>线性，两组截距与斜率</td>
+  <td style="text-align:right">1903.019</td>
+  <td style="text-align:right">1941.019</td>
+</tr>
+<tr>
+  <td>二次，两组各自曲率</td>
+  <td style="text-align:right">1854.180</td>
+  <td style="text-align:right">1896.180</td>
+</tr>
+<tr>
+  <td>1周节点样条，两组各自折转</td>
+  <td style="text-align:right">1721.555</td>
+  <td style="text-align:right">1763.555</td>
+</tr>
+</tbody>
+</table></div>
+<p>二次对线性的LRT为48.8384，2自由度；样条与二次非嵌套，以AIC比较。<a href="data/chapter-06-teaching-comparison.csv">完整表</a>保留精度。REML样条的后段斜率差为0.946579，SE0.125932，渐近95%区间0.699752至1.193406。这个区间通过系数协方差矩阵计算，没有把两个单项SE相加。</p>
+<pre><code class="language-r"># 完整可运行环境见附件；以下为关键对比逻辑
+names(coef(fR))
+c &lt;- setNames(rep(0, length(coef(fR))), names(coef(fR)))
+c[c(&quot;group1:time&quot;, &quot;group1:hinge&quot;)] &lt;- 1
+estimate &lt;- sum(c * coef(fR))
+se &lt;- sqrt(drop(t(c) %*% vcov(fR) %*% c))
+</code></pre>
+<p>模型输出的渐近/软件自由度口径需要报告；本文教学区间统一使用1.96，并不声称做了Satterthwaite或Kenward–Roger校正。模型选择后的区间也没有覆盖候选曲线选择的不确定性。</p>
+<h2 id="6-7-延伸阅读与从大鼠试验迁移">6.7 延伸阅读与从大鼠试验迁移</h2>
+<p>本章文献注记把均值曲线与生长曲线分析联系起来，作者推荐多项式与样条的进一步讨论。复杂平滑与较多节点留到第19章；本章重点是少数参数能否承载清楚的变化解释。</p>
+<p>原书习题的体重研究有3组大鼠，0–4周重复测量；起始事故造成一组3只资料缺失。可先拟合各组线性趋势，检验两项组×时间系数同时为0；再允许每组二次趋势，检验全部三项曲率是否为0，以ML比较线性是否足够。若只检验组×时间²，则仅检验曲率的组间差，不是在检验总体是否弯曲。此处未取得rat.dat，提供的是分析路径而非伪造的原题数值解。</p>
+<h2 id="综合案例-如何向研究者解释-先快后慢">综合案例：如何向研究者解释“先快后慢”</h2>
+<p>先声明目标是在预定窗口内比较早期与后期变化率，再指定节点及其学科依据。按$\mu(t,g)$写清参考组与组别编码，允许必要的基线差或按随机设计施加共同基线。用数据支持的相关模型拟合，报告早段斜率差、后段斜率差、主要时点均值差及区间。</p>
+<p>若后段斜率差为正、主要时点均值差仍为负，应解释为“治疗组早期降得更多，随后回升较快，在该时点均值仍较低”。不要写成“治疗效果反转”，除非目标时点水平差及其不确定性支持这一判断。再比较观察均值与拟合曲线、检查残差，并说明节点是否预先指定、是否存在缺失和外推。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习6.1 线性斜率与水平</div><p>模型20−t+3g−0.5gt。求两组斜率、4时点组差及0到4变化差。</p><details><summary>展开答案</summary><p>参照斜率−1，比较组−1.5，斜率差−0.5。4时点水平差3−0.5×4=1，0至4变化差−0.5×4=−2。水平较高与下降更多可以同时发生。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习6.2 二次曲线</div><p>均值30−4t+0.5t²，求t=1、5变化率和转折点。能据0–3的资料断言第4时点后回升吗？</p><details><summary>展开答案</summary><p>导数−4+t，分别为−3、1；转折点4。若只有0–3资料，转折点与后续回升属于模型外推，不能在无充分科学依据时当成观测证据；曲率估计不确定性也需要考虑。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习6.3 中心化</div><p>把20−2t+0.2t²在t=5中心化，写新方程；解释新的线性系数0。</p><details><summary>展开答案</summary><p>u=t−5，新式15+0u+0.2u²。0说明t=5时瞬时斜率为0，不说明整个曲线无时间变化。原曲线拟合值保持不变。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习6.4 样条斜率</div><p>均值10+2t−3(t−2)₊。求两段斜率、节点值及0至4变化。</p><details><summary>展开答案</summary><p>前段2，后段2−3=−1；节点均值14。0至4变化为2×2+(−1)×2=2，或直接代入12−10=2。−3是斜率改变量，不是后段斜率。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习6.5 正确的后段检验</div><p>组×t估计−4，组×h估计5，SE分别1、1.2，协方差−0.8。求后段斜率差与SE。只看组×h显著是否足够？</p><details><summary>展开答案</summary><p>差为1，方差1+1.44+2(−0.8)=0.84，SE约0.9165。组×h检验的是斜率差在节点处的改变量，后段斜率差须检验两项之和，二者不是同一假设。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习6.6 模型比较</div><p>线性与二次模型的固定效应数为4、6，REML值可否直接做2自由度LRT？同为6参数的二次与样条呢？</p><details><summary>展开答案</summary><p>固定效应空间改变，应在同样数据及协方差模型下用ML重新拟合。线性嵌套于二次，可按常规条件作2自由度LRT。二次与样条通常互不嵌套，即便参数相同也不能按参数差0做卡方检验；可比较相容定义下的ML AIC等。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习6.7 相关的残差</div><p>把明显的先降后升资料拟合成直线，UN方差增加，于是认为模型已经充分考虑不确定性。问题在哪里？</p><details><summary>展开答案</summary><p>错误均值留下系统偏离，使用于估计协方差的残差二阶矩包含均值偏差项。扩大方差无法替代正确的均值描述，也会影响GLS权重与推断。应检查更丰富均值，比较拟合与观察图，并重新评估协方差。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习6.8 数据选择节点</div><p>尝试20个节点，选最显著的一个，按固定节点模型报95%区间，能称为确认性结果吗？</p><details><summary>展开答案</summary><p>不能仅这样称呼。结果受到节点搜索选择的影响，固定节点区间没有覆盖选择不确定性。需交代探索过程，采用恰当验证或包含选择步骤的方法；科学上预定节点和事后挑节点的证据地位不同。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>参数化曲线</td>
+  <td>parametric curve</td>
+  <td>少量系数定义均值随时间变化</td>
+</tr>
+<tr>
+  <td>线性趋势</td>
+  <td>linear trend</td>
+  <td>变化率恒定</td>
+</tr>
+<tr>
+  <td>二次趋势</td>
+  <td>quadratic trend</td>
+  <td>变化率线性依赖时间</td>
+</tr>
+<tr>
+  <td>曲率</td>
+  <td>curvature</td>
+  <td>本章由二次项刻画弯曲</td>
+</tr>
+<tr>
+  <td>瞬时变化率</td>
+  <td>instantaneous rate of change</td>
+  <td>曲线在某时点的导数</td>
+</tr>
+<tr>
+  <td>区间平均变化率</td>
+  <td>average rate of change</td>
+  <td>区间变化除以时长</td>
+</tr>
+<tr>
+  <td>转折点</td>
+  <td>turning point</td>
+  <td>导数变号的候选时点</td>
+</tr>
+<tr>
+  <td>中心化</td>
+  <td>centering</td>
+  <td>从变量减去共同参照值</td>
+</tr>
+<tr>
+  <td>共线性</td>
+  <td>collinearity</td>
+  <td>设计矩阵列高度相关或依赖</td>
+</tr>
+<tr>
+  <td>基函数</td>
+  <td>basis function</td>
+  <td>形成均值设计矩阵的已知函数</td>
+</tr>
+<tr>
+  <td>线性样条</td>
+  <td>linear spline</td>
+  <td>连续相接的分段直线</td>
+</tr>
+<tr>
+  <td>节点</td>
+  <td>knot</td>
+  <td>斜率可改变的时间位置</td>
+</tr>
+<tr>
+  <td>截断线性函数</td>
+  <td>truncated line function</td>
+  <td>$(t-k)_+$</td>
+</tr>
+<tr>
+  <td>断棍模型</td>
+  <td>broken-stick model</td>
+  <td>分段线性模型的别称</td>
+</tr>
+<tr>
+  <td>斜率增量</td>
+  <td>change in slope</td>
+  <td>节点后相对之前的斜率差</td>
+</tr>
+<tr>
+  <td>嵌套模型</td>
+  <td>nested models</td>
+  <td>简化模型可由完整模型约束得到</td>
+</tr>
+<tr>
+  <td>外推</td>
+  <td>extrapolation</td>
+  <td>对资料支持范围之外作预测</td>
+</tr>
+<tr>
+  <td>生长曲线分析</td>
+  <td>growth curve analysis</td>
+  <td>以曲线刻画随时间的变化</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>时间是数值就必然拟合直线。</strong> 必须看设计矩阵是否纳入平方、样条等基函数。</li>
+<li><strong>把二次模型的线性项当全程效应。</strong> 它对应零点处斜率，整体趋势需多项共同解释。</li>
+<li><strong>中心化后结果“变了”。</strong> 系数坐标变化正常，相同模型空间的预测和相应对比应不变。</li>
+<li><strong>把每人自己的时间平均值减掉。</strong> 这改变零点，可能改变目标，不能当普通共同中心化。</li>
+<li><strong>把样条增量当后段斜率。</strong> 后段要累加前段及相关增量，SE也须用协方差。</li>
+<li><strong>正的后段斜率差等于治疗均值更高。</strong> 斜率与水平不同，应计算目标时点组差。</li>
+<li><strong>同参数数目就是嵌套。</strong> 嵌套取决于模型空间包含关系，二次与样条通常不包含彼此。</li>
+<li><strong>用REML比较不同均值。</strong> 残差似然基于不同固定效应空间，不能直接作上述均值LRT。</li>
+<li><strong>接受较简模型就是证明线性。</strong> 不显著只是当前数据没有显示更复杂模型明显改善，仍需检查精度与候选范围。</li>
+<li><strong>协方差足够灵活就不怕均值错。</strong> 残差二阶矩仍受系统均值偏离影响。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释曲线相对自由剖面的收益与代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道对参数线性不等于对时间线性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从式(6.1)读出两组截距和斜率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分斜率差、时点差与区间变化差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导二次模型的导数与转折点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出二次模型总体趋势差的2自由度假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用完整协方差计算导数对比的SE。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释观察范围外转折点的局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导共同中心化后的三个系数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道中心化不改变完整模型的预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道时间格点不对称时中心化不保证正交。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能定义$(t-k)_+$并验证节点连续。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出两组样条前后段斜率及斜率差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能正确检验后段斜率差与折点必要性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算跨节点区间的变化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明数据选择节点的推断代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为不规则时间构建设计矩阵。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释肺功能观察性比较的因果局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能读懂TLC共同基线5参数样条。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分嵌套ML LRT与非嵌套AIC比较。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释残差二阶矩为什么受均值误设影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分原书病例与80人构造资料的运行结果。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲：</strong> <a href="07-covariance.html">第7章 协方差建模</a>——把“相关”写成适合访视安排、方差变化与研究目标的可审核模型。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="05-response-profiles.html"><span>上一章</span>5 · 均值建模：反应剖面分析</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="07-covariance.html"><span>下一章</span>7 · 协方差建模</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

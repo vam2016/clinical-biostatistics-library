@@ -1,0 +1,163 @@
+{
+  "book": "Clinical Trials with Missing Data: A Guide for Practitioners",
+  "authors": "Michael O'Kelly, Bohdana Ratitch (with Sara Hughes, Sonia Davis, Belinda Hernández, Ilya Lipkovich)",
+  "publisher": "Wiley, Statistics in Practice",
+  "year": 2014,
+  "real_chapters": 8,
+  "tutorial_lectures": 9,
+  "pdf_pages": 473,
+  "page_offset": {
+    "note": "正文 PDF 物理页 = 印刷页 + 32，全书恒定；前置部分罗马数字页码偏移 +2",
+    "verified": [
+      {
+        "pdf": 33,
+        "printed": 1
+      },
+      {
+        "pdf": 163,
+        "printed": 131
+      },
+      {
+        "pdf": 290,
+        "printed": 258
+      },
+      {
+        "pdf": 402,
+        "printed": 370
+      },
+      {
+        "pdf": 442,
+        "printed": 410
+      }
+    ]
+  },
+  "translation_meta_error": "中文译本每个文件顶部标注的「原书第 A–B 页」是 PDF 物理页，不是印刷页；建 chapters.json 与讲义引用时一律用印刷页。",
+  "chapters": [
+    {
+      "num": "00",
+      "real_chapter": null,
+      "title": "学习规划与工作流",
+      "file": "00-plan.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-20",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": ""
+    },
+    {
+      "num": "01",
+      "real_chapter": 1,
+      "title": "缺失数据的问题何在？",
+      "html_source": "chapter09.html",
+      "printed_pages": "1–35",
+      "pdf_pages": "33–67",
+      "file": "01-whats-the-problem.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-20",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-01.R 已实际运行（2026-10-20，R 4.6.0，base R）。模拟数据为教学构造。"
+    },
+    {
+      "num": "02",
+      "real_chapter": 2,
+      "title": "缺失数据的预防",
+      "html_source": "chapter10.html",
+      "printed_pages": "36–52",
+      "pdf_pages": "68–84",
+      "file": "02-prevention.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-20",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-02.R 已实际运行（2026-10-20，R 4.6.0，base R）。核对：表 2.1 加总自洽；表 2.2 的 395/337/268 与效能可完全复现；表 2.4 隐含风险比与表 2.3 主效应不自洽（IVDU 维），已在讲义中记录。"
+    },
+    {
+      "num": "03",
+      "real_chapter": 3,
+      "title": "监管指南速览",
+      "html_source": "chapter11.html",
+      "printed_pages": "53–70",
+      "pdf_pages": "85–102",
+      "file": "03-regulatory.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-20",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-03.R 已实际运行（2026-10-20，R 4.6.0，base R）。核对：表 3.1（11 条）与表 3.2（7 条）的页码引用全部落在 NRC 145 页 / EMA 12 页之内，无越界；但这只证明引用自洽，不能证明引文准确——两份原始文件都不在本书内。LOCF 保守性的四格表与 δ* 压力测试为教学构造，已实跑验证。"
+    },
+    {
+      "num": "04",
+      "real_chapter": 4,
+      "title": "缺失数据的规划指南",
+      "html_source": "chapter12.html",
+      "printed_pages": "71–129",
+      "pdf_pages": "103–161",
+      "file": "04-planning.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-20",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-04.R 已实际运行（2026-10-20，R 4.6.0，base R）。核对：表 4.1 雷沙吉兰未按原因拆分；卡巴拉汀两组分项之和比总体高 0.4 / 1.1 个百分点，左旋多巴完全一致。表 4.2 四行全部一致。表 4.3 奥氮平两行一致，丙戊酸盐两行分项之和比总体高 6.0 / 8.2 个百分点（同一张表一半对一半不对，可能是原因可重叠或分母不同，原书未说明）。表 4.4 Lipkovich 行 45.0+55.0=100.0 互斥穷尽。表 4.5 关键发现：按原书自己的公式，对照组 LOCF 应为 0.20+0.50×0.15=27.5%，书上印 25%；要让 25 成立，末次成功比例必须是 10% 而非假定的 15%；PP+LOCF 同样受影响。δ 累积按 δ(1-ρ^k)/(1-ρ) 实算：ρ=0.5、6 次、δ=2 时终点累计 3.94 分，仅为各次之和 12 分的 32.8%。"
+    },
+    {
+      "num": "05",
+      "real_chapter": 5,
+      "title": "基于分类时间效应的 MMRM",
+      "html_source": "chapter13.html",
+      "printed_pages": "130–184",
+      "pdf_pages": "162–216",
+      "file": "05-mmrm.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-20",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-05.R 已实际运行（2026-10-20，R 4.6.0，mmrm 0.3.19）。核对：表 5.1 计数全部自洽（39+18=57，32+25=57，原因之和各等于退出数），唯一不符是试验组「撤回同意/失访」3/57=5.3% 印作 4%（4% 恰为合计列 5/114 的四舍五入值）。表 5.2 试验组完成% 9/9 相符，安慰剂组 5/9 不符；决定性证据是第 2、3 次访视同为 52/57 却印 92% 与 88%，两行都应为 91%。表 5.7 八个效应量全部复现。表 5.5/5.11 的 OR 与 p 用正态近似反算，除完成者行（0.062 vs 0.072，KR 自由度所致）与一行 logit 两位小数舍入外全部相符。表 5.3/5.4/5.8/5.9/5.10 逐格与 PDF 核对无误。协方差参数个数 36/15/2/3/72 全部复现。第 6 节为教学构造模拟（种子 20140101，非原书数据）：三条定性对照中两条与原书一致（MMRM>LOCF、LOCF 的 SE 最小），一条相反（模拟中完成者 −6.40 大于 MMRM −5.60，原书是 −4.3 小于 −4.9），已在讲义 5.5.9 节如实记录并解释原因。第 7 节用书上 SAS 输出 5.6 的相关矩阵定量验证「空间结构必须配随机受试者效应」：AR(1) 残差平方和 0.0548 vs 空间幂+随机截距 0.0080。"
+    },
+    {
+      "num": "06",
+      "real_chapter": 6,
+      "title": "多重填补",
+      "html_source": "chapter14.html",
+      "printed_pages": "185–256",
+      "pdf_pages": "217–288",
+      "file": "06-multiple-imputation.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-20",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-06.R 已实际运行（2026-10-20，R 4.6.0，mice 3.x + mitools）。核对：表 6.1/6.2/6.3/6.4/6.5/6.6/6.7/6.8/6.9 九张表逐格与 PDF 比对，全部相符。SAS 输出 6.1–6.5 的缺失模式逐格提取并还原：七种模式的例数 520/24/33/1/23/34/5 合计 640，且只取 TST 时合并为 81.25/3.75/5.31/3.59/6.09，与输出 6.1 完全吻合。原书问题：(1) 式 (6.10) 印作 1+1/(M−1)，应为 1+1/M；(2) 式 (6.19) 后交叉引用「(6.15) 与 (6.16)」，实际应为 (6.12) 与 (6.13)；(3) 输出 6.4 正文只点名第 7 行破坏单调性，但第 4 行（0.16%，1 例）同样破坏——该行 TST 观测到第 3 次访视而 MSS 只到第 2 次。模拟数据为教学构造（640 例，完成率对齐 82%/80%）。复现情况：方法 3 方向复现；方法 2 方向未复现（+0.11 vs 书上 −1.44）；Rubin 规则三方一致（手算/mice::pool/mitools::MIcombine，四位小数）；Barnard–Rubin 方向一致；M=5 vs M=1000 的跨种子极差 1.59/0.10 分钟，与书上 1.57/0.13 接近；CMH 的 WH 变换 p 差 0.0023；退出模型 7 个系数方向 6/7 一致，mss_0 出现一次真实 Ⅰ 类错误（p=0.0057）。"
+    },
+    {
+      "num": "07",
+      "real_chapter": 7,
+      "title": "非随机缺失假设下的分析",
+      "html_source": "chapter15.html",
+      "printed_pages": "257–368",
+      "pdf_pages": "289–400",
+      "file": "07-mnar.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-21",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-07.R 已实际运行（2026-10-21，R 4.6.0，base R，无外部包），退出码 0。全章通读中英对照（7.1–7.5.3 + 附录 7.A/7.I/7.J）。核对方法：对表 7.3 / 7.5 / 7.9 / 7.10 共 23 行做「印刷精度可行性检验」——把每个印刷值看成四舍五入区间（est ±0.05、SE ±0.05、CI ±0.05、p ±0.00005），在 est × SE × df 网格上搜索是否存在同时满足全部约束的解。确证的印刷问题（10 项）：(1) 表 7.3 第 3 行 CI 下限 9.4 应为 −9.4（丢负号；照印值算 CI 中点为 +5.04 而 est 为 −4.4）；(2) 表 7.5 两行 CI 与 SE 互不相容（CI 中点 21.15 / 22.25，而 est 为 19.7 / 19.9；半宽/SE 比 1.51 / 2.34）；(3) 表 7.9 第 1 行四个数不能同时成立（est/SE = 2.040 → p = 0.0414，而 t 分布只会更大，故 0.0314 在任何 df 下都达不到；CI 中点 −5.20 也与 est −5.1 不符）；(4) 表 7.9 第 7 行 SE 2.7 应为 2.45（CI 半宽 4.80、p = 0.6811 都要求 2.45；取 −1.0/2.45 时 CI = (−5.80, 3.80)、p = 0.6832 完全吻合）；(5) 表 7.9 第 8 行 est 0.3 应为约 −1.8（CI 中点 −1.80）；(6) 表 7.9 第 9 行 CI (−0.4, 9.0) 两端符号都反了，应为 (−9.0, 0.4)；(7) 正文印刷页 312「SE = 6.8」小数点错位，应为 0.68（est 2.6/SE 6.8 → p = 0.7022，而书上写 0.0001）；(8) SAS 代码片段 7.22 写 delta=0.56，正文与图 7.11 标题都是 δ = 2.5；(9) 正文印刷页 334「32% and 22%」与表 7.6 / 表 7.7（完成 75%/70%，即退出 30%/25%）及第 1 章说明矛盾；(10) 表 7.8 小数位不统一（9/53/54/60 印成整数，60.545 印成 60.6，64.364 印成 64.3），属排版口径，不影响结论。另：表 7.11 的 CI 印在优势比尺度而估计在 logit 尺度，合法但易误读，按对数尺度复算各行自洽（差 ≤0.02）。经检验自洽、不列为错误的：表 7.3 第 1/2/4 行（第 2 行差一个末位属舍入）、表 7.9 第 2–6 行（第 2 行在 t 分布 df=26 时可复现）、表 7.10 全部八行。特别说明：早期怀疑表 7.9 第 1、2 行 p 值互换，精确检验已否定——第 2 行自洽，只有第 1 行有问题。演示数据全部为教学构造：演示 7.1（A vs A*）：三国样本量 20:12:8，参照编码与和为零编码下 A 恒差 −0.0609，A* 最大绝对差 3.55e-15；演示 7.2（七种假定轨迹）：ρ = 0.72，MAR −4.34/−5.48/−5.75、CR −2.11/−1.23/−0.72、CIR −2.84/−2.48/−2.35、J2R 联合 −0.24/0.12/0.25、J2R 序贯 −1.10/−0.50/−0.20、BOCF 0、LOCF −2.80，条件 SD 公式与 R 输出逐位一致（0.694/0.855/0.928）；R 脚本内的模拟：n=300（每组 150），MAR −7.52、CCMV −7.52、CR −5.31、J2R −3.95、BOCF −4.91、LOCF −5.72、真实 −7.59；δ 三变体 single −7.10 / repeated −6.42 / posthoc −6.15；二分类：n=550/组，MAR OR 1.58 (p=0.0007)，转折点 δ ≈ 0.40。两个交互演示已在 node DOM 桩中实跑（不抛异常、读数与 R 输出一致），并在 Chrome 里逐个截图检查过布局。讲义含「教学补充」一节，把本章假定对接 ICH E9(R1) 四种伴发事件策略，已明确标注该框架不在原书内（原书的 estimand 是狭义「待估计的目标」）。"
+    },
+    {
+      "num": "08",
+      "real_chapter": 8,
+      "title": "双重稳健估计",
+      "html_source": "chapter16.html",
+      "printed_pages": "369–408",
+      "pdf_pages": "401–440",
+      "file": "08-doubly-robust.html",
+      "status": "material_ready",
+      "last_material_generated": "2026-10-21",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "R 脚本 code/chapter-08.R 已实际运行（2026-10-21，R 4.6.0，base R，无外部包），退出码 0，完整输出保存在 /tmp/ch08_final.txt。全章通读中英对照（8.1–8.5.2 + 附录 8.A/8.B/8.C）。演示 1–4 全部为教学构造或原书表格的转录：演示 8.1 逐格转录原书表 8.1（九人、权重 3/0/0/1/1/1/1.5/1.5/0，Σw=9，CC 13/6 vs IPW 2）；演示 8.2 的六行数字来自 R 第 2 节 400 次重复（CC 偏倚 −0.0377、IPW +0.0002、DR 填对π错 −0.0062、DR 填错π对 +0.0002、DR 都对 −0.0081、DR 都错 −0.0377，真值 0.8，SD 0.1724/0.1989/0.1514/0.1989/0.1533/0.1724）；演示 8.3 的六行来自 R 第 4 节 aux 扫描（0/0.10/0.20/0.35/0.50/0.70，B=200）；演示 8.4 的 60 个累计 SE 与 20 个组内 SD 由 R 第 5 节 1000 次自助实算（最终 SE 4.062，CV 0.105）。核对确证的原书问题（8 项）：(1) 附录 8.B 印刷页 400 的自助法除数——正文与代码片段 8.1 均为 B=100（REP=100），附录注释写「B is 10」、代码写 sumls/9，应为 99；用 9 会把 SE 放大 sqrt(99/9)=3.317 倍，且不可能与同页 PROC MEANS 的 STDDEV 相等；(2) 附录 8.C 印刷页 407 的自由度——失眠症最终模型 11 个参数、640×5=3200 行，df 应为 3189，代码写 probt(...,5490)，5490=1100×5−10 是躁狂症的数字；数值影响可忽略（p 0.004003 vs 0.003992）但代码错；(3) SAS 代码片段 8.3 印刷页 384——DATA=maniah 却带 BY replicate 并引用 r_1，maniah 是横表原始数据、两个变量都在 ymrs_boot_samples 里，按字面无法运行，与正文「run on the original data (maniah)」矛盾；(4) 8.5.1.1 印刷页 383 开头写「the equivalent analysis for a continuous response」，躁狂症是二分类，应为 8.5.2；(5) 附录 8.C 印刷页 401 开头写「for the Mania dataset」，应为 insomnia；(6) 附录 8.A 印刷页 394 第 3 次访视 CLASS trt resp_0 resp_1 country 但 MODEL 用 resp_2，resp_2 未声明（0/1 变量作连续变量张成同一列空间，数值无影响）；(7) 8.4.2.4 印刷页 382 第 5 条标题「Binary covariates」与内容「categorical or continuous」不符；(8) 附录 8.C 印刷页 401 说失眠症第 1 次访视「fully observed」，与表 1.3（Week 1 累计退出 6%/6%）及图 1.12 矛盾，两者不能同时成立。经检验自洽、不列为错误的：表 8.1 全部九个数（CC 13/6、IPW 2、Σw=9）；表 8.2 在一位小数精度内（取 LSMEANS 0.52/0.72 → exp 1.7/2.1、差 0.20、OR 1.2、p 0.1454 反解 SE 0.137→0.1 全部吻合；直接拿印刷的 0.5 算 exp 得 1.6 是舍入链，不是错误）；表 8.3 三个数（21.3 为舍入、SE 7.4 对应两组 LS 均值 r=−0.09、t=2.878→p 0.004 vs 0.0039）。式 (8.4)–(8.9) 的推导逐步核对无误。R 关键验证：式 (8.8) 第一项在拟合值处最大绝对值 8.03e-13（浮点误差）；式 (8.9) 的解与 AIPW 估计方程的解差 −2.11e-15；改用不加权 OLS 时第一项变成 (−4.079, −11.870, −7.140, −2.887)；纵向：条件概率均值 0.920/0.873/0.874/0.855/0.849，连乘后 0.920/0.806/0.711/0.617/0.538，与经验观测率 0.920/0.803/0.702/0.600/0.509 吻合；用当次条件概率则 visit 5 组间差从 27.99 偏到 28.34；ESS 2053/2262（损失 9.3%）；最大权重 7.89；visit 5 组间差（真值 26）：可用病例 27.37、IPW 27.56、DR(填=终) 27.56、DR(含 base_tst) 27.99；模型自带 SE 在填=终时 3.97e-14（残差 SD 5.02e-13）、含 aux 时 2.15（自助法 4.062 的 53.0%）；自助法 B 稳定性：25→4.443(1.094)、50→4.096(1.009)、100→4.054(0.998)、200→4.027(0.991)、500→4.088(1.006)、1000→4.062(1.000)，20 组 CV 0.105；附录 8.B 除数 99→4.054、9→13.447，比值 3.317=sqrt(11)；二分类：n=1100、完成率 70.9%/75.6%（表 1.6 为 70%/75%）、visit 5 log-OR 0.17（OR 1.19）、可用病例 0.17、自助法 SE 0.13、Wald p 0.184（书上 p=0.1454，方向一致）。演示 8.1–8.4 已在 Chrome 里逐个隔离截图检查布局（演示 8.2 的右侧标签曾与曲线相撞，已改为右外边距 178px + 单行标签）；四个演示的读数栏内容与 R 输出逐位一致。讲义含「教学补充」一节，明确区分「对模型误设稳健」与「对缺失机制稳健」，并把 DR 在 E9(R1) 框架中的位置讲清楚，已标注该框架不在原书内。"
+    }
+  ],
+  "next_chapter_to_generate": null,
+  "last_updated": "2026-10-21",
+  "completion_note": "全书 8 章 + 00 讲已全部生成，状态均为 material_ready。"
+}

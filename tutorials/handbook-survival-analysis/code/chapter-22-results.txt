@@ -1,0 +1,32 @@
+R version 4.6.0 (2026-04-24) survival 3.8.6 
+教学数据；真实(lambda,beta,phi)=(.12,.7,.8)
+簇 300 人数 600 事件 316 
+  parameter  estimate         se
+1    lambda 0.1200688 0.01532443
+2      beta 0.6721035 0.14477517
+3       phi 0.9549585 0.17213538
+多初值loglik: -940.6292 -940.6292 -940.6292 
+数值积分/解析簇似然: 0.01362102 0.01362102 
+最大数值梯度: 9.612222e-06 
+Hessian最小特征值: 27.14125 
+簇bootstrap成功: 199 / 199 
+            [,1]      [,2]      [,3]
+2.5%  0.09053643 0.4283443 0.6554731
+97.5% 0.15307092 0.9738384 1.2564396
+Cox:普通/簇夹心/共享Gamma(不同模型与估计框架)
+           model      beta        se
+1       ordinary 0.5698560 0.1169764
+2 cluster robust 0.5698560 0.1204411
+3  gamma frailty 0.6986411 0.1495167
+复发计数：均值/方差 3.0295 10.83105 ；理论3和10.2
+                   item      value
+ survivor_mean_phi.8_M2 0.38461538
+   HR_gamma_r2_phi.8_M2 1.23809524
+   HR_stable_r2_alpha.5 1.41421356
+        tau_gamma_phi.8 0.28571429
+        posterior_D2_H3 0.76470588
+  joint_gamma_S.2_tau.4 0.12441864
+ joint_stable_S.2_tau.4 0.08720865
+    twin_hazard_t5_t1.1 0.13705584
+    twin_hazard_t5_t1.4 0.11587983
+未运行coxme/frailtypack；未执行EM、非Gamma拟合、信息删失联合模型。

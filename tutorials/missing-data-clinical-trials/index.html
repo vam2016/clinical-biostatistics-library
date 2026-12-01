@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床试验缺失数据 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">临床试验缺失数据<small>Clinical Trials with Missing Data: A Guide for Practitioners</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Michael O'Kelly · Bohdana Ratitch · Wiley 2014</div>
+    <h1>临床试验缺失数据<br>交互式学习教程</h1>
+    <p class="subtitle">当数据缺失时，试验结果还剩下多少可信度，以及怎么在设计、分析、报告三个阶段把这件事管住。
+      规划 9 讲覆盖原书 8 章正文，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">8<span class="unit"> / 9</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">8 <span class="unit">+ 前后置</span></div></div>
+    <div class="stat"><div class="label">交互图表</div><div class="value" id="viz-count">25</div></div>
+    <div class="stat"><div class="label">练习与自测</div><div class="value" id="ex-count">80</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 复习清单</strong>。
+    建议按顺序读；第 5–8 章是技术部分，可以在读完第 1、4 章后按需跳读。</p>
+    <p style="margin-bottom:0">这本书的立场可以压成一句话：
+    <strong>没有任何分析是「不做假设」的，所以主分析与敏感性分析必须一起预先写进 SAP</strong>。
+    教程的每一讲都围绕这条线展开。交互图里的数据，凡标「原书表 X.Y」的都逐格转录自 PDF，
+    凡标「教学构造」的都是教程按原书报告的边际特征模拟的，不可引用为证据。</p>
+  </div>
+
+  <h2>学习路线</h2>
+
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">全书结构、三条学习路径、这本书与 ICH E9(R1) 的关系，以及为什么 2014 年的书今天还值得读</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一部分　非技术导论：问题、预防与规划</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-whats-the-problem.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">缺失数据的问题何在？</div>
+      <div class="road-desc">单调与非单调缺失、MCAR/MAR/MNAR 与可忽略性；完成者分析、LOCF、MAR 各自把偏倚推到哪里；三个教学数据集在这里定义</div></div>
+    </a>
+    <a class="road-row" href="02-prevention.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">缺失数据的预防</div>
+      <div class="road-desc">可避免与不可避免的退出之分；HIV、ACS 与疼痛三个反例；统计师的四项工作与表 2.4 的取舍；附录 2.A 的方案示范文本</div></div>
+    </a>
+    <a class="road-row" href="03-regulatory.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">监管指南速览</div>
+      <div class="road-desc">ICH E9、NRC 2010 与 EMA 2010 对可用病例、单一填补、MAR 与 MNAR 方法的态度；LOCF 保守性的四格方向盘；EMA 准则的 δ* 压力测试</div></div>
+    </a>
+    <a class="road-row" href="04-planning.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">缺失数据的规划指南</div>
+      <div class="road-desc">从 CRF 到 SAP：估计目标、主分析、敏感性分析、样本量的完整规划链；五类方法的偏倚来源与「何时用、何时避」清单；附录 4.A 的帕金森病方案文本</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二部分　技术方法：从似然到加权</h3>
+  <div class="roadmap">
+    <a class="road-row" href="05-mmrm.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">基于分类时间效应的 MMRM</div>
+      <div class="road-desc">为什么分类时间效应比线性趋势更稳；五种协方差结构的参数个数与收敛风险；空间幂为什么必须配随机截距；中心合并的两套准则；三明治估计量以 MCAR 换稳健；帕金森病十一个模型并排；logistic GLMM 与躁狂数据里 OR 从 1.57 掉到 1.32</div></div>
+    </a>
+    <a class="road-row" href="06-multiple-imputation.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">多重填补</div>
+      <div class="road-desc">填补、分析、合并三步为什么解耦；Rubin 四条公式与 Barnard–Rubin 自由度；单调性由变量次序决定（同一批数据四种排法）；M 从 5 加到 1000 的结果波动；分类结局合并前的三种变换；表 6.9 的模型成套</div></div>
+    </a>
+    <a class="road-row" href="07-mnar.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">非随机缺失假设下的分析</div>
+      <div class="road-desc">为什么 MAR 之后还要做 PMM；模式混合模型的欠识别与识别性约束；序贯建模与联合建模两条实现路线；A 与 A* 的编码不变性；CR、J2R、CIR、ALMCF 与 δ 调整；两个二分类转折点版本；与 E9(R1) 伴发事件框架的对接（教学补充）</div></div>
+    </a>
+    <a class="road-row" href="08-doubly-robust.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">双重稳健估计</div>
+      <div class="road-desc">表 8.1 九个受试者的 IPW 手算；缺失模型与填补模型「两次机会」的证明；Z 与 F 的分工；Vansteelandt 四步法与「第一项恒为零」的化简；纵向连乘权重与开方合并；自助法为什么不能用模型自带 SE；躁狂/失眠两个数据集；以及「DR 稳健的是模型设定、不是缺失机制」（教学补充）</div></div>
+    </a>
+  </div>
+
+  <h2>原书数据</h2>
+  <p>原书在第 1.10 节定义了三个贯穿全书的教学数据集，但<strong>没有公开受试者级数据</strong>。书里只给了变量定义、完成率、退出原因分布与各访视的描述统计。教程转录了这些汇总量，并按它们模拟个体轨迹：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>数据集</th><th>适应证</th><th>样本量</th><th>主要终点</th><th>完成率（对照/试验）</th></tr></thead>
+    <tbody>
+      <tr><td>帕金森病</td><td>神经退行性、进展性</td><td>57 + 57</td><td>UPDRS 分项评分</td><td>68% / 56%</td></tr>
+      <tr><td>失眠</td><td>睡眠障碍</td><td>320 + 320</td><td>总睡眠时间 TST（分钟）</td><td>82% / 80%</td></tr>
+      <tr><td>躁狂</td><td>双相躁狂</td><td>550 + 550</td><td>YMRS 总分（0–88）</td><td>70% / 75%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:.86rem">完成率转录自原书表 1.1、1.3、1.6（印刷页 18、24、29）。
+  教程的交互图与 R 脚本使用按这些边际特征模拟的数据，一律标「教学构造」，不代表原书受试者。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Michael O'Kelly、Bohdana Ratitch 著，
+    <em>Clinical Trials with Missing Data: A Guide for Practitioners</em>
+    （Wiley, 2014，Statistics in Practice 丛书）编写。
+    中文讲解、交互图与练习为教学增补，不代表原书作者或监管机构立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("md-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("md-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

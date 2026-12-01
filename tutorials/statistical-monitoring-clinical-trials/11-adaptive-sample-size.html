@@ -1,0 +1,2073 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 章　自适应样本量方法 · 临床试验的统计监测</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/monitoring.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SM</span>
+    <span class="brand-text">临床试验的统计监测<small>Statistical Monitoring of Clinical Trials: A Unified Approach — Proschan · Lan · Wittes (2006)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">例外与扩展 · 第 11 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#11-0-两类自适应方法-改什么-为什么改">11.0 两类自适应方法：改什么，为什么改</a><a class="toc-l3" href="#样本量公式里有两个东西">样本量公式里有两个东西</a><a class="toc-l3" href="#滋扰参数估错有多贵">滋扰参数估错有多贵</a><a class="toc-l3" href="#治疗效应不是估得越准越好">治疗效应不是估得越准越好</a><a class="toc-l3" href="#本章路线图">本章路线图</a><a class="toc-l2" href="#11-1-连续结局-stein-的两阶段法">11.1 连续结局：Stein 的两阶段法</a><a class="toc-l3" href="#结论-11-1-方差与疗效估计独立">结论 11.1：方差与疗效估计独立</a><a class="toc-l3" href="#stein-的程序">Stein 的程序</a><a class="toc-l3" href="#为什么-t_s-精确服从-t-分布">为什么 $t_S$ 精确服从 t 分布</a><a class="toc-l3" href="#为什么无论真实方差多大都能达到效能">为什么无论真实方差多大都能达到效能</a><a class="toc-l3" href="#置信区间版本">置信区间版本</a><a class="toc-l3" href="#例-11-1-氨基葡萄糖试验">例 11.1：氨基葡萄糖试验</a><a class="toc-l3" href="#对-stein-的三条批评">对 Stein 的三条批评</a><a class="toc-l3" href="#条件ⅰ-类错误-书中的-25-是下界">条件Ⅰ 类错误：书中的 .25 是下界</a><a class="toc-l3" href="#一张表看懂-stein-的得失">一张表看懂 Stein 的得失</a><a class="toc-l2" href="#11-2-朴素-t-限制-t-与方差估计">11.2 朴素 t、限制 t 与方差估计</a><a class="toc-l3" href="#11-2-1-朴素-t">11.2.1 朴素 t</a><a class="toc-l3" href="#11-2-2-限制-t">11.2.2 限制 t</a><a class="toc-l3" href="#11-2-3-方差估计到底重不重要">11.2.3 方差估计到底重不重要</a><a class="toc-l3" href="#表-11-2-11-4-怎么读">表 11.2–11.4 怎么读</a><a class="toc-l3" href="#三种方法对照">三种方法对照</a><a class="toc-l2" href="#11-3-把监测加进来">11.3 把监测加进来</a><a class="toc-l3" href="#先改样本量-再监测">先改样本量，再监测</a><a class="toc-l3" href="#例-11-2-hba1c-试验">例 11.2：HbA1c 试验</a><a class="toc-l3" href="#盲态样本量重估">盲态样本量重估</a><a class="toc-l3" href="#表-11-5-盲态与非盲态的方法对照">表 11.5：盲态与非盲态的方法对照</a><a class="toc-l2" href="#11-4-二分类结局">11.4 二分类结局</a><a class="toc-l3" href="#公式-11-10">公式 11.10</a><a class="toc-l3" href="#内部试验的对照比例">内部试验的对照比例</a><a class="toc-l3" href="#盲态重估">盲态重估</a><a class="toc-l3" href="#结论-11-2">结论 11.2</a><a class="toc-l3" href="#beta-先验">Beta 先验</a><a class="toc-l3" href="#为什么末次估计略偏大">为什么末次估计略偏大</a><a class="toc-l2" href="#11-5-基于治疗效应的自适应方法">11.5 基于治疗效应的自适应方法</a><a class="toc-l3" href="#例-11-3-ldl-试验">例 11.3：LDL 试验</a><a class="toc-l3" href="#等权重-z-方法">等权重 z 方法</a><a class="toc-l3" href="#等权重-p-方法-bauer-köhne">等权重 p 方法：Bauer–Köhne</a><a class="toc-l3" href="#条件错误函数">条件错误函数</a><a class="toc-l3" href="#条件效能与样本量">条件效能与样本量</a><a class="toc-l3" href="#纳入监测">纳入监测</a><a class="toc-l3" href="#例-11-4">例 11.4</a><a class="toc-l3" href="#优缺点">优缺点</a><a class="toc-l3" href="#方法对照">方法对照</a><a class="toc-l2" href="#11-6-小结-两条路线怎么选">11.6 小结：两条路线怎么选</a><a class="toc-l3" href="#两条路线">两条路线</a><a class="toc-l3" href="#实践清单">实践清单</a><a class="toc-l2" href="#交互图-11-1-两阶段自适应设计的拒绝域与条件效能">交互图 11.1　两阶段自适应设计的拒绝域与条件效能</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">例外与扩展</div>
+      <h1>第 11 章　自适应样本量方法</h1>
+      <p class="subtitle">基于冗余参数的调整（Stein、naive t、限制 t、盲态重估）与基于治疗效应的调整；I 类错误与效能代价</p>
+    </div>
+
+    <div class="meta">
+<p><strong>原书</strong>：第 11 章，印刷页 185–212（PDF 198–225），27 页正文加 1 页留白。</p>
+<p><strong>定位</strong>：前几章的设计在试验开始前就定好了样本量；监测只决定“什么时候停”，不改变“最多招多少”。本章讨论另一类灵活性：看到期中数据后，改变样本量。方法分两族——只根据<strong>滋扰参数</strong>（方差、对照事件率、总体事件率）改，和同时根据<strong>治疗效应</strong>改。前一族争议小，因为看方差不会泄露疗效；后一族极其灵活，但代价是效率损失，做错了还会膨胀Ⅰ 类错误。作者的重点在前一族，对后一族既展示威力也展示陷阱。</p>
+<p><strong>读法</strong>：11.0 讲两类方法与记号变化；11.1 是 Stein 方法，必须自己推一遍“为什么无论真实方差多大都能达到效能”；11.2 比较朴素 t、限制 t 与方差估计；11.3 把监测与盲态重估接进来；11.4 讲二分类结局；11.5 讲基于治疗效应的自适应方法，是全章的概念高潮；11.6 收束。时间有限时，先读 11.0 的记号表、11.1 的 (11.2)–(11.4)、11.2 的三方法对照，再读 11.5 的等权重 z 与条件错误函数。</p>
+</div>
+
+<p>本讲区分三类内容：<strong>作者观点</strong>（应优先使用基于滋扰参数的方法；Stein 方法虽然优雅但少用；基于治疗效应的方法像抗抑郁药，最好用不上，真要用也相当有效；等权重 z 方法在样本量不变时没有代价）、<strong>领域共识</strong>（样本均值与方差独立、Stein 两阶段法、Wittes–Brittain 内部预试验、Gould–Shih 盲态重估、Bauer–Köhne 与 Proschan–Hunsberger 的自适应方法、Tsiatis–Mehta 的效率比较）、<strong>教学补充</strong>（本教程的 R 复算、Stein 条件Ⅰ 类错误的精确积分、表 11.2 的抽样复核、盲态二分类 882 与 898 的差异、交互图 11.1）。书中公式 (11.1)–(11.14) 为原书编号；本讲补充的公式用文字或“教学公式”标明。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>区分基于滋扰参数与基于治疗效应的自适应方法，并说出作者为什么把重点放在前者。</li>
+<li>陈述结论 11.1：过去与当前的累积方差集合，与当前与未来的累积治疗效应估计及 z 分数独立；并用它解释 Stein t 统计量的精确 t 分布。</li>
+<li>写出 Stein 的样本量 (11.2)、t 统计量 (11.3)、效能保证 (11.4) 与置信区间 (11.5)，并说明“无论真实方差多大，效能至少为 $1-\beta$”的来源。</li>
+<li>复算例 11.1：计划 142/组、内部预试验 70/72、$s_1^2=144$、最终 92/组、$t_S=-2.291$、$p=.023$、朴素 $t=-2.084$、$p=.039$、半宽 3 对应 126/组。</li>
+<li>说出 Stein 方法的三条批评，特别是条件Ⅰ 类错误；区分书中 .25 的下界与精确积分 .324。</li>
+<li>比较 Stein、朴素 t 与限制 t：各自用什么方差、什么自由度、能否保证效能、对随时间变化的方差是否稳健。</li>
+<li>解释盲态样本量重估：混合方差恒等式 (11.7)、估计量 (11.8)、比值 (11.9)，以及为什么盲态重估能避免破盲。</li>
+<li>复算二分类样本量 1464/1722/1824/882，并解释对照比例与总体事件比例在相关性上的关键差别；陈述结论 11.2。</li>
+<li>解释基于治疗效应的自适应方法：等权重 z (11.11)、Bauer–Köhne 的 Fisher 组合、条件错误函数 $A(z_1)$、条件效能 (11.12) 与样本量 (11.13)、监测扩展 (11.14)。</li>
+<li>评价自适应方法的优缺点：灵活性、效率损失、Tsiatis–Mehta 比较、什么时候没有替代品，以及“抗抑郁药”比喻的含义。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>两样本 z/t 与合并方差</strong>：$s^2=\{(n_T-1)s_T^2+(n_C-1)s_C^2\}/(n_T+n_C-2)$，$t=(\bar X_T-\bar X_C)/\sqrt{s^2(1/n_T+1/n_C)}$。第 3 章。</li>
+<li><strong>样本均值与方差独立</strong>：正态样本中 $\bar X$ 与 $s^2$ 独立；$(n-1)s^2/\sigma^2\sim\chi^2_{n-1}$。若记不清，先复习正态抽样分布。</li>
+<li><strong>B 值与信息分数</strong>：$B(t)\sim N(\theta t,t)$，$Z(t)=B(t)/\sqrt t$，$t=I(\tau)/I(1)$。第 2 章。</li>
+<li><strong>成组序贯边界</strong>：Pocock、O’Brien–Fleming、Lan–DeMets 消耗函数；名义水平与总Ⅰ 类错误。第 4–5 章。</li>
+<li><strong>条件效能</strong>：$\mathrm{CP}_\theta(t)=1-\Phi\!\left(\frac{c-b-\theta(1-t)}{\sqrt{1-t}}\right)$。第 3 章。</li>
+<li><strong>二分类</strong>：比例的方差 $p(1-p)$、正态近似、Fisher 组合 $-2\ln(p_1p_2)\sim\chi^2_4$。若不会 Fisher 组合，本讲会给出用法，但推导从略。</li>
+<li><strong>R</strong>：会跑 <code>qt</code>、<code>qnorm</code>、<code>pnorm</code>、<code>qchisq</code>、<code>mvtnorm::pmvnorm</code>，能读懂简单模拟。</li>
+</ul>
+<hr />
+<h2 id="11-0-两类自适应方法-改什么-为什么改">11.0 两类自适应方法：改什么，为什么改</h2>
+<h3 id="样本量公式里有两个东西">样本量公式里有两个东西</h3>
+<p>第 3 章的近似样本量公式是</p>
+<div class="formula">$$
+n=\frac{2\sigma^2(z_{\alpha/2}+z_\beta)^2}{\delta^2}.
+\tag{11.1}
+$$</div>
+<p>公式里有两个未知量：方差 $\sigma^2$ 和治疗效应 $\delta$。它们的作用完全不同。</p>
+<ul>
+<li>$\sigma^2$ 是<strong>滋扰参数</strong>（nuisance parameter）：它不是研究问题本身，但没有它就算不出样本量。连续结局的方差、二分类结局的对照事件率或总体事件率，都属于这一类。</li>
+<li>$\delta$ 是<strong>治疗效应</strong>：它是研究问题本身。样本量设计不是要“精确估计” $\delta$，而是要选一个<strong>有临床意义</strong>的 $\delta$，使试验值得做。</li>
+</ul>
+<p>自适应方法也因此分成两族：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>族</th>
+  <th>改样本量时看什么</th>
+  <th>例子</th>
+  <th>争议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>基于滋扰参数</td>
+  <td>只看方差、对照率、总体事件率</td>
+  <td>Stein、naive t、限制 t、盲态重估</td>
+  <td>较小</td>
+</tr>
+<tr>
+  <td>基于治疗效应</td>
+  <td>同时看期中疗效估计</td>
+  <td>等权重 z、Bauer–Köhne、条件错误函数</td>
+  <td>较大</td>
+</tr>
+</tbody>
+</table></div>
+<p>本章的记号与前面不同，先记住这张表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>记号</th>
+  <th>前面各章的含义</th>
+  <th>本章的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$n_i$</td>
+  <td>第 $i$ 次查看时的<strong>累积</strong>每组样本量</td>
+  <td>第 $i$ 阶段<strong>单独</strong>的每组样本量</td>
+</tr>
+<tr>
+  <td>$Z_i$</td>
+  <td>第 $i$ 次查看时的<strong>累积</strong> z 分数</td>
+  <td>第 $i$ 阶段<strong>单独</strong>的 z 分数</td>
+</tr>
+<tr>
+  <td>$n$</td>
+  <td>总样本量</td>
+  <td>整个试验的每组样本量</td>
+</tr>
+<tr>
+  <td>$Z$</td>
+  <td>最终 z 分数</td>
+  <td>整个试验全部数据的 z 分数</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个记号变化是本章最容易出错的地方。读到 $Z_1,Z_2$ 时，先问自己：它们是阶段性的，还是累积的？本章除非特别说明，都是<strong>阶段性</strong>的。累积 z 分数要自己加权组合，例如 (11.11) 与 (11.14)。</p>
+<h3 id="滋扰参数估错有多贵">滋扰参数估错有多贵</h3>
+<p>设真实标准差比计划大 20%。因为 $n\propto\sigma^2$，样本量要乘 $1.2^2=1.44$，即增加 44%。这不是小数目：一个计划 1000 例的试验要变成 1440 例。若真实标准差大 30%，要乘 $1.3^2=1.69$，增加 69%。反过来，若真实标准差小 10%，样本量可以乘 $.9^2=.81$，减少 19%。</p>
+<p>二分类结局更麻烦。若试验按“固定相对下降”设计，例如对照率 $p_C=.25$、治疗率 $p_T=.80p_C=.20$，绝对差是 .05。若真实对照率只有 .22，而相对下降仍为 20%，绝对差变成 .044；样本量与绝对差的平方成反比，于是从 1464/组涨到 1722/组。对照率只高估了 .03，总样本量却多了 500 多例。11.4 节会详细算这笔账。</p>
+<h3 id="治疗效应不是估得越准越好">治疗效应不是估得越准越好</h3>
+<p>$\delta$ 的角色与 $\sigma^2$ 不同。作者在 11.1 节（印刷页 185–186）说得很清楚：治疗效应的设定应部分基于临床相关性，部分基于类似试验，而不是“估得越准越好”。</p>
+<p>一个极端的例子：某药真实收缩压降幅只有 1 mmHg，但没有人会以 1 mmHg 为效应量去设计试验，因为这在临床上没有意义。研究者应取<strong>最小临床相关差值</strong>（minimal clinically relevant difference），比如 3 或 4 mmHg。反过来，若已有证据表明真实效应至少 10 mmHg，也不应仍按 3 mmHg 设计，否则样本量会大得没有必要。</p>
+<p>这就是作者把重点放在滋扰参数上的第一个理由：<strong>如果连一个有临床意义的治疗差异都说不出来，通常就不该做这个试验。</strong>第二个理由是：基于治疗效应的自适应方法争议大得多，涉及破盲、潜在偏倚、以及“为了检出无临床意义的差异而加样本量”的伦理问题。</p>
+<div class="box key">
+<div class="box-title">本章的核心问题</div>
+<p>看期中数据改样本量，会不会破坏检验的Ⅰ 类错误？答案取决于你看的是什么。若只看方差或总体事件率，这些量与治疗效应估计独立（或渐近独立），改样本量后通常仍可把最终数据当作“样本量事先固定”来分析。若看了治疗效应再改样本量，样本量与疗效估计相关，标准的固定样本检验不再有效；必须用一个在 $(z_1,z_2)$ 平面内固定的拒绝域，而这样做会损失效率。</p>
+</div>
+
+<h3 id="本章路线图">本章路线图</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>节</th>
+  <th>问题</th>
+  <th>关键公式/结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>11.1</td>
+  <td>连续结局，只看方差改样本量</td>
+  <td>Stein (11.2)–(11.5)、结论 11.1</td>
+</tr>
+<tr>
+  <td>11.2</td>
+  <td>用全部数据估方差会怎样</td>
+  <td>朴素 t、限制 t、表 11.2–11.4</td>
+</tr>
+<tr>
+  <td>11.3</td>
+  <td>改完样本量还能监测吗；能否保持盲态</td>
+  <td>例 11.2、混合方差 (11.7)–(11.9)</td>
+</tr>
+<tr>
+  <td>11.4</td>
+  <td>二分类结局的对照率/总体率</td>
+  <td>(11.10)、结论 11.2</td>
+</tr>
+<tr>
+  <td>11.5</td>
+  <td>看了疗效再改样本量</td>
+  <td>等权重 z (11.11)、$A(z_1)$、(11.12)–(11.14)</td>
+</tr>
+<tr>
+  <td>11.6</td>
+  <td>两条路线怎么选</td>
+  <td>表 11.5、实践清单</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-1-连续结局-stein-的两阶段法">11.1 连续结局：Stein 的两阶段法</h2>
+<h3 id="结论-11-1-方差与疗效估计独立">结论 11.1：方差与疗效估计独立</h3>
+<p>Stein 方法之所以能成立，靠的是一条看似简单、实则关键的独立性。</p>
+<div class="box key">
+<div class="box-title">结论 11.1（印刷页 187）</div>
+<p>(a) 在单样本情形中，过去与当前的累积方差集合 $(s_2^2,\ldots,s_n^2)$ 与当前与未来的累积样本均值集合 $(\bar X_n,\bar X_{n+1},\ldots)$ 及累积 z 分数集合 $(n^{1/2}\bar X_n/\sigma,(n+1)^{1/2}\bar X_{n+1}/\sigma,\ldots)$ 独立。</p>
+<p>(b) 在双样本情形中，过去与当前的累积合并方差集合，与当前与未来的累积治疗效应估计集合及累积 z 分数集合独立。</p>
+</div>
+
+<p>证明思路：对正态数据 $X_1,\ldots,X_{n+r}$，$\bar X_{n+r}$ 与 $(X_1-\bar X_n,\ldots,X_n-\bar X_n)$ 联合正态，且对每个 $i$ 有</p>
+<div class="formula">$$
+\operatorname{cov}(\bar X_{n+r},X_i-\bar X_n)=0.
+$$</div>
+<p>所以 $\bar X_{n+r}$ 与这些偏差独立，从而与它们的任何函数（包括 $s_n^2$）独立。把“当前”换成任意一次查看，“未来”换成任意更晚的查看，就得到集合版本的结论。双样本情形把每组的偏差与合并方差放在一起，论证相同。</p>
+<p>这条结论的直观含义是：<strong>看方差不会泄露疗效。</strong>方差大，说明数据散；方差小，说明数据集中；但无论方差大小，治疗效应估计的期望与分布形状都不变。正因为如此，基于方差的样本量修改才不会自动把试验推向“有效”或“无效”。</p>
+<p>但要小心两个限制：</p>
+<ol>
+<li>独立性是<strong>正态数据</strong>下的精确结论；非正态数据只有渐近版本。</li>
+<li>独立性说的是“方差”与“疗效估计”。样本量是方差的函数，所以在这个设定下，样本量与疗效估计也独立。这正是 Stein 方法能控制无条件Ⅰ 类错误的原因，也是它不能控制条件Ⅰ 类错误的原因——样本量几乎像抛硬币一样与疗效无关。</li>
+</ol>
+<h3 id="stein-的程序">Stein 的程序</h3>
+<p>Stein (1945) 的两阶段程序如下。第一阶段每组 $n_1$ 例，计算合并方差 $s_1^2$，自由度 $2(n_1-1)$。设 $t_{a,m}$ 是自由度为 $m$ 的 t 分布的上 $a$ 分位数。为达到效能 $1-\beta$，最终每组样本量取</p>
+<div class="formula">$$
+n=\max\left\{n_1,\ \frac{2s_1^2\left(t_{\alpha/2,2(n_1-1)}+t_{\beta,2(n_1-1)}\right)^2}{\delta^2}\right\}.
+\tag{11.2}
+$$</div>
+<p>若括号内的值小于 $n_1$，就不再加人，最终 $n=n_1$。否则第二阶段再加 $n-n_1$ 例/组。试验结束时计算 Stein t 统计量</p>
+<div class="formula">$$
+t_S=\frac{\bar X_T-\bar X_C}{\sqrt{2s_1^2/n}},
+\tag{11.3}
+$$</div>
+<p>其中 $\bar X_T,\bar X_C$ 是每组<strong>全部 $n$ 例</strong>的样本均值，而分母用的是<strong>第一阶段</strong>的合并方差 $s_1^2$。这一点是 Stein 与通常 t 检验的关键差别：通常 t 用全部数据的合并方差，Stein 只用内部预试验的方差。</p>
+<p>若两组的内部预试验样本量 $n_{T1},n_{C1}$ 不同，把分母的 $2s_1^2/n$ 换成 $s_1^2(1/n_{T1}+1/n_{C1})$，并把 (11.2) 中的自由度换成 $n_{C1}+n_{T1}-2$。例 11.1 就是这种情形：70 对 72。</p>
+<h3 id="为什么-t_s-精确服从-t-分布">为什么 $t_S$ 精确服从 t 分布</h3>
+<p>在固定样本情形，t 统计量的分子与分母独立，所以服从 t 分布。在 Stein 的自适应情形，样本量 $n$ 依赖 $s_1^2$，看起来分子与分母不独立了。但结论 11.1 救了我们。</p>
+<p>把事件 $\{t_S\le z,\ s_1^2\le u\}$ 按最终样本量 $n=r$ 拆开：</p>
+<div class="formula">$$
+\begin{aligned}
+&amp;\Pr\left(\frac{\bar X_{Tn}-\bar X_{Cn}}{\sqrt{2\sigma^2/n}}\le z,\ s_1^2\le u\right)\\
+&amp;\quad=\sum_{r=n_1}^{\infty}\Pr\left(\frac{\bar X_{Tr}-\bar X_{Cr}}{\sqrt{2\sigma^2/r}}\le z,\ s_1^2\le u,\ n=r\right)\\
+&amp;\quad=\sum_{r=n_1}^{\infty}\Pr\left(\frac{\bar X_{Tr}-\bar X_{Cr}}{\sqrt{2\sigma^2/r}}\le z\right)\Pr(s_1^2\le u,\ n=r)\\
+&amp;\quad=\Phi(z)\sum_{r=n_1}^{\infty}\Pr(s_1^2\le u,\ n=r)
+=\Phi(z)\Pr(s_1^2\le u).
+\end{aligned}
+$$</div>
+<p>第三行用了结论 11.1：给定 $n=r$，$\bar X_{Tr}-\bar X_{Cr}$ 与 $s_1^2$ 独立；而 $n=r$ 本身是 $s_1^2$ 的函数，所以可以把 $n=r$ 放进 $s_1^2$ 的事件里。联合分布分解成边际分布的乘积，说明 $(\bar X_{Tn}-\bar X_{Cn})/\sqrt{2\sigma^2/n}$ 与 $s_1^2$ 独立。在原假设下，前者是标准正态，$2(n_1-1)s_1^2/\sigma^2$ 是 $\chi^2_{2(n_1-1)}$，于是</p>
+<div class="formula">$$
+t_S=\frac{(\bar X_{Tn}-\bar X_{Cn})/\sqrt{2\sigma^2/n}}{\sqrt{2(n_1-1)s_1^2/\{\sigma^2\cdot2(n_1-1)\}}}
+$$</div>
+<p>服从自由度为 $2(n_1-1)$ 的 t 分布。注意自由度只由第一阶段决定，与最终样本量 $n$ 无关。这是 Stein 方法最反直觉、也最漂亮的地方。</p>
+<h3 id="为什么无论真实方差多大都能达到效能">为什么无论真实方差多大都能达到效能</h3>
+<p>原假设下 $t_S$ 是 t 分布；备择假设下呢？把治疗组与对照组的潜在观测分别减去 $\mu_T$ 与 $\mu_C$，得到变换后的数据。变换后两组的总体均值都为 0，但治疗效应估计的分子变成 $\bar X_T-\bar X_C-\delta$。每组的样本方差不受位置平移影响，所以合并方差仍是 $s_1^2$。于是变换后的 Stein 统计量</p>
+<div class="formula">$$
+t_S'=\frac{\bar X_T-\bar X_C-\delta}{\sqrt{2s_1^2/n}}
+=t_S-\frac{\delta}{\sqrt{2s_1^2/n}}
+$$</div>
+<p>在变换后的数据上服从自由度为 $2(n_1-1)$ 的 t 分布。效能为</p>
+<div class="formula">$$
+\begin{aligned}
+\Pr(t_S&gt;t_{\alpha/2})&amp;=\Pr\left(t_S'&gt;t_{\alpha/2}-\frac{\delta}{\sqrt{2s_1^2/n}}\right)\\
+&amp;\ge\Pr\left(t_S'&gt;-t_{\beta,2(n_1-1)}\right)=1-\beta.
+\end{aligned}
+\tag{11.4}
+$$</div>
+<p>不等号来自 (11.2)：由 $n\ge 2s_1^2(t_{\alpha/2}+t_\beta)^2/\delta^2$ 可解出</p>
+<div class="formula">$$
+\frac{\delta}{\sqrt{2s_1^2/n}}\ge t_{\alpha/2,2(n_1-1)}+t_{\beta,2(n_1-1)},
+$$</div>
+<p>所以 $t_{\alpha/2}-\delta/\sqrt{2s_1^2/n}\le -t_\beta$。也就是说，<strong>不管真实 $\sigma^2$ 是多少，Stein 程序的效能都不低于 $1-\beta$。</strong>通常的固定样本 t 检验做不到这一点：它按猜想的 $\sigma^2$ 算样本量，猜小了就效能不足。</p>
+<h3 id="置信区间版本">置信区间版本</h3>
+<p>同样的论证可以反过来构造置信区间。对<strong>任何</strong>基于方差的样本量规则 $n(s_1^2)$，不只是 (11.2)，</p>
+<div class="formula">$$
+\bar X_T-\bar X_C\pm t_{\alpha/2,2(n_1-1)}\sqrt{2s_1^2/n}
+\tag{11.5}
+$$</div>
+<p>都是 $\delta$ 的 $100(1-\alpha)\%$ 置信区间。理由：$t_S'$ 的 t 分布对任何 $n(s_1^2)$ 都成立，反转它就得到区间。</p>
+<p>若希望置信区间半宽不超过 $w$，令</p>
+<div class="formula">$$
+t_{\alpha/2,2(n_1-1)}\sqrt{2s_1^2/n}=w,
+$$</div>
+<p>解得</p>
+<div class="formula">$$
+n=\frac{2t_{\alpha/2,2(n_1-1)}^2s_1^2}{w^2}.
+$$</div>
+<p>这又是一个“先看方差、再定样本量”的规则，因此 (11.5) 仍然有效。</p>
+<h3 id="例-11-1-氨基葡萄糖试验">例 11.1：氨基葡萄糖试验</h3>
+<p>这是本章唯一带完整数据的例子（印刷页 189–190）。研究比较氨基葡萄糖与安慰剂对膝骨关节炎疼痛的缓解作用，主要终点是 VAS 疼痛评分从基线到 6 个月的变化（0 无痛，100 最痛）。试验前对标准差几乎一无所知，最好的猜测是不超过 15；希望检出两组间 5 分的差异，80% 效能。按 (11.1)：</p>
+<div class="formula">$$
+n=\frac{2(15)^2(1.96+.84)^2}{5^2}=141.28,
+$$</div>
+<p>向上取整为 142/组。</p>
+<p>在计划的中点做内部预试验：对照组 70 例，氨基葡萄糖组 72 例，合并方差 $s_1^2=144$，即 $s_1=12$。自由度 $70+72-2=140$。查表：</p>
+<div class="formula">$$
+t_{.025,140}=1.977,\qquad t_{.20,140}=.844.
+$$</div>
+<p>按 (11.2)：</p>
+<div class="formula">$$
+n=\frac{2(12)^2(1.977+.844)^2}{5^2}=91.69,
+$$</div>
+<p>向上取整为 92/组。因此还需要对照组 $92-70=22$ 例、氨基葡萄糖组 $92-72=20$ 例。</p>
+<p>实际招募略有出入，最终对照组 95 例、氨基葡萄糖组 94 例。试验结束时的均值为 $\bar X_C=+1$、$\bar X_T=-3$，合并方差 $s^2=174$，标准差 $s=13.191$。Stein t 统计量用第一阶段的 $s_1=12$：</p>
+<div class="formula">$$
+t_S=\frac{-3-1}{\sqrt{12^2(1/95+1/94)}}=-2.291.
+$$</div>
+<p>把它查自由度为 140 的 t 分布，得 $p=.023$。</p>
+<p>若用通常的合并方差 $s^2=174$，得到的是<strong>朴素 t</strong>：</p>
+<div class="formula">$$
+t=\frac{-3-1}{\sqrt{174(1/95+1/94)}}=-2.084,
+$$</div>
+<p>查自由度为 $95+94-2=187$ 的 t 分布，$p=.039$。两个检验一个显著、一个边缘显著，差别来自方差：Stein 用较小的 144，朴素 t 用较大的 174。</p>
+<p>若第一阶段不是按效能、而是按“置信区间半宽不超过 3”来选样本量，则用 (11.6)：</p>
+<div class="formula">$$
+\bar X_T-\bar X_C\pm1.977\sqrt{2(144)/n}.
+\tag{11.6}
+$$</div>
+<p>令半宽 $1.977\sqrt{288/n}=3$，解得</p>
+<div class="formula">$$
+n=\frac{(1.977)^2(288)}{3^2}=125.08,
+$$</div>
+<p>向上取整为 126/组。最终置信区间仍用 1.977 倍标准误（自由度 140），即使总样本量是 252。</p>
+<div class="box warn">
+<div class="box-title">注意：两个“n”</div>
+<p>例 11.1 里 $n_1$ 不是单个数：对照组 70、治疗组 72。书里在需要单个 $n_1$ 的地方（例如限制 t 的方差估计）用平均值 $(70+72)/2=71$。读公式时不要把 70 或 72 单独代进去，除非公式明确区分 $n_{T1}$ 与 $n_{C1}$。</p>
+</div>
+
+<h3 id="对-stein-的三条批评">对 Stein 的三条批评</h3>
+<p>Stein 方法在临床上很少使用，作者列了三条理由（印刷页 190–191）。</p>
+<p><strong>第一，不用全部数据估方差，感觉浪费。</strong> 试验结束时有 95 与 94 例，合并方差 174；Stein 却坚持用第一阶段的 144。从估计精度的角度，174 基于更多数据，应该更准。Stein 的做法看起来像“故意不用信息”。</p>
+<p><strong>第二，方差可能随时间变化。</strong> 早期患者可能病情较轻、后期患者更重；早期招募顺利、后期只能从不同来源招人。若第二阶段方差变大，Stein 仍用较小的 $s_1^2$，分母偏小，t 值偏大，Ⅰ 类错误率会被抬高（反保守）。这是反对 Stein 最有力的实际理由。</p>
+<p><strong>第三，只控制无条件Ⅰ 类错误，不控制条件Ⅰ 类错误。</strong> Stein 的最终样本量与治疗效应独立，所以样本量几乎像抛硬币一样被选中。无条件地说，Ⅰ 类错误是 .05；但给定实际选中的样本量，条件Ⅰ 类错误可能高得多。</p>
+<h3 id="条件ⅰ-类错误-书中的-25-是下界">条件Ⅰ 类错误：书中的 .25 是下界</h3>
+<p>书中给了一个小样本例子（印刷页 191）：设 $\sigma=1$，要检出 $\delta=1$，80% 效能，第一阶段每组只有 5 例。$t_{.025,8}=2.306$，$t_{.20,8}=.889$。若</p>
+<div class="formula">$$
+\frac{2s_1^2(2.306+.889)^2}{1^2}\le5,
+$$</div>
+<p>则不需要额外观测。解出 $s_1\le.495$。在这个事件下，条件Ⅰ 类错误为</p>
+<div class="formula">$$
+\Pr\left(|\hat\delta_1|&gt;2.306\sqrt{\frac{2s_1^2}{5}}\ \Big|\ s_1\le.495\right)
+\ge\Pr\left(|\hat\delta_1|&gt;2.306\sqrt{\frac{2(.495)^2}{5}}\ \Big|\ s_1\le.495\right)
+=2\{1-\Phi(1.141)\}=.25.
+$$</div>
+<p>书里把这个 .25 写成“条件Ⅰ 类错误率”。严格地说，它是一个<strong>下界</strong>，因为证明中把 $s_1$ 换成了它的最大值 .495；$s_1$ 越小，阈值越低，条件错误率越高。要得到精确值，需要对 $s_1$ 的分布积分：</p>
+<div class="formula">$$
+\Pr(\text{拒绝}\mid s_1\le.495)
+=\frac{\int_0^{.495}2\{1-\Phi(2.306s_1)\}f_{s_1}(s_1)\,ds_1}{\Pr(s_1\le.495)}.
+$$</div>
+<p>本教程用 R 做数值积分，得 <strong>.324</strong>；用 20 万次模拟，给定 $n=5$ 的条件错误率约 .331（模拟标准误约 .015）。所以真实的条件错误率约为 .32，而不是 .25。两者都说明同一件事：<strong>无条件 .05 可以与条件 .32 并存。</strong>如果研究者知道样本量恰好是 5，他会面对一个实际Ⅰ 类错误约 32% 的检验；只有在把所有可能样本量平均之后，才是 .05。</p>
+<div class="box pitfall">
+<div class="box-title">不要把 .25 当成精确值</div>
+<p>书中的推导链用的是“≥”，最后得到 .25；这是下界，不是等式。精确积分约 .324。教程保留书中的 .25 作为“书中的下界”，同时给出精确值，并在原书问题记录中标注。考试或报告里若写“条件错误率是 .25”，应改为“至少 .25”或“精确约 .32”。</p>
+</div>
+
+<h3 id="一张表看懂-stein-的得失">一张表看懂 Stein 的得失</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>性质</th>
+  <th>Stein 方法</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>方差来源</td>
+  <td>第一阶段 $s_1^2$</td>
+  <td>不用全部数据</td>
+</tr>
+<tr>
+  <td>自由度</td>
+  <td>$2(n_1-1)$</td>
+  <td>与最终 $n$ 无关</td>
+</tr>
+<tr>
+  <td>原假设分布</td>
+  <td>精确 t</td>
+  <td>依赖结论 11.1 与正态性</td>
+</tr>
+<tr>
+  <td>效能</td>
+  <td>至少 $1-\beta$，与真实 $\sigma^2$ 无关</td>
+  <td>(11.4)</td>
+</tr>
+<tr>
+  <td>置信区间</td>
+  <td>对任何 $n(s_1^2)$ 有效</td>
+  <td>(11.5)</td>
+</tr>
+<tr>
+  <td>无条件Ⅰ 类错误</td>
+  <td>精确 $\alpha$</td>
+  <td>正态、方差不变时</td>
+</tr>
+<tr>
+  <td>条件Ⅰ 类错误</td>
+  <td>可能远高于 $\alpha$</td>
+  <td>例子中约 .32</td>
+</tr>
+<tr>
+  <td>方差随时间变化</td>
+  <td>反保守</td>
+  <td>第一阶段方差偏小则Ⅰ 类错误膨胀</td>
+</tr>
+<tr>
+  <td>临床使用</td>
+  <td>少</td>
+  <td>三条批评</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-2-朴素-t-限制-t-与方差估计">11.2 朴素 t、限制 t 与方差估计</h2>
+<h3 id="11-2-1-朴素-t">11.2.1 朴素 t</h3>
+<p>最自然的做法：不管样本量是怎么来的，试验结束时照常算合并 t，</p>
+<div class="formula">$$
+t=\frac{\bar X_T-\bar X_C}{\sqrt{s^2(1/n_T+1/n_C)}},
+$$</div>
+<p>查自由度为 $2n-2$ 的 t 分布，其中 $s^2$ 是<strong>全部</strong>数据的合并方差。Wittes 和 Brittain (1990) 把这种检验称为“朴素”t 检验。例 11.1 中它给出 $t=-2.084$、$p=.039$。</p>
+<p>它的优点和缺点是一句话的两面：<strong>它把全部数据用于方差估计。</strong>优点是方差估计更精确；缺点是最终方差在第一阶段无法完全预知，因此无法保证给定的效能。Stein 的方差在第二阶段开始前就固定了，所以能保证效能；朴素 t 的方差要等试验结束才知道，样本量无法精确对应效能。</p>
+<p>为什么朴素 t 不是精确 t？在原假设下，</p>
+<div class="formula">$$
+\frac{\hat\delta}{\sqrt{2\sigma^2/n}}\sim N(0,1),
+$$</div>
+<p>且它与全部 $2n$ 个观测的合并方差 $s^2$ 独立。如果 $(2n-2)s^2/\sigma^2$ 真的服从 $\chi^2_{2n-2}$，那么朴素 t 就精确服从 $t_{2n-2}$。但事实是：<strong>$s^2$ 倾向于低估 $\sigma^2$。</strong>原因是一个简单选择机制：第一阶段的 $s_1^2$ 小，样本量就停在较小的值，最终 $s^2$ 里小方差占的权重大；$s_1^2$ 大，就用更多观测把它“稀释”，最终 $s^2$ 被拉向 $\sigma^2$。平均而言，小方差被保留、大方差被稀释，所以 $s^2$ 偏小。</p>
+<p>书里用一个只有两个可能样本量的简化设定说明这一点：每组要么 $n_1$，要么 $2n_1$。$\hat\sigma_1^2$ 与 $\hat\sigma_2^2$ 都是 $\sigma^2$ 的无偏估计，但 $\hat\sigma_1^2$ 被用来决定选哪一个：它小就选它，它大就用更多观测把它稀释成 $\hat\sigma_2^2$。这个机制显然让最终方差偏低。</p>
+<p>尽管如此，Wittes 等 (1999) 的数值研究表明偏倚很小，Ⅰ 类错误与效能都接近目标；表 11.2–11.4 就是证据。11.2.3 节会给出一个更稳妥的限制版本。</p>
+<h3 id="11-2-2-限制-t">11.2.2 限制 t</h3>
+<p>Proschan 和 Wittes (2000) 考虑<strong>受限设计</strong>：最终每组样本量不小于原计划 $n_0$。这样第二阶段每组至少有 $n_0-n_1$ 个观测。我们可以从第二阶段每组<strong>随机抽取</strong> $n_0-n_1$ 个观测，与第一阶段一起构成一个“虚拟的固定样本”方差估计。对所有这些随机抽取取平均，得到</p>
+<div class="formula">$$
+\tilde\sigma^2=\left(\frac{n_1-1}{n_0-1}\right)s_1^2
++\left(\frac{n_0-n_1}{n_0-1}\right)
+\left\{\frac{(n-1)s^2-(n_1-1)s_1^2}{n-n_1}\right\}.
+$$</div>
+<p>大括号里是第二阶段数据的合并方差；两个权重之和为 1。这样构造的方差估计是 $\sigma^2$ 的无偏估计，而且比只用 $s_1^2$ 更精确。相应的 t 统计量在原假设下精确服从自由度为 $2n_0-2$ 的 t 分布。</p>
+<p>限制 t 的优点是<strong>对随时间变化的方差更稳健</strong>：它把第一阶段的方差与第二阶段（的一部分）方差加权平均，而不是死守第一阶段。作者还证明它的Ⅰ 类错误率不超过 $\alpha$。</p>
+<p>例 11.1 的受限版本：如果我们在第一阶段后决定不缩减样本量，继续招到 142/组，并假设最终的合并标准差是 13（方差 169）。用 $n_1=(70+72)/2=71$、$n_0=142$、$n=142$：</p>
+<div class="formula">$$
+\tilde\sigma^2=\left(\frac{70}{141}\right)(12^2)
++\left(\frac{71}{141}\right)
+\left\{\frac{(141)(13)^2-(70)(12)^2}{71}\right\}
+=71.4894+97.5106=169=s^2.
+$$</div>
+<p>因为样本量没有偏离原计划，受限方差估计退化为通常的合并方差，t 检验与 142/组的固定样本 t 完全相同。若样本量增加了，就不会再相同：第二阶段的观测只被抽一部分进方差估计，权重按 $n_0$ 而不是 $n$ 来分配。</p>
+<h3 id="11-2-3-方差估计到底重不重要">11.2.3 方差估计到底重不重要</h3>
+<p>书里用了一个带点玩笑的标题：“Variance Shmariance?”（方差又算什么方差？）。除了 Stein、朴素、限制三种，还有 Kieser–Friede 等其他方差估计。问题是：<strong>用哪个方差真的重要吗？</strong></p>
+<p>Zucker 等 (1999) 的模拟给出了一个有趣的排序。他们比较了三种检验：</p>
+<ol>
+<li><strong>Stein t</strong>：分母用第一阶段的 $s_1^2$。</li>
+<li><strong>朴素 t</strong>：分母用全部数据的 $s^2$。</li>
+<li><strong>假想的“上帝 z”检验</strong>：试验结束时上帝揭示真实 $\sigma^2$，我们用 $Z=(\bar X_T-\bar X_C)/\sqrt{2\sigma^2/n}$。</li>
+</ol>
+<p>“上帝 z”在原假设下是标准正态，应该是最理想的（方差已知）。但在他们考察的多数情形中，<strong>Stein 检验的效能反而高于上帝 z 检验</strong>。这听起来荒谬，其实有道理：Stein 的样本量根据 $s_1^2$ 调整，若 $s_1^2$ 偏大，样本量就加大，所以最终效能被“保底”了；上帝 z 用的是固定样本量，若真实方差大，效能就低。Stein 的方差估计可能不准，但它在第一阶段后是<strong>100% 可预测的</strong>，所以能保证效能至少达到目标。</p>
+<p>朴素 t 介于 Stein 与上帝 z 之间，而且往往更接近上帝 z。这印证了前面的观察：朴素 t 用更多数据估方差，估计更准，但最终方差不可预测，所以效能没有保底。</p>
+<p>那么反对 Stein 的最强理由是什么？不是效率，而是<strong>方差漂移</strong>。若第二阶段方差比第一阶段大，Stein 仍用较小的 $s_1^2$，t 值被抬高，Ⅰ 类错误膨胀；朴素 t 的方差本质上是两阶段方差的加权平均，权重与样本量成比例，因此更稳健。限制 t 则更进一步，用受限的权重保证稳健性。</p>
+<h3 id="表-11-2-11-4-怎么读">表 11.2–11.4 怎么读</h3>
+<p>这三张表来自 Wittes 等 (1999)，都是数值积分/模拟结果。表 11.2 是<strong>受限设计</strong>下朴素 t 的Ⅰ 类错误，表 11.3 是<strong>非受限设计</strong>，表 11.4 是效能。列的含义：</p>
+<ul>
+<li>$1/e_0^2$：计划效应量 $e_0=\delta/\sigma_0$ 的倒数平方；值越大，计划样本量越大。</li>
+<li>$\pi$：第一次查看时的信息分数（第一阶段样本量占原计划的比例）。</li>
+<li>$n_1$：第一阶段每组样本量。</li>
+<li>$\tau^2=\sigma_0^2/\sigma^2$：计划方差与真实方差之比。$\tau^2&lt;1$ 表示真实方差比计划大（计划低估了方差）；$\tau^2&gt;1$ 表示真实方差比计划小。</li>
+</ul>
+<p>表 11.2 的关键读法：所有格子的Ⅰ 类错误都在 .049–.053 之间，非常接近 .05；即使真实方差是计划的两倍（$\tau^2=.5$）或四倍（$\tau^2=.25$），也没有明显膨胀。表 11.3 的非受限设计在极端情形（$1/e_0^2=1$、$\pi=.10$、$\tau^2=.25$）达到 .0714，膨胀更明显，但仍不算灾难。表 11.4 的效能大多在 .77–.94 之间，接近 90% 的目标；极端情形会掉到 .77。</p>
+<p>下面是表 11.2 的完整转录（数值保留四位小数）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$1/e_0^2$</th>
+  <th style="text-align:right">$\pi$</th>
+  <th style="text-align:right">$n_1$</th>
+  <th style="text-align:right">$\tau^2=.25$</th>
+  <th style="text-align:right">.50</th>
+  <th style="text-align:right">1</th>
+  <th style="text-align:right">2</th>
+  <th style="text-align:right">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.10</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">.0528</td>
+  <td style="text-align:right">.0522</td>
+  <td style="text-align:right">.0514</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">.0518</td>
+  <td style="text-align:right">.0528</td>
+  <td style="text-align:right">.0515</td>
+  <td style="text-align:right">.0501</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.50</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">.0517</td>
+  <td style="text-align:right">.0532</td>
+  <td style="text-align:right">.0515</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.75</td>
+  <td style="text-align:right">17</td>
+  <td style="text-align:right">.0516</td>
+  <td style="text-align:right">.0533</td>
+  <td style="text-align:right">.0514</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">.0517</td>
+  <td style="text-align:right">.0532</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0499</td>
+  <td style="text-align:right">.0499</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">.10</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">.0497</td>
+  <td style="text-align:right">.0512</td>
+  <td style="text-align:right">.0508</td>
+  <td style="text-align:right">.0501</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">.0508</td>
+  <td style="text-align:right">.0515</td>
+  <td style="text-align:right">.0509</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">.50</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">.0507</td>
+  <td style="text-align:right">.0515</td>
+  <td style="text-align:right">.0509</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">.75</td>
+  <td style="text-align:right">33</td>
+  <td style="text-align:right">.0507</td>
+  <td style="text-align:right">.0515</td>
+  <td style="text-align:right">.0508</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">39</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0519</td>
+  <td style="text-align:right">.0513</td>
+  <td style="text-align:right">.0493</td>
+  <td style="text-align:right">.0502</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">.10</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">.0511</td>
+  <td style="text-align:right">.0507</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">27</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0506</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">.50</td>
+  <td style="text-align:right">53</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0506</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">.75</td>
+  <td style="text-align:right">80</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0506</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">96</td>
+  <td style="text-align:right">.0514</td>
+  <td style="text-align:right">.0511</td>
+  <td style="text-align:right">.0506</td>
+  <td style="text-align:right">.0505</td>
+  <td style="text-align:right">.0497</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.10</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">.0516</td>
+  <td style="text-align:right">.0505</td>
+  <td style="text-align:right">.0502</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0496</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">53</td>
+  <td style="text-align:right">.0499</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0502</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0499</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.50</td>
+  <td style="text-align:right">106</td>
+  <td style="text-align:right">.0502</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0502</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.75</td>
+  <td style="text-align:right">159</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0502</td>
+  <td style="text-align:right">.0500</td>
+  <td style="text-align:right">.0499</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">190</td>
+  <td style="text-align:right">.0512</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0497</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0492</td>
+</tr>
+</tbody>
+</table></div>
+<p>表 11.3 的完整表在印刷页 194；这里只摘录最能看出差别的几行：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$1/e_0^2$</th>
+  <th style="text-align:right">$\pi$</th>
+  <th style="text-align:right">$n_1$</th>
+  <th style="text-align:right">$\tau^2=.25$</th>
+  <th style="text-align:right">.50</th>
+  <th style="text-align:right">1</th>
+  <th style="text-align:right">2</th>
+  <th style="text-align:right">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.10</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">.0551</td>
+  <td style="text-align:right">.0604</td>
+  <td style="text-align:right">.0714</td>
+  <td style="text-align:right">.0790</td>
+  <td style="text-align:right">.0690</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.50</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">.0517</td>
+  <td style="text-align:right">.0537</td>
+  <td style="text-align:right">.0572</td>
+  <td style="text-align:right">.0523</td>
+  <td style="text-align:right">.0500</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">.0517</td>
+  <td style="text-align:right">.0533</td>
+  <td style="text-align:right">.0520</td>
+  <td style="text-align:right">.0495</td>
+  <td style="text-align:right">.0505</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.10</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">.0501</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0506</td>
+  <td style="text-align:right">.0512</td>
+  <td style="text-align:right">.0527</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">190</td>
+  <td style="text-align:right">.0512</td>
+  <td style="text-align:right">.0504</td>
+  <td style="text-align:right">.0503</td>
+  <td style="text-align:right">.0515</td>
+  <td style="text-align:right">.0496</td>
+</tr>
+</tbody>
+</table></div>
+<p>表 11.4 的效能摘录（印刷页 195）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th style="text-align:right">$1/e_0^2$</th>
+  <th style="text-align:right">$\pi$</th>
+  <th style="text-align:right">$\tau^2=.25$</th>
+  <th style="text-align:right">.50</th>
+  <th style="text-align:right">1</th>
+  <th style="text-align:right">2</th>
+  <th style="text-align:right">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>受限</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">.79</td>
+  <td style="text-align:right">.84</td>
+  <td style="text-align:right">.87</td>
+  <td style="text-align:right">.88</td>
+  <td style="text-align:right">.89</td>
+</tr>
+<tr>
+  <td>受限</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.89</td>
+  <td style="text-align:right">.89</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.90</td>
+</tr>
+<tr>
+  <td>非受限</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">.77</td>
+  <td style="text-align:right">.84</td>
+  <td style="text-align:right">.87</td>
+  <td style="text-align:right">.88</td>
+  <td style="text-align:right">.89</td>
+</tr>
+<tr>
+  <td>非受限</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.89</td>
+  <td style="text-align:right">.89</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.91</td>
+</tr>
+<tr>
+  <td>受限</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.89</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.90</td>
+</tr>
+<tr>
+  <td>非受限</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">.25</td>
+  <td style="text-align:right">.88</td>
+  <td style="text-align:right">.89</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.90</td>
+  <td style="text-align:right">.90</td>
+</tr>
+</tbody>
+</table></div>
+<p>本教程的 R 脚本模拟了一个具体场景：$e_0=.5$、$n_0=85$、$n_1=42$、受限设计，5 万次模拟得到朴素 t 的Ⅰ 类错误 <strong>.0502</strong>，平均最终样本量 90.0，55.2% 的情形停在 $n_0$。这与表中的 .05 附近一致。完整表格没有逐格重跑；表中数值应视为原书引用，而不是本教程的独立复算。</p>
+<h3 id="三种方法对照">三种方法对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>Stein</th>
+  <th>朴素 t</th>
+  <th>限制 t</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>方差来源</td>
+  <td>第一阶段 $s_1^2$</td>
+  <td>全部数据 $s^2$</td>
+  <td>第一阶段 + 随机抽取的第二阶段</td>
+</tr>
+<tr>
+  <td>自由度</td>
+  <td>$2(n_1-1)$</td>
+  <td>$2n-2$</td>
+  <td>$2n_0-2$</td>
+</tr>
+<tr>
+  <td>原假设分布</td>
+  <td>精确 t</td>
+  <td>近似 t</td>
+  <td>精确 t</td>
+</tr>
+<tr>
+  <td>效能保证</td>
+  <td>有，至少 $1-\beta$</td>
+  <td>无</td>
+  <td>有（在受限设计下）</td>
+</tr>
+<tr>
+  <td>方差漂移</td>
+  <td>反保守</td>
+  <td>较稳健</td>
+  <td>最稳健</td>
+</tr>
+<tr>
+  <td>样本量可缩减</td>
+  <td>可以</td>
+  <td>可以</td>
+  <td>不可以（$n\ge n_0$）</td>
+</tr>
+<tr>
+  <td>主要缺点</td>
+  <td>不用全部数据；条件错误高</td>
+  <td>方差偏小；非精确</td>
+  <td>只能增不能减；需要随机抽取</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-3-把监测加进来">11.3 把监测加进来</h2>
+<h3 id="先改样本量-再监测">先改样本量，再监测</h3>
+<p>实际试验往往既要改样本量，又要期中监测。最简单的做法是<strong>先改样本量，再开始监测</strong>：在 $n_1=n_0/2$ 处根据 $s_1^2$ 定下新的 $n$，此后的查看都按新的 $n$ 计划。</p>
+<p>Denne 和 Jennison (2000) 提出一个 Stein 的推广：在后续所有 t 分数中都使用第一阶段的 $s_1^2$。定义</p>
+<div class="formula">$$
+Y_i=\frac{\bar X_{T,i}-\bar X_{C,i}}{\sqrt{2\sigma^2/n_i}}
+$$</div>
+<p>为第 $i$ 次查看时使用<strong>总体方差</strong>的 z 统计量，则第 $i$ 次查看的 t 统计量是</p>
+<div class="formula">$$
+\frac{Y_i}{\sqrt{s_1^2/\sigma^2}}.
+$$</div>
+<p>由结论 11.1，向量 $(Y_1,\ldots,Y_k)$ 与 $s_1^2$ 独立；给定 $s_1^2$，$(Y_1,\ldots,Y_k)$ 的联合分布就是无条件分布，即均值为 0、相关系数为 $(t_i/t_j)^{1/2}$ 的多元正态。而 $2(n_1-1)s_1^2/\sigma^2\sim\chi^2_{2(n_1-1)}$。因此累积 t 统计量的联合分布是</p>
+<div class="formula">$$
+\Pr\left\{\frac{(Y_1,\ldots,Y_k)}{\sqrt{s_1^2/\sigma^2}}\le(u_1,\ldots,u_k)\right\}
+=\int_0^\infty F\left(u_1\sqrt{\frac{x}{2(n_1-1)}},\ldots,u_k\sqrt{\frac{x}{2(n_1-1)}}\right)
+G_{2(n_1-1)}(x)\,dx.
+$$</div>
+<p>用这个联合分布可以算出边界。它的缺点与 Stein 一样：方差估计没有用全部观测。</p>
+<p>更吸引人的做法是<strong>每次查看都用当时全部可得数据的方差</strong>。样本量较大时，可以先按 $s_1^2$ 定下 $n$，再把成组序贯的 z 分数边界转换成 p 值边界（第 8 章），每次查看用当前自由度的 t 分布算名义 p 值。例 11.2 就是这种做法。</p>
+<h3 id="例-11-2-hba1c-试验">例 11.2：HbA1c 试验</h3>
+<p>书中的例子（印刷页 196–197）：一项预试验比较结构化饮食运动方案与仅提供建议对糖耐量受损人群 HbA1c 的影响。假设方差 $\sigma^2\approx1$，希望检出 .4 的差异。使用 O’Brien–Fleming 消耗函数，计划在 $(1/2)n,(3/4)n,n$ 处查看。用 Lan–DeMets 软件，取双侧 $\alpha=.05$、效能 .90，得到漂移参数 $\theta=3.2711$。因为</p>
+<div class="formula">$$
+\theta=\frac{\delta}{\sqrt{2\sigma^2/N}},
+$$</div>
+<p>所以</p>
+<div class="formula">$$
+N=\frac{2(3.2711)^2}{.4^2}=133.75,
+$$</div>
+<p>向上取整为 134/组。</p>
+<p>计划在每组 50 例后重估。假设此时合并方差 $s_1^2=1.69$，即标准差 1.3。按新的标准差，</p>
+<div class="formula">$$
+n=\frac{2(1.3)^2(3.2711)^2}{.4^2}=226.04,
+$$</div>
+<p>向上取整为 227/组，总计 454 例，比原计划的 268 例大幅增加。若成本等因素把样本量定在 175/组（350 例），则在每组 87、131、175 例处查看。用 O’Brien–Fleming 消耗函数算出的 z 边界是</p>
+<div class="formula">$$
+2.9626,\quad 2.3590,\quad 2.0140.
+$$</div>
+<p>转换成 p 值边界：</p>
+<div class="formula">$$
+2\{1-\Phi(2.9626)\}=.003,\quad
+2\{1-\Phi(2.3590)\}=.018,\quad
+2\{1-\Phi(2.0140)\}=.044.
+$$</div>
+<p>第一次查看（87/组）用自由度 $2(87-1)=172$ 的 t 分布算名义 p 值；若 $p\le.003$，停止并拒绝。否则第二次查看（131/组）用自由度 $2(131-1)=260$ 的 t 分布；若 $p\le.018$，停止并拒绝。否则最终查看（175/组）用自由度 $2(175-1)=348$ 的 t 分布；若 $p\le.044$，拒绝。</p>
+<div class="box warn">
+<div class="box-title">这里的边界是怎么来的</div>
+<p>书中的 2.9626、2.3590、2.0140 不是简单的 $z_{\alpha/2}/\sqrt t$。它们对应 Lan–DeMets 的 O’Brien–Fleming 消耗函数，在 $t=.5,.75,1$ 处依次花掉单侧 .00153、.00965、.025（双侧累计 .00305、.01930、.05000）。本教程用 R 复算，得到 2.9626、2.3590、2.0141，第三位差 .0001，属于数值积分与舍入误差。详见 `code/chapter-11.R` 第 4 节。</p>
+</div>
+
+<p>这个例子的逻辑值得记住：</p>
+<ol>
+<li>试验开始前，用 Lan–DeMets 软件把“监测”考虑进去，算出初始样本量 134/组。</li>
+<li>内部预试验后，用 $s_1^2$ 重估样本量；若样本量变了，监测边界仍按<strong>原计划的信息分数</strong>（.5,.75,1）算，但实际查看次数与人次按新样本量安排。</li>
+<li>一旦 $n$ 定下，就把 z 边界转成 p 值边界；每次查看用当前自由度的 t 分布算 p 值，与 p 值边界比较。</li>
+<li>这样做的理论基础是：样本量在监测开始前已经定下，后续查看的成组序贯结构仍然成立；p 值转换只是把 z 尺度换成 p 尺度。</li>
+</ol>
+<h3 id="盲态样本量重估">盲态样本量重估</h3>
+<p>改样本量的决定通常由已破盲的 DSMB 做，但有时研究者自己想加样本量。让研究者破盲会以多种方式损害试验完整性：</p>
+<ul>
+<li>若研究者知道期中疗效看起来不错，可能对自认为在安慰剂组的患者额外给出运动/饮食建议，从而压低对照组的表现；</li>
+<li>若研究者认为“答案已经揭晓”，可能不再积极招募；</li>
+<li>研究者往往不如 DSMB 那样理解“反复查看会削弱标称显著性的证据强度”。</li>
+</ul>
+<p>所以，理想情况是：<strong>研究者保持盲态，但仍能就样本量作出知情决策。</strong></p>
+<p>把合并方差、甚至各组的方差告诉盲态研究者，看似无害；但一个精明的研究者可以用“混合方差”反推出治疗效应。定义第一阶段 $2n_1$ 个观测的混合方差</p>
+<div class="formula">$$
+s_{L1}^2=\frac{1}{2n_1-1}\sum_{i=1}^{2n_1}(X_i-\bar X_1)^2,
+$$</div>
+<p>其中 $\bar X_1$ 是第一阶段全部 $2n_1$ 个观测的均值。即使盲态，只要研究者能拿到个体结局，就能算这个量。关键在于恒等式</p>
+<div class="formula">$$
+\begin{aligned}
+(2n_1-1)s_{L1}^2
+&amp;=\sum_{i\in T}(X_i-\bar X_{T1}+\bar X_{T1}-\bar X_1)^2
++\sum_{i\in C}(X_i-\bar X_{C1}+\bar X_{C1}-\bar X_1)^2\\
+&amp;=n_1\{(\bar X_{T1}-\bar X_1)^2+(\bar X_{C1}-\bar X_1)^2\}
++\sum_{i\in T}(X_i-\bar X_{T1})^2+\sum_{i\in C}(X_i-\bar X_{C1})^2\\
+&amp;=\frac{n_1(\bar X_{T1}-\bar X_{C1})^2}{2}
++\sum_{i\in T}(X_i-\bar X_{T1})^2+\sum_{i\in C}(X_i-\bar X_{C1})^2\\
+&amp;=\frac{n_1\hat\delta_1^2}{2}+2(n_1-1)s_1^2.
+\end{aligned}
+\tag{11.7}
+$$</div>
+<p>第三行用了 $(\bar X_{T1}+\bar X_{C1})/2=\bar X_1$。于是</p>
+<div class="formula">$$
+\hat\delta_1^2=\frac{2\{(2n_1-1)s_{L1}^2-2(n_1-1)s_1^2\}}{n_1}.
+$$</div>
+<p>只要知道混合方差与合并方差，就能反推出 $\hat\delta_1$ 的绝对值。所以“只告诉方差”并不安全。</p>
+<p>Gould 和 Shih (1992)、Gould (1995) 提出只用盲态数据调整样本量的方法：基于混合方差 $s_{L1}^2$ 和最初假设的治疗效应 $\delta_0$，反推合并方差。若最初假设的效应准确，由 (11.7) 得</p>
+<div class="formula">$$
+\hat s^2=\frac{(2n_1-1)s_{L1}^2-n_1\delta_0^2/2}{2(n_1-1)}.
+\tag{11.8}
+$$</div>
+<p>把 $\hat s^2$ 代入 (11.1) 即可算新样本量。若最初假设的效应过于乐观（$\delta_0$ 大于真实 $\delta$），(11.8) 会偏小，导致样本量不足；另一种做法是直接把 $s_{L1}^2$ 当作 $s_1^2$ 代入 (11.1)，更保守。无论用哪个，<strong>这些方差估计只用来定样本量；试验结束时仍用通常的固定样本 t 检验。</strong></p>
+<p>混合方差看起来过于保守，因为若治疗效应很大，混合方差也会很大。由 (11.7)，</p>
+<div class="formula">$$
+\frac{s_{L1}^2}{s_1^2}
+=\frac{n_1\hat e_1^2}{2(2n_1-1)}+\frac{2(n_1-1)}{2n_1-1}
+\approx1+\frac{\hat e_1^2}{4},
+\tag{11.9}
+$$</div>
+<p>其中 $\hat e_1=\hat\delta_1/s_1$ 是估计效应量。典型临床试验的效应量约为 $1/4$ 到 $1/3$。若 $e=1/3$，混合方差平均只比合并方差大不到 3%，混合标准差大不到 1.5%；即使 $e=1/2$，混合标准差也只大 3%。所以“混合方差太保守”的担心在现实效应量下并不严重。</p>
+<p>Gould 与 Shih 还用 EM 算法得到更复杂的方差估计，但似乎没有实质改进；相关方法后来也引发了一些争议（Friede–Kieser 2002；Gould–Shih 2005）。基于混合方差的固定样本 t 检验分布不是精确 t；若需要精确 p 值，可参考 Kieser 和 Friede (2003)。Govindarajulu (2003) 则把第一阶段的混合方差放进最终 t 统计量，证明即使非正态数据也渐近有效。</p>
+<h3 id="表-11-5-盲态与非盲态的方法对照">表 11.5：盲态与非盲态的方法对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>连续结局</th>
+  <th>二分类结局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>非盲法</strong></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>滋扰参数</td>
+  <td>$\sigma^2$</td>
+  <td>$p_C$</td>
+</tr>
+<tr>
+  <td>滋扰参数估计</td>
+  <td>合并方差</td>
+  <td>对照比例</td>
+</tr>
+<tr>
+  <td>$(\hat\delta_1,n)$ 的关系</td>
+  <td>独立</td>
+  <td>负相关</td>
+</tr>
+<tr>
+  <td>末次方法</td>
+  <td>Stein 及变体、朴素 t</td>
+  <td>朴素比例检验</td>
+</tr>
+<tr>
+  <td>渐近有效？</td>
+  <td>是</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td><strong>盲法</strong></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>滋扰参数</td>
+  <td>$\sigma^2$</td>
+  <td>总体 $p$</td>
+</tr>
+<tr>
+  <td>滋扰参数估计</td>
+  <td>混合方差</td>
+  <td>合并事件比例</td>
+</tr>
+<tr>
+  <td>末次方法</td>
+  <td>朴素 t</td>
+  <td>朴素比例检验</td>
+</tr>
+<tr>
+  <td>渐近有效？</td>
+  <td>是</td>
+  <td>是</td>
+</tr>
+</tbody>
+</table></div>
+<p>表 11.5 中“负相关”一行容易被误读。它说的不是 $p_{C1}$ 与 $\hat\delta_1$ 负相关——这两者是<strong>正相关</strong>；它说的是 $\hat\delta_1$ 与最终样本量 $n$ 负相关：对照比例高 → 固定百分比下降对应的绝对差大 → 所需样本量小；而对照比例高又与 $\hat\delta_1$ 大正相关。所以“疗效估计大”往往伴随“样本量小”。这正是二分类非盲重估的潜在问题，11.4 节会展开。</p>
+<hr />
+<h2 id="11-4-二分类结局">11.4 二分类结局</h2>
+<h3 id="公式-11-10">公式 11.10</h3>
+<p>二分类结局的样本量可以用一个稍精确、常用的每组公式：</p>
+<div class="formula">$$
+n=\frac{\left\{z_{\alpha/2}\sqrt{2p(1-p)}
++z_\beta\sqrt{p_C(1-p_C)+p_T(1-p_T)}\right\}^2}{(p_C-p_T)^2},
+\tag{11.10}
+$$</div>
+<p>其中 $p=(p_C+p_T)/2$ 是试验中所有患者的事件概率。</p>
+<p>书中用 90% 效能（$z_\beta=1.282$）举例。设对照率 $p_C=.25$，治疗下降 20%，即 $p_T=.80p_C=.20$。代入 (11.10)：</p>
+<div class="formula">$$
+n=1463.7,
+$$</div>
+<p>向上取整为 1464/组。</p>
+<p>若真实对照率是 .22，而相对下降仍为 20%，则 $p_T=.176$，绝对差从 .05 降到 .044，样本量变成 1721.6，即 1722/组。对照率只高估了 .03，总样本量却增加了 $2(1722-1464)=516$ 例。若真实对照率是 .21，则 $p_T=.168$，样本量 1824/组。</p>
+<p>为什么对照率估错这么贵？因为固定的是<strong>相对下降</strong>，不是绝对差。相对下降固定时，绝对差 $p_C-p_T=.2p_C$ 随 $p_C$ 减小而减小；样本量与绝对差的平方成反比，所以 $p_C$ 越小，样本量越大。高估对照率会同时高估绝对差和方差，但绝对差的平方效应占主导，结果不是保守，而是<strong>效能不足</strong>。</p>
+<p>高估对照率很常见，原因包括：</p>
+<ul>
+<li>对照率来自观察性研究，而临床试验的志愿者通常比一般人群健康；</li>
+<li>试验中的患者可能得到更好的背景治疗；</li>
+<li>用于估计对照率的数据可能已有多年的历史，医疗水平提高使事件率下降。</li>
+</ul>
+<p>较少见的情形是低估对照率，导致试验比必要规模更大、更昂贵。</p>
+<h3 id="内部试验的对照比例">内部试验的对照比例</h3>
+<p>为了纠正对照率估错，可以在内部预试验中估计对照比例。例如，500 例对照中 105 例发生事件，$\hat p_{C1}=.21$。若仍假设 20% 下降，则 $\hat p_{T1}=.80(.21)=.168$，代入 (11.10) 得 1824/组。</p>
+<p>这看起来与连续结局的方差重估类似：只看对照比例，保持最初假设的治疗效应不变。但二分类有一个连续结局没有的问题：<strong>对照比例与治疗效应估计相关。</strong></p>
+<div class="formula">$$
+\operatorname{cov}(\hat p_{C1},\hat p_{C1}-\hat p_{T1})
+=\operatorname{var}(\hat p_{C1})
+=\frac{p_C(1-p_C)}{n_1}&gt;0.
+$$</div>
+<p>对于固定的百分比下降，最终样本量 $n$ 随 $\hat p_{C1}$ 增大而减小；而 $\hat p_{C1}$ 与 $\hat\delta_1=\hat p_{C1}-\hat p_{T1}$ 正相关。于是：</p>
+<ul>
+<li>第一阶段疗效估计大 → 对照比例高 → 所需样本量小；</li>
+<li>极端情况下，一个很大的期中对照比例可能意味着不需要额外观测；</li>
+<li>但“对照比例很大”往往也意味着“治疗效应很大”，于是试验恰好在疗效大时停止或缩减。</li>
+</ul>
+<p>这提示Ⅰ 类错误可能被抬高。所幸模拟研究没有证实这一理论可能性，渐近论证也支持基于对照比例修改样本量的有效性。书里的态度是：<strong>知道有相关性，知道方向，知道实际膨胀很小，但不假装它不存在。</strong></p>
+<h3 id="盲态重估">盲态重估</h3>
+<p>对于没有独立 DSMB 的二分类试验，保持盲态同样重要。Gould (1992) 提出用<strong>总体事件比例</strong>而不是对照比例来重估样本量，从而避免破盲。治疗效应可以用三种方式表达：比例之差、比例之比、比值比；方法相同，只是反解 $p_C,p_T$ 的公式不同。书里用比例之比（固定百分比下降）举例。</p>
+<p>例：原计划对照率 .25、20% 下降，样本量 1464/组。内部预试验中，496 例对照与 502 例治疗完成评估，总体事件比例</p>
+<div class="formula">$$
+\hat p_1=\frac{320}{998}=.321.
+$$</div>
+<p>继续假设 $p_T/p_C=.80$。联立</p>
+<div class="formula">$$
+\frac{p_T}{p_C}=.80,\qquad \frac{p_C+p_T}{2}=.321,
+$$</div>
+<p>解得</p>
+<div class="formula">$$
+p_C=.357,\qquad p_T=.285.
+$$</div>
+<p>代入 (11.10)，得 882/组。</p>
+<blockquote>
+<p><strong>舍入提醒。</strong> 上面的 $p_C=.357$、$p_T=.285$ 是书中四舍五入到三位小数的值。若用未舍入的 $p_C=.3567$、$p_T=.2853$，同一公式给出 $n=898.1$，即 899/组。差别全部来自绝对差：舍入后 $p_C-p_T=.072$，未舍入时是 $.0713$。(11.10) 的分母是绝对差的平方，对这个小差别非常敏感。教程在正文沿用书中的 882，以便与表 11.5 和原书叙述对齐；练习 11.8 要求同时算出两个值，就是为了让你看见这一点。</p>
+</blockquote>
+<p>更一般地，若第一阶段总体事件比例为</p>
+<div class="formula">$$
+\hat p_1=\frac{n_{C1}\hat p_{C1}+n_{T1}\hat p_{T1}}{n_{C1}+n_{T1}},
+$$</div>
+<p>最初假设的相对治疗效应为 $R=p_T/p_C$，解</p>
+<div class="formula">$$
+\frac{p_T}{p_C}=R,\qquad \frac{p_C+p_T}{2}=\hat p_1
+$$</div>
+<p>得</p>
+<div class="formula">$$
+p_C=\frac{2\hat p_1}{1+R},\qquad p_T=\frac{2R\hat p_1}{1+R}.
+$$</div>
+<p>代入 (11.10) 即得每组样本量。</p>
+<h3 id="结论-11-2">结论 11.2</h3>
+<p>总体比例与治疗效应估计的相关性如何？计算</p>
+<div class="formula">$$
+\begin{aligned}
+\operatorname{cov}(\hat p_1,\hat p_{C1}-\hat p_{T1})
+&amp;=(n_{C1}+n_{T1})^{-1}\{p_C(1-p_C)-p_T(1-p_T)\}.
+\end{aligned}
+$$</div>
+<p>在原假设 $p_C=p_T$ 下，协方差为 0。因此 $\hat p_1$ 与治疗效应估计<strong>不相关</strong>；由于二者渐近双变量正态，不相关意味着<strong>渐近独立</strong>。</p>
+<div class="box key">
+<div class="box-title">结论 11.2（印刷页 202）</div>
+<p>若整个试验过程中治疗组与对照组的样本量之比保持恒定，则当前与过去的<strong>总体事件比例</strong>集合，与当前与未来的<strong>治疗效应估计</strong>集合不相关，且渐近独立。</p>
+</div>
+
+<p>“不相关”不等于“独立”。一个简单的反例：若 $\hat p_1=0$，则两组的事件比例都为 0；若 $\hat p_1=1$，则两组都为 1。知道 $\hat p_1$ 的极端值就完全知道 $\hat p_{C1}$ 与 $\hat p_{T1}$，从而知道 $\hat\delta_1$。所以它们不可能严格独立。但渐近正态 + 不相关给出渐近独立，足以支持基于总体比例的重估。</p>
+<h3 id="beta-先验">Beta 先验</h3>
+<p>Gould (1992) 还提出用 Beta 先验把外部信息纳入样本量决策。设总体事件概率 $p$ 的先验为</p>
+<div class="formula">$$
+f(p)=\frac{p^{a-1}(1-p)^{b-1}}{B(a,b)}.
+$$</div>
+<p>给定 $X=x$ 个事件（$n$ 例中），后验是 Beta$(x+a,n-x+b)$。这相当于先验提供了 $a+b$ 例“伪数据”，其中 $a$ 例发生事件；先验均值是 $a/(a+b)$。例如，若预期总体事件率 .25，并认为先验信息值 50 例，则令 $a+b=50$、$a/(a+b)=.25$，得 $a=12.5$、$b=37.5$。这个“先验值多少例”的解释与第 10 章的“假想观测”是同一思想。</p>
+<h3 id="为什么末次估计略偏大">为什么末次估计略偏大</h3>
+<p>书里指出：连续结局的自适应试验，末次方差估计略偏小；二分类试验的末次滋扰参数估计略偏大。以后者为例，基于期中对照比例重估样本量时，给定 $\hat p_{C1}$，末次对照比例的期望是</p>
+<div class="formula">$$
+\begin{aligned}
+E(\hat p_C\mid\hat p_{C1})
+&amp;=E\left\{\frac{1}{n}\left(n_1\hat p_{C1}+\sum_{i=n_1+1}^{n}X_i\right)\Big|\hat p_{C1}\right\}\\
+&amp;=\frac{n_1\hat p_{C1}+(n-n_1)p_C}{n}\\
+&amp;=p_C+\frac{n_1(\hat p_{C1}-p_C)}{n}.
+\end{aligned}
+$$</div>
+<p>因此无条件期望</p>
+<div class="formula">$$
+E(\hat p_C)=p_C+n_1\operatorname{cov}(\hat p_{C1},1/n).
+$$</div>
+<p>对于固定百分比下降的试验，$n$ 随 $\hat p_{C1}$ 增大而减小，所以 $1/n$ 是 $\hat p_{C1}$ 的增函数，协方差为正。于是 $\hat p_C$ 略微高估 $p_C$。这与连续结局的方差低估是同一个选择机制的镜像：连续结局里“大方差被稀释”，二分类里“高对照率导致小样本量”，两者都让末次估计偏向某个方向。</p>
+<hr />
+<h2 id="11-5-基于治疗效应的自适应方法">11.5 基于治疗效应的自适应方法</h2>
+<h3 id="例-11-3-ldl-试验">例 11.3：LDL 试验</h3>
+<p>前四节的自适应都只看滋扰参数。现在看另一族：根据期中<strong>治疗效应</strong>改样本量。</p>
+<p>书中的例子（印刷页 203–204）：比较对照饮食与干预饮食对 LDL 胆固醇变化的影响。试验前预期标准差 12 mg/dl，希望检出 6 mg/dl 的差异，90% 效能，样本量约 84/组。为简化，假设标准差已知为 12。试验进行到 42/组时，估计的治疗效应比预期小。研究者想：</p>
+<blockquote>
+<p>把样本量从 84/组增加到 100/组，然后把结果当作“样本量 100/组事先固定”来分析，可以吗？</p>
+</blockquote>
+<p>答案是：<strong>不可以。</strong></p>
+<p>最终治疗效应估计是</p>
+<div class="formula">$$
+\hat\delta=\frac{n_1\hat\delta_1+n_2\hat\delta_2}{n_1+n_2}
+=w_1\hat\delta_1+w_2\hat\delta_2,
+$$</div>
+<p>其中 $w_i=n_i/(n_1+n_2)$。两个阶段估计都是无偏的，但权重取决于 $\hat\delta_1$ 的大小。如果 $\hat\delta_1$ 足够大，试验可能根本不进入第二阶段，$\hat\delta_1$ 获得全部权重；如果 $\hat\delta_1$ 小，才加样本量。最终 z 分数</p>
+<div class="formula">$$
+Z=\frac{\sqrt{n_1}Z_1+\sqrt{n_2}Z_2}{\sqrt{n_1+n_2}}
+$$</div>
+<p>是阶段 z 分数的加权组合 $w_1^{1/2}Z_1+w_2^{1/2}Z_2$。这就像有两项研究的数据，但第一项结果好时就把第二项藏起来。显然，这会高估疗效。</p>
+<p>Proschan 和 Hunsberger (1995) 证明：对于单侧水平 $\alpha$ 的检验，这种朴素自适应方法的实际Ⅰ 类错误率可高达</p>
+<div class="formula">$$
+\alpha+\frac{\exp(-z_\alpha^2/2)}{4}.
+$$</div>
+<p>单侧 $\alpha=.05$ 时，$z_\alpha=1.645$，上界为</p>
+<div class="formula">$$
+.05+\frac{\exp(-1.645^2/2)}{4}=.1146,
+$$</div>
+<p>是目标 .05 的两倍多。</p>
+<h3 id="等权重-z-方法">等权重 z 方法</h3>
+<p>怎么修？一种办法是<strong>按原计划给两阶段 z 分数加权，不按实际样本量加权</strong>。原计划 84/组，第一、第二阶段权重各 $1/2$，于是定义</p>
+<div class="formula">$$
+Z=\frac{Z_1+Z_2}{\sqrt2}.
+\tag{11.11}
+$$</div>
+<p>关键结论：即使第二阶段样本量 $n_2$ 根据 $Z_1$ 改变，在原假设下 $Z_1$ 与 $Z_2$ 仍是相互独立的标准正态。</p>
+<p>证明：给定 $Z_1$，$Z_1$ 提供的唯一信息是第二阶段样本量 $n_2=n_2(Z_1)$；给定 $n_2$，$Z_2$ 在原假设下是标准正态。这个条件分布不随 $Z_1$ 改变，所以 $Z_1$ 与 $Z_2$ 独立。若在第一阶段停止，可以人为生成一个标准正态 $Z_2$，反正不会用到。于是 $Z=(Z_1+Z_2)/\sqrt2$ 在原假设下是标准正态。</p>
+<p>这就是<strong>等权重 z 方法</strong>：不论样本量大小，阶段 1 与阶段 2 的 z 分数权重相同。若方差未知，可以用第 8 章的反正态法：先算仅用第 $i$ 阶段数据的 t 统计量的 p 值 $p_i$，再令 $Z_i=\Phi^{-1}(1-p_i)$，对独立同分布的标准正态 $Z_1,Z_2$ 应用同样的方法。Lehmacher 和 Wassmer (1999) 把这一方法用于自适应设计；它在非自适应场景的历史更久（Hedges–Olkin 1985）。</p>
+<div class="box warn">
+<div class="box-title">好消息与坏消息</div>
+<p>好消息：不论第二阶段样本量怎么变，$(Z_1+Z_2)/\sqrt2$ 都对照标准正态，Ⅰ 类错误精确控制在 $\alpha$。</p>
+<p>坏消息：不论第二阶段样本量怎么变，权重都是相等的！如果第二阶段远大于第一阶段，等权重就严重低效。例如 $Z_1=0$、$Z_2=2.5$，$(0+2.5)/\sqrt2=1.77&lt;1.96$，即使 $n_2$ 天文数字般大也不显著。更糟的是，当固定样本 z 分数为负时，等权重方法仍可能拒绝（见下面的例子）。</p>
+</div>
+
+<p>具体看“固定样本 z 为负却拒绝”的例子（教学补充）：设 $n_1=100$、$n_2=1$、$Z_1=-1$、$Z_2=3.8$。等权重统计量</p>
+<div class="formula">$$
+\frac{-1+3.8}{\sqrt2}=1.98&gt;1.96,
+$$</div>
+<p>拒绝原假设；但按实际样本量加权的固定样本 z 是</p>
+<div class="formula">$$
+\frac{\sqrt{100}(-1)+\sqrt1(3.8)}{\sqrt{101}}
+=\frac{-10+3.8}{10.05}=-.617&lt;0.
+$$</div>
+<p>同一批数据，一个说“显著有效”，一个说“方向相反”。这不是数学错误，而是等权重方法在样本量剧烈变化时的代价。</p>
+<h3 id="等权重-p-方法-bauer-köhne">等权重 p 方法：Bauer–Köhne</h3>
+<p>Bauer 和 Köhne (1994) 直接处理 p 值。在原假设下，即使第二阶段样本量根据 $p_1$ 改变，$p_1$ 与 $p_2$ 仍是独立同分布的均匀变量。论证与上面相同：给定 $p_1$，$n_2$ 固定，$p_2$ 的条件分布是均匀的，且不随 $p_1$ 改变。</p>
+<p>他们用 Fisher 组合</p>
+<div class="formula">$$
+-2\ln(p_1p_2),
+$$</div>
+<p>在原假设下服从自由度为 4 的卡方分布。两阶段程序：用 $p_1$ 决定 $n_2$，第二阶段结束时若</p>
+<div class="formula">$$
+-2\ln(p_1p_2)\ge\chi^2_{4,\alpha},
+$$</div>
+<p>则拒绝。若 $-2\ln(p_1)\ge\chi^2_{4,\alpha}$，第二阶段必拒绝，所以可以在第一阶段停止。这就是<strong>等权重 p 方法</strong>。</p>
+<p>它非常灵活：甚至可以在试验中途改变主要终点；在温和条件下，两阶段的 p 值仍是独立均匀。代价是剧烈的设计改动未必能被临床界接受。</p>
+<h3 id="条件错误函数">条件错误函数</h3>
+<p>等权重 z 方法与等权重 p 方法有一个共同结构：在 $(z_1,z_2)$ 平面内取一个固定的拒绝域；即使 $n_2$ 改变，拒绝域不变。把拒绝域写成“给定 $z_1$ 后 $Z_2$ 的边界”：</p>
+<div class="formula">$$
+Z_2\ge c_2(z_1).
+$$</div>
+<p>定义</p>
+<div class="formula">$$
+A(z_1)=P_0(Z_2\ge c_2(z_1))=1-\Phi(c_2(z_1)).
+$$</div>
+<p>$A(z_1)$ 就是<strong>条件错误函数</strong>（conditional error function）：它规定在给定 $z_1$ 时，第二阶段可以花多少Ⅰ 类错误。它满足</p>
+<div class="formula">$$
+0\le A(z_1)\le1,\qquad \int_{-\infty}^{\infty}A(z_1)\phi(z_1)\,dz_1=\alpha.
+$$</div>
+<p>第二个条件保证总Ⅰ 类错误为 $\alpha$。</p>
+<p>对等权重 z 方法，拒绝域是 $(Z_1+Z_2)/\sqrt2&gt;z_\alpha$，即 $Z_2&gt;\sqrt2 z_\alpha-Z_1$，所以</p>
+<div class="formula">$$
+A(z_1)=1-\Phi(\sqrt2 z_\alpha-z_1).
+$$</div>
+<p>对 Bauer–Köhne，拒绝域是 $-2\ln(p_1p_2)\ge\chi^2_{4,\alpha}$。给定 $p_1=1-\Phi(z_1)$，拒绝等价于</p>
+<div class="formula">$$
+p_2\le\frac{\exp(-\chi^2_{4,\alpha}/2)}{p_1},
+$$</div>
+<p>所以</p>
+<div class="formula">$$
+A(z_1)=\min\left\{1,\frac{\exp(-\chi^2_{4,\alpha}/2)}{1-\Phi(z_1)}\right\}.
+$$</div>
+<p>对“圆形”条件错误函数，拒绝域是 $Z_1^2+Z_2^2\ge k^2$，边界是四分之一圆；给定 $z_1$，</p>
+<div class="formula">$$
+A(z_1)=1-\Phi\left(\sqrt{k^2-z_1^2}\right),\qquad |z_1|&lt;k.
+$$</div>
+<p>若 $z_1\ge k$，无论 $Z_2$ 是多少都拒绝，$A=1$；若 $z_1\le-k$，$A=0$。常数 $k$ 由 $\int A\phi=\alpha$ 定出。</p>
+<p>这三种 $A(z_1)$ 的形状不同，代表了不同的“保护重点”：</p>
+<ul>
+<li><strong>线性</strong>（等权重 z）：$z_A=\sqrt2 z_\alpha-z_1$。若 $n_2$ 不变，这是最有力的检验；若 $n_2$ 大幅变化，则可能低效。</li>
+<li><strong>Fisher</strong>（Bauer–Köhne）：对 $p_1$ 很小的情况给很高的条件错误，对 $p_1$ 中等的情况给较低的条件错误；灵活，但在 $z_1$ 很大时几乎必拒绝。</li>
+<li><strong>圆形</strong>：要求 $z_1$ 与 $z_2$ 都比较大，防止“一个阶段极大、另一个阶段很小”的极端；对样本量剧烈变化更稳健。</li>
+</ul>
+<h3 id="条件效能与样本量">条件效能与样本量</h3>
+<p>有了 $A(z_1)$，条件效能很容易算。第二阶段样本量为 $n_2$ 时，</p>
+<div class="formula">$$
+Z_2\sim N\left(\frac{\delta}{\sqrt{2\sigma^2/n_2}},1\right),
+$$</div>
+<p>所以</p>
+<div class="formula">$$
+\mathrm{CP}(n_2,\delta)
+=1-\Phi\left(z_A-\frac{\delta}{\sqrt{2\sigma^2/n_2}}\right),
+\tag{11.12}
+$$</div>
+<p>其中 $z_A$ 是标准正态的上 $A(z_1)$ 分位数，即 $1-\Phi(z_A)=A(z_1)$。要达到条件效能 $1-\beta$，令 (11.12) 等于 $1-\beta$，解得</p>
+<div class="formula">$$
+n_2=\frac{2\sigma^2(z_A+z_\beta)^2}{\delta^2}.
+\tag{11.13}
+$$</div>
+<p>注意 (11.12) 与 (11.13) 正是“在水平 $A(z_1)$ 下做 z 检验”的无条件效能与样本量公式。换句话说，自适应方法把“第二阶段”当成一个独立的、水平为 $A(z_1)$ 的试验；$A(z_1)$ 由第一阶段结果决定，但其积分正好是 $\alpha$。</p>
+<h3 id="纳入监测">纳入监测</h3>
+<p>把等权重 z 方法扩展到 $k$ 次查看：计划在信息量等增量处查看 $k$ 次，指定监测边界 $c_1,\ldots,c_k$。在第 $i$ 阶段拒绝，若</p>
+<div class="formula">$$
+\frac{z_1+\cdots+z_i}{\sqrt i}\ge c_i.
+\tag{11.14}
+$$</div>
+<p>在某次期中分析决定增加样本量、从而改变未来阶段的大小时，只要继续按 (11.14) 等权重组合，程序仍保持水平 $\alpha$。即使查看时点不等距，只要使用原先的加权组合，Ⅰ 类错误也保持。Fisher (1998) 进一步证明：只要当前阶段的权重只依赖此前的 z 分数、不依赖当前 z 分数，这类“自设计”试验就保持正确的Ⅰ 类错误（另见 Shen–Fisher 1999）。本书把注意力限制在“维持原计划权重”的方法。</p>
+<h3 id="例-11-4">例 11.4</h3>
+<p>计划三次查看，每组 100、150、200 例，使用 O’Brien–Fleming 型消耗函数。信息分数 $1/2,3/4,1$ 对应的边界是 2.9626、2.3590、2.0140（与例 11.2 相同）。</p>
+<p>用第一阶段的 z 分数重估第二、第三阶段样本量。假设 $Z_1=.20$，决定把第二、第三阶段都增加到 100/组。若第二阶段数据的 z 分数 $Z_2=.55$，则第二阶段的累积 z 分数为</p>
+<div class="formula">$$
+\sqrt{\frac{100}{150}}Z_1+\sqrt{\frac{50}{150}}Z_2
+=(.8165)(.20)+(.5774)(.55)=.481.
+$$</div>
+<p>注意：虽然第二阶段实际样本量也是 100/组，权重仍是<strong>原计划</strong>的 100 与 50，而不是实际的 100 与 100。因为 $.481&lt;2.3590$，继续到第三次查看。第三次的累积 z 分数是</p>
+<div class="formula">$$
+\sqrt{\frac{100}{200}}Z_1+\sqrt{\frac{50}{200}}Z_2+\sqrt{\frac{50}{200}}Z_3,
+$$</div>
+<p>仍按原计划的 100、50、50 加权，再与 2.0140 比较。</p>
+<p>这个例子说明：自适应方法的“灵活性”不是免费的。样本量可以变，但权重不能跟着变；否则拒绝域就变了，Ⅰ 类错误不再受控。</p>
+<h3 id="优缺点">优缺点</h3>
+<p><strong>优点：</strong></p>
+<ul>
+<li>极大的灵活性。看到 $z_1$ 后，可以根据条件效能、临床意义、成本等因素选 $n_2$；不需要事先规定“对每个可能的 $z_1$ 分别怎么做”的完整规则 $n(z_1)$，只需假设人的决策是 $z_1$ 的可测函数。</li>
+<li>若决定维持原样本量，等权重 z 方法的分析与固定样本 z 检验完全相同，没有额外代价。</li>
+<li>在某些情形下没有替代品：例如公司被收购，新公司只要求证明 20% 的下降而不是 25%；是否加样本量取决于期中结果是否令人鼓舞，只有自适应方法能合法地加。</li>
+</ul>
+<p><strong>缺点：</strong></p>
+<ul>
+<li>一旦样本量改变，z 分数的权重就是次优的。推断不是基于充分统计量，因而损失效率（Jennison–Turnbull 2003）。</li>
+<li>Tsiatis 和 Mehta (2003) 证明：若自适应设计的最终样本量可取 $K$ 个值之一，则存在一个成组序贯设计，在自适应设计的每个可能样本量处都查看，效率更高。若 $K=200$，成组序贯设计要查看 200 次，通常不切实际；但这个比较假设最大样本量固定，而自适应设计的要旨恰恰是不必预先规定最大样本量。</li>
+<li>样本量与原先计划相差越大，效率损失越严重；极端情形下等权重方法可能给出与固定样本 z 相反的结论。</li>
+<li>可能被用来检出小于最小临床相关差别的效应；这是伦理担忧，不只是统计问题。</li>
+</ul>
+<p>作者用一段轶事形容“给定一个设计，总能找到一个更有效的设计；再给定那个设计，又能通过加样本量提高效能”的无穷上溯：Frank Proschan（Michael Proschan 的父亲）求职时，政府写信问“如果我们提供你一个统计学家职位，年薪……，你愿意接受吗？”他看出这不是聘约，而是试探，于是回敬：“如果我愿意——如果真有职位提供的话——接受这个职位，你们愿意提供吗？”预先规定最大样本量也是如此：说自己愿意考虑直到 1,000 例、却绝不愿意考虑 1,001 例，真的合理吗？</p>
+<p>作者最终的立场是：<strong>基于治疗效应的样本量方法像抗抑郁药：最好用不上，但真要用时，效果也相当好。</strong>等权重 z 方法允许小幅增加样本量而不付出代价；若样本量不变，最终检验与固定样本 t 相同。在某些情形下，条件效能比无条件效能更重要，这时自适应方法没有替代品。</p>
+<h3 id="方法对照">方法对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>拒绝域</th>
+  <th>Ⅰ 类错误</th>
+  <th>灵活性</th>
+  <th>效率</th>
+  <th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>朴素自适应</td>
+  <td>按实际样本量加权</td>
+  <td>可膨胀到 $\alpha+e^{-z_\alpha^2/2}/4$</td>
+  <td>高</td>
+  <td>差</td>
+  <td>不推荐</td>
+</tr>
+<tr>
+  <td>等权重 z</td>
+  <td>$(Z_1+Z_2)/\sqrt2&gt;z_\alpha$</td>
+  <td>精确 $\alpha$</td>
+  <td>中</td>
+  <td>样本量不变时最优</td>
+  <td>小幅加样本量</td>
+</tr>
+<tr>
+  <td>Bauer–Köhne</td>
+  <td>$-2\ln(p_1p_2)\ge\chi^2_{4,\alpha}$</td>
+  <td>精确 $\alpha$</td>
+  <td>很高（可换终点）</td>
+  <td>中</td>
+  <td>设计大改</td>
+</tr>
+<tr>
+  <td>圆形条件错误</td>
+  <td>$Z_1^2+Z_2^2\ge k^2$</td>
+  <td>精确 $\alpha$</td>
+  <td>中</td>
+  <td>对大幅变化稳健</td>
+  <td>防止极端样本量</td>
+</tr>
+<tr>
+  <td>成组序贯</td>
+  <td>预先固定的边界</td>
+  <td>精确 $\alpha$</td>
+  <td>低（最大样本量固定）</td>
+  <td>高</td>
+  <td>能预先规定最大样本量</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-6-小结-两条路线怎么选">11.6 小结：两条路线怎么选</h2>
+<h3 id="两条路线">两条路线</h3>
+<p>本章的路线可以压成一张图：</p>
+<ol>
+<li><strong>只看滋扰参数</strong>（方差、对照率、总体事件率）。因为滋扰参数与疗效估计独立（连续）或渐近独立（二分类总体率），改样本量后通常可以把最终数据当作“样本量事先固定”来分析。方法包括 Stein、朴素 t、限制 t、盲态重估。争议小，是作者推荐的主线。</li>
+<li><strong>同时看治疗效应</strong>。样本量与疗效估计相关，固定样本检验失效；必须在 $(z_1,z_2)$ 平面内固定拒绝域，或等价地固定条件错误函数。等权重 z、Bauer–Köhne、圆形条件错误都属于这一类。灵活，但效率有代价；用得好是工具，用不好是陷阱。</li>
+</ol>
+<h3 id="实践清单">实践清单</h3>
+<ul>
+<li>先问：我要改样本量，是因为<strong>方差/事件率</strong>估错了，还是因为<strong>疗效</strong>看起来比预期小/大？前者优先用滋扰参数方法；后者才考虑基于治疗效应的方法。</li>
+<li>若用滋扰参数方法：优先盲态重估；若必须非盲，明确记录谁看到了什么，并预设重估规则。</li>
+<li>若用 Stein：记住它保证无条件效能，但不保证条件Ⅰ 类错误；方差可能漂移时不要用。</li>
+<li>若用朴素 t 或限制 t：明确最终检验的自由度与方差来源；限制设计只能增不能减。</li>
+<li>若用二分类非盲重估：用<strong>总体事件比例</strong>而不是对照比例；注意 $(\hat\delta_1,n)$ 的负相关。</li>
+<li>若用基于治疗效应的方法：先选条件错误函数，再算条件效能与 $n_2$；不要按实际样本量重新加权。</li>
+<li>若加样本量后还要监测：保持原计划的权重或使用 (11.14)；监测边界要在改样本量之前定好。</li>
+<li>报告时写清：原计划样本量、内部预试验时点、重估规则、实际样本量、最终检验的自由度与方差来源、是否破盲、实际Ⅰ 类错误（若可算）。</li>
+</ul>
+<hr />
+<h2 id="交互图-11-1-两阶段自适应设计的拒绝域与条件效能">交互图 11.1　两阶段自适应设计的拒绝域与条件效能</h2>
+<p>下面的图把 11.5 节的核心关系放在一起。上图是 $(z_1,z_2)$ 平面内的三条拒绝边界：等权重 z（线性）、Bauer–Köhne（Fisher 组合）、圆形条件错误。下图是给定 $z_1$ 时，条件效能随 $n_2/n_1$ 的变化。拖动 $z_1$、$z_2$、$n_2/n_1$ 与标准化效应 $d=\delta/\sqrt{2\sigma^2/n_1}$，观察三种方法的条件错误、拒绝判断与所需样本量如何不同。</p>
+<p><div class="viz" data-viz id="viz-11-adaptive">
+  <div class="viz-head">
+    <p class="viz-title">交互图 11.1　两阶段自适应设计的拒绝域与条件效能</p>
+    <p class="viz-sub">单侧 $\alpha=.025$。上图：三条条件错误函数诱导的拒绝边界；点 $(z_1,z_2)$ 为当前结果。下图：条件效能 $\mathrm{CP}(n_2,\delta)=1-\Phi(z_A-d\sqrt{n_2/n_1})$。默认 $z_1=1.0$、$z_2=2.0$、$n_2/n_1=2$、$d=1.0$。<strong>教学构造，边界与条件效能由 R 复算。</strong></p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v11-z1">第一阶段 z 分数 $z_1$</label>
+        <input id="v11-z1" type="range" min="-1" max="3" step="0.01" value="1.00">
+        <output id="v11-z1-out">1.00</output>
+      </div>
+      <div class="ctl">
+        <label for="v11-z2">第二阶段 z 分数 $z_2$</label>
+        <input id="v11-z2" type="range" min="-1" max="4" step="0.01" value="2.00">
+        <output id="v11-z2-out">2.00</output>
+      </div>
+      <div class="ctl">
+        <label for="v11-r">样本量比 $n_2/n_1$</label>
+        <input id="v11-r" type="range" min="0.5" max="15" step="0.1" value="2">
+        <output id="v11-r-out">2.0</output>
+      </div>
+      <div class="ctl">
+        <label for="v11-d">标准化效应 $d$</label>
+        <input id="v11-d" type="range" min="0.4" max="2" step="0.01" value="1.00">
+        <output id="v11-d-out">1.00</output>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:18px">
+      <div>
+        <p class="viz-mini-title">拒绝域：给定 $z_1$，$z_2$ 至少多大才拒绝</p>
+        <div id="v11-region" class="chart-scroll"></div>
+      </div>
+      <div>
+        <p class="viz-mini-title">条件效能随 $n_2/n_1$ 的变化</p>
+        <div id="v11-cp" class="chart-scroll"></div>
+      </div>
+    </div>
+    <div class="viz-readout prose" id="v11-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>等权重 z（线性）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>Bauer–Köhne（Fisher）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>圆形条件错误</span>
+      <span class="item"><span class="swatch" style="background:var(--danger)"></span>当前点</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const Z1 = document.getElementById("v11-z1");
+  const Z2 = document.getElementById("v11-z2");
+  const R = document.getElementById("v11-r");
+  const D = document.getElementById("v11-d");
+  const Z1O = document.getElementById("v11-z1-out");
+  const Z2O = document.getElementById("v11-z2-out");
+  const RO = document.getElementById("v11-r-out");
+  const DO = document.getElementById("v11-d-out");
+  const READOUT = document.getElementById("v11-readout");
+
+  const ALPHA = 0.025;
+  const ZA = 1.959964;
+  const CHI4 = 11.14329;          // qchisq(.975, 4), R
+  const K = 2.447746;             // sqrt(2*log(1/(2*alpha))), R
+  const C = Math.exp(-CHI4 / 2);
+
+  function fmt(x, d) { return (x < 0 ? "−" : "") + Math.abs(x).toFixed(d); }
+  function pct(x) { return (100 * x).toFixed(1) + "%"; }
+
+  function Aeq(z) { return 1 - Monitor.pnorm(Math.sqrt(2) * ZA - z); }
+  function Abk(z) {
+    const p1 = 1 - Monitor.pnorm(z);
+    return Math.min(1, C / p1);
+  }
+  function Acirc(z) {
+    if (z >= K) return 1;
+    if (z <= -K) return 0;
+    return 1 - Monitor.pnorm(Math.sqrt(K * K - z * z));
+  }
+  function bEq(z) { return Math.sqrt(2) * ZA - z; }
+  function bBk(z) {
+    const a = Abk(z);
+    return a >= 1 ? -Infinity : Monitor.qnorm(1 - a);
+  }
+  function bCirc(z) {
+    if (z >= K) return -Infinity;
+    if (z <= -K) return Infinity;
+    return Math.sqrt(K * K - z * z);
+  }
+
+  function drawRegion() {
+    const host = document.getElementById("v11-region");
+    const cs = new Monitor.Chart(host, {
+      height: 360,
+      margin: { top: 18, right: 22, bottom: 48, left: 56 },
+      xLabel: "第一阶段 z 分数 z₁",
+      yLabel: "第二阶段 z 分数 z₂",
+      xDomain: [-1, 3.2], yDomain: [-1, 4],
+      xTickValues: [-1, 0, 1, 2, 3],
+      yTickValues: [-1, 0, 1, 2, 3, 4],
+      yFormat: function (v) { return String(v); },
+      xFormat: function (v) { return String(v); },
+    });
+    cs.setScales([-1, 3.2], [-1, 4]).axes();
+    cs.hline(0, { color: "var(--line-strong)", dash: "3 4" });
+    cs.vline(0, { color: "var(--line-strong)", dash: "3 4" });
+
+    function clip(points) {
+      return points.filter(function (p) { return p[1] >= -1 && p[1] <= 4; });
+    }
+
+    // Equally weighted z: straight line.
+    const eq = [];
+    for (let i = 0; i <= 80; i++) {
+      const x = -1 + 4.2 * i / 80;
+      eq.push([x, bEq(x)]);
+    }
+    cs.line(clip(eq), { color: "var(--series-1)", width: 2.6 });
+
+    // Bauer-Kohne: monotone decreasing; stop when it leaves the plot.
+    const bk = [];
+    for (let i = 0; i <= 160; i++) {
+      const x = -1 + 4.2 * i / 160;
+      const y = bBk(x);
+      if (y < -1 || y > 4) continue;
+      bk.push([x, y]);
+    }
+    cs.line(bk, { color: "var(--series-3)", width: 2.2, dash: "8 4" });
+
+    // Circular: quarter circle, then a vertical line at z1 = K.
+    const ci = [];
+    for (let i = 0; i <= 160; i++) {
+      const x = -1 + (K + 1) * i / 160;
+      const y = bCirc(x);
+      if (y >= -1 && y <= 4) ci.push([x, y]);
+    }
+    cs.line(ci, { color: "var(--series-4)", width: 2.2, dash: "2 4" });
+    cs.vline(K, { color: "var(--series-4)", dash: "2 4" });
+    cs.label(K - 0.02, 3.75, "z₁ ≥ k：必拒绝", { color: "var(--series-4)", anchor: "end" });
+
+    // Current point.
+    const z1 = Number(Z1.value), z2 = Number(Z2.value);
+    cs.dots([[z1, z2]], { color: "var(--danger)", r: 5.5 });
+
+    cs.label(0.15, 3.25, "等权重 z", { color: "var(--series-1)" });
+    cs.label(2.00, 1.18, "Bauer–Köhne", { color: "var(--series-3)" });
+    cs.label(-0.90, 2.05, "圆形", { color: "var(--series-4)" });
+  }
+
+  function drawCP() {
+    const host = document.getElementById("v11-cp");
+    const cs = new Monitor.Chart(host, {
+      height: 330,
+      margin: { top: 18, right: 22, bottom: 48, left: 56 },
+      xLabel: "样本量比 n₂/n₁",
+      yLabel: "条件效能",
+      xDomain: [0.5, 15], yDomain: [0, 1],
+      xTickValues: [0.5, 2, 4, 6, 8, 10, 12, 15],
+      yTickValues: [0, 0.2, 0.4, 0.6, 0.8, 1],
+      yFormat: function (v) { return v.toFixed(1); },
+      xFormat: function (v) { return v.toFixed(1); },
+    });
+    cs.setScales([0.5, 15], [0, 1]).axes();
+    cs.hline(0.8, { color: "var(--line-strong)", dash: "5 4", label: "80%" });
+
+    const z1 = Number(Z1.value), d = Number(D.value);
+    const methods = [
+      { A: Aeq, color: "var(--series-1)", width: 2.6, dash: null },
+      { A: Abk, color: "var(--series-3)", width: 2.2, dash: "8 4" },
+      { A: Acirc, color: "var(--series-4)", width: 2.2, dash: "2 4" },
+    ];
+    for (const m of methods) {
+      const a = m.A(z1);
+      const zA = Monitor.qnorm(1 - a);
+      const pts = [];
+      for (let i = 0; i <= 120; i++) {
+        const r = 0.5 + 14.5 * i / 120;
+        const cp = 1 - Monitor.pnorm(zA - d * Math.sqrt(r));
+        pts.push([r, cp]);
+      }
+      cs.line(pts, { color: m.color, width: m.width, dash: m.dash });
+    }
+
+    const rNow = Number(R.value);
+    cs.vline(rNow, { color: "var(--ink-3)", dash: "4 4" });
+    for (const m of methods) {
+      const a = m.A(z1);
+      const zA = Monitor.qnorm(1 - a);
+      const cp = 1 - Monitor.pnorm(zA - d * Math.sqrt(rNow));
+      cs.dots([[rNow, cp]], { color: m.color, r: 4.5 });
+    }
+  }
+
+  function readout() {
+    const z1 = Number(Z1.value), z2 = Number(Z2.value);
+    const r = Number(R.value), d = Number(D.value);
+    const aeq = Aeq(z1), abk = Abk(z1), aci = Acirc(z1);
+    const rejEq = z2 >= bEq(z1);
+    const rejBk = z2 >= bBk(z1);
+    const rejCi = z2 >= bCirc(z1);
+    const cpEq = 1 - Monitor.pnorm(Monitor.qnorm(1 - aeq) - d * Math.sqrt(r));
+    const cpBk = 1 - Monitor.pnorm(Monitor.qnorm(1 - abk) - d * Math.sqrt(r));
+    const cpCi = 1 - Monitor.pnorm(Monitor.qnorm(1 - aci) - d * Math.sqrt(r));
+    const zAeq = Monitor.qnorm(1 - aeq);
+    const r80 = Math.pow((zAeq + Monitor.qnorm(0.8)) / d, 2);
+
+    READOUT.innerHTML =
+      "<p><strong>当前点</strong>：$z_1=" + fmt(z1, 2) + "$，$z_2=" + fmt(z2, 2) +
+      "$。条件错误：等权重 $A=" + fmt(aeq, 4) + "$，Bauer–Köhne $A=" + fmt(abk, 4) +
+      "$，圆形 $A=" + fmt(aci, 4) + "$。</p>" +
+      "<p><strong>拒绝判断</strong>：等权重 " + (rejEq ? "<strong>拒绝</strong>" : "不拒绝") +
+      "；Bauer–Köhne " + (rejBk ? "<strong>拒绝</strong>" : "不拒绝") +
+      "；圆形 " + (rejCi ? "<strong>拒绝</strong>" : "不拒绝") + "。</p>" +
+      "<p><strong>条件效能</strong>（$n_2/n_1=" + fmt(r, 1) + "$，$d=" + fmt(d, 2) +
+      "$）：等权重 " + pct(cpEq) + "，Bauer–Köhne " + pct(cpBk) +
+      "，圆形 " + pct(cpCi) + "。等权重法达到 80% 条件效能需 $n_2/n_1=" +
+      fmt(r80, 2) + "$。</p>" +
+      "<p class=\"muted\">提示：把 $n_2/n_1$ 调到 1，等权重 z 方法与固定样本 z 检验相同；把 $n_2/n_1$ 调得很大，观察等权重法为什么可能低效。</p>";
+    if (window.renderMathIn) window.renderMathIn(READOUT);
+  }
+
+  function drawAll() {
+    Z1O.textContent = Number(Z1.value).toFixed(2);
+    Z2O.textContent = Number(Z2.value).toFixed(2);
+    RO.textContent = Number(R.value).toFixed(1);
+    DO.textContent = Number(D.value).toFixed(2);
+    drawRegion();
+    drawCP();
+    readout();
+  }
+
+  for (const el of [Z1, Z2, R, D]) {
+    el.addEventListener("input", drawAll);
+  }
+  (window.__viz = window.__viz || []).push(drawAll);
+})();
+</script>
+</p>
+<p>图 11.1 的读法：</p>
+<ol>
+<li><strong>三条边界的形状不同。</strong> 等权重 z 是一条斜线 $z_2=\sqrt2 z_\alpha-z_1$：第一阶段强，第二阶段可以弱；反之亦然。Bauer–Köhne 在 $z_1$ 很大时几乎必拒绝，在 $z_1$ 中等时比等权重更严。圆形要求 $z_1^2+z_2^2$ 足够大，防止一个阶段极大、另一个阶段极小。</li>
+<li><strong>条件错误函数是边界的高度。</strong> 固定 $z_1$，边界越低，$A(z_1)$ 越大，第二阶段可花的 α 越多。三种方法在 $z_1=0$ 附近的条件错误都在 .003–.008 之间；在 $z_1=2$ 附近，等权重给 .220，Bauer–Köhne 给 .167，圆形只给 .079。</li>
+<li><strong>条件效能取决于 $z_A$ 与 $n_2$。</strong> 同样的 $n_2/n_1$，条件错误越大，$z_A$ 越小，条件效能越高。但条件错误大也意味着更容易拒绝；天下没有免费的午餐。</li>
+<li><strong>等权重法在 $n_2/n_1=1$ 时与固定样本 z 相同。</strong> 这是它“不改变样本量就没有代价”的含义。若 $n_2/n_1$ 远离 1，权重就次优；图下方的条件效能曲线会显示，等权重法要达到同样的条件效能，可能需要更大的 $n_2$（或更小，取决于 $z_1$）。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 11.1　标准差估错</div>
+<p>某试验按 $\sigma=10$ 设计。(a) 若真实 $\sigma=12$，样本量要乘多少？(b) 若真实 $\sigma=13$，乘多少？(c) 若真实 $\sigma=9$，乘多少？(d) 解释为什么样本量对标准差估错如此敏感。</p>
+<details><summary>展开答案</summary>
+<p>(a) $n\propto\sigma^2$，$(12/10)^2=1.44$，增加 44%。(b) $(13/10)^2=1.69$，增加 69%。(c) $(9/10)^2=.81$，减少 19%。(d) 因为样本量与方差成正比，而方差是标准差的平方；标准差 20% 的误差在方差上是 44% 的误差。二分类结局同理：固定相对下降时，绝对差随对照率变化，样本量与绝对差的平方成反比。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.2　Stein 样本量</div>
+<p>用例 11.1 的设定，但内部预试验的合并方差是 $s_1^2=169$（而不是 144），$s_1=13$。自由度仍为 140，$t_{.025,140}=1.977$、$t_{.20,140}=.844$。求 (a) Stein 样本量 $n$；(b) 还需要对照组与治疗组各多少例；(c) 与书中的 92/组相比，样本量增加了多少？</p>
+<details><summary>展开答案</summary>
+<p>(a) $n=2(169)(1.977+.844)^2/25=2(169)(7.952)/25=107.5$，向上取整 108/组。(b) 对照组还需 $108-70=38$ 例，治疗组还需 $108-72=36$ 例。(c) 比 92/组多 16/组，总样本量多 32 例。方差从 144 涨到 169（标准差 12→13），样本量按平方比例增加，约 $169/144=1.174$，即 17.4%。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.3　条件Ⅰ 类错误</div>
+<p>在书中的小样本例子（$\sigma=1$、$\delta=1$、80% 效能、$n_1=5$）中：(a) 验证 $s_1\le.495$ 时不需要额外观测；(b) 验证书中的下界 .25；(c) 解释为什么 .25 是下界而不是精确值；(d) 若精确积分给出 .324，这与“无条件Ⅰ 类错误 .05”矛盾吗？</p>
+<details><summary>展开答案</summary>
+<p>(a) 由 (11.2)，$2s_1^2(2.306+.889)^2\le5$，即 $s_1^2\le5/(2\cdot3.195^2)=.2448$，$s_1\le.495$。(b) 条件错误 $\ge2\{1-\Phi(2.306\sqrt{2(.495)^2/5})\}=2\{1-\Phi(1.141)\}=.254$。(c) 推导中把 $s_1$ 换成了最大值 .495；$s_1$ 越小，阈值 $2.306s_1$ 越低，拒绝概率越高，所以用最大值得到的是下界。精确值要对 $s_1$ 的卡方分布积分，约 .324。(d) 不矛盾。无条件 .05 是所有可能样本量上的平均；条件 .324 是“已知样本量恰好为 5”时的错误率。Stein 只保证前者，不保证后者。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.4　Stein 与朴素 t</div>
+<p>用例 11.1 的最终数据：$\bar X_T=-3$、$\bar X_C=1$、$s_1=12$、$s=13.191$、$n_T=94$、$n_C=95$。计算 (a) Stein t 与 p 值；(b) 朴素 t 与 p 值；(c) 哪个更显著？(d) 这个差别说明 Stein 的什么风险？</p>
+<details><summary>展开答案</summary>
+<p>(a) 分母 $\sqrt{144(1/94+1/95)}=1.7467$，$t_S=-4/1.7467=-2.291$，查 $t_{140}$，$p=.023$。(b) 分母 $\sqrt{174(1/94+1/95)}=1.9202$，$t=-2.084$，查 $t_{187}$，$p=.039$。(c) Stein 更显著，因为它用了较小的期中标准差 12；朴素 t 用了较大的最终标准差 13.191。(d) 若试验后期方差变大，Stein 仍用较小的 $s_1$，会高估显著性，Ⅰ 类错误膨胀。这正是反对 Stein 的最强实际理由。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.5　限制 t 的方差</div>
+<p>设 $n_0=142$、$n_1=71$、最终 $n=170$、$s_1^2=144$、最终合并方差 $s^2=169$。用限制 t 的方差公式求 (a) 第二阶段方差估计；(b) $\tilde\sigma^2$；(c) 自由度；(d) 与 $s^2=169$ 比较，为什么更小？</p>
+<details><summary>展开答案</summary>
+<p>(a) 第二阶段方差 $=\{(170-1)(169)-(71-1)(144)\}/(170-71)=(28561-10080)/99=186.68$。(b) $\tilde\sigma^2=(70/141)(144)+(71/141)(186.68)=71.49+93.98=165.47$。(c) $2n_0-2=282$。(d) 因为第一阶段方差 144 低于第二阶段 186.68，受限估计按 $n_0$ 的权重把两者平均，所以低于全部数据的 169；这正是它对“第一阶段方差较小”的修正。若 $n=n_0=142$，受限估计退化为 169。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.6　盲态方差</div>
+<p>设第一阶段 $n_1=71$/组、$s_1^2=144$、$\hat\delta_1=5$、最初假设 $\delta_0=5$。求 (a) 混合方差 $s_{L1}^2$；(b) 盲态方差估计 $\hat s^2$；(c) 比值 $s_{L1}^2/s_1^2$；(d) 效应量 $\hat e_1$，并用 (11.9) 的近似核对比值。</p>
+<details><summary>展开答案</summary>
+<p>(a) 由 (11.7)：$(2n_1-1)s_{L1}^2=n_1\hat\delta_1^2/2+2(n_1-1)s_1^2=71(25)/2+140(144)=887.5+20160=21047.5$，除以 141 得 $s_{L1}^2=149.27$。(b) 由 (11.8)：$\hat s^2=(21047.5-71(25)/2)/(140)=20160/140=144$。当 $\delta_0=\hat\delta_1$ 时，反解精确回到 $s_1^2$。(c) $149.27/144=1.0366$。(d) $\hat e_1=5/12=.4167$；$1+\hat e_1^2/4=1.0434$，与精确比值 1.0366 接近（近似在大 $n_1$ 下更好）。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.7　二分类样本量</div>
+<p>用 (11.10)，90% 效能，双侧 $\alpha=.05$。计算 (a) $p_C=.25$、20% 下降；(b) $p_C=.22$、20% 下降；(c) $p_C=.21$、20% 下降。比较三者，解释为什么对照率越低样本量越大。</p>
+<details><summary>展开答案</summary>
+<p>(a) $p_T=.20$，$n=1463.7\to1464$/组。(b) $p_T=.176$，$n=1721.6\to1722$/组。(c) $p_T=.168$，$n=1824.0\to1824$/组。固定 20% 下降时，绝对差 $.2p_C$ 随 $p_C$ 下降而变小；样本量与绝对差的平方成反比，所以 $p_C$ 越低，样本量越大。高估对照率不是保守，而是让试验效能不足。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.8　盲态二分类</div>
+<p>总体事件比例 $320/998=.321$，假设 $p_T/p_C=.80$。(a) 解出 $p_C,p_T$；(b) 用精确值代入 (11.10) 算 $n$；(c) 用四舍五入到三位小数的 $p_C=.357,p_T=.285$ 算 $n$；(d) 为什么书里是 882，而精确值是 898？</p>
+<details><summary>展开答案</summary>
+<p>(a) $p_C=2(.321)/1.8=.3567$，$p_T=.8(.3567)=.2853$。(b) $n=898.1$。(c) $p_C=.357,p_T=.285$，$n=881.6\to882$。(d) (11.10) 对绝对差非常敏感；把 $p_C,p_T$ 先舍入到三位小数，绝对差从 .07133 变成 .07200，样本量从 898 降到 882。书中用了舍入值。报告时应写清代入的 $p_C,p_T$，并说明舍入影响。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.9　等权重 z 与固定样本 z</div>
+<p>设 $Z_1=.5$、$n_2/n_1=4$、$Z_2=2.0$。(a) 计算等权重统计量 $(Z_1+Z_2)/\sqrt2$；(b) 计算按样本量加权的固定样本 z $(\sqrt{n_1}Z_1+\sqrt{n_2}Z_2)/\sqrt{n_1+n_2}$；(c) 两者在 $\alpha=.05$ 单侧下是否拒绝？(d) 这个例子说明等权重方法的什么问题？</p>
+<details><summary>展开答案</summary>
+<p>(a) $(.5+2)/\sqrt2=1.768&lt;1.96$，不拒绝。(b) $(\sqrt1(.5)+\sqrt4(2))/\sqrt5=(.5+4)/2.236=2.013&gt;1.96$，拒绝。(c) 等权重不拒绝，固定样本拒绝。(d) 当第二阶段远大于第一阶段时，等权重方法给第二阶段过小的权重，损失效率；它控制Ⅰ 类错误，但不保证有力。若样本量不变（$n_2=n_1$），两者相同；样本量变化越大，权重越次优。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.10　条件效能与 $n_2$</div>
+<p>取 $z_1=1$、单侧 $\alpha=.025$、$d=\delta/\sqrt{2\sigma^2/n_1}=1$。(a) 求等权重法的 $A(z_1)$ 与 $z_A$；(b) 求 $n_2/n_1=1,2,4$ 时的条件效能；(c) 求达到 80% 条件效能所需的 $n_2/n_1$；(d) 对圆形条件错误函数重复 (a)–(b) 的 $n_2/n_1=2$，比较两种方法。</p>
+<details><summary>展开答案</summary>
+<p>(a) $A=1-\Phi(\sqrt2(1.96)-1)=1-\Phi(1.772)=.0382$；$z_A=1.772$。(b) $\mathrm{CP}=1-\Phi(1.772-\sqrt r)$：$r=1$ 为 $1-\Phi(.772)=.220$；$r=2$ 为 $1-\Phi(.358)=.360$；$r=4$ 为 $1-\Phi(-.228)=.590$。(c) $1-\Phi(z_A-\sqrt r)=.8$ 给出 $\sqrt r=1.772+.8416=2.614$，$r=6.83$。(d) 圆形 $A=1-\Phi(\sqrt{2.4477^2-1})=1-\Phi(2.234)=.0127$，$z_A=2.234$；$r=2$ 时 $\mathrm{CP}=1-\Phi(2.234-1.414)=1-\Phi(.820)=.206$。圆形在 $z_1=1$ 时更保守，条件效能更低；它用更小的条件错误换取对样本量大幅变化的稳健性。</p>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>adaptive design</td>
+  <td>自适应设计</td>
+  <td>允许根据累积数据改变样本量或其他设计特征的设计</td>
+</tr>
+<tr>
+  <td>sample size reassessment</td>
+  <td>样本量重估</td>
+  <td>用内部预试验或期中数据重新计算所需样本量</td>
+</tr>
+<tr>
+  <td>internal pilot study</td>
+  <td>内部预试验</td>
+  <td>两阶段设计中用于估计滋扰参数的第一阶段</td>
+</tr>
+<tr>
+  <td>nuisance parameter</td>
+  <td>滋扰参数</td>
+  <td>样本量公式中非研究问题本身的参数，如方差、对照率</td>
+</tr>
+<tr>
+  <td>treatment effect</td>
+  <td>治疗效应</td>
+  <td>研究问题本身的参数 $\delta$</td>
+</tr>
+<tr>
+  <td>Stein's method</td>
+  <td>Stein 方法</td>
+  <td>用第一阶段方差定样本量、并在最终 t 中用该方差的兩阶段法</td>
+</tr>
+<tr>
+  <td>Stein t-statistic</td>
+  <td>Stein t 统计量</td>
+  <td>分母用第一阶段合并方差的 t 统计量</td>
+</tr>
+<tr>
+  <td>naive t-test</td>
+  <td>朴素 t 检验</td>
+  <td>用全部数据合并方差、按 $2n-2$ 自由度查表的 t 检验</td>
+</tr>
+<tr>
+  <td>restricted design</td>
+  <td>受限设计</td>
+  <td>最终样本量不小于原计划的设计</td>
+</tr>
+<tr>
+  <td>restricted t-test</td>
+  <td>限制 t 检验</td>
+  <td>用受限方差估计、按 $2n_0-2$ 自由度查表的 t 检验</td>
+</tr>
+<tr>
+  <td>pooled variance</td>
+  <td>合并方差</td>
+  <td>两组样本方差的加权平均</td>
+</tr>
+<tr>
+  <td>lumped variance</td>
+  <td>混合方差</td>
+  <td>忽略分组、对全部观测算的方差</td>
+</tr>
+<tr>
+  <td>blinded sample size reassessment</td>
+  <td>盲态样本量重估</td>
+  <td>不破盲、只用总体方差或总体事件率重估样本量</td>
+</tr>
+<tr>
+  <td>unblinding</td>
+  <td>破盲</td>
+  <td>让研究者知道治疗分配</td>
+</tr>
+<tr>
+  <td>conditional type I error</td>
+  <td>条件Ⅰ 类错误</td>
+  <td>给定实际样本量时的Ⅰ 类错误率</td>
+</tr>
+<tr>
+  <td>unconditional type I error</td>
+  <td>无条件Ⅰ 类错误</td>
+  <td>对所有可能样本量平均后的Ⅰ 类错误率</td>
+</tr>
+<tr>
+  <td>conditional error function</td>
+  <td>条件错误函数</td>
+  <td>$A(z_1)$，给定第一阶段 z 分数时第二阶段可花的 α</td>
+</tr>
+<tr>
+  <td>conditional power</td>
+  <td>条件效能</td>
+  <td>给定当前趋势与假设效应，未来达到显著的概率</td>
+</tr>
+<tr>
+  <td>equally weighted z-method</td>
+  <td>等权重 z 方法</td>
+  <td>用 $(Z_1+Z_2)/\sqrt2$ 的两阶段自适应方法</td>
+</tr>
+<tr>
+  <td>equally weighted p-method</td>
+  <td>等权重 p 方法</td>
+  <td>用 Fisher 组合 $-2\ln(p_1p_2)$ 的两阶段方法</td>
+</tr>
+<tr>
+  <td>Bauer–Köhne procedure</td>
+  <td>Bauer–Köhne 程序</td>
+  <td>等权重 p 方法的代表</td>
+</tr>
+<tr>
+  <td>Fisher combination</td>
+  <td>Fisher 组合</td>
+  <td>$-2\ln(p_1p_2)\sim\chi^2_4$</td>
+</tr>
+<tr>
+  <td>inverse normal method</td>
+  <td>反正态法</td>
+  <td>把阶段 p 值转成 $Z_i=\Phi^{-1}(1-p_i)$ 再组合</td>
+</tr>
+<tr>
+  <td>self-designing trial</td>
+  <td>自设计试验</td>
+  <td>权重只依赖过去 z 分数、不依赖当前 z 分数的自适应试验</td>
+</tr>
+<tr>
+  <td>circular conditional error function</td>
+  <td>圆形条件错误函数</td>
+  <td>拒绝域 $Z_1^2+Z_2^2\ge k^2$ 诱导的 $A(z_1)$</td>
+</tr>
+<tr>
+  <td>linear conditional error function</td>
+  <td>线性条件错误函数</td>
+  <td>等权重 z 方法诱导的 $A(z_1)$</td>
+</tr>
+<tr>
+  <td>positive quadrant test</td>
+  <td>正象限检验</td>
+  <td>拒绝域限制在 $z_1&gt;0,z_2&gt;0$ 的检验</td>
+</tr>
+<tr>
+  <td>overall event proportion</td>
+  <td>总体事件比例</td>
+  <td>两组合并的事件率，用于盲态重估</td>
+</tr>
+<tr>
+  <td>control event proportion</td>
+  <td>对照事件比例</td>
+  <td>对照组的事件率，与疗效估计相关</td>
+</tr>
+<tr>
+  <td>beta prior</td>
+  <td>Beta 先验</td>
+  <td>二分类总体事件率的共轭先验</td>
+</tr>
+<tr>
+  <td>pseudo-data</td>
+  <td>伪数据</td>
+  <td>先验等价于的假想观测</td>
+</tr>
+<tr>
+  <td>variance drift</td>
+  <td>方差漂移</td>
+  <td>试验过程中总体方差发生变化</td>
+</tr>
+<tr>
+  <td>effect size</td>
+  <td>效应量</td>
+  <td>$\delta/\sigma$ 或类似的无量纲效应</td>
+</tr>
+<tr>
+  <td>maximal type I error</td>
+  <td>最大Ⅰ 类错误</td>
+  <td>某类程序在参数空间上的最大错误率</td>
+</tr>
+<tr>
+  <td>sufficient statistic</td>
+  <td>充分统计量</td>
+  <td>包含数据中关于参数全部信息的统计量</td>
+</tr>
+<tr>
+  <td>efficiency</td>
+  <td>效率</td>
+  <td>达到同样效能所需的样本量或信息量</td>
+</tr>
+<tr>
+  <td>group-sequential design</td>
+  <td>成组序贯设计</td>
+  <td>在预先计划的查看时点使用固定边界的监测设计</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 $n_i,Z_i$ 当成累积量。</strong> 本章的 $n_i,Z_i$ 是<strong>阶段</strong>样本量与<strong>阶段</strong> z 分数；累积 z 分数要按 (11.11) 或 (11.14) 自己组合。读错这一点，后面的权重全错。</li>
+<li><strong>Stein 的 t 用最终方差。</strong> Stein 的分母是 $s_1^2$，不是最终的 $s^2$；自由度是 $2(n_1-1)$，不是 $2n-2$。</li>
+<li><strong>把 Stein 的效能保证当成条件保证。</strong> Stein 保证的是无条件效能至少 $1-\beta$；给定实际样本量，条件Ⅰ 类错误可能高得多（例子中约 .32）。</li>
+<li><strong>把书中的 .25 当成精确条件错误。</strong> 它是下界；精确积分约 .324。写报告时应说“至少 .25”或“约 .32”。</li>
+<li><strong>以为朴素 t 是精确 t。</strong> 自适应样本量下 $s^2$ 偏小，$(2n-2)s^2/\sigma^2$ 不是精确卡方，朴素 t 只是近似 t；偏倚小，但不是零。</li>
+<li><strong>忘记限制设计“只能增不能减”。</strong> 限制 t 的 $n\ge n_0$；若重估样本量小于 $n_0$，仍取 $n_0$。方差估计的权重按 $n_0$，不是按实际 $n$。</li>
+<li><strong>在二分类非盲重估中用对照比例。</strong> 对照比例与疗效估计正相关，可能导致样本量与疗效负相关；应优先用<strong>总体事件比例</strong>，它在原假设下与疗效估计不相关（渐近独立）。</li>
+<li><strong>把表 11.5 的“负相关”理解成 $p_{C1}$ 与 $\hat\delta_1$。</strong> 这两者是正相关；负相关的是 $\hat\delta_1$ 与最终样本量 $n$。</li>
+<li><strong>二分类公式用 80% 效能。</strong> 书中的二分类例子用 90% 效能（$z_\beta=1.282$），不是 80%（$z_\beta=.842$）。用错会得到明显偏小的样本量。</li>
+<li><strong>把舍入后的 $p_C,p_T$ 代进公式，却奇怪结果对不上。</strong> (11.10) 对绝对差极敏感；882 与 898 的差别来自三位小数舍入。报告时写清代入值。</li>
+<li><strong>以为等权重 z 方法在任何样本量下都最优。</strong> 它只保证Ⅰ 类错误；样本量变化大时权重次优，可能低效，甚至与固定样本 z 结论相反。</li>
+<li><strong>Bauer–Köhne 用 $\chi^2_2$。</strong> Fisher 组合 $-2\ln(p_1p_2)$ 的零分布是 $\chi^2_4$，不是 $\chi^2_2$；两个 p 值各贡献 2 个自由度。</li>
+<li><strong>把条件错误函数当成固定的 α。</strong> $A(z_1)$ 随 $z_1$ 变；只有它的积分等于 $\alpha$。不同的拒绝域诱导不同的 $A(z_1)$。</li>
+<li><strong>加样本量后按实际样本量重新加权。</strong> 这会改变拒绝域，破坏Ⅰ 类错误；应保持原计划权重（11.14），或使用预先指定的条件错误函数。</li>
+<li><strong>以为自适应方法总比成组序贯好。</strong> Tsiatis–Mehta 表明，在固定最大样本量的比较下，成组序贯可以更有效；自适应方法的优势是灵活性，不是效率。</li>
+<li><strong>忘记盲态重估的最终检验仍是固定样本 t。</strong> 混合方差只用来定样本量；末次分析不换成一个“精确”的盲态 t，分布也不是精确 t。</li>
+<li><strong>把“方差漂移”当成小事。</strong> 若第二阶段方差明显变大，Stein 反保守；这是临床上不推荐 Stein 的主要原因之一。</li>
+<li><strong>在监测与样本量重估之间顺序混乱。</strong> 应先定样本量、再按新样本量安排查看；监测边界要在改样本量之前用原计划信息分数算好。</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">#</th>
+  <th>位置</th>
+  <th>问题</th>
+  <th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td>译本 <code>chapter15.html</code> 文件头与公式旁</td>
+  <td>译本标注的“原书第 A–B 页”和 <code>p.N</code> 是 PDF 物理页，不是印刷页；本章印刷页为 185–212（PDF 198–225）</td>
+  <td>教程一律用印刷页；PDF = 印刷页 + 13</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>11.2.1 节（印刷页 190–191）</td>
+  <td>书中把条件Ⅰ 类错误写成“is”，但推导链用的是“≥”，最后得到 .25；.25 是下界，不是精确值</td>
+  <td>教程明确标注 .25 为下界，并给出精确积分 .324 与模拟 .331；列入易错点</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td>例 11.1（印刷页 189–190）</td>
+  <td>书中计划样本量写作 142/组；按 (11.1) 复算为 141.28，向上取整 142</td>
+  <td>教程写 141.28→142，说明取整</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td>例 11.1（印刷页 190）</td>
+  <td>书中朴素 t 的 p 值写作 .039；复算为 .0385</td>
+  <td>教程写 .039（书中）与 .0385（复算），说明舍入</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td>11.2.3 节（印刷页 193–195）</td>
+  <td>表 11.2–11.4 来自 Wittes 等 (1999)，是数值积分/模拟结果；书中未给逐格算法</td>
+  <td>教程转录表 11.2 全文、表 11.3/11.4 摘录，并用一个 5 万次模拟场景（Ⅰ 类错误 .0502）做定性复核；不声称逐格复算</td>
+</tr>
+<tr>
+  <td style="text-align:right">6</td>
+  <td>11.3.1 节（印刷页 201–202）</td>
+  <td>盲态二分类例子：书中用 $p_C=.357,p_T=.285$ 得 882/组；按精确解 $p_C=.3567,p_T=.2853$ 得 898/组</td>
+  <td>教程同时给出 882（书中舍入值）与 898（精确值），说明 (11.10) 对绝对差敏感</td>
+</tr>
+<tr>
+  <td style="text-align:right">7</td>
+  <td>例 11.2（印刷页 196–197）</td>
+  <td>书中边界 2.9626、2.3590、2.0140；复算第三值为 2.0141</td>
+  <td>教程按书中值引用，并注明复算差 .0001，属数值积分/舍入</td>
+</tr>
+<tr>
+  <td style="text-align:right">8</td>
+  <td>例 11.2（印刷页 197）</td>
+  <td>书中重估样本量 227/组；按公式 $2(1.3)^2(3.2711)^2/.4^2=226.04$，向上取整 227</td>
+  <td>教程写 226.04→227，说明取整</td>
+</tr>
+<tr>
+  <td style="text-align:right">9</td>
+  <td>表 11.5（印刷页 211）</td>
+  <td>“负相关”一行容易被读成 $p_{C1}$ 与 $\hat\delta_1$ 负相关；实际是 $\hat\delta_1$ 与最终样本量 $n$ 负相关</td>
+  <td>教程明确解释：$p_{C1}$ 与 $\hat\delta_1$ 正相关，$n$ 随 $p_{C1}$ 下降，故 $\hat\delta_1$ 与 $n$ 负相关</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td>11.5.2 节（印刷页 209–210）</td>
+  <td>书中“实际Ⅰ 类错误可高达 $\alpha+\exp(-z_\alpha^2/2)/4$”是上界；单侧 .05 时复算 .1146，书中说“more than doubled”，与 .1146 一致（大于 .10）</td>
+  <td>教程给出 .1146，并说明这是上界而非典型值</td>
+</tr>
+<tr>
+  <td style="text-align:right">11</td>
+  <td>11.1 节（印刷页 185–186）</td>
+  <td>书中说“recent advances”与“作者更关注滋扰参数”是观点性材料，不是可复算的定理</td>
+  <td>教程按“作者观点”标注</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出基于滋扰参数与基于治疗效应的自适应方法各看什么、争议大小。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出本章的记号约定：$n_i,Z_i$ 是阶段量，$n,Z$ 是总量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么标准差估大 20% 会让样本量增加 44%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能陈述结论 11.1，并用它解释 Stein t 的精确 t 分布。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Stein 样本量 (11.2)、t 统计量 (11.3)、效能保证 (11.4)、置信区间 (11.5)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算例 11.1 的 142、92、$t_S=-2.291$、$p=.023$、朴素 $t=-2.084$、$p=.039$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 Stein 的效能与真实方差无关。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Stein 的三条批评，并解释条件Ⅰ 类错误。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分书中的下界 .25 与精确积分 .324。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出朴素 t 的方差偏小机制（小方差被保留、大方差被稀释）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出限制 t 的方差估计与自由度 $2n_0-2$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能比较 Stein、朴素 t、限制 t 的方差来源、自由度、效能保证与稳健性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 Zucker 等的排序：Stein 至少不逊于上帝 z，朴素 t 介于两者之间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算例 11.2 的 134、227、2.9626/2.3590/2.0140、.003/.018/.044。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出混合方差恒等式 (11.7) 与盲态方差估计 (11.8)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么只告诉方差也会泄露疗效（通过混合方差反推）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 (11.9) 的比值，并说明效应量 1/3 时混合方差只大不到 3%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算二分类样本量 1464/1722/1824/882。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释对照比例与疗效估计正相关、$\hat\delta_1$ 与 $n$ 负相关。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能陈述结论 11.2，并解释“不相关但渐近独立”。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Beta 先验的“伪数据”解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出朴素自适应方法的Ⅰ 类错误上界，并复算单侧 .05 的 .1146。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出等权重 z 统计量 (11.11)，并证明 $Z_1,Z_2$ 在原假设下独立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Bauer–Köhne 的 Fisher 组合与 $\chi^2_4$ 拒绝域。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出条件错误函数 $A(z_1)$ 的定义与积分条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出条件效能 (11.12) 与样本量 (11.13)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释线性、Fisher、圆形三种条件错误函数的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算例 11.4 的累积 z 分数 .481。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出自适应方法的优缺点，以及 Tsiatis–Mehta 比较的前提。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释“抗抑郁药”比喻的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能根据问题类型选择：滋扰参数方法、盲态重估、等权重 z、Bauer–Köhne、成组序贯。</li>
+</ul>
+<hr />
+<h2 id="下一讲">下一讲</h2>
+<p>第 12 章收束全书，讲前面没有涵盖的主题：连续序贯边界、其他成组序贯边界、反向随机缩短、多臂试验、等效/非劣效设计、重复置信区间。它不再引入新的监测框架，而是把前面各章的工具放进更广的设计空间，并指出哪些问题本书没有解决。读完第 11 章，你已经看到“监测”与“自适应”是同一枚硬币的两面：都在用累积数据改变设计，但一个改变“何时停”，一个改变“招多少”。第 12 章会把这枚硬币再翻几次。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="10-bayesian-monitoring.html"><span>上一章</span>10 · 贝叶斯监测</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>12 · 未涵盖的主题（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael A. Proschan、K.K. Gordon Lan、Janet Turk Wittes，
+      <em>Statistical Monitoring of Clinical Trials: A Unified Approach</em>（Springer，2006）编写。
+      中文讲解、交互图与练习为教学增补。原书是三位作者的专著，全书围绕一条论证线展开：
+      <strong>多数监测方法共享布朗运动这一数学框架</strong>；教程顺着这条线讲，并在原书立场之外明确标注教学补充。
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

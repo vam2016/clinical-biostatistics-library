@@ -1,0 +1,121 @@
+Complete genotype: 324 ; groups
+
+ WM  WW 
+ 65 259 
+y
+  0   1   2 
+104 113 107 
+
+Likelihood vs derivative of CIF / S: CS maximum log error 3.954383e-10
+Likelihood vs derivative of CIF / S: M maximum log error 3.423013e-10
+Likelihood vs derivative of CIF / S: FS maximum log error 3.109601e-10
+
+MODEL CS acceptance: 0.263 0.259 0.245 0.227 
+          model parameter        mean          SD        lower       upper
+lambda1_1    CS lambda1_1  0.01597003 0.004583352  0.008419516  0.02640908
+lambda1_2    CS lambda1_2  0.06877833 0.011182013  0.048527628  0.09252109
+lambda1_3    CS lambda1_3  0.11561174 0.018240813  0.082809125  0.15389980
+lambda1_4    CS lambda1_4  0.13332449 0.031579156  0.077772914  0.19915110
+beta1        CS     beta1 -1.24394612 0.305383887 -1.882981419 -0.68878401
+lambda2_1    CS lambda2_1  0.02814839 0.005823453  0.018229618  0.04087368
+lambda2_2    CS lambda2_2  0.07026918 0.010964454  0.050448327  0.09374255
+lambda2_3    CS lambda2_3  0.06248676 0.012459172  0.040505003  0.08905364
+lambda2_4    CS lambda2_4  0.06077563 0.019145768  0.029658397  0.10437026
+beta2        CS     beta2 -0.28947254 0.243853029 -0.787691514  0.16880796
+              Rhat      ESS
+lambda1_1 1.002362 2044.309
+lambda1_2 1.003185 2107.284
+lambda1_3 1.000958 2137.085
+lambda1_4 1.004610 2061.093
+beta1     1.002618 1939.466
+lambda2_1 1.002027 1967.199
+lambda2_2 1.001673 2179.015
+lambda2_3 1.002193 2015.703
+lambda2_4 1.001013 2184.406
+beta2     1.000268 2050.045
+
+MODEL M acceptance: 0.23 0.237 0.259 0.233 
+          model parameter        mean         SD       lower       upper
+lambda1_1     M lambda1_1  0.03020080 0.00899865  0.01541297  0.05000766
+lambda1_2     M lambda1_2  0.13329871 0.02479306  0.08875964  0.18700107
+lambda1_3     M lambda1_3  0.23192264 0.04948438  0.14521134  0.33633762
+lambda1_4     M lambda1_4  0.46559783 0.22569270  0.15622737  1.00767988
+beta1         M     beta1 -0.95038210 0.49016524 -1.90331774 -0.02596926
+lambda2_1     M lambda2_1  0.05795654 0.01285137  0.03583766  0.08631213
+lambda2_2     M lambda2_2  0.14678753 0.02841176  0.10151219  0.21119821
+lambda2_3     M lambda2_3  0.12980140 0.03699155  0.07669543  0.22250549
+lambda2_4     M lambda2_4  0.10085035 0.04744170  0.04354617  0.22970595
+beta2         M     beta2 -0.49069505 0.32427855 -1.13657441  0.16946823
+phi0          M      phi0  0.02986711 0.19208398 -0.31330930  0.44272372
+phi1          M      phi1 -0.71276430 0.49596721 -1.64988555  0.26336649
+              Rhat      ESS
+lambda1_1 1.002623 1556.568
+lambda1_2 1.003774 1513.380
+lambda1_3 1.001026 1312.802
+lambda1_4 1.001595 1331.422
+beta1     1.001495 2219.306
+lambda2_1 1.002490 1610.213
+lambda2_2 1.002189 1099.999
+lambda2_3 1.002456 1059.437
+lambda2_4 1.001365 1071.981
+beta2     1.003784 1262.300
+phi0      1.001545 1042.484
+phi1      1.004626 1693.434
+
+MODEL FS acceptance: 0.234 0.204 0.244 0.207 
+             model    parameter        mean          SD        lower
+lambda1_1       FS    lambda1_1  0.01513749 0.004219363  0.008018002
+lambda1_2       FS    lambda1_2  0.05616504 0.009014943  0.040247001
+lambda1_3       FS    lambda1_3  0.06733520 0.010116041  0.049119096
+lambda1_4       FS    lambda1_4  0.04958224 0.011133471  0.030236540
+beta1           FS        beta1 -1.02041429 0.290439131 -1.608109752
+lambda2_1       FS    lambda2_1  0.06570400 0.014893581  0.040795696
+lambda2_2       FS    lambda2_2  0.17189984 0.033219704  0.115206242
+lambda2_3       FS    lambda2_3  0.16536027 0.047888434  0.094299627
+lambda2_4       FS    lambda2_4  0.13330643 0.059381362  0.053084120
+beta2           FS        beta2 -0.84551506 0.270727368 -1.395591438
+lambda1_tail    FS lambda1_tail  0.10371361 0.075817226  0.005089095
+                   upper     Rhat       ESS
+lambda1_1     0.02453842 1.003217 1728.0127
+lambda1_2     0.07550434 1.000695 2076.4176
+lambda1_3     0.08846475 1.001149 1923.9029
+lambda1_4     0.07318550 1.003007 2015.2972
+beta1        -0.48334034 1.002866 1912.1414
+lambda2_1     0.09900988 1.000948 1993.7422
+lambda2_2     0.24422528 1.001643 1770.6890
+lambda2_3     0.27974156 1.001428 2003.5072
+lambda2_4     0.27925455 1.001824 1794.9492
+beta2        -0.34378714 1.002018 1919.9928
+lambda1_tail  0.27807122 1.011289  597.3459
+   model K      DIC       pD      LPML LPML_block_min LPML_block_max    minESS
+CS    CS 4 1695.853 10.05072 -848.0963      -848.5497      -847.6309 1939.4662
+M      M 4 1693.676 10.57934 -847.1576      -847.5058      -846.5884 1042.4841
+FS    FS 4 1699.739  9.75369 -849.8689      -850.2145      -849.6149  597.3459
+    maxRhat
+CS 1.004610
+M  1.004626
+FS 1.011289
+   model t       mean      lower       upper Pr_below0
+CS    CS 8 -0.1934523 -0.2642878 -0.11559109         1
+M      M 8 -0.2051134 -0.2821328 -0.11874065         1
+FS    FS 8 -0.1730879 -0.2439574 -0.09523141         1
+CHECKS PASSED: observed likelihoods finite; all predicted probabilities valid and sum to one.
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0

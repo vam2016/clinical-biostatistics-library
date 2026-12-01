@@ -1,0 +1,3 @@
+"dependent","mean_working","SD_working","working_coverage","sandwich_coverage","mean_correct","correct_coverage"
+FALSE,0.390723788288249,0.106364379242394,0.9,0.925,0.405666043156645,0.925
+TRUE,0.189141148813765,0.175369325357833,0.75,0.785,0.404976037601054,0.955

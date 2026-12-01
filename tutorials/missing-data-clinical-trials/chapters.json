@@ -1,0 +1,91 @@
+[
+  {
+    "num": "00",
+    "file": "00-plan.html",
+    "src": "00-plan.md",
+    "title": "学习规划与工作流",
+    "short": "规划与工作流",
+    "part": "开始",
+    "subtitle": "这本书怎么读、教程怎么用、每一步产出什么"
+  },
+  {
+    "num": "01",
+    "file": "01-whats-the-problem.html",
+    "src": "01-whats-the-problem.md",
+    "title": "第 1 章　缺失数据的问题何在？",
+    "short": "1 · 问题何在",
+    "part": "第一部分　非技术导论：问题、预防与规划",
+    "subtitle": "只看完成者、LOCF、MAR 各自把偏倚推到哪里；三个教学数据集在这里定义",
+    "printed_pages": "1–35"
+  },
+  {
+    "num": "02",
+    "file": "02-prevention.html",
+    "src": "02-prevention.md",
+    "title": "第 2 章　缺失数据的预防",
+    "short": "2 · 预防",
+    "part": "第一部分　非技术导论：问题、预防与规划",
+    "subtitle": "统计师在设计与执行阶段能做什么；HIV、ACS 与疼痛三个反例",
+    "printed_pages": "36–52"
+  },
+  {
+    "num": "03",
+    "file": "03-regulatory.html",
+    "src": "03-regulatory.md",
+    "title": "第 3 章　监管指南速览",
+    "short": "3 · 监管指南",
+    "part": "第一部分　非技术导论：问题、预防与规划",
+    "subtitle": "ICH E9、NRC 2010 与 EMA 2010 对四类方法的取舍，以及「保守」一词的两种含义",
+    "printed_pages": "53–70"
+  },
+  {
+    "num": "04",
+    "file": "04-planning.html",
+    "src": "04-planning.md",
+    "title": "第 4 章　缺失数据的规划指南",
+    "short": "4 · 规划",
+    "part": "第一部分　非技术导论：问题、预防与规划",
+    "subtitle": "从 CRF 到 SAP：估计目标、主分析、敏感性分析与样本量的完整规划链",
+    "printed_pages": "71–129"
+  },
+  {
+    "num": "05",
+    "file": "05-mmrm.html",
+    "src": "05-mmrm.md",
+    "title": "第 5 章　基于分类时间效应的 MMRM",
+    "short": "5 · MMRM",
+    "part": "第二部分　技术方法：从似然到加权",
+    "subtitle": "为什么分类时间效应比线性趋势更稳；协方差结构怎么选；CATIE 案例",
+    "printed_pages": "130–184"
+  },
+  {
+    "num": "06",
+    "file": "06-multiple-imputation.html",
+    "src": "06-multiple-imputation.md",
+    "title": "第 6 章　多重填补",
+    "short": "6 · 多重填补",
+    "part": "第二部分　技术方法：从似然到加权",
+    "subtitle": "填补、分析、合并三步为什么解耦；Rubin 规则与 Barnard–Rubin 自由度；单调性由变量次序决定；M 该取多少",
+    "printed_pages": "185–256"
+  },
+  {
+    "num": "07",
+    "file": "07-mnar.html",
+    "src": "07-mnar.md",
+    "title": "第 7 章　非随机缺失假设下的分析",
+    "short": "7 · MNAR 与敏感性分析",
+    "part": "第二部分　技术方法：从似然到加权",
+    "subtitle": "模式混合模型、δ 调整与临界点分析：把「如果假设错了」变成可算的量",
+    "printed_pages": "257–368"
+  },
+  {
+    "num": "08",
+    "file": "08-doubly-robust.html",
+    "src": "08-doubly-robust.md",
+    "title": "第 8 章　双重稳健估计",
+    "short": "8 · 双重稳健",
+    "part": "第二部分　技术方法：从似然到加权",
+    "subtitle": "IPW 的直觉与失效条件；两个模型只要一个对；Vansteelandt 方法的实现",
+    "printed_pages": "369–408"
+  }
+]

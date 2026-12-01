@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件附录与综合分析 · 分类数据分析精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/chart.js"></script>
+<script defer src="assets/categorical.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">π</span>
+    <span class="brand-text">分类数据分析<small>An Introduction to Categorical Data Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">附录 · 第 A 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#学习定位">学习定位</a><a class="toc-l2" href="#a-1-r-本书的主语言">A.1 R：本书的主语言</a><a class="toc-l2" href="#a-2-sas-过程驱动">A.2 SAS：过程驱动</a><a class="toc-l3" href="#a-2-1-主要过程">A.2.1 主要过程</a><a class="toc-l3" href="#a-2-2-语法要点">A.2.2 语法要点</a><a class="toc-l3" href="#a-2-3-表-a-1-a-22-索引">A.2.3 表 A.1–A.22 索引</a><a class="toc-l3" href="#a-2-4-参数化-最容易出错的地方">A.2.4 参数化：最容易出错的地方</a><a class="toc-l3" href="#a-2-5-三段示例">A.2.5 三段示例</a><a class="toc-l2" href="#a-3-stata-命令驱动">A.3 Stata：命令驱动</a><a class="toc-l2" href="#a-4-spss-菜单驱动">A.4 SPSS：菜单驱动</a><a class="toc-l2" href="#a-5-软件调用查找器">A.5 软件调用查找器</a><a class="toc-l2" href="#a-6-跨软件对照总表">A.6 跨软件对照总表</a><a class="toc-l2" href="#a-7-数据形状-分组计数-vs-个体记录">A.7 数据形状：分组计数 vs 个体记录</a><a class="toc-l2" href="#a-8-案例-分茶实验-四种软件">A.8 案例：分茶实验，四种软件</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content" id="main-content">
+    <div class="chapter-head">
+      <div class="eyebrow">附录</div>
+      <h1>软件附录与综合分析</h1>
+      <p class="subtitle">R/SAS/Stata/SPSS 的调用对照、参数化陷阱、分组数据的加权与跨软件复现清单</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出 R、SAS、Stata、SPSS 在分类数据分析中的主要过程/函数；</li>
+<li>把本书每一类分析映射到至少两种软件的调用方式；</li>
+<li>解释 SAS 中 <code>PROC FREQ</code>、<code>GENMOD</code>、<code>LOGISTIC</code>、<code>CATMOD</code>、<code>GLIMMIX</code>、<code>NLMIXED</code> 的分工；</li>
+<li>说明分组计数数据与个体层数据在四种软件中的输入差异（<code>WEIGHT</code> / <code>fweight</code> / <code>WEIGHT CASES</code> / <code>xtabs</code>）；</li>
+<li>识别因子参数化的三个陷阱：参照类、和为零编码、响应水平顺序；</li>
+<li>解释为什么同一模型在不同软件中会给出符号相反或数值不同的系数；</li>
+<li>说出精确检验、条件 logistic、GEE、GLMM 在商业软件与 R 中的对应实现；</li>
+<li>用 R 复算附录中的二项比例与品茶表例子，并解释精确条件 OR 与样本 OR 的差别；</li>
+<li>在跨软件复现时列出至少 6 项核对清单；</li>
+<li>判断哪些结果可以跨软件直接比较，哪些必须换算尺度后才能比较。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲默认你已经学完本书第 1–12 讲，尤其熟悉：</p>
+<ul>
+<li>第 2 讲的列联表、卡方、优势比、Fisher 精确检验；</li>
+<li>第 3–5 讲的 GLM、logistic、贝叶斯与 Firth；</li>
+<li>第 6–7 讲的多分类 logit、对数线性模型；</li>
+<li>第 8–10 讲的配对、GEE、GLMM；</li>
+<li>第 11 讲的判别分析、聚类、GAM、lasso。</li>
+</ul>
+<p>这一讲不引入新方法，只讨论<strong>同一方法在不同软件中的表达</strong>。若某个方法本身不熟，先回到对应讲次；否则容易把「软件差异」误当成「方法差异」。</p>
+<hr />
+<h2 id="学习定位">学习定位</h2>
+<p>本讲对应原书附录，<strong>印刷页 331–348</strong>，PDF 物理页 346–363（偏移 15）。译稿对应 <code>chapter20.html</code>。原书附录共 18 页，主体是三套商业软件的代码示例：SAS（表 A.1–A.22）、Stata、SPSS；R 只在 A.1 节作简要介绍。</p>
+<p><strong>本讲的处理方式</strong>：</p>
+<ul>
+<li>R 示例在本机 R 4.6.0 实际运行；输出来自 <code>code/appendix.R</code> 这一次运行；</li>
+<li><strong>SAS、Stata、SPSS 本机均未安装</strong>。本讲中的这三套代码按原书附录转录，只作语法对照，<strong>没有实际运行</strong>；凡涉及具体输出的地方，不冒充运行结果；</li>
+<li>原书附录没有数据集；表 A.1–A.22 的示例数据大多只给前几行加省略号，不能直接运行；</li>
+<li>本讲的 3 张图都是<strong>教学构造</strong>：软件调用查找器、因子参数化对照、数据形状对照；不复制原书插图。</li>
+</ul>
+<blockquote>
+<p><strong>页码说明</strong>：译稿页眉写「原书第 346–363 页」，这是 PDF 物理页；纸书印刷页是 331–348。本讲引用一律用印刷页。</p>
+</blockquote>
+<hr />
+<h2 id="a-1-r-本书的主语言">A.1 R：本书的主语言</h2>
+<p>原书正文全部用 R 演示，附录只把 R 作为「免费、可扩展」的选项介绍。对自学者，R 的优势是：</p>
+<ul>
+<li>所有方法都有开源实现，能直接看到算法；</li>
+<li>图形与模拟可以复现；</li>
+<li>教材、论文、软件包之间的术语可以逐层对照。</li>
+</ul>
+<p>原书提到的 R 资源包括：</p>
+<ul>
+<li>R 官网 <code>www.r-project.org</code>：下载与文档；</li>
+<li>Laura Thompson 为 Agresti (2013) 更进阶教材编写的手册；</li>
+<li>Bilder 与 Loughin (2015)、Kateri (2014) 的分类数据专著；</li>
+<li>本书配套网站 <code>www.stat.ufl.edu/~aa/cda/cda.html</code>。</li>
+</ul>
+<p>本教程实际用到的 R 包与讲次对应如下（安装情况以各讲记录为准）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>任务</th>
+  <th>主要包/函数</th>
+  <th>讲次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>列联表、卡方、Fisher、McNemar</td>
+  <td><code>stats::chisq.test</code>、<code>fisher.test</code>、<code>mcnemar.test</code>、<code>prop.test</code>、<code>binom.test</code></td>
+  <td>2、5、8</td>
+</tr>
+<tr>
+  <td>对数线性模型</td>
+  <td><code>stats::loglin</code>、<code>glm(..., family = poisson)</code></td>
+  <td>7</td>
+</tr>
+<tr>
+  <td>二分类与计数 GLM</td>
+  <td><code>stats::glm</code></td>
+  <td>3–4</td>
+</tr>
+<tr>
+  <td>名义/有序多分类</td>
+  <td><code>nnet::multinom</code>、<code>MASS::polr</code>、<code>ordinal::clm</code>、<code>clmm</code></td>
+  <td>6、10</td>
+</tr>
+<tr>
+  <td>GEE</td>
+  <td><code>geepack::geeglm</code>、<code>gee::gee</code>、<code>multgee</code></td>
+  <td>9</td>
+</tr>
+<tr>
+  <td>GLMM</td>
+  <td><code>lme4::glmer</code>、<code>ordinal::clmm</code></td>
+  <td>10</td>
+</tr>
+<tr>
+  <td>判别、树、聚类、GAM、lasso</td>
+  <td><code>MASS::lda</code>、<code>rpart</code>、<code>hclust</code>、<code>gam</code>、<code>glmnet</code></td>
+  <td>11</td>
+</tr>
+<tr>
+  <td>贝叶斯与惩罚似然</td>
+  <td><code>MCMCpack</code>、<code>brglm2</code>、<code>logistf</code></td>
+  <td>5</td>
+</tr>
+<tr>
+  <td>精确条件 logistic</td>
+  <td><code>logistf</code>、<code>elrm</code>（本教程未安装）</td>
+  <td>5、8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>R 的局限</strong>：精确检验的某些推广、复杂条件 logistic 的大规模计算，商业软件（如 StatXact、LogXact）或专门包更成熟；R 的因子参数化默认也与 SAS/SPSS 不同（见 A.2.4）。</p>
+<hr />
+<h2 id="a-2-sas-过程驱动">A.2 SAS：过程驱动</h2>
+<h3 id="a-2-1-主要过程">A.2.1 主要过程</h3>
+<p>原书列出七个核心 PROC：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>PROC</th>
+  <th>用途</th>
+  <th>对应本书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>FREQ</code></td>
+  <td>列联表、卡方、关联度量、精确检验、McNemar、kappa</td>
+  <td>2、5、8</td>
+</tr>
+<tr>
+  <td><code>GENMOD</code></td>
+  <td>GLM、累积 logit、对数线性、GEE</td>
+  <td>3–4、6–7、9</td>
+</tr>
+<tr>
+  <td><code>LOGISTIC</code></td>
+  <td>二分类 logistic、累积 logit、基线类别 logit、条件 logistic</td>
+  <td>3–6、8</td>
+</tr>
+<tr>
+  <td><code>PROBIT</code></td>
+  <td>probit 模型</td>
+  <td>3</td>
+</tr>
+<tr>
+  <td><code>CATMOD</code></td>
+  <td>分类数据的边际模型、加权最小二乘</td>
+  <td>8</td>
+</tr>
+<tr>
+  <td><code>GLIMMIX</code></td>
+  <td>广义线性混合模型</td>
+  <td>10</td>
+</tr>
+<tr>
+  <td><code>NLMIXED</code></td>
+  <td>非线性混合模型、GLMM</td>
+  <td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 11 章还用到：</p>
+<ul>
+<li><code>PROC DISCRIM</code>：判别分析；</li>
+<li><code>PROC HPSPLIT</code>：分类树；</li>
+<li><code>PROC DISTANCE</code> + <code>PROC CLUSTER</code>：距离与聚类；</li>
+<li><code>PROC GAM</code>：广义加法模型；</li>
+<li><code>PROC HPGENSELECT</code>：高维惩罚回归（含 lasso）。</li>
+</ul>
+<h3 id="a-2-2-语法要点">A.2.2 语法要点</h3>
+<ul>
+<li>所有 SAS 语句以<strong>分号</strong>结尾；</li>
+<li>数据跟在 <code>DATALINES;</code> 之后，每个个体一行；若 <code>INPUT</code> 以 <code>@@</code> 结尾，则一行可含多个观测；</li>
+<li>字符变量在 <code>INPUT</code> 中要加 <code>$</code>；</li>
+<li><code>PROC FREQ</code> 的 <code>TABLES</code> 默认按字母数字排序；要按数据出现顺序，用 <code>ORDER=DATA</code>；</li>
+<li>分组计数数据必须用 <code>WEIGHT count;</code>；个体层数据不用；</li>
+<li><code>CLASS</code> 声明分类因子；<code>MODEL</code> 写线性预测量；</li>
+<li><code>DIST=</code> 指定分布，<code>LINK=</code> 指定链接；</li>
+<li><code>TYPE3</code> 给每个效应的似然比检验，<code>LRCI</code> 给轮廓似然置信区间；</li>
+<li><code>DESCENDING</code> 把响应水平顺序颠倒，从而改变 logit 的符号。</li>
+</ul>
+<h3 id="a-2-3-表-a-1-a-22-索引">A.2.3 表 A.1–A.22 索引</h3>
+<p>原书用 22 张表覆盖全书方法。下表按「表号—分析—关键选项—对应本书」整理；完整代码见原书印刷页 332–342。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>表</th>
+  <th>分析</th>
+  <th>关键选项</th>
+  <th>本书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A.1</td>
+  <td>单个比例的检验与置信区间</td>
+  <td><code>BINOMIAL(WILSON AC JEFFREYS)</code>、<code>EXACT BINOMIAL</code></td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>A.2</td>
+  <td>列联表卡方、关联度量、残差</td>
+  <td><code>CHISQ EXPECTED MEASURES CMH1</code>；<code>GENMOD</code> 泊松</td>
+  <td>2、7</td>
+</tr>
+<tr>
+  <td>A.3</td>
+  <td>Fisher 精确检验、OR 置信区间</td>
+  <td><code>EXACT FISHER OR</code></td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>A.4</td>
+  <td>泊松与负二项回归</td>
+  <td><code>DIST=POI/NEGBIN</code>、<code>LINK=LOG</code>、<code>LRCI TYPE3</code></td>
+  <td>3–4</td>
+</tr>
+<tr>
+  <td>A.5</td>
+  <td>分组数据的线性概率与 logistic</td>
+  <td><code>DIST=BIN</code>、<code>LINK=IDENTITY/LOGIT</code></td>
+  <td>3</td>
+</tr>
+<tr>
+  <td>A.6</td>
+  <td>logistic、预测概率、ROC、GAM</td>
+  <td><code>DESCENDING</code>、<code>OUTPUT</code>、<code>PLOTS=ALL/ROC</code>、<code>PROC GAM</code></td>
+  <td>3–4、11</td>
+</tr>
+<tr>
+  <td>A.7</td>
+  <td>分组调查数据的 logistic</td>
+  <td><code>AGGREGATE SCALE=NONE</code>、<code>CLPARM=BOTH</code></td>
+  <td>4</td>
+</tr>
+<tr>
+  <td>A.8</td>
+  <td>贝叶斯与 Firth 惩罚似然</td>
+  <td><code>BAYES</code>、<code>FIRTH</code></td>
+  <td>5</td>
+</tr>
+<tr>
+  <td>A.9</td>
+  <td>基线类别 logit</td>
+  <td><code>LINK=GLOGIT</code></td>
+  <td>6</td>
+</tr>
+<tr>
+  <td>A.10</td>
+  <td>累积 logit、非比例优势</td>
+  <td><code>DIST=MULTINOMIAL LINK=CLOGIT</code>、<code>UNEQUALSLOPES</code></td>
+  <td>6</td>
+</tr>
+<tr>
+  <td>A.11</td>
+  <td>对数线性模型 ((AC, AM, CM))</td>
+  <td><code>CLASS</code> + 泊松 <code>MODEL</code></td>
+  <td>7</td>
+</tr>
+<tr>
+  <td>A.12</td>
+  <td>线性—线性关联</td>
+  <td><code>assoc = u*v</code>、<code>DIST=POI</code></td>
+  <td>7</td>
+</tr>
+<tr>
+  <td>A.13</td>
+  <td>McNemar、kappa、比例差</td>
+  <td><code>AGREE</code>、<code>EXACT MCNEM</code>、<code>CATMOD</code></td>
+  <td>8</td>
+</tr>
+<tr>
+  <td>A.14</td>
+  <td>相关二项比例差（GEE）</td>
+  <td><code>REPEATED</code>、<code>LINK=IDENTITY</code></td>
+  <td>8–9</td>
+</tr>
+<tr>
+  <td>A.15</td>
+  <td>名义边际齐性</td>
+  <td><code>CATMOD</code>、<code>RESPONSE MARGINALS</code>、<code>REPEATED TIME 2</code></td>
+  <td>8</td>
+</tr>
+<tr>
+  <td>A.16</td>
+  <td>有序边际的累积 logit GEE</td>
+  <td><code>DIST=MULTINOMIAL LINK=CUMULOGIT</code>、<code>REPEATED</code></td>
+  <td>8–9</td>
+</tr>
+<tr>
+  <td>A.17</td>
+  <td>方阵列联表的 QI/QS/对称</td>
+  <td><code>qi</code> 因子；<code>above/trials</code> + <code>NOINT</code></td>
+  <td>8</td>
+</tr>
+<tr>
+  <td>A.18</td>
+  <td>Bradley–Terry 模型</td>
+  <td>人造变量 + <code>NOINT</code></td>
+  <td>8</td>
+</tr>
+<tr>
+  <td>A.19</td>
+  <td>堕胎意见：GEE 与 GLMM</td>
+  <td><code>REPEATED</code>；<code>GLIMMIX</code> + <code>RANDOM INTERCEPT</code></td>
+  <td>9–10</td>
+</tr>
+<tr>
+  <td>A.20</td>
+  <td>失眠数据：GEE 与 GLMM</td>
+  <td><code>CUMULOGIT</code> + <code>REPEATED</code>；<code>GLIMMIX</code></td>
+  <td>9–10</td>
+</tr>
+<tr>
+  <td>A.21</td>
+  <td>篮球罚球：NLMIXED</td>
+  <td><code>RANDOM u ~ NORMAL(0, sigma*sigma)</code></td>
+  <td>10</td>
+</tr>
+<tr>
+  <td>A.22</td>
+  <td>判别分析</td>
+  <td><code>PROC DISCRIM</code>、<code>PRIORS PROP/EQUAL</code>、<code>CROSSVALIDATE</code></td>
+  <td>11</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-2-4-参数化-最容易出错的地方">A.2.4 参数化：最容易出错的地方</h3>
+<p>原书专门用一段提醒：</p>
+<ul>
+<li>在 <code>PROC GENMOD</code> 中，<code>CLASS</code> 因子的<strong>最后一个类别</strong>参数固定为 0（即默认以最后类为参照，类似 R 的 <code>contr.treatment</code>）；</li>
+<li>在 <code>PROC LOGISTIC</code> 中，<code>CLASS</code> 因子默认使用<strong>和为零编码</strong>（<code>(1, -1)</code>），即各水平参数之和为 0；</li>
+<li><code>PARAM=REF</code> 让 <code>LOGISTIC</code> 改用 <code>(1, 0)</code> 指示变量，默认以最后类为参照；</li>
+<li><code>REF=FIRST</code> 把第一类设为参照；</li>
+<li>响应变量的水平顺序由字母数字排序决定，<code>DESCENDING</code> 反转；这会让 logit 的符号整体变号。</li>
+</ul>
+<p>这意味着：<strong>同一个模型、同一份数据，<code>GENMOD</code> 与 <code>LOGISTIC</code> 的截距和因子系数可能不同，但拟合值、OR、似然完全相同</strong>。跨软件比较时，先比较拟合值或 OR，再比较系数；不要直接比较截距。</p>
+<div class="viz" id="viz-par" data-viz>
+<div class="viz-head"><p class="viz-title">图 A.1　三水平因子的两种参数化</p><p class="viz-sub">教学构造。以水平 A、B、C 为例，切换编码方案，查看设计矩阵与系数含义。R 的 <code>contr.treatment</code> 与 SAS <code>PARAM=REF</code> 同属参照类编码；SAS <code>LOGISTIC</code> 默认是和为零编码。具体列名随软件排序变化。</p></div>
+<div class="viz-body"><div class="viz-controls">
+<div class="ctl"><label for="par-scheme">编码方案</label><select id="par-scheme"><option value="ref" selected>参照类编码（R treatment / SAS REF）</option><option value="sum">和为零编码（SAS LOGISTIC 默认）</option></select></div>
+</div><div id="par-table"></div>
+<div class="viz-readout" id="par-read" aria-live="polite"></div>
+</div></div>
+<script>
+(function(){
+  function init(){
+    var host=document.getElementById('viz-par');
+    if(!host) return;
+    var schemes={
+      ref:{
+        cols:['(Intercept)','B','C'],
+        rows:[['A',1,0,0],['B',1,1,0],['C',1,0,1]],
+        text:'截距 = 水平 A 的均值；B 系数 = B − A；C 系数 = C − A。参照类是 A。'
+      },
+      sum:{
+        cols:['(Intercept)','B','C'],
+        rows:[['A',1,1,0],['B',1,0,1],['C',1,-1,-1]],
+        text:'截距 = 三水平总均值；B 系数 = B − 总均值；C 系数 = C − 总均值。三个水平的参数之和为 0。'
+      }
+    };
+    function draw(){
+      var key=document.getElementById('par-scheme').value;
+      var s=schemes[key];
+      var html='<table style="width:100%;border-collapse:collapse;font-size:13px">';
+      html+='<thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line-strong)">水平</th>';
+      s.cols.forEach(function(c){html+='<th style="text-align:right;padding:6px;border-bottom:1px solid var(--line-strong)">'+c+'</th>';});
+      html+='</tr></thead><tbody>';
+      s.rows.forEach(function(r){
+        html+='<tr><td style="padding:6px;border-bottom:1px solid var(--line)"><strong>'+r[0]+'</strong></td>';
+        r.slice(1).forEach(function(v){html+='<td style="text-align:right;padding:6px;border-bottom:1px solid var(--line)">'+v+'</td>';});
+        html+='</tr>';
+      });
+      html+='</tbody></table>';
+      document.getElementById('par-table').innerHTML=html;
+      document.getElementById('par-read').innerHTML='<p>'+s.text+'</p><p>若换一种编码，截距与系数会变，但<b>拟合值、OR、似然不变</b>。跨软件比较应先对齐拟合值或 OR。</p>';
+    }
+    host.__redraw=draw;
+    document.getElementById('par-scheme').addEventListener('change',draw);
+    draw();
+  }
+  (window.__viz=window.__viz||[]).push(init);
+})();
+</script>
+
+<h3 id="a-2-5-三段示例">A.2.5 三段示例</h3>
+<p><strong>单个比例的置信区间（表 A.1）</strong>：</p>
+<pre><code class="language-sas">data clinical;
+input response $ count;
+datalines;
+no 1
+yes 9
+;
+proc freq data=clinical; weight count;
+tables response / binomial(wilson ac jeffreys) alpha=.05;
+proc freq data=clinical; weight count; exact binomial;
+tables response / binomial(P=0.4);
+</code></pre>
+<p>WILSON 是得分检验反演区间，AC 是 Agresti–Coull 调整区间，JEFFREYS 是 Beta 后验区间。三者在小样本下都比 Wald 区间稳。</p>
+<p><strong>列联表与对数线性（表 A.2）</strong>：</p>
+<pre><code class="language-sas">proc freq order=data; weight count;
+tables gender*party / chisq expected measures cmh1;
+proc genmod order=data;
+class gender party;
+model count = gender party / dist=poi link=log residuals;
+</code></pre>
+<p>第一段是卡方与关联度量；第二段把独立性模型写成泊松对数线性模型。两者检验统计量相同，但后者给出残差与可扩展的模型框架。</p>
+<p><strong>GEE 与 GLMM（表 A.19）</strong>：</p>
+<pre><code class="language-sas">proc genmod descending;
+class case question;
+model response = gender question / dist=bin link=logit type3;
+repeated subject=case / type=exch corrw;
+
+proc glimmix method=quad(qpoints=1000) data=abortion;
+class question case;
+model response = question gender / dist=binomial link=logit solution;
+random intercept / subject=case;
+</code></pre>
+<p><code>REPEATED</code> 给总体平均（GEE）估计；<code>GLIMMIX</code> 的 <code>RANDOM INTERCEPT</code> 给条件（个体特定）估计。两者回答不同问题，系数不可直接互换。</p>
+<hr />
+<h2 id="a-3-stata-命令驱动">A.3 Stata：命令驱动</h2>
+<p>Stata 的函数名区分大小写；用 <code>help glm</code> 查帮助。除命令行外，也可用 <code>Statistics</code> 菜单。15 版起支持 <code>bayes:</code> 前缀。</p>
+<p>| 任务 | 命令 | 说明 |
+|---|---|---|
+| 比例 CI 与检验 | <code>cii proportions 10 9, wilson</code>；<code>prtesti 10 0.90 0.50</code> | <code>wilson</code>/<code>wald</code>/<code>agresti</code>/<code>jeffreys</code> |
+| 列联表 | <code>tab x y, row expected chi2 exact</code> | <code>row</code> 行百分比；<code>exact</code> Fisher |
+| 录入格计数 | <code>tabi 495 272 590 \ 330 265 498, row expected chi2 exact</code> | 反斜杠分行 |
+| 调整残差 | <code>ssc install tab_chi</code>；<code>tabchii ..., adjust</code> | 需额外安装 |
+| OR 置信区间 | <code>csi 3 1 1 3, or woolf</code> | Woolf 区间 |
+| GLM | <code>glm y x, family(binomial) link(logit)</code> | <code>identity</code>/<code>probit</code> 换链接 |
+| logistic | <code>logit y x1 x2 x3</code>；<code>logistic y x1 x2 x3</code> | 后者直接给 OR |
+| 分组计数 | <code>logit y x1 x2 [fweight = count]</code> | <code>fweight</code> 频数权重 |
+| LR 检验 | <code>estimates store full</code>；<code>lrtest full</code> | 先存全模型 |
+| 轮廓似然 CI | <code>pllf</code> | profile likelihood |
+| Wald 检验 | <code>test x1</code> | |
+| 贝叶斯 | <code>bayes, normalprior(10): logit y x1 x2</code> | 15 版起 |
+| 条件 logistic | <code>clogit y x1, group(x2)</code> | 对 x2 取条件 |
+| 多项 logit | <code>mlogit y x1 x2, base(3)</code> | 基线类别 3 |
+| 累积 logit | <code>ologit y x1 x2</code> | 潜变量参数化 (6.6) |
+| 对数线性 | <code>glm count i.x i.y i.z i.x#i.y, family(poisson) link(log)</code> | <code>i.</code> 因子 |
+| McNemar | <code>mcc y1 y2</code>；<code>mcci 227 132 107 678</code> | 个体/汇总 |
+| GEE | <code>xtgee response gender i.situation, family(binomial) link(logit) corr(exchangeable)</code> | |
+| GLMM | <code>melogit response gender i.situation || person: intpoints(100)</code> | 求积点 |
+| 判别 | <code>discrim lda width color, group(y) priors(proportional) lootable</code> | 留一 CV 表 |
+| 聚类 | <code>cluster averagelinkage e1-e10, measure(matching)</code>；<code>cluster dendrogram</code> | 简单匹配 |</p>
+<p><strong>参数化提醒</strong>：Stata 的 <code>ologit</code> 使用潜变量参数化，系数符号与 R 的 <code>MASS::polr</code> 可能相反（取决于阈值的参数化）；比较时看拟合概率或 OR，不要只看系数。<code>mlogit</code> 的 <code>base(3)</code> 指定基线类别；R 的 <code>nnet::multinom</code> 默认以第一类为基线。</p>
+<hr />
+<h2 id="a-4-spss-菜单驱动">A.4 SPSS：菜单驱动</h2>
+<p>SPSS 的结构是「数据编辑器 + Analyze 菜单 + 对话框」。原书强调两件事：</p>
+<ol>
+<li>在 Variable View 中检查变量类型：定量变量应为 <code>NUMERIC</code>/<code>SCALE</code>，分类变量应为 <code>STRING</code>/<code>NOMINAL</code> 或 <code>ORDINAL</code>；不要把本应 <code>SCALE</code> 的变量误标为 <code>NOMINAL</code>。</li>
+<li>分组计数数据要用 <code>Data → Weight Cases</code> 按计数变量加权。</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>任务</th>
+  <th>菜单路径</th>
+  <th>关键选项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>列联表、卡方、Fisher</td>
+  <td><code>Analyze → Descriptive Statistics → Crosstabs</code></td>
+  <td><code>Statistics → Chi-square</code>；<code>Exact → Exact</code>；<code>Cells → Adjusted standardized</code></td>
+</tr>
+<tr>
+  <td>2×2 的 OR</td>
+  <td><code>Crosstabs → Statistics → Risk</code></td>
+  <td>输出 OR 与 CI</td>
+</tr>
+<tr>
+  <td>加权个案</td>
+  <td><code>Data → Weight Cases</code></td>
+  <td>选计数变量</td>
+</tr>
+<tr>
+  <td>GLM / logistic</td>
+  <td><code>Analyze → Generalized Linear Models → Generalized Linear Models</code></td>
+  <td>Binary response；Response 可选 events/trials</td>
+</tr>
+<tr>
+  <td>二元 logistic</td>
+  <td><code>Analyze → Regression → Binary Logistic</code></td>
+  <td><code>Categorical</code> 定义分类协变量；<code>Method</code> 逐步；<code>Save</code> 预测；<code>Options</code> CI</td>
+</tr>
+<tr>
+  <td>多项 logit</td>
+  <td><code>Analyze → Regression → Multinomial Logistic</code></td>
+  <td>基线类别 logit</td>
+</tr>
+<tr>
+  <td>累积 logit</td>
+  <td><code>Analyze → Regression → Ordinal</code></td>
+  <td>潜变量参数化；也可在 GENLIN 中</td>
+</tr>
+<tr>
+  <td>对数线性</td>
+  <td><code>Analyze → Loglinear → General</code></td>
+  <td>默认饱和；<code>Model → Custom</code> 选非饱和</td>
+</tr>
+<tr>
+  <td>McNemar</td>
+  <td><code>Analyze → Nonparametric Tests</code></td>
+  <td>相关样本</td>
+</tr>
+<tr>
+  <td>kappa</td>
+  <td><code>Crosstabs → Statistics → Kappa</code></td>
+  <td></td>
+</tr>
+<tr>
+  <td>GEE</td>
+  <td><code>Analyze → Generalized Linear Models → Generalized Estimating Equations</code></td>
+  <td>指定分布、链接、subject</td>
+</tr>
+<tr>
+  <td>判别</td>
+  <td><code>Analyze → Classify → Discriminant</code></td>
+  <td>组别与解释变量</td>
+</tr>
+<tr>
+  <td>层次聚类</td>
+  <td><code>Analyze → Classify → Hierarchical Cluster</code></td>
+  <td></td>
+</tr>
+<tr>
+  <td>分类树</td>
+  <td><code>Decision Trees</code> 模块</td>
+  <td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>版本提醒</strong>：SPSS 的菜单名称与对话框在不同版本中会变（例如 <code>Nonparametric Tests</code> 在旧版是 <code>Analyze → Nonparametric Tests → 2 Related Samples</code>）。原书给的是 2019 年前后的界面；照做时以本机版本为准。</p>
+<hr />
+<h2 id="a-5-软件调用查找器">A.5 软件调用查找器</h2>
+<p>同一个分析，在四种软件里的「入口」不同：R 是函数，SAS 是 PROC + 选项，Stata 是命令 + 选项，SPSS 是菜单 + 对话框。下图按任务查四种写法。</p>
+<div class="viz" id="viz-callmap" data-viz>
+<div class="viz-head"><p class="viz-title">图 A.2　同一分析在四种软件中的入口</p><p class="viz-sub">教学整理。R 列为本书实际使用的函数；SAS/Stata/SPSS 列按原书附录转录，本机未安装、未运行。SPSS 的菜单名随版本变化，标「—」表示附录未列。</p></div>
+<div class="viz-body"><div class="viz-controls">
+<div class="ctl"><label for="cm-task">分析任务</label><select id="cm-task">
+<option value="binom" selected>单个比例：检验与置信区间</option>
+<option value="chisq">列联表：卡方与关联度量</option>
+<option value="fisher">2×2 表：Fisher 精确检验</option>
+<option value="logistic">二分类 logistic 回归</option>
+<option value="ordinal">有序反应：累积 logit</option>
+<option value="loglinear">多维列联表：对数线性模型</option>
+<option value="mcnemar">配对二元：McNemar</option>
+<option value="gee">聚类数据：GEE</option>
+<option value="glmm">聚类数据：GLMM</option>
+<option value="lda">判别分析</option>
+<option value="cluster">聚类分析</option>
+</select></div>
+</div><div id="cm-cards" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
+<div class="viz-readout" id="cm-read" aria-live="polite"></div>
+</div></div>
+<script>
+(function(){
+  function init(){
+    var host=document.getElementById('viz-callmap');
+    if(!host) return;
+    var d={
+      binom:{r:'binom.test(9, 10)\nprop.test(9, 10, correct = FALSE)',sas:'proc freq;\n tables response / binomial(wilson ac jeffreys);',stata:'cii proportions 10 9, wilson\nprtesti 10 0.90 0.50',spss:'—（附录未列比例 CI 路径）',tip:'区间方法必须报告；Wald 在小样本下不稳。'},
+      chisq:{r:'chisq.test(tab)',sas:'proc freq;\n tables gender*party / chisq expected measures;',stata:'tab x y, row expected chi2 exact',spss:'Analyze → Descriptive Statistics → Crosstabs → Statistics',tip:'分组计数要先按 count 加权。'},
+      fisher:{r:'fisher.test(tab)',sas:'exact fisher or / alpha=.05;',stata:'tab x y, exact',spss:'Crosstabs → Exact → Exact',tip:'精确条件 OR 与样本 OR 可能不同。'},
+      logistic:{r:'glm(y ~ x1 + x2, family = binomial)',sas:'proc logistic descending;\n model y = x1 x2;',stata:'logit y x1 x2\nlogistic y x1 x2',spss:'Analyze → Regression → Binary Logistic',tip:'DESCENDING / 事件水平决定符号。'},
+      ordinal:{r:'MASS::polr(y ~ x, method = "logistic")',sas:'proc genmod;\n model y = x / dist=multinomial link=clogit;',stata:'ologit y x',spss:'Analyze → Regression → Ordinal',tip:'比例优势假设要检验；参数化可能不同。'},
+      loglinear:{r:'glm(count ~ a*c + b*c, family = poisson)',sas:'proc genmod;\n class a b c;\n model count = a b c a*b / dist=poi link=log;',stata:'glm count i.a i.b i.c i.a#i.b, family(poisson) link(log)',spss:'Analyze → Loglinear → General',tip:'默认饱和模型；要手动选非饱和模型。'},
+      mcnemar:{r:'mcnemar.test(tab)',sas:'proc freq;\n tables taxes*living / agree;\n exact mcnem;',stata:'mcc y1 y2\nmcci 227 132 107 678',spss:'Analyze → Nonparametric Tests → Related Samples',tip:'配对表与个体数据给出同一检验。'},
+      gee:{r:'geepack::geeglm(y ~ x, id = person,\n family = binomial, corstr = "exchangeable")',sas:'proc genmod;\n repeated subject=person / type=exch corrw;',stata:'xtgee y x, family(binomial) link(logit) corr(exchangeable)',spss:'Analyze → Generalized Linear Models → Generalized Estimating Equations',tip:'GEE 估总体平均效应；用稳健 SE。'},
+      glmm:{r:'lme4::glmer(y ~ x + (1 | person), family = binomial)',sas:'proc glimmix;\n model y = x / dist=binomial solution;\n random intercept / subject=person;',stata:'melogit y x || person: intpoints(100)',spss:'—（附录未列）',tip:'GLMM 估条件效应；系数通常比 GEE 大。'},
+      lda:{r:'MASS::lda(y ~ width + color)',sas:'proc discrim crossvalidate;\n priors prop; class y;\n var width color;',stata:'discrim lda width color, group(y) priors(proportional) lootable',spss:'Analyze → Classify → Discriminant',tip:'先验与交叉验证选项要一致。'},
+      cluster:{r:'hclust(dist(x, method = "manhattan"), method = "average")',sas:'proc distance ...;\n proc cluster ...;',stata:'cluster averagelinkage e1-e10, measure(matching)',spss:'Analyze → Classify → Hierarchical Cluster',tip:'距离度量与连接方法要一致。'}
+    };
+    var names=[['R','var(--series-1)'],['SAS','var(--series-2)'],['Stata','var(--series-3)'],['SPSS','var(--series-4)']];
+    function draw(){
+      var key=document.getElementById('cm-task').value, o=d[key];
+      var vals=[o.r,o.sas,o.stata,o.spss];
+      var html='';
+      names.forEach(function(nm,i){
+        html+='<div style="border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)">';
+        html+='<div style="font-weight:700;color:'+nm[1]+';margin-bottom:6px">'+nm[0]+'</div>';
+        html+='<pre style="margin:0;white-space:pre-wrap;font-size:12px;line-height:1.5;color:var(--ink)">'+vals[i]+'</pre>';
+        html+='</div>';
+      });
+      document.getElementById('cm-cards').innerHTML=html;
+      document.getElementById('cm-read').innerHTML='<p><strong>共同点：</strong>'+o.tip+'</p><p><strong>差异：</strong>R 的函数直接返回估计；SAS 通过 PROC/选项控制输出；Stata 的 <code>logit</code> 与 <code>logistic</code> 分别给系数与 OR；SPSS 通过对话框勾选。跨软件比较前先对齐分布、链接、参照类与数据形状。</p>';
+    }
+    host.__redraw=draw;
+    document.getElementById('cm-task').addEventListener('change',draw);
+    draw();
+  }
+  (window.__viz=window.__viz||[]).push(init);
+})();
+</script>
+
+<h2 id="a-6-跨软件对照总表">A.6 跨软件对照总表</h2>
+<p>下表把本书的核心任务映射到四种软件。R 列的函数在本教程中实际使用；SAS/Stata/SPSS 列按原书附录转录，<strong>未在本机运行</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>任务</th>
+  <th>R</th>
+  <th>SAS</th>
+  <th>Stata</th>
+  <th>SPSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>列联表卡方</td>
+  <td><code>chisq.test(tab)</code></td>
+  <td><code>PROC FREQ</code> + <code>CHISQ</code></td>
+  <td><code>tab x y, chi2</code></td>
+  <td><code>Crosstabs → Chi-square</code></td>
+</tr>
+<tr>
+  <td>Fisher 精确</td>
+  <td><code>fisher.test(tab)</code></td>
+  <td><code>EXACT FISHER</code></td>
+  <td><code>tab x y, exact</code></td>
+  <td><code>Crosstabs → Exact</code></td>
+</tr>
+<tr>
+  <td>logistic</td>
+  <td><code>glm(y ~ x, family = binomial)</code></td>
+  <td><code>PROC LOGISTIC</code> / <code>GENMOD</code></td>
+  <td><code>logit</code> / <code>logistic</code></td>
+  <td><code>Binary Logistic</code></td>
+</tr>
+<tr>
+  <td>累积 logit</td>
+  <td><code>MASS::polr</code> / <code>ordinal::clm</code></td>
+  <td><code>LINK=CLOGIT</code></td>
+  <td><code>ologit</code></td>
+  <td><code>Ordinal</code></td>
+</tr>
+<tr>
+  <td>多项 logit</td>
+  <td><code>nnet::multinom</code></td>
+  <td><code>LINK=GLOGIT</code></td>
+  <td><code>mlogit</code></td>
+  <td><code>Multinomial Logistic</code></td>
+</tr>
+<tr>
+  <td>对数线性</td>
+  <td><code>loglin</code> / <code>glm(poisson)</code></td>
+  <td><code>PROC GENMOD</code></td>
+  <td><code>glm ..., family(poisson)</code></td>
+  <td><code>Loglinear → General</code></td>
+</tr>
+<tr>
+  <td>McNemar</td>
+  <td><code>mcnemar.test</code></td>
+  <td><code>AGREE</code> / <code>EXACT MCNEM</code></td>
+  <td><code>mcc</code> / <code>mcci</code></td>
+  <td><code>Nonparametric Tests</code></td>
+</tr>
+<tr>
+  <td>GEE</td>
+  <td><code>geepack::geeglm</code></td>
+  <td><code>REPEATED</code></td>
+  <td><code>xtgee</code></td>
+  <td><code>Generalized Estimating Equations</code></td>
+</tr>
+<tr>
+  <td>GLMM</td>
+  <td><code>lme4::glmer</code></td>
+  <td><code>GLIMMIX</code> / <code>NLMIXED</code></td>
+  <td><code>melogit</code></td>
+  <td>附录未列</td>
+</tr>
+<tr>
+  <td>判别分析</td>
+  <td><code>MASS::lda</code></td>
+  <td><code>PROC DISCRIM</code></td>
+  <td><code>discrim</code></td>
+  <td><code>Discriminant</code></td>
+</tr>
+<tr>
+  <td>聚类</td>
+  <td><code>hclust</code></td>
+  <td><code>PROC DISTANCE</code> + <code>CLUSTER</code></td>
+  <td><code>cluster</code></td>
+  <td><code>Hierarchical Cluster</code></td>
+</tr>
+<tr>
+  <td>GAM</td>
+  <td><code>gam::gam</code></td>
+  <td><code>PROC GAM</code></td>
+  <td>附录未列</td>
+  <td>附录未列</td>
+</tr>
+<tr>
+  <td>lasso</td>
+  <td><code>glmnet::cv.glmnet</code></td>
+  <td><code>PROC HPGENSELECT</code></td>
+  <td>附录未列</td>
+  <td>附录未列</td>
+</tr>
+<tr>
+  <td>分类树</td>
+  <td><code>rpart::rpart</code></td>
+  <td><code>PROC HPSPLIT</code></td>
+  <td>附录未列</td>
+  <td><code>Decision Trees</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：先找任务，再确认「同一估计目标」。例如 GEE 与 GLMM 都在表里，但一个是总体平均、一个是条件效应；跨软件对照不能把两列的系数直接相等。</p>
+<hr />
+<h2 id="a-7-数据形状-分组计数-vs-个体记录">A.7 数据形状：分组计数 vs 个体记录</h2>
+<p>附录反复提醒：教材示例常以列联表输入，真实数据常以个体记录存放。四种软件的处理方式不同：</p>
+<ul>
+<li><strong>SAS</strong>：分组数据用 <code>WEIGHT count;</code>；个体数据不用。</li>
+<li><strong>Stata</strong>：分组数据用 <code>[fweight = count]</code>；个体数据不用。</li>
+<li><strong>SPSS</strong>：<code>Data → Weight Cases</code>，按计数变量加权。</li>
+<li><strong>R</strong>：分组数据可用 <code>xtabs(count ~ row + col, data = d)</code> 或 <code>table()</code>；个体数据可直接 <code>table(d$row, d$col)</code>；也可用 <code>expandRows()</code> 展开。</li>
+</ul>
+<div class="viz" id="viz-shape" data-viz>
+<div class="viz-head"><p class="viz-title">图 A.3　同一份品茶数据的两种形状</p><p class="viz-sub">教学构造，数据为原书表 2.7 的品茶实验（3、1、1、3）。切换「分组计数」与「个体记录」，观察四种软件如何加权/展开。分组计数不是「另一个数据集」，只是同一信息的紧凑写法。</p></div>
+<div class="viz-body"><div class="viz-controls">
+<div class="ctl"><label for="shape-view">数据形状</label><select id="shape-view"><option value="grouped" selected>分组计数（4 行）</option><option value="long">个体记录（8 行）</option></select></div>
+</div><div id="shape-table"></div>
+<div class="viz-readout" id="shape-read" aria-live="polite"></div>
+</div></div>
+<script>
+(function(){
+  function init(){
+    var host=document.getElementById('viz-shape');
+    if(!host) return;
+    var grouped=[['先茶', '猜茶', 3],['先茶', '猜奶', 1],['先奶', '猜茶', 1],['先奶', '猜奶', 3]];
+    var long=[];
+    grouped.forEach(function(r){
+      for(var i=0;i<r[2];i++) long.push([r[0],r[1]]);
+    });
+    function draw(){
+      var v=document.getElementById('shape-view').value;
+      var html='<table style="width:100%;border-collapse:collapse;font-size:13px">';
+      if(v==='grouped'){
+        html+='<thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line-strong)">倒序</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line-strong)">猜测</th><th style="text-align:right;padding:6px;border-bottom:1px solid var(--line-strong)">count</th></tr></thead><tbody>';
+        grouped.forEach(function(r){
+          html+='<tr><td style="padding:6px;border-bottom:1px solid var(--line)">'+r[0]+'</td><td style="padding:6px;border-bottom:1px solid var(--line)">'+r[1]+'</td><td style="text-align:right;padding:6px;border-bottom:1px solid var(--line)">'+r[2]+'</td></tr>';
+        });
+        html+='</tbody></table>';
+      } else {
+        html+='<thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line-strong)">#</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line-strong)">倒序</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--line-strong)">猜测</th></tr></thead><tbody>';
+        long.forEach(function(r,i){
+          html+='<tr><td style="padding:6px;border-bottom:1px solid var(--line)">'+(i+1)+'</td><td style="padding:6px;border-bottom:1px solid var(--line)">'+r[0]+'</td><td style="padding:6px;border-bottom:1px solid var(--line)">'+r[1]+'</td></tr>';
+        });
+        html+='</tbody></table>';
+      }
+      document.getElementById('shape-table').innerHTML=html;
+      document.getElementById('shape-read').innerHTML=
+        '<p>分组计数：SAS <code>WEIGHT count;</code>；Stata <code>[fweight = count]</code>；SPSS <code>Data → Weight Cases</code>；R <code>xtabs(count ~ poured + guess)</code>。</p>'+
+        '<p>个体记录：四种软件都直接按行分析；R 可先 <code>table()</code> 再检验。两种形状给出同一张 2×2 表与同一个 Fisher 检验。</p>';
+    }
+    host.__redraw=draw;
+    document.getElementById('shape-view').addEventListener('change',draw);
+    draw();
+  }
+  (window.__viz=window.__viz||[]).push(init);
+})();
+</script>
+
+<hr />
+<h2 id="a-8-案例-分茶实验-四种软件">A.8 案例：分茶实验，四种软件</h2>
+<p>原书表 2.7 的品茶数据：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>倒序 \ 猜测</th>
+  <th style="text-align:right">猜「先茶」</th>
+  <th style="text-align:right">猜「先奶」</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>先茶</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>先奶</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>R 实际运行</strong>（<code>code/appendix.R</code>）：</p>
+<pre><code class="language-r">tea &lt;- matrix(c(3, 1, 1, 3), 2, byrow = TRUE)
+fisher.test(tea)
+chisq.test(tea, correct = FALSE)
+</code></pre>
+<p>本机输出：</p>
+<ul>
+<li>Fisher 精确检验：样本 OR = 9；<strong>条件 MLE OR = 6.4083</strong>；95% CI = [0.2117, 621.93]；P = 0.4857。</li>
+<li>卡方（无连续性校正）：(X^2 = 2)，df = 1，P = 0.1573。</li>
+</ul>
+<p><strong>SAS</strong>（原书表 A.3）：</p>
+<pre><code class="language-sas">data fisher;
+input poured guess count @@;
+datalines;
+1 1 3  1 2 1  2 1 1  2 2 3
+;
+proc freq;
+weight count;
+tables poured*guess / measures;
+exact fisher or / alpha=.05;
+</code></pre>
+<p><strong>Stata</strong>：</p>
+<pre><code class="language-stata">tabi 3 1 \ 1 3, exact
+csi 3 1 1 3, or woolf
+</code></pre>
+<p><strong>SPSS</strong>：</p>
+<p><code>Analyze → Descriptive Statistics → Crosstabs</code>，行、列分别放倒序与猜测；<code>Statistics → Risk</code> 给 OR，<code>Exact → Exact</code> 给 Fisher 精确检验。</p>
+<p><strong>关键教学点</strong>：为什么 R 的 <code>fisher.test</code> 报 6.408，而样本 OR 是 9？</p>
+<ul>
+<li>样本 OR 是 (ad/bc = (3\times3)/(1\times1)=9)；</li>
+<li>Fisher 精确检验在固定边际下计算，条件似然对 OR 的估计不是简单的 (ad/bc)，而是<strong>条件 MLE</strong>；它还依赖边际。</li>
+<li><code>fisher.test</code> 默认报告条件 MLE 与精确 CI；SAS 的 <code>EXACT FISHER OR</code> 也会同时给样本 OR 与精确区间，输出标签要看清。</li>
+</ul>
+<p>这不是软件错误，而是<strong>估计目标不同</strong>。跨软件比较时，先确认对方报的是样本 OR、条件 MLE，还是校正后的 OR。</p>
+<p><strong>二项比例的四种区间（表 A.1 的对应）</strong>：</p>
+<p>R 的本机结果（9/10）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>95% 区间</th>
+  <th>R 调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Wald（正态近似）</td>
+  <td>0.714–1.086（上限超过 1）</td>
+  <td>手算</td>
+</tr>
+<tr>
+  <td>Wilson 得分</td>
+  <td>0.596–0.982</td>
+  <td><code>prop.test(9, 10, correct = FALSE)</code></td>
+</tr>
+<tr>
+  <td>Agresti–Coull</td>
+  <td>0.574–1.004（截断到 1）</td>
+  <td>手算</td>
+</tr>
+<tr>
+  <td>Jeffreys</td>
+  <td>0.619–0.989</td>
+  <td><code>qbeta(c(.025,.975), 9.5, 1.5)</code></td>
+</tr>
+<tr>
+  <td>精确 Clopper–Pearson</td>
+  <td>0.555–0.997</td>
+  <td><code>binom.test(9, 10)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>SAS 用 <code>BINOMIAL(WILSON AC JEFFREYS)</code> 一次给出前三种；Stata 用 <code>cii proportions 10 9, wilson</code> 等切换。<strong>四种区间在小样本下不同，报告时必须写清方法</strong>。</p>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>页码</strong>：译稿页眉写「原书第 346–363 页」，这是 PDF 物理页；纸书印刷页是 331–348。本讲引用印刷页。</li>
+<li><strong>表 A.1 的公式 OCR</strong>：译稿把 <code>H0: π = 0.4</code> 排成 <code>$H _ { 0 } ; \pi = 0 . 4 )$</code>，分号与右括号是排版噪声；SAS 代码里实际是 <code>P = 0.4</code>。</li>
+<li><strong>表 A.2 的 <code>...</code></strong>：原书数据行用省略号省略，不能直接运行；本讲只引用代码结构，不假装跑过。</li>
+<li><strong>表 A.6 的 <code>PROC GAM</code></strong>：GAM 代码与 logistic 代码放在同一 ODS 块里；<code>model y (event='1')</code> 的写法依赖 SAS 版本，照抄前先查本机文档。</li>
+<li><strong>表 A.9 的 <code>PROC MDC</code></strong>：正文提到 <code>PROC MDC</code> 可拟合多项离散选择模型，但没有给示例；本讲不补写未验证的代码。</li>
+<li><strong>表 A.19 的双重用途</strong>：A.19 同时演示 GEE 与 GLMM（堕胎数据）；正文说「表 A.19 用 GLIMMIX」，指的是同表下半段。读表时注意分段。</li>
+<li><strong><code>qpoints =</code> 缺失值</strong>：正文「设定求积点的个数（例如 qpoints = ）」在 PDF 中数值缺失；A.19 的代码给的是 <code>qpoints=1000</code>，A.20 是 <code>qpoints=50</code>。</li>
+<li><strong><code>PROC PROBIT</code> 无示例</strong>：附录把 <code>PROBIT</code> 列为主要过程，但没有给代码；本讲只列名，不编示例。</li>
+<li><strong>SPSS 菜单版本差异</strong>：原书给的是 2019 年前后的界面；<code>Nonparametric Tests</code>、<code>Generalized Linear Models</code> 等路径在新版本中可能改名。照做时以本机版本为准。</li>
+<li><strong>精确条件 OR 未解释</strong>：附录表 A.3 用 <code>EXACT FISHER OR</code>，但没有说明样本 OR 与条件 MLE 的差别；本讲在 A.8 补了这一点，并标注为教学补充。</li>
+<li><strong>R 部分过短</strong>：A.1 只给资源链接，没有 R 代码；本教程的 R 示例来自正文各讲与 <code>code/appendix.R</code>，不是附录原文。</li>
+<li><strong>非 R 代码未运行</strong>：SAS、Stata、SPSS 三套代码按原书转录，本机未安装这些软件；凡涉及输出的比较，只用 R 实跑结果与代码语义，不冒充其他软件输出。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 A.1　过程分工</div>
+<p>对下列任务，各选一个最合适的 SAS PROC，并说明为什么： (a) 2×2 表的 Fisher 精确检验；(b) 有序反应的累积 logit；(c) 聚类数据的 GEE；(d) 含随机截距的 GLMM。</p>
+<details><summary>展开答案</summary>
+<div><p>(a) `PROC FREQ` + `EXACT FISHER`：列联表与精确检验是 FREQ 的核心功能。 (b) `PROC LOGISTIC`（默认多分类时拟合累积 logit）或 `PROC GENMOD`（`DIST=MULTINOMIAL LINK=CLOGIT`）。 (c) `PROC GENMOD` + `REPEATED`。 (d) `PROC GLIMMIX`（或 `PROC NLMIXED`）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.2　参数化换算</div>
+<p>某三水平因子 A、B、C 的组均值为 10、12、14。分别写出参照类编码（以 C 为参照）与和为零编码下的截距和两个系数。</p>
+<details><summary>展开答案</summary>
+<div><p>参照类编码（C 为参照）：截距 = A 的均值 = 10；B 系数 = 12−10 = 2；C 系数 = 14−10 = 4（若软件以 A 为参照；若以 C 为参照，则截距 = 14，A 系数 = −4，B 系数 = −2）。和为零编码：截距 = 总均值 = 12；B 系数 = 12−12 = 0；C 系数 = 14−12 = 2；A 的系数为 −2（由和为零约束得到）。关键是先确认参照类，再写系数。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.3　分组数据</div>
+<p>一份数据有变量 `count`、`x`、`y`（y 为 0/1）。分别写出 SAS、Stata、SPSS、R 中把它按分组计数处理的语句。</p>
+<details><summary>展开答案</summary>
+<div><p>SAS：`weight count;`。Stata：`[fweight = count]`。SPSS：`Data → Weight Cases`，按 `count` 加权。R：`xtabs(count ~ x + y, data = d)`，或 `glm(cbind(success, failure) ~ x, family = binomial)`（若已分成成功/失败两列）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.4　区间方法</div>
+<p>9/10 的四种 95% 区间中，哪一种最宽？哪一种在 \(p\) 接近 1 时可能超过 1？报告时应注意什么？</p>
+<details><summary>展开答案</summary>
+<div><p>精确 Clopper–Pearson 通常最宽（0.555–0.997）；Wald 与 Agresti–Coull 的上限可能超过 1（本例 AC 为 1.004），需截断或改用变换尺度。报告时必须写明区间方法；小样本下不要默认 Wald。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.5　样本 OR 与条件 OR</div>
+<p>品茶表的样本 OR 是 9，`fisher.test` 报 6.408。解释两者为什么不同，并说明何时应报告哪一个。</p>
+<details><summary>展开答案</summary>
+<div><p>样本 OR = ad/bc = 9，是未约束的 plug-in 估计；Fisher 精确检验在固定行、列边际下计算，条件似然对 OR 的估计是条件 MLE，受边际约束影响，故为 6.408。若研究设计固定边际（如配对/回顾性设计）或需要精确推断，报告条件 MLE；若只描述样本关联，报告样本 OR，但两者不能混用。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.6　Stata 与 R 的有序 logit</div>
+<p>Stata `ologit y x` 与 R `MASS::polr(y ~ x)` 都拟合比例优势模型，但系数符号可能相反。为什么？比较时应该看什么？</p>
+<details><summary>展开答案</summary>
+<div><p>两者对潜变量与阈值的参数化不同：Stata 的 `ologit` 常把线性预测量写成 \(x\beta\) 并配 cutpoints，R 的 `polr` 可能把系数定义为使累积概率随 x 增加而增加的方向；符号取决于软件对「更高类别」的定义。比较时应看拟合概率、OR（取指数并统一方向）或对数似然，不要直接比较系数符号。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.7　GEE 还是 GLMM</div>
+<p>研究问题是「戒烟项目在整个人群中的平均效果」。应选 GEE 还是 GLMM？写出 SAS 与 R 的对应语句，并说明系数含义。</p>
+<details><summary>展开答案</summary>
+<div><p>选 GEE，因为目标是总体平均（population-averaged）效应。SAS：`PROC GENMOD` + `REPEATED SUBJECT=person / TYPE=EXCH`；R：`geepack::geeglm(y ~ treat, id = person, family = binomial, corstr = "exchangeable")`。系数是边际 logit 效应；若用 GLMM（`GLIMMIX`/`glmer`），系数是条件/个体特定效应，通常绝对值更大，不能直接比较。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.8　判别分析的交叉验证</div>
+<p>SAS `PROC DISCRIM` 的 `CROSSVALIDATE`、Stata `discrim` 的 `lootable`、R `MASS::lda` 的 `CV=TRUE` 分别在做什么？它们的结果为什么可能不同？</p>
+<details><summary>展开答案</summary>
+<div><p>三者都做留一交叉验证：每次留一个观测，用其余观测拟合，再预测被留者。但判别规则、先验概率、方差-协方差假设与数值实现可能不同（如是否 pooled、先验是样本比例还是 0.5），所以错误率可能不同。比较时要对齐先验与协方差结构。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.9　默认值检查</div>
+<p>列出跨软件比较 logistic 输出前必须检查的至少 5 项默认值。</p>
+<details><summary>展开答案</summary>
+<div><p>（1）响应水平顺序（哪个是事件）；（2）因子参照类与编码（treatment vs sum-to-zero）；（3）链接与分布（logit/probit；binomial/Poisson）；（4）分组 vs 个体数据与权重；（5）精确/渐近方法与连续性校正；（6）输出是 logit 还是 OR；（7）缺失数据删除方式；（8）版本差异。任一项不同，系数或 P 值都可能不同。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 A.10　复现清单</div>
+<p>设计一份 6 步清单，用于把一篇论文的 logistic 结果在另一种软件中复现。</p>
+<details><summary>展开答案</summary>
+<div><p>（1）确认数据形状与权重；（2）对齐响应水平与事件定义；（3）对齐因子参照类/编码；（4）对齐分布与链接；（5）先比较拟合值/对数似然，再比较系数与 OR；（6）对齐标准误方法（ML/稳健/精确）与 CI 方法，记录差异。若拟合值一致而系数不同，优先检查参数化；若拟合值不同，检查数据与模型设定。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>过程</td>
+  <td>procedure (PROC)</td>
+  <td>SAS 的分析模块</td>
+</tr>
+<tr>
+  <td>数据行</td>
+  <td>datalines</td>
+  <td>SAS 的内嵌数据</td>
+</tr>
+<tr>
+  <td>权重语句</td>
+  <td>WEIGHT statement</td>
+  <td>SAS 分组计数加权</td>
+</tr>
+<tr>
+  <td>频数权重</td>
+  <td>frequency weight</td>
+  <td>Stata <code>fweight</code></td>
+</tr>
+<tr>
+  <td>加权个案</td>
+  <td>weight cases</td>
+  <td>SPSS 菜单</td>
+</tr>
+<tr>
+  <td>参照类</td>
+  <td>reference category</td>
+  <td>因子编码的基线</td>
+</tr>
+<tr>
+  <td>指示变量</td>
+  <td>indicator variable</td>
+  <td>0/1 哑变量</td>
+</tr>
+<tr>
+  <td>和为零编码</td>
+  <td>sum-to-zero coding</td>
+  <td>SAS LOGISTIC 默认</td>
+</tr>
+<tr>
+  <td>参数化</td>
+  <td>parameterization</td>
+  <td>系数与截距的定义方式</td>
+</tr>
+<tr>
+  <td>响应水平</td>
+  <td>response level</td>
+  <td>因变量的取值顺序</td>
+</tr>
+<tr>
+  <td>分离</td>
+  <td>separation</td>
+  <td>ML 估计不存在的情形</td>
+</tr>
+<tr>
+  <td>惩罚似然</td>
+  <td>penalized likelihood</td>
+  <td>Firth 等</td>
+</tr>
+<tr>
+  <td>精确条件 logistic</td>
+  <td>exact conditional logistic regression</td>
+  <td>LogXact 等</td>
+</tr>
+<tr>
+  <td>边际模型</td>
+  <td>marginal model</td>
+  <td>GEE 的估计目标</td>
+</tr>
+<tr>
+  <td>条件模型</td>
+  <td>conditional model</td>
+  <td>GLMM 的估计目标</td>
+</tr>
+<tr>
+  <td>三明治标准误</td>
+  <td>sandwich standard error</td>
+  <td>稳健 SE</td>
+</tr>
+<tr>
+  <td>工作相关</td>
+  <td>working correlation</td>
+  <td>GEE 的假定</td>
+</tr>
+<tr>
+  <td>求积点</td>
+  <td>quadrature points</td>
+  <td>GLMM 数值积分</td>
+</tr>
+<tr>
+  <td>留一交叉验证</td>
+  <td>leave-one-out cross-validation</td>
+  <td>LDA 误差估计</td>
+</tr>
+<tr>
+  <td>分类表</td>
+  <td>classification table</td>
+  <td>预测正确率</td>
+</tr>
+<tr>
+  <td>轮廓似然</td>
+  <td>profile likelihood</td>
+  <td>CI 方法</td>
+</tr>
+<tr>
+  <td>得分检验</td>
+  <td>score test</td>
+  <td>Wilson 区间的基础</td>
+</tr>
+<tr>
+  <td>条件 MLE</td>
+  <td>conditional MLE</td>
+  <td>Fisher 精确检验的 OR 估计</td>
+</tr>
+<tr>
+  <td>数据形状</td>
+  <td>data shape</td>
+  <td>分组计数 vs 个体记录</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 <code>GENMOD</code> 与 <code>LOGISTIC</code> 的系数直接比较</strong>。默认编码不同；先比拟合值或 OR。</li>
+<li><strong>忘记 <code>DESCENDING</code></strong>。SAS 默认按字母数字排序，事件可能变成「0」；logit 符号整体反。</li>
+<li><strong>分组数据不写权重</strong>。SAS/Stata/SPSS 会把每行当成一个个体，样本量虚增。</li>
+<li><strong>把 <code>fweight</code> 当成 <code>pweight</code></strong>。频数权重与抽样权重含义不同；本书的 <code>count</code> 是频数。</li>
+<li><strong>把样本 OR 与条件 MLE 混用</strong>。品茶表 9 vs 6.408 是典型例子。</li>
+<li><strong>把 Wald 区间当默认</strong>。小样本、极端比例下应使用 Wilson/AC/Jeffreys/精确区间。</li>
+<li><strong>忽略 SPSS 的变量度量</strong>。把 <code>SCALE</code> 误标为 <code>NOMINAL</code> 会改变模型。</li>
+<li><strong>以为 Stata <code>ologit</code> 与 R <code>polr</code> 系数一定同号</strong>。参数化不同。</li>
+<li><strong>把 GEE 与 GLMM 的系数互相换算</strong>。估计目标不同，没有简单换算。</li>
+<li><strong>把 <code>PROC MDC</code>/<code>PROC PROBIT</code> 当成已演示</strong>。附录只列名，没有代码。</li>
+<li><strong>照抄带省略号的示例数据</strong>。表 A.2 等只给前几行，不能直接运行。</li>
+<li><strong>忽略软件版本</strong>。Stata 15 才有 <code>bayes:</code>；SPSS 菜单随版本变化。</li>
+<li><strong>把精确检验的 P 值与卡方 P 值当同一个东西</strong>。固定边际与渐近近似不同。</li>
+<li><strong>不报告标准误方法</strong>。ML、稳健、精确的 SE 不同，P 值也不同。</li>
+</ol>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 SAS 七个核心 PROC 的分工。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能把本书每章方法映射到至少一个 SAS PROC。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 <code>ORDER=DATA</code>、<code>WEIGHT</code>、<code>CLASS</code>、<code>DIST</code>、<code>LINK</code> 的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出表 A.1–A.22 中至少 10 张表的分析内容。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 SAS <code>GENMOD</code> 与 <code>LOGISTIC</code> 的默认编码差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 R、SAS、Stata、SPSS 的分组数据加权语句。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 Stata 的 <code>logit</code>、<code>ologit</code>、<code>mlogit</code>、<code>xtgee</code>、<code>melogit</code> 语句。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 SPSS 的 CROSSTABS、GENLIN、LOGISTIC、ORDINAL、GEE 菜单路径。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 9/10 的四种区间并说明差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释品茶表样本 OR 9 与条件 MLE 6.408 的差别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么跨软件比较要先看拟合值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出至少 6 项跨软件核对清单。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 GEE 与 GLMM 的估计目标差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 LDA 交叉验证在三种软件中的对应选项。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能指出附录中哪些代码不能直接运行。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分原书叙述、R 实跑结果与教学补充。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用自己的话说明「软件默认值也是模型假设」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能在遇到系数符号相反时，优先检查响应顺序与参照类。</li>
+</ul>
+<blockquote>
+<p><strong>全书完</strong>：回到<a href="index.html">总目录</a>可查看全部讲次与复现记录。若要把本书的方法用于自己的数据，建议从第 2 讲的列联表描述与第 3 讲的 GLM 语法开始，把「数据形状—模型—估计目标—软件默认值」四件事逐项写清，再运行任何检验。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="12-history.html"><span>上一章</span>12 · 分类数据分析的历史巡览</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn disabled"></span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Alan Agresti《An Introduction to Categorical Data Analysis》第三版 (Wiley, 2019) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

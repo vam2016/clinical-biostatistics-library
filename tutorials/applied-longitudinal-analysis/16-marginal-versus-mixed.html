@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 16 章 边际模型与混合效应模型的对比 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第三部分 · 离散结局 · 第 16 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查-范围与学习单元">先修检查、范围与学习单元</a><a class="toc-l2" href="#16-1-模型选择首先是问题选择">16.1 模型选择首先是问题选择</a><a class="toc-l2" href="#16-2-线性模型的特殊性">16.2 线性模型的特殊性</a><a class="toc-l3" href="#16-2-1-同一个均值-两种协方差表示">16.2.1 同一个均值，两种协方差表示</a><a class="toc-l3" href="#16-2-2-含义相同-不保证所有估计相同">16.2.2 “含义相同”不保证所有估计相同</a><a class="toc-l2" href="#16-3-广义线性模型-平均与链接的次序">16.3 广义线性模型：平均与链接的次序</a><a class="toc-l3" href="#16-3-1-用不同字母保护不同目标">16.3.1 用不同字母保护不同目标</a><a class="toc-l3" href="#16-3-2-logistic随机截距的近似衰减">16.3.2 Logistic随机截距的近似衰减</a><a class="toc-l3" href="#16-3-3-log链接-一个精确-可推导的例外">16.3.3 Log链接：一个精确、可推导的例外</a><a class="toc-l3" href="#16-3-4-其他例外及-模型不能积分-的误解">16.3.4 其他例外及“模型不能积分”的误解</a><a class="toc-l2" href="#16-4-数值直觉-平均曲线与个体曲线">16.4 数值直觉：平均曲线与个体曲线</a><a class="toc-l2" href="#16-5-ecg交叉试验-同一资料-不同效应">16.5 ECG交叉试验：同一资料、不同效应</a><a class="toc-l3" href="#16-5-1-先把设计-编码和数据读对">16.5.1 先把设计、编码和数据读对</a><a class="toc-l3" href="#16-5-2-边际模型-总体异常优势如何不同">16.5.2 边际模型：总体异常优势如何不同</a><a class="toc-l3" href="#16-5-3-glmm-保持潜在倾向不变的治疗or">16.5.3 GLMM：保持潜在倾向不变的治疗OR</a><a class="toc-l3" href="#16-5-4-本次r复算-验证相同数据上的结果">16.5.4 本次R复算：验证相同数据上的结果</a><a class="toc-l3" href="#16-5-5-抽样零与条件似然敏感性">16.5.5 抽样零与条件似然敏感性</a><a class="toc-l3" href="#16-5-6-两次观测不能-验证-一个连续潜在分布">16.5.6 两次观测不能“验证”一个连续潜在分布</a><a class="toc-l2" href="#16-6-将比较落实到实际分析">16.6 将比较落实到实际分析</a><a class="toc-l3" href="#16-6-1-一个按目标选择的工作表">16.6.1 一个按目标选择的工作表</a><a class="toc-l3" href="#16-6-2-从glmm报告总体风险-两次平均">16.6.2 从GLMM报告总体风险：两次平均</a><a class="toc-l3" href="#16-6-3-用词准确的结果表达">16.6.3 用词准确的结果表达</a><a class="toc-l3" href="#16-6-4-同时报两种效应何时有价值">16.6.4 同时报两种效应何时有价值</a><a class="toc-l2" href="#16-7-延伸阅读与章间联系">16.7 延伸阅读与章间联系</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第三部分 · 离散结局</div>
+      <h1>第 16 章 边际模型与混合效应模型的对比</h1>
+      <p class="subtitle">以数学和ECG交叉试验连接条件效应、边际风险与模型选择</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<ol>
+<li>用条件集合和目标总体明确区分边际均值与条件均值。</li>
+<li>推导恒等链接下两类模型固定效应相同的条件。</li>
+<li>对GLMM正确边际化，说明非线性链接与平均一般不可交换。</li>
+<li>解释logistic随机截距的效应衰减及近似换算的限制。</li>
+<li>推导log链接下的精确边际修正，识别保留与新增的项。</li>
+<li>区分总体平均效应、典型个体效应及个体后验预测。</li>
+<li>从原书ECG交叉试验汇总表重建资料并比较两类分析。</li>
+<li>评估抽样零、随机效应分布及条件似然敏感性。</li>
+<li>依据研究问题、缺失机制和模型假设选择方法。</li>
+<li>写出同时报告条件效应与边际风险且不混淆因果含义的结果。</li>
+</ol>
+<h2 id="先修检查-范围与学习单元">先修检查、范围与学习单元</h2>
+<p>先修为第8–9章线性混合与个体效应、第12–13章边际模型及GEE、第14章积分似然／条件ML、第15章近似估计。概率补充：本讲所说“边际”主要指积掉未观察的随机效应，通常仍然以测得协变量$X$为条件。若要得到整个目标人群的平均风险，还可能需要对协变量分布再次标准化。</p>
+<p>对应原书16.1–16.7，纸书473–486页。已核对PDF式(16.1)–(16.7)、近似衰减式、表16.1–16.3和敏感性说明。原书的模型立场与案例结论在正文注明；精确局部衰减、log链接新增项、概率标准化及条件似然分离分析为教学补充。本讲分“模型关系—数学例外—数值直觉—ECG案例—分析选择”五单元。</p>
+<p><a href="../../books-unavailable.html">本章中英对照</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="16-1-模型选择首先是问题选择">16.1 模型选择首先是问题选择</h2>
+<p>同一批重复测量可支持不同问题：某类人群在每个时点的风险是多少？保持个体潜在倾向不变时，治疗对应多少条件OR？一个已有多次测量的患者下一次结果如何预测？这些问题之间有联系，却不是同一参数的不同算法。</p>
+<p><strong>作者观点。</strong> 不能只把边际模型与GLMM的区别说成“一个用相关矩阵，一个用随机截距”。更深的区别在于均值条件在哪些量上、效应作用在哪个尺度、如何对未观察异质性平均。因此不宜仅用效应数值大小或P值决定哪一种方法更正确。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>任务</th>
+  <th>直接建模的对象</th>
+  <th>典型报告量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>总体平均关系</td>
+  <td>$E(Y_{ij}\mid X_i)$</td>
+  <td>边际概率、边际OR／率比</td>
+</tr>
+<tr>
+  <td>条件关系与异质性</td>
+  <td>$E(Y_{ij}\mid X_i,b_i)$</td>
+  <td>条件OR、随机斜率及方差</td>
+</tr>
+<tr>
+  <td>已有患者预测</td>
+  <td>$E(Y_{new}\mid X_i,Y_i)$</td>
+  <td>后验预测风险及区间</td>
+</tr>
+<tr>
+  <td>特定目标人群决策</td>
+  <td>再对目标$X$分布平均</td>
+  <td>标准化风险、风险差／比</td>
+</tr>
+</tbody>
+</table></div>
+<p>“总体平均”不表示所有人有相同风险；边际均值仍可依赖年龄、治疗和时间。“个体特定”也不表示已识别某个具体人的反事实因果治疗效应。</p>
+<h2 id="16-2-线性模型的特殊性">16.2 线性模型的特殊性</h2>
+<h3 id="16-2-1-同一个均值-两种协方差表示">16.2.1 同一个均值，两种协方差表示</h3>
+<p>边际线性模型是</p>
+<div class="formula">$$E(Y_i\mid X_i)=X_i\beta. \tag{16.1}$$</div>
+<p>可以用AR、Toeplitz等模式直接指定$\Sigma_i$。线性混合模型则写成</p>
+<div class="formula">$$E(Y_i\mid X_i,b_i)=X_i\beta+Z_ib_i,\qquad E(b_i\mid X_i)=0, \tag{16.2}$$</div>
+<div class="formula">$$\Sigma_i=Z_iGZ_i'+R_i,$$</div>
+<p>其中原书以$R_i=\sigma^2I$说明基本情形。对随机效应求期望：</p>
+<div class="formula">$$E(Y_i\mid X_i)=E_b(X_i\beta+Z_ib_i\mid X_i)=X_i\beta.$$</div>
+<p>期望是线性运算，因此固定效应具有相同的总体均值含义。随机时间斜率的个体均值为$\beta_t+b_{ti}$，平均斜率为$\beta_t$，也正是总体均值随时间的斜率。</p>
+<h3 id="16-2-2-含义相同-不保证所有估计相同">16.2.2 “含义相同”不保证所有估计相同</h3>
+<p>采用不同协方差结构会产生不同GLS权重、效率和有限样本估计。若固定设计、完整联合模型与协方差恰好相同，只是参数化不同，才可期待等价结果。相同目标不要求相同数值；不同目标也可能偶然得到相近数值。</p>
+<p>关键条件是$E(b_i\mid X_i)=0$。仅有无条件$E(b_i)=0$还不够：若个体潜在水平与某个协变量相关，条件均值可能多出$Z_iE(b_i\mid X_i)$。这正连接第9章的个体内／间模型与相关随机效应问题。不要把恒等链接的结论推广成“随机效应分布与协变量怎样相关都无所谓”。</p>
+<h2 id="16-3-广义线性模型-平均与链接的次序">16.3 广义线性模型：平均与链接的次序</h2>
+<h3 id="16-3-1-用不同字母保护不同目标">16.3.1 用不同字母保护不同目标</h3>
+<p>边际模型直接指定</p>
+<div class="formula">$$g(\mu_i)=X_i\beta,\qquad\mu_i=h(X_i\beta),\quad h=g^{-1}. \tag{16.3–16.4}$$</div>
+<p>GLMM指定</p>
+<div class="formula">$$g\{E(Y_i\mid b_i,X_i)\}=X_i\beta^*+Z_ib_i. \tag{16.5}$$</div>
+<p>其中$\beta^*$是条件固定效应。由全期望得到</p>
+<div class="formula">$$\mu_i=E_b\{h(X_i\beta^*+Z_ib_i)\}=\int h(X_i\beta^*+Z_ib)f(b\mid X_i)\,db. \tag{16.6–16.7}$$</div>
+<p>一般不能写成$h(X_i\beta^*)$，也通常不能在原来的同一线性设计中找到一组$\beta$，使所有协变量取值上的积分结果都精确等于$h(X_i\beta)$。</p>
+<p>这里的“一般”很重要：如果只有一个二元协变量、没有其他连续维度，截距加一个系数总能表示两个概率的logit，因而可有精确的两点边际logit参数；如果存在连续协变量，积分后的整条曲线通常不再属于同一线性logit族。不能把“连续全域不封闭”说成“任何有限两个点都不可能拟合logit”。</p>
+<h3 id="16-3-2-logistic随机截距的近似衰减">16.3.2 Logistic随机截距的近似衰减</h3>
+<p>对$\operatorname{logit}p^b=\eta+b$、$b\sim N(0,\tau^2)$，一般需数值积分。原书给出近似</p>
+<div class="formula">$$\operatorname{logit}\{E(Y\mid X)\}\approx\frac{X\beta^*}{\sqrt{1+k^2\tau^2}},\qquad k=\frac{16\sqrt3}{15\pi},\quad k^2\approx.346,$$</div>
+<div class="formula">$$\beta\approx\frac{\beta^*}{\sqrt{1+.346\tau^2}}.$$</div>
+<p>例如$\tau^2=3.5$时条件系数约为边际系数的1.5倍，$\tau^2=9$时约2倍。这是理解异质性和OR不可折叠性的近似，不是精确转换公式。它不能代替对概率的积分，也不能在复杂随机斜率模型里用一个平均方差就统一换算全部参数。</p>
+<p><strong>教学补充：固定方差随机截距的精确局部结果。</strong> 令$m(\eta)=E_b p(\eta+b)$，则</p>
+<div class="formula">$$m'(\eta)=E_b\{p(1-p)\},\qquad
+\frac{d\operatorname{logit}m}{d\eta}=\frac{E_b\{p(1-p)\}}{m(1-m)}
+=1-\frac{\operatorname{Var}_b(p)}{m(1-m)}.$$</div>
+<p>最后一步用$m(1-m)=E\{p(1-p)\}+\operatorname{Var}(p)$。所以在随机效应分布固定且独立于该协变量的条件下，局部边际logit斜率相对条件斜率的衰减因子介于0和1。它依赖$\eta$，不是整条曲线上完全相同的常数。</p>
+<p>若随机斜率使$z'Gz$随协变量变化，或随机效应分布本身依赖$X$，求导还会多出项。原书关于一般随机效应下“总向零衰减”的表述不应脱离这些条件当作普遍定理；甚至条件固定斜率为0时，随$x$变化的异质性也可能使边际概率变化。</p>
+<p><div class="viz" data-viz="16-attenuation" id="viz-16-attenuation"><div class="viz-head"><p class="viz-title">交互16A · 衰减因子不是一条精确常数</p></div><div class="viz-body"><div class="viz-controls"><label>随机截距标准差τ<input name="tau" type="range" min="0" max="4" step="0.1" value="2"></label><label>当前位置η<input name="eta" type="range" min="-5" max="5" step="0.1" value="0"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">教学积分：蓝线为精确局部因子E[p(1−p)]/{m(1−m)}，金虚线为原书近似1/√(1+.346τ²)。τ不随η变化。</p></div></div>
+</p>
+<h3 id="16-3-3-log链接-一个精确-可推导的例外">16.3.3 Log链接：一个精确、可推导的例外</h3>
+<p>若$b\sim N(0,G)$且$\log E(Y\mid X,b)=x'\beta^*+z'b$，则正态矩母函数给出</p>
+<div class="formula">$$E(Y\mid X)=e^{x'\beta^*}E(e^{z'b})
+=\exp\{x'\beta^*+\tfrac12z'Gz\},$$</div>
+<div class="formula">$$\log E(Y\mid X)=x'\beta^*+\tfrac12z'Gz.$$</div>
+<p>只有随机截距时，修正为$g_{00}/2$，改变截距而保留其他斜率。条件率比和边际率比在这一结构下可以相同，尽管随机效应为0者的均值仍与总体均值不同。</p>
+<p>随机截距加随机时间斜率，$z=(1,t)'$时</p>
+<div class="formula">$$\tfrac12z'Gz=\tfrac12g_{00}+g_{01}t+\tfrac12g_{11}t^2.$$</div>
+<p>因此边际log均值可能新增$t^2$项。<strong>保留log链接不等于保留原来的线性设计。</strong> 原书以固定／随机设计的重叠解释参数变化，实务上应更严格地展开$z'Gz$：所有二次项和交叉积都可能出现。某个固定协变量不在$Z$中，也须检查修正项是否通过相关变量、交互或组别依赖的$G$影响它。</p>
+<p>当$t=Post\in\{0,1\}$时，$t^2=t$，新增项又可合并回截距和Post系数；这解释第15章癫痫模型的特殊可比性。对一般连续$t$，不能这样合并。</p>
+<p><div class="viz" data-viz="16-loglink" id="viz-16-loglink"><div class="viz-head"><p class="viz-title">交互16B · 条件线性log轨迹，边际可以出现曲率</p></div><div class="viz-body"><div class="viz-controls"><label>随机截距方差g00<input name="intercept" type="range" min="0" max="2" step="0.1" value="0.6"></label><label>随机时间斜率方差g11<input name="slope" type="range" min="0" max="0.4" step="0.02" value="0.12"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">教学构造：条件log均值=.3+.2t+b0+b1t，随机系数独立。蓝线b=0，金线总体log均值。g11=0时仅垂直平移。</p></div></div>
+</p>
+<h3 id="16-3-4-其他例外及-模型不能积分-的误解">16.3.4 其他例外及“模型不能积分”的误解</h3>
+<p><strong>教学补充。</strong> Probit配正态随机截距有精确关系$E\{\Phi(\eta+b)\}=\Phi\{\eta/\sqrt{1+\tau^2}\}$，可由独立标准正态$Z$满足$P(Z-b\le\eta)$推导。这里同一probit形式保留；logistic正态一般没有这种精确封闭性。原书脚注也提到特定随机效应分布或重新参数化的“边际化混合模型”可以直接保留边际参数，但它们不是标准logistic正态GLMM的简单同义词。</p>
+<p>不能说GLMM“无法计算总体均值”。它能通过积分得到总体均值与风险对比；困难在于结果通常不能压缩成原来同一设计中的一组简单边际logit系数，而且其正确性依赖条件模型、随机效应及协变量假设。</p>
+<h2 id="16-4-数值直觉-平均曲线与个体曲线">16.4 数值直觉：平均曲线与个体曲线</h2>
+<p>原书图16.1使用$\operatorname{logit}p_i(t)=-1.5+.75t+b_i$，$\operatorname{Var}(b)=4$，$t\in[-4,8]$。各个体曲线在不同时间经过概率.5；在各自中段，它们上升较快，而总体平均把不同位置的曲线混合，转变较缓。</p>
+<p>但比较概率尺度斜率时需要指定位置：某个低风险个体在$t=0$的概率斜率可能小于总体斜率。准确陈述是：同一固定分布随机截距结构下，边际<strong>logit尺度的局部斜率</strong>衰减；不能说每一个体在任意时点的概率斜率都比总体大。</p>
+<p><div class="viz" data-viz="16-curves" id="viz-16-curves"><div class="viz-head"><p class="viz-title">交互16C · 多条个体曲线如何形成一条总体曲线</p></div><div class="viz-body"><div class="viz-controls"><label>随机截距标准差τ<input name="tau" type="range" min="0" max="3" step="0.1" value="2"></label><label>比较时间t<input name="time" type="range" min="-4" max="8" step="0.1" value="2"></label><label>显示尺度<select name="scale"><option value="prob">概率</option><option value="logit">log odds</option></select></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">原书图16.1的模型；细线使用固定的标准化随机效应位置，粗蓝线为正态积分均值，金线为b=0。细线展示分布位置，不是随机抽到的真实患者。</p></div></div>
+</p>
+<h2 id="16-5-ecg交叉试验-同一资料-不同效应">16.5 ECG交叉试验：同一资料、不同效应</h2>
+<h3 id="16-5-1-先把设计-编码和数据读对">16.5.1 先把设计、编码和数据读对</h3>
+<p><strong>作者案例。</strong> 67名患者参加两周期交叉试验，34人按安慰剂→活性药（PA），33人按活性药→安慰剂（AP）。$Y=1$为异常ECG，是安全性反应，不能把较大数值当疗效改善。<code>Treatment=1</code>为活性药，<code>Period=1</code>为第二周期。</p>
+<p>PDF表16.1（纸书480页）按两周期反应排列：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>治疗顺序</th>
+  <th style="text-align:right">(1,1)</th>
+  <th style="text-align:right">(1,0)</th>
+  <th style="text-align:right">(0,1)</th>
+  <th style="text-align:right">(0,0)</th>
+  <th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PA</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">34</td>
+</tr>
+<tr>
+  <td>AP</td>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">18</td>
+  <td style="text-align:right">33</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此有40人全正常、12人一正常一异常、15人全异常，比例分别约59.7%、17.9%、22.4%。<strong>纸书483页正文将约22%与60%对应的全正常／全异常状态写反；本讲按表16.1校正。</strong> 表中的0为抽样零，表示PA组的(1,0)模式本次未出现，并不是生物学上不允许这种模式的结构零。</p>
+<p>活性药下异常共25/67，安慰剂下17/67，粗风险差约.1194，粗风险比约1.4706。这些是未调整周期的描述量，不能直接替代下面的模型OR或其配对标准误。两次反应高度相关，134行不能当作134个独立患者。</p>
+<p><strong>设计条件。</strong> 治疗在同一个人内切换，比平行组更自然地支持条件治疗比较。但简单两周期模型仍需考虑周期效应、洗脱／残留效应及其他设计假设。原书模型未加入残留效应；本讲按原模型分析，不据此宣称任何交叉试验都可忽略残留效应。</p>
+<h3 id="16-5-2-边际模型-总体异常优势如何不同">16.5.2 边际模型：总体异常优势如何不同</h3>
+<p>原书指定</p>
+<div class="formula">$$\operatorname{logit}\mu_{ij}=\beta_1+\beta_2Treatment_{ij}+\beta_3Period_{ij},$$</div>
+<p>并以一个共同关联log OR $\alpha$描述两次反应的依赖，使用GEE。表16.2给出：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>截距</td>
+  <td style="text-align:right">−1.2433</td>
+  <td style="text-align:right">.2999</td>
+</tr>
+<tr>
+  <td>治疗</td>
+  <td style="text-align:right">.5689</td>
+  <td style="text-align:right">.2335</td>
+</tr>
+<tr>
+  <td>周期</td>
+  <td style="text-align:right">.2951</td>
+  <td style="text-align:right">.2319</td>
+</tr>
+<tr>
+  <td>个体内关联log OR</td>
+  <td style="text-align:right">3.5617</td>
+  <td style="text-align:right">.8148</td>
+</tr>
+</tbody>
+</table></div>
+<p>治疗边际OR为$e^{.5689}\approx1.77$，在相同周期下比较活性药与安慰剂人群的异常优势。其Wald 95%CI约$e^{.5689\pm1.96(.2335)}=(1.12,2.79)$，不是异常概率增加77%。</p>
+<p>$e^{3.5617}\approx35.2$则是同一个人两个二元反应的关联OR：在给定同一协变量组合的配对分布中，第一次异常相对正常时，第二次异常的优势之比。它不是治疗效应，也不是随机截距的方差，更不能直接解释成35.2倍风险。</p>
+<h3 id="16-5-3-glmm-保持潜在倾向不变的治疗or">16.5.3 GLMM：保持潜在倾向不变的治疗OR</h3>
+<p>原书另拟合</p>
+<div class="formula">$$\operatorname{logit}P(Y_{ij}=1\mid b_i)=\beta_1^*+\beta_2^*Treatment_{ij}+\beta_3^*Period_{ij}+b_i,\qquad b_i\sim N(0,\tau^2).$$</div>
+<p>表16.3（100点自适应求积）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>截距</td>
+  <td style="text-align:right">−4.0816</td>
+  <td style="text-align:right">1.6710</td>
+</tr>
+<tr>
+  <td>治疗</td>
+  <td style="text-align:right">1.8631</td>
+  <td style="text-align:right">.9269</td>
+</tr>
+<tr>
+  <td>周期</td>
+  <td style="text-align:right">1.0376</td>
+  <td style="text-align:right">.8189</td>
+</tr>
+<tr>
+  <td>随机截距方差</td>
+  <td style="text-align:right">24.4345</td>
+  <td style="text-align:right">18.8474</td>
+</tr>
+</tbody>
+</table></div>
+<p>条件治疗OR为$e^{1.8631}\approx6.44$，约95%CI为(1.05,39.6)。比边际OR大，但SE也大很多。其Wald统计量约2.01，边际模型约2.44；不能仅按6.44大于1.77认定条件分析发现了更强的证据。</p>
+<p>巨大$\widehat\tau^2$提示模型中的个体倾向差异很强，但方差SE也很大，每人只有两次二元观测，对随机效应形状和尺度的识别有限。模型假设同一条件治疗OR适用于不同$b$，并不等于每位患者的风险差相同；对高风险者，概率已接近1，再大的OR也可能只改变少量百分点。</p>
+<p><div class="viz" data-viz="16-ecg" id="viz-16-ecg"><div class="viz-head"><p class="viz-title">交互16D · OR为6.44时，风险差仍取决于潜在倾向</p></div><div class="viz-body"><div class="viz-controls"><label>预测对象<select name="target"><option value="individual">指定随机截距的条件风险</option><option value="integrated">GLMM积分风险</option><option value="gee">原书GEE边际风险</option></select></label><label>周期<select name="period"><option value="0">第1周期</option><option value="1">第2周期</option></select></label><label>指定随机截距b<input name="b" type="range" min="-8" max="8" step="0.2" value="0"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">GLMM使用本次100点重拟合参数，与原书表16.3吻合；GEE使用表16.2参数。蓝为安慰剂，金为活性药。本图展示模型风险，不作个体因果获益解释。</p></div></div>
+</p>
+<h3 id="16-5-4-本次r复算-验证相同数据上的结果">16.5.4 本次R复算：验证相同数据上的结果</h3>
+<p><a href="code/chapter-16.R">本章R脚本</a>从<a href="data/ch16-ecg-table16-1.csv">表16.1的8格计数</a>展开为<a href="data/ch16-ecg-expanded.csv">67人134行资料</a>，已实际执行。它重建的是原书完整<strong>汇总表所包含的二元结局、顺序和周期信息</strong>，不包含表中未报告的患者资料。重建的编号只用于保留配对，不是原始研究ID。</p>
+<p>100点AGHQ实际得到截距−4.081568、治疗1.863050、周期1.037561、方差24.43538、治疗SE .926910，与原书四位小数结果吻合。方差与原书差约.0009，属于优化／舍入口径的微小差异；没有为追求一致而改写原始输出。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">每轴求积点数</th>
+  <th style="text-align:right">治疗系数</th>
+  <th style="text-align:right">方差</th>
+  <th style="text-align:right">治疗SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1（普通Laplace）</td>
+  <td style="text-align:right">5.860839</td>
+  <td style="text-align:right">590.31375</td>
+  <td style="text-align:right">1.549057</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">1.595125</td>
+  <td style="text-align:right">14.43990</td>
+  <td style="text-align:right">.771334</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">2.641073</td>
+  <td style="text-align:right">66.51342</td>
+  <td style="text-align:right">1.263680</td>
+</tr>
+<tr>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">1.836417</td>
+  <td style="text-align:right">23.45672</td>
+  <td style="text-align:right">.900004</td>
+</tr>
+<tr>
+  <td style="text-align:right">50</td>
+  <td style="text-align:right">1.862847</td>
+  <td style="text-align:right">24.42545</td>
+  <td style="text-align:right">.926836</td>
+</tr>
+<tr>
+  <td style="text-align:right">100</td>
+  <td style="text-align:right">1.863050</td>
+  <td style="text-align:right">24.43538</td>
+  <td style="text-align:right">.926910</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是<strong>本次实际拟合</strong>，不能把10点比5点更极端误认为“增加点数让真实效应变大”。不同数值近似产生不同目标面，只有足够稳定后才有可靠的模型估计。表中1点结果尤其说明优化器停止不等于积分足够准确。<a href="data/ch16-ecg-agq.csv">完整结果</a>可下载。</p>
+<p>脚本还运行了工作独立GEE：先拟合普通logistic均值，再按患者计算sandwich，得到治疗.558159（稳健SE .233253），与原书共同关联OR的GEE .5689（.2335）接近。<strong>这不是原书关联OR-GEE算法的精确重现</strong>：使用的工作协方差不同，也未重新估计其$\alpha=3.5617$。<a href="data/ch16-ecg-independence-gee.csv">工作独立结果表</a>明确保留这一口径。</p>
+<h3 id="16-5-5-抽样零与条件似然敏感性">16.5.5 抽样零与条件似然敏感性</h3>
+<p>PA顺序中的(1,0)为0。原书只给这个格子加.25作为敏感性权重：其边际治疗估计变为.55（SE .236），GLMM变为1.64（SE .821），随机方差变为20.7。这些为<strong>原书报告结果</strong>，本次未重拟合加权后的关联OR-GEE或GLMM。加.25不表示真的多出四分之一个患者，不能当作新的实际观测或不加说明地用于主分析。</p>
+<p>条件logistic只使用不一致配对。对PA顺序，第二期异常相对第一期异常的优势由$6/0$决定；对AP顺序为$2/4$。模型给出</p>
+<div class="formula">$$\log\frac{P(0,1\mid S=1)}{P(1,0\mid S=1)}=
+\begin{cases}\beta_T^*+\beta_P^*,&amp;PA,\\-\beta_T^*+\beta_P^*,&amp;AP.\end{cases}$$</div>
+<p>原表含零格，第一条需要无限log odds，因而该饱和两系数条件问题出现分离，不能直接报告一个未经处理的有限条件MLE。加.25后：</p>
+<div class="formula">$$\widehat\beta_T^*=\tfrac12\{\log(6/.25)+\log(4/2)\}=1.935601,$$</div>
+<div class="formula">$$\widehat{SE}(\widehat\beta_T^*)=\tfrac12\sqrt{1/6+1/.25+1/4+1/2}=1.108678.$$</div>
+<p>这两个数值已由R解析复算，与原书1.94、1.109吻合；<a href="data/ch16-ecg-conditional-sensitivity.csv">敏感性结果</a>可查。只有12个不一致配对提供信息，再加稀疏格子，SE大并不意外。</p>
+<p>原书进一步用适当的Hausman型比较得到$Z=.402$、$p&gt;.65$，未发现条件ML和随机效应ML明显冲突。它不是两个估计独立的检验，也不是正态随机效应假设已经被证明。两次二元观测下，信息量有限的敏感性检查通常只能排除很大的冲突。</p>
+<h3 id="16-5-6-两次观测不能-验证-一个连续潜在分布">16.5.6 两次观测不能“验证”一个连续潜在分布</h3>
+<p>原书用$S=0,1,2$解释潜在异质性的信息限制。更准确地说，在相同设计内，后验预测可能只按少数反应模式或充分统计量分组；<strong>真实$b$仍是连续潜变量</strong>，不是被数据限制成三个数值。$S$的分布不对称也不单独证明$b$非正态，因为固定截距、均值和链接本身就会使$S$不对称。</p>
+<p>应把结果理解为：对特定随机效应分布的检验能力有限，需要结合不同分布、条件似然、数值精度和科学合理性判断。比较不同模型时，还应确认条件对比是否确实相同，以及各自的不确定性是否被正确量化。</p>
+<h2 id="16-6-将比较落实到实际分析">16.6 将比较落实到实际分析</h2>
+<h3 id="16-6-1-一个按目标选择的工作表">16.6.1 一个按目标选择的工作表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>首要问题</th>
+  <th>可采用的主要路径</th>
+  <th>需要检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>总体风险随时间如何变</td>
+  <td>边际模型、GEE</td>
+  <td>均值、工作权重、簇数、外生性、缺失</td>
+</tr>
+<tr>
+  <td>保持潜在个体参数时的关联</td>
+  <td>GLMM</td>
+  <td>条件分布、随机效应与X关系、积分精度</td>
+</tr>
+<tr>
+  <td>个体变化有多异质</td>
+  <td>随机斜率模型</td>
+  <td>每人信息量、可识别性、边界和分布假设</td>
+</tr>
+<tr>
+  <td>已有患者未来结果</td>
+  <td>GLMM后验预测等</td>
+  <td>后验积分、参数误差、外推和校准</td>
+</tr>
+<tr>
+  <td>总体治疗决策的绝对获益</td>
+  <td>标准化风险／风险差</td>
+  <td>目标人群、因果条件、协变量分布</td>
+</tr>
+<tr>
+  <td>不愿指定稳定截距分布</td>
+  <td>条件logistic作补充</td>
+  <td>人内变异、分离、效率、缺失限制</td>
+</tr>
+</tbody>
+</table></div>
+<p>边际GEE的稳健性主要针对工作方差，不是对所有误设稳健。完整GLMM可能在正确观测似然和可忽略MAR下利用不完整$Y$，但这不意味着任何GLMM都优于任何GEE，也不意味着随机效应能自动处理MNAR。缺失是第17–18章需要另行处理的分析维度。</p>
+<h3 id="16-6-2-从glmm报告总体风险-两次平均">16.6.2 从GLMM报告总体风险：两次平均</h3>
+<p><strong>教学补充。</strong> 若希望回答目标人群全体接受$A=a$时的平均风险，可先积掉随机效应，再对目标人群的协变量分布平均：</p>
+<div class="formula">$$\widehat R(a,t)=\frac1M\sum_{r=1}^M\int h\{x(a,t,L_r)'\widehat\beta^*+z(a,t,L_r)'b\}f(b\mid L_r)\,db.$$</div>
+<p>$L_r$代表目标人群的协变量；若模型假定$b$独立于$L$，使用共同$f(b)$。风险差为$\widehat R(1,t)-\widehat R(0,t)$，风险比为两风险之比；若报告总体OR，也要先平均概率，再计算odds之比，不能平均每个人的OR来替代。</p>
+<p>它与“把所有已有个体的EB预测平均”不同：后者以观察到的结局信息为条件，更接近该样本已有患者的预测。也与单纯$b=0$预测不同。因果解释仍要求干预定义、可交换性、正值性、一致性等条件，随机效应标签不会自动提供这些条件。</p>
+<p>不确定性需要包含固定效应、方差参数及目标协变量抽样的适当贡献。按人重抽样的bootstrap可作为一种路径，但每次拟合仍需充分求积精度与成功诊断；只给积分数值误差不等于给统计置信区间。</p>
+<h3 id="16-6-3-用词准确的结果表达">16.6.3 用词准确的结果表达</h3>
+<p><strong>ECG示范表述。</strong> “在含周期项的边际logit模型中，活性药与异常ECG的总体优势增加相关，原书治疗OR约1.77（95%CI约1.12–2.79）。正态随机截距模型给出的条件OR约6.44，区间较宽；它比较相同潜在倾向下的治疗反应。两者目标不同，不构成相互否定。由于每人仅两次观测、存在抽样零且方差估计不精确，结合求积和条件似然敏感性评估。”</p>
+<p>若还报告绝对风险，应明确周期、目标人群、积分／标准化方式及其区间。不要写“药物使每个人风险增加6.44倍”；不要把关联参数35.2当作治疗效果；不要把原书安全性例子外推成某个现实用药的现行临床建议。</p>
+<h3 id="16-6-4-同时报两种效应何时有价值">16.6.4 同时报两种效应何时有价值</h3>
+<p>作者允许在两个科学问题都重要时同时报告条件与边际效应。其价值在于问题透明，而不是用更多模型“投票”选择显著者。预先说明主目标，辅助模型用于回答另一个问题或检验特定假设；若两者差异超出预期，依次检查编码、样本、缺失、均值形式、随机结构、协变量关系和计算精度。</p>
+<p>对总体均值为主的问题，作者倾向直接边际建模，以减少对完整条件分布和随机效应形状的依赖。对预测或异质性问题，GLMM可能更自然。这个选择依赖研究目的与可辩护假设，不是一种方法在所有场景下胜出。</p>
+<h2 id="16-7-延伸阅读与章间联系">16.7 延伸阅读与章间联系</h2>
+<p>原书推荐Agresti的分类资料分析、Fitzmaurice等的纵向方法综述、Gardiner等对固定／随机／边际模型的比较，以及Neuhaus、Zeger、Graubard与Korn等关于相关二元资料效应解释的文献。Hubbard等讨论簇资料中的目标与假设。阅读重点是“条件在哪些量上”“对什么分布平均”“参数是否在同一尺度上”。</p>
+<p>至此，第11章提供单次反应的GLM，第12–13章建立边际模型，第14–15章建立GLMM及计算，第16章把它们按目标连接起来。下一部分缺失数据会改变可使用哪些观察、哪些方程仍然无偏以及哪些假设无法从观测资料检验；不能把缺失处理留在模型选择之后简单补一行“剔除缺失值”。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习16.1 · 条件集合</div><p>边际模型仍含年龄与性别，为什么还叫边际？</p><details><summary>展开答案</summary><p>此处边际是相对于未观测随机效应或历史反应而言，均值仍以测得协变量为条件。若还要全目标人群平均，须进一步对年龄、性别等分布标准化。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.2 · 线性特例的条件</div><p>E(b)=0是否足以保证E(Y|X)=Xβ？</p><details><summary>展开答案</summary><p>不够。需要E(b|X)=0或相应结构保证条件期望为零；否则E(Y|X)=Xβ+ZE(b|X)。这说明随机效应与协变量的关系不能被无条件零均值代替。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.3 · 近似换算</div><p>条件log OR=1，τ²=9，按原书近似边际log OR和OR分别是多少？</p><details><summary>展开答案</summary><p>因子1/√(1+.346×9)≈.4930，边际log OR约.4930，OR约1.637。只是固定分布随机截距的近似，不是对所有随机斜率模型的精确转换。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.4 · 精确局部关系</div><p>m=.5，Var_b(p)=.1，求局部边际logit斜率相对条件斜率的因子。</p><details><summary>展开答案</summary><p>1−.1/{.5×.5}=.6。公式依赖随机截距分布不随所求导协变量变化；若有随机斜率引起方差变化，不能直接套用。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.5 · Log链接修正</div><p>条件log均值=.3+.2t+b0+b1t，g00=.6、g01=−.05、g11=.12。边际log均值是什么？</p><details><summary>展开答案</summary><p>.3+.2t+.5(.6)+(-.05)t+.5(.12)t²=.6+.15t+.06t²。随机斜率引入曲率。G的行列式=.6×.12−.05²&gt;0，因此该示例协方差合法。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.6 · ECG核对</div><p>按表16.1计算全正常、全异常人数，以及活性药与安慰剂下异常人数。</p><details><summary>展开答案</summary><p>全正常22+18=40，全异常6+9=15；活性药PA第二期12加AP第一期13，共25；安慰剂PA第一期6加AP第二期11，共17。书中正文约22%与60%的对应状态写反，应以表格为准。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.7 · 两个OR</div><p>ECG治疗OR约1.77，个体内关联OR约35.2。它们分别比较什么？</p><details><summary>展开答案</summary><p>1.77是同周期下两治疗状态的边际异常优势之比；35.2描述同一人两次二元结局的关联，在相同协变量组合下比较第一次异常与正常时第二次异常的优势。二者不在同一比较轴上，均不是风险比。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.8 · 抽样零</div><p>为什么不能直接从原表给出有限的两系数条件logistic估计？加.25意味着什么？</p><details><summary>展开答案</summary><p>PA不一致格子的优势为6/0，要求βT+βP无限，出现分离。只在零格加.25是敏感性权重，使估计有限，并非新增真实患者。其结果不能不加说明地替代原资料主分析。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.9 · 同时报告</div><p>能否用GLMM得到总体风险差？若可以，为什么仍可能选择GEE？</p><details><summary>展开答案</summary><p>可以先对随机效应积分，必要时再对目标协变量分布平均。结果依赖完整条件模型和随机效应假设，形式也可能不再是简单边际logit。以总体均值为主时直接边际建模更透明，工作方差误设下可有一定稳健性；仍需正确均值和缺失等条件。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习16.10 · 数值与统计证据</div><p>ECG的1点估计OR大于100点估计，能否说Laplace发现药物更有害？</p><details><summary>展开答案</summary><p>不能。它们试图拟合同一条件模型，而该稀疏、高异质性例子的低阶近似明显不稳定。先建立积分精度，再解释条件参数及其SE；不能把数值误差包装成新的科学发现。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>边际均值</td>
+  <td>marginal mean</td>
+  <td>对未观察随机效应平均后的均值</td>
+</tr>
+<tr>
+  <td>条件均值</td>
+  <td>conditional mean</td>
+  <td>给定协变量及随机效应的均值</td>
+</tr>
+<tr>
+  <td>推断目标</td>
+  <td>target of inference</td>
+  <td>研究要估计的概率或参数</td>
+</tr>
+<tr>
+  <td>标准化</td>
+  <td>standardization</td>
+  <td>对指定目标协变量分布平均</td>
+</tr>
+<tr>
+  <td>效应衰减</td>
+  <td>attenuation</td>
+  <td>本讲多指边际logit斜率绝对值较小</td>
+</tr>
+<tr>
+  <td>链接封闭性</td>
+  <td>preservation of link form</td>
+  <td>积分后是否保留相同函数形式</td>
+</tr>
+<tr>
+  <td>矩母函数</td>
+  <td>moment-generating function</td>
+  <td>用于精确计算正态指数的均值</td>
+</tr>
+<tr>
+  <td>抽样零</td>
+  <td>sampling zero</td>
+  <td>有限样本未出现的允许模式</td>
+</tr>
+<tr>
+  <td>结构零</td>
+  <td>structural zero</td>
+  <td>模型或设计不允许的模式</td>
+</tr>
+<tr>
+  <td>分离</td>
+  <td>separation</td>
+  <td>有限logistic系数不能达到极大值</td>
+</tr>
+<tr>
+  <td>交叉试验</td>
+  <td>crossover trial</td>
+  <td>同一人按顺序接受不同治疗</td>
+</tr>
+<tr>
+  <td>周期效应</td>
+  <td>period effect</td>
+  <td>不依赖治疗的周期差异</td>
+</tr>
+<tr>
+  <td>残留效应</td>
+  <td>carryover effect</td>
+  <td>前一期治疗影响后一期反应</td>
+</tr>
+<tr>
+  <td>边际化混合模型</td>
+  <td>marginalized mixed model</td>
+  <td>以特定结构直接保留边际目标</td>
+</tr>
+<tr>
+  <td>后验预测</td>
+  <td>posterior prediction</td>
+  <td>根据已有个体资料对潜在参数平均</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li>把“边际”理解成不调整任何协变量：它通常仍以X为条件。</li>
+<li>用不同模型的原始系数直接判定谁更强：先核对目标、尺度和条件集合。</li>
+<li>把衰减近似当精确全局系数转换：精确局部因子可随η变化。</li>
+<li>宣称所有非恒等链接都改变所有斜率：log链接随机截距存在精确例外。</li>
+<li>只看X与Z名称重叠：应展开z'Gz中的平方和交叉项。</li>
+<li>说GLMM无法得到边际风险：可以积分，但不一定保留简单同形系数。</li>
+<li>用b=0或平均EB预测代表新总体风险：平均所依据的分布不同。</li>
+<li>将较大条件OR解读为每个人更大的风险差或因果获益：这些不是同一量。</li>
+<li>由少数后验预测值推断真实b只有几个值：真实随机效应仍可连续。</li>
+<li>对抽样零随意加常数不报告：应明确它是敏感性方案而非新增事实。</li>
+<li>以相同P值代替相同科学问题：同一阈值结论不能使不同目标合并。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用条件集合写出边际与条件均值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分总体风险、典型个体风险与已有个体预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导恒等链接下相同的固定效应含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么需要E(b|X)=0。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释同目标估计仍可能因协方差权重不同而不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出式(16.6–16.7)的正确积分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明两点饱和模型与连续全域封闭性不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能使用并限定原书的logistic衰减近似。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导局部衰减因子与Var_b(p)的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释随机斜率为何可能打破统一衰减结论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能由正态矩母函数推导log链接边际化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能展开随机截距和斜率产生的二次项。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能辨认Post²=Post的特殊简化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释probit正态随机截距的封闭性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能在不同尺度上正确比较平均曲线与个体曲线。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从ECG表重建配对并核对40、12、15人。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分治疗OR与个体内关联OR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算并限定条件OR的解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明随机方差巨大但识别精度有限的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能识别并解释低点数求积的不稳定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导ECG条件似然的分离及.25敏感性结果。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明非显著分布敏感性检验的局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能设计先积分、再标准化的总体风险对比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能按目标、缺失与假设选择主要分析路径。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能同时报告两种效应而不混淆概率、优势与因果结论。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="17-missing-data.html">第17章 缺失数据与退出</a>——理解MCAR、MAR与MNAR如何改变纵向分析。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="15-approximate-estimation.html"><span>上一章</span>15 · 广义线性混合效应模型：近似估计方法</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="17-missing-data.html"><span>下一章</span>17 · 缺失数据与退出：概念与方法概述</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

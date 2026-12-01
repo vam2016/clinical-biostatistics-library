@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章　剂量选择标准 · 监管科学中的创新统计学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/regstats.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">IS</span>
+    <span class="brand-text">监管科学中的创新统计学<small>Innovative Statistics in Regulatory Science — Shein-Chung Chow (2020)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">产品与设计专题 · 第 14 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#14-1-引言-无缝设计的第一阶段在选什么">14.1 引言：无缝设计的第一阶段在选什么</a><a class="toc-l2" href="#14-2-剂量选择标准">14.2 剂量选择标准</a><a class="toc-l3" href="#14-2-1-记号与置信区间">14.2.1 记号与置信区间</a><a class="toc-l3" href="#14-2-2-条件功效-conditional-power">14.2.2 条件功效（conditional power）</a><a class="toc-l3" href="#14-2-3-基于置信区间的精密度分析">14.2.3 基于置信区间的精密度分析</a><a class="toc-l3" href="#14-2-4-预测成功概率">14.2.4 预测成功概率</a><a class="toc-l3" href="#14-2-5-成为最佳剂量的概率">14.2.5 成为最佳剂量的概率</a><a class="toc-l2" href="#14-3-实现与示例">14.3 实现与示例</a><a class="toc-l3" href="#14-3-1-单一主要终点">14.3.1 单一主要终点</a><a class="toc-l3" href="#14-3-2-共同主要终点">14.3.2 共同主要终点</a><a class="toc-l3" href="#14-3-3-vms-数值示例与表-14-1">14.3.3 VMS 数值示例与表 14.1</a><a class="toc-l2" href="#14-4-临床试验模拟">14.4 临床试验模拟</a><a class="toc-l3" href="#14-4-1-单一主要终点-表-14-2-14-4">14.4.1 单一主要终点：表 14.2–14.4</a><a class="toc-l3" href="#14-4-2-共同主要终点-表-14-5-14-6">14.4.2 共同主要终点：表 14.5–14.6</a><a class="toc-l2" href="#14-5-结语-c4-的推荐与它的边界">14.5 结语：C4 的推荐与它的边界</a><a class="toc-l2" href="#案例-14-1-四个标准在同一份期中数据上的选择-教学构造">案例 14.1　四个标准在同一份期中数据上的选择（教学构造）</a><a class="toc-l2" href="#图-14-1-四个标准在同一份期中数据上的打分-教学构造">图 14.1　四个标准在同一份期中数据上的打分（教学构造）</a><a class="toc-l2" href="#图-14-2-vms-示例表-14-1-的重绘-原书表-14-1-的重新绘制">图 14.2　VMS 示例表 14.1 的重绘（原书表 14.1 的重新绘制）</a><a class="toc-l2" href="#图-14-3-模拟中-选中正确剂量-的概率-原书表-14-2-14-4-的节选重绘">图 14.3　模拟中「选中正确剂量」的概率（原书表 14.2–14.4 的节选重绘）</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l3" href="#练习-1-效应量与标准化效应量">练习 1　效应量与标准化效应量</a><a class="toc-l3" href="#练习-2-书里的-s-与标准误">练习 2　书里的 S̃ 与标准误</a><a class="toc-l3" href="#练习-3-条件功效的正态近似与非中心-t">练习 3　条件功效的正态近似与非中心 t</a><a class="toc-l3" href="#练习-4-精密度-p-的三个分支">练习 4　精密度 \(p^+\) 的三个分支</a><a class="toc-l3" href="#练习-5-预测成功概率与目标值">练习 5　预测成功概率与目标值</a><a class="toc-l3" href="#练习-6-成为最佳概率的积分">练习 6　成为最佳概率的积分</a><a class="toc-l3" href="#练习-7-表-14-1-的总体概率">练习 7　表 14.1 的总体概率</a><a class="toc-l3" href="#练习-8-情景-2-的-最佳">练习 8　情景 2 的「最佳」</a><a class="toc-l3" href="#练习-9-c2-的并列">练习 9　C2 的并列</a><a class="toc-l3" href="#练习-10-模拟报告清单">练习 10　模拟报告清单</a><a class="toc-l2" href="#自检">自检</a><a class="toc-l3" href="#自检-1-c4-为什么不是-p-值">自检 1　C4 为什么不是 p 值？</a><a class="toc-l3" href="#自检-2-2-从哪里来">自检 2　√2 从哪里来？</a><a class="toc-l3" href="#自检-3-表-14-6-的-50-50">自检 3　表 14.6 的 50/50</a><a class="toc-l2" href="#英汉术语对照">英汉术语对照</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录-第-186-205-条">原书问题记录（第 186–205 条）</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#r-复算输出">R 复算输出</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">产品与设计专题</div>
+      <h1>第 14 章　剂量选择标准</h1>
+      <p class="subtitle">两阶段无缝自适应设计与 FDA 三个关切；四个剂量选择标准（条件功效 C1、精密度 p⁺、预测成功概率 p^s、成为最佳概率 p^b）；共同主要终点与 α/2；VMS 表 14.1 与表 14.2–14.6 模拟</p>
+    </div>
+
+    <blockquote>
+<p>第 13 章讲的是「试验过程可以怎么改」；第 14 章把镜头对准无缝设计的第一阶段：<strong>在期中，怎样从 k 个试验剂量加一个对照里，选出一个（或两个）剂量进入第二阶段？</strong></p>
+<p>本章印刷 367–386 / PDF 390–409，译本 <code>chapter21.html</code>。原书本章有 <strong>Table 14.1–14.6</strong>，<strong>没有编号图，也没有编号公式</strong>（公式以行内/行间形式给出）。本讲做 3 幅教学图（均非原书图片）：图 14.1 把四个选择标准放在同一份期中数据上打分；图 14.2 重绘表 14.1 的 VMS 示例；图 14.3 重绘表 14.2–14.4 中「选中正确剂量」的概率。原书没有随书程序；<code>code/chapter-14.R</code> 是教学实现，不是原书代码/SAS 输出。</p>
+<p>一句话主线：<strong>剂量选择标准不是 p 值，而是一条决策规则；同一条期中数据，换一个标准、换一个标准误口径、换一个并列打破规则，就可能选出不同的剂量。</strong> 监管要问的不是「哪个数最大」，而是「规则是否预先写死、选择后 I 类错误是否仍受控、选错的概率有多大、模拟是否覆盖了真实的不确定性」。</p>
+</blockquote>
+<p><strong>建议分三遍读</strong>：第一遍读 14.1–14.2（无缝设计、记号、四个标准）；第二遍读 14.3（单一/共同主要终点的实现与 VMS 示例、表 14.1）；第三遍读 14.4–14.5（模拟表 14.2–14.6、结论与局限）。本章的公式看起来多，但结构很简单：先定义每个剂量的效应 \(d_i\)，再给每个标准一个「打分函数」，最后取最大。真正难的是<strong>这些打分函数的统计性质、假设与实现细节</strong>。</p>
+<p><strong>数据说明</strong>：原书没有公开的受试者级数据；表 14.1 是「数值模拟数据」的汇总，表 14.2–14.6 是 5,000 次模拟的汇总，但模拟输入未给全。本讲的教学数据、模拟与交互图读数均为<strong>教学构造</strong>，不是原书数据，也不构成监管建议。文中对公式的核对以英文 PDF（印刷 367–386 / PDF 390–409）为准；译本 <code>chapter21.html</code> 用于对照中文表述。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>用一句话说明两阶段无缝自适应设计中「第一阶段选剂量、第二阶段确证」的分工，以及它与成组序贯的关系；</li>
+<li>复述 FDA 对无缝设计的三个关切：总体 I 类错误、选错剂量、期中数据偏离预期；</li>
+<li>写出 \(k\) 个试验剂量加一个对照的记号 \(d_i=D_i-D_0\)，以及最终/期中置信区间与合并标准差的公式；</li>
+<li>解释条件功效的定义、非中心 \(t\) 计算，以及「把期中估计当真值」的偏倚；</li>
+<li>解释基于置信区间的精密度分析 \(p_i^+\) 的三个分支，并说明它为什么在 \(L_i'\ge0\) 时饱和为 \(1-\alpha\)；</li>
+<li>说明 \(p_i^+\) 与「后验概率 \(P(d_i&gt;0\mid\text{data})\)」、与「置信水平」的区别；</li>
+<li>写出预测成功概率 \(p_i^s\)，说明它假设了什么、为什么它不是真正的「预测」；</li>
+<li>写出「成为最佳剂量的概率」\(p_i^b\) 的积分，说明独立性、对照固定与数值积分；</li>
+<li>比较四个标准：各自奖励什么、在什么情形下会失去区分力、何时会选出不同剂量；</li>
+<li>说明共同主要终点下 \(\alpha/2\) 分配、联合显著、联合「最佳」的公式与独立性假设；</li>
+<li>逐格复述表 14.1，并核对「总体概率 = 两个端点概率之积」；</li>
+<li>指出表 14.1 的「样本标准误」其实是标准差，以及 VMS 终点的方向问题；</li>
+<li>读懂表 14.2–14.4 的结构，说明为什么条件功效在极小 SD 下会给出 33.3% 的并列；</li>
+<li>解释表 14.6 情景 2 的 50/50 与「联合最大」公式的矛盾，并说明「和分数」为什么能解释它；</li>
+<li>对一份无缝 II/III 期方案的剂量选择部分做结构化审查：预指定、I 类错误、标准误口径、并列规则、模拟场景、敏感性分析。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>两阶段无缝设计</td>
+  <td>第 13 章</td>
+  <td>第一阶段剂量探索/治疗选择，第二阶段疗效确证；阶段间可用期中数据做调整</td>
+</tr>
+<tr>
+  <td>条件功效</td>
+  <td>第 8、9、13 章</td>
+  <td>给定期中数据，按当前估计继续到终点达到显著的概率</td>
+</tr>
+<tr>
+  <td>非中心 \(t\) 分布</td>
+  <td>第 8、9 章</td>
+  <td>功效计算的标准工具；正态近似在样本量不大时偏差可见</td>
+</tr>
+<tr>
+  <td>置信区间与检验的对偶</td>
+  <td>第 3 章</td>
+  <td>双侧 \(1-\alpha\) CI 与双侧 \(\alpha\) 检验对应；单侧检验对应单侧 CI</td>
+</tr>
+<tr>
+  <td>共同主要终点</td>
+  <td>第 4、7 章</td>
+  <td>多个终点都要显著；I 类错误分配与交集-并集检验</td>
+</tr>
+<tr>
+  <td>多重性</td>
+  <td>第 7 章</td>
+  <td>选剂量、比较多个剂量会膨胀 I 类错误；需要预先规定的控制策略</td>
+</tr>
+<tr>
+  <td>贝叶斯后验</td>
+  <td>第 9、11 章</td>
+  <td>先验 × 似然 → 后验；平坦先验下后验均值/概率与频率派量有对应</td>
+</tr>
+<tr>
+  <td>模拟研究</td>
+  <td>第 8、11、13 章</td>
+  <td>5,000 次重复的汇总不能替代可复现的模拟输入</td>
+</tr>
+<tr>
+  <td>剂量-反应</td>
+  <td>第 4、8 章</td>
+  <td>剂量不是分类标签；单调性、平台、最优剂量都需要模型或先验</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>术语约定</strong>：本章的 <strong>dose selection</strong> 译作「剂量选择」；<strong>promising dose</strong> 译作「有前景的剂量」；<strong>conditional power</strong> 译作「条件功效/条件检验效能」；<strong>precision analysis</strong> 译作「精密度分析」；<strong>predictive probability of success</strong> 译作「预测成功概率」；<strong>probability of being the best dose</strong> 译作「成为最佳剂量的概率」；<strong>co-primary endpoints</strong> 译作「共同主要终点」。书里的 <strong>power</strong> 有时指条件功效，有时指最终研究的功效，读的时候要看清「在什么条件下」。</p>
+<h2 id="14-1-引言-无缝设计的第一阶段在选什么">14.1 引言：无缝设计的第一阶段在选什么</h2>
+<p>（印刷 367–368 / PDF 390–391）</p>
+<p>药物/临床开发中，常把两项独立研究合并成一项<strong>两阶段无缝自适应试验</strong>：第一阶段做剂量探索或治疗选择（IIb 期），第二阶段做疗效确证（III 期）。第一阶段的研究目标是「选」，第二阶段的研究目标是「证」——确证被选中的剂量或治疗相对于对照的疗效。若两个阶段的终点与目标完全相同，这个设计就退化为典型的<strong>成组序贯设计</strong>；无缝设计的特殊性在于两个阶段的目标不同，因而需要一个<strong>阶段间的选择决策</strong>。</p>
+<p>第一阶段通常把合格受试者按 1:1 随机分配到各剂量/治疗组。第一阶段结束时，按<strong>预先指定的选择标准</strong>选出有前景的剂量。书里说，由于期中受试者有限、检验效能很低，常用于关键决策的标准有三类：</p>
+<ol>
+<li><strong>精密度分析</strong>（precision analysis）；</li>
+<li><strong>预测成功概率</strong>（predictive probability of success）；</li>
+<li><strong>成为最佳剂量或治疗的概率</strong>（probability of being the best）。</li>
+</ol>
+<p>选中的剂量进入第二阶段；根据期中结果，还可以做自适应随机化或样本量再估计。书里随后列出监管机构（如 FDA）常问的三个问题：</p>
+<ul>
+<li><strong>总体 I 类错误</strong>是否控制在预先指定的显著性水平？</li>
+<li>第一阶段的选择标准是否会因为期中样本有限而<strong>选错劣质剂量</strong>？</li>
+<li>期中数据是否会<strong>远离预期</strong>（即研究开始时所作的假设）？</li>
+</ul>
+<p>本章试图回答这三个问题（并引 Zheng and Chow, 2019）。<strong>教学评注</strong>：这三个问题其实对应三个不同的概率：选择规则的操作特征（选对的概率）、最终推断的 I 类错误、以及选择后效应的估计偏倚。它们不能用一个 p 值回答，也不能靠一次 5,000 次模拟的汇总表回答。</p>
+<h2 id="14-2-剂量选择标准">14.2 剂量选择标准</h2>
+<p>（印刷 368–371 / PDF 391–394）</p>
+<h3 id="14-2-1-记号与置信区间">14.2.1 记号与置信区间</h3>
+<p>设有 \(k\) 个试验剂量和一个对照剂量。记 \(k\) 个剂量的测量均值为 \(D_1,\dots,D_k\)，对照为 \(D_0\)；感兴趣的差是</p>
+<div class="formula">\[
+d_i=D_i-D_0,\qquad i=1,\dots,k.
+\]</div>
+<p>不失一般性，书里假设<strong>差值越大，相应剂量的效果越好</strong>。记 \(X_{ij}\) 为第 \(i\) 个剂量下第 \(j\) 位受试者的测量值，\(i=0,1,\dots,k\)，\(j=1,\dots,N_i\)；每个剂量内 \(X_{ij}\) 独立同分布，服从均值 \(D_i\) 未知、方差 \(\sigma_i^2\) 未知的正态分布。\(\bar X_i\) 是样本均值，\(S_i^2\) 是样本方差。</p>
+<p>书里用「总样本量」\(N=\sum_{i=1}^{k}N_i\) 构造 \(d_i\) 的 \(1-\alpha\) 置信区间：</p>
+<div class="formula">\[
+(L_i,U_i)=\left(\bar X_i-\bar X_0-q_{\alpha/2}\tilde S_i,\ \bar X_i-\bar X_0+q_{\alpha/2}\tilde S_i\right),
+\]</div>
+<p>其中 \(q_{\alpha/2}\) 是标准正态分布的上 \(\alpha/2\) 分位数，合并样本标准差为</p>
+<div class="formula">\[
+\tilde S_i=\sqrt{\frac{(N_i-1)S_i^2/N_i+(N_0-1)S_0^2/N_0}{N_i+N_0-2}}.
+\]</div>
+<p>期中时，有 \(n=\sum_{i=1}^{k}n_i\) 位受试者的数据，每个剂量 \(n_i\) 位；带撇号的 \(\bar X_i'\)、\(S_i'^2\) 表示期中样本均值与样本方差，置信区间为</p>
+<div class="formula">\[
+(L_i',U_i')=\left(\bar X_i'-\bar X_0'-q_{\alpha/2}\tilde S_i',\ \bar X_i'-\bar X_0'+q_{\alpha/2}\tilde S_i'\right),
+\]</div>
+<div class="formula">\[
+\tilde S_i'=\sqrt{\frac{(n_i-1)S_i'^2/n_i+(n_0-1)S_0'^2/n_0}{n_i+n_0-2}}.
+\]</div>
+<p><strong>这三个公式需要停下来核对。</strong> 若 \(n_i=n_0=n\)、\(S_i'^2=S_0'^2=s^2\)，书里的 \(\tilde S_i'\) 等于</p>
+<div class="formula">\[
+\sqrt{\frac{(n-1)s^2/n+(n-1)s^2/n}{2n-2}}=\frac{s}{\sqrt n},
+\]</div>
+<p>而两个独立均值之差的标准误应为</p>
+<div class="formula">\[
+\sqrt{\frac{s^2}{n}+\frac{s^2}{n}}=\frac{s\sqrt2}{\sqrt n}.
+\]</div>
+<p>也就是说，<strong>书里的合并标准差在等样本量、等方差时正好是差值标准误的 \(1/\sqrt2\)</strong>。若把它当作标准误使用，名义 95% 区间的实际覆盖率只有约 83.4%，名义 5% 双侧检验的实际 I 类错误约为 16.6%（见 <code>code/chapter-14.R</code> 第 2 节）。这不是小的舍入问题，而是会影响所有选择标准的系统性问题（问题 186）。正确的写法应是</p>
+<div class="formula">\[
+\tilde S_i^{\text{std}}=\sqrt{\frac{S_i^2}{N_i}+\frac{S_0^2}{N_0}},
+\]</div>
+<p>或用合并方差乘 \(\sqrt{1/N_i+1/N_0}\)：</p>
+<div class="formula">\[
+\tilde S_i^{\text{pool}}=\sqrt{\frac{(N_i-1)S_i^2+(N_0-1)S_0^2}{N_i+N_0-2}}\sqrt{\frac1{N_i}+\frac1{N_0}}.
+\]</div>
+<p>本讲在公式展示时保留书里的写法，便于对照；在计算与教学图中同时给出「书公式」与「标准误」两种口径，并明确标注。<strong>读书时不要默认书里的 \(\tilde S\) 就是标准误。</strong></p>
+<p>另外，书里写 \(N=\sum_{i=1}^{k}N_i\)，但 \(i\) 的取值明明包括 \(i=0\)（对照）；期中的 \(n=\sum_{i=1}^{k}n_i\) 也一样。若 \(k\) 指「试验剂量数」，求和应到 \(k\) 且另加 \(N_0\)；若 \(k\) 包含对照，则前面的「\(k\) 个试验剂量和一个对照」又矛盾。后文又说 \(N_i,i=0,1,\dots,k\) 全部相等，说明作者心里的 \(k\) 有时含对照、有时不含。读的时候把「\(k\) 个试验剂量 + 1 个对照」作为默认，遇到求和先检查下标（问题 188）。</p>
+<h3 id="14-2-2-条件功效-conditional-power">14.2.2 条件功效（conditional power）</h3>
+<p>期中时，记观测到的效应量为</p>
+<div class="formula">\[
+\hat\delta_i'=\frac{\bar X_i'-\bar X_0'}{\sqrt{S_i'^2+S_0'^2}}\quad\text{（剂量 }i\text{）}.
+\]</div>
+<p>把 \(\hat\delta_i'\)（或把 \((\bar X_i',\bar X_0',S_i'^2,S_0'^2)\) 当作均值与方差的真值）代入，用预先指定的最终样本量计算功效，记作 \(p_i^{\text{power}}\)：</p>
+<div class="formula">\[
+p_i^{\text{power}}=\Pr\left\{
+\frac{\bar X_i-\bar X_0}{
+\sqrt{\dfrac{(N_i-1)S_i^2/N_i+(N_0-1)S_0^2/N_0}{N_i+N_0-2}}
+}&gt;q_\alpha
+\ \middle|\
+(D_i,D_0,\sigma_i^2,\sigma_0^2)=(\bar X_i',\bar X_0',S_i'^2,S_0'^2)
+\right\}.
+\]</div>
+<p>其中 \(q_\alpha\) 是标准正态分布的上 \(\alpha\) 分位数；书里说可以用非中心 \(t\) 分布计算这个概率。选择 \(p_i^{\text{power}}\) 最大的剂量。若 \(N_i,i=0,1,\dots,k\) 全部相等，这个标准等价于选择观测效应量 \(\hat\delta_i'\) 最大的剂量。</p>
+<p><strong>怎么读</strong>：条件功效回答的是「如果期中看到的效应就是真值、最终样本量按计划，那么最终研究达到显著的概率有多大？」它奖励两件事：效应大、变异小（标准误小）。它的问题也很直接：</p>
+<ul>
+<li><strong>把期中估计当真值</strong>：期中估计本身有抽样误差，尤其在小样本时，「看起来最好」的剂量往往高估了效应（winner's curse）；条件功效会把这个高估值放大。</li>
+<li><strong>忽略估计的不确定性</strong>：它不积分掉 \(\hat\delta_i'\) 的抽样分布，而是条件在一个点上。</li>
+<li><strong>对最终样本量与标准误口径敏感</strong>：书里的分母又用了那个偏小的 \(\tilde S\)，会把功效算高。</li>
+<li><strong>单侧与双侧不统一</strong>：条件功效用 \(q_\alpha\)（单侧 \(\alpha\)），置信区间却用 \(q_{\alpha/2}\)（双侧 \(1-\alpha\)）。两者不是同一个检验的对偶；读书时不要把 \(p_i^{\text{power}}\) 与 \(p_i^+\) 放在同一把尺子上比较（问题 190）。</li>
+</ul>
+<p><strong>教学评注</strong>：条件功效可以作为「如果继续保持当前趋势，研究值不值得继续」的粗筛，但不适合作为「选哪个剂量」的唯一标准，更不能用它替代最终的确证性检验。若要用，应在方案中写清楚：用哪个标准误口径、单侧还是双侧、最终样本量、是否对期中估计做收缩/惩罚。</p>
+<h3 id="14-2-3-基于置信区间的精密度分析">14.2.3 基于置信区间的精密度分析</h3>
+<p>记 \((L_i',U_i')\) 的正部为</p>
+<div class="formula">\[
+(L_i^{+},U_i^{+})=\left(\max(0,L_i'),\max(0,U_i')\right).
+\]</div>
+<p>定义</p>
+<div class="formula">\[
+p_i^{+}=\Pr\{d_i\in(L_i^{+},U_i^{+})\}
+\]</div>
+<p>为「达到统计学显著性的置信水平」。书里分三种情形：</p>
+<ul>
+<li>若 \(L_i'\ge0\)，则 \(p_i^{+}=1-\alpha\)；</li>
+<li>若 \(U_i'&lt;0\)，则 \(p_i^{+}=0\)；</li>
+<li>若 \((L_i',U_i')\) 包含 0，则 \(p_i^{+}=\Pr\{d_i\in(0,U_i')\}\)，并给出精确表达式</li>
+</ul>
+<div class="formula">\[
+p_i^{+}=\Phi\left(\frac{\bar X_i'-\bar X_0'}{\tilde S_i'}\right)-\frac{\alpha}{2}.
+\]</div>
+<p>选择 \(p_i^{+}\) 最高的剂量。</p>
+<p><strong>这个量到底是什么？</strong> 把 \(d_i\) 看成以期中估计为中心、以 \(\tilde S_i'\) 为标准差的正态变量（相当于平坦先验下的后验），则</p>
+<div class="formula">\[
+\Pr\{d_i\in(0,U_i')\}
+=\Phi\left(\frac{U_i'-\hat d_i}{\tilde S_i'}\right)-\Phi\left(\frac{0-\hat d_i}{\tilde S_i'}\right)
+=\Phi(q_{\alpha/2})-\Phi(-z_i)
+=1-\frac{\alpha}{2}-\left(1-\Phi(z_i)\right)
+=\Phi(z_i)-\frac{\alpha}{2},
+\]</div>
+<p>其中 \(z_i=(\bar X_i'-\bar X_0')/\tilde S_i'\)。所以书里的公式是<strong>「\(d_i\) 落在置信区间正部」的后验概率</strong>，不是「\(d_i&gt;0\) 的后验概率」（后者是 \(\Phi(z_i)\)），也不是通常意义上的「置信水平」（后者是 \(1-\alpha\) 或 \(1-2\alpha\)，取决于单双侧）。以 \(z_i=1,\alpha=.05\) 为例：书里的 \(p_i^{+}=\Phi(1)-.025=.8163\)，而 \(P(d_i&gt;0\mid\text{data})=\Phi(1)=.8413\)，两者差 \(\alpha/2\)（问题 189）。</p>
+<p><strong>更要紧的是饱和</strong>：只要 \(L_i'\ge0\)，不管效应多大、精度多高，\(p_i^{+}\) 都被压成同一个 \(1-\alpha\)。这意味着在所有「已经显著」的剂量之间，这个标准<strong>没有区分力</strong>；若实现时用 <code>which.max</code> 取第一个，选中的是排序最靠前的剂量；若随机打破并列，选中的概率与效应大小无关。表 14.2 在极小 SD 下给出 33.3%/33.3%/33.3%，就是这种并列/饱和的直接证据（问题 200）。「精密度分析」这个名字容易让人以为它在奖励精度，实际上它主要在回答「显著/不显著」，而不是「哪个更好」。</p>
+<h3 id="14-2-4-预测成功概率">14.2.4 预测成功概率</h3>
+<p>假设期中观测到的差 \(\bar X_i'-\bar X_0'\) 一直保持到研究结束，计算期末 \(\Pr\{d_i&gt;d\}\)，其中 \(d\) 是预先指定的目标值。记</p>
+<div class="formula">\[
+p_i^{s}=\Pr\{d_i&gt;d\}.
+\]</div>
+<p>书里给出</p>
+<div class="formula">\[
+p_i^{s}=\Phi\left(\frac{\bar X_i'-\bar X_0'-d}{\tilde S_i^{p}}\right),
+\]</div>
+<p>其中</p>
+<div class="formula">\[
+\tilde S_i^{p}=\sqrt{\frac{(N_i-1)S_i'^2/N_i+(N_0-1)S_0'^2/N_0}{N_i+N_0-2}},
+\]</div>
+<p>\(d\) 是预先指定的值。选择 \(p_i^{s}\) 最高的剂量。</p>
+<p><strong>怎么读</strong>：这个量回答「如果期中差值保持、最终标准误如假设，期末观测差超过目标 \(d\) 的概率」。它比条件功效多了一个<strong>目标值</strong> \(d\)：不是「显著」，而是「超过某个有临床意义的差值」。这在监管沟通上有吸引力，但要注意：</p>
+<ul>
+<li><strong>它不是真正的预测概率</strong>：真正的预测概率要对未来数据积分（把期中估计的不确定性、未来抽样都纳入），而这里只是把期中差值当成固定真值，再用一个假定的最终标准误做正态计算。书里也把它与「成为最佳」的替换写法混在一起，容易让人误以为它是后验预测分布。</li>
+<li><strong>\(d\) 的选择是主观的</strong>：\(d=0\) 时它接近「期末差值大于 0」的概率；\(d\) 取临床意义阈值时，它回答的是另一件事。方案必须预先写死 \(d\)，不能在看到数据后挑一个好看的 \(d\)。</li>
+<li><strong>\(\tilde S_i^{p}\) 又用了书里的偏小公式</strong>：同样会高估 \(p_i^{s}\)（问题 193）。</li>
+</ul>
+<h3 id="14-2-5-成为最佳剂量的概率">14.2.5 成为最佳剂量的概率</h3>
+<p>定义</p>
+<div class="formula">\[
+p_i^{b}=\Pr\{d_i=\max_{g=1,\dots,k}d_g\},
+\]</div>
+<p>即剂量 \(i\) 的真实效应是所有试验剂量中最大的概率。书里把 \(X_{0j},j=1,\dots,N_0\) 视为固定值，并假设 \((\bar X_{i_1},S_{i_1}^2)\) 与 \((\bar X_{i_2},S_{i_2}^2)\) 对任意 \(i_1&gt;i_2\) 统计独立；带撇号的期中量也同理。于是</p>
+<div class="formula">\[
+p_i^{b}=\int \frac{1}{\tilde S_i'}\phi\left(\frac{z-(\bar X_i'-\bar X_0')}{\tilde S_i'}\right)
+\prod_{g=1,\,g\ne i}^{k}
+\Phi\left(\frac{z-(\bar X_g'-\bar X_0')}{\tilde S_g'}\right)dz.
+\]</div>
+<p>其中 \(\phi,\Phi\) 分别是标准正态的密度与分布函数。类似地，可以把 \(\tilde S_i'\) 换成 \(\tilde S_i^{p}\)。选择 \(p_i^{b}\) 最大的剂量。</p>
+<p><strong>怎么读</strong>：这是四个标准里最接近「选对的概率」的一个。它把每个剂量的不确定性都积分掉：对剂量 \(i\) 的所有可能真实值 \(z\) 加权，权重是「\(i\) 的真实值为 \(z\)」的密度，乘上「其他所有剂量的真实值都小于 \(z\)」的概率。它有四个好性质：</p>
+<ol>
+<li><strong>非负且求和为 1</strong>（对 \(i=1,\dots,k\) 求和），可以理解为「把冠军概率分给各剂量」；</li>
+<li><strong>奖励效应大，也奖励精度高</strong>：一个效应略小但非常精确的剂量，可能比效应大但噪声大的剂量更「稳」；</li>
+<li><strong>不依赖显著性阈值</strong>：不需要先做显著性检验，适合期中样本小、功效低的情形；</li>
+<li><strong>可直接用于决策</strong>：选 \(p_i^{b}\) 最大的剂量，或选 \(p_i^{b}\) 超过某个门槛的剂量。</li>
+</ol>
+<p>但它也有明确的假设与局限：</p>
+<ul>
+<li><strong>独立性</strong>：公式假设各剂量的估计相互独立。实际上所有剂量共享同一个对照，\(d_i\) 之间有正相关；把对照 \(X_{0j}\) 视为固定值可以消掉一部分相关，但也把对照的不确定性丢掉了。若对照本身估计不准，所有 \(d_i\) 会一起偏移，独立公式会低估「选错」的概率（问题 192）。</li>
+<li><strong>正态/已知标准差的近似</strong>：积分用 \(\tilde S_i'\) 当作已知标准差，没有对学生 \(t\) 或方差不确定性做积分；小样本时这会高估置信度。</li>
+<li><strong>「最佳」的定义</strong>：\(p_i^{b}\) 默认「最大均值」就是最佳。若剂量-反应非单调、或疗效有平台/毒性权衡，「最大均值」不一定是「最佳剂量」；这时需要把多个终点/安全性纳入效用函数。</li>
+<li><strong>书里的书写</strong>：\(\Pr\{\max_i(d_i)=d_i\}\) 左右两边都用了 \(i\)，严格说应为 \(\Pr\{d_i=\max_g d_g\}\)（问题 191）；另外，公式里的 \(\tilde S_i'\) 若用书里的偏小口径，所有概率都会变得更极端。</li>
+</ul>
+<p><strong>数值计算</strong>：对每个 \(i\)，这是一维积分，直接用 Simpson/高斯积分即可；<code>code/chapter-14.R</code> 用 <code>integrate</code> 实现，并检查 \(\sum_i p_i^{b}=1\)。当 \(k=3\) 时计算量很小，完全可以在方案模拟中逐次计算。</p>
+<h2 id="14-3-实现与示例">14.3 实现与示例</h2>
+<p>（印刷 371–377 / PDF 394–400）</p>
+<h3 id="14-3-1-单一主要终点">14.3.1 单一主要终点</h3>
+<p>书里把 14.2 的四个标准汇总为一张「操作清单」：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>标准</th>
+  <th>选择规则</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>C1 条件功效</td>
+  <td>选 \(p_i^{\text{power}}\) 最大</td>
+  <td>若期中估计为真，最终显著的概率</td>
+</tr>
+<tr>
+  <td>C2 精密度</td>
+  <td>选 \(p_i^{+}\) 最大</td>
+  <td>\(d_i\) 落在 CI 正部的后验概率；显著时饱和为 \(1-\alpha\)</td>
+</tr>
+<tr>
+  <td>C3 预测成功</td>
+  <td>选 \(p_i^{s}\) 最大</td>
+  <td>若期中差值保持，期末超过目标 \(d\) 的概率</td>
+</tr>
+<tr>
+  <td>C4 成为最佳</td>
+  <td>选 \(p_i^{b}\) 最大</td>
+  <td>真实效应为所有试验剂量中最大的概率</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是本讲的主轴。后面所有的模拟、示例与争议，都可以放回这张表：<strong>每个标准奖励什么、假设什么、在什么情形下失去区分力</strong>。</p>
+<h3 id="14-3-2-共同主要终点">14.3.2 共同主要终点</h3>
+<p>共同主要终点下，书里假设<strong>每个终点分配相等的 I 类错误 \(\alpha/2\)</strong>。记第一个终点的剂量均值为 \(D_1,\dots,D_k\)、对照为 \(D_0\)；第二个终点为 \(E_1,\dots,E_k\)、对照为 \(E_0\)。感兴趣的差是</p>
+<div class="formula">\[
+d_i=D_i-D_0,\qquad g_i=E_i-E_0,\qquad i=1,\dots,k.
+\]</div>
+<p>第一个终点的测量值记为 \(X_{ij}\)，第二个记为 \(Y_{ij}\)；均值 \(\bar X_i,\bar Y_i\)，样本方差 \(S_i^2,Q_i^2\)。置信区间为</p>
+<div class="formula">\[
+(L_{1i},U_{1i})=\left(\bar X_i-\bar X_0-q_{\alpha/2}\tilde S_i,\ \bar X_i-\bar X_0+q_{\alpha/2}\tilde S_i\right),
+\]</div>
+<div class="formula">\[
+(L_{2i},U_{2i})=\left(\bar Y_i-\bar Y_0-q_{\alpha/2}\tilde Q_i,\ \bar Y_i-\bar Y_0+q_{\alpha/2}\tilde Q_i\right),
+\]</div>
+<p>其中 \(\tilde S_i,\tilde Q_i\) 用与单终点相同的（书里偏小的）合并公式。期中版本带撇号，把 \(N_i,N_0\) 换成 \(n_i,n_0\)。</p>
+<p>四个标准在共同主要终点下的形式：</p>
+<p><strong>条件功效</strong>：两个终点都要超过 \(q_{\alpha/2}\)：</p>
+<div class="formula">\[
+p_i^{\text{power}}=\Pr\left\{
+\frac{\bar X_i-\bar X_0}{\tilde S_i}&gt;q_{\alpha/2}
+\ \text{且}\
+\frac{\bar Y_i-\bar Y_0}{\tilde Q_i}&gt;q_{\alpha/2}
+\ \middle|\
+\text{把期中均值/方差当真值}
+\right\}.
+\]</div>
+<p>注意这里用的是 \(q_{\alpha/2}\)，而单终点用的是 \(q_\alpha\)；这与「每个终点分配 \(\alpha/2\)」一致，但置信区间仍用 \(1-\alpha\)，所以检验与区间仍不是同一套对偶（问题 190、202）。</p>
+<p><strong>精密度</strong>：在 \(X_{ij}\) 与 \(Y_{ij}\) 独立的假设下，把两个终点的 \(p^{+}\) 相乘：</p>
+<div class="formula">\[
+p_i^{+}=\Pr\{d_i\in(L_{1i}^{+},U_{1i}^{+}),\ g_i\in(L_{2i}^{+},U_{2i}^{+})\}
+=p_{1i}^{+}\,p_{2i}^{+}.
+\]</div>
+<p>书里分情形写出：若 \(L_{2i}'\ge0\) 且 \(L_{1i}'\ge0\)，\(p_i^{+}=(1-\alpha)^2\)；若 \(L_{2i}'\ge0\) 且第一个区间含 0，\(p_i^{+}=(1-\alpha)\left(\Phi\left(\frac{\bar X_i'-\bar X_0'}{\tilde S_i'}\right)-\frac{\alpha}{2}\right)\)；其余情形类似或为 0。<strong>乘积来自独立性假设</strong>，不是共同主要终点本身的性质；两个终点通常正相关，乘积会低估联合概率。</p>
+<p><strong>预测成功概率</strong>：在独立性下，</p>
+<div class="formula">\[
+p_i^{s}=\Phi\left(\frac{\bar X_i'-\bar X_0'-d}{\tilde S_i^{p}}\right)
+\Phi\left(\frac{\bar Y_i'-\bar Y_0'-g}{\tilde Q_i^{p}}\right),
+\]</div>
+<p>\(d,g\) 是预先指定的目标值。</p>
+<p><strong>成为最佳</strong>：在独立性下，把两个终点的一维积分相乘：</p>
+<div class="formula">\[
+p_i^{b}=\int \frac{1}{\tilde S_i'}\phi\left(\frac{z-(\bar X_i'-\bar X_0')}{\tilde S_i'}\right)
+\prod_{h\ne i}\Phi\left(\frac{z-(\bar X_h'-\bar X_0')}{\tilde S_h'}\right)dz
+\times
+\int \frac{1}{\tilde Q_i'}\phi\left(\frac{w-(\bar Y_i'-\bar Y_0')}{\tilde Q_i'}\right)
+\prod_{h\ne i}\Phi\left(\frac{w-(\bar Y_h'-\bar Y_0')}{\tilde Q_h'}\right)dw.
+\]</div>
+<p>这个乘积的含义是「在两个终点上都成为最佳」的联合概率。<strong>如果监管想要的是「两个终点综合最好」而不是「两个终点都最好」，这个定义就不对</strong>；表 14.6 情景 2 正是这个问题的现场（问题 197）。</p>
+<h3 id="14-3-3-vms-数值示例与表-14-1">14.3.3 VMS 数值示例与表 14.1</h3>
+<p>书里给了一个两阶段 II/III 期无缝、自适应、随机化、双盲、平行组、安慰剂对照、多中心研究的例子：某化合物治疗绝经后女性与接受辅助治疗的乳腺癌患者的血管舒缩症状（VMS）。主要终点是第 4 周与第 12 周的 VMS <strong>频率</strong>与<strong>严重程度</strong>，二者作为共同主要终点。书里明确说：真实数据不可得，示例使用<strong>数值模拟数据</strong>。</p>
+<p>设计要点：</p>
+<ul>
+<li>第一阶段是 II 期剂量选择，第二阶段是 III 期疗效/安全性确证；</li>
+<li>当第一阶段约 50% 受试者完成双盲治疗第 4 周时做期中分析；</li>
+<li>选择一个或两个最优剂量，并重新估计样本量；</li>
+<li>第二阶段新入组受试者随机接受所选剂量或安慰剂 12 周；</li>
+<li>频率在第 4 周按每日 VMS 次数取平均；严重程度用 1–10 分，分数越高越严重；</li>
+<li>三个剂量 + 一个安慰剂，共 800 例，每组 200 例；期中每组 100 例完成第 4 周；</li>
+<li>频率做对数变换，严重程度用原始尺度，均按正态处理；</li>
+<li>用「成为最佳剂量的概率」选剂量，选出剂量 3。</li>
+</ul>
+<p>表 14.1 逐格转录如下（数据为书中的模拟数据，不是真实试验）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th style="text-align:right">安慰剂</th>
+  <th style="text-align:right">剂量 1</th>
+  <th style="text-align:right">剂量 2</th>
+  <th style="text-align:right">剂量 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>终点 1</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>样本均值</td>
+  <td style="text-align:right">3.37</td>
+  <td style="text-align:right">3.42</td>
+  <td style="text-align:right">3.07</td>
+  <td style="text-align:right">2.56</td>
+</tr>
+<tr>
+  <td>样本标准误</td>
+  <td style="text-align:right">1.61</td>
+  <td style="text-align:right">2.10</td>
+  <td style="text-align:right">1.62</td>
+  <td style="text-align:right">1.53</td>
+</tr>
+<tr>
+  <td>成为最佳的概率</td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">1.1%</td>
+  <td style="text-align:right">98.9%</td>
+</tr>
+<tr>
+  <td><strong>终点 2</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>样本均值</td>
+  <td style="text-align:right">6.74</td>
+  <td style="text-align:right">6.17</td>
+  <td style="text-align:right">5.94</td>
+  <td style="text-align:right">5.93</td>
+</tr>
+<tr>
+  <td>样本标准误</td>
+  <td style="text-align:right">1.74</td>
+  <td style="text-align:right">1.76</td>
+  <td style="text-align:right">1.89</td>
+  <td style="text-align:right">1.87</td>
+</tr>
+<tr>
+  <td>成为最佳的概率</td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">7.0%</td>
+  <td style="text-align:right">45.0%</td>
+  <td style="text-align:right">47.9%</td>
+</tr>
+<tr>
+  <td><strong>总体成为最佳的概率</strong></td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">0.5%</td>
+  <td style="text-align:right">47.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核对一：总体概率 = 两个端点概率之积。</strong> 在独立性假设下，</p>
+<div class="formula">\[
+0.989\times0.479=0.4737\approx47.4\%,\qquad
+0.011\times0.450=0.00495\approx0.5\%,\qquad
+0\times0.070=0.
+\]</div>
+<p>与表里的 47.4%、0.5%、0.0% 完全吻合。这说明「总体概率」不是另一个复杂的联合模型，而是<strong>两个边际「成为最佳」概率的乘积</strong>；书里没有写这条规则（问题 196）。若两个终点正相关，乘积会低估联合概率；若负相关，会高估。示例没有给相关性，也没有给「总体」的定义。</p>
+<p><strong>核对二：表里的「样本标准误」其实是标准差。</strong> 每组期中 \(n=100\)。若 1.61、1.53 真是标准误，则端点 1 的剂量 3 与安慰剂之差 0.81 的 \(z\) 只有 \(-0.36\)，不可能产生 98.9% 的「成为最佳」概率；若它们是标准差，标准误约为 \(1.61/\sqrt{100}=0.161\)、\(1.53/\sqrt{100}=0.153\)，\(z\approx-3.65\)，才与 98.9% 相容。端点 2 同理：\(z\approx-3.17\)，而剂量 2 与剂量 3 的均值只差 0.01，所以 45.0% vs 47.9% 的近平分是合理的。表头应写「样本标准差」而不是「样本标准误」（问题 194）。</p>
+<p><strong>核对三：方向。</strong> 书里的公式假设「差值越大越好」，但 VMS 的<strong>频率与严重程度都是越低越好</strong>。剂量 3 的均值（2.56、5.93）是最小的，却被选为「最佳」；这说明示例实际用的是「对照减剂量」或「下降幅度」的方向，而正文没有声明这个符号翻转。若按字面 \(d_i=D_i-D_0\)、越大越好，剂量 1 的端点 1 差值 \(+0.05\) 才是最大的，会被选中——与表 14.1 相反。读表时先确认方向，否则公式与结论会对不上（问题 195）。</p>
+<p><strong>核对四：不确定性。</strong> 表 14.1 只给点估计与「成为最佳」概率，没有给这些概率的模拟误差、置信区间或重复次数。47.4% 与 45.0%（端点 2 的剂量 2 vs 剂量 3）只差 2.9 个百分点，若模拟次数不够，这个排序可能翻转。书里说示例是模拟数据，但没给模拟设计；不能把 47.4% 当成精确常数（问题 209）。</p>
+<p><strong>教学评注</strong>：这个示例最适合用来教「读表先读标签与方向」。表里的数字本身是自洽的（乘积、\(z\) 值、排序都能解释），但三个标签/方向问题（SE vs SD、越大 vs 越小、总体概率的定义）会让照抄公式的人得到相反结论。<strong>先做单位/方向/定义三查，再谈方法优劣。</strong></p>
+<h2 id="14-4-临床试验模拟">14.4 临床试验模拟</h2>
+<p>（印刷 377–385 / PDF 400–408）</p>
+<p>书里用模拟研究比较四个标准的表现。所有模拟的共同结构是：四个剂量（剂量 1 是安慰剂，剂量 2–4 是试验剂量），效应服从正态分布；剂量 4 被设为「正确的最佳剂量」；期中样本量占总样本量的 20%；每个情形重复 5,000 次；记录「被选为最佳剂量」的频率。表 14.2–14.4 是单一主要终点，表 14.5–14.6 是共同主要终点。</p>
+<h3 id="14-4-1-单一主要终点-表-14-2-14-4">14.4.1 单一主要终点：表 14.2–14.4</h3>
+<p>参数设置有三组均值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设置</th>
+  <th style="text-align:right">剂量 1（安慰剂）</th>
+  <th style="text-align:right">剂量 2</th>
+  <th style="text-align:right">剂量 3</th>
+  <th style="text-align:right">剂量 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">0.50</td>
+  <td style="text-align:right">0.51</td>
+  <td style="text-align:right">0.52</td>
+  <td style="text-align:right">0.53</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">0.50</td>
+  <td style="text-align:right">0.51</td>
+  <td style="text-align:right">0.525</td>
+  <td style="text-align:right">0.53</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">0.50</td>
+  <td style="text-align:right">0.505</td>
+  <td style="text-align:right">0.51</td>
+  <td style="text-align:right">0.53</td>
+</tr>
+</tbody>
+</table></div>
+<p>标准差（表中写作 SD）取 0.005、0.01、0.02、0.03、0.05、0.1、0.2；总样本量 \(N=100,150,200\)，期中 20% 分别为 20、30、40。每个表有两个 PDF 页（第一页给 SD 0.005–0.03，续页给 0.05–0.2），每个 SD 下四行 C1–C4，每行给剂量 2、3、4 的选中概率（剂量 1 安慰剂不作为候选，表中不列它的概率）。</p>
+<p><strong>表的结构有一个容易误读的地方</strong>：表头写着 Dose 1–Dose 4，但每行只有三个概率。它们对应剂量 2、3、4；剂量 1 是安慰剂，被排除在「选最佳」之外。书里没有解释这一点，读者容易以为漏了一列（问题 199）。另外，表中的 33.3% 是三个试验剂量均分的结果，不是四个剂量均分的 25%。</p>
+<h4 id="条件功效-c1-的非单调与并列">条件功效（C1）的非单调与并列</h4>
+<p>以设置 1（0.50/0.51/0.52/0.53）、\(N=100\) 为例，剂量 4 的选中概率随 SD 的变化是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>SD</th>
+  <th style="text-align:right">0.005</th>
+  <th style="text-align:right">0.01</th>
+  <th style="text-align:right">0.02</th>
+  <th style="text-align:right">0.03</th>
+  <th style="text-align:right">0.05</th>
+  <th style="text-align:right">0.1</th>
+  <th style="text-align:right">0.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>C1</td>
+  <td style="text-align:right">33.3%</td>
+  <td style="text-align:right">40.8%</td>
+  <td style="text-align:right">69.4%</td>
+  <td style="text-align:right">79.7%</td>
+  <td style="text-align:right">67.6%</td>
+  <td style="text-align:right">53.1%</td>
+  <td style="text-align:right">43.1%</td>
+</tr>
+<tr>
+  <td>C2</td>
+  <td style="text-align:right">33.3%</td>
+  <td style="text-align:right">33.7%</td>
+  <td style="text-align:right">39.7%</td>
+  <td style="text-align:right">49.3%</td>
+  <td style="text-align:right">56.1%</td>
+  <td style="text-align:right">49.8%</td>
+  <td style="text-align:right">42.0%</td>
+</tr>
+<tr>
+  <td>C3</td>
+  <td style="text-align:right">33.3%</td>
+  <td style="text-align:right">38.1%</td>
+  <td style="text-align:right">60.9%</td>
+  <td style="text-align:right">75.1%</td>
+  <td style="text-align:right">66.8%</td>
+  <td style="text-align:right">53.0%</td>
+  <td style="text-align:right">43.1%</td>
+</tr>
+<tr>
+  <td>C4</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">99.9%</td>
+  <td style="text-align:right">94.4%</td>
+  <td style="text-align:right">85.4%</td>
+  <td style="text-align:right">69.1%</td>
+  <td style="text-align:right">53.3%</td>
+  <td style="text-align:right">43.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>（数值转录自表 14.2 的剂量 4 列；不同 SD 的数值不能横向当成同一总体的重复，因为 SD 是设计参数。）</p>
+<p>C1 在 SD=0.005 时给出 33.3%/33.3%/33.3%，看起来像「随机选」。为什么？用书里的 \(\tilde S=s/\sqrt{25}=s/5\) 计算三个试验剂量的非中心参数与功效：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>SD</th>
+  <th>ncp（剂量 2/3/4）</th>
+  <th>功效（剂量 2/3/4）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.005</td>
+  <td>10 / 20 / 30</td>
+  <td>1 / 1 / 1</td>
+</tr>
+<tr>
+  <td>0.01</td>
+  <td>5 / 10 / 15</td>
+  <td>0.9996 / 1 / 1</td>
+</tr>
+<tr>
+  <td>0.02</td>
+  <td>2.5 / 5 / 7.5</td>
+  <td>0.8038 / 0.9996 / 1</td>
+</tr>
+<tr>
+  <td>0.03</td>
+  <td>1.67 / 3.33 / 5</td>
+  <td>0.5087 / 0.9543 / 0.9996</td>
+</tr>
+<tr>
+  <td>0.05</td>
+  <td>1 / 2 / 3</td>
+  <td>0.2595 / 0.6388 / 0.9123</td>
+</tr>
+<tr>
+  <td>0.1</td>
+  <td>0.5 / 1 / 1.5</td>
+  <td>0.1261 / 0.2595 / 0.4424</td>
+</tr>
+<tr>
+  <td>0.2</td>
+  <td>0.25 / 0.5 / 0.75</td>
+  <td>0.0815 / 0.1261 / 0.1854</td>
+</tr>
+</tbody>
+</table></div>
+<p>SD=0.005 与 0.01 时三个剂量的条件功效都接近 100%，<code>argmax</code> 由并列打破规则决定；书里给出 33.3% 各一份，说明实现时在三个试验剂量间等概率随机挑了一个——这不是「条件功效有 33.3% 的区分力」，而是<strong>数值饱和后的并列</strong>。随 SD 增大，条件功效先上升（0.02–0.03 时剂量 4 明显最高），再随噪声下降（0.1–0.2）；这条非单调曲线完全可以由「饱和—区分—噪声」三段解释（问题 200）。</p>
+<p><strong>C4 的形状不一样</strong>：它从 100% 单调下降到 43.2%，没有 33.3% 的平台。因为 \(p_i^b\) 积分掉了不确定性，即使所有剂量的功效都接近 1，它仍会用效应大小与精度排序；当 SD 很小时，剂量 4 的效应优势（0.03）远大于其标准误，所以几乎必然被选。SD 增大到 0.2 时，所有剂量都接近噪声，C4 也接近随机（三个剂量的随机水平是 33.3%，C4 仍有 43.2%，说明还有一点信号）。</p>
+<h4 id="其他设置与结论">其他设置与结论</h4>
+<p>书里还有两组均值设置（0.50/0.51/0.525/0.53 与 0.50/0.505/0.51/0.53）以及 \(N=150,200\)。总体模式相同：</p>
+<ul>
+<li><strong>C4 在绝大多数格子里最高</strong>，选中正确剂量的概率最大、选错的概率最小；书里据此推荐 C4。</li>
+<li><strong>C1/C2/C3 在小 SD 时容易饱和/并列</strong>；C1 的非单调最明显，C2 在显著时被压成 \(1-\alpha\)，C3 在 \(d^*=0\) 时接近「期末差值大于 0」的概率。</li>
+<li><strong>大 SD 时四个标准都接近随机</strong>（约 33%–50%），差别变小；这时再比较「哪个方法更好」意义有限，因为信号本身太弱。</li>
+<li><strong>C4 也不是万能的</strong>：当「最佳」不是最大均值、或终点有多个/相关时，C4 的定义需要改；书里的模拟只覆盖了「剂量 4 是唯一最大均值、终点独立/单一」的简单情形。</li>
+</ul>
+<p><strong>教学评注</strong>：不要只记住「C4 最好」这句话。要问：在什么参数区域最好？为什么？如果真实情形是「两个剂量接近、其中一个更精确」，C4 会选谁？如果「最佳」是平台而非尖峰，C4 的积分还合适吗？这些问题决定了 C4 能否用于你的试验。</p>
+<h3 id="14-4-2-共同主要终点-表-14-5-14-6">14.4.2 共同主要终点：表 14.5–14.6</h3>
+<p>共同主要终点的模拟有两个情景：</p>
+<ul>
+<li><strong>情景 1</strong>：剂量 4 在两个终点上都是最佳；</li>
+<li><strong>情景 2</strong>：剂量 4 在第一个终点上最佳，剂量 3 在第二个终点上最佳。</li>
+</ul>
+<p>总样本量 \(N=100,200\)，期中 20%（20、40），5,000 次重复。每个 SD 组合（SD1、SD2 ∈ {0.03, 0.05, 0.1}）下有 <strong>四行</strong>，对应 C1–C4；但表 14.5–14.6 <strong>没有标出 C1–C4 的行标签</strong>，只能按顺序推断（问题 198）。每个剂量给三个概率（剂量 2、3、4；剂量 1 安慰剂不列）。</p>
+<p><strong>情景 1（表 14.5）</strong>：C4 通常最高。例如 N=100、SD1=SD2=0.03 的四行是 0.5%/12.9%/86.6%、5.2%/29.4%/65.4%、0.7%/14.8%/84.6%、0.2%/6.7%/93.1%；最后一行（按顺序是 C4）给剂量 4 的 93.1%，高于 C1 的 86.6%、C2 的 65.4%、C3 的 84.6%。这与单终点的结论一致。</p>
+<p><strong>情景 2（表 14.6）</strong>：这里出现了本讲最重要的矛盾。表 14.6 的 C4 行（每个 SD 组合的最后一行）在 N=100、SD1=SD2=0.03 时是 <strong>0.3%/50.0%/49.7%</strong>：剂量 3 与剂量 4 几乎各占一半，剂量 2 只有 0.3%。但按书里的公式，C4 是「在两个终点上都成为最佳」的联合概率：</p>
+<div class="formula">\[
+p_i^{b}=\Pr\{d_i=\max_g d_g,\ g_i=\max_h g_h\}.
+\]</div>
+<p>在情景 2 里，剂量 4 在终点 1 上最佳、剂量 3 在终点 2 上最佳；任何一个剂量都很难同时在两个终点上最佳。用 \(N=100\)（每组 25 例）、SD=0.03 做 50,000 次模拟（<code>code/chapter-14.R</code> 第 4 节），我们得到：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th style="text-align:right">剂量 1</th>
+  <th style="text-align:right">剂量 2</th>
+  <th style="text-align:right">剂量 3</th>
+  <th style="text-align:right">剂量 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>终点 1 各自最佳</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">0.5%</td>
+  <td style="text-align:right">11.9%</td>
+  <td style="text-align:right">87.5%</td>
+</tr>
+<tr>
+  <td>终点 2 各自最佳</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">0.5%</td>
+  <td style="text-align:right">87.7%</td>
+  <td style="text-align:right">11.8%</td>
+</tr>
+<tr>
+  <td>同一剂量在两终点都最佳（联合最大）</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">10.5%</td>
+  <td style="text-align:right">10.3%</td>
+</tr>
+<tr>
+  <td>两终点和分数最大</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">0.1%</td>
+  <td style="text-align:right">49.9%</td>
+  <td style="text-align:right">50.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>联合最大只能给剂量 3/4 各约 10%，不可能给 50/50；<strong>和分数</strong>（\(d_i+g_i\) 最大）才给出 49.9%/50.1%，与表 14.6 的 50.0%/49.7% 几乎一致。这说明表 14.6 的 C4 实现很可能用的是「两终点效应之和/平均」而不是书里写的「联合最大」（问题 197）。这不是小数点问题，而是<strong>「最佳」定义的问题</strong>：如果监管要的是「两个终点都最好」，联合最大才对应；如果接受「一个终点最好、另一个也不差」的补偿，和分数才对应。两者在情景 2 下给出完全不同的选择概率与监管解释。</p>
+<p><strong>教学评注</strong>：共同主要终点的「最佳剂量」没有唯一答案。方案必须预先写死：</p>
+<ol>
+<li>是「两个终点都显著」还是「至少一个显著、另一个不劣」？</li>
+<li>「最佳」是联合最大、和分数、最小值最大（maximin）、还是加权效用？</li>
+<li>两个终点的相关性是多少？独立性假设下的乘积是否合理？</li>
+<li>如果两个终点给出不同的最佳剂量，监管决策规则是什么？</li>
+</ol>
+<p>书里的公式、表 14.1 的总体概率、表 14.6 的 50/50，其实对应了至少两种不同的「最佳」定义；把它们混在一起，就会得到自相矛盾的结论。</p>
+<h2 id="14-5-结语-c4-的推荐与它的边界">14.5 结语：C4 的推荐与它的边界</h2>
+<p>（印刷 386 / PDF 409）</p>
+<p>书里的结论是：本章讨论了无缝自适应试验中的剂量选择，引入并比较了四个标准；模拟显示「成为最佳剂量的概率」（C4）优于其他三个方法，因此建议在实际应用中酌情采用；VMS 示例用来说明这个方法。</p>
+<p><strong>本讲的补充</strong>：这句话要加上四个限定：</p>
+<ol>
+<li><strong>C4 的优势是在书里的模拟参数区域内成立的</strong>：单一/两个独立终点、剂量 4 唯一最大、正态、方差已知/近似、期中 20%、5,000 次。换到「平台型剂量-反应」「两个终点强相关」「对照估计很不准」「安全性需要权衡」的场景，C4 未必最好。</li>
+<li><strong>C4 的定义必须与监管目标一致</strong>：如果「最佳」是联合最大，C4 的积分公式对应；如果接受补偿，和分数/效用函数更合适。表 14.6 的 50/50 说明书里的实现与公式至少有一处不一致。</li>
+<li><strong>书里的标准误公式偏小 \(\sqrt2\)</strong>：所有基于 \(\tilde S\) 的标准（C1、C2、C3，以及 C4 的积分尺度）都会变得更「自信」；用标准误重算，概率会下降、选择可能改变。方案必须明确用哪个口径，并做敏感性分析。</li>
+<li><strong>选择后的推断仍需控制 I 类错误</strong>：选剂量不是确证性检验；第二阶段的最终分析必须把第一阶段的选择纳入考虑（α 消耗、组合检验、条件推断等）。书里在本章没有展开这一点，但这是监管最关心的问题（第 13 章已讨论）。</li>
+</ol>
+<p><strong>一句话</strong>：C4 是一个好的<strong>决策打分</strong>，不是一个好的<strong>确证性检验</strong>；它可以帮你选剂量，但不能替代第二阶段的假设检验与 I 类错误控制。</p>
+<h2 id="案例-14-1-四个标准在同一份期中数据上的选择-教学构造">案例 14.1　四个标准在同一份期中数据上的选择（教学构造）</h2>
+<p><strong>背景</strong>：某两阶段无缝试验，第一阶段有安慰剂（剂量 0）与三个试验剂量（1、2、3）。期中每组建模 20 例，最终计划每组 50 例。剂量 2 的测量变异很小（SD=2），剂量 3 的变异较大（SD=15），剂量 4 的变异也大（SD=15）。均值设为 100、106、107、108；差值 \(d=(6,7,8)\)。预设目标差值 \(d^*=5\)，\(\alpha=.05\)。这是教学构造，不是原书数据。</p>
+<p><strong>计算</strong>（<code>code/chapter-14.R</code> 第 3 节）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>标准</th>
+  <th>书公式：剂量 1/2/3</th>
+  <th>标准误：剂量 1/2/3</th>
+  <th style="text-align:right">书公式选择</th>
+  <th style="text-align:right">标准误选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>C1 条件功效</td>
+  <td>100.0% / 98.7% / 99.7%</td>
+  <td>99.4% / 86.5% / 93.2%</td>
+  <td style="text-align:right">剂量 1</td>
+  <td style="text-align:right">剂量 1</td>
+</tr>
+<tr>
+  <td>C2 精密度</td>
+  <td>95.0% / 95.0% / 95.0%</td>
+  <td>95.0% / 93.4% / 95.0%</td>
+  <td style="text-align:right">剂量 1（并列）</td>
+  <td style="text-align:right">剂量 1（并列）</td>
+</tr>
+<tr>
+  <td>C3 预测成功</td>
+  <td>83.7% / 86.6% / 95.2%</td>
+  <td>75.6% / 78.4% / 88.0%</td>
+  <td style="text-align:right">剂量 3</td>
+  <td style="text-align:right">剂量 3</td>
+</tr>
+<tr>
+  <td>C4 成为最佳</td>
+  <td>13.4% / 34.3% / 52.3%</td>
+  <td>17.3% / 35.1% / 47.6%</td>
+  <td style="text-align:right">剂量 3</td>
+  <td style="text-align:right">剂量 3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么读这张表</strong>：</p>
+<ul>
+<li><strong>C1 选了剂量 1（最精确的剂量）</strong>，尽管它的均值最低（106 vs 108）。因为条件功效的分母是标准误：剂量 1 的 SD=2、\(n=20\)，标准误很小，非中心参数反而最大。这说明 C1 奖励「精度」有时会超过「效应大小」；如果监管要的是最大效应，C1 可能选错。</li>
+<li><strong>C2 三个剂量都被压成 95%</strong>，因为三个置信区间都排除了 0（书公式下 L=(2.84,1.41,2.41)）；<code>which.max</code> 取第一个，选剂量 1。这不是「剂量 1 最好」，而是<strong>饱和后的并列</strong>。若实现时随机打破并列，三个剂量各 1/3；若按效应大小排序，应选剂量 3。方案必须写死并列规则。</li>
+<li><strong>C3 与 C4 都选了剂量 3</strong>，因为它们都把效应大小与不确定性放在一起；C4 的概率（52.3%）比 C3（95.2%）低，因为 C4 是「成为最佳」的概率，不是「超过目标」的概率。</li>
+<li><strong>书公式 vs 标准误</strong>：书公式把 C1/C3 都算得更高（例如 C1 剂量 1 从 99.4% 到 100%，C3 剂量 3 从 88.0% 到 95.2%），因为 \(\tilde S\) 偏小；C4 的排序不变，但概率从 47.6% 升到 52.3%。<strong>在这个例子里选择没变，但分数变了；在边界情形，选择会变。</strong> 这就是为什么方案必须声明标准误口径。</li>
+</ul>
+<p><strong>结论</strong>：同一个期中数据集，四个标准可以选出不同剂量（这里 C1/C2 选剂量 1，C3/C4 选剂量 3）。没有「哪个标准在绝对意义上正确」；只有「哪个标准与你的目标、假设、监管沟通一致」。若目标是最大疗效且剂量 3 的噪声可接受，C3/C4 更合理；若目标是「稳妥地选一个精确的剂量」，C1 的选择也有道理，但需要解释为什么放弃更大的效应。</p>
+<h2 id="图-14-1-四个标准在同一份期中数据上的打分-教学构造">图 14.1　四个标准在同一份期中数据上的打分（教学构造）</h2>
+<div class="viz" data-viz id="viz-14-criteria">
+  <div class="viz-head">
+    <p class="viz-title">图 14.1　四个剂量选择标准在同一份期中数据上的打分（教学构造）</p>
+    <p class="viz-sub">上图：四个组的均值与 95% 置信区间（期中数据）。下表：C1 条件功效、C2 精密度、C3 预测成功概率、C4 成为最佳剂量的概率。切换情形、目标差值 d* 与标准误口径，看选择如何变化。不是原书图片，也不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v14a-case">情形</label>
+        <select id="v14a-case">
+          <option value="A" selected>信号清楚（等 SD）</option>
+          <option value="B">剂量 2 更精确</option>
+          <option value="C">接近无效</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="v14a-dstar">目标差值 d*</label>
+        <select id="v14a-dstar">
+          <option value="0">0</option>
+          <option value="5" selected>5</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="v14a-mode">标准误口径</label>
+        <select id="v14a-mode">
+          <option value="book" selected>书里的合并公式</option>
+          <option value="std">标准误 sqrt(s²/n+s₀²/n₀)</option>
+        </select>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>安慰剂</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>试验剂量</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>C4 选中的剂量</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v14a-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v14a-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v14a-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var caseIn = document.getElementById("v14a-case");
+    var dstarIn = document.getElementById("v14a-dstar");
+    var modeIn = document.getElementById("v14a-mode");
+    var read = document.getElementById("v14a-readout");
+    var Z95 = 1.6448536269514722, Z975 = 1.959963984540054;
+    var CASES = {
+      A: { label: "A 信号清楚（等 SD）", means: [100, 103, 106, 107], sds: [10, 10, 10, 10], n: 30, N: 60 },
+      B: { label: "B 剂量 2 更精确", means: [100, 106, 107, 108], sds: [10, 2, 15, 15], n: 20, N: 50 },
+      C: { label: "C 接近无效", means: [100, 101, 101.5, 102], sds: [10, 10, 10, 10], n: 30, N: 60 }
+    };
+    function ncdf(x) {
+      var t = 1 / (1 + 0.2316419 * Math.abs(x));
+      var d = 0.3989423 * Math.exp(-x * x / 2);
+      var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return x > 0 ? 1 - p : p;
+    }
+    function bookS(si, s0, ni, n0) {
+      return Math.sqrt((((ni - 1) * si * si / ni) + ((n0 - 1) * s0 * s0 / n0)) / (ni + n0 - 2));
+    }
+    function stdS(si, s0, ni, n0) {
+      return Math.sqrt(si * si / ni + s0 * s0 / n0);
+    }
+    function pbest(d, s, i) {
+      var lo = Math.min.apply(null, d) - 8 * Math.max.apply(null, s);
+      var hi = Math.max.apply(null, d) + 8 * Math.max.apply(null, s);
+      var nstep = 400, h = (hi - lo) / nstep, sum = 0;
+      for (var k = 0; k <= nstep; k++) {
+        var z = lo + k * h;
+        var u = (z - d[i]) / s[i];
+        var f = Math.exp(-0.5 * u * u) / (s[i] * Math.sqrt(2 * Math.PI));
+        for (var g = 0; g < d.length; g++) if (g !== i) f *= ncdf((z - d[g]) / s[g]);
+        var w = (k === 0 || k === nstep) ? 1 : (k % 2 ? 4 : 2);
+        sum += w * f;
+      }
+      return sum * h / 3;
+    }
+    function compute(c, dstar, mode) {
+      var m = c.means, sd = c.sds, n = c.n, N = c.N;
+      var d = [m[1] - m[0], m[2] - m[0], m[3] - m[0]];
+      var S_int = [], S_fin = [];
+      for (var i = 0; i < 3; i++) {
+        if (mode === "book") {
+          S_int.push(bookS(sd[i + 1], sd[0], n, n));
+          S_fin.push(bookS(sd[i + 1], sd[0], N, N));
+        } else {
+          S_int.push(stdS(sd[i + 1], sd[0], n, n));
+          S_fin.push(stdS(sd[i + 1], sd[0], N, N));
+        }
+      }
+      var C1 = [], C2 = [], C3 = [], C4 = [];
+      for (var j = 0; j < 3; j++) {
+        C1.push(1 - ncdf(Z95 - d[j] / S_fin[j]));
+        var L = d[j] - Z975 * S_int[j], U = d[j] + Z975 * S_int[j];
+        C2.push(L >= 0 ? 0.95 : (U < 0 ? 0 : ncdf(d[j] / S_int[j]) - 0.025));
+        C3.push(ncdf((d[j] - dstar) / S_fin[j]));
+        C4.push(pbest(d, S_int, j));
+      }
+      return { d: d, S_int: S_int, S_fin: S_fin, C1: C1, C2: C2, C3: C3, C4: C4 };
+    }
+    function pct(x) { return (100 * x).toFixed(1) + "%"; }
+    function argmaxInfo(a) {
+      var mx = Math.max.apply(null, a), idx = [];
+      for (var i = 0; i < a.length; i++) if (Math.abs(a[i] - mx) < 1e-9) idx.push(i + 1);
+      return { mx: mx, idx: idx };
+    }
+    function row(name, arr) {
+      var info = argmaxInfo(arr);
+      var cells = "";
+      for (var i = 0; i < 3; i++) {
+        var val = pct(arr[i]);
+        cells += "<td" + (Math.abs(arr[i] - info.mx) < 1e-9 ? " style='font-weight:700'" : "") + ">" + val + "</td>";
+      }
+      var sel = info.idx.length > 1 ? "剂量 " + info.idx.join("/") + " 并列" : "剂量 " + info.idx[0];
+      return "<tr><th>" + name + "</th>" + cells + "<td>" + sel + "</td></tr>";
+    }
+    function draw() {
+      var c = CASES[caseIn.value];
+      var dstar = parseFloat(dstarIn.value);
+      var mode = modeIn.value;
+      var r = compute(c, dstar, mode);
+      var m = c.means, sd = c.sds, n = c.n;
+      var lo = Math.min.apply(null, m.map(function (v, i) { return v - 1.96 * sd[i] / Math.sqrt(n); }));
+      var hi = Math.max.apply(null, m.map(function (v, i) { return v + 1.96 * sd[i] / Math.sqrt(n); }));
+      var pad = (hi - lo) * 0.12 + 0.2;
+      var chart = new P.Chart(host, {
+        height: 330, margin: { top: 34, right: 24, bottom: 46, left: 58 },
+        xDomain: [0, 4], yDomain: [lo - pad, hi + pad * 1.8],
+        xTickValues: [0.7, 1.7, 2.7, 3.7],
+        xFormat: function (v) { return ["安慰剂", "剂量 1", "剂量 2", "剂量 3"][Math.round(v - 0.7)] || ""; },
+        yTicks: 5,
+        yFormat: function (v) { return v.toFixed(0); },
+        yLabel: "均值（教学单位）",
+        xLabel: "组别"
+      });
+      chart.setScales().axes();
+      chart.hline(m[0], { color: "var(--ink-3)", dash: "4 5", label: "安慰剂均值" });
+      var xs = [0.7, 1.7, 2.7, 3.7];
+      for (var i = 0; i < 4; i++) {
+        var se = sd[i] / Math.sqrt(n);
+        var half = 1.96 * se;
+        var col = i === 0 ? "var(--series-1)" : "var(--series-2)";
+        P.el("line", {
+          x1: chart.x(xs[i]), y1: chart.y(m[i] - half), x2: chart.x(xs[i]), y2: chart.y(m[i] + half),
+          stroke: col, "stroke-width": 2, "stroke-linecap": "round"
+        }, chart.plotG);
+        P.el("line", {
+          x1: chart.x(xs[i]) - 7, y1: chart.y(m[i] - half), x2: chart.x(xs[i]) + 7, y2: chart.y(m[i] - half),
+          stroke: col, "stroke-width": 2
+        }, chart.plotG);
+        P.el("line", {
+          x1: chart.x(xs[i]) - 7, y1: chart.y(m[i] + half), x2: chart.x(xs[i]) + 7, y2: chart.y(m[i] + half),
+          stroke: col, "stroke-width": 2
+        }, chart.plotG);
+        chart.dots([[xs[i], m[i]]], { color: col, r: 5 });
+        chart.text(chart.x(xs[i]), chart.y(m[i]) - 13, m[i].toFixed(1), {
+          size: 11, anchor: "middle", color: "var(--ink-2)", weight: 600
+        });
+      }
+      var sel4 = argmaxInfo(r.C4).idx[0];
+      P.el("circle", {
+        cx: chart.x(xs[sel4]), cy: chart.y(m[sel4]), r: 11,
+        fill: "none", stroke: "var(--series-3)", "stroke-width": 2
+      }, chart.plotG);
+      chart.text(chart.x(xs[sel4]), chart.y(hi + pad * 1.2), "C4 选中", {
+        size: 11, anchor: "middle", color: "var(--series-3)", weight: 700
+      });
+      var table = "<table><thead><tr><th>标准</th><th>剂量 1</th><th>剂量 2</th><th>剂量 3</th><th>选择</th></tr></thead><tbody>" +
+        row("C1 条件功效", r.C1) + row("C2 精密度", r.C2) + row("C3 预测成功（d*=" + dstar + "）", r.C3) +
+        row("C4 成为最佳", r.C4) + "</tbody></table>";
+      var c4 = argmaxInfo(r.C4), c1 = argmaxInfo(r.C1), c2 = argmaxInfo(r.C2), c3 = argmaxInfo(r.C3);
+      var modeTxt = mode === "book" ? "书里的合并公式" : "标准误 sqrt(s²/n+s₀²/n₀)";
+      read.innerHTML = "<b>当前：" + c.label + "</b>；均值 " + m.join("/") +
+        "；SD " + sd.join("/") + "；期中 n=" + n + "/组；最终 N=" + c.N + "/组；d*=" + dstar +
+        "；口径=" + modeTxt + "。<br>" +
+        "C4 选中剂量 " + c4.idx[0] + "（" + pct(c4.mx) + "）；C1 选中剂量 " + c1.idx.join("/") +
+        "（" + pct(c1.mx) + "）；C3 选中剂量 " + c3.idx.join("/") + "（" + pct(c3.mx) + "）。<br>" +
+        table +
+        "<br><span class='muted'>读法：C2 只要区间排除 0 就压成 95%，多个剂量并列时 `which.max` 取第一个，不代表它最好；方案必须预先写死并列规则。书公式与标准误的差别见下表：S_int = " +
+        r.S_int.map(function (v) { return v.toFixed(3); }).join(" / ") + "（当前口径）；S_fin = " +
+        r.S_fin.map(function (v) { return v.toFixed(3); }).join(" / ") + "。切换口径看分数与选择是否变化。不是原书图片。</span>";
+      host.__redraw = draw;
+    }
+    caseIn.addEventListener("change", draw);
+    dstarIn.addEventListener("change", draw);
+    modeIn.addEventListener("change", draw);
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+<h2 id="图-14-2-vms-示例表-14-1-的重绘-原书表-14-1-的重新绘制">图 14.2　VMS 示例表 14.1 的重绘（原书表 14.1 的重新绘制）</h2>
+<div class="viz" data-viz id="viz-14-vms">
+  <div class="viz-head">
+    <p class="viz-title">图 14.2　VMS 示例的「成为最佳」概率（原书表 14.1 的重新绘制）</p>
+    <p class="viz-sub">三个剂量在终点 1、终点 2 与总体上的「成为最佳」概率。总体概率 = 两个端点概率之积（独立假定）：.989×.479=.474；.011×.450=.005；0×.070=0。数据来自书中的模拟示例，不是真实试验；本图不是原书图片。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>终点 1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>终点 2</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>总体</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v14b-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v14b-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v14b-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var read = document.getElementById("v14b-readout");
+    var D = {
+      means1: [3.37, 3.42, 3.07, 2.56],
+      se1: [1.61, 2.10, 1.62, 1.53],
+      p1: [0, 0.011, 0.989],
+      means2: [6.74, 6.17, 5.94, 5.93],
+      se2: [1.74, 1.76, 1.89, 1.87],
+      p2: [0.07, 0.45, 0.479],
+      overall: [0, 0.005, 0.474]
+    };
+    function draw() {
+      var chart = new P.Chart(host, {
+        height: 360, margin: { top: 24, right: 24, bottom: 50, left: 76 },
+        xDomain: [0.4, 3.6], yDomain: [0, 1.08],
+        xTickValues: [1, 2, 3],
+        xFormat: function (v) { return "剂量 " + v; },
+        yTicks: 6,
+        yFormat: function (v) { return (100 * v).toFixed(0) + "%"; },
+        yLabel: "成为最佳的概率",
+        xLabel: "试验剂量（安慰剂不参与选择）"
+      });
+      chart.setScales().axes();
+      var series = [
+        { v: D.p1, color: "var(--series-1)", name: "终点 1" },
+        { v: D.p2, color: "var(--series-2)", name: "终点 2" },
+        { v: D.overall, color: "var(--series-3)", name: "总体" }
+      ];
+      var w = 0.22;
+      for (var s = 0; s < series.length; s++) {
+        for (var i = 1; i <= 3; i++) {
+          var val = series[s].v[i - 1];
+          var x = i + (s - 1) * (w + 0.03);
+          chart.rect(x - w / 2, 0, w, val, {
+            color: series[s].color, opacity: 0.9, radius: 4,
+            stroke: "var(--surface-1)", strokeWidth: 2
+          });
+          chart.text(chart.x(x), chart.y(val) - 8, (100 * val).toFixed(1) + "%", {
+            size: 10.5, anchor: "middle", color: "var(--ink-2)", weight: 600
+          });
+        }
+      }
+      read.innerHTML = "<b>表 14.1 的重新绘制</b>：终点 1 的「成为最佳」概率为 0.0%/1.1%/98.9%，终点 2 为 7.0%/45.0%/47.9%，总体为 0.0%/0.5%/47.4%（剂量 1/2/3）。<br>" +
+        "<b>乘积核对</b>：0.989×0.479=0.4737→47.4%；0.011×0.450=0.00495→0.5%；0×0.070=0。总体概率就是两个边际概率的乘积（独立假定），书里没有写这条规则。<br>" +
+        "<b>均值与「标准误」</b>：终点 1 均值 3.37/3.42/3.07/2.56，表中「标准误」1.61/2.10/1.62/1.53；终点 2 均值 6.74/6.17/5.94/5.93，表中「标准误」1.74/1.76/1.89/1.87。期中每组 n=100；若这些真是标准误，端点 1 的 z 只有 −0.36，不可能给出 98.9%；按标准差解释，z=−3.65，才与表相容。表头应写标准差。<br>" +
+        "<span class='muted'>方向提醒：VMS 的频率与严重程度都是越低越好；剂量 3 的均值最小，却被选为最佳，说明示例实际用了「对照减剂量」或「下降幅度」的方向。按字面「差值越大越好」会选错。不是原书图片。</span>";
+      host.__redraw = draw;
+    }
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+<h2 id="图-14-3-模拟中-选中正确剂量-的概率-原书表-14-2-14-4-的节选重绘">图 14.3　模拟中「选中正确剂量」的概率（原书表 14.2–14.4 的节选重绘）</h2>
+<div class="viz" data-viz id="viz-14-sim">
+  <div class="viz-head">
+    <p class="viz-title">图 14.3　四个标准选中正确剂量（剂量 4）的概率（原书表 14.2–14.4 的节选重绘）</p>
+    <p class="viz-sub">均值设定 0.50/0.51/0.52/0.53；横轴为 SD（0.005–0.2），纵轴为选中剂量 4 的概率；切换总样本量 N 与 SD 看四个标准的差别。C1/C2/C3 在极小 SD 下因饱和/并列降到 33.3%，C4 从 100% 单调下降。数值转录自原书表 14.2–14.4 的剂量 4 列；不是原书图片。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v14c-N">总样本量 N</label>
+        <select id="v14c-N">
+          <option value="100" selected>100</option>
+          <option value="150">150</option>
+          <option value="200">200</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="v14c-sd">读数的 SD</label>
+        <select id="v14c-sd">
+          <option value="0">0.005</option>
+          <option value="1">0.01</option>
+          <option value="2" selected>0.02</option>
+          <option value="3">0.03</option>
+          <option value="4">0.05</option>
+          <option value="5">0.1</option>
+          <option value="6">0.2</option>
+        </select>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>C1 条件功效</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>C2 精密度</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>C3 预测成功</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>C4 成为最佳</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v14c-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v14c-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v14c-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var nIn = document.getElementById("v14c-N");
+    var sdIn = document.getElementById("v14c-sd");
+    var read = document.getElementById("v14c-readout");
+    var SD = [0.005, 0.01, 0.02, 0.03, 0.05, 0.1, 0.2];
+    var LAB = ["0.005", "0.01", "0.02", "0.03", "0.05", "0.1", "0.2"];
+    var DATA = {
+      "100": {
+        C1: [33.3, 40.8, 69.4, 79.7, 67.6, 53.1, 43.1],
+        C2: [33.3, 33.7, 39.7, 49.3, 56.1, 49.8, 42.0],
+        C3: [33.3, 38.1, 60.9, 75.1, 66.8, 53.0, 43.1],
+        C4: [100.0, 99.9, 94.4, 85.4, 69.1, 53.3, 43.2]
+      },
+      "150": {
+        C1: [33.3, 36.8, 58.1, 77.7, 73.3, 55.9, 45.9],
+        C2: [33.3, 33.4, 37.1, 44.0, 54.5, 51.9, 44.6],
+        C3: [33.3, 35.2, 51.4, 70.9, 71.9, 55.9, 45.9],
+        C4: [100.0, 100.0, 96.9, 90.0, 75.0, 56.4, 45.9]
+      },
+      "200": {
+        C1: [33.3, 34.6, 50.3, 72.5, 77.3, 59.9, 46.8],
+        C2: [33.3, 33.3, 35.8, 41.1, 52.7, 53.2, 45.6],
+        C3: [33.3, 33.8, 45.8, 64.1, 75.0, 59.8, 46.7],
+        C4: [100.0, 100.0, 98.8, 93.2, 79.9, 60.2, 46.9]
+      }
+    };
+    function draw() {
+      var N = nIn.value, d = DATA[N];
+      var j = parseInt(sdIn.value, 10);
+      var chart = new P.Chart(host, {
+        height: 360, margin: { top: 24, right: 26, bottom: 56, left: 78 },
+        xDomain: [-0.4, 6.4], yDomain: [0, 1.08],
+        xTickValues: [0, 1, 2, 3, 4, 5, 6],
+        xFormat: function (v) { return LAB[v]; },
+        yTicks: 6,
+        yFormat: function (v) { return (100 * v).toFixed(0) + "%"; },
+        yLabel: "选中剂量 4 的概率",
+        xLabel: "SD（对数间隔的七个取值）"
+      });
+      chart.setScales().axes();
+      var cols = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)"];
+      var keys = ["C1", "C2", "C3", "C4"];
+      for (var s = 0; s < 4; s++) {
+        var pts = [];
+        for (var i = 0; i < 7; i++) pts.push([i, d[keys[s]][i] / 100]);
+        chart.line(pts, { color: cols[s], width: 2.2 });
+        for (var k = 0; k < 7; k++) {
+          chart.dots([[k, d[keys[s]][k] / 100]], { color: cols[s], r: k === j ? 5 : 3.4 });
+        }
+      }
+      chart.vline(j, { color: "var(--ink-3)", dash: "4 5", label: "SD=" + LAB[j] });
+      var txt = "<b>N=" + N + "，SD=" + LAB[j] + "</b>：";
+      for (var q = 0; q < 4; q++) {
+        txt += keys[q] + " " + d[keys[q]][j].toFixed(1) + "%" + (q < 3 ? "，" : "。");
+      }
+      var best = 0;
+      for (var q2 = 1; q2 < 4; q2++) if (d[keys[q2]][j] > d[keys[best]][j]) best = q2;
+      txt += " 本列最高是 " + keys[best] + "（" + d[keys[best]][j].toFixed(1) + "%）。<br>";
+      txt += "<span class='muted'>读法：SD=.005 与 .01 时 C1/C2/C3 都是 33.3%，因为三个试验剂量的条件功效/显著性都饱和到并列；C4 用 100% 说明它仍在按效应大小排序。SD 增大后四个标准都下降，接近随机水平（三个剂量的随机水平是 33.3%）。数值转录自表 14.2–14.4 的剂量 4 列；5,000 次模拟的完整输入未给，不能逐位复现。</span>";
+      read.innerHTML = txt;
+      host.__redraw = draw;
+    }
+    nIn.addEventListener("change", draw);
+    sdIn.addEventListener("change", draw);
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+<h2 id="练习">练习</h2>
+<h3 id="练习-1-效应量与标准化效应量">练习 1　效应量与标准化效应量</h3>
+<p>四个组（安慰剂、剂量 1、2、3）的均值是 100、106、107、108，标准差是 10、2、15、15。计算 \(d_i\) 与 \(\hat\delta_i'=d_i/\sqrt{S_i^2+S_0^2}\)。原始效应最大的剂量与标准化效应最大的剂量分别是哪一个？这说明了什么？</p>
+<details><summary>答案</summary>
+
+<p>\(d=(6,7,8)\)。\(\hat\delta'=(6/\sqrt{100+4},\ 7/\sqrt{100+225},\ 8/\sqrt{100+225})=(0.588,\ 0.388,\ 0.444)\)。原始效应最大是剂量 3（8），标准化效应最大是剂量 1（0.588），因为剂量 1 的方差小得多。说明「效应大小」与「效应/噪声比」不是一回事；条件功效用的是后者，C4 则把两者都纳入。</p>
+</details>
+
+<h3 id="练习-2-书里的-s-与标准误">练习 2　书里的 S̃ 与标准误</h3>
+<p>用练习 1 的数据，期中每组 \(n=20\)。分别用书里的公式与标准误公式计算三个剂量的 \(S_{\text{int}}\)，并说明名义 95% 区间的实际覆盖率会差多少。</p>
+<details><summary>答案</summary>
+
+<p>书公式：剂量 1 \(S=\sqrt{((19)(4)/20+(19)(100)/20)/38}=\sqrt{2.6}=1.612\)；剂量 2/3 \(S=\sqrt{((19)(225)/20+(19)(100)/20)/38}=\sqrt{8.125}=2.850\)。标准误：剂量 1 \(\sqrt{4/20+100/20}=\sqrt{5.2}=2.280\)；剂量 2/3 \(\sqrt{225/20+100/20}=\sqrt{16.25}=4.031\)。书公式在等 n/等 s 时是标准误的 \(1/\sqrt2\)；若按书公式做 95% 区间，实际覆盖率约 \(2\Phi(1.96/\sqrt2)-1=.834\)，名义 5% 双侧检验的实际 I 类错误约 16.6%。</p>
+</details>
+
+<h3 id="练习-3-条件功效的正态近似与非中心-t">练习 3　条件功效的正态近似与非中心 t</h3>
+<p>设期中观测差 \(d=5\)，合并标准差 \(s=10\)，最终每组 \(N=100\)，单侧 \(\alpha=.05\)。用正态近似与非中心 \(t\) 分别算条件功效，比较差别。</p>
+<details><summary>答案</summary>
+
+<p>标准误 \(=10\sqrt{2/100}=1.414\)，非中心参数 \(=5/1.414=3.536\)。正态近似 \(1-\Phi(1.645-3.536)=1-\Phi(-1.891)=.9707\)。非中心 \(t\)（df=198）约 .9698。两者差约 .001，样本量较大时近似很好；小样本时非中心 \(t\) 更准。</p>
+</details>
+
+<h3 id="练习-4-精密度-p-的三个分支">练习 4　精密度 \(p^+\) 的三个分支</h3>
+<p>设 \(\alpha=.05\)，\(z=(\bar X_i'-\bar X_0')/\tilde S_i'=1\)。求 \(p_i^+\)，并与平坦先验下的 \(P(d_i&gt;0\mid\text{data})\) 比较。若 \(z=3\)，\(p_i^+\) 是多少？这暴露了什么？</p>
+<details><summary>答案</summary>
+
+<p>\(z=1\)：\(p^+=\Phi(1)-.025=.8413-.025=.8163\)；\(P(d&gt;0\mid\text{data})=\Phi(1)=.8413\)，差 \(\alpha/2\)。\(z=3\)：\(p^+=\Phi(3)-.025=.9987-.025=.9737\)，但按书里的规则 \(L'\ge0\) 时应直接取 \(1-\alpha=.95\)，所以 \(p^+\) 被压回 .95。说明 \(p^+\) 不是单调的「效应越大分数越高」，而是在显著性成立后饱和为 \(1-\alpha\)；多个显著剂量会并列。</p>
+</details>
+
+<h3 id="练习-5-预测成功概率与目标值">练习 5　预测成功概率与目标值</h3>
+<p>设 \(\bar X_i'-\bar X_0'=6\)，\(\tilde S_i^p=2\)。求 \(d^*=5\) 与 \(d^*=8\) 时的 \(p_i^s\)。目标值的选择会怎样改变排序？</p>
+<details><summary>答案</summary>
+
+<p>\(d^*=5\)：\(\Phi((6-5)/2)=\Phi(.5)=.6915\)；\(d^*=8\)：\(\Phi((6-8)/2)=\Phi(-1)=.1587\)。目标值越高，\(p^s\) 越低；不同剂量的排序可能改变（效应大但噪声大的剂量在高目标下更吃亏）。目标值必须在揭盲前预先写死。</p>
+</details>
+
+<h3 id="练习-6-成为最佳概率的积分">练习 6　成为最佳概率的积分</h3>
+<p>两个剂量的差值估计为 \((6,8)\)，标准误为 \((1.6,2.85)\)。写出 \(p_1^b,p_2^b\) 的积分，并说明如何用数值积分验证 \(p_1^b+p_2^b=1\)。你预期哪个更大？</p>
+<details><summary>答案</summary>
+
+<p>\(p_1^b=\int \frac1{1.6}\phi((z-6)/1.6)\Phi((z-8)/2.85)dz\)；\(p_2^b=\int \frac1{2.85}\phi((z-8)/2.85)\Phi((z-6)/1.6)dz\)。用 Simpson/高斯积分在 \([6-8\times2.85,\ 8+8\times2.85]\) 上计算，检查和为 1。剂量 2 的效应更大但噪声也大；在这个设定下剂量 2 的概率通常更高，但若剂量 1 的 SE 更小（例如 0.8），剂量 1 可能更高。这个权衡正是 C4 与 C1 的差别。</p>
+</details>
+
+<h3 id="练习-7-表-14-1-的总体概率">练习 7　表 14.1 的总体概率</h3>
+<p>验证表 14.1 的总体概率 47.4%、0.5%、0.0% 是否等于两个端点概率之积。若两个终点相关系数为 0.5，乘积会高估还是低估联合概率？</p>
+<details><summary>答案</summary>
+
+<p>\(.989\times.479=.4737\to47.4\%\)；\(.011\times.450=.00495\to0.5\%\)；\(0\times.070=0\)。乘积与表一致，说明用了独立假定。若两个终点正相关，联合概率（两个都成为最佳）通常<strong>高于</strong>乘积（正相关时尾部同向），所以乘积会低估；若负相关则高估。示例没有给相关性，无法判断方向。</p>
+</details>
+
+<h3 id="练习-8-情景-2-的-最佳">练习 8　情景 2 的「最佳」</h3>
+<p>在表 14.6 情景 2 中，剂量 4 在终点 1 上最佳、剂量 3 在终点 2 上最佳。按「联合最大」与「和分数」两种定义，分别预期哪个剂量被选？为什么表里的 C4 是 50/50？</p>
+<details><summary>答案</summary>
+
+<p>联合最大：没有任何剂量同时在两个终点上最佳，联合概率对剂量 3/4 都较低（模拟约 10%/10%），不可能 50/50。和分数：剂量 3 的和 \(0.52+0.53=1.05\)，剂量 4 的和 \(0.53+0.52=1.05\)，两者并列，所以约 50/50。表 14.6 的形状与和分数一致，而不是书里写的联合最大。</p>
+</details>
+
+<h3 id="练习-9-c2-的并列">练习 9　C2 的并列</h3>
+<p>三个剂量的 95% CI 都排除 0，因此 C2 都给 \(1-\alpha=.95\)。方案写「选择精密度最高的剂量」。这句话在实现上有什么问题？应该怎样写？</p>
+<details><summary>答案</summary>
+
+<p>三个剂量分数完全相同，<code>which.max</code> 会取排序第一个；随机打破并列则各 1/3。两种实现都可能选出效应较小的剂量，与「精密度最高」无关。方案应写死：先按 \(p^+\) 分层（显著/不显著），在显著层内再按效应大小或 C4 排序；或直接规定并列时选效应最大的剂量；并说明是否随机化。更好的做法是不要用饱和的 C2 单独选剂量。</p>
+</details>
+
+<h3 id="练习-10-模拟报告清单">练习 10　模拟报告清单</h3>
+<p>为一份使用 C4 选剂量的无缝 II/III 期方案写一份模拟报告清单（至少 8 项），说明哪些输入必须在揭盲前固定。</p>
+<details><summary>答案</summary>
+
+<p>（1）剂量数、对照、分配比、各阶段样本量；（2）期中比例与时点；（3）终点定义、方向、共同主要终点的相关性；（4）均值/方差/剂量-反应曲线假设，包括零效应、平台、非单调；（5）四个标准的公式与标准误口径（书公式/标准误）；（6）并列打破规则与 <code>argmax</code> 实现；（7）C4 的「最佳」定义（联合最大/和分数/效用）；（8）I 类错误控制与最终分析方法；（9）随机种子、重复次数、软件版本；（10）输出：选对概率、选错分布、I 类错误、功效、边界情形敏感性。所有输入在揭盲前固定；看到期中数据后只允许按预设规则执行。</p>
+</details>
+
+<h2 id="自检">自检</h2>
+<h3 id="自检-1-c4-为什么不是-p-值">自检 1　C4 为什么不是 p 值？</h3>
+<p>用自己的话解释：为什么「成为最佳剂量的概率」不能当作 p 值，也不能直接用来宣称疗效？</p>
+<details><summary>答案</summary>
+
+<p>p 值是在原假设下、按抽样方案得到当前或更极端结果的概率；它校准到零分布，用于控制 I 类错误。C4 是在一系列模型假设下「真实效应最大」的后验/积分概率，它没有零分布校准，也不对应一个可倒置的检验；它回答「选哪个」，不回答「有没有效」。即使用 C4 选了剂量，第二阶段仍要做确证性检验并控制 I 类错误。</p>
+</details>
+
+<h3 id="自检-2-2-从哪里来">自检 2　√2 从哪里来？</h3>
+<p>从书里的 \(\tilde S_i'\) 出发，证明等样本量、等方差时它等于 \(s/\sqrt n\)，而标准误是 \(s\sqrt{2/n}\)。这个差别对 95% 区间覆盖率有什么影响？</p>
+<details><summary>答案</summary>
+
+<p>\(\tilde S'=\sqrt{[(n-1)s^2/n+(n-1)s^2/n]/(2n-2)}=\sqrt{s^2/n}=s/\sqrt n\)。差值标准误 \(=\sqrt{s^2/n+s^2/n}=s\sqrt{2/n}\)。书公式是标准误的 \(1/\sqrt2\)。名义 95% 区间用 \(1.96s/\sqrt n\)，真实标准误是 \(s\sqrt{2/n}\)，所以实际覆盖 \(P(|Z|\le1.96/\sqrt2)=2\Phi(1.386)-1=.834\)，不是 .95。</p>
+</details>
+
+<h3 id="自检-3-表-14-6-的-50-50">自检 3　表 14.6 的 50/50</h3>
+<p>为什么说表 14.6 的 50/50 是「最佳定义」问题的现场？如果你要在方案中使用 C4，应该怎样避免同样的歧义？</p>
+<details><summary>答案</summary>
+
+<p>因为联合最大（两个终点都最佳）在情景 2 下对任何剂量都只有约 10%，而表里是 50/50；和分数（两终点效应之和）在剂量 3/4 之间并列，才给出 50/50。说明「最佳」至少有两种定义，书里的公式与表的实现不一致。方案应预先写死：是联合最大、和分数、maximin 还是加权效用；并说明两个终点的相关性、是否允许补偿、以及两个终点给出不同最佳时的决策规则。</p>
+</details>
+
+<h2 id="英汉术语对照">英汉术语对照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>dose selection</td>
+  <td>剂量选择</td>
+  <td>无缝设计第一阶段的核心决策</td>
+</tr>
+<tr>
+  <td>seamless adaptive design</td>
+  <td>无缝自适应设计</td>
+  <td>II/III 或 I/II 合并</td>
+</tr>
+<tr>
+  <td>dose finding</td>
+  <td>剂量探索</td>
+  <td>第一阶段目标</td>
+</tr>
+<tr>
+  <td>efficacy confirmation</td>
+  <td>疗效确证</td>
+  <td>第二阶段目标</td>
+</tr>
+<tr>
+  <td>promising dose</td>
+  <td>有前景的剂量</td>
+  <td>进入下一阶段的候选</td>
+</tr>
+<tr>
+  <td>conditional power</td>
+  <td>条件功效/条件检验效能</td>
+  <td>给定期中数据的功效</td>
+</tr>
+<tr>
+  <td>precision analysis</td>
+  <td>精密度分析</td>
+  <td>基于 CI 正部的 \(p^+\)</td>
+</tr>
+<tr>
+  <td>predictive probability of success</td>
+  <td>预测成功概率</td>
+  <td>\(p^s\)，假定期中差值保持</td>
+</tr>
+<tr>
+  <td>probability of being the best dose</td>
+  <td>成为最佳剂量的概率</td>
+  <td>\(p^b\)，积分/后验</td>
+</tr>
+<tr>
+  <td>effect size</td>
+  <td>效应量</td>
+  <td>本章的 \(\hat\delta'\) 是标准化效应</td>
+</tr>
+<tr>
+  <td>pooled standard deviation</td>
+  <td>合并标准差</td>
+  <td>书里的 \(\tilde S\) 需核对</td>
+</tr>
+<tr>
+  <td>standard error of the difference</td>
+  <td>差值标准误</td>
+  <td>\(\sqrt{S_i^2/n_i+S_0^2/n_0}\)</td>
+</tr>
+<tr>
+  <td>confidence interval</td>
+  <td>置信区间</td>
+  <td>与检验的对偶</td>
+</tr>
+<tr>
+  <td>positive part</td>
+  <td>正部</td>
+  <td>\((\max(0,L),\max(0,U))\)</td>
+</tr>
+<tr>
+  <td>non-central t distribution</td>
+  <td>非中心 \(t\) 分布</td>
+  <td>条件功效的精确计算</td>
+</tr>
+<tr>
+  <td>normal approximation</td>
+  <td>正态近似</td>
+  <td>大样本/教学图使用</td>
+</tr>
+<tr>
+  <td>co-primary endpoints</td>
+  <td>共同主要终点</td>
+  <td>两个终点都要显著</td>
+</tr>
+<tr>
+  <td>intersection-union test</td>
+  <td>交集-并集检验</td>
+  <td>共同主要终点的标准框架</td>
+</tr>
+<tr>
+  <td>familywise error rate (FWER)</td>
+  <td>族错误率</td>
+  <td>选择/多重比较后仍需控制</td>
+</tr>
+<tr>
+  <td>selection bias</td>
+  <td>选择偏倚</td>
+  <td>选中的剂量效应常被高估</td>
+</tr>
+<tr>
+  <td>winner's curse</td>
+  <td>赢家诅咒</td>
+  <td>小样本选优的偏倚</td>
+</tr>
+<tr>
+  <td>regression to the mean</td>
+  <td>均值回归</td>
+  <td>极端估计向均值回落</td>
+</tr>
+<tr>
+  <td>simulation study</td>
+  <td>模拟研究</td>
+  <td>5,000 次重复的汇总</td>
+</tr>
+<tr>
+  <td>operating characteristics</td>
+  <td>操作特征</td>
+  <td>选对/选错/I 类错误/功效</td>
+</tr>
+<tr>
+  <td>dose-response</td>
+  <td>剂量-反应</td>
+  <td>单调/平台/非单调</td>
+</tr>
+<tr>
+  <td>maximum tolerated dose (MTD)</td>
+  <td>最大耐受剂量</td>
+  <td>剂量探索的另一类终点</td>
+</tr>
+<tr>
+  <td>utility function</td>
+  <td>效用函数</td>
+  <td>多终点权衡</td>
+</tr>
+<tr>
+  <td>maximin</td>
+  <td>最小值最大</td>
+  <td>稳健决策规则</td>
+</tr>
+<tr>
+  <td>correlation</td>
+  <td>相关性</td>
+  <td>共同主要终点/共享对照</td>
+</tr>
+<tr>
+  <td>independence assumption</td>
+  <td>独立性假设</td>
+  <td>本书多个公式的前提</td>
+</tr>
+<tr>
+  <td>coverage probability</td>
+  <td>覆盖率</td>
+  <td>置信区间的长期频率</td>
+</tr>
+<tr>
+  <td>type I error</td>
+  <td>I 类错误</td>
+  <td>选择后仍需控制</td>
+</tr>
+<tr>
+  <td>power</td>
+  <td>功效</td>
+  <td>正确拒绝的概率</td>
+</tr>
+<tr>
+  <td>target difference</td>
+  <td>目标差值</td>
+  <td>\(d^*\)，C3 的输入</td>
+</tr>
+<tr>
+  <td>tie-breaking rule</td>
+  <td>并列打破规则</td>
+  <td>实现细节，必须预设</td>
+</tr>
+<tr>
+  <td>argmax</td>
+  <td>取最大</td>
+  <td>并列时行为依赖实现</td>
+</tr>
+<tr>
+  <td>sensitivity analysis</td>
+  <td>敏感性分析</td>
+  <td>换口径/换假设重算</td>
+</tr>
+<tr>
+  <td>reproducibility</td>
+  <td>可复现性</td>
+  <td>模拟输入、种子、代码</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把剂量选择标准当成确证性检验</strong>。C1–C4 都是决策打分，不是 p 值；选完剂量后第二阶段仍要控制 I 类错误。</li>
+<li><strong>忽略选择偏倚</strong>。期中选出的「最好」剂量往往高估效应；后续样本量/功效计算若直接用这个估计，会偏乐观。</li>
+<li><strong>把书里的 \(\tilde S\) 当标准误</strong>。等 n/等 s 时它比标准误小 \(\sqrt2\)；95% 区间实际覆盖率约 83.4%，不是 95%。</li>
+<li><strong>不声明标准误口径</strong>。同一份数据，书公式与标准误给出不同的分数；方案必须预先写死，并做敏感性分析。</li>
+<li><strong>把 C2 当排序工具</strong>。只要 CI 排除 0，C2 就饱和为 \(1-\alpha\)，多个剂量并列；<code>which.max</code> 取第一个或随机打破都不代表「最好」。</li>
+<li><strong>忽略并列规则</strong>。表 14.2 的 33.3% 不是「方法有 1/3 的区分力」，而是饱和后的等概率随机。</li>
+<li><strong>把 C3 当成真正的预测概率</strong>。它假定期中差值保持、标准误已知，没有对未来数据积分；目标值 \(d^*\) 也不能事后挑。</li>
+<li><strong>把 C4 的「最佳」当成唯一含义</strong>。联合最大、和分数、maximin、效用函数会给出不同答案；表 14.6 与公式的矛盾就是证据。</li>
+<li><strong>忽略共同主要终点的相关性</strong>。书里的乘积/联合公式都假设独立；正相关时乘积低估联合概率，负相关时高估。</li>
+<li><strong>把「样本标准误」当标准误读表</strong>。表 14.1 的 1.61/1.53 是标准差；若当标准误，z 只有 −0.36，与 98.9% 矛盾。</li>
+<li><strong>不检查终点方向</strong>。VMS 频率/严重程度越低越好；按「差值越大越好」的字面公式会选错剂量。</li>
+<li><strong>把总体概率当成另一个模型</strong>。表 14.1 的总体概率就是两个端点概率之积；书里没写独立假定。</li>
+<li><strong>忽略对照的不确定性</strong>。C4 的积分把对照当固定值；对照估计不准时，所有 \(d_i\) 一起偏移，独立公式低估选错概率。</li>
+<li><strong>用单侧条件功效配双侧置信区间</strong>。两者不是同一检验的对偶；报告时要写清单双侧。</li>
+<li><strong>在小 SD 下比较 C1/C2/C3</strong>。数值饱和/并列会让排序失去意义；应先看功效/区间是否已饱和。</li>
+<li><strong>只在一个参数点做模拟</strong>。剂量选择的操作特征随 SD、均值差、相关性、样本量变化；至少做零效应、平台、非单调、相关性敏感性。</li>
+<li><strong>用「选对概率」代替「I 类错误」</strong>。选对概率高不代表最终确证性检验的 I 类错误受控；两者是不同的操作特征。</li>
+<li><strong>选两个剂量但没有规则</strong>。书里说「一个或两个最优剂量」，但 C4 只给单个排序；若选两个，必须预先规定阈值/并列/第二阶段分配。</li>
+<li><strong>忽略剂量-反应的单调性/平台</strong>。「最大均值」不一定是「最佳剂量」；毒性、耐受性、依从性都可能改变效用。</li>
+<li><strong>把 1:1 随机理解成剂量:对照 1:1</strong>。多臂试验的 1:1 通常指各臂等样本量；具体分配比要写清楚。</li>
+<li><strong>声称复现了 5,000 次模拟</strong>。书里没有给分配比、期中每臂样本量、相关性、随机种子、并列规则与 C1–C4 的实现细节；只能做定性对照。</li>
+<li><strong>把「coverage probability」当成选择概率</strong>。书里 14.1 节说「coverage probability of correctly selecting」，但模拟报告的是选中频率；术语不严谨，读的时候要区分覆盖率与选择概率。</li>
+</ol>
+<h2 id="原书问题记录-第-186-205-条">原书问题记录（第 186–205 条）</h2>
+<ol start="186">
+<li><strong>合并标准差公式偏小 \(\sqrt2\)</strong>：PDF 391 / 印刷 368（最终）、PDF 392 / 印刷 369（期中）、PDF 396 / 印刷 373（共同主要终点）印 \(\tilde S_i=\sqrt{\frac{(N_i-1)S_i^2/N_i+(N_0-1)S_0^2/N_0}{N_i+N_0-2}}\)；等 n、等 s 时等于 \(s/\sqrt n\)，而差值标准误是 \(s\sqrt{2/n}\)。按书公式，名义 95% 区间实际覆盖率约 83.4%，名义 5% 双侧检验实际 I 类错误约 16.6%。若作者的 \(S_i^2\) 另有定义，书里没有说明。</li>
+<li><strong>条件功效的分母重复同一错误</strong>：PDF 392 / 印刷 369、PDF 394 / 印刷 371、PDF 397 / 印刷 374 的条件功效表达式都用书里的 \(\tilde S\) 结构；名义 \(\alpha\) 检验的实际 I 类错误会膨胀（等 n/等 s 时约 16.6%，双侧）。</li>
+<li><strong>总样本量求和漏掉对照</strong>：PDF 391 / 印刷 368 写 \(N=\sum_{i=1}^{k}N_i\)，PDF 392 / 印刷 369 写 \(n=\sum_{i=1}^{k}n_i\)，但 \(i=0\) 是对照；后文又说 \(N_i,i=0,1,\dots,k\)。若 \(k\) 是试验剂量数，求和应另加 \(N_0\)；若 \(k\) 含对照，前面的「\(k\) 个试验剂量和一个对照」又矛盾。</li>
+<li><strong>\(p^+\) 不是「置信水平」</strong>：PDF 393 / 印刷 370、PDF 394 / 印刷 371 把 \(p_i^+=\Pr\{d_i\in(L_i^+,U_i^+)\}\) 称为「达到统计学显著性的置信水平」，但它实际是平坦先验下「\(d_i\) 落在 CI 正部」的后验概率；与 \(P(d_i&gt;0\mid\text{data})=\Phi(z_i)\) 差 \(\alpha/2\)，也不是通常的 \(1-\alpha\) 置信水平。且 \(L_i'\ge0\) 时饱和为 \(1-\alpha\)，多个显著剂量无法排序。</li>
+<li><strong>单侧检验与双侧区间不统一</strong>：条件功效用 \(q_\alpha\)（单侧 \(\alpha\)），置信区间用 \(q_{\alpha/2}\)（双侧 \(1-\alpha\)）；两者不是同一检验的对偶。共同主要终点用 \(q_{\alpha/2}\) 做单侧、又用 \(1-\alpha\) 区间，同样不统一（PDF 392/369、394/371、397/374）。</li>
+<li><strong>\(p_i^b\) 的记号</strong>：PDF 393 / 印刷 370、PDF 398 / 印刷 375 写 \(p_i^b=\Pr\{\max_i(d_i)=d_i\}\)，左右两边都用 \(i\)；应为 \(\Pr\{d_i=\max_g d_g\}\)。</li>
+<li><strong>「成为最佳」的独立性/对照固定假设</strong>：PDF 393–394 / 印刷 370–371 假设各剂量估计独立，并把 \(X_{0j}\) 视为固定值；实际上所有剂量共享同一个对照，\(d_i\) 正相关；把对照当固定会丢掉对照的不确定性，独立公式可能低估选错概率。</li>
+<li><strong>预测成功概率不是真正的预测</strong>：PDF 393 / 印刷 370、PDF 395 / 印刷 372 假设期中差值保持、用 \(\tilde S_i^p\) 做正态计算；没有对未来数据积分，也没有把期中估计的不确定性纳入。\(\tilde S_i^p\) 又用了偏小的合并公式。</li>
+<li><strong>表 14.1 的「样本标准误」是标准差</strong>：PDF 400 / 印刷 377 表头的 Sample standard error 1.61/2.10/1.62/1.53（终点 1）与 1.74/1.76/1.89/1.87（终点 2），在每组 n=100 时若真是标准误，端点 1 的 z 只有 −0.36，不可能给出 98.9%；按标准差解释 z=−3.65，才与表相容。</li>
+<li><strong>表 14.1 的终点方向与公式相反</strong>：PDF 399–400 / 印刷 376–377 的 VMS 频率与严重程度都是越低越好；剂量 3 的均值（2.56、5.93）最小却被选为最佳。按正文「差值越大越好」的 \(d_i=D_i-D_0\)，剂量 1 的端点 1 差值 +0.05 最大，会被选中；示例实际使用了「对照减剂量」或「下降幅度」的方向，但书里没有声明。</li>
+<li><strong>表 14.1 的「总体概率」未定义</strong>：PDF 400 / 印刷 377 的总体概率 0.0%/0.5%/47.4% 恰好等于两个端点概率之积（.989×.479=.4737；.011×.450=.00495；0×.070=0），说明用了独立假定下的乘积；书里没有写这条规则，也没有给两个终点的相关性。</li>
+<li><strong>表 14.6 情景 2 与联合最大公式矛盾</strong>：PDF 398 / 印刷 375 的 \(p_i^b\) 是「两个终点都成为最佳」的联合最大；PDF 408 / 印刷 385 的表 14.6 在剂量 4 为终点 1 最佳、剂量 3 为终点 2 最佳时，C4 给剂量 3/4 约 50.0%/49.7%。联合最大模拟只能给约 10%/10%；「两终点和分数最大」给出 49.9%/50.1%，与表一致。说明表里的 C4 实现很可能不是书里写的联合最大。</li>
+<li><strong>表 14.5–14.6 缺 C1–C4 行标签</strong>：PDF 407–408 / 印刷 384–385 每个 SD 组合下有四行，但没有标 C1/C2/C3/C4；读者只能按顺序推断，无法确认哪一行是哪个标准。</li>
+<li><strong>表 14.2–14.4 只列剂量 2–4 的概率</strong>：PDF 401–406 / 印刷 378–383 表头写 Dose 1–Dose 4，但每行只有三个概率；剂量 1（安慰剂）不参与选择，书里没有解释。33.3% 是三个试验剂量的均分，不是四个剂量的 25%。</li>
+<li><strong>模拟输入不全，C1 的 33.3% 是并列假象</strong>：PDF 400–408 / 印刷 377–385 没有给分配比、期中每臂样本量、共同主要终点相关性、随机种子、并列规则与 C1–C4 的具体实现。PDF 401 / 印刷 378 的 C1 在 SD=.005 时给 33.3%/33.3%/33.3%，但按书设定三个剂量的条件功效都接近 100%，argmax 由并列规则决定；这不是 C1 的区分力，而是数值饱和。</li>
+<li><strong>「C4 在所有情形下都更好」是过度概括</strong>：PDF 400 / 印刷 377、PDF 408 / 印刷 385 的结论只覆盖书里的参数区域（剂量 4 唯一最大、正态、单/两个独立终点、期中 20%）；大 SD 时四个标准都接近随机，情景 2 的「最佳」又有歧义。没有给选择概率的模拟误差/置信区间。</li>
+<li><strong>共同主要终点的 \(\alpha/2\) 分配不是标准做法</strong>：PDF 395 / 印刷 372 说每个终点分配 \(\alpha/2\)，PDF 397 / 印刷 374 又用 \(q_{\alpha/2}\) 做单侧；共同主要终点的交集-并集检验通常在每个终点用 \(\alpha\) 即可控制 FWER，分半是保守的选择，书里没有说明理由，也没有与 \(1-\alpha\) 区间对齐。</li>
+<li><strong>「一个或两个最优剂量」没有规则</strong>：PDF 399 / 印刷 376 说期中可选一个或两个最优剂量，但 C4 只给单个排序；若选两个，阈值、并列、第二阶段分配比都没有规定。</li>
+<li><strong>「1:1 随机」含义不清</strong>：PDF 390 / 印刷 367 说受试者按 1:1 随机接受某个剂量或治疗；多臂试验里 1:1 通常指各臂等样本量，不是「剂量:对照 = 1:1」。具体分配比需要写清楚。</li>
+<li><strong>「coverage probability of correctly selecting」用词不当</strong>：PDF 391 / 印刷 368 说模拟评价「coverage probability of correctly selecting the promising dose(s)」，但表 14.2–14.6 报告的是「被选为最佳剂量的频率」；覆盖率（置信区间的长期频率）与选择概率不是同一个量。另：表 14.6 表头 PDF 408 / 印刷 385 把 Dose 4 印成小写 dose 4（次要）。</li>
+</ol>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出两阶段无缝设计中第一阶段与第二阶段各自的目标，以及它与成组序贯的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 FDA 的三个关切：总体 I 类错误、选错剂量、期中数据偏离预期。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 \(d_i=D_i-D_0\)、最终/期中置信区间与书里的 \(\tilde S\) 公式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能证明等 n/等 s 时书里的 \(\tilde S=s/\sqrt n\)，而标准误是 \(s\sqrt{2/n}\)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能算出书公式下名义 95% 区间的实际覆盖率约 83.4%，名义 5% 双侧检验的 I 类错误约 16.6%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出条件功效的表达式，说明它把期中估计当真值、用非中心 \(t\) 计算。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释条件功效在等样本量时等价于按观测效应量排序。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 \(p_i^+\) 的三个分支，并说明 \(L_i'\ge0\) 时饱和为 \(1-\alpha\)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能推导 \(p_i^+=\Phi(z_i)-\alpha/2\)，并说明它不等于 \(P(d_i&gt;0\mid\text{data})\)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出预测成功概率 \(p_i^s\)，说明它假设期中差值保持、目标值 \(d^*\) 预先指定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 \(p_i^b\) 的积分，说明独立性、对照固定与数值积分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能比较 C1–C4 各自奖励什么、何时失去区分力。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明共同主要终点下 \(\alpha/2\) 分配、联合显著、联合「最佳」的公式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释共同主要终点相关性对乘积公式的影响（正相关低估、负相关高估）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能逐格复述表 14.1 的均值、标准误/标准差、端点概率与总体概率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能核对表 14.1 的总体概率 = 两个端点概率之积（.989×.479=.4737 等）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明表 14.1 的「样本标准误」其实是标准差（z=−3.65 vs −0.36）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 VMS 终点的方向问题（越低越好）与公式「越大越好」的冲突。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能读懂表 14.2–14.4 的结构（三组均值、七个 SD、C1–C4、剂量 2–4）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 C1 在 SD=.005 时 33.3% 的并列假象（三个剂量功效都接近 100%）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 C4 从 100% 单调下降、在大 SD 时接近随机。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明表 14.6 情景 2 的 50/50 与联合最大公式的矛盾，以及和分数为何能解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出「最佳」的至少四种定义（联合最大、和分数、maximin、效用函数）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出一份剂量选择模拟报告清单（输入、场景、并列、口径、种子、输出、敏感性）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释选择后的 I 类错误控制为什么仍是必需的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能对一份无缝 II/III 期方案的剂量选择部分做结构化审查并给出修改建议。</li>
+</ul>
+<h2 id="r-复算输出">R 复算输出</h2>
+<p>以下为 <code>code/chapter-14.R</code> 在 R 4.6.0 下的实际输出（原样贴入，未手工修改）。所有模拟与教学数据均为教学构造，不是原书数据/SAS 输出。</p>
+<pre><code>R version: R version 4.6.0 (2026-04-24) 
+
+== 1. 表 14.1：总体概率是否等于两个端点概率之积 ==
+p1 = 0 0.011 0.989 ；p2 = 0.07 0.45 0.479 
+p1*p2 = 0 0.0049 0.4737 → 百分比 0% 0.49% 47.37% 
+书表总体概率：0.0%、0.5%、47.4%；乘积给出 0%、0.495%、47.37%， 四舍五入后完全吻合。
+这说明『总体概率』是在两个端点独立假定下把两个边际概率相乘， 书里没有写这条规则（问题 196）。
+
+== 1b. 表 14.1 的『样本标准误』其实是标准差 ==
+若 1.61/1.53 是标准差（n=100/组），端点 1 的剂量 3 vs 安慰剂 z = -3.65 
+若它们真是标准误，z = -0.36 ；0.81 的差值相对 1.5-2.1 的 『标准误』几乎不可能产生 98.9% 的成为最佳概率。
+端点 2：z(剂量 3 vs 安慰剂) = -3.17 ；剂量 2 与剂量 3 只差 0.01 ，所以 45.0% vs 47.9% 的近平分是合理的。
+
+== 2. 书里的 S̃ 公式与标准误的差别 ==
+等 n=50、等 s=10：S_book = 1.4142 ；S_std = 2 ；比值 = 0.7071 
+等 n、等 s 时 S_book = s/sqrt(n)，而差值的标准误是 s*sqrt(2/n)； 书里的公式少了一个 sqrt(2)（问题 186）。
+名义 95% 区间的实际覆盖率 = 0.8342 
+名义 5% 双侧检验的实际 I 类错误 = 0.1658 
+名义 5% 单侧检验的实际 I 类错误 = 0.1224 
+
+== 3. 四个标准的教学打分（教学数据，不是表 14.1） ==
+均值 = 100 106 107 108 ；SD = 10 2 15 15 ；期中 n = 20 /组；最终 N = 50 /组；d* = 5
+书公式：d = 6 7 8 ；S_int = 1.612 2.85 2.85 ；S_fin = 1.02 1.803 1.803 
+  C1 = 100% 98.7% 99.7% ；C2 = 95% 95% 95% ；C3 = 83.7% 86.6% 95.2% ；C4 = 13.4% 34.3% 52.3% 
+  区间 (L,U)： (2.84,9.16) (1.41,12.59) (2.41,13.59) 
+标准误：S_int = 2.28 4.031 4.031 ；S_fin = 1.442 2.55 2.55 
+  C1 = 99.4% 86.5% 93.2% ；C2 = 95% 93.4% 95% ；C3 = 75.6% 78.4% 88% ；C4 = 17.3% 35.1% 47.6% 
+选择：书公式 C1→剂量 1 ，C2→ 1 ，C3→ 3 ，C4→ 3 
+标准误 C1→剂量 1 ，C2→ 1 ，C3→ 3 ，C4→ 3 
+C4 的三个概率之和 = 1 （积分公式的自洽检查）
+
+== 4. 表 14.6 情景 2：联合最大概率不可能接近 50% ==
+端点 1 各自最佳： 0% 0.5% 11.9% 87.5% 
+端点 2 各自最佳： 0% 0.5% 87.7% 11.8% 
+同一剂量在两个端点都最佳（联合最大）： 0% 0% 10.5% 10.3% 
+两终点和分数最大： 0% 0.1% 49.9% 50.1% 
+书表 14.6 的 C4 行（SD1=SD2=.03）：剂量 2/3/4 = 0.3%/50.0%/49.7% （N=100）
+联合最大给不出 50/50；和分数在剂量 3/4 之间约 50/50， 这正是表 14.6 的形状（问题 197）。
+
+== 5. 条件功效：非中心 t 与正态近似 ==
+d = 5 ，s = 10 ，N = 100 /组：ncp = 3.536 
+正态近似 = 0.9707 ；非中心 t = 0.9698 
+
+== 6. 条件功效在极小 SD 下的并列 ==
+书设定：均值 .50/.51/.52/.53，总 N=100（25/组），期中 20%（5/组）。
+用书里的 S̃（等 n、等 s 时为 s/sqrt(n)）算三个剂量的非中心参数与功效：
+SD=0.005：ncp=10/20/30；power=1/1/1
+SD=0.010：ncp=5/10/15；power=0.9996/1/1
+SD=0.020：ncp=2.5/5/7.5；power=0.8038/0.9996/1
+SD=0.030：ncp=1.67/3.33/5；power=0.5087/0.9543/0.9996
+SD=0.050：ncp=1/2/3；power=0.2595/0.6388/0.9123
+SD=0.100：ncp=0.5/1/1.5；power=0.1261/0.2595/0.4424
+SD=0.200：ncp=0.25/0.5/0.75；power=0.0815/0.1261/0.1854
+SD=.005 与 .01 时三个剂量都接近 100% 功效，argmax 由并列打破规则决定； 书里给出 33.3%/33.3%/33.3%，说明是在三个试验剂量间等概率随机挑一个， 不是条件功效本身有区分力（问题 200）。
+
+== 7. 精密度 p^+ 不是后验概率 d&gt;0 ==
+z=1, alpha=.05：p^+ = Phi(1)-.025 = 0.8163 ；平坦先验下 P(d&gt;0|data) = Phi(1) = 0.8413 
+两者相差 alpha/2；书里的 p^+ 是『d 落在 CI 正部』的后验概率， 不是 P(d&gt;0)，也不是通常的置信水平（问题 189）。
+
+== 完 ==
+</code></pre>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="13-adaptive-trial-design.html"><span>上一章</span>13 · 自适应设计</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="15-generics-biosimilars.html"><span>下一章</span>15 · 仿制药/生物类似药</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Shein-Chung Chow，
+      <em>Innovative Statistics in Regulatory Science</em>（Chapman &amp; Hall/CRC Biostatistics Series，2020）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是监管审评与批准过程中使用的统计方法、证据标准与监管政策：
+      什么样的证据能被接受，假设检验与置信区间怎样对应，终点与界值怎么选，缺失/多重性/样本量怎样影响结论，
+      特殊产品（中医药、仿制药/生物类似药、精准医学、大数据、罕见病）走什么监管路径。
+      教程把<strong>作者观点、领域共识、监管要求与教学补充</strong>分开标注；原书没有受试者级数据，
+      模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 30 章　配对生存数据的推断 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/chapters07-09.js"></script>
+<script defer src="assets/chapters10-12.js"></script>
+<script defer src="assets/chapters13-14.js"></script>
+<script defer src="assets/chapter15-data.js"></script>
+<script defer src="assets/chapters15-16.js"></script>
+<script defer src="assets/chapters17-19.js"></script>
+<script defer src="assets/chapter21-data.js"></script>
+<script defer src="assets/chapters20-22.js"></script>
+<script defer src="assets/chapter23-data.js"></script>
+<script defer src="assets/chapter24-data.js"></script>
+<script defer src="assets/chapters23-24.js"></script>
+<script defer src="assets/chapter25.js"></script>
+<script defer src="assets/chapter26.js"></script>
+<script defer src="assets/chapter27.js"></script>
+<script defer src="assets/chapter28.js"></script>
+<script defer src="assets/chapter29-data.js"></script>
+<script defer src="assets/chapter29.js"></script>
+<script defer src="assets/chapter30-data.js"></script>
+<script defer src="assets/chapter30.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">VI · 临床试验 · 第 30 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修与路线">先修与路线</a><a class="toc-l2" href="#30-1-配对是设计-不只是一个统计选项">30.1 配对是设计，不只是一个统计选项</a><a class="toc-l3" href="#随机-自然和观察性配对">随机、自然和观察性配对</a><a class="toc-l2" href="#30-2-原书hct病例-作为统计方法演示阅读">30.2 原书HCT病例：作为统计方法演示阅读</a><a class="toc-l2" href="#30-3-记号与删失-三种要求不同">30.3 记号与删失：三种要求不同</a><a class="toc-l3" href="#30-3-1-事件与删失向量">30.3.1 事件与删失向量</a><a class="toc-l3" href="#30-3-2-边际生存曲线和方差">30.3.2 边际生存曲线和方差</a><a class="toc-l2" href="#30-4-三类配对检验">30.4 三类配对检验</a><a class="toc-l3" href="#30-4-1-合并样本的秩得分">30.4.1 合并样本的秩得分</a><a class="toc-l3" href="#30-4-2-配对内时间差及其截尾">30.4.2 配对内时间差及其截尾</a><a class="toc-l3" href="#30-4-3-加权km-把曲线差积分">30.4.3 加权KM：把曲线差积分</a><a class="toc-l2" href="#30-5-三种cox扩展-参数不同-别按p值选">30.5 三种Cox扩展：参数不同，别按P值选</a><a class="toc-l3" href="#30-5-1-每对一个基线的分层cox">30.5.1 每对一个基线的分层Cox</a><a class="toc-l3" href="#30-5-2-边际cox与配对稳健方差">30.5.2 边际Cox与配对稳健方差</a><a class="toc-l3" href="#30-5-3-共享脆弱性与边际化">30.5.3 共享脆弱性与边际化</a><a class="toc-l2" href="#30-6-固定时间生存-协方差不能省">30.6 固定时间生存：协方差不能省</a><a class="toc-l3" href="#30-6-1-生存差的方差">30.6.1 生存差的方差</a><a class="toc-l3" href="#30-6-2-变换与delta法">30.6.2 变换与delta法</a><a class="toc-l3" href="#30-6-3-用km影响函数估计协方差">30.6.3 用KM影响函数估计协方差</a><a class="toc-l3" href="#30-6-4-伪观测值与gee">30.6.4 伪观测值与GEE</a><a class="toc-l3" href="#30-6-5-原书三年比较及效应尺度核对">30.6.5 原书三年比较及效应尺度核对</a><a class="toc-l2" href="#完整r案例-同一资料-多个不同目标">完整R案例：同一资料，多个不同目标</a><a class="toc-l3" href="#生成与分析范围">生成与分析范围</a><a class="toc-l3" href="#三年km-协方差与rmst">三年KM、协方差与RMST</a><a class="toc-l2" href="#30-7-方法选择与全书整合">30.7 方法选择与全书整合</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#练习与答案">练习与答案</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#原文对照与全书复习">原文对照与全书复习</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">VI · 临床试验</div>
+      <h1>第 30 章　配对生存数据的推断</h1>
+      <p class="subtitle">配对检验、条件与边际回归、固定时间生存及协方差。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>本讲覆盖 Le-Rademacher 与 Brazauskas 的30.1—30.7，完成全书30个真实章节。学完应能：</p>
+<ol>
+<li>区分随机配对、自然配对和观察性匹配。</li>
+<li>说明何时配对可提高精度，以及因果解释还需什么条件。</li>
+<li>区分共同删失时间、相同删失分布和独立删失。</li>
+<li>比较合并秩、配对差、加权KM三类检验的目标。</li>
+<li>计算PPW得分与有效配对数，解释删失代价。</li>
+<li>理解GSR及Dabrowska的已观察/截尾差值赋分。</li>
+<li>比较配对分层Cox、边际稳健Cox及共享脆弱性模型。</li>
+<li>区分条件HR、边际工作HR和非PH的风险比曲线。</li>
+<li>写出固定时间生存差的协方差与变换delta法。</li>
+<li>正确解释伪观测值的GEE和链接函数。</li>
+<li>阅读原书移植例子，识别其历史方法演示性质。</li>
+<li>用配对bootstrap、KM影响函数和R回归完成可复算分析。</li>
+</ol>
+<h2 id="先修与路线">先修与路线</h2>
+<p>需要<a href="01-cox.html">第1章</a>、<a href="10-pseudo-values.html">第10章</a>、<a href="22-frailty.html">第22章</a>及<a href="27-familial.html">第27章</a>。四单元：设计与删失；三类检验；回归；固定时间目标与整合案例。</p>
+<p>本讲T表示真实事件时间，X=min(T,C)为观测，δ为事件指示；原书用X表示真实、T表示观测，阅读时不要混淆。每个独立单元是<strong>一对</strong>，不是其中一个成员。</p>
+<h2 id="30-1-配对是设计-不只是一个统计选项">30.1 配对是设计，不只是一个统计选项</h2>
+<h3 id="随机-自然和观察性配对">随机、自然和观察性配对</h3>
+<p>随机配对试验先把相似个体成对，再在每对内随机分配两种治疗；在一致性、无干扰和适当随访等条件下，配对内对比可支持因果解释。同一人两眼、双生子或同胞属于自然配对，但治疗是否随机还需另外说明。人工匹配的观察研究只能平衡已使用、已测量的因素，不能保证无未测混杂。</p>
+<p>配对可减少异质性导致的噪声，但不是自动增大点估计。正相关通常使<strong>差值</strong>方差减少，忽略它可能损失精度；对其他参数或误设模型，偏差方向不能一概而论。原书引言“忽略正相关会低估治疗效果”应限定理解，不能当成普遍的点估计规律。</p>
+<p>匹配不上而被排除者可能与保留者不同，因此目标人群也改变。观察性匹配还需说明时间起点、进入资格、匹配时点、后续治疗、删失以及匹配是否使用未来信息，不能把病例对照风险集匹配与普通基线配对队列混为一谈。</p>
+<h2 id="30-2-原书hct病例-作为统计方法演示阅读">30.2 原书HCT病例：作为统计方法演示阅读</h2>
+<p>原书从Eapen等历史研究中，按年龄差不超过18个月，为PBSC受者寻找BM受者，保留54对、108人。完整原研究有296人（225 BM、71 PBSC），本章只分析匹配子集；不是随机化配对试验。</p>
+<p>原书一年生存：BM .766（SE .059），PBSC .689（.065）；三年：BM .719（.064），PBSC .587（.073）。这些是历史例子的曲线估计，不应视作当前移植预后或治疗选择建议。本讲没有患者原始资料，后续原书结果均为带读，实际运行使用另行说明的虚构数据。</p>
+<h2 id="30-3-记号与删失-三种要求不同">30.3 记号与删失：三种要求不同</h2>
+<h3 id="30-3-1-事件与删失向量">30.3.1 事件与删失向量</h3>
+<p>第i对 $(T_{0i},T_{1i})$ 内可相关，不同对独立；观测 $(X_{ki},\delta_{ki})$。原书基础假设整个删失向量 $(C_{0i},C_{1i})$ 与事件向量独立。删失向量内部可以相关；允许各组不同分布的方法，也仍需相应独立删失或条件可忽略性。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要求</th>
+  <th>意思</th>
+  <th>示例/限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>共同删失时间</td>
+  <td>每对C₀i=C₁i</td>
+  <td>患者退出两眼试验，两眼都终止观察</td>
+</tr>
+<tr>
+  <td>相同删失分布</td>
+  <td>C₀与C₁边际同分布</td>
+  <td>不要求每对数值相同</td>
+</tr>
+<tr>
+  <td>向量独立删失</td>
+  <td>C向量与T向量独立或满足适当条件版</td>
+  <td>不代表两组删失分布必须相同</td>
+</tr>
+</tbody>
+</table></div>
+<p>将每对共同删失设为min(C₀,C₁)可丢弃较长随访。对真实资料，某人已发生事件后其潜在C未必已知，不能从两人的观测时间随意恢复潜在C。尤其不能把min(X₀,X₁)不加区别当独立共同删失，因为X可能是事件，截尾规则会依赖结局。</p>
+<h3 id="30-3-2-边际生存曲线和方差">30.3.2 边际生存曲线和方差</h3>
+<p>每组KM仍为 $\hat S_k(t)=\prod_{t_j\le t}(1-d_{kj}/Y_{kj})$，Greenwood给各自方差。<strong>配对相关不改变每组这条边际KM的定义，却影响两组差、面积差和回归推断的协方差。</strong></p>
+<p>“两个样本量都是54”不意味着有108个独立个体；某些只依赖先发生事件的配对内方法，可能只有26对提供治疗对比。有效对数也不是通用信息量：不同方法利用的时间、风险集及目标不同。</p>
+<p><div class="viz" id="c30-censor" data-viz><div class="viz-head"><p class="viz-title">交互30.1 · 第一条观测若被删失，配对内对比怎样消失？</p><p class="viz-sub">6对虚构时间，蓝为对照、橙为试验；圆点为事件，短竖线为删失。控制额外共同截止，独立基础C仍可不同。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c30-censor-cap">额外共同截止 <output id="c30-censor-cap-out"></output></label><input id="c30-censor-cap" type="range" min="1" max="10" step="0.5" value="6"></div></div><div id="c30-censor-plot"></div><div class="viz-readout" id="c30-censor-readout"></div></div></div>
+</p>
+<h2 id="30-4-三类配对检验">30.4 三类配对检验</h2>
+<h3 id="30-4-1-合并样本的秩得分">30.4.1 合并样本的秩得分</h3>
+<p><strong>配对Prentice–Wilcoxon（PPW）</strong>：先对合并2n人的观测赋分。无并列事件时，事件时点tⱼ风险人数Yⱼ，令 $s_j=\prod_{l\le j}Y_l/(Y_l+1)$。事件得分η=1−2sⱼ；在tⱼ与下一事件之间删失者η=1−sⱼ。第一事件前删失对应s=1。并列事件需按相应平均得分规则，不能随意打破并列后保留任意顺序。</p>
+<p>每对 $\Delta_i=\eta_{0i}-\eta_{1i}$，检验为</p>
+<div class="formula">$$
+Z_{PPW}=\frac{\sum_i\Delta_i}{\sqrt{\sum_i\Delta_i^2}}.\tag{30.1}
+$$</div>
+<p>在零假设、所需可交换/共同删失及渐近条件下近似N(0,1)。全零差时没有可用对比，不应输出0/0的P值。同为O'Brien与Fleming作者，<strong>本章PPW不是上一章临床试验的O'Brien–Fleming序贯边界</strong>，两者用途完全不同。</p>
+<p>Gehan–Wilcoxon得分比较该成员与其他人的已知前后顺序，不可比较删失对不给虚构顺序。PPW与Gehan的尾部权重和对严重删失/离群值的敏感性不同。原书推荐与模拟优势限于其设定，不是任意数据下必然最优。</p>
+<p><strong>Akritas秩变换</strong>：分组估KM，$\bar S=(\hat S_0+\hat S_1)/2$。未删失者赋 $R(X)=2n\{1-\bar S(X)\}$，删失者赋 $2n\{1-\bar S(X)/2\}$，再对内秩差作相应配对t检验。理论要求两组删失分布相同，比逐对同一C弱；不能在明显不同删失分布下只因“使用全部配对”就认为有效。</p>
+<p>原书PPW：有效26对、Z=1.139、P=.255；Akritas：54对、t₅₃=1.179、P=.244。原书未配对log-rank卡方1.707、P=.191。这些P值不同涉及目标、权重和使用信息，不可按最小P挑选最终方法。</p>
+<h3 id="30-4-2-配对内时间差及其截尾">30.4.2 配对内时间差及其截尾</h3>
+<p>令D=T₀−T₁，完全观测时可以判断精确差；若一位事件已观察、另一位只知尚存活，D的符号有时确定，但绝对值只有下界。共同删失下两位都删失时，真实D未知，<strong>观测差为0不等于真实事件时间相同</strong>。</p>
+<p>Woolson–Lachenbruch广义符号秩（GSR）使用完全观测|D|的排序，同时把单删失差的幅度下界放到相邻区间。设完全观测绝对差为z₍j₎、其对应原始D符号指标d₍j₎；单删失区间计数nⱼ、正号数pⱼ。令 $m_j=\sum_{l=j}^r(n_l+1)$、$P_j=\prod_{l=1}^jm_l/(m_l+1)$，原书统计量为</p>
+<div class="formula">$$
+Z_{WL}=\frac{\sum_{j=1}^r(2d_{(j)}-1)(1-P_j)+\frac12(2p_0-n_0)+\sum_{j=1}^r(2p_j-n_j)(1-P_j/2)}
+{\{\sum_{j=1}^r(1-P_j)^2+\sum_{j=1}^rn_j(1-P_j/2)^2+n_0/4\}^{1/2}}.\tag{30.2}
+$$</div>
+<p>它依赖共同删失及差分对称/位置模型等条件。原书纸书621页写d₍j₎按“绝对差大于/小于0”定义，会丢掉所有负号；应保留排序前原始D的符号。换成logT差是在改变差分尺度与备择，并非只是格式转换。</p>
+<p><strong>Dabrowska得分</strong>：完全观测正/负差分两类，单删失但符号已知分两类，对完全观测幅度用Kᵤ、截尾幅度下界用K꜀。共同C下：若δ₀=1、δ₁=0，则T₀＜C＜T₁，故D＜0；反之D＞0。原书下一页对单删失B₃/B₄的正负文字标反，实际计算应以上述不等式核验。</p>
+<p>令 $\hat S_{|D|}$ 是把精确幅度作为事件、下界作为右删失的生存估计，常见分数如下（原书记该生存函数为F，避免误当CDF）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>得分类别</th>
+  <th>完全观测Kᵤ</th>
+  <th>单删失K꜀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>符号</td>
+  <td>1</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>符号Wilcoxon</td>
+  <td>1−S</td>
+  <td>1−S/2</td>
+</tr>
+<tr>
+  <td>符号正态</td>
+  <td>Φ⁻¹(1−S/2)</td>
+  <td>2φ{Φ⁻¹(1−S/2)}/S</td>
+</tr>
+</tbody>
+</table></div>
+<p>把相应分数乘已知符号求和；其方差在对应条件下以分数平方和估计。若讨论T/√n，方差也要除n，不能将Var(T)和Var(T/√n)混用。真实完全观测相等为零差，边界、并列及S接近0要专门处理。</p>
+<p>原书GSR：时间差Z=−1.433，P=.152；log时间差Z=−1.410，P=.158。Dabrowska符号Z=−.775，P=.439；Wilcoxon与正态Z均−1.069，P=.285。它们使用有效26对，无法据非显著结果证明两种来源等效。</p>
+<h3 id="30-4-3-加权km-把曲线差积分">30.4.3 加权KM：把曲线差积分</h3>
+<p>原书Murray方法推广Pepe–Fleming，以</p>
+<div class="formula">$$
+A_w=\int_0^\tau w(t)\{\hat S_1(t)-\hat S_0(t)\}dt
+$$</div>
+<p>构造适当标准化检验，并在方差中纳入配对协方差。这里把不乘样本量缩放的面积作为效应；原书(30.3)的统计量还乘 $\sqrt{n_0n_1/(n_0+n_1)}$，不能将后者数值直接称为“增加几年寿命”。</p>
+<p>w=1、τ预设且两组均有随访支持时，A是限制平均生存时间（RMST）差，单位为年。一般权重对应加权生存面积，不自动等于普通全寿命均值差；无穷积分也需尾部可识别。原书w₂根据两组在险概率加权，报告应说清该加权目标。</p>
+<p>方法允许删失分布不同及单独未配对个体，但仍需适当删失、同一目标总体与单例入样可忽略等条件。把匹配外的人加回，可能改变协变量平衡和目标总体，不保证总能提高有效功效。曲线交叉时面积也会相互抵消；“比某些秩检验更稳健”不等于可检出任意形状差异。</p>
+<p>原书w₁显示研究窗口内约8个月面积差，Z=.813、P=.416；w₂的Z=.944、P=.345。应称该样本的生存面积估计，不能说已证明每名患者延寿8个月。</p>
+<h2 id="30-5-三种cox扩展-参数不同-别按p值选">30.5 三种Cox扩展：参数不同，别按P值选</h2>
+<h3 id="30-5-1-每对一个基线的分层cox">30.5.1 每对一个基线的分层Cox</h3>
+<div class="formula">$$
+h_{ki}(t\mid Z)=h_{0i}(t)e^{\beta Z_{ki}}.\tag{30.6}
+$$</div>
+<p>不规定各对基线的形状。每对两人、其中一人试验一人对照时，只有第一条离开该对风险集的记录若为事件，才提供治疗对比。第一条是删失，则后来的单人事件风险集中没有另一治疗，不提供β信息；第一条是事件，后来单人事件也不再贡献新的对比。</p>
+<p>无并列、只有治疗协变量时，若可比第一事件中试验先事件a次、对照b次，则</p>
+<div class="formula">$$
+L(\beta)\propto\left(\frac{e^\beta}{1+e^\beta}\right)^a
+\left(\frac1{1+e^\beta}\right)^b,\quad
+\hat\beta=\log(a/b),\quad SE\approx\sqrt{1/a+1/b}.
+$$</div>
+<p>a或b为0时估计可能发散，需要区间或精确/惩罚处理，不能强行填有限数。原书称各相关回归不要求一对两种治疗，应限定：每对都只有同一种治疗时，<strong>按对分层</strong>的治疗系数无法识别。每对恒定的匹配变量同样无法由该部分似然估其主效应。</p>
+<p>原书HCT分层HR=1.167（.540—2.522），P=.695，只26对提供治疗对比。分层处理不是建模任意形式的所有残余依赖；其推断仍要求相应条件风险、删失和独立对数足够。</p>
+<h3 id="30-5-2-边际cox与配对稳健方差">30.5.2 边际Cox与配对稳健方差</h3>
+<div class="formula">$$
+h_k^m(t\mid Z)=h_0^m(t)e^{\beta_m Z}.
+$$</div>
+<p>用工作独立Cox估计，得分按对汇总计算稳健方差。相同协变量和部分似然下，普通Cox与配对稳健Cox的β<strong>相同</strong>，只有SE改变；这是“忽略配对必低估点效应”不成立的直接例子。</p>
+<p>β_m的解释依赖边际PH模型。若真实边际HR随时间变化，工作Cox一般给与事件/随访权重有关的概括参数，不能称为对所有时点条件HR的简单算术平均。稳健方差不修正误设、混杂或信息性删失。</p>
+<p>原书普通/边际HR同为1.555；普通表30.3的CI为.797—3.034，P=.195，正文上限错写3.304，应按表核对。配对稳健CI为.807—2.998，P=.187。全部54对参与边际信息，但不是每对贡献相同。</p>
+<h3 id="30-5-3-共享脆弱性与边际化">30.5.3 共享脆弱性与边际化</h3>
+<div class="formula">$$
+h_{ki}(t\mid Z,W_i)=W_ih_0(t)e^{\beta_cZ},\qquad E(W)=1.
+$$</div>
+<p>给定W及协变量后条件独立。Gamma设 $W\sim Gamma(\kappa,\kappa)$，方差v=1/κ，则</p>
+<div class="formula">$$
+S^m(t\mid Z)=\{1+vH_0(t)e^{\beta_cZ}\}^{-1/v},\quad
+h^m(t\mid Z)=\frac{h_0(t)e^{\beta_cZ}}{1+vH_0(t)e^{\beta_cZ}}.
+$$</div>
+<p>PDF纸书626页(30.9)把除θ放进指数，不能从Gamma混合得到；正确是将H₀e^{βZ}整体除以κ。该参数化下tau=1/(1+2κ)=v/(v+2)。原书同页把Gamma形状θ定义为κ，却又报告θ=5×10⁻⁵与tau=2.5×10⁻⁵，这两者只有把θ当<strong>方差v</strong>才相容；不能照抄为极小形状参数。</p>
+<p>条件HR=e^{βc}固定，Gamma边际HR一般时变且向1移动。正稳定Laplace $e^{-s^\alpha}$ 时，边际风险为 $\alpha h_0H_0^{\alpha-1}e^{\alpha\beta_cZ}$，保留PH、边际系数αβc；非退化正稳定通常无有限均值，不能再硬加E(W)=1的Gamma归一化。</p>
+<p>原书Gamma HR=1.556（.797—3.035）、正稳定HR=1.555（.797—3.034），P均约.195。关联估计接近独立边界，表示该样本对额外依赖的信息有限；不构成已经证明真实独立。仅54对、事件有限时，边界检验和异质性区间尤其需要谨慎。</p>
+<p><div class="viz" id="c30-marginal" data-viz><div class="viz-head"><p class="viz-title">交互30.2 · 条件HR不等于Gamma边际HR</p><p class="viz-sub">已知教学参数：基线累计风险H0=.12t、条件β=−.45。蓝：条件HR；橙：Gamma混合后的边际HR。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c30-marginal-v">Gamma方差 v <output id="c30-marginal-v-out"></output></label><input id="c30-marginal-v" type="range" min="0" max="2" step="0.1" value="0.8"></div></div><div id="c30-marginal-plot"></div><div class="viz-readout" id="c30-marginal-readout"></div></div></div>
+</p>
+<h2 id="30-6-固定时间生存-协方差不能省">30.6 固定时间生存：协方差不能省</h2>
+<h3 id="30-6-1-生存差的方差">30.6.1 生存差的方差</h3>
+<p>预先选定t₀，目标 $\Delta_S=S_1(t_0)-S_0(t_0)$。估计方差为</p>
+<div class="formula">$$
+V(\hat\Delta_S)=V(\hat S_1)+V(\hat S_0)-2\operatorname{Cov}(\hat S_1,\hat S_0).\tag{30.12}
+$$</div>
+<p>正协方差会降低差值SE。单个组的Greenwood本身没有跨组协方差，需要配对影响函数、可靠的联合估计或<strong>整对</strong>bootstrap。负关联时忽略协方差可能反而低估SE；协方差必须满足联合分布的可行界。</p>
+<p><div class="viz" id="c30-cov" data-viz><div class="viz-head"><p class="viz-title">交互30.3 · 配对协方差如何改变差值SE？</p><p class="viz-sub">完全观察的二元固定时间存活，S0=.72、S1=.59。横轴按从独立到最大正依赖的联合概率插值，不表示任意相关系数都可行。蓝：正确配对SE；橙：忽略配对。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c30-cov-n">独立配对数 n <output id="c30-cov-n-out"></output></label><input id="c30-cov-n" type="range" min="50" max="500" step="25" value="150"></div></div><div id="c30-cov-plot"></div><div class="viz-readout" id="c30-cov-readout"></div></div></div>
+</p>
+<h3 id="30-6-2-变换与delta法">30.6.2 变换与delta法</h3>
+<p>对平滑φ，比较 $d_\phi=\phi(\hat S_1)-\phi(\hat S_0)$，方差近似</p>
+<div class="formula">$$
+\{\phi'(\hat S_1)\}^2V_1+\{\phi'(\hat S_0)\}^2V_0
+-2\phi'(\hat S_1)\phi'(\hat S_0)C_{01}.
+$$</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>φ(x)</th>
+  <th>导数</th>
+  <th>可解释尺度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>x</td>
+  <td>1</td>
+  <td>绝对生存差</td>
+</tr>
+<tr>
+  <td>log x</td>
+  <td>1/x</td>
+  <td>生存概率比的对数</td>
+</tr>
+<tr>
+  <td>log(−log x)</td>
+  <td>1/(x log x)</td>
+  <td>累计风险比的对数</td>
+</tr>
+<tr>
+  <td>arcsin√x</td>
+  <td>1/{2√(x(1−x))}</td>
+  <td>稳定化的变换差</td>
+</tr>
+<tr>
+  <td>log{x/(1−x)}</td>
+  <td>1/{x(1−x)}</td>
+  <td>存活优势比的对数</td>
+</tr>
+</tbody>
+</table></div>
+<p>互补log-log在0＜x＜1时递减，故同一生存优势可能给相反符号，但双侧检验仍需正确计算。边界0、1不可直接做log/logit/cloglog；变换不增加尾部支持，也不保证有限样本下总优于其他方法。</p>
+<h3 id="30-6-3-用km影响函数估计协方差">30.6.3 用KM影响函数估计协方差</h3>
+<p>教学补充一种明确可复算的方式。每组n人，在j事件时点风险人数Yⱼ、事件数dⱼ，成员i的事件/在险指示为dNᵢⱼ、Yᵢⱼ，定义经验权重的一阶影响</p>
+<div class="formula">$$
+IF_{ki}(t_0)=-n\hat S_k(t_0)\sum_{t_j\le t_0}
+\frac{dN_{kij}-(d_{kj}/Y_{kj})Y_{kij}}{Y_{kj}-d_{kj}}.
+$$</div>
+<p>在相关风险集有支持、分母非零的范围，$\widehat{\operatorname{Cov}}(\hat S_0,\hat S_1)=\sum_iIF_{0i}IF_{1i}/n^2$。同一i必须是同一对，不能排序后乱配。实际脚本用个体权重有限差分核验该导数，且验证无删失时它退化为 $I(T_{ki}&gt;t_0)-\hat S_k(t_0)$。</p>
+<p>原书纸书628页(30.13)用双重风险核描述协方差，但其显示形式省略了KM生存乘积尺度；将风险核直接当KM概率协方差不能通过完整二元资料的退化检验。本讲采用上述直接对KM求导的表达，避免把风险累计过程的协方差与生存概率协方差混用。也可整对重抽样并重新估两条KM；它保留事件、删失与两人的联合结构。</p>
+<h3 id="30-6-4-伪观测值与gee">30.6.4 伪观测值与GEE</h3>
+<p>合并N=2n人的KM为S，删除个体ℓ后的估计为S⁻ℓ，个体伪值</p>
+<div class="formula">$$
+PV_\ell(t_0)=N\hat S(t_0)-(N-1)\hat S^{-\ell}(t_0).\tag{30.14}
+$$</div>
+<p>无删失时等于该个体的生存指示。一般伪值可超出[0,1]，不是直接观察的Bernoulli结局；不能强行截断后冒充标准方法。设 $g\{\mu_{ki}\}=\beta^TZ_{ki}$，GEE为</p>
+<div class="formula">$$
+U(\beta)=\sum_iD_i^TV_i^{-1}(PV_i-\mu_i)=0,
+\quad\widehat V(\hat\beta)=A^{-1}\left(\sum_iU_iU_i^T\right)A^{-T}.
+$$</div>
+<p>Vᵢ是工作<strong>协方差</strong>，包括边际方差尺度，不能只给相关矩阵便认为量纲完整。GEE解通常不是完整似然MLE，原书称其MLE应更正为估计方程估计。用求和形式A、肉矩阵时上式是β̂方差；若谈√n(β̂−β)，还应相应乘n，避免原文缩放混淆。</p>
+<p>合并伪值的方法需要删失条件和协变量关系适当；两组或协变量相关的删失不能只靠聚类SE解决。对数链接、logit和cloglog对应不同目标；单时间cloglog系数的指数是 $H_1(t_0)/H_0(t_0)$，只有额外PH条件才可解释为恒定瞬时HR。</p>
+<p>每对加独立截距的伪值非线性回归有随对数增加的滋扰参数，可能发生偶然参数问题；不能因为Cox分层可行就认为任何非线性固定效应伪值模型自动一致。原书对此也明确保留进一步研究意见。</p>
+<h3 id="30-6-5-原书三年比较及效应尺度核对">30.6.5 原书三年比较及效应尺度核对</h3>
+<p>三年BM .719、PBSC .587。原书log、cloglog、反正弦变换检验分别Z=1.164、−1.171、1.180，P=.244、.242、.238；伪值回归统计量1.344、P=.179。非显著不表示两者等效。</p>
+<p>cloglog伪值估计指数1.612（CI .803—3.235）应解释为三年累计风险比；不能直接说“死亡概率1.612倍”。由原书KM数值可独立计算：</p>
+<ul>
+<li>生存差PBSC−BM=.587−.719=−.132。</li>
+<li>死亡概率比为.413/.281≈1.470。</li>
+<li>累计风险比为log(.587)/log(.719)≈1.615。</li>
+</ul>
+<p>最后一项与1.612相近，与死亡概率比不同。这里所有数值都是历史方法示例，不能据其匹配子集提供当前临床选择结论。</p>
+<h2 id="完整r案例-同一资料-多个不同目标">完整R案例：同一资料，多个不同目标</h2>
+<h3 id="生成与分析范围">生成与分析范围</h3>
+<p>虚构300对，每对一人对照一人试验，共享Gamma风险W均值1、方差.8；给定W及共享协变量x，风险 $h=.12W\exp(.25x-.45Z)$。条件真HR=e⁻·⁴⁵≈.638。两组独立失访率.06和.10，行政随访6年。不同对独立，模拟的失访独立于事件；边际HR因Gamma混合并不恒定。</p>
+<p>实际观察事件为对照118、试验82；128对的最小观测为事件，其中试验先事件51、对照77。配对分层的精确计数结果 $\log(51/77)=-.411980$，与实际Cox拟合一致。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th style="text-align:right">β̂</th>
+  <th style="text-align:right">SE</th>
+  <th style="text-align:right">HR</th>
+  <th>95%CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>工作普通Cox，调整x</td>
+  <td style="text-align:right">−.356282</td>
+  <td style="text-align:right">.143814</td>
+  <td style="text-align:right">.700275</td>
+  <td>.528265—.928295</td>
+</tr>
+<tr>
+  <td>配对稳健边际工作Cox，调整x</td>
+  <td style="text-align:right">−.356282</td>
+  <td style="text-align:right">.128955</td>
+  <td style="text-align:right">.700275</td>
+  <td>.543877—.901649</td>
+</tr>
+<tr>
+  <td>按对分层Cox</td>
+  <td style="text-align:right">−.411980</td>
+  <td style="text-align:right">.180541</td>
+  <td style="text-align:right">.662338</td>
+  <td>.464944—.943536</td>
+</tr>
+<tr>
+  <td>共享Gamma，调整x</td>
+  <td style="text-align:right">−.413744</td>
+  <td style="text-align:right">.149340</td>
+  <td style="text-align:right">.661170</td>
+  <td>.493393—.885999</td>
+</tr>
+</tbody>
+</table></div>
+<p>同点估计、不同SE，以及不同条件/边际估计，均符合方法定义。不能称普通Cox“因为忽略相关而把β估小了”；这里边际模型还存在非PH工作近似，估计与−.45的差异包含目标差异。</p>
+<h3 id="三年km-协方差与rmst">三年KM、协方差与RMST</h3>
+<p>三年S₀=.748955、S₁=.822763，生存差.073808。配对影响函数SE=.032387；若忽略协方差为.035265。协方差估计.00009733。</p>
+<p>499次整对bootstrap，生存差SE=.032035、95%百分位区间.009842—.134982；两条KM的bootstrap协方差约.00008476。有限次重抽样与影响函数不必完全相等。三年RMST₀=2.582935年、RMST₁=2.684066年，差.101131年；其bootstrap区间−.029394—.221085。固定时间生存差和面积差回答不同问题，显著性不必一致。</p>
+<p>模拟中已知两位成员的潜在C；额外施加共同min(C₀,C₁)后事件降到95和68，PPW有效128对，Z=−2.740646、P=.006132。该例的有效第一事件对数没有改变，但后续事件确实减少。不能据这个特殊结果声称共同截尾总不损失信息，也不能把该已知潜在C的操作无条件套到真实缺失随访。</p>
+<p><div class="viz" id="c30-km" data-viz><div class="viz-head"><p class="viz-title">交互30.4 · 同一组模拟资料的固定时间生存与RMST</p><p class="viz-sub">实际R生成300对、6年行政随访。蓝/橙为对照/试验KM，竖线标记所选τ；读数使用R影响函数和阶梯积分。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c30-km-tau">预设评价时间 τ（年） <output id="c30-km-tau-out"></output></label><input id="c30-km-tau" type="range" min="1" max="5" step="0.1" value="3"></div></div><div id="c30-km-plot"></div><div class="viz-readout" id="c30-km-readout"></div></div></div>
+</p>
+<p><a href="code/chapter-30.R">完整R脚本</a> · <a href="code/chapter-30-results.txt">实际运行结果</a> · <a href="data/ch30-pairs.csv">虚构配对数据</a> · <a href="data/ch30-models.csv">四模型估计</a> · <a href="data/ch30-km-reference.csv">KM与影响函数参照</a> · <a href="data/ch30-pair-bootstrap.csv">整对bootstrap</a>。已运行四种Cox、PPW、KM影响函数和RMST配对bootstrap。权重导数有限差分最大误差约8.4×10⁻¹²，无删失退化检验通过。</p>
+<p>没有重拟合原书HCT；未实际运行Akritas、GSR、Dabrowska、Murray解析方差或伪值GEE。教学RMST配对bootstrap是明确说明的补充实现，不冒充Murray原文的解析检验。</p>
+<h2 id="30-7-方法选择与全书整合">30.7 方法选择与全书整合</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>需要回答的问题</th>
+  <th>可考虑的方法</th>
+  <th>必须核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>配对内共同PH治疗效应</td>
+  <td>按对分层Cox</td>
+  <td>对内治疗变化、可比第一事件、独立对数</td>
+</tr>
+<tr>
+  <td>给定潜在风险的条件HR</td>
+  <td>共享脆弱性</td>
+  <td>分布、随机效应与协变量、条件独立</td>
+</tr>
+<tr>
+  <td>总体边际工作HR</td>
+  <td>Cox加配对稳健SE</td>
+  <td>边际PH、删失、工作参数解释</td>
+</tr>
+<tr>
+  <td>预设时间生存差</td>
+  <td>KM差、变换、伪值</td>
+  <td>尾部支持、配对协方差、链接</td>
+</tr>
+<tr>
+  <td>预设区间的生存时间差</td>
+  <td>RMST/加权KM</td>
+  <td>积分窗口、权重、协方差</td>
+</tr>
+<tr>
+  <td>合并秩或差值对称性</td>
+  <td>PPW、Akritas、GSR等</td>
+  <td>各自删失与交换/对称条件</td>
+</tr>
+</tbody>
+</table></div>
+<p>先确定目标再选方法，不把结果最显著的方法当默认答案。报告原始配对数、可用信息、删失差异、终点方向、效应尺度、区间、模型假设与敏感性。配对不能替代混杂控制；稳健SE不能替代观测机制；所有30章反复出现的核心都是“目标量—观测—假设—估计—验证”之间要匹配。</p>
+<h2 id="易错点">易错点</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>错误</th>
+  <th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>配对观察研究就能把差异归于治疗</td>
+  <td>仍需可交换性、重叠、一致性等识别条件</td>
+</tr>
+<tr>
+  <td>相同删失分布就是共同C</td>
+  <td>前者边际同分布，后者逐对相同</td>
+</tr>
+<tr>
+  <td>把删失时间作为精确生存时间做配对t</td>
+  <td>使用适合删失的检验或生存估计</td>
+</tr>
+<tr>
+  <td>分层能利用单人风险集估治疗</td>
+  <td>只有仍有对内治疗对比时贡献信息</td>
+</tr>
+<tr>
+  <td>边际稳健Cox必改变β</td>
+  <td>相同工作部分似然只改方差</td>
+</tr>
+<tr>
+  <td>Gamma方差与形状参数都用θ不说明</td>
+  <td>明确v=1/κ及tau换算</td>
+</tr>
+<tr>
+  <td>估计依赖为0证明独立</td>
+  <td>有限信息与边界估计不是等价证明</td>
+</tr>
+<tr>
+  <td>累计风险比就是死亡概率比</td>
+  <td>H比、死亡概率比和瞬时HR不同</td>
+</tr>
+<tr>
+  <td>GEE解就是MLE</td>
+  <td>它是估计方程解，方差按设计校准</td>
+</tr>
+<tr>
+  <td>不显著即等效</td>
+  <td>等效需预设界及相应检验</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="练习与答案">练习与答案</h2>
+<p><div class="exercise"><div class="ex-num">练习30.1 · 配对因果</div><p>年龄匹配的观察性HCT研究能把生存差全部归因于来源吗？</p><details><summary>展开答案</summary><div><p>不能。匹配只控制使用的已测因素，还可能存在未测混杂、选择和起点差异；需先说明目标人群与因果识别条件。</p></div></details></div><div class="exercise"><div class="ex-num">练习30.2 · 删失条件</div><p>相同删失分布是否要求每对两人同一天删失？</p><details><summary>展开答案</summary><div><p>不要求。前者是边际分布相同，后者是共同删失时间的更强条件；两者都不自动保证删失与事件独立。</p></div></details></div><div class="exercise"><div class="ex-num">练习30.3 · 差值符号</div><p>共同C下，成员0在2年事件，成员1在4年删失。D=T0−T1知道什么？</p><details><summary>展开答案</summary><div><p>T1＞4，故D＜−2；负号已知，绝对差大于2，只是幅度下界。不能把D精确记成−2。</p></div></details></div><div class="exercise"><div class="ex-num">练习30.4 · 分层计数</div><p>128个可比第一事件中试验先51、对照77，分层beta和SE如何算？</p><details><summary>展开答案</summary><div><p>beta=log(51/77)=−.41198，SE=sqrt(1/51+1/77)=.18054。只有治疗、无并列的一对两人分层部分似然给此结果。</p></div></details></div><div class="exercise"><div class="ex-num">练习30.5 · 点估计与SE</div><p>同协变量普通与配对稳健Cox，为什么beta相同但SE不同？</p><details><summary>展开答案</summary><div><p>两者最大化相同工作部分似然；稳健方法将成员得分按对合并，改变肉矩阵与方差。它没有重新定义一套配对内基线。</p></div></details></div><div class="exercise"><div class="ex-num">练习30.6 · 效应尺度</div><p>S1=.587、S0=.719，死亡概率比与cloglog系数指数相同吗？</p><details><summary>展开答案</summary><div><p>不同。死亡概率比=.413/.281≈1.470；cloglog系数指数=log(.587)/log(.719)≈1.615，是固定时间累计风险比。只有额外PH条件才能把后者当恒定瞬时HR。</p></div></details></div><div class="exercise"><div class="ex-num">练习30.7 · 协方差</div><p>两组SE各.06，KM估计相关.4，差值SE是多少？</p><details><summary>展开答案</summary><div><p>协方差=.4×.06²=.00144；Var差=.0036+.0036−2×.00144=.00432，SE≈.06573。若忽略配对为sqrt(.0072)≈.08485。</p></div></details></div><div class="exercise"><div class="ex-num">练习30.8 · bootstrap</div><p>为什么必须整对抽样并重算两条KM，而不能分别抽每组？</p><details><summary>展开答案</summary><div><p>分别抽破坏对内联合结构，使协方差信息丢失。每次抽相同pair下标、连同两人的事件删失记录，再重算所需KM、差值和积分。</p></div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文</th>
+  <th>本讲含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>matched pair / natural pair</td>
+  <td>人工匹配对 / 自然配对</td>
+  <td>形成机制不同</td>
+</tr>
+<tr>
+  <td>common censoring time</td>
+  <td>共同删失时间</td>
+  <td>逐对同一C</td>
+</tr>
+<tr>
+  <td>equal censoring distribution</td>
+  <td>相同删失分布</td>
+  <td>不同个体C可不同</td>
+</tr>
+<tr>
+  <td>effective/comparable pair</td>
+  <td>有效/可比较配对</td>
+  <td>取决于所用方法</td>
+</tr>
+<tr>
+  <td>paired Prentice–Wilcoxon</td>
+  <td>配对Prentice–Wilcoxon</td>
+  <td>删失秩得分检验</td>
+</tr>
+<tr>
+  <td>generalized signed rank</td>
+  <td>广义符号秩</td>
+  <td>处理精确/截尾的配对差</td>
+</tr>
+<tr>
+  <td>singleton</td>
+  <td>未配对个体</td>
+  <td>纳入需检查总体和选择条件</td>
+</tr>
+<tr>
+  <td>within-pair effect</td>
+  <td>配对内效应</td>
+  <td>条件对比目标</td>
+</tr>
+<tr>
+  <td>marginal working HR</td>
+  <td>边际工作风险比</td>
+  <td>可能是非PH下的加权概括</td>
+</tr>
+<tr>
+  <td>restricted mean survival time</td>
+  <td>限制平均生存时间</td>
+  <td>预设τ内生存面积</td>
+</tr>
+<tr>
+  <td>influence function</td>
+  <td>影响函数</td>
+  <td>估计对经验分布扰动的一阶变化</td>
+</tr>
+<tr>
+  <td>incidental parameter problem</td>
+  <td>偶然参数问题</td>
+  <td>小簇固定效应非线性估计的风险</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分随机自然和观察性配对。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明匹配不消除所有混杂。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能将独立单元定义为整对。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分共同C与相同删失分布。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能核对事件删失向量条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能避免把最小观测时间当独立共同C。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能计算KM及跨组协方差需求。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能构造PPW得分和标准化统计量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分PPW与序贯同名作者边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释Akritas的删失要求。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能保留GSR绝对差排序前的符号。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能推导单删失差值的方向与下界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释加权面积与RMST尺度。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明单例加入改变总体的可能。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能识别配对分层有效风险集。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用51与77复算分层Cox。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释边际工作Cox和稳健SE。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能换算Gamma形状方差和tau。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分条件HR与时变边际HR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用影响函数或整对bootstrap估协方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能正确解释五种生存变换。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分伪值GEE累计风险比和死亡概率比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能将全书方法按目标观测假设与验证串联。</li>
+</ul>
+<h2 id="原文对照与全书复习">原文对照与全书复习</h2>
+<p>依据chapter43.html全部中英正文；已回查PDF纸书621、623、626—630页（物理623、625、628—632页），核对差值符号、面积缩放、Gamma参数、协方差、伪值及原书病例表。讲义对印刷式、符号和效应解释的修正均单独说明；历史移植叙述不当作当前临床事实。</p>
+<p>至此30章学习资料齐备。可回到<a href="index.html">全书目录</a>按方法主题串联复习：Cox及替代模型（1—7）；竞争风险与绝对风险（8—12）；选择与稳健性（13—16）；复杂抽样与观察（17—19）；多状态与动态预测（20—21）；相关事件、家族与联合模型（22—27）；试验规划、监测与配对推断（28—30）。资料就绪不代表学习者已掌握，学习证据仍需来自自己的推导、作答和实务报告。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="29-group-sequential.html"><span>上一章</span>29 · 生存数据的成组序贯设计</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn disabled"></span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

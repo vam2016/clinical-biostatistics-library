@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章　迟发性毒性 · 临床试验设计：贝叶斯与频率学派自适应方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/clinical.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CT</span>
+    <span class="brand-text">临床试验设计<small>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods — Guosheng Yin (Wiley, 2012)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">专题与进阶 · 第 08 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#8-1-延迟结局下的缺失数据">8.1 延迟结局下的缺失数据</a><a class="toc-l3" href="#8-1-1-评估窗与缺失机制">8.1.1 评估窗与缺失机制</a><a class="toc-l3" href="#8-1-2-五条路线">8.1.2 五条路线</a><a class="toc-l3" href="#交互演示-tau-a-与缺失比例">交互演示：$\tau/a$ 与缺失比例</a><a class="toc-l2" href="#8-2-分数化-3-3-设计">8.2 分数化 $3+3$ 设计</a><a class="toc-l3" href="#8-2-1-把删失观测的质量向右重新分配">8.2.1 把删失观测的质量向右重新分配</a><a class="toc-l3" href="#8-2-2-剂量探索算法">8.2.2 剂量探索算法</a><a class="toc-l3" href="#8-2-3-模拟结果">8.2.3 模拟结果</a><a class="toc-l3" href="#交互演示-f3-3t-3-3t-与-3-3-的运行特性">交互演示：f3+3t、3+3t 与 3+3 的运行特性</a><a class="toc-l2" href="#8-3-分数化持续重评估法">8.3 分数化持续重评估法</a><a class="toc-l3" href="#8-3-1-从-3-3-到-crm">8.3.1 从 3+3 到 CRM</a><a class="toc-l3" href="#8-3-2-实施细节">8.3.2 实施细节</a><a class="toc-l2" href="#8-4-时间-事件持续重评估法">8.4 时间-事件持续重评估法</a><a class="toc-l3" href="#8-4-1-加权二项似然">8.4.1 加权二项似然</a><a class="toc-l3" href="#8-4-2-分数化与-tite-的方向为什么相反">8.4.2 分数化与 TITE 的方向为什么相反</a><a class="toc-l3" href="#交互演示-分数化贡献-vs-tite-权重">交互演示：分数化贡献 vs TITE 权重</a><a class="toc-l2" href="#8-5-em-持续重评估法">8.5 EM 持续重评估法</a><a class="toc-l3" href="#8-5-1-缺失数据下的-em-算法">8.5.1 缺失数据下的 EM 算法</a><a class="toc-l3" href="#8-5-2-稳健-em-crm">8.5.2 稳健 EM-CRM</a><a class="toc-l3" href="#8-5-3-剂量探索算法">8.5.3 剂量探索算法</a><a class="toc-l3" href="#8-5-4-模拟研究">8.5.4 模拟研究</a><a class="toc-l2" href="#案例-一位删失患者的分数化贡献">案例：一位删失患者的分数化贡献</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复现记录">复现记录</a><a class="toc-l3" href="#环境与方法">环境与方法</a><a class="toc-l3" href="#复现结果">复现结果</a><a class="toc-l3" href="#原始输出摘录">原始输出摘录</a><a class="toc-l3" href="#未复现与差异">未复现与差异</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">专题与进阶</div>
+      <h1>第 8 章　迟发性毒性</h1>
+      <p class="subtitle">延迟结局下的剂量探索：分数化 3+3、fCRM、TITE-CRM、EM-CRM 与模型选择/平均</p>
+    </div>
+
+    <blockquote>
+<p>本讲对应原书第 8 章，印刷页 253–270（PDF 物理页 265–282，偏移 +12）。
+译本文件为 <code>chapter15.html</code>。译本页眉的「原书第 265–282 页」是 <strong>PDF 物理页</strong>；
+本讲引用一律用印刷页，例如表 8.1 在印刷页 259（PDF 270–271）。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>解释迟发性毒性为什么产生<strong>非随机缺失</strong>，并写出缺失指示变量的条件。</li>
+<li>用 $\tau/a$ 说明招募速度与评估窗长度如何决定缺失比例。</li>
+<li>区分「把缺失当无毒」「暂停招募等待」「分数化」「加权」「EM」五条路线各自的假设与代价。</li>
+<li>写出分数化贡献 $\Pr(t_i&lt;\tau\mid t_i&gt;u_i)$，并用 Kaplan–Meier 估计量计算 $\hat y_i$。</li>
+<li>用分数化 $3+3$ 的算法走完一个剂量决策，并解释 $c_L,c_U$ 的作用。</li>
+<li>写出 CRM 的工作模型与分数化 CRM 的似然，说明它为什么能利用全部剂量信息。</li>
+<li>写出 TITE-CRM 的伪二项似然，解释权重 $w_i=u_i/\tau$ 的含义与局限。</li>
+<li>写出 EM-CRM 的缺失指示、完全数据似然、E 步与 M 步更新。</li>
+<li>解释 AIC/BIC 模型选择与平滑 AIC 模型平均如何提高骨架稳健性。</li>
+<li>比较 f3+3t、3+3t、3+3、fCRM、TITE-CRM、EM-CRM 的 MTD 选中率、患者数与试验时长。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>先修概念</th>
+  <th>在哪里讲过</th>
+  <th>本讲怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>3+3 设计、剂量递增/递减</td>
+  <td>第 04 讲</td>
+  <td>分数化 3+3 的骨架</td>
+</tr>
+<tr>
+  <td>CRM、骨架、工作模型</td>
+  <td>第 04 讲</td>
+  <td>分数化 CRM、TITE-CRM、EM-CRM</td>
+</tr>
+<tr>
+  <td>Kaplan–Meier、删失、风险集</td>
+  <td>第 03 讲</td>
+  <td>分数化贡献的非参数估计</td>
+</tr>
+<tr>
+  <td>指数/Weibull 分布、风险率</td>
+  <td>第 03、07 讲</td>
+  <td>模拟毒性发生时间</td>
+</tr>
+<tr>
+  <td>缺失数据机制、EM 算法</td>
+  <td>第 03 讲（概览）</td>
+  <td>8.5 节的 EM-CRM</td>
+</tr>
+<tr>
+  <td>后验、MCMC、数据增广</td>
+  <td>第 03、05 讲</td>
+  <td>EM 的贝叶斯替代</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果 KM 或 EM 不熟，先补这 4 行：</p>
+<ul>
+<li>KM 的生存函数是 $\hat S(t)=\prod_{t_j\le t}(1-d_j/n_j)$，$d_j$ 是时刻 $t_j$ 的事件数，$n_j$ 是风险集人数。</li>
+<li>删失假设：删失时间与事件时间独立；迟发性毒性下这个假设需要单独论证。</li>
+<li>EM 的 E 步算缺失数据的条件期望，M 步把期望当数据做极大似然。</li>
+<li>缺失机制若依赖未观测的 $Y$，就是非随机缺失（MNAR）；简单删除或当 0 都会有偏。</li>
+</ul>
+<hr />
+<h2 id="8-1-延迟结局下的缺失数据">8.1 延迟结局下的缺失数据</h2>
+<h3 id="8-1-1-评估窗与缺失机制">8.1.1 评估窗与缺失机制</h3>
+<p>Ⅰ 期试验的目标是找最大耐受剂量（MTD）。多数剂量探索方法默认：剂量限制性毒性（DLT）在治疗后不久就能判定，因此在新队列分配之前，之前患者的毒性结局都已观察完整。现实并不总如此。原书开篇的例子：Muler et al. (2004) 的胰腺癌 Ⅰ 期试验，招募速度约 <strong>每周 1 例</strong>，而完整评估毒性需要 <strong>9 周</strong>。当新患者到达时，前 8 周入组的患者可能还没有完成评估。</p>
+<p>形式化：患者按顺序入组，在固定窗口 $[0,\tau]$ 内随访。$\tau$ 取得足够长，使得药物相关 DLT 若发生必在窗口内；$\tau$ 之后的事件不计。定义二元毒性结局</p>
+<div class="formula">\[
+Y_i=
+\begin{cases}
+1, &amp; \text{在 }[0,\tau]\text{ 内观察到 DLT},\\
+0, &amp; \text{在 }[0,\tau]\text{ 内未观察到 DLT}.
+\end{cases}
+\]</div>
+<p>设新队列每隔时间 $a$ 到达，且 $a&lt;\tau$。若 $\tau=3a$，则在新队列到达时，前 1–2 个队列的患者只完成了部分随访。原书图 8.1 的时间线：在 $2a$ 时刻，患者 1 的结局已观察（$Y_1=1$），患者 2、3 的结局缺失；到 $3a$ 时刻，三位患者的结局都可获得（$Y_1=Y_3=1$，$Y_2=0$）。</p>
+<p><strong>关键</strong>：缺失不是随机的。设患者 $i$ 的毒性发生时间为 $t_i$，实际随访到 $u_i\le\tau$。缺失的条件是</p>
+<div class="formula">\[
+t_i&gt;u_i \quad\text{且}\quad u_i&lt;\tau.
+\]</div>
+<p>也就是说，<strong>在决策时刻还没出现毒性、但随访还没满 $\tau$</strong> 的患者，结局缺失。给定 $u_i$，缺失概率是</p>
+<div class="formula">\[
+\Pr(\text{缺失}\mid u_i)=S(u_i)-S(\tau),
+\]</div>
+<p>它随 $u_i$ 增大而减小，在 $u_i=\tau$ 时为 0。换句话说，<strong>真正不会在窗口内出现毒性的患者，反而更可能缺失</strong>——这正是朴素处理会低估毒性的原因。用缺失数据的术语，这是<strong>非随机缺失（MNAR）</strong>：缺失概率依赖未观测的 $t_i$，而 $t_i$ 又决定 $Y_i$。</p>
+<h3 id="8-1-2-五条路线">8.1.2 五条路线</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>路线</th>
+  <th>做法</th>
+  <th>假设</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>朴素「缺失=无毒」</td>
+  <td>把未观察到的患者记为 $Y=0$</td>
+  <td>缺失与毒性无关</td>
+  <td>低估毒性，剂量递增过激</td>
+</tr>
+<tr>
+  <td>暂停招募</td>
+  <td>等所有患者完成 $\tau$</td>
+  <td>等待可行、不延误治疗</td>
+  <td>试验极长；频繁暂停不现实</td>
+</tr>
+<tr>
+  <td>分数化（f3+3、fCRM）</td>
+  <td>用 KM 把删失点质量向右分配</td>
+  <td>删失独立；KM 可估</td>
+  <td>依赖 KM/模型；小样本不稳</td>
+</tr>
+<tr>
+  <td>TITE-CRM</td>
+  <td>用暴露时间 $u_i/\tau$ 加权</td>
+  <td>权重函数正确</td>
+  <td>伪似然；把缺失当无毒加权</td>
+</tr>
+<tr>
+  <td>EM-CRM</td>
+  <td>对缺失结局做 EM</td>
+  <td>缺失机制/模型正确</td>
+  <td>计算复杂；对骨架敏感</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>作者观点</strong>：原书主推「分数化」与「EM」两条路线，因为它们把缺失数据当作<strong>概率质量</strong>处理，而不是简单丢弃或当 0；TITE-CRM 作为工程上简单的折中，也被保留。<strong>教学补充</strong>：没有一种路线在所有场景都最优；选择取决于你对删失假设的信心、样本量、计算资源与监管可解释性。</p>
+<h3 id="交互演示-tau-a-与缺失比例">交互演示：$\tau/a$ 与缺失比例</h3>
+<p>下图按指数毒性模型计算：在每个队列决策时刻，既往患者中「尚未出现毒性、但随访未满 $\tau$」的平均比例。$\tau/a$ 越大（招募越快或评估窗越长），缺失越多；但曲线会饱和，不会无限上升。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 8.1　评估窗/队列间隔比与结局缺失比例</p>
+    <p class="viz-sub">指数毒性模型，$\Pr(\text{DLT by }\tau)=p_T$；纵轴为决策时刻既往患者中结局缺失的平均比例。数据为教学计算，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="s8-pt">$\tau$ 内 DLT 概率 $p_T$ <output id="s8-pt-out">0.30</output></label>
+        <input type="range" id="s8-pt" min="0.1" max="0.6" step="0.05" value="0.3">
+      </div>
+    </div>
+    <div id="fig81"></div>
+    <div class="viz-readout" id="readout81"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>平均缺失比例</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig81");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var ptEl = document.getElementById("s8-pt");
+    var ptOut = document.getElementById("s8-pt-out");
+
+    function missingAtRatio(r, pT) {
+      // r = tau/a；k=1,...,r-1 个队列前的患者，随访 k*a = k*tau/r
+      if (r <= 1) return 0;
+      var sTau = 1 - pT, sum = 0, n = 0;
+      for (var k = 1; k < r; k++) {
+        sum += Math.pow(sTau, k / r) - sTau;
+        n++;
+      }
+      return sum / n;
+    }
+
+    function draw() {
+      var pT = +ptEl.value;
+      ptOut.textContent = pT.toFixed(2);
+      // 只取整数 τ/a：这对应「评估窗内能完整容纳几个队列」
+      var rs = [1, 2, 3, 4, 5, 6];
+      var pts = rs.map(function (r) { return [r, missingAtRatio(r, pT)]; });
+      var ymax = Math.max(0.05, 1.15 * Math.max.apply(null, pts.map(function (p) { return p[1]; })));
+
+      host.innerHTML = "";
+      var chart = new C.Chart(host, {
+        height: 300,
+        xLabel: "τ / a",
+        yLabel: "平均缺失比例",
+        xDomain: [1, 6],
+        yDomain: [0, ymax],
+        xTicks: 5,
+        yTicks: 5,
+        yFormat: function (v) { return (100 * v).toFixed(0) + "%"; }
+      });
+      chart.setScales([1, 6], [0, ymax]).axes();
+      chart.line(pts, { color: "var(--series-1)", width: 2.4 });
+      chart.dots(pts, { color: "var(--series-1)", r: 3 });
+
+      var probes = [2, 3, 4, 6];
+      document.getElementById("readout81").textContent =
+        probes.map(function (r) {
+          return "τ/a=" + r + " → " + (100 * missingAtRatio(r, pT)).toFixed(1) + "%";
+        }).join("；") +
+        "。缺失比例随 τ/a 上升但会饱和；p_T 越大，缺失越多。";
+    }
+
+    ptEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读图要点</strong>：</p>
+<ul>
+<li>$p_T=0.30$ 时，$\tau/a=3$ 约有 <strong>13.8%</strong> 的既往患者结局缺失；$\tau/a=6$ 约 <strong>14.0%</strong>。曲线很快接近平台——增加招募速度会同时增加「随访很短」的患者数，但每个患者的缺失概率下降，平均后趋于常数。</li>
+<li>$p_T$ 越大，平台越高：毒性越常见，缺失的「潜在病例」越多。</li>
+<li>这张图只算<strong>平均</strong>缺失比例；具体试验中，早期队列的缺失比后期更严重，单次试验的波动也很大。</li>
+<li>缺失比例不是「效率损失」的全部：即使只有 10% 缺失，若这些患者系统性地更可能无毒，朴素估计仍会明显低估。</li>
+</ul>
+<hr />
+<h2 id="8-2-分数化-3-3-设计">8.2 分数化 $3+3$ 设计</h2>
+<h3 id="8-2-1-把删失观测的质量向右重新分配">8.2.1 把删失观测的质量向右重新分配</h3>
+<p>分数化（fractional）设计的核心：不把删失患者当成「无毒」，而是把它的点质量按 KM 曲线分配到删失点之后，直到 $\tau$。只有落在 $[0,\tau]$ 内的那部分质量算作「可能毒性」，超出 $\tau$ 的部分不算。</p>
+<p>对患者 $i$，设 $t_i$ 为毒性发生时间，$u_i\le\tau$ 为实际随访时间。假设 $u_i$ 与 $t_i$ 独立（入组/决策时间不依赖毒性时间）。若患者在 $u_i$ 时仍未出现毒性且 $u_i&lt;\tau$，其分数化贡献为</p>
+<div class="formula">\[
+\Pr(t_i&lt;\tau\mid t_i&gt;u_i)
+=\frac{\Pr(u_i&lt;t_i&lt;\tau)}{\Pr(t_i&gt;u_i)}
+=\frac{S(u_i)-S(\tau)}{S(u_i)}. \tag{8.1}
+\]</div>
+<p>用 KM 估计 $\hat S$，得到</p>
+<div class="formula">\[
+\hat y_i=\frac{\hat S(u_i)-\hat S(\tau)}{\hat S(u_i)}. \tag{8.2}
+\]</div>
+<p>这个 $\hat y_i$ 可以理解为「在已知活到 $u_i$ 的条件下，最终在窗口内出现毒性的条件概率」。$u_i$ 越接近 $\tau$，剩余时间越短，$\hat y_i$ 越小；$u_i=\tau$ 时为 0。</p>
+<p><strong>指数模型的解析例</strong>：若 $S(t)=e^{-\lambda t}$，且 $p_T=1-e^{-\lambda\tau}$，则</p>
+<div class="formula">\[
+\hat y_i
+=\frac{e^{-\lambda u_i}-e^{-\lambda\tau}}{e^{-\lambda u_i}}
+=1-e^{-\lambda(\tau-u_i)}.
+\]</div>
+<p>取 $\tau=3$、$p_T=0.30$，则 $\lambda=-\log(0.7)/3=0.1189$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>随访 $u$</th>
+  <th style="text-align:right">0</th>
+  <th style="text-align:right">0.5</th>
+  <th style="text-align:right">1.0</th>
+  <th style="text-align:right">1.5</th>
+  <th style="text-align:right">2.0</th>
+  <th style="text-align:right">2.5</th>
+  <th style="text-align:right">3.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\hat y$</td>
+  <td style="text-align:right">0.300</td>
+  <td style="text-align:right">0.257</td>
+  <td style="text-align:right">0.212</td>
+  <td style="text-align:right">0.163</td>
+  <td style="text-align:right">0.112</td>
+  <td style="text-align:right">0.058</td>
+  <td style="text-align:right">0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>随访越短，分数化贡献越大——这与「缺失患者更可能无毒」的直觉相反，但正是正确的修正方向：随访短的人还有很长的剩余风险窗。</p>
+<h3 id="8-2-2-剂量探索算法">8.2.2 剂量探索算法</h3>
+<p>设当前剂量为 $j$，该剂量上已有 $n_j$ 位患者。对每位患者定义</p>
+<div class="formula">\[
+y_i=
+\begin{cases}
+0, &amp; \text{到 }\tau\text{ 仍未观察到毒性},\\
+1, &amp; \text{在 }u_i\text{ 之前观察到毒性},\\
+\hat y_i, &amp; \text{在 }u_i\text{ 处删失},
+\end{cases}
+\]</div>
+<p>则剂量 $j$ 的毒性概率估计为</p>
+<div class="formula">\[
+\hat p_j=\frac{\sum_{i=1}^{n_j}y_i}{n_j}. \tag{8.3}
+\]</div>
+<p>算法（原书印刷页 258）：</p>
+<ol>
+<li>预阶段：按常规 $3+3$ 设计，每个队列<strong>完整随访</strong>，直到观察到第一例 DLT。</li>
+<li>之后转为分数化算法：设当前剂量为 $j$，用式 (8.3) 算 $\hat p_j$：<ul>
+<li>若 $\hat p_j&gt;c_U$，递减到 $j-1$；</li>
+<li>若 $\hat p_j&lt;c_L$，递增到 $j+1$；</li>
+<li>否则留在 $j$。</li>
+</ul>
+</li>
+<li>达到最大样本量后，选毒性概率估计最接近目标 $\phi_T$ 的剂量为 MTD。</li>
+</ol>
+<p>原书取 $\phi_T=0.30$、$c_L=0.20$、$c_U=0.40$。预阶段的作用是避免在没有任何 DLT 信息时就用不稳定的 KM 分数化；一旦出现 DLT，KM 曲线才有事件支撑。</p>
+<h3 id="8-2-3-模拟结果">8.2.3 模拟结果</h3>
+<p>模拟设置：6 个剂量，最大样本量 36，每队列 3 人，第一队列最低剂量；$\tau=3$ 个月，$a=1$ 个月；剂量 $j$ 的毒性时间服从均值 $1/\lambda_j$ 的指数分布，风险随剂量单调递增；由</p>
+<div class="formula">\[
+p_j=1-\exp(-\lambda_j\tau),\qquad j=1,\dots,6
+\]</div>
+<p>反算 $\lambda_j$。三种情形：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>$p_1,\dots,p_6$</th>
+  <th style="text-align:right">MTD 剂量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>0.07, 0.12, 0.17, 0.30, 0.45, 0.60</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.04, 0.08, 0.12, 0.15, 0.30, 0.50</td>
+  <td style="text-align:right">5</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>0.20, 0.30, 0.45, 0.55, 0.60, 0.70</td>
+  <td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书表 8.1（印刷页 259）给出 10,000 次模拟的结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>情形</th>
+  <th style="text-align:right">MTD 选中率</th>
+  <th style="text-align:right">总 DLT</th>
+  <th style="text-align:right">总患者</th>
+  <th style="text-align:right">试验时长（月）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>f3+3t</td>
+  <td>1</td>
+  <td style="text-align:right">41.1%</td>
+  <td style="text-align:right">9.1</td>
+  <td style="text-align:right">35.0</td>
+  <td style="text-align:right">20.4</td>
+</tr>
+<tr>
+  <td>3+3t</td>
+  <td>1</td>
+  <td style="text-align:right">42.8%</td>
+  <td style="text-align:right">9.0</td>
+  <td style="text-align:right">35.4</td>
+  <td style="text-align:right">35.4</td>
+</tr>
+<tr>
+  <td>3+3</td>
+  <td>1</td>
+  <td style="text-align:right">31.4%</td>
+  <td style="text-align:right">3.1</td>
+  <td style="text-align:right">16.4</td>
+  <td style="text-align:right">16.4</td>
+</tr>
+<tr>
+  <td>f3+3t</td>
+  <td>2</td>
+  <td style="text-align:right">43.0%</td>
+  <td style="text-align:right">8.2</td>
+  <td style="text-align:right">35.5</td>
+  <td style="text-align:right">22.1</td>
+</tr>
+<tr>
+  <td>3+3t</td>
+  <td>2</td>
+  <td style="text-align:right">46.2%</td>
+  <td style="text-align:right">8.0</td>
+  <td style="text-align:right">35.9</td>
+  <td style="text-align:right">35.9</td>
+</tr>
+<tr>
+  <td>3+3</td>
+  <td>2</td>
+  <td style="text-align:right">34.5%</td>
+  <td style="text-align:right">3.1</td>
+  <td style="text-align:right">19.1</td>
+  <td style="text-align:right">19.1</td>
+</tr>
+<tr>
+  <td>f3+3t</td>
+  <td>3</td>
+  <td style="text-align:right">43.7%</td>
+  <td style="text-align:right">9.5</td>
+  <td style="text-align:right">27.9</td>
+  <td style="text-align:right">15.8</td>
+</tr>
+<tr>
+  <td>3+3t</td>
+  <td>3</td>
+  <td style="text-align:right">43.5%</td>
+  <td style="text-align:right">9.4</td>
+  <td style="text-align:right">28.9</td>
+  <td style="text-align:right">28.9</td>
+</tr>
+<tr>
+  <td>3+3</td>
+  <td>3</td>
+  <td style="text-align:right">34.8%</td>
+  <td style="text-align:right">2.9</td>
+  <td style="text-align:right">10.2</td>
+  <td style="text-align:right">10.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>读表要点：</p>
+<ul>
+<li><strong>f3+3t 与 3+3t 的 MTD 选中率接近</strong>（情形 1：41.1% vs 42.8%；情形 3：43.7% vs 43.5%），但 f3+3t 把试验时长缩短了约 <strong>40%–45%</strong>（20.4 vs 35.4；15.8 vs 28.9）。</li>
+<li><strong>标准 3+3 用的人少得多</strong>（16.4 vs 35.0），时长也短，但 MTD 选中率低约 <strong>10 个百分点</strong>（31.4% vs 41.1%）。它「便宜」是因为它在低剂量就停了，代价是选错 MTD。</li>
+<li>f3+3t 的总 DLT 与 3+3t 接近（9.1 vs 9.0），说明缩短时长没有以更多毒性为代价。</li>
+<li>情形 2 的 MTD 在第 5 剂；f3+3t 与 3+3t 的选中率都远高于标准 3+3（43.0/46.2 vs 34.5）。</li>
+</ul>
+<p><strong>教学补充</strong>：表中的「试验时长」定义没有在书里写明；从数值看，3+3t 的时长约等于「队列数 × τ」（每个队列都等满评估窗），f3+3t 则只等最后一个队列的 $\tau$。不同定义会改变绝对月数，但「分数化显著缩短时长」的结论不变。引用具体月数时要注明定义。</p>
+<h3 id="交互演示-f3-3t-3-3t-与-3-3-的运行特性">交互演示：f3+3t、3+3t 与 3+3 的运行特性</h3>
+<p>下图把表 8.1 的三个情形画成柱状图。切换情形可以看 MTD 选中率、试验时长与患者数的取舍。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 8.2　分数化 3+3、带目标 3+3 与标准 3+3 的比较</p>
+    <p class="viz-sub">数据逐格取自原书表 8.1（10,000 次模拟）；柱高为 MTD 选中率，读数栏给出平均试验时长、患者数与 DLT 数。不是本讲重新模拟的结果。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="s8-sc">情形</label>
+        <select id="s8-sc">
+          <option value="0" selected>情形 1（MTD = 4）</option>
+          <option value="1">情形 2（MTD = 5）</option>
+          <option value="2">情形 3（MTD = 2）</option>
+        </select>
+      </div>
+    </div>
+    <div id="fig82"></div>
+    <div class="viz-readout" id="readout82"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>f3+3t</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>3+3t</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>3+3</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig82");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var scEl = document.getElementById("s8-sc");
+    var data = [
+      { mtd: 4, sel: [41.1, 42.8, 31.4], dur: [20.4, 35.4, 16.4], pat: [35.0, 35.4, 16.4], tox: [9.1, 9.0, 3.1] },
+      { mtd: 5, sel: [43.0, 46.2, 34.5], dur: [22.1, 35.9, 19.1], pat: [35.5, 35.9, 19.1], tox: [8.2, 8.0, 3.1] },
+      { mtd: 2, sel: [43.7, 43.5, 34.8], dur: [15.8, 28.9, 10.2], pat: [27.9, 28.9, 10.2], tox: [9.5, 9.4, 2.9] }
+    ];
+    var names = ["f3+3t", "3+3t", "3+3"];
+    var colors = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
+
+    function draw() {
+      var d = data[+scEl.value];
+      host.innerHTML = "";
+      var chart = new C.Chart(host, {
+        height: 320,
+        xLabel: "设计",
+        yLabel: "MTD 选中率",
+        xDomain: [0.4, 3.6],
+        yDomain: [0, 55],
+        xTickValues: [1, 2, 3],
+        yTicks: 5,
+        xFormat: function (v) { return names[Math.round(v) - 1] || ""; },
+        yFormat: function (v) { return v.toFixed(0) + "%"; }
+      });
+      chart.setScales([0.4, 3.6], [0, 55]).axes();
+      for (var k = 0; k < 3; k++) {
+        var x = k + 1;
+        chart.rect(x - 0.32, 0, 0.64, d.sel[k], { color: colors[k], opacity: 0.85 });
+        chart.label(x, d.sel[k] + 2, d.sel[k].toFixed(1) + "%",
+          { anchor: "middle", color: "var(--ink-2)" });
+      }
+      document.getElementById("readout82").textContent =
+        "情形 " + (+scEl.value + 1) + "，真实 MTD = 剂量 " + d.mtd + "。" +
+        names.map(function (nm, k) {
+          return nm + "：选中 " + d.sel[k].toFixed(1) + "%，时长 " + d.dur[k].toFixed(1) +
+            " 月，患者 " + d.pat[k].toFixed(1) + "，DLT " + d.tox[k].toFixed(1);
+        }).join("；") + "。";
+    }
+
+    scEl.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读图要点</strong>：</p>
+<ul>
+<li>蓝色（f3+3t）与橙色（3+3t）的柱高接近，灰色（3+3）明显矮一截；但橙色的试验时长最长，蓝色把时长压到接近灰色。</li>
+<li>情形 3 的 MTD 是第 2 剂，三种设计的选中率都不到 50%——剂量探索本身就不确定，别把「选中率 43%」当成「几乎确定」。</li>
+<li>灰色用的人最少、时长最短，但它不是「更高效」，而是「更早停止」；少的人和少的 DLT 是同一枚硬币的两面。</li>
+<li>这张图的数据是原书表 8.1，不是本讲重新模拟；本讲的 R 脚本只复算了参数与分数化贡献，没有重跑 10,000 次三设计比较（见「复现记录」）。</li>
+</ul>
+<hr />
+<h2 id="8-3-分数化持续重评估法">8.3 分数化持续重评估法</h2>
+<h3 id="8-3-1-从-3-3-到-crm">8.3.1 从 3+3 到 CRM</h3>
+<p>$3+3$ 只看当前剂量，不借其他剂量的信息；CRM 则用一个工作模型把所有剂量的数据汇总起来。第 04 讲介绍过 CRM 的基本形式：</p>
+<div class="formula">\[
+\pi_j(\alpha)=p_j^{\exp(\alpha)},\qquad j=1,\dots,J, \tag{8.4}
+\]</div>
+<p>其中 $p_1&lt;\cdots&lt;p_J$ 是预先设定的<strong>骨架</strong>（skeleton），$\alpha$ 是未知参数。$\alpha=0$ 时模型等于骨架；$\alpha&gt;0$ 时所有剂量的毒性概率被压低，$\alpha&lt;0$ 时被抬高。随着数据积累，后验/似然不断更新 $\alpha$，从而更新所有剂量的 $\pi_j(\alpha)$。</p>
+<p>CRM 的原始版本要求在下一次分配前完整观察所有患者的毒性结局；迟发性毒性下这同样不可行。分数化 CRM（fCRM）把 8.2 节的分数化思想搬进 CRM：对删失患者，用式 (8.2) 的 $\hat y_i$ 替代缺失的 $Y_i$：</p>
+<div class="formula">\[
+y_i=
+\begin{cases}
+0, &amp; \text{未观察到毒性},\\
+1, &amp; \text{观察到毒性},\\
+\Pr(t_i&lt;\tau\mid t_i&gt;u_i), &amp; \text{删失}.
+\end{cases} \tag{8.5}
+\]</div>
+<p>基于分数化数据的似然为</p>
+<div class="formula">\[
+L(D\mid\alpha)
+\propto\prod_{i=1}^n
+p_{j(i)}^{y_i\exp(\alpha)}
+\left\{1-p_{j(i)}^{\exp(\alpha)}\right\}^{1-y_i},
+\]</div>
+<p>其中 $j(i)$ 是患者 $i$ 接受的剂量。与标准 CRM 相比，唯一的区别是 $y_i$ 可以是 0 与 1 之间的分数；这让每位删失患者都能「部分地」贡献信息，而不是被丢弃或当 0。</p>
+<h3 id="8-3-2-实施细节">8.3.2 实施细节</h3>
+<ol>
+<li>给 $\alpha$ 一个零均值正态先验（原书未写方差；第 04 讲的 CRM 常用 $\sigma=1$ 或 $1.34$，本讲示例取 $\sigma=1$）。</li>
+<li>新队列到达时，用当前全部数据更新 $\alpha$ 的后验（或 MLE），再算所有剂量的 $\pi_j(\alpha)$。</li>
+<li>把后验毒性概率最接近 $\phi_T$ 的剂量推荐给新队列；为安全起见，每次只允许<strong>递增一个剂量水平</strong>。</li>
+<li>达到最大样本量后，选后验毒性概率最接近 $\phi_T$ 的剂量为 MTD。</li>
+<li>若最低剂量仍然毒性过强，提前终止。</li>
+</ol>
+<p><strong>与 f3+3 的区别</strong>：f3+3 只用当前剂量的 $\hat p_j$ 做决策，规则是局部的；fCRM 用所有剂量的数据拟合一个单调模型，决策是全局的。前者更稳健、易解释，后者更高效、但依赖骨架。<strong>教学补充</strong>：fCRM 的「分数化」与 f3+3 的「分数化」是同一个思想，但 fCRM 的似然把分数化后的 $y_i$ 直接当作二项观测，严格说这是<strong>拟似然</strong>（quasi-likelihood），不是完整的删失似然；EM-CRM 才是把缺失机制显式写出来的路线。</p>
+<hr />
+<h2 id="8-4-时间-事件持续重评估法">8.4 时间-事件持续重评估法</h2>
+<h3 id="8-4-1-加权二项似然">8.4.1 加权二项似然</h3>
+<p>TITE-CRM（Cheung and Chappell, 2000）不重新分配删失质量，而是给「无毒性」的观测<strong>加权</strong>。设 $u_i$ 为实际随访时间，$y_i$ 为到 $u_i$ 为止是否观察到毒性（0/1）。定义权重</p>
+<div class="formula">\[
+w_i=\frac{u_i}{\tau}.
+\]</div>
+<p>已经出现毒性的患者权重为 1；尚未出现毒性、随访了 $u_i$ 的患者权重为 $u_i/\tau$。$u_i=\tau$ 时权重 1（完整随访），$u_i=0$ 时权重 0（没有任何信息）。伪二项似然为</p>
+<div class="formula">\[
+L(D\mid\alpha)
+\propto\prod_{i=1}^n
+\left\{w_i\pi_{j(i)}(\alpha)\right\}^{y_i}
+\left\{1-w_i\pi_{j(i)}(\alpha)\right\}^{1-y_i}
+\propto
+\prod_{i=1}^n
+p_{j(i)}^{y_i\exp(\alpha)}
+\left\{1-\frac{u_i}{\tau}p_{j(i)}^{\exp(\alpha)}\right\}^{1-y_i}.
+\]</div>
+<p>直读：未出现毒性的患者，其「无毒」贡献被 $u_i/\tau$ 打折；随访越短，打折越狠。已出现毒性的患者不受影响（$w_i=1$）。</p>
+<p><strong>这不是一个真正的似然</strong>。它把缺失的 $Y_i$ 当作 0，再用权重缩小这个「0」的影响力；权重函数的选择（均匀、线性、与剂量相关）没有唯一正确答案。原书把它称为「伪二项似然」，并指出均匀权重忽略了剂量信息。<strong>教学补充</strong>：TITE-CRM 的一致性依赖权重函数与真实删失机制匹配；若权重选错，估计可能系统性偏高或偏低。它更适合作为「工程折中」，而不是「严格推断」。</p>
+<h3 id="8-4-2-分数化与-tite-的方向为什么相反">8.4.2 分数化与 TITE 的方向为什么相反</h3>
+<p>这是本章最容易混淆的地方：</p>
+<ul>
+<li><strong>分数化</strong>：把删失患者的缺失结局替换为「最终在窗口内出现毒性」的条件概率。随访越短，剩余时间越长，这个概率越大；所以 $\hat y_i$ 随 $u_i$ <strong>下降</strong>，在 $u_i=\tau$ 时为 0。</li>
+<li><strong>TITE</strong>：把「尚未出现毒性」这个观测按随访长度加权。随访越长，「无毒」越可信，权重越大；所以 $w_i$ 随 $u_i$ <strong>上升</strong>，在 $u_i=\tau$ 时为 1。</li>
+</ul>
+<p>两者不是同一量的两种估计：分数化估计的是<strong>缺失的结局</strong>，TITE 加权的是<strong>已观测到的无毒证据</strong>。把它们画在同一张图上，曲线方向相反是正常的，不是符号错误。</p>
+<h3 id="交互演示-分数化贡献-vs-tite-权重">交互演示：分数化贡献 vs TITE 权重</h3>
+<p>下图取指数毒性模型，横轴是 $u/\tau$。蓝线是分数化贡献 $\hat y=1-e^{-\lambda(\tau-u)}$，从 $p_T$ 降到 0；橙线是 TITE 权重 $w=u/\tau$，从 0 升到 1。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 8.3　分数化贡献与 TITE 权重的方向</p>
+    <p class="viz-sub">指数模型，$\Pr(\text{DLT by }\tau)=p_T$；横轴为随访比例 $u/\tau$。蓝线估计「最终会毒性」的条件概率；橙线是对「目前无毒」观测的加权。数据为教学计算，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="s8-pt2">$\tau$ 内 DLT 概率 $p_T$ <output id="s8-pt2-out">0.30</output></label>
+        <input type="range" id="s8-pt2" min="0.1" max="0.6" step="0.05" value="0.3">
+      </div>
+    </div>
+    <div id="fig83"></div>
+    <div class="viz-readout" id="readout83"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>分数化 $\hat y$</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>TITE $w=u/\tau$</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig83");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var ptEl = document.getElementById("s8-pt2");
+    var ptOut = document.getElementById("s8-pt2-out");
+
+    function draw() {
+      var pT = +ptEl.value;
+      ptOut.textContent = pT.toFixed(2);
+      var lam = -Math.log(1 - pT); // tau=1，故 lambda = -log(1-pT)
+      var frac = [], tite = [];
+      for (var i = 0; i <= 40; i++) {
+        var r = i / 40;
+        frac.push([r, 1 - Math.exp(-lam * (1 - r))]);
+        tite.push([r, r]);
+      }
+
+      host.innerHTML = "";
+      var chart = new C.Chart(host, {
+        height: 300,
+        xLabel: "随访比例 u / τ",
+        yLabel: "权重 / 贡献",
+        xDomain: [0, 1],
+        yDomain: [0, 1],
+        xTicks: 5,
+        yTicks: 5
+      });
+      chart.setScales([0, 1], [0, 1]).axes();
+      chart.line(frac, { color: "var(--series-1)", width: 2.4 });
+      chart.line(tite, { color: "var(--series-2)", width: 2.4, dash: "6 4" });
+
+      function at(r) {
+        return [1 - Math.exp(-lam * (1 - r)), r];
+      }
+      document.getElementById("readout83").textContent =
+        [0.25, 0.5, 0.75].map(function (r) {
+          var v = at(r);
+          return "u/τ=" + r.toFixed(2) + "：分数化 " + v[0].toFixed(3) +
+            "，TITE " + v[1].toFixed(3);
+        }).join("；") +
+        "。分数化随随访增加而下降，TITE 随随访增加而上升；它们回答的是不同问题。";
+    }
+
+    ptEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读图要点</strong>：</p>
+<ul>
+<li>$p_T=0.30$、$u/\tau=0.25$ 时，分数化贡献约 <strong>0.235</strong>，TITE 权重 <strong>0.250</strong>；到 $u/\tau=0.75$，分数化降到 <strong>0.085</strong>，TITE 升到 <strong>0.750</strong>。两条线在中点附近交叉，但含义完全不同。</li>
+<li>$p_T$ 越大，蓝线整体越高（最终毒性更可能），但仍在 $u/\tau=1$ 处降到 0；橙线不随 $p_T$ 变，因为 TITE 权重只依赖随访比例。</li>
+<li>不要把「分数化权重高」理解成「这位患者更可能有毒」；它是对<strong>缺失结局</strong>的插补。也不要把「TITE 权重高」理解成「这位患者更安全」；它是对<strong>已观察到的无毒</strong>的置信度。</li>
+<li>两条线都不能单独证明设计有效；它们只是把缺失信息纳入决策的不同方式。</li>
+</ul>
+<hr />
+<h2 id="8-5-em-持续重评估法">8.5 EM 持续重评估法</h2>
+<h3 id="8-5-1-缺失数据下的-em-算法">8.5.1 缺失数据下的 EM 算法</h3>
+<p>分数化把删失质量「补」成一个分数，TITE 把无毒观测「打折」；EM-CRM 则把缺失结局当作<strong>潜变量</strong>，用 EM 算法在「填补」与「极大化」之间迭代。它是最接近严格缺失数据推断的路线。</p>
+<p>设 $t_i$ 为毒性发生时间；若患者在 $[0,\tau]$ 内不会出现毒性，令 $t_i=\infty$。在剂量分配时刻，$u_i\in[0,\tau]$ 为实际随访时间。定义缺失指示</p>
+<div class="formula">\[
+M_i=
+\begin{cases}
+1, &amp; t_i&gt;u_i\text{ 且 }u_i&lt;\tau,\\
+0, &amp; t_i\le u_i\text{ 或 }u_i=\tau.
+\end{cases} \tag{8.6}
+\]</div>
+<p>对应地，</p>
+<div class="formula">\[
+Y_i=
+\begin{cases}
+\text{缺失}, &amp; t_i&gt;u_i\text{ 且 }u_i&lt;\tau,\\
+1, &amp; t_i\le u_i\le\tau,\\
+0, &amp; t_i&gt;u_i=\tau.
+\end{cases}
+\]</div>
+<p>缺失概率依赖 $t_i$，而 $t_i$ 又决定 $Y_i$，所以这是非随机缺失；不能简单删除，也不能当 0。</p>
+<p>在 CRM 模型下，患者 $i$ 的毒性结局是伯努利：</p>
+<div class="formula">\[
+Y_i=
+\begin{cases}
+1, &amp; \text{以概率 }\pi_{j(i)}(\alpha),\\
+0, &amp; \text{以概率 }1-\pi_{j(i)}(\alpha),
+\end{cases}
+\]</div>
+<p>其中 $\pi_j(\alpha)=p_j^{\exp(\alpha)}$。若所有 $Y_i$ 都观测到，完整数据似然为</p>
+<div class="formula">\[
+L(\alpha)\propto
+\prod_{i=1}^n
+p_{j(i)}^{y_i\exp(\alpha)}
+\left\{1-p_{j(i)}^{\exp(\alpha)}\right\}^{1-y_i}. \tag{8.7}
+\]</div>
+<p>有缺失时，把 $y=(y_{\mathrm{obs}},y_{\mathrm{mis}})$ 分开。对会在 $[0,\tau]$ 内发生毒性的患者， further 建模其毒性发生时间：设有 $K$ 个互异事件时刻 $\tau_1&lt;\cdots&lt;\tau_K$，离散风险</p>
+<div class="formula">\[
+\lambda_k=\Pr(t=\tau_k\mid t\ge\tau_k),
+\qquad \lambda=(\lambda_1,\dots,\lambda_K).
+\]</div>
+<p><strong>E 步</strong>：在第 $r$ 次迭代，给定 $\alpha^{(r)}$ 与 $\lambda^{(r)}$，对每个缺失的 $y_i$ 计算</p>
+<div class="formula">\[
+\hat y_i
+=\mathrm E(y_i\mid t_i&gt;u_i,\alpha^{(r)},\lambda^{(r)})
+=\frac{
+\pi_{j(i)}^{(r)}\prod_{k:\tau_k&lt;u_i}(1-\lambda_k^{(r)})
+}{
+1-\pi_{j(i)}^{(r)}
++\pi_{j(i)}^{(r)}\prod_{k:\tau_k&lt;u_i}(1-\lambda_k^{(r)})
+},
+\]</div>
+<p>其中 $\pi_{j(i)}^{(r)}=p_{j(i)}^{\exp(\alpha^{(r)})}$。分子是「最终会毒性且活过 $u_i$」的联合概率，分母是「活过 $u_i$」的总概率（无毒 + 有毒但尚未发生）。直观：随访越短，$\prod(1-\lambda_k)$ 越接近 1，$\hat y_i$ 越接近 $\pi$；随访接近 $\tau$，乘积变小，$\hat y_i$ 越小。</p>
+<p><strong>M 步</strong>：用 $\hat y_i$ 填补缺失，极大化式 (8.7) 更新 $\alpha$；离散风险按混合治愈模型的公式更新：</p>
+<div class="formula">\[
+\lambda_k^{(r+1)}
+=\frac{d_k}{
+\sum_{j=k}^K\left(d_j+\sum_{i\in C_j}\hat y_i\right)},
+\]</div>
+<p>其中 $d_k$ 是在 $\tau_k$ 发生的事件数，$C_j$ 是在 $[\tau_j,\tau_{j+1})$ 内删失的观测集合。分母是风险集里「事件 + 期望缺失事件」的总量；$\hat y_i$ 把删失患者按概率计入。</p>
+<p><strong>数值示例</strong>（R 复算）：设当前 $\pi=0.3$，$\lambda=(0.1,0.2,0.3)$，一位患者在 $u=1.5$ 删失，事件时刻为 $1,2,3$。只有 $\tau_1=1&lt;1.5$，故乘积为 $1-0.1=0.9$，</p>
+<div class="formula">\[
+\hat y=\frac{0.3\times0.9}{0.7+0.3\times0.9}
+=\frac{0.27}{0.97}=0.2784.
+\]</div>
+<p>若某步 $d=(2,1,1)$、各删失区间的 $\sum\hat y$ 为 $(0.5,0.2,0)$，则</p>
+<div class="formula">\[
+\lambda_1=\frac{2}{4+0.7}=0.4255,\quad
+\lambda_2=\frac{1}{2+0.2}=0.4545,\quad
+\lambda_3=\frac{1}{1+0}=1.
+\]</div>
+<p>$\lambda_3=1$ 看起来极端，但它只表示「最后一个事件时刻之后没有风险集」，是离散风险在尾部的边界行为；实际实现中通常会约束或平滑尾部。</p>
+<h3 id="8-5-2-稳健-em-crm">8.5.2 稳健 EM-CRM</h3>
+<p>CRM 对骨架 $p_1&lt;\cdots&lt;p_J$ 很敏感：骨架选错，MTD 可能系统性偏移。稳健 EM-CRM 用 $m&gt;1$ 套骨架，再用<strong>模型选择</strong>或<strong>模型平均</strong>汇总。</p>
+<p><strong>模型选择</strong>：对每个骨架拟合 CRM，算 AIC 或 BIC：</p>
+<div class="formula">\[
+\mathrm{AIC}=-2\log L(\alpha)+2\nu,\qquad
+\mathrm{BIC}=-2\log L(\alpha)+\nu\log n,
+\]</div>
+<p>其中 $\nu$ 是模型参数个数（单参数 CRM 的 $\nu=1$）。选 AIC/BIC 最小的模型，用它的 $\hat\pi_j$ 做决策。</p>
+<p><strong>模型平均</strong>：不选一个模型，而是按权重平均：</p>
+<div class="formula">\[
+\bar\pi_j=\sum_{k=1}^m w_k\hat\pi_{kj},
+\qquad
+w_k=\frac{\exp(-\mathrm{AIC}_k/2)}
+{\sum_{l=1}^m\exp(-\mathrm{AIC}_l/2)}.
+\]</div>
+<p>这就是平滑 AIC 权重（Buckland et al., 1997）。AIC 越小，权重越大；权重在所有骨架间归一化。模型平均保留了模型不确定性，通常比「选一个」更稳。</p>
+<h3 id="8-5-3-剂量探索算法">8.5.3 剂量探索算法</h3>
+<ol>
+<li>第一队列用最低剂量；按标准规则递增，直到出现首例 DLT。</li>
+<li>此后，用 EM（可结合模型选择/平均）估计所有剂量的毒性概率 $\bar\pi_1,\dots,\bar\pi_J$。</li>
+<li>找 $j^*=\arg\min_j|\bar\pi_j-\phi_T|$：<ul>
+<li>若当前剂量 $j^{\mathrm{curr}}&gt;j^*$，递减一档；</li>
+<li>若 $j^{\mathrm{curr}}&lt;j^*$，递增一档；</li>
+<li>否则留在当前剂量。</li>
+</ul>
+</li>
+<li>达到最大样本量后，选 $j^*$ 为 MTD。</li>
+<li>安全规则：算最低剂量毒性概率的 90% 置信区间；若下限大于 $\phi_T$，终止试验。</li>
+</ol>
+<p><strong>为什么每次只动一档</strong>：即使模型建议跳两档，一次只升一档可以防止骨架/模型在前几位患者身上严重高估而把患者推向高剂量。这是 CRM 类设计的常见安全约束。</p>
+<h3 id="8-5-4-模拟研究">8.5.4 模拟研究</h3>
+<p>原书表 8.2（印刷页 267）的四种真实情形：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th style="text-align:right">剂量 1</th>
+  <th style="text-align:right">2</th>
+  <th style="text-align:right">3</th>
+  <th style="text-align:right">4</th>
+  <th style="text-align:right">5</th>
+  <th style="text-align:right">6</th>
+  <th style="text-align:right">MTD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">0.05</td>
+  <td style="text-align:right">0.14</td>
+  <td style="text-align:right">0.18</td>
+  <td style="text-align:right">0.22</td>
+  <td style="text-align:right">0.26</td>
+  <td style="text-align:right"><strong>0.30</strong></td>
+  <td style="text-align:right">6</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">0.08</td>
+  <td style="text-align:right">0.10</td>
+  <td style="text-align:right">0.12</td>
+  <td style="text-align:right"><strong>0.30</strong></td>
+  <td style="text-align:right">0.50</td>
+  <td style="text-align:right">0.60</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">0.06</td>
+  <td style="text-align:right">0.08</td>
+  <td style="text-align:right">0.10</td>
+  <td style="text-align:right">0.15</td>
+  <td style="text-align:right"><strong>0.30</strong></td>
+  <td style="text-align:right">0.45</td>
+  <td style="text-align:right">5</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">0.05</td>
+  <td style="text-align:right">0.10</td>
+  <td style="text-align:right"><strong>0.30</strong></td>
+  <td style="text-align:right">0.50</td>
+  <td style="text-align:right">0.60</td>
+  <td style="text-align:right">0.70</td>
+  <td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>三套骨架：</p>
+<div class="formula">\[
+(p_1,\dots,p_6)=
+\begin{cases}
+(0.05,0.14,0.18,0.22,0.26,0.30), &amp; \text{骨架 1},\\
+(0.08,0.12,0.20,0.30,0.40,0.50), &amp; \text{骨架 2},\\
+(0.20,0.30,0.40,0.50,0.60,0.70), &amp; \text{骨架 3}.
+\end{cases}
+\]</div>
+<p>设置：最大 36 例，每队列 3 例，$\phi_T=0.30$，$\tau=3$ 个月，$a=1$ 个月；Weibull 毒性时间；每种配置 10,000 次模拟。比较对象：</p>
+<ul>
+<li>CRM 1/2/3：分别用三套骨架的标准 CRM（完整随访）；</li>
+<li>EM-CRM 1/2/3：对应骨架 + EM；</li>
+<li>EM-CRM$_{\mathrm{Sel}}$：三套骨架 + 模型选择；</li>
+<li>EM-CRM$_{\mathrm{Avg}}$：三套骨架 + 模型平均。</li>
+</ul>
+<p><strong>结果要点</strong>（原书图 8.5，印刷页 268–269）：</p>
+<ul>
+<li><strong>骨架敏感</strong>：情形 1 的 MTD 是第 6 剂，三套骨架的 CRM/EM-CRM 选中率差异很大；骨架 1 明显最好，说明 CRM 与 EM-CRM 都依赖骨架。</li>
+<li><strong>EM 的代价很小</strong>：EM-CRM 的 MTD 选中率略低于对应 CRM，但非常接近；试验时长从约 <strong>37 个月缩短到 21 个月</strong>。</li>
+<li><strong>模型选择/平均更稳</strong>：EM-CRM$_{\mathrm{Sel}}$ 与 EM-CRM$_{\mathrm{Avg}}$ 会自动向表现最好的骨架靠拢，限制差骨架的影响；情形 2 中 CRM 1 表现很差，情形 3 中 CRM 1/EM-CRM 1 选中率最低，而 Sel/Avg 明显更高。</li>
+<li><strong>只要有一套好骨架</strong>，Sel/Avg 就能表现不错；这是「多骨架」相对于「押注一套骨架」的核心优势。</li>
+</ul>
+<p><strong>贝叶斯替代</strong>：把缺失的 $Y_i$ 当作未知参数，用数据增广（Tanner and Wong, 1987）从全条件分布抽样，再用 MCMC 得到参数后验。它与 EM 的目标相同，但能保留完整的不确定性；代价是计算量更大、需要先验与收敛诊断。</p>
+<hr />
+<h2 id="案例-一位删失患者的分数化贡献">案例：一位删失患者的分数化贡献</h2>
+<p>这个案例用 6 位患者的小数据，把分数化 $3+3$ 的一次决策算完。数据是<strong>教学构造，非原书数据</strong>；$\tau=3$，$c_L=0.2$，$c_U=0.4$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">患者</th>
+  <th style="text-align:right">随访时间 $u$</th>
+  <th style="text-align:right">事件指示</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.5</td>
+  <td style="text-align:right">1</td>
+  <td>0.5 个月出现 DLT</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1.2</td>
+  <td style="text-align:right">1</td>
+  <td>1.2 个月出现 DLT</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1.0</td>
+  <td style="text-align:right">0</td>
+  <td>1.0 个月删失</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">2.0</td>
+  <td style="text-align:right">0</td>
+  <td>2.0 个月删失</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">3.0</td>
+  <td style="text-align:right">0</td>
+  <td>满 3 个月无 DLT</td>
+</tr>
+<tr>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">0.8</td>
+  <td style="text-align:right">0</td>
+  <td>0.8 个月删失</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第一步：KM 估计。</strong> 事件时刻为 0.5（1 例）与 1.2（1 例）；其余为删失。风险集：</p>
+<ul>
+<li>$t=0.5$：$n=6$，$d=1$，$\hat S(0.5)=1-1/6=0.8333$；</li>
+<li>$t=1.2$：此时风险集 $n=3$（患者 2、4、5；患者 1 已事件，患者 3、6 已删失），$d=1$，$\hat S(1.2)=0.8333\times(1-1/3)=0.5556$；</li>
+<li>之后只有删失，$\hat S(3)=0.5556$。</li>
+</ul>
+<p><strong>第二步：分数化贡献。</strong> 对删失患者：</p>
+<ul>
+<li>患者 3，$u=1.0$：$\hat S(1.0)=0.8333$，$\hat y=(0.8333-0.5556)/0.8333=0.3333$；</li>
+<li>患者 6，$u=0.8$：$\hat S(0.8)=0.8333$，$\hat y=0.3333$；</li>
+<li>患者 4，$u=2.0$：$\hat S(2.0)=0.5556$，$\hat y=(0.5556-0.5556)/0.5556=0$；</li>
+<li>患者 5，满 $\tau$ 无 DLT：$\hat y=0$。</li>
+</ul>
+<p><strong>第三步：剂量毒性估计。</strong></p>
+<div class="formula">\[
+\hat p_j=\frac{1+1+0.3333+0+0+0.3333}{6}
+=\frac{2.6667}{6}=0.4444.
+\]</div>
+<p>朴素做法把删失都当 0：</p>
+<div class="formula">\[
+\hat p_{\text{naive}}=\frac{2}{6}=0.3333.
+\]</div>
+<p><strong>第四步：决策。</strong> $\hat p_j=0.4444&gt;c_U=0.4$，分数化规则<strong>递减</strong>；朴素估计 $0.3333$ 落在 $[0.2,0.4]$，会<strong>留在原剂量</strong>。两种做法在这个小例子上给出了相反的决策：分数化看到了「两位删失患者仍可能 later 出现毒性」的风险，朴素做法把它们当成安全。</p>
+<p><strong>这个案例的启示</strong>：</p>
+<ul>
+<li>分数化不是「把缺失补成 1」，而是按 KM 曲线补一个 0–1 的条件概率；患者 4 随访到 2.0 个月，剩余风险很小，$\hat y=0$；患者 3、6 随访短，$\hat y=0.3333$。</li>
+<li>KM 曲线本身来自 6 位患者，估计很不稳；$\hat S(3)=0.5556$ 的置信区间很宽。分数化只传递「点估计」，不自动传递不确定性。</li>
+<li>若删失与毒性时间不独立（例如病情重的患者更早退出），KM 与分数化都会有偏；这时需要更结构化的模型或敏感性分析。</li>
+<li>决策规则对 $c_U$ 很敏感：若 $c_U=0.45$，分数化也会留在原剂量。阈值必须在试验前固定，不能看了数据再调。</li>
+</ul>
+<p>复现代码见 <code>code/chapter-08.R</code> 第 3 节；输出与本表一致。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 8.1　分数化贡献的推导</div>
+<p>设毒性时间 $t_i$ 的生存函数为 $S(\cdot)$，随访时间 $u_i&lt;\tau$，且 $u_i$ 与 $t_i$ 独立。证明式 (8.1)，并用指数模型 $S(t)=e^{-\lambda t}$、$\tau=3$、$p_T=0.30$、$u=1$ 计算 $\hat y$。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>由条件概率：</p>
+
+<div class="formula">\[
+\Pr(t_i&lt;\tau\mid t_i&gt;u_i)
+=\frac{\Pr(u_i&lt;t_i&lt;\tau)}{\Pr(t_i&gt;u_i)}
+=\frac{S(u_i)-S(\tau)}{S(u_i)}.
+\]</div>
+<p>指数模型下 $p_T=1-e^{-3\lambda}=0.30$，所以 $\lambda=-\log(0.7)/3=0.1189$。取 $u=1$：</p>
+
+<div class="formula">\[
+\hat y=\frac{e^{-0.1189}-e^{-0.3567}}{e^{-0.1189}}
+=1-e^{-0.1189\times2}
+=1-e^{-0.2378}=0.2116.
+\]</div>
+<p>含义：这位患者在 1 个月时仍无毒，剩余 2 个月窗口内出现毒性的条件概率约 21.2%。随访越短，这个值越大；$u=\tau$ 时为 0。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.2　用 KM 算分数化 $p_j$</div>
+<p>某剂量 5 位患者，随访时间与事件指示为 $(0.4,1)$、$(1.2,1)$、$(1.0,0)$、$(2.2,0)$、$(3.0,0)$，$\tau=3$。用 KM 计算删失患者的 $\hat y$，再算 $\hat p_j$ 与朴素估计。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>事件时刻 0.4（1 例）与 1.2（1 例）。$t=0.4$ 时风险集 5，$\hat S(0.4)=0.8$；$t=1.2$ 时风险集 3（患者 2、4、5），$\hat S(1.2)=0.8\times(1-1/3)=0.5333$；之后只有删失，$\hat S(3)=0.5333$。</p>
+<p>患者 3（$u=1.0$）：$\hat S(1.0)=0.8$，$\hat y=(0.8-0.5333)/0.8=0.3333$。患者 4（$u=2.2$）：$\hat S=0.5333$，$\hat y=0$。患者 5：满 $\tau$，$\hat y=0$。</p>
+
+<div class="formula">\[
+\hat p_j=\frac{1+1+0.3333+0+0}{5}=0.4667,\qquad
+\hat p_{\text{naive}}=\frac{2}{5}=0.4.
+\]</div>
+<p>分数化估计 $0.4667&gt;c_U=0.4$，递减；朴素估计恰好 $0.4$，按「大于才递减」的规则会留在原剂量。这个例子与正文案例结构相同，但样本更少、KM 更不稳。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.3　读表 8.1</div>
+<p>情形 1 中，f3+3t 与 3+3t 的 MTD 选中率分别为 41.1% 与 42.8%，试验时长为 20.4 与 35.4 个月；标准 3+3 的选中率为 31.4%，时长为 16.4 个月。请解释：为什么标准 3+3 用的人最少、时长最短，却不能说是「更高效」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>标准 3+3 的「短」来自它更早停止：它在低剂量就结束，平均只用 16.4 例，因此 DLT 也少（3.1 vs 9.1）。但它的 MTD 选中率只有 31.4%，比 f3+3t 低约 10 个百分点；也就是说，它用更少的人得到了更不可靠的 MTD。</p>
+<p>「高效」至少要同时看<strong>决策质量</strong>与<strong>成本</strong>。如果只看患者数/时长，标准 3+3 最便宜；如果看「选对 MTD 的概率」，f3+3t 与 3+3t 更好。f3+3t 的价值在于：在保持与 3+3t 接近的选中率的同时，把时长从 35.4 个月压到 20.4 个月，且总 DLT 没有增加。</p>
+<p>换一个角度：标准 3+3 少用的患者并不是「省下来」的，而是「没被招募去回答剂量问题」；它把不确定性留给了后续试验。评价设计时要把这个代价算进去。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.4　$\tau/a$ 与缺失比例</div>
+<p>取指数模型、$p_T=0.30$。用式 $\Pr(\text{缺失}\mid u)=S(u)-S(\tau)$ 计算 $\tau/a=3$ 与 $\tau/a=6$ 时决策时刻的平均缺失比例，并解释为什么两者接近。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$S(t)=(0.7)^{t/\tau}$。$\tau/a=3$ 时，既往 1、2 个队列的患者随访为 $\tau/3$、$2\tau/3$：</p>
+
+<div class="formula">\[
+\frac{(0.7^{1/3}-0.7)+(0.7^{2/3}-0.7)}{2}
+=\frac{(0.8879-0.7)+(0.7884-0.7)}{2}
+=0.1382.
+\]</div>
+<p>$\tau/a=6$ 时，对 $k=1,\dots,5$ 平均：</p>
+
+<div class="formula">\[
+\frac{1}{5}\sum_{k=1}^5\left(0.7^{k/6}-0.7\right)\approx 0.140.
+\]</div>
+<p>两者接近，因为增加 $\tau/a$ 同时增加「随访很短」的患者数、降低每个患者的缺失概率；平均后趋于常数</p>
+
+<div class="formula">\[
+\frac{1-e^{-\lambda\tau}(1+\lambda\tau)}{\lambda\tau}\approx 0.141.
+\]</div>
+<p>所以「招募越快，缺失越多」在初期成立，但不会无限增长；真正的驱动因素是 $p_T$ 与 $\tau$，而不是单纯的 $\tau/a$。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.5　TITE 的权重与似然贡献</div>
+<p>取 TITE-CRM、$\pi_j(\alpha)=0.30$。分别对 $u/\tau=0.25$ 与 $0.75$、$y=0$ 计算伪似然贡献 $1-w\pi_j$；再与同位置的分数化 $\hat y$（$p_T=0.30$）比较。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$u/\tau=0.25$ 对应 $u=0.75$，剩余 $2.25$ 个月。$w=0.25$，伪似然贡献 $1-0.25\times0.3=0.925$；分数化 $\hat y=1-e^{-0.1189\times2.25}=0.235$。</p>
+<p>$u/\tau=0.75$：$w=0.75$，贡献 $1-0.75\times0.3=0.775$；分数化 $\hat y=1-e^{-0.1189\times0.75}=0.085$。</p>
+<p>TITE 的「无毒」贡献随随访增加而<strong>下降</strong>（0.925 → 0.775），因为权重越大，$w\pi$ 越大，$1-w\pi$ 越小；分数化的 $\hat y$ 也随随访增加而下降（0.235 → 0.085），但原因不同：TITE 是「更相信无毒」，分数化是「剩余风险更小」。两者都下降，但一个是对观测的加权，一个是对缺失的插补。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.6　方向辨析</div>
+<p>有人说：「分数化和 TITE 都在随访增加时给更小的权重，所以它们是一回事。」请指出这句话错在哪里。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>错在把「权重」与「结局插补」混为一谈。分数化的 $\hat y_i$ 是<strong>缺失结局的条件期望</strong>：随访越短，剩余窗口越长，最终毒性的概率越大；随访到 $\tau$ 时为 0。它替代的是 $Y_i$ 本身。</p>
+<p>TITE 的 $w_i=u_i/\tau$ 是<strong>对已观测到的无毒结局的置信权重</strong>：随访越长，「无毒」越可信，权重越大；它乘在似然贡献 $1-w_i\pi_j$ 上，并不改变 $Y_i=0$ 的事实。</p>
+<p>因此：分数化随 $u$ 下降，TITE 随 $u$ 上升；前者估计「会不会 later 有毒」，后者加权「目前无毒的证据有多强」。两者可以都叫「处理延迟」，但不是同一个估计量，也不能互相替代。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.7　EM 的 E 步</div>
+<p>取 $\pi_j(\alpha)=0.3$、离散风险 $\lambda=(0.1,0.2,0.3)$、事件时刻 $1,2,3$。一位患者在 $u=1.5$ 删失，求 $\hat y$。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>只有 $\tau_1=1&lt;1.5$，所以乘积为 $1-\lambda_1=0.9$。由 E 步公式：</p>
+
+<div class="formula">\[
+\hat y=\frac{0.3\times0.9}{1-0.3+0.3\times0.9}
+=\frac{0.27}{0.97}=0.2784.
+\]</div>
+<p>解释：这位患者活过 1.5 个月，说明他没有在 1 个月时发生毒性；剩余到 3 个月的窗口里仍可能发生。$\hat y\approx0.278$ 低于边际毒性概率 0.3，因为「活到 1.5 个月」已经排除了早期事件。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.8　EM 的 M 步</div>
+<p>设 $K=3$，$d=(2,1,1)$，三个删失区间的 $\sum\hat y$ 为 $(0.5,0.2,0)$。用 M 步公式计算 $\lambda^{(r+1)}$，并解释 $\lambda_3=1$ 的含义。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>逐一计算分母：</p>
+
+<div class="formula">\[
+\lambda_1=\frac{2}{(2+1+1)+(0.5+0.2+0)}=\frac{2}{4.7}=0.4255,
+\]</div>
+<div class="formula">\[
+\lambda_2=\frac{1}{(1+1)+0.2}=\frac{1}{2.2}=0.4545,
+\]</div>
+<div class="formula">\[
+\lambda_3=\frac{1}{1+0}=1.
+\]</div>
+<p>$\lambda_3=1$ 表示在最后一个事件时刻，风险集里只有 1 人且发生事件，之后没有更晚的时间点；离散风险在尾部没有约束，估计自然到 1。实际实现中会对尾部做平滑、截断，或要求更长的随访；这不是「模型说 100% 会毒性」，而是「最后一个观测时刻的条件风险无法再估计」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.9　AIC 模型平均</div>
+<p>三套骨架的 AIC 分别为 100、102、104。用平滑 AIC 权重计算 $w_1,w_2,w_3$，并说明模型平均与「选 AIC 最小」的区别。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>以 100 为基准：</p>
+
+<div class="formula">\[
+w_1=\frac{1}{1+e^{-1}+e^{-2}}=0.665,\quad
+w_2=\frac{e^{-1}}{1+e^{-1}+e^{-2}}=0.245,\quad
+w_3=\frac{e^{-2}}{1+e^{-1}+e^{-2}}=0.090.
+\]</div>
+<p>模型选择会 100% 用骨架 1；模型平均用 66.5% 骨架 1、24.5% 骨架 2、9.0% 骨架 3。前者更「锋利」，后者保留了模型不确定性，通常在骨架都不完美时更稳。注意：AIC 权重依赖模型集合；如果三套骨架都错，加权也救不了。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.10　骨架与真实情形</div>
+<p>用表 8.2 的四种真实情形与三套骨架，判断每种情形下哪套骨架最接近真实曲线（可用平方误差），并解释「多骨架 + 模型选择」为什么能提高稳健性。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>逐情形比较（平方误差，越小越近）：</p>
+<ul>
+<li>情形 1 的真实值就是骨架 1，故骨架 1 最近。</li>
+<li>情形 2 真实 $(.08,.10,.12,.30,.50,.60)$：骨架 1 的 SSE 约 0.160，骨架 2 约 0.027，骨架 3 约 0.193；骨架 2 最近。</li>
+<li>情形 3 真实 $(.06,.08,.10,.15,.30,.45)$：骨架 1 的 SSE 约 0.039，骨架 2 约 0.047，骨架 3 约 0.433；骨架 1 最近。</li>
+<li>情形 4 真实 $(.05,.10,.30,.50,.60,.70)$：骨架 1 约 0.370，骨架 2 约 0.131，骨架 3 约 0.073；骨架 3 最近。</li>
+</ul>
+<p>没有一套骨架在所有情形都最近：骨架 1 在情形 2 偏差大，骨架 3 在情形 2、3 都差。单骨架 CRM 若押错，MTD 选中率会明显下降。多骨架 + 模型选择/平均让设计在数据支持下向合适的骨架靠拢；只要集合里有一套接近真实曲线，表现就不会太差。这不是「免费的稳健」：如果所有骨架都偏离真实，仍会失败。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.11　设计批评</div>
+<p>一项 Ⅰ 期试验每 2 周入组 3 例，毒性评估窗为 12 周。团队打算用标准 3+3，并在每个队列分配前把所有未完成的患者视为「无毒」。请指出至少三个问题，并给出替代方案。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>问题一：大量非随机缺失。</strong> $\tau/a=6$，决策时多个既往队列未完成随访；把未完成者当无毒会系统性低估毒性。</p>
+<p><strong>问题二：剂量递增过激。</strong> 低估 $\hat p_j$ 会让设计更可能递增到高剂量，增加患者暴露于毒性过强剂量的风险；这是伦理与安全风险，不只是统计效率问题。</p>
+<p><strong>问题三：试验时长与资源。</strong> 若改为等待完整随访，每个队列要等 12 周，试验时长成倍增加；频繁暂停也不现实。</p>
+<p><strong>替代方案：</strong> (1) 分数化 3+3：用 KM 把删失质量向右分配，按 $\hat p_j$ 与 $c_L,c_U$ 决策；(2) fCRM/EM-CRM：建模毒性时间，利用全部剂量信息；(3) TITE-CRM：用 $u_i/\tau$ 加权，工程上简单但需接受伪似然假设。无论选哪种，都应预先指定缺失处理、做敏感性分析，并监测最低剂量的安全性。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.12　提前停止与不确定性</div>
+<p>EM-CRM 的安全规则是：最低剂量毒性概率的 90% 置信区间下限大于 $\phi_T$ 时终止。若最低剂量 6 例中 3 例 DLT，二项精确 90% 区间下限约 0.153；若 5 例 DLT，下限约 0.418。$\phi_T=0.30$ 时，两种情形分别应如何处理？这说明了什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>3/6：下限 0.153 < 0.30，不满足停止条件；继续试验（或至少不因这条规则停止）。5/6：下限 0.418 > 0.30，应提前终止。</p>
+<p>这说明安全规则看的是<strong>不确定性下界</strong>，不是点估计。3/6 的点估计是 0.5，看起来「很毒」，但 6 例太少，下限只有 0.153；5/6 的点估计是 0.833，下限仍高于 0.3，证据足够强。样本量小时，点估计的波动很大；用置信区间下限可以避免「因为 2/3 例 DLT 就慌忙停止」或「因为 3/6 就继续硬推」。</p>
+<p>代价是：下限规则偏保守，可能在真正有毒的剂量上多试几例。这正是伦理与安全之间的权衡，阈值与置信水平必须在方案中预先规定。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>迟发性毒性</td>
+  <td>late-onset toxicity</td>
+  <td>DLT 在治疗后较晚才出现</td>
+</tr>
+<tr>
+  <td>剂量限制性毒性</td>
+  <td>dose-limiting toxicity (DLT)</td>
+  <td>定义剂量探索终点的毒性事件</td>
+</tr>
+<tr>
+  <td>最大耐受剂量</td>
+  <td>maximum tolerated dose (MTD)</td>
+  <td>目标毒性概率对应的剂量</td>
+</tr>
+<tr>
+  <td>评估窗</td>
+  <td>assessment window / evaluation period</td>
+  <td>$[0,\tau]$</td>
+</tr>
+<tr>
+  <td>队列间隔</td>
+  <td>interarrival time</td>
+  <td>相邻队列的时间间隔 $a$</td>
+</tr>
+<tr>
+  <td>缺失数据</td>
+  <td>missing data</td>
+  <td>决策时结局未观察到</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>missing not at random (MNAR)</td>
+  <td>缺失概率依赖未观测结局</td>
+</tr>
+<tr>
+  <td>删失</td>
+  <td>censoring</td>
+  <td>随访结束仍未观察到事件</td>
+</tr>
+<tr>
+  <td>分数化</td>
+  <td>fractional / fractionized</td>
+  <td>把删失点质量向右分配</td>
+</tr>
+<tr>
+  <td>分数化贡献</td>
+  <td>fractional contribution</td>
+  <td>$\Pr(t&lt;\tau\mid t&gt;u)$</td>
+</tr>
+<tr>
+  <td>Kaplan–Meier 估计量</td>
+  <td>Kaplan–Meier estimator</td>
+  <td>非参数生存曲线</td>
+</tr>
+<tr>
+  <td>风险集</td>
+  <td>risk set</td>
+  <td>时刻 $t$ 仍在随访的人数</td>
+</tr>
+<tr>
+  <td>剂量递增</td>
+  <td>dose escalation</td>
+  <td>升到更高剂量</td>
+</tr>
+<tr>
+  <td>剂量递减</td>
+  <td>dose de-escalation</td>
+  <td>降到更低剂量</td>
+</tr>
+<tr>
+  <td>目标毒性概率</td>
+  <td>target toxicity probability $\phi_T$</td>
+  <td>通常 0.2–0.35</td>
+</tr>
+<tr>
+  <td>递增/递减截点</td>
+  <td>escalation/de-escalation cutoffs $c_L,c_U$</td>
+  <td>决策阈值</td>
+</tr>
+<tr>
+  <td>持续重评估法</td>
+  <td>continual reassessment method (CRM)</td>
+  <td>基于模型的剂量探索</td>
+</tr>
+<tr>
+  <td>骨架</td>
+  <td>skeleton</td>
+  <td>预设的剂量-毒性概率</td>
+</tr>
+<tr>
+  <td>分数化 CRM</td>
+  <td>fractional CRM (fCRM)</td>
+  <td>用分数化数据的 CRM</td>
+</tr>
+<tr>
+  <td>时间-事件 CRM</td>
+  <td>TITE-CRM</td>
+  <td>用暴露时间加权的 CRM</td>
+</tr>
+<tr>
+  <td>伪二项似然</td>
+  <td>pseudo-binomial likelihood</td>
+  <td>TITE 的加权似然</td>
+</tr>
+<tr>
+  <td>权重函数</td>
+  <td>weight function</td>
+  <td>$w_i=u_i/\tau$ 等</td>
+</tr>
+<tr>
+  <td>EM 算法</td>
+  <td>expectation–maximization</td>
+  <td>处理缺失数据的迭代算法</td>
+</tr>
+<tr>
+  <td>E 步</td>
+  <td>E-step</td>
+  <td>计算缺失数据的条件期望</td>
+</tr>
+<tr>
+  <td>M 步</td>
+  <td>M-step</td>
+  <td>极大化填补后的似然</td>
+</tr>
+<tr>
+  <td>完全数据似然</td>
+  <td>complete-data likelihood</td>
+  <td>假设无缺失时的似然</td>
+</tr>
+<tr>
+  <td>离散风险</td>
+  <td>discrete hazard</td>
+  <td>$\lambda_k=\Pr(t=\tau_k\mid t\ge\tau_k)$</td>
+</tr>
+<tr>
+  <td>模型选择</td>
+  <td>model selection</td>
+  <td>AIC/BIC 选一个模型</td>
+</tr>
+<tr>
+  <td>模型平均</td>
+  <td>model averaging</td>
+  <td>按权重平均多个模型</td>
+</tr>
+<tr>
+  <td>赤池信息准则</td>
+  <td>AIC</td>
+  <td>$-2\log L+2\nu$</td>
+</tr>
+<tr>
+  <td>贝叶斯信息准则</td>
+  <td>BIC</td>
+  <td>$-2\log L+\nu\log n$</td>
+</tr>
+<tr>
+  <td>数据增广</td>
+  <td>data augmentation</td>
+  <td>把缺失值当参数抽样</td>
+</tr>
+<tr>
+  <td>提前停止</td>
+  <td>early stopping</td>
+  <td>安全性或无效性终止</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把缺失当无毒。</strong> 这会在「随访短、尚未出事」的患者身上系统性低估毒性，导致剂量递增过激。</li>
+<li><strong>把缺失当随机。</strong> 缺失概率依赖 $t_i$，而 $t_i$ 又决定 $Y_i$；这是 MNAR，不是 MCAR。</li>
+<li><strong>以为 $\tau/a$ 越大缺失无限增加。</strong> 缺失比例会饱和；真正的驱动因素是 $p_T$ 与 $\tau$。</li>
+<li><strong>分数化时把 $\hat y$ 当成 1。</strong> 它是条件概率，随访越长越接近 0；$u=\tau$ 时为 0。</li>
+<li><strong>分数化时忘记 $\hat S(\tau)$。</strong> 分子是 $S(u)-S(\tau)$，不是 $S(u)$；否则会把「窗口外」的毒性也算进来。</li>
+<li><strong>KM 风险集算错。</strong> 事件时刻的风险集包括该时刻仍在随访的所有人（含随后删失者）；ties 要按组处理。</li>
+<li><strong>3+3 的预阶段被忽略。</strong> 分数化算法在首例 DLT 之后才启动；没有预阶段，早期 KM 可能没有事件支撑。</li>
+<li><strong>把 fCRM 的分数化似然当成完整似然。</strong> 它把 $\hat y_i$ 当二项观测，是拟似然；严格缺失推断要用 EM 或数据增广。</li>
+<li><strong>TITE 权重方向记反。</strong> $w_i=u_i/\tau$ 随随访增加；分数化 $\hat y_i$ 随随访下降。两者回答不同问题。</li>
+<li><strong>TITE 的「无毒」贡献写成 $1-\pi$。</strong> 应为 $1-w_i\pi$；权重乘在 $\pi$ 上，不是乘在 $1-\pi$ 上。</li>
+<li><strong>EM 的 E 步漏掉「活过 $u$」的条件。</strong> 分子要乘 $\prod_{k:\tau_k&lt;u}(1-\lambda_k)$，分母要加无毒项。</li>
+<li><strong>EM 的 M 步分母只算事件。</strong> 还要加上删失区间的 $\sum\hat y_i$；否则风险集被低估。</li>
+<li><strong>$\lambda_3=1$ 被当成模型错误。</strong> 这是尾部无风险集的边界行为；需要平滑/截断，不是「100% 毒性」。</li>
+<li><strong>AIC 权重不归一化。</strong> 权重要对所有候选模型求和归一；只算 $e^{-AIC/2}$ 会得到无意义的数。</li>
+<li><strong>以为多骨架一定稳健。</strong> 如果所有骨架都偏离真实曲线，模型选择/平均也会失败；稳健性来自「集合里有一套好骨架」。</li>
+<li><strong>把试验时长直接横向比较。</strong> 不同文献对时长的定义不同（是否含最后队列的 $\tau$）；先看定义再比数值。</li>
+<li><strong>提前停止只看点估计。</strong> 应看置信区间下限；小样本的点估计波动很大。</li>
+</ul>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>问题</th>
+  <th>本讲处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>译本页眉，全章</td>
+  <td>「原书第 265–282 页」是 PDF 物理页，不是印刷页；本章偏移 +12。</td>
+  <td>引用一律用印刷页（253–270），开头说明换算。</td>
+</tr>
+<tr>
+  <td>表 8.1，印刷页 259</td>
+  <td>表格把「真实 $p_j$」「f3+3t 选中率」「# Patients」「3+3t 选中率」等行交错排列，行标签只写一次，容易把患者数行误读成选中率。</td>
+  <td>重排为「设计 × 情形」的 9 行表，每个设计单独列选中率、DLT、患者数、时长。</td>
+</tr>
+<tr>
+  <td>表 8.1，印刷页 259</td>
+  <td>「试验时长」的定义未说明；f3+3t 20.4 个月与 3+3t 35.4 个月的差异依赖「是否等待每个队列的 $\tau$」这一口径。</td>
+  <td>在 8.2.3 明确标注定义不明，并给出一种可能的解释；不把绝对月数当作可跨文献比较的量。</td>
+</tr>
+<tr>
+  <td>§8.3，印刷页 260</td>
+  <td>分数化 CRM 的先验只写「零均值正态」，未写方差；不同方差会改变后验与剂量选择。</td>
+  <td>本讲示例取 $\sigma=1$，并注明原书未指定；复现时需做敏感性分析。</td>
+</tr>
+<tr>
+  <td>§8.4.2，印刷页 262</td>
+  <td>图 8.3 的文字只说「fCRM 比 TITE-CRM 高 10%」，没有给具体选中率与情境细节。</td>
+  <td>只转述定性结论；不编造具体百分比。</td>
+</tr>
+<tr>
+  <td>§8.5.1，印刷页 264</td>
+  <td>EM 的离散风险定义在「互异事件时刻」上，但尾部 $\lambda_K$ 可能为 1（无后续风险集），书中未讨论。</td>
+  <td>在 8.5.1 的数值示例中展示 $\lambda_3=1$，并说明这是边界行为，需要平滑/截断。</td>
+</tr>
+<tr>
+  <td>§8.5.2，印刷页 265</td>
+  <td>AIC/BIC 公式中的 $\nu$ 对「单参数 CRM」应为 1，但书中未说明多骨架模型选择时 $\nu$ 是否变化。</td>
+  <td>按单参数 CRM 处理，$\nu=1$；多骨架时把每个骨架当作独立模型比较，并在复现记录中注明。</td>
+</tr>
+<tr>
+  <td>图 8.3/8.5，印刷页 262/268</td>
+  <td>图形为位图，柱高无法逐格读取；正文只给相对比较。</td>
+  <td>不逐柱转录；只引用正文明确给出的相对结论（如「高 10%」「37→21 个月」）。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="复现记录">复现记录</h2>
+<h3 id="环境与方法">环境与方法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>日期</td>
+  <td>2026-11-06</td>
+</tr>
+<tr>
+  <td>R 版本</td>
+  <td>R version 4.6.0 (2026-04-24)</td>
+</tr>
+<tr>
+  <td>平台</td>
+  <td>macOS（darwin 27.0.0），zsh</td>
+</tr>
+<tr>
+  <td>脚本</td>
+  <td><code>code/chapter-08.R</code></td>
+</tr>
+<tr>
+  <td>依赖</td>
+  <td>仅 base R；未使用 <code>survival</code>、<code>dfcrm</code>、<code>TrialDesign</code> 等包</td>
+</tr>
+<tr>
+  <td>运行命令</td>
+  <td><code>Rscript code/chapter-08.R</code></td>
+</tr>
+<tr>
+  <td>运行时长</td>
+  <td><strong>0.023 s</strong>（脚本自报）</td>
+</tr>
+<tr>
+  <td>随机种子</td>
+  <td><code>set.seed(20260801)</code>（本脚本无随机模拟，固定种子仅为可复现）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="复现结果">复现结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>原书</th>
+  <th>本次运行</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>表 8.1 情形 1 的 $\lambda_j$</td>
+  <td>未给</td>
+  <td>0.0242, 0.0426, 0.0621, 0.1189, 0.1993, 0.3054</td>
+  <td>由 $p_j=1-e^{-\lambda_j\tau}$ 反算</td>
+</tr>
+<tr>
+  <td>表 8.1 情形 2 的 $\lambda_j$</td>
+  <td>未给</td>
+  <td>0.0136, 0.0278, 0.0426, 0.0542, 0.1189, 0.2310</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>表 8.1 情形 3 的 $\lambda_j$</td>
+  <td>未给</td>
+  <td>0.0744, 0.1189, 0.1993, 0.2662, 0.3054, 0.4013</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>分数化贡献（$u=0,1,2,3$）</td>
+  <td>未给数值</td>
+  <td>0.300, 0.212, 0.112, 0</td>
+  <td>指数解析式</td>
+</tr>
+<tr>
+  <td>KM 案例 $\hat p_j$</td>
+  <td>未给</td>
+  <td>0.4444（朴素 0.3333）</td>
+  <td>教学构造</td>
+</tr>
+<tr>
+  <td>KM 案例决策</td>
+  <td>未给</td>
+  <td>分数化递减；朴素留原剂量</td>
+  <td>教学构造</td>
+</tr>
+<tr>
+  <td>TITE 权重与分数化对比</td>
+  <td>未给数值</td>
+  <td>见 8.4.2 图 8.3</td>
+  <td>解析计算</td>
+</tr>
+<tr>
+  <td>EM E 步 $\hat y$</td>
+  <td>未给</td>
+  <td>0.2784</td>
+  <td>公式复算</td>
+</tr>
+<tr>
+  <td>EM M 步 $\lambda$</td>
+  <td>未给</td>
+  <td>0.4255, 0.4545, 1.0000</td>
+  <td>公式复算</td>
+</tr>
+<tr>
+  <td>表 8.2 四情形</td>
+  <td>有</td>
+  <td>逐格转录</td>
+  <td>一致</td>
+</tr>
+<tr>
+  <td>三套骨架</td>
+  <td>有</td>
+  <td>逐格转录</td>
+  <td>一致</td>
+</tr>
+<tr>
+  <td>表 8.1 三设计比较</td>
+  <td>有（10,000 次模拟）</td>
+  <td>未重跑；逐格转录</td>
+  <td>仅转录，未独立复现</td>
+</tr>
+<tr>
+  <td>图 8.3/8.5</td>
+  <td>有（位图）</td>
+  <td>未逐柱转录</td>
+  <td>只引用正文相对结论</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="原始输出摘录">原始输出摘录</h3>
+<pre><code>R version: R version 4.6.0 (2026-04-24)
+Start: 2026-11-06 10:29:41
+
+== 8.2 分数化贡献（p_T = 0.30, tau = 3） ==
+u = 0.0 个月：S(u) = 1.0000，y_hat = 0.3000
+u = 0.5 个月：S(u) = 0.9423，y_hat = 0.2571
+u = 1.0 个月：S(u) = 0.8879，y_hat = 0.2116
+u = 1.5 个月：S(u) = 0.8367，y_hat = 0.1633
+u = 2.0 个月：S(u) = 0.7884，y_hat = 0.1121
+u = 2.5 个月：S(u) = 0.7429，y_hat = 0.0577
+u = 3.0 个月：S(u) = 0.7000，y_hat = 0.0000
+
+== 8.2 案例：6 位患者的 KM 分数化 ==
+KM: S(3) = 0.5556
+id time event S(u) y_hat
+ 1  0.5  1   1.0000  1
+ 2  1.2  1   1.0000  1
+ 3  1.0  0   0.8333  0.3333
+ 4  2.0  0   0.5556  0.0000
+ 5  3.0  0   0.5556  0
+ 6  0.8  0   0.8333  0.3333
+p_hat fractional = 0.4444; naive = 0.3333
+decision: fractional de-escalate; naive stay (cL=0.2, cU=0.4)
+
+== 8.4 TITE 权重 w = u/tau 与分数化 y_hat（p_T = 0.30） ==
+u/tau   w_TITE   y_frac
+0.00    0.000    0.300
+0.25    0.250    0.235
+0.50    0.500    0.163
+0.75    0.750    0.085
+1.00    1.000    0.000
+
+== 8.5 EM 示例 ==
+E-step: pi=0.30, u=1.5, prod=0.900 -&gt; y_hat=0.2784
+M-step: d = 2,1,1 ; sum y_hat in C = 0.5,0.2,0
+lambda_new = 0.4255 0.4545 1.0000
+
+Runtime: 0.023 s
+</code></pre>
+<h3 id="未复现与差异">未复现与差异</h3>
+<ul>
+<li><strong>表 8.1 的三设计模拟</strong>：本讲没有重跑 10,000 次 f3+3t/3+3t/3+3 比较；表中的选中率、患者数、DLT、时长均为逐格转录。复现它需要完整实现三套设计、KM 分数化与等待规则，工作量较大；本讲的 R 脚本只复算参数与分数化贡献。</li>
+<li><strong>图 8.3/8.5</strong>：原书为位图，柱高无法可靠读取；本讲只引用正文明确给出的相对结论（「fCRM 比 TITE-CRM 高 10%」「37→21 个月」），没有编造逐柱数值。</li>
+<li><strong>EM-CRM 的完整模拟</strong>：本讲只实现 E 步/M 步的数值示例，没有实现 10,000 次剂量探索模拟；因此不能声称复现了图 8.5 的选中率。</li>
+<li><strong>KM 案例</strong>：6 位患者的数据是教学构造，不是原书数据；KM 曲线与分数化贡献可手算，但与书中的任何表无关。</li>
+<li><strong>先验方差</strong>：分数化 CRM 与 EM-CRM 的先验方差原书未指定；本讲示例取 $\sigma=1$，不同取值会改变后验，需做敏感性分析。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出迟发性毒性下缺失指示 $M_i$ 的条件，并解释为什么是 MNAR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 $\tau/a$ 估算决策时刻的平均缺失比例，并说明为什么它会饱和。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出五条处理路线及各自的假设与代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导分数化贡献 $\Pr(t&lt;\tau\mid t&gt;u)$，并用指数模型算数值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 KM 曲线计算删失患者的 $\hat y_i$，并注意风险集与 $\hat S(\tau)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出分数化 $3+3$ 的算法，包括预阶段、$c_L,c_U$ 与 MTD 选择。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能读懂表 8.1，并解释 f3+3t 与 3+3t 的取舍。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 CRM 工作模型 $\pi_j(\alpha)=p_j^{\exp(\alpha)}$ 与分数化 CRM 的似然。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 fCRM 的分数化似然为什么是拟似然而不是完整似然。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 TITE-CRM 的伪二项似然与权重 $w_i=u_i/\tau$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说清分数化 $\hat y$ 与 TITE 权重为什么方向相反。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 EM-CRM 的缺失指示、完全数据似然、E 步与 M 步。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能手算一个 E 步 $\hat y$ 与一个 M 步 $\lambda$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $\lambda_K=1$ 的边界含义，以及为什么需要平滑。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 AIC/BIC 做模型选择，并用平滑 AIC 权重做模型平均。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出多骨架稳健性的前提（集合里至少有一套好骨架）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 EM-CRM 的剂量探索算法与 90% CI 提前停止规则。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能比较 f3+3t、3+3t、3+3、fCRM、TITE-CRM、EM-CRM 的优缺点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为一个具体的延迟毒性试验选择设计，并说明缺失处理与敏感性分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出「把缺失当无毒」「把 TITE 权重方向记反」「AIC 权重不归一」等常见错误。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="09-drug-combination.html">第 9 章　药物联合试验</a> —— 从「单一药物的剂量」转向「两种药物的组合」：在二维剂量平面上，如何用序贯探索、Copula 回归与潜在列联表找到最优组合。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="07-adaptive-randomization.html"><span>上一章</span>7 · 自适应随机化</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>9 · 药物联合（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Guosheng Yin，
+      <em>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods</em>（Wiley，2012，Wiley Series in Probability and Statistics；ISBN 978-0-470-58171-1）编写。
+      中文讲解、交互图、模拟与练习为教学增补。原书采取务实的双视角：早期试验多用贝叶斯自适应设计，确证性试验仍以频率学派的错误率控制为主；
+      <strong>教程把两条路线并列讲，逐处标明作者立场、领域共识与教学补充</strong>。
+      书中的案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

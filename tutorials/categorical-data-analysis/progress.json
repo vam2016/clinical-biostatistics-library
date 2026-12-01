@@ -1,0 +1,111 @@
+{
+  "book": "An Introduction to Categorical Data Analysis",
+  "edition": "Third Edition, Wiley, 2019",
+  "last_material_generated": "2026-11-20",
+  "next_chapter_to_generate": null,
+  "chapters": {
+    "1": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": []
+    },
+    "2": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 02-contingency-tables.md；R 脚本 code/chapter-02.R 实跑；4 张自绘图；10 道练习。"
+    },
+    "3": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 03-glm.md；R 脚本 code/chapter-03.R 实跑（含手写 IRLS）；4 张自绘图；10 道练习。"
+    },
+    "4": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 04-logistic-regression.md；R 脚本 code/chapter-04.R 实跑（mfx 与 pROC 本次从 CRAN 安装并复核）；4 张自绘图；11 道练习。"
+    },
+    "5": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 05-model-building.md；R 脚本 code/chapter-05.R 实跑（brglm2、logistf、profileModel、MCMCpack、detectseparation 本次从 CRAN 安装）；8 张自绘图；12 道练习。原书习题 5.2/5.3/5.10/5.13/5.17 依赖已失效的网站数据，未伪造输出。"
+    },
+    "6": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 06-multicategory-logit.md；R 脚本 code/chapter-06.R 实跑（VGAM 1.1.14 本次从 CRAN 安装；MASS、nnet 自带）；4 张自绘图；15 道练习。表 6.1–6.5、6.9 按 PDF 转录，表 6.5 用 brglm2::alligators 核对；Mental 数据（40 行）本机不可得，6.3.4–6.3.9 数值只引用原书输出，未冒充复算。"
+    },
+    "7": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 07-loglinear.md；R 脚本 code/chapter-07.R 实跑（MASS、car、MCMCpack 本机已有）；4 张自绘图；17 道练习。表 7.1、7.5、7.8、7.10、7.11 按 PDF 转录并逐格核对（表 7.1 与 7.8 合计均为 2276，表 7.11 死亡 353、风险月数 3475）；表 7.9 的模型标签与偏差不符：复算表明 15.78 对应去掉 CG、19.91 对应去掉 GM，正文的 CR/MR 顺序随之错位，已在讲稿「原书问题记录」与练习 7.11 中说明。7.6.4 鲎数据本机不可得，只引用原书输出；负二项部分用标注「教学构造」的模拟演示。"
+    },
+    "8": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 08-matched-pairs.md；R 脚本 code/chapter-08.R 实跑；表 8.1/8.3/8.5/8.6/8.7/8.8 按 PDF 转录并核对总和（1144、203、541、1230、118）；McNemar 2.6151（精确二项 P=0.1204）、比例差 SE 0.01350、聚类稳健 marginal logit 0.10353（SE 0.06401）、条件 logistic OR 1.2336、对称 22.47293、QS 9.974047、有序 QS 4.413875（β 2.3936）、QI 13.17806、BT 4.395812（Djokovic 1.1761/Federer 1.1358）、未加权 κ 0.4930/二次加权 0.7838 均复算一致；multgee、BradleyTerry2、psych 本机未安装，稳健 SE 用 sandwich::vcovCL 代替并已在正文标注；表 8.7 准对称拟合落在边界（偏差 1.0，零格导致 ±∞ 系数）。2 张自绘图；14 道练习。"
+    },
+    "9": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 09-marginal-models.md；code/chapter-09.R 实跑（R 4.6.0，geepack/gee/multgee 本次从 CRAN 安装）；表 9.1（1850 人/5550 观测）、9.2（239 人）、9.3、9.4（537 人）按 PDF 转录核对；naive sit1 0.14935(0.06585)、robust 0.02974、exchangeable α=0.8173、Wald 26.0171(df2)、交互 1.0951(df2,P=0.578)；失眠 multgee 1.038/0.034/0.708(SE 0.244)、朴素交互 SE 0.334、边际均值 49.96/50.33 与差 22.18/12.96；呼吸道 −0.293/2.211/0.296/−0.243(偏差3.1186, LR prev 192.331, s 3.546, t 6.649)；Insomnia2 累积 logit 0.8847(0.2456)、initial −0.0421；3 张自绘图；14 道练习；mice 未安装，9.5.2 只讲原理。"
+    },
+    "10": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 10-glmm.md；code/chapter-10.R 实跑（lme4/ordinal 本机已有，poLCA 本次从 CRAN 安装）。表 10.1（1144）、10.2（20 人，合计 222/293）、10.7（118 张、20 个非空格）按 PDF 转录核对。环境配对 GLMM β=0.210 (SE 0.130)、σ=2.854；罚球 α=1.174 (0.181)、σ=0.4251，拟合比例范围 0.659–0.809（书 0.66–0.81），平均绝对距离 0.0655（书 0.065）；堕胎 GLMM 0.8348/0.2924/0.0126、σ=8.746，1595 人三题全同；失眠 clmm occasion −1.60158、treat −0.05785、交互 −1.08129（SE 0.38045）、σ=1.905，初始-随访相关 0.443；poLCA q=1/2/3 的 G2=476.781/62.365/15.262、AIC 1062.93/664.51/633.41 与书一致，三类别比例 0.445/0.182/0.374。表 10.5 的 41 项 Ulcers 数据与表 10.6 的 1600 行 Smoking 数据本机不可得，只引用原书并标注；表 10.2 的 y 由 p×T 重构，个别可能±1。发现书中罚球 LR「P=0.21」与半卡方 0.105 的指代混乱，已写入问题记录。5 张自绘图；14 道练习。"
+    },
+    "11": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "讲稿 11-classification-smoothing.md；R 脚本 code/chapter-11.R 实跑（gam、rpart.plot、gplots 本次从 CRAN 安装；glmbb::crabs 提供 173 行螃蟹数据）。已逐位复现：LDA 0.429035/−0.551714、LPM −1.236/0.081/−0.104、0.6148、留一 CV 表 72/39/19/43、0.665；图 11.1 四问计数 78/95、7/88、37/41、8/33 与灵敏度 0.865/特异度 0.597；选举相异度 6、0、2.8 与两簇解、合并高度；FDR j*=4 与 Bonferroni 3。不可得数据：原书 Kyphosis.dat（n=40）用 gam::kyphosis（n=81）同构演示并标注；Students.dat 与 Elections2.dat 完整版不可得，lasso 用教学构造数据、选举仅用表 11.3 十四州。rpart 第三层切点 25.75 vs 书中 25.55 的差异已记入问题记录。5 张自绘图，14 道练习。"
+    },
+    "12": {
+      "status": "material_ready",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": [],
+      "mastery_evidence": [],
+      "notes": "历史章讲稿 12-history.md；code/chapter-12.R 实跑（R 4.6.0）。本章原书无数据集、无公式编号、无图，故全部图形标「教学构造」：12.1 时间线（19 个节点按原书叙述）、12.2 自由度公式、12.3 Simpson 悖论。教学复算：r2dtable 生成 11,688 张 2×2 表，边际 5/10/20/50/100 的平均 X² 为 1.125/1.050/1.036/1.007/1.031，接近 df=1 而远离 Pearson 的 3；无法逐位复现原书 1.00001，已注明。肾结石表（Charig et al. 1986）分层 OR 2.08/1.23、合并 OR 0.75，Fisher 条件 OR 2.0733/1.2284/0.7487 与 P 0.1266/0.4786/0.154 本机实算；该数据不是原书数据。Fisher 精确检验（1934）、品茶实验（1935）、11,688 表（1926）、Mendel P=0.99996 均按原书叙述，未独立核对史料。3 张自绘图；10 道练习。"
+    }
+  },
+  "appendix": {
+    "status": "material_ready",
+    "studied_on": null,
+    "answers": null,
+    "weak_points": [],
+    "mastery_evidence": [],
+    "notes": "软件附录讲稿 appendix-software.md；code/appendix.R 实跑（R 4.6.0）。R 结果：品茶表 fisher.test 样本 OR 9、条件 MLE 6.4083、95% CI [0.2117, 621.93]、P=0.4857；卡方 X²=2、P=0.1573；9/10 的 Wilson [0.596,0.982]、AC [0.574,1.004]、Jeffreys [0.6187,0.9888]、精确 [0.5550,0.9975]；政党表 X²=12.569、df=2、P=0.001865、标准化残差 3.272/-2.499/-1.032。SAS 表 A.1–A.22、Stata 命令、SPSS 菜单按原书印刷页 331–348 转录，本机未装 SAS/Stata/SPSS，未运行，讲稿已声明。原书附录数据多为带省略号片段，不能直接运行。3 张自绘图；10 道练习。"
+  }
+}

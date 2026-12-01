@@ -1,0 +1,173 @@
+[
+  {
+    "num": "00",
+    "file": "00-plan.html",
+    "src": "00-plan.md",
+    "title": "学习规划与工作流",
+    "short": "规划与工作流",
+    "part": "开始",
+    "subtitle": "这本书怎么读、教程怎么用、每一步产出什么"
+  },
+  {
+    "num": "01",
+    "file": "01-introduction.html",
+    "src": "01-introduction.md",
+    "title": "第 1 章　生存分析导论",
+    "short": "1 · 生存分析导论",
+    "part": "第一部分　基础",
+    "subtitle": "删失、风险函数与生存数据的三张面孔"
+  },
+  {
+    "num": "02",
+    "file": "02-nonparametric.html",
+    "src": "02-nonparametric.md",
+    "title": "第 2 章　非参数方法",
+    "short": "2 · 非参数方法",
+    "part": "第一部分　基础",
+    "subtitle": "Kaplan-Meier、Greenwood、log-rank 与分层检验"
+  },
+  {
+    "num": "03",
+    "file": "03-cox.html",
+    "src": "03-cox.md",
+    "title": "第 3 章　Cox 回归模型",
+    "short": "3 · Cox 回归模型",
+    "part": "第二部分　半参数模型",
+    "subtitle": "偏似然、风险比与模型选择"
+  },
+  {
+    "num": "04",
+    "file": "04-cox-check.html",
+    "src": "04-cox-check.md",
+    "title": "第 4 章　Cox 模型的检验",
+    "short": "4 · Cox 模型检验",
+    "part": "第二部分　半参数模型",
+    "subtitle": "残差、影响点与比例风险假定"
+  },
+  {
+    "num": "05",
+    "file": "05-parametric.html",
+    "src": "05-parametric.md",
+    "title": "第 5 章　参数回归模型",
+    "short": "5 · 参数回归模型",
+    "part": "第三部分　参数模型",
+    "subtitle": "指数、Weibull、AFT 与比例优势"
+  },
+  {
+    "num": "06",
+    "file": "06-flexible.html",
+    "src": "06-flexible.md",
+    "title": "第 6 章　灵活参数模型",
+    "short": "6 · 灵活参数模型",
+    "part": "第三部分　参数模型",
+    "subtitle": "分段指数、B 样条与限制性立方样条"
+  },
+  {
+    "num": "07",
+    "file": "07-parametric-check.html",
+    "src": "07-parametric-check.md",
+    "title": "第 7 章　参数模型的检验",
+    "short": "7 · 参数模型检验",
+    "part": "第三部分　参数模型",
+    "subtitle": "标准化残差与拟合优度"
+  },
+  {
+    "num": "08",
+    "file": "08-time-dependent.html",
+    "src": "08-time-dependent.md",
+    "title": "第 8 章　时变变量",
+    "short": "8 · 时变变量",
+    "part": "第四部分　模型扩展",
+    "subtitle": "时变系数、计数过程格式与联合模型"
+  },
+  {
+    "num": "09",
+    "file": "09-interval.html",
+    "src": "09-interval.md",
+    "title": "第 9 章　区间删失数据",
+    "short": "9 · 区间删失",
+    "part": "第四部分　模型扩展",
+    "subtitle": "Turnbull 算法、现况数据与区间删失回归"
+  },
+  {
+    "num": "10",
+    "file": "10-frailty.html",
+    "src": "10-frailty.md",
+    "title": "第 10 章　脆弱性模型",
+    "short": "10 · 脆弱性模型",
+    "part": "第四部分　模型扩展",
+    "subtitle": "随机效应、gamma 与 lognormal 脆弱性"
+  },
+  {
+    "num": "11",
+    "file": "11-nph.html",
+    "src": "11-nph.md",
+    "title": "第 11 章　非比例风险与机构比较",
+    "short": "11 · 非比例风险",
+    "part": "第四部分　模型扩展",
+    "subtitle": "分层模型、限制平均生存时间与 RAFR"
+  },
+  {
+    "num": "12",
+    "file": "12-competing.html",
+    "src": "12-competing.md",
+    "title": "第 12 章　竞争风险",
+    "short": "12 · 竞争风险",
+    "part": "第五部分　特殊结局",
+    "subtitle": "病因特异性风险、累积发病率与 Fine-Gray"
+  },
+  {
+    "num": "13",
+    "file": "13-multiple.html",
+    "src": "13-multiple.md",
+    "title": "第 13 章　多重事件与事件史",
+    "short": "13 · 多重事件",
+    "part": "第五部分　特殊结局",
+    "subtitle": "计数过程、复发事件与多状态模型"
+  },
+  {
+    "num": "14",
+    "file": "14-dependent.html",
+    "src": "14-dependent.md",
+    "title": "第 14 章　依赖性删失",
+    "short": "14 · 依赖性删失",
+    "part": "第五部分　特殊结局",
+    "subtitle": "敏感性分析与 Copula 方法"
+  },
+  {
+    "num": "15",
+    "file": "15-sample-size.html",
+    "src": "15-sample-size.md",
+    "title": "第 15 章　样本量",
+    "short": "15 · 样本量",
+    "part": "第六部分　设计与推断",
+    "subtitle": "事件数、招募期与随访期"
+  },
+  {
+    "num": "16",
+    "file": "16-bayesian.html",
+    "src": "16-bayesian.md",
+    "title": "第 16 章　贝叶斯生存分析",
+    "short": "16 · 贝叶斯方法",
+    "part": "第六部分　设计与推断",
+    "subtitle": "先验、MCMC、预测分布与 DIC/WAIC"
+  },
+  {
+    "num": "17",
+    "file": "17-r.html",
+    "src": "17-r.md",
+    "title": "第 17 章　用 R 做生存分析",
+    "short": "17 · R 实战",
+    "part": "第七部分　落地",
+    "subtitle": "从读入数据到完整分析报告"
+  },
+  {
+    "num": "18",
+    "file": "18-appendix.html",
+    "src": "18-appendix.md",
+    "title": "附录　极大似然与全书速查",
+    "short": "附录 · 速查",
+    "part": "第七部分　落地",
+    "subtitle": "似然推断、公式总表与术语中英对照"
+  }
+]

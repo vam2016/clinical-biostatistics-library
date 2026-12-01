@@ -1,0 +1,39 @@
+R 4.6.0 survival 3.8.6 
+Teaching high-dimensional dataset: 120 training, 240 independent test, 240 genes, 30 weak conditional signals; clinical age unpenalized.
+Training/test events 58 131 
+      method lambda selected_genes conditional_TP conditional_FP conditional_FN     test_C test_Brier3  max_fold_KKT
+Lasso  Lasso    0.1             17              6             11             24 0.74441973  0.17973366 9.9853364e-06
+Ridge  Ridge    0.8            240             30            210              0 0.73383680  0.18779340 9.9843281e-06
+          final_KKT
+Lasso 8.9487157e-07
+Ridge 4.5652276e-07
+Four-fold CVPL is full-minus-training risk-set loglikelihood, not held-out-only partial likelihood.
+Gaussian suppressor, true conditional coefficients 1,-.8; marginal X2 independent of event time.
+        model  coefficient          SE              P
+1 Marginal_X1  0.307866461 0.025280448  4.0691405e-34
+2 Marginal_X2 -0.021950685 0.024779522  3.7570390e-01
+3    Joint_X1  0.984756062 0.044297743 1.7461424e-109
+4    Joint_X2 -0.814027495 0.043310651  8.2842492e-79
+  index     p bonferroni  holm hochberg hommel          BH          BY
+1     1 0.001      0.008 0.008    0.008  0.008 0.008000000 0.021742857
+2     2 0.008      0.064 0.056    0.050  0.040 0.020000000 0.054357143
+3     3 0.009      0.072 0.056    0.050  0.045 0.020000000 0.054357143
+4     4 0.010      0.080 0.056    0.050  0.050 0.020000000 0.054357143
+5     5 0.020      0.160 0.080    0.080  0.060 0.032000000 0.086971429
+6     6 0.030      0.240 0.090    0.080  0.060 0.040000000 0.108714286
+7     7 0.040      0.320 0.090    0.080  0.080 0.045714286 0.124244898
+8     8 0.900      1.000 0.900    0.900  0.900 0.900000000 1.000000000
+      set     method size true_lower false_upper
+1  first2      simes    2          2           0
+2  first2 bonferroni    2          1           1
+3  first4      simes    4          4           0
+4  first4 bonferroni    4          1           3
+5  first6      simes    6          4           2
+6  first6 bonferroni    6          1           5
+7     all      simes    8          4           4
+8     all bonferroni    8          1           7
+9  custom      simes    3          2           1
+10 custom bonferroni    3          1           2
+All 255 intersections enumerated. Singleton closed p matches Hommel / Holm <1e-12.
+2000 independent-p teaching repetitions, BH q=.05: empirical FDR 0.041921911 Monte Carlo SE 0.001366282 FWER 0.367  fraction FDP>.05 0.367 
+No original Van de Vijver data refit. No penalized, glmnet, cherry or hommel package executed. All data constructed.

@@ -1,0 +1,2032 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章　各阶段规模不同的设计 · 成组序贯与确证性自适应设计</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/gsdesign.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">GS</span>
+    <span class="brand-text">成组序贯与确证性自适应设计<small>Group Sequential and Confirmatory Adaptive Designs in Clinical Trials — Wassmer &amp; Brannath (2e, 2025)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　成组序贯设计 · 第 03 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#3-1-把等规模边界用到不等规模阶段">3.1　把等规模边界用到不等规模阶段</a><a class="toc-l3" href="#3-1-1-信息分数-唯一的依赖">3.1.1 信息分数：唯一的依赖</a><a class="toc-l3" href="#3-1-2-pocock-的稳健性经验">3.1.2 Pocock 的稳健性经验</a><a class="toc-l3" href="#3-1-3-最坏情形-slepian-与-šidák-上界">3.1.3 最坏情形：Slepian 与 Šidák 上界</a><a class="toc-l3" href="#3-1-4-一个常被忽略的细节-最坏情形不是-上界估计">3.1.4 一个常被忽略的细节：最坏情形不是「上界估计」</a><a class="toc-l2" href="#3-2-事先固定的样本量">3.2　事先固定的样本量</a><a class="toc-l3" href="#3-2-1-delta-类的两种版本">3.2.1 $\Delta$ 类的两种版本</a><a class="toc-l3" href="#3-2-2-样本量与最优信息分数">3.2.2 样本量与最优信息分数</a><a class="toc-l2" href="#3-3-α-消耗函数进路">3.3　α 消耗函数进路</a><a class="toc-l3" href="#3-3-1-定义-把-alpha-当预算-按信息花">3.3.1 定义：把 $\alpha$ 当预算，按信息花</a><a class="toc-l3" href="#3-3-2-常用的四族消耗函数">3.3.2 常用的四族消耗函数</a><a class="toc-l3" href="#3-3-3-逐阶段计算-一个完整例子">3.3.3 逐阶段计算：一个完整例子</a><a class="toc-l3" href="#3-3-4-随机超量与欠量-重新标定信息分数">3.3.4 随机超量与欠量：重新标定信息分数</a><a class="toc-l3" href="#3-3-5-与固定设计的关系-以及规划阶段的样本量">3.3.5 与固定设计的关系，以及规划阶段的样本量</a><a class="toc-l2" href="#3-4-α-与-β-消耗函数-无效边界">3.4　α 与 β 消耗函数：无效边界</a><a class="toc-l3" href="#3-4-1-框架-同时给两类错误记账">3.4.1 框架：同时给两类错误记账</a><a class="toc-l3" href="#3-4-2-三阶段-kim-demets-gamma-2-例子">3.4.2 三阶段 Kim–DeMets $\gamma=2$ 例子</a><a class="toc-l3" href="#3-4-3-实际信息分数偏离计划时">3.4.3 实际信息分数偏离计划时</a><a class="toc-l3" href="#3-4-4-双侧情形的一个技术细节">3.4.4 双侧情形的一个技术细节</a><a class="toc-l2" href="#3-5-延迟应答设计">3.5　延迟应答设计</a><a class="toc-l3" href="#3-5-1-管线信息与两段式结构">3.5.1 管线信息与两段式结构</a><a class="toc-l3" href="#3-5-2-三阶段例子-c-1-355-1-750">3.5.2 三阶段例子：$c=(1.355,1.750)$</a><a class="toc-l3" href="#3-5-3-另一种进路-把-c_k-固定为常规临界值">3.5.3 另一种进路：把 $c_k$ 固定为常规临界值</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补充-a-alpha-消耗函数的-预算-比喻">补充 A：$\alpha$ 消耗函数的「预算」比喻</a><a class="toc-l3" href="#补充-b-alpha_1-为什么长成-of-的样子">补充 B：$\alpha_1^*$ 为什么长成 OF 的样子</a><a class="toc-l3" href="#补充-c-最坏情形常数为什么是-精确的最坏-不是-保守估计">补充 C：最坏情形常数为什么是「精确的最坏」，不是「保守估计」</a><a class="toc-l3" href="#补充-d-非约束性到底保证了什么">补充 D：非约束性到底保证了什么</a><a class="toc-l3" href="#补充-e-翻转概率平衡的直觉">补充 E：翻转概率平衡的直觉</a><a class="toc-l2" href="#案例-3-1-事件驱动肿瘤试验的期中分析-教学构造">案例 3.1　事件驱动肿瘤试验的期中分析（教学构造）</a><a class="toc-l2" href="#交互演示">交互演示</a><a class="toc-l3" href="#教程图-3-1-alpha-消耗函数-of-型-pocock-型与幂函数族">教程图 3.1　$\alpha$ 消耗函数：OF 型、Pocock 型与幂函数族</a><a class="toc-l3" href="#教程图-3-2-固定信息分数与-alpha-消耗-三种边界并排">教程图 3.2　固定信息分数与 $\alpha$ 消耗：三种边界并排</a><a class="toc-l3" href="#教程图-3-3-约束性-非约束性与延迟应答的决策区域">教程图 3.3　约束性、非约束性与延迟应答的决策区域</a><a class="toc-l2" href="#r-复算">R 复算</a><a class="toc-l2" href="#练习-8-10-题-答案折叠">练习（8–10 题，答案折叠）</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录-第-3-章">原书问题记录（第 3 章）</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲预告">下一讲预告</a><a class="toc-l2" href="#自检">自检</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　成组序贯设计</div>
+      <h1>第 3 章　各阶段规模不同的设计</h1>
+      <p class="subtitle">把等规模边界直接用于不等规模阶段后果；预先固定样本量的设计；α 消耗函数；α 与 β 消耗函数；延迟应答设计</p>
+    </div>
+
+    <blockquote>
+<p>第 2 章的所有公式都建立在「各阶段样本量相同」上。现实中期中分析多按日历时间或累计事件数安排，阶段规模只能做到大致相等；即使方案写的是等人数，实际可分析人群也常与计划差几个百分点。本章先量化「直接沿用等规模边界」的偏差有多大，再给出三种正式解法：预先固定信息分数、$\alpha$ 消耗函数、以及同时消耗 $\alpha$ 与 $\beta$ 的无效边界设计；最后讨论入组与应答之间存在延迟的「管线受试者」设计。</p>
+<p><strong>页码说明</strong>：据 EPUB 目录，第 3 章起于印刷页 79；章末页目录未列，未用 PDF 复核。本书只有 EPUB，不做「PDF 页 = 印刷页 + 23」的换算。</p>
+<p><strong>阅读建议</strong>：3.1 是「沿用旧边界会怎样」的诊断，重点是 Slepian/Šidák 最坏情形上界；3.2 处理样本量事先固定的情形，式 (3.6)/(3.7) 的差别要能说清；3.3 是全章的核心，$\alpha$ 消耗函数的「逐阶段、只依赖已观测信息分数」性质是后面所有自适应设计的地基；3.4 的约束性/非约束性无效边界是监管最常追问的部分；3.5 的延迟应答设计较新，先抓住「先停入组、后作决策」两段式结构。全章对应原书 5 个小节、3 幅图、8 张表；本讲不逐张复制，只保留最有代表性的格点。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>写出信息分数 $t_k=\sum_{\tilde k=1}^k n_{\tilde k}/N$ 与标准化区间 $\tau_k=(t_k-t_{k-1})/t_1$，说明统计量只通过 $t_k$ 依赖各阶段样本量；</li>
+<li>写出任意信息分数下的相关结构 $\operatorname{Corr}(Z_i^*,Z_j^*)=\sqrt{t_i/t_j}$（$i&lt;j$），并解释为什么它只依赖比值；</li>
+<li>复述 Pocock 的稳健性结论，并用表 3.1 的样本量分配说明规模与效能的最大偏差；</li>
+<li>写出单侧 Slepian 上界 (3.2) 与双侧 Šidák 上界 (3.3)，说明「独立性是最坏情形」的构造 $t_k=\epsilon^{K-k}$；</li>
+<li>解释最坏情形调整常数 $\tilde c_{\mathrm{OF}},\tilde c_{\mathrm P}$ 的定义 (3.4)/(3.5)，并说明为什么它给出的检验在等距信息分数下偏保守；</li>
+<li>说出表 3.2 中 $K=5$、$\alpha=0.05$ 时 OF 与 Pocock 的最坏情形常数，并解释 OF 对调整略更敏感；</li>
+<li>区分式 (3.6) 与 (3.7) 两种固定信息分数下的 $\Delta$ 类临界值，说明 $\Delta=0.5$ 时两者重合；</li>
+<li>复算表 3.3 的四阶段最优设计：$u=(2.562,2.401,2.290,2.189)$、$\mathrm{IF}=1.103$、$n_\mathrm f=76$ 时 $N=83.8$、$n=(29.3,15.9,16.8,21.8)$、$\mathrm{ASN}=59.7$；</li>
+<li>写出 $\alpha$ 消耗函数的定义与逐阶段方程，说明 $\alpha^*(0)=0$、$\alpha^*(1)=\alpha$ 以及「只依赖已观测 $t_1,\ldots,t_k$」这一关键性质；</li>
+<li>列出 $\alpha_1^*$（OF 型）、$\alpha_2^*$（Pocock 型）、$\alpha_3^*(\gamma)$（Kim–DeMets）与 $\alpha_4^*(\upsilon)$（Hwang–Shih–DeCani）的表达式；</li>
+<li>复算 $\alpha_1^*$ 示例：$t=(0.3,0.6,1)$ 时 $u=(3.929,2.670,1.981)$；$t=(0.3,0.6,0.9,1)$ 时 $u=(3.929,2.670,2.121,2.063)$；</li>
+<li>解释超量（over-running）与欠量（under-running）的信息分数重标定，复算 $u_3'=1.989$（120 例）与 $u_3'=1.969$（80 例）；</li>
+<li>写出 $\alpha/\beta$ 消耗的接受条件 (3.8) 与约束性拒绝条件 (3.9)，并说明非约束性与约束性算法的差别；</li>
+<li>复算三阶段 Kim–DeMets $\gamma=2$ 例子：约束性 $\mathrm{IF}=1.072$、$u^0=(-0.349,0.984,2.026)$、$u^1=(2.773,2.347,2.026)$；非约束性 $\mathrm{IF}=1.093$、$u^0=(-0.330,1.010,2.062)$、$u^1=(2.773,2.347,2.062)$；</li>
+<li>描述延迟应答设计的结构：管线信息 $t_{\epsilon,k}$、入组停止边界 $(u^0_k,u^1_k)$、决策临界值 $c_k$ 与翻转概率 (3.10)/(3.11)，并复算 $c=(1.355,1.750)$。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一章把第 2 章的边界计算推广到任意信息分数。下面几项不熟，后面的数值会变成纯抄表。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>成组序贯统计量 $Z_k^*$</td>
+  <td>第 1 章 1.2 节</td>
+  <td>累积数据的标准化；等阶段规模时 $\operatorname{Corr}(Z_i^*,Z_j^*)=\sqrt{i/j}$</td>
+</tr>
+<tr>
+  <td>递归积分</td>
+  <td>第 1 章 1.4 节</td>
+  <td>把 $K$ 维正态矩形概率化为 $K-1$ 次一维积分；<code>mvtnorm::pmvnorm</code> 是同一件事的现代实现</td>
+</tr>
+<tr>
+  <td>固定样本量与膨胀因子</td>
+  <td>第 2 章 2.1.3 节</td>
+  <td>$n_\mathrm f=(z_{1-\alpha/2}+z_{1-\beta})^2/\delta^2$；$\mathrm{IF}=N/n_\mathrm f$</td>
+</tr>
+<tr>
+  <td>平均样本量</td>
+  <td>第 2 章 2.1.3 节</td>
+  <td>$\mathrm{ASN}=\sum_k n_k P(\text{到达第 }k\text{ 阶段})$，不是 $\sum_k n_k P(\text{在第 }k\text{ 阶段停止})$ 的另一种写法</td>
+</tr>
+<tr>
+  <td>Wang–Tsiatis $\Delta$ 类</td>
+  <td>第 2 章 2.1.4 节</td>
+  <td>$u_k=c\,k^{\Delta-1/2}$；$\Delta=0$ 为 OF，$\Delta=0.5$ 为 Pocock</td>
+</tr>
+<tr>
+  <td>Pampallona–Tsiatis 对称设计</td>
+  <td>第 2 章 2.2 节</td>
+  <td>同时设上拒绝边界与下接受边界，末阶段两边界相接</td>
+</tr>
+<tr>
+  <td>约束性 / 非约束性无效边界</td>
+  <td>第 2 章 2.4 节</td>
+  <td>约束性：必须遵守才保证 $\alpha$；非约束性：不遵守也不破坏 $\alpha$</td>
+</tr>
+<tr>
+  <td>二元正态矩形概率</td>
+  <td>第 1 章 1.4 节</td>
+  <td>延迟应答的翻转概率要在 $(Z_k^*,\tilde Z_k^*)$ 的二维正态上算概率</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议</strong>：先用等距四阶段的设计把 $t_k=k/4$ 代进相关矩阵，确认 $\operatorname{Corr}(Z_1^*,Z_4^*)=\sqrt{1/4}=0.5$，再读 3.1。否则「信息分数」只是一串符号，看不出它其实决定了整个相关结构。</p>
+<h2 id="3-1-把等规模边界用到不等规模阶段">3.1　把等规模边界用到不等规模阶段</h2>
+<h3 id="3-1-1-信息分数-唯一的依赖">3.1.1 信息分数：唯一的依赖</h3>
+<p>设第 $k$ 阶段新增 $n_k$ 例，最大样本量 $N=\sum_{k=1}^K n_k$。第 $k$ 阶段结束时的统计量写成</p>
+<div class="formula">\[
+Z_k^*=\frac{\sum_{\tilde k=1}^k\sqrt{n_{\tilde k}}\,Z_{\tilde k}}{\sqrt{\sum_{\tilde k=1}^k n_{\tilde k}}}
+=\frac{\sum_{\tilde k=1}^k\sqrt{t_{\tilde k}-t_{\tilde k-1}}\,Z_{\tilde k}}{\sqrt{t_k}},
+\qquad k=1,\ldots,K,
+\tag{3.1}
+\]</div>
+<p>其中</p>
+<div class="formula">\[
+t_k=\frac{\sum_{\tilde k=1}^k n_{\tilde k}}{N},\qquad t_0=0,
+\]</div>
+<p>称为第 $k$ 阶段的<strong>信息分数</strong>（information rate）。它表示「到第 $k$ 阶段为止，相对于最大样本量已获得多少信息」。在原型情形（正态、方差已知、每例贡献相同信息）里 $t_k$ 就是累积样本量比例；在事件驱动试验里它是累积事件数比例，在生存试验里也可以按信息量定义（第 5 章、第 10 章）。</p>
+<p>式 (3.1) 的关键含义是：<strong>统计量对各阶段样本量的依赖只通过 $t_1,\ldots,t_K$ 体现</strong>。给定了信息分数向量 $\boldsymbol V=(t_1,\ldots,t_K)$，就给定了 $(Z_1^*,\ldots,Z_K^*)$ 的协方差结构。事实上，$H_0$ 下</p>
+<div class="formula">\[
+\operatorname{Corr}(Z_i^*,Z_j^*)=\sqrt{\frac{t_i}{t_j}},\qquad i&lt;j,
+\tag{3.1a}
+\]</div>
+<p>只依赖两个信息分数的<strong>比值</strong>。这也解释了为什么「删掉第一次期中分析」有时几乎不改变后面的边界：剩下的阶段之间的比值没有变。</p>
+<p>有时也用相对于第一阶段长度的标准化区间</p>
+<div class="formula">\[
+\tau_k=\frac{t_k-t_{k-1}}{t_1},\qquad k=2,\ldots,K,
+\]</div>
+<p>它和样本量的关系就是 $\tau_k=n_k/n_1$。$\tau_k$ 适合描述「第 $k$ 段相当于第 1 段的多长」，$t_k$ 适合描述「到第 $k$ 段已花掉多少总信息」。本讲主要用 $t_k$。</p>
+<blockquote>
+<p><strong>小例子</strong>：四阶段、$N=80$，样本量 $(18,18,18,26)$。则 $t=(0.225,0.45,0.675,1)$，$\tau=(1,1,1,26/18)$。若仍用等规模四阶段的 OF 临界值 $(4.049,2.863,2.337,2.024)$，第一次分析的 $Z_1^*$ 实际基于 18 例而不是 20 例——这就是 3.1.2 要量化的偏差。</p>
+</blockquote>
+<h3 id="3-1-2-pocock-的稳健性经验">3.1.2 Pocock 的稳健性经验</h3>
+<p>Pocock (1977, 1982) 指出：只要各阶段样本量没有严重偏离相等，为等规模阶段设计的临界值可以直接用于不等规模情形，规模与效能的变化都很小。表 3.1 是这一结论的定量版本：$K=4$、双侧 $\alpha=0.05$、最大样本量固定为 $N=80$，标准化效应 $\delta$ 分别取 $0.317$（OF）与 $0.344$（Pocock），使得等规模 $n=(20,20,20,20)$ 时效能恰为 0.80。</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th>$n_1,n_2,n_3,n_4$</th>
+  <th style="text-align:right">OF 规模</th>
+  <th style="text-align:right">OF 效能</th>
+  <th style="text-align:right">Pocock 规模</th>
+  <th style="text-align:right">Pocock 效能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>20, 20, 20, 20</td>
+  <td style="text-align:right">0.050</td>
+  <td style="text-align:right">0.800</td>
+  <td style="text-align:right">0.050</td>
+  <td style="text-align:right">0.800</td>
+</tr>
+<tr>
+  <td>18, 18, 18, 26</td>
+  <td style="text-align:right">0.052</td>
+  <td style="text-align:right">0.801</td>
+  <td style="text-align:right">0.051</td>
+  <td style="text-align:right">0.798</td>
+</tr>
+<tr>
+  <td>16, 16, 16, 32</td>
+  <td style="text-align:right">0.053</td>
+  <td style="text-align:right">0.801</td>
+  <td style="text-align:right">0.052</td>
+  <td style="text-align:right">0.795</td>
+</tr>
+<tr>
+  <td>22, 22, 22, 14</td>
+  <td style="text-align:right">0.048</td>
+  <td style="text-align:right">0.799</td>
+  <td style="text-align:right">0.049</td>
+  <td style="text-align:right">0.802</td>
+</tr>
+<tr>
+  <td>24, 24, 22, 10</td>
+  <td style="text-align:right">0.047</td>
+  <td style="text-align:right">0.797</td>
+  <td style="text-align:right">0.047</td>
+  <td style="text-align:right">0.803</td>
+</tr>
+<tr>
+  <td>10, 10, 10, 50</td>
+  <td style="text-align:right">0.057</td>
+  <td style="text-align:right">0.801</td>
+  <td style="text-align:right">0.055</td>
+  <td style="text-align:right">0.787</td>
+</tr>
+<tr>
+  <td>40, 20, 10, 10</td>
+  <td style="text-align:right">0.046</td>
+  <td style="text-align:right">0.796</td>
+  <td style="text-align:right">0.041</td>
+  <td style="text-align:right">0.804</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>表 3.1　对各规模不同的阶段直接使用等规模 OF / Pocock 双侧边界时的规模与效能（据原书表 3.1 重排；最大样本量固定 $N=80$）</p>
+<p>读表要点：</p>
+<ol>
+<li><strong>规模的最大偏差约 $\pm0.007$（OF）与 $\pm0.009$（Pocock）。</strong> 最极端的两行是「前轻后重」的 $(10,10,10,50)$ 与「前重后轻」的 $(40,20,10,10)$：前者规模升到 0.057/0.055，后者降到 0.046/0.041。前者是<strong>偏松</strong>（I 类错误略超 0.05），后者是<strong>偏保守</strong>。</li>
+<li><strong>效能几乎不动。</strong> OF 在 0.796–0.801 之间，Pocock 在 0.787–0.804 之间。最差的 $(10,10,10,50)$ 把 Pocock 效能拉到 0.787，损失约 1.6 个百分点；其余都在 1 个百分点以内。</li>
+<li><strong>两种边界对样本量分配的敏感度相近。</strong> OF 的规模范围 0.046–0.057，Pocock 为 0.041–0.055；OF 的效能范围更窄（0.796–0.801 对 0.787–0.804）。这与 3.1.3 的最坏情形分析一致：OF 对「早期查看太靠前」更敏感，Pocock 对「早期查看权重过大」更敏感。</li>
+<li><strong>「最大样本量固定」是这张表的前提。</strong> 表中所有分配的总人数都是 80，只改变各阶段的人数；因此效能的变化只来自边界与相关结构，不来自总样本量。</li>
+</ol>
+<blockquote>
+<p><strong>复算说明</strong>：<code>code/chapter-03.R</code> 第 1 节用 $\delta=0.317/0.344$ 重算了整张表，规模与书一致到三位小数，效能与书相差不超过 0.001。书中的 $\delta$ 只给到三位小数；若用反解的全精度值 $0.3169/0.3435$，Pocock 的效能会整体高约 0.001——这说明表 3.1 的效能列对 $\delta$ 的舍入比对边界本身更敏感。</p>
+</blockquote>
+<p>Pocock 的稳健性经验很重要，但它是<strong>经验</strong>，不是定理。若阶段规模严重不等，或期中分析安排在信息时间很靠前的日历时间点，偏差可能不可忽略。3.1.3 给出一个不依赖具体分配的最坏情形上界。</p>
+<h3 id="3-1-3-最坏情形-slepian-与-šidák-上界">3.1.3 最坏情形：Slepian 与 Šidák 上界</h3>
+<p>我们要回答：在所有可能的信息分数序列 $0&lt;t_1&lt;\cdots&lt;t_K=1$ 中，固定临界值 $u_1,\ldots,u_K$ 的 I 类错误最大能到多少？</p>
+<p><strong>单侧情形。</strong> 设 $H_0$ 下 $(Z_1^*,\ldots,Z_K^*)$ 均值为 $\boldsymbol 0$、两两正相关。Slepian 不等式（Slepian, 1962）说：对均值为零、两两正相关的多元正态向量，把相关系数全部改为 0（即变成独立）不会降低「所有分量都小于各自上界」的概率。因此</p>
+<div class="formula">\[
+1-P_{H_0}\left(\bigcap_{k=1}^K\{Z_k^*&lt;u_k\}\right)
+\le 1-\prod_{k=1}^K P_{H_0}(Z_k^*&lt;u_k)
+=1-\prod_{k=1}^K\Phi(u_k).
+\tag{3.2}
+\]</div>
+<p><strong>双侧情形。</strong> Šidák 不等式（Šidák, 1967）对任意协方差矩阵都成立：</p>
+<div class="formula">\[
+1-P_{H_0}\left(\bigcap_{k=1}^K\{|Z_k^*|&lt;u_k\}\right)
+\le 1-\prod_{k=1}^K P_{H_0}(|Z_k^*|&lt;u_k)
+=1-\prod_{k=1}^K\bigl(2\Phi(u_k)-1\bigr).
+\tag{3.3}
+\]</div>
+<p><strong>这个上界是 sharp 的。</strong> 取 $t_k=\epsilon^{K-k}$（$k&lt;K$），$t_K=1$，令 $\epsilon\to0$。由 (3.1a)，</p>
+<div class="formula">\[
+\operatorname{Corr}(Z_k^*,Z_{k'}^*)=\sqrt{\frac{\epsilon^{K-k}}{\epsilon^{K-k'}}}
+=\epsilon^{(k'-k)/2}\to0,\qquad k&lt;k',
+\]</div>
+<p>于是 $(Z_1^*,\ldots,Z_K^*)$ 的分布收敛到 $K$ 个<strong>独立</strong>标准正态。因此</p>
+<div class="formula">\[
+\sup_{0&lt;t_1&lt;\cdots&lt;t_K=1}1-P_{H_0}\left(\bigcap_{k=1}^K\{Z_k^*&lt;u_k\}\right)
+=1-\prod_{k=1}^K\Phi(u_k),
+\]</div>
+<p>双侧同理，上确界为 $1-\prod_k(2\Phi(u_k)-1)$。也就是说，<strong>让前 $K-1$ 次分析都发生在信息量几乎为 0 的时刻</strong>，就能把相关性抹掉，达到最坏情形。</p>
+<p>一个戏剧性的推论：若双侧设计每次都用未调整的 1.96，则</p>
+<div class="formula">\[
+\lim_{K\to\infty}\sup_{0&lt;t_1&lt;\cdots&lt;t_K=1}1-P_{H_0}\left(\bigcap_{k=1}^K\{|Z_k^*|&lt;1.96\}\right)
+=\lim_{K\to\infty}\bigl[1-(1-0.05)^K\bigr]=1.
+\]</div>
+<p>查看次数越多、且信息时间可以任意靠前，I 类错误可以接近 1。这正是「不能无限次看数据」的严格版本。</p>
+<p><strong>最坏情形调整临界值。</strong> 一个简单的补救是令临界值满足</p>
+<div class="formula">\[
+1-\prod_{k=1}^K\Phi(u_k)=\alpha
+\qquad\text{（单侧）}
+\tag{3.4}
+\]</div>
+<p>或</p>
+<div class="formula">\[
+1-\prod_{k=1}^K\bigl(2\Phi(u_k)-1\bigr)=\alpha
+\qquad\text{（双侧）}.
+\tag{3.5}
+\]</div>
+<p>这样无论真实信息分数是什么，由 (3.2)/(3.3)，实际 I 类错误都不超过 $\alpha$。对 OF 型与 Pocock 型边界，分别令</p>
+<div class="formula">\[
+u_k=\frac{\tilde c_{\mathrm{OF}}(K,\alpha)}{\sqrt k},
+\qquad
+u_k=\tilde c_{\mathrm P}(K,\alpha),
+\qquad k=1,\ldots,K,
+\]</div>
+<p>再由 (3.4)/(3.5) 解出常数 $\tilde c_{\mathrm{OF}}$、$\tilde c_{\mathrm P}$。表 3.2 给出部分取值（括号内为等规模设计对应的原常数）。</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th style="text-align:right">$K$</th>
+  <th style="text-align:right">OF 双侧 $\alpha=0.05$</th>
+  <th style="text-align:right">Pocock 双侧 $\alpha=0.05$</th>
+  <th style="text-align:right">OF 双侧 $\alpha=0.01$</th>
+  <th style="text-align:right">Pocock 双侧 $\alpha=0.01$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">2.828（2.797）</td>
+  <td style="text-align:right">2.236（2.178）</td>
+  <td style="text-align:right">3.655（3.648）</td>
+  <td style="text-align:right">2.806（2.772）</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">3.580（3.471）</td>
+  <td style="text-align:right">2.388（2.289）</td>
+  <td style="text-align:right">4.545（4.495）</td>
+  <td style="text-align:right">2.934（2.873）</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">4.247（4.049）</td>
+  <td style="text-align:right">2.491（2.361）</td>
+  <td style="text-align:right">5.326（5.218）</td>
+  <td style="text-align:right">3.022（2.939）</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">4.856（4.562）</td>
+  <td style="text-align:right">2.569（2.413）</td>
+  <td style="text-align:right">6.035（5.861）</td>
+  <td style="text-align:right">3.089（2.986）</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">7.394（6.598）</td>
+  <td style="text-align:right">2.800（2.555）</td>
+  <td style="text-align:right">8.956（8.411）</td>
+  <td style="text-align:right">3.289（3.117）</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>表 3.2　独立性假定下的最坏情形常数 $\tilde c_{\mathrm{OF}}$ 与 $\tilde c_{\mathrm P}$（据原书表 3.2 节选；括号内为等规模原常数）</p>
+<p>读表要点：</p>
+<ol>
+<li><strong>$K\le4$ 时差别不大。</strong> $K=4$、$\alpha=0.05$ 的双侧 OF 常数从 4.049 升到 4.247（约 +4.9%），Pocock 从 2.361 升到 2.491（约 +5.5%）。$K=2$ 时只差约 1%。</li>
+<li><strong>$K\ge5$ 时差别变得实质。</strong> $K=10$、$\alpha=0.05$ 的 OF 常数从 6.598 升到 7.394（+12.1%），Pocock 从 2.555 升到 2.800（+9.6%）；$\alpha=0.01$ 时 OF 从 8.411 升到 8.956（+6.5%）。</li>
+<li><strong>等距信息分数下会偏保守。</strong> 因为 (3.4)/(3.5) 是按「独立性」这一最坏情形解的，而实际等距设计有正相关，所以真实 I 类错误会低于 $\alpha$。$K$ 越大、实际相关越强，保守程度越明显。</li>
+<li><strong>OF 对调整略更敏感。</strong> 以 $K=5$、双侧 $\alpha=0.05$ 为例：Pocock 的原末阶段临界值 2.4132 对应双侧标称水平 $2(1-\Phi(2.4132))=0.0158$，最坏情形常数 2.569 对应 0.0102；OF 的原末阶段临界值 $4.5617/\sqrt5=2.0401$ 对应 0.0413，最坏情形 $4.856/\sqrt5=2.1717$ 对应 0.0299。OF 的末阶段标称水平下降约 28%，Pocock 下降约 35%——但两者绝对量都不大，且 Wassmer (1999a) 证明两者的效能损失几乎相同。</li>
+</ol>
+<p><strong>什么时候用最坏情形调整？</strong> 最典型的场景是「期中分析按日历时间点安排，而不是按累计例数」。例如方案规定「第 12、24、36 个月各分析一次」，届时各组人数取决于入组速度，无法预知；此时用 (3.4)/(3.5) 的常数可以保证水平。代价是如果实际入组很均匀（信息分数接近等距），检验会偏保守。更精细的替代是 3.3 节的 $\alpha$ 消耗函数。</p>
+<blockquote>
+<p><strong>实现提示</strong>：$K$ 与 $\alpha$ 固定时，表 3.2 的常数可以用 <code>uniroot()</code> 解 (3.4)/(3.5) 得到；<code>code/chapter-03.R</code> 第 2 节就是这样算的，$K=2,\ldots,5,10$ 与四个 $\alpha$ 全部复现。原书也给了同样的 <code>uniroot()</code> 思路。</p>
+</blockquote>
+<h3 id="3-1-4-一个常被忽略的细节-最坏情形不是-上界估计">3.1.4 一个常被忽略的细节：最坏情形不是「上界估计」</h3>
+<p>(3.4)/(3.5) 求出的常数不是「把 I 类错误估计得高一点」的保守估计，而是<strong>精确的最坏配置下的解</strong>。对任何实际信息分数序列，由 Slepian/Šidák 不等式，真实 I 类错误<strong>不超过</strong> $\alpha$；当信息分数序列趋近 $t_k=\epsilon^{K-k}$ 时，真实 I 类错误<strong>趋近</strong> $\alpha$。所以它是 sharp bound：不能再小，也不需要在它之上再加安全系数。</p>
+<p>这也意味着：如果你有理由相信信息分数不会太靠前（例如方案规定第一次期中分析不早于 25% 信息），那么最坏情形调整就过保守了；此时应改用 3.2 的固定信息分数设计或 3.3 的消耗函数，把「不会太早看」这一信息用上。</p>
+<h2 id="3-2-事先固定的样本量">3.2　事先固定的样本量</h2>
+<h3 id="3-2-1-delta-类的两种版本">3.2.1 $\Delta$ 类的两种版本</h3>
+<p>若各阶段样本量在设计阶段就定好（例如 $(24,24,22,10)$），信息分数向量 $\boldsymbol V=(t_1,\ldots,t_K)$ 是已知的，可以直接为这个 $\boldsymbol V$ 解边界。与等规模情形一样，可以在 Wang–Tsiatis 的 $\Delta$ 类内定义边界，但有两种「把 $\Delta$ 类推广到不等规模」的方式。</p>
+<p><strong>方式一（逐阶段保持原临界值）</strong>：</p>
+<div class="formula">\[
+u_k=c(K,\alpha,\Delta,\boldsymbol V)\,k^{\Delta-1/2},
+\qquad k=1,\ldots,K.
+\tag{3.6}
+\]</div>
+<p>这里 $u_k$ 只通过常数 $c$ 依赖 $\boldsymbol V$；$k^{\Delta-1/2}$ 这一形状与等规模时完全相同。也就是说，第 $k$ 阶段的临界值在「第 $k$ 阶段」这个意义上与等规模设计相似。</p>
+<p><strong>方式二（按信息分数重新锚定）</strong>：</p>
+<div class="formula">\[
+u_k=c(K,\alpha,\Delta,\boldsymbol V)\left(\frac{t_k}{t_1}\right)^{\Delta-1/2},
+\qquad k=1,\ldots,K.
+\tag{3.7}
+\]</div>
+<p>这里形状由 $t_k/t_1$ 决定，而不是由 $k$ 决定。它让临界值在<strong>实际信息分数</strong>处与原始设计相似。</p>
+<p>当 $\Delta=0.5$ 时，$k^{0}=(t_k/t_1)^{0}=1$，两式都退化为常数边界，因此<strong>两种方式在 Pocock 设计下重合</strong>。差别只在 $\Delta\ne0.5$，尤其是 OF（$\Delta=0$）。</p>
+<p>图 3.1（原书）用 OF 设计（$\Delta=0$）展示了这种差别。对四个信息分数向量：</p>
+<ul>
+<li>$\boldsymbol V=(0.20,0.40,0.60,0.80,1)$：五阶段等距；</li>
+<li>$\boldsymbol V=(0.40,0.60,0.80,1)$：删去第一次期中分析；</li>
+<li>$\boldsymbol V=(0.60,0.80,1)$：删去前两次；</li>
+<li>$\boldsymbol V=(0.80,1)$：只保留最后两次。</li>
+</ul>
+<p>按 (3.7) 算出的临界值分别为：</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th>$\boldsymbol V$</th>
+  <th>$u_1,\ldots,u_K$（式 (3.7)，$\Delta=0$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$(0.20,0.40,0.60,0.80,1)$</td>
+  <td>4.562, 3.226, 2.634, 2.281, 2.040</td>
+</tr>
+<tr>
+  <td>$(0.40,0.60,0.80,1)$</td>
+  <td>3.226, 2.634, 2.281, 2.040</td>
+</tr>
+<tr>
+  <td>$(0.60,0.80,1)$</td>
+  <td>2.631, 2.278, 2.038</td>
+</tr>
+<tr>
+  <td>$(0.80,1)$</td>
+  <td>2.260, 2.021</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>教程表 A　式 (3.7) 在四个信息分数向量下的 OF 临界值（据原书图 3.1 的说明与表 3.4 重排）</p>
+<p>这张小表包含一个漂亮的结构：</p>
+<ol>
+<li><strong>删去第一次期中分析，临界值完全不变。</strong> $(0.40,0.60,0.80,1)$ 的比值 $t_k/t_1=(1,1.5,2,2.5)$ 与五阶段设计后四段的比值完全相同；相关结构只依赖比值，所以后四段的边界原样保留。书中的说法是「omitting the first interim analysis even yields the same critical values up to the given decimal places」——精确地说，是删去<strong>第一次</strong>时如此。</li>
+<li><strong>删去更多次，边界会轻微移动。</strong> $(0.60,0.80,1)$ 的比值是 $(1,4/3,5/3)$，与五阶段后三段的 $(1,4/3,5/3)$ 相同，理论上也应保留；但书中给的是 $2.631,2.278,2.038$，与五阶段后三段 $2.634,2.281,2.040$ 差约 0.003。原因是常数 $c$ 要重新满足整体 $\alpha=0.05$：删去前两次后，前两次原本消耗的 $\alpha$（约 0.0013）不再被消耗，边界要略微放松以补回。$(0.80,1)$ 删去前三次，补回的 $\alpha$ 约 0.0097，边界移动更明显（$2.260,2.021$ 对 $2.281,2.040$）。</li>
+<li><strong>式 (3.6) 按新设计的阶段号重新编号。</strong> 式 (3.6) 中的 $k$ 是<strong>新设计</strong>的阶段号，常数 $c$ 由新设计的整体 $\alpha$ 解出。对 $(0.40,0.60,0.80,1)$，$c\approx3.980$，于是 $u=(3.980,2.814,2.298,1.990)$。它仍把第一次分析当作「第 1 阶段」来定临界值，因此早期相对更严、末期相对更松；式 (3.7) 则按 $t_k/t_1$ 把第一次分析放到「原五阶段设计的第 2 阶段」的位置，保留了原来的相对间距。</li>
+</ol>
+<blockquote>
+<p><strong>一句话记忆</strong>：式 (3.6) 保「阶段编号」，式 (3.7) 保「信息比例」。要复现「删掉第一次期中分析后，后面的边界几乎不变」，用 (3.7)。</p>
+</blockquote>
+<p><strong>图 3.1 的教学重绘</strong>见本讲教程图 3.2：可以切换三个信息分数向量，同时显示 (3.6)、(3.7) 与 $\alpha_1^*$ 消耗边界。原书图的纵轴是决策域边界，本教程改画成「临界值 vs 阶段」，便于逐点读数。</p>
+<h3 id="3-2-2-样本量与最优信息分数">3.2.2 样本量与最优信息分数</h3>
+<p>给定 $K,\alpha,\Delta,\boldsymbol V$ 与效能 $1-\beta$，样本量的算法与等规模情形完全平行。$H_1$ 下 $Z_k^*$ 的均值为</p>
+<div class="formula">\[
+\vartheta_k=\delta\sqrt{t_k N},\qquad k=1,\ldots,K
+\]</div>
+<p>（$\delta=(\mu-\mu_0)/\sigma$ 是标准化效应）。注意这里 $\vartheta_k$ 不是等距的：它按 $\sqrt{t_k}$ 增长。为了用「一个平移参数」描述整条均值向量，书中令</p>
+<div class="formula">\[
+\vartheta_k=\vartheta^*\sqrt{\frac{t_k}{t_1}},\qquad k=1,\ldots,K,
+\]</div>
+<p>于是 $\vartheta^*=\delta\sqrt{t_1 N}$ 是第一阶段均值。给定决策域，数值求出使效能等于 $1-\beta$ 的 $\vartheta^*$，最大样本量为</p>
+<div class="formula">\[
+N=N(K,\alpha,\beta,\Delta,\boldsymbol V)=\frac{\vartheta^{*2}}{t_1\delta^2},
+\]</div>
+<p>累积样本量向量为 $\boldsymbol V N$，各阶段样本量由相邻差得到：</p>
+<div class="formula">\[
+(n_1,n_1+n_2,\ldots,N)=\boldsymbol V N.
+\]</div>
+<p>这与等规模情形的关系是：令 $t_k=k/K$，就回到第 2 章的公式。$\mathrm{IF}=N/n_\mathrm f$ 与 $\mathrm{ASN}_{H_1}$ 的定义也不变。</p>
+<p><strong>最优信息分数。</strong> 既然 $t_1,\ldots,t_{K-1}$ 可以选，一个自然的问题是：选什么信息分数使 $\mathrm{ASN}_{H_1}$ 最小？原书表 3.3 在 $\Delta$ 类内对 $K\le4$ 做了 $K$ 维最小化（同时优化 $\Delta$ 与 $\boldsymbol V$）。节选如下（$\alpha=0.05$、双侧、$1-\beta=0.80$；括号内为等距设计的最优值）：</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th style="text-align:right">$K$</th>
+  <th>$t_1^*,\ldots,t_K^*$</th>
+  <th style="text-align:right">$\Delta^*$</th>
+  <th style="text-align:right">$c$</th>
+  <th style="text-align:right">$\mathrm{IF}$</th>
+  <th style="text-align:right">$\mathrm{ASN}_{H_1}/n_\mathrm f$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>0.55, 1</td>
+  <td style="text-align:right">0.38（0.42）</td>
+  <td style="text-align:right">2.257</td>
+  <td style="text-align:right">1.067（1.081）</td>
+  <td style="text-align:right">0.848（0.850）</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td>0.42, 0.68, 1</td>
+  <td style="text-align:right">0.36（0.39）</td>
+  <td style="text-align:right">2.434</td>
+  <td style="text-align:right">1.090（1.103）</td>
+  <td style="text-align:right">0.806（0.812）</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td>0.35, 0.54, 0.74, 1</td>
+  <td style="text-align:right">0.35（0.37）</td>
+  <td style="text-align:right">2.562</td>
+  <td style="text-align:right">1.103（1.110）</td>
+  <td style="text-align:right">0.786（0.793）</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>表 3.3　$\alpha=0.05$、双侧、$1-\beta=0.80$ 的最优信息分数与最优 $\Delta^*$（据原书表 3.3 节选）</p>
+<p>读表要点：</p>
+<ol>
+<li><strong>收益很小。</strong> $K=4$ 时最优设计的 $\mathrm{ASN}_{H_1}/n_\mathrm f=0.786$，等距最优设计是 0.793，只差 0.007 个固定样本量；$K=2$ 时差 0.002。实际样本量还要取整，这点收益很可能消失。</li>
+<li><strong>最大样本量几乎不变，甚至略小。</strong> $K=4$ 的 IF 从等距的 1.110 降到 1.103；$K=2$ 从 1.081 降到 1.067。</li>
+<li><strong>最优设计「看得偏晚」。</strong> $K=4$ 的 $t^*=(0.35,0.54,0.74,1)$ 均大于等距的 $(0.25,0.50,0.75,1)$（前三个）；$K=3$ 的 $(0.42,0.68,1)$ 也大于 $(1/3,2/3,1)$。直觉：把早期查看推后，可以减少「早期边界很严、几乎不可能停」的浪费。</li>
+<li><strong>$\Delta^*$ 比等距设计更小。</strong> $K=4$ 从 0.37 降到 0.35，意味着边界形状更接近 OF（早期更严、末期更松）；这与「早期查看推后」是同一件事的两面。</li>
+</ol>
+<p><strong>书中的完整例子</strong>：$K=4$、$\alpha=0.05$、$1-\beta=0.80$，查表得 $t^*=(0.35,0.54,0.74,1)$、$\Delta^*=0.35$、$c=2.562$。由 (3.7)：</p>
+<div class="formula">\[
+\begin{aligned}
+u_1&amp;=2.562,\\
+u_2&amp;=2.562\left(\frac{0.54}{0.35}\right)^{0.35-0.5}=2.401,\\
+u_3&amp;=2.562\left(\frac{0.74}{0.35}\right)^{0.35-0.5}=2.290,\\
+u_4&amp;=2.562\left(\frac{1}{0.35}\right)^{0.35-0.5}=2.189.
+\end{aligned}
+\]</div>
+<p>若固定样本量 $n_\mathrm f=76$，最大样本量为 $1.103\times76=83.8$，各阶段</p>
+<div class="formula">\[
+n_1=0.35\times83.8=29.3,\quad
+n_2=(0.54-0.35)\times83.8=15.9,
+\]</div>
+<div class="formula">\[
+n_3=(0.74-0.54)\times83.8=16.8,\quad
+n_4=(1-0.74)\times83.8=21.8,
+\]</div>
+<p>$H_1$ 下平均样本量为 $0.786\times76=59.7$。<code>code/chapter-03.R</code> 第 6 节从 $u$、$\Delta$、$\boldsymbol V$ 出发，重算了设计水平（0.04998）、$\vartheta^*=1.741$、$\mathrm{IF}=1.103$、$N=83.8$、$n=(29.3,15.9,16.8,21.8)$ 与 $\mathrm{ASN}=59.8$（书 59.7，末位来自舍入），全部对上。</p>
+<blockquote>
+<p><strong>实践建议</strong>：除非有很强的运营理由（例如期中分析只能在特定日历时间做），否则<strong>等距信息分数已经足够好</strong>。最优设计的理论收益小于样本量取整带来的不确定性。真正需要不等距的场合，通常不是「为了省样本量」，而是「期中分析时点由外部约束决定」——这时应使用 3.3 的 $\alpha$ 消耗函数，而不是硬套某个固定 $\boldsymbol V$ 的最优解。</p>
+</blockquote>
+<h2 id="3-3-α-消耗函数进路">3.3　α 消耗函数进路</h2>
+<h3 id="3-3-1-定义-把-alpha-当预算-按信息花">3.3.1 定义：把 $\alpha$ 当预算，按信息花</h3>
+<p>固定信息分数 $\boldsymbol V$ 的设计要求「期中分析在第几例、第几例」事先写死。现实中更常见的是：方案只规定「大约在 25%、50%、75% 信息时分析」，实际时点由入组速度决定；或者只规定日历时间，信息分数到时才知道。Lan–DeMets 的 $\alpha$ 消耗函数（$\alpha$-spending function，亦称 use function）就是为这种情形设计的。</p>
+<p><strong>定义</strong>：一个非减函数 $\alpha^*(t)$，$t\in[0,1]$，满足</p>
+<div class="formula">\[
+\alpha^*(0)=0,\qquad \alpha^*(1)=\alpha,
+\]</div>
+<p>称为 $\alpha$ 消耗函数。$\alpha^*(t_k)$ 表示「到信息分数 $t_k$ 为止，累计允许消耗的 I 类错误」。函数形式必须在试验开始前写进方案；但<strong>信息分数 $t_k$ 不必事先固定</strong>，它在试验进行中按实际入组/事件数观测得到。因此，第 $k$ 次分析的例数与最大分析次数 $K$ 都不必事先规定——但最大样本量 $N$ 必须固定。</p>
+<p><strong>逐阶段构造。</strong> 给定 $N$ 与 $\alpha^*$，第一次分析的临界值由</p>
+<div class="formula">\[
+P_{H_0}(|Z_1^*|\ge u_1)=\alpha^*(t_1)
+\]</div>
+<p>确定，即</p>
+<div class="formula">\[
+u_1=\Phi^{-1}\left(1-\frac{\alpha^*(t_1)}{2}\right)
+\]</div>
+<p>（单侧情形用 $\Phi^{-1}(1-\alpha^*(t_1))$）。第二次分析在给定 $t_2=(n_1+n_2)/N$ 后，由</p>
+<div class="formula">\[
+P_{H_0}\bigl(|Z_1^*|&lt;u_1,\ |Z_2^*|\ge u_2\bigr)=\alpha^*(t_2)-\alpha^*(t_1)
+\]</div>
+<p>数值解出 $u_2$。一般地，第 $k$ 阶段的临界值满足</p>
+<div class="formula">\[
+P_k=P_{H_0}\left(\bigcap_{\tilde k=1}^{k-1}\{|Z_{\tilde k}^*|&lt;u_{\tilde k}\}\cap\{|Z_k^*|\ge u_k\}\right)
+=\alpha^*(t_k)-\alpha^*(t_{k-1}),
+\qquad k=2,\ldots,K.
+\]</div>
+<p>直到 $t_K=1$、$\alpha$ 被完全消耗。于是</p>
+<div class="formula">\[
+P_1+\cdots+P_K=\alpha,
+\]</div>
+<p>整体 I 类错误恰为 $\alpha$。这里 $P_k$ 是「前 $k-1$ 阶段都在继续域内、第 $k$ 阶段首次越界」的概率，也就是第 $k$ 阶段<strong>实际</strong>消耗的 $\alpha$ 份额；它等于消耗函数的增量 $\alpha^*(t_k)-\alpha^*(t_{k-1})$。</p>
+<p><strong>为什么可以逐阶段算？</strong> 因为在 $H_0$ 下，$(Z_1^*,\ldots,Z_k^*)$ 的分布只依赖已观测的 $t_1,\ldots,t_k$，不依赖尚未观测的 $t_{k+1},\ldots,t_K$。所以算 $u_k$ 时不需要知道未来会在哪里分析。这是 $\alpha$ 消耗函数最核心的性质，也是它与固定 $\boldsymbol V$ 设计的根本区别。</p>
+<p><strong>实际阶段数与超量/欠量。</strong> 试验在 $t_k&lt;1$ 时继续，实际执行的阶段数是满足 $t_k\ge1$ 的最小 $k$。由于最后阶段的实际例数通常略超 $N$，需要把消耗函数改成</p>
+<div class="formula">\[
+\tilde\alpha^*(t_k)=
+\begin{cases}
+\alpha^*(t_k), &amp; 0\le t\le1,\\
+\alpha, &amp; t&gt;1,
+\end{cases}
+\]</div>
+<p>以处理「随机超量」（over-running）。反之，若试验在 $t_K&lt;1$ 时就停止（最大样本量比预期小），令 $\tilde\alpha^*(t_K)=\alpha$ 会迫使程序在最后阶段把水平全部用完（Kim et al., 1995）；等价地，重新标定信息分数使最后阶段为 1。稍后给出数值例子。</p>
+<blockquote>
+<p><strong>术语</strong>：$\alpha^*(t)$ 的中文常译「$\alpha$ 消耗函数」；「use function」是早期文献的叫法。注意它描述的是<strong>累计</strong>消耗，不是「这一阶段用多少」；阶段的增量是 $\alpha^*(t_k)-\alpha^*(t_{k-1})$。</p>
+</blockquote>
+<h3 id="3-3-2-常用的四族消耗函数">3.3.2 常用的四族消耗函数</h3>
+<p>原书列出四族，前两族分别逼近 OF 与 Pocock：</p>
+<p><strong>OF 型（$\alpha_1^*$）</strong></p>
+<div class="formula">\[
+\alpha_1^*(t)=
+\begin{cases}
+2\left(1-\Phi\left(\dfrac{\Phi^{-1}(1-\alpha/2)}{\sqrt t}\right)\right), &amp; \text{单侧},\\[2mm]
+4\left(1-\Phi\left(\dfrac{\Phi^{-1}(1-\alpha/4)}{\sqrt t}\right)\right), &amp; \text{双侧}.
+\end{cases}
+\]</div>
+<p>它由布朗运动的穿越概率导出（Proschan et al., 2006）。在 $t=1$ 时，双侧式给 $4(1-\Phi(\Phi^{-1}(1-\alpha/4)))=4(\alpha/4)=\alpha$，单侧式给 $2(\alpha/2)=\alpha$，边界条件满足。</p>
+<p><strong>Pocock 型（$\alpha_2^*$）</strong></p>
+<div class="formula">\[
+\alpha_2^*(t)=\alpha\ln\bigl(1+(e-1)t\bigr).
+\]</div>
+<p>它来自「等规模、常数边界时，各阶段消耗的显著性水平呈对数形」这一直觉。$\alpha_2^*(0)=0$，$\alpha_2^*(1)=\alpha\ln e=\alpha$。注意它关于 $t$ <strong>不是线性的</strong>：常数边界不对应线性消耗。</p>
+<p><strong>Kim–DeMets 幂函数族（$\alpha_3^*(\gamma)$）</strong></p>
+<div class="formula">\[
+\alpha_3^*(\gamma,t)=\alpha\,t^\gamma,\qquad \gamma&gt;0.
+\]</div>
+<p>$\gamma=1$ 是线性消耗；$\gamma&lt;1$ 早期花得快（接近 Pocock），$\gamma&gt;1$ 早期花得慢（接近 OF）。</p>
+<p><strong>Hwang–Shih–DeCani 族（$\alpha_4^*(\upsilon)$）</strong></p>
+<div class="formula">\[
+\alpha_4^*(\upsilon,t)=
+\begin{cases}
+\alpha\,\dfrac{1-e^{-\upsilon t}}{1-e^{-\upsilon}}, &amp; \upsilon\ne0,\\[2mm]
+\alpha\,t, &amp; \upsilon=0.
+\end{cases}
+\]</div>
+<p>它与 Wang–Tsiatis 的 $\Delta$ 类相似，可给出近似最优的方案。</p>
+<p>图 3.2（原书）画出 $\alpha_1^*$、$\alpha_2^*$ 与 $\gamma=1.0,1.5,2.0$ 的 $\alpha_3^*(\gamma)$，$\alpha=0.05$。几条曲线的相对位置是：$\alpha_1^*$ 在早期最低（最保守），$\alpha_2^*$ 在早期最高，$\alpha_3^*(\gamma)$ 随 $\gamma$ 从 1 增到 2 逐渐向 $\alpha_1^*$ 靠拢。本讲教程图 3.1 是可交互版本，可以拖动 $\gamma$ 并读取 $t=0.3,0.6$ 处的消耗值。</p>
+<p>几个代表性取值（双侧 $\alpha=0.05$）：</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th style="text-align:right">$t$</th>
+  <th style="text-align:right">$\alpha_1^*(t)$</th>
+  <th style="text-align:right">$\alpha_2^*(t)$</th>
+  <th style="text-align:right">$\alpha_3^*(2,t)$</th>
+  <th style="text-align:right">$\alpha_3^*(1,t)$</th>
+  <th style="text-align:right">$\alpha_4^*(1,t)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">0.1</td>
+  <td style="text-align:right">$2.5\times10^{-9}$</td>
+  <td style="text-align:right">0.0084</td>
+  <td style="text-align:right">0.0005</td>
+  <td style="text-align:right">0.0050</td>
+  <td style="text-align:right">0.0081</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.3</td>
+  <td style="text-align:right">$8.5\times10^{-5}$</td>
+  <td style="text-align:right">0.0208</td>
+  <td style="text-align:right">0.0045</td>
+  <td style="text-align:right">0.0150</td>
+  <td style="text-align:right">0.0205</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.6</td>
+  <td style="text-align:right">0.00762</td>
+  <td style="text-align:right">0.0355</td>
+  <td style="text-align:right">0.0180</td>
+  <td style="text-align:right">0.0300</td>
+  <td style="text-align:right">0.0357</td>
+</tr>
+<tr>
+  <td style="text-align:right">1.0</td>
+  <td style="text-align:right">0.0500</td>
+  <td style="text-align:right">0.0500</td>
+  <td style="text-align:right">0.0500</td>
+  <td style="text-align:right">0.0500</td>
+  <td style="text-align:right">0.0500</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>教程表 B　四族消耗函数在几个信息分数处的累计消耗（教程计算；$\alpha=0.05$ 双侧）</p>
+<p>读表：</p>
+<ol>
+<li><strong>$\alpha_1^*$ 在 $t=0.3$ 时只花了 $8.5\times10^{-5}$。</strong> 这解释了为什么 OF 型消耗函数的早期临界值高达 3.93：前 30% 信息几乎不允许拒绝。</li>
+<li><strong>$\alpha_2^*$ 在 $t=0.3$ 时已花掉 0.0208，占整体的 42%。</strong> 所以 Pocock 型设计的第一次分析临界值只有 2.31 左右（见教程图 3.1）。</li>
+<li><strong>$\alpha_3^*(2,\cdot)$ 介于两者之间</strong>：$t=0.3$ 时 0.0045，$t=0.6$ 时 0.0180。$\gamma$ 越小越接近 Pocock，越大越接近 OF。</li>
+<li><strong>$\alpha_4^*(1,\cdot)$ 与 $\alpha_2^*$ 很接近</strong>（0.0205 对 0.0208，0.0357 对 0.0355），但尾部形状不同；它不是简单的替代品，而是另一族近似最优方案。</li>
+</ol>
+<blockquote>
+<p><strong>常见误解</strong>：$\alpha_2^*$「逼近 Pocock」不代表在任意信息分数下都给出常数边界。3.3.4 会看到，在 $t_k&gt;k/K$（看得偏晚）时，$\alpha_2^*$ 甚至可能给出<strong>递增</strong>的边界。逼近只在等距或接近等距时成立。</p>
+</blockquote>
+<h3 id="3-3-3-逐阶段计算-一个完整例子">3.3.3 逐阶段计算：一个完整例子</h3>
+<p>设双侧 $\alpha=0.05$，$N=100$，选用 $\alpha_1^*$。第一次分析在 $n_1=30$ 例后，$t_1=0.30$：</p>
+<div class="formula">\[
+\alpha_1^*(0.30)=8.5\times10^{-5},\qquad
+u_1=\Phi^{-1}\left(1-\frac{8.5\times10^{-5}}{2}\right)=3.929.
+\]</div>
+<p>第二次分析在累计 60 例，$t_2=0.60$：</p>
+<div class="formula">\[
+\alpha_1^*(0.60)=0.00762,\qquad
+\alpha_1^*(0.60)-\alpha_1^*(0.30)=0.00753.
+\]</div>
+<p>解 $P_{H_0}(|Z_1^*|&lt;3.929,\ |Z_2^*|\ge u_2)=0.00753$，得 $u_2=2.670$。</p>
+<p>第三次分析若在 100 例，$t_3=1$：</p>
+<div class="formula">\[
+u_3=\Phi^{-1}\left(1-\frac{0.05-0.00762}{2}\right)=1.981.
+\]</div>
+<p>于是三段边界为 $(3.929,2.670,1.981)$。若第三次分析只有 90 例（$t_3'=0.90$），则 $u_3'=2.121$；若之后还有一次在 100 例（$t_4'=1$），最后一段的边界是 $u_4'=2.063$。也就是说，<strong>同样的试验，实际执行几次分析会改变后续临界值</strong>——消耗函数按「实际花掉的信息」记账，而不是按「计划的分析次数」记账。</p>
+<blockquote>
+<p><strong>与固定设计的对比</strong>：若把 $t=(0.30,0.60,0.90,1)$ 当作事先固定的四阶段设计，用式 (3.7)、$\Delta=0$ 算出的边界是 $(3.735,2.641,2.157,2.046)$。$\alpha_1^*$ 给出的 $(3.929,2.670,2.121,2.063)$ 与之接近，但不完全相同：消耗函数是 OF 的<strong>近似</strong>，不是精确复现。差别主要在第一阶段（3.929 对 3.735），因为 $\alpha_1^*$ 在 0.30 处只花 8.5e-5，而固定设计的第一阶段实际消耗略多。</p>
+</blockquote>
+<h3 id="3-3-4-随机超量与欠量-重新标定信息分数">3.3.4 随机超量与欠量：重新标定信息分数</h3>
+<p><strong>超量（over-running）</strong>：计划 $N=100$，但最后阶段实际做到 120 例。此时 $t_K=1.2&gt;1$。直接按 $t_3=1$ 用 $u_3=1.981$ 不再有效，因为 $Z_3^*$（基于 120 例）与前面 $Z_1^*,Z_2^*$ 的协方差已经变了。做法是重新标定：</p>
+<div class="formula">\[
+t_1'=\frac{30}{120}=0.25,\qquad
+t_2'=\frac{60}{120}=0.50,\qquad
+t_3'=\frac{120}{120}=1.
+\]</div>
+<p>并定义新的消耗函数 $\alpha_1^{*\prime}$，使</p>
+<div class="formula">\[
+\alpha_1^{*\prime}(0.25)=0.00009,\qquad
+\alpha_1^{*\prime}(0.50)=0.00762.
+\]</div>
+<p>前两个边界保持不变（$u_1=3.929,u_2=2.670$），因为 $Z_1^*$ 与 $Z_2^*$ 的协方差只依赖 $t_1/t_2=0.5$，而 $0.25/0.50=0.5$，比值没变。最后的边界为</p>
+<div class="formula">\[
+u_3'=1.989,
+\]</div>
+<p>比 $t_3=1$ 时的 1.981 略大——必须为「多看了 20 例」付出一点代价。</p>
+<p><strong>欠量（under-running）</strong>：若决定在 80 例时终止，$t_3'=80/100=0.8$。重新标定为 $t_1'=30/80=0.375$、$t_2'=60/80=0.75$、$t_3'=1$，前两个边界仍为 3.929、2.670，最后</p>
+<div class="formula">\[
+u_3'=1.969,
+\]</div>
+<p>比 1.981 略小。这看起来「更好」，但要注意：<strong>欠量时把最后阶段宣布为最终分析，必须在看到数据之前就固定</strong>（例如通过方案修正案或 SAP 修正案）。若是因为「结果接近显著」才临时决定提前终止，那就不是随机欠量，而是数据驱动的分析时点——I 类错误会失控（Proschan et al., 1992; Jennison and Turnbull, 1991b）。这是 $\alpha$ 消耗函数最重要的使用纪律。</p>
+<blockquote>
+<p><strong>数值复核</strong>：<code>code/chapter-03.R</code> 第 3 节复算了 $(0.3,0.6,1)$、$(0.3,0.6,0.9,1)$、超量 120、欠量 80 四种情形，结果分别为 $(3.9286,2.6700,1.9810)$、$(3.9286,2.6700,2.1212,2.0625)$、$(3.9286,2.6700,1.9895)$、$(3.9286,2.6700,1.9689)$，与书中的 3.929/2.670/1.981、2.121/2.063、1.989、1.969 一致到三位小数。</p>
+</blockquote>
+<h3 id="3-3-5-与固定设计的关系-以及规划阶段的样本量">3.3.5 与固定设计的关系，以及规划阶段的样本量</h3>
+<p><strong>边界比较。</strong> 表 3.4 比较「固定信息分数 + 式 (3.7)」与「$\alpha_1^*$ 消耗」两种做法。节选：</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th style="text-align:right">$K$</th>
+  <th>$\boldsymbol V$</th>
+  <th>固定（3.7）$u_1,\ldots,u_K$</th>
+  <th>$\alpha_1^*$ 消耗 $u_1,\ldots,u_K$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>0.30, 1</td>
+  <td>3.581, 1.961</td>
+  <td>3.929, 1.960</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>0.90, 1</td>
+  <td>2.135, 2.026</td>
+  <td>2.094, 2.053</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td>0.30, 0.60, 1</td>
+  <td>3.700, 2.136, 2.027</td>
+  <td>3.929, 2.094, 2.053</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td>0.25, 0.50, 0.75, 1</td>
+  <td>4.049, 2.863, 2.337, 2.024</td>
+  <td>4.333, 2.963, 2.359, 2.014</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td>0.30, 0.60, 0.90, 1</td>
+  <td>3.735, 2.641, 2.157, 2.046</td>
+  <td>3.929, 2.670, 2.121, 2.063</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td>0.20, 0.40, 0.60, 0.80, 1</td>
+  <td>4.562, 3.226, 2.634, 2.281, 2.040</td>
+  <td>4.877, 3.357, 2.680, 2.290, 2.031</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>表 3.4　固定信息分数（式 (3.7)）与 $\alpha_1^*$ 消耗的临界值比较（据原书表 3.4 节选；双侧 $\alpha=0.05$）</p>
+<p>规律很清楚：</p>
+<ol>
+<li><strong>消耗函数在早期更保守。</strong> 第一边界 4.333 对 4.049（等距四阶段）、4.877 对 4.562（等距五阶段）、3.929 对 3.581（两阶段、$t_1=0.3$）。因为 $\alpha_1^*$ 在早期花得比固定设计少。</li>
+<li><strong>消耗函数在末期略松。</strong> 2.014 对 2.024、2.031 对 2.040、1.960 对 1.961。整体水平仍精确为 0.05。</li>
+<li><strong>两种做法的差异随 $K$ 增大而增大。</strong> 五阶段时第一边界差 0.315；两阶段 $t_1=0.9$ 时差 0.04。这是因为 $\alpha_1^*$ 是 OF 的近似，阶段越多、近似误差累积越明显。</li>
+</ol>
+<p><strong>Pocock 型的麻烦。</strong> 表 3.5 是同样的比较，但用常数边界与 $\alpha_2^*$。节选：</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th style="text-align:right">$K$</th>
+  <th>$\boldsymbol V$</th>
+  <th>固定常数边界</th>
+  <th>$\alpha_2^*$ 消耗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>0.30, 1</td>
+  <td>2.206, 2.206</td>
+  <td>2.312, 2.124</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>0.90, 1</td>
+  <td>2.072, 2.072</td>
+  <td>1.989, 2.241</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td>0.80, 0.90, 1</td>
+  <td>2.152, 2.152, 2.152</td>
+  <td>2.021, 2.271, 2.332</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td>0.30, 0.60, 0.90, 1</td>
+  <td>2.334, 2.334, 2.334, 2.334</td>
+  <td>2.312, 2.321, 2.318, 2.412</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>表 3.5　固定常数边界与 $\alpha_2^*$ 消耗的临界值比较（据原书表 3.5 节选；双侧 $\alpha=0.05$）</p>
+<p>注意最后一行：$\alpha_2^*$ 给出 $(2.312,2.321,2.318,2.412)$，最后一段反而<strong>升高</strong>。这不是算错，而是 $\alpha_2^*$ 在对数尺度上分配消耗的必然结果：当 $t_k&gt;k/K$（看得偏晚）时，函数为了在末期用完全部 $\alpha$，会把最后一段的增量压得很小，临界值因此上升。若坚持要近似 Pocock 的常数边界，Kim–DeMets 的 $\alpha_3^*(\gamma)$ 取 $\gamma\approx0.8$ 往往比 $\alpha_2^*$ 更好（书中明确指出这一点）。这也是「$\alpha_2^*$ 逼近 Pocock」只在等距附近成立的例子。</p>
+<p><strong>规划阶段的 IF 与 ASN。</strong> 实际做试验时，信息分数不能完全预知；但为了算样本量，必须假定一个 $\boldsymbol V$（通常取等距）与一个 $K$。表 3.6 给出等距假设下各消耗函数的膨胀因子与 $H_1$ 下期望样本量缩减。节选 $K=4$、双侧 $\alpha=0.05$、$1-\beta=0.80$：</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th>设计</th>
+  <th style="text-align:right">$\mathrm{IF}$</th>
+  <th style="text-align:right">$\mathrm{ASN}_{H_1}/n_\mathrm f$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\alpha_1^*$（OF 型）</td>
+  <td style="text-align:right">1.020</td>
+  <td style="text-align:right">0.839</td>
+</tr>
+<tr>
+  <td>$\alpha_2^*$（Pocock 型）</td>
+  <td style="text-align:right">1.196</td>
+  <td style="text-align:right">0.804</td>
+</tr>
+<tr>
+  <td>$\alpha_3^*(3)$</td>
+  <td style="text-align:right">1.027</td>
+  <td style="text-align:right">0.821</td>
+</tr>
+<tr>
+  <td>$\alpha_3^*(2)$</td>
+  <td style="text-align:right">1.056</td>
+  <td style="text-align:right">0.801</td>
+</tr>
+<tr>
+  <td>$\alpha_3^*(1.5)$</td>
+  <td style="text-align:right">1.085</td>
+  <td style="text-align:right">0.794</td>
+</tr>
+<tr>
+  <td>$\alpha_3^*(1)$</td>
+  <td style="text-align:right">1.137</td>
+  <td style="text-align:right">0.795</td>
+</tr>
+<tr>
+  <td>Pocock（精确）</td>
+  <td style="text-align:right">1.196</td>
+  <td style="text-align:right">0.804</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>表 3.6　等距信息分数下各 $\alpha$ 消耗函数的 IF 与 ASN（$K=4$，双侧 $\alpha=0.05$，$1-\beta=0.80$；据原书表 3.6 节选并与脚本复算对照）</p>
+<p>读表：</p>
+<ol>
+<li><strong>$\alpha_1^*$ 的 IF 最小（1.020），但 ASN 也最大（0.839）。</strong> 这是 OF 型设计的典型权衡：最大样本量几乎不膨胀，但早期几乎不停，平均样本量降得少。</li>
+<li><strong>$\alpha_2^*$ 的 IF 最大（1.196），ASN 最小（0.804）。</strong> Pocock 型愿意用更大的最大样本量换更早的平均停止。</li>
+<li><strong>$\alpha_3^*(1)$ 的 ASN 0.795 甚至略优于 Pocock 的 0.804，IF 1.137 也小于 1.196。</strong> 这正是书中说「$\gamma=1$ 可能给出比 Pocock 更好的特性」的依据。$\gamma=1.5$ 的 ASN 0.794 更低，但 IF 1.085。</li>
+<li><strong>$\gamma$ 从 3 降到 1，IF 从 1.027 升到 1.137，ASN 从 0.821 降到 0.795。</strong> $\gamma$ 就是「愿意为早停付多少最大样本量」的旋钮。</li>
+</ol>
+<blockquote>
+<p><strong>书的结论</strong>：由于 $\alpha_3^*(\gamma)$ 能覆盖从 OF 到 Pocock 的整条谱，而且 $\gamma=1$ 附近甚至优于 Pocock 型，原书认为「几乎没有理由使用 $\alpha_1^*$ 或 $\alpha_2^*$」。但 $\alpha_1^*$ 的公式直观、与 OF 的对应关系清楚，监管沟通成本低，实际中仍常用。选择时不要只看 IF/ASN 表，还要看边界形状是否与试验的运营节奏匹配。</p>
+</blockquote>
+<p><strong>偏离等距时 IF 表还能用吗？</strong> 可以，但只是近似。Jennison and Turnbull (2000, §7.2) 指出，实际信息分数偏离假定值时，用假定 $\boldsymbol V$ 算出的 $N$ 仍是达到 $1-\beta$ 的良好估计；偏离对 IF 与 ASN 的影响通常是中等程度。稳妥的做法是：规划时按等距算 $N$，试验中按实际 $t_k$ 用消耗函数算边界，并在 SAP 中写明「若实际信息分数偏离计划，按实际值重算」。</p>
+<blockquote>
+<p><strong>软件</strong>：<code>rpact</code> 中 <code>typeOfDesign = &quot;asOF&quot;</code> 对应 $\alpha_1^*$，<code>&quot;asP&quot;</code> 对应 $\alpha_2^*$，<code>&quot;asKD&quot;</code> 对应 $\alpha_3^*(\gamma)$，<code>&quot;asHSD&quot;</code> 对应 $\alpha_4^*(\upsilon)$；后两者另需 <code>gammaA</code>。本讲的脚本不依赖 <code>rpact</code>，用 <code>uniroot</code> 与 <code>mvtnorm</code> 手写，便于看清每一步。</p>
+</blockquote>
+<h2 id="3-4-α-与-β-消耗函数-无效边界">3.4　α 与 β 消耗函数：无效边界</h2>
+<h3 id="3-4-1-框架-同时给两类错误记账">3.4.1 框架：同时给两类错误记账</h3>
+<p>第 2 章的 Pampallona–Tsiatis 设计同时设上拒绝边界与下接受边界；本节把它推广到「$\alpha$ 与 $\beta$ 都按信息消耗」的情形。思路是：不仅规定 I 类错误怎么花，也规定 II 类错误怎么花。这样可以在任意信息分数下构造（约束性或非约束性的）无效边界。</p>
+<p><strong>$\beta$ 消耗函数。</strong> 与 $\alpha$ 消耗函数完全平行，只要把 $\alpha$ 换成 $\beta$、把「拒绝」换成「接受」：</p>
+<div class="formula">\[
+\beta_1^*(t)=2\left(1-\Phi\left(\frac{\Phi^{-1}(1-\beta/2)}{\sqrt t}\right)\right)
+\quad\text{（OF 型）},
+\]</div>
+<div class="formula">\[
+\beta_2^*(t)=\beta\ln\bigl(1+(e-1)t\bigr)
+\quad\text{（Pocock 型）},
+\]</div>
+<div class="formula">\[
+\beta_3^*(\gamma,t)=\beta\,t^\gamma
+\quad\text{（Kim–DeMets）},
+\]</div>
+<div class="formula">\[
+\beta_4^*(\upsilon,t)=
+\begin{cases}
+\beta\,\dfrac{1-e^{-\upsilon t}}{1-e^{-\upsilon}}, &amp; \upsilon\ne0,\\[2mm]
+\beta\,t, &amp; \upsilon=0
+\end{cases}
+\quad\text{（Hwang–Shih–DeCani）}.
+\]</div>
+<p>任何满足 $\beta^*(0)=0$、$\beta^*(1)=\beta$ 的非减函数都可以用。下面为简单起见，$\alpha$ 与 $\beta$ 都取同一族的 $\gamma$（书中的例子取 Kim–DeMets $\gamma=2$）。</p>
+<p><strong>非约束性情形。</strong> 分两步：</p>
+<ol>
+<li>先按纯 $\alpha$ 消耗（不考虑无效边界）算出拒绝边界 $u_1^1,\ldots,u_K^1$，即解</li>
+</ol>
+<div class="formula">\[
+   P_{H_0}(Z_1^*\ge u_1^1)=\alpha^*(t_1),
+   \]</div>
+<div class="formula">\[
+   P_{H_0}\left(\bigcap_{\tilde k=1}^{k-1}\{Z_{\tilde k}^*&lt;u_{\tilde k}^1\}\cap\{Z_k^*\ge u_k^1\}\right)
+   =\alpha^*(t_k)-\alpha^*(t_{k-1}),
+   \quad k=2,\ldots,K.
+   \]</div>
+<ol start="2">
+<li>再求平移参数 $\boldsymbol\vartheta$（即最大样本量）与接受边界 $u_1^0,\ldots,u_K^0$，使 $H_1$ 下的接受概率满足</li>
+</ol>
+<div class="formula">\[
+   P_{H_1}(Z_1^*\le u_1^0)=\beta^*(t_1),
+   \]</div>
+<div class="formula">\[
+   P_{H_1}\left(\bigcap_{\tilde k=1}^{k-1}\{u_{\tilde k}^0&lt;Z_{\tilde k}^*&lt;u_{\tilde k}^1\}\cap\{Z_k^*\le u_k^0\}\right)
+   =\beta^*(t_k)-\beta^*(t_{k-1}),
+   \quad k=2,\ldots,K,
+   \tag{3.8}
+   \]</div>
+<p>并要求 $u_K^0=u_K^1$（末阶段两条边界相接）。因为 $u^0$ 不进入非约束性的拒绝条件，拒绝边界不受无效边界影响；这正是「非约束性」的含义：即使不遵守无效边界，$H_0$ 下的拒绝概率仍由 (3.9) 控制在 $\alpha$。</p>
+<p><strong>约束性情形。</strong> 接受边界会进入拒绝概率的计算（提前因无效停止会减少后续拒绝的机会），所以拒绝条件要改成</p>
+<div class="formula">\[
+P_{H_0}(Z_1^*\ge u_1^1)=\alpha^*(t_1),
+\]</div>
+<div class="formula">\[
+P_{H_0}\left(\bigcap_{\tilde k=1}^{k-1}\{u_{\tilde k}^0&lt;Z_{\tilde k}^*&lt;u_{\tilde k}^1\}\cap\{Z_k^*\ge u_k^1\}\right)
+=\alpha^*(t_k)-\alpha^*(t_{k-1}),
+\quad k=2,\ldots,K.
+\tag{3.9}
+\]</div>
+<p>算法是迭代：从非约束性解出发，交替进行</p>
+<ol>
+<li>固定 $u^0$，按 (3.9) 重算 $u^1$；</li>
+<li>固定 $u^1$，按 (3.8) 重算平移参数与 $u^0$；</li>
+</ol>
+<p>直到新旧边界之差小于给定精度。约束性设计在「严格遵守无效边界」的前提下精确满足两类错误；一旦不遵守，$\alpha$ 就不再保证。这与第 2 章 2.4 节的结论一致。</p>
+<p><strong>表 3.7/3.8 的结论。</strong> 两表分别给出约束性与非约束性情形下、等距信息分数、单侧检验、Kim–DeMets $\gamma$ 类的 IF 与期望样本量缩减。节选 $K=3$、$\alpha=0.025$、$1-\beta=0.80$：</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th style="text-align:right">$\gamma$</th>
+  <th style="text-align:right">约束性 IF</th>
+  <th>约束性 $(H_0,\text{中},H_1)$ 缩减</th>
+  <th style="text-align:right">非约束性 IF</th>
+  <th>非约束性 $(H_0,\text{中},H_1)$ 缩减</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1.029</td>
+  <td>0.688, 0.856, 0.829</td>
+  <td style="text-align:right">1.039</td>
+  <td>0.693, 0.863, 0.835</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1.070</td>
+  <td>0.635, 0.819, 0.798</td>
+  <td style="text-align:right">1.093</td>
+  <td>0.644, 0.834, 0.810</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1.200</td>
+  <td>0.586, 0.785, 0.772</td>
+  <td style="text-align:right">1.259</td>
+  <td>0.604, 0.812, 0.795</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>表 3.7/3.8　约束性与非约束性无效边界的 IF 与样本量缩减（$K=3$，单侧 $\alpha=0.025$，$1-\beta=0.80$，等距；据原书表 3.7/3.8 节选）</p>
+<p>读表：</p>
+<ol>
+<li><strong>非约束性总是略差。</strong> 同一 $\gamma$ 下，IF 大约高 1%–5%，$H_1$ 缩减低约 1 个百分点。这是「不要求必须遵守无效边界」的代价：为了在「该停不停」时仍控制 $\alpha$，拒绝边界要略微收紧（或最大样本量略增）。</li>
+<li><strong>$\gamma$ 越小，节省越多、IF 越大。</strong> $\gamma=1$ 的 $H_1$ 缩减 0.772（约束性），但 IF 1.200；$\gamma=3$ 只省 0.829，IF 1.029。与 $\alpha$ 消耗的规律一致。</li>
+<li><strong>3–4 个阶段最划算。</strong> 书中指出，最可观的节省出现在 3–4 阶段；$K&gt;3$ 后继续增加阶段，最大信息量变化很小，而运营复杂度上升。这为「$K$ 取 2–5」的经验法则提供了另一条依据。</li>
+<li><strong>非约束性的差距在多数情形小于约 1 个百分点的 ASN 缩减</strong>，因此把非约束性作为首选是站得住脚的；只有当你确实能保证「无效即停」时，约束性才值得。</li>
+</ol>
+<h3 id="3-4-2-三阶段-kim-demets-gamma-2-例子">3.4.2 三阶段 Kim–DeMets $\gamma=2$ 例子</h3>
+<p>设单侧 $\alpha=0.025$、$\beta=0.10$、$K=3$、等距信息分数 $t=(1/3,2/3,1)$，$\alpha$ 与 $\beta$ 都用 $\gamma=2$ 的幂函数：</p>
+<div class="formula">\[
+\alpha^*(t)=0.025\,t^2,\qquad \beta^*(t)=0.10\,t^2.
+\]</div>
+<p><strong>约束性。</strong> 由表 3.7 查得 $\mathrm{IF}=1.072$。书中的边界为</p>
+<div class="formula">\[
+(u_1^0,u_2^0,u_3^0)=(-0.349,\,0.984,\,2.026),
+\]</div>
+<div class="formula">\[
+(u_1^1,u_2^1,u_3^1)=(2.773,\,2.347,\,2.026).
+\]</div>
+<p>最大样本量（标准化 $\delta=1$）为</p>
+<div class="formula">\[
+N=1.072\left(\Phi^{-1}(0.975)+\Phi^{-1}(0.9)\right)^2
+=1.072(1.9600+1.2816)^2=11.263.
+\]</div>
+<p>检验这些边界：</p>
+<ul>
+<li>$H_1$ 下接受 $H_0$ 的概率（$\delta=1$，均值 $\sqrt{N/3},\sqrt{2N/3},\sqrt N$）：</li>
+</ul>
+<div class="formula">\[
+  P_{H_1}(Z_1^*\le-0.349)=0.0111,
+  \]</div>
+<div class="formula">\[
+  P_{H_1}(-0.349&lt;Z_1^*&lt;2.773,\ Z_2^*\le0.984)=0.0333,
+  \]</div>
+<div class="formula">\[
+  P_{H_1}(-0.349&lt;Z_1^*&lt;2.773,\ 0.984&lt;Z_2^*&lt;2.347,\ Z_3^*\le2.026)=0.0556.
+  \]</div>
+<p>三者之和 0.1000，正好是 $\beta$；而且逐段等于 $\beta\,(1/3)^2=0.0111$、$\beta((2/3)^2-(1/3)^2)=0.0333$、$\beta(1-(2/3)^2)=0.0556$。</p>
+<ul>
+<li>$H_0$ 下拒绝 $H_0$ 的概率：</li>
+</ul>
+<div class="formula">\[
+  P_{H_0}(Z_1^*\ge2.773)=0.0028,
+  \]</div>
+<div class="formula">\[
+  P_{H_0}(-0.349&lt;Z_1^*&lt;2.773,\ Z_2^*\ge2.347)=0.0083,
+  \]</div>
+<div class="formula">\[
+  P_{H_0}(-0.349&lt;Z_1^*&lt;2.773,\ 0.984&lt;Z_2^*&lt;2.347,\ Z_3^*\ge2.026)=0.0139.
+  \]</div>
+<p>三者之和 0.0250，正好是 $\alpha$，逐段等于 $\alpha(1/3)^2$、$\alpha((2/3)^2-(1/3)^2)$、$\alpha(1-(2/3)^2)$。</p>
+<p><strong>非约束性。</strong> 由表 3.8 查得 $\mathrm{IF}=1.093$，边界为</p>
+<div class="formula">\[
+(u_1^0,u_2^0,u_3^0)=(-0.330,\,1.010,\,2.062),
+\]</div>
+<div class="formula">\[
+(u_1^1,u_2^1,u_3^1)=(2.773,\,2.347,\,2.062).
+\]</div>
+<p>最大样本量</p>
+<div class="formula">\[
+N=1.093(1.9600+1.2816)^2=11.481.
+\]</div>
+<p>关键观察：</p>
+<ol>
+<li><strong>$u_1^1=2.773$ 与 $u_2^1=2.347$ 和约束性情形完全相同。</strong> 非约束性先按纯 $\alpha$ 消耗算拒绝边界，前两段的 $\alpha$ 增量只依赖前两段的边界，所以不变。末段 $u_3^1$ 从 2.026 升到 2.062，因为总 $\alpha$ 仍要花完，而前面的边界未变、末段信息更多（$N$ 更大），临界值相应调整。</li>
+<li><strong>$u^0$ 整体略微上移</strong>（$-0.330$ 对 $-0.349$，1.010 对 0.984，2.062 对 2.026）。无效边界更「容易停」，以补偿更大的 $N$ 下 $H_1$ 接受概率的变化。</li>
+<li><strong>$H_1$ 接受概率仍为 0.0111、0.0333、0.0556</strong>，和约束性一样；这是因为非约束性也是按 (3.8) 精确解出 $u^0$。</li>
+<li><strong>设计层面的 $H_0$ 拒绝概率为 0.0028、0.0083、0.0139（合计 0.025）</strong>，这是由非约束性的拒绝边界保证的；若实际执行无效停止，实际拒绝概率为 0.0028、0.0083、0.0125，合计 0.0236，略低于 0.025。差额 0.0014 就是「因无效而提前停止、因而失去后续拒绝机会」的那部分概率。<strong>非约束性设计的实际水平是保守的，但设计保证的水平仍是 0.025。</strong></li>
+<li><strong>为什么非约束性 IF 更大？</strong> 因为要在「不遵守无效边界」的最坏情况下仍控制 $\alpha$，拒绝边界必须略保守（末段 2.062 对 2.026），达到同样效能就需要更大的 $N$（11.481 对 11.263，约 +1.9%）。</li>
+</ol>
+<blockquote>
+<p><strong>算术检查</strong>：$\gamma=2$、$t_k=k/3$ 时，$\alpha$ 的逐段增量是 $0.025\times(1/9,3/9,5/9)=(0.00278,0.00833,0.01389)$；$\beta$ 的逐段增量是 $0.1\times(1/9,3/9,5/9)=(0.01111,0.03333,0.05556)$。书中的 0.0028/0.0083/0.0139 与 0.0111/0.0333/0.0555 就是这些数四舍五入到四位。记住这个「平方增量」，可以徒手检查任何 $\gamma=2$、等距三阶段的例子。</p>
+</blockquote>
+<h3 id="3-4-3-实际信息分数偏离计划时">3.4.3 实际信息分数偏离计划时</h3>
+<p>规划时假定 $t=(1/3,2/3,1)$，但实际第一次分析在 38% 信息处。此时不能再用 $(u_1^0,u_1^1)=(-0.349,2.773)$，而要按实际 $t_1=0.38$ 重算。以非约束性为例，书中给出</p>
+<div class="formula">\[
+u_1^0=\Phi^{-1}(\beta\cdot0.38^2)+\sqrt{0.38\times11.481}
+=\Phi^{-1}(0.01444)+2.089=-0.096,
+\]</div>
+<div class="formula">\[
+u_1^1=\Phi^{-1}(1-\alpha\cdot0.38^2)=\Phi^{-1}(0.99639)=2.687.
+\]</div>
+<p>这里用了两个近似/构造：接受边界的第一段由「$\beta$ 消耗到 $0.38^2$」加上均值平移 $\sqrt{t_1N}$ 得到；拒绝边界由「$\alpha$ 消耗到 $0.38^2$」直接得到。它们与完整的数值解一致到三位小数。</p>
+<p>第二次分析在 $t_2=0.70$，用数值积分得</p>
+<div class="formula">\[
+u_2^0=1.118,\qquad u_2^1=2.319.
+\]</div>
+<p>第三次分析轻微超量，$t_3=1.05$；按 3.3.4 重新标定 $t_1'=0.38/1.05$、$t_2'=0.70/1.05$、$t_3'=1$，由剩余的 $\alpha$ 得</p>
+<div class="formula">\[
+u_3^1=2.082.
+\]</div>
+<p>在这个偏离计划的信息分数序列下，实际效能约为 0.906（对 $\delta=1$），说明「按实际信息分数更新边界」的做法对效能的影响是可接受的。当然，这个数只在标准化效应恰为 1 时有意义；真实效应未知，不能把 0.906 当作保证。</p>
+<blockquote>
+<p><strong>操作要点</strong>：实际信息分数偏离计划时，边界必须按<strong>实际观测到的</strong> $t_k$ 重算，并记录在 SAP/IDMC 章程中。不能用「计划 $t_k$」的边界硬套实际数据；也不能因为看到了实际 $t_k$ 就临时改变分析时点（那会破坏 $\alpha$ 控制）。</p>
+</blockquote>
+<h3 id="3-4-4-双侧情形的一个技术细节">3.4.4 双侧情形的一个技术细节</h3>
+<p>双侧设计可以看成两个单侧检验（上侧拒绝「优效」、下侧拒绝「劣效」）。当 $\beta$ 较小、且早期信息很少时，上侧单侧检验的无效边界 $u_k^0$ 可能为<strong>负值</strong>。这意味着「接受 $H_0$」的区域与「拒绝 $H_0$」的区域在早期重叠，逻辑上无法作出「有利于 $H_0$」的决策。</p>
+<p>处理办法（书中给出）：先确定水平 $\alpha/2$ 下上侧单侧检验的无效边界；若 $k'$ 是出现负无效边界的最高阶段（若所有边界为正，取 $k'=0$），则对这些阶段令</p>
+<div class="formula">\[
+\beta^*(t_k)=0,\qquad u_k^0=0,\qquad k\le k',
+\]</div>
+<p>即「这些阶段不设无效边界，也不消耗 $\beta$」；从 $k'+1$ 阶段起再按剩余 $\beta$ 计算。等价地，把早期阶段的 $u_k^0$ 设为缺失。这样既避免了逻辑矛盾，又不在早期浪费 $\beta$ 预算。</p>
+<blockquote>
+<p><strong>直觉</strong>：早期信息太少，连「无效」都说不清；强行设一个负的接受边界只会让决策区域自相矛盾。把它设为「不决策、继续」是唯一合理的选择。</p>
+</blockquote>
+<h2 id="3-5-延迟应答设计">3.5　延迟应答设计</h2>
+<h3 id="3-5-1-管线信息与两段式结构">3.5.1 管线信息与两段式结构</h3>
+<p>经典成组序贯方法假定：受试者入组后很快就能观测到主要终点。很多试验不成立——入组时点与终点测量之间有潜伏期（例如免疫治疗的总生存、某些慢性病的 12 个月应答）。入组还在继续，到计划的期中分析时点，<strong>已入组但尚未观测</strong>的受试者多于已观测者；这批人称为「管线受试者」（pipeline subjects），其信息分数记为 $t_{\epsilon,k}$。</p>
+<p>Hampson and Jennison (2013) 的延迟应答设计把每次期中分析拆成两段：</p>
+<ol>
+<li><strong>入组停止分析</strong>：基于已观测信息 $t_k$ 算 $Z_k^*$。若 $Z_k^*$ 落在继续域 $(u_k^0,u_k^1)$ 内，继续入组；若越界，则<strong>不可逆地停止入组</strong>——注意，不是立即拒绝/接受 $H_0$，而是停止招募。</li>
+<li><strong>决策分析</strong>：等待延迟期，管线中的 $t_{\epsilon,k}$ 信息到位，此时总信息为 $\tilde t_k=t_k+t_{\epsilon,k}$，算新的统计量 $\tilde Z_k^*$；用决策临界值 $c_k$ 判断是否拒绝 $H_0$。</li>
+</ol>
+<p>末阶段 $c_K=u_K^1=u_K^0$，即最后一次分析没有「等待」问题（或已等到全部信息）。</p>
+<p><strong>边界怎么定？</strong> Hampson–Jennison 建议：</p>
+<ul>
+<li>$u^0,u^1$ 用 $\alpha$ 与 $\beta$ 消耗函数、在<strong>带约束性无效边界的单侧检验</strong>框架下确定（即 3.4 的约束性算法）；</li>
+<li>决策临界值 $c_k$ 由「翻转概率平衡」确定：$c_1$ 是下式的唯一解</li>
+</ul>
+<div class="formula">\[
+  P_{H_0}(Z_1^*\ge u_1^1,\ \tilde Z_1^*&lt;c_1)
+  =
+  P_{H_0}(Z_1^*\le u_1^0,\ \tilde Z_1^*\ge c_1),
+  \tag{3.10}
+  \]</div>
+<p>对 $k=2,\ldots,K-1$，$c_k$ 是下式的唯一解</p>
+<div class="formula">\[
+  \begin{aligned}
+  &amp;P_{H_0}\left(\bigcap_{\tilde k=1}^{k-1}\{Z_{\tilde k}^*\in(u_{\tilde k}^0,u_{\tilde k}^1)\}\cap\{Z_k^*\ge u_k^1\}\cap\{\tilde Z_k^*&lt;c_k\}\right)\\
+  &amp;\quad=
+  P_{H_0}\left(\bigcap_{\tilde k=1}^{k-1}\{Z_{\tilde k}^*\in(u_{\tilde k}^0,u_{\tilde k}^1)\}\cap\{Z_k^*\le u_k^0\}\cap\{\tilde Z_k^*\ge c_k\}\right).
+  \end{aligned}
+  \tag{3.11}
+  \]</div>
+<p><strong>直觉</strong>：$c_k$ 要平衡两种「打脸」情形——因有效而停入组、结果决策分析却没拒绝（左侧）；因无效而停入组、结果决策分析却拒绝了（右侧）。若 $c_k$ 太高，第一种情形多；太低，第二种情形多。平衡点就是 $c_k$。</p>
+<p><strong>为什么能控制 I 类错误？</strong> 对 $k=1$，由 (3.10)：</p>
+<div class="formula">\[
+\begin{aligned}
+&amp;P_{H_0}(Z_1^*\notin(u_1^0,u_1^1),\ \tilde Z_1^*\ge c_1)\\
+&amp;=P_{H_0}(Z_1^*\le u_1^0,\ \tilde Z_1^*\ge c_1)
+ +P_{H_0}(Z_1^*\ge u_1^1,\ \tilde Z_1^*\ge c_1)\\
+&amp;=P_{H_0}(Z_1^*\ge u_1^1,\ \tilde Z_1^*&lt;c_1)
+ +P_{H_0}(Z_1^*\ge u_1^1,\ \tilde Z_1^*\ge c_1)\\
+&amp;=P_{H_0}(Z_1^*\ge u_1^1)=\alpha^*(t_1).
+\end{aligned}
+\]</div>
+<p>第二个等号用了 (3.10) 把「下侧停入组且决策拒绝」换成「上侧停入组且决策未拒绝」；第三个等号把两个互斥事件合并。对 $k\ge2$ 同理。因此整个程序的 I 类错误等于各阶段 $\alpha$ 消耗之和，即 $\alpha$。这个论证对非约束性无效边界也成立（只是保守），也不限于 $\alpha/\beta$ 消耗——任何对称设计（如 Pampolona–Tsiatis）都可以作为「基线」设计。</p>
+<p><strong>拒绝概率与 IF/ASN。</strong> 给定治疗效应 $\delta$，程序的拒绝概率为「先停入组、随后在某个阶段拒绝」的概率：</p>
+<div class="formula">\[
+\begin{aligned}
+P_\delta=&amp;P_\delta(Z_1^*\notin(u_1^0,u_1^1),\ \tilde Z_1^*\ge c_1)\\
+&amp;+\sum_{k=2}^{K-1}P_\delta\left(\bigcap_{\tilde k=1}^{k-1}\{Z_{\tilde k}^*\in(u_{\tilde k}^0,u_{\tilde k}^1)\}\cap\{Z_k^*\notin(u_k^0,u_k^1)\}\cap\{\tilde Z_k^*\ge c_k\}\right)\\
+&amp;+P_\delta\left(\bigcap_{k=1}^{K-1}\{Z_k^*\in(u_k^0,u_k^1)\}\cap\{Z_K^*\ge c_K\}\right).
+\end{aligned}
+\]</div>
+<p>令 $\delta=0$ 即得 I 类错误。膨胀因子 $\widetilde{\mathrm{IF}}=\widetilde N/n_\mathrm f$，其中 $\widetilde N$ 是包含 $t_{\epsilon,k}$ 的信息模式 $\widetilde{\boldsymbol V}$ 下达到 $1-\beta$ 的最大样本量；期望样本量 $\widetilde{\mathrm{ASN}}_\delta$ 按「入组停止分析时已观测人数」与「决策分析时已入组人数」加权，后者为 $\tilde n_k=\tilde t_k\widetilde N$（$k&lt;K$），$\tilde n_K=\widetilde N$。</p>
+<h3 id="3-5-2-三阶段例子-c-1-355-1-750">3.5.2 三阶段例子：$c=(1.355,1.750)$</h3>
+<p>沿用 3.4.2 的约束性设计：$K=3$、$\alpha=0.025$、$\beta=0.10$、$\gamma=2$、等距信息分数，$u^0=(-0.349,0.984,2.026)$、$u^1=(2.773,2.347,2.026)$。设每个期中阶段的管线信息为 $t_{\epsilon,k}=0.10$（$k=1,2$），即「反应可获得之前，约有 10% 的信息还在管线中」。</p>
+<p>由 (3.10)/(3.11) 求根得</p>
+<div class="formula">\[
+(c_1,c_2)=(1.355,\,1.750).
+\]</div>
+<p>原书图 3.3 画出了继续域与决策域。关键观察：</p>
+<ol>
+<li><strong>决策临界值明显小于对应的上停止边界。</strong> $c_1=1.355$ 远小于 $u_1^1=2.773$；$c_2=1.750$ 远小于 $u_2^1=2.347$。含义是：一旦因「有效」而停止入组，后续决策分析几乎不需要「额外证明」——只要 $\tilde Z_1^*\ge1.355$ 就拒绝。这与「停入组时已经很有信心」的直觉一致。</li>
+<li><strong>形式显著但 $p$ 值不小的尴尬。</strong> 若第一次决策分析的 $\tilde z_1^*=1.4$，对应单侧 $p=0.081$；按规则可以正式拒绝 $H_0$，但 $p=0.081$ 远大于 $\alpha=0.025$，向监管解释会很困难。这是延迟应答设计的一个固有问题：决策临界值是按「翻转概率平衡」选的，不是按常规显著性水平选的。</li>
+<li><strong>IF 几乎不变。</strong> 延迟设计的 $\widetilde{\mathrm{IF}}=1.069$，无延迟的 $\mathrm{IF}=1.072$。原因：延迟主要影响<strong>何时</strong>能作决定，不改变达到同样效能所需的最大信息量（近似）。</li>
+<li><strong>ASN 明显不同。</strong> $H_0$、$H_0/H_1$ 中点、$H_1$ 下的期望样本量缩减分别为 0.726、0.890、0.818；无延迟时为 0.636、0.835、0.744。延迟设计的 ASN 缩减更小（即平均用更多受试者），因为在决策分析前还要等待管线中的入组者，实际用于检验的人数更多。这不是「效率变差」，而是「把更多人纳入了最终检验」。</li>
+</ol>
+<blockquote>
+<p><strong>数值复核</strong>：<code>code/chapter-03.R</code> 第 5 节用二维/三维正态矩形概率求根，得 $c_1=1.355$、$c_2=1.751$（书 1.750，末位来自 $c_2$ 的求根精度），与书中一致。</p>
+</blockquote>
+<h3 id="3-5-3-另一种进路-把-c_k-固定为常规临界值">3.5.3 另一种进路：把 $c_k$ 固定为常规临界值</h3>
+<p>反转概率进路的 $c_k$ 可能低于常规显著性水平，带来解释困难。另一种进路直接要求：在第 $k$ 阶段拒绝 $H_0$ 必须<strong>同时</strong>满足</p>
+<div class="formula">\[
+Z_k^*\ge u_k^1
+\quad\text{且}\quad
+\tilde Z_k^*\ge c_k,
+\]</div>
+<p>并在该阶段消耗规定的 $\alpha$ 增量。由于这个定义不涉及无效边界，它也可以与无效边界配合使用。两个条件都是「拒绝 $H_0$」的条件，而不是「停止入组」和「拒绝」的分离条件。</p>
+<p>由于不加约束无法同时解出 $u_k^1$ 与 $c_k$，书中令</p>
+<div class="formula">\[
+c_k=\Phi^{-1}(1-\alpha),
+\]</div>
+<p>即单侧 $\alpha=0.025$ 时 $c_k=1.960$。理由：反转概率进路得到的 $c_k$ 通常小于这个值，而「未经调整的常规临界值」作为拒绝 $H_0$ 的最低要求是合理的。然后从 $k=1$ 开始，依次通过求根确定 $u_1^1,\ldots,u_K^1$，使</p>
+<div class="formula">\[
+P_{H_0}(Z_1^*\ge u_1^1,\ \tilde Z_1^*\ge c_1)=\alpha^*(t_1),
+\]</div>
+<div class="formula">\[
+P_{H_0}\left(\bigcap_{\tilde k=1}^{k-1}\{Z_{\tilde k}^*&lt;u_{\tilde k}^1\}\cap\{Z_k^*\ge u_k^1\}\cap\{\tilde Z_k^*\ge c_k\}\right)
+=\alpha^*(t_k)-\alpha^*(t_{k-1}),
+\]</div>
+<div class="formula">\[
+P_{H_0}\left(\bigcap_{k=1}^{K-1}\{Z_k^*&lt;u_k^1\}\cap\{Z_K^*\ge u_K^1\}\right)
+=\alpha^*(t_K)-\alpha^*(t_{K-1}).
+\]</div>
+<p>II 类错误用 $\beta$ 消耗函数类似处理：对给定的拒绝边界，依次计算接受边界 $u_1^0,\ldots,u_{K-1}^0$；若末阶段接受临界值小于末阶段拒绝临界值，就增大平移值（样本量），否则减小，直到两者重合。所得平移值就是达到 $1-\beta$ 所需的最大样本量。</p>
+<p><strong>两种进路的对比</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>反转概率进路（Hampson–Jennison）</th>
+  <th>替代进路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$c_k$ 的确定</td>
+  <td>由 (3.10)/(3.11) 平衡翻转概率</td>
+  <td>固定为 $\Phi^{-1}(1-\alpha)$</td>
+</tr>
+<tr>
+  <td>$c_k$ 的典型大小</td>
+  <td>小于常规临界值（本例 1.355、1.750）</td>
+  <td>等于常规临界值（1.960）</td>
+</tr>
+<tr>
+  <td>解释</td>
+  <td>统计上平衡两类「打脸」，但 $p$ 值可能偏大</td>
+  <td>更直观，$p$ 值不会太离谱</td>
+</tr>
+<tr>
+  <td>代价</td>
+  <td>监管沟通困难</td>
+  <td>拒绝边界 $u^1$ 需要上调，可能更保守</td>
+</tr>
+<tr>
+  <td>适用</td>
+  <td>探索性、内部决策</td>
+  <td>确证性、需要向监管解释</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>建议</strong>：确证性试验若采用延迟应答设计，优先考虑替代进路或与监管事先沟通 $c_k$ 的选取；反转概率进路更适合内部决策或早期试验。无论哪种进路，$t_{\epsilon,k}$ 的假定都必须有数据支持（入组速度、终点延迟分布），并在 SAP 中写明敏感性分析。</p>
+</blockquote>
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补充-a-alpha-消耗函数的-预算-比喻">补充 A：$\alpha$ 消耗函数的「预算」比喻</h3>
+<p>把整体的 $\alpha$ 想成一笔预算，$\alpha^*(t)$ 是「到信息分数 $t$ 为止最多能花掉多少」。第一次分析按预算的 $\alpha^*(t_1)$ 定临界值；第二次分析只能再花 $\alpha^*(t_2)-\alpha^*(t_1)$，因为第一次已经花掉了 $\alpha^*(t_1)$。这个「只能花增量」的约束，正是逐阶段方程右端的来源。</p>
+<p>预算比喻还能解释为什么 $u_k$ 依赖前面的 $u_1,\ldots,u_{k-1}$：第 $k$ 阶段实际能花多少，不是 $\alpha^*(t_k)-\alpha^*(t_{k-1})$ 这个数本身，而是「前 $k-1$ 阶段都没越界」的条件下，第 $k$ 阶段越界的概率要等于这个增量。前面的边界越宽，继续到第 $k$ 阶段的人越多，同样的增量对应的 $u_k$ 就可以越低。所以 $u_k$ 不能脱离前面的边界单独算。</p>
+<h3 id="补充-b-alpha_1-为什么长成-of-的样子">补充 B：$\alpha_1^*$ 为什么长成 OF 的样子</h3>
+<p>对单侧检验，OF 边界在信息分数 $t$ 处的标称水平（把 $t$ 当作最终分析）是</p>
+<div class="formula">\[
+2\left(1-\Phi\left(\frac{z_{1-\alpha/2}}{\sqrt t}\right)\right).
+\]</div>
+<p>这正是 $\alpha_1^*(t)$ 的单侧表达式。它的来源是布朗运动：若 $Z(t)$ 是标准布朗运动，$P(\max_{0\le s\le t}Z(s)\ge b)=2(1-\Phi(b/\sqrt t))$。把 OF 的常数边界 $b=z_{1-\alpha/2}$ 代入，就得到「到 $t$ 为止至少穿越一次」的概率。$\alpha_1^*$ 把这个概率当作累计消耗，因此它在早期极小（$t=0.3$ 时 $8.5\times10^{-5}$），在 $t=1$ 时恰为 $\alpha$。对 $K&gt;1$ 的离散分析，它只是近似，不是精确的 OF 边界——这正是表 3.4 中 $\alpha_1^*$ 与式 (3.7) 有差别的原因。</p>
+<h3 id="补充-c-最坏情形常数为什么是-精确的最坏-不是-保守估计">补充 C：最坏情形常数为什么是「精确的最坏」，不是「保守估计」</h3>
+<p>(3.2)/(3.3) 的推导只用了「相关系数非负」这一条，没有用任何具体的信息分数。因此对<strong>任意</strong> $t_1&lt;\cdots&lt;t_K$，真实 I 类错误都不超过右端。另一方面，取 $t_k=\epsilon^{K-k}$ 让相关系数趋于 0，右端可以被逼近。所以右端既是上界，又是上确界；由它解出的 $\tilde c$ 是最坏情形下的<strong>精确</strong>临界值，不需要再乘安全系数。</p>
+<p>这也解释了为什么「等距设计用最坏情形常数会偏保守」：等距设计有正相关，真实 I 类错误严格小于独立性上界。$K$ 越大，正相关带来的「节省」越多，保守程度越明显。表 3.2 括号内外的差距随 $K$ 增大而增大，就是这个道理。</p>
+<h3 id="补充-d-非约束性到底保证了什么">补充 D：非约束性到底保证了什么</h3>
+<p>非约束性无效边界常被误解为「不控制 I 类错误」。准确的说法是：</p>
+<ul>
+<li><strong>设计层面</strong>：拒绝边界按纯 $\alpha$ 消耗计算，即使完全不遵守无效边界，$H_0$ 下的拒绝概率仍 ≤ $\alpha$。这是无条件的保证。</li>
+<li><strong>实际执行层面</strong>：如果遵守无效边界，一部分本可能最终拒绝的路径被提前终止，实际拒绝概率<strong>小于</strong> $\alpha$。3.4.2 的例子中设计水平 0.025，实际 0.0236。</li>
+<li><strong>不保证的是 II 类错误</strong>：如果该停不停，继续入组可能让功效略高于计划（因为样本量更大），也可能因多重检验的保守性而变化；但 $\alpha$ 不受影响。</li>
+</ul>
+<p>约束性则相反：拒绝边界把「无效即停」写进了计算，因此只有在严格遵守时才精确控制 $\alpha$；不遵守会让 $\alpha$ 膨胀。监管更偏好非约束性，是因为它把「是否遵守」的选择权留给申办方，而不把水平保证押在执行力上。</p>
+<h3 id="补充-e-翻转概率平衡的直觉">补充 E：翻转概率平衡的直觉</h3>
+<p>延迟应答设计的 $c_k$ 要平衡两种错误流向：</p>
+<ul>
+<li><strong>左侧</strong>：因有效（$Z_k^*\ge u_k^1$）而停入组，但等待后的 $\tilde Z_k^*&lt;c_k$，最终没拒绝——「停早了」。</li>
+<li><strong>右侧</strong>：因无效（$Z_k^*\le u_k^0$）而停入组，但等待后的 $\tilde Z_k^*\ge c_k$，最终拒绝了——「停错了」。</li>
+</ul>
+<p>(3.10)/(3.11) 要求这两种概率相等。这样 $c_k$ 就落在「两种尴尬一样大」的位置。因为 $u_k^1$ 通常很高，$Z_k^*\ge u_k^1$ 已经提供了很强的证据，所以 $c_k$ 可以远低于 $u_k^1$；这就是 $c_1=1.355$ 远小于 $u_1^1=2.773$ 的原因。代价是决策点的 $p$ 值可能不小（例如 0.081），这正是 3.5.3 替代进路要解决的问题。</p>
+<h2 id="案例-3-1-事件驱动肿瘤试验的期中分析-教学构造">案例 3.1　事件驱动肿瘤试验的期中分析（教学构造）</h2>
+<blockquote>
+<p><strong>声明</strong>：本案例是教学构造，不是原书数据，也不对应任何真实试验。目的只是把 3.3 的 $\alpha$ 消耗函数放进一个事件驱动的运营场景。</p>
+</blockquote>
+<p>某三阶段、单侧 $\alpha=0.025$、目标效能 90% 的肿瘤试验，主要终点为总生存期，计划在累计 <strong>25%、50%、100%</strong> 的事件数时分析。计划最大事件数 $N=320$，实际入组比预期快，最终在 <strong>340</strong> 个事件时才完成最后分析。选用单侧 OF 型 $\alpha_1^*$。</p>
+<p><strong>计划边界。</strong> 由 $\alpha_1^*$ 在 $t=(0.25,0.50,1)$ 的消耗（$7.37\times10^{-6}$、$0.00153$、$0.025$），依次解得</p>
+<div class="formula">\[
+(u_1,u_2,u_3)=(4.333,\ 2.963,\ 1.969).
+\]</div>
+<p>第一次分析的门槛高达 4.33，因为前 25% 信息只允许花 $7\times10^{-6}$ 的 $\alpha$；末次 1.969 略高于 1.96，是因为前两次已经花掉约 0.0015。</p>
+<p><strong>实际第一次分析在 90 个事件（28.1%）。</strong> 按实际 $t_1=0.281$ 重算：</p>
+<div class="formula">\[
+(u_1,u_2,u_3)=(4.068,\ 2.807,\ 1.974).
+\]</div>
+<p>第一边界从 4.333 降到 4.068，因为实际看得比计划晚（28.1% 对 25%），$\alpha_1^*(0.281)$ 比 $\alpha_1^*(0.25)$ 大（$2.37\times10^{-5}$ 对 $7.37\times10^{-6}$）。</p>
+<p><strong>实际第二次分析在 176 个事件（55%）。</strong> 第二次的边界是 2.807（按 $t_2=0.55$ 与已花的 $\alpha$ 重算）。</p>
+<p><strong>末次实际 340 个事件（超量 6.25%）。</strong> 按 3.3.4 重新标定：$t_1'=90/340=0.265$、$t_2'=176/340=0.518$、$t_3'=1$，得</p>
+<div class="formula">\[
+(u_1',u_2',u_3')=(4.202,\ 2.906,\ 1.970).
+\]</div>
+<p>注意这里前两个边界也变了（4.068→4.202，2.807→2.906），因为实际前两次的比值 $90/176=0.511$ 与重新标定后的 $0.265/0.518=0.512$ 虽然接近但不完全相同；如果像书中例子那样「计划 30/60、最终 120」比值严格不变，前两个边界才会原样保留。</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">事件数</th>
+  <th>信息分数</th>
+  <th style="text-align:right">$u_1$</th>
+  <th style="text-align:right">$u_2$</th>
+  <th style="text-align:right">$u_3$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>计划</td>
+  <td style="text-align:right">80 / 160 / 320</td>
+  <td>0.250, 0.500, 1</td>
+  <td style="text-align:right">4.333</td>
+  <td style="text-align:right">2.963</td>
+  <td style="text-align:right">1.969</td>
+</tr>
+<tr>
+  <td>实际（末次按 320 计）</td>
+  <td style="text-align:right">90 / 176 / 320</td>
+  <td>0.281, 0.550, 1</td>
+  <td style="text-align:right">4.068</td>
+  <td style="text-align:right">2.807</td>
+  <td style="text-align:right">1.974</td>
+</tr>
+<tr>
+  <td>实际（末次 340，超量重标定）</td>
+  <td style="text-align:right">90 / 176 / 340</td>
+  <td>0.265, 0.518, 1</td>
+  <td style="text-align:right">4.202</td>
+  <td style="text-align:right">2.906</td>
+  <td style="text-align:right">1.970</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>教程表 C　案例 3.1 的计划、实际与超量重标定边界（教程计算，非原书数据）</p>
+<p><strong>三条教训</strong>：</p>
+<ol>
+<li><strong>计划边界不能直接用于实际分析时点。</strong> 第一次实际在 28.1% 而非 25%，第一边界必须从 4.333 降到 4.068；若仍用 4.333，实际水平会低于 0.025（保守），但不是方案所写的设计。</li>
+<li><strong>超量重标定会改动所有边界，不只是最后一条。</strong> 只有当前几次分析的比值严格保持时，前几条才不变；实际试验中比值通常有微小漂移，重标定后前几条也会小幅移动。SAP 应写明重标定规则，而不是假设「前几条永远不变」。</li>
+<li><strong>分析时点必须与结果无关。</strong> 本案例中入组快慢是运营因素，可以在不知道结果的情况下确定分析时点；若因为「看起来接近显著」而提前分析，$\alpha$ 消耗函数的保证就失效了。这是 3.3.4 反复强调的纪律。</li>
+</ol>
+<h2 id="交互演示">交互演示</h2>
+<h3 id="教程图-3-1-alpha-消耗函数-of-型-pocock-型与幂函数族">教程图 3.1　$\alpha$ 消耗函数：OF 型、Pocock 型与幂函数族</h3>
+<p><div class="viz" data-viz id="viz-03-spend">
+  <div class="viz-head">
+    <p class="viz-title">教程图 3.1　$\alpha$ 消耗函数（$\alpha=0.05$，双侧）</p>
+    <p class="viz-sub">横轴信息分数 $t$，纵轴累计消耗 $\alpha^*(t)$。$\alpha_1^*$ 为 OF 型，$\alpha_2^*$ 为 Pocock 型，$\alpha_3^*(\gamma)=\alpha t^\gamma$ 由滑块控制。虚线为线性消耗 $\alpha t$。原书图 3.2 的教学重绘，非原书图片；数值以 R 输出为准，浏览器端用近似正态函数绘制。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v3-gamma">幂函数 $\gamma$</label>
+        <input type="range" id="v3-gamma" min="0.5" max="4" step="0.1" value="2">
+        <output id="v3-gamma-val">2.0</output>
+      </div>
+      <div class="ctl">
+        <label>显示</label>
+        <span id="v3-which" style="display:flex;flex-wrap:wrap;gap:10px">
+          <label><input type="checkbox" data-key="a1" checked> $\alpha_1^*$（OF 型）</label>
+          <label><input type="checkbox" data-key="a2" checked> $\alpha_2^*$（Pocock 型）</label>
+          <label><input type="checkbox" data-key="a3" checked> $\alpha_3^*(\gamma)$</label>
+          <label><input type="checkbox" data-key="lin" checked> 线性 $\alpha t$</label>
+        </span>
+      </div>
+    </div>
+    <div id="v3-spend" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v3-spend-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>$\alpha_1^*$ OF 型</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>$\alpha_2^*$ Pocock 型</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>$\alpha_3^*(\gamma)$</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>线性 $\alpha t$</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v3-spend");
+    if (!host || !window.GSDesign) return;
+    var G = window.GSDesign;
+    var alpha = 0.05;
+    var gEl = document.getElementById("v3-gamma");
+    var gOut = document.getElementById("v3-gamma-val");
+    var read = document.getElementById("v3-spend-readout");
+    var boxes = document.querySelectorAll("#v3-which input");
+
+    function a1(t) { return 4 * (1 - G.pnorm(G.qnorm(1 - alpha / 4) / Math.sqrt(t))); }
+    function a2(t) { return alpha * Math.log(1 + (Math.exp(1) - 1) * t); }
+    function a3(t, g) { return alpha * Math.pow(t, g); }
+    function lin(t) { return alpha * t; }
+
+    function draw() {
+      var gam = +gEl.value;
+      gOut.textContent = gam.toFixed(1);
+      var chart = new G.Chart(host, {
+        height: 360, xLabel: "信息分数 t", yLabel: "累计消耗 α*(t)",
+        xDomain: [0, 1], yDomain: [0, 0.05], xTicks: 5, yTicks: 5,
+        yTickValues: [0, 0.01, 0.02, 0.03, 0.04, 0.05],
+        yFormat: function (v) { return v.toFixed(3); },
+        xFormat: function (v) { return v.toFixed(1); }
+      });
+      chart.setScales([0, 1], [0, 0.05]).axes();
+      chart.vline(0.3, { label: "t=0.3", dash: "3 3" });
+      chart.vline(0.6, { label: "t=0.6", dash: "3 3" });
+
+      var N = 220, pts, t, i, html = "";
+      function add(fn, key, color, dash, label) {
+        pts = [];
+        for (i = 0; i <= N; i++) {
+          t = 0.001 + (1 - 0.001) * i / N;
+          pts.push([t, fn(t)]);
+        }
+        chart.line(pts, { color: color, width: 2.4, dash: dash });
+        if (key === "a3") chart.dots([[1, alpha]], { color: color, r: 3.5 });
+        html += "<br><b>" + label + "</b>：$\\alpha^*(0.3)$ = " +
+          fn(0.3).toExponential(2) + "，$\\alpha^*(0.6)$ = " + fn(0.6).toFixed(4) +
+          "，$\\alpha^*(1)$ = " + fn(1).toFixed(4) + "。";
+      }
+      var active = {};
+      for (var b = 0; b < boxes.length; b++) active[boxes[b].getAttribute("data-key")] = boxes[b].checked;
+      if (active.a1) add(a1, "a1", "var(--series-1)", "", "$\\alpha_1^*$（OF 型）");
+      if (active.a2) add(a2, "a2", "var(--series-2)", "", "$\\alpha_2^*$（Pocock 型）");
+      if (active.a3) add(function (t) { return a3(t, gam); }, "a3", "var(--series-3)", "6 4", "$\\alpha_3^*(" + gam.toFixed(1) + ")$");
+      if (active.lin) add(lin, "lin", "var(--series-4)", "2 3", "线性 $\\alpha t$");
+
+      read.innerHTML = "<b>γ = " + gam.toFixed(1) + "</b>，双侧 $\\alpha=0.05$。" +
+        (html || "<br>至少勾选一条曲线。") +
+        "<br>注意 $\\alpha_1^*$ 在 $t=0.3$ 处只有 $8.5\\times10^{-5}$，而 $\\alpha_2^*$ 已花掉约 0.021；两者对早期分析的容忍度差三个数量级。";
+      if (window.renderMathInElement) {
+        window.renderMathInElement(read, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+      }
+    }
+    gEl.addEventListener("input", draw);
+    for (var i = 0; i < boxes.length; i++) boxes[i].addEventListener("change", draw);
+    document.getElementById("viz-03-spend").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>$\alpha_1^*$ 紧贴横轴直到 $t$ 接近 1。</strong> $t=0.3$ 时 0.000085，$t=0.6$ 时 0.0076；真正的花费集中在最后 20% 信息。这就是 OF 型「早期几乎不可能拒绝」的定量版本。</li>
+<li><strong>$\alpha_2^*$ 在 $t=0.3$ 已花掉 42%。</strong> 它是一条对数曲线，早期陡、后期平；对应的 Pocock 型边界在第一次分析就有约 1.6% 的双侧拒绝机会。</li>
+<li><strong>$\gamma$ 控制曲线的弯曲。</strong> 拖动滑块：$\gamma=0.5$ 时曲线接近 Pocock，$\gamma=2$ 时明显低于线性，$\gamma=3$ 时更接近 OF。$\gamma$ 越大，早期越保守、末期越集中。</li>
+</ol>
+<h3 id="教程图-3-2-固定信息分数与-alpha-消耗-三种边界并排">教程图 3.2　固定信息分数与 $\alpha$ 消耗：三种边界并排</h3>
+<p><div class="viz" data-viz id="viz-03-bound">
+  <div class="viz-head">
+    <p class="viz-title">教程图 3.2　同一信息分数下的三种边界</p>
+    <p class="viz-sub">横轴阶段 $k$，纵轴临界值 $u_k$（$Z$ 尺度）。实线为式 (3.7)（按信息比例），虚线为式 (3.6)（按阶段编号），点线为 $\alpha_1^*$ 消耗。可切换信息分数向量。原书图 3.1 与表 3.4 的教学重绘，非原书图片；数值由 R 预计算。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v3-preset">信息分数向量</label>
+        <select id="v3-preset">
+          <option value="eq4">等距 4 阶段：0.25, 0.50, 0.75, 1</option>
+          <option value="late4">偏晚 4 阶段：0.30, 0.60, 0.90, 1</option>
+          <option value="eq5">等距 5 阶段：0.20, 0.40, 0.60, 0.80, 1</option>
+        </select>
+      </div>
+    </div>
+    <div id="v3-bound" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v3-bound-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>式 (3.7) 按信息比例</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>式 (3.6) 按阶段编号</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>$\alpha_1^*$ 消耗</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var DATA = {
+    eq4: {
+      t: [0.25, 0.50, 0.75, 1],
+      f37: [4.0486, 2.8628, 2.3375, 2.0243],
+      f36: [4.0486, 2.8628, 2.3375, 2.0243],
+      spend: [4.3326, 2.9631, 2.3590, 2.0141]
+    },
+    late4: {
+      t: [0.30, 0.60, 0.90, 1],
+      f37: [3.7354, 2.6413, 2.1566, 2.0460],
+      f36: [3.9795, 2.8140, 2.2976, 1.9898],
+      spend: [3.9286, 2.6700, 2.1212, 2.0625]
+    },
+    eq5: {
+      t: [0.20, 0.40, 0.60, 0.80, 1],
+      f37: [4.5617, 3.2256, 2.6337, 2.2809, 2.0401],
+      f36: [4.5617, 3.2256, 2.6337, 2.2809, 2.0401],
+      spend: [4.8769, 3.3570, 2.6803, 2.2898, 2.0310]
+    }
+  };
+  function init() {
+    var host = document.getElementById("v3-bound");
+    if (!host || !window.GSDesign) return;
+    var G = window.GSDesign;
+    var sel = document.getElementById("v3-preset");
+    var read = document.getElementById("v3-bound-readout");
+
+    function line(chart, ys, color, dash, width) {
+      var pts = [], i;
+      for (i = 0; i < ys.length; i++) pts.push([i + 1, ys[i]]);
+      chart.line(pts, { color: color, dash: dash || "", width: width || 2.3 });
+      chart.dots(pts, { color: color, r: 3.4 });
+    }
+    function draw() {
+      var d = DATA[sel.value], K = d.t.length;
+      var chart = new G.Chart(host, {
+        height: 350, xLabel: "阶段 k", yLabel: "临界值 u_k",
+        xDomain: [1, K], yDomain: [1.8, 5.2], xTicks: K, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      chart.setScales([1, K], [1.8, 5.2]).axes();
+      line(chart, d.f37, "var(--series-1)", "", 2.6);
+      line(chart, d.f36, "var(--series-4)", "6 4", 2.0);
+      line(chart, d.spend, "var(--series-2)", "2 3", 2.0);
+      read.innerHTML = "<b>$\\boldsymbol V$ = (" + d.t.join(", ") + ")</b><br>" +
+        "式 (3.7)：$u$ = " + d.f37.map(function (v) { return v.toFixed(3); }).join(", ") + "<br>" +
+        "式 (3.6)：$u$ = " + d.f36.map(function (v) { return v.toFixed(3); }).join(", ") + "<br>" +
+        "$\\alpha_1^*$ 消耗：$u$ = " + d.spend.map(function (v) { return v.toFixed(3); }).join(", ") +
+        "<br>等距时 (3.6) 与 (3.7) 重合；偏晚时差别最大。";
+      if (window.renderMathInElement) {
+        window.renderMathInElement(read, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+      }
+    }
+    sel.addEventListener("change", draw);
+    document.getElementById("viz-03-bound").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>等距时三条线几乎重合。</strong> 4 阶段等距的 (3.6)、(3.7) 完全相同；$\alpha_1^*$ 只在第一点略高（4.333 对 4.049）、末点略低（2.014 对 2.024）。这说明「等距 + 消耗函数」与「等距 + 固定设计」的差别主要是近似误差。</li>
+<li><strong>偏晚 4 阶段时 (3.6) 与 (3.7) 分开。</strong> (3.7) 的第一点 3.735，明显低于 (3.6) 的 3.980；末点 2.046 高于 (3.6) 的 1.990。原因是 (3.7) 把第一次分析放在「原五阶段第 2 阶段」的位置，而 (3.6) 仍按「第 1 阶段」定值。</li>
+<li><strong>5 阶段时 $\alpha_1^*$ 的第一点最高。</strong> 4.877 对 4.562，差距 0.315，比 4 阶段（0.284）更大；阶段越多，$\alpha_1^*$ 的早期保守性累积越明显。</li>
+</ol>
+<h3 id="教程图-3-3-约束性-非约束性与延迟应答的决策区域">教程图 3.3　约束性、非约束性与延迟应答的决策区域</h3>
+<p><div class="viz" data-viz id="viz-03-dec">
+  <div class="viz-head">
+    <p class="viz-title">教程图 3.3　三阶段决策边界：约束性 vs 非约束性 vs 延迟应答</p>
+    <p class="viz-sub">横轴阶段 $k$，纵轴边界（$Z$ 尺度）。实线为上拒绝边界 $u_k^1$，虚线为下接受边界 $u_k^0$。可叠加非约束性边界并显示延迟应答的决策临界值 $c_k$（$c_k$ 在 $\tilde Z$ 尺度上，仅作位置示意）。Kim–DeMets $\gamma=2$、$K=3$、单侧 $\alpha=0.025$、$\beta=0.10$。原书图 3.3 与表 3.7/3.8 的教学重绘，非原书图片。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label><input type="checkbox" id="v3-nb"> 叠加非约束性边界</label>
+      </div>
+      <div class="ctl">
+        <label><input type="checkbox" id="v3-c" checked> 显示延迟应答 $c_k$</label>
+      </div>
+    </div>
+    <div id="v3-dec" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v3-dec-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>约束性 $u^1$ / $u^0$</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>非约束性 $u^1$ / $u^0$</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>延迟应答 $c_k$</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v3-dec");
+    if (!host || !window.GSDesign) return;
+    var G = window.GSDesign;
+    var nb = document.getElementById("v3-nb");
+    var showC = document.getElementById("v3-c");
+    var read = document.getElementById("v3-dec-readout");
+    var k = [1, 2, 3];
+    function line(chart, ys, color, dash, width, dots) {
+      var pts = [], i;
+      for (i = 0; i < ys.length; i++) pts.push([k[i], ys[i]]);
+      chart.line(pts, { color: color, dash: dash || "", width: width || 2.3 });
+      if (dots !== false) chart.dots(pts, { color: color, r: 3.4 });
+    }
+    function draw() {
+      var chart = new G.Chart(host, {
+        height: 360, xLabel: "阶段 k", yLabel: "边界 / 临界值",
+        xDomain: [1, 3], yDomain: [-0.8, 3.0], xTicks: 3, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      chart.setScales([1, 3], [-0.8, 3.0]).axes();
+      chart.hline(0, { color: "var(--line-strong)", dash: "2 4" });
+      line(chart, [2.773, 2.347, 2.026], "var(--series-1)", "", 2.6);
+      line(chart, [-0.349, 0.984, 2.026], "var(--series-1)", "7 5", 2.2);
+      var html = "<b>约束性</b>：$u^1$ = (2.773, 2.347, 2.026)，$u^0$ = (-0.349, 0.984, 2.026)，IF = 1.072。";
+      if (nb.checked) {
+        line(chart, [2.773, 2.347, 2.062], "var(--series-2)", "", 1.8);
+        line(chart, [-0.330, 1.010, 2.062], "var(--series-2)", "7 5", 1.8);
+        html += "<br><b>非约束性</b>：$u^1$ = (2.773, 2.347, 2.062)，$u^0$ = (-0.330, 1.010, 2.062)，IF = 1.093；末段上移 0.036，下界也整体略升。";
+      }
+      if (showC.checked) {
+        chart.dots([[1, 1.355], [2, 1.750]], { color: "var(--series-3)", r: 5.2, ring: true });
+        chart.line([[1, 1.355], [2, 1.750]], { color: "var(--series-3)", dash: "2 3", width: 1.6 });
+        html += "<br><b>延迟应答</b>：$c_1=1.355$、$c_2=1.750$（$\\tilde Z$ 尺度；$t_{\\epsilon,k}=0.10$）。$c_k$ 远低于 $u_k^1$，因为停入组时已有很强证据。";
+      }
+      html += "<br>非约束性实际 $H_0$ 拒绝概率 0.0236，低于设计水平 0.025；差额来自因无效提前停止而失去的拒绝机会。";
+      read.innerHTML = html;
+      if (window.renderMathInElement) {
+        window.renderMathInElement(read, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });
+      }
+    }
+    nb.addEventListener("change", draw);
+    showC.addEventListener("change", draw);
+    document.getElementById("viz-03-dec").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>上下边界围出继续域。</strong> 第 1 阶段下界 −0.349、上界 2.773，区间很宽——早期信息少，不轻易作结论；第 3 阶段两界在 2.026 相接，必须作出决定。</li>
+<li><strong>非约束性把末段上界抬到 2.062，下界也略升。</strong> 这是为了在「不遵守无效边界」时仍控制 $\alpha$；代价是最大样本量从 11.263 升到 11.481。</li>
+<li><strong>延迟应答的 $c_1=1.355$ 落在继续域内部，甚至低于下界？</strong> 注意 $c_k$ 是 $\tilde Z$ 尺度，不能与 $Z$ 尺度的 $u$ 直接比大小；图上只示意它在决策分析中的位置。真正要比的是「$c_k$ 远小于 $u_k^1$」这一事实，说明停入组后拒绝的门槛低得多。</li>
+</ol>
+<h2 id="r-复算">R 复算</h2>
+<p>脚本 <code>code/chapter-03.R</code> 只依赖 base R 与 <code>mvtnorm</code>；任意信息分数的相关矩阵按 $\operatorname{Corr}(Z_i^*,Z_j^*)=\sqrt{t_i/t_j}$ 构造，矩形概率用 <code>mvtnorm::pmvnorm(Miwa(steps=128))</code>，$\alpha$ 消耗边界逐阶段用 <code>uniroot</code> 求解，$\alpha/\beta$ 消耗的约束性设计用「$u^1$ 与 $u^0$ 交替迭代」，延迟应答的 $c_1,c_2$ 用二维/三维翻转概率求根。无随机数；本机一次完整运行约 2–3 分钟。以下为脚本原样输出（R 4.6.0，exit 0）：</p>
+<pre><code>=====================================================================
+ chapter-03.R  第 3 章 各阶段规模不同的设计  复算脚本
+ 教学实现，不是原书代码；无模拟数据
+=====================================================================
+
+== 0. 环境 ==
+R version 4.6.0 (2026-04-24) 
+mvtnorm 1.4.1 
+rpact / gsDesign 未安装：全部用 base R + mvtnorm 手写
+
+== 1. 表 3.1：等规模边界的稳健性（K=4, alpha=0.05, N=80）==
+  反解 delta_OF = 0.3169、delta_P = 0.3435；表中按书取 0.317 与 0.344
+  n1,n2,n3,n4        OF规模  OF效能   P规模  P效能   （书 OF 规模/效能；P 规模/效能）
+  20,20,20,20        0.050  0.800   0.050  0.801
+  18,18,18,26        0.052  0.801   0.051  0.799
+  16,16,16,32        0.053  0.801   0.052  0.796
+  22,22,22,14        0.048  0.799   0.049  0.803
+  24,24,22,10        0.047  0.797   0.047  0.804
+  10,10,10,50        0.057  0.801   0.055  0.788
+  40,20,10,10        0.046  0.796   0.041  0.805
+
+== 2. 表 3.2：最坏情形调整常数（独立性假定）==
+  K= 2  OF 双侧: 4.655, 3.655, 2.828, 2.427
+        P  双侧: 3.481, 2.806, 2.236, 1.949
+  K= 3  OF 双侧: 5.725, 4.545, 3.580, 3.111
+        P  双侧: 3.588, 2.934, 2.388, 2.114
+  K= 4  OF 双侧: 6.655, 5.326, 4.247, 3.724
+        P  双侧: 3.662, 3.022, 2.491, 2.226
+  K= 5  OF 双侧: 7.493, 6.035, 4.856, 4.286
+        P  双侧: 3.719, 3.089, 2.569, 2.311
+  K=10  OF 双侧: 10.908, 8.956, 7.394, 6.643
+        P  双侧: 3.890, 3.289, 2.800, 2.560
+
+== 3. alpha1*（O'Brien-Fleming 型）示例：alpha=0.05 双侧 ==
+  t = (0.3,0.6,1)：alpha* = (0.00009, 0.00762, 0.05000)；u = (3.9286, 2.6700, 1.9810)
+  t = (0.3,0.6,0.9,1)：alpha* = (0.00009, 0.00762, 0.03629, 0.05000)；u = (3.9286, 2.6700, 2.1212, 2.0625)
+  超量 120：u = (3.9286, 2.6700, 1.9895)（书 3.929, 2.670, 1.989）
+  欠量  80：u = (3.9286, 2.6700, 1.9689)（书 3.929, 2.670, 1.969）
+
+== 4. alpha/beta 消耗（KD gamma=2, K=3, alpha=0.025, beta=0.10）==
+  非约束性：IF = 1.093（书 1.093），N = 11.482（书 11.481）
+    u0 = (-0.330, 1.010, 2.062)（书 -0.330, 1.010, 2.062）
+    u1 = (2.773, 2.347, 2.062)（书 2.773, 2.347, 2.062）
+    H1 接受概率: 0.0111, 0.0333, 0.0556（书 0.0111, 0.0333, 0.0555）
+    H0 拒绝概率（不计无效停止，即设计保证的水平）: 0.0028, 0.0083, 0.0139（书 0.0028, 0.0083, 0.0139）
+    H0 实际拒绝（含无效停止）: 0.0028, 0.0083, 0.0125，合计 0.0236
+  约束性：IF = 1.072（书 1.072），N = 11.263（书 11.263）
+    u0 = (-0.349, 0.984, 2.026)（书 -0.349, 0.984, 2.026）
+    u1 = (2.773, 2.347, 2.026)（书 2.773, 2.347, 2.026）
+    H1 接受概率: 0.0111, 0.0333, 0.0556（书 0.0111, 0.0333, 0.0555）
+    H0 拒绝概率: 0.0028, 0.0083, 0.0139（书 0.0028, 0.0083, 0.0139）
+
+== 5. 延迟应答（Hampson-Jennison）：t_eps=0.10 ==
+  c1 = 1.355（书 1.355），c2 = 1.751（书 1.750）
+
+== 6. 表 3.3 实例：四阶段最优设计（据 (3.7) 与表 3.3）==
+  u = (2.562, 2.401, 2.290, 2.189)（书 2.562, 2.401, 2.290, 2.189）
+  设计水平 = 0.04998（应为 0.05）
+  theta* = 1.741，N = 8.7（n_f = 7.85，IF = 1.103，书 1.103）
+  按书例 n_f = 76 折算：N = 83.8（书 83.8）
+  n_k = (29.3, 15.9, 16.8, 21.8)（书 29.3, 15.9, 16.8, 21.8）
+  ASN = 59.8，ASN/n_f = 0.786（书 59.7 与 0.786）
+
+== 7. 表 3.6 抽查（K=4, alpha=0.05, power=0.80, 等距）==
+  alpha1*    IF = 1.020（书 1.020），ASN/n_f = 0.839（书 0.839）
+  alpha2*    IF = 1.196（书 1.196），ASN/n_f = 0.804（书 0.804）
+  KD g=2     IF = 1.056（书 1.056），ASN/n_f = 0.801（书 0.801）
+  KD g=3     IF = 1.027（书 1.027），ASN/n_f = 0.821（书 0.821）
+  KD g=1     IF = 1.137（书 1.137），ASN/n_f = 0.795（书 0.795）
+
+== 8. 案例 3.1：事件驱动三阶段（教学构造，非原书数据）==
+  计划边界 u = (4.333, 2.963, 1.969)；消耗 7.37e-06, 1.53e-03, 0.025
+  theta* = 3.247，N = 10.54（n_f = 10.507，IF = 1.003），ASN/n_f = 0.876
+  实际 t=(0.281, 0.550, 1)：u = (4.068, 2.807, 1.974)
+  末次超量 340：t'=(0.265, 0.518, 1)，u' = (4.202, 2.906, 1.970)
+
+完成。
+</code></pre>
+<h2 id="练习-8-10-题-答案折叠">练习（8–10 题，答案折叠）</h2>
+<div class="exercise">
+<div class="ex-num">练习 3.1</div>
+<p>四阶段、$N=80$、样本量 $(18,18,18,26)$。写出 $t_k$ 与 $\tau_k$，并计算 $\operatorname{Corr}(Z_1^*,Z_4^*)$ 与 $\operatorname{Corr}(Z_2^*,Z_4^*)$。</p>
+<details><summary>展开答案</summary>
+<div><p>$t=(18/80,36/80,54/80,1)=(0.225,0.45,0.675,1)$；$\tau=(1,1,1,26/18)=(1,1,1,1.444)$。$\operatorname{Corr}(Z_1^*,Z_4^*)=\sqrt{0.225/1}=0.4743$；$\operatorname{Corr}(Z_2^*,Z_4^*)=\sqrt{0.45/1}=0.6708$。若误用等规模的 $\sqrt{1/4}=0.5$ 与 $\sqrt{2/4}=0.7071$，会把相关性算高，进而把 I 类错误算低。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.2</div>
+<p>表 3.1 中 $(10,10,10,50)$ 的 OF 规模是 0.057，超过 0.05。既然 OF 边界本身在等规模下精确控制 0.05，为什么这里会超？这是计算错误吗？</p>
+<details><summary>展开答案</summary>
+<div><p>不是计算错误。OF 边界 $(4.049,2.863,2.337,2.024)$ 是按等规模信息分数 $(0.25,0.5,0.75,1)$ 校准的；当样本量变成 $(10,10,10,50)$ 时，信息分数是 $(0.125,0.25,0.375,1)$，前三次分析都发生在信息量远低于计划的位置。同样的临界值在「更早」的分析上使用，等于把 $\alpha$ 预算提前花掉，整体水平因此略超。3.1.3 的 Slepian 上界说明：只要信息分数可以任意靠前，偏差可以更大；表 3.1 的 0.057 只是这个特定分配下的偏差。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.3</div>
+<p>四阶段双侧设计，若每次都用未调整的 1.96，且四次分析相互独立，整体 I 类错误是多少？若 $K=10$ 呢？这与 Slepian/Šidák 最坏情形有什么关系？</p>
+<details><summary>展开答案</summary>
+<div><p>独立时整体水平 $1-(1-0.05)^K$：$K=4$ 为 $1-0.95^4=0.1855$；$K=10$ 为 $1-0.95^{10}=0.4013$。Šidák 不等式说明，对任意协方差矩阵，真实水平不超过这个独立值；而 $t_k=\epsilon^{K-k}$ 的构造可以让相关系数趋于 0，从而逼近这个值。所以「独立」是可达到的最坏情形，不是随便的保守假设。若 $K\to\infty$，水平趋于 1。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.4</div>
+<p>$K=5$、双侧 $\alpha=0.05$。OF 的最坏情形常数是 $\tilde c_{\mathrm{OF}}=4.856$，原常数是 4.562。分别算第一阶段临界值与双侧 $p$ 值，并解释为什么最坏情形调整在第一阶段看起来「只严了一点点」。</p>
+<details><summary>展开答案</summary>
+<div><p>原设计 $u_1=4.562$，双侧 $p=2(1-\Phi(4.562))=5.07\times10^{-6}$；最坏情形 $u_1=4.856$，$p=1.20\times10^{-6}$。绝对差只有 0.294，但因为处在正态尾部，$p$ 值降为原来的约 1/4.2。第一阶段的 $\alpha$ 消耗本来就极小（约 $5\times10^{-6}$），所以「再严一点」在绝对临界值上不起眼，在 $p$ 值上却是数倍；这也说明尾部概率对临界值的微小变化非常敏感。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.5</div>
+<p>式 (3.6) 与 (3.7) 在 $\boldsymbol V=(0.40,0.60,0.80,1)$、$\Delta=0$ 下分别给出什么？为什么删去第一次期中分析后，(3.7) 的后面四条边界与五阶段设计完全相同？</p>
+<details><summary>展开答案</summary>
+<div><p>式 (3.7) 给 $(3.226,2.634,2.281,2.040)$，正是五阶段 OF 边界 $(4.562,3.226,2.634,2.281,2.040)$ 去掉第一条；式 (3.6) 重新按阶段编号解常数，给约 $(3.980,2.814,2.298,1.990)$。原因：相关结构只依赖信息分数的比值；五阶段后四段的比值是 $(0.4/0.4,0.6/0.4,0.8/0.4,1/0.4)=(1,1.5,2,2.5)$，与新的四阶段 $(1,1.5,2,2.5)$ 完全相同，所以 (3.7) 按 $t_k/t_1$ 算出的边界原样保留。式 (3.6) 不用比值，而是用新阶段号 $k=1,2,3,4$，因此把第一次分析当成了「第 1 阶段」，边界不同。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.6</div>
+<p>表 3.3 的四阶段最优设计：$t^*=(0.35,0.54,0.74,1)$、$\Delta^*=0.35$、$c=2.562$。算 $u_2,u_4$，并验证 $n_\mathrm f=76$ 时 $n_2,n_4$ 的数值。</p>
+<details><summary>展开答案</summary>
+<div><p>$u_2=2.562(0.54/0.35)^{0.35-0.5}=2.562(1.5429)^{-0.15}=2.401$；$u_4=2.562(1/0.35)^{-0.15}=2.189$。$N=1.103\times76=83.8$；$n_2=(0.54-0.35)\times83.8=15.9$；$n_4=(1-0.74)\times83.8=21.8$。与书中 2.401、2.189、15.9、21.8 一致。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.7</div>
+<p>双侧 $\alpha=0.05$、$\alpha_1^*$ 消耗。计算 $\alpha_1^*(0.25)$、$u_1$，并与表 3.4 中「等距四阶段 + 式 (3.7)」的 $u_1=4.049$ 比较。为什么消耗函数的第一次分析更严？</p>
+<details><summary>展开答案</summary>
+<div><p>$\alpha_1^*(0.25)=4(1-\Phi(\Phi^{-1}(0.9875)/\sqrt{0.25}))=4(1-\Phi(2.2414/0.5))=4(1-\Phi(4.4828))=1.47\times10^{-5}$。$u_1=\Phi^{-1}(1-1.47\times10^{-5}/2)=4.333$。比 4.049 高 0.284。原因：$\alpha_1^*$ 是按 OF 的布朗运动穿越概率导出的，在 $t=0.25$ 处只允许花 $1.47\times10^{-5}$；而固定四阶段 OF 设计的第一阶段实际消耗是 $2(1-\Phi(4.049))=5.1\times10^{-5}$，比 $\alpha_1^*(0.25)$ 大约 3.5 倍，所以固定设计的临界值更低（4.049 < 4.333）。消耗函数更严格地执行「早期少花」。注意这里比较的是「同样 25% 信息处的累计消耗」，不是「同样阶段号」。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.8</div>
+<p>计划 $N=100$、$t=(0.3,0.6,1)$，$\alpha_1^*$ 边界 $(3.929,2.670,1.981)$。实际末次做到 120 例。写出重新标定后的 $t'$，说明为什么前两个边界不变，并解释 $u_3'=1.989$ 为什么略大于 1.981。</p>
+<details><summary>展开答案</summary>
+<div><p>$t'=(30/120,60/120,1)=(0.25,0.5,1)$。前两个边界不变，因为 $Z_1^*$ 与 $Z_2^*$ 的相关只依赖 $t_1/t_2=30/60=0.5$，而 $0.25/0.5=0.5$，比值不变。末边界变大，因为末次分析基于 120 例而不是 100 例，$Z_3^*$ 与前面统计量的相关结构变了；为保持整体 $\alpha=0.05$，末段临界值必须从 1.981 升到 1.989。直觉：多看 20 例等于多了一次「信息」，要为此付一点 $\alpha$ 的代价。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.9</div>
+<p>3.4.2 的非约束性设计，设计层面 $H_0$ 拒绝概率是 0.025，实际执行无效边界后是 0.0236。差额 0.0014 是什么？这是否意味着非约束性设计「没有控制 $\alpha$」？</p>
+<details><summary>展开答案</summary>
+<div><p>差额是「因无效而提前停止、因而失去后续拒绝机会」的那部分概率。非约束性设计的拒绝边界是按纯 $\alpha$ 消耗算的，即使不遵守无效边界，$H_0$ 拒绝概率仍为 0.025；遵守无效边界只会让实际拒绝概率更小（0.0236），所以是保守的，不是失控。它「不控制」的是 II 类错误/功效：如果该停不停，后续的 $\alpha$ 分配与计划不同，但 $\alpha$ 仍不超过 0.025。约束性设计则把无效停止写进 $\alpha$ 的计算，只有严格遵守时才恰好 0.025。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.10</div>
+<p>延迟应答设计的三阶段例子中 $c_1=1.355$，而上停止边界 $u_1^1=2.773$。为什么 $c_1$ 可以这么低？若把 $c_1$ 人为提高到 2.773，会发生什么？</p>
+<details><summary>展开答案</summary>
+<div><p>$c_1$ 是在 $\tilde Z_1^*$ 尺度上的决策临界值，$u_1^1$ 是在 $Z_1^*$ 尺度上的入组停止边界；$Z_1^*\ge2.773$ 已经提供了很强的证据，等待后的 $\tilde Z_1^*$ 与 $Z_1^*$ 高度相关，所以决策门槛可以低到 1.355。若把 $c_1$ 提到 2.773，则「因有效停入组、随后却未拒绝」的概率大增，翻转概率平衡被破坏；为了控制 I 类错误，$u_1^1$ 必须相应调整（通常更严），整个设计的效能与样本量都会改变。$c_k$ 不是可以随手改的「显著性水平」，它与 $u^1$ 是一起由 (3.10)/(3.11) 决定的。</p></div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文</th>
+  <th>一句话解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>information rate / information fraction</td>
+  <td>信息分数</td>
+  <td>$t_k=\sum_{j\le k}n_j/N$，到第 $k$ 阶段为止的相对信息量</td>
+</tr>
+<tr>
+  <td>standardized time interval</td>
+  <td>标准化时间区间</td>
+  <td>$\tau_k=(t_k-t_{k-1})/t_1$，相对第一阶段的长度</td>
+</tr>
+<tr>
+  <td>unequally sized stages</td>
+  <td>不等规模阶段</td>
+  <td>各阶段样本量/信息量不相等</td>
+</tr>
+<tr>
+  <td>Slepian's inequality</td>
+  <td>Slepian 不等式</td>
+  <td>正相关多元正态中，独立情形给出「全在界内」概率的下界</td>
+</tr>
+<tr>
+  <td>Šidák's inequality</td>
+  <td>Šidák 不等式</td>
+  <td>任意协方差下，独立情形给出矩形概率的下界</td>
+</tr>
+<tr>
+  <td>worst-case adjusted critical value</td>
+  <td>最坏情形调整临界值</td>
+  <td>按独立性上界解出的、对任意信息分数都有效的临界值</td>
+</tr>
+<tr>
+  <td>sharp bound</td>
+  <td>紧上界</td>
+  <td>既是上界又可被逼近，不能再改进</td>
+</tr>
+<tr>
+  <td>$\Delta$-class</td>
+  <td>$\Delta$ 类</td>
+  <td>Wang–Tsiatis 边界族 $u_k=c k^{\Delta-1/2}$</td>
+</tr>
+<tr>
+  <td>stage-wise critical value</td>
+  <td>逐阶段临界值</td>
+  <td>按阶段编号定义的临界值</td>
+</tr>
+<tr>
+  <td>shift parameter</td>
+  <td>平移参数</td>
+  <td>$H_1$ 下 $Z_k^*$ 的均值向量参数 $\vartheta_k$</td>
+</tr>
+<tr>
+  <td>optimum information rate</td>
+  <td>最优信息分数</td>
+  <td>使 $H_1$ 下 ASN 最小的 $t_k^*$</td>
+</tr>
+<tr>
+  <td>$\alpha$-spending function</td>
+  <td>$\alpha$ 消耗函数</td>
+  <td>按信息分数分配整体 $\alpha$ 的非减函数</td>
+</tr>
+<tr>
+  <td>use function</td>
+  <td>使用函数</td>
+  <td>$\alpha$ 消耗函数的早期叫法</td>
+</tr>
+<tr>
+  <td>cumulative Type I error</td>
+  <td>累计 I 类错误</td>
+  <td>到某信息分数为止允许花掉的 $\alpha$ 总量</td>
+</tr>
+<tr>
+  <td>incremental spend</td>
+  <td>阶段消耗增量</td>
+  <td>$\alpha^*(t_k)-\alpha^*(t_{k-1})$</td>
+</tr>
+<tr>
+  <td>over-running</td>
+  <td>超量</td>
+  <td>最后阶段实际信息超过计划 $N$，$t_K&gt;1$</td>
+</tr>
+<tr>
+  <td>under-running</td>
+  <td>欠量</td>
+  <td>试验在 $t_K&lt;1$ 时停止</td>
+</tr>
+<tr>
+  <td>re-normalization</td>
+  <td>重新标定</td>
+  <td>把实际信息分数除以 $t_K$，使末阶段为 1</td>
+</tr>
+<tr>
+  <td>data-driven timing</td>
+  <td>数据驱动的分析时点</td>
+  <td>根据结果决定何时分析；会破坏 $\alpha$ 控制</td>
+</tr>
+<tr>
+  <td>OF-type spending</td>
+  <td>OF 型消耗</td>
+  <td>$\alpha_1^*$，由布朗运动穿越概率导出</td>
+</tr>
+<tr>
+  <td>Pocock-type spending</td>
+  <td>Pocock 型消耗</td>
+  <td>$\alpha_2^*=\alpha\ln(1+(e-1)t)$</td>
+</tr>
+<tr>
+  <td>Kim–DeMets $\gamma$-class</td>
+  <td>Kim–DeMets $\gamma$ 类</td>
+  <td>$\alpha_3^*(\gamma)=\alpha t^\gamma$</td>
+</tr>
+<tr>
+  <td>Hwang–Shih–DeCani family</td>
+  <td>Hwang–Shih–DeCani 族</td>
+  <td>指数型消耗 $\alpha_4^*(\upsilon)$</td>
+</tr>
+<tr>
+  <td>$\beta$-spending function</td>
+  <td>$\beta$ 消耗函数</td>
+  <td>按信息分数分配 II 类错误的函数</td>
+</tr>
+<tr>
+  <td>binding futility boundary</td>
+  <td>约束性无效边界</td>
+  <td>必须遵守，否则 $\alpha$ 失控</td>
+</tr>
+<tr>
+  <td>non-binding futility boundary</td>
+  <td>非约束性无效边界</td>
+  <td>建议性；不遵守也不破坏 $\alpha$，但实际更保守</td>
+</tr>
+<tr>
+  <td>acceptance boundary</td>
+  <td>接受边界</td>
+  <td>越过即接受 $H_0$ 的下边界 $u_k^0$</td>
+</tr>
+<tr>
+  <td>rejection boundary</td>
+  <td>拒绝边界</td>
+  <td>越过即拒绝 $H_0$ 的上边界 $u_k^1$</td>
+</tr>
+<tr>
+  <td>continuation region</td>
+  <td>继续域</td>
+  <td>$(u_k^0,u_k^1)$，两条边界之间</td>
+</tr>
+<tr>
+  <td>pipeline subjects</td>
+  <td>管线受试者</td>
+  <td>已入组但尚未观测到主要终点的受试者</td>
+</tr>
+<tr>
+  <td>delayed response design</td>
+  <td>延迟应答设计</td>
+  <td>允许入组与终点测量之间存在延迟的设计</td>
+</tr>
+<tr>
+  <td>delayed information fraction</td>
+  <td>延迟信息分数</td>
+  <td>$t_{\epsilon,k}$，管线中的信息比例</td>
+</tr>
+<tr>
+  <td>recruitment stop analysis</td>
+  <td>入组停止分析</td>
+  <td>基于已观测信息的第一次分析</td>
+</tr>
+<tr>
+  <td>decision analysis</td>
+  <td>决策分析</td>
+  <td>等待管线信息到位后的第二次分析</td>
+</tr>
+<tr>
+  <td>decision critical value</td>
+  <td>决策临界值</td>
+  <td>$c_k$，在 $\tilde Z_k^*$ 尺度上判断是否拒绝</td>
+</tr>
+<tr>
+  <td>reversal probability</td>
+  <td>翻转概率</td>
+  <td>停入组结论与最终决策不一致的概率</td>
+</tr>
+<tr>
+  <td>error spending</td>
+  <td>错误消耗</td>
+  <td>按信息分数分配 $\alpha$ 或 $\beta$ 的统称</td>
+</tr>
+<tr>
+  <td>sample size re-estimation</td>
+  <td>样本量重估</td>
+  <td>根据中期数据调整样本量（第 7 章）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 $t_k$ 与 $\tau_k$ 混用。</strong> $t_k$ 是累积比例，$\tau_k$ 是相对第一阶段的区间长度；相关矩阵用 $t_i/t_j$，不是 $\tau_i/\tau_j$。</li>
+<li><strong>以为「用了 OF 边界就一定控制 $\alpha$」。</strong> 等规模 OF 边界只在等规模信息分数下精确；阶段规模不等时可能略超（表 3.1 的 0.057），需要最坏情形调整、固定设计或消耗函数。</li>
+<li><strong>把 Slepian 不等式当成「任意相关都成立」。</strong> Slepian 要求两两相关系数非负；Šidák 对任意协方差成立，但给出的是双侧矩形概率的界。两者不能混用。</li>
+<li><strong>把最坏情形常数当成「保守估计」。</strong> 它是 sharp bound：对任意信息分数都有效，且可被独立性构造逼近；不需要再加安全系数。</li>
+<li><strong>把式 (3.6) 与 (3.7) 当成同一个东西。</strong> 只有 $\Delta=0.5$（Pocock）时两者重合；OF 下差别明显。</li>
+<li><strong>以为「删去第一次期中分析，所有边界都不变」。</strong> 精确说法是：当剩余阶段的 $t_k/t_1$ 比值与原设计后段完全相同时，这些阶段的边界才不变；且整体 $\alpha$ 的重新分配可能带来小幅移动。</li>
+<li><strong>以为 $\alpha$ 消耗函数必须预先固定 $K$。</strong> $K$ 不必固定，但 $N$ 必须固定；实际阶段数由 $t_k\ge1$ 的最小 $k$ 决定。</li>
+<li><strong>把 $\alpha^*(t_k)$ 当成第 $k$ 阶段的花费。</strong> 它是累计花费；阶段增量是 $\alpha^*(t_k)-\alpha^*(t_{k-1})$。</li>
+<li><strong>根据结果决定下一次分析时点。</strong> 这是数据驱动的分析策略，$\alpha$ 消耗函数的保证失效；需要改用第二部分的自适应设计。</li>
+<li><strong>超量时忘记重新标定。</strong> 直接沿用 $t_K=1$ 的边界会低估末段临界值；应按 $t_k'=t_k/t_K$ 重算。</li>
+<li><strong>以为超量只改最后一条边界。</strong> 只有当前几次比值严格保持时前几条才不变；比值漂移时前几条也会动。</li>
+<li><strong>欠量时事后宣布「这是最终分析」。</strong> 如果没有在数据揭盲前通过方案/SAP 修正案固定，不能享受欠量重标定的好处；否则就是数据驱动。</li>
+<li><strong>用 $\alpha_2^*$ 硬套 Pocock 的不等距设计。</strong> $t_k&gt;k/K$ 时 $\alpha_2^*$ 可能给出递增边界；$\gamma\approx0.8$ 的 $\alpha_3^*$ 往往更接近常数边界。</li>
+<li><strong>说非约束性设计「不控制 $\alpha$」。</strong> 它控制设计层面的 $\alpha$；实际执行无效边界后更保守（0.0236 &lt; 0.025）。它不保证的是「该停不停」时的功效。</li>
+<li><strong>以为约束性设计总是更优。</strong> 它的效率优势以「严格遵守」为条件；不遵守时 $\alpha$ 失控，监管可能否定疗效证据。</li>
+<li><strong>把延迟应答的 $c_k$ 与 $u_k$ 直接比大小。</strong> $c_k$ 在 $\tilde Z$ 尺度，$u_k$ 在 $Z$ 尺度；数值大小不能直接比较，只能通过翻转概率与相关结构联系起来。</li>
+<li><strong>把「停止入组」当成「拒绝 $H_0$」。</strong> 延迟应答设计里，越界只停入组；是否拒绝要等决策分析。两者混淆会误读 I 类错误证明。</li>
+<li><strong>忘记 $u_K^0=u_K^1$。</strong> 末阶段没有「继续」选项，接受与拒绝边界必须相接；否则决策区域有空洞。</li>
+</ol>
+<h2 id="原书问题记录-第-3-章">原书问题记录（第 3 章）</h2>
+<ol>
+<li><strong>本章 8 张编号表全部是 ExternalTable。</strong> EPUB 中 <code>Table_01_0003_0001.xhtml</code>–<code>Table_01_0003_0009.xhtml</code> 与正文分离；正文只有链接与表题。按章正文读会看不到任何数值；教程的复算脚本按公式重算，不依赖表文件。</li>
+<li><strong>9 个表文件里有 1 个不是编号表。</strong> <code>Table_01_0003_0003.xhtml</code> 是图 3.1 的临界值清单（$(4.562,\ldots)$、$(3.226,\ldots)$、$(2.631,\ldots)$、$(2.260,\ldots)$），没有表号；按文件名数会把它当成「第 9 张表」，与书末 List of Tables 的 8 张不符。引用时以 <code>CaptionNumber</code> 为准。</li>
+<li><strong>表 3.3 的行按 <code>rowspan</code> 分成 $\alpha=0.01$、$\alpha=0.05$ 两大块，块内再按 $1-\beta=0.50/0.80/0.90$ 分组。</strong> 用简单的文本抽取会把「0.35, 0.54, 0.74, 1」这一行错配到 $\alpha=0.01$ 块；教程核对时先按 <code>&lt;tbody&gt;</code> 与 <code>rowspan</code> 还原分组，再引用数值。</li>
+<li><strong>本章 15 个 <code>&lt;img&gt;</code> 只有 3 个是编号图（Fig. 3.1–3.3）。</strong> 其余 12 个是 <code>Figa</code>–<code>Figl</code>，没有图题，<code>alt</code> 就是文件名（<code>978-3-031-89669-9_3_Figa_HTML.png</code> 等），不能靠 <code>alt</code> 判断图意。教程不复制原图，只按图题与正文重绘 3 张交互图。</li>
+<li><strong>译本有两处 &quot;Proschan et al. (1992&quot; 缺右括号。</strong> 分别出现在 3.1 节的中文段落（「Proschan et al. (1992 在考虑所有可能的信息分数序列下……」与「Proschan et al. (1992 证明……」）。英文原文括号完整；引用时应补全为「Proschan et al. (1992)」。</li>
+<li><strong>表 3.2 的表题说「括号中为假定各阶段规模相同时的临界值」，但括号里放的是常数 $c_{\mathrm{OF}},c_{\mathrm P}$，不是临界值 $u_k$。</strong> 等规模临界值应是 $c/\sqrt k$（OF）或常数本身（Pocock）。教程在表 3.2 的说明中改写为「括号内为等规模原常数」，避免误读。</li>
+<li><strong>表 3.6 在译本中有 4 个 <code>rowspan</code> 分组（OF 型、$\gamma$ 类、Pocock 型等），简单抽取只看到部分行。</strong> 英文 EPUB 的同一张表有 32 行；教程引用时按英文表核对行号与分组，不按译本的可见行数推断「只有几行」。</li>
+<li><strong>图 3.1 的表题说「由 (3.7) 定义的临界值在图形上与五阶段设计的临界值无法区分」。</strong> 这句话对「删去第一次」成立（边界完全相同），但对「删去多次」只是近似：$(0.80,1)$ 的 $(2.260,2.021)$ 与五阶段后段 $(2.281,2.040)$ 差约 0.02。教程在 3.2.1 明确区分「删一次」与「删多次」，不把图题的说法无限外推。</li>
+<li><strong>本章没有随书代码或数据。</strong> EPUB 不含 <code>.R</code> 文件或数据表；<code>code/chapter-03.R</code> 是教程手写的教学实现，不是原书代码。</li>
+</ol>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 $t_k$、$\tau_k$ 与 $\operatorname{Corr}(Z_i^*,Z_j^*)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 Pocock 的稳健性结论，并说出表 3.1 的规模/效能范围。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 Slepian 上界 (3.2) 与 Šidák 上界 (3.3)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用 $t_k=\epsilon^{K-k}$ 说明上界是 sharp 的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释「未调整 1.96 + 无限次查看 → 水平趋近 1」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出最坏情形调整常数 (3.4)/(3.5) 的定义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能查表 3.2，说出 $K=5$、$\alpha=0.05$ 的 OF/Pocock 常数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释最坏情形调整为什么在等距设计下偏保守。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出式 (3.6)/(3.7)，说明 $\Delta=0.5$ 时重合。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述「删去第一次期中分析边界不变」的条件与反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能由 $\vartheta^*$、$t_1$、$\delta$ 算 $N$ 与各阶段 $n_k$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能查表 3.3 并复算四阶段最优设计的 $u$、$N$、$n_k$、ASN。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 $\alpha$ 消耗函数的定义与逐阶段方程。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 $\alpha^*(t_k)$ 是累计值、阶段增量是差值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出 $\alpha_1^*$、$\alpha_2^*$、$\alpha_3^*(\gamma)$、$\alpha_4^*(\upsilon)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复算 $t=(0.3,0.6,1)$ 的 $(3.929,2.670,1.981)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复算 $t=(0.3,0.6,0.9,1)$ 的 $(3.929,2.670,2.121,2.063)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释超量/欠量的重新标定，复算 1.989 与 1.969。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出数据驱动分析时点为什么破坏 $\alpha$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能比较固定设计 (3.7) 与 $\alpha_1^*$ 消耗的边界差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 $\alpha_2^*$ 在偏晚查看时为什么会产生递增边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 $\beta$ 消耗函数与接受条件 (3.8)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分非约束性拒绝条件与约束性条件 (3.9)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复算三阶段 KD $\gamma=2$ 的约束性/非约束性边界与 IF。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释非约束性实际水平 0.0236 与设计水平 0.025 的差额。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能描述延迟应答设计的两段式结构与 $c_k$ 的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出翻转概率方程 (3.10)/(3.11)，并说明 $c_1=1.355$ 为什么远低于 $u_1^1$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能对比反转概率进路与替代进路（$c_k=\Phi^{-1}(1-\alpha)$）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出至少三条本章易错点，并举例说明后果。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出至少两条原书问题记录，并说明教程怎样处理。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能不看笔记，从 $t_k$ 写到 $\alpha$ 消耗边界，再写到 $\beta$ 消耗的无效边界。</li>
+</ul>
+<h2 id="下一讲预告">下一讲预告</h2>
+<p>第 3 章解决了「边界怎么定」，但没有回答「定完之后怎么推断」。成组序贯试验在期中分析后拒绝 $H_0$，常规的固定样本置信区间与 $p$ 值不再有效： naïve 的 $\hat\delta\pm1.96\,\mathrm{SE}$ 覆盖率会低于名义水平，naïve 的 $p$ 值会偏小。第 4 章系统处理三个问题：<strong>置信区间</strong>（重复置信区间、样本空间排序）、<strong>$p$ 值</strong>（stage-wise order、整体 $p$ 值）、<strong>点估计</strong>（中位无偏估计、bias-adjusted estimate）。这些工具是第 5 章应用与第二部分自适应推断的基础。</p>
+<h2 id="自检">自检</h2>
+<div class="check">
+<div class="check-q"><span class="label">自检 1</span>某方案写「四阶段、双侧 $\alpha=0.05$、OF 边界，但期中分析按日历时间，实际信息分数可能是 $(0.1,0.3,0.6,1)$」。直接查表 2.1 用 $(4.049,2.863,2.337,2.024)$ 有什么问题？应该用什么？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>表 2.1 的 OF 边界是按等距 $(0.25,0.5,0.75,1)$ 校准的；实际第一次分析在 10% 信息处，远早于计划的 25%，直接用会让 I 类错误超过 0.05（表 3.1 的 $(10,10,10,50)$ 行已经展示了这种「前轻后重」的偏差）。两种正确做法：① 若信息分数可以事先固定为 $(0.1,0.3,0.6,1)$，用式 (3.7) 重新解 $c$；② 若信息分数只能到时才知道，用 $\alpha$ 消耗函数（如 $\alpha_1^*$）按实际 $t_k$ 逐阶段算边界，或至少用最坏情形调整常数（表 3.2）。不能直接套等距 OF 表。</p></div>
+</details></div>
+</div>
+
+<div class="check">
+<div class="check-q"><span class="label">自检 2</span>$\alpha$ 消耗函数和固定信息分数设计，最根本的区别是什么？为什么前者允许「分析次数不固定」，后者不允许？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>固定设计在试验前就定下 $\boldsymbol V=(t_1,\ldots,t_K)$ 与 $K$，边界由整个向量一次解出；$\alpha$ 消耗函数只定一个函数 $\alpha^*(t)$ 与 $N$，第 $k$ 阶段的边界只用已观测的 $t_1,\ldots,t_k$ 与前面的 $u_1,\ldots,u_{k-1}$ 计算，不需要知道未来的 $t_{k+1},\ldots,t_K$。因此分析次数 $K$ 可以随实际进程变化：做到 $t_k\ge1$ 就停。代价是必须固定 $N$（否则消耗函数的终点 $\alpha^*(1)=\alpha$ 没有意义），且分析时点不能由数据驱动。</p></div>
+</details></div>
+</div>
+
+<div class="check">
+<div class="check-q"><span class="label">自检 3</span>某非约束性设计的方案写「若无效边界被越过，必须停止」。这句话在统计上有什么问题？如果实际没有停，会怎样？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>「必须停止」是约束性设计的语言。非约束性设计的无效边界是建议性的：拒绝边界按纯 $\alpha$ 消耗计算，不依赖「是否遵守无效边界」，所以即使不停，$\alpha$ 仍不超过 0.025。若方案写「必须停」但实际没停，统计上 $\alpha$ 仍然受控（因为设计是非约束性的），但方案偏离会成为监管问题：申办方没有遵守自己写的停止规则，需要解释。反过来，如果设计是约束性的，方案也必须写「必须停」，且实际不停会让 $\alpha$ 失控。两种设计的方案措辞必须与统计构造一致，不能混写。</p></div>
+</details></div>
+</div>
+
+
+
+    <nav class="pager">
+      <a class="pn prev" href="02-equally-sized-stages.html"><span>上一章</span>2 · 等规模阶段</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="04-confidence-intervals-p-values-estimation.html"><span>下一章</span>4 · 区间与估计</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Gernot Wassmer、Werner Brannath，
+      <em>Group Sequential and Confirmatory Adaptive Designs in Clinical Trials</em>
+      （Springer Series in Pharmaceutical Statistics，第 2 版，2025；ISBN 978-3-031-89669-9）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是确证性临床试验中的重复显著性检验、成组序贯边界、
+      α/β 消耗函数、组合检验、条件错误函数、样本量重估、多重假设与自适应富集；
+      教程把<strong>作者观点、定理条件与教学补充</strong>分开标注。原书没有附受试者级数据；
+      模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

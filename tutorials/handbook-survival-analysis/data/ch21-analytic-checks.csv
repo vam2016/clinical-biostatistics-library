@@ -1,0 +1,9 @@
+"item","value"
+"response_LM0.5",-0.118823561659433
+"dynamic_PD_3",0.813463496071581
+"dynamic_HD_3",0.58274825237399
+"AHEAD_current_beta75",1.024
+"AHEAD_current_beta90",0.102
+"baseline_difference_survival",0.458406011305224
+"horizon_exact_beta",0.22314355131421
+"weighted_beta_approx",0

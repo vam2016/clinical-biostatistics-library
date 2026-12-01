@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　缺失数据的问题何在？ · 缺失数据教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/missing.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">临床试验缺失数据<small>Clinical Trials with Missing Data: A Guide for Practitioners</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　非技术导论：问题、预防与规划 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-我们所说的缺失数据指什么">1.1 我们所说的缺失数据指什么</a><a class="toc-l3" href="#1-1-1-单调缺失与非单调缺失">1.1.1 单调缺失与非单调缺失</a><a class="toc-l3" href="#1-1-2-缺失值-缺失情况与两个模型">1.1.2 缺失值、缺失情况与两个模型</a><a class="toc-l3" href="#1-1-3-mcar-mar-与-mnar">1.1.3 MCAR、MAR 与 MNAR</a><a class="toc-l3" href="#无法检验的那条界线">无法检验的那条界线</a><a class="toc-l3" href="#1-1-4-可忽略性">1.1.4 可忽略性</a><a class="toc-l3" href="#1-1-5-缺失数据影响哪两件事">1.1.5 缺失数据影响哪两件事</a><a class="toc-l2" href="#1-2-帕金森病示例-把问题摆出来">1.2 帕金森病示例：把问题摆出来</a><a class="toc-l3" href="#缺失有多严重">缺失有多严重</a><a class="toc-l3" href="#三条路线">三条路线</a><a class="toc-l2" href="#1-3-为什么不能只用完成者的数据">1.3 为什么不能只用完成者的数据</a><a class="toc-l3" href="#什么时候完成者分析是无偏的">什么时候完成者分析是无偏的</a><a class="toc-l3" href="#偏往哪个方向">偏往哪个方向</a><a class="toc-l3" href="#一个常见的反驳-以及它为什么不成立">一个常见的反驳，以及它为什么不成立</a><a class="toc-l3" href="#itt-的位置">ITT 的位置</a><a class="toc-l2" href="#1-4-locf-的问题">1.4 LOCF 的问题</a><a class="toc-l3" href="#locf-的辩护词">LOCF 的辩护词</a><a class="toc-l3" href="#用图-1-4-与-1-5-看">用图 1.4 与 1.5 看</a><a class="toc-l3" href="#locf-隐含的-mnar-假设">LOCF 隐含的 MNAR 假设</a><a class="toc-l3" href="#谁被-locf-偏袒">谁被 LOCF 偏袒</a><a class="toc-l3" href="#单一填补的通病">单一填补的通病</a><a class="toc-l2" href="#1-5-能不能直接假设-mar">1.5 能不能直接假设 MAR</a><a class="toc-l3" href="#mar-的含义">MAR 的含义</a><a class="toc-l3" href="#mar-的估计目标是什么">MAR 的估计目标是什么</a><a class="toc-l3" href="#mar-不总是偏袒试验组">MAR 不总是偏袒试验组</a><a class="toc-l3" href="#mar-真正的问题-治疗效应会不会持续">MAR 真正的问题：治疗效应会不会持续</a><a class="toc-l3" href="#mar-下的两条实现路线">MAR 下的两条实现路线</a><a class="toc-l3" href="#还有哪些方法可以建立在-mar-上">还有哪些方法可以建立在 MAR 上</a><a class="toc-l2" href="#1-6-如果数据可能是-mnar">1.6 如果数据可能是 MNAR</a><a class="toc-l2" href="#1-7-压力测试">1.7 压力测试</a><a class="toc-l2" href="#1-8-退出模式如何使结局产生偏倚">1.8 退出模式如何使结局产生偏倚</a><a class="toc-l2" href="#1-9-怎么制定缺失数据策略">1.9 怎么制定缺失数据策略</a><a class="toc-l2" href="#1-10-三个教学数据集">1.10 三个教学数据集</a><a class="toc-l3" href="#帕金森病">帕金森病</a><a class="toc-l3" href="#失眠">失眠</a><a class="toc-l3" href="#躁狂">躁狂</a><a class="toc-l3" href="#三个数据集的对照">三个数据集的对照</a><a class="toc-l2" href="#附录-1-a-mcar-mar-mnar-的形式化定义">附录 1.A：MCAR、MAR、MNAR 的形式化定义</a><a class="toc-l3" href="#为什么定义要-以模型为条件">为什么定义要「以模型为条件」</a><a class="toc-l2" href="#交互演示">交互演示</a><a class="toc-l3" href="#图-1-1-缺失模式-单调与非单调">图 1.1　缺失模式：单调与非单调</a><a class="toc-l3" href="#图-1-2-五种处理方法给出的组间差">图 1.2　五种处理方法给出的组间差</a><a class="toc-l3" href="#图-1-3-临界点-δ-扫过整个范围">图 1.3　临界点：δ 扫过整个范围</a><a class="toc-l2" href="#案例-帕金森病数据集的五种口径">案例：帕金森病数据集的五种口径</a><a class="toc-l3" href="#r-复算的结果">R 复算的结果</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　非技术导论：问题、预防与规划</div>
+      <h1>第 1 章　缺失数据的问题何在？</h1>
+      <p class="subtitle">只看完成者、LOCF、MAR 各自把偏倚推到哪里；三个教学数据集在这里定义</p>
+    </div>
+
+    <blockquote>
+<p>原书第 1 章，印刷页 1–35。作者 Michael O'Kelly、Bohdana Ratitch。
+这是全书的语法章：后面每一章都在复用这里定义的词汇。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>用一句话说清本书对「缺失数据」的定义，并把它与「没计划收集的数据」区分开；</li>
+<li>区分单调缺失与非单调缺失，说明为什么单调缺失对结论的威胁更大；</li>
+<li>写出 MCAR、MAR、MNAR 的形式化定义（式 1.1–1.4），并解释为什么 MAR 与 MNAR 之间<strong>无法用数据检验</strong>；</li>
+<li>说明「可忽略性」的两个条件，以及为什么它依赖于分析方法（贝叶斯/直接似然）而不只是数据；</li>
+<li>解释完成者分析在什么估计目标下是无偏的，在什么估计目标下有偏，偏往哪个方向；</li>
+<li>说出 LOCF 隐含的那个 MNAR 假设，并判断它在进展性疾病中为什么特别不合理；</li>
+<li>列出使缺失数据偏倚变大或变小的五个因素（1.8 节），并说明 MAR 能自动处理其中哪一个；</li>
+<li>用「δ 调整 + 临界点」的语言描述敏感性分析在做什么；</li>
+<li>复述三个教学数据集的适应证、样本量、主要终点与完成率。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲假定你已经知道：</p>
+<ul>
+<li><strong>纵向数据的基本形状</strong>：每位受试者在多个访视上重复测量同一个临床参数；</li>
+<li><strong>ITT 原则</strong>：所有随机化的受试者都应进入分析，不论依从性如何；</li>
+<li><strong>假设检验与置信区间的关系</strong>：95% CI 是否跨 0 与 $p&lt;0.05$ 是同一件事的两面。</li>
+</ul>
+<p>如果「ITT」这个词对你陌生，用三行补上：随机化的目的是让两组在<strong>所有</strong>预后因素上（包括未测量的）期望相同；一旦把不符合方案的人剔除，这个平衡就被破坏了，剩下的两组不再可比。所以 ITT 的核心不是「必须吃药」，而是「必须按随机分组分析」。缺失数据之所以棘手，正是因为退出的人往往不是随机的一批人——剔除他们就等于在 ITT 的名义下做了一次选择。</p>
+<hr />
+<h2 id="1-1-我们所说的缺失数据指什么">1.1 我们所说的缺失数据指什么</h2>
+<p>原书的定义很短：<strong>缺失数据是原本计划记录、却没有出现在数据库中的数据</strong>。</p>
+<p>这个定义里有两个词在承重。「计划记录」把缺失与「本来就不打算收集」区分开——后者不是缺失，是设计选择。「没有出现在数据库」则把记录错误、访视错过、样本丢失、受试者退出全都装进同一个筐里。</p>
+<p>作者随后做了一件很重要的事：<strong>按缺失的原因分类，并指出哪一类最危险</strong>。</p>
+<ul>
+<li><strong>与研究疾病和治疗无关的缺失</strong>：录入错误、日程冲突、受试者搬家。这类缺失不携带结局信息。</li>
+<li><strong>与疾病和治疗相关的缺失</strong>：病情恶化或不见改善、出现不良事件而退出。<strong>这类缺失最可能摧毁试验的可信度</strong>，因为它恰恰在结局最差（或最好）的人身上发生。</li>
+<li><strong>因测量本身无意义而缺失</strong>：已死亡受试者的生活质量评分。这类缺失不是「没测到」，而是「测了也没有解释」。</li>
+</ul>
+<p>作者还提醒了一种反直觉的情形：受试者被治愈了，不愿再麻烦地完成剩余评估而退出。这种退出会让<strong>试验组</strong>看起来变差（因为好转的人走了），方向与「因毒性退出」相反。<strong>缺失的方向取决于退出机制，而机制可能两组不同</strong>——这是第 1.8 节那张因素清单的伏笔。</p>
+<h3 id="1-1-1-单调缺失与非单调缺失">1.1.1 单调缺失与非单调缺失</h3>
+<p>这是本书最重要的一组区分。</p>
+<p><strong>非单调缺失</strong>（non-monotone），也叫中间缺失、间断缺失：受试者错过了某次访视，但在<strong>后面的访视又回来了</strong>。数据在「缺失—非缺失」之间来回跳。</p>
+<p><strong>单调缺失</strong>（monotone）：受试者在某个时点之后<strong>再也不出现</strong>。一旦开始缺失，后面全缺。</p>
+<p>用记号写更清楚。设受试者 $i$ 在访视 $j=1,\ldots,J$ 的观测指示为 $R_{ij}\in\{0,1\}$。单调缺失意味着存在一个退出访视 $\ell_i$，使得</p>
+<div class="formula">$$
+R_{ij}=1 \text{ 当 } j\le \ell_i,\qquad R_{ij}=0 \text{ 当 } j&gt;\ell_i .
+$$</div>
+<p>非单调缺失则不存在这样的 $\ell_i$。</p>
+<p>原书给的判断很直接：<strong>在大多数试验中，单调缺失的数量远多于非单调缺失</strong>，因为提早退出是单调缺失的主要来源。而且，在主要终点是「某一特定时点的测量」的试验里，中间缺失对主要分析的影响小于单调缺失——因为主要分析只看那个时点，中间那几次缺不缺，只影响模型对轨迹的刻画。</p>
+<p>但作者补了一句重要的限定：<strong>即便主要终点只看一个时点，非单调缺失仍可能影响结论</strong>。原因是，如果分析模型（比如 MMRM）用到了中间访视的数据，这些数据的缺失会使模型参数的估计产生偏倚。换句话说，非单调缺失通过「污染协方差结构与轨迹估计」间接影响主要时点的推断，而不是通过「主要时点本身缺了」。</p>
+<p>本书的主线是单调缺失，理由说得很坦白：<strong>它造成的麻烦更大，也更常见</strong>。非单调缺失的详细处理放在 6.2.1 节。</p>
+<p>还有一类情形值得单独记住（1.1.1 节末尾，展开在 4.2.1 节）：受试者<strong>停了治疗但留在研究里</strong>，继续按计划提供数据。这类数据不是「缺失」，但在分析时要把停药后的混杂因素（比如开始用替代治疗）考虑进去。这是后来 ICH E9(R1) 里「治疗策略 vs 在治策略」争论的雏形，本书只用一小段点到。</p>
+<h3 id="1-1-2-缺失值-缺失情况与两个模型">1.1.2 缺失值、缺失情况与两个模型</h3>
+<p>原书在这里做了一组术语区分，初学者常常混用：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>术语</th>
+  <th>指什么</th>
+  <th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>缺失值</strong>（missing value）</td>
+  <td>一个原本要收集、但没拿到的<strong>数据点</strong></td>
+  <td>受试者 017 在第 12 周的 UPDRS 评分</td>
+</tr>
+<tr>
+  <td><strong>缺失情况</strong>（missingness）</td>
+  <td>该数据点是否缺失的<strong>二分类结局</strong></td>
+  <td>$R_{017,6}=0$</td>
+</tr>
+<tr>
+  <td><strong>缺失机制</strong>（missingness mechanism）</td>
+  <td>决定缺失情况的那个<strong>随机过程的概率分布</strong></td>
+  <td>$P(R=1\mid \text{某些变量})$</td>
+</tr>
+</tbody>
+</table></div>
+<p>为什么值得分这么细？因为分析时我们要建<strong>两个模型</strong>：</p>
+<ul>
+<li><strong>实质模型</strong>（substantive model）：刻画所关心的临床参数 $Y$ 的分布，参数记为 $\theta$；</li>
+<li><strong>缺失模型</strong>（missingness model）：刻画缺失指示 $R$ 的分布，参数记为 $\psi$。</li>
+</ul>
+<p>缺失模型本身通常不是研究兴趣所在，但<strong>它会影响实质模型的估计</strong>。有些分析（选择模型）同时用两个模型；有些（直接似然、多重填补）只用实质模型，但把缺失机制作为假设写进去。</p>
+<h3 id="1-1-3-mcar-mar-与-mnar">1.1.3 MCAR、MAR 与 MNAR</h3>
+<p>这是全书的核心分类，来自 Rubin（1976）与 Little &amp; Rubin（2002）。</p>
+<p><strong>完全随机缺失（MCAR）</strong>：缺失与<strong>观测数据、未观测数据都独立</strong>。观测到的结局相当于从完整数据里做了一次简单随机抽样。</p>
+<p><strong>随机缺失（MAR）</strong>：在<strong>给定观测结局与统计模型</strong>的条件下，缺失与<strong>未观测结局</strong>独立。</p>
+<p><strong>非随机缺失（MNAR）</strong>：即使考虑了观测数据，缺失仍与<strong>未观测数据</strong>相关。</p>
+<p>原书给的两个例子很好用：</p>
+<ul>
+<li><strong>管理原因造成的缺失可以是 MCAR</strong>：受试者因为搬家错过访视，搬家这件事与他的 UPDRS 评分无关。</li>
+<li><strong>因先前缺乏疗效而退出可以是 MAR</strong>：因为「疗效差」这件事，在某种意义上可以由模型里的观测数据（此前的评分）预测出来。只要模型里包含了所有影响退出的因素，缺失就与未观测的未来结局无关。</li>
+</ul>
+<p><strong>这里有一个极易被忽略的要点，原书特意强调</strong>：</p>
+<blockquote>
+<p>MAR 不是数据或缺失机制本身固有的特征，而是<strong>与分析模型密切相关</strong>的。只要把缺失情况所依赖的全部因素都纳入模型，我们就是在 MAR 之下工作；否则我们的分析就不符合 MAR 假定。</p>
+</blockquote>
+<p>这句话的实践含义是：<strong>同一份数据，换一个分析模型，MAR 可能成立也可能不成立</strong>。一个只含治疗组和时间的模型，与一个还含基线评分、既往轨迹、不良事件史的模型，对「MAR」的主张强度完全不同。后面第 4 章讲「填补模型该含哪些变量」、第 6 章讲「填补模型与主分析模型的关系」，根都在这里。</p>
+<h3 id="无法检验的那条界线">无法检验的那条界线</h3>
+<p>原书有一段话值得原样记住：</p>
+<blockquote>
+<p>我们可以检验缺失情况对观测结局的依赖，从而检验 MAR 与 MCAR 之别。然而，我们<strong>无法检验</strong>机制究竟是 MAR 还是 MNAR，因为那需要检验缺失情况与<strong>未观测数据</strong>之间的关系。未观测数据并不存在，因而它与缺失情况之间的关系无法检验。</p>
+</blockquote>
+<p>这是整本书的方法论基石。它推出两个直接后果：</p>
+<ol>
+<li><strong>任何声称「我们的数据是 MAR」的断言，都不是从数据里检验出来的，而是一个假设</strong>；</li>
+<li><strong>既然假设无法验证，就必须做敏感性分析</strong>——这就是第 1.7 节与第 7 章存在的理由。</li>
+</ol>
+<h3 id="1-1-4-可忽略性">1.1.4 可忽略性</h3>
+<p>「可忽略」（ignorable）是一个技术术语，原书的定义是：<strong>若不必考虑缺失机制就能算出结局的有效估计，缺失情况就是可忽略的</strong>。</p>
+<p>Rubin（1976）证明的条件有两条：</p>
+<ol>
+<li>缺失机制是 <strong>MAR</strong>；</li>
+<li>结局参数 $\theta$ 与缺失机制参数 $\psi$ <strong>相异</strong>（distinct）——即两者之间不存在先验的函数约束或先验分布上的关联。</li>
+</ol>
+<p>第二条听起来抽象，实际含义是：<strong>知道 $\psi$ 不会告诉你任何关于 $\theta$ 的信息</strong>。在频率派框架下，这通常自动成立（两个参数自由变动）；在贝叶斯框架下，这要求先验可分解。</p>
+<p>作者补了一句实用的话：即便同一批观测数据同时用于建模缺失与结局，$\theta$ 与 $\psi$ 通常仍是相异的，缺失仍可忽略。</p>
+<p><strong>注意「可忽略」的适用范围</strong>：它是在<strong>贝叶斯方法或直接似然方法</strong>下证明的。换成一个不是似然的估计量（比如 GEE、IPW），「可忽略」这个结论不能直接搬过去——第 8 章会看到，GEE 在 MAR 下需要加权才有效。</p>
+<h3 id="1-1-5-缺失数据影响哪两件事">1.1.5 缺失数据影响哪两件事</h3>
+<p>监管方关心的是两件事，原书列得很清楚：</p>
+<ol>
+<li><strong>组间差异的估计</strong>：缺失会让试验组看起来比实际更好或更差，极端情形下<strong>颠倒真实的比较</strong>；</li>
+<li><strong>这个估计的方差</strong>：取决于方法，缺失可能<strong>削弱检验效能</strong>，也可能<strong>低估方差</strong>（后者更危险，因为它让置信区间过窄、$p$ 值过小）。</li>
+</ol>
+<p>监管方的要求可以概括为：所选方法<strong>不太可能引入有利于试验组的重要偏倚</strong>，且<strong>不会低估方差</strong>。</p>
+<p>这两条要求会反复出现。第 3 章的监管指南、第 4 章的规划、第 7 章的敏感性分析，都是在回答「怎么向监管方证明这两条」。</p>
+<hr />
+<h2 id="1-2-帕金森病示例-把问题摆出来">1.2 帕金森病示例：把问题摆出来</h2>
+<p>原书用一个仿照真实帕金森病试验构造的数据集开场。设定如下：</p>
+<ul>
+<li>两个治疗组，试验组与安慰剂组，<strong>每组 57 人</strong>；</li>
+<li>访视 0 为基线，此后第 2、3、4、6、8、12、20、28 周各一次，共 9 次访视；</li>
+<li>主要终点是 <strong>UPDRS 的一个分项评分</strong>，<strong>分数越高症状越重</strong>；</li>
+<li>主要时点是<strong>第 28 周</strong>（访视 8）。</li>
+</ul>
+<p>帕金森病是<strong>进展性疾病</strong>。这意味着，即使治疗有效，通常也只能带来短暂改善、延缓进展，而<strong>不会让进展停止</strong>。原书引用 Emre et al.（2004）与 Parkinson Study Group（2004a, 2004b）说明：多数治疗在 3–6 个月后会出现「重新恶化」的轨迹。</p>
+<p>这个疾病特征不是背景装饰，它是后面所有偏倚讨论的<strong>物理基础</strong>。记住一句话：<strong>在这个数据集里，「时间越往后，分数越高」是自然规律</strong>。</p>
+<h3 id="缺失有多严重">缺失有多严重</h3>
+<p>表 1.1（印刷页 18）给出按访视的累计退出率：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>访视（时点）</th>
+  <th>安慰剂组</th>
+  <th>试验组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1（第 2 周）</td>
+  <td>4%</td>
+  <td>7%</td>
+</tr>
+<tr>
+  <td>2（第 3 周）</td>
+  <td>9%</td>
+  <td>16%</td>
+</tr>
+<tr>
+  <td>3（第 4 周）</td>
+  <td>9%</td>
+  <td>21%</td>
+</tr>
+<tr>
+  <td>4（第 6 周）</td>
+  <td>19%</td>
+  <td>32%</td>
+</tr>
+<tr>
+  <td>5（第 8 周）</td>
+  <td>26%</td>
+  <td>39%</td>
+</tr>
+<tr>
+  <td>6（第 12 周）</td>
+  <td>30%</td>
+  <td>44%</td>
+</tr>
+<tr>
+  <td>7（第 20 周）</td>
+  <td>32%</td>
+  <td>44%</td>
+</tr>
+<tr>
+  <td><strong>完成者</strong></td>
+  <td><strong>68%</strong></td>
+  <td><strong>56%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>两个数字立刻跳出来：</p>
+<ul>
+<li>总体<strong>近 38% 的受试者提早退出</strong>；</li>
+<li><strong>两组退出比例差 12 个百分点</strong>（试验组多退出 12%）。</li>
+</ul>
+<p>第二个数字比第一个更值得警惕。原书说得很清楚：两组退出比例差这么大，<strong>提示退出的原因取决于治疗</strong>。表 1.2 证实了这一点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>退出原因</th>
+  <th>安慰剂组</th>
+  <th>试验组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>不良事件（AE）</td>
+  <td>9%</td>
+  <td>39%</td>
+</tr>
+<tr>
+  <td>缺乏疗效</td>
+  <td>16%</td>
+  <td>0%</td>
+</tr>
+<tr>
+  <td>其他原因</td>
+  <td>7%</td>
+  <td>5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>试验组因 AE 退出的比例是安慰剂组的四倍多，而安慰剂组有 16% 因缺乏疗效退出、试验组一个都没有。<strong>两组的人不是因为同样的原因离开的</strong>。</p>
+<blockquote>
+<p><strong>核验说明</strong>：表 1.2 在 PDF 印刷页 20 上给出的试验组 AE 退出率是 <strong>39%</strong>，而同页正文写的是「38% of subjects discontinued from the experimental treatment due to an adverse event」。教程以表为准。这个 1 个百分点的差异不影响任何论证，但记录在此，以免读者对照原文时困惑。</p>
+</blockquote>
+<h3 id="三条路线">三条路线</h3>
+<p>原书把可选做法归成三类：</p>
+<ol>
+<li><strong>只用完成者</strong>（study completers）：只用第 28 周有数据的人；</li>
+<li><strong>用全部可得的纵向数据</strong>：包括退出者在退出前的部分数据；</li>
+<li><strong>填补</strong>：按某种有原则的方式为退出者补上缺失值，利用退出前的信息。</li>
+</ol>
+<p>第 1.3–1.6 节就是逐条考察这三条路线。</p>
+<hr />
+<h2 id="1-3-为什么不能只用完成者的数据">1.3 为什么不能只用完成者的数据</h2>
+<p>这一节的核心论证只有一句话：<strong>「完成者」是一个被选择出来的子集，而选择机制与结局相关</strong>。</p>
+<h3 id="什么时候完成者分析是无偏的">什么时候完成者分析是无偏的</h3>
+<p>原书先给了一个诚实的让步：<strong>如果我们要估计的，正是「那类会完成全部九次访视的受试者」的治疗效应，那么完成者数据可以构成无偏估计的基础</strong>。</p>
+<p>这不是诡辩。它说的是：完成者分析对应一个<strong>特定的估计目标</strong>——「完成者的效应」。如果这个估计目标正是你想要的，完成者分析没错。</p>
+<p>问题是，<strong>通常没人想要这个估计目标</strong>。我们想要的是「随机化进入试验的全部受试者（包括后来退出的）的效应」。在这个目标下，完成者分析有偏。</p>
+<h3 id="偏往哪个方向">偏往哪个方向</h3>
+<p>原书给了三层理由。</p>
+<p><strong>第一层：退出原因提示结局。</strong></p>
+<p>记录的退出原因往往就是「副作用」或「缺乏疗效」。如果副作用与较差的疗效相关（试验组因 AE 退出 39%），那么<strong>把退出者剔除，等于把试验组里疗效差的人删掉</strong>，试验组看起来会更好。安慰剂组因缺乏疗效退出 16%，剔除他们也让他们看起来更好——但剔除的<strong>比例</strong>不同，所以两组的「美化程度」不同，<strong>组间差被扭曲</strong>。</p>
+<p><strong>第二层：轨迹本身不同。</strong></p>
+<p>原书图 1.3 比较了完成者与「末次观测在第 6 或第 8 周」的退出者（两组各 10 人）：</p>
+<ul>
+<li>安慰剂组的早期退出者，<strong>从基线起</strong>平均评分就高于（差于）本组完成者；</li>
+<li>试验组的早期退出者，<strong>基线时反而更好</strong>；到第 6 周差距缩小；到第 8 周退出者已经比完成者更差。</li>
+</ul>
+<p>这段描述有一个容易被略过的细节：<strong>退出者在基线时不一定更差</strong>。试验组的退出者基线更好，说明「退出」不是简单的「病重的人先走」。真正稳定的规律是原书那句经验之谈：</p>
+<blockquote>
+<p>完成者往往比早期退出者有更理想的轨迹，因此往往不能代表随机化进入试验的全部受试者。</p>
+</blockquote>
+<p>注意「往往」——这是经验陈述，不是定理。原书紧接着就承认：在这个示例数据集里，图 1.9 显示退出者的 UPDRS 评分<strong>并非在每一次访视</strong>都比完成者差。</p>
+<p><strong>第三层：浪费了部分数据。</strong></p>
+<p>退出者在退出前提供了信息。只用完成者等于把这些信息扔掉，检验效能因此下降。原书说：其他条件相同时，基于完成者的检验效能<strong>低于</strong>有原则地利用退出者数据的检验。</p>
+<h3 id="一个常见的反驳-以及它为什么不成立">一个常见的反驳，以及它为什么不成立</h3>
+<p>有人会说：如果两组里「完成者比退出者好」的<strong>程度相同</strong>，组间差不就抵消了吗？</p>
+<p>原书的回答是：<strong>我们永远无法确定这一点</strong>，而且在很多试验里，退出比例与退出原因在两组间差别很大。本例就是活生生的反例——12 个百分点的退出差、39% vs 9% 的 AE 退出差。在这种情形下，<strong>完成者估计无法令人信服地推广到一般帕金森病人群</strong>。</p>
+<h3 id="itt-的位置">ITT 的位置</h3>
+<p>原书把「适用于全部随机化受试者」的做法称为 <strong>ITT 途径</strong>，并给出定义：所有被纳入（随机化）的受试者都应纳入分析，不论其依从性如何。</p>
+<p>这里要小心一个术语陷阱。<strong>ITT 是一个原则，不是一个算法</strong>。它规定了「谁进分析」，但没规定「缺失值怎么办」。完成者分析违反了 ITT（因为它把一部分随机化的人排除了）；但即使遵守 ITT、把所有人都放进分析，缺失值仍然要处理——LOCF 是一种处理，MAR 是一种，δ 调整也是一种。<strong>ITT 把问题从「选谁」推进到「怎么补」，但没有消除问题</strong>。</p>
+<hr />
+<h2 id="1-4-locf-的问题">1.4 LOCF 的问题</h2>
+<h3 id="locf-的辩护词">LOCF 的辩护词</h3>
+<p>末次观测结转（last observation carried forward, LOCF）的做法是：把受试者<strong>末次可得的测量值</strong>当作此后所有缺失访视的值。</p>
+<p>它有一个听起来很合理的辩护：受试者退出前的那次观测，很可能给出对试验治疗<strong>不利</strong>的证据——因为他多半是在健康状况的低点离开的（除非退出原因与研究疾病无关）。所以 LOCF 被视为<strong>保守</strong>。</p>
+<p>这个辩护在两个前提下成立：(a) 退出确实发生在健康低点；(b) 此后的真实轨迹不会比低点更差。<strong>在进展性疾病里，第二个前提几乎必然被违反。</strong></p>
+<h3 id="用图-1-4-与-1-5-看">用图 1.4 与 1.5 看</h3>
+<p>原书挑了四条轨迹：两条完成者、两条早期退出者。</p>
+<ul>
+<li>对照组完成者：小幅改善，结束时接近基线；</li>
+<li>试验组完成者：改善后回到接近基线；</li>
+<li>对照组退出者：<strong>很早就退出</strong>，退出时评分与基线几乎没变。LOCF 给第 28 周补的值因此也几乎等于基线。</li>
+<li>试验组退出者：<strong>第 12 周退出</strong>，退出时评分已有所改善。LOCF 把第 12 周的值一路结转到第 28 周。</li>
+</ul>
+<p>原书的评语很克制：「这里由 LOCF 填补的数值看上去并不算很不合理，<strong>只是受试者在研究后期趋于恶化的这一倾向没有体现在填补值中</strong>。」</p>
+<p>这句话是整节的要害。<strong>LOCF 的填补值里没有「时间」这个维度。</strong> 它假定受试者在第 12 周之后原地不动，而数据显示（图 1.3）两个组的平均评分从第 8 周起都在<strong>上升</strong>。</p>
+<h3 id="locf-隐含的-mnar-假设">LOCF 隐含的 MNAR 假设</h3>
+<p>原书把这个假设写得很明确：</p>
+<blockquote>
+<p>要使 LOCF 在主要时间点给出有效的疗效估计，需要一个非常特殊的 MNAR 假设成立：<strong>以概率 1，不论研究中结局的总体趋势如何，未来的结局都等于该受试者的末次可得结局</strong>。</p>
+</blockquote>
+<p>「以概率 1」是关键。这不是「平均而言差不多」，而是「每个人、每个时点、精确相等」。原书引用 Molenberghs &amp; Kenward（2007, pp. 45–47）说这个假设「何等强烈、多么不切实际」，又引用 Verbeke &amp; Molenberghs（1997, 第 5 章）说明 LOCF 与线性混合模型的背离。</p>
+<h3 id="谁被-locf-偏袒">谁被 LOCF 偏袒</h3>
+<p>这一段的推理值得跟着走一遍：</p>
+<ol>
+<li>帕金森病是进展性的，评分随时间上升；</li>
+<li>LOCF 冻结了评分，等于<strong>假定没有进展</strong>；</li>
+<li>因此 LOCF 系统性地<strong>低估</strong>了每个组在终点的严重程度；</li>
+<li>但低估的<strong>幅度</strong>取决于退出时点：<strong>退出越早，被冻结的时间越长，低估越多</strong>；</li>
+<li>所以，<strong>退出更早、更多的那一组，被美化得更多</strong>。</li>
+</ol>
+<p>在本例中，试验组退出更多（44% vs 32%），且试验组有些退出发生在评分最低（最好）的第 12 周前后。LOCF 因此<strong>倾向于偏袒试验组</strong>。</p>
+<p>这与 LOCF 的辩护词正好相反。原书接着做了一个很细的区分：</p>
+<blockquote>
+<p>如果在一个进展性疾病的试验中，我们预期对照组的退出比试验组更多或更早，LOCF 在估计组间差时可以视为「保守」的，因为预计它偏向对照组。<strong>然而，就每组内部的疾病进展而言，基于 LOCF 的估计仍会描绘出一幅过于乐观的图景。</strong></p>
+</blockquote>
+<p><strong>「对组间差保守」与「对组内轨迹乐观」可以同时成立。</strong> 这是 LOCF 讨论里最容易被压扁成一句话而丢失的东西。第 3 章讲监管指南时会看到，NRC 报告与 EMA 指南对「保守」一词的用法差异，根子就在这里。</p>
+<h3 id="单一填补的通病">单一填补的通病</h3>
+<p>LOCF 与 BOCF（基线观测结转）都属于<strong>单一填补</strong>：为每个缺失值确定<strong>一个</strong>填补值，然后当作真实数据使用。</p>
+<p>原书的批评是：<strong>单一填补没有反映缺失数据带来的不确定性</strong>。填补值被当成已知，方差因此被低估，置信区间过窄。</p>
+<p>监管方对此有特别关切（第 3 章展开），第 6 章会用多重填补正面回应这个问题。</p>
+<hr />
+<h2 id="1-5-能不能直接假设-mar">1.5 能不能直接假设 MAR</h2>
+<h3 id="mar-的含义">MAR 的含义</h3>
+<p>MAR 的表述是：给定观测结局 $Y_{obs}$ 与模型中的其他协变量，缺失与未观测结局独立。</p>
+<p>原书给了一个帮助理解的等价说法（引 Verbeke &amp; Molenberghs 2000, 定理 20.1）：</p>
+<blockquote>
+<p>MAR 等价于：<strong>退出者的潜在（缺失）结局在给定其观测结局时的条件分布，与继续留下来的患者其观测结局的条件分布相同。</strong></p>
+</blockquote>
+<p>用大白话说：<strong>假定退出的人，如果留下来，会沿着与「情况相似的完成者」相同的轨迹走</strong>。</p>
+<p>这个说法立刻暴露了 MAR 的弱点，也解释了它为什么常被批评。原书没有回避：</p>
+<blockquote>
+<p>由于它假定退出者遵循完成者的模式，有人认为 MAR 给出的是治疗效应的某种<strong>按方案（per-protocol）估计</strong>，尽管它能应用于 ITT 人群。Kenward（2011）同样谈到 MAR 给出的是治疗效应的<strong>法定（de jure）</strong>估计。</p>
+</blockquote>
+<h3 id="mar-的估计目标是什么">MAR 的估计目标是什么</h3>
+<p>原书说：在 MAR 下由基于似然的（可忽略的）推断得到的治疗效应估计，<strong>本质上就是「若所有退出的患者都留在各自所分配的治疗下将会怎样」的估计</strong>。</p>
+<p>这句话把 MAR 与一个具体的估计目标绑定了。它不是「万能的真值」，而是「一个特定问题的答案」——这个问题是：<strong>如果没人退出，效应是多少</strong>。</p>
+<p>这也解释了为什么 MAR 有时被认为「太有利」：如果试验组的退出恰恰是因为药没用，那么「假定他们留下来会像完成者一样」就是在替试验组说好话。</p>
+<h3 id="mar-不总是偏袒试验组">MAR 不总是偏袒试验组</h3>
+<p>原书在这里给了一个反直觉但重要的观察：</p>
+<blockquote>
+<p>我们常常发现，提前退出的受试者其疗效评分比研究平均水平更差。由于 MAR 用研究数据对缺失值建模，MAR 便是<strong>以完成研究的、表现同样欠佳的相似受试者为参照</strong>，来为提前退出者的缺失值建模。因此 MAR 可能得到对退出受试者而言<strong>偏不利但可以接受</strong>的疗效估计。</p>
+</blockquote>
+<p>换句话说：MAR 不是「假定退出者跟完成者一样好」，而是「假定退出者跟<strong>和他们在观测数据上相似</strong>的完成者一样」。如果退出者在退出前已经表现出更差的轨迹，MAR 会把这种「差」延续下去。</p>
+<h3 id="mar-真正的问题-治疗效应会不会持续">MAR 真正的问题：治疗效应会不会持续</h3>
+<p>原书 1.8 节有一段很精彩的批评，值得提前放在这里：</p>
+<blockquote>
+<p>尽管 MAR 常常能正确建模「自然」的疾病轨迹，它也很可能以<strong>不符合临床实际</strong>的方式，建模受试者停止服用治疗后仍在持续的<strong>治疗效应</strong>。……在慢性病中，已知停止治疗后症状会回到基线。在这类情形下，MAR 可能错误地推断：停止治疗的受试者，其症状将维持与继续接受治疗者相似的光滑轨迹。</p>
+</blockquote>
+<p>这是 MAR 最实质的临床弱点：<strong>它把「停药」当成没发生</strong>。对于症状会在停药后反弹的疾病（慢性疼痛、失眠、抑郁），MAR 会高估治疗组的持续获益。</p>
+<h3 id="mar-下的两条实现路线">MAR 下的两条实现路线</h3>
+<p>原书点了两条：</p>
+<ul>
+<li><strong>直接似然</strong>：MMRM（第 5 章）。在同一个模型里同时推断缺失值与治疗效应。</li>
+<li><strong>多重填补</strong>：MI（第 6 章）。先从后验分布抽若干组填补值，再对每组做完整数据分析，最后按 Rubin 规则合并。</li>
+</ul>
+<p>两者的关系，原书说得很清楚：<strong>当统计模型相同时，MI 与 MMRM 在理论上应给出相似结果，经验上也通常如此</strong>。</p>
+<p>但有一个重要的不对称：</p>
+<blockquote>
+<p>MI 的填补模型可以与主分析模型不同。填补模型必须<strong>含有</strong>主分析模型的全部解释变量，但<strong>可以额外</strong>加入变量，甚至包括基线后变量。而 MMRM 这类直接似然方法在一步中同时推断缺失值与治疗效应，纳入基线后协变量几乎必然造成混杂，所以实践中<strong>无法利用除正在建模的结局之外的基线后变量</strong>。</p>
+</blockquote>
+<p>这条不对称是 MI 相对 MMRM 的结构性优势：<strong>MI 能用更多信息</strong>。第 6 章会展开。</p>
+<h3 id="还有哪些方法可以建立在-mar-上">还有哪些方法可以建立在 MAR 上</h3>
+<p>原书简要列了三类：</p>
+<ul>
+<li><strong>IPW</strong>：用「被观测到的概率」的倒数加权，让「与缺失相关的那类受试者」获得足够权重。概率可用 logistic 回归、基于基线或退出前数据估计。<strong>在 MAR 下有效</strong>。</li>
+<li><strong>GEE</strong>：考虑治疗、基线评分等解释变量，但<strong>没有对退出前的结局建模</strong>，因此<strong>默认假定 MCAR</strong>。不过 GEE 可以叠加 IPW 权重，<strong>加权 GEE 在 MAR 下有效</strong>。</li>
+<li><strong>加权 GEE 的增广</strong>：用观测数据的函数增广，配置成<strong>双重稳健</strong>——只要缺失模型与结局模型<strong>至少一个</strong>正确，推断就成立。第 8 章展开。</li>
+</ul>
+<p>这里有一个容易记错的点，单独拎出来：<strong>普通 GEE 在 MAR 下不是有效的</strong>。它只在 MCAR 下有效。这个结论在第 8 章还会再出现一次。</p>
+<hr />
+<h2 id="1-6-如果数据可能是-mnar">1.6 如果数据可能是 MNAR</h2>
+<p>原书列了三类框架。</p>
+<p><strong>选择模型</strong>（selection model）：用联合似然同时建模「结局」与「缺失概率」。MNAR 的定义就是缺失依赖未观测结局，所以选择模型通过<strong>对这条依赖关系建模</strong>来表达 MNAR 假设。例如，强制规定「未观测结局与缺失之间关系」的系数取某个指定值。</p>
+<p><strong>共享参数模型</strong>（shared parameter model）：设定一个潜变量，给定它之后缺失与未观测值独立。有人把该潜变量的估计大小或显著性，当作 MNAR 联系强度的证据。原书说这两类不作完整论述，只作为工具列出，细节见附录 7.I 与 7.J。</p>
+<p><strong>模式混合模型</strong>（pattern-mixture model, PMM）：<strong>这是本书的主力</strong>。它允许不同「模式」（比如不同的退出时点、不同的退出原因）有不同的结局分布。MI 与 MMRM 都可以用来实现 PMM。</p>
+<p>原书给了一个 PMM 用作<strong>主分析</strong>的例子：<strong>慢性疼痛</strong>。在这个适应证里，「退出者的表现比留下的相似受试者更差」是临床上合理的假定，因此 MAR 不合适，PMM 可以直接作为主分析。</p>
+<p>这段话很重要，因为它打破了「PMM 只能做敏感性分析」的刻板印象。<strong>如果临床上有理由相信 MNAR，MNAR 就可以是主分析。</strong></p>
+<p>但更常见的用法是：</p>
+<blockquote>
+<p>大多数敏感性分析都假定某种形式的 MNAR。</p>
+</blockquote>
+<p>第 7 章会把这句话变成一套可操作的工具箱。</p>
+<hr />
+<h2 id="1-7-压力测试">1.7 压力测试</h2>
+<p>这一节很短，但它是全书的方法论宣言。</p>
+<p>原书先说了一件确定的事：<strong>关于缺失数据，我们唯一能确定的是它不在那里</strong>。我们不知道缺失值原本是什么，因此也不知道某个假设会带来多大偏倚。</p>
+<p>然后是一个具体得让人不安的问题：</p>
+<blockquote>
+<p>是否可能确有少数受试者因疾病突然恶化但未获记录而退出，其数据因此是 MNAR 的？<strong>即便只有一小部分数据属于 MNAR，像 MMRM 这样标准 MAR 分析的假定也是不正确的。</strong></p>
+</blockquote>
+<p>注意这里的逻辑：<strong>MNAR 的「比例小」不等于「影响小」</strong>。如果那一小部分恰好是决定组间差的人，整个结论就会翻转。</p>
+<p>原书的态度很强硬：</p>
+<blockquote>
+<p>我们认为，缺失值造成的未知偏倚<strong>不只是一个滋扰参数</strong>，也不只是证据上一道可以用纸糊住的裂缝。<strong>受试者提前退出研究这一事实本身，就是关于试验治疗的一条重要证据。</strong></p>
+</blockquote>
+<p>最后一句值得停下来想。它说的不是「退出让数据变少」，而是「退出这个行为本身携带信息」——在试验组因 AE 大量退出，本身就是关于耐受性的证据，而不只是「数据丢了」。</p>
+<p>监管立场：美国与欧盟的指导文件都<strong>强烈建议</strong>对 MAR 分析的结果就其对 MAR 假设的稳健性做「压力测试」。</p>
+<p>原书的结论：<strong>无论假定的是 MCAR、MAR 还是 MNAR，稳健性检验都是处理缺失数据不可或缺的一部分。</strong></p>
+<hr />
+<h2 id="1-8-退出模式如何使结局产生偏倚">1.8 退出模式如何使结局产生偏倚</h2>
+<p>这一节把前面散落的观察收成一个框架。原书列了五个因素：</p>
+<ol>
+<li><strong>我们所作的假设</strong>（LOCF、MAR 等）；</li>
+<li><strong>结局随时间的预期轨迹</strong>；</li>
+<li><strong>缺失在试验组与对照组中的相对发生时间与比例</strong>；</li>
+<li><strong>两组退出的原因</strong>；</li>
+<li><strong>研究的目的</strong>（优效性、非劣效性）。</li>
+</ol>
+<p>然后指出：<strong>MAR 就其本性而言，往往能自动处理第二个因素</strong>。</p>
+<p>理由是：疾病轨迹可以从观测数据里估计出来，MAR 方法在填补时会把这个轨迹算进去。所以如果某个适应证的受试者倾向于随时间恶化（无论接受何种治疗），MAR 会体现这一点。<strong>正因如此，疾病轨迹往往不是决定 MAR 方法偏倚大小的关键因素。</strong></p>
+<p>这个观察有实用价值：<strong>评估 MAR 偏倚时，不必太担心「疾病自然进展」这一块，要担心的是「治疗效应在停药后是否持续」这一块</strong>。前者 MAR 能处理，后者不能。</p>
+<p>第 5 个因素（研究目的）原书只提了一句，但它很关键：<strong>非劣效性试验里，缺失的偏倚方向与优效性试验相反</strong>。在优效性试验里，「把退出者补得差一点」是保守的；在非劣效性试验里，把两组都补得差一点会<strong>缩小</strong>组间差，反而<strong>有利于</strong>得出非劣效结论。这一点第 4 章讲样本量与第 7 章讲敏感性分析方向时会再出现。</p>
+<hr />
+<h2 id="1-9-怎么制定缺失数据策略">1.9 怎么制定缺失数据策略</h2>
+<p>原书先承认限度：<strong>偏倚无法被准确预测，任何方法都不会完美</strong>。它引用 EMA（2010）的措辞来支持这一点：主分析应给出「一个不太可能相当程度地偏向试验治疗（在合理的假定之下）的点估计」。</p>
+<p>然后是本书最有操作性的七条指针，我按原书顺序列出并加一句解读：</p>
+<ol>
+<li><strong>在设计与实施阶段制定预防或减少缺失的计划。</strong> —— 预防永远优先（第 2 章）。</li>
+<li><strong>MAR 假设在许多（但并非全部）情形下能给出「不太可能相当程度偏倚」的估计。</strong> —— MAR 是默认起点，不是万能答案。</li>
+<li><strong>但 MAR 途径很可能存在某种程度的偏倚。</strong> —— 不要假装它无偏。</li>
+<li><strong>缺失值造成偏倚的可能程度，需要按各项研究分别评估。</strong> —— 没有通用答案。</li>
+<li><strong>某些情形下，主分析可以采用 MNAR 途径。</strong> —— 慢性疼痛是原书给的例子。</li>
+<li><strong>评估对主分析假设稳健性的敏感性分析，总是应当进行。</strong> —— 「总是」。</li>
+<li><strong>研究设计与分析应对缺失数据作出具有临床意义、透明且易于理解的假设。</strong> —— 这一条最容易被技术人员忽略。</li>
+</ol>
+<p>第 7 条值得展开。原书在前言里说过类似的话：缺失数据的假设应当<strong>由临床专家协助拟定</strong>，应当<strong>在临床上可解释、合乎情理</strong>。一个统计上精致但临床上讲不通的假设，在监管审评里很难站住。</p>
+<p>最后一条关于监管现实的提醒：</p>
+<blockquote>
+<p>有时，特定的监管观点——有时与某一治疗领域长期形成的传统相关——可能规定出并不遵循现行指导文件的主要分析乃至敏感性分析；遇到这种情况时，当然必须在顾及监管观点的前提下就最佳策略达成一致。</p>
+</blockquote>
+<p>这句话翻译成实践：<strong>指南是底线，不是全部</strong>。某些治疗领域（比如神经科、疼痛）有历史形成的审评惯例，方案设计时要提前确认。</p>
+<p>原书还补了两点：</p>
+<ul>
+<li>示例取自 II、III 期试验，但<strong>早期试验也应关注缺失数据</strong>，并且<strong>对缺失模式的探索应写进早期试验的临床研究报告</strong>——理由是这样能让后续确证性试验的策略建立在更充分的信息上。</li>
+<li><strong>缺失数据不只是统计师的问题</strong>，整个团队都要参与假设与预防的讨论。</li>
+</ul>
+<hr />
+<h2 id="1-10-三个教学数据集">1.10 三个教学数据集</h2>
+<p>这一节定义了贯穿第 4–8 章的三套数据。<strong>原始受试者级数据没有随书公开</strong>，书里给的是变量定义、完成率、退出原因分布与各访视的描述统计。</p>
+<h3 id="帕金森病">帕金森病</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计</td>
+  <td>随机、双盲、两臂</td>
+</tr>
+<tr>
+  <td>样本量</td>
+  <td>每组 57</td>
+</tr>
+<tr>
+  <td>主要终点</td>
+  <td>UPDRS 分项评分，<strong>越低越好</strong></td>
+</tr>
+<tr>
+  <td>访视</td>
+  <td>基线，第 2、3、4、6、8、12、20、28 周（共 8 次基线后访视）</td>
+</tr>
+<tr>
+  <td>完成率</td>
+  <td>安慰剂 68%，试验组 56%</td>
+</tr>
+</tbody>
+</table></div>
+<p>变量（纵向结构）：<code>subjid</code>、<code>region</code>、<code>trt</code>（1=安慰剂，2=试验组）、<code>lastvis</code>、<code>reasond</code>、<code>visit</code>、<code>upd</code>、<code>base_upd</code>、<code>inv</code>。
+横向结构：<code>upd_0</code> … <code>upd_8</code>。</p>
+<p><strong>这个数据集的作用</strong>：连续型终点 + 进展性疾病，是 LOCF 的反面教材（第 1.4 节）。</p>
+<h3 id="失眠">失眠</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计</td>
+  <td>随机、双盲、两臂</td>
+</tr>
+<tr>
+  <td>样本量</td>
+  <td>每组 320</td>
+</tr>
+<tr>
+  <td>主要终点</td>
+  <td>每夜平均总睡眠时间 TST（分钟），<strong>越高越好</strong></td>
+</tr>
+<tr>
+  <td>次要终点</td>
+  <td>晨起嗜睡评分 MSS（0–10，<strong>越低越好</strong>）、睡眠质量评分 SQS</td>
+</tr>
+<tr>
+  <td>访视</td>
+  <td>基线（第 0 周），第 1、2、4、6、8 周</td>
+</tr>
+<tr>
+  <td>完成率</td>
+  <td>安慰剂 82%，试验组 80%</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个重要的测量细节：TST、MSS、SQS 是<strong>每日记录</strong>的，分析值是<strong>两次访视之间每日值的平均</strong>。所以「第 k 次访视的 TST」= 访视 $k-1$ 到 $k$ 之间所有日值的平均。</p>
+<p><strong>这个数据集的作用</strong>：两个组退出率接近（82% vs 80%），退出原因分布也接近，是<strong>多重填补的主要示例</strong>（第 6 章）。原书特别指出，安慰剂组退出者的基线 TST 明显更差（220 分钟 vs 完成者 337 分钟），这提示 MAR 在安慰剂组是合理的。</p>
+<h3 id="躁狂">躁狂</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计</td>
+  <td>随机、双盲、两臂</td>
+</tr>
+<tr>
+  <td>样本量</td>
+  <td>每组 550</td>
+</tr>
+<tr>
+  <td>主要终点</td>
+  <td>YMRS 总分（0–88），<strong>越高越重</strong></td>
+</tr>
+<tr>
+  <td>访视</td>
+  <td>基线，第 4、7、14、21、28 天</td>
+</tr>
+<tr>
+  <td>完成率</td>
+  <td>安慰剂 70%，试验组 75%</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意这里的完成率方向与帕金森病<strong>相反</strong>：<strong>安慰剂组退出更多</strong>（30% vs 25%）。</p>
+<p>原书对图 1.16 的解读很关键：试验组有一批受试者在<strong>第 21 天之后</strong>退出，退出前有<strong>显著改善</strong>。LOCF 会把这份改善冻结到第 28 天，<strong>让试验组看起来更好</strong>。所以在这个数据集里，LOCF 是<strong>反保守</strong>的。</p>
+<p><strong>这个数据集的作用</strong>：二元应答终点（YMRS 应答），是第 8 章双重稳健的示例。</p>
+<h3 id="三个数据集的对照">三个数据集的对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>帕金森病</th>
+  <th>失眠</th>
+  <th>躁狂</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>终点类型</td>
+  <td>连续</td>
+  <td>连续（双终点）</td>
+  <td>连续 → 二元应答</td>
+</tr>
+<tr>
+  <td>疾病进程</td>
+  <td><strong>进展性</strong>（越往后越差）</td>
+  <td>治疗中改善</td>
+  <td>急性期，治疗中改善</td>
+</tr>
+<tr>
+  <td>谁退出更多</td>
+  <td><strong>试验组</strong></td>
+  <td>基本持平</td>
+  <td><strong>安慰剂组</strong></td>
+</tr>
+<tr>
+  <td>LOCF 偏向</td>
+  <td><strong>试验组</strong></td>
+  <td>不明确</td>
+  <td><strong>试验组</strong>（因末期改善后退出）</td>
+</tr>
+<tr>
+  <td>主要用途</td>
+  <td>LOCF 反例</td>
+  <td>MI 主示例</td>
+  <td>双重稳健</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表值得记住。<strong>同一个方法（LOCF）在三套数据里偏的方向不同，原因全在「谁退出、什么时候退出、退出时结局在哪」</strong>——这正是 1.8 节那五个因素的实例化。</p>
+<hr />
+<h2 id="附录-1-a-mcar-mar-mnar-的形式化定义">附录 1.A：MCAR、MAR、MNAR 的形式化定义</h2>
+<p>原书用与 Molenberghs &amp; Kenward（2007）相近的记号。设 $y$ 是结局矩阵，$r$ 是缺失指示矩阵，$W$ 与 $F$ 分别是 $y$ 与 $r$ 的设计矩阵，参数为 $\theta$ 与 $\psi$。完整数据密度可分解为</p>
+<div class="formula">$$
+f(y,r\mid W,F,\theta,\psi)=f(y\mid W,\theta)\,f(r\mid y,F,\psi). \tag{1.1}
+$$</div>
+<p><strong>MCAR</strong>：缺失与结局独立，于是</p>
+<div class="formula">$$
+f(y,r\mid W,F,\theta,\psi)=f(y\mid W,\theta)\,f(r\mid F,\psi),
+$$</div>
+<p>从而</p>
+<div class="formula">$$
+f(y_{obs},r\mid W,F,\theta,\psi)=f(y_{obs}\mid W,\theta)\,f(r\mid F,\psi). \tag{1.2}
+$$</div>
+<p>此时 $y$ 与 $r$ 可视为独立。</p>
+<p><strong>MAR</strong>：给定观测结局 $y_{obs}$，$y$ 与 $r$ 独立：</p>
+<div class="formula">$$
+f(y,r\mid W,F,\theta,\psi)=f(y\mid W,\theta)\,f(r\mid y_{obs},F,\psi),
+$$</div>
+<p>从而</p>
+<div class="formula">$$
+f(y_{obs},r\mid W,F,\theta,\psi)=f(y_{obs}\mid W,\theta)\,f(r\mid y_{obs},F,\psi). \tag{1.3}
+$$</div>
+<p><strong>MNAR</strong>：缺失依赖未观测结局，无法拆成两个独立因子，联合分布必须写成</p>
+<div class="formula">$$
+f(y_{obs},r\mid W,F,\theta,\psi)=\int f(y\mid W,\theta)\,f(r\mid y,F,\psi)\,dy_{mis}. \tag{1.4}
+$$</div>
+<h3 id="为什么定义要-以模型为条件">为什么定义要「以模型为条件」</h3>
+<p>原书专门解释了这一点：Little &amp; Rubin 等人的定义<strong>不以统计模型为条件</strong>，而本书跟随 Verbeke &amp; Molenberghs（2000）与 Molenberghs &amp; Kenward（2007），<strong>把模型写进定义</strong>。</p>
+<p>理由就是 1.1.3 节那句话：<strong>模型的正确性在实践中很重要</strong>。MAR 是否成立，取决于模型里有没有包含缺失所依赖的那些因素。把模型写进定义，才能让「MAR」成为一个可操作的、与具体分析绑定的陈述，而不是一个关于数据的形而上学断言。</p>
+<hr />
+<h2 id="交互演示">交互演示</h2>
+<h3 id="图-1-1-缺失模式-单调与非单调">图 1.1　缺失模式：单调与非单调</h3>
+<p>下面这张图把「缺失模式」画成受试者 × 访视的网格。调整两个参数，观察两种缺失如何叠加。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1.1　缺失模式网格</p>
+    <p class="viz-sub">每一行是一位受试者，每一列是一次访视。深色格 = 有观测，浅色格 = 缺失。数据为教学构造。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="p1-drop">单调退出比例 <output id="p1-drop-out">38%</output></label>
+        <input type="range" id="p1-drop" min="0" max="60" step="1" value="38">
+      </div>
+      <div class="ctl">
+        <label for="p1-int">中间缺失比例 <output id="p1-int-out">8%</output></label>
+        <input type="range" id="p1-int" min="0" max="40" step="1" value="8">
+      </div>
+    </div>
+    <div id="fig-pattern"></div>
+    <div class="viz-readout prose" id="read-pattern"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>观测</span>
+      <span class="item"><span class="swatch" style="background:var(--surface-1);border:1px solid var(--line-strong)"></span>缺失</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>单调退出起点</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-pattern");
+    if (!host || !window.MD) return;
+    var M = window.MD;
+    var N = 30, J = 9;
+    var dropEl = document.getElementById("p1-drop");
+    var intEl = document.getElementById("p1-int");
+    var dropOut = document.getElementById("p1-drop-out");
+    var intOut = document.getElementById("p1-int-out");
+    var read = document.getElementById("read-pattern");
+
+    function draw() {
+      var pDrop = +dropEl.value / 100;
+      var pInt = +intEl.value / 100;
+      dropOut.textContent = dropEl.value + "%";
+      intOut.textContent = intEl.value + "%";
+
+      var rng = M.mulberry32(4242);
+      var cellW = 46, cellH = 11, padL = 40, padT = 22;
+      var W = padL + J * cellW + 8, H = padT + N * cellH + 30;
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;max-height:420px">';
+      // column labels
+      for (var j = 0; j < J; j++) {
+        svg += '<text x="' + (padL + j * cellW + cellW / 2) + '" y="16" text-anchor="middle" fill="var(--ink-3)" font-size="10">' + (j === 0 ? "基线" : "V" + j) + '</text>';
+      }
+      var nMono = 0, nIntCells = 0, nObs = 0;
+      for (var i = 0; i < N; i++) {
+        var last = J - 1;
+        if (rng() < pDrop) last = 1 + Math.floor(rng() * (J - 1));
+        if (last < J - 1) nMono++;
+        for (var j = 0; j < J; j++) {
+          var obs = j <= last;
+          var intermittent = false;
+          if (obs && j > 0 && j < last && rng() < pInt) { obs = false; intermittent = true; }
+          if (obs) nObs++; else if (intermittent) nIntCells++;
+          var fill = obs ? "var(--series-1)" : "var(--surface-1)";
+          var stroke = obs ? "none" : "var(--line-strong)";
+          svg += '<rect x="' + (padL + j * cellW + 1.5) + '" y="' + (padT + i * cellH) + '" width="' + (cellW - 3) + '" height="' + (cellH - 2) + '" rx="1.5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="0.7"/>';
+          if (!obs && j === last + 1 && last < J - 1) {
+            svg += '<rect x="' + (padL + j * cellW + 1.5) + '" y="' + (padT + i * cellH) + '" width="' + (cellW - 3) + '" height="' + (cellH - 2) + '" rx="1.5" fill="none" stroke="var(--series-2)" stroke-width="1.6"/>';
+          }
+        }
+        // subject index every 10
+        if ((i + 1) % 10 === 0) {
+          svg += '<text x="' + (padL - 8) + '" y="' + (padT + i * cellH + 8) + '" text-anchor="end" fill="var(--ink-3)" font-size="9">' + (i + 1) + '</text>';
+        }
+      }
+      svg += '<text x="' + padL + '" y="' + (H - 8) + '" fill="var(--ink-3)" font-size="10">30 位受试者 × 9 次访视</text>';
+      svg += '</svg>';
+      host.innerHTML = svg;
+
+      var total = N * J;
+      var pctMono = (nMono / N * 100).toFixed(0);
+      var pctAll = ((total - nObs) / total * 100).toFixed(0);
+      read.innerHTML =
+        "单调缺失的受试者 <b>" + nMono + " / " + N + "</b>（" + pctMono + "%）；" +
+        "全部格子中缺失占 <b>" + pctAll + "%</b>。" +
+        "<br>中间缺失把一部分本来可用的格子变成了空洞——这些格子所在的受试者<b>并没有退出</b>，" +
+        "但他们的轨迹在模型里出现了断点。";
+    }
+    dropEl.addEventListener("input", draw);
+    intEl.addEventListener("input", draw);
+    draw();
+    host.__redraw = draw;
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>要观察什么</strong>：把「中间缺失」从 0 拉到 40%，单调退出的行数不变，但网格里的空洞明显变多。注意空洞出现在<strong>行中间</strong>而不是行尾——这些受试者后面还会回来。原书说单调缺失「麻烦更大」，原因是行尾的空白一旦出现就不会消失，而分析必须为整段空白负责；行中间的空洞则至少还有前后文可依。</p>
+<h3 id="图-1-2-五种处理方法给出的组间差">图 1.2　五种处理方法给出的组间差</h3>
+<p>这是本讲最重要的一张图。同一份模拟的帕金森病数据，五种处理方式，看组间差与置信区间怎么变。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1.2　五种缺失数据处理方法的组间差</p>
+    <p class="viz-sub">结局为第 28 周 UPDRS 相对基线的变化，<b>负值表示改善</b>。组间差 = 试验组 − 对照组，负值表示试验组更好。数据为按原书表 1.1 完成率模拟的教学构造数据（每组 57 人）。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="p2-delta">δ（只作用于试验组退出者） <output id="p2-delta-out">0</output></label>
+        <input type="range" id="p2-delta" min="-6" max="8" step="0.5" value="0">
+      </div>
+    </div>
+    <div id="fig-est"></div>
+    <div class="viz-readout prose" id="read-est"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>完成者分析</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>LOCF</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>BOCF</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>MAR 条件均值</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>δ 调整</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-est");
+    if (!host || !window.MD) return;
+    var M = window.MD;
+    var deltaEl = document.getElementById("p2-delta");
+    var deltaOut = document.getElementById("p2-delta-out");
+    var read = document.getElementById("read-est");
+
+    var ctl = M.simulateTrajectory({ n: 57, seed: 2014, cum: M.PD_DISCONTINUE.placebo });
+    var exp = M.simulateTrajectory({ n: 57, seed: 2015,
+      mu: [0, -1.9, -3.2, -4.3, -5.1, -5.3, -5.1, -4.4, -3.5],
+      cum: M.PD_DISCONTINUE.experimental });
+    var j = 8;
+
+    function draw() {
+      var delta = +deltaEl.value;
+      deltaOut.textContent = delta.toFixed(1);
+
+      var rows = [
+        { name: "完成者分析", fn: function (r) { return M.completers(r, j); }, color: "var(--series-1)" },
+        { name: "LOCF", fn: function (r) { return M.locf(r, j); }, color: "var(--series-2)" },
+        { name: "BOCF", fn: function (r) { return M.bocf(r, j); }, color: "var(--series-3)" },
+        { name: "MAR 条件均值", fn: function (r) { return M.marFill(r, j); }, color: "var(--series-4)" },
+        { name: "δ 调整", fn: function (r) { return M.deltaAdjust(r, j, delta); }, color: "var(--series-5)" },
+      ];
+      var res = rows.map(function (r) {
+        var w = M.welch(r.fn(exp), r.fn(ctl));
+        return { name: r.name, color: r.color, d: w.d, lo: w.lo, hi: w.hi };
+      });
+
+      var chart = new M.Chart(host, {
+        height: 250, margin: { top: 18, right: 24, bottom: 40, left: 118 },
+        xLabel: "组间差（UPDRS 变化值，负 = 试验组更好）",
+        xDomain: [-7, 2], yDomain: [-0.6, res.length - 0.4],
+        xTicks: 6, yTicks: 0,
+        yFormat: function () { return ""; },
+        xFormat: function (v) { return v.toFixed(0); },
+      });
+      var xs = [], ys = [];
+      res.forEach(function (r, i) { xs.push(r.d, r.lo, r.hi); ys.push(i); });
+      chart.setScales([-7, 2], [0, res.length - 1]).axes();
+      chart.vline(0, { color: "var(--line-strong)", dash: "3 3" });
+      var rightEdge = 1.85;
+      res.forEach(function (r, i) {
+        chart.errorBar(r.d, r.lo, r.hi, i, { color: r.color, width: 2.4, cap: 6, size: 5 });
+        chart.label(-6.9, i, r.name, { anchor: "start", dy: 4, color: "var(--ink-2)" });
+        var sig = (r.lo < 0 && r.hi < 0) || (r.lo > 0 && r.hi > 0);
+        chart.label(rightEdge, i, (sig ? "" : "ns ") + r.d.toFixed(2), { anchor: "end", dy: 4, color: r.color });
+      });
+
+      var cc = res[0], lc = res[1], mar = res[3], dl = res[4];
+      var rowsHtml = res.map(function (r) {
+        var sig = (r.lo < 0 && r.hi < 0) || (r.lo > 0 && r.hi > 0);
+        return "<li><b style='color:" + r.color + "'>" + r.name + "</b>：组间差 " +
+          r.d.toFixed(2) + "，95% CI " + r.lo.toFixed(2) + " 至 " + r.hi.toFixed(2) +
+          (sig ? "" : "（不显著）") + "</li>";
+      }).join("");
+      read.innerHTML = "<ul style='margin:.2em 0 .6em;padding-left:1.2em'>" + rowsHtml + "</ul>" +
+        "MAR 与完成者分析的点估计相同、但 CI 更窄——利用部分数据提高了精度。" +
+        "δ 越大（越往「试验组退出者更差」的方向调），δ 调整的组间差越靠近 0；当置信区间跨过 0，结论就不再稳健。";
+    }
+    deltaEl.addEventListener("input", draw);
+    draw();
+    host.__redraw = draw;
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>要观察什么</strong>：先把 δ 拖到 0，比较前四行。注意 MAR 与完成者分析的点估计相同、但 CI 更窄——这是「利用部分数据提高效能」的直接体现。再看 LOCF：它的位置取决于退出者末次观测落在哪里，<strong>不是一个固定的「保守」方向</strong>。这正是原书 1.4 节的核心：LOCF 的偏倚由「谁在什么时候退出、退出时结局在哪」共同决定。</p>
+<p>再把 δ 从 0 拖到 +8，看 δ 调整那一行往 0 移动。这就是敏感性分析的基本动作：<strong>不是问「真实值是多少」，而是问「要多大程度的偏离，结论才会翻转」</strong>。</p>
+<h3 id="图-1-3-临界点-δ-扫过整个范围">图 1.3　临界点：δ 扫过整个范围</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1.3　δ 调整的临界点</p>
+    <p class="viz-sub">横轴是 δ（对试验组退出者额外施加的不利调整，UPDRS 分值），纵轴是组间差。阴影为 95% 置信带。教学构造数据。</p>
+  </div>
+  <div class="viz-body">
+    <div id="fig-tip"></div>
+    <div class="viz-readout prose" id="read-tip"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>组间差点估计</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5);opacity:.18"></span>95% 置信带</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>临界点</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-tip");
+    if (!host || !window.MD) return;
+    var M = window.MD;
+    var read = document.getElementById("read-tip");
+    var ctl = M.simulateTrajectory({ n: 57, seed: 2014, cum: M.PD_DISCONTINUE.placebo });
+    var exp = M.simulateTrajectory({ n: 57, seed: 2015,
+      mu: [0, -1.9, -3.2, -4.3, -5.1, -5.3, -5.1, -4.4, -3.5],
+      cum: M.PD_DISCONTINUE.experimental });
+    var j = 8;
+    var pts = M.tippingPoint(exp, ctl, j, { lo: -8, hi: 10, step: 0.5 });
+
+    var chart = new M.Chart(host, {
+      height: 280, margin: { top: 18, right: 24, bottom: 44, left: 62 },
+      xLabel: "δ（正值 = 假定试验组退出者比 MAR 更差）",
+      yLabel: "组间差",
+      xDomain: [-8, 10], yDomain: [-6, 0], xTicks: 6, yTicks: 5,
+      xFormat: function (v) { return v.toFixed(0); },
+      yFormat: function (v) { return v.toFixed(1); },
+    });
+    var all = pts.map(function (p) { return p.lo; }).concat(pts.map(function (p) { return p.hi; }));
+    chart.setScales([-8, 10], [Math.min.apply(null, all), Math.max.apply(null, all)]).axes();
+    chart.hline(0, { color: "var(--line-strong)", dash: "4 4" });
+    chart.band(pts.map(function (p) { return [p.delta, p.hi]; }),
+               pts.map(function (p) { return [p.delta, p.lo]; }),
+               { color: "var(--series-5)", opacity: 0.16 });
+    chart.line(pts.map(function (p) { return [p.delta, p.d]; }), { color: "var(--series-5)", width: 2.4 });
+
+    var tip = pts.filter(function (p) { return p.lo < 0 && p.hi > 0; })[0];
+    if (tip) {
+      chart.vline(tip.delta, { color: "var(--series-2)", dash: "5 4" });
+      chart.label(tip.delta, 0, "δ* = " + tip.delta.toFixed(1), { anchor: "start", dx: 6, dy: -8, color: "var(--series-2)" });
+      read.innerHTML = "临界点在 <b>δ* ≈ " + tip.delta.toFixed(1) + "</b>：当「试验组退出者比 MAR 假定的差 " +
+        Math.abs(tip.delta).toFixed(1) + " 个 UPDRS 分」时，95% 置信区间首次跨过 0，优效性结论不再成立。<br>" +
+        "这不是在估计真实值，而是在回答一个<b>反事实问题</b>：要让结论翻转，需要多强的 MNAR 机制？" +
+        "如果这个 δ* 在临床上完全可能，结论就脆弱；如果 δ* 大到不合常理，结论就稳健。";
+    } else {
+      read.innerHTML = "在整个 δ 范围内，置信区间都未跨过 0。";
+    }
+    host.__redraw = function () { };
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>要观察什么</strong>：δ* 不是「真实偏倚」，它是「结论翻转所需的偏倚」。原书第 7 章会把这种做法系统化。这里只要建立一个直觉：<strong>敏感性分析把「我们不知道缺失值」这个哲学困境，转换成了一个可讨论的量化问题——多大的偏离会让结论站不住？</strong></p>
+<hr />
+<h2 id="案例-帕金森病数据集的五种口径">案例：帕金森病数据集的五种口径</h2>
+<p>用图 1.2 背后的那份数据走一遍完整计算。数据是按表 1.1 的完成率模拟的（每组 57 人），<strong>不是原书数据</strong>。</p>
+<p><strong>完成情况</strong>（浏览器端 missing.js 的模拟结果）：安慰剂组 57 人中 40 人完成（70%），试验组 34 人完成（60%）。原书报告的是 68% 与 56%，模拟值略高 2–4 个百分点——这是小样本的抽样波动，不影响方法的演示。</p>
+<p><strong>第 28 周各组的均值</strong>（UPDRS 相对基线变化，负 = 改善）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>试验组</th>
+  <th>对照组</th>
+  <th>组间差</th>
+  <th>95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完成者分析</td>
+  <td>−2.89（n=34）</td>
+  <td>−0.28（n=40）</td>
+  <td><strong>−2.61</strong></td>
+  <td>−4.83 至 −0.39</td>
+</tr>
+<tr>
+  <td>LOCF</td>
+  <td>−3.90（n=57）</td>
+  <td>−1.45（n=57）</td>
+  <td><strong>−2.45</strong></td>
+  <td>−4.24 至 −0.66</td>
+</tr>
+<tr>
+  <td>BOCF</td>
+  <td>−2.10（n=57）</td>
+  <td>−0.62（n=57）</td>
+  <td><strong>−1.48</strong></td>
+  <td>−3.24 至 0.27</td>
+</tr>
+<tr>
+  <td>MAR 条件均值</td>
+  <td>−2.89（n=57）</td>
+  <td>−0.28（n=57）</td>
+  <td><strong>−2.61</strong></td>
+  <td>−4.04 至 −1.18</td>
+</tr>
+<tr>
+  <td>δ 调整（δ=+4）</td>
+  <td>−1.00</td>
+  <td>—</td>
+  <td><strong>−1.00</strong></td>
+  <td>−2.52 至 0.53</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>逐行读</strong>：</p>
+<ul>
+<li><strong>完成者分析</strong>给出 −2.61，样本 34+40=74，CI 最宽（−4.83 至 −0.39），下界已经接近 0。</li>
+<li><strong>LOCF</strong> 给出 −2.45，比完成者分析<strong>更靠近 0</strong>。原因在数据里：试验组退出者的末次观测偏低（退出发生在改善尚未充分显现时），LOCF 把这份「不够好」冻结到第 28 周，使试验组在终点看起来没那么好。</li>
+<li><strong>BOCF</strong> 把所有人都拉回基线，效应最小（−1.48），CI 跨 0。这是「最保守」的做法，但它把「治疗完全无效」当成了默认。</li>
+<li><strong>MAR 条件均值</strong>的点估计与完成者分析完全相同（−2.61），但 <strong>CI 明显更窄</strong>（−4.04 至 −1.18 vs −4.83 至 −0.39）。这正是「利用部分数据能提高效能」的体现：点估计没变，但不确定性小了。</li>
+<li><strong>δ 调整（δ=+4）</strong> 把效应压到 −1.00，CI 跨 0（−2.52 至 0.53）。</li>
+</ul>
+<h3 id="r-复算的结果">R 复算的结果</h3>
+<p><code>code/chapter-01.R</code> 用同一套生成机制、不同的随机数流重跑了一遍（R 4.6.0，base R，实际运行）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>组间差</th>
+  <th>95% CI</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完成者分析</td>
+  <td>−2.43</td>
+  <td>−4.83 至 −0.03</td>
+  <td>0.047</td>
+</tr>
+<tr>
+  <td>LOCF</td>
+  <td>−3.80</td>
+  <td>−5.74 至 −1.85</td>
+  <td>&lt;0.001</td>
+</tr>
+<tr>
+  <td>BOCF</td>
+  <td>−2.96</td>
+  <td>−4.86 至 −1.05</td>
+  <td>0.003</td>
+</tr>
+<tr>
+  <td>MAR 条件均值</td>
+  <td>−2.43</td>
+  <td>−4.01 至 −0.85</td>
+  <td>0.003</td>
+</tr>
+<tr>
+  <td>δ 调整（δ=+4）</td>
+  <td>−0.89</td>
+  <td>−2.55 至 0.77</td>
+  <td>0.292</td>
+</tr>
+</tbody>
+</table></div>
+<p>δ 扫描的临界点：<em><em>δ</em> = 2.14</em>*（95% CI 上界首次跨过 0）。</p>
+<p><strong>两边对比</strong>：MAR 相对完成者分析「点估计不变、CI 变窄」的规律在两边完全一致；δ 调整把结论推向不显著也一致。但 LOCF 的方向<strong>两边不同</strong>（浏览器端 −2.45 更靠近 0，R 端 −3.80 更远离 0）。这不是错误，而是小样本下 LOCF 的不稳定性本身：它只取决于退出者的末次观测，34 个退出者里几个人的末次值就能让均值大幅移动。<strong>这恰好是 LOCF 的一个真实缺点——它对少数人的末次观测过度敏感。</strong></p>
+<blockquote>
+<p><strong>核验说明（重要）</strong>：原书 1.4 节论证 LOCF 会「偏袒退出更多的组」，在本例中即偏袒试验组。浏览器端的结果（−2.45 vs 完成者 −2.61）方向一致但幅度很小；R 端的结果方向相反。原因有三：(a) 模拟的退出机制让试验组退出者集中在中期、且退出时评分仍在改善；(b) LOCF 的偏倚方向取决于「退出时结局相对于该组终点趋势的位置」，不是简单地取决于退出比例；(c) 每组 57 人的样本太小，LOCF 的方差很大。<strong>教程保留两端的实际运行结果，并如实指出这一差异，不为了让数字贴合原书叙述而调参。</strong> 读者应记住的是方法本身的逻辑与它「对少数末次观测敏感」这一性质，而不是这几个具体数字。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 1.1　三种缺失机制</div>
+<p>某试验中，受试者因以下原因缺失主要终点。分别判断最可能属于 MCAR、MAR 还是 MNAR，并说明理由。</p>
+<ol>
+<li>研究中心所在城市遭遇台风，访视当周交通中断；</li>
+<li>受试者在第 8 周评分明显恶化，随后退出；</li>
+<li>受试者因搬家退出，而搬家与病情无关；</li>
+<li>受试者因「感觉好多了，不想再来」退出；</li>
+<li>受试者在第 12 周突然出现未记录的病情恶化，随后退出，此前的评分一直平稳。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. MCAR。</strong>台风与结局无关，也与已观测的结局无关。观测样本相当于完整数据的随机子集（在台风影响的那部分受试者中）。</p>
+<p><strong>2. 取决于模型，但通常是 MAR。</strong>「第 8 周评分恶化」是<strong>已观测</strong>的数据；如果分析模型包含了既往评分，那么退出的发生可以由观测数据预测，缺失与未观测的未来结局在给定观测历史后独立。这正是原书「因先前缺乏疗效而退出可以是 MAR」的例子。</p>
+<p><strong>3. MCAR。</strong>搬家与病情、与已观测结局都无关。</p>
+<p><strong>4. MNAR（很可能）。</strong>「感觉好多了」是一个<strong>未观测</strong>的结局状态。如果模型只含既往评分，而好转发生在退出前未被测量的那段时间，那么缺失依赖于未观测数据。注意：如果好转已经在最近一次访视的评分中体现，它就可能退化为 MAR。</p>
+<p><strong>5. MNAR。</strong>这是原书 1.1.3 节的原例。此前的评分一直平稳，说明恶化<strong>无法从观测数据预测</strong>；缺失依赖于未观测的恶化。这类情形正是敏感性分析要覆盖的。</p>
+<p><strong>关键点</strong>：第 2 与第 4、5 题的差别不在「退出原因听起来好坏」，而在<strong>原因是否已被观测数据记录</strong>。MAR 与 MNAR 的分界是「给定观测数据后是否还依赖未观测值」，不是「原因是否与疾病相关」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.2　为什么不能检验 MAR 与 MNAR</div>
+<p>有人说：「我们可以用 Little 的 MCAR 检验，所以也能检验 MAR 与 MNAR。」这句话错在哪？如果 MCAR 检验被拒绝，能推出什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>错在把两个不同的检验混为一谈。</strong>MCAR 检验（如 Little 检验）比较的是「不同缺失模式下观测数据的分布是否相同」。它只用<strong>观测数据</strong>，因此可以检验「缺失是否依赖观测值」——这区分 MCAR 与「非 MCAR」。</p>
+<p>但 MAR 与 MNAR 的分界在于「给定观测数据后，缺失是否还依赖<strong>未观测值</strong>」。未观测值不存在，无法构造检验统计量。原书原话：「未观测数据并不存在，因而它与缺失情况之间的关系无法检验。」</p>
+<p><strong>MCAR 检验被拒绝能推出什么</strong>：只能推出「不是 MCAR」，即缺失依赖某些观测或未观测的因素。它<strong>不能</strong>区分 MAR 与 MNAR。反过来，MCAR 检验不拒绝也<strong>不能</strong>证明 MCAR——检验效能可能不足。</p>
+<p>这就是为什么原书说敏感性分析是必需的：既然假设无法验证，就只能考察「假设错了会怎样」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.3　完成者分析何时无偏</div>
+<p>原书说：如果我们关心的是「会完成全部九次访视的那类受试者」的治疗效应，完成者数据可以构成无偏估计的基础。请回答：</p>
+<ol>
+<li>这个估计目标在什么意义上是一个「合法」的估计目标？</li>
+<li>为什么监管方通常不接受它？</li>
+<li>如果两组的完成者比例相同、退出原因分布也相同，完成者分析的组间差是否就无偏了？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 它是一个定义明确的人群：$P(Y^{a=1}-Y^{a=0}\mid \text{完成全部访视})$。在因果推断的语言里，这是对「完成者」这个（被选择出来的）子人群的效应。只要估计目标明确写成这个，完成者分析就是它的一个合理估计量（在无其他偏倚的前提下）。</p>
+<p><strong>2.</strong> 因为「完成者」是一个<strong>由治疗后事件定义的</strong>人群。谁能完成，部分取决于治疗本身（试验组因 AE 退出 39%）。因此完成者人群在两组之间<strong>不是同一个临床人群</strong>，估计出的效应无法推广到「将被随机化的患者」。监管方要的是后者的效应。</p>
+<p><strong>3. 不一定。</strong>即使比例与原因分布相同，只要「完成者与退出者的结局差异」在两组间不同，组间差就有偏。举例：假设两组都有 30% 退出，但试验组的退出者恰好是那些本来会大幅改善的人（因为改善后不想再来），而对照组的退出者是本来会恶化的人。两组的完成者都偏离了各自的全体，但偏离方向不同，组间差因此被扭曲。<strong>比例相同不等于选择机制相同。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.4　LOCF 的假设</div>
+<p>原书说 LOCF 隐含一个「以概率 1」的 MNAR 假设。请：</p>
+<ol>
+<li>用一句话写出这个假设；</li>
+<li>说明为什么它是 MNAR 而不是 MAR；</li>
+<li>在一个「结局随时间改善」的适应症里（比如失眠的 TST），LOCF 会偏袒谁？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 对每位受试者、每个退出后的时点 $j&gt;\ell_i$，有 $Y_{ij}=Y_{i\ell_i}$，概率为 1，<strong>不论总体趋势如何</strong>。</p>
+<p><strong>2.</strong> 因为这个假设把未观测值<strong>钉死</strong>在一个由观测值决定的点上，而钉死的方式依赖于「该受试者退出了」这个事实。给定观测历史，未观测值本应有分布；LOCF 把它变成了一个点质量。这个点质量的位置取决于缺失模式（退出越早，冻结越久），所以缺失与未观测值相关——这是 MNAR 的定义。</p>
+<p><strong>3.</strong> 在结局随时间改善的适应症里，LOCF 冻结的是<strong>较低的改善水平</strong>，因此<strong>低估</strong>了每个组在终点的改善。偏袒谁取决于谁退出更早更多：<strong>退出更早、更多的那一组被低估得更多</strong>。如果试验组退出更多，LOCF 对试验组不利；如果对照组退出更多（如躁狂数据集），LOCF 对对照组不利，即偏袒试验组。</p>
+<p>注意这与帕金森病的区别：帕金森病是<strong>恶化</strong>的，LOCF 冻结的是<strong>较好</strong>的水平，所以低估的是严重程度，方向相反。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.5　MAR 的估计目标</div>
+<p>原书说 MAR 下的估计「本质上是若所有退出者都留在各自治疗下将会怎样的估计」。请解释：</p>
+<ol>
+<li>为什么这个说法成立；</li>
+<li>它在什么临床情境下会明显高估疗效；</li>
+<li>它与 ITT 是什么关系。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> MAR 假定退出者的条件分布与「观测数据相似的完成者」相同。所以填补出来的轨迹，就是「如果这些人继续接受治疗、并按同类完成者的方式演变」的轨迹。把所有填补后的完整数据放在一起分析，得到的正是「无人退出」情形下的效应。</p>
+<p><strong>2.</strong> 当<strong>停药后症状会反弹</strong>时。慢性疼痛、失眠、抑郁都属此类。MAR 会让退出者的症状沿完成者的光滑轨迹延续，等于假定治疗效应在停药后持续。原书 1.8 节明确指出这是 MAR 的实质弱点。</p>
+<p><strong>3.</strong> 两者<strong>不矛盾但也不是同一件事</strong>。ITT 规定「谁进分析」（全部随机化者）；MAR 规定「缺失值怎么补」。一个 ITT 分析可以用 MAR 填补，也可以用 LOCF 或 δ 调整填补。原书说 MAR「能应用于 ITT 人群」，但它估计的效应带有「假定无人退出」的色彩，因此有人称其为 per-protocol 式的估计——这是就<strong>估计目标的含义</strong>而言，不是就<strong>分析人群</strong>而言。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.6　偏倚的五个因素</div>
+<p>原书 1.8 节列了五个因素。假设你正在设计一项<b>非劣效性</b>试验，试验组退出略多于对照组，且退出原因以 AE 为主。请分析：</p>
+<ol>
+<li>如果使用 LOCF，偏倚最可能偏向哪一方？</li>
+<li>这个偏倚对「非劣效」结论是有利还是不利？</li>
+<li>如果改用 MAR，情况会怎样变化？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 试验组退出更多。若结局随时间改善（多数非劣效试验的适应症），LOCF 冻结改善，试验组被低估更多，<strong>试验组看起来更差</strong>。若结局随时间恶化，方向相反。所以第一步要先确定「结局随时间的自然方向」。</p>
+<p><strong>2.</strong> 非劣效的结论要求「试验组不比对照组差太多」。如果 LOCF 让试验组看起来更差，它<strong>不利于</strong>得出非劣效结论——即 LOCF 在这个方向上是<strong>保守</strong>的（保守 = 不容易通过）。</p>
+<p><strong>3.</strong> MAR 会把试验组退出者的轨迹建模为「与其观测历史相似的完成者」。如果因 AE 退出的人在退出前已经显示疗效不足，MAR 会延续这种不足，试验组仍然偏差，但偏差幅度可能小于 LOCF（因为 MAR 至少利用了轨迹信息）。<strong>关键</strong>：非劣效试验里，任何让两组都变差的填补都会<strong>缩小</strong>组间差，从而<strong>有利于</strong>非劣效结论。这是非劣效试验与优效性试验在缺失数据方向上最本质的差别，第 4 章会再展开。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.7　可忽略性的两个条件</div>
+<p>Rubin 的可忽略性要求 MAR <b>且</b> $\theta$ 与 $\psi$ 相异。请回答：</p>
+<ol>
+<li>「相异」在频率派框架下通常为什么自动成立？</li>
+<li>在什么情况下它不成立？给一个例子。</li>
+<li>可忽略性是在什么估计方法下证明的？换成 IPW 还成立吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 频率派下，$\theta$ 与 $\psi$ 是自由参数，参数空间是笛卡尔积 $\Theta\times\Psi$，没有函数约束把它们绑在一起。知道 $\psi$ 不提供关于 $\theta$ 的信息，反之亦然。</p>
+<p><strong>2.</strong> 当参数空间受限或先验分布不可分解时。例子：某个模型假定「缺失率与均值由同一个参数驱动」，比如「均值越高的组越容易缺失，且缺失率恰等于均值的一个已知函数」。这时 $\psi$ 是 $\theta$ 的函数，两者不相异，可忽略性不成立。另一个例子是贝叶斯分析中给 $(\theta,\psi)$ 一个不可分解的联合先验。</p>
+<p><strong>3.</strong> 在<strong>贝叶斯方法或直接似然方法</strong>下证明。IPW 不是似然方法，它的有效性来自「倾向评分模型正确 + MAR」这两个条件，而不是来自可忽略性定理。所以不能把「MAR ⇒ 可忽略 ⇒ 不用管缺失机制」直接搬到 IPW 上；IPW 必须显式建模并估计观测概率。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.8　三个数据集的对照</div>
+<p>下表是三个教学数据集的完成率。请填空并解释：为什么同一个 LOCF 在三套数据里偏的方向不同？</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>帕金森病</th><th>失眠</th><th>躁狂</th></tr></thead>
+<tbody>
+<tr><td>对照/试验完成率</td><td>68% / 56%</td><td>82% / 80%</td><td>70% / 75%</td></tr>
+<tr><td>谁退出更多</td><td>?</td><td>?</td><td>?</td></tr>
+<tr><td>结局自然方向</td><td>?</td><td>?</td><td>?</td></tr>
+<tr><td>LOCF 偏向</td><td>?</td><td>?</td><td>?</td></tr>
+</tbody>
+</table></div>
+<details><summary>展开答案</summary>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>帕金森病</th><th>失眠</th><th>躁狂</th></tr></thead>
+<tbody>
+<tr><td>对照/试验完成率</td><td>68% / 56%</td><td>82% / 80%</td><td>70% / 75%</td></tr>
+<tr><td>谁退出更多</td><td><strong>试验组</strong>（44% vs 32%）</td><td>基本持平（18% vs 20%）</td><td><strong>对照组</strong>（30% vs 25%）</td></tr>
+<tr><td>结局自然方向</td><td>随时间<strong>恶化</strong>（评分升高）</td><td>治疗中<strong>改善</strong>（TST 升高）</td><td>治疗中<strong>改善</strong>（YMRS 降低）</td></tr>
+<tr><td>LOCF 偏向</td><td>冻结「较好」的早期值 → 低估严重程度 → 偏袒<strong>退出更多</strong>的试验组</td><td>冻结改善 → 两组都被低估，幅度接近 → 偏向<strong>不明确</strong></td><td>试验组有一批在末期改善后退出，冻结改善 → 偏袒<strong>试验组</strong></td></tr>
+</tbody>
+</table></div>
+<p><strong>核心逻辑</strong>：LOCF 的偏倚 = 「冻结值」与「真实终点值」之差 × 被冻结的时间长度，再按组汇总。它同时取决于<strong>结局的自然方向</strong>、<strong>谁退出</strong>、<strong>什么时候退出</strong>、<strong>退出时结局在哪</strong>。原书 1.8 节的五个因素，在这里全部用上了。</p>
+<p>躁狂数据集的例子最反直觉：对照组退出<strong>更多</strong>，按理 LOCF 应偏袒对照组；但试验组有一批人在第 21 天后<strong>改善后</strong>退出，冻结了这份改善，使试验组看起来更好。所以原书说躁狂数据集的 LOCF 是<strong>反保守</strong>的。这说明<strong>退出比例不是唯一决定因素</strong>，「退出时结局在哪」同样关键。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.9　设计一个敏感性分析</div>
+<p>某慢性疼痛试验，主要终点是第 12 周的疼痛评分变化。试验组退出 28%，对照组退出 22%。临床团队认为「退出者多半是因为药没用，他们的疼痛比留下来的相似患者更差」。请设计一个 δ 调整的敏感性分析：</p>
+<ol>
+<li>δ 应该往哪个方向调？为什么？</li>
+<li>如果 δ = 0 时组间差为 −1.2（95% CI −2.0 至 −0.4），而 δ = +3 时 CI 变为 −0.1 至 1.3，你怎么解读？</li>
+<li>这个分析的局限是什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 往「试验组退出者更差」的方向调。</strong>疼痛评分越高越差，所以 δ 取正值（在 MAR 填补值上加一个正数）。理由：临床团队判断退出与疗效差相关，而 MAR 默认退出者沿完成者轨迹走，这个默认对试验组偏乐观。注意：如果两组的退出机制不同，应该<strong>分别设定 δ</strong>，而不是只调一组。</p>
+<p><strong>2.</strong> δ = 0 时结论显著（CI 不含 0）；δ = +3 时 CI 跨 0。<strong>临界点在 0 与 3 之间</strong>。解读要分两步：先问「δ = 3 分在临床上是否可信」——如果 3 分是一个患者能感知到的、合理的差异，那么结论对 MNAR 很脆弱；如果 3 分远超该量表的最小临床重要差异，那么结论相对稳健。<strong>不要简单地说「敏感性分析失败了」</strong>——敏感性分析的产出是「结论在多大的偏离下翻转」，不是「结论对不对」。</p>
+<p><strong>3. 局限</strong>：(a) δ 是一个<strong>常数</strong>，假定所有退出者受到同样的不利调整，而实际上偏倚可能因人而异；(b) 只调了试验组，若对照组也有 MNAR，结论仍可能偏；(c) δ 的选择带主观性，需要临床论证；(d) 这个分析假定「除 δ 之外，MAR 的其余部分成立」——如果连轨迹形状都错了，δ 调整也救不了。原书第 7 章会给出更系统的工具箱（按退出原因分组设定 δ、临界点网格等）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.10　边界情形</div>
+<p>把以下参数推到极限，说明估计量退化成什么。这些极限情形能帮你检验是否真的理解了定义。</p>
+<ol>
+<li>缺失比例为 0 时，完成者分析、LOCF、MAR 三者是否相同？</li>
+<li>δ → −∞ 时，δ 调整的组间差趋向什么？</li>
+<li>如果所有退出都发生在基线（没有任何基线后数据），MAR 填补会给出什么？这合理吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 相同。</strong>没有缺失时，完成者 = 全部样本，LOCF 无事可做，MAR 填补也不触发。三者都退化为「对全部样本的完整数据分析」。这说明<strong>三种方法的差别完全来自缺失</strong>，不是来自它们对完整数据的处理方式。</p>
+<p><strong>2.</strong> δ 是加在<strong>试验组退出者</strong>的填补值上的。δ → −∞ 意味着「试验组退出者的结局无限好」（因为 UPDRS 越低越好），组间差 → −∞，即试验组显得无限优于对照组。反过来 δ → +∞ 时组间差 → +∞。这揭示了一个重要事实：<strong>δ 调整的结论对 δ 的符号与量级高度敏感</strong>，所以 δ 必须有临床论证，不能随便取。</p>
+<p><strong>3.</strong> 如果某人在基线之后没有任何观测，MAR 条件均值填补会给他<strong>完成者在终点的均值</strong>。这合理吗？<strong>不太合理</strong>——这个人没有任何治疗后信息，把他等同于「典型完成者」是一个很强的假设。原书第 6、7 章会讨论这类「无基线后数据」的受试者需要特殊处理（比如用更保守的 δ，或单独作为一个模式）。注意帕金森病数据集里就有这类人：`lastvis = 0`。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺失数据</td>
+  <td>missing data</td>
+  <td>原本计划记录、但未出现在数据库中的数据</td>
+</tr>
+<tr>
+  <td>单调缺失</td>
+  <td>monotone missingness</td>
+  <td>某时点之后全部缺失，通常由退出造成</td>
+</tr>
+<tr>
+  <td>非单调缺失 / 中间缺失</td>
+  <td>non-monotone / intermittent missingness</td>
+  <td>中间某次缺失但后续又回来</td>
+</tr>
+<tr>
+  <td>缺失值</td>
+  <td>missing value</td>
+  <td>单个未获得的数据点</td>
+</tr>
+<tr>
+  <td>缺失情况</td>
+  <td>missingness</td>
+  <td>数据是否缺失的二分类指示</td>
+</tr>
+<tr>
+  <td>缺失机制</td>
+  <td>missingness mechanism</td>
+  <td>决定缺失与否的随机过程的分布</td>
+</tr>
+<tr>
+  <td>完全随机缺失</td>
+  <td>missing completely at random (MCAR)</td>
+  <td>缺失与观测、未观测数据都独立</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>missing at random (MAR)</td>
+  <td>给定观测数据与模型，缺失与未观测值独立</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>missing not at random (MNAR)</td>
+  <td>即使给定观测数据，缺失仍依赖未观测值</td>
+</tr>
+<tr>
+  <td>可忽略性</td>
+  <td>ignorability</td>
+  <td>MAR + 参数相异时，可不必显式建模缺失机制</td>
+</tr>
+<tr>
+  <td>相异</td>
+  <td>distinct</td>
+  <td>结局参数与缺失参数之间无先验约束</td>
+</tr>
+<tr>
+  <td>实质模型</td>
+  <td>substantive model</td>
+  <td>刻画结局分布的模型</td>
+</tr>
+<tr>
+  <td>末次观测结转</td>
+  <td>last observation carried forward (LOCF)</td>
+  <td>单一填补，把末次观测冻结到终点</td>
+</tr>
+<tr>
+  <td>基线观测结转</td>
+  <td>baseline observation carried forward (BOCF)</td>
+  <td>单一填补，缺失一律回填基线</td>
+</tr>
+<tr>
+  <td>单一填补</td>
+  <td>single imputation</td>
+  <td>每个缺失值只填一个值，不反映不确定性</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>multiple imputation (MI)</td>
+  <td>抽多组填补值，按 Rubin 规则合并</td>
+</tr>
+<tr>
+  <td>直接似然</td>
+  <td>direct likelihood</td>
+  <td>在似然框架内同时推断缺失值与参数</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model (PMM)</td>
+  <td>不同缺失模式允许不同的结局分布</td>
+</tr>
+<tr>
+  <td>选择模型</td>
+  <td>selection model</td>
+  <td>用联合似然建模结局与缺失概率</td>
+</tr>
+<tr>
+  <td>共享参数模型</td>
+  <td>shared parameter model</td>
+  <td>用潜变量连接结局与缺失</td>
+</tr>
+<tr>
+  <td>逆概率加权</td>
+  <td>inverse probability weighting (IPW)</td>
+  <td>按观测概率的倒数加权</td>
+</tr>
+<tr>
+  <td>双重稳健</td>
+  <td>doubly robust</td>
+  <td>两个模型至少一个正确时推断有效</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>sensitivity analysis</td>
+  <td>考察结论对假设偏离的稳健性</td>
+</tr>
+<tr>
+  <td>临界点分析</td>
+  <td>tipping point analysis</td>
+  <td>找出使结论翻转的 δ 值</td>
+</tr>
+<tr>
+  <td>压力测试</td>
+  <td>stress test</td>
+  <td>用不利假设检验结论的稳健性</td>
+</tr>
+<tr>
+  <td>意向治疗</td>
+  <td>intention to treat (ITT)</td>
+  <td>所有随机化者都进入分析</td>
+</tr>
+<tr>
+  <td>完成者</td>
+  <td>completer</td>
+  <td>完成全部计划访视的受试者</td>
+</tr>
+<tr>
+  <td>可用病例</td>
+  <td>available cases</td>
+  <td>在某分析时点有观测的受试者</td>
+</tr>
+<tr>
+  <td>退出</td>
+  <td>discontinuation / dropout</td>
+  <td>受试者提前离开研究</td>
+</tr>
+<tr>
+  <td>进展性疾病</td>
+  <td>progressive disease</td>
+  <td>病情随时间自然恶化的疾病</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<p><strong>1. 把「MAR」当成「缺失是随机的」。</strong>
+MAR 里的「随机」不是「随机发生」，而是「给定观测数据后可预测」。一个高度可预测的退出（比如「评分连续两次恶化就退出」）完全可以是 MAR。名字里的 random 是历史遗留，容易误导。</p>
+<p><strong>2. 认为 MAR 与 MNAR 可以用数据检验。</strong>
+不能。能检验的只有 MCAR vs 非 MCAR。这是本书反复强调的一点，也是敏感性分析存在的根本理由。</p>
+<p><strong>3. 认为「缺失比例小就没问题」。</strong>
+原书 1.7 节明确说：即便只有一小部分数据是 MNAR，标准 MAR 分析的假设也可能不成立。关键在于<strong>谁</strong>缺失，不在<strong>多少</strong>。</p>
+<p><strong>4. 认为 LOCF 总是保守的。</strong>
+LOCF 的偏倚方向取决于结局的自然方向、谁退出、何时退出、退出时结局在哪。在躁狂数据集里它是反保守的。原书 3.6.1 节会专门讨论「保守」这个词的歧义。</p>
+<p><strong>5. 把「完成者分析无偏」当成绝对错误。</strong>
+原书明确承认：如果估计目标就是「完成者的效应」，完成者分析可以是无偏的。问题在于这个估计目标通常不是监管方想要的，而不是它在数学上错了。</p>
+<p><strong>6. 把 ITT 当成一种缺失数据处理方法。</strong>
+ITT 规定「谁进分析」，不规定「缺失值怎么补」。ITT + LOCF、ITT + MAR、ITT + δ 调整都是可能的组合。</p>
+<p><strong>7. 认为 MI 与 MMRM 在同样假设下必然给出相同结果。</strong>
+原书说「理论上应相似，经验上通常如此」。但当填补模型含有主分析模型之外的变量（尤其是基线后变量）时，两者会不同——而且 MI 通常更有效，因为它用了更多信息。</p>
+<p><strong>8. 忽略「停药但留在研究」的情形。</strong>
+这类数据不是缺失，但分析时要考虑停药后的混杂（替代治疗等）。本书只用一小段提到（1.1.1、4.2.1），但它是 E9(R1) 治疗策略讨论的核心。</p>
+<p><strong>9. 把 δ 当成「估计出来的偏倚」。</strong>
+δ 是<strong>设定的</strong>，不是估计的。敏感性分析的产出是「结论在多大的 δ 下翻转」，不是「真实偏倚是多少」。</p>
+<p><strong>10. 用「两组退出比例相同」来论证无偏。</strong>
+比例相同不等于选择机制相同。两组可能以相同比例、但不同的机制退出（一组因好转，一组因恶化），组间差仍然有偏。</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用一句话说出本书对缺失数据的定义，并指出定义里哪两个词在承重。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出单调缺失的形式化条件（用 $R_{ij}$ 与 $\ell_i$）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么单调缺失比非单调缺失更麻烦。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分「缺失值」「缺失情况」「缺失机制」三个术语。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 MCAR、MAR、MNAR 的式 1.2、1.3、1.4。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 MAR 不是数据的固有属性，而是与模型相关。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么 MAR 与 MNAR 无法用数据检验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出可忽略性的两个条件，并解释「相异」的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明可忽略性是在哪些估计方法下证明的，以及为什么不能直接搬到 IPW。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出完成者分析在什么估计目标下无偏、在什么情况下有偏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么「两组退出比例相同」不足以论证完成者分析无偏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 LOCF 隐含的 MNAR 假设，并说明「以概率 1」为什么关键。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能判断 LOCF 在一个给定数据集里偏向哪一组，并说出理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「对组间差保守」与「对组内轨迹乐观」为什么可以同时成立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 MAR 的估计目标是什么（「若无人退出会怎样」）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 MAR 最实质的临床弱点（停药后治疗效应是否持续）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 MI 与 MMRM 的关系，以及 MI 的结构性优势。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出普通 GEE 在 MAR 下为什么无效，以及怎么补救。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出使偏倚变大或变小的五个因素，并指出 MAR 能自动处理哪一个。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么非劣效性试验里缺失数据的偏倚方向与优效性试验相反。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出原书 1.9 节的七条指针中的至少五条。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述三个教学数据集的完成率、主要终点与「谁退出更多」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么同一方法在三个数据集里偏的方向不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能设计一个 δ 调整的敏感性分析，并解释临界点的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 δ 调整的三个局限。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="02-prevention.html">第 2 章　缺失数据的预防</a> —— 既然处理缺失数据如此麻烦，最划算的做法是少产生缺失。第 2 章区分「可避免」与「不可避免」的退出，讲统计师在设计阶段能做的四项工作，并用 HIV、ACS 与疼痛三个反例说明「预防失败」长什么样。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>规划与工作流</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-prevention.html"><span>下一章</span>2 · 预防</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael O'Kelly、Bohdana Ratitch 著，
+      <em>Clinical Trials with Missing Data: A Guide for Practitioners</em>
+      （Wiley, 2014，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书作者或监管机构立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

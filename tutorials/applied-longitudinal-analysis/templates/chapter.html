@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">{{PART}} · {{LESSON}}</div>
+    <nav class="toc">{{TOC}}</nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">{{PART}}</div>
+      <h1>{{TITLE}}</h1>
+      <p class="subtitle">{{SUBTITLE}}</p>
+    </div>
+
+    {{BODY}}
+
+    <nav class="pager">
+      {{PREV}}
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      {{NEXT}}
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

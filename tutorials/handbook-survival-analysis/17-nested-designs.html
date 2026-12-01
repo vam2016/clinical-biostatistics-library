@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 17 章　嵌套病例对照与病例队列研究 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/chapters07-09.js"></script>
+<script defer src="assets/chapters10-12.js"></script>
+<script defer src="assets/chapters13-14.js"></script>
+<script defer src="assets/chapter15-data.js"></script>
+<script defer src="assets/chapters15-16.js"></script>
+<script defer src="assets/chapters17-19.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">IV · 其他删失与抽样方式 · 第 17 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修与章节路线">先修与章节路线</a><a class="toc-l2" href="#17-1-为什么在已经建立的队列中再抽样">17.1 为什么在已经建立的队列中再抽样？</a><a class="toc-l2" href="#17-2-完整队列-抽样分析要逼近什么">17.2 完整队列：抽样分析要逼近什么？</a><a class="toc-l2" href="#17-3-嵌套病例对照研究-每个事件重新抽风险集">17.3 嵌套病例对照研究：每个事件重新抽风险集</a><a class="toc-l3" href="#17-3-1-先抽对人-再写似然">17.3.1 先抽对人，再写似然</a><a class="toc-l3" href="#17-3-2-为什么可使用条件logistic的形式">17.3.2 为什么可使用条件logistic的形式？</a><a class="toc-l3" href="#17-3-3-似然推断与对照数">17.3.3 似然推断与对照数</a><a class="toc-l3" href="#17-3-4-原书辐射病例与额外匹配">17.3.4 原书辐射病例与额外匹配</a><a class="toc-l2" href="#17-4-病例队列研究-一次子队列-多次参照">17.4 病例队列研究：一次子队列，多次参照</a><a class="toc-l3" href="#17-4-1-子队列是完整队列的样本">17.4.1 子队列是完整队列的样本</a><a class="toc-l3" href="#17-4-2-prentice分母与额外抽样变异">17.4.2 Prentice分母与额外抽样变异</a><a class="toc-l3" href="#17-4-3-固定协变量下的ipw估计">17.4.3 固定协变量下的IPW估计</a><a class="toc-l3" href="#17-4-4-分层子队列与estimator-ii">17.4.4 分层子队列与Estimator II</a><a class="toc-l3" href="#17-4-5-事后分层与校准">17.4.5 事后分层与校准</a><a class="toc-l2" href="#17-5-如何在两种设计中选择">17.5 如何在两种设计中选择？</a><a class="toc-l2" href="#17-6-复用ncc对照-解除匹配有代价">17.6 复用NCC对照：解除匹配有代价</a><a class="toc-l2" href="#17-7-理论主线-ncc为何像似然-病例队列为何要多一项">17.7 理论主线：NCC为何像似然，病例队列为何要多一项？</a><a class="toc-l3" href="#17-7-1-标记事件过程">17.7.1 标记事件过程</a><a class="toc-l3" href="#17-7-2-两阶段分解">17.7.2 两阶段分解</a><a class="toc-l2" href="#17-8-反匹配与绝对风险">17.8 反匹配与绝对风险</a><a class="toc-l3" href="#17-8-1-反匹配不是-匹配做反了">17.8.1 反匹配不是“匹配做反了”</a><a class="toc-l3" href="#17-8-2-hr足够估计概率吗">17.8.2 HR足够估计概率吗？</a><a class="toc-l2" href="#17-9-病例队列的基线风险及其他模型">17.9 病例队列的基线风险及其他模型</a><a class="toc-l2" href="#17-10-完整似然-把未测x作为缺失资料">17.10 完整似然：把未测X作为缺失资料</a><a class="toc-l2" href="#17-11-综合案例与边界">17.11 综合案例与边界</a><a class="toc-l3" href="#一个实际运行的教学队列">一个实际运行的教学队列</a><a class="toc-l3" href="#统计师报告应交代什么">统计师报告应交代什么</a><a class="toc-l3" href="#复算附件与软件口径">复算附件与软件口径</a><a class="toc-l2" href="#练习-从设计到可解释结果">练习：从设计到可解释结果</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#来源与下一讲">来源与下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">IV · 其他删失与抽样方式</div>
+      <h1>第 17 章　嵌套病例对照与病例队列研究</h1>
+      <p class="subtitle">从两阶段抽样到风险集、设计方差与绝对风险，区分匹配、反匹配和IPW。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>本讲对应原书17.1—17.11。学习后应能：</p>
+<ol>
+<li>从完整队列、第一阶段资料与昂贵检测资料三层描述抽样设计。</li>
+<li>正确构造嵌套病例对照的抽样风险集，允许对照重复及后来成为病例。</li>
+<li>推导抽样概率为何在简单随机风险集抽样中消去。</li>
+<li>区分Prentice、IPW与分层病例队列估计的风险集和权重。</li>
+<li>解释病例队列方差的两项来源，避免套用普通似然比检验。</li>
+<li>区分混杂匹配、抽样分层、反匹配、事后分层与校准。</li>
+<li>计算“至少被抽中一次”的概率，判断何时可复用NCC对照。</li>
+<li>由适当放大的风险和估计基线风险与条件绝对风险。</li>
+<li>比较两种设计的效率、检测成本、多终点用途与实验批次问题。</li>
+<li>阅读完整缺失协变量似然，并识别其附加模型假设。</li>
+<li>运行教学案例，分别报告原书结果、教学计算与未实施的方法。</li>
+</ol>
+<h2 id="先修与章节路线">先修与章节路线</h2>
+<p>需要<a href="01-cox.html">第1章</a>的风险集、部分似然和Breslow估计，<a href="07-causal.html">第7章</a>的IPW与识别条件，以及<a href="16-robustness.html">第16章</a>的模型失配与夹心方差。这里的IPW主要修正<strong>设计造成的协变量未测量</strong>；它不是治疗倾向评分，也不能自动消除混杂。</p>
+<p><strong>短补充</strong>：Horvitz–Thompson思想是让入样者以入样概率的倒数代表未入样者。对一个总体总和，$E\{I_i a_i/\pi_i\}=a_i$。这不意味着总和的比值在有限样本下无偏，更不意味着给普通回归随便填一列权重就完成了设计分析。</p>
+<p>本章从17.1—17.2建立队列框架；17.3—17.6讲两种抽样与复用；17.7解释有效性和方差；17.8—17.10扩展到反匹配、绝对风险与完整似然；17.11讨论适用边界。</p>
+<h2 id="17-1-为什么在已经建立的队列中再抽样">17.1 为什么在已经建立的队列中再抽样？</h2>
+<p>设有数万人组成的队列，进入时间、退出时间、是否发病和若干便宜协变量已知。研究要检测冻存血液中的昂贵标志物。若发病只占很小比例，对所有人检测会消耗经费、实验时间及不可再生的样本材料。队列抽样保留时间信息，但只检测全部病例及部分参照者。</p>
+<p>这里的“病例”指研究观察窗内发生指定终点者；“非病例”指观察窗内未观测到该终点者，可能只是随访不足，不能解释为终身不发病。原书引言把“对照”简写为未失效者，随后明确：<strong>NCC对照只需在被抽取时尚有风险，后来完全可以发病</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>资料层次</th>
+  <th>一般需要知道什么</th>
+  <th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完整队列/第一阶段</td>
+  <td>ID、进入与退出、事件、时间尺度、抽样层及便宜协变量</td>
+  <td>建立合法风险集、计算概率、估计总体规模</td>
+</tr>
+<tr>
+  <td>第二阶段昂贵资料</td>
+  <td>全部病例及抽中的对照/子队列的X</td>
+  <td>估计标志物关联</td>
+</tr>
+<tr>
+  <td>设计档案</td>
+  <td>抽样时间、候选集、匹配、层大小、入样概率、实验批次</td>
+  <td>重建分析与方差，支持以后复用</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书认为这些设计能在成本与信息之间取得平衡，这是方法学动机；它并不建立“队列设计天然具有因果有效性”的结论。测量误差、未测混杂与选择偏倚仍须单独评价。</p>
+<h2 id="17-2-完整队列-抽样分析要逼近什么">17.2 完整队列：抽样分析要逼近什么？</h2>
+<p>记个体协变量为$X_i(t)$，模型为</p>
+<div class="formula">$$
+h_i(t)=h_0(t)\exp\{\beta^TX_i(t)\}.\tag{17.1}
+$$</div>
+<p>令$Y_i(t)=I(A_i&lt;t\le V_i)$，$A_i$为进入时间、$V_i$为退出时间。风险集$R(t)=\{i:Y_i(t)=1\}$。为简化先假设事件无并列；有延迟进入时不能把尚未进入者抽作对照。时依X必须是事件前可获得的可预测信息。</p>
+<p>若事件时点为$t_j$、病例为$i_j$，在恰有一人失效的条件下，基线风险消去：</p>
+<div class="formula">$$
+L(\beta)=\prod_{j=1}^{d}
+\frac{e^{\beta^TX_{i_j}(t_j)}}{\sum_{k\in R(t_j)}e^{\beta^TX_k(t_j)}}.\tag{17.2}
+$$</div>
+<p>它比较的是<strong>同一时刻处于风险中的人</strong>，不是最终病例与最终非病例。需要条件独立删失/进入、正确风险模型、足够变异及相应正则条件。$e^{\beta_j}$是其他协变量固定时的瞬时风险率比，不等于某时限的事件概率比。</p>
+<p>原书有多处将本章模型误引为“(26.4)”；此处统一指向(17.1)。它也提到超额相对风险$\prod_j(1+\beta_jX_j)$等替代函数；使用时需保证整个支持上风险乘子非负，不能把其β继续当作logHR。</p>
+<h2 id="17-3-嵌套病例对照研究-每个事件重新抽风险集">17.3 嵌套病例对照研究：每个事件重新抽风险集</h2>
+<h3 id="17-3-1-先抽对人-再写似然">17.3.1 先抽对人，再写似然</h3>
+<p>每个$t_j$，从除病例外的$n(t_j)-1$名风险者中，无放回简单随机抽$k=m-1$名对照。病例加这些对照构成$\widetilde R(t_j)$，通常$m=k+1$。不同事件时点独立重抽，<strong>不排除曾经被抽中的人</strong>。</p>
+<p>一个人可多次做对照，也可先做对照后成为病例。若为了“让病例对照互不重叠”而提前排除所有未来病例，就用未来结局改变了候选集，已不是本节设计。对照抽样、被通知或额外检测本身也不应改变其后风险；若改变，分析需处理这种干预。</p>
+<p><figure class="original-figure"><img src="assets/figures/ch17-nested-sampling.jpg" alt="原书图17.1，七人队列在四个事件时刻的风险集抽样"><figcaption>原书图17.1，印刷第346页（PDF文件第354页）。实点是事件，空心点是抽中的对照，短竖线是其他可抽者。先沿一条个人时间线读，再沿一次事件的竖直方向读。</figcaption></figure>
+</p>
+<h3 id="17-3-2-为什么可使用条件logistic的形式">17.3.2 为什么可使用条件logistic的形式？</h3>
+<p>给定一次完整风险集和一个大小m的被抽样集合$r$。若$r$中的i是病例，抽到其他$m-1$人的概率为</p>
+<div class="formula">$$
+\pi(r\mid t,i)=\binom{n(t)-1}{m-1}^{-1}.\tag{17.14}
+$$</div>
+<p>这一值对$r$中所有可能病例相同。于是，<strong>在给定事件时刻及抽样集r后</strong>，i为病例的概率正比于$e^{\beta^TX_i}\pi(r\mid t,i)$；共同抽样因子消去，得到</p>
+<div class="formula">$$
+L_{\mathrm{ncc}}(\beta)=\prod_j
+\frac{e^{\beta^TX_{i_j}}}{\sum_{k\in\widetilde R(t_j)}e^{\beta^TX_k}}.\tag{17.3}
+$$</div>
+<p>这才是可以只用抽样分母的原因。它与每个事件一层、每层一例病例的条件logistic似然相同。用事件集标签作<code>strata(set)</code>，不是让一个人在总数据中只保留一行。对固定X，重复检测可节省成本；对时依X，应使用对应时点的值。</p>
+<p>这里不需要“疾病罕见，OR才近似HR”来解释系数：在正确Cox模型和风险集抽样下，条件似然直接对应β。罕见终点主要关系到节省检测的程度。把最终病例/非病例随意放入普通logistic，估计目标会不同。</p>
+<h3 id="17-3-3-似然推断与对照数">17.3.3 似然推断与对照数</h3>
+<p>在原书条件下，$\sqrt n(\hat\beta_{ncc}-\beta)$趋于$N(0,\Sigma_{ncc}^{-1})$，$I_{ncc}/n$估计$\Sigma_{ncc}$，所以$\hat\beta$的方差约为$I_{ncc}^{-1}$。可用相应Wald、得分或嵌套模型似然比推断。这个结论来自正确的抽样过程推导；不应以“同一个人重复出现”就认定所有似然推断失效，也不应把每一行当独立受试者来计算样本量。</p>
+<p>单协变量、β=0时，与完整队列相比的渐近相对效率为</p>
+<div class="formula">$$
+\mathrm{RE}=\frac{k}{k+1},\qquad
+\frac{\mathrm{SE}_{ncc}}{\mathrm{SE}_{cohort}}\approx\sqrt{\frac{k+1}{k}}.
+$$</div>
+<p>1、2、4名对照分别对应.5、.667、.8；边际收益递减。但强效应、多变量调整、稀少暴露和实际候选集大小会改变效率，不能把“四个对照足够”当普遍定理。</p>
+<p><div class="viz" id="c17-efficiency" data-viz><div class="viz-head"><p class="viz-title">交互17.1 · 多一名对照增加多少信息？</p><p class="viz-sub">原书零效应单协变量公式；不是实际病例队列效率或预算预测。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c17-k">每例对照数 <output id="c17-k-out">2</output></label><input id="c17-k" type="range" min="1" max="10" step="1" value="2"></div></div><div id="c17-efficiency-plot"></div><div class="viz-readout" id="c17-efficiency-readout"></div></div></div>
+</p>
+<h3 id="17-3-4-原书辐射病例与额外匹配">17.3.4 原书辐射病例与额外匹配</h3>
+<p>原书队列含1720名结核病女性患者，其中1022名接受胸部透视辐射、698名未接受；随访到1980年底有75例乳腺癌。以年龄为时间尺度，使用$X=\log_2(\mathrm{dose}+1)$，dose单位Gy。<strong>X增加1是dose+1翻倍</strong>，不是任意剂量dose本身翻倍。</p>
+<p>原书表17.1给出：完整队列β=.491、SE=.162；每例两个对照的NCC为.539、.231。NCC仅需211名不同女性的昂贵资料，不能把75×3=225条集合成员记录当225名不同者。这个例子展示了一次抽样的成本和精度，不证明抽样估计总会与完整队列如此接近。</p>
+<p>若需按日历时间、年龄组等控制不同基线，可设$h_{0c}(t)e^{\beta^TX}$，并在病例所在总体层内抽对照。这是<strong>基线风险分层下的匹配</strong>。层内不变因素的主效应无法由条件比较识别；过细匹配也会减少可用候选与暴露变异。匹配还必须在分析中保留。</p>
+<h2 id="17-4-病例队列研究-一次子队列-多次参照">17.4 病例队列研究：一次子队列，多次参照</h2>
+<h3 id="17-4-1-子队列是完整队列的样本">17.4.1 子队列是完整队列的样本</h3>
+<p>在起点从完整队列抽大小$\widetilde m$的子队列$\widetilde C$，不要求其未来无事件。以后检测子队列及所有子队列外病例。所需不同个体数是$\widetilde m+d-d_{sub}$，其中$d_{sub}$是子队列内病例，不能重复计数。</p>
+<p>子队列成员只在自己确实处于风险的时间贡献分母。其余病例何时贡献，取决于估计法；“病例队列数据”本身不唯一决定某套风险集。</p>
+<p><figure class="original-figure"><img src="assets/figures/ch17-case-cohort.jpg" alt="原书图17.2，抽中三人子队列的时间线"><figcaption>原书图17.2，印刷第349页（PDF文件第357页）。粗线表示起点抽中的子队列；其中可能发生事件。与图17.1逐时重抽的机制比较。</figcaption></figure>
+</p>
+<h3 id="17-4-2-prentice分母与额外抽样变异">17.4.2 Prentice分母与额外抽样变异</h3>
+<p>在$t_j$，$S_P(t_j)$由有风险的子队列成员组成；若当次病例在子队列外，再把该病例加入。最大化</p>
+<div class="formula">$$
+L_P(\beta)=\prod_j\frac{e^{\beta^TX_{i_j}}}{\sum_{k\in S_P(t_j)}e^{\beta^TX_k}}.\tag{17.6}
+$$</div>
+<p>子队列外的未来病例在自己事件前不加入这个分母，即使最终其固定X已被测量。Self–Prentice版本连当前子队列外病例也不加，主要便于理论处理，与Prentice在标准大样本条件下渐近等价；有限样本不是同一个表达式。</p>
+<p>(17.6)是伪似然；不能因为每项都像Cox就直接用逆曲率作为全部方差。更深的原因是固定子队列带来<strong>第二阶段共同抽样误差</strong>，得分变差不再等于负导数。原书写为</p>
+<div class="formula">$$
+\sqrt n(\hat\beta_P-\beta)\ \Rightarrow\
+N\!\left(0,\Sigma^{-1}+\frac{1-p}{p}\Sigma^{-1}\Delta\Sigma^{-1}\right).\tag{17.7}
+$$</div>
+<p>$p=\widetilde m/n$为极限抽样比例，$\Sigma$是完整队列每人信息极限，$\Delta$是相应个体得分型贡献的协方差极限。实际β方差须再除以n。第一项来自队列事件过程，第二项来自子队列抽样；p=1时第二项消失。不是仅把SE乘$1/\sqrt p$，因为$\Delta$依赖个体影响与设计。</p>
+<p>可以用原书的设计方差代入法，或适用条件下的夹心估计。<strong>常规似然比统计量不能直接当作卡方</strong>；自助法也应模拟队列及其抽样层次，而非把展开的伪记录当独立人重抽。</p>
+<h3 id="17-4-3-固定协变量下的ipw估计">17.4.3 固定协变量下的IPW估计</h3>
+<p>如果所有病例的固定X或完整X轨迹都已得到，可以更充分地使用未来病例：其仍有风险时即加入。定义$\widetilde S(t)$为“全部病例中仍有风险者”并上“子队列中仍有风险的非病例”。原书加权伪似然为</p>
+<div class="formula">$$
+L_W(\beta)=\prod_j\frac{e^{\beta^TX_{i_j}}}
+{\sum_{k\in\widetilde S(t_j)}w_ke^{\beta^TX_k}}.\tag{17.8}
+$$</div>
+<p>全部病例$w=1$；非病例的权重可用已知$1/p$，或原书的校准非病例比例$w=n^0/\widetilde m^0$。上标0指观察窗内非病例。后一权重使加权非病例人数等于全队列非病例人数，并不等于给全部子队列都乘$n/\widetilde m$。</p>
+<p>这种分母IPW、NCC反匹配的offset、一般软件<code>weights=</code>所实现的病例权重，不能只凭名字互换。若事件全收集，普通加权Cox中事件权重恰为1有时能复现点估计，但设计方差仍需另外确认。</p>
+<p>原书(17.9)把额外方差换成$\{q(1-p)/p\}\Sigma^{-1}\Delta_0\Sigma^{-1}$，其中$q$为全队列非病例比例，$\Delta_0$是非病例影响的变异。此处利用已知的全部病例及非病例总量；不表示IPW在任意失配下都优于Prentice。罕见病时两者实际差异常不大。</p>
+<p><div class="viz" id="c17-risk" data-viz><div class="viz-head"><p class="viz-title">交互17.2 · 同一个事件，三种分母</p><p class="viz-sub">独立七人教学队列，与原书七人图不同。蓝点为可抽风险者，橙点为病例，绿点为方法纳入的参照。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c17-event">事件时刻</label><select id="c17-event"><option value="0">t=2</option><option value="1">t=4</option><option value="2">t=7</option><option value="3">t=8</option></select></div><div class="ctl"><label for="c17-design">分析分母</label><select id="c17-design"><option value="ncc">NCC抽样风险集</option><option value="prentice">Prentice</option><option value="ipw">全部病例＋非病例IPW</option></select></div></div><div id="c17-risk-plot"></div><div class="viz-readout" id="c17-risk-readout"></div></div></div>
+</p>
+<h3 id="17-4-4-分层子队列与estimator-ii">17.4.4 分层子队列与Estimator II</h3>
+<p>若全队列有便宜的暴露代理W，可先划抽样层s，每层随机抽$\widetilde m_s$人，适度增加稀少暴露层的测量。Estimator II使用所有病例，非病例权重$w_s=n_s^0/\widetilde m_s^0$。</p>
+<p>其额外方差按层相加：</p>
+<div class="formula">$$
+\sum_s\frac{q_s(1-p_s)}{p_s}\Sigma^{-1}\Delta_{0s}\Sigma^{-1}.
+$$</div>
+<p>为与单层(17.9)一致，这里把$q_s$明确记作$P(\Delta_{event}=0,S=s)=n_s^0/n$的极限，$\sum_s q_s=q$；$p_s$为该层非病例入样比例极限。若把$q_s$误用为“非病例内部层比例”，还需乘总体非病例比例q。书中文字在分母范围上不够明确，学习时应以单层退化结果检查。</p>
+<p>抽样层用于决定测量概率，<strong>不自动等于Cox的<code>strata()</code></strong>。可能同一基线风险、但按暴露代理分层抽样；也可能既有基线风险层又有抽样层，必须分别记录。原书指出普通稳健方差可能忽略分层抽样的效率增益而偏保守，故宜用针对设计的方差，而不是一概勾选“robust”。</p>
+<p>原书例将698、765、257名女性各抽50名。表17.2中，完整队列β/SE为.491/.162；Prentice为.519/.215，IPW为.524/.211，分层Estimator II为.509/.184。一次抽样展示分层可提高主要暴露精度，但其他协变量或其他终点未必受益。</p>
+<h3 id="17-4-5-事后分层与校准">17.4.5 事后分层与校准</h3>
+<p>分析时可以利用全队列已知的事件状态、随访长度或背景变量重新划层，更新非病例抽样比例；这就是事后分层的一种用法。它利用的是全部第一阶段资料，并不等于对未观测X凭空分组。</p>
+<p>若分得过细，某层未抽到非病例，$n_s^0/\widetilde m_s^0$就不可计算；极端权重也会使方差放大。校准则在保留基本抽样权重的基础上，调整权重使加权辅助变量总和匹配全队列已知总和。辅助变量与回归影响贡献关系越强，越可能改善效率。需要保留设计正概率、适当模型和完整方差处理；事后选一套让结果“最好看”的权重不是校准原则。</p>
+<h2 id="17-5-如何在两种设计中选择">17.5 如何在两种设计中选择？</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>决策问题</th>
+  <th>NCC</th>
+  <th>病例队列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>抽样时点</td>
+  <td>每个事件发生后抽其当时风险者</td>
+  <td>常在起点抽子队列，病例陆续补入</td>
+</tr>
+<tr>
+  <td>时间尺度</td>
+  <td>抽样前须明确年龄/入职后时间等</td>
+  <td>分析选择相对灵活，但仍要合法处理进入与删失</td>
+</tr>
+<tr>
+  <td>多个终点</td>
+  <td>经典匹配法通常另抽对照；复用需重算概率</td>
+  <td>同一子队列可作为多个终点的参照，仍各自定义事件与权重</td>
+</tr>
+<tr>
+  <td>样本批次与保存期</td>
+  <td>可把病例与对应对照同批、按储存期匹配</td>
+  <td>需主动设计批次平衡，避免检测时点与事件混杂</td>
+</tr>
+<tr>
+  <td>方差与软件</td>
+  <td>经典抽样部分似然相对直接</td>
+  <td>要认识具体伪似然及第二阶段设计方差</td>
+</tr>
+<tr>
+  <td>效率</td>
+  <td>与相近检测人数的病例队列常相近</td>
+  <td>大量删失/左截断、尾部小子队列可能更困难</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书对效率和工作流程的比较是2014年综述下的概括，不是普适排名。实际应在候选队列、终点发生率、标志物分布、测量误差及成本结构下做设计模拟。检测“记录条数”、不同个体数与实际实验次数也不同；时依标志物可能需要对一个人多时点测量。</p>
+<h2 id="17-6-复用ncc对照-解除匹配有代价">17.6 复用NCC对照：解除匹配有代价</h2>
+<p>经典NCC只在当次匹配集使用某次X。如果X固定，且第一阶段完整历史可得，可以将所有已测个体在其有风险期间重复使用，改用类似病例队列的IPW分析。对最终非病例k，在不同事件时点独立重抽的简单设计中，至少曾被抽作对照一次的概率是</p>
+<div class="formula">$$
+\pi_k=1-\prod_{j:k\in R(t_j)}\left\{1-\frac{k_j}{n(t_j)-1}\right\}.\tag{17.11}
+$$</div>
+<p>$k_j$是当次对照数，这里用$\pi_k$避免和“对照数k”混淆。全部病例入样概率为1。匹配时，应限制到符合条件的事件时点与候选集；多个终点或重叠队列也须依真实联合设计计算。</p>
+<p><strong>手算</strong>：一个非病例在两次事件时分别有4、3名候选者，每次抽1人，则$\pi=1-(1-1/4)(1-1/3)=1/2$，权重2。不是把两次入样概率相加成7/12，因为有可能两次都抽到。</p>
+<p>复用需要整条所需X历史、正确入样概率与专门方差。若原匹配用来控制不可观测的实验批次、保存条件等，解除匹配可能重新引入偏倚；不能仅为效率就直接拼成普通Cox队列。原书还讨论按删失区间局部平均、logistic估计入样概率与后分层，它们利用第一阶段随访信息，但不是随意拟合一个“被测量预测模型”就保证有效。</p>
+<h2 id="17-7-理论主线-ncc为何像似然-病例队列为何要多一项">17.7 理论主线：NCC为何像似然，病例队列为何要多一项？</h2>
+<h3 id="17-7-1-标记事件过程">17.7.1 标记事件过程</h3>
+<p>定义$N_{i,r}(t)$记录“i在t前发生事件且抽样集为r”的次数。强度是$Y_i h_0e^{\beta^TX_i}\pi(r\mid t,i)$。条件化于r后得到17.3节的概率。其得分是事件X减去集合内模型加权均值：</p>
+<div class="formula">$$
+U_{ncc}(\beta)=\sum_j\{X_{i_j}-\bar X_{\widetilde R(t_j)}(\beta)\}.
+$$</div>
+<p>将$dN$分成强度补偿项与鞅增量，真β处的强度项相消，得分成为均值零随机积分；可预测变差与信息有同一极限。中心极限定理和Taylor展开才给出(17.4)。这也说明<strong>历次集合可能共享个人，不等于历次原始观测独立；有效推断依赖过程条件化</strong>。</p>
+<h3 id="17-7-2-两阶段分解">17.7.2 两阶段分解</h3>
+<p>病例队列可先条件于完整队列历史，再看子队列的有限总体抽样误差。归一化得分近似分解为完整队列得分，加一项由$(1-V_i/p)$乘个体影响贡献的总和，$V_i$是子队列指示。两部分在适当条件下渐近独立，变差相加；线性化后被$\Sigma^{-1}$左右夹住，得到(17.7)。</p>
+<p>这比死记“用sandwich”更重要：方差要反映哪些人固定入样、哪些人在何层随机入样，是否无放回，以及是否估计/校准了权重。若所有病例也只抽部分，则还会增加病例抽样误差，原来的病例权重1不再适用。</p>
+<h2 id="17-8-反匹配与绝对风险">17.8 反匹配与绝对风险</h2>
+<h3 id="17-8-1-反匹配不是-匹配做反了">17.8.1 反匹配不是“匹配做反了”</h3>
+<p>利用全队列代理暴露把风险集分层，预先指定每个抽样集各层有$m_s$人，<strong>含病例</strong>。若病例在s层，该层抽$m_s-1$名对照，其余层抽$m_s$名。这样有意增加集合内暴露差异；与混杂匹配尽量同层的目标不同。</p>
+<p>给定集合r，若i是病例，抽到r的概率含因子$n_{s(i)}(t)/m_{s(i)}$，不再对每个可能病例相同。令$w_i(t)=n_{s(i)}(t)/m_{s(i)}$，则</p>
+<div class="formula">$$
+L_{cm}(\beta)=\prod_j\frac{w_{i_j}(t_j)e^{\beta^TX_{i_j}}}
+{\sum_{k\in\widetilde R(t_j)}w_k(t_j)e^{\beta^TX_k}}.\tag{17.23}
+$$</div>
+<p>这里权重进入指数预测量，对应已知<code>offset(log(w))</code>；其作用是正确条件概率。分子中的权重不依赖β，虽然不改变最大化位置，但对“这项是不是概率”的解释很重要。所有候选层应有足够风险者，层划分依据必须在事件前已知。</p>
+<p><div class="viz" id="c17-cm" data-viz><div class="viz-head"><p class="viz-title">交互17.3 · 反匹配的offset不能省</p><p class="viz-sub">教学二层风险集，低层80人，固定各抽1人。蓝线为设计条件概率，橙线忽略了设计。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c17-nhigh">高层风险人数 <output id="c17-nhigh-out">20</output></label><input id="c17-nhigh" type="range" min="10" max="80" step="1" value="20"></div><div class="ctl"><label for="c17-hr">高层真实风险倍数 <output id="c17-hr-out">2.0</output></label><input id="c17-hr" type="range" min="1" max="4" step="0.1" value="2"></div></div><div id="c17-cm-plot"></div><div class="viz-readout" id="c17-cm-readout"></div></div></div>
+</p>
+<h3 id="17-8-2-hr足够估计概率吗">17.8.2 HR足够估计概率吗？</h3>
+<p>对已存活到s、固定协变量为x的人，若无竞争事件，</p>
+<div class="formula">$$
+p(s,t\mid x)=1-\exp[-e^{\beta^Tx}\{H_0(t)-H_0(s)\}],\quad t&gt;s.\tag{17.24}
+$$</div>
+<p>还需基线累积风险。对NCC，用</p>
+<div class="formula">$$
+\widehat H_0(t)=\sum_{t_j\le t}\frac{1}{\sum_{k\in\widetilde R(t_j)}w_k(t_j)e^{\hat\beta^TX_k}}.\tag{17.25}
+$$</div>
+<p>简单抽样时$w=n(t_j)/m$；反匹配时$w=n_s(t_j)/m_s$。共同常数对估计β可消去，对估计$H_0$却不能省。没有完整风险人数或相应概率的病例对照数据，通常不能单凭HR估计绝对风险。</p>
+<p>原书印刷第359页(17.26)乘积只写$t_j\le t$，条件风险应限制为$s&lt;t_j\le t$；(17.27)指数漏负号。按(17.24)及概率范围核对，修正为</p>
+<div class="formula">$$
+\hat p_{prod}=1-\prod_{s&lt;t_j\le t}\{1-e^{\hat\beta^Tx}\Delta\widehat H_0(t_j)\},
+\qquad
+\hat p_{exp}=1-e^{-e^{\hat\beta^Tx}[\widehat H_0(t)-\widehat H_0(s)]}.
+$$</div>
+<p>乘积式须检查每个离散风险增量在[0,1]；极端x和很小样本分母可能违反这一点。指数式保持概率范围，但不解决模型错设。竞争风险时应组合原因别累计风险并用相应多状态乘积积分，不能把原因别风险单独指数化后称为CIF。</p>
+<p><div class="viz" id="c17-absolute" data-viz><div class="viz-head"><p class="viz-title">交互17.4 · 省掉抽样放大，HR可能不变，绝对风险会变</p><p class="viz-sub">教学H0(t)=.01t、HR=2。蓝线按队列分母，橙线把小样本当完整队列。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c17-start">已存活至 s <output id="c17-start-out">2.0</output></label><input id="c17-start" type="range" min="0" max="4" step="0.5" value="2"></div><div class="ctl"><label for="c17-fraction">样本/队列风险和比例 p <output id="c17-fraction-out">0.20</output></label><input id="c17-fraction" type="range" min="0.1" max="1" step="0.05" value="0.2"></div></div><div id="c17-absolute-plot"></div><div class="viz-readout" id="c17-absolute-readout"></div></div></div>
+</p>
+<h2 id="17-9-病例队列的基线风险及其他模型">17.9 病例队列的基线风险及其他模型</h2>
+<p>一种基线估计仅用风险中的子队列，分母为$(n/\widetilde m)\sum_{k\in\widetilde C(t_j)}e^{\hat\beta^TX_k}$；另一种用全部病例与抽样非病例的IPW风险和。后一种自然容纳分层权重或NCC复用权重。β估计与基线估计的联合不确定性都要进入绝对风险区间。</p>
+<p>更一般地，可把完整资料的<strong>个体对数似然</strong>$\ell_i(\theta)$替换为$\sum_{i\in sample}\ell_i(\theta)/\pi_i$，或对完整资料估计方程作相应IPW。这是加速失效、比例优势、变换、加法风险和相关生存模型的扩展思路。原书把加权表达式的一处$l_i$称作“likelihood contribution”，但它在求和位置应理解为log贡献/目标函数，不能把概率直接相加后当log似然。</p>
+<p>“可加权”并不省去模型特定推导：事件是否全抽、协变量轨迹是否可得、联合抽样概率和簇结构都会改变方差。不能将NCC匹配集的条件logistic结果直接拿去预测整个队列的AFT分布。</p>
+<h2 id="17-10-完整似然-把未测x作为缺失资料">17.10 完整似然：把未测X作为缺失资料</h2>
+<p>记便宜协变量为$X^o$，昂贵协变量为$X^u$，$O_i$表示昂贵资料是否被测。全队列有$(V_i,\Delta_i,X_i^o)$，入样者还有$X_i^u$。若设计只依赖全队列已观测资料、缺失机制可忽略且参数可分离，则缺失部分可以积分：</p>
+<div class="formula">$$
+L=\prod_{i:O_i=1}q(V_i,\Delta_i\mid X_i^u,X_i^o)dG(X_i^u\mid X_i^o)
+\prod_{i:O_i=0}\int q(V_i,\Delta_i\mid x,X_i^o)dG(x\mid X_i^o).\tag{17.28}
+$$</div>
+<p>$q$是观测随访资料的条件密度，G是昂贵X给定便宜X的分布。未测者虽无X，却仍通过结局与便宜信息贡献积分；这就是可能提高效率的来源。需要个体独立或正确联合结构、可识别的G与事件模型，以及适当的进入/删失处理。</p>
+<p>当删失相关因子确实可忽略时，事件模型的贡献可写为$\{h_0(V)e^{\eta}\}^{\Delta}\exp\{-e^{\eta}H_0(V)\}$。<strong>教学补充</strong>：若删失依赖未测$X^u$，它的因子不能未经论证就从缺失X的积分中拿走；要建模相应观测密度。MAR只使抽样因子可忽略，并不自动使其他所有观测机制可忽略。</p>
+<p>可参数化Weibull基线与G并数值积分，也可采用基线跳跃、观测X支持上的点质量及EM。附加模型可能利用更多第一阶段信息，也更容易受G错设影响。原书“实践经验有限”等说法是写作当时的判断，本讲不把它当作2026年的软件现状。</p>
+<h2 id="17-11-综合案例与边界">17.11 综合案例与边界</h2>
+<h3 id="一个实际运行的教学队列">一个实际运行的教学队列</h3>
+<p><a href="code/chapter-17.R">chapter-17.R</a>构造2000名受试者，$X\sim N(0,1)$、$Z\sim Bernoulli(.4)$，$\lambda=.009\exp(.6X+.3Z)$，独立指数删失率参数.02，行政截止8。无延迟进入、事件无并列。另有带噪声暴露代理供分层。所有人及检测结果都属于<strong>教学构造</strong>，不是原书辐射病例。</p>
+<p>观察到183例事件。经典NCC每例抽2名对照；简单子队列250人；分层子队列按代理分位层抽80/85/85人。估计X的结果如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th style="text-align:right">β估计</th>
+  <th style="text-align:right">设计适用SE</th>
+  <th style="text-align:right">需检测的不同个体数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完整队列</td>
+  <td style="text-align:right">.657216</td>
+  <td style="text-align:right">.076043</td>
+  <td style="text-align:right">2000</td>
+</tr>
+<tr>
+  <td>NCC条件似然</td>
+  <td style="text-align:right">.707802</td>
+  <td style="text-align:right">.109281</td>
+  <td style="text-align:right">494</td>
+</tr>
+<tr>
+  <td>Prentice</td>
+  <td style="text-align:right">.623227</td>
+  <td style="text-align:right">.114882</td>
+  <td style="text-align:right">403</td>
+</tr>
+<tr>
+  <td>全部病例＋非病例IPW</td>
+  <td style="text-align:right">.621777</td>
+  <td style="text-align:right">.112488</td>
+  <td style="text-align:right">403</td>
+</tr>
+<tr>
+  <td>分层Estimator II</td>
+  <td style="text-align:right">.725380</td>
+  <td style="text-align:right">.091743</td>
+  <td style="text-align:right">404</td>
+</tr>
+</tbody>
+</table></div>
+<p>本例NCC与病例队列检测成本并不完全相同，不能用这一行SE作公平效率排名。真β=.6，但一次随机估计可偏上或偏下；分层法本次估计更大不说明其有系统偏倚。</p>
+<p>用(17.6)直接计算的Prentice得分在拟合点接近0；(17.8)的IPW得分也与<code>cch</code>结果核对。若只取Prentice伪似然曲率，X的SE为.069548，而设计SE为.114882，这一具体反例说明漏掉抽样变异会产生多大差异。</p>
+<p>再生成120套独立的1800人队列、每套重新抽NCC和225人子队列：完整队列/NCC/Prentice的平均X估计为.614283/.613434/.633501，经验SD为.086411/.128877/.137203。名义95%区间覆盖率为.917/.942/.925；120次的Monte Carlo误差较大，尤其覆盖率的误差约为几个百分点，不能据此宣称某法始终欠覆盖。它只提供已执行的小型设计实验。</p>
+<h3 id="统计师报告应交代什么">统计师报告应交代什么</h3>
+<p>建议写清：总体与终点、时间尺度、第一阶段可得资料、病例是否全收、抽样层与候选集、对照是否允许复用、检测人数、具体估计方法、权重定义、设计方差及绝对风险所用队列规模。若估计只解释关联，就按关联报告。</p>
+<p>模型错设时，设计本身也会影响伪真参数。原书指出某些病例队列/IPW估计在适当条件下与完整队列工作模型有同一极限，经典NCC未必如此。接续第16章，应检查PH、函数形式及观察窗，不把“设计正确”当作“模型一定正确”。</p>
+<p>病例未全收、时依权重、簇内相关、校准、NCC跨终点复用及完整缺失X似然都有进一步理论要求。本附件未执行这些扩展，也未重拟合原书辐射数据。原书对小事件比例下效率损失不大的表述有具体模型与抽样条件，不是给所有设计的保证。</p>
+<h3 id="复算附件与软件口径">复算附件与软件口径</h3>
+<p>R4.6.0、survival3.8.6已实际运行。附件含<a href="data/ch17-teaching-cohort.csv">完整教学队列</a>、<a href="data/ch17-ncc-rows.csv">NCC展开记录</a>、<a href="data/ch17-estimates.csv">估计表</a>、<a href="data/ch17-variance-comparison.csv">方差比较</a>、<a href="data/ch17-simulation-summary.csv">120次模拟汇总</a>、<a href="data/ch17-baseline.csv">基线风险跳跃</a>及<a href="code/chapter-17-results.txt">运行结果</a>。基线附件使用IPW点估计，未提供经过联合不确定性计算的概率区间。</p>
+<pre><code class="language-r"># nr每个事件一层，每层恰有一名病例；同一人可占多行。
+clogit(case ~ x + z + strata(set), data=nr, method=&quot;exact&quot;)
+# q仅包括子队列与全部病例；subcohort标识原先的子队列身份。
+cch(Surv(time,event) ~ x + z, data=q, subcoh=~subcohort,
+    id=~id, cohort.size=2000, method=&quot;Prentice&quot;)
+</code></pre>
+<p>核查日期2026-10-20。<code>cch</code>的不同方法、子队列标识与全队列人数参数见<a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/cch.html">survival官方文档</a>。分层<code>II.Borgan</code>还须提供各抽样层队列人数；不要把第二阶段样本人数当<code>cohort.size</code>。这里是软件用法核查，不改写原书旧版本的计算结果。</p>
+<h2 id="练习-从设计到可解释结果">练习：从设计到可解释结果</h2>
+<p><div class="exercise"><div class="ex-num">练习17.1 · 对照后来发病</div><p>某人在第2年作过对照，第5年成为病例。应从第2年的集合删除他吗？</p><details><summary>展开答案</summary><div><p>不应。第2年只要求他当时有风险且符合抽样条件。删除未来病例使用了未来结局，改变了风险集抽样机制。第5年他再作为病例纳入相应集合。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习17.2 · 三名对照的效率</div><p>在原书零效应单协变量条件下，每例3名对照的RE及SE倍数是多少？能用于强效应多变量模型吗？</p><details><summary>展开答案</summary><div><p>RE=3/4=.75，SE倍数为√(4/3)≈1.1547。该简式有明确条件，不能直接作为强效应、多变量或病例队列设计的保证。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习17.3 · 检测人数</div><p>子队列250人，全部病例183人，子队列内病例30人。需要检测多少名不同人？</p><details><summary>展开答案</summary><div><p>250+183−30=403。子队列内病例已经包含在250人中；展开的风险集记录数和实验检测次数可能另外计算。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习17.4 · 未来病例的分母</div><p>一个子队列外病例在t=7发病，其固定X已测得。它在t=4应否进入Prentice和全部病例IPW分母？</p><details><summary>展开答案</summary><div><p>若t=4确有风险，Prentice不纳入，全部病例IPW纳入且病例权重1。不同估计法使用的信息不同；不能混拼风险集与方差公式。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习17.5 · 至少入样一次</div><p>某非病例在两次抽样中分别有1/4、1/3的被抽概率，且两次独立。总入样概率与权重是多少？</p><details><summary>展开答案</summary><div><p>总概率1−(3/4)(2/3)=1/2，IPW权重2。直接相加重复计算了两次都被抽到的情形。匹配或不同抽样机制需重算候选与联合概率。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习17.6 · 反匹配offset</div><p>低层80人、高层20人，每个集合各1人，高层真实HR=2。给定集合，高层为病例的概率为何不是2/3？</p><details><summary>展开答案</summary><div><p>正确概率为(20×2)/(80×1+20×2)=1/3。抽到同一个集合的概率随哪一层是病例而变，需要log80与log20的offset。忽略后得到2/3，已错写条件概率。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习17.7 · 条件概率的符号</div><p>H0(6)−H0(2)=.04，HR=2。一个已存活至2的人在6前失效的风险是多少？若指数写正号会怎样？</p><details><summary>展开答案</summary><div><p>1−exp(−.08)=.07688365。写正号会得到负概率，违背定义；条件风险还须排除s以前的风险增量。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习17.8 · 完整似然的交换条件</div><p>完整似然效率较高，是否说明可以不检查未测X的分布与删失机制？</p><details><summary>展开答案</summary><div><p>不能。它通过G(Xu|Xo)和观测结局密度利用未测者，错误的G或不可忽略的删失会改变积分。抽样MAR仅是其中一个条件；应说明模型、识别与敏感性，不能把效率当稳健性。</p></div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>本章含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>队列抽样</td>
+  <td>cohort sampling</td>
+  <td>在已界定队列内选取昂贵资料测量对象</td>
+</tr>
+<tr>
+  <td>嵌套病例对照</td>
+  <td>nested case-control, NCC</td>
+  <td>每次事件重新抽风险者作对照</td>
+</tr>
+<tr>
+  <td>抽样风险集</td>
+  <td>sampled risk set</td>
+  <td>当次病例与抽中的参照集合</td>
+</tr>
+<tr>
+  <td>病例队列</td>
+  <td>case-cohort</td>
+  <td>子队列加子队列外病例</td>
+</tr>
+<tr>
+  <td>子队列</td>
+  <td>subcohort</td>
+  <td>起点抽取、不排除未来病例的参照样本</td>
+</tr>
+<tr>
+  <td>伪似然</td>
+  <td>pseudo-likelihood</td>
+  <td>似似然的估计目标，不自动具通常信息等式</td>
+</tr>
+<tr>
+  <td>反匹配</td>
+  <td>counter-matching</td>
+  <td>按代理暴露控制集合内各层人数</td>
+</tr>
+<tr>
+  <td>事后分层</td>
+  <td>post-stratification</td>
+  <td>利用完整第一阶段资料更新层与权重</td>
+</tr>
+<tr>
+  <td>校准</td>
+  <td>calibration</td>
+  <td>使加权辅助信息匹配已知队列总量</td>
+</tr>
+<tr>
+  <td>第二阶段抽样</td>
+  <td>phase-II sampling</td>
+  <td>决定昂贵X是否被测量的阶段</td>
+</tr>
+<tr>
+  <td>设计方差</td>
+  <td>design-based variance</td>
+  <td>反映抽样方案及相应依赖的变异</td>
+</tr>
+<tr>
+  <td>偏移项</td>
+  <td>offset</td>
+  <td>系数固定为1的已知预测量</td>
+</tr>
+<tr>
+  <td>条件绝对风险</td>
+  <td>conditional absolute risk</td>
+  <td>已存活至s条件下，(s,t]内事件概率</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li>把NCC对照定义成“永不发病”：破坏当时风险集抽样；应允许未来病例。</li>
+<li>把病例队列当普通缩小版队列：遗漏第二阶段误差，也可能错误纳入风险者。</li>
+<li>子队列外所有病例都从起点进入Prentice：这是混用了IPW的信息结构。</li>
+<li>分层抽样后只加<code>strata()</code>：基线风险分层不能替代抽样权重。</li>
+<li>用常规LR检验伪似然或只看逆Hessian：信息等式一般不成立。</li>
+<li>反匹配用病例权重代替offset：改变了需要拟合的条件概率。</li>
+<li>估计β时可消去常数，就在基线分母也消去：会错估绝对风险。</li>
+<li>把NCC全部测量者简单拼成队列：复用需要总体入样概率和匹配可解除的依据。</li>
+<li>按观察结果优化权重后只报最显著一次：不等于有理论依据的校准。</li>
+<li>一次模拟结果接近真值就认定设计无偏：还须考虑模型条件和Monte Carlo误差。</li>
+</ul>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分全队列、第一阶段及第二阶段资料。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明抽样减少的是何种测量成本。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能在延迟进入下正确确定风险集。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释NCC对照为何可重复和转为病例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能推导简单抽样概率的消去。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能把NCC写成每事件一层的数据。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明条件logistic系数为何直接对应HR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能陈述k/(k+1)的适用条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分匹配与反匹配。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能计算子队列与病例并集人数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出Prentice分母。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出全部病例IPW分母与权重。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释方差的两部分及1/n尺度。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分抽样层与基线风险层。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能发现零入样概率和稀疏校准层。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能计算NCC至少入样一次概率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能判断解除匹配是否合理。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释反匹配offset的组合概率来源。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能由风险和写出基线跳跃。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能修正条件绝对风险的符号与时间范围。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明完整缺失X似然的附加假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分教学计算与原书报告。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出包含抽样设计、方差和解释边界的分析报告。</li>
+</ul>
+<h2 id="来源与下一讲">来源与下一讲</h2>
+<p>依据<a href="../../books-unavailable.html">本地中英对照第17章</a>，PDF文件第351—375页，印刷第343—367页。重要似然、方差、绝对风险公式、表17.1—17.2及两张选用原图已对照PDF；本讲修正与教学补充均在对应位置说明。</p>
+<p>下一讲：<a href="18-interval-censoring.html">第18章 区间删失</a>。本章主要是“X只测一部分人”，下一章转向“T本身只知道落在哪个区间”。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="16-robustness.html"><span>上一章</span>16 · 比例风险回归的稳健性</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="18-interval-censoring.html"><span>下一章</span>18 · 区间删失</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

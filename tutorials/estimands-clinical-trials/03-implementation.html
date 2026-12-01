@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章　通过多学科协作落实估计目标思维流程 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　估计目标框架导论 · 第 03 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#3-1-从-知道框架-到-用起来">3.1 从「知道框架」到「用起来」</a><a class="toc-l2" href="#3-2-七步流程">3.2 七步流程</a><a class="toc-l3" href="#交互演示-七步流程导航">交互演示：七步流程导航</a><a class="toc-l2" href="#3-3-第一步-定义试验目标">3.3 第一步：定义试验目标</a><a class="toc-l3" href="#从干系人的决策倒推">从干系人的决策倒推</a><a class="toc-l3" href="#最低限度的四要素">最低限度的四要素</a><a class="toc-l3" href="#团队要问的问题">团队要问的问题</a><a class="toc-l3" href="#3-3-1-案例-mdd-的试验目标">3.3.1 案例：MDD 的试验目标</a><a class="toc-l2" href="#3-4-第二步-识别伴发事件">3.4 第二步：识别伴发事件</a><a class="toc-l3" href="#谁牵头-怎么找">谁牵头、怎么找</a><a class="toc-l3" href="#归并与取舍">归并与取舍</a><a class="toc-l3" href="#死亡这个特例">死亡这个特例</a><a class="toc-l3" href="#3-4-1-案例-mdd-的两项伴发事件">3.4.1 案例：MDD 的两项伴发事件</a><a class="toc-l2" href="#3-5-第三步-提出临床问题">3.5 第三步：提出临床问题</a><a class="toc-l3" href="#自然语言-不是术语">自然语言，不是术语</a><a class="toc-l3" href="#五种策略在问题里的措辞">五种策略在问题里的措辞</a><a class="toc-l3" href="#3-5-1-案例-mdd-的临床问题">3.5.1 案例：MDD 的临床问题</a><a class="toc-l2" href="#3-6-第四步-描述估计目标">3.6 第四步：描述估计目标</a><a class="toc-l3" href="#a-人群">（a）人群</a><a class="toc-l3" href="#b-变量">（b）变量</a><a class="toc-l3" href="#c-治疗条件">（c）治疗条件</a><a class="toc-l3" href="#d-伴发事件与优先级">（d）伴发事件与优先级</a><a class="toc-l3" href="#e-人群层面汇总">（e）人群层面汇总</a><a class="toc-l3" href="#3-6-1-案例-mdd-的估计目标">3.6.1 案例：MDD 的估计目标</a><a class="toc-l3" href="#交互演示-这句话属于哪一层">交互演示：这句话属于哪一层？</a><a class="toc-l2" href="#3-7-第五步-对齐试验设计">3.7 第五步：对齐试验设计</a><a class="toc-l3" href="#可行性会反过来改变估计目标">可行性会反过来改变估计目标</a><a class="toc-l3" href="#设计类型">设计类型</a><a class="toc-l3" href="#数据收集跟着策略走">数据收集跟着策略走</a><a class="toc-l3" href="#交互演示-用了-未使用-缺失-本不存在">交互演示：用了、未使用、缺失、本不存在</a><a class="toc-l3" href="#3-7-1-案例-mdd-的设计">3.7.1 案例：MDD 的设计</a><a class="toc-l2" href="#3-8-第六步-选择分析方法">3.8 第六步：选择分析方法</a><a class="toc-l3" href="#数据处理-四个范畴">数据处理：四个范畴</a><a class="toc-l3" href="#主要估计量及其假定">主要估计量及其假定</a><a class="toc-l3" href="#敏感性估计量">敏感性估计量</a><a class="toc-l3" href="#决策分析与人群层面汇总可能不是同一个">决策分析与人群层面汇总可能不是同一个</a><a class="toc-l3" href="#补充估计目标与补充分析">补充估计目标与补充分析</a><a class="toc-l3" href="#五种策略对估计量的影响">五种策略对估计量的影响</a><a class="toc-l3" href="#3-8-1-案例-mdd-的分析">3.8.1 案例：MDD 的分析</a><a class="toc-l2" href="#3-9-第七步-记录">3.9 第七步：记录</a><a class="toc-l2" href="#3-10-多学科协作">3.10 多学科协作</a><a class="toc-l2" href="#3-11-结束语">3.11 结束语</a><a class="toc-l2" href="#案例-mdd-全流程一页纸">案例　MDD 全流程一页纸</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　估计目标框架导论</div>
+      <h1>第 3 章　通过多学科协作落实估计目标思维流程</h1>
+      <p class="subtitle">从试验目标到分析方法的七步流程，以及谁该参与、产出什么</p>
+    </div>
+
+    <blockquote>
+<p>原书第 3 章，印刷页 27–47。作者：Elena Polverejan、Bharani Dharan、Juan Zhang。</p>
+<p>前两讲讲的是「框架是什么」；这一讲讲「一个团队怎么把它用起来」。七个步骤听起来像流程手册，但每一步都有具体的判断：谁是干系人、哪些事件要管、问题用什么语言问、数据收不收、假定怎么摊开写。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出估计目标思维流程的七个步骤，并解释为什么「识别伴发事件」排在「提出临床问题」之前。</li>
+<li>从干系人需要作出的决策倒推试验目标，并写出试验目标的四个最低要素。</li>
+<li>用「患者旅程」的方法识别伴发事件，并把它们归并成可管理的类别。</li>
+<li>解释为什么只纳入相关伴发事件，以及「0.2% 频率」这个例子在说什么。</li>
+<li>用自然语言写出一个临床问题，并指出它对应哪种伴发事件策略。</li>
+<li>按五要素写出一条完整的估计目标，并避开「用分析集定义人群」「用汇总度量定义变量」「在汇总里写估计方法」三类错误。</li>
+<li>说明伴发事件重叠时为什么必须规定策略的优先顺序。</li>
+<li>区分「使用了的数据」「未使用的数据」「缺失数据」「本不存在的数据」。</li>
+<li>说明试验设计的可行性如何反过来改变估计目标，以及数据收集如何跟着策略走。</li>
+<li>说出主要估计量、敏感性估计量、决策分析、补充分析各自的规定要求，以及多学科讨论中为什么要避免统计术语。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素</td>
+  <td>人群、变量、治疗条件、伴发事件、人群层面汇总</td>
+  <td>第 2 讲 2.4</td>
+</tr>
+<tr>
+  <td>五种策略</td>
+  <td>治疗、假设、复合变量、治疗期间、主要层</td>
+  <td>第 2 讲 2.5</td>
+</tr>
+<tr>
+  <td>主分析／敏感性／补充</td>
+  <td>同一个估计目标 vs 另一个估计目标</td>
+  <td>第 2 讲 2.6</td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>治疗开始后发生、影响结局存在或解读的事件</td>
+  <td>第 2 讲 2.2</td>
+</tr>
+<tr>
+  <td>分析集</td>
+  <td>用于分析的患者集合（如所有随机化患者）</td>
+  <td>常识；本讲会说明它不是「人群」</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>用模型补出多个完整数据集，分别分析后合并</td>
+  <td>只需知道大意；本讲不推导</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果「干系人」（stakeholder）这个词你不熟：在本章里它指<strong>要拿这个试验的结果作决定的人</strong>——监管机构、申办方、支付方、医师、患者。</p>
+<hr />
+<h2 id="3-1-从-知道框架-到-用起来">3.1 从「知道框架」到「用起来」</h2>
+<p>第 1 章讲框架为什么存在，第 2 章讲框架的语法。但一个真实的试验团队面对的是一堆具体问题：方案要在三个月内定稿，临床同事不熟悉统计术语，监管沟通的时间窗已经排好，运营团队在问「第 8 周之后还要不要继续收集 HDRS」。</p>
+<p>原书这一章的定位很明确（印刷页 27–28）：它介绍的是 ICH E9(R1) 培训材料（ICH 2021）里的<strong>估计目标思维流程</strong>（estimand thinking process），共七步，并用一个重度抑郁症（MDD）的假设确证性试验贯穿演示。这个案例取自 Polverejan et al.（2023）的「估计目标 1」，本章作了轻微修改。</p>
+<blockquote>
+<p><strong>作者立场</strong>　原书反复强调：这个流程「设计为顺序执行，但本质上允许迭代」。这不是客套话。第 5 步发现设计不可行，可能要退回第 1 步改目标；第 6 步发现某个估计目标无法估计，可能要退回第 4 步改策略。<strong>流程的价值不在于一次走对，而在于每一步的产出都写下来，让退回时有据可依。</strong></p>
+</blockquote>
+<p>这一章还有一个容易被当成「软性内容」而跳过的部分：3.10 节的多学科协作。它讲的不是「大家要好好合作」，而是一条很具体的操作建议——<strong>跨职能讨论时不要用统计术语</strong>。这句话值得单独记住，本讲最后会展开。</p>
+<hr />
+<h2 id="3-2-七步流程">3.2 七步流程</h2>
+<p>原书列出的七步（印刷页 28–29）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>步骤</th>
+  <th>名称</th>
+  <th>一句话</th>
+  <th>主要产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>定义试验目标</td>
+  <td>这个试验要支持谁的什么决策？</td>
+  <td>试验目标陈述（含四个最低要素）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>识别伴发事件</td>
+  <td>患者旅程中会发生哪些影响结局的事？</td>
+  <td>一份归并后的伴发事件清单</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>提出临床问题</td>
+  <td>用自然语言把目标说成一个可回答的问题</td>
+  <td>临床问题（含策略选择）</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>描述估计目标</td>
+  <td>把问题翻译成五要素</td>
+  <td>完整的估计目标定义</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>对齐试验设计</td>
+  <td>设计能不能产出估计它所需的数据？</td>
+  <td>设计、数据收集方案</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>选择分析方法</td>
+  <td>用什么估计量、什么假定、什么敏感性分析？</td>
+  <td>主要／敏感性／补充分析规定</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>记录</td>
+  <td>写进方案、SAP、报告</td>
+  <td>文件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>顺序里藏着一个判断</strong>：伴发事件（第 2 步）排在临床问题（第 3 步）之前。这看起来违反直觉——问题还没提，怎么知道要管哪些事件？原书的逻辑是反过来的：<strong>你得先知道治疗历程中会出现哪些岔路，才能把问题问准。</strong> 如果先写问题再想事件，问题往往会写成「评估 X 的疗效」这种什么都没说清的句子，然后事件在分析阶段才冒出来。</p>
+<h3 id="交互演示-七步流程导航">交互演示：七步流程导航</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 3-A　七步流程：每一步做什么、谁牵头、产出什么</p>
+    <p class="viz-sub">点击左侧步骤。内容据原书 3.2–3.9 节整理；「MDD 案例」一栏是原书贯穿案例在该步的产出。</p>
+  </div>
+  <div class="viz-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;align-items:start">
+      <div id="step-list" style="display:flex;flex-direction:column;gap:5px"></div>
+      <div id="step-detail" style="border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--surface-2);min-height:260px"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var STEPS = [
+    {
+      n: 1, name: "定义试验目标",
+      what: "先识别干系人以及他们需要作出的决策，再写试验目标。目标要说明：目标人群、感兴趣变量、被比较的治疗方案、试验需要证明什么（优效／非劣效／等效）。",
+      who: "临床医师主导，统计师与注册事务参与",
+      out: "一句可检验的目标陈述",
+      mdd: "评估 X 药对比安慰剂，在 MDD 患者中作为单药治疗给予时，在短期症状减轻方面的优效性。",
+      tip: "目标里如果没有「需要证明什么」，它就只是研究方向的描述，无法支撑决策。"
+    },
+    {
+      n: 2, name: "识别伴发事件",
+      what: "沿着潜在患者旅程找：治疗开始后可能发生什么、哪些会改变结局的存在或解读。然后归并成少数类别，只保留相关的事件。",
+      who: "临床医师与统计师共同牵头；注册事务、临床运营、药物警戒提供输入",
+      out: "一份归并后的伴发事件清单（含发生原因）",
+      mdd: "两项：治疗中止；开始其他 MDD 药物治疗。",
+      tip: "这一步在问题之前。先知道岔路在哪，问题才问得准。"
+    },
+    {
+      n: 3, name: "提出临床问题",
+      what: "用自然、非技术性的语言，把目标写成一个患者和医师都能听懂的问题；把伴发事件的处理方式写进问题的措辞里。",
+      who: "临床医师主导，统计师协助转译",
+      out: "一个与估计目标配对的临床问题",
+      mdd: "对于有急性期药物单药治疗适应证的 MDD 患者，若无其他抗抑郁药物可用，被分配至 X 药单药治疗（对比安慰剂）在第 8 周时对抑郁严重程度的预期效应是什么？",
+      tip: "「若无其他抗抑郁药物可用」就是假设策略在自然语言里的样子。"
+    },
+    {
+      n: 4, name: "描述估计目标",
+      what: "把问题翻译成五要素：人群、变量、治疗条件、伴发事件及策略、人群层面汇总。只写「估计什么」，不写「怎么估」。",
+      who: "统计师执笔，全团队确认",
+      out: "一条完整的估计目标定义",
+      mdd: "人群：确诊 MDD、当前重度发作、至少中度、有急性单药适应证；变量：HDRS-17 总分自基线至第 8 周变化；治疗：X 药单药与安慰剂，不论是否中止、假设其他 MDD 药物不可用；汇总：均值差。",
+      tip: "治疗要素里已经写了两种策略——这是原书案例的做法，后面会讲。"
+    },
+    {
+      n: 5, name: "对齐试验设计",
+      what: "检查设计能否产出估计所需的数据；决定每种策略下哪些数据要收、哪些可以不收但为其他目的仍要收。可行性不够时，回头改设计或改估计目标。",
+      who: "全团队：临床、统计、运营、注册",
+      out: "设计类型、访视表、数据收集要求",
+      mdd: "平行、双盲、安慰剂对照、随机化。中止后的 HDRS 要尽力收集（治疗策略）；开始其他药物后的 HDRS 主分析不用，但为其他目的仍计划收集。",
+      tip: "「不用于主分析」不等于「不用收集」。"
+    },
+    {
+      n: 6, name: "选择分析方法",
+      what: "为每个估计目标规定：数据处理（分析集、用哪些数据）、主要估计量及其假定、敏感性估计量及其假定、决策分析、补充分析。",
+      who: "统计师主导，临床提供假定合理性反馈",
+      out: "主要／敏感性／补充分析规定",
+      mdd: "主要：复制参照多重填补 + ANCOVA；敏感性：跃至参照组多重填补；补充：两事件均按复合策略的应答率差。",
+      tip: "敏感性分析一次只压力检验一项假定。"
+    },
+    {
+      n: 7, name: "记录",
+      what: "把估计目标、临床问题、主要与敏感性估计量写进方案；SAP 写假定与缺失处理；报告覆盖所有已定义的估计目标。",
+      who: "统计师与医学写作执笔，全团队审阅",
+      out: "方案、SAP、CSR、递交文件",
+      mdd: "方案中记录主要估计目标；SAP 中写明复制参照与跃至参照的细节；报告按估计目标逐条呈现。",
+      tip: "记录不是最后补的文档工作；它是让前六步的结论可被审阅、可被复现的唯一途径。"
+    }
+  ];
+
+  function init() {
+    var list = document.getElementById("step-list");
+    var detail = document.getElementById("step-detail");
+    if (!list || !detail) return;
+    var buttons = [];
+
+    function render(i) {
+      var s = STEPS[i];
+      detail.innerHTML =
+        '<div style="display:flex;align-items:baseline;gap:9px;margin-bottom:10px">' +
+        '<span style="font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1">' + s.n + '</span>' +
+        '<strong style="font-size:1rem">' + s.name + '</strong></div>' +
+        '<p style="font-size:.86rem;margin:0 0 10px">' + s.what + '</p>' +
+        '<div style="font-size:.8rem;line-height:1.75">' +
+        '<div><span style="color:var(--ink-3)">牵头：</span>' + s.who + '</div>' +
+        '<div><span style="color:var(--ink-3)">产出：</span>' + s.out + '</div></div>' +
+        '<div style="margin-top:11px;padding:9px 11px;border-radius:7px;background:var(--accent-soft);font-size:.82rem">' +
+        '<strong style="color:var(--accent)">MDD 案例　</strong>' + s.mdd + '</div>' +
+        '<p style="font-size:.78rem;color:var(--ink-3);margin:10px 0 0">' + s.tip + '</p>';
+      buttons.forEach(function (b, j) { b.classList.toggle("on", j === i); });
+    }
+
+    STEPS.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = s.n + "　" + s.name;
+      b.style.textAlign = "left";
+      b.style.whiteSpace = "normal";
+      b.addEventListener("click", function () { render(i); });
+      list.appendChild(b);
+      buttons.push(b);
+    });
+
+    render(0);
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<hr />
+<h2 id="3-3-第一步-定义试验目标">3.3 第一步：定义试验目标</h2>
+<h3 id="从干系人的决策倒推">从干系人的决策倒推</h3>
+<p>原书给了一个很实用的起点（印刷页 29）：<strong>先识别干系人，再问他们需要基于这个试验作出什么决策。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>干系人</th>
+  <th>可能需要作出的决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>监管机构</td>
+  <td>这个试验能否为新疗法的短期或长期有效性提供实质性证据，从而支持上市申请？</td>
+</tr>
+<tr>
+  <td>申办方</td>
+  <td>疗效证据是否足以支持继续开发？</td>
+</tr>
+<tr>
+  <td>支付方</td>
+  <td>长期来看，处方新药是否比处方一种成熟药物更临床有效？</td>
+</tr>
+<tr>
+  <td>医师与患者</td>
+  <td>是否开始这项治疗？</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表的用途不是让你背角色，而是提醒：<strong>同一个试验，不同干系人要作的决策不同，因此他们关心的问题可能不同。</strong> 如果主要干系人是监管机构，试验目标就要围绕「支持注册」来写；如果主要干系人是支付方，长期效果与对照选择可能更重要。</p>
+<p>原书在案例里点了一句：一个试验可能有多个干系人（印刷页 31）。至于「对某一干系人而言的主要估计目标，对另一干系人可能只是补充」，那是 3.8 节（印刷页 42）与 3.10 节（印刷页 46）的说法，不是 3.3 节的。</p>
+<h3 id="最低限度的四要素">最低限度的四要素</h3>
+<p>原书建议试验目标至少提及四件事（印刷页 29–30）：</p>
+<ol>
+<li><strong>治疗的目标人群</strong>；</li>
+<li><strong>感兴趣变量</strong>；</li>
+<li><strong>被比较或被研究的治疗方案</strong>；</li>
+<li><strong>试验需要证明什么</strong>（优效性、非劣效性还是等效性），以支持干系人的决策。</li>
+</ol>
+<p>前三个要素会在临床问题和估计目标的各要素中以更详细的形式出现；第四个要素是这一层独有的——它把「试验」和「决策」连起来。少了它，目标就只是「研究 X 在 Y 人群中的效果」，读完不知道这个试验要拿来干什么。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意第四项里「替代治疗也可以是安慰剂」这句（原书括号里的说明）。安慰剂对照对应的是「不接受主动治疗」这一比较对象。所以「X 对比安慰剂」不是「X 对比一种药」，而是「X 对比不治疗」——这在写目标时会影响你怎么描述对照。</p>
+</blockquote>
+<h3 id="团队要问的问题">团队要问的问题</h3>
+<p>原书列了一组问题，按三个方向组织（印刷页 30）。</p>
+<p><strong>关于目标人群</strong>：</p>
+<ul>
+<li>试验治疗的目标人群是谁，包括典型的合并症与行为特征？</li>
+<li>这个人群的医疗需求是什么？</li>
+<li>有没有比其他人群更受关注的亚群体？</li>
+</ul>
+<p><strong>关于感兴趣变量</strong>：</p>
+<ul>
+<li>哪些变量最能体现目标人群中的治疗获益？</li>
+</ul>
+<p><strong>关于治疗方案</strong>：</p>
+<ul>
+<li>治疗方案怎么界定？单药、加用、联合？允许哪些补救或合并用药、剂量调整？是否涉及诱导—维持这类序贯？</li>
+<li>相对于同一人群现有的治疗选择，这个方案预期处于什么位置？</li>
+<li>如适用，哪些替代治疗可以作为对照，且与同一临床情境和目标人群相关？</li>
+</ul>
+<p><strong>附加问题</strong>：</p>
+<ul>
+<li>目标产品特性（TPP）与预期说明书标签是什么？WHO 把 TPP 定义为面向特定疾病的目标产品所期望的特征，包括预期用途、目标人群、安全性与有效性特征。</li>
+<li>这个试验如何嵌入整个研发计划？</li>
+<li>试验的预期约束是什么？时间、成本、计划中的监管沟通、运营挑战、可用剂量与剂型等。</li>
+</ul>
+<p>这组问题的价值在于：它们把「写一句目标」变成了<strong>一次有输入的结构化讨论</strong>。目标不是统计师在办公室里憋出来的一句话，而是临床、注册、运营、统计共同确认的定位。</p>
+<h3 id="3-3-1-案例-mdd-的试验目标">3.3.1 案例：MDD 的试验目标</h3>
+<p>原书的 MDD 案例设定（印刷页 31）：一项假设的确证性试验，考察 MDD 的短期单药治疗。主要干系人之一是药品监管机构，它需要判断这项试验能否为一种名为 X 药的新试验治疗提供 MDD 短期有效性的实质性证据。</p>
+<p>试验目标写成：</p>
+<blockquote>
+<p>评估 X 药对比安慰剂，在 MDD 患者中作为单药治疗给予时，在短期症状减轻方面的优效性。</p>
+</blockquote>
+<p>对照四要素检查：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>在目标里的体现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>目标人群</td>
+  <td>MDD 患者</td>
+</tr>
+<tr>
+  <td>感兴趣变量</td>
+  <td>短期症状减轻</td>
+</tr>
+<tr>
+  <td>被比较的治疗方案</td>
+  <td>X 药单药 vs 安慰剂</td>
+</tr>
+<tr>
+  <td>需要证明什么</td>
+  <td>优效性</td>
+</tr>
+</tbody>
+</table></div>
+<p>四项齐全，句子也不长。注意它<strong>没有</strong>说「第 8 周」、没有说「HDRS」、没有说「中止治疗怎么办」——这些留给后面的步骤细化。目标这一层只需要让干系人认出「这是我要的那个试验」。</p>
+<hr />
+<h2 id="3-4-第二步-识别伴发事件">3.4 第二步：识别伴发事件</h2>
+<h3 id="谁牵头-怎么找">谁牵头、怎么找</h3>
+<p>原书明确指定了牵头人（印刷页 31）：<strong>临床医师与统计师共同牵头</strong>，从潜在的患者旅程中识别可以预期的伴发事件；注册事务、临床运营、药物警戒可能提供输入。</p>
+<p>为什么必须是临床医师牵头？因为伴发事件是<strong>临床事件</strong>，不是数据事件。统计师知道怎么处理缺失，但只有临床同事知道：这个病在 8 周内通常会发生什么、患者为什么会停药、什么情况下会加用另一种药、哪些事件在这个适应证里罕见但一旦发生就很要命。</p>
+<p>原书给的伴发事件示例：因不良事件中止治疗、因疗效不足中止治疗、使用补救用药、启动后续治疗、治疗转换、死亡。</p>
+<p><strong>「患者旅程」（patient journey）</strong> 是这一步的核心方法。它不是一句口号，而是一个具体的练习：拿一张纸，从左到右画出患者从入组到主要终点的时间线，然后在每个节点问「这里可能发生什么」。原书还提醒：有些事件是在设计阶段才浮现的——例如试验规定只允许某一类补救用药，那么这个「只允许」本身就会定义出一类需要处理的事件。</p>
+<h3 id="归并与取舍">归并与取舍</h3>
+<p>识别出来的事件往往太多、太碎。原书建议<strong>归并成更少的事件类型</strong>（印刷页 31–32）：</p>
+<ul>
+<li>把预期会以相似方式处理的相关事件合并。例如「因多种原因导致的治疗中止」可以归并为「因不良事件中止」「因疗效不足中止」「因其他原因中止」三类。</li>
+<li>如果能够充分论证，也可以把治疗中止视为<strong>单一</strong>伴发事件。</li>
+</ul>
+<p>归并的目的是让临床问题和估计目标<strong>保持可理解</strong>。一个列了十七种伴发事件的估计目标，没有人会读，也没有人能审。</p>
+<p>同时，原书建议<strong>只纳入相关的伴发事件</strong>，不要罗列所有可能发生的事（印刷页 32）。它给了一个具体数字：如果预期只有 <strong>0.2%</strong> 的患者会加用某种额外药物来治疗目标疾病，频率这么低，「加用额外药物」可能就不必写进临床问题。理由是：写进去会让问题变得不必要地复杂，而临床团队和其他干系人难以理解。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「0.2%」不是一条阈值规则，而是一个论证的例子。判断标准是「是否会对治疗效应产生有意义的影响」，频率只是其中一个输入。一个 0.2% 的事件如果一旦发生就完全改变结局的含义（例如死亡），仍然必须处理；一个 5% 的事件如果只是换了个同类药、对终点没有实质影响，反而可能不必单列。<strong>频率低不等于可以不预设策略</strong>——这是第 2 章已经强调过的点。</p>
+</blockquote>
+<h3 id="死亡这个特例">死亡这个特例</h3>
+<p>原书把死亡单独拿出来说（印刷页 32）：</p>
+<blockquote>
+<p>只要死亡不是感兴趣变量的组成部分，它就<strong>始终</strong>是一项潜在的伴发事件。</p>
+</blockquote>
+<p>理由很直接：死亡影响结局测量值是否存在，从而影响变量。在非致死性疾病的适应证里，团队仍然要讨论怎么处理死亡。许多情况下，团队可能选择在方案里记录：由于疾病适应证、治疗机制或试验持续时间较短，本试验一般不会预期发生死亡。</p>
+<p>注意这句话的措辞：<strong>不是「不处理」，而是「记录为什么不预期发生」。</strong> 这是一个可审阅的判断，而不是默默地忽略。</p>
+<h3 id="3-4-1-案例-mdd-的两项伴发事件">3.4.1 案例：MDD 的两项伴发事件</h3>
+<p>MDD 案例识别出两项（印刷页 32）：</p>
+<ol>
+<li><strong>治疗中止</strong>；</li>
+<li><strong>开始针对 MDD 的其他药物治疗</strong>。</li>
+</ol>
+<p>两项都符合定义：都发生在治疗开始之后，都会改变结局的存在或解读。注意这里没有列「死亡」——按 3.4 节「死亡这个特例」的要求，团队应当在方案里说明为什么不预期死亡，或者说明如何处理。原书案例没有展开这一点，本讲在练习里留了一道题。</p>
+<hr />
+<h2 id="3-5-第三步-提出临床问题">3.5 第三步：提出临床问题</h2>
+<h3 id="自然语言-不是术语">自然语言，不是术语</h3>
+<p>原书对临床问题的要求很具体（印刷页 32–33）：</p>
+<ul>
+<li>每一项试验目标都要有对应的临床问题；</li>
+<li>用<strong>自然、非技术性的语言</strong>，让多学科团队和干系人都能读懂；</li>
+<li>与一个正式的、详细的估计目标定义<strong>配对</strong>；</li>
+<li>论证回答这个问题如何支持干系人的决策；</li>
+<li>包含试验目标的最低要素，并说明伴发事件怎么处理；</li>
+<li>尽可能简明——有些要素（如人群层面汇总）可以不出现在问题里，有些（如治疗、变量）可以不必像估计目标那样详细。</li>
+</ul>
+<p>最后一条很重要：<strong>临床问题不是估计目标的缩写版，而是它的「人话版」。</strong> 问题负责让人听懂，估计目标负责让分析有唯一解释。两者不能互相替代。</p>
+<h3 id="五种策略在问题里的措辞">五种策略在问题里的措辞</h3>
+<p>原书给出了五种策略在临床问题层面的表述方式（印刷页 33）。这张表值得对照着读，因为它展示的是「同一件事，用不同的话问，就是不同的问题」：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>临床问题里的措辞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>分配或启动某项治疗的效应，<strong>不论</strong>伴发事件是否发生</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>在一个伴发事件<strong>不会混淆</strong>所关注效应的情形下的效应</td>
+</tr>
+<tr>
+  <td>复合变量策略</td>
+  <td>把伴发事件本身视为<strong>有意义的结局</strong>、纳入变量定义时的效应</td>
+</tr>
+<tr>
+  <td>主要层策略</td>
+  <td>在<strong>无论分配如何都会／都不会</strong>经历该事件的患者层中的效应</td>
+</tr>
+<tr>
+  <td>治疗期间策略</td>
+  <td><strong>正在接受治疗期间、伴发事件之前</strong>的效应</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书在假设策略那一栏给了一个很具体的例子：如果关心的是单药治疗的效应，而「针对同一疾病加用其他药物」正是混淆所关注效应的伴发事件，那么就设想一个「针对同一疾病的其他药物不可获得」的情形。</p>
+<h3 id="3-5-1-案例-mdd-的临床问题">3.5.1 案例：MDD 的临床问题</h3>
+<p>原书写成（印刷页 34–35）：</p>
+<blockquote>
+<p>对于有急性期药物单药治疗适应证的 MDD 患者，若无其他抗抑郁药物可用，被分配至 X 药单药治疗（对比安慰剂）在第 8 周时对抑郁严重程度的预期效应是什么？</p>
+</blockquote>
+<p>原书逐项解释了这句话的组成（印刷页 34–35）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>成分</th>
+  <th>在问题里的体现</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>目标人群</td>
+  <td>有急性期药物单药治疗适应证的 MDD 患者</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>感兴趣变量</td>
+  <td>第 8 周的抑郁严重程度</td>
+  <td>易懂，但不精确；精确化留给估计目标的变量要素</td>
+</tr>
+<tr>
+  <td>治疗方案</td>
+  <td>被分配至 X 药单药治疗（对比安慰剂）</td>
+  <td>安慰剂放在括号里，是可选项</td>
+</tr>
+<tr>
+  <td>治疗中止</td>
+  <td><strong>没有直接提</strong>，但「被分配至」暗示了治疗策略</td>
+  <td>原书说：写进去问题会变长、变难懂</td>
+</tr>
+<tr>
+  <td>开始其他药物</td>
+  <td>「若无其他抗抑郁药物可用」</td>
+  <td>假设策略</td>
+</tr>
+<tr>
+  <td>人群层面汇总</td>
+  <td>没有明说；「预期效应」暗示均值差</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>关于安慰剂为什么放在括号里，原书给了一个很实在的理由（印刷页 34）：<strong>临床实践中没有安慰剂</strong>。患者可以被分配接受治疗，也可以不被分配；处方者可能选择不治疗，患者也可能选择不开始治疗。所以问题的自然语言形式是「被分配至 X 药 vs 不被分配」，而「安慰剂」是试验语境下的说法。有时也可以用「标准治疗」这类措辞（例如为了保持盲态而在标准治疗之上给安慰剂）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意「治疗中止」在问题里是<strong>隐去</strong>的。原书解释说，如果把「不论是否中止治疗」也写进去，问题会变成一长串从句。它选择让「被分配至」这个措辞承担这层含义。这是一种取舍：<strong>临床问题追求可读性，估计目标追求无歧义。</strong> 但这也带来一个风险——如果读者不熟悉「被分配至」的言外之意，就可能误读。所以原书同时要求临床问题与估计目标配对出现，估计目标里的治疗要素会把「regardless of treatment discontinuation」写死。</p>
+</blockquote>
+<hr />
+<h2 id="3-6-第四步-描述估计目标">3.6 第四步：描述估计目标</h2>
+<p>这一步把临床问题翻译成五要素。原书对每一格都给了具体的写法建议（印刷页 35–36），下面逐格说。</p>
+<h3 id="a-人群">（a）人群</h3>
+<ul>
+<li>应指<strong>疾病情境下的患者</strong>（例如：确诊 MDD、当前处于重度抑郁发作、症状至少中度）。</li>
+<li>必须与试验受试者集合区分开，<strong>按患者而非受试者描述</strong>。</li>
+<li><strong>不应基于分析集定义</strong>，例如「所有随机化受试者」「所有接受治疗的受试者」。</li>
+<li>人群也可以是总体的子集，按基线特征或治疗开始后的事件定义——后者就是主要层策略的情形（详见第 19 章）。</li>
+</ul>
+<blockquote>
+<p><strong>易错点</strong>　「所有随机化患者」是分析集，不是人群。把它写成人群，等于说「我研究的人群就是我被随机化的那些人」——这让估计目标失去了外推对象，也让「目标人群」和「分析集」这两个本该分开的概念混成一个。</p>
+</blockquote>
+<h3 id="b-变量">（b）变量</h3>
+<ul>
+<li>应基于<strong>临床与干系人双方都接受</strong>的测量。</li>
+<li>要反映治疗效应的<strong>定性方面</strong>（达成或避免某个离散结果，如成功／失败、事件发生时间、连续评分的变化）与<strong>时间方面</strong>（固定时点的效应，或固定／可变时段内的效应）。</li>
+<li>必须对<strong>每位患者</strong>都可测量。</li>
+<li>可以是连续型、二元型、事件发生时间型或计数型。</li>
+<li>如果用复合变量策略，变量定义要体现伴发事件（例如发生事件的患者视为无应答者）。</li>
+<li>如果用治疗期间策略，变量要体现<strong>取决于患者的治疗时长</strong>（例如曲线下面积、治疗期间测量值的平均）。</li>
+</ul>
+<h3 id="c-治疗条件">（c）治疗条件</h3>
+<p>治疗可以是单一干预，也可以是同时或序贯给予的多种干预的组合。治疗要素应写明（印刷页 36）：</p>
+<ul>
+<li>剂量、给药频率、给药途径（口服、静脉、皮下）；</li>
+<li>治疗持续时间；</li>
+<li>类型（单药 vs 加用）；</li>
+<li>加用治疗的背景治疗类型；</li>
+<li>允许的补救用药；</li>
+<li>后续治疗（如适用）。</li>
+</ul>
+<h3 id="d-伴发事件与优先级">（d）伴发事件与优先级</h3>
+<p>原书在这一格给了三条操作性建议（印刷页 36）：</p>
+<ol>
+<li><strong>只写「剩余的」伴发事件。</strong> 按 ICH E9(R1)，如果某个伴发事件的处理已经体现在其他要素里（例如治疗要素写了「不论是否中止」），就不必在伴发事件这一格重复。</li>
+<li><strong>可以用表格列出全部伴发事件及对应策略</strong>，MDD 案例就是这么做的，EMA（2023）的模板也采用这种形式。</li>
+<li><strong>重叠事件必须规定优先顺序。</strong> 患者可能同时或先后经历多个伴发事件，而它们用不同策略处理；这时要写清哪个策略优先。原书说这取决于临床背景，并给了一个倾向：<strong>复合变量策略的优先级很可能高于治疗策略或假设策略。</strong></li>
+</ol>
+<p>第 3 条是这一节最容易被忽略、后果又最实际的一条。举个具体情形：患者先开始其他 MDD 药物，后来又停用了研究药物。主估计目标对「开始其他药物」用假设策略、对「停药」用治疗策略。那么这位患者第 8 周的 HDRS 算不算数？如果假设策略优先，开始其他药物之后的数据就不用；如果治疗策略优先，停药之后的数据仍然要用。<strong>不写优先级，同一条估计目标可以读出两个答案。</strong></p>
+<h3 id="e-人群层面汇总">（e）人群层面汇总</h3>
+<ul>
+<li>要同时考虑变量本身和它在疾病情境中的临床相关性。</li>
+<li>连续型变量：均值差是常见汇总。</li>
+<li>二元变量：率差、危险度比、比值比。</li>
+<li>事件发生时间：风险比、固定时点无事件率之差。</li>
+<li>团队应讨论「什么才是有临床意义的度量」，并参考既有的临床与监管先例。</li>
+<li><strong>不需要重述变量</strong>（变量已在另一格规定）。</li>
+<li><strong>不应包含估计方法或统计检验。</strong></li>
+</ul>
+<p>最后两条是这一格的边界。原书写得很直白（印刷页 36）：<strong>估计目标是「估什么」，不是「怎么估」；估计目标的定义不应包含任何数据处理程序或分析规定。</strong></p>
+<h3 id="3-6-1-案例-mdd-的估计目标">3.6.1 案例：MDD 的估计目标</h3>
+<p>原书给出的完整估计目标（印刷页 37–38）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>人群</td>
+  <td>诊断为 MDD、当前处于重度抑郁发作、症状严重程度至少为中度，且有急性药物单药治疗适应证的患者</td>
+</tr>
+<tr>
+  <td>变量</td>
+  <td>HDRS 17 项版总分自基线至第 8 周的变化值</td>
+</tr>
+<tr>
+  <td>治疗</td>
+  <td>单药 X 药与安慰剂，按所选定的剂量和给药频率给予，<strong>无论是否中止治疗</strong>，并<strong>假设其他 MDD 药物治疗不可用</strong></td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>治疗中止 → 治疗策略；开始其他 MDD 药物 → 假设策略</td>
+</tr>
+<tr>
+  <td>人群层面汇总</td>
+  <td>X 药与安慰剂之间的均值差</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里有一个值得注意的写法：<strong>两种策略都被写进了「治疗」这一格</strong>——「无论是否中止治疗」对应治疗策略，「假设其他 MDD 药物治疗不可用」对应假设策略。原书随后解释（印刷页 37）：因为伴发事件已经体现在治疗要素里，单独列出伴发事件及策略是<strong>可选项</strong>；为了清晰，它才额外列了（d）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这与第 2 讲的「策略 → 要素」映射并不矛盾，但需要理解得更细。第 2 讲说的是「治疗策略主要改变治疗条件」「假设策略影响多个要素」；这里是说，当一个策略的效果可以被压缩进某一段描述时，它就可以在那段描述里体现。<strong>关键不是「策略必须写在某一格」，而是「读者能从定义里唯一地还原出策略」。</strong> 如果写完之后，别人对「停药后的数据用不用」还有疑问，那就是没写清。</p>
+</blockquote>
+<blockquote>
+<p><strong>一处原书内部不一致</strong>　3.7.1 节与 3.8.1 节两次引用「3.6.6 节所定义的估计目标」，但本章的案例小节编号是 <strong>3.6.1</strong>（印刷页 37），全章没有 3.6.6。这是交叉引用编号错误，不影响内容。教程按实际小节 3.6.1 引用。</p>
+</blockquote>
+<h3 id="交互演示-这句话属于哪一层">交互演示：这句话属于哪一层？</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 3-B　这句话属于哪一层？</p>
+    <p class="viz-sub">估计目标工作里最常见的沟通故障，是把不同层次的话混在一起说。点击句子，看它属于哪一层、以及混淆会带来什么后果。情境据原书 MDD 案例。</p>
+  </div>
+  <div class="viz-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 18px;align-items:start">
+      <div id="layer-list" style="display:flex;flex-direction:column;gap:5px"></div>
+      <div id="layer-detail" style="border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--surface-2);min-height:220px"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var CASES = [
+    {
+      q: "评估 X 药对比安慰剂，在 MDD 患者中作为单药治疗给予时，在短期症状减轻方面的优效性。",
+      layer: "试验目标", tone: "obj",
+      why: "它说明的是「这个试验要证明什么」，包含人群、变量、治疗、以及需要证明的优效性。它还没有说第 8 周、没有说 HDRS、没有说停药怎么办——那些是后面几层的事。",
+      wrong: "若把它当成估计目标：它太模糊，无法据以决定收集哪些数据。"
+    },
+    {
+      q: "对于有急性期药物单药治疗适应证的 MDD 患者，若无其他抗抑郁药物可用，被分配至 X 药单药治疗（对比安慰剂）在第 8 周时对抑郁严重程度的预期效应是什么？",
+      layer: "临床问题", tone: "q",
+      why: "自然语言、可读、面向干系人；它已经把两项伴发事件的处理方式写进了措辞（「被分配至」暗示不论是否停药；「若无其他抗抑郁药物可用」是假设策略）。",
+      wrong: "若把它当成估计目标：它没有精确定义变量（「抑郁严重程度」是什么量表？）与汇总度量。"
+    },
+    {
+      q: "HDRS 17 项版总分自基线至第 8 周的变化值。",
+      layer: "估计目标的变量要素", tone: "attr",
+      why: "患者层面的测量，含量表、时间范围与变化定义；它没有跨患者的汇总，也没有说怎么分析。",
+      wrong: "若写成「HDRS 应答率」：那是人群层面的汇总，不是变量。"
+    },
+    {
+      q: "所有随机化患者。",
+      layer: "分析集（不是人群要素）", tone: "bad",
+      why: "这是「用于分析的患者」，属于第 6 步的数据处理。原书明确说人群不应基于分析集定义。",
+      wrong: "若把它写成人群：估计目标失去外推对象；目标人群与分析集混为一谈。"
+    },
+    {
+      q: "X 药与安慰剂之间的均值差。",
+      layer: "估计目标的人群层面汇总", tone: "attr",
+      why: "组间对比的量；它没有重述变量（变量在另一格），也没有说用什么模型估计。",
+      wrong: "若写成「用 ANCOVA 估计的均值差」：把估计方法塞进了估计目标。"
+    },
+    {
+      q: "基于复制参照多重填补的 ANCOVA，对每个填补数据集分析后合并结果。",
+      layer: "估计量（主要分析）", tone: "est",
+      why: "这是「怎么估」：填补方法 + 分析模型 + 合并规则。它依赖假定，但本身不是估计目标。",
+      wrong: "若写进估计目标定义：估计目标就变成了方法说明书，换一种方法就好像换了一个问题。"
+    },
+    {
+      q: "间断缺失的测量值假定与同组无间断缺失的患者相似。",
+      layer: "估计量的假定", tone: "assume",
+      why: "这是随机缺失（MAR）假定的一种表述，属于主要估计量的假定，必须明说、可论证。",
+      wrong: "若把它当成事实陈述：假定是不可检验的，写成事实会掩盖敏感性分析的必要性。"
+    },
+    {
+      q: "敏感性分析改用跃至参照组多重填补。",
+      layer: "敏感性分析", tone: "sens",
+      why: "同一个估计目标、同一套数据处理步骤，只把填补方法从复制参照换成跃至参照——一次只改一项假定。",
+      wrong: "若同时换填补方法、换分析集、加协变量：结果不同就无法归因。"
+    },
+    {
+      q: "第 8 周 HDRS 总分较基线降低至少 50%，且未中止治疗、未开始其他 MDD 药物治疗。",
+      layer: "补充估计目标的变量", tone: "attr",
+      why: "两项伴发事件都按复合变量策略写进了变量定义；对应的人群层面汇总是应答率差。它针对的是另一个估计目标。",
+      wrong: "若把它当成主估计目标的变量：换的是问题，不是假定。"
+    },
+    {
+      q: "用第 8 周对比检验的单侧 p 值判断优效性。",
+      layer: "决策规则", tone: "est",
+      why: "这是「怎么作决定」，属于分析规定；它通常与人群层面汇总一致，但也可能不同（例如用对数秩检验给 p 值、用 Cox 模型给风险比）。",
+      wrong: "若把它写进人群层面汇总：汇总度量变成了检验方法。"
+    }
+  ];
+
+  var TONE = {
+    obj: ["var(--accent)", "var(--accent-soft)"],
+    q: ["var(--series-1)", "var(--surface-1)"],
+    attr: ["var(--series-3)", "var(--surface-1)"],
+    est: ["var(--series-2)", "var(--surface-1)"],
+    assume: ["var(--warm)", "var(--warm-soft)"],
+    sens: ["var(--series-5)", "var(--surface-1)"],
+    bad: ["var(--danger)", "var(--danger-soft)"]
+  };
+
+  function init() {
+    var list = document.getElementById("layer-list");
+    var detail = document.getElementById("layer-detail");
+    if (!list || !detail) return;
+    var buttons = [];
+
+    function render(i) {
+      var c = CASES[i];
+      var col = TONE[c.tone] || TONE.attr;
+      detail.innerHTML =
+        '<div style="font-size:.72rem;font-weight:700;letter-spacing:.03em;color:' + col[0] + ';margin-bottom:5px">' + c.layer + '</div>' +
+        '<p style="font-size:.84rem;color:var(--ink-3);margin:0 0 9px;font-style:italic">' + c.q + '</p>' +
+        '<p style="font-size:.86rem;margin:0 0 9px">' + c.why + '</p>' +
+        '<p style="font-size:.8rem;margin:0;padding:8px 10px;border-radius:6px;background:' + col[1] + ';border:1px solid ' + col[0] + '22">' +
+        '<strong style="color:' + col[0] + '">混淆的后果　</strong>' + c.wrong + '</p>';
+      buttons.forEach(function (b, j) { b.classList.toggle("on", j === i); });
+    }
+
+    CASES.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = c.q.length > 34 ? c.q.slice(0, 34) + "…" : c.q;
+      b.style.textAlign = "left";
+      b.style.whiteSpace = "normal";
+      b.style.lineHeight = "1.4";
+      b.addEventListener("click", function () { render(i); });
+      list.appendChild(b);
+      buttons.push(b);
+    });
+
+    render(0);
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<hr />
+<h2 id="3-7-第五步-对齐试验设计">3.7 第五步：对齐试验设计</h2>
+<h3 id="可行性会反过来改变估计目标">可行性会反过来改变估计目标</h3>
+<p>原书在这一节讲了一个很现实的机制（印刷页 38）：理想情况下，估计目标对应目标人群中一个真正关心的问题，然后设计试验去估计它。<strong>但在实践中，设计的可行性会影响估计目标。</strong></p>
+<p>原书举了两个例子：</p>
+<ul>
+<li>为了让样本量可控、试验能检出有临床意义的效应，入选患者可能必须限制为<strong>中度</strong>病情；</li>
+<li>尽管所关注的治疗在真实世界中可能搭配多种补救用药，试验可能只允许<strong>一种</strong>能在多地区使用的补救药。</li>
+</ul>
+<p>这不是「妥协」，而是<strong>必须被记录下来的定义变化</strong>。一旦把人群限制为中度患者，估计目标的人群要素就变了；一旦只允许一种补救药，治疗要素里的「允许的补救用药」就变了。团队应当追求「可行、且估计目标尽可能贴近真正关心的问题」，而不是假装设计没有改变问题。</p>
+<p>原书给了一个明确的决策点（印刷页 39）：团队可以从「针对某个估计目标的理想设计」入手，讨论可行性之后，<strong>决定是修改设计，还是调整试验目标与估计目标</strong>，让它们能被现实的设计回答。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这两条路都合法，但要写清走的是哪条。如果悄悄改了设计、却仍宣称原来的估计目标，那就是这一章最想防止的事。反过来，如果明确写「由于只允许 X 类补救药，本估计目标的治疗要素限定为 X」，审阅者就能判断这个限制是否可接受。</p>
+</blockquote>
+<h3 id="设计类型">设计类型</h3>
+<p>原书列举了几种设计（印刷页 38–39）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>适用情形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>平行、双盲、随机化</td>
+  <td>证明优效／非劣效／等效的金标准</td>
+</tr>
+<tr>
+  <td>随机退出（randomized withdrawal）</td>
+  <td>已对初始治疗稳定应答的患者中，比较「继续治疗」vs「中止治疗」</td>
+</tr>
+<tr>
+  <td>巩固后维持（consolidation-then-maintenance）</td>
+  <td>先巩固、再维持的序贯治疗</td>
+</tr>
+<tr>
+  <td>单组（single-arm）</td>
+  <td>罕见病人群</td>
+</tr>
+<tr>
+  <td>交叉（crossover）</td>
+  <td>同一患者内比较</td>
+</tr>
+</tbody>
+</table></div>
+<p>随机退出设计的结构值得记一下：患者先在导入期、开放标签阶段用研究治疗达到稳定，然后随机进入平行、双盲、安慰剂对照阶段，或继续治疗、或改用安慰剂。这种设计直接对应「继续 vs 中止」这个临床问题——问题本身决定了设计，而不是反过来。</p>
+<h3 id="数据收集跟着策略走">数据收集跟着策略走</h3>
+<p>这是本节最实用的一段（印刷页 39）：</p>
+<ul>
+<li><strong>治疗策略</strong>：要求收集伴发事件<strong>之前和之后</strong>的变量值。因为问题问的就是「不论是否发生事件」的效应。</li>
+<li><strong>其他策略</strong>：可能不需要收集事件之后的数据。但<strong>这些数据可能因其他目的仍被需要</strong>。</li>
+<li><strong>没收集但需要的数据</strong> → 缺失数据问题，必须由分析方法处理，且通常涉及不可检验的假定，需要敏感性分析。</li>
+<li><strong>收集缺失的原因</strong>有助于选择恰当的分析方法。</li>
+<li><strong>每一伴发事件的发生日期都应收集。</strong></li>
+</ul>
+<p>最后一条经常被忽略。没有事件日期，你就无法确定哪些观测在事件之前、哪些在之后，也就无法按策略选用数据。日期的精度也重要：如果只记录「第 8 周访视时已用药」，就分不清是第 7 天还是第 8 周当天开始的。</p>
+<p>原书还区分了两个容易混的东西（印刷页 39）：<strong>退出试验不是伴发事件</strong>，但它会导致缺失数据与信息损失，所以退出（含失访）的程序也要在方案里写清。</p>
+<h3 id="交互演示-用了-未使用-缺失-本不存在">交互演示：用了、未使用、缺失、本不存在</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 3-C　一个数据点，四种身份</p>
+    <p class="viz-sub">MDD 案例的主估计目标：治疗中止用治疗策略，开始其他 MDD 药物用假设策略。点击情形，看这个第 8 周 HDRS 评分属于哪一类。分类据原书 3.8 节（印刷页 40）。</p>
+  </div>
+  <div class="viz-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 18px;align-items:start">
+      <div id="tri-list" style="display:flex;flex-direction:column;gap:5px"></div>
+      <div id="tri-detail" style="border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--surface-2);min-height:220px"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var CASES = [
+    {
+      q: "患者在第 5 周停用研究药物，第 8 周仍接受了 HDRS 评估。",
+      kind: "使用了的数据", tone: "used",
+      why: "治疗中止用治疗策略，所以中止之后的 HDRS 与估计目标直接相关，进入主分析。这也是为什么方案要求「尽力收集中止后的评分」。",
+      note: "治疗策略"
+    },
+    {
+      q: "患者在第 3 周开始舍曲林，第 8 周接受了 HDRS 评估。",
+      kind: "未使用的数据", tone: "unused",
+      why: "开始其他 MDD 药物用假设策略，该事件之后的结局值不进入主分析。但数据可能已经收集——收集了不等于用了。",
+      note: "假设策略"
+    },
+    {
+      q: "患者在第 6 周撤回知情同意，第 8 周没有评估。",
+      kind: "缺失数据", tone: "missing",
+      why: "本应有用、但未能收集。它需要由分析方法处理，并涉及不可检验的假定，因此需要敏感性分析。注意：退出试验本身不是伴发事件。",
+      note: "退出 → 缺失"
+    },
+    {
+      q: "患者在第 7 周死亡，第 8 周没有评估。",
+      kind: "本不存在的数据", tone: "nonexist",
+      why: "终点事件之后的数据不存在，不是「缺失」。把它当缺失去填补，等于假设死者还会有一个 HDRS 评分——这在临床和统计上都说不通。",
+      note: "死亡 → 不存在"
+    },
+    {
+      q: "患者错过第 4 周访视，但第 8 周评估完成。",
+      kind: "缺失数据（间断）", tone: "missing",
+      why: "第 4 周的值本应有用但未收集，属于间断缺失；第 8 周的值仍在。原书对间断缺失单独给了一条 MAR 假定。",
+      note: "间断缺失"
+    },
+    {
+      q: "患者未停药、未加药，第 8 周完成评估。",
+      kind: "使用了的数据", tone: "used",
+      why: "没有任何伴发事件介入，这个值直接进入分析。",
+      note: "无事件"
+    },
+    {
+      q: "患者第 2 周开始另一种抗抑郁药，第 6 周停用研究药物，第 8 周仍评估。",
+      kind: "未使用的数据（取决于优先级）", tone: "unused",
+      why: "两个伴发事件重叠，用了不同策略。必须先规定优先级：本例中假设策略针对「开始其他药物」，其后的数据不用于主分析，所以这个第 8 周值不用。若优先级反过来，结论会不同——这正是原书要求写清优先顺序的原因。",
+      note: "重叠事件"
+    }
+  ];
+
+  var TONE = {
+    used: ["var(--series-3)", "var(--surface-1)"],
+    unused: ["var(--series-4)", "var(--surface-1)"],
+    missing: ["var(--series-1)", "var(--surface-1)"],
+    nonexist: ["var(--danger)", "var(--danger-soft)"]
+  };
+
+  function init() {
+    var list = document.getElementById("tri-list");
+    var detail = document.getElementById("tri-detail");
+    if (!list || !detail) return;
+    var buttons = [];
+
+    function render(i) {
+      var c = CASES[i];
+      var col = TONE[c.tone] || TONE.used;
+      detail.innerHTML =
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">' +
+        '<span style="font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:' + col[1] +
+        ';color:' + col[0] + ';border:1px solid ' + col[0] + '">' + c.kind + '</span>' +
+        '<span style="font-size:.74rem;color:var(--ink-3)">' + c.note + '</span></div>' +
+        '<p style="font-size:.84rem;color:var(--ink-3);margin:0 0 9px;font-style:italic">' + c.q + '</p>' +
+        '<p style="font-size:.86rem;margin:0">' + c.why + '</p>';
+      buttons.forEach(function (b, j) { b.classList.toggle("on", j === i); });
+    }
+
+    CASES.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = c.q;
+      b.style.textAlign = "left";
+      b.style.whiteSpace = "normal";
+      b.style.lineHeight = "1.4";
+      b.addEventListener("click", function () { render(i); });
+      list.appendChild(b);
+      buttons.push(b);
+    });
+
+    render(0);
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要你看什么</strong></p>
+<p>四种身份的区别不是文字游戏，它们对应<strong>四种不同的处理</strong>：</p>
+<ul>
+<li><strong>使用了的数据</strong>：进入主分析；</li>
+<li><strong>未使用的数据</strong>：可能收集了，但因策略不进入主分析；如果分析需要它（例如做另一种策略的补充分析），它还在；</li>
+<li><strong>缺失数据</strong>：需要模型与假定去填补，且假定不可检验，必须做敏感性分析；</li>
+<li><strong>本不存在的数据</strong>：不能填补。死亡之后没有 HDRS，这不是「缺失」，是「不存在」。</li>
+</ul>
+<p>把第四类当第三类处理，是这一节最危险的错误：它会让分析在不知不觉中假设「死者仍有抑郁评分」。原书把这三个范畴并列写出来（印刷页 40），正是为了让团队在写 SAP 时逐类交代，而不是笼统写一句「缺失数据用 XX 法处理」。</p>
+<h3 id="3-7-1-案例-mdd-的设计">3.7.1 案例：MDD 的设计</h3>
+<p>原书为 MDD 案例选择的是<strong>平行、双盲、安慰剂对照、随机化</strong>设计（印刷页 40）。数据收集的安排直接对应两项策略：</p>
+<ul>
+<li>治疗中止用治疗策略 → <strong>中止后的 HDRS 与估计目标直接相关，应尽力收集</strong>；</li>
+<li>开始其他 MDD 药物用假设策略 → 在所选估计量下，该事件后的 HDRS <strong>不用于主分析</strong>；但如果数据对其他目的有用（例如评估「不论是否开始其他药物」的效应），方案仍应计划收集。</li>
+</ul>
+<p>这就是 3.7 节「数据收集跟着策略走」那句话的具体样子：<strong>不用于主分析 ≠ 不收集。</strong></p>
+<hr />
+<h2 id="3-8-第六步-选择分析方法">3.8 第六步：选择分析方法</h2>
+<p>原书把估计量的规定拆成三个组成部分，另加决策分析与补充分析（印刷页 40–41）：</p>
+<p>三个规定组件（每个估计目标都要有）：</p>
+<ol>
+<li><strong>数据处理</strong>：分析集；每位患者选用哪些数据；区分未使用／缺失／不存在。</li>
+<li><strong>主要估计量及其假定</strong>：统计模型；模型假定；对未使用数据的假定；对缺失数据的假定。</li>
+<li><strong>敏感性估计量及其假定</strong>：与主要估计量有何不同；一次只压力检验一项假定。</li>
+</ol>
+<p>另两项（视情况）：</p>
+<ul>
+<li><strong>决策分析</strong>：用于优效／非劣效／等效判定的分析，也要有明确规定与敏感性分析。</li>
+<li><strong>补充分析</strong>（如适用）。</li>
+</ul>
+<h3 id="数据处理-四个范畴">数据处理：四个范畴</h3>
+<p>原书对数据处理的说明（印刷页 40）值得逐字理解：</p>
+<ul>
+<li><strong>分析集</strong>：用于分析的患者，例如所有随机化患者。</li>
+<li><strong>未使用的数据</strong>：可能已经收集，但由于所选策略而不为所选估计量所用。例如假设策略下，伴发事件之后收集的终点值。</li>
+<li><strong>缺失数据</strong>：本应有用但未能收集，例如退出试验、错过访视或数据收集。</li>
+<li><strong>本不存在的数据</strong>：终点事件（如死亡）之后的数据。</li>
+</ul>
+<p>原书要求：<strong>明确说明哪些数据点不用于分析、哪些属于缺失、哪些本不存在。</strong> 这三句话看起来像文书要求，实际上是三种完全不同的统计处理的前提。</p>
+<h3 id="主要估计量及其假定">主要估计量及其假定</h3>
+<p>原书的要求（印刷页 41）：</p>
+<ul>
+<li>规定包括统计模型描述，以及<strong>模型、未使用数据、缺失数据</strong>三方面的假定。</li>
+<li><strong>统计师应主导</strong>围绕主要估计量选择的多学科讨论，并能用<strong>非技术性语言</strong>陈述假定。</li>
+<li>假定必须与估计目标一致。原书举了一个很关键的对应关系：如果对某伴发事件用假设策略、事件后的数据不用于估计，那么<strong>对未使用数据的假定就应基于所设想的假设情形中患者可能的疾病轨迹</strong>。</li>
+</ul>
+<p>最后这条是把「假定」和「问题」绑在一起的纽带。假定不是随便挑一个方便的分布；它是对「在那个假设世界里会发生什么」的陈述。</p>
+<h3 id="敏感性估计量">敏感性估计量</h3>
+<p>原书的要求（印刷页 41）：</p>
+<ul>
+<li>敏感性估计量针对<strong>同一个</strong>估计目标；</li>
+<li>作用是检验主要估计值对<strong>假定偏离</strong>的稳健性（引 ICH E9(R1) A.5.2.1）；</li>
+<li>规定中要清楚说明各要素与假定<strong>与主要估计量有何不同</strong>；</li>
+<li><strong>一次只压力检验一项假定</strong>；</li>
+<li>假定可以涉及统计模型、未使用数据或缺失数据；</li>
+<li>ICH E9(R1) A.5.2.2 提到，未使用数据与缺失数据的假定可以形成<strong>两套独立</strong>的假定，分别检验；</li>
+<li>宜采用结构化方法，例如<strong>转折点分析</strong>（第 15、16 章）；</li>
+<li>需要<strong>临床反馈</strong>——当压力检验之后假定变得临床上不合情理时，要停下来重新考虑。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　「转折点分析」的逻辑值得提前知道：不是问「结果稳不稳」，而是问「假定要坏到什么程度，结论才会翻转」。这个「坏到什么程度」如果临床上不可能发生，结论就是稳健的；如果只需轻微偏离就翻转，结论就脆弱。它把敏感性分析从「再跑一个模型」变成了「一个有方向的压力测试」。</p>
+</blockquote>
+<h3 id="决策分析与人群层面汇总可能不是同一个">决策分析与人群层面汇总可能不是同一个</h3>
+<p>原书指出（印刷页 41）：当可能时，用于决策的主要分析（例如提供 p 值的分析）应当估计人群层面汇总。<strong>但两者可以不同</strong>——例如用对数秩检验提供 p 值，而用 Cox 回归得到的风险比作为人群层面汇总。</p>
+<p>如果不同，决策分析也要有明确的规定（模型描述与假定），并配以敏感性分析。这个提醒很实际：p 值和效应量来自两个模型时，读者需要知道它们各自依赖什么假定。</p>
+<h3 id="补充估计目标与补充分析">补充估计目标与补充分析</h3>
+<p>原书对补充分析的说明（印刷页 41–42）：</p>
+<ul>
+<li>补充估计目标用来考察<strong>其他类型</strong>的治疗效应，可能与主要估计目标不同但相关；</li>
+<li>一种常见做法是<strong>保持各要素不变，只改变某一伴发事件的策略</strong>；</li>
+<li>若试验有多个干系人，对某一干系人而言的主要估计目标，对另一干系人可能是补充；</li>
+<li>补充估计目标的估计量叫<strong>补充分析</strong>；</li>
+<li>另一类补充分析是<strong>针对同一主要估计目标考察不同估计量</strong>；</li>
+<li>它们<strong>不同于敏感性分析</strong>——敏感性分析是压力检验主要估计量的假定。</li>
+</ul>
+<p>最后一句是第 2 讲已经强调过的区分，这里再出现一次，因为实务中最容易混。判据仍然是：<strong>问题变了没有？</strong> 变了是补充，没变是敏感性。</p>
+<h3 id="五种策略对估计量的影响">五种策略对估计量的影响</h3>
+<p>原书用一段话把五种策略对应的估计量特点过了一遍（印刷页 42）。这张表是这一节的浓缩：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>对估计量的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>伴发事件之后的<strong>所有</strong>数据点都纳入；因退出产生的缺失仍然存在，需要缺失假定；估计量要考虑事件会改变患者结局轨迹</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>事件后的数据可能不用；假定高度依赖假设情形的具体情况；<strong>未使用 + 缺失的数据量可能很大</strong>，敏感性分析尤其重要；有方法对事件后数据做调整以模拟假设轨迹（第 15 章 15.2.2）</td>
+</tr>
+<tr>
+  <td>复合变量</td>
+  <td>二元／TTE 终点较直接（无应答／事件）；连续型有不同做法（15.2.3）；把多个事件并入变量可能难以解释，可用补充分析拆开看</td>
+</tr>
+<tr>
+  <td>治疗期间</td>
+  <td>大多已体现在变量定义里；缺失较少、复杂度较低；但若事件发生在组间不同，需要严格的敏感性分析</td>
+</tr>
+<tr>
+  <td>主要层</td>
+  <td>层归属不能对所有人观测；估计量依赖建模技术，需要不同假定（第 19 章）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-8-1-案例-mdd-的分析">3.8.1 案例：MDD 的分析</h3>
+<p>原书给出的分析规定（印刷页 43–44）：</p>
+<p><strong>数据处理</strong>：分析集为所有随机化患者。分析用基线至第 8 周的结局值，<strong>包括治疗中止之后收集的值</strong>；<strong>不包括</strong>开始其他 MDD 药物之后收集的值（假设策略）。缺失出现在退出试验之后或错过访视时。</p>
+<p><strong>主要估计量的假定</strong>：</p>
+<ul>
+<li><strong>间断缺失</strong>：随机缺失（MAR）假定——间断缺失的测量值与同组其他无间断缺失的患者相似。</li>
+<li><strong>未使用的数据和单调缺失</strong>：以已观测的基线特征和基线后值为条件，假定结局与<strong>安慰剂组</strong>相似，仿佛试验组患者始终属于安慰剂组。原书解释：这与「其他 MDD 药物不可获得」的假设情形一致——如果没有其他 MDD 治疗可用，患者可被视为与未接受治疗者（即安慰剂组）相似。</li>
+</ul>
+<p><strong>主要估计量</strong>：复制参照（copy-reference）多重填补 + 对每个填补数据集做 ANCOVA + 合并结果。决策规则可以是第 8 周对比检验的<strong>单侧 p 值</strong>。</p>
+<p><strong>敏感性分析</strong>：同样的步骤，只把第二步换成<strong>跃至参照组（jump-to-reference）</strong>多重填补。该方法的假定是：如果患者在某次访视上比自身治疗组的均值更差，则其填补值应比对照组的均值更差。</p>
+<p><strong>补充分析</strong>：定义补充估计目标，两项伴发事件都按复合变量策略处理——变量为「第 8 周达到应答」，即 HDRS 总分较基线降低至少 50%，且到第 8 周未中止治疗、未开始其他 MDD 药物；汇总为 X 药与安慰剂的应答率差。</p>
+<blockquote>
+<p><strong>作者立场</strong>　原书特意声明：这个案例的估计量<strong>只是示例</strong>，不应被视为 MDD 或其他疾病领域类似估计目标的指导（印刷页 43）。这句话很重要——它区分了「示范流程怎么走」和「推荐这套方法」。本教程照录这个声明。</p>
+</blockquote>
+<hr />
+<h2 id="3-9-第七步-记录">3.9 第七步：记录</h2>
+<p>原书对记录的要求（印刷页 44–45）：</p>
+<ul>
+<li><strong>方案</strong>：主要估计目标，以及可能支持监管决策的次要试验目标的估计目标；全部临床问题及「如何支持决策」的论证；每个估计目标对应的目标与问题；五要素（含伴发事件与策略）；主要与敏感性估计量。</li>
+<li><strong>SAP</strong>：统计分析的进一步细节，包括估计量的假定、缺失数据处理细节。</li>
+<li><strong>补充估计目标</strong>：也要详细说明，以便监管评估与不同干系人的要求能对上。</li>
+<li><strong>研究报告与监管递交文件</strong>：详细报告结果，<strong>覆盖所有已定义的估计目标</strong>。</li>
+<li>更细的记录规范见第 4 章。</li>
+</ul>
+<p>注意最后一条：报告要覆盖<strong>所有</strong>已定义的估计目标。这意味着如果你定义了补充估计目标却没报告，审阅者会问为什么；如果你报告了一个从未在方案里定义的估计目标，那就是事后选择。<strong>定义与报告要能一一对上。</strong></p>
+<hr />
+<h2 id="3-10-多学科协作">3.10 多学科协作</h2>
+<p>这一节看起来最「软」，但原书给了一条很硬的操作建议（印刷页 45–46）：</p>
+<blockquote>
+<p><strong>应避免在多学科团队讨论中使用与估计目标相关的统计术语</strong>（例如在讨论临床问题时说「假设策略」「治疗策略」）。统计术语不太可能促进有效协作，因为它会影响临床医师和其他职能部门的理解程度与参与程度。</p>
+</blockquote>
+<p>原书的分工是：</p>
+<ul>
+<li><strong>临床医师</strong>：协助识别临床问题；试验目标与问题的拟定主要基于临床情境，因此主要取决于临床判断。</li>
+<li><strong>统计师</strong>：清晰介绍估计目标术语（在需要时）、协助转译概念、在各步骤获取必要信息；推动讨论；在某个估计目标难以或无法估计时<strong>明确指出</strong>；在方案与其他文件中给出清晰、无歧义的估计目标定义（在这些文件里可以使用精确术语）。</li>
+</ul>
+<p>注意这里的<strong>场合区分</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>场合</th>
+  <th>语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>跨职能讨论</td>
+  <td>自然语言、拆成多个部分、避免术语</td>
+</tr>
+<tr>
+  <td>方案与 SAP</td>
+  <td>精确的估计目标术语</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一件事，两种说法。这不是「对临床同事降低要求」，而是承认<strong>术语的功能是精确，不是沟通</strong>。在讨论阶段用术语，往往会让不熟悉的人退出对话，而他们恰恰掌握着识别伴发事件所需的信息。</p>
+<p>原书还给了跨职能讨论可以拆成的几个部分：识别干系人与决策；讨论目标人群、治疗方案、变量、潜在伴发事件及处理方式时考虑治疗背景与预期用途；讨论有临床意义的汇总度量。</p>
+<p>最后，原书强调要<strong>尽早</strong>与关键干系人（监管机构、支付方）讨论估计目标，理想情况是在设计阶段之前或设计阶段。如果对主要或关键次要目标的估计目标没有共识，<strong>对某一干系人而言的主要估计目标，对另一干系人可以被视为补充</strong>——这句话在 3.8 节和 3.10 节各出现一次，是这一章处理分歧的默认方案。</p>
+<hr />
+<h2 id="3-11-结束语">3.11 结束语</h2>
+<p>原书的收尾很短（印刷页 46），两个要点：</p>
+<ol>
+<li>这一流程<strong>只有通过多学科协作才能有效开展</strong>；本书后续各部分的示例基本都遵循这个流程。</li>
+<li>ICH E9(R1) A.2 说试验规划应按顺序推进；本章把流程描述为顺序的七步，但它可以针对每个试验调整，<strong>允许迭代、细化、调整，允许从某一步反馈到前一步</strong>。</li>
+</ol>
+<p>第二点是这一章最容易被误读的地方。「七步」不是七个必须一次通过的关卡，而是一张<strong>有回路的检查表</strong>。真正的工作里，第 5 步发现设计不可行、退回第 1 步改目标，是常态而不是失败。</p>
+<hr />
+<h2 id="案例-mdd-全流程一页纸">案例　MDD 全流程一页纸</h2>
+<p>这个案例是<strong>教学整理</strong>：把原书分散在 3.3.1、3.4.1、3.5.1、3.6.1、3.7.1、3.8.1 各节的 MDD 内容按七步串起来，方便看一条估计目标是怎么长出来的。所有内容均来自原书，未添加数值。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>步骤</th>
+  <th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 试验目标</td>
+  <td>评估 X 药对比安慰剂，在 MDD 患者中作为单药治疗给予时，在短期症状减轻方面的优效性。</td>
+</tr>
+<tr>
+  <td>2 伴发事件</td>
+  <td>① 治疗中止；② 开始其他 MDD 药物治疗。</td>
+</tr>
+<tr>
+  <td>3 临床问题</td>
+  <td>对于有急性期药物单药治疗适应证的 MDD 患者，若无其他抗抑郁药物可用，被分配至 X 药单药治疗（对比安慰剂）在第 8 周时对抑郁严重程度的预期效应是什么？</td>
+</tr>
+<tr>
+  <td>4 估计目标</td>
+  <td>人群：确诊 MDD、当前重度发作、至少中度、有急性单药适应证。变量：HDRS-17 总分自基线至第 8 周变化。治疗：X 药单药与安慰剂，选定剂量与频率，不论是否中止，假设其他 MDD 药物不可用。伴发事件：中止→治疗策略；开始其他药物→假设策略。汇总：均值差。</td>
+</tr>
+<tr>
+  <td>5 设计</td>
+  <td>平行、双盲、安慰剂对照、随机化。中止后 HDRS 尽力收集；开始其他药物后 HDRS 主分析不用，但为其他目的仍计划收集。</td>
+</tr>
+<tr>
+  <td>6 分析</td>
+  <td>数据：所有随机化患者；用基线至第 8 周（含中止后），不用开始其他药物后；缺失=退出/漏访。主要：复制参照 MI + ANCOVA；间断缺失 MAR；未使用与单调缺失按「如安慰剂组」假定。敏感性：跃至参照 MI。决策：第 8 周单侧 p 值。补充：两事件均复合，第 8 周应答率差。</td>
+</tr>
+<tr>
+  <td>7 记录</td>
+  <td>方案写主要估计目标与临床问题；SAP 写假定与缺失处理；报告覆盖全部估计目标。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读这张表时注意三件事</strong>：</p>
+<ol>
+<li><strong>每一步都在给下一步提供输入，也在给上一步提要求。</strong> 例如第 5 步发现「开始其他药物后的数据主分析不用」，这直接决定了第 6 步的数据处理；而第 6 步要算「未使用数据」的假定，又要求第 5 步把事件日期收集下来。</li>
+<li><strong>两种策略在第 4 步被写进了治疗要素</strong>，第 6 步又分别落到数据处理与假定上。同一件事在不同层次出现，不是重复，而是不同粒度的表达。</li>
+<li><strong>补充估计目标换的是问题</strong>：主估计目标是「均值差（假设无其他药物可用）」，补充是「应答率差（两事件都算失败）」。两者都合法，回答的不是同一个问题。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 3.1　七步的顺序</div>
+<p>为什么「识别伴发事件」排在「提出临床问题」之前？如果反过来先写问题、再找事件，会出什么问题？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>因为临床问题的措辞取决于「有哪些岔路需要交代」。先知道伴发事件，才能把「不论是否停药」「假设其他药物不可用」这类限定写进问题；否则问题容易写成「评估 X 的疗效」这种什么都没说清的句子。</p>
+<p>反过来做的典型后果：问题在方案会上通过了，等到写 SAP 时才发现「停药后的数据用不用」没有答案；这时要么临时补一个策略（事后选择），要么把问题改小（但方案已经定稿）。原书把识别事件放在第 2 步、问题放在第 3 步，正是为了避免这种返工。</p>
+<p>当然，流程允许迭代：写问题时可能发现漏了某个事件，回到第 2 步补上。顺序是默认路径，不是禁令。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.2　从决策倒推目标</div>
+<p>同一个抗抑郁药试验，如果主要干系人分别是（a）监管机构、（b）支付方，试验目标会不会不同？各写一句，并指出差异落在四个最低要素的哪一个。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（a）监管机构</strong>：评估 X 药对比安慰剂在 MDD 患者中作为单药治疗时短期症状减轻的优效性。需要证明的是<strong>优效性</strong>，关注短期（第 8 周）——因为这是注册所需。</p>
+<p><strong>（b）支付方</strong>：评估 X 药对比一种成熟抗抑郁药在 MDD 患者中长期（例如 12 个月）功能改善与复发预防上的效果。需要证明的可能是<strong>非劣效或更优</strong>，对照是成熟药物而非安慰剂，时间跨度更长，变量可能从症状量表换成功能或复发。</p>
+<p><strong>差异落在</strong>：被比较的治疗方案（安慰剂 vs 成熟药）、感兴趣变量（短期症状 vs 长期功能／复发）、需要证明什么（优效 vs 非劣效／优效）；目标人群可能相同。</p>
+<p>这说明「试验目标」不是一个客观给定的东西，而是相对于干系人的决策而言的。原书在 3.3 节用四个干系人的例子正是要说明这一点。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.3　0.2% 的例子</div>
+<p>原书说，如果只有 0.2% 的患者预期会加用某种额外药物，这个伴发事件可能不必写进临床问题。请说明这个判断的依据是什么，并给出一个「频率同样低但仍必须处理」的反例。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>依据</strong>：判断标准是「是否会对治疗效应产生有意义的影响」，频率只是输入之一。0.2% 的事件对整体估计的影响很小，写进问题只会让问题变长、变难懂，而不会改变结论。</p>
+<p><strong>反例</strong>：死亡。在非致死性疾病试验中死亡率可能远低于 0.2%，但死亡一旦发生，该患者之后的结局就<strong>不存在</strong>了——这不是「影响很小」，而是「变量对该患者无定义」。原书 3.4 节明确说：只要死亡不是变量的组成部分，它就始终是潜在伴发事件。团队可以记录「本试验不预期死亡」，但不能因为罕见就不预设处理方式。</p>
+<p>另一个反例：某个频率低但一旦发生就完全改变结局含义的事件（例如需要换用另一类机制不同的药）。频率低不等于可以不处理；要看的是影响的性质，不只是大小。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.4　写一条估计目标</div>
+<p>用五要素写出 MDD 案例的估计目标，然后检查：人群是不是写成了分析集？变量是不是写成了汇总度量？汇总里有没有混进估计方法？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>人群</strong>：诊断为 MDD、当前处于重度抑郁发作、症状至少中度、有急性药物单药治疗适应证的患者。<em>检查</em>：不是「所有随机化患者」——那是分析集。</p>
+<p><strong>变量</strong>：HDRS 17 项版总分自基线至第 8 周的变化值。<em>检查</em>：不是「HDRS 应答率」——那是汇总。</p>
+<p><strong>治疗</strong>：单药 X 药与安慰剂，按选定剂量与频率给予，不论是否中止治疗，并假设其他 MDD 药物治疗不可用。</p>
+<p><strong>伴发事件</strong>：治疗中止 → 治疗策略；开始其他 MDD 药物 → 假设策略。</p>
+<p><strong>汇总</strong>：X 药与安慰剂之间的均值差。<em>检查</em>：没有写「用 ANCOVA 估计」——那是估计方法，属于第 6 步。</p>
+<p>如果三处检查有一处不过，说明这一层和下一层混了。原书 3.6 节对每一格都给了边界，值得对照。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.5　重叠事件的优先级</div>
+<p>患者先开始另一种抗抑郁药（假设策略），后停用研究药物（治疗策略），第 8 周仍有 HDRS 评分。这个评分在主分析里用不用？为什么必须先规定优先级？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>不用。</strong>按原书 MDD 案例的设定，开始其他 MDD 药物之后收集的结局值不进入主分析（假设策略）；这个评分发生在该事件之后，所以不用。</p>
+<p><strong>为什么必须先规定优先级</strong>：如果反过来让治疗策略优先，那么「停药之后的数据仍要用」，这个评分就会进入分析。同一份数据、同一条估计目标，因为优先级不同，得到两个不同的分析集与两个不同的估计值。原书要求把优先顺序写进估计目标定义，正是为了消除这种歧义。</p>
+<p>原书还给了一个倾向：复合变量策略的优先级很可能高于治疗策略或假设策略。理由是复合策略把事件写进了变量定义，它决定了「这个患者的结局是什么」，逻辑上先于「用哪些数据」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.6　四种数据身份</div>
+<p>判断下列数据点属于「使用了」「未使用」「缺失」还是「本不存在」，并说明依据。</p>
+<p>（a）患者停药后第 8 周的评分；（b）患者开始其他 MDD 药物后第 8 周的评分；（c）患者撤回同意后缺失的第 8 周评分；（d）患者第 7 周死亡后本应存在的第 8 周评分。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（a）使用了。</strong>治疗策略要求纳入中止之后的观测。</p>
+<p><strong>（b）未使用。</strong>数据可能已经收集，但因假设策略不进入主分析。注意「未使用」不等于「没收集」。</p>
+<p><strong>（c）缺失。</strong>本应有用但未收集；需要缺失假定与敏感性分析。</p>
+<p><strong>（d）本不存在。</strong>死亡之后没有 HDRS，不是「没测到」，而是「没有这个东西」。不能像缺失那样填补——填补它等于假设死者还有抑郁评分。</p>
+<p>这四类的处理方式不同：使用了→进分析；未使用→可能进其他分析但不进主分析；缺失→建模＋敏感性；不存在→不填补，且要在估计目标层面处理（例如复合策略把死亡记为事件）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.7　可行性改变估计目标</div>
+<p>原书说「设计的可行性会影响估计目标」，并举了「只允许一种补救药」的例子。请说明：这个限制改变了五要素中的哪一格？团队应该怎么记录这个变化？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>改变了治疗要素</strong>（允许的补救用药），也可能间接影响伴发事件的策略——如果真实世界允许多种补救，而试验只允许一种，那么「使用其他补救药」在试验里可能变成一个不同的伴发事件（例如「使用方案外药物」）。</p>
+<p><strong>记录方式</strong>：在治疗要素里写明「允许的补救用药为 X」，并在估计目标的论证里说明这个限制的理由（例如多地区可及性）。如果这个限制使估计目标偏离了真正关心的问题，应当同时说明偏离的程度，或者定义补充估计目标来覆盖更广的情形。</p>
+<p>关键是不要把限制藏起来。悄悄限制、却仍宣称原来的估计目标，是这一章最想防止的事。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.8　敏感性分析的规定</div>
+<p>MDD 案例的敏感性分析只把复制参照换成跃至参照，其余步骤不变。这个做法符合「一次只改一项假定」吗？如果同时把分析集从「所有随机化」改成「符合方案」，会怎样？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>符合。</strong>填补方法是唯一改变的元素；分析模型（ANCOVA）、分析集、决策规则都不变。这样结果若不同，可以归因于填补假定的变化。</p>
+<p><strong>若同时改分析集</strong>：分析集改变往往意味着目标人群改变（符合方案集排除了不依从者），这就不是同一个估计目标了；再加上填补方法的改变，结果不同时无法判断是「假定变了」还是「人群变了」。这违反原书「一次只压力检验一项假定」的要求，也越过了敏感性分析与补充分析的边界。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.9　该用哪种语言</div>
+<p>原书说跨职能讨论应避免统计术语，但在方案里要使用精确术语。请解释这两个要求为什么不矛盾，并给出一个把「假设策略」翻译成临床语言的说法。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>不矛盾</strong>：两个场合的目标不同。跨职能讨论的目标是让临床、运营、注册的人贡献信息并理解问题；术语在这里会制造门槛，让最了解患者旅程的人退出对话。方案的目标是让审阅者能唯一地还原出估计目标；这时术语提供精确性。</p>
+<p><strong>翻译示例</strong>：「假设策略」→「我们想知道的是：如果当时没有其他抗抑郁药可用，单用 X 药会怎样。」这句话临床医师一听就懂，而且它精确地对应「设想一个其他药物不可获得的情形」。</p>
+<p>反过来，如果对临床同事说「这里我们用 hypothetical strategy」，对方可能点头但心里想的是「假设病人会好起来」——完全不同的意思。术语的歧义在跨职能场合会被放大。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.10　找出一处不一致</div>
+<p>原书 3.7.1 与 3.8.1 两次引用「3.6.6 节所定义的估计目标」，但本章案例小节编号是 3.6.1。这说明什么？在引用原书时应该怎么处理？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>说明这是原书的<strong>交叉引用编号错误</strong>：全章没有 3.6.6，案例小节是 3.6.1（印刷页 37）。内容本身没有问题，两处引用的都是 MDD 估计目标。</p>
+<p><strong>处理方式</strong>：如实记录，不替原书改正文；在教程中按实际小节 3.6.1 引用，并注明原书写作 3.6.6。这与第 2 章 A1 数值不一致的处理原则相同——记录差异，让读者知道用的是哪个来源。</p>
+<p>这类错误也提醒一件事：交叉引用是文档里最容易出错、又最难被读者发现的部分。写方案时如果引用「见第 X 节」，最好在定稿前逐条核对。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估计目标思维流程</td>
+  <td>estimand thinking process</td>
+  <td>ICH E9(R1) 培训材料中的七步流程</td>
+</tr>
+<tr>
+  <td>干系人</td>
+  <td>stakeholder</td>
+  <td>要拿试验结果作决定的人：监管、申办方、支付方、医师、患者</td>
+</tr>
+<tr>
+  <td>试验目标</td>
+  <td>trial objective</td>
+  <td>说明需要证明什么以支持干系人决策</td>
+</tr>
+<tr>
+  <td>目标产品特性</td>
+  <td>target product profile (TPP)</td>
+  <td>目标产品期望具备的特征，含预期用途、人群、安全性与有效性</td>
+</tr>
+<tr>
+  <td>患者旅程</td>
+  <td>patient journey</td>
+  <td>从入组到终点期间患者可能经历的事件路径</td>
+</tr>
+<tr>
+  <td>临床问题</td>
+  <td>clinical question of interest</td>
+  <td>用自然语言表述的、与估计目标配对的问题</td>
+</tr>
+<tr>
+  <td>归并</td>
+  <td>consolidation</td>
+  <td>把多种伴发事件合并为更少的类别</td>
+</tr>
+<tr>
+  <td>优先级</td>
+  <td>priority order</td>
+  <td>重叠伴发事件所用策略的先后次序</td>
+</tr>
+<tr>
+  <td>分析集</td>
+  <td>analysis set</td>
+  <td>用于分析的患者集合，如所有随机化患者</td>
+</tr>
+<tr>
+  <td>未使用的数据</td>
+  <td>data not used</td>
+  <td>已收集但因策略不进入分析的数据</td>
+</tr>
+<tr>
+  <td>缺失数据</td>
+  <td>missing data</td>
+  <td>本应有用但未收集的数据</td>
+</tr>
+<tr>
+  <td>本不存在的数据</td>
+  <td>data not existing</td>
+  <td>终点事件之后不存在的数据</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>copy reference (CR)</td>
+  <td>用对照组的观测复制到试验组以填补</td>
+</tr>
+<tr>
+  <td>跃至参照组</td>
+  <td>jump to reference (J2R)</td>
+  <td>比自身组均值更差者，填补为比对照组均值更差</td>
+</tr>
+<tr>
+  <td>转折点分析</td>
+  <td>tipping point analysis</td>
+  <td>寻找使结论翻转的假定偏离程度</td>
+</tr>
+<tr>
+  <td>随机退出设计</td>
+  <td>randomized withdrawal design</td>
+  <td>稳定应答者随机继续治疗或改安慰剂</td>
+</tr>
+<tr>
+  <td>决策分析</td>
+  <td>analysis for decision-making</td>
+  <td>提供优效／非劣效／等效判定的分析</td>
+</tr>
+<tr>
+  <td>多学科协作</td>
+  <td>multidisciplinary collaboration</td>
+  <td>临床、统计、注册、运营等共同参与</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把分析集当人群。</strong> 「所有随机化患者」是第 6 步的数据处理，不是第 4 步的人群要素。写进人群，估计目标就失去了外推对象。</li>
+<li><strong>在估计目标里写估计方法。</strong> 「用 ANCOVA 估计的均值差」把「怎么估」塞进了「估什么」。估计目标定义不应包含数据处理程序或分析规定。</li>
+<li><strong>把「未使用」当成「缺失」。</strong> 假设策略下事件后的数据可能已经收集，只是不用；把它当缺失去填补，会凭空造出一个不该进入分析的数。</li>
+<li><strong>把「本不存在」当成「缺失」。</strong> 死亡之后没有 HDRS。填补它等于假设死者还有评分。</li>
+<li><strong>先写问题、后找事件。</strong> 顺序反了，问题往往写成「评估 X 的疗效」，事件在分析阶段才冒出来，导致事后补策略。</li>
+<li><strong>列出所有可能的事件。</strong> 估计目标会变得无法阅读；只保留相关的，并说明为什么不列其他事件。</li>
+<li><strong>因为事件罕见就不预设策略。</strong> 死亡可以罕见，但它使结局不存在；团队应记录「为什么不预期」或写明处理方式，而不是沉默。</li>
+<li><strong>重叠事件不写优先级。</strong> 同一份数据可以读出两个分析集，估计值不同。</li>
+<li><strong>敏感性分析同时改多项。</strong> 结果不同无法归因；原书要求一次只压力检验一项假定。</li>
+<li><strong>把补充分析当敏感性分析。</strong> 判据是估计目标有没有变；变了就是补充。</li>
+<li><strong>忘记收集伴发事件的日期。</strong> 没有日期就分不清哪些观测在事件之前，策略无法执行。</li>
+<li><strong>跨职能讨论堆术语。</strong> 会让最了解患者旅程的人退出对话；术语留给方案与 SAP。</li>
+<li><strong>把案例里的估计量当成推荐方法。</strong> 原书明确声明 MDD 案例的估计量只是示例。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能按顺序说出七步流程，并解释为什么识别伴发事件在提出临床问题之前。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出试验目标的四个最低要素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从干系人的决策倒推试验目标，并举例说明不同干系人会让目标不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出识别伴发事件由谁牵头、需要哪些职能提供输入。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「归并」的目的，以及为什么只纳入相关事件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出死亡为什么始终是潜在伴发事件，以及非致死性疾病试验里该怎么记录。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用自然语言写出 MDD 案例的临床问题，并指出它隐含了哪两种策略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出临床问题为什么可以不写人群层面汇总，而估计目标必须写。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能按五要素写出 MDD 的估计目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出「人群写成分析集」「变量写成汇总」「汇总写成方法」三类错误。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释两种策略为什么可以写进治疗要素而不单列。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出重叠伴发事件为什么必须规定优先级，以及原书给的倾向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分使用了／未使用／缺失／本不存在四类数据。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明治疗策略与其他策略在数据收集要求上的差别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出「不用于主分析 ≠ 不收集」的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出主要估计量规定要包含哪三方面的假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明敏感性估计量与主要估计量的关系，以及「一次只改一项」的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释决策分析与人群层面汇总为什么可能不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出补充估计目标的两种常见形式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出五种策略各自对估计量的主要影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 MDD 案例的主要估计量与敏感性分析（复制参照 vs 跃至参照）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出记录阶段方案、SAP、报告各自要写什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释跨职能讨论与方案写作为什么要用两种语言。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出原书 3.6.6 交叉引用错误，并说明引用时怎么处理。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="04-documentation.html">第 4 章　估计目标的记录与结果报告</a> —— 本章第 7 步只说了「要记录」，下一章展开「记在哪里、写成什么样」：方案、SAP、分析数据集、CSR 与申报资料里各自的写法，以及怎么让定义与报告一一对上。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="02-estimands.html"><span>上一章</span>2 · 估计目标与估计量</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="04-documentation.html"><span>下一章</span>4 · 记录与报告</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

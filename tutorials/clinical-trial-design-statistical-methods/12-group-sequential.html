@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章　成组序贯设计 · 临床试验设计的统计方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/ctdsm.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">临</span>
+    <span class="brand-text">临床试验设计的统计方法<small>尹国圣、石昊伦 · 高等教育出版社 2018 · 中文原著逐章教程</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　设计与方法 · 第 12 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#单元一-经典成组序贯-12-1">单元一　经典成组序贯（12.1）</a><a class="toc-l3" href="#12-1-1-多重检验-为什么-alpha-会膨胀">12.1.1 多重检验：为什么 $\alpha$ 会膨胀</a><a class="toc-l3" href="#12-1-1-续-holm-与-hochberg-只在能一次拿到全部-p-值时可用">12.1.1（续）　Holm 与 Hochberg：只在能一次拿到全部 $p$ 值时可用</a><a class="toc-l3" href="#12-1-2-12-1-3-pocock-与-o-brien-fleming">12.1.2–12.1.3 Pocock 与 O'Brien–Fleming</a><a class="toc-l3" href="#12-1-4-信息累积与渐近分布">12.1.4 信息累积与渐近分布</a><a class="toc-l3" href="#12-1-5-临界常量与-12-1-6-样本量与扩充倍数">12.1.5 临界常量与 12.1.6 样本量与扩充倍数</a><a class="toc-l3" href="#12-1-7-无效性停止-futility">12.1.7 无效性停止（futility）</a><a class="toc-l3" href="#12-1-8-重复置信区间">12.1.8 重复置信区间</a><a class="toc-l2" href="#单元二-贝叶斯设计与第一类错误率-12-2-12-3">单元二　贝叶斯设计与第一类错误率（12.2–12.3）</a><a class="toc-l3" href="#12-2-贝叶斯随机化试验">12.2 贝叶斯随机化试验</a><a class="toc-l3" href="#12-3-贝叶斯设计第一类错误率">12.3 贝叶斯设计第一类错误率</a><a class="toc-l2" href="#单元三-决策论与适应性成组序贯-12-4-12-5">单元三　决策论与适应性成组序贯（12.4–12.5）</a><a class="toc-l3" href="#12-4-决策论成组序贯">12.4 决策论成组序贯</a><a class="toc-l3" href="#12-5-贝叶斯适应性成组序贯">12.5 贝叶斯适应性成组序贯</a><a class="toc-l2" href="#12-6-小结-教学补充表">12.6 小结（教学补充表）</a><a class="toc-l2" href="#交互演示-图-12-1-pocock-vs-o-brien-fleming-边界">交互演示：图 12.1　Pocock vs O'Brien–Fleming 边界</a><a class="toc-l2" href="#交互演示-图-12-2-用-1-96-反复看-alpha-膨胀多快">交互演示：图 12.2　用 1.96 反复看，$\alpha$ 膨胀多快</a><a class="toc-l2" href="#交互演示-图-12-3-alpha-消耗函数">交互演示：图 12.3　$\alpha$ 消耗函数</a><a class="toc-l2" href="#交互演示-图-12-4-重复置信区间与无效性边界">交互演示：图 12.4　重复置信区间与无效性边界</a><a class="toc-l2" href="#案例">案例</a><a class="toc-l2" href="#原书例题精讲">原书例题精讲</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复现记录">复现记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#延伸阅读">延伸阅读</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　设计与方法</div>
+      <h1>第 12 章　成组序贯设计</h1>
+      <p class="subtitle">多重检验、Pocock 与 O'Brien-Fleming、临界常量与样本量膨胀、无效性边界、重复置信区间、贝叶斯成组序贯与决策论</p>
+    </div>
+
+    <blockquote>
+<p><strong>一句话地图</strong>：第 11 章把样本量 $n$ 定死、只在最后检验一次；但伦理与效率都要求「中途看一眼」——疗效特别好就早停宣布成功，明显无效就早停止损。问题是<strong>每多看一次数据，$\alpha$ 就膨胀一次</strong>。本章把「多次检验」放进 Brownian 运动的信息分数框架，给出 Pocock、O'Brien–Fleming 两类边界、$\alpha$ 消耗函数、样本量膨胀、无效性边界与重复置信区间；再转向贝叶斯与决策论视角，最后接上适应性成组序贯。37 页，与第 2、10 章并列为最长章之一，同一讲内分四个学习单元。先修：第 1 讲正态分布/检验、第 11 讲样本量、第 2 讲后验与决策论。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>解释「多次看数据」为什么使第一类错误率从 0.05 膨胀，并定量说明 $K=2$ 时约到 0.083；</li>
+<li>写出信息分数 $t_k=\mathcal I_k/\mathcal I_K$ 与 $Z(t_k)$ 的独立增量结构；</li>
+<li>推导 $\mathrm{Cov}(Z(t_j),Z(t_k))=\sqrt{t_j/t_k}$ 并说明它为何让边界可校准；</li>
+<li>区分 Pocock 恒定界值与 O'Brien–Fleming 递减界值 $c_k=c/\sqrt{t_k}$，说出各自早停代价；</li>
+<li>写出 $\alpha$ 消耗函数并解释「按信息花 $\alpha$」而非「按次数花 $\alpha$」；</li>
+<li>说明样本量膨胀因子从哪来、与最大样本量的关系；</li>
+<li>区分绑定/非绑定无效性边界，说明为什么非绑定更保守；</li>
+<li>解释重复置信区间如何与序贯边界配套，避免用朴素 CI 报结论；</li>
+<li>说明贝叶斯序贯设计为何仍要核算频率 $\alpha$（12.3）、以及决策论与适应性序贯的差别；</li>
+<li>用模拟校准 Pocock / OF 常数并复现 $\alpha$ 膨胀与消耗曲线；</li>
+<li>复现本讲的错误率模拟、边界校准与膨胀因子。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪补</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>正态检验 / $\alpha$</td>
+  <td>第 1 讲 1.6.3</td>
+  <td>$|Z|&gt;1.96$ 拒绝，单次 $\alpha=0.05$</td>
+</tr>
+<tr>
+  <td>样本量与信息</td>
+  <td>第 11 讲 11.4–11.6</td>
+  <td>信息 $\mathcal I\propto n$ 或事件数 $D$</td>
+</tr>
+<tr>
+  <td>后验 / 贝叶斯因子</td>
+  <td>第 2 讲 2.6、2.7</td>
+  <td>贝叶斯停止量</td>
+</tr>
+<tr>
+  <td>决策论 / 损失</td>
+  <td>第 2 讲 2.11</td>
+  <td>后验期望损失最小化</td>
+</tr>
+<tr>
+  <td>适应性随机化</td>
+  <td>第 6 讲 6.11</td>
+  <td>改分配会再添一层 $\alpha$ 风险</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>先修补课（约 12 行）</strong>：把试验按信息累积切成 $K$ 次期中分析。第 $k$ 次的信息分数 $t_k=\mathcal I_k/\mathcal I_K\in(0,1]$，$\mathcal I_K$ 是第 11 章定下的「满信息」（如总事件数 $D$ 或 $1/\se^2$）。标准化统计量 $Z(t_k)=\hat\theta(t_k)\sqrt{\mathcal I_k}$。若 $\hat\theta$ 的增量独立（得分函数/Brownian 运动结构），则</p>
+</blockquote>
+<div class="formula">$$
+&gt; Z(t_k)=\frac{B(t_k)}{\sqrt{t_k}},\qquad \mathrm{Cov}\big(Z(t_j),Z(t_k)\big)=\sqrt{\frac{t_j}{t_k}}\quad(j\le k).
+&gt; $$</div>
+<blockquote>
+<p>于是「任一次 $|Z(t_k)|$ 越过界」的概率可以精确算或模拟校准。<strong>核心结论</strong>：不能用固定的 1.96 连续看 $K$ 次；必须把界值整体抬高或前紧后松，使<strong>整体</strong> $\alpha$ 仍为 0.05。第 13 章会用组合检验给「改设计也保 $\alpha$」的另一条路，本章先把固定边界这条路走完。</p>
+</blockquote>
+<hr />
+<h2 id="单元一-经典成组序贯-12-1">单元一　经典成组序贯（12.1）</h2>
+<blockquote>
+<p><strong>阅读层级</strong>：主线必读（12.1.1–12.1.3、12.1.6–12.1.8）；推导选读（12.1.4–12.1.5 的 Brownian 与临界常量推导）。原书印刷页 277–298（PDF 291–312）。</p>
+</blockquote>
+<h3 id="12-1-1-多重检验-为什么-alpha-会膨胀">12.1.1 多重检验：为什么 $\alpha$ 会膨胀</h3>
+<p>设 $H_0$ 为真，每次看都算一个 $Z_k$，只要<strong>任一次</strong> $|Z_k|&gt;c$ 就拒绝。$K$ 次检验的并集概率</p>
+<div class="formula">$$
+\alpha_K=\Pr\Big(\bigcup_{k=1}^K\{|Z_k|&gt;c\}\Big)&gt;\Pr(|Z_K|&gt;c)=\alpha.
+$$</div>
+<blockquote>
+<p><strong>教学补充推导（原书未展开）</strong>：$K=2$、等信息、$c=1.96$ 时，若两次统计量独立（极端参照），$\alpha_2=1-(1-0.05)^2=0.0975$；真实序贯里 $Z_1,Z_2$ 正相关（$\mathrm{Corr}=\sqrt{1/2}=0.707$），用二维正态算得约 <strong>0.083</strong>（见 <code>code/chapter-12.R</code> 第 1 节与图 12.2）。相关性让膨胀比独立情形小，但<strong>远未消失</strong>。$K=5$ 时约 0.14，$K=10$ 时约 0.19——「想看就看」会把假阳性翻近四倍。
+<strong>边界</strong>：这里的「看」必须是<strong>预先写进方案的期中分析</strong>；事后按数据挑时点看，等价于无穷次看，$\alpha$ 无法控制。</p>
+</blockquote>
+<h3 id="12-1-1-续-holm-与-hochberg-只在能一次拿到全部-p-值时可用">12.1.1（续）　Holm 与 Hochberg：只在能一次拿到全部 $p$ 值时可用</h3>
+<p>原书在进入序贯边界前，先交代一般多重检验的两件工具。<strong>Bonferroni 校正</strong>把整体 $\alpha$ 平均分给 $K$ 个检验，每个用 $\alpha/K$；它控制整体错误率，但通常偏保守。<strong>Holm（1979）逐步递减</strong>略松：先把 $p$ 值升序排列 $p_{(1)}\le\cdots\le p_{(K)}$，第 $j$ 步把 $p_{(j)}$ 与 $\alpha/(K-j+1)$ 比较；一旦某步不能拒绝，就停止并接受该假设及其后所有假设。<strong>Hochberg（1988）逐步递增</strong>方向相反：从最大的 $p_{(K)}$ 开始，第 $j$ 步把 $p_{(K-j+1)}$ 与 $\alpha/j$ 比较；一旦某步不能拒绝，就停止并接受该假设及其后所有（更小的）假设。</p>
+<blockquote>
+<p><strong>教学补充</strong>：Holm 在任意相关结构下都能控制整体 $\alpha$；Hochberg 需要检验统计量满足一定的正相关条件（联合正态、同向单侧检验等），但功效通常更高。两者的共同前提是<strong>同时拥有全部 $K$ 个 $p$ 值</strong>再排序。成组序贯恰恰是「看一次、算一个 $p$、立刻决定继续还是停」，未来的 $p$ 值还不存在，所以不能直接套用；这正是需要下一节 $\alpha$ 消耗函数的原因。</p>
+<p><strong>小例子（教学构造）</strong>：$K=4$、$\alpha=0.05$，$p=(0.001,0.020,0.030,0.040)$。Holm 第一步 $0.001&lt;0.0125$ 拒绝，第二步 $0.020&gt;0.0167$ 停止，只拒绝第一个；Hochberg 从 $0.040&lt;0.05$ 开始，四步都通过，四个全拒绝。同一组数据，Hochberg 更「敢」，代价是额外的相关结构假设。</p>
+</blockquote>
+<h3 id="12-1-2-12-1-3-pocock-与-o-brien-fleming">12.1.2–12.1.3 Pocock 与 O'Brien–Fleming</h3>
+<p>两类经典边界（整体 $\alpha=0.05$，双侧）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>界值</th>
+  <th>形状</th>
+  <th>早停</th>
+  <th>最大样本量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Pocock</strong></td>
+  <td>$c_k\equiv c_P$（常数，$K=5$ 时约 2.41）</td>
+  <td>水平线</td>
+  <td>早期较易停</td>
+  <td>略大</td>
+</tr>
+<tr>
+  <td><strong>O'Brien–Fleming (OF)</strong></td>
+  <td>$c_k=c_{\mathrm{OF}}/\sqrt{t_k}$</td>
+  <td>前期极高、末期约 2.04</td>
+  <td>早期极难停</td>
+  <td>接近固定设计</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充推导（原书未展开）</strong>：OF 界值 $c_k=c/\sqrt{t_k}$ 来自「保持不变的名义 $p$ 值门槛在信息尺度上等价」——$Z_k&gt;c/\sqrt{t_k}$ 等价于 $B(t_k)&gt;c$ 的<strong>Brownian 首达边界</strong>，即「累积得分必须越过一条水平线」；信息少时 $Z_k$ 要非常大才能越过，故前期保守。<strong>Pocock</strong> 则让每次名义 $\alpha$ 相同（常数 $c_P$）。两者都要靠<strong>模拟/数值积分</strong>把 $c$ 校准到整体 $\alpha$；图 12.1 用独立增量 + 二分法在浏览器里实时校准，不预填原书常数。</p>
+</blockquote>
+<p><strong>原书表 12.1–12.2 的读法（印刷页 281–282）</strong>。$K=5$、双侧 $\alpha=0.05$ 时，Pocock 常数 $c_{\mathrm{Po}}=2.413$，OF 末期常数 $c_{\mathrm{OF}}(5,0.05)=2.040$；OF 的首期界值是 $2.040\sqrt5=4.56$。随着 $K$ 从 1 增到 5，Pocock 常数从 1.960 升到 2.413；OF 末期只从 1.960 升到 2.040，但首期从 1.960 升到 4.56。<strong>这正是两种设计的性格</strong>：Pocock 把「多看」的代价平摊到每次，OF 把代价几乎全压在早期。$K$ 越大，两者差异越明显；$K=10$ 时 Pocock 为 2.555，OF 末期为 2.087、首期为 $2.087\sqrt{10}=6.60$。</p>
+<p><strong>Wang–Tsiatis 族（印刷页 282–283）</strong>。原书用形状参数 $\gamma$ 把两类设计统一起来。第 $k$ 次分析的界值写成</p>
+<div class="formula">$$
+c_{\mathrm{WT}}(k,\alpha,\gamma)=c_{\mathrm{WT}}(K,\alpha,\gamma)\left(\frac{k}{K}\right)^{\gamma-1/2},\qquad 0\le\gamma\le\frac12 .
+$$</div>
+<p>当 $\gamma=1/2$ 时指数为 0，界值恒定，就是 Pocock；当 $\gamma=0$ 时指数为 $-1/2$，即 $c(K)\sqrt{K/k}$，就是 OF；介于两者之间则得到折中的边界。原书表 12.3 给 $\alpha=0.05$、$K=5$ 时：$\gamma=0.1$ 的末期常数为 2.068，$\gamma=0.25$ 为 2.136，$\gamma=0.4$ 为 2.267；$\gamma$ 越大，越接近 Pocock 的 2.413。<strong>边界</strong>：$\gamma$ 必须在揭盲前写进方案，不能看到期中数据后再挑一个「好看的 $\gamma$」。</p>
+<h3 id="12-1-4-信息累积与渐近分布">12.1.4 信息累积与渐近分布</h3>
+<p><strong>教学补充推导</strong>：设增量 $Y_i=Z(t_i)\sqrt{t_i}-Z(t_{i-1})\sqrt{t_{i-1}}\sim\mathrm{N}(0,t_i-t_{i-1})$ 独立（$B(t)$ 的独立增量）。于是 $Z(t_k)=\sum_{i\le k}Y_i/\sqrt{t_k}$，</p>
+<div class="formula">$$
+\mathrm{Cov}\big(Z(t_j),Z(t_k)\big)=\frac{\var(B(t_j))}{\sqrt{t_jt_k}}=\frac{t_j}{\sqrt{t_jt_k}}=\sqrt{\frac{t_j}{t_k}}.
+$$</div>
+<p>等信息的 $t_k=k/K$ 时，取 $S_k=\sum_{i\le k}\varepsilon_i$（$\varepsilon_i$ iid 标准正态），则 $Z_k=S_k/\sqrt k$，$\mathrm{Corr}(Z_j,Z_k)=\sqrt{j/k}$——这就是 <code>code/chapter-12.R</code> 与图 12.1 的模拟生成器。<strong>边界</strong>：该结构依赖「独立增量 + 信息按预设累积」；若中期改了样本量或入组标准，见 12.5 与第 13 章。</p>
+<p><strong>原书公式 (12.3) 的完整写法</strong>。记 $\mathcal I_k=[\mathrm{Var}(\hat\theta_k)]^{-1}$ 为第 $k$ 次分析时的 Fisher 信息，则</p>
+<div class="formula">$$
+Z(t_k)=\hat\theta_k\sqrt{\mathcal I_k}\sim\mathrm N\!\left(\theta\sqrt{\mathcal I_k},1\right),\qquad
+\mathrm{Cov}\{Z(t_j),Z(t_k)\}=\sqrt{\frac{\mathcal I_j}{\mathcal I_k}}=\sqrt{\frac{t_j}{t_k}}\quad(j\le k).
+$$</div>
+<p>引入漂移参数 $\eta=\theta\sqrt{\mathcal I_K}$ 与 $W(t_k)=\sqrt{t_k}Z(t_k)$，就得到</p>
+<div class="formula">$$
+W(t_k)\sim\mathrm N(\eta t_k,t_k),\qquad \mathrm{Cov}\{W(t_j),W(t_k)\}=t_j\quad(j\le k),
+$$</div>
+<p>且 $W(t_k)-W(t_{k-1})$ 与 $W(t_1),\dots,W(t_{k-1})$ 独立。<strong>这就是「独立增量」的全部内容</strong>：所有边界计算、样本量公式与重复 CI 都建立在这一条上。对生存终点，$\mathcal I_k$ 由累积事件数 $D_k$ 决定，而不是入组人数 $N_k$；因此「信息分数」应按事件数算，不能按日历时间或入组数算。若把 $t$ 算错，后面所有界值都会错位。</p>
+<h3 id="12-1-5-临界常量与-12-1-6-样本量与扩充倍数">12.1.5 临界常量与 12.1.6 样本量与扩充倍数</h3>
+<p>给定 $K$、$t_k$、边界形状与整体 $\alpha$，用二分法解 $c$ 使 $\Pr(\text{任一次越界}\mid H_0)=\alpha$。原书进一步把边界写成 <strong>Lan–DeMets $\alpha$ 消耗函数</strong>：预先指定单调递增的 $\alpha(t)$，满足 $\alpha(0)=0$、$\alpha(1)=\alpha$，再递推解出各次界值</p>
+<div class="formula">$$
+\begin{aligned}
+\alpha(t_1)&amp;=\Pr\{|Z(t_1)|\ge c_1\mid H_0\},\\
+\alpha(t_k)-\alpha(t_{k-1})&amp;=\Pr\{|Z(t_1)|&lt;c_1,\dots,|Z(t_{k-1})|&lt;c_{k-1},|Z(t_k)|\ge c_k\mid H_0\},\quad k=2,\dots,K.
+\end{aligned}
+$$</div>
+<p>两类经典选择是</p>
+<div class="formula">$$
+\alpha_{\mathrm{Po}}(t)=\alpha\log[1+(e-1)t],\qquad
+\alpha_{\mathrm{OF}}(t)=2-2\Phi\!\left(\frac{z_{\alpha/2}}{\sqrt t}\right).
+$$</div>
+<p>前者对应 Pocock 的恒定界值，后者对应 OF 的前紧后松。<strong>关键不是公式长相，而是「按信息花 $\alpha$」</strong>：$t=0.4$ 时 OF 型只累计花掉约 3.9% 的整体 $\alpha$，到 $t=0.8$ 才花到 56.9%，最后 20% 信息花掉剩下的 43.1%。这与「每次花 $\alpha/K$」完全不同。消耗函数一旦写进方案，中途不能改；否则等于事后换规则。</p>
+<p><strong>样本量膨胀因子</strong>：因序贯设计可能早停，为达到同样的功效，最大信息 $\mathcal I_K$ 要乘</p>
+<div class="formula">$$
+R=\frac{\mathcal I_K^{\text{seq}}}{\mathcal I^{\text{fixed}}}&gt;1,
+$$</div>
+<p>Pocock 的 $R$ 较大，OF 较小。原书表 12.4（印刷页 290）给 $\alpha=0.05$、功效 80% 时：Pocock $K=2,3,4,5$ 分别为 1.11、1.17、1.20、1.23；OF 分别为 1.01、1.02、1.02、1.03。功效 90% 时 Pocock 为 1.10、1.15、1.18、1.21，OF 为 1.01、1.02、1.02、1.03；功效 95% 时 Pocock 为 1.09、1.14、1.17、1.19，OF 为 1.01、1.02、1.02、1.02。<strong>教学补充</strong>：$R$ 来自「早停会在 $H_1$ 下也提前消耗信息」，不是 $\alpha$ 校正的直接后果；方案里报的是<strong>最大样本量</strong> $n_{\max}=R\cdot n_{\text{fixed}}$ 与<strong>期望样本量</strong> $E[n]$（$H_1$ 下因早停小于 $n_{\max}$）。<strong>边界</strong>：报「省样本」时须说清是期望还是最大，不能把 $E[n|H_1]$ 当预算上限。</p>
+<p><strong>连续型与两分类型的显式公式</strong>（原书 12.1.6）。连续型、等分配、方差已知时，</p>
+<div class="formula">$$
+N_K=\frac{4\sigma^2(z_{\alpha/2}+z_\beta)^2}{\theta^2}\times\mathrm{IF};
+$$</div>
+<p>两分类型、有效率 $p_1,p_2$、差值 $\theta=p_1-p_2$ 时，</p>
+<div class="formula">$$
+N_K=\frac{2(z_{\alpha/2}+z_\beta)^2}{\theta^2}\big[p_1(1-p_1)+p_2(1-p_2)\big]\times\mathrm{IF}.
+$$</div>
+<p>两式都是「固定设计样本量 × IF」，区别只在方差项。<strong>常见错误</strong>：把 IF 当成 $\alpha$ 校正因子乘到界值上；IF 乘的是<strong>样本量/信息量</strong>，界值由 $\alpha$ 消耗函数另行决定，两者不能混用。</p>
+<h3 id="12-1-7-无效性停止-futility">12.1.7 无效性停止（futility）</h3>
+<p>除了疗效边界，还可设<strong>无效性边界</strong>：若期中趋势已不可能最终阳性，提前停。分两种：</p>
+<ul>
+<li><strong>绑定（binding）</strong>：方案规定「必须」在越过无效边界时停；因为它会<strong>减少</strong>拒绝 $H_0$ 的机会，校准 $\alpha$ 时可把它算进去（界值可略松）。</li>
+<li><strong>非绑定（non-binding）</strong>：无效边界只是建议，研究者可因安全性等理由继续；此时<strong>不能</strong>把「停」计入 $\alpha$ 校准，疗效界值须按「从不因无效而停」校准，故更保守。</li>
+</ul>
+<blockquote>
+<p><strong>领域共识</strong>：监管多偏好非绑定无效性边界——它把「$\alpha$ 承诺」与「临床判断」解耦；若用绑定边界，必须在方案里写死不可偏离。<strong>边界</strong>：无效性停止<strong>不保护</strong> $\alpha$ 膨胀，它只省 $H_0$ 下的样本；保护 $\alpha$ 的永远是疗效边界。</p>
+</blockquote>
+<p><strong>原书的构造算法（印刷页 290–291）</strong>。有效性边界与无效性边界要同时校准，使 $\alpha$ 和 $\beta$ 都按信息分数逐步耗尽。记第 $k$ 次分析的有效性界为 $u_k$、无效性界为 $l_k$，预先给定 $\alpha(t)$ 与 $\beta(t)$，并猜一个漂移参数 $\eta$：</p>
+<ol>
+<li>第 1 次分析解</li>
+</ol>
+<div class="formula">$$
+\alpha(t_1)=\Pr\{Z(t_1)\ge u_1\mid H_0\},\qquad
+\beta(t_1)=\Pr\{Z(t_1)\le l_1\mid H_1\};
+$$</div>
+<ol start="2">
+<li>对 $k=2,\dots,K$，解</li>
+</ol>
+<div class="formula">$$
+\begin{aligned}
+\alpha(t_k)-\alpha(t_{k-1})&amp;=\Pr\{l_1&lt;Z(t_1)&lt;u_1,\dots,l_{k-1}&lt;Z(t_{k-1})&lt;u_{k-1},Z(t_k)\ge u_k\mid H_0\},\\
+\beta(t_k)-\beta(t_{k-1})&amp;=\Pr\{l_1&lt;Z(t_1)&lt;u_1,\dots,l_{k-1}&lt;Z(t_{k-1})&lt;u_{k-1},Z(t_k)\le l_k\mid H_1\};
+\end{aligned}
+$$</div>
+<ol start="3">
+<li>调整 $\eta$ 重做 1–2，直到末期 $l_K=u_K$——两条边界在试验结束时交于一点，保证最终一定得到一个「有效」或「无效」的结论，而不是悬而未决。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：最后一条「$l_K=u_K$」是原书设计的关键。若两线在末期仍分开，落在 $l_K&lt;Z_K&lt;u_K$ 的结果既不能拒绝也不能接受，试验花了钱却没有结论。实际方案里也可以让两线在末期非常接近，但不能留出很宽的「灰带」。</p>
+</blockquote>
+<h3 id="12-1-8-重复置信区间">12.1.8 重复置信区间</h3>
+<p>序贯试验在每个信息分数都可报一个<strong>重复置信区间</strong>（repeated CI）：其覆盖率是<strong>整体</strong> $(1-\alpha)$ 意义下的（任意时点、任意次看都成立），构造需与序贯边界对偶。原书的写法是：第 $k$ 次分析若检验界值为 $c_k$、信息为 $\mathcal I_k$，则</p>
+<div class="formula">$$
+\left(\hat\theta_k-\frac{c_k}{\sqrt{\mathcal I_k}},\ \hat\theta_k+\frac{c_k}{\sqrt{\mathcal I_k}}\right),
+$$</div>
+<p>并满足</p>
+<div class="formula">$$
+\Pr\!\left(\hat\theta_k-\frac{c_k}{\sqrt{\mathcal I_k}}&lt;\theta&lt;\hat\theta_k+\frac{c_k}{\sqrt{\mathcal I_k}},\ k=1,\dots,K\right)=1-\alpha .
+$$</div>
+<p>也就是说，<strong>所有 $K$ 个区间同时覆盖真值的概率</strong>是 $1-\alpha$，而不是每个区间各自 95%。朴素地每次报 $\hat\theta\pm1.96\se$ 会<strong>低估</strong>不确定性（因为没校正多次看）。<strong>教学补充</strong>：实践上常用「按 $\alpha$ 消耗函数反解每次的名义置信水平」，或用 Jennison–Turnbull 的 RCIs；结论须与边界一致——若边界判「早停成功」，RCIs 在该时点应排除 0，否则报告自相矛盾（图 12.4）。<strong>边界</strong>：重复 CI 的宽度随 $t$ 变化，早期信息少时区间很宽；不能把末期区间宽度拿去评价期中结果。</p>
+<h2 id="单元二-贝叶斯设计与第一类错误率-12-2-12-3">单元二　贝叶斯设计与第一类错误率（12.2–12.3）</h2>
+<blockquote>
+<p><strong>阅读层级</strong>：主线必读（12.3 结论）；拓展选读（12.2 贝叶斯随机化试验）。原书印刷页 298–305（PDF 312–319）。</p>
+</blockquote>
+<h3 id="12-2-贝叶斯随机化试验">12.2 贝叶斯随机化试验</h3>
+<p>把第 6 章 6.11 的贝叶斯适应性随机化与期中监控结合：后验概率既驱动分配，也驱动停止。原书用一个两分类型的两臂试验说明基本框架。设试验药与标准药的反应率为 $p_1,p_2$，单边检验</p>
+<div class="formula">$$
+H_0:p_1\le p_2\quad\text{vs}\quad H_1:p_1&gt;p_2,
+$$</div>
+<p>等分配、每组 $n/2$ 人。频率学派的样本量公式是</p>
+<div class="formula">$$
+n=\frac{2(z_\alpha+z_\beta)^2}{\delta^2}\big[p_1(1-p_1)+p_2(1-p_2)\big],\qquad \delta=p_1-p_2. \tag{12.5}
+$$</div>
+<p>贝叶斯做法给 $p_1,p_2$ 各配一个 Beta 先验 $p_k\sim\mathrm{Beta}(a_k,b_k)$。二项似然与 Beta 共轭，观测到 $y_k$ 个反应后</p>
+<div class="formula">$$
+p_k\mid y_k\sim\mathrm{Beta}(a_k+y_k,\ b_k+n/2-y_k),
+$$</div>
+<p>并计算「试验药优于标准药」的后验概率</p>
+<div class="formula">$$
+\mathrm{PoP}=\Pr(p_1&gt;p_2\mid y_1,y_2)=\int_0^1\int_{p_2}^1 f(p_1\mid y_1)f(p_2\mid y_2)\,dp_1dp_2.
+$$</div>
+<p>若 $\mathrm{PoP}\ge c$，宣布试验药优效；否则不能宣布。阈值 $c$ 是预先设定的<strong>后验概率阈值</strong>，不是频率 $\alpha$。</p>
+<p><strong>原书算例（印刷页 294–295）</strong>：$\alpha=0.10$、功效 80%、$(p_1,p_2)=(0.4,0.2)$。公式 (12.5) 给 $n=90.16$，书取整为 92。取 $p_1,p_2$ 的弱信息先验 $\mathrm{Beta}(0.2,0.8)$、后验阈值 $c_T=0.9$，在 $n=92$ 下频率 Z 检验与贝叶斯规则的第一类错误率都在 10% 附近、功效都在 80% 附近（原书图 12.4）。<strong>教学补充</strong>：$\mathrm{Beta}(0.2,0.8)$ 的等效样本量只有 $0.2+0.8=1$，所以叫「弱信息」比「无信息」更准确；它的均值是 0.2，并不是以 0.5 为中心的均匀先验。若真实 $p_2$ 远离 0.2，这个先验会把后验往 0.2 拉，须做先验敏感性分析。</p>
+<blockquote>
+<p><strong>与第 6 章的分工</strong>：第 6 章讲「后验概率如何驱动分配」，本章讲「后验概率如何驱动停止」。两者叠加时，$\alpha$ 风险也叠加：改分配会改变信息累积路径，多次看会膨胀 $\alpha$，必须一起模拟，不能只校准停止阈值。</p>
+</blockquote>
+<h3 id="12-3-贝叶斯设计第一类错误率">12.3 贝叶斯设计第一类错误率</h3>
+<h4 id="12-3-1-后验阈值不是频率-alpha">12.3.1 后验阈值不是频率 $\alpha$</h4>
+<p>原书用正态单边检验点破这件事。设 $y_i\sim\mathrm N(\theta,1)$，$H_0:\theta\le0$，$H_1:\theta&gt;0$，第 $k$ 次分析有 $n_k$ 个观测、样本均值 $\bar y_k$。OF 设计的拒绝条件是</p>
+<div class="formula">$$
+\sqrt{n_k}\,\bar y_k&gt;c_{\mathrm{OF}}(K,\alpha)\sqrt{K/k}. \tag{12.6}
+$$</div>
+<p>若改用「$H_1$ 的后验概率大于 $1-\alpha$」作规则，在扁平先验 $f(\theta)\propto1$ 下后验是 $\theta\mid\bar y_k\sim\mathrm N(\bar y_k,1/n_k)$，拒绝条件变成</p>
+<div class="formula">$$
+\sqrt{n_k}\,\bar y_k&gt;\Phi^{-1}(1-\alpha)=z_\alpha .
+$$</div>
+<p>比较两式：贝叶斯规则右侧是<strong>固定的 $z_\alpha$</strong>，没有 $c_{\mathrm{OF}}\sqrt{K/k}$ 的序贯校正。它把每次分析都当成唯一一次分析，因而<strong>完全不处理多重检验</strong>；$K$ 越大，实际频率 $\alpha$ 膨胀得越厉害。这就是「后验阈值 0.99 不等于频率 $\alpha=0.01$」的数学来源。</p>
+<h4 id="12-3-2-thall-simon-设计-逐例看数据的极端情形">12.3.2 Thall–Simon 设计：逐例看数据的极端情形</h4>
+<p>Thall 和 Simon（1994）的贝叶斯单臂二期设计把多重检验推到极限：<strong>每观测到一个两分类型结果就做一次决策</strong>。设 $p_E$ 为试验药反应率、$p_S$ 为标准药反应率，$\theta_U,\theta_L$ 为有效性、无效性后验概率阈值。给定数据 $y$：</p>
+<ol>
+<li>若 $\Pr(p_E&gt;p_S\mid y)&gt;\theta_U$，停止并宣布有效；</li>
+<li>若 $\Pr(p_E&gt;p_S\mid y)&lt;\theta_L$，停止并宣布无效；</li>
+<li>否则继续入组；</li>
+<li>到最大样本量 $N$ 时，仍按 $\Pr(p_E&gt;p_S\mid y)&gt;\theta_U$ 作最终判断。</li>
+</ol>
+<p>原书固定 $\theta_U=0.9,\theta_L=0$（即不考虑无效性停止），用 100 万次模拟算整体第一类错误率。表 12.5（印刷页 297）给 $p_S\sim\mathrm{Beta}(a_S,b_S)$ 不同先验均值与等效样本量下的结果：等效样本量 5 时约 0.094–0.242，10 时约 0.158–0.367，50 时约 0.248–0.476，100 时约 0.272–0.510。<strong>每一个都远大于 $1-\theta_U=0.1$</strong>，而且先验越集中（等效样本量越大），整体第一类错误率越大。原因：先验越集中，后验概率越快越过 0.9，试验越容易在早期停在一个假阳性的方向上。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这张表是「贝叶斯阈值须校准」最直观的证据。$\theta_U=0.9$ 看起来很高，但在逐例多次看、且先验有信息时，频率假阳性率可以到 30%–50%。原书的模拟设置是教学/科研示例，不是监管模板；真实设计必须报出频率 $\alpha$ 并校准阈值。</p>
+</blockquote>
+<h4 id="12-3-3-两分类型-用-alpha-消耗校准后验阈值">12.3.3 两分类型：用 $\alpha$ 消耗校准后验阈值</h4>
+<p>原书（Shi 和 Yin, 2018d）给出校准方法。设共做 $K$ 次分析、每次入组 $m$ 人，第 $k$ 次的后验概率为 $\mathrm{PoP}_k=\Pr(p_E&gt;p_S\mid D_k)$，阈值为 $c_k$。若 $\mathrm{PoP}_k&gt;c_k$ 就停止并宣布有效；否则继续。令 $p_{\mathrm{Null}}=a_S/(a_S+b_S)$ 为 $p_S$ 的先验均值，第一类错误率定义为 $p_E=p_{\mathrm{Null}}$ 时宣布有效的概率。第 $k$ 次分析消耗的错误率为</p>
+<div class="formula">$$
+\alpha_k=\sum_{y_1=0}^m\cdots\sum_{y_k=0}^m
+\left[I(\mathrm{PoP}_k&gt;c_k)\prod_{j=1}^{k-1}I(\mathrm{PoP}_j\le c_j)\prod_{i=1}^{k}f_{\mathrm{Bin}}(y_i;m,p_{\mathrm{Null}})\right], \tag{12.7}
+$$</div>
+<p>并要求 $\sum_{k=1}^K\alpha_k\le\alpha$。直接把 $c_k$ 当连续变量搜索很费事；注意到 $\mathrm{PoP}_k$ 是反应人数 $y_k$ 的增函数，可以改为搜索<strong>反应人数阈值</strong> $u_k$：$y_k&gt;u_k$ 就宣布有效。于是把 $(c_1,\dots,c_K)$ 的校准转成 $(u_1,\dots,u_K)$ 的整数搜索，最小化</p>
+<div class="formula">$$
+\sum_{k=1}^K\big[\alpha_k(\mathbf U_k)-\alpha(k)\big]^2,
+$$</div>
+<p>其中 $\alpha(k)$ 是目标 $\alpha$ 消耗函数在第 $k$ 次分析的累计值。这样得到的实际消耗曲线与目标曲线最接近。</p>
+<h4 id="12-3-4-连续型-闭式阈值">12.3.4 连续型：闭式阈值</h4>
+<p>连续型、方差已知、正态先验 $\mu\sim\mathrm N(\mu_0,\sigma_0^2)$ 时，后验仍是正态：</p>
+<div class="formula">$$
+\tilde\mu=\left(\frac{\mu_0}{\sigma_0^2}+\frac{\sum_i y_i}{\sigma^2}\right)\Big/\left(\frac{1}{\sigma_0^2}+\frac{n}{\sigma^2}\right),\qquad
+\tilde\sigma^2=1\Big/\left(\frac{1}{\sigma_0^2}+\frac{n}{\sigma^2}\right).
+$$</div>
+<p>检验 $H_0:\mu\le\delta$ 时，规则 $\Pr(\mu&gt;\delta\mid y)&gt;c$ 等价于</p>
+<div class="formula">$$
+\bar y&gt;Q_n(c;\mu_0,\sigma_0,\sigma)=\frac{\sigma^2}{n}\left[\frac{\Phi^{-1}(c)}{\tilde\sigma}+\frac{\delta}{\tilde\sigma^2}-\frac{\mu_0}{\sigma_0^2}\right].
+$$</div>
+<p>把它与频率序贯界值 $\bar y&gt;z_k\sigma/\sqrt n+\delta$ 对齐，可解出</p>
+<div class="formula">$$
+c_k=\Phi\!\left[\tilde\sigma\left(\frac{\sqrt n\,z_k}{\sigma}+\frac{\delta n}{\sigma^2}+\frac{\mu_0}{\sigma_0^2}\right)-\frac{\delta}{\tilde\sigma}\right].
+$$</div>
+<p><strong>要点</strong>：连续型有闭式解，是因为正态-正态共轭；两分类型没有，只能数值搜索。两者共同的原则是「先选频率序贯界值 $z_k$，再反解后验阈值 $c_k$」，而不是先拍一个后验阈值再看频率 $\alpha$。</p>
+<h4 id="12-3-5-原书案例-n-160-k-4-的贝叶斯成组序贯">12.3.5 原书案例：$N=160$、$K=4$ 的贝叶斯成组序贯</h4>
+<p>原书案例（印刷页 300–303）：最大样本量 $N=160$，$K=4$，目标整体 $\alpha=0.1$；$p_S$ 的先验全部聚在 0.2 一点，$p_E\sim\mathrm{Beta}(0.2,0.8)$；四次分析的信息分数为 $t=0.25,0.5,0.75,1$。分别用 Pocock 型与 OF 型 $\alpha$ 消耗函数校准后验阈值，得到表 12.6。几个可核对的点：</p>
+<ul>
+<li><strong>Pocock 型</strong>：四次的理论阈值都约 0.958（因为 $z_k=1.730$，$\Phi(1.730)=0.958$）；数值搜索得到的阈值区间分别为 $(0.923,0.963)$、$(0.940,0.965)$、$(0.957,0.973)$、$(0.933,0.954)$。实际 $\alpha$ 消耗累计约 0.098，频率学派约 0.105。</li>
+<li><strong>OF 型</strong>：理论阈值为 $\Phi(2.814)=0.998$、$\Phi(1.990)=0.977$、$\Phi(1.625)=0.948$、$\Phi(1.407)=0.920$，逐次下降；数值区间分别为 $(0.993,0.998)$、$(0.965,0.981)$、$(0.934,0.957)$、$(0.905,0.933)$。实际累计 $\alpha$ 约 0.090，频率学派也是 0.090。</li>
+<li><strong>含义</strong>：贝叶斯设计可以通过「选频率序贯界值 $z_k$ → 反解后验阈值 $c_k$」完全模仿 Pocock/OF 的 $\alpha$ 消耗；阈值不是拍脑袋定的，而是从频率校准反推出来的。</li>
+</ul>
+<blockquote>
+<p><strong>原书问题记录</strong>：表 12.6 的文本层把部分累计列压在一起（如 Pocock 第 3 行的累计值），本讲只引用能逐行对齐的阈值区间与累计值；其余标「待核」，不编造。</p>
+</blockquote>
+<h2 id="单元三-决策论与适应性成组序贯-12-4-12-5">单元三　决策论与适应性成组序贯（12.4–12.5）</h2>
+<blockquote>
+<p><strong>阅读层级</strong>：主线必读（12.4 结论、12.5 与第 13 章的衔接）；推导选读（12.4 损失）。原书印刷页 305–312（PDF 319–326）。</p>
+</blockquote>
+<h3 id="12-4-决策论成组序贯">12.4 决策论成组序贯</h3>
+<h4 id="12-4-1-损失函数-把-错判-与-多收病人-放在同一把尺上">12.4.1 损失函数：把「错判」与「多收病人」放在同一把尺上</h4>
+<p>原书（Lewis 和 Berry, 1994）把序贯决策写成损失最小化。设 $\delta=p_1-p_2$，单边检验 $H_0:\delta\le\delta_0$ 对 $H_1:\delta&gt;0$，其中 $\delta_0$ 是「无差异区间」的上端。记 $\mathbb A$ 为接受、$\mathbb R$ 为拒绝，第一/第二类错误成本都为 $K$：</p>
+<div class="formula">$$
+\mathcal L(\delta,\mathbb A)=
+\begin{cases}
+0,&amp;\delta\le\delta_0,\\
+K,&amp;\delta&gt;\delta_0,
+\end{cases}
+\qquad
+\mathcal L(\delta,\mathbb R)=
+\begin{cases}
+K,&amp;\delta&lt;0,\\
+0,&amp;\delta\ge0.
+\end{cases}
+$$</div>
+<p>当 $0\le\delta\le\delta_0$ 时，无论接受还是拒绝都不损失——这就是「无差异区间」：药物可能有一点效、也可能没有，监管上两种结论都可接受。<strong>教学补充</strong>：把 $\delta_0$ 设为 0 就退化成普通的 0-1 错误损失；$\delta_0&gt;0$ 表示「只有超过临床有意义阈值才算真有效」，这比单纯检验 $\delta=0$ 更贴近临床。</p>
+<h4 id="12-4-2-停止与继续的期望损失">12.4.2 停止与继续的期望损失</h4>
+<p>第 $j$ 组入组后，累计反应人数为 $y_{1(j)},y_{2(j)}$（每组 $s$ 人）。停止试验的总损失是「已入组病人的成本」加上「按后验选最优行动的错误损失」：</p>
+<div class="formula">$$
+\mathcal L_{\mathrm{stop}}(j,y_{1(j)},y_{2(j)})=2js+\min\{\E_j[\mathcal L(\delta,\mathbb A)],\ \E_j[\mathcal L(\delta,\mathbb R)]\}. \tag{12.8}
+$$</div>
+<p>其中 $\E_j[\mathcal L(\delta,\mathbb A)]=K\Pr(\delta&gt;\delta_0\mid y_{1(j)},y_{2(j)})$，$\E_j[\mathcal L(\delta,\mathbb R)]=K\Pr(\delta&lt;0\mid y_{1(j)},y_{2(j)})$，两个后验概率都可以写成 Beta 密度的积分。若继续入组，损失是</p>
+<div class="formula">$$
+\mathcal L_{\mathrm{cont}}(j,y_{1(j)},y_{2(j)})=\E\big[\mathcal L_{\mathrm{opt}}(j+1,y_{1(j)}+x_{1(j+1)},y_{2(j)}+x_{2(j+1)})\big], \tag{12.10}
+$$</div>
+<p>期望对下一组的后验预测分布取：$x_{k(j+1)}\sim\mathrm{Beta}$-二项分布，两组独立。最优决策是</p>
+<div class="formula">$$
+\mathcal L_{\mathrm{opt}}(j,\cdot)=\min\{\mathcal L_{\mathrm{stop}}(j,\cdot),\mathcal L_{\mathrm{cont}}(j,\cdot)\}. \tag{12.9}
+$$</div>
+<p><strong>反向推演（backward induction）</strong>：从最后一组 $j=J$ 开始，此时只能停，算出所有 $(y_{1(J)},y_{2(J)})$ 的 $\mathcal L_{\mathrm{opt}}$；再倒推 $j=J-1,\dots,0$，用 (12.10) 算继续的期望损失，与 (12.8) 比较，决定「停」还是「继续」。<strong>必须从后往前</strong>，因为「继续」的价值取决于未来所有可能的最优决策；从前往后算会把未来当成已知，得到错误的边界。</p>
+<blockquote>
+<p><strong>教学补充</strong>：当 $K$ 取「$\alpha$/$\beta$ 型 0-1 损失 + 每病人成本」时，最优规则近似于某种 $\alpha$ 消耗边界——这说明<strong>频率边界与贝叶斯决策并非对立，而是同一优化问题的不同参数化</strong>。<strong>边界</strong>：损失里的「病人成本」「错判代价」是价值判断，须临床/伦理预先定（第 6 章 6.12 同戒），不能看到结果再调。</p>
+</blockquote>
+<h4 id="12-4-3-原书模拟-bd1-bd3-与频率设计的比较">12.4.3 原书模拟：BD1–BD3 与频率设计的比较</h4>
+<p>原书设三种贝叶斯决策设计 BD1–BD3（表 12.7），参数分别为：BD1 $\delta_0=0.4$、$K=2000$、$2s=32$、最大样本量 96；BD2 $\delta_0=0.2$、$K=6000$、$2s=90$、最大样本量 450；BD3 $\delta_0=0.2$、$K=12000$、$2s=32$、最大样本量 640。表 12.8 把 BD1–BD3 与 Pocock、OF 比较，结论是：<strong>贝叶斯设计的平均样本量更少、损失更小，同时频率第一类错误率与功效都得到控制</strong>。例如 BD1 的贝叶斯平均样本量约 37.6（最大 96），Pocock 约 59.2；BD1 的频率 $\hat\alpha\approx0.040$、功效约 0.945。<strong>注意</strong>：表 12.8 的文本层数字有拼接，本讲只引用能逐列对齐的少数值，其余以「量级/方向」表述，不当作精确复现。</p>
+<h3 id="12-5-贝叶斯适应性成组序贯">12.5 贝叶斯适应性成组序贯</h3>
+<h4 id="12-5-1-损失函数与拒绝域">12.5.1 损失函数与拒绝域</h4>
+<p>Cheng 和 Shen（2005）的适应性设计允许<strong>组数不预先固定</strong>：只要「继续」的期望损失小于「停止」，就再收一组。设 $\delta$ 为均值差或率差，$H_0:\delta\le\delta_0$、$H_1:\delta&gt;0$，第一/第二类错误成本为 $K_0,K_1$，每病人成本 $K_2$：</p>
+<div class="formula">$$
+\mathcal L(\delta,\mathbb A)=
+\begin{cases}0,&amp;\delta\le\delta_0\\ K_1,&amp;\delta&gt;\delta_0\end{cases},
+\qquad
+\mathcal L(\delta,\mathbb R)=
+\begin{cases}K_0,&amp;\delta\le0\\ 0,&amp;\delta&gt;0\end{cases}.
+$$</div>
+<p>第 $j$ 阶段停止的总成本为</p>
+<div class="formula">$$
+\mathcal L_{\mathrm{stop}}(D_j)=2K_2\sum_{i=1}^j s_i+\min\{\E_j[\mathcal L(\delta,\mathbb A)],\ \E_j[\mathcal L(\delta,\mathbb R)]\}.
+$$</div>
+<p>拒绝 $H_0$ 当且仅当 $\E_j[\mathcal L(\delta,\mathbb R)]\le\E_j[\mathcal L(\delta,\mathbb A)]$，即</p>
+<div class="formula">$$
+\mathcal R_j=\{D_j:K_0\Pr(\delta\le0\mid D_j)\le K_1\Pr(\delta\ge\delta_0\mid D_j)\}.
+$$</div>
+<p>继续的期望损失是「多收一组的成本 + 下一阶段最优决策的期望损失」，期望对 $Y_{j+1}$ 的后验预测分布 $f(y_{j+1}\mid D_j)=\int f(y_{j+1}\mid\delta)p(\delta\mid D_j)d\delta$ 取。<strong>单步反向推演</strong>：因为组数不固定，只需比较当前「停」与「再收一组后按最优规则停」两个值，不必从固定的 $J$ 倒推；这是它与 12.4 固定组数设计的关键差别。</p>
+<h4 id="12-5-2-k_0-k_1-与频率-alpha-的关系">12.5.2 $K_0/K_1$ 与频率 $\alpha$ 的关系</h4>
+<p>当 $\delta_0=0$ 时，拒绝域化为</p>
+<div class="formula">$$
+\mathcal R_j=\left\{D_j:\Pr(\delta\le0\mid D_j)\le\frac{K_1}{K_0+K_1}\right\}.
+$$</div>
+<p>大样本下后验 $\delta\mid D_j$ 近似 $\mathrm N(\theta_j,\sigma_j^2)$，在 $\delta=0$ 下 $\Pr(\delta\le0\mid D_j)\approx\Phi(-\theta_j/\sigma_j)$，而 $\Phi(-\theta_j/\sigma_j)$ 在 $[0,1]$ 上均匀分布，于是</p>
+<div class="formula">$$
+\Pr(D_j\in\mathcal R_j\mid\delta=0)\to\Pr\left\{\Phi(-\theta_j/\sigma_j)\le\frac{K_1}{K_0+K_1}\right\}=\frac{K_1}{K_0+K_1}.
+$$</div>
+<p>要把第一类错误率控制在 $\alpha$，只需</p>
+<div class="formula">$$
+\frac{K_0}{K_1}=\frac{1-\alpha}{\alpha}.
+$$</div>
+<p>$\alpha=0.025$ 时 $K_0/K_1=39$；$\alpha=0.05$ 时 $K_0/K_1=19$（<code>code/chapter-12.R</code> 第 9 节）。<strong>要点</strong>：损失比不是随便拍的，它直接编码了频率 $\alpha$ 承诺；$K_0,K_1$ 应远大于每病人成本 $K_2$，否则设计会为了省钱而牺牲正确性。</p>
+<h4 id="12-5-3-原书模拟-ba-与-pocock-of-的比较">12.5.3 原书模拟：BA 与 Pocock/OF 的比较</h4>
+<p>原书表 12.9（印刷页 312）比较贝叶斯适应性设计（BA）与 Pocock、OF。设定 $\alpha=0.025$、目标功效 80%，真实 $\delta=1$，预期疗效差异 $\tilde\delta=0.8,1.0,1.2$。关键结论：</p>
+<ul>
+<li><strong>预期差异被高估</strong>（$\tilde\delta=1.2$）：BA 的功效仍有约 0.82–0.88，而 Pocock/OF 掉到约 0.66–0.71；</li>
+<li><strong>预期差异被低估</strong>（$\tilde\delta=0.8$）：三种设计的功效都升高，因为样本量被高估；</li>
+<li><strong>第一类错误率</strong>：BA 约 0.013–0.022，Pocock/OF 约 0.022–0.028，BA 偏保守；</li>
+<li><strong>平均样本量</strong>：BA 在 $H_0$ 下通常更小，因为它可以按数据提前停，而频率设计必须走到预设的最大组数。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>：BA 的「稳健」来自它不预设最大组数，而是用损失函数在每一步重新比较「停」与「继续」。代价是：① 需要事先定 $K_0,K_1,K_2$ 与先验；② 组数无上限在理论上要证明有界，实践中仍要设一个操作上限；③ 监管接受度取决于模拟证据与先验合理性。<strong>边界</strong>：不能把「无最大样本量」理解成「可以无限入组」——原书明确指出最大组数理论上仍有界。</p>
+</blockquote>
+<p><strong>与第 13 章的衔接</strong>：12.5 的「按数据决定继续/停」仍是<strong>停止规则</strong>，不是「按数据改样本量/改臂」。真正的中途改设计（样本量重估、改分配、加臂）会破坏 12.1.4 的信息累积结构，需要第 13 章的组合检验或条件效能方法。两条路的共同底线：<strong>改的规则必须预先写进方案</strong>，事后改等于无穷次看。</p>
+<h2 id="12-6-小结-教学补充表">12.6 小结（教学补充表）</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>工具</th>
+  <th>解决什么</th>
+  <th>关键假设</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Pocock 12.1.2</td>
+  <td>多次看仍保 $\alpha$</td>
+  <td>等信息、固定 $K$</td>
+  <td>最大样本量膨胀较大</td>
+</tr>
+<tr>
+  <td>OF 12.1.3</td>
+  <td>早期极保守</td>
+  <td>同上</td>
+  <td>早期几乎不能停</td>
+</tr>
+<tr>
+  <td>$\alpha$ 消耗 12.1.5</td>
+  <td>不等信息/不等间隔</td>
+  <td>独立增量</td>
+  <td>须数值校准</td>
+</tr>
+<tr>
+  <td>无效性边界 12.1.7</td>
+  <td>$H_0$ 下省人</td>
+  <td>绑定/非绑定声明</td>
+  <td>非绑定更保守</td>
+</tr>
+<tr>
+  <td>重复 CI 12.1.8</td>
+  <td>各时点可报区间</td>
+  <td>与边界对偶</td>
+  <td>朴素 CI 会错</td>
+</tr>
+<tr>
+  <td>贝叶斯/决策论 12.2–12.4</td>
+  <td>可解释停止量</td>
+  <td>先验 + 损失</td>
+  <td>须补报频率 $\alpha$</td>
+</tr>
+<tr>
+  <td>适应性 12.5</td>
+  <td>中期改设计</td>
+  <td>预先规则</td>
+  <td>见第 13 章</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>作者观点</strong>（承前言）：不偏倚频率或贝叶斯学派——按试验的监管承诺选边界，按可解释性选停止量，两者都要靠事前模拟把错误率钉住。</p>
+</blockquote>
+<hr />
+<h2 id="交互演示-图-12-1-pocock-vs-o-brien-fleming-边界">交互演示：图 12.1　Pocock vs O'Brien–Fleming 边界</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 12.1　两类序贯边界随信息分数 $t_k$ 的形状</p>
+    <p class="viz-sub">调期中次数 $K$ 与整体 $\alpha$，浏览器用独立增量模拟二分校准两条边界的常数。数据为教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="c12-K">期中次数 K <output id="c12-K-out">5</output></label>
+        <input type="range" id="c12-K" min="2" max="8" step="1" value="5">
+      </div>
+      <div class="ctl">
+        <label for="c12-a">整体 alpha <output id="c12-a-out">0.05</output></label>
+        <input type="range" id="c12-a" min="0.01" max="0.10" step="0.01" value="0.05">
+      </div>
+    </div>
+    <div id="c12-fig1"></div>
+    <div class="viz-readout" id="c12-readout1"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Pocock</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>O'Brien-Fleming</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>朴素 1.96</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("c12-fig1");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var KIn = document.getElementById("c12-K"), aIn = document.getElementById("c12-a"),
+        out = document.getElementById("c12-readout1"), cache = {};
+    // 任一次越界概率：Z_k = S_k/sqrt(k)，S_k 为标准正态增量之和
+    function alphaOf(c, K, shape, R) {
+      var rng = C.mulberry32(12345 + K * 1000 + Math.round(shape));
+      var hit = 0;
+      for (var r = 0; r < R; r++) {
+        var S = 0, stop = false;
+        for (var k = 1; k <= K; k++) {
+          S += C.rnorm(rng);
+          var Z = S / Math.sqrt(k);
+          var b = shape === 0 ? c : c * Math.sqrt(K / k);  // 0=Pocock, 1=OF
+          if (Math.abs(Z) > b) { stop = true; break; }
+        }
+        if (stop) hit++;
+      }
+      return hit / R;
+    }
+    function calibrate(K, target, shape) {
+      var key = K + "_" + target + "_" + shape;
+      if (cache[key]) return cache[key];
+      var lo = 1.0, hi = 5.0, R = 4000;
+      for (var it = 0; it < 22; it++) {
+        var mid = (lo + hi) / 2;
+        if (alphaOf(mid, K, shape, R) > target) lo = mid; else hi = mid;
+      }
+      var c = (lo + hi) / 2, a = alphaOf(c, K, shape, 12000);
+      cache[key] = { c: c, a: a };
+      return cache[key];
+    }
+    function draw() {
+      var K = +KIn.value, al = +aIn.value;
+      document.getElementById("c12-K-out").textContent = K;
+      document.getElementById("c12-a-out").textContent = C.fmt(al, 2);
+      var cp = calibrate(K, al, 0), co = calibrate(K, al, 1);
+      var pP = [], pO = [], pN = [];
+      for (var k = 1; k <= K; k++) {
+        var t = k / K;
+        pP.push([t, cp.c]); pO.push([t, co.c * Math.sqrt(K / k)]); pN.push([t, 1.96]);
+      }
+      var ymax = Math.max(6, co.c * Math.sqrt(K) * 1.05);
+      var chart = new C.Chart(host, { height: 300, xDomain: [0, 1], yDomain: [0, ymax],
+        xLabel: "信息分数 t_k", yLabel: "|Z| 临界界值", xTicks: 5, yTicks: 6,
+        xFormat: function (v) { return C.fmt(v, 2); }, yFormat: function (v) { return C.fmt(v, 1); } });
+      chart.setScales([0, 1], [0, ymax]).axes();
+      chart.line(pN, { color: "var(--ink-3)", width: 1.6, dash: "3 3" });
+      chart.line(pP, { color: "var(--series-1)", width: 2.4 });
+      chart.line(pO, { color: "var(--series-2)", width: 2.4 });
+      chart.dots(pP, { color: "var(--series-1)", r: 4 });
+      chart.dots(pO, { color: "var(--series-2)", r: 4 });
+      out.innerHTML = "<p><strong>$K=" + K + ",\\ \\alpha=" + C.fmt(al, 2) + "$</strong>：模拟校准得 Pocock $c_P=" + C.fmt(cp.c, 3) + "$（实测 $\\alpha=" + C.fmt(cp.a, 3) + "$），OF $c_{\\mathrm{OF}}=" + C.fmt(co.c, 3) + "$（末期界值 " + C.fmt(co.c, 3) + "，实测 $\\alpha=" + C.fmt(co.a, 3) + "$）。</p>" +
+        "<p>OF 在 $t=1/K$ 的界值是 $c\\sqrt{K}=" + C.fmt(co.c * Math.sqrt(K), 2) + "$，早期几乎不可能停；Pocock 全程 " + C.fmt(cp.c, 2) + "，早期较易停但末期界值更高、最大样本量膨胀更大。灰虚线 1.96 是<strong>只该用一次</strong>的固定设计界值；拿它看 $K$ 次会膨胀（图 12.2）。</p>" +
+        "<p>把 $K$ 拉到 8：两条常数都变大，OF 的首期界值更夸张。校准用固定种子与 4000/12000 次模拟，故末位小数有 Monte Carlo 误差；正式方案须用更大 $R$ 或数值积分。</p>";
+    }
+    KIn.oninput = aIn.oninput = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：(1) 默认 $K=5,\alpha=0.05$，先猜 Pocock 常数是否大于 1.96、OF 末期界值是否接近 2。(2) 把 $K$ 拉到 2，看 Pocock 常数是否降到约 2.18。(3) 把 $\alpha$ 收到 0.01，看两条边界是否整体抬高。</p>
+<p><strong>最后解释</strong>：边界形状是「早停机会」与「末期严格度」的交换；两者都由同一个整体 $\alpha$ 校准出来。</p>
+<h2 id="交互演示-图-12-2-用-1-96-反复看-alpha-膨胀多快">交互演示：图 12.2　用 1.96 反复看，$\alpha$ 膨胀多快</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 12.2　朴素界值 $c$ 下的整体第一类错误率</p>
+    <p class="viz-sub">调看数据的次数 $K$ 与固定界值 $c$，模拟「任一次越界」的概率。数据为教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="c12-K2">看数据次数 K <output id="c12-K2-out">5</output></label>
+        <input type="range" id="c12-K2" min="1" max="12" step="1" value="5">
+      </div>
+      <div class="ctl">
+        <label for="c12-c2">固定界值 c <output id="c12-c2-out">1.96</output></label>
+        <input type="range" id="c12-c2" min="1.64" max="3.2" step="0.02" value="1.96">
+      </div>
+    </div>
+    <div id="c12-fig2"></div>
+    <div class="viz-readout" id="c12-readout2"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("c12-fig2");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var KIn = document.getElementById("c12-K2"), cIn = document.getElementById("c12-c2"),
+        out = document.getElementById("c12-readout2");
+    function alphaNaive(c, K, R) {
+      var rng = C.mulberry32(777 + K), hit = 0;
+      for (var r = 0; r < R; r++) {
+        var S = 0, stop = false;
+        for (var k = 1; k <= K; k++) {
+          S += C.rnorm(rng);
+          if (Math.abs(S / Math.sqrt(k)) > c) { stop = true; break; }
+        }
+        if (stop) hit++;
+      }
+      return hit / R;
+    }
+    function draw() {
+      var K = +KIn.value, c = +cIn.value;
+      document.getElementById("c12-K2-out").textContent = K;
+      document.getElementById("c12-c2-out").textContent = C.fmt(c, 2);
+      var pts = [];
+      for (var k = 1; k <= 12; k++) pts.push([k, alphaNaive(c, k, 6000)]);
+      var aK = pts[K - 1][1], a2 = pts[1][1], aInd = 1 - Math.pow(1 - 2 * (1 - C.pnorm(c)), K);
+      var chart = new C.Chart(host, { height: 290, xDomain: [1, 12], yDomain: [0, 0.5],
+        xLabel: "看数据次数 K", yLabel: "整体 alpha", xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return String(Math.round(v)); }, yFormat: function (v) { return C.fmt(v, 2); } });
+      chart.setScales([1, 12], [0, 0.5]).axes();
+      chart.hline(0.05, { color: "var(--ink-3)", dash: "3 3", label: "0.05" });
+      chart.line(pts, { color: "var(--series-1)", width: 2.4 });
+      chart.dots(pts, { color: "var(--series-1)", r: 3.5 });
+      chart.line([[1, aInd], [12, aInd]], { color: "var(--series-2)", width: 1.5, dash: "4 3" });
+      out.innerHTML = "<p><strong>$K=" + K + ",\\ c=" + C.fmt(c, 2) + "$</strong>：单次名义 $\\alpha_1=2[1-\\Phi(c)]=" + C.fmt(2 * (1 - C.pnorm(c)), 4) + "$；整体 $\\alpha_K=" + C.fmt(aK, 3) + "$（$K=2$ 时 " + C.fmt(a2, 3) + "）。</p>" +
+        "<p>橙虚线是「若 $K$ 次独立检验」的 $1-(1-\\alpha_1)^K$ 参照；蓝线更低，因为 $Z_j,Z_k$ 正相关（$\\rho=\\sqrt{j/k}$），但<strong>仍远超 0.05</strong>。把 $K$ 拉到 12 看膨胀到多大；把 $c$ 拉到 2.5，$\\alpha_K$ 降下来——这正是图 12.1 校准常数的意义。</p>";
+    }
+    KIn.oninput = cIn.oninput = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：(1) 默认 $K=5,c=1.96$，先猜整体 $\alpha$ 约多少。(2) 把 $K$ 拉到 2，验证讲义的「约 0.083」。(3) 把 $c$ 拉到 2.5，看 $K=5$ 时是否回落到 0.05 附近。</p>
+<p><strong>最后解释</strong>：膨胀来自「并集概率」，相关性只缓和而不消除；这是整章存在的理由。</p>
+<h2 id="交互演示-图-12-3-alpha-消耗函数">交互演示：图 12.3　$\alpha$ 消耗函数</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 12.3　按信息分数「花掉」$\alpha$</p>
+    <p class="viz-sub">看 OF 型与 Pocock 型消耗函数的差别，以及不等间隔期中分析该花多少。数据为教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="c12-a3">整体 alpha <output id="c12-a3-out">0.05</output></label>
+        <input type="range" id="c12-a3" min="0.01" max="0.10" step="0.01" value="0.05">
+      </div>
+      <div class="ctl">
+        <label for="c12-t3">当前信息分数 t <output id="c12-t3-out">0.40</output></label>
+        <input type="range" id="c12-t3" min="0.05" max="1" step="0.01" value="0.4">
+      </div>
+    </div>
+    <div id="c12-fig3"></div>
+    <div class="viz-readout" id="c12-readout3"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>OF 型</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>近似 Pocock 型</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>线性</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("c12-fig3");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var aIn = document.getElementById("c12-a3"), tIn = document.getElementById("c12-t3"),
+        out = document.getElementById("c12-readout3");
+    function draw() {
+      var al = +aIn.value, t = +tIn.value, z = C.qnorm(1 - al / 2);
+      document.getElementById("c12-a3-out").textContent = C.fmt(al, 2);
+      document.getElementById("c12-t3-out").textContent = C.fmt(t, 2);
+      function spendOF(u) { return 2 * (1 - C.pnorm(z / Math.sqrt(u))); }
+      function spendP(u) { return al * Math.log(1 + (Math.E - 1) * u); }
+      var pO = [], pP = [], pL = [];
+      for (var j = 0; j <= 100; j++) {
+        var u = 0.01 + 0.99 * j / 100;
+        pO.push([u, spendOF(u)]); pP.push([u, spendP(u)]); pL.push([u, al * u]);
+      }
+      var chart = new C.Chart(host, { height: 290, xDomain: [0, 1], yDomain: [0, 1],
+        xLabel: "信息分数 t", yLabel: "累计已花 alpha / alpha", xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return C.fmt(v, 2); }, yFormat: function (v) { return C.pct(v, 0); } });
+      chart.setScales([0, 1], [0, 1]).axes();
+      chart.line(pL, { color: "var(--ink-3)", width: 1.5, dash: "3 3" });
+      chart.line(pP, { color: "var(--series-1)", width: 2.2 });
+      chart.line(pO, { color: "var(--series-2)", width: 2.4 });
+      chart.vline(t, { color: "var(--accent)", dash: "3 3" });
+      out.innerHTML = "<p><strong>$\\alpha=" + C.fmt(al, 2) + ",\\ t=" + C.fmt(t, 2) + "$</strong>（纵轴为累计消耗占整体 $\\alpha$ 的比例）。</p>" +
+        "<p>OF 型 $\\alpha_{\\mathrm{OF}}(t)=2[1-\\Phi(z_{1-\\alpha/2}/\\sqrt t)]$ 在 $t=" + C.fmt(t, 2) + "$ 只花 " + C.pct(spendOF(t) / al, 1) + "；Pocock 型（对数近似）花 " + C.pct(spendP(t) / al, 1) + "；线性花 " + C.pct(t, 1) + "。</p>" +
+        "<p>关键：<strong>按信息花 $\\alpha$，不按次数花</strong>。若期中分析不等间隔（如 $t=0.2,0.5,1$），直接用消耗函数就能给出各次名义界值，不必重新枚举 $K$。把 $t$ 拉到 0.05：OF 几乎不花 $\\alpha$（首次界值极高），与图 12.1 的保守首期一致。</p>";
+    }
+    aIn.oninput = tIn.oninput = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：(1) 默认 $t=0.4$，先猜 OF 型累计花了不到还是超过 40% 的 $\alpha$。(2) 把 $t$ 拉到 0.05，看 OF 曲线是否几乎贴 0。(3) 把 $\alpha$ 收到 0.01，看消耗比例是否变化（应几乎不变）。</p>
+<p><strong>最后解释</strong>：消耗函数把「不等间隔看数据」变成可计算的界值，是 12.1.5 的实用形式。</p>
+<h2 id="交互演示-图-12-4-重复置信区间与无效性边界">交互演示：图 12.4　重复置信区间与无效性边界</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 12.4　期中 $Z$ 落在疗效 / 继续 / 无效哪个区</p>
+    <p class="viz-sub">调观察 $Z$ 与信息分数，看疗效边界、无效边界与朴素 CI / 重复 CI 的差别。数据为教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="c12-z4">期中 Z(t) <output id="c12-z4-out">1.20</output></label>
+        <input type="range" id="c12-z4" min="-2" max="5" step="0.05" value="1.2">
+      </div>
+      <div class="ctl">
+        <label for="c12-t4">信息分数 t <output id="c12-t4-out">0.50</output></label>
+        <input type="range" id="c12-t4" min="0.1" max="1" step="0.05" value="0.5">
+      </div>
+      <div class="ctl">
+        <label for="c12-K4">总期中次数 K <output id="c12-K4-out">5</output></label>
+        <input type="range" id="c12-K4" min="2" max="8" step="1" value="5">
+      </div>
+    </div>
+    <div id="c12-fig4"></div>
+    <div class="viz-readout" id="c12-readout4"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("c12-fig4");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var zIn = document.getElementById("c12-z4"), tIn = document.getElementById("c12-t4"),
+        KIn = document.getElementById("c12-K4"), out = document.getElementById("c12-readout4");
+    function draw() {
+      var Z = +zIn.value, t = +tIn.value, K = +KIn.value;
+      document.getElementById("c12-z4-out").textContent = C.fmt(Z, 2);
+      document.getElementById("c12-t4-out").textContent = C.fmt(t, 2);
+      document.getElementById("c12-K4-out").textContent = K;
+      // 教学 OF 边界：c 用 K=5 的 2.04 作示意，随 K 略调
+      var c = 2.04 * Math.sqrt(5 / K);
+      var eff = c / Math.sqrt(t);
+      var fut = -0.5;   // 教学非绑定无效性界值（Z 尺度）
+      var dec = Z >= eff ? "疗效早停" : (Z <= fut ? "无效性考虑停止（非绑定）" : "继续");
+      // 朴素 95% CI 与按消耗函数加宽的重复 CI（Z 尺度）
+      var zNaive = 1.96, zRep = C.qnorm(1 - (0.05 * (1 - Math.exp(-3 * t))) / 2);
+      var chart = new C.Chart(host, { height: 280, xDomain: [-4, 8], yDomain: [0, 3],
+        xLabel: "Z(t)", yLabel: "", xTicks: 6, yTicks: 3,
+        xFormat: function (v) { return C.fmt(v, 1); }, yFormat: function () { return ""; } });
+      chart.setScales([-4, 8], [0, 3]).axes();
+      chart.rect(eff, 0.2, 8 - eff, 2.6, { color: "var(--series-3)", opacity: 0.18 });
+      chart.rect(-4, 0.2, fut + 4, 2.6, { color: "var(--series-2)", opacity: 0.18 });
+      chart.vline(eff, { color: "var(--series-3)", width: 2, label: "疗效界值" });
+      chart.vline(fut, { color: "var(--series-2)", width: 2, dash: "4 3", label: "无效界值" });
+      chart.line([[Z - zNaive, 1.1], [Z + zNaive, 1.1]], { color: "var(--series-1)", width: 2.4 });
+      chart.line([[Z - zRep, 2.0], [Z + zRep, 2.0]], { color: "var(--accent)", width: 2.8 });
+      chart.dots([[Z, 1.1]], { color: "var(--series-1)", r: 5 });
+      chart.dots([[Z, 2.0]], { color: "var(--accent)", r: 5 });
+      chart.label(Z, 0.75, "朴素 95% CI", { anchor: "middle" });
+      chart.label(Z, 2.4, "重复 CI（示意）", { anchor: "middle" });
+      out.innerHTML = "<p><strong>$Z(t)=" + C.fmt(Z, 2) + ",\\ t=" + C.fmt(t, 2) + ",\\ K=" + K + "$</strong>：OF 型疗效界值 $c/\\sqrt t=" + C.fmt(eff, 2) + "$，无效界值 " + C.fmt(fut, 2) + "（非绑定）→ <strong>" + dec + "</strong>。</p>" +
+        "<p>朴素 CI 半宽 $1.96$；重复 CI 半宽 " + C.fmt(zRep, 2) + "（按 $\\alpha$ 消耗加宽的教学示意）。在 $t<1$ 时用朴素 CI 会<strong>低估</strong>不确定性：本例朴素 CI 下界 " + C.fmt(Z - 1.96, 2) + " 与重复 CI 下界 " + C.fmt(Z - zRep, 2) + " 对「是否排除 0」可能给出不同印象。</p>" +
+        "<p>把 $t$ 拉小：疗效界值 $c/\\sqrt t$ 迅速抬高（早期极难停），无效界值不动——非绑定无效边界<strong>不参与 $\\alpha$ 校准</strong>，故疗效界值按「从不因无效而停」保持保守。把 $Z$ 拉过界值看判定切换。</p>";
+    }
+    zIn.oninput = tIn.oninput = KIn.oninput = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：(1) 默认 $Z=1.2,t=0.5$，先猜疗效界值约多大（提示：$2.04/\sqrt{0.5}\approx2.89$）。(2) 把 $Z$ 拉到 3.2，看是否触发疗效早停。(3) 把 $t$ 拉到 0.1，看界值是否抬到 6 以上、重复 CI 是否更宽。</p>
+<p><strong>最后解释</strong>：序贯边界、无效性规则与重复 CI 必须成套；单拿朴素 95% CI 报期中结论，会与边界自相矛盾并低估不确定性。</p>
+<h2 id="案例">案例</h2>
+<p><strong>教学构造，非原书数据</strong>：某确证性三期，第 11 章固定设计给 $n=400$（双侧 $\alpha=0.05$、功效 0.80、$\delta/\sigma=0.2$）。方案想加 4 次期中分析（$K=5$，等信息 $t_k=0.2,0.4,0.6,0.8,1$）。</p>
+<ol>
+<li><strong>若不改边界</strong>：每次用 $|Z|&gt;1.96$ → 图 12.2 与 <code>code/chapter-12.R</code> 第 1 节给整体 $\alpha\approx0.14$，监管不可接受。</li>
+<li><strong>Pocock</strong>：模拟校准 $c_P\approx2.41$（$K=5$，图 12.1），每次界值恒定；最大信息需乘膨胀因子约 1.2 → $n_{\max}\approx480$。早期较易停，$H_1$ 下 $E[n]$ 明显小于 480。</li>
+<li><strong>O'Brien–Fleming</strong>：末期界值约 2.04、首期 $2.04\sqrt5\approx4.56$；膨胀因子约 1.03 → $n_{\max}\approx412$。早期几乎不可能宣布成功，但最大样本量几乎不增。</li>
+<li><strong>不等间隔</strong>：若因事件数累积不均实际 $t=0.15,0.45,1$，用图 12.3 的 OF 型消耗函数 $\alpha(t)=2[1-\Phi(1.96/\sqrt t)]$ 给各次名义界值，不必重新枚举。</li>
+<li><strong>无效性边界</strong>：加非绑定 $Z&lt;-0.5$ 的建议性无效停；因非绑定，疗效界值仍按「从不因无效而停」校准（12.1.7）。</li>
+<li><strong>报告</strong>：最终报最大样本量 $n_{\max}$、期望样本量 $E[n|H_1]$、各次界值、重复 CI（图 12.4），并说明 $\alpha$ 用模拟/数值积分校准。<strong>边界</strong>：若中期想按数据加大样本量（12.5），须改用第 13 章组合检验或重算 $\alpha$ 消耗；本例假设 $K,t_k$ 全程冻结。</li>
+</ol>
+<p><strong>判断</strong>：OF 更适合「怕早期假阳性、想少膨胀样本量」的确证性三期；Pocock 更适合「伦理上想尽早停」的场景。两者都是<strong>固定边界</strong>；一旦允许改设计，就进入第 13 章。</p>
+<h2 id="原书例题精讲">原书例题精讲</h2>
+<blockquote>
+<p>以下例题对应原书 12.1–12.5 的表格与算例。原书没有编号例题，这里按主题重编；凡数值来自原书表格的，标注印刷页；凡用 R 复算的，标注 <code>code/chapter-12.R</code> 的节号。</p>
+</blockquote>
+<div class="box">
+<div class="ex-num">例题 12.1　读表：K=5 时 Pocock 与 OF 的界值</div>
+<p>查原书表 12.1、12.2（印刷页 281–282），写出 $K=5$、双侧 $\alpha=0.05$ 时两种设计的末期界值与 OF 的首期界值，并解释两者「性格」差异。</p>
+<details><summary>展开答案</summary>
+<div><p>Pocock $c_{\mathrm{Po}}=2.413$，五次分析都用 2.413；OF 末期 $c_{\mathrm{OF}}(5,0.05)=2.040$，首期为 $2.040\sqrt5=4.56$，逐次为 $4.56,3.23,2.63,2.28,2.04$。Pocock 把「多看」的代价平摊到每次，早期较易停但末期界值比 OF 高；OF 把代价压在早期，首期几乎不可能停，末期几乎回到固定设计的 1.96。<strong>读法</strong>：选哪种不是数学问题，而是「早期假阳性代价」与「早期停不下来的伦理/资源代价」的权衡。</p></div>
+</details>
+</div>
+
+<div class="box">
+<div class="ex-num">例题 12.2　样本量膨胀：固定设计 400 人</div>
+<p>第 11 章固定设计给 $n=400$（双侧 $\alpha=0.05$、功效 80%）。查原书表 12.4，分别算 Pocock、OF、$K=5$ 的最大样本量。</p>
+<details><summary>展开答案</summary>
+<div><p>表 12.4：Pocock $K=5$、功效 80% 的 IF 为 1.23；OF 为 1.03。故 $n_{\max}=400\times1.23=492$（Pocock），$400\times1.03=412$（OF）。若 $K=2$，Pocock 1.11→444，OF 1.01→404。<strong>注意</strong>：492/412 是<strong>最大</strong>样本量，不是期望；$H_1$ 下因早停，$E[n]$ 小于 $n_{\max}$。方案预算必须按 $n_{\max}$ 准备，不能按 $E[n]$ 准备。</p></div>
+</details>
+</div>
+
+<div class="box">
+<div class="ex-num">例题 12.3　Holm 与 Hochberg 的手算</div>
+<p>$K=4$、$\alpha=0.05$，$p=(0.001,0.020,0.030,0.040)$。分别用 Holm 与 Hochberg 判断拒绝哪些假设。</p>
+<details><summary>展开答案</summary>
+<div><p>升序 $p_{(1)}=0.001,p_{(2)}=0.020,p_{(3)}=0.030,p_{(4)}=0.040$。Holm：第 1 步 $0.001&lt;0.05/4=0.0125$ 拒绝；第 2 步 $0.020&gt;0.05/3=0.0167$ 停止，接受后三个。Hochberg：第 1 步 $p_{(4)}=0.040&lt;0.05$，拒绝全部四个。<strong>结论</strong>：同一组 $p$ 值，Hochberg 更「敢」，但它依赖检验间的正相关结构；Holm 更稳健。两者都不能用于成组序贯，因为都需要同时拿到四个 $p$ 值。</p></div>
+</details>
+</div>
+
+<div class="box">
+<div class="ex-num">例题 12.4　贝叶斯随机化试验的样本量</div>
+<p>$\alpha=0.10$（单边）、功效 0.80、$p_1=0.4,p_2=0.2$。用公式 (12.5) 算 $n$，并用精确枚举核对 $n=92$ 的实际 $\alpha$ 与功效。</p>
+<details><summary>展开答案</summary>
+<div><p>$z_{0.10}=1.2816$、$z_{0.20}=0.8416$，$\delta=0.2$。$n=2(1.2816+0.8416)^2/0.04\times(0.24+0.16)=90.16$，书取 92。`code/chapter-12.R` 第 8 节对 $n=92$（每组 46）做精确枚举：$\alpha=0.1054$、功效 $=0.8088$。<strong>读法</strong>：公式给的是近似值，取整后实际 $\alpha$ 可能略超 0.10；确证性试验若严格要求 $\alpha\le0.10$，应把 $n$ 再加一点或改用精确设计，而不是机械按公式取整。</p></div>
+</details>
+</div>
+
+<div class="box">
+<div class="ex-num">例题 12.5　Thall–Simon 表 12.5 的读法</div>
+<p>$p_S\sim\mathrm{Beta}(30,70)$、$\theta_U=0.9$、$\theta_L=0$，$p_E$ 与 $p_S$ 先验均值相同但等效样本量为 1。解释表 12.5 中「先验均值 0.3、先验样本量 100」对应的整体第一类错误率 0.324，并说明为什么远大于 0.1。</p>
+<details><summary>展开答案</summary>
+<div><p>$\mathrm{Beta}(30,70)$ 的均值为 $30/100=0.3$、等效样本量 100，正是表中「先验均值 0.3、先验样本量 100」那一格，整体第一类错误率为 0.324。原因：① 试验每观测一例就看一次后验概率，最多可看 $N$ 次，多重检验使假阳性累积；② $p_S$ 的先验很集中（等效 100 例），后验很快被拉向 0.3，若真实 $p_E=p_S=0.3$，早期数据稍有波动就可能让 $\Pr(p_E&gt;p_S\mid y)$ 越过 0.9；③ $\theta_U=0.9$ 是后验阈值，不是频率 $\alpha$，不能把 0.1 直接当整体错误率。<strong>结论</strong>：必须模拟校准，或按 12.3.3 用 $\alpha$ 消耗函数反解阈值。</p></div>
+</details>
+</div>
+
+<div class="box">
+<div class="ex-num">例题 12.6　表 12.6 的理论阈值</div>
+<p>原书表 12.6 给 OF 型四次分析的 $z_k=2.814,1.990,1.625,1.407$，并说理论后验阈值为 0.998、0.977、0.948、0.920。验证这四个数，并解释为什么阈值递减。</p>
+<details><summary>展开答案</summary>
+<div><p>$\Phi(2.814)=0.9975\approx0.998$，$\Phi(1.990)=0.9767\approx0.977$，$\Phi(1.625)=0.9479\approx0.948$，$\Phi(1.407)=0.9203\approx0.920$（`code/chapter-12.R` 第 6 节）。阈值递减对应 OF 界值的递减：早期 $z_k$ 大（信息少、界值高），反解出的后验阈值也高；后期 $z_k$ 小，阈值降低。Pocock 型四次 $z_k$ 恒为 1.730，故阈值恒为 $\Phi(1.730)=0.958$。<strong>读法</strong>：贝叶斯阈值不是独立设定的，而是频率序贯界值的「后验翻译」。</p></div>
+</details>
+</div>
+
+<div class="box">
+<div class="ex-num">例题 12.7　损失比与频率 $\alpha$</div>
+<p>某贝叶斯适应性设计取 $\alpha=0.025$，并用损失函数 $K_0,K_1$。求 $K_0/K_1$；若把 $\alpha$ 改成 0.05，损失比应如何变？</p>
+<details><summary>展开答案</summary>
+<div><p>由 12.5.2，$K_0/K_1=(1-\alpha)/\alpha$。$\alpha=0.025$ 时 $K_0/K_1=0.975/0.025=39$；$\alpha=0.05$ 时 $=0.95/0.05=19$（`code/chapter-12.R` 第 9 节）。$\alpha$ 越严，$K_0$ 相对 $K_1$ 越大——第一类错误（把无效药判有效）被赋予更高代价。<strong>边界</strong>：这个关系建立在大样本正态后验近似上；小样本或强信息先验下，实际频率 $\alpha$ 仍须模拟核对，不能只靠 39/19 这两个数。</p></div>
+</details>
+</div>
+
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 12.1　概念：为什么多看会膨胀 $\alpha$</div>
+<p>写出 $\alpha_K$ 的并集表达式，并说明为什么相关性只缓和、不消除膨胀。</p>
+<details><summary>展开答案</summary>
+<div><p>$\alpha_K=\Pr(\cup_{k=1}^K\{|Z_k|&gt;c\}\mid H_0)\ge\Pr(|Z_K|&gt;c)=\alpha$，并集概率随 $K$ 单调不减。$Z_j,Z_k$ 正相关（$\rho=\sqrt{t_j/t_k}$）使各事件高度重叠，故 $\alpha_K$ 小于独立情形的 $1-(1-\alpha_1)^K$；但重叠不完全（尤其早期与末期），并集仍严格大于单次。$K=2,c=1.96$ 时约 0.083（图 12.2 / 脚本第 1 节）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.2　推导：信息分数与协方差</div>
+<p>由 $Z(t)=B(t)/\sqrt t$、$B$ 为 Brownian 运动，推导 $\mathrm{Cov}(Z(t_j),Z(t_k))=\sqrt{t_j/t_k}$（$j\le k$）。</p>
+<details><summary>展开答案</summary>
+<div><p>$\mathrm{Cov}(B(t_j),B(t_k))=\min(t_j,t_k)=t_j$。故 $\mathrm{Cov}(Z(t_j),Z(t_k))=\frac{t_j}{\sqrt{t_j}\sqrt{t_k}}=\sqrt{t_j/t_k}$。等信息 $t_k=k/K$ 时 $\mathrm{Corr}(Z_j,Z_k)=\sqrt{j/k}$；模拟用 $S_k=\sum_{i\le k}\varepsilon_i$、$Z_k=S_k/\sqrt k$ 复现此结构（12.1.4）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.3　推导：OF 界值的 Brownian 解释</div>
+<p>说明 $Z(t_k)&gt;c/\sqrt{t_k}$ 为什么等价于「Brownian 路径越过一条水平线」。</p>
+<details><summary>展开答案</summary>
+<div><p>$Z(t_k)=B(t_k)/\sqrt{t_k}$，故 $Z(t_k)&gt;c/\sqrt{t_k}\iff B(t_k)&gt;c$。$B(t)$ 的独立增量使「累积得分 $B(t)$ 首达 $c$」成为经典首达问题；信息少时 $B(t)$ 波动幅度 $\sqrt t$ 小，很难越过固定 $c$，故 OF 早期界值在 $Z$ 尺度上极高（$c/\sqrt t$），末期回到 $c\approx2.04$。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.4　数值/代码：$K=2$ 的朴素 $\alpha$</div>
+<p>用独立增量模拟 $K=2,c=1.96$ 的整体 $\alpha$，并与独立参照 $1-0.95^2=0.0975$ 比较。</p>
+<details><summary>展开答案</summary>
+<div><p>模拟给约 0.083（脚本第 1 节），低于独立参照 0.0975，因为 $\mathrm{Corr}(Z_1,Z_2)=\sqrt{1/2}=0.707$ 让两次越界事件大量重叠。$K=5$ 约 0.14、$K=10$ 约 0.19。<strong>仍远超 0.05</strong>，故必须校准界值。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.5　推导：$\alpha$ 消耗函数</div>
+<p>写出 OF 型 $\alpha(t)=2[1-\Phi(z_{1-\alpha/2}/\sqrt t)]$，验证 $\alpha(1)=\alpha$、$\alpha(t)\to0$（$t\to0$），并说明为何按信息而非按次数花。</p>
+<details><summary>展开答案</summary>
+<div><p>$t=1$ 时 $2[1-\Phi(z_{1-\alpha/2})]=\alpha$；$t\to0$ 时 $z/\sqrt t\to\infty$，$\Phi\to1$，故 $\alpha(t)\to0$。它满足 $\alpha(0)=0,\alpha(1)=\alpha$ 且单调，可给<strong>任意</strong>信息分数 $t$ 直接算累计消耗；期中分析不等间隔时按 $t$ 查表即可，不必强求等次数/等信息（图 12.3）。按次数花会在不等信息时错配界值。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.6　反例与边界：绑定无效性边界</div>
+<p>方案写「$Z&lt;-0.5$ 必须停」并把它计入 $\alpha$ 校准，但研究者因安全性理由在 $Z=-0.7$ 时继续收数据。会怎样？</p>
+<details><summary>展开答案</summary>
+<div><p>校准时把「越过无效边界就停」当作会减少拒绝机会的事实，故疗效界值被放松；实际继续收数据等于多了后续越界机会，整体 $\alpha$ 会<strong>高于</strong>标称值。正确做法：要么用<strong>非绑定</strong>边界（校准时完全不许它影响疗效界值，12.1.7），要么把「必须停」写成不可偏离的方案硬规则并接受相应伦理约束。领域共识偏非绑定，把 $\alpha$ 承诺与临床判断解耦。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.7　反例与边界：朴素 CI 报期中结论</div>
+<p>某 OF 设计在 $t=0.2$ 的界值是 4.56，期中 $Z=2.5$ 未越界，但研究者按 $\hat\theta\pm1.96\se$ 报「显著有效」。错在哪？</p>
+<details><summary>展开答案</summary>
+<div><p>两错：① 朴素 95% CI 未校正多次看，覆盖率不是整体 95%，会低估不确定性；② 结论与边界自相矛盾——按预设 OF 边界 $Z=2.5&lt;4.56$ 应「继续」，朴素 CI 却宣布有效，等于事后换了检验规则。应报<strong>重复置信区间</strong>（与边界对偶）并明确「未达疗效界值，继续」（12.1.8、图 12.4）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.8　数值/代码：Pocock / OF 常数校准</div>
+<p>说明图 12.1 的二分校准在做什么，以及为什么正式方案不能只用 4000 次模拟。</p>
+<details><summary>展开答案</summary>
+<div><p>二分：对候选常数 $c$，用独立增量生成 $Z_k=S_k/\sqrt k$，统计「任一次 $|Z_k|&gt;c_k$」的频率，调整 $c$ 使该频率等于目标 $\alpha$；Pocock 用 $c_k=c$、OF 用 $c_k=c\sqrt{K/k}$。4000 次模拟的 Monte Carlo 标准误约 $\sqrt{0.05\cdot0.95/4000}\approx0.0035$，末位小数不稳；正式方案须用 $10^5$–$10^6$ 次或数值积分（Jennison–Turnbull），并报校准精度。R 见 `code/chapter-12.R` 第 2 节。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.9　方法对比：贝叶斯序贯的频率 $\alpha$</div>
+<p>某贝叶斯设计用「$\Pr(\theta&gt;0\mid\mathcal D)&gt;0.99$ 就停」并声称「$\alpha=0.01$」。这个说法对吗？</p>
+<details><summary>展开答案</summary>
+<div><p>不对。0.99 是<strong>后验概率阈值</strong>，不等于频率第一类错误率；同一阈值在不同先验、$K$、信息累积、停止次数下对应不同 $\alpha$。确证性三期必须<strong>模拟</strong>在 $H_0$ 下「任一次触发」的频率并调阈值校准，同时做先验敏感性分析（12.3）。这与第 10 章 10.2 的「贝叶斯阈值须模拟校准」是同一条戒律。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.10　设计判断：固定边界还是组合检验</div>
+<p>方案想在期中按累积数据<strong>加大样本量</strong>（12.5）。用 12.1 的固定边界够吗？给两条路。</p>
+<details><summary>展开答案</summary>
+<div><p>不够：加大样本量改变信息累积路径，破坏 12.1.4「信息按预设累积」与已校准边界。两条路：① 按实际信息分数<strong>重算 $\alpha$ 消耗</strong>并重新校准后续界值（须预先写好重算规则）；② 用<strong>组合检验</strong>（第 13 章 13.2 Fisher 组合），把改设计前后的 $p$ 值按预先规则组合，从构造上保 $\alpha$。无论哪条，「改」的规则必须预先写进方案，事后改等于无穷次看。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.11　推导：Wang–Tsiatis 族如何包含 Pocock 与 OF</div>
+<p>从 $c_{\mathrm{WT}}(k)=c_{\mathrm{WT}}(K)(k/K)^{\gamma-1/2}$ 出发，证明 $\gamma=1/2$ 对应 Pocock、$\gamma=0$ 对应 OF。</p>
+<details><summary>展开答案</summary>
+<div><p>$\gamma=1/2$ 时指数为 0，$c_{\mathrm{WT}}(k)\equiv c_{\mathrm{WT}}(K)$，与 $k$ 无关，即 Pocock 的恒定界值。$\gamma=0$ 时指数为 $-1/2$，$c_{\mathrm{WT}}(k)=c_{\mathrm{WT}}(K)(K/k)^{1/2}=c_{\mathrm{WT}}(K)\sqrt{K/k}$，即 OF 形式。$0&lt;\gamma&lt;1/2$ 时指数介于 $-1/2$ 与 0 之间，界值随 $k$ 递减但比 OF 缓，故介于两者之间。<strong>注意</strong>：$c_{\mathrm{WT}}(K)$ 本身仍要按整体 $\alpha$ 校准，不能直接把表 12.3 的末期常数当所有 $\gamma$ 的通用常数。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.12　数值：$t=0.5$ 时两种消耗函数各花多少 $\alpha$</div>
+<p>整体 $\alpha=0.05$，$t=0.5$。分别算 OF 型与 Pocock 型消耗函数的累计消耗，并解释差异。</p>
+<details><summary>展开答案</summary>
+<div><p>OF 型：$\alpha_{\mathrm{OF}}(0.5)=2[1-\Phi(1.96/\sqrt{0.5})]=2[1-\Phi(2.771)]\approx0.0056$，只花 11.1%。Pocock 型：$\alpha_{\mathrm{Po}}(0.5)=0.05\log[1+(e-1)\times0.5]\approx0.0310$，花 62.0%。<strong>解释</strong>：OF 把 $\alpha$ 留到后期，早期界值极高；Pocock 近似按信息比例花，早期就花掉一大半。两者在 $t=1$ 都花到 0.05，但路径完全不同。<strong>边界</strong>：这里的 Pocock 型是对数近似；原书表 12.1 的精确常数对应略有不同的消耗曲线，方案应以校准后的离散界值为准。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.13　推导：为什么 IF 不是 $\alpha$ 校正因子</div>
+<p>有人说「序贯设计把界值乘 IF 就控制了 $\alpha$」。这句话错在哪？</p>
+<details><summary>展开答案</summary>
+<div><p>IF 是<strong>样本量/信息量的膨胀倍数</strong>：$n_{\max}=\mathrm{IF}\times n_{\text{fixed}}$，用来补偿早停造成的信息损失，使功效仍达到 $1-\beta$。控制 $\alpha$ 的是<strong>序贯边界</strong> $c_k$（由 $\alpha$ 消耗函数或 Pocock/OF 校准得到），不是 IF。把 IF 乘到界值上会双重校正：界值被抬高，$\alpha$ 变得过小、功效下降，样本量却没相应增加。正确分工：IF 管样本量，$c_k$ 管 $\alpha$，两者都由同一个设计参数 $(K,t_k,\alpha,\beta)$ 决定，但不能互相替代。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.14　数值：$K=3$ 的膨胀</div>
+<p>固定设计 $n=400$、$\alpha=0.05$、功效 80%。查表 12.4，算 Pocock 与 OF 在 $K=3$ 时的最大样本量。</p>
+<details><summary>展开答案</summary>
+<div><p>表 12.4：Pocock $K=3$、功效 80% 的 IF 为 1.17，$n_{\max}=400\times1.17=468$；OF 为 1.02，$n_{\max}=400\times1.02=408$。与 $K=5$ 相比（Pocock 492、OF 412），$K$ 从 3 增到 5，Pocock 多 24 人、OF 多 4 人。<strong>读法</strong>：Pocock 的膨胀随 $K$ 增长更快，因为它每次都可能早停，早停机会越多、最大样本量补偿越大；OF 早期几乎不停，膨胀接近 1。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.15　数值：贝叶斯设计的样本量（$\alpha=0.05$）</div>
+<p>单边 $\alpha=0.05$、功效 80%、$p_1=0.4,p_2=0.2$。用公式 (12.5) 算 $n$，并与例题 12.4 的 $\alpha=0.10$ 比较。</p>
+<details><summary>展开答案</summary>
+<div><p>$z_{0.05}=1.645$、$z_{0.20}=0.8416$，$n=2(1.645+0.8416)^2/0.04\times(0.24+0.16)=123.65$，取 124。$\alpha=0.10$ 时 $n=90.16$；$\alpha$ 从 0.10 收紧到 0.05，样本量增加约 37%。<strong>读法</strong>：$\alpha$ 收紧的代价不是线性的，因为 $(z_\alpha+z_\beta)^2$ 中 $z_\alpha$ 从 1.282 增到 1.645。<strong>边界</strong>：这是频率样本量公式，贝叶斯设计若用弱信息先验，实际所需 $n$ 可能略小，但必须以模拟或校准后的频率 $\alpha$ 为准。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.16　反例：把 $\mathrm{Beta}(0.2,0.8)$ 当均匀先验</div>
+<p>原书说 $p_1,p_2$ 取「无信息的 $\mathrm{Beta}(0.2,0.8)$」。这个先验是均匀的吗？会带来什么后果？</p>
+<details><summary>展开答案</summary>
+<div><p>不是。$\mathrm{Beta}(0.2,0.8)$ 的均值是 $0.2/(0.2+0.8)=0.2$，不是 0.5；等效样本量 $0.2+0.8=1$，所以它是<strong>弱信息</strong>先验，不是均匀先验。若真实 $p_2$ 远离 0.2（例如 0.5），先验会把后验往 0.2 拉，导致第一类错误率与功效都偏离设计值。正确做法：① 明确称它为「弱信息、中心在 0.2」；② 做先验敏感性分析（换 $\mathrm{Beta}(1,1)$、$\mathrm{Beta}(0.5,0.5)$ 等）；③ 在模拟中同时报告先验错设下的频率 $\alpha$。<strong>边界</strong>：等效样本量小不等于无信息；均值位置同样重要。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.17　反例：反向推演能从第一期往后算吗</div>
+<p>某同学说：「反向推演就是从第一期开始，逐步往后比较停/继续。」错在哪？</p>
+<details><summary>展开答案</summary>
+<div><p>方向反了。继续的价值 $\mathcal L_{\mathrm{cont}}(j)$ 取决于第 $j+1$ 阶段的最优决策，而后者又取决于更后面的阶段；只有从最后一期 $J$（此时只能停）开始，才能算出 $\mathcal L_{\mathrm{opt}}(J)$，再倒推 $J-1,\dots,0$。从前往后算等于把未来的最优决策当成已知，得到的「继续价值」不是真正的最优期望损失，边界会系统性偏移。<strong>正确顺序</strong>：先枚举末期所有 $(y_{1(J)},y_{2(J)})$，再逐期倒推；这也是动态规划的标准做法。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.18　推导：为什么无效性边界要与有效性边界在末期相交</div>
+<p>原书要求 $l_K=u_K$。若 $l_K&lt;u_K$，会出什么问题？</p>
+<details><summary>展开答案</summary>
+<div><p>若 $l_K&lt;u_K$，末期观测到 $l_K&lt;Z_K&lt;u_K$ 时，既不能拒绝 $H_0$（未越过 $u_K$），也不能接受 $H_0$（未低于 $l_K$），试验花了全部样本却没有定论，形成「灰带」。令 $l_K=u_K$ 使两条边界在末期交于一点，任何末期结果都落在「拒绝」或「接受」之一，保证试验一定给出结论。<strong>代价</strong>：两线在末期收拢会改变前期的 $l_k,u_k$ 校准，必须整体重解，不能只改最后一期。<strong>边界</strong>：实际方案中两线可以非常接近但不严格相等，但灰带宽度必须事先说明并控制到可接受。</p></div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>成组序贯设计</td>
+  <td>group sequential design</td>
+  <td>预设多次期中分析</td>
+</tr>
+<tr>
+  <td>期中分析</td>
+  <td>interim analysis</td>
+  <td>数据未成熟时的分析</td>
+</tr>
+<tr>
+  <td>信息分数</td>
+  <td>information fraction</td>
+  <td>$t_k=\mathcal I_k/\mathcal I_K$</td>
+</tr>
+<tr>
+  <td>信息</td>
+  <td>information</td>
+  <td>$\mathcal I\propto n$ 或事件数</td>
+</tr>
+<tr>
+  <td>Brownian 运动</td>
+  <td>Brownian motion</td>
+  <td>$B(t)$，独立增量</td>
+</tr>
+<tr>
+  <td>独立增量</td>
+  <td>independent increments</td>
+  <td>序贯分布结构基础</td>
+</tr>
+<tr>
+  <td>Pocock 边界</td>
+  <td>Pocock boundary</td>
+  <td>恒定界值 $c_P$</td>
+</tr>
+<tr>
+  <td>O'Brien–Fleming 边界</td>
+  <td>O'Brien–Fleming boundary</td>
+  <td>$c_k=c/\sqrt{t_k}$</td>
+</tr>
+<tr>
+  <td>临界常量</td>
+  <td>critical constant</td>
+  <td>校准得到的 $c$</td>
+</tr>
+<tr>
+  <td>第一类错误膨胀</td>
+  <td>type I error inflation</td>
+  <td>多次看数据的并集概率</td>
+</tr>
+<tr>
+  <td>$\alpha$ 消耗函数</td>
+  <td>alpha-spending function</td>
+  <td>$\alpha(t)$ 按信息分配</td>
+</tr>
+<tr>
+  <td>样本量膨胀因子</td>
+  <td>inflation factor</td>
+  <td>$R=\mathcal I_K^{seq}/\mathcal I^{fixed}$</td>
+</tr>
+<tr>
+  <td>最大样本量</td>
+  <td>maximum sample size</td>
+  <td>$n_{\max}=R n_{fixed}$</td>
+</tr>
+<tr>
+  <td>期望样本量</td>
+  <td>expected sample size</td>
+  <td>$H_1$ 下因早停更小</td>
+</tr>
+<tr>
+  <td>无效性停止</td>
+  <td>futility stopping</td>
+  <td>趋势不可能阳性时早停</td>
+</tr>
+<tr>
+  <td>绑定边界</td>
+  <td>binding boundary</td>
+  <td>必须停，可计入 $\alpha$ 校准</td>
+</tr>
+<tr>
+  <td>非绑定边界</td>
+  <td>non-binding boundary</td>
+  <td>仅建议，校准更保守</td>
+</tr>
+<tr>
+  <td>重复置信区间</td>
+  <td>repeated confidence interval</td>
+  <td>与序贯边界对偶的 RCI</td>
+</tr>
+<tr>
+  <td>首达边界</td>
+  <td>first-passage boundary</td>
+  <td>OF 的 Brownian 解释</td>
+</tr>
+<tr>
+  <td>贝叶斯序贯设计</td>
+  <td>Bayesian sequential design</td>
+  <td>后验概率停止</td>
+</tr>
+<tr>
+  <td>决策论序贯</td>
+  <td>decision-theoretic sequential</td>
+  <td>最小化后验期望损失</td>
+</tr>
+<tr>
+  <td>后验期望损失</td>
+  <td>posterior expected loss</td>
+  <td>$\E[L(\theta,a)\mid\mathcal D]$</td>
+</tr>
+<tr>
+  <td>适应性成组序贯</td>
+  <td>adaptive group sequential</td>
+  <td>中期改设计</td>
+</tr>
+<tr>
+  <td>组合检验</td>
+  <td>combination test</td>
+  <td>第 13 章保 $\alpha$ 的另一条路</td>
+</tr>
+<tr>
+  <td>多重检验</td>
+  <td>multiple testing</td>
+  <td>同时或反复检验多个假设</td>
+</tr>
+<tr>
+  <td>整体第一类错误率</td>
+  <td>family-wise error rate (FWER)</td>
+  <td>任一假阳性出现的概率</td>
+</tr>
+<tr>
+  <td>名义显著性水平</td>
+  <td>nominal significance level</td>
+  <td>单次检验的名义 $\alpha$</td>
+</tr>
+<tr>
+  <td>封闭测试原则</td>
+  <td>closed testing principle</td>
+  <td>拒绝交假设即拒绝其子假设</td>
+</tr>
+<tr>
+  <td>Bonferroni 校正</td>
+  <td>Bonferroni correction</td>
+  <td>每次用 $\alpha/K$</td>
+</tr>
+<tr>
+  <td>Holm 逐步递减</td>
+  <td>Holm's step-down procedure</td>
+  <td>从小到大比 $\alpha/(K-j+1)$</td>
+</tr>
+<tr>
+  <td>Hochberg 逐步递增</td>
+  <td>Hochberg's step-up procedure</td>
+  <td>从大到小比 $\alpha/j$</td>
+</tr>
+<tr>
+  <td>无差异区间</td>
+  <td>indifference zone</td>
+  <td>$0\le\delta\le\delta_0$ 均不损失</td>
+</tr>
+<tr>
+  <td>漂移参数</td>
+  <td>drift parameter</td>
+  <td>$\eta=\theta\sqrt{\mathcal I_K}$</td>
+</tr>
+<tr>
+  <td>信息时间</td>
+  <td>information time</td>
+  <td>信息分数 $t_k$ 的另一种叫法</td>
+</tr>
+<tr>
+  <td>有效性边界</td>
+  <td>efficacy boundary</td>
+  <td>越过则拒绝 $H_0$</td>
+</tr>
+<tr>
+  <td>无效性停止界限</td>
+  <td>futility boundary</td>
+  <td>越过则考虑停止</td>
+</tr>
+<tr>
+  <td>后验概率阈值</td>
+  <td>posterior probability threshold</td>
+  <td>贝叶斯停止规则的 $c$</td>
+</tr>
+<tr>
+  <td>后验预测分布</td>
+  <td>posterior predictive distribution</td>
+  <td>用后验预测下一组数据</td>
+</tr>
+<tr>
+  <td>反向推演</td>
+  <td>backward induction</td>
+  <td>从末期倒推最优决策</td>
+</tr>
+<tr>
+  <td>损失函数</td>
+  <td>loss function</td>
+  <td>把错判与成本放在同一把尺上</td>
+</tr>
+<tr>
+  <td>贝叶斯决策理论</td>
+  <td>Bayesian decision theory</td>
+  <td>最小化后验期望损失</td>
+</tr>
+<tr>
+  <td>等效样本量</td>
+  <td>effective sample size</td>
+  <td>先验相当于多少例数据</td>
+</tr>
+<tr>
+  <td>先验敏感性</td>
+  <td>prior sensitivity</td>
+  <td>换先验看结论是否稳</td>
+</tr>
+<tr>
+  <td>模拟校准</td>
+  <td>simulation calibration</td>
+  <td>用模拟把频率 $\alpha$ 钉住</td>
+</tr>
+<tr>
+  <td>Wang–Tsiatis 设计</td>
+  <td>Wang–Tsiatis design</td>
+  <td>$\gamma$ 族连接 Pocock 与 OF</td>
+</tr>
+<tr>
+  <td>条件效能</td>
+  <td>conditional power</td>
+  <td>第 13 章的中途重估工具</td>
+</tr>
+<tr>
+  <td>样本量重估</td>
+  <td>sample size re-estimation</td>
+  <td>第 13 章的适应性设计</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>拿 1.96 反复看</strong>：$K=5$ 时 $\alpha$ 约 0.14（图 12.2）。</li>
+<li><strong>以为相关性消除膨胀</strong>：只从 0.0975 缓和到 0.083（$K=2$），仍远超 0.05。</li>
+<li><strong>事后挑看数据的时点</strong>：等价无穷次看，$\alpha$ 无法控制。</li>
+<li><strong>把 Pocock 与 OF 的界值形状记反</strong>：Pocock 水平、OF 前高后低（12.1.2/12.1.3）。</li>
+<li><strong>混淆信息分数与「第几次看」</strong>：$\alpha$ 消耗按 $t$，不等间隔须用消耗函数（图 12.3）。</li>
+<li><strong>把 $E[n|H_1]$ 当预算上限</strong>：预算是最大样本量 $n_{\max}=R n_{\text{fixed}}$。</li>
+<li><strong>绑定无效性边界却允许临床偏离</strong>：$\alpha$ 会超标（练习 12.6）。</li>
+<li><strong>以为无效性边界保护 $\alpha$</strong>：它只省 $H_0$ 下样本，保护 $\alpha$ 的是疗效边界。</li>
+<li><strong>期中报朴素 95% CI</strong>：未校正多次看、且与边界可能矛盾（练习 12.7）。</li>
+<li><strong>把后验阈值 0.99 当频率 $\alpha=0.01$</strong>：必须模拟校准 + 先验敏感性（12.3）。</li>
+<li><strong>用 4000 次模拟的常数直接进方案</strong>：Monte Carlo 误差须报，正式用数值积分/大 $R$。</li>
+<li><strong>决策论边界的损失比事后调</strong>：是价值判断，须预先定（第 6 章 6.12 同戒）。</li>
+<li><strong>中期改样本量仍用旧边界</strong>：破坏信息累积结构（12.5 / 第 13 章）。</li>
+<li><strong>照抄 OCR 公式 (12.1)</strong>：原书把 $|Z_1|$ 识别成 <code>|Z_1 \rangle</code>，按绝对值重写并标「待核」。</li>
+<li><strong>编造原书临界常量表</strong>：表 12.1/12.2/12.4/12.6 的可读部分已逐项引用；表 12.7–12.9 的文本层有拼接，只引方向性结论并标「待核」，不编造精确数字。</li>
+<li><strong>沿用上一本英文书的序贯表/数据</strong>：本书 12.x 独立，按中文原著核对。</li>
+<li><strong>把 Holm/Hochberg 直接用于序贯</strong>：两者要求同时拿到全部 $K$ 个 $p$ 值，序贯拿不到未来数据（12.1.1 续）。</li>
+<li><strong>把 Wang–Tsiatis 的 $\gamma$ 关系记反</strong>：$\gamma=1/2$ 是 Pocock（恒定），$\gamma=0$ 是 OF（前紧后松），不是反过来。</li>
+<li><strong>把累计消耗当单次名义 $\alpha$</strong>：$\alpha(t_k)-\alpha(t_{k-1})$ 才是第 $k$ 次新花的量；界值要按累计方程解。</li>
+<li><strong>把 IF 当 $\alpha$ 校正因子</strong>：IF 乘样本量，界值由序贯边界另行校准（练习 12.13）。</li>
+<li><strong>把 $\mathrm{Beta}(0.2,0.8)$ 当均匀先验</strong>：均值 0.2、等效样本量 1，是弱信息先验，须做敏感性分析（练习 12.16）。</li>
+<li><strong>反向推演从前往后算</strong>：继续的价值依赖未来最优决策，必须从末期倒推（练习 12.17）。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>| 位置 | 现象 | 处理 |
+|---|---|---|
+| 公式 (12.1)（印刷页 281） | OCR 把绝对值 $|Z_1|$ 识别为 <code>|Z_1 \rangle \geqslant ...</code> | <strong>待核：回 PDF 印刷页 281 核对</strong>；本讲按 $|Z_1|\ge c$ 重写 |
+| 12.1 简介 / 12.6 小结（印刷页 277、312–313） | 整理 HTML 出现重复标题 | 判定为整理重复；本讲只各保留一个，标「待核」 |
+| 表 12.1/12.2/12.3/12.4（印刷页 281–290） | 文本层可读，已逐项核对；模拟校准值与书值在小数末位有 Monte Carlo 误差 | 本讲引用书值并注明模拟复核；不把模拟值冒充书值 |
+| 表 12.5（印刷页 297） | 文本层可读，已核对先验均值/样本量与 $\alpha$ 的对应 | 引用具体数值，并在 R 第 10 节做同量级模拟（0.311 vs 0.324），注明设置不完全相同 |
+| 表 12.6（印刷页 303） | 部分累计列被压在一起，个别行难以逐列对齐 | 只引用可对齐的阈值区间与累计值；其余标「待核」 |
+| 表 12.7–12.9（印刷页 303–312） | 文本层数字拼接严重（如 <code>BD10.420003296</code>） | 只引方向性结论与可辨认的少数值；精确数字标「待核」，不编造 |
+| 12.1.8 重复置信区间公式 / 12.4 损失函数 | OCR 可能把分段、括号识别变形 | 待核：回 PDF 印刷页 292–303 核对；本讲按标准 RCI/决策论框架作教学补充 |</p>
+<blockquote>
+<p>说明：以上「待核」项在对应精读时回 PDF 核实；核实前不当作定论。</p>
+</blockquote>
+<h2 id="复现记录">复现记录</h2>
+<ul>
+<li>环境：R 4.6.0（以集成者实际运行为准）。</li>
+<li>脚本：<code>code/chapter-12.R</code>，固定种子 <code>20261212</code>；只用 R 基础包（自写 Cholesky/独立增量，不用 <code>mvtnorm</code>）。</li>
+<li>复算内容：① 朴素 $c=1.96$ 在 $K=1,2,3,5,10$ 的整体 $\alpha$（图 12.2、练习 12.4）；② Pocock / OF 常数二分校准（图 12.1、练习 12.8）；③ OF 型 $\alpha$ 消耗函数与不等间隔名义界值（图 12.3、练习 12.5）；④ 重复 CI 半宽与无效性边界示例（图 12.4）；⑤ 样本量膨胀因子的教学近似；⑥ 原书表 12.1/12.2/12.6 的理论阈值核对；⑦ 表 12.4 的膨胀倍数；⑧ 公式 (12.5) 的 $n=92$ 算例与精确枚举；⑨ $K_0/K_1$ 与 $\alpha$ 的关系；⑩ Thall–Simon 型后验阈值的频率 $\alpha$ 教学模拟。</li>
+<li>实际运行（2026-11-07，命令 <code>/usr/bin/time -p Rscript code/chapter-12.R</code>）：</li>
+</ul>
+<pre><code class="language-text">R: R version 4.6.0 (2026-04-24) 
+
+[1] 朴素 c=1.96 的整体 alpha（R=100000）
+  K=1: sim=0.0502 独立参照=0.05
+  K=2: sim=0.084 独立参照=0.0975
+  K=3: sim=0.1076 独立参照=0.1426
+  K=5: sim=0.1401 独立参照=0.2262
+  K=10: sim=0.1919 独立参照=0.4012
+
+[2] 边界常数校准（K=5, alpha=0.05, 模拟有 Monte Carlo 误差）
+  K=2: Pocock c=2.191 (check=0.048)  OF c=1.975 (check=0.052, 首期界值=2.79)
+  K=5: Pocock c=2.414 (check=0.051)  OF c=2.063 (check=0.047, 首期界值=4.61)
+  K=8: Pocock c=2.5 (check=0.05)  OF c=2.067 (check=0.051, 首期界值=5.85)
+
+[3] OF 型消耗函数 alpha(t)（整体 alpha=0.05）
+  alpha(1) = 0.05 （应 = 0.05）
+  t=0.05: 累计=0 占整体=0% 单次名义 p 界值 z=Inf
+  t=0.2: 累计=1e-05 占整体=0% 单次名义 p 界值 z=4.383
+  t=0.4: 累计=0.00194 占整体=3.9% 单次名义 p 界值 z=3.099
+  t=0.6: 累计=0.0114 占整体=22.8% 单次名义 p 界值 z=2.53
+  t=0.8: 累计=0.02843 占整体=56.9% 单次名义 p 界值 z=2.191
+  t=1: 累计=0.05 占整体=100% 单次名义 p 界值 z=1.96
+
+[4] 期中 Z 与重复 CI
+  t=0.2: OF 疗效界值=4.56 朴素 CI 半宽=1.96 重复 CI 半宽(教学示意)=2.28
+  t=0.5: OF 疗效界值=2.88 朴素 CI 半宽=1.96 重复 CI 半宽(教学示意)=2.07
+  t=1: OF 疗效界值=2.04 朴素 CI 半宽=1.96 重复 CI 半宽(教学示意)=1.98
+  非绑定无效界值 Z&lt;-0.5 不参与 alpha 校准（12.1.7）
+
+[5] 教学膨胀因子（示意，正式值须数值积分）
+  K=2: Pocock R~1.05 OF R~1.008 -&gt; n_max(400) = 420 / 403
+  K=5: Pocock R~1.2 OF R~1.032 -&gt; n_max(400) = 480 / 413
+  K=8: Pocock R~1.35 OF R~1.056 -&gt; n_max(400) = 540 / 422
+
+[6] 原书表 12.1/12.2、表 12.6 核对
+  表 12.2 K=5, alpha=0.05 的 OF 末期常数书值 = 2.040；本脚本[2] 模拟值见上
+  OF 四次分析的 z_k = 2.814, 1.99, 1.625, 1.407 
+  对应理论后验阈值 Phi(z_k) = 0.998, 0.977, 0.948, 0.92 （书值 0.998, 0.977, 0.948, 0.920）
+  Pocock 单边 z=1.730 的理论阈值 Phi(1.730) = 0.958 （书值约 0.958）
+
+[7] 固定设计 n=400 的膨胀（书表 12.4，功效 80%）
+  Pocock K=5: IF=1.23 -&gt; n_max=492；OF K=5: IF=1.03 -&gt; n_max=412
+  Pocock K=2: IF=1.11 -&gt; n_max=444；OF K=2: IF=1.01 -&gt; n_max=404
+
+[8] 贝叶斯随机化试验：alpha=0.10, power=0.80, p1=0.4, p2=0.2
+  公式 (12.5) 给 n=90.16（书取 92）
+  n=92 精确枚举：alpha=0.1054 power=0.8088
+
+[9] 贝叶斯适应性设计的损失比
+  alpha=0.025 时 K0/K1=(1-alpha)/alpha=39
+  alpha=0.05  时 K0/K1=(1-alpha)/alpha=19
+
+[10] 后验阈值 0.9 的频率第一类错误（教学模拟，N=30，100000 次）
+  教学简化 P(pE&gt;0.9|y) 的频率=0.8935
+  P(pE&gt;pS|y)&gt;0.9 的频率=0.3114（远大于 0.1，说明后验阈值不是频率 alpha）
+
+完成。
+real 6.04
+user 6.00
+sys 0.03
+</code></pre>
+<ul>
+<li>未执行：无。本脚本退出码 0；上方 <code>real</code> 行为实际耗时。</li>
+<li>说明：第 10 节的模拟设置（$N=30$、单次分析、$p_E\sim\mathrm{Beta}(0.3,0.7)$、$p_S\sim\mathrm{Beta}(30,70)$）与原书表 12.5 的完整逐例设计不完全相同，只用于展示「后验阈值 0.9 对应远大于 0.1 的频率 $\alpha$」这一量级；0.3114 与书值 0.324 接近，但不是对原表的精确复现。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $\alpha_K$ 的并集表达式并解释膨胀。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道 $K=2,c=1.96$ 时整体 $\alpha\approx0.083$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能定义信息分数 $t_k$ 与 $Z(t_k)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导 $\mathrm{Cov}(Z(t_j),Z(t_k))=\sqrt{t_j/t_k}$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道模拟里 $Z_k=S_k/\sqrt k$ 为什么成立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 Pocock 与 OF 的界值形状及早停代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 OF 界值的 Brownian 首达解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $\alpha$ 消耗函数并验证两个端点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道按信息花 $\alpha$ 而非按次数花。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分最大样本量与期望样本量、说出膨胀因子来源。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分绑定/非绑定无效性边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道无效性边界不保护 $\alpha$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道为什么不能用朴素 CI 报期中结论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道贝叶斯阈值必须模拟校准频率 $\alpha$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出决策论边界由损失比与后验共同决定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道中期改样本量会破坏固定边界、及两条补救路。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复现 <code>code/chapter-12.R</code> 的膨胀与校准数值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把 <code>pagemark p.N</code> 换算成印刷页（减 14）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我记得公式 (12.1) 的 OCR 问题并会回 PDF 核对。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道本章哪些内容是「教学补充」而非原书正文。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Holm 与 Hochberg 的比较规则，并说明为什么不能用于序贯。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道 Wang–Tsiatis 族的 $\gamma=1/2$ / $0$ 分别对应谁。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能查表 12.4 算 $K=5$、$n=400$ 时 Pocock/OF 的最大样本量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出连续型与两分类型的 $N_K$ 公式及 IF 的位置。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述无效性边界的构造算法及 $l_K=u_K$ 的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出重复 CI 的表达式与「同时覆盖」的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用公式 (12.5) 算贝叶斯两臂试验的样本量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道后验概率阈值要由频率序贯界值反解（$c_k=\Phi(z_k)$）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能读出表 12.5 中先验越集中、整体 $\alpha$ 越大的现象。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出决策论的停止/继续损失并说明反向推演方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道 $K_0/K_1=(1-\alpha)/\alpha$ 及 $\alpha=0.025$ 时的 39。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道 $\mathrm{Beta}(0.2,0.8)$ 是弱信息先验、不是均匀先验。</li>
+</ul>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul>
+<li>Pocock, S. J. (1977). Group sequential methods in the design and analysis of clinical trials. <em>Biometrika</em>, 64(2), 191–199. —— 恒定界值设计的原始文献。</li>
+<li>O'Brien, P. C. &amp; Fleming, T. R. (1979). A multiple testing procedure for clinical trials. <em>Biometrics</em>, 35(3), 549–556. —— OF 边界的原始文献。</li>
+<li>Lan, K. K. G. &amp; DeMets, D. L. (1983). Discrete sequential boundaries for clinical trials. <em>Biometrika</em>, 70(3), 659–663. —— $\alpha$ 消耗函数与不等信息期中分析。</li>
+<li>Wang, S. K. &amp; Tsiatis, A. A. (1987). Approximately optimal one-parameter boundaries for group sequential trials. <em>Biometrics</em>, 43(1), 193–199. —— Wang–Tsiatis $\gamma$ 族。</li>
+<li>Jennison, C. &amp; Turnbull, B. W. (2000). <em>Group Sequential Methods with Applications to Clinical Trials</em>. Chapman &amp; Hall/CRC. —— 序贯设计的标准教科书；边界计算、样本量与重复 CI 的完整推导。</li>
+<li>Marcus, R., Peritz, E. &amp; Gabriel, K. R. (1976). On closed testing procedures with special reference to ordered analysis of variance. <em>Biometrika</em>, 63(3), 655–660. —— 封闭测试原则。</li>
+<li>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics</em>, 6(2), 65–70. —— Holm 逐步递减。</li>
+<li>Hochberg, Y. (1988). A sharper Bonferroni procedure for multiple tests of significance. <em>Biometrika</em>, 75(4), 800–802. —— Hochberg 逐步递增。</li>
+<li>Thall, P. F. &amp; Simon, R. (1994). Practical Bayesian guidelines for phase IIB clinical trials. <em>Biometrics</em>, 50(2), 337–349. —— 基于后验概率的逐例决策设计。</li>
+<li>Lewis, R. J. &amp; Berry, D. A. (1994). Group sequential clinical trials: a classical evaluation of Bayesian decision-theoretic designs. <em>JASA</em>, 89(428), 1528–1534. —— 决策论成组序贯与频率性质的比较。</li>
+<li>Cheng, Y. &amp; Shen, Y. (2005). Bayesian adaptive designs for clinical trials. <em>Biometrika</em>, 92(3), 633–646. —— 贝叶斯适应性成组序贯与单步反向推演。</li>
+<li>Berry, D. A. (2006). Bayesian clinical trials. <em>Nature Reviews Drug Discovery</em>, 5(1), 27–36. —— 贝叶斯临床试验设计的综述。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="13-adaptive-design.html">第 13 章　适应性试验设计</a> —— 固定边界仍不许「中途改设计」；最后一章用 Fisher 组合检验、条件效能与自行设计试验，把「按数据改」也纳入 $\alpha$ 可控的框架，全书收束。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="11-phase3-design.html"><span>上一章</span>11 · 三期设计</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="13-adaptive-design.html"><span>下一章</span>13 · 适应性设计</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据尹国圣、石昊伦《临床试验设计的统计方法》
+      （高等教育出版社，2018 年 12 月第 1 版，ISBN 978-7-04-050829-1）编写。
+      原书为中文原著，本教程以中文正文为准；术语表附英文，便于阅读国际文献。
+      讲解、交互图、模拟与练习为教学增补；案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

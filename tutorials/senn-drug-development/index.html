@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>药物开发中的统计学议题 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Stephen Senn · Wiley 2021 · 第三版</div>
+    <h1>药物开发中的统计学议题<br>交互式学习教程</h1>
+    <p class="subtitle">药物开发里那些「大家都知道」的统计学说法，究竟哪些站得住。
+      规划 26 讲覆盖原书 25 章正文，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">25<span class="unit"> / 26</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">25 <span class="unit">+ 前后置</span></div></div>
+    <div class="stat"><div class="label">交互图表</div><div class="value" id="viz-count">84</div></div>
+    <div class="stat"><div class="label">练习与自测</div><div class="value" id="ex-count">250</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    第 2–5 章合起来是一门「一日入门课」，可以先读完这四讲再进第二部分。</p>
+    <p style="margin-bottom:0">这本书的立场可以压成一句话：
+    <strong>统计学里几乎没有「不做假设」的分析，所以每个方法都必须说清它在什么条件下成立、失效时会把结论推到哪里</strong>。
+    但请注意：<strong>Senn 是论战型作者</strong>，目录里那些小节标题（「非劣效性界值必须预先指定」「不同研究不可合并」）多数是他要反驳的流行说法，不是他的结论。
+    教程会逐处标明哪些是作者观点、哪些是领域共识、哪些是教学补充。</p>
+  </div>
+
+  <h2>学习路线</h2>
+
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">全书结构、三条学习路径、这本书的论战式写法、与其他五本教程的接口，以及制作流程与已核实的页码偏移</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">导论</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">引言</div>
+      <div class="road-desc">药物开发从先导化合物到上市后监测的完整流程；统计学在每一步的位置；作者罕见的能力自述；以及这本书为什么「几乎没有示例」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一部分　药物开发统计学的四种视角</h3>
+  <div class="roadmap">
+    <a class="road-row" href="02-history.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">面向药物开发者的统计学简史与浅史</div>
+      <div class="road-desc">从机会游戏、年金与天文测量三条源流出发；伯努利、阿巴思诺特、贝叶斯、凯特勒、高尔顿、皮尔逊、Student、费希尔；以及「现在完成时」的神话</div></div>
+    </a>
+    <a class="road-row" href="03-design-interpretation.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">统计学家眼中的临床试验设计与解读</div>
+      <div class="road-desc">效应怎么定义（反事实论证及其实际困难）；均值回归为什么能解释大部分「非随机比较的奇迹」；对照、随机化、盲法与数据生成模型</div></div>
+    </a>
+    <a class="road-row" href="04-probability-bayes.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">概率、贝叶斯、P 值、假设检验与置信区间</div>
+      <div class="road-desc">同一个二项结果，贝叶斯与频率学派各自怎么算；为什么临床试验选了后者；置信区间与可信区间的真正差别；决策论的位置</div></div>
+    </a>
+    <a class="road-row" href="05-pharma-statistician.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">制药业统计学家的工作</div>
+      <div class="road-desc">从方案到报告的完整生命周期：样本量、随机化、数据采集预演、分析预演、分析与报告，以及统计研究的位置</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二部分　统计学议题：可辩与争议的主题</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-allocation.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">临床试验中为患者分配治疗</div>
+      <div class="road-desc">安慰剂导入期的伦理与统计问题；分层与最小化法；截断设计与完整队列设计；「追随胜者」；整群随机与历史对照；以及「让患者说出自己吃了什么」来检验盲法</div></div>
+    </a>
+    <a class="road-row" href="07-baselines.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">基线与协变量信息</div>
+      <div class="road-desc">基线均衡该不该检验；变化分值与 ANCOVA 之争；百分比变化的问题；Lord 悖论；倾向评分；外部斜率；以及协变量调整的十六条常见误解</div></div>
+    </a>
+    <a class="road-row" href="08-treatment-effects.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">治疗效应的度量</div>
+      <div class="road-desc">加法性与交互作用；个体应答是否存在；连续变量二分化的代价；趋势与重复测量的建模；替代终点；NNT 与标准化均值差；应答者分析的因果陷阱</div></div>
+    </a>
+    <a class="road-row" href="09-subgroups.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">人口学亚组：代表性与分析</div>
+      <div class="road-desc">「充分代表」是什么意思；亚组该不该分别分析；交互作用检验的效能；辛普森悖论；非线性模型里的亚组；对亚组 P 值能有什么期望；儿童作为亚组</div></div>
+    </a>
+    <a class="road-row" href="10-multiplicity.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">多重性</div>
+      <div class="road-desc">十六种「解决多重性」的说法逐条拆解：单一检验、整体测量、Bonferroni、多元检验、O'Brien 秩和、裂区分析、门控、整体 F 检验、条件错误率、贝叶斯、FDR、事后 t 检验</div></div>
+    </a>
+    <a class="road-row" href="11-itt-missing.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">意向治疗、缺失数据与相关议题</div>
+      <div class="road-desc">ITT 与 PP 各自的理论依据；LOCF 为什么坏；MCAR/MAR/MNAR；多重填补；误纳入者；补救用药；退出与失访之别；估计目标的定义；发表偏倚</div></div>
+    </a>
+    <a class="road-row" href="12-one-two-sided.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">单侧与双侧检验，及显著性与 P 值的其他议题</div>
+      <div class="road-desc">为什么药监用单侧、期刊用双侧；「必须用双侧」的四个理由逐条评估；双侧 P 值何时不是单侧的两倍；两试验规则；复现概率；可重复性危机与无效倒置</div></div>
+    </a>
+    <a class="road-row" href="13-sample-size.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">样本量的确定</div>
+      <div class="road-desc">样本量公式的四个输入与两个因子；效能不是成功概率；「大试验更有意义」与「小试验更有说服力」为何可以同时为假；保证度与严峻性</div></div>
+    </a>
+    <a class="road-row" href="14-multicentre.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">多中心试验</div>
+      <div class="road-desc">中心该不该等大；Ⅱ 型与 Ⅲ 型平方和；固定效应还是随机效应；治疗-中心交互作用与效能；「把中心间的信息找回来」的两难</div></div>
+    </a>
+    <a class="road-row" href="15-equivalence.html">
+      <div class="road-num">15</div>
+      <div><div class="road-title">阳性对照等效性研究</div>
+      <div class="road-desc">「无证据不等于证明了无」；等效性试验的够格性；金标准试验；精确相等的不可能性；非劣效界值必须预设；在优效与非劣效之间切换的代价；ACES 的伦理依据</div></div>
+    </a>
+    <a class="road-row" href="16-meta-analysis.html">
+      <div class="road-num">16</div>
+      <div><div class="road-title">荟萃分析</div>
+      <div class="road-desc">A/B/C 三类荟萃；Fisher 合并 P 的方向无关性；方案可交换性；罗非昔布式网络为什么需要辅助假设；固定与随机效应之争；加权与自由度；I² 为什么不是治疗的属性；网络荟萃的失拟；IPD 为什么不总占优</div></div>
+    </a>
+    <a class="road-row" href="17-crossover.html">
+      <div class="road-num">17</div>
+      <div><div class="road-title">交叉试验</div>
+      <div class="road-desc">表观效应为什么被削掉一半；携带效应能不能检验（几乎不能）；表 17.5/17.6 的权重与方差膨胀因子 q=6；两阶段程序的 Ⅰ 类错误 7–9.5%；患者×治疗交互与「2 患者×20 周期」；周期的相对性；吸收性二元终点的 MH 分析；对侧研究的双向携带</div></div>
+    </a>
+    <a class="road-row" href="18-n-of-1.html">
+      <div class="road-num">18</div>
+      <div><div class="road-title">n-of-1 试验</div>
+      <div class="road-desc">n-of-1 到底该在开发哪个阶段用；逐患者算 P 值的四条反对；固定效应 2σ²/(nk) 与随机效应 ψ²/n+2σ²/(nk)；表 18.1 的 logit-正态拟合与收缩（0/3 被拉到 0.56）；加患者还是加周期；序列相关、盲法猜顺序与那个 t=20.5；逐患者估方差为什么使 max/min 超过 10 成为常态</div></div>
+    </a>
+    <a class="road-row" href="19-sequential.html">
+      <div class="road-num">19</div>
+      <div><div class="road-title">序贯与灵活试验</div>
+      <div class="road-desc">Pocock c=2.4132 与 OBF C=2.0401 怎么反解；Peto 的 2.1% 膨胀；固定临界值下 K→∞ 时 Ⅰ 类错误趋于 1；A/B 医师论证与 Senn 的三步反驳；19% 存活率例子的 0.104 vs 书上的 0.025；一个观测压过一百个观测（翻转点 0.454）；表 19.1 的 60/120 与 17.1% vs 29.2%；Denne 双重判据只损失 1.7 个百分点；选择悖论与「因无效而停」为什么在剂量探索里失效</div></div>
+    </a>
+    <a class="road-row" href="20-dose-finding.html">
+      <div class="road-num">20</div>
+      <div><div class="road-title">剂量探索</div>
+      <div class="road-desc">折半设计的当前方差 1.108/1.369/1.322 与最终方差 0.531/0.669/0.942；6:3 = 4:4 = 0.5、5:4 = 0.45；剂量度量漏掉的 0.75；异质性抹平曲线但半效应点不动；CRM 的 2^24 条通路与起始剂量之争；MCP-Mod 临界值 1.879 对 Bonferroni 2.241；最小有效剂量从 1.00 滑到 0.25</div></div>
+    </a>
+    <a class="road-row" href="21-pk-pd.html">
+      <div class="road-num">21</div>
+      <div><div class="road-title">关于药代动力学与药效动力学</div>
+      <div class="road-desc">叠加原理：AUC 累积比 1.431，但稳态峰比是 1.468、Tmax 从 1.93 前移到 1.68；三剂量让 β 的方差变成 1.5 倍；LOQ 把「最低剂量越低越好」扭成 3.98 mg 的内点最优；模型 A/B/E 的 SE 比 1.83/0.79/0.98；表 21.2 的 72.7% vs 70%、58.8% vs 56%；真实谷峰比 0.60 时 33% 患者被判不合格；L_C = L_M × L_T 与 M1 +319 / M7 −590</div></div>
+    </a>
+    <a class="road-row" href="22-bioequivalence.html">
+      <div class="road-num">22</div>
+      <div><div class="road-title">生物等效性研究</div>
+      <div class="road-desc">0.8–1.2 的对数中点 −0.020 与标签不变性（同一数据换个标签结论就反）；TOST 的 Ⅰ 类错误随 SE 下降，SE > 0.13566 时归零；Westlake 在 SE > 0.11386 时无解，与 Kirkwood 归零同一个阈值；75/75 加样本量反而更难通过（CV 27% 时 n=96 通过率 < 10⁻⁶）；f2 只是均方根差的单调变换，阈值 50 对应 9.95；批间变异把 Ⅰ 类错误抬到 24%</div></div>
+    </a>
+    <a class="road-row" href="23-safety.html">
+      <div class="road-num">23</div>
+      <div><div class="road-title">安全性数据、危害、药物监测与药物流行病学</div>
+      <div class="road-desc">表 23.1 的 KM 手算与 68 月风险集 17 例；TESS 在基线症状普遍时两组都报 0 例（改善完全看不见）；混合两个恒定风险率让总体风险率降 82%；三法则 3/n 在 n=1000 时仍是 0.3%、压到 10⁻⁴ 要 3 万例；RR 与 PRR 只在稀疏表里分得开、PZ 衡量的是证据量不是危害；½ 校正在人数不等时凭空造出 0.045 的风险差；SMR 换一套标准人群就从 2.12 变 1.06</div></div>
+    </a>
+    <a class="road-row" href="24-economics.html">
+      <div class="road-num">24</div>
+      <div><div class="road-title">药物经济学与项目组合管理</div>
+      <div class="road-desc">掷币游戏里两个「总成本、成功率、奖励」完全相同的项目差 6 倍；Pearson 指数 0.875 对 0.224 与放弃期权价值 86；Star 平均方差 1.6 对 Chain 2.0；Rutten-van Mölken 三个比值不能同时成立（207 还是 273）；可接受性曲线的右极限是 Φ(1.33)=0.909；Kwerel 公开信息把收益从 0.102 抬到 0.105，但临界 φ=0.836；ODYSSEY 的 ICER 从 92 200 掉到 41 800</div></div>
+    </a>
+    <a class="road-row" href="25-pharmacogenetics.html">
+      <div class="road-num">25</div>
+      <div><div class="road-title">关于药物遗传学、药物基因组学与个体化医学</div>
+      <div class="road-desc">表 25.1 与 25.2 边缘同为 24/8 而 κ 一个 1 一个 0；Hill 方程过不了 (0,0)(1,0.5)(2,1) 三点；t≥3 时残差自由度才超过患者数；图 25.8 声称对数轴实为线性（#87）；隐性最优 p=1/√2 使乘子降到 4；富集在 q&lt;1/4 时反而更费人；Nexium 的 NNT 在 t*=3.49 周取最小值 13.15、向两侧都趋于无穷；方差比 1.20 对应获益者比例 50% 到 98.7%</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>Senn 在 1.3 节明说，本书<strong>几乎没有具体示例</strong>，「目的不在于教读者如何计算任何东西，因此无须提供可供计算的数据」。
+  所以教程的绝大多数数字是<strong>教学构造</strong>：按书中描述的情景模拟，用来把论证跑成数字。凡标「原书表 X.Y / 示例 X.Y」的，才是逐格转录自 PDF 的值。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。PDF 物理页 = 印刷页 + 本章偏移，偏移从 +21 逐章递减到 +5，章界处跳变、章内恒定；26 个锚点已逐一核实，明细见 <code>progress.json</code>。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Stephen Senn 著，
+    <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+    中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+    教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("senn-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("senn-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

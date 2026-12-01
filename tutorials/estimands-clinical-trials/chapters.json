@@ -1,0 +1,241 @@
+[
+  {
+    "num": "00",
+    "file": "00-plan.html",
+    "src": "00-plan.md",
+    "title": "学习规划与工作流",
+    "short": "规划与工作流",
+    "part": "开始",
+    "subtitle": "这本书怎么读、教程怎么用、每一步产出什么"
+  },
+  {
+    "num": "01",
+    "file": "01-aligning.html",
+    "src": "01-aligning.md",
+    "title": "第 1 章　使试验规划、设计、实施、分析与解读保持一致",
+    "short": "1 · 试验全程对齐",
+    "part": "第一部分　估计目标框架导论",
+    "subtitle": "达格列净案例：同一个试验，两个不同的临床问题",
+    "printed_pages": "3–11"
+  },
+  {
+    "num": "02",
+    "file": "02-estimands.html",
+    "src": "02-estimands.md",
+    "title": "第 2 章　估计目标、估计量与估计值",
+    "short": "2 · 估计目标与估计量",
+    "part": "第一部分　估计目标框架导论",
+    "subtitle": "五个要素、五种策略，以及主分析／敏感性／补充分析的分工",
+    "printed_pages": "13–26"
+  },
+  {
+    "num": "03",
+    "file": "03-implementation.html",
+    "src": "03-implementation.md",
+    "title": "第 3 章　通过多学科协作落实估计目标思维流程",
+    "short": "3 · 思维流程与协作",
+    "part": "第一部分　估计目标框架导论",
+    "subtitle": "从试验目标到分析方法的七步流程，以及谁该参与、产出什么",
+    "printed_pages": "27–47"
+  },
+  {
+    "num": "04",
+    "file": "04-documentation.html",
+    "src": "04-documentation.md",
+    "title": "第 4 章　估计目标的记录与结果报告",
+    "short": "4 · 记录与报告",
+    "part": "第一部分　估计目标框架导论",
+    "subtitle": "方案、SAP、分析数据集与 CSR 里该怎么写",
+    "printed_pages": "49–67"
+  },
+  {
+    "num": "05",
+    "file": "05-causal.html",
+    "src": "05-causal.md",
+    "title": "第 5 章　估计目标与因果推断",
+    "short": "5 · 因果推断",
+    "part": "第一部分　估计目标框架导论",
+    "subtitle": "潜在结局、识别假定，以及估计目标为何必须是因果量",
+    "printed_pages": "69–89"
+  },
+  {
+    "num": "06",
+    "file": "06-initiatives.html",
+    "src": "06-initiatives.md",
+    "title": "第 6 章　ICH E9(R1) 发布以来的全球进展",
+    "short": "6 · 全球进展",
+    "part": "第一部分　估计目标框架导论",
+    "subtitle": "各工作组做了什么、产出了什么、还有哪些未决问题",
+    "printed_pages": "91–111"
+  },
+  {
+    "num": "07",
+    "file": "07-oncology.html",
+    "src": "07-oncology.md",
+    "title": "第 7 章　肿瘤与血液疾病案例",
+    "short": "7 · 肿瘤与血液",
+    "part": "第二部分　估计目标框架下的案例研究",
+    "subtitle": "肾细胞癌、患者报告结局、CAR-T 与 GALLIUM／POLARIX",
+    "printed_pages": "115–146"
+  },
+  {
+    "num": "08",
+    "file": "08-immunology.html",
+    "src": "08-immunology.md",
+    "title": "第 8 章　免疫与炎症疾病案例",
+    "short": "8 · 免疫与炎症",
+    "part": "第二部分　估计目标框架下的案例研究",
+    "subtitle": "泛发性脓疱型银屑病、类风湿关节炎、特应性皮炎与中轴型脊柱关节炎",
+    "printed_pages": "147–172"
+  },
+  {
+    "num": "09",
+    "file": "09-neuroscience.html",
+    "src": "09-neuroscience.md",
+    "title": "第 9 章　神经科疾病案例",
+    "short": "9 · 神经科",
+    "part": "第二部分　估计目标框架下的案例研究",
+    "subtitle": "多发性硬化、偏头痛、帕金森病与阿尔茨海默病",
+    "printed_pages": "173–203"
+  },
+  {
+    "num": "10",
+    "file": "10-cardio-resp.html",
+    "src": "10-cardio-resp.md",
+    "title": "第 10 章　心血管、呼吸、感染与疫苗案例",
+    "short": "10 · 心呼感染与疫苗",
+    "part": "第二部分　估计目标框架下的案例研究",
+    "subtitle": "心衰、哮喘、COVID-19 与预防性疫苗",
+    "printed_pages": "205–229"
+  },
+  {
+    "num": "11",
+    "file": "11-ich.html",
+    "src": "11-ich.md",
+    "title": "第 11 章　ICH 指南",
+    "short": "11 · ICH 指南",
+    "part": "第三部分　监管指南与估计目标框架的关系",
+    "subtitle": "E8(R1)、M11、E20 如何吸收估计目标框架",
+    "printed_pages": "233–247"
+  },
+  {
+    "num": "12",
+    "file": "12-ema.html",
+    "src": "12-ema.md",
+    "title": "第 12 章　EMA 指南",
+    "short": "12 · EMA 指南",
+    "part": "第三部分　监管指南与估计目标框架的关系",
+    "subtitle": "糖尿病、阿尔茨海默病、肝病、心衰与痛风",
+    "printed_pages": "249–273"
+  },
+  {
+    "num": "13",
+    "file": "13-fda.html",
+    "src": "13-fda.md",
+    "title": "第 13 章　FDA 指南",
+    "short": "13 · FDA 指南",
+    "part": "第三部分　监管指南与估计目标框架的关系",
+    "subtitle": "AML、慢性鼻窦炎伴鼻息肉、COVID-19 与嗜酸性粒细胞性食管炎",
+    "printed_pages": "275–287"
+  },
+  {
+    "num": "14",
+    "file": "14-nmpa.html",
+    "src": "14-nmpa.md",
+    "title": "第 14 章　NMPA 指南",
+    "short": "14 · NMPA 指南",
+    "part": "第三部分　监管指南与估计目标框架的关系",
+    "subtitle": "炎症性肠病、真实世界研究与儿科外推",
+    "printed_pages": "289–297"
+  },
+  {
+    "num": "15",
+    "file": "15-continuous.html",
+    "src": "15-continuous.md",
+    "title": "第 15 章　连续型终点",
+    "short": "15 · 连续型终点",
+    "part": "第四部分　估计目标框架下的统计分析",
+    "subtitle": "RDO、参照基准填补、复合与治疗期间策略，以及阿尔茨海默病案例",
+    "printed_pages": "301–322"
+  },
+  {
+    "num": "16",
+    "file": "16-binary.html",
+    "src": "16-binary.md",
+    "title": "第 16 章　二元终点",
+    "short": "16 · 二元终点",
+    "part": "第四部分　估计目标框架下的统计分析",
+    "subtitle": "风险差、相对危险度与比值比；转折点矩阵",
+    "printed_pages": "323–337"
+  },
+  {
+    "num": "17",
+    "file": "17-recurrent.html",
+    "src": "17-recurrent.md",
+    "title": "第 17 章　复发事件",
+    "short": "17 · 复发事件",
+    "part": "第四部分　估计目标框架下的统计分析",
+    "subtitle": "累计计数比与率比；治疗期间策略的选择偏倚；死亡作为伴发事件",
+    "printed_pages": "339–358"
+  },
+  {
+    "num": "18",
+    "file": "18-tte.html",
+    "src": "18-tte.md",
+    "title": "第 18 章　事件发生时间（TTE）终点",
+    "short": "18 · TTE 终点",
+    "part": "第四部分　估计目标框架下的统计分析",
+    "subtitle": "删失不是伴发事件；PH 下的 HR、RMST 与竞争风险的两种风险比",
+    "printed_pages": "359–371"
+  },
+  {
+    "num": "19",
+    "file": "19-principal-stratification.html",
+    "src": "19-principal-stratification.md",
+    "title": "第 19 章　主要分层",
+    "short": "19 · 主要分层",
+    "part": "第四部分　估计目标框架下的统计分析",
+    "subtitle": "主要层是反事实人群；单调性只钉比例不钉效应；「只看完成者」的零效应偏倚",
+    "printed_pages": "373–382"
+  },
+  {
+    "num": "20",
+    "file": "20-covariate.html",
+    "src": "20-covariate.md",
+    "title": "第 20 章　协变量校正",
+    "short": "20 · 协变量校正",
+    "part": "第四部分　估计目标框架下的统计分析",
+    "subtitle": "校正属于估计方法而非估计目标；条件与无条件的分野；OR/HR 的不可合并性",
+    "printed_pages": "383–403"
+  },
+  {
+    "num": "21",
+    "file": "21-integrated-evidence.html",
+    "src": "21-integrated-evidence.md",
+    "title": "第 21 章　整合证据规划",
+    "short": "21 · 整合证据",
+    "part": "第五部分　在多样化临床试验场景中运用估计目标框架",
+    "subtitle": "治疗期间 vs 在研是两个估计目标；罕见事件让 OR/RR/HR 合一；时间零点决定永生时间偏倚",
+    "printed_pages": "405–431"
+  },
+  {
+    "num": "22",
+    "file": "22-designs.html",
+    "src": "22-designs.md",
+    "title": "第 22 章　各类试验设计",
+    "short": "22 · 试验设计",
+    "part": "第五部分　在多样化临床试验场景中运用估计目标框架",
+    "subtitle": "95-95 界值放走效应、期中选臂的赢家诅咒、区域样本≠区域人群、转换即删失何时偏",
+    "printed_pages": "433–462"
+  },
+  {
+    "num": "23",
+    "file": "23-disruptions.html",
+    "src": "23-disruptions.md",
+    "title": "第 23 章　运用框架应对试验中断",
+    "short": "23 · 试验中断",
+    "part": "第五部分　在多样化临床试验场景中运用估计目标框架",
+    "subtitle": "「不调整」等于选了治疗策略；缺失比例不携带偏倚信息；总生存 HR 被竞争死因拉向 1",
+    "printed_pages": "463–478"
+  }
+]

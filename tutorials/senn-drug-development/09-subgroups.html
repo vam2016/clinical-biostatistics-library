@@ -1,0 +1,2274 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章　人口学亚组：代表性与分析 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 09 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#9-1-背景">9.1 背景</a><a class="toc-l3" href="#9-1-1-从-加法尺度-到-亚组">9.1.1 从「加法尺度」到「亚组」</a><a class="toc-l3" href="#9-1-2-代表性-一场两百年的争论">9.1.2 代表性：一场两百年的争论</a><a class="toc-l3" href="#9-1-3-两个术语-差别对待试验与常规试验">9.1.3 两个术语：差别对待试验与常规试验</a><a class="toc-l2" href="#9-2-议题">9.2 议题</a><a class="toc-l3" href="#9-2-1-充分代表-的四种定义">9.2.1 「充分代表」的四种定义</a><a class="toc-l3" href="#交互演示-四种-充分代表-的代价">交互演示：四种「充分代表」的代价</a><a class="toc-l3" href="#9-2-2-我们是否应当对亚组分别进行分析">9.2.2 我们是否应当对亚组分别进行分析？</a><a class="toc-l3" href="#交互演示-合并-单独与最优加权">交互演示：合并、单独与最优加权</a><a class="toc-l3" href="#9-2-3-检测差异时应采用的做法">9.2.3 检测差异时应采用的做法</a><a class="toc-l3" href="#9-2-4-辛普森悖论-亚组效应与交互作用">9.2.4 辛普森悖论；亚组效应与交互作用</a><a class="toc-l3" href="#交互演示-辛普森悖论的旋钮">交互演示：辛普森悖论的旋钮</a><a class="toc-l3" href="#9-2-5-亚组与非线性模型">9.2.5 亚组与非线性模型</a><a class="toc-l3" href="#9-2-6-对亚组-p-值我们能有怎样的期望">9.2.6 对亚组 P 值我们能有怎样的期望？</a><a class="toc-l3" href="#交互演示-亚组-p-值的天花板">交互演示：亚组 P 值的天花板</a><a class="toc-l3" href="#9-2-7-要求亚组疗效证明是否总是合理">9.2.7 要求亚组疗效证明是否总是合理？</a><a class="toc-l3" href="#9-2-8-儿童作为一个亚组">9.2.8 儿童作为一个亚组</a><a class="toc-l2" href="#9-a-技术附录">9.A 技术附录</a><a class="toc-l3" href="#9-a-1-招募时间">9.A.1 招募时间</a><a class="toc-l3" href="#9-a-2-不存在定性交互作用时效应差的上界">9.A.2 不存在定性交互作用时效应差的上界</a><a class="toc-l3" href="#9-a-3-mse-随人口学比例">9.A.3 MSE 随人口学比例</a><a class="toc-l3" href="#9-a-4-mse-随样本量与最优权重">9.A.4 MSE 随样本量与最优权重</a><a class="toc-l3" href="#9-a-5-亚组-p-值">9.A.5 亚组 P 值</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补-9-1-均方误差为什么是-方差-偏倚平方">补 9.1　均方误差为什么是「方差 + 偏倚平方」</a><a class="toc-l3" href="#补-9-2-收缩估计与-借力">补 9.2　收缩估计与「借力」</a><a class="toc-l3" href="#补-9-3-亚组-p-值与交互作用-p-值的关系">补 9.3　亚组 P 值与交互作用 P 值的关系</a><a class="toc-l3" href="#补-9-4-ema-指南的四种情形与-证据等级">补 9.4　EMA 指南的四种情形与「证据等级」</a><a class="toc-l3" href="#补-9-5-代表性-的三种含义">补 9.5　「代表性」的三种含义</a><a class="toc-l2" href="#案例-9-1-总体显著-一个亚组显著-一个不显著">案例 9.1　总体显著、一个亚组显著、一个不显著</a><a class="toc-l3" href="#设定-教学构造">设定（教学构造）</a><a class="toc-l3" href="#结果">结果</a><a class="toc-l3" href="#五件事同时发生">五件事同时发生</a><a class="toc-l3" href="#如果把-女性亚组不显著-读成-药对女性无效">如果把「女性亚组不显著」读成「药对女性无效」</a><a class="toc-l3" href="#同一批数据-三种估计女性效应的方式">同一批数据，三种估计女性效应的方式</a><a class="toc-l3" href="#这个案例的教训">这个案例的教训</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 9 章　人口学亚组：代表性与分析</h1>
+      <p class="subtitle">代表性要求、亚组该不该分开分析、交互作用检验的效能，以及辛普森悖论与非线性模型里的亚组</p>
+    </div>
+
+    <blockquote>
+<p>原书印刷页 159–179（PDF 物理页 175–195），偏移 +16。21 页，含 2 张表、5 张图、5 节技术附录。</p>
+<p>第 8 章问的是「结局怎么量」，这一章问的是<strong>「对谁下结论」</strong>。两个问题咬在一起：正因为效应只在某个尺度上可加、在个体层面不可观测，人们才转而去找「哪些人反应不同」；而一旦开始找，样本量、多重性、交互作用的方差、辛普森悖论就同时压上来。</p>
+<p>全章的骨架可以压成一句话：<strong>「充分代表」有四种互不相同的意思；从第二种开始，每提高一级，代价就翻一倍以上；而用亚组内的显著性去替代交互作用的检验，是在用低效能的工具回答一个它答不了的问题。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>复述 1990 年女性核心小组的游说、Meinert 等（2000）的 100 455 项试验调查，以及 NIH 1993 年振兴法之间的关系；</li>
+<li>写出「充分代表」的四种类型（Ⅰ–Ⅳ），并说明它们为什么按难度递增排列；</li>
+<li>用 $a(f)=\max[1/f,\,1/(1-f)]$ 复算 Ⅱ 型与 Ⅲ 型试验的招募时间，并解释为什么 Ⅰ 型只是配额抽样、不是分层抽样；</li>
+<li>说明 Ⅲ 型试验为什么仍然无法检验男女之间的效应差（两个理由）；</li>
+<li>说明 9.A.2 的结论：没有定性交互作用时，$|\tau_f-\tau_m|$ 不可能超过两个效应中较大的那个；</li>
+<li>写出合并估计的偏倚 $(1-f)(\tau_m-\tau_f)$，并说明为什么均方误差是「方差 + 偏倚平方」；</li>
+<li>复算 9.A.3 的 $f=1/4$：$\mathrm{MSE}(t_p)=0.268$、$\mathrm{MSE}(t_f)=0.510$；</li>
+<li>复算 9.A.4 的 $n=38$：$w^*=0.650$，三个 MSE 为 0.175 / 0.175 / 0.114；</li>
+<li>说明最优权重 $w^*$ 的两个极限：$n\to\infty$ 时趋向 1，$\delta=0$ 时等于 $f$；</li>
+<li>说明为什么「在亚组里找效应」不是挽救失败试验的办法，以及它对市场与后续试验的两个后果；</li>
+<li>区分「检验治疗-性别交互作用」与「在每个性别内检验治疗效应」，并说明前者为什么才是回答「差异有多大」的工具；</li>
+<li>复算表 9.1 的辛普森悖论，并解释为什么它不意味着存在交互作用；</li>
+<li>说明对数线性模型里「主效应」与「交互作用」的换名，以及为什么奇怪的是对数线性模型；</li>
+<li>复算表 9.2：分层 OR 都是 $8/3$，合并 OR 却是 2.528，并说明这是不可塌缩而非偏倚；</li>
+<li>用式 (9.A.15) 复算图 9.4 的最小最大值 0.069，以及图 9.5 的门槛 0.0055；</li>
+<li>说明「要求每个亚组都证明有效」为什么可能导致非理性决策，以及儿童作为亚组的立法争议。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>加法性与交互作用</td>
+  <td>第 3 讲 3.9 节</td>
+  <td>标准模型假定效应在某个尺度上与患者无关。</td>
+</tr>
+<tr>
+  <td>反事实与效应定义</td>
+  <td>第 3 讲 3.2 节</td>
+  <td>效应 = 发生了什么 − 本会发生什么。</td>
+</tr>
+<tr>
+  <td>分层与最小化</td>
+  <td>第 6 讲 6.2.4 节</td>
+  <td>按预后因素分别随机化；平衡是效率不是效度。</td>
+</tr>
+<tr>
+  <td>协方差分析与变化分值</td>
+  <td>第 7 讲 7.2.2–7.2.3 节</td>
+  <td>变化分值是基线的低效用法；ANCOVA 更优。</td>
+</tr>
+<tr>
+  <td>假设检验与 P 值</td>
+  <td>第 4 讲 4.6–4.8 节</td>
+  <td>$P$ 值不是「效应为真的概率」。</td>
+</tr>
+<tr>
+  <td>检验效能</td>
+  <td>第 4 讲 4.7.6 节</td>
+  <td>效能只能靠样本量提高。</td>
+</tr>
+<tr>
+  <td>置信区间与对偶性</td>
+  <td>第 4 讲 4.9 节</td>
+  <td>双侧检验与区间估计一一对应。</td>
+</tr>
+<tr>
+  <td>比值比与 logistic 回归</td>
+  <td>第 7 讲 7.2.10 节</td>
+  <td>对数优势尺度上的可加性。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本章需要的数学</strong>：正态分布的分位数、二次函数求极值（9.A.4 的 $w^*$）、一点对数线性模型的直觉。全部可以在纸面上推完。</p>
+<p><strong>本章需要的软件</strong>：无。<code>code/chapter-09.R</code> 只用 base R（含 <code>glm</code>），运行环境 R 4.6.0。</p>
+<hr />
+<h2 id="9-1-背景">9.1 背景</h2>
+<h3 id="9-1-1-从-加法尺度-到-亚组">9.1.1 从「加法尺度」到「亚组」</h3>
+<p>Senn 用两句引文开场。一句是《哈姆雷特》里的「我记得那出戏并没有取悦大众；对常人而言，它无异于鱼子酱」；另一句是西塞罗的「智者受理性教诲，平庸者受经验教诲，愚者受必然教诲，野兽受本能教诲」。</p>
+<blockquote>
+<p>如此说来，若西塞罗所言不虚，理性便压过了经验，而经验则不过关乎平均。</p>
+</blockquote>
+<p>这句是<strong>反讽式的开场</strong>。整章要拆的正是「经验只关乎平均」这个抱怨：说临床试验是「大笔涂抹」，说它漏掉了要紧的差异——这个抱怨听起来理性，但做起来会撞上三堵墙：<strong>样本量、多重性、以及「差异」本身难以估计</strong>。</p>
+<p>第 8 章的结论在这里被直接继承：</p>
+<blockquote>
+<p>上一章我们看到，统计分析的一个重要目标是找到一条可加尺度……请注意，这并不要求患者在人口学特征上同质，而只要求在某个合适的测量尺度下，他们对治疗的反应方式相同。</p>
+</blockquote>
+<p><strong>这句话是本章的枢纽</strong>。它说的是：<strong>「效应是否人人相同」与「患者是否人人相似」是两个问题</strong>。一组患者在年龄、性别、体重上可以千差万别，却仍然在某个尺度上对治疗有相同的反应；反过来，一组在人口学上高度同质的患者，也可能在效应上差异很大。</p>
+<p>于是「亚组」这个词就带了歧义。它可以指：</p>
+<ul>
+<li><strong>人口学亚组</strong>：按性别、年龄、种族划分——这是本章的主题；</li>
+<li><strong>效应亚组</strong>：按「对治疗的反应」划分——第 8 章已经论证，这在平行组试验里不可观测。</li>
+</ul>
+<p>Senn 在 9.2.1 节一开始就把这个歧义按住了：本章只讨论前者，而且<strong>只讨论性别</strong>，把年龄、种族、宗教、社会阶层都先放到一边。</p>
+<h3 id="9-1-2-代表性-一场两百年的争论">9.1.2 代表性：一场两百年的争论</h3>
+<p>Senn 给了一段简短的史料，值得完整记住，因为它解释了为什么「代表性」这个要求总是既必要又无解。</p>
+<p><strong>1966–1998 年的证据</strong>。Meinert 等（2000）调查了这段时间发表在美国期刊上的 <strong>100 455 项试验</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>纳入情况</th>
+  <th>比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>兼及男女</td>
+  <td>55%</td>
+</tr>
+<tr>
+  <td>只涉及男性</td>
+  <td>12%</td>
+</tr>
+<tr>
+  <td>只涉及女性</td>
+  <td>11%</td>
+</tr>
+<tr>
+  <td>无法判定</td>
+  <td>21%</td>
+</tr>
+</tbody>
+</table></div>
+<p>五家顶级期刊的 724 项试验中，女性受试者共 <strong>550 374</strong> 名，男性 <strong>355 614</strong> 名。也就是说，<strong>女性总数反而更多</strong>。</p>
+<p>这个结果直接反驳了 1990 年那场游说的前提。Senn 的叙述很克制：</p>
+<blockquote>
+<p>事实上，Meinert, C.L. et al.（2000）在 1990 年游说之后所做的研究显示，国会女性核心小组的担忧并无根据。</p>
+</blockquote>
+<p>但他立刻补了一句平衡的话：Labots 等（2018）的近期研究同样未发现女性代表性不足，「尽管这当然也可能只反映出 1990 年那场游说所唤起的意识」。而 Caroline Criado-Perez 在《看不见的女性》里「药物不起作用」那一章，仍然提请人们注意女性数据的不足。Senn 的回应是：</p>
+<blockquote>
+<p>事实上，这话可能确有所指，而且出于下文将要讨论的理由，<strong>男性的数据也可能同样不足</strong>。</p>
+</blockquote>
+<p><strong>这句是本章第一个关键转向</strong>。「代表性不足」不是女性独有的问题，而是<strong>任何亚组分析都面临的精密度问题</strong>——样本一分，每份的精度就下降。这个论点会在 9.2.2 节变成均方误差的计算。</p>
+<p><strong>更早的源头</strong>。Senn 引 Stigler《统计学史》里十九世纪的一场争论：</p>
+<ul>
+<li><strong>Keverburg（1827）</strong>：指出代表性的重要，也指出其不可能——群体之间可以相异的理由多不胜数，没有一个群体与另一个群体相似，「细节才是要害」；</li>
+<li><strong>Cournot（1838）</strong>：反方向的批评——细节越繁，毫无意义的偶然形态可供显形的地盘就越大。</li>
+</ul>
+<p>Stigler 的总结被 Senn 原样引用：</p>
+<blockquote>
+<p>社会科学家怎能判定自己已把数据细分到足以支持一次有用的分析？又怎能防范分类过细可能带来的选择效应？这些解答来得并不早。事实上，今天还不能说它们已被彻底解决（p. 200）。</p>
+</blockquote>
+<p><strong>这两百年的争论其实就是本章的两条主线</strong>：Keverburg 代表「不细分就漏掉真相」，Cournot 代表「细分就制造假象」。9.2.6 节的亚组 P 值计算，就是 Cournot 那一侧的定量版本。</p>
+<h3 id="9-1-3-两个术语-差别对待试验与常规试验">9.1.3 两个术语：差别对待试验与常规试验</h3>
+<p>Senn 明确规定了两个术语，后文一直沿用：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>术语</th>
+  <th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>差别对待试验</strong>（discriminatory trial）</td>
+  <td>试图满足特定人口学配额的试验（取「正面差别对待」之义）</td>
+</tr>
+<tr>
+  <td><strong>常规试验</strong>（conventional trial）</td>
+  <td>其余试验</td>
+</tr>
+</tbody>
+</table></div>
+<p>他还规定了一个<strong>贯穿全章的假定</strong>：</p>
+<blockquote>
+<p>不论认为对男女两性分别给出治疗效应的陈述是否有其意义，性别这样的重要协变量都会被纳入分析所用的任何模型；换言之，我们总会按性别分层（见第 7 章）。</p>
+</blockquote>
+<p><strong>这个假定很重要，因为它把「该不该调整」和「该不该分别报告」拆开了</strong>。本章讨论的是后者。前者在第 7 章已经解决：调整一个均衡的预后协变量会提高效率，不会引入偏倚。所以后文所有关于「合并 vs 单独」的争论，都是在<strong>已经调整过性别</strong>的前提下进行的。</p>
+<p><strong>作者观点提示</strong>：9.1 节对 1990 年游说的叙述、对 Meinert 调查的引用、以及「男性数据也可能不足」的转折，都是 Senn 的个人立场。这些立场有数据支持（100 455 项试验的调查是硬的），但「因此政策方向应当如何」是价值判断，不是统计结论。教程会在每处标出哪些是数据、哪些是推论。</p>
+<hr />
+<h2 id="9-2-议题">9.2 议题</h2>
+<h3 id="9-2-1-充分代表-的四种定义">9.2.1 「充分代表」的四种定义</h3>
+<h4 id="四种类型">四种类型</h4>
+<p>Senn 说，没有人会承认自己的试验代表性不足，所以真正的难题是<strong>定义「充分」</strong>。他给出四种可能的要求，按<strong>对试验者而言的难度</strong>排列：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>要求</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Ⅰ 型</strong></td>
+  <td>试验中的比例 = 目标人群中的比例</td>
+  <td>配额抽样</td>
+</tr>
+<tr>
+  <td><strong>Ⅱ 型</strong></td>
+  <td>对女性能作出与对男性<strong>同样精确</strong>的陈述</td>
+  <td>等精度</td>
+</tr>
+<tr>
+  <td><strong>Ⅲ 型</strong></td>
+  <td>有足够效能<strong>分别</strong>检验男女的治疗效应</td>
+  <td>等效能</td>
+</tr>
+<tr>
+  <td><strong>Ⅳ 型</strong></td>
+  <td>有足够效能检出<strong>男女效应之差</strong></td>
+  <td>能查交互</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这四者不是同义词，而是四个数量级不同的要求。</strong> 后面会看到：Ⅰ 型和 Ⅱ 型的<strong>总样本量</strong>与常规试验相同，Ⅲ 型翻倍，Ⅳ 型可以是十倍以上。</p>
+<p><strong>Ⅰ 型为什么不是分层抽样</strong>。Senn 特意点破一个常见混淆：</p>
+<blockquote>
+<p>它是一种配额抽样（quota sampling），并不对应于分层抽样；后者要求从按性别划定的各层中随机抽取患者，而 Ⅰ 型进路只保证从每一性别取得一个便利样本（convenience sample）。而这便利样本很可能并不代表该性别。</p>
+</blockquote>
+<p><strong>这句话的分量在于它把「代表性」拆成了两层</strong>：</p>
+<ol>
+<li><strong>层间的比例</strong>对不对（Ⅰ 型管这个）；</li>
+<li><strong>层内的抽样</strong>是不是随机的（Ⅰ 型不管这个）。</li>
+</ol>
+<p>一个在 90% 女性患者中招到 90% 女性的试验，完全可能招到的都是某几家医院、某个年龄段的女性。比例对了，代表性没对。</p>
+<p><strong>Ⅱ 型为什么会让招募时间暴涨</strong>。Ⅱ 型要求男女<strong>绝对人数相等</strong>。于是两性的抽样比不相等：人数少的那一组要从更稀薄的人群里捞人。Senn 的关键观察是：</p>
+<blockquote>
+<p>既然限制速率的因素通常是患者前来就诊的速度，而非医生能够处理患者的速度，那么与常规试验相比，虽然所需患者总数并不增加……入组时间都会大幅增加。</p>
+</blockquote>
+<p><strong>总人数不变、时间变长</strong>——这是 Ⅱ 型与 Ⅲ 型的共同特征，也是它们与「多招人」这种直觉的分野。</p>
+<h4 id="招募时间的代价">招募时间的代价</h4>
+<p>技术附录 9.A.1 把这个论证做成了公式。设：</p>
+<ul>
+<li>$N$：常规试验的目标人数；</li>
+<li>$r$：患者总到达率；</li>
+<li>$f$：人口学比例（女性占全部合格且愿意参加者的比例）；</li>
+<li>女性到达率 $fr$，男性到达率 $(1-f)r$。</li>
+</ul>
+<p>定义</p>
+<div class="formula">$$
+a(f)=\max\left[\frac{1}{f},\ \frac{1}{1-f}\right] \tag{9.A.1}
+$$</div>
+<p>则</p>
+<div class="formula">$$
+t_n=\frac{N}{r},\qquad
+t_t(f)=a(f)\frac{N/2}{r},\qquad
+t_i(f)=a(f)\frac{N}{r} \tag{9.A.2}
+$$</div>
+<p>标准化到常规试验（除以 $t_n=N/r$）：</p>
+<div class="formula">$$
+\frac{t_n}{t_n}=1,\qquad
+\frac{t_t(f)}{t_n}=\frac{a(f)}{2},\qquad
+\frac{t_i(f)}{t_n}=a(f)
+$$</div>
+<p><strong>为什么是 $N/2$</strong>：Ⅱ 型要男女各 $N/2$ 人，招满慢的那一组所需时间 = $(N/2)/(\min(f,1-f)\,r)=a(f)(N/2)/r$。Ⅲ 型要每一性别各 $N$ 人（各自达到常规试验的效能），时间 = $N/(\min(f,1-f)\,r)=a(f)N/r$。</p>
+<p>书上的例子：$f=3/4$ 时 $a(f)=\max[4/3,\,4]=4$，于是 $t_t=2$、$t_i=4$。也就是说，<strong>在一个 75% 患者是女性的适应证里，Ⅱ 型试验要花两倍时间，Ⅲ 型要花四倍</strong>。</p>
+<p><strong>复算</strong>（<code>code/chapter-09.R</code> 第 4 节）：</p>
+<pre><code class="language-text">  f        a(f)       II 型 tt/tn III 型 ti/tn
+  0.100    10.000     5.000        10.000
+  0.200    5.000      2.500        5.000
+  0.250    4.000      2.000        4.000
+  0.333    3.000      1.500        3.000
+  0.500    2.000      1.000        2.000
+  0.600    2.500      1.250        2.500
+  0.750    4.000      2.000        4.000
+  0.900    10.000     5.000        10.000
+  书上的例子：f = 3/4 -&gt; a = max[4/3, 4] = 4，tt = 2，ti = 4
+</code></pre>
+<p><strong>这张表要读三件事</strong>：</p>
+<ol>
+<li><strong>$f=1/2$ 是最便宜的点</strong>：两性到达率相同，Ⅱ 型不需要额外时间（$a/2=1$），Ⅲ 型也只翻倍；</li>
+<li><strong>曲线关于 $f=1/2$ 对称</strong>，因为 $a(f)=a(1-f)$；</li>
+<li><strong>$f$ 越极端，代价越陡</strong>：$f=0.1$ 时 Ⅲ 型要十倍时间。</li>
+</ol>
+<h3 id="交互演示-四种-充分代表-的代价">交互演示：四种「充分代表」的代价</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 9.1　Ⅱ 型与 Ⅲ 型试验的招募时间，以及 Ⅳ 型的样本量代价</p>
+    <p class="viz-sub">按式 (9.A.1)–(9.A.2) 重算招募时间相对常规试验的倍数。拖动 f 看曲线上的点；拖动 d 看 Ⅳ 型试验需要多少倍样本量。数据按书中公式计算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="rc-f">人口学比例 f <output id="rc-f-out">0.30</output></label>
+        <input type="range" id="rc-f" min="0.05" max="0.95" step="0.01" value="0.30">
+      </div>
+      <div class="ctl">
+        <label for="rc-d">交互作用大小 d = δ/τ <output id="rc-d-out">0.50</output></label>
+        <input type="range" id="rc-d" min="0.1" max="1" step="0.05" value="0.5">
+      </div>
+    </div>
+    <div id="fig-recruit"></div>
+    <div class="viz-readout prose" id="read-recruit"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Ⅱ 型（等精度）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>Ⅲ 型（等效能）</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>常规试验</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-recruit");
+    var read = document.getElementById("read-recruit");
+    var fEl = document.getElementById("rc-f");
+    var dEl = document.getElementById("rc-d");
+    var fOut = document.getElementById("rc-f-out");
+    var dOut = document.getElementById("rc-d-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var f = +fEl.value, d = +dEl.value;
+      fOut.textContent = f.toFixed(2);
+      dOut.textContent = d.toFixed(2);
+
+      var pts = S.recruitCurve(199);
+      var l2 = pts.map(function (p) { return [p.f, p.type2]; });
+      var l3 = pts.map(function (p) { return [p.f, p.type3]; });
+
+      var chart = new S.Chart(host, {
+        height: 320, xLabel: "人口学比例 f（女性占合格患者的比例）",
+        yLabel: "招募时间（相对常规试验）",
+        xDomain: [0.05, 0.95], yDomain: [0, 12], xTicks: 6, yTicks: 6,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(0); },
+      });
+      chart.setScales([0.05, 0.95], [0, 12]).axes();
+
+      chart.hline(1, { color: "var(--ink-3)", dash: "4 4" });
+      chart.line(l2, { color: "var(--series-1)", width: 2.5 });
+      chart.line(l3, { color: "var(--series-2)", width: 2.5 });
+      chart.vline(f, { color: "var(--ink-3)", dash: "3 3" });
+
+      var a = S.recruitFactor(f);
+      chart.dots([[f, Math.min(11.9, a / 2)]], { color: "var(--series-1)", r: 4.5 });
+      chart.dots([[f, Math.min(11.9, a)]], { color: "var(--series-2)", r: 4.5 });
+
+      var mult = S.representationTypes(f, d);
+      var msg = "f = <b>" + f.toFixed(2) + "</b>：a(f) = <b>" + a.toFixed(2) + "</b>。";
+      msg += "<br>Ⅱ 型要 <b>" + (a / 2).toFixed(2) + " 倍</b>时间（总人数不变）；";
+      msg += "Ⅲ 型要 <b>" + a.toFixed(2) + " 倍</b>时间（总人数翻倍）。";
+      msg += "<br>Ⅳ 型（检出 δ = " + d.toFixed(2) + "τ 的交互作用）需要常规试验的 <b>" +
+        mult.IV.toFixed(1) + " 倍</b>样本量 = 1/[d²f(1−f)]。";
+      if (a > 11.9) msg += "<br>曲线在 f 靠近两端时超出图的范围，图上被截断。";
+      read.innerHTML = msg;
+    }
+
+    fEl.addEventListener("input", draw);
+    dEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>两条曲线都关于 $f=1/2$ 对称</strong>，最低点都在 1（Ⅱ 型）与 2（Ⅲ 型）；</li>
+<li><strong>Ⅳ 型的代价不在时间轴上，而在人数上</strong>：$1/[d^2f(1-f)]$ 倍。$f=0.3$、$d=0.5$ 时是 <strong>19 倍</strong>；$d=0.25$ 时是 <strong>76 倍</strong>；</li>
+<li><strong>把三个滑块位置放在一起看</strong>：$f$ 越偏，Ⅱ/Ⅲ 型越贵；$d$ 越小，Ⅳ 型越贵。<strong>这两个方向没有交集</strong>——没有哪个 $f$ 能让 Ⅳ 型便宜。</li>
+</ol>
+<h4 id="ⅲ-型为什么还是不够">Ⅲ 型为什么还是不够</h4>
+<p>即使招到 Ⅲ 型的规模，<strong>仍然没有足够效能检验男女之间的效应差</strong>。Senn 给了两个理由：</p>
+<blockquote>
+<p>第一，我们预期两性之间治疗效应之差，会小于两个效应中较大的那一个。（若非如此，就意味着这一治疗对某一性别有害、对另一性别有益：即所谓定性交互作用。）第二，这类交互作用对比（contrast）在其他条件相同时，方差本来就更高。</p>
+</blockquote>
+<p><strong>第一条就是 9.A.2 的结论</strong>，下面会给出证明。<strong>第二条是交互作用对比的方差结构</strong>：一个交互作用对比 $\hat\tau_f-\hat\tau_m$ 的方差是 $\mathrm{Var}(\hat\tau_f)+\mathrm{Var}(\hat\tau_m)$，而主效应对比的方差是加权平均后的一个小得多的量。</p>
+<p><strong>教学补充：方差比到底多大</strong>。设总人数 $N$、女性比例 $f$、组内方差 $\sigma^2$。主效应对比的方差是 $4\sigma^2/N$；交互作用对比的方差是</p>
+<div class="formula">$$
+\mathrm{Var}(\hat\tau_f-\hat\tau_m)=\frac{4\sigma^2}{Nf}+\frac{4\sigma^2}{N(1-f)}=\frac{4\sigma^2}{N}\cdot\frac{1}{f(1-f)}
+$$</div>
+<p>所以<strong>交互作用对比的方差是主效应对比的 $1/[f(1-f)]$ 倍</strong>：$f=1/2$ 时 4 倍，$f=0.3$ 时 4.76 倍，$f=0.1$ 时 11.1 倍。</p>
+<p><code>code/chapter-09.R</code> 第 4 节的复算：</p>
+<pre><code class="language-text">  f        1/[f(1-f)] d=1 倍数   d=0.5 倍数 d=0.25 倍数
+  0.1      11.111     11.11        44.44        177.78
+  0.2      6.250      6.25         25.00        100.00
+  0.3      4.762      4.76         19.05        76.19
+  0.4      4.167      4.17         16.67        66.67
+  0.5      4.000      4.00         16.00        64.00
+</code></pre>
+<p><strong>读法</strong>：$f=0.5$ 时，要检出等于效应本身大小的交互作用（$d=1$），需要常规试验的 4 倍人数；要检出半个效应（$d=0.5$），要 16 倍；要检出四分之一个效应，要 64 倍。<strong>而 $f=0.3$ 时，这三个数变成 4.76、19.05、76.19。</strong></p>
+<p>这就是 Senn 说「Ⅳ 型试验所需的患者数和入组时间还要更多」的定量含义：<strong>不是多一点，是量级</strong>。</p>
+<h4 id="伦理问题-均势与-扣住结果">伦理问题：均势与「扣住结果」</h4>
+<p>9.2.1 节的后半段是本章最尖锐的部分。Senn 先复述对随机化的经典批评：</p>
+<blockquote>
+<p>随机化临床试验一直备受批评，因为它要求医生把患者分配到他们自己相信（却并不确定）可能较差的治疗上去。人们常常诉诸均势（equipoise）这一概念，然而很难看清：医生怎能既在试验开始时处于均势，到结束时对两种治疗孰优已相当确定，而在试验过程中又没有从均势移动几分——除非他们是心甘情愿地放弃随着结果累积而查看结果的能力。</p>
+</blockquote>
+<p><strong>这个论证的形式是</strong>：均势要求在试验全程「不知道哪个更好」，但结果会累积，医生会知道。要保持均势，只能不看。而「不看」对<strong>未来的</strong>患者有利（试验能完成），对<strong>正在治疗的</strong>患者不利（他们本可以早一点用上更好的药）。这就是序贯分析被引入重症试验的理由（第 19 章）。</p>
+<p><strong>亚组把这个问题放大</strong>。Senn 举了一个具体情形：疾病严重、$f$ 不接近 $1/2$、做 Ⅲ 型试验。那么<strong>招募快的那一组会先招满</strong>。假设女性招得快：</p>
+<blockquote>
+<p>恰恰是每个组都要有充分人数这一要求本身，使得女性的结果尚未对男性可用之前，就可以对女性单独进行一次分析。未来女性患者的结果，难道必须扣住，等到男性的结果可用才公布？可是，倘若女性已经分析且结果极为有利，医生以「该治疗对男性尚未得到充分研究」为由，把对女性已被证明更优的治疗扣住不给男性，这站得住脚吗？</p>
+</blockquote>
+<p><strong>这里有两个对称的难题</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>提前分析女性并公布</td>
+  <td>破坏整体 I 类错误控制；男性仍在试验中，可能被污染</td>
+</tr>
+<tr>
+  <td>不公布，等男性招满</td>
+  <td>扣住了对女性患者已知有利的信息</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ⅱ 型也逃不掉</strong>。若某适应证女性患者更常见，Ⅱ 型试验会在女性招到「独立分析所需人数的一半」时就停止招女性，而男性还在招。此时女性患者往后只能分到标准治疗：</p>
+<blockquote>
+<p>倘若继续招募女性患者入组，得出结论会比坚持此后只招募男性早得多。制定一项政策，把这样一个本可提早得到的结论扣在女性患者头上，能说是正当的吗？何况这样的结论无论如何也可能对男性患者同样有益？</p>
+</blockquote>
+<p><strong>最后一句是转折</strong>：「对男性患者同样有益」。这就引出了下一个论点。</p>
+<h4 id="两种-借力-贝叶斯与频率学派">两种「借力」：贝叶斯与频率学派</h4>
+<p>Senn 的核心观察是：</p>
+<blockquote>
+<p>实践中我们并不认为，只为某一亚组研究所得的结果才与该亚组有关；我们承认结果会在一定程度上延续到别处。事实上，这是统计学成为一门科学的必要条件。</p>
+</blockquote>
+<p><strong>「这是统计学成为一门科学的必要条件」——这句话值得停下来想</strong>。如果每个个体的结果与任何其他个体都无关，那么任何抽样推断都不成立。统计学的全部力量来自「部分可交换性」这个假定：<strong>相似的人会有相似的结果</strong>。</p>
+<p>两种学派各自给出了形式化：</p>
+<p><strong>贝叶斯版本</strong>：在亚组间效应差异上设一个<strong>信息性先验</strong>。这个先验在说：「我以高概率相信，两性之间的效应差会相当小。」如果治疗效应本身用的是非信息性先验，那么在研究足够多患者之前，<strong>主要的不确定性是「效应本身有多大」，而不是「两性差多少」</strong>。所以：</p>
+<blockquote>
+<p>在这样的情形下，例如，继续研究更多女性患者，对提供更多有关男性治疗效果的信息也可能极有价值。</p>
+</blockquote>
+<p><strong>频率学派版本</strong>：先假定两性效应存在某个<strong>最大可能差异</strong>。常见但极端的做法是把这个差异设为 0，直到出现反证。若容许某些差异，则目标变成<strong>最小化最大均方误差</strong>：</p>
+<div class="formula">$$
+\mathrm{MSE} = \text{方差} + (\text{最大偏倚})^2
+$$</div>
+<blockquote>
+<p>如果这一最大偏倚不算太大，那么对通常的患者人数而言，起主导作用的是方差。因此，减小方差就是比消除偏倚更重要的目标。</p>
+</blockquote>
+<p><strong>这句话是 9.2.2 节全部计算的引子</strong>：在小样本下，方差的收益压倒偏倚的代价，所以「合并」优于「分开」；只有在样本极大时，偏倚才成为主要成分。</p>
+<h3 id="9-2-2-我们是否应当对亚组分别进行分析">9.2.2 我们是否应当对亚组分别进行分析？</h3>
+<h4 id="两个理由与一个折中">两个理由与一个折中</h4>
+<p>Senn 先承认亚组分析的两个问题：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i) 各亚组人数不足</td>
+  <td>估计不精确</td>
+</tr>
+<tr>
+  <td>(ii) 亚组越多，偶然异常的机会越大</td>
+  <td>假阳性</td>
+</tr>
+</tbody>
+</table></div>
+<p>但他立刻说：</p>
+<blockquote>
+<p>这些并不构成不去研究亚组的理由，却确实构成了应当谨慎的理由。</p>
+</blockquote>
+<p><strong>这个区分很重要</strong>：问题不是「不该看」，而是「看了之后怎么用」。</p>
+<p>他提出的折中是：</p>
+<blockquote>
+<p>更好的做法是进行某种分析，使得某个亚组的效应被估计为<strong>总体治疗效应与该组单独估计值的加权平均</strong>。</p>
+</blockquote>
+<p>这与随机效应荟萃分析里的收缩估计是同一个思路（把一个试验当作一个亚组）。Senn 承认：</p>
+<blockquote>
+<p>类似的思路已用于临床试验的随机效应荟萃分析……但把它用于亚组分析会带来若干困难，而我并不知道它已被这样使用过。尽管如此，它值得探究。</p>
+</blockquote>
+<p><strong>教学补充</strong>：这段话写于 2021 年。此后经验贝叶斯收缩在亚组分析里已有不少应用（例如 Berry 等的部分汇集模型、MAP 先验）。Senn 的「不知道已被这样使用过」是当时的判断，不是永久结论。</p>
+<h4 id="图-9-2-mse-随人口学比例">图 9.2：MSE 随人口学比例</h4>
+<p>Senn 设定了一个具体情景：</p>
+<ul>
+<li>人们<strong>怀疑</strong>女性的治疗效应可能小于男性；</li>
+<li>为谨慎起见，试验总人数按「只在女性中做、80% 效能、双侧 5%」来设计；</li>
+<li>实际女性效应 = 所设的值，男性效应<strong>比它大一半</strong>（$\tau_m=1.5\tau_f$，$\delta=\tau_f/2$）。</li>
+</ul>
+<p>于是女性效应的两个估计是：</p>
+<ul>
+<li><strong>合并估计</strong> $t_p=f t_f+(1-f)t_m$；</li>
+<li><strong>单独估计</strong> $t_f$。</li>
+</ul>
+<p>技术附录 9.A.3 给出：</p>
+<div class="formula">$$
+\beta=(1-f)(\tau_m-\tau_f) \tag{9.A.3}
+$$</div>
+<div class="formula">$$
+\mathrm{MSE}(t_p)=(1-f)^2\delta^2+\gamma^2 \tag{9.A.4}
+$$</div>
+<div class="formula">$$
+\mathrm{MSE}(t_f)=\frac{\gamma^2}{f} \tag{9.A.5}
+$$</div>
+<p>其中 $\gamma^2$ 是合并估计的方差。若按 $\tau_f=\tau_m=\tau$ 设计、80% 效能、双侧 5%，则 $\gamma\cong\tau_f/2.8$。代入 $\delta=\tau_f/2$：</p>
+<div class="formula">$$
+\mathrm{MSE}(t_p)=(1-f)^2\frac{\tau_f^2}{4}+\frac{\tau_f^2}{2.8^2} \tag{9.A.6}
+$$</div>
+<div class="formula">$$
+\mathrm{MSE}(t_f)=\frac{\tau_f^2}{2.8^2\,f} \tag{9.A.7}
+$$</div>
+<p>令 $\tau_f=1$、$f=1/4$：</p>
+<pre><code class="language-text">  f = 1/4：MSE(合并) = 0.2680（书上印 0.27），MSE(单独) = 0.5096（书上印 0.51）
+</code></pre>
+<p><strong>复算吻合</strong>。完整的曲线：</p>
+<pre><code class="language-text">  f        MSE(合并)  MSE(单独)  单独/合并
+  0.100    0.3299       1.2741       3.862
+  0.200    0.2874       0.6370       2.216
+  0.250    0.2680       0.5096       1.901
+  0.333    0.2385       0.3822       1.602
+  0.400    0.2174       0.3185       1.465
+  0.500    0.1899       0.2548       1.342
+  0.600    0.1674       0.2123       1.268
+  0.750    0.1430       0.1699       1.188
+  0.900    0.1299       0.1416       1.090
+</code></pre>
+<p><strong>这张表要看两件事</strong>：</p>
+<ol>
+<li><strong>合并估计在每一行都不劣于单独估计</strong>——即使偏倚真的存在（$\delta=\tau_f/2$ 不算小）；</li>
+<li><strong>两者随 $f$ 增大而靠拢</strong>，$f=0.9$ 时只差 9%。</li>
+</ol>
+<p><strong>一个需要说清的细节</strong>。Senn 说「当人口学比例较高时，两个均方误差非常接近」。复算显示，在这个参数设定下<strong>两者没有内部交点</strong>，只在 $f=1$ 处相等：</p>
+<pre><code class="language-text">  f = 0.99：MSE(合并) = 0.1274，MSE(单独) = 0.1287
+</code></pre>
+<p>也就是说，<strong>只要 $f&lt;1$，合并估计的 MSE 就更小</strong>。这不是「差不多」，而是「始终更好一点」。原因可以直接从式 (9.A.4)/(9.A.5) 看出来：</p>
+<div class="formula">$$
+\mathrm{MSE}(t_f)-\mathrm{MSE}(t_p)
+=\gamma^2\left(\frac{1}{f}-1\right)-(1-f)^2\delta^2
+=(1-f)\left[\frac{\gamma^2}{f}-(1-f)\delta^2\right]
+$$</div>
+<p><strong>关键在方括号</strong>：$\gamma^2/f$ 随 $f$ 减小而增大，$(1-f)\delta^2$ 随 $f$ 减小而增大，但两者速率不同。在 $\delta=\tau_f/2$、$\gamma=\tau_f/2.8$ 的设定下，$\gamma^2=0.1276$，$\delta^2=0.25$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$f$</th>
+  <th>$\gamma^2/f$</th>
+  <th>$(1-f)\delta^2$</th>
+  <th>差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.1</td>
+  <td>1.274</td>
+  <td>0.225</td>
+  <td>+1.049</td>
+</tr>
+<tr>
+  <td>0.3</td>
+  <td>0.425</td>
+  <td>0.175</td>
+  <td>+0.250</td>
+</tr>
+<tr>
+  <td>0.5</td>
+  <td>0.255</td>
+  <td>0.125</td>
+  <td>+0.130</td>
+</tr>
+<tr>
+  <td>0.7</td>
+  <td>0.182</td>
+  <td>0.075</td>
+  <td>+0.107</td>
+</tr>
+<tr>
+  <td>0.9</td>
+  <td>0.142</td>
+  <td>0.025</td>
+  <td>+0.117</td>
+</tr>
+<tr>
+  <td>0.99</td>
+  <td>0.129</td>
+  <td>0.0025</td>
+  <td>+0.126</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>差值在 $f\approx0.71$ 附近最小（+0.107），但始终为正</strong>。所以在这个参数设定下<strong>没有内部交点</strong>，只在 $f=1$ 处相等。<strong>书上那句话应当读成「趋于接近」，不是「交叉」</strong>。</p>
+<p><strong>Senn 自己的解释也指向这一点</strong>：</p>
+<blockquote>
+<p>当人口学比例较高时，两个均方误差非常接近。这本该如此，因为此时试验几乎全由女性组成，在那种情形下汇总估计与仅基于女性的估计几乎完全一致。</p>
+</blockquote>
+<p><strong>注意最后半句</strong>：$f\to 1$ 时 $t_p\to t_f$，两个估计<strong>变成同一个东西</strong>，所以 MSE 当然相等。这不是「两种策略打平」，是「两种策略合并成一种」。</p>
+<p><strong>Senn 的实际结论</strong>：</p>
+<blockquote>
+<p>实践中的问题在于人们并不知道偏倚的程度有多大。我相信许多情况下它会明显小于此处所考虑的情形，因此看来<strong>只有在极大的试验中，为两性分别给出估计才值得</strong>。</p>
+</blockquote>
+<p>这句话的分量在于它把「该不该分开」变成了一个<strong>样本量的函数</strong>：小试验合并，大试验才分开。</p>
+<h4 id="图-9-3-mse-随样本量-以及最优权重">图 9.3：MSE 随样本量，以及最优权重</h4>
+<p>图 9.3 换了横轴：固定 $f=0.3$，让<strong>每一治疗组的人数 $n$</strong> 变化，并加上第三个估计——<strong>最优加权</strong>。</p>
+<p>技术附录 9.A.4 的推导值得完整走一遍，因为它是本章唯一一处真正的优化。</p>
+<p><strong>设定</strong>：$n$ 是每一治疗组中的患者总数（两性合计），女性占 $f$。$\sigma^2$ 是个体观测的方差，于是合并估计的方差</p>
+<div class="formula">$$
+\gamma^2=\frac{2\sigma^2}{n}
+$$</div>
+<p><strong>为什么是 $2\sigma^2/n$</strong>：每组 $n$ 人，均值方差 $\sigma^2/n$，两组相减再乘 2。<strong>这里 $n$ 是每组的总人数</strong>，不是「每组中某一性别的人数」——这一点中译本与英文都写得含糊，但从 $\gamma^2=2\sigma^2/n$ 可以反推出来。</p>
+<p>于是</p>
+<div class="formula">$$
+\mathrm{MSE}(t_p)=(1-f)^2\delta^2+\frac{2\sigma^2}{n} \tag{9.A.8}
+$$</div>
+<div class="formula">$$
+\mathrm{MSE}(t_f)=\frac{2\sigma^2}{nf} \tag{9.A.9}
+$$</div>
+<p><strong>最优加权估计</strong>定义为 $t_w=w t_f+(1-w)t_m$。它的偏倚与方差是：</p>
+<div class="formula">$$
+\mathrm{bias}(t_w)=(1-w)\delta \tag{9.A.12}
+$$</div>
+<div class="formula">$$
+\mathrm{MSE}(t_w)=(1-w)^2\delta^2+\frac{2\sigma^2}{n}\left[\frac{w^2}{f}+\frac{(1-w)^2}{1-f}\right] \tag{9.A.13}
+$$</div>
+<p>对 $w$ 求极小，得</p>
+<div class="formula">$$
+w^*=\frac{f\,k+f(1-f)\theta^2}{k+f(1-f)\theta^2},\qquad
+k=\frac{2\sigma^2}{n},\quad \theta=\frac{\delta}{\sigma} \tag{9.A.14}
+$$</div>
+<p><strong>这个式子的两个极限值得记住</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th>$w^*$</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\delta=0$</td>
+  <td>$f$</td>
+  <td>无偏倚，最优就是合并估计</td>
+</tr>
+<tr>
+  <td>$n\to\infty$</td>
+  <td>$1$</td>
+  <td>偏倚压倒方差，最优就是单独估计</td>
+</tr>
+<tr>
+  <td>$n$ 小</td>
+  <td>$\approx f$</td>
+  <td>精度太低，分开没有意义</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复算</strong>（$f=0.3$、$\psi=\tau_f/\sigma=1$、$d=\delta/\tau_f=0.5$，故 $\theta=0.5$）：</p>
+<pre><code class="language-text">  n      w*       MSE(合并)  MSE(单独)  MSE(加权)
+  10     0.446    0.3225       0.6667       0.2970
+  20     0.541    0.2225       0.3333       0.1803
+  30     0.608    0.1892       0.2222       0.1352
+  38     0.650    0.1751       0.1754       0.1140
+  50     0.697    0.1625       0.1333       0.0930
+  75     0.764    0.1492       0.0889       0.0679
+  100    0.807    0.1425       0.0667       0.0538
+  200    0.888    0.1325       0.0333       0.0296
+  500    0.950    0.1265       0.0133       0.0127
+  n = 38：w* = 0.6496（书上印 0.65）
+          MSE(合并) = 0.1751，MSE(单独) = 0.1754，MSE(加权) = 0.1140
+          （书上印 0.175 / 0.175 / 0.114）
+  合并与单独的交点：n = 38.095
+  交点处的检验效能（对 tau = 1，每组 n 人）= 0.9919
+</code></pre>
+<p><strong>三个数逐一吻合</strong>：$w^*=0.650$（书 0.65）、MSE 0.1751/0.1754/0.1140（书 0.175/0.175/0.114）。</p>
+<p><strong>交点处效能 99.19%</strong>，与书上「约 99%」一致。Senn 说这个交点是「两条线相交之点对应于显著性水平 5%（双侧）下约 99% 的检验效能」——复算确认。</p>
+<p><strong>还有一个数</strong>：书上说「$d=0$ 而合并估计会给出参数与标准误之比约 4.4」：</p>
+<pre><code class="language-text">  d = 0 时合并估计的 参数/标准误 = 4.359（书上说约 4.4）
+</code></pre>
+<p><strong>这个数怎么来的</strong>：$\tau/\sqrt{2\sigma^2/n}=1/\sqrt{2/38}=4.359$。它说明在 $n=38$ 这个点上，试验的精度其实已经很高（$z=4.36$ 对应双侧 $P&lt;10^{-4}$）——<strong>但偏倚仍然让单独估计略微更差</strong>。</p>
+<p><strong>这张表最重要的读法是最后一行</strong>：</p>
+<blockquote>
+<p>加权的最优折中始终优于二者。</p>
+</blockquote>
+<p>在每一行里，<code>MSE(加权)</code> 都是三个数里最小的。<strong>这就是「折中」的严格含义</strong>：不是「两边各让一步」，而是「在已知偏倚上界时，存在一个严格更优的估计」。</p>
+<h4 id="在亚组里找效应-为什么救不了一个失败的试验">「在亚组里找效应」为什么救不了一个失败的试验</h4>
+<p>9.2.2 节最后一段是本章最实用的一段：</p>
+<blockquote>
+<p>在亚组中寻找效应，并不是挽救一个令人失望的试验的好办法。若某一给定亚组的治疗效应大于试验平均值，那么它在另一个亚组中就会小于平均值。然而试验按原计划是从两类亚组中都招募患者的；因此它仍然是一次失败的试验。</p>
+</blockquote>
+<p><strong>这个论证的结构</strong>：</p>
+<ol>
+<li>亚组效应围绕总体效应分布，<strong>必然有高有低</strong>；</li>
+<li>找到一个「高」的亚组，<strong>不改变总体结果</strong>；</li>
+<li>试验原本的设计就是覆盖两个亚组，所以<strong>它没有回答「只在这个亚组里是否有效」</strong>；</li>
+<li>因此监管机构有理由认为它仍然失败。</li>
+</ol>
+<p>Senn 承认这种分析有一个正当用途：<strong>提示今后的试验可以在哪类患者中开展</strong>。但它有两个后果：</p>
+<blockquote>
+<p>第一，潜在市场小于原先的设想。第二，即便在这一亚组中，令人信服的疗效证明也有待于今后的试验。</p>
+</blockquote>
+<p><strong>这两句话合起来是一个商业事实</strong>：亚组分析救不了这次申报，只能改变下一次试验的设计。</p>
+<p><strong>最后一段是立场声明</strong>：</p>
+<blockquote>
+<p>人们或许会辩称：即使某治疗整体上有效，也没有证据证明它在各亚组中有效。这当然是事实。然而，先验地相信亚组差异相对无关紧要，并继续把注意力集中在整个试验的结果上，是一种自洽的立场。寻找亚组差异则意味着从这一立场退却，并且潜藏危险。它应当被看作是对汇总估计信心不足的承认。</p>
+</blockquote>
+<p><strong>「对汇总估计信心不足的承认」——这句话是本章的题眼</strong>。Senn 不是说亚组分析不合法，而是说：<strong>做亚组分析这个动作本身，暴露了你对总体结果的不信任</strong>。如果你信，就不需要找；如果你不信，那么找到的那个亚组也不可信，因为它是从一堆不信任的结果里挑出来的。</p>
+<p><strong>贝叶斯的版本</strong>：</p>
+<blockquote>
+<p>踏上这条路的贝叶斯主义者，最好在看数据之前就仔细设定好相关的先验概率分布。若他不这样做，他自己也有被机遇性波动过度左右之虞。</p>
+</blockquote>
+<h3 id="交互演示-合并-单独与最优加权">交互演示：合并、单独与最优加权</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 9.2　三个估计量的均方误差随样本量的变化</p>
+    <p class="viz-sub">按式 (9.A.8)、(9.A.9)、(9.A.13) 重绘图 9.3。滑块改变人口学比例 f 与亚组差异 θ = δ/σ。数据按书中公式计算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="mse-f">人口学比例 f <output id="mse-f-out">0.30</output></label>
+        <input type="range" id="mse-f" min="0.15" max="0.50" step="0.01" value="0.30">
+      </div>
+      <div class="ctl">
+        <label for="mse-th">亚组差异 θ = δ/σ <output id="mse-th-out">0.50</output></label>
+        <input type="range" id="mse-th" min="0.10" max="1.50" step="0.05" value="0.50">
+      </div>
+    </div>
+    <div id="fig-mse"></div>
+    <div class="viz-readout prose" id="read-mse"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>合并</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>只用女性</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>最优加权</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-mse");
+    var read = document.getElementById("read-mse");
+    var fEl = document.getElementById("mse-f");
+    var thEl = document.getElementById("mse-th");
+    var fOut = document.getElementById("mse-f-out");
+    var thOut = document.getElementById("mse-th-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var f = +fEl.value, th = +thEl.value;
+      fOut.textContent = f.toFixed(2);
+      thOut.textContent = th.toFixed(2);
+
+      var pts = S.optimalCurve(200, f, th, 120);
+      var lp = pts.map(function (p) { return [p.n, p.mseP]; });
+      var lf = pts.map(function (p) { return [p.n, p.mseF]; });
+      var lw = pts.map(function (p) { return [p.n, p.mseW]; });
+
+      var chart = new S.Chart(host, {
+        height: 320, xLabel: "每一治疗组的人数 n（两性合计）",
+        yLabel: "均方误差（τ_f = 1）",
+        xDomain: [0, 200], yDomain: [0, 0.75], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      chart.setScales([0, 200], [0, 0.75]).axes();
+
+      chart.line(lp, { color: "var(--series-1)", width: 2.5 });
+      chart.line(lf, { color: "var(--series-2)", width: 2.2, dash: "7 5" });
+      chart.line(lw, { color: "var(--series-3)", width: 2.5 });
+
+      var o38 = S.optimalWeight(38, f, th);
+      chart.vline(38, { color: "var(--ink-3)", dash: "3 3" });
+      chart.dots([[38, Math.min(0.74, o38.mseP)]], { color: "var(--series-1)", r: 4 });
+      chart.dots([[38, Math.min(0.74, o38.mseF)]], { color: "var(--series-2)", r: 4 });
+      chart.dots([[38, Math.min(0.74, o38.mseW)]], { color: "var(--series-3)", r: 4 });
+
+      var cross = null;
+      for (var i = 1; i < pts.length; i++) {
+        var d0 = pts[i - 1].mseP - pts[i - 1].mseF;
+        var d1 = pts[i].mseP - pts[i].mseF;
+        if (d0 * d1 <= 0) { cross = pts[i].n; break; }
+      }
+
+      var msg = "f = <b>" + f.toFixed(2) + "</b>，θ = <b>" + th.toFixed(2) + "</b>。";
+      msg += "n = 38 时：合并 <b>" + o38.mseP.toFixed(3) + "</b>，单独 <b>" +
+        o38.mseF.toFixed(3) + "</b>，加权 <b>" + o38.mseW.toFixed(3) + "</b>，w* = " +
+        o38.w.toFixed(3) + "。";
+      if (cross) {
+        msg += "<br>合并与单独的交点在 n ≈ <b>" + cross.toFixed(0) +
+          "</b>；小于它时合并更好，大于它时单独更好。";
+      } else {
+        msg += "<br>在这组参数下，合并估计在图上整个范围内都不劣于单独估计。";
+      }
+      msg += "<br>加权估计在每一点都最低——这就是「折中」的严格含义。";
+      read.innerHTML = msg;
+    }
+
+    fEl.addEventListener("input", draw);
+    thEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>合并曲线是平的</strong>（偏倚固定，方差随 $n$ 下降但很快饱和），<strong>单独曲线是双曲线</strong>（$\propto 1/n$）；</li>
+<li><strong>两条线交于一点</strong>，交点右边单独更好——但交点对应的 $n$ 随 $\theta$ 移动，$\theta$ 越小交点越靠右；</li>
+<li><strong>加权曲线始终在下面</strong>。把 $\theta$ 拖到 0.1，三条线会几乎重合（因为此时偏倚可忽略，$w^*\to f$）；拖到 1.5，加权曲线会明显贴近单独曲线。</li>
+</ol>
+<h3 id="9-2-3-检测差异时应采用的做法">9.2.3 检测差异时应采用的做法</h3>
+<p>假设有人不接受 9.2.2 的论证，坚持要尽可能充分地探查男女效应差。那么下一个问题是：<strong>该检验交互作用，还是该在每个性别内分别检验治疗效应？</strong></p>
+<p>Senn 的答案很明确：</p>
+<blockquote>
+<p>如果目标确实在于研究两性之间治疗效应的差异，那么我以为，可取之处正在于对治疗-性别交互作用作正式考察。</p>
+</blockquote>
+<p><strong>他的论证是一个三分法</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>该做什么</th>
+  <th>实际证据的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>相信两性效应足够相似</td>
+  <td>合并</td>
+  <td>证据不改变策略</td>
+</tr>
+<tr>
+  <td>担心差异很大</td>
+  <td>合并只有在「不改变治疗效应」时才说得过去</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>有先验信念认为有差异</td>
+  <td>加权折中</td>
+  <td>同上</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>在我看来，这几种情形中，关于差异的实际证据都对策略没有多少贡献。</p>
+</blockquote>
+<p><strong>这句话的意思是</strong>：策略的选择取决于<strong>你对偏倚的容忍度</strong>，不取决于<strong>这一次试验估出来的差异</strong>。因为那个估计本身噪声很大。</p>
+<p>但<strong>如果问题本身就是「差异有多大」</strong>，那么：</p>
+<blockquote>
+<p>给出两个治疗效应估计并没有真正回答问题。重要的是二者之差，而这无非就是交互作用；对两个估计之差作正式考察，就相当于对交互作用加以考察（以假设检验或置信区间的方式）。</p>
+</blockquote>
+<p><strong>这是本章最清楚的一句方法论</strong>：<strong>「分别报告两个效应」不等于「比较两个效应」</strong>。前者给出两个数，读者自己去比；后者给出差值的估计与区间，附带标准误。只有后者才能回答「差多少」。</p>
+<p>Senn 引 Matthews 与 Altman 在 BMJ 上的三篇统计笔记（1996a, b）作为这个观点的标准表述。</p>
+<p><strong>监管现实</strong>。Senn 承认：</p>
+<blockquote>
+<p>在药物开发中，外加的监管要求可能使申办方在各亚组内部检验治疗效应。</p>
+</blockquote>
+<p>他引 Gabler 等（2016）的发现：企业资助的试验中，考察亚组效应的「不恰当方法」更常见。Gabler 等的原话是：</p>
+<blockquote>
+<p>仅报告亚组特异性效应而不作异质性的统计检验，不被视为恰当的方法学。</p>
+</blockquote>
+<p><strong>Senn 在这里做了一个微妙的反驳</strong>：如果企业资助的试验实际做的是「整体不显著 → 在各亚组内分别检验 → 找一个有效的」，那当然没人接受。但监管场合更常见的是：</p>
+<blockquote>
+<p>先作一次整体检验，若其显著，再进入各亚组内部的进一步检验。若亚组不止两个，这并不构成一个闭合检验程序，但它至少是一个带有些许「纪律」的程序。</p>
+</blockquote>
+<p><strong>「带有些许纪律」——这个措辞很 Senn</strong>：他不说它正确，只说它比乱找好。</p>
+<p><strong>EMA 指南的四种情形</strong>。Senn 等（2014）代表 IDEAL 项目对 EMA 指南草案的评论，区分了：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>预设程度</th>
+  <th>错误率控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i) 完全确证性</td>
+  <td>组别与方法学都预设</td>
+  <td>研究层面</td>
+</tr>
+<tr>
+  <td>(ii) 探索性</td>
+  <td>组别与方法学都预设</td>
+  <td>无正式控制</td>
+</tr>
+<tr>
+  <td>(iii) 半预设</td>
+  <td>组别预设，方法学未预设</td>
+  <td>无</td>
+</tr>
+<tr>
+  <td>(iv) 纯事后</td>
+  <td>都未预设</td>
+  <td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这个四分法把「亚组分析」从一个二元问题变成了一个四格表</strong>：同样是「看亚组」，预设了什么、控制了什么，决定了它的证据等级。</p>
+<p><strong>最后一段是一个逻辑澄清</strong>：</p>
+<blockquote>
+<p>如果亚组分析的目的，在于不仅证明该药对某些患者有效（这正是整体检验所能提供的），而且证明它对属于该亚组类型的至少某些患者确实有效（这正是亚组检验所能提供的），那么，一次整体检验加上随后一个不显著的交互作用检验，并不能替代这一证明。</p>
+</blockquote>
+<p><strong>这句话在拆一个常见的辩护</strong>：「整体显著 + 交互不显著 ⇒ 亚组内也有效」。<strong>这个推理不成立</strong>，因为交互不显著只说明「没有证据说两性不同」，不说明「两性都有效」。前者是「未能拒绝」，后者是「拒绝了一个具体的零假设」——两者的逻辑强度不同。</p>
+<h3 id="9-2-4-辛普森悖论-亚组效应与交互作用">9.2.4 辛普森悖论；亚组效应与交互作用</h3>
+<h4 id="表-9-1">表 9.1</h4>
+<p>辛普森悖论的定义：</p>
+<blockquote>
+<p>总体治疗效应指向某一方向，却在每一个层中都被反转。</p>
+</blockquote>
+<p>它得名于 Simpson（1951），但相关的现象至迟在 1899 年已由 Pearson 与 Lee 讨论过。</p>
+<p><strong>表 9.1</strong>（原书数据，逐格转录）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>治疗</th>
+  <th>结局</th>
+  <th>中度</th>
+  <th>重度</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>存活</td>
+  <td>30（50%）</td>
+  <td>180（30%）</td>
+  <td>210（32%）</td>
+</tr>
+<tr>
+  <td>A</td>
+  <td>死亡</td>
+  <td>30</td>
+  <td>420</td>
+  <td>450</td>
+</tr>
+<tr>
+  <td></td>
+  <td>合计</td>
+  <td>60</td>
+  <td>600</td>
+  <td>660</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>存活</td>
+  <td>240（40%）</td>
+  <td>12（20%）</td>
+  <td>252（38%）</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>死亡</td>
+  <td>360</td>
+  <td>48</td>
+  <td>408</td>
+</tr>
+<tr>
+  <td></td>
+  <td>合计</td>
+  <td>600</td>
+  <td>60</td>
+  <td>660</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>中度层：A 50%，B 40%——<strong>A 高 10 个百分点</strong>；</li>
+<li>重度层：A 30%，B 20%——<strong>A 高 10 个百分点</strong>；</li>
+<li>合计：A 32%，B 38%——<strong>A 低 6 个百分点</strong>。</li>
+</ul>
+<p><strong>原因</strong>：A 的 660 人里有 600 人在重度层，B 的 660 人里有 600 人在中度层。<strong>A 被分到了更难治的人群里</strong>。</p>
+<p><code>code/chapter-09.R</code> 第 1 节的复算：</p>
+<pre><code class="language-text">       中度     重度     合计
+  A     50.0%      30.0%      31.8%
+  B     40.0%      20.0%      38.2%
+  合计：A 存活 210/660 = 31.8%，B 存活 252/660 = 38.2%
+  =&gt; 每个层里 A 都比 B 高 10 个百分点，合计却低 6 个百分点。
+     原因：A 有 600/660 落在重度层，B 有 600/660 落在中度层。
+</code></pre>
+<p><strong>把层间分配当作旋钮</strong>。Senn 在正文里说，临床试验里不会出现这种基线不平衡，但流行病学里会。为了看清机制，脚本让「A 落在中度层的比例」从 0.5 连续变到 0：</p>
+<pre><code class="language-text">  混杂 c A 中度比 B 中度比 A 存活率 B 存活率
+  0.000    0.500      0.500      0.400      0.300
+  0.400    0.300      0.700      0.360      0.340
+  0.600    0.200      0.800      0.340      0.360
+  0.818    0.091      0.909      0.318      0.382
+  0.900    0.050      0.950      0.310      0.390
+  1.000    0.000      1.000      0.300      0.400
+  =&gt; c = 0.818 时恰好是表 9.1（A 9.1% 在中度层，B 90.9%）。
+     分配一变，总体结论就翻；层内的比较始终是 A 好。
+</code></pre>
+<p><strong>这张表要读一件事</strong>：<strong>层内效应始终是 +0.10，从未变过</strong>。变的只有总体。所以「总体结论」在这里不是一个稳定的量，它是<strong>层内效应与层间分配的混合物</strong>。</p>
+<h4 id="为什么它不意味着交互作用">为什么它不意味着交互作用</h4>
+<p>这是 Senn 在 9.2.4 节最想纠正的一个误解：</p>
+<blockquote>
+<p>请注意，辛普森悖论并不意味着存在交互作用。事实上，<strong>纯粹的悖论恰恰发生在亚组效应相同而平均效应不同的时候</strong>。</p>
+</blockquote>
+<p><strong>「纯粹的悖论」= 层内效应相同</strong>。表 9.1 正是如此：两层都是 +0.10。<strong>没有交互作用，却有反转</strong>。所以反转与交互是两件事。</p>
+<p><strong>混淆从哪里来</strong>。Senn 认为是<strong>对数线性模型</strong>的术语造成的。他给了两套等价的拟合：</p>
+<p><strong>logistic 回归</strong>（结局是二分类，治疗与层是因子）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>系数（B 相对 A）</th>
+  <th>SE</th>
+  <th>Wald</th>
+  <th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>只拟合治疗</td>
+  <td>$+0.280$</td>
+  <td>0.116</td>
+  <td>2.42</td>
+  <td>0.015</td>
+</tr>
+<tr>
+  <td>治疗 + 层</td>
+  <td>$-0.459$</td>
+  <td>0.209</td>
+  <td>2.20</td>
+  <td>0.028</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>（书上印的是 $-0.280$ 与 $+0.459$。R 以 A 为参照、报 B 相对 A，得 $+0.280$ 与 $-0.459$——绝对值相同、符号相反。也就是说，书上的数其实是「A 相对 B」的系数，而标签写的是「治疗 B 的效应」。这一点记在「原书问题记录」第 1 条。）</strong></p>
+<p><code>code/chapter-09.R</code> 第 2 节：</p>
+<pre><code class="language-text">  只拟合治疗          估计   0.280  SE  0.116  Wald  2.42  P = 0.0155
+  治疗 + 层主效应    估计  -0.459  SE  0.209  Wald -2.19  P = 0.0282
+  （书上印：-0.280 / 0.116 / -2.42 / 0.015；0.459 / 0.209 / 2.20 / 0.028）
+</code></pre>
+<p><strong>加层之前 B 显著更好，加层之后 B 显著更差</strong>——这就是效应反转。（书上的 $-0.280$/$+0.459$ 是反方向编码。）</p>
+<p><strong>对数线性模型</strong>（把结局也当因子，对八格频数建模）：</p>
+<ul>
+<li>与「忽略层的 logistic」等价的模型，要拟合治疗、结局的主效应<strong>及其交互作用</strong>；</li>
+<li>与「加层的 logistic」等价的模型，要拟合三个主效应<strong>及全部两两交互作用</strong>。</li>
+</ul>
+<p>而<strong>给出治疗 B 效应的，都是「治疗 × 结局」这个交互项</strong>。</p>
+<p><code>code/chapter-09.R</code> 第 13 节验证了这个等价：</p>
+<pre><code class="language-text">  忽略层：对数线性模型 [T][O][TO] 的 T x O 交互 = 0.2803
+  logistic 回归只拟合治疗的主效应              = 0.2803
+  加层：对数线性模型全部两两交互的 T x O 交互  = 0.4591
+  logistic 回归治疗 + 层的主效应                = 0.4591
+  （符号随参照组编码而变，比较的是绝对值。）
+</code></pre>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>换句话说，在 logistic 回归里是主效应的东西，到了对数线性模型的表述里就成了交互作用。然而就「交互作用」的用法而言，真正在广义线性模型之中显得格格不入的其实是对数线性模型；用更惯常的说法，Simpson 悖论并不涉及交互作用。</p>
+</blockquote>
+<p><strong>「奇怪的是对数线性模型」</strong>——这句话的意思是：对数线性模型把「结局」也当成一个因子，于是它必须用一个交互项来表达「治疗影响结局」这件本来很主效应的事。这是<strong>参数化的怪癖</strong>，不是现象的本质。</p>
+<p><strong>教学补充：为什么表 9.1 的层内 OR 并不相同</strong>。脚本还算了 OR 尺度上的两个层：</p>
+<pre><code class="language-text">     层内 OR：中度 (30/30)/(240/360) = 1.5000，重度 (180/420)/(12/48) = 1.7143
+     边际 OR：(210/450)/(252/408) = 0.7556，log = -0.2803
+     =&gt; 风险差尺度上两层都是 +0.10（纯悖论），OR 尺度上两层并不相同。
+</code></pre>
+<p><strong>这句话很重要</strong>：表 9.1 的「纯悖论」是<strong>在风险差尺度上</strong>成立的（两层都 +0.10）。在 OR 尺度上，两层分别是 1.50 与 1.71——<strong>两层并不完全相同</strong>。所以「纯悖论」这个概念依赖于你选哪个尺度：在可塌缩的尺度（风险差）上它是纯的，在不可塌缩的尺度（OR）上它已经掺了别的东西。这正是下一节要讲的主题。</p>
+<h3 id="交互演示-辛普森悖论的旋钮">交互演示：辛普森悖论的旋钮</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 9.3　层内效应不变，总体结论可以翻转</p>
+    <p class="viz-sub">按表 9.1 的结构重算：横轴是两性（两层）之间的分配偏斜 c，纵轴是总体存活率。滑块改变层内 A 相对 B 的优势。数据按表中比率重算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="sp-d">层内优势（A − B，百分点）<output id="sp-d-out">10</output></label>
+        <input type="range" id="sp-d" min="0" max="20" step="1" value="10">
+      </div>
+    </div>
+    <div id="fig-simpson"></div>
+    <div class="viz-readout prose" id="read-simpson"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>A 组总体存活率</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>B 组总体存活率</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>交叉点</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-simpson");
+    var read = document.getElementById("read-simpson");
+    var dEl = document.getElementById("sp-d");
+    var dOut = document.getElementById("sp-d-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var d = (+dEl.value) / 100;
+      dOut.textContent = (+dEl.value).toFixed(0);
+
+      // 表 9.1 的结构：A 在中度 0.40+d/2、重度 0.20+d/2；B 各减 d/2
+      var Am = 0.40 + d / 2, As = 0.20 + d / 2;
+      var Bm = 0.40 - d / 2, Bs = 0.20 - d / 2;
+      var pts = [];
+      for (var i = 0; i <= 100; i++) {
+        var c = i / 100;
+        var pA = 0.5 - c / 2, pB = 0.5 + c / 2;
+        pts.push({
+          c: c,
+          sA: pA * Am + (1 - pA) * As,
+          sB: pB * Bm + (1 - pB) * Bs,
+        });
+      }
+      var lA = pts.map(function (p) { return [p.c, p.sA]; });
+      var lB = pts.map(function (p) { return [p.c, p.sB]; });
+
+      var chart = new S.Chart(host, {
+        height: 320, xLabel: "分配偏斜 c（0 = 两组层间分配相同；1 = 完全分开）",
+        yLabel: "总体存活率",
+        xDomain: [0, 1], yDomain: [0.15, 0.55], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      chart.setScales([0, 1], [0.15, 0.55]).axes();
+
+      chart.line(lA, { color: "var(--series-1)", width: 2.5 });
+      chart.line(lB, { color: "var(--series-2)", width: 2.5 });
+
+      var cStar = ((Am - Bs) + (As - Bm)) / ((Am - Bs) - (As - Bm));
+      if (cStar > 0 && cStar < 1) {
+        chart.vline(cStar, { color: "var(--ink-3)", dash: "4 4" });
+        chart.label(cStar, 0.52, "c = " + cStar.toFixed(2), { color: "var(--ink-3)", anchor: "middle" });
+      }
+
+      var msg = "层内优势 = <b>" + (d * 100).toFixed(0) + " 个百分点</b>（两层都一样）。";
+      msg += "<br>c = 0 时：A <b>" + pts[0].sA.toFixed(3) + "</b>，B <b>" + pts[0].sB.toFixed(3) +
+        "</b>——A 更好。";
+      msg += "<br>c = 1 时：A <b>" + pts[100].sA.toFixed(3) + "</b>，B <b>" + pts[100].sB.toFixed(3) +
+        "</b>——" + (pts[100].sA > pts[100].sB ? "A 仍然更好。" : "A 反而更差。");
+      if (cStar > 0 && cStar < 1) {
+        msg += "<br>两条线在 c = <b>" + cStar.toFixed(2) + "</b> 处交叉。";
+      }
+      msg += "<br>层内优势为 0 时两条线完全重合——没有差异，也就无所谓反转。";
+      read.innerHTML = msg;
+    }
+
+    dEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>两条线在 c 较小时平行下降/上升</strong>，距离等于层内优势；</li>
+<li><strong>它们必然交叉</strong>（只要层内优势 &gt; 0），交叉点就是「总体结论翻转」的位置；</li>
+<li><strong>把滑块拖到 0</strong>：两条线重合，交叉消失——<strong>没有层内差异时，分配偏斜不会制造反转</strong>。</li>
+</ol>
+<h3 id="9-2-5-亚组与非线性模型">9.2.5 亚组与非线性模型</h3>
+<h4 id="对模型取平均-不等于-对平均取模型">「对模型取平均」不等于「对平均取模型」</h4>
+<p>9.2.5 节是本章技术上最难的一节，但它的核心只有一句话：</p>
+<blockquote>
+<p>一般而言，「对模型取平均」与「对平均取模型」并不是一回事。</p>
+</blockquote>
+<p><strong>这句话在说什么</strong>。随机化保证：<strong>对所有随机化取平均</strong>，协变量在基线均衡。对于<strong>正态线性模型</strong>，这意味着「模型里放不放协变量」在期望上给出相同的治疗估计。证明很直接：治疗与协变量的样本协方差在期望上为 0，所以调整前后的系数期望相同。</p>
+<p>但对<strong>非线性模型</strong>（logistic、Cox），这个性质<strong>不成立</strong>：</p>
+<blockquote>
+<p>若使用 logistic 回归，取决于是否将一个均衡的预后协变量纳入模型，平均对数几率会有所不同（Robinson &amp; Jewell 1991）。同样的道理也适用于比例风险模型的对数风险比（Ford et al. 1995）。</p>
+</blockquote>
+<p><strong>为什么</strong>：logistic 模型里，$\mathrm{logit}\,E[Y]=\alpha+\beta x$。若真实模型里还有一个预后协变量 $z$，而你不放它，那么 $E[Y]$ 是<strong>对 $z$ 的平均</strong>，而 $\mathrm{logit}$ 是非线性的，$\mathrm{logit}(E_z[Y])\neq E_z[\mathrm{logit}(Y)]$。<strong>平均与变换不可交换</strong>。</p>
+<h4 id="表-9-2-不可塌缩">表 9.2：不可塌缩</h4>
+<p>Senn 用一个完全均衡的试验来说明这一点。表 9.2（原书数据）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>治疗</th>
+  <th>结局</th>
+  <th>层 1</th>
+  <th>层 2</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>成功</td>
+  <td>80</td>
+  <td>60</td>
+  <td>140</td>
+</tr>
+<tr>
+  <td>A</td>
+  <td>失败</td>
+  <td>20</td>
+  <td>40</td>
+  <td>60</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>成功</td>
+  <td>60</td>
+  <td>36</td>
+  <td>96</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>失败</td>
+  <td>40</td>
+  <td>64</td>
+  <td>104</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每层 100 人、每种治疗各 100 人</strong>——完全均衡。</p>
+<p><strong>层内 OR</strong>：</p>
+<div class="formula">$$
+\mathrm{OR}_1=\frac{80/20}{60/40}=\frac{80\times40}{60\times20}=\frac{8}{3}=2.667
+$$</div>
+<div class="formula">$$
+\mathrm{OR}_2=\frac{60/40}{36/64}=\frac{60\times64}{36\times40}=\frac{8}{3}=2.667
+$$</div>
+<p><strong>合并 OR</strong>：</p>
+<div class="formula">$$
+\mathrm{OR}_{\text{合并}}=\frac{140/60}{96/104}=\frac{140\times104}{96\times60}=2.528
+$$</div>
+<p><strong>从 2.667 掉到 2.528</strong>，尽管基线完全均衡、每层 OR 完全相同。这就是<strong>不可塌缩（non-collapsibility）</strong>。</p>
+<p><code>code/chapter-09.R</code> 第 3 节：</p>
+<pre><code class="language-text">  层 1 的 OR = (80/20)/(60/40) = 2.6667
+  层 2 的 OR = (60/40)/(36/64) = 2.6667
+  8/3 = 2.6667
+  忽略层：A 140/60，B 96/104，OR = 2.5278（书上印 2.53）
+  合并 OR / 分层 OR = 0.9479
+
+  风险差：层 1 = +0.200，层 2 = +0.240，平均 = +0.220
+  合并风险差 = +0.220
+  =&gt; 风险差可塌缩（合并值 = 两层值的等权平均），OR 不可塌缩。
+     这不是偏倚，是 OR 这个尺度的性质：平衡的试验里也会发生。
+</code></pre>
+<p><strong>第 14 节用两个模型把这个对比做实</strong>：</p>
+<pre><code class="language-text">  logistic：不加层 -0.9273（OR 0.3956），加层 -0.9808（OR 0.3750）
+            系数变了 -0.0535，OR 从 0.3956 变到 0.3750
+  线性概率：不加层 -0.2200，加层 -0.2200，差 -5.55e-17
+</code></pre>
+<p><strong>同一个「调整」，在风险差尺度上完全不动（差 $10^{-17}$，纯浮点误差），在 OR 尺度上动了 0.053。</strong> 这就是「可塌缩」与「不可塌缩」的分野。</p>
+<p><strong>Senn 的结论不是「所以该用简单模型」</strong>：</p>
+<blockquote>
+<p>在我看来，这并非偏爱更简单模型的理由。恰恰相反，它提示：想要把（这类模型的）治疗估计从试验简单地照搬到目标人群，可能是幼稚的，因为这等于说不同的背景风险会使忽略该协变量的分析得出不同的结果。</p>
+</blockquote>
+<p><strong>这句话的实际含义</strong>：一个在试验人群里估出 OR = 2.5 的药，换到一个基线风险不同的人群，<strong>边际 OR 会变</strong>——即使层内 OR 完全不变。所以「把试验的 OR 直接搬到临床」是有问题的。</p>
+<p><strong>最后一句是方法论建议</strong>：</p>
+<blockquote>
+<p>正如 Lee 与 Nelder（2004）所指出的，通常通过预测来比较这些模型会更好。</p>
+</blockquote>
+<p><strong>「用预测比较」的意思</strong>：不要比系数，比<strong>同一批患者在两个模型下的预测值</strong>。因为系数依赖于参数化，预测不依赖。</p>
+<h3 id="9-2-6-对亚组-p-值我们能有怎样的期望">9.2.6 对亚组 P 值我们能有怎样的期望？</h3>
+<h4 id="问题">问题</h4>
+<p>9.2.2 节说的是<strong>精密度</strong>：亚组估计不可靠。9.2.6 说一个对应的<strong>显著性</strong>结论：</p>
+<blockquote>
+<p>即便在整个试验中发现治疗之间存在「显著」差异，这些检验在所有感兴趣的亚组中也不太可能都显著。</p>
+</blockquote>
+<h4 id="9-a-5-的推导">9.A.5 的推导</h4>
+<p>设定：</p>
+<ul>
+<li>两个亚组，亚组 1 占 $f$，亚组 2 占 $1-f$；</li>
+<li>两亚组内的治疗估计<strong>完全相同</strong>（$t_f=t_m=t$）；</li>
+<li>各亚组自由度足够多，可用正态 $Z$ 检验；</li>
+<li><strong>方差已知</strong>（简化；放弃这个假定只会让显著更难）。</li>
+</ul>
+<p>总体 $P$ 值 $P_{\text{total}}$ 对应</p>
+<div class="formula">$$
+Z_{\text{total}}=\Phi^{-1}\left(1-\frac{P_{\text{total}}}{2}\right)
+$$</div>
+<p>因为 $Z$ 统计量与标准误成反比、标准误与 $\sqrt{n}$ 成反比、$n$ 与亚组比例成正比，所以</p>
+<div class="formula">$$
+Z_f=\sqrt{f}\,Z_{\text{total}},\qquad
+Z_m=\sqrt{1-f}\,Z_{\text{total}} \tag{9.A.15}
+$$</div>
+<p><strong>这个式子是全节的引擎</strong>。它的直觉是：<strong>亚组的 $Z$ 是总体 $Z$ 乘以 $\sqrt{\text{该亚组的比例}}$</strong>。</p>
+<h4 id="图-9-4-p_-text-total-0-01">图 9.4：$P_{\text{total}}=0.01$</h4>
+<p>$Z_{\text{total}}=2.5758$。复算：</p>
+<pre><code class="language-text">  P_total = 0.01 -&gt; Z_total = 2.5758
+  f        P(亚组 1)  P(亚组 2)  max
+  0.100    0.4153       0.0145       0.4153
+  0.200    0.2493       0.0212       0.2493
+  0.300    0.1583       0.0312       0.1583
+  0.400    0.1033       0.0460       0.1033
+  0.500    0.0685       0.0685       0.0685
+  0.600    0.0460       0.1033       0.1033
+  0.700    0.0312       0.1583       0.1583
+  0.800    0.0212       0.2493       0.2493
+  0.900    0.0145       0.4153       0.4153
+  =&gt; max(P1, P2) 的最小值 = 0.0685，在 f = 0.5 处（书上印 0.069）
+</code></pre>
+<p><strong>这张表要读三件事</strong>：</p>
+<ol>
+<li><strong>小的那个亚组 P 值大</strong>（$f=0.1$ 时 0.415）；</li>
+<li><strong>大的那个亚组 P 值小</strong>（$f=0.1$ 时 0.0145，已经显著）；</li>
+<li><strong>两个 P 值相等的点就是「较大的那个」的最小值</strong>，在 $f=1/2$ 处，等于 <strong>0.0685</strong>。</li>
+</ol>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>因此，若总体结果仅在 1% 水平上显著，两个亚组结果不可能同时在 5% 水平上显著。</p>
+</blockquote>
+<p><strong>这不是巧合，是算术</strong>：两个 $\sqrt{f}$ 与 $\sqrt{1-f}$ 的乘积关系决定了 $f=1/2$ 时两者相等且最大。而 $\sqrt{0.5}\times2.5758=1.8214$，对应双侧 $P=0.0685&gt;0.05$。</p>
+<h4 id="图-9-5-门槛-0-0055">图 9.5：门槛 0.0055</h4>
+<p>反过来问：总体 $P$ 要多小，两个亚组才能同时达到 0.05？</p>
+<pre><code class="language-text">  要让两个亚组都达到 0.05，总体 P 必须小到什么程度？
+  f        需要的 Z_total 需要的 P_total
+  0.100    6.1980         5.720e-10
+  0.200    4.3826         1.173e-05
+  0.300    3.5784         3.457e-04
+  0.400    3.0990         1.942e-03
+  0.500    2.7718         5.575e-03
+  =&gt; f = 0.5 时是 0.0055（书上印 0.0055）；f = 0.3 时是 3.5e-4。
+</code></pre>
+<p><strong>这张表是本章最有说服力的数字</strong>：</p>
+<ul>
+<li>$f=1/2$：总体 $P$ 要 <strong>0.0055</strong>；</li>
+<li>$f=0.3$：总体 $P$ 要 <strong>0.00035</strong>；</li>
+<li>$f=0.1$：总体 $P$ 要 <strong>$6\times10^{-10}$</strong>。</li>
+</ul>
+<p><strong>换句话说</strong>：在一个 3:7 分组的试验里，即使药对两性完全同样有效，<strong>总体 $P$ 必须比 0.05 小 140 倍</strong>，两个亚组才可能同时显著。</p>
+<p><strong>Senn 的总结</strong>：</p>
+<blockquote>
+<p>实践中，规模的差异加上同一量的两个估计会随机变动这一事实意味着：即使治疗之间确无真实差异，总体 P 值也必须远远低于 0.0055，各亚组才可能显著。</p>
+</blockquote>
+<p><strong>「随机变动」这一项是关键</strong>：上面的计算假定两个亚组估计<strong>恰好相等</strong>。实际中它们会各自波动，所以要同时显著，总体 $P$ 还得更小。</p>
+<p><strong>教学补充：模拟验证</strong>。脚本第 9 节做了一个 $B=40000$、$f=0.3$、真实效应相同的模拟：</p>
+<pre><code class="language-text">  挑出总体 P 在 0.01 附近的 1111 个试验：
+    女性亚组 P 的中位数 = 0.1607（解析：0.1583）
+    男性亚组 P 的中位数 = 0.0311（解析：0.0312）
+    两者都 &lt; 0.05 的比例 = 0.0000
+
+  全部模拟中，亚组显著性与交互作用显著性的关系：
+    恰好一个亚组显著： 53.4%，其中交互作用显著 8.7%
+    两个亚组都显著：   17.0%，其中交互作用显著 1.7%
+    两个亚组都不显著： 29.6%
+    交互作用总体显著率 = 5.1%（真值无差异，应接近 5%）
+
+  两个亚组都显著时，总体 P 有多大？
+    中位数 = 2.252e-04，90% 分位 = 2.143e-03
+    解析门槛（f = 0.3）：P_total &lt;= 3.457e-04
+</code></pre>
+<p><strong>四行读数</strong>：</p>
+<ol>
+<li><strong>解析与模拟吻合到小数点后两位</strong>（0.1583 vs 0.1607，0.0312 vs 0.0311）；</li>
+<li><strong>总体 $P=0.01$ 附近时，两个亚组同时显著的比例是 0</strong>；</li>
+<li><strong>两个亚组都显著时，总体 $P$ 的中位数是 $2.25\times10^{-4}$</strong>，正好在解析门槛 $3.46\times10^{-4}$ 附近；</li>
+<li><strong>交互作用检验的显著率 5.1%</strong>——真值无差异，这正是名义水平。<strong>这个 5.1% 是模拟正确性的一个校验</strong>。</li>
+</ol>
+<p><strong>「恰好一个亚组显著」占 53.4%，其中交互作用显著的只有 8.7%</strong>——<strong>这句话值得单独记住</strong>：在真实无差异的情况下，一半以上的试验会出现「一个亚组显著、一个不显著」，而其中九成以上<strong>没有任何交互作用的证据</strong>。这正是「亚组内显著性不能替代交互检验」的定量版本。</p>
+<h3 id="交互演示-亚组-p-值的天花板">交互演示：亚组 P 值的天花板</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 9.4　总体 P 值给定时，两个亚组的 P 值能好到什么程度</p>
+    <p class="viz-sub">按式 (9.A.15) 重绘图 9.4 与 9.5。横轴是亚组 1 的比例 f，纵轴是 P 值。滑块改变总体 P 值。数据按书中公式计算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="sp-p">总体 P 值 <output id="sp-p-out">0.010</output></label>
+        <input type="range" id="sp-p" min="0" max="100" step="1" value="18">
+      </div>
+    </div>
+    <div id="fig-subp"></div>
+    <div class="viz-readout prose" id="read-subp"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>亚组 1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>亚组 2</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>较大的那个</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-subp");
+    var read = document.getElementById("read-subp");
+    var pEl = document.getElementById("sp-p");
+    var pOut = document.getElementById("sp-p-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var v = +pEl.value;
+      var pTot = 0.001 + (0.05 - 0.001) * v / 100;
+      pOut.textContent = pTot.toFixed(3);
+
+      var pts = S.subgroupPCurve(pTot, 199);
+      var l1 = pts.map(function (p) { return [p.f, p.p1]; });
+      var l2 = pts.map(function (p) { return [p.f, p.p2]; });
+      var lm = pts.map(function (p) { return [p.f, p.max]; });
+
+      var chart = new S.Chart(host, {
+        height: 320, xLabel: "亚组 1 的比例 f",
+        yLabel: "双侧 P 值",
+        xDomain: [0.05, 0.95], yDomain: [0, 0.30], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      chart.setScales([0.05, 0.95], [0, 0.30]).axes();
+
+      chart.line(l1, { color: "var(--series-1)", width: 2.2 });
+      chart.line(l2, { color: "var(--series-2)", width: 2.2, dash: "6 4" });
+      chart.line(lm, { color: "var(--ink-3)", width: 1.6, opacity: 0.75 });
+      chart.hline(0.05, { color: "var(--danger)", dash: "3 3" });
+
+      var s = S.subgroupP(0.5, pTot);
+      chart.dots([[0.5, Math.min(0.29, s.max)]], { color: "var(--ink-3)", r: 4.5 });
+      chart.label(0.5, Math.min(0.29, s.max), "最小最大 P = " + s.max.toFixed(4),
+        { color: "var(--ink-3)", anchor: "middle", dy: -10 });
+
+      var msg = "总体 P = <b>" + pTot.toFixed(4) + "</b>。";
+      msg += "两个亚组等大（f = 0.5）时，各自的 P 都等于 <b>" + s.max.toFixed(4) + "</b>。";
+      if (s.max > 0.05) {
+        msg += "<br>这个值 <b>大于 0.05</b>：无论怎么分配，两个亚组都不可能同时显著。";
+      } else {
+        msg += "<br>这个值 <b>不大于 0.05</b>：只有恰好 f = 0.5 时，两个亚组才刚好同时显著。";
+      }
+      msg += "<br>红虚线是 0.05。曲线在纵轴上限 0.30 处被截断（f 靠近两端时 P 更大，会跑出图外）。";
+      read.innerHTML = msg;
+    }
+
+    pEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>两条曲线对称</strong>，交点永远在 $f=0.5$；</li>
+<li><strong>红虚线（0.05）与交点的关系</strong>：只有当总体 $P\le0.0055$ 时，交点才落到线下；</li>
+<li><strong>把滑块拖到最左</strong>（总体 $P=0.001$）：交点变成 0.02 左右，两个亚组可以同时显著。<strong>这就是「超显著」的含义</strong>。</li>
+</ol>
+<h3 id="9-2-7-要求亚组疗效证明是否总是合理">9.2.7 要求亚组疗效证明是否总是合理？</h3>
+<p>这一节是一个<strong>决策论证</strong>，不是统计推导。</p>
+<p><strong>起点</strong>：药物开发要决定「什么值得开发」。Senn 引第 24 章（项目组合管理）的框架：给定一笔钱，要么证明一个总体有效的药在某个亚组也有效，要么投给另一种替代治疗。申办方很可能选后者。</p>
+<blockquote>
+<p>这种选择不只在财务上站得住脚，也可能符合社会利益。</p>
+</blockquote>
+<p><strong>为什么可能符合社会利益</strong>：因为<strong>把钱投给一个已经证明总体有效的药、去补一个可能很小的亚组证据，边际收益很低</strong>；而投给一个全新的治疗，可能带来更大的健康收益。</p>
+<p><strong>然后是本章最尖锐的反例</strong>。设 A 是老药、B 是新药，已在良好设计的开发项目里比较过，B 平均更好。现在考虑亚组 S 里的患者：</p>
+<ul>
+<li>只用 S 的患者，无法证明 B 与 A 孰优；</li>
+<li>若因此拒绝给 B 发许可，S 的患者会被建议用 A；</li>
+<li>但 (i) B 平均优于 A，(ii) 没有证据表明 S 里 A 优于 B，(iii) 显然 A 平均劣于 B。</li>
+</ul>
+<blockquote>
+<p>这是非理性的。</p>
+</blockquote>
+<p><strong>这个论证的形式是「决策论下的占优」</strong>：在没有 S 内证据的情况下，B 的期望优于 A（因为总体 B 更好，且没有反向证据）。拒绝 B 等于强制选择期望更差的选项。</p>
+<p><strong>Senn 的限定</strong>：</p>
+<blockquote>
+<p>注意，若存在其他方面的顾虑，例如 B 的安全性尚未充分证明，或 B 比 A 更昂贵，那么可能需要提高疗效证明的门槛；但这本身并不是要求亚组证据的理由，而且这类证据也未必是应对这些其他顾虑的最佳途径。</p>
+</blockquote>
+<p><strong>这句话在做两件事</strong>：</p>
+<ol>
+<li><strong>承认其他顾虑可以合理提高门槛</strong>——这不是「亚组证据不必要」的绝对化；</li>
+<li><strong>但指出「提高门槛」与「要求亚组证据」是两回事</strong>——后者是达成前者的一种（往往很差的）手段。</li>
+</ol>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>必须作出某种判断，认识到凡事皆须证明可能导致非理性的决策（Senn et al. 2014）。</p>
+</blockquote>
+<h3 id="9-2-8-儿童作为一个亚组">9.2.8 儿童作为一个亚组</h3>
+<p>这一节是<strong>作者观点最强的一节</strong>，也是全书争议最大的段落之一。要分清事实与立场。</p>
+<p><strong>事实部分</strong>：</p>
+<ul>
+<li>2006 年底，欧盟引入新法规（Regulation (EC) No 1901/2006），第七条规定：申办方为任何新治疗申请上市许可，<strong>必须提交按商定的儿科调查计划（PIP）开展的研究结果</strong>，除非获得豁免；</li>
+<li>FDA 有类似的儿科研究计划（PSP）要求；</li>
+<li>这些要求实际上把默认立场定为：<strong>申办方必须做儿科研究，除非明确获准不做</strong>——哪怕它对儿科适应证根本不感兴趣；</li>
+<li>过去药物在儿童中未经研究就上市，这一情况至今仍在延续（老药），属于标签外使用。</li>
+</ul>
+<p><strong>Senn 的立场</strong>：</p>
+<blockquote>
+<p>人们或许认为，PIP 与 PSP 正在纠正一种极令人不满的局面……我却不以为然。</p>
+</blockquote>
+<p><strong>他的论证用的是「假想儿童」</strong>。以恶性黑色素瘤为例（Rose &amp; Senn 2014）：EMA 要求申办方提交该病的儿科试验信息。黑色素瘤在儿童中本就罕见。但立法有副作用：</p>
+<blockquote>
+<p>如果它使成人治疗药物注册更难、更贵（如果它不这样，就很难看出立法的必要），那就可能减少或延迟成人黑色素瘤治疗的可及性，或抬高其费用。</p>
+</blockquote>
+<p>然后设想一个孩子，她眼下没患黑色素瘤，但将来可能。黑色素瘤影响她未来生活的四种方式：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>可能性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i) 童年即患病</td>
+  <td>最低</td>
+</tr>
+<tr>
+  <td>(ii) 青年期患病</td>
+  <td>较高</td>
+</tr>
+<tr>
+  <td>(iii) 作为父母患有黑色素瘤的孩子</td>
+  <td>较高</td>
+</tr>
+<tr>
+  <td>(iv) 成年后患病</td>
+  <td>最高</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>其余情形都比情形 (i) 可能得多。儿科立法当真符合儿童自身的利益吗？</p>
+</blockquote>
+<p><strong>这个论证的结构是「同一人群的不同时间」</strong>：儿童不是另一个物种，他们是<strong>未来的成人</strong>。让他们现在用不上更好的成人药，与让他们将来用不上，是同一批人的利益。所以「为儿童好」不能只看「儿童期用药」这一项。</p>
+<p><strong>Senn 的替代方案</strong>：</p>
+<blockquote>
+<p>给公司一个二选一：要么按成本价（cost of goods）向儿童提供治疗，要么研究治疗在儿童中的效果。</p>
+</blockquote>
+<p><strong>这个方案的经济逻辑</strong>：如果儿科市场足够大，公司会自愿做试验；如果不够大，强制做试验就是<strong>把资源投向低回报的地方</strong>，而这未必符合儿童利益。</p>
+<p><strong>领域共识提示</strong>：Senn 这一节是<strong>明确的少数派立场</strong>。儿科立法的支持者会指出：(1) 标签外用药的风险是实实在在的（剂量错误、缺乏药代数据）；(2) 市场激励不足正是立法的理由，自愿机制在立法前已经失败了几十年；(3) 「按成本价供应」不能替代「知道该给多少剂量」。教程把这一节标为<strong>作者观点</strong>，不当作共识。</p>
+<hr />
+<h2 id="9-a-技术附录">9.A 技术附录</h2>
+<h3 id="9-a-1-招募时间">9.A.1 招募时间</h3>
+<p>已在 9.2.1 节完整推导。三个要点复述：</p>
+<ol>
+<li>$a(f)=\max[1/f,\,1/(1-f)]$ 是「慢的那一性的到达率折算」；</li>
+<li>$t_t/t_n=a(f)/2$（Ⅱ 型，总人数不变）；$t_i/t_n=a(f)$（Ⅲ 型，总人数翻倍）；</li>
+<li>$f=3/4$ 时 $a=4$，故 Ⅱ 型 2 倍、Ⅲ 型 4 倍。</li>
+</ol>
+<h3 id="9-a-2-不存在定性交互作用时效应差的上界">9.A.2 不存在定性交互作用时效应差的上界</h3>
+<p><strong>命题</strong>：若 $\tau_f\ge0$、$\tau_m\ge0$（无定性交互），则</p>
+<div class="formula">$$
+\delta=|\tau_f-\tau_m|\le\max(\tau_f,\tau_m)
+$$</div>
+<p><strong>证明</strong>（Senn 的原文，两行）：不妨设 $\tau_f\ge\tau_m$。对给定的 $\tau_f$，$\delta=\tau_f-\tau_m$ 在 $\tau_m=0$ 时最大，等于 $\tau_f$。另一方向对称。$\square$</p>
+<p><strong>这个命题的意义</strong>：它给出了 9.2.1 节「交互作用对比的效应小于主效应」的<strong>第一个理由</strong>。若 $\tau_f=1$、$\tau_m=1.5$，则 $\delta=0.5$，只有较大效应的 1/3。<strong>要检出的差异本来就小，而它的方差又大</strong>——两重惩罚。</p>
+<p><code>code/chapter-09.R</code> 第 10 节：</p>
+<pre><code class="language-text">  tau_m      delta      max(tf,tm)   有定性交互？
+  -0.50      1.50       1.00         是
+  -0.10      1.10       1.00         是
+  0.00       1.00       1.00         否
+  0.30       0.70       1.00         否
+  1.00       0.00       1.00         否
+  1.50       0.50       1.50         否
+  2.00       1.00       2.00         否
+  2.50       1.50       2.50         否
+  =&gt; 只要两个效应同号，|差| 就不会超过较大的那个；越过这个界限就必有定性交互。
+</code></pre>
+<p><strong>注意 $\tau_m=0$ 那一行</strong>：$\delta=1=\max$，等号成立。这是<strong>边界情形</strong>——一个性别完全无效，另一个有效。它仍然不是定性交互（没有一正一负），但已经顶到上界。</p>
+<h3 id="9-a-3-mse-随人口学比例">9.A.3 MSE 随人口学比例</h3>
+<p>已在 9.2.2 节完整推导。三个要点：</p>
+<ol>
+<li>偏倚 $\beta=(1-f)(\tau_m-\tau_f)$——<strong>合并估计把男性的效应按 $(1-f)$ 的权重掺进了女性效应</strong>；</li>
+<li>$\mathrm{MSE}(t_p)=(1-f)^2\delta^2+\gamma^2$；</li>
+<li>$\mathrm{MSE}(t_f)=\gamma^2/f$——<strong>只用女性，方差放大 $1/f$ 倍</strong>。</li>
+</ol>
+<p>$f=1/4$ 时：0.268 与 0.510（书印 0.27 与 0.51）。</p>
+<h3 id="9-a-4-mse-随样本量与最优权重">9.A.4 MSE 随样本量与最优权重</h3>
+<p>已在 9.2.2 节完整推导。核心是式 (9.A.14)：</p>
+<div class="formula">$$
+w^*=\frac{fk+f(1-f)\theta^2}{k+f(1-f)\theta^2},\qquad k=\frac{2\sigma^2}{n}
+$$</div>
+<p><strong>验证两个极限</strong>：</p>
+<ul>
+<li>$\theta=0$（$\delta=0$）：$w^*=fk/(k)=f$ ✓</li>
+<li>$n\to\infty$（$k\to0$）：$w^*\to1$ ✓</li>
+</ul>
+<p><strong>书上的算例</strong>：$f=0.3$、$\psi=1$、$d=0.5$、$n=38$。此时 $\theta=d\psi=0.5$，$k=2/38=0.05263$，$f(1-f)\theta^2=0.3\times0.7\times0.25=0.0525$。于是</p>
+<div class="formula">$$
+w^*=\frac{0.3\times0.05263+0.0525}{0.05263+0.0525}=\frac{0.06829}{0.10513}=0.6496
+$$</div>
+<p><strong>与书印 0.65 吻合</strong>。三个 MSE：0.1751 / 0.1754 / 0.1140（书印 0.175 / 0.175 / 0.114）。</p>
+<p><strong>注意 $k$ 与 $f(1-f)\theta^2$ 在这个算例里几乎相等</strong>（0.0526 vs 0.0525）——这不是巧合，而是 $n=38$ 这个点的特殊性：它正是「合并 = 单独」的交点。在交点处，方差项与偏倚项达成平衡。</p>
+<p><strong>验证交点</strong>：令 $\mathrm{MSE}(t_p)=\mathrm{MSE}(t_f)$：</p>
+<div class="formula">$$
+(1-f)^2\theta^2+\frac{2}{n}=\frac{2}{nf}
+$$</div>
+<p>解出</p>
+<div class="formula">$$
+n=\frac{2}{f(1-f)^2\theta^2}\left(1-f\right)=\frac{2}{f(1-f)\theta^2}
+$$</div>
+<p>代入 $f=0.3$、$\theta=0.5$：$n=2/(0.3\times0.7\times0.25)=2/0.0525=38.095$。<strong>与复算的 38.095 完全一致</strong>。</p>
+<p><strong>交点处的效能</strong>：$\tau/\sqrt{2/n}=1/\sqrt{2/38.095}=4.364$，单侧效能 $=\Phi(4.364-1.96)=0.9919$。<strong>书上的「约 99%」由此而来</strong>。</p>
+<h3 id="9-a-5-亚组-p-值">9.A.5 亚组 P 值</h3>
+<p>已在 9.2.6 节完整推导。核心是式 (9.A.15)：</p>
+<div class="formula">$$
+Z_f=\sqrt{f}\,Z_{\text{total}},\qquad Z_m=\sqrt{1-f}\,Z_{\text{total}}
+$$</div>
+<p><strong>这个式子的三个推论</strong>：</p>
+<ol>
+<li><strong>$f=1/2$ 时两个 $Z$ 相等且最大</strong>——因为 $\sqrt{f}$ 与 $\sqrt{1-f}$ 在 $f=1/2$ 处相等，且 $\min(\sqrt{f},\sqrt{1-f})$ 在端点趋于 0；</li>
+<li><strong>较小的亚组永远更不显著</strong>；</li>
+<li><strong>「较大的那个 P 值」的最小值</strong>在 $f=1/2$，等于 $2[1-\Phi(\sqrt{0.5}\times2.5758)]=0.0685$。</li>
+</ol>
+<p><strong>反过来解门槛</strong>：要 $Z_f=Z_m=1.96$，需 $Z_{\text{total}}=1.96/\sqrt{0.5}=2.7718$，对应 $P=0.005575$。<strong>书印 0.0055</strong>（略低于精确值，但方向正确）。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补-9-1-均方误差为什么是-方差-偏倚平方">补 9.1　均方误差为什么是「方差 + 偏倚平方」</h3>
+<p>对估计量 $\hat\theta$：</p>
+<div class="formula">$$
+\mathrm{MSE}(\hat\theta)=E[(\hat\theta-\theta)^2]=\mathrm{Var}(\hat\theta)+\left(E[\hat\theta]-\theta\right)^2
+$$</div>
+<p><strong>这个分解是本章全部计算的骨架</strong>。它说的是：<strong>一个估计可以「不准」（有偏），也可以「不稳」（方差大），MSE 把两者放在同一个尺度上相加</strong>。</p>
+<p><strong>为什么用 MSE 而不是分开看</strong>：因为决策时你只关心「离真值多远」，不关心这个距离来自哪一部分。一个偏 0.1、方差 0.01 的估计，与一个无偏、方差 0.02 的估计，MSE 分别是 0.02 与 0.02——<strong>在决策上等价</strong>。</p>
+<p><strong>但 MSE 有一个众所周知的弱点</strong>：它对大偏差的惩罚是平方的，而且它依赖「偏倚已知」这个假定。9.A.3 的偏倚是<strong>假定的</strong>（$\delta=\tau_f/2$），不是估出来的。所以整个计算是<strong>敏感性分析</strong>，不是推断。</p>
+<h3 id="补-9-2-收缩估计与-借力">补 9.2　收缩估计与「借力」</h3>
+<p>$w^*$ 的形式：</p>
+<div class="formula">$$
+w^*=\frac{fk+f(1-f)\theta^2}{k+f(1-f)\theta^2}
+$$</div>
+<p>把它改写成</p>
+<div class="formula">$$
+w^*=f\cdot\frac{k+(1-f)\theta^2}{k+f(1-f)\theta^2}
+$$</div>
+<p><strong>当 $\theta$ 很大时</strong>，分子分母都由 $(1-f)\theta^2$ 主导，$w^*\to f\cdot\frac{1-f}{f(1-f)}=1$。<strong>当 $\theta=0$ 时</strong>，$w^*=f$。</p>
+<p><strong>这与 James–Stein 收缩是同一个形状</strong>：估计量在「单独估计」与「合并估计」之间，按<strong>信噪比</strong>加权。$\theta$ 是信号（真实差异），$k$ 是噪声（方差）。信噪比高就信自己，低就借别人的。</p>
+<p><strong>Senn 在 9.2.2 节说的「类似思路已用于随机效应荟萃分析」正是指这个</strong>：在随机效应荟萃里，每个试验的估计向总体均值收缩，权重由研究间方差与研究内方差之比决定。</p>
+<h3 id="补-9-3-亚组-p-值与交互作用-p-值的关系">补 9.3　亚组 P 值与交互作用 P 值的关系</h3>
+<p>这是最容易混淆的一点，值得单独算一遍。</p>
+<p>设两个亚组效应估计 $\hat\tau_f$、$\hat\tau_m$，标准误 $s_f$、$s_m$，且<strong>真实效应相同</strong>。</p>
+<ul>
+<li><strong>亚组检验</strong>：$z_f=\hat\tau_f/s_f$，$z_m=\hat\tau_m/s_m$；</li>
+<li><strong>交互检验</strong>：$z_{\text{int}}=(\hat\tau_f-\hat\tau_m)/\sqrt{s_f^2+s_m^2}$。</li>
+</ul>
+<p><strong>关键观察</strong>：$z_{\text{int}}$ 的分子是<strong>两个估计之差</strong>，而 $z_f$ 的分子是<strong>其中一个估计</strong>。<strong>当真实效应相同时，差的期望是 0，而单个估计的期望不是 0</strong>。所以：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>检验</th>
+  <th>零假设</th>
+  <th>真实无差异时的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>亚组检验</td>
+  <td>$\tau_f=0$</td>
+  <td>随样本量增大而显著（效能）</td>
+</tr>
+<tr>
+  <td>交互检验</td>
+  <td>$\tau_f=\tau_m$</td>
+  <td>显著率 = 名义水平（5%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这就是 9.2.3 节的全部要点</strong>：<strong>两个检验回答的是不同的问题</strong>，不能互相替代。脚本第 15 节把这个差别量化了：</p>
+<pre><code class="language-text">  总 N    交互作用效能 女性亚组效能 男性亚组效能 两者都显著
+  100      0.2077         0.7819         1.0000         0.7819
+  200      0.3670         0.9721         1.0000         0.9721
+  400      0.6298         0.9998         1.0000         0.9998
+  800      0.8998         1.0000         1.0000         1.0000
+  1600     0.9956         1.0000         1.0000         1.0000
+</code></pre>
+<p><strong>设定</strong>：$\tau_f=1$、$\tau_m=1.5$、$\sigma=1$、$f=0.3$。也就是说，真实差异 $0.5$ 是存在的。</p>
+<p><strong>读数</strong>：$N=200$ 时，女性亚组检验的效能 <strong>97%</strong>，男性 <strong>100%</strong>，而交互作用检验只有 <strong>37%</strong>。<strong>你可以高功效地「证明药对女性有效」，同时几乎没有能力证明「它对男女效果不同」。</strong></p>
+<p><strong>模拟核对</strong>：</p>
+<pre><code class="language-text">    交互作用检验显著率 = 0.3681（解析 0.3670）
+    女性亚组显著率   = 0.9704（解析 0.9721）
+    男性亚组显著率   = 1.0000（解析 1.0000）
+    两者都显著的比例 = 0.9704
+</code></pre>
+<p><strong>四个数全部吻合</strong>。这张表是 9.2.3 与 9.2.6 两节的连接点：<strong>9.2.3 说「要查差异就查交互」，9.2.6 说「亚组显著不能替代它」——这里是同一件事的两个方向</strong>。</p>
+<h3 id="补-9-4-ema-指南的四种情形与-证据等级">补 9.4　EMA 指南的四种情形与「证据等级」</h3>
+<p>Senn 等（2014）的四分法可以用一张表展开：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>组别预设</th>
+  <th>方法学预设</th>
+  <th>错误率控制</th>
+  <th>证据等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i) 确证性</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>研究层面</td>
+  <td>可支持标签</td>
+</tr>
+<tr>
+  <td>(ii) 探索性</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>无</td>
+  <td>支持假设生成</td>
+</tr>
+<tr>
+  <td>(iii) 半预设</td>
+  <td>✓</td>
+  <td>✗</td>
+  <td>无</td>
+  <td>弱</td>
+</tr>
+<tr>
+  <td>(iv) 事后</td>
+  <td>✗</td>
+  <td>✗</td>
+  <td>无</td>
+  <td>仅描述</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这张表的用处</strong>：它把「亚组分析可不可信」变成了四个可核查的问题。<strong>预设了什么、控制了什么</strong>——两个问题定出等级。</p>
+<h3 id="补-9-5-代表性-的三种含义">补 9.5　「代表性」的三种含义</h3>
+<p>本章反复用「代表性」这个词，但它至少有三层意思，混用会造成误解：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>含义</th>
+  <th>问的问题</th>
+  <th>靠什么保证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>比例代表</strong></td>
+  <td>亚组在试验中的比例对不对？</td>
+  <td>配额（Ⅰ 型）</td>
+</tr>
+<tr>
+  <td><strong>抽样代表</strong></td>
+  <td>每个亚组内部是不是随机抽的？</td>
+  <td>随机抽样（不是随机分组）</td>
+</tr>
+<tr>
+  <td><strong>效应代表</strong></td>
+  <td>试验人群的效应能不能外推到目标人群？</td>
+  <td>加法性 + 可交换性</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ⅰ 型试验只保证第一层</strong>。第二层需要「从目标人群中随机抽患者」，临床试验几乎从不这么做（患者是自愿来的）。第三层需要「效应在某个尺度上可加」——这是第 8 章的主题。</p>
+<p><strong>所以「代表性不足」这个说法本身就有歧义</strong>：说女性「代表性不足」，可能指比例（第一层），也可能指「女性的数据不足以支持对女性的推断」（第三层）。<strong>Meinert 的调查反驳的是第一层，Senn 的 MSE 计算处理的是第三层</strong>。</p>
+<hr />
+<h2 id="案例-9-1-总体显著-一个亚组显著-一个不显著">案例 9.1　总体显著、一个亚组显著、一个不显著</h2>
+<h3 id="设定-教学构造">设定（教学构造）</h3>
+<p>一项试验，每组 400 人，女性占 30%（每组 120 人），男性 280 人。<strong>真实效应在两性中完全相同</strong>（$\tau_f=\tau_m=0.182$，按 $\sigma=1$ 标准化）。总体效应设计成让总体 $Z$ 的中心落在 2.576（$P=0.01$）。</p>
+<p><strong>注意这个设定的关键</strong>：<strong>没有任何亚组差异</strong>。所有观察到的差别都是噪声。</p>
+<h3 id="结果">结果</h3>
+<pre><code class="language-text">  设定：每组 400 人；女性 120，男性 280；真实效应两组都是 0.182
+
+  总体         估计  +0.198  SE  0.071  95% CI [+0.060, +0.337]  P = 0.0051
+  女性亚组   估计  +0.158  SE  0.129  95% CI [-0.095, +0.411]  P = 0.2212
+  男性亚组   估计  +0.215  SE  0.085  95% CI [+0.050, +0.381]  P = 0.0108
+  交互作用   估计  -0.057  SE  0.154  95% CI [-0.360, +0.245]  P = 0.7099
+</code></pre>
+<h3 id="五件事同时发生">五件事同时发生</h3>
+<ol>
+<li><strong>总体显著</strong>（$P=0.0051$）；</li>
+<li><strong>男性亚组显著</strong>（$P=0.0108$）；</li>
+<li><strong>女性亚组不显著</strong>（$P=0.2212$）；</li>
+<li><strong>交互作用远不显著</strong>（$P=0.710$）；</li>
+<li><strong>真实效应完全相同</strong>。</li>
+</ol>
+<p><strong>这就是 9.2.6 节那张表在单个试验里的样子</strong>。</p>
+<h3 id="如果把-女性亚组不显著-读成-药对女性无效">如果把「女性亚组不显著」读成「药对女性无效」</h3>
+<pre><code class="language-text">  如果把「女性亚组不显著」读成「药对女性无效」：
+    女性亚组估计 +0.158 与总体 +0.198 的差 = -0.040，SE = 0.108
+    这个差本身 P = 0.7099——连「有差异」都证明不了。
+    （等价地，女性与男性之差 -0.057，SE 0.154，P = 0.7099。）
+</code></pre>
+<p><strong>这个计算是本节的核心</strong>：</p>
+<ul>
+<li>女性亚组估计 0.158，总体 0.198，<strong>差 0.040</strong>；</li>
+<li>这个差的标准误 <strong>0.108</strong>（比差本身大 2.7 倍）；</li>
+<li>$P=0.710$，与交互作用检验的 P 完全相同。</li>
+</ul>
+<p><strong>为什么两个 P 相等</strong>：总体估计是 $w\hat\tau_f+(1-w)\hat\tau_m$，所以「女性 − 总体」$=(1-w)(\hat\tau_f-\hat\tau_m)$，只是交互作用差的一个倍数。<strong>这两个检验在数学上是同一个检验</strong>，只是尺度不同。</p>
+<p><strong>所以「女性亚组不显著」这句话，连「女性效应与总体效应不同」都证明不了</strong>。它只说明<strong>女性亚组的样本量不够</strong>（120 人 vs 280 人），不说明药对女性无效。</p>
+<h3 id="同一批数据-三种估计女性效应的方式">同一批数据，三种估计女性效应的方式</h3>
+<pre><code class="language-text">  同一批数据：三种估计女性效应的方式
+    只用女性        ：+0.158（SE 0.129）
+    用全部患者（合并）：+0.198（偏倚可能，SE 0.071）
+    最优加权（w=0.94）：+0.161
+    偏倚未知时，实践中的默认选择仍是合并估计——前提是先说清它允许多大的偏倚。
+</code></pre>
+<p><strong>三个数要一起看</strong>：</p>
+<ul>
+<li><strong>单独</strong>：0.158，SE 0.129——<strong>无偏但很宽</strong>；</li>
+<li><strong>合并</strong>：0.198，SE 0.071——<strong>窄一倍，但可能偏</strong>；</li>
+<li><strong>加权</strong>：0.161，SE 介于两者之间——<strong>在这个设定下几乎等于单独估计</strong>（$w^*=0.94$）。</li>
+</ul>
+<p><strong>为什么 $w^*$ 这么高</strong>：因为 $n=400$ 很大，偏倚项 $f(1-f)\theta^2$ 压过了方差项 $k=2/400=0.005$。这正是 9.A.4 的极限「$n\to\infty$ 时 $w^*\to1$」的实例。</p>
+<h3 id="这个案例的教训">这个案例的教训</h3>
+<p><strong>「一个亚组显著、一个不显著」不是「效应不同」的证据</strong>。它最常见的来源是<strong>样本量不同</strong>。要证明效应不同，必须直接检验<strong>差值</strong>，而那个检验的效能往往低得多。</p>
+<p><strong>教学补充</strong>：这个案例的数据是<strong>按设定模拟的</strong>，种子固定（<code>set.seed(9004)</code>），所以结果可复现。它不是原书案例——原书没有给数据。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 9.1　四种「充分代表」</div>
+<p>某适应证的全部患者中女性占 80%。一项试验按 Ⅰ 型要求设计，总人数 500。</p>
+<ol>
+<li>试验中应有女性多少人？</li>
+<li>若改为 Ⅱ 型，男女各多少人？总人数变不变？</li>
+<li>若改为 Ⅲ 型，总人数是多少？</li>
+<li>用 $a(f)$ 计算 Ⅱ 型与 Ⅲ 型的招募时间倍数。</li>
+<li>为什么 Ⅰ 型不能保证样本对女性有代表性？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $500\times0.8=400$ 人。</p>
+<p><strong>2.</strong> Ⅱ 型要求绝对人数相等，故男女各 250 人，总人数仍是 500。</p>
+<p><strong>3.</strong> Ⅲ 型要求每一性别都有常规试验的效能，故每一性别各 500 人，总人数 1000。</p>
+<p><strong>4.</strong> $f=0.8$，$a(f)=\max[1/0.8,\,1/0.2]=\max[1.25,\,5]=5$。Ⅱ 型 $=a/2=2.5$ 倍；Ⅲ 型 $=a=5$ 倍。</p>
+<p><strong>5.</strong> Ⅰ 型是配额抽样：它只保证「女性占 80%」，不保证这 80% 是从女性总体里随机抽的。招到的可能全是某几家医院、某个年龄段的女性。分层抽样要求层内随机，配额抽样只要求层间比例。</p>
+<p><strong>要点</strong>：总人数不变、时间变成 2.5 倍——这是 Ⅱ 型最反直觉的地方。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.2　定性交互的上界</div>
+<p>设女性效应 $\tau_f=2$，男性效应 $\tau_m=0.5$（同一尺度，均为正）。</p>
+<ol>
+<li>效应差 $\delta$ 是多少？</li>
+<li>$\max(\tau_f,\tau_m)$ 是多少？</li>
+<li>9.A.2 的上界成立吗？</li>
+<li>若 $\tau_m=-0.5$，$\delta$ 是多少？上界还成立吗？为什么？</li>
+<li>为什么「没有定性交互」这个假定对 9.2.1 节的论证是必需的？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\delta=|2-0.5|=1.5$。</p>
+<p><strong>2.</strong> $\max(2,0.5)=2$。</p>
+<p><strong>3.</strong> 成立：$1.5\le2$。</p>
+<p><strong>4.</strong> $\delta=|2-(-0.5)|=2.5$，超过 $\max(2,-0.5)=2$。上界不成立——因为出现了定性交互（一个有效、一个有害）。</p>
+<p><strong>5.</strong> 因为 9.2.1 节的论证是「要检出的差异本来就比主效应小」，而这个「小」正是由上界保证的。若有定性交互，差异可以大于两个效应，此时 Ⅳ 型试验反而可能比 Ⅲ 型便宜——但那种药本身就有严重问题，不是靠加大样本量能解决的。</p>
+<p><strong>要点</strong>：上界不是数学巧合，是「同号」这个条件的直接结果。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.3　合并估计的偏倚</div>
+<p>设 $\tau_f=1$、$\tau_m=1.4$、$f=0.25$。</p>
+<ol>
+<li>写出合并估计 $t_p=f t_f+(1-f)t_m$ 的期望。</li>
+<li>它对 $\tau_f$ 的偏倚是多少？</li>
+<li>用式 (9.A.3) 验证你的答案。</li>
+<li>若 $f=0.5$，偏倚是多少？</li>
+<li>偏倚随 $f$ 如何变化？在哪个 $f$ 处为 0？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $E[t_p]=0.25\times1+0.75\times1.4=0.25+1.05=1.30$。</p>
+<p><strong>2.</strong> $1.30-1=0.30$。</p>
+<p><strong>3.</strong> $(1-f)(\tau_m-\tau_f)=0.75\times0.4=0.30$。一致。</p>
+<p><strong>4.</strong> $0.5\times0.4=0.20$。</p>
+<p><strong>5.</strong> 偏倚 $=(1-f)\times0.4$，随 $f$ 增大线性下降，在 $f=1$ 处为 0（试验全是女性，合并估计就是女性估计）。</p>
+<p><strong>要点</strong>：偏倚的来源不是「合并」这个动作，而是「合并时掺进了男性的效应」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.4　两个 MSE 的比较</div>
+<p>设 $\tau_f=1$、$\delta=0.5$、$\gamma=1/2.8$、$f=0.4$。</p>
+<ol>
+<li>计算 $\mathrm{MSE}(t_p)=(1-f)^2\delta^2+\gamma^2$。</li>
+<li>计算 $\mathrm{MSE}(t_f)=\gamma^2/f$。</li>
+<li>哪个更小？差多少？</li>
+<li>若 $f=0.9$，两个 MSE 各是多少？</li>
+<li>在这个设定下，有没有一个 $f&lt;1$ 使两者相等？为什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $(0.6)^2\times0.25+(1/2.8)^2=0.36\times0.25+0.12755=0.09+0.12755=0.21755$。</p>
+<p><strong>2.</strong> $0.12755/0.4=0.31888$。</p>
+<p><strong>3.</strong> 合并更小，差 $0.1013$（单独比合并大约 47%）。</p>
+<p><strong>4.</strong> 合并：$(0.1)^2\times0.25+0.12755=0.0025+0.12755=0.13005$；单独：$0.12755/0.9=0.14172$。</p>
+<p><strong>5.</strong> 没有。差值 $=(1-f)[\gamma^2/f-(1-f)\delta^2]$。令 $g(f)=\gamma^2/f-(1-f)\delta^2$，则 $g'(f)=-\gamma^2/f^2+\delta^2$，令其为零得 $f=\gamma/\delta=0.3569/0.5=0.714$。这是 $g$ 的极小点：$g(0.714)=0.1274/0.714-0.286\times0.25=0.1784-0.0715=0.107&gt;0$。极小值仍为正，所以括号恒正，只在 $f=1$ 处相等。</p>
+<p><strong>要点</strong>：书上的「非常接近」应读成「趋于接近」，不是「交叉」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.5　最优权重</div>
+<p>设 $f=0.3$、$\sigma=1$、$\tau_f=1$、$\delta=0.4$、$n=50$。</p>
+<ol>
+<li>计算 $k=2\sigma^2/n$ 与 $\theta=\delta/\sigma$。</li>
+<li>用式 (9.A.14) 计算 $w^*$。</li>
+<li>计算三个 MSE。</li>
+<li>加权估计比合并估计好多少？</li>
+<li>若 $n\to\infty$，$w^*$ 趋向多少？若 $\delta=0$ 呢？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $k=2/50=0.04$；$\theta=0.4$，$\theta^2=0.16$。</p>
+<p><strong>2.</strong> $f(1-f)\theta^2=0.3\times0.7\times0.16=0.0336$。$w^*=(0.3\times0.04+0.0336)/(0.04+0.0336)=(0.012+0.0336)/0.0736=0.0456/0.0736=0.6196$。</p>
+<p><strong>3.</strong> 合并：$(0.7)^2\times0.16+0.04=0.0784+0.04=0.1184$；单独：$0.04/0.3=0.1333$；加权：$(1-0.6196)^2\times0.16+0.04\times(0.6196^2/0.3+0.3804^2/0.7)=0.1447\times0.16+0.04\times(1.2797+0.2067)=0.02315+0.04\times1.4864=0.02315+0.05946=0.08261$。</p>
+<p><strong>4.</strong> $0.1184/0.08261=1.433$，加权估计的 MSE 比合并低约 30%。</p>
+<p><strong>5.</strong> $n\to\infty$ 时 $w^*\to1$；$\delta=0$ 时 $w^*=f=0.3$。</p>
+<p><strong>要点</strong>：$w^*$ 在 0.3 与 1 之间——这正是「折中」的含义。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.6　辛普森悖论的算术</div>
+<p>用表 9.1 的数据回答：</p>
+<ol>
+<li>A 组在重度层的比例是多少？B 组呢？</li>
+<li>若两组的层间分配相同（各 50%），总体存活率各是多少？</li>
+<li>要使总体结论反转，A 在重度层的比例至少要到多少？</li>
+<li>表 9.1 的层内效应是否相同？在什么尺度上相同？</li>
+<li>若两层 OR 都是 8/3，合并 OR 会等于 8/3 吗？为什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> A：$600/660=90.9\%$；B：$60/660=9.1\%$。</p>
+<p><strong>2.</strong> A：$0.5\times0.5+0.5\times0.3=0.40$；B：$0.5\times0.4+0.5\times0.2=0.30$。A 高 10 个百分点。</p>
+<p><strong>3.</strong> 设 A 在中度层的比例为 $p$，B 为 $1-p$（完全分开）。则 A 的总体存活率 $=0.5p+0.3(1-p)=0.3+0.2p$，B 的 $=0.4(1-p)+0.2p=0.4-0.2p$。令两者相等：$0.3+0.2p=0.4-0.2p$，得 $p=0.25$。所以 A 在中度层低于 25%（即重度层超过 75%）时，总体开始对 A 不利；表 9.1 里 A 在重度层是 90.9%，已经明显更差。</p>
+<p><strong>4.</strong> 风险差尺度上相同（都是 +0.10）。OR 尺度上不同（1.50 与 1.71）。</p>
+<p><strong>5.</strong> 不会。OR 不可塌缩——这是表 9.2 已经演示过的现象。合并 OR 会落在两个层内 OR 的某个加权平均上，而不是等于它们。</p>
+<p><strong>要点</strong>：「纯悖论」是在可塌缩的尺度（风险差）上定义的。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.7　亚组 P 值</div>
+<p>设总体 $P=0.02$，两个亚组等大（$f=0.5$）。</p>
+<ol>
+<li>$Z_{\text{total}}$ 是多少？</li>
+<li>每个亚组的 $Z$ 是多少？</li>
+<li>每个亚组的双侧 $P$ 是多少？</li>
+<li>若 $f=0.2$，两个亚组的 $P$ 各是多少？</li>
+<li>要让两个亚组都达到 0.05，总体 $P$ 最大可以是多少？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $Z_{\text{total}}=\Phi^{-1}(0.99)=2.3263$。</p>
+<p><strong>2.</strong> $Z_f=Z_m=\sqrt{0.5}\times2.3263=1.6449$。</p>
+<p><strong>3.</strong> 双侧 $P=2[1-\Phi(1.6449)]=0.100$。</p>
+<p><strong>4.</strong> $Z_1=\sqrt{0.2}\times2.3263=1.0403$，$P=0.298$；$Z_2=\sqrt{0.8}\times2.3263=2.0807$，$P=0.0375$。</p>
+<p><strong>5.</strong> $P_{\text{total}}=2[1-\Phi(1.96/\sqrt{0.5})]=2[1-\Phi(2.7718)]=0.00558$。</p>
+<p><strong>要点</strong>：总体 $P=0.02$ 时，等大的两个亚组各只有 $P=0.10$——都不显著。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.8　交互作用检验的效能</div>
+<p>一项试验总人数 $N=400$，$f=0.3$，$\sigma=1$，真实 $\tau_f=1$、$\tau_m=1.5$。</p>
+<ol>
+<li>女性亚组检验的效能是多少？（每组女性 60 人）</li>
+<li>男性亚组呢？（每组男性 140 人）</li>
+<li>交互作用检验的效能呢？用 $\mathrm{SE}=\sqrt{2/60+2/140}$。</li>
+<li>为什么三个数差这么远？</li>
+<li>若要把交互作用效能提到 80%，总人数要多少？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\mathrm{SE}_f=\sqrt{2/60}=0.1826$，$z=1/0.1826=5.477$，效能 $\approx1$。</p>
+<p><strong>2.</strong> $\mathrm{SE}_m=\sqrt{2/140}=0.1195$，$z=1.5/0.1195=12.55$，效能 $\approx1$。</p>
+<p><strong>3.</strong> $\mathrm{SE}_{\text{int}}=\sqrt{2/60+2/140}=\sqrt{0.03333+0.01429}=0.2182$。$z=0.5/0.2182=2.292$。效能 $=\Phi(2.292-1.96)=0.630$。</p>
+<p><strong>4.</strong> 因为交互作用的<strong>效应小</strong>（0.5 对 1 或 1.5），而<strong>方差大</strong>（两个亚组方差相加）。两重惩罚。</p>
+<p><strong>5.</strong> 需要 $z$ 的期望达到 $1.96+0.8416=2.8016$，即 $\mathrm{SE}=0.5/2.8016=0.1785$。$\mathrm{SE}^2=0.03186=2/(0.3N/2)+2/(0.7N/2)=4/(0.3N)+4/(0.7N)=4/(N)\times(1/0.3+1/0.7)=4\times4.7619/N=19.05/N$。故 $N=19.05/0.03186=598$。约 600 人，是原设计的 1.5 倍。</p>
+<p><strong>要点</strong>：$N=400$ 时，两个亚组各自「高效能」，交互作用只有 63%——这正是 9.2.3 与 9.2.6 的连接点。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.9　不可塌缩</div>
+<p>表 9.2 中，每层 OR 都是 8/3，合并 OR 是 2.528。</p>
+<ol>
+<li>用公式验证两个层内 OR。</li>
+<li>验证合并 OR。</li>
+<li>合并 OR 落在两个层内 OR 的哪一侧？</li>
+<li>若把层 2 的样本量改成层 1 的两倍（层 2 每格乘 2），合并 OR 会变吗？</li>
+<li>风险差在这个例子里可塌缩吗？为什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 层 1：$(80\times40)/(60\times20)=3200/1200=2.667$；层 2：$(60\times64)/(36\times40)=3840/1440=2.667$。</p>
+<p><strong>2.</strong> $(140\times104)/(96\times60)=14560/5760=2.528$。</p>
+<p><strong>3.</strong> 相等——两个层内 OR 相同，合并 OR 落在它们「之间」也就是它们本身的位置，但<strong>不等于</strong>它们。这就是不可塌缩：合并值偏离了每一层的共同值。</p>
+<p><strong>4.</strong> 会。OR 的合并不是简单加权平均，改变层的相对大小会改变边际 OR（因为边际 OR 依赖于边际风险）。</p>
+<p><strong>5.</strong> 可塌缩。层 1 风险差 $=0.80-0.60=0.20$；层 2 $=0.60-0.36=0.24$；合并 $=140/200-96/200=0.22$，正好是两层的等权平均（因为两层人数相等）。</p>
+<p><strong>要点</strong>：可塌缩性是<strong>尺度</strong>的性质，不是数据的性质。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.10　边界与反例</div>
+<p>判断下列说法的对错，并说明理由：</p>
+<ol>
+<li>「亚组分析不显著，说明药对该亚组无效。」</li>
+<li>「交互作用不显著，说明药对两个亚组同样有效。」</li>
+<li>「只要总体显著，各亚组就都应该显著。」</li>
+<li>「一个亚组显著、另一个不显著，说明存在交互作用。」</li>
+<li>「辛普森悖论说明存在交互作用。」</li>
+<li>「分层 OR 相同，合并 OR 就一定相同。」</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 错。不显著只说明「没有足够证据拒绝零」，可能是样本量不足。案例 9.1 里女性亚组 $P=0.22$，但真实效应与男性完全相同。</p>
+<p><strong>2.</strong> 错。交互作用不显著只说明「没有证据说两者不同」，不说明「两者相同」。这是「未能拒绝」与「证明相等」的区别。</p>
+<p><strong>3.</strong> 错。9.2.6 节的算术：总体 $P=0.01$ 时，等大的两个亚组各只有 $P=0.0685$。</p>
+<p><strong>4.</strong> 错。这可能是样本量不同造成的。案例 9.1 里正是如此：交互 $P=0.71$，却有一个亚组显著、一个不显著。</p>
+<p><strong>5.</strong> 错。纯粹的辛普森悖论恰恰发生在<strong>层内效应相同</strong>时（表 9.1 就是）。反转来自层间分配的混杂，不是交互作用。</p>
+<p><strong>6.</strong> 错。表 9.2 就是反例：每层 OR 都是 8/3，合并 OR 是 2.528。这是不可塌缩。</p>
+<p><strong>要点</strong>：这六条错法覆盖了本章的全部主要陷阱。每一条都对应一个具体的计算。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>人口学亚组</td>
+  <td>demographic subgroup</td>
+  <td>按性别、年龄、种族等划分的患者群。</td>
+</tr>
+<tr>
+  <td>充分代表</td>
+  <td>adequate representation</td>
+  <td>本章拆成四种互不相同的含义。</td>
+</tr>
+<tr>
+  <td>差别对待试验</td>
+  <td>discriminatory trial</td>
+  <td>试图满足特定人口学配额的试验（正面差别对待）。</td>
+</tr>
+<tr>
+  <td>常规试验</td>
+  <td>conventional trial</td>
+  <td>不做配额要求的试验。</td>
+</tr>
+<tr>
+  <td>配额抽样</td>
+  <td>quota sampling</td>
+  <td>只保证层间比例，不保证层内随机。</td>
+</tr>
+<tr>
+  <td>分层抽样</td>
+  <td>stratified sampling</td>
+  <td>层内随机抽取；与配额抽样不同。</td>
+</tr>
+<tr>
+  <td>人口学比例</td>
+  <td>demographic fraction</td>
+  <td>$f$，女性占合格且愿意参加者的比例。</td>
+</tr>
+<tr>
+  <td>定性交互作用</td>
+  <td>qualitative interaction</td>
+  <td>一个亚组有效、另一个有害。</td>
+</tr>
+<tr>
+  <td>定量交互作用</td>
+  <td>quantitative interaction</td>
+  <td>方向相同、大小不同。</td>
+</tr>
+<tr>
+  <td>均方误差</td>
+  <td>mean square error (MSE)</td>
+  <td>方差 + 偏倚平方。</td>
+</tr>
+<tr>
+  <td>偏倚</td>
+  <td>bias</td>
+  <td>估计的期望与真值之差。</td>
+</tr>
+<tr>
+  <td>最优加权估计</td>
+  <td>optimally weighted estimate</td>
+  <td>$w^*t_f+(1-w^*)t_m$。</td>
+</tr>
+<tr>
+  <td>收缩估计</td>
+  <td>shrinkage estimate</td>
+  <td>向总体均值靠拢的估计。</td>
+</tr>
+<tr>
+  <td>辛普森悖论</td>
+  <td>Simpson's paradox</td>
+  <td>总体方向与每一层都相反。</td>
+</tr>
+<tr>
+  <td>混杂</td>
+  <td>confounding</td>
+  <td>层间分配与治疗相关，造成总体与层内不一致。</td>
+</tr>
+<tr>
+  <td>可塌缩</td>
+  <td>collapsible</td>
+  <td>调整与不调整给出相同（或期望相同）的估计。</td>
+</tr>
+<tr>
+  <td>不可塌缩</td>
+  <td>non-collapsible</td>
+  <td>OR、HR 等尺度上调整会改变估计。</td>
+</tr>
+<tr>
+  <td>对数线性模型</td>
+  <td>log-linear model</td>
+  <td>对列联表频数建模；主效应/交互作用术语与 logistic 相反。</td>
+</tr>
+<tr>
+  <td>交互作用对比</td>
+  <td>interaction contrast</td>
+  <td>$\hat\tau_f-\hat\tau_m$；方差高于主效应对比。</td>
+</tr>
+<tr>
+  <td>亚组 P 值</td>
+  <td>subgroup P-value</td>
+  <td>亚组内检验治疗效应的 P 值。</td>
+</tr>
+<tr>
+  <td>超显著</td>
+  <td>super-significance</td>
+  <td>总体 P 远小于 0.05，才可能让各亚组都显著。</td>
+</tr>
+<tr>
+  <td>闭合检验程序</td>
+  <td>closed testing procedure</td>
+  <td>多重性控制的一种；亚组内检验若多于两组则不构成。</td>
+</tr>
+<tr>
+  <td>研究层面错误率</td>
+  <td>study-wise error rate</td>
+  <td>整个研究至少一次假阳性的概率。</td>
+</tr>
+<tr>
+  <td>儿科调查计划</td>
+  <td>Paediatric Investigation Plan (PIP)</td>
+  <td>欧盟 2006 年法规要求。</td>
+</tr>
+<tr>
+  <td>儿科研究计划</td>
+  <td>Pediatric Study Plan (PSP)</td>
+  <td>FDA 的对应要求。</td>
+</tr>
+<tr>
+  <td>标签外使用</td>
+  <td>off-label use</td>
+  <td>未获批准的适应证/人群用药。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把「充分代表」当成一个概念</strong>。它有四种含义（比例、精度、效能、交互），代价从 1 倍到 76 倍。看到一个「代表性不足」的说法，先问是哪一种。</li>
+<li><strong>把配额抽样当成分层抽样</strong>。前者只管层间比例，后者要求层内随机。临床试验几乎从不做后者。</li>
+<li><strong>以为 Ⅱ 型试验要增加总人数</strong>。不需要——它只是改变抽样比，代价是<strong>时间</strong>。</li>
+<li><strong>以为 Ⅲ 型试验能查交互</strong>。不能。Ⅲ 型是「每个性别各自达到常规效能」，交互作用的方差还要再乘 $1/[f(1-f)]$。</li>
+<li><strong>把「亚组不显著」读成「亚组无效」</strong>。不显著可能只是样本量小。案例 9.1 里女性亚组 $P=0.22$，真实效应与男性相同。</li>
+<li><strong>把「交互不显著」读成「两亚组相同」</strong>。这是「未能拒绝」，不是「证明相等」。</li>
+<li><strong>用亚组内的显著性代替交互检验</strong>。两者回答不同问题；前者在真实无差异时也会有一半以上试验出现「一显著一不显著」。</li>
+<li><strong>以为辛普森悖论意味着交互作用</strong>。纯粹的悖论恰恰发生在层内效应相同时。</li>
+<li><strong>以为「分层 OR 相同 ⇒ 合并 OR 相同」</strong>。OR 不可塌缩，表 9.2 就是反例。</li>
+<li><strong>把「不可塌缩」当成「偏倚」</strong>。表 9.2 的试验完全均衡，没有偏倚——变化来自尺度，不是混杂。</li>
+<li><strong>以为合并估计的 MSE 曲线与单独估计有内部交点</strong>。在书上的参数下，合并始终不劣，只在 $f=1$ 处相等。</li>
+<li><strong>把 9.A.4 的 $n$ 读成「每组中某一性别的人数」</strong>。从 $\gamma^2=2\sigma^2/n$ 可反推，$n$ 是每组总人数。</li>
+<li><strong>忘记 9.A.5 假定方差已知</strong>。放弃这个假定只会让显著更难，所以结论方向不变，但数值会变。</li>
+<li><strong>把图 9.4/9.5 的纵轴当成完整范围</strong>。纵轴只到 0.30，$f$ 靠近两端时 P 会超出。</li>
+<li><strong>把「总体 P 要 0.0055」当成精确门槛</strong>。它假定两个亚组估计恰好相等；实际中还要更小。</li>
+<li><strong>以为亚组分析能救一个失败的试验</strong>。它只能提示下一次试验的设计。</li>
+<li><strong>把 Senn 对儿科立法的批评当成共识</strong>。这是明确的少数派立场，教程已标为作者观点。</li>
+</ul>
+<h2 id="原书问题记录">原书问题记录</h2>
+<p><strong>1. 9.2.4 节 logistic 结果的符号与标签不一致。</strong>
+书上说「得到治疗 B 效应的如下结果」，然后给出 Estimate = $-0.280$、Wald = $-2.42$。但若以 A 为参照，B 的系数应为 $+0.280$（B 的总体存活率 38.2% 高于 A 的 31.8%）。复算确认：A 相对 B 的对比是 $-0.280$，B 相对 A 是 $+0.280$。<strong>书上的数值（绝对值）全部正确，只是「治疗 B 的效应」这个标签与参照组的方向相反</strong>。第二处 $+0.459$ 同理。本讲在正文与代码里都按「A 相对 B」标注。</p>
+<p><strong>2. 9.2.7 节首句的 A/B 写反了。</strong>
+书上写「拒绝向 A 发放许可、直到其在所有相关亚组中的优效性得到证明——这一策略并不合逻辑」，但下一句说的是「若 B 被拒绝发放许可，那么亚组 S 中的患者会被建议服 A」。上下文（B 是新药、平均更优）表明<strong>第一句的 A 应为 B</strong>。中译本照译。本讲按 B 处理。</p>
+<p><strong>3. 9.A.4 的 $n$ 定义有歧义。</strong>
+英文是「the total number of patients n of either sex in each treatment group」，中译「每一治疗组中任一性别的患者总数」。但从 $\gamma^2=2\sigma^2/n$ 可反推：$n$ 是<strong>每一治疗组的总人数（两性合计）</strong>，不是「某一性别的人数」。若按字面读成后者，$\gamma^2$ 会差一个 $f$ 或 $(1-f)$ 的因子。本讲在正文里明确了这个定义。</p>
+<p><strong>4. 图 9.2 的「非常接近」容易被读成「交叉」。</strong>
+书上说「当人口学比例较高时，两个均方误差非常接近」。复算显示，在书给的参数下（$\delta=\tau_f/2$、$\gamma=\tau_f/2.8$），<strong>合并估计在一切 $f&lt;1$ 时都更小，只在 $f=1$ 处相等</strong>，没有内部交点。书上的话不算错，但「非常接近」的原因不是「两种策略打平」，而是「$f\to1$ 时两个估计趋于同一个量」。</p>
+<p><strong>5. 9.A.3 的 2.8 是近似值。</strong>
+书上写 $\gamma\cong\tau_f/2.8$。精确值是 $z_{0.975}+z_{0.80}=1.9600+0.8416=2.8016$。用 2.8 与 2.8016 算出的 MSE 差在小数点后第四位，不影响结论。</p>
+<p><strong>6. 9.A.5 的公式在中译本里排版打散。</strong>
+中译本把 $Z_{\text{total}}=\Phi^{-1}(1-P_{\text{total}}/2)$ 排成了「$Z_{\text{total}}=\Phi^{-1}(1-)\frac{P_{\text{total}}}{2}$」，分子分母错位。英文原文是 $Z_{\text{total}}=\Phi^{-1}\left(1-\frac{P_{\text{total}}}{2}\right)$。本讲按英文原文处理。</p>
+<p><strong>7. 图 9.4/9.5 的纵轴范围不覆盖全部曲线。</strong>
+原图纵轴只到 0.30，但 $f=0.1$ 时亚组 P 可达 0.415，$f=0.05$ 时可达 0.55。曲线在两端被截断。这是显示选择，不是错误，但读者容易以为 P 值有上限。</p>
+<p><strong>8. 9.2.4 节「$P\cong0.02$ 两种情形皆是」取决于模型。</strong>
+书上说恒等链接的广义线性模型下，加层与不加层都 $P\cong0.02$。复算（二项方差、恒等链接的 GLM）得 0.0151 与 0.0190——保留两位都写作 0.02，吻合。但若改用普通最小二乘（等方差假定），第二个 P 变成 0.027。<strong>书上没说是哪个方差假定</strong>，两种读法都说得通。</p>
+<p><strong>9. 9.2.4 节第二个 Wald 统计量的小数点。</strong>
+书上印 2.20，复算 $0.459/0.2093=2.1935$，即 2.19。差在第二位小数，可能来自系数的四舍五入（0.4591 vs 0.459）。不影响结论。</p>
+<p><strong>10. 参考文献的拼写错误。</strong>
+Perez 条目作「Random Hpouse」（应为 House）；Labots 条目作「British Journal of Clinincal Pharmacology」（应为 Clinical）。这两处是原书排印错误，中译本照录。</p>
+<p><strong>11. 9.2.8 节「儿童是成人之父」的出处。</strong>
+书上只标「Wordsworth」。这句出自华兹华斯《我心雀跃》（&quot;My Heart Leaps Up&quot;），全句是 &quot;The Child is father of the Man&quot;。不影响理解，补全供查考。</p>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 1990 年游说、Meinert 调查（100 455 项、55%/12%/11%/21%）与 NIH 1993 年振兴法的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出四种「充分代表」的定义，并说明它们按难度递增。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 Ⅰ 型为什么是配额抽样而不是分层抽样。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 $a(f)=\max[1/f,1/(1-f)]$ 复算任意 $f$ 下的 Ⅱ/Ⅲ 型招募时间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Ⅱ 型为什么不增加总人数却增加时间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Ⅲ 型仍不能查交互的两个理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明 9.A.2 的上界 $\delta\le\max(\tau_f,\tau_m)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算交互作用对比的方差比 $1/[f(1-f)]$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出合并估计的偏倚 $(1-f)(\tau_m-\tau_f)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 $f=1/4$ 的 MSE：0.268 与 0.510。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么书上的「非常接近」不是「有交点」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 $n=38$ 的 $w^*=0.650$ 与三个 MSE。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $w^*$ 的两个极限并解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「在亚组里找效应」为什么救不了失败试验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分交互作用检验与亚组内检验，并说明各自回答什么问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 9.1 的辛普森悖论，并说明它不意味着交互。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释对数线性模型里「主效应」与「交互作用」的换名。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 9.2 的 $8/3$ 与 2.528，并说明这是不可塌缩。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么风险差可塌缩而 OR 不可。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用式 (9.A.15) 复算图 9.4 的 0.0685。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算图 9.5 的门槛 0.0055。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么「两个亚组都显著」需要总体 $P$ 远小于 0.05。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明案例 9.1 里「一个亚组显著」为什么不是「效应不同」的证据。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 9.2.7 的决策论证，并指出它的限定条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 9.2.8 节的事实部分与作者观点。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="10-multiplicity.html">第 10 章　多重性</a> —— 第 9 章反复说「亚组越多，偶然异常的机会越大」，但一直没有正面处理这个问题。第 10 章把「多重性」拆成十六种说法，逐条评估：Bonferroni 什么时候够用、整体 F 检验为什么不能救场、门控程序与 FDR 各自在控制什么。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="08-treatment-effects.html"><span>上一章</span>8 · 效应的度量</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="10-multiplicity.html"><span>下一章</span>10 · 多重性</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

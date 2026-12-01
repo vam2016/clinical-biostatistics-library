@@ -1,0 +1,13 @@
+R 4.6.0 ; survival 3.8.6 
+Right-continuous baseline jumps; continuous-time likelihood convention; no event ties
+  r        beta          SE        nll       S5_x0       S5_x1
+1 0 0.473026510 0.926914837 12.1392812 0.690260008 0.551620666
+2 1 0.535768689 1.308939775 12.7878552 0.702859682 0.580587136
+PH beta minus coxph: 2.51597838e-08 
+Three starting values agree in objective to < 1e-6; small teaching example only
+PO example beta=log(2), Lambda=1: H ratio= 1.5849625 HR= 1.33333333 S0= 0.5 S1= 0.333333333 
+Shared normal frailty sigma=.9, t0=2, prediction at t=8:
+Recurrence at2: 0.510636828 no recurrence through2: 0.663708237 no heterogeneity: 0.618783392 
+Published HIV exp(0.506), exp(-0.316), exp(-0.041):
+[1] 1.65864333 0.72905945 0.95982913
+Joint vs fixed-nuisance SE at I_beta,a=18: 0.512989176 0.223606798 

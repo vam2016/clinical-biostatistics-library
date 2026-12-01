@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章　ICH E9(R1) 发布以来的全球进展 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　估计目标框架导论 · 第 06 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#6-1-引言-七个工作组的分工">6.1 引言：七个工作组的分工</a><a class="toc-l3" href="#交互演示-这个问题该找谁">交互演示：这个问题该找谁</a><a class="toc-l2" href="#6-2-efpia-efspi-估计目标实施工作组">6.2 EFPIA/EFSPI 估计目标实施工作组</a><a class="toc-l3" href="#6-2-1-背景与目标">6.2.1 背景与目标</a><a class="toc-l3" href="#6-2-2-主要活动">6.2.2 主要活动</a><a class="toc-l3" href="#6-2-3-协作形式">6.2.3 协作形式</a><a class="toc-l3" href="#6-2-4-产出与更多信息">6.2.4 产出与更多信息</a><a class="toc-l2" href="#6-3-神经科学估计目标工作组">6.3 神经科学估计目标工作组</a><a class="toc-l3" href="#6-3-1-背景与目标">6.3.1 背景与目标</a><a class="toc-l3" href="#6-3-2-主要活动">6.3.2 主要活动</a><a class="toc-l3" href="#6-3-3-协作形式">6.3.3 协作形式</a><a class="toc-l3" href="#6-3-4-产出与更多信息">6.3.4 产出与更多信息</a><a class="toc-l2" href="#6-4-肿瘤估计目标工作组">6.4 肿瘤估计目标工作组</a><a class="toc-l3" href="#6-4-1-背景与目标">6.4.1 背景与目标</a><a class="toc-l3" href="#6-4-2-主要活动">6.4.2 主要活动</a><a class="toc-l3" href="#6-4-3-协作形式">6.4.3 协作形式</a><a class="toc-l3" href="#6-4-4-产出与更多信息">6.4.4 产出与更多信息</a><a class="toc-l2" href="#6-5-三方工作组-twt">6.5 三方工作组（TWT）</a><a class="toc-l3" href="#6-5-1-背景与目标">6.5.1 背景与目标</a><a class="toc-l3" href="#6-5-2-主要活动">6.5.2 主要活动</a><a class="toc-l3" href="#6-5-3-协作形式">6.5.3 协作形式</a><a class="toc-l3" href="#6-5-4-产出与更多信息">6.5.4 产出与更多信息</a><a class="toc-l2" href="#6-6-phuse-估计目标工作组">6.6 PHUSE 估计目标工作组</a><a class="toc-l3" href="#6-6-1-背景与目标">6.6.1 背景与目标</a><a class="toc-l3" href="#6-6-2-主要活动">6.6.2 主要活动</a><a class="toc-l3" href="#6-6-3-协作形式">6.6.3 协作形式</a><a class="toc-l3" href="#6-6-4-产出与更多信息">6.6.4 产出与更多信息</a><a class="toc-l2" href="#6-7-isctm-估计目标与缺失数据工作组">6.7 ISCTM 估计目标与缺失数据工作组</a><a class="toc-l3" href="#6-7-1-背景与目标">6.7.1 背景与目标</a><a class="toc-l3" href="#6-7-2-主要活动">6.7.2 主要活动</a><a class="toc-l3" href="#6-7-3-协作形式">6.7.3 协作形式</a><a class="toc-l3" href="#6-7-4-产出与更多信息">6.7.4 产出与更多信息</a><a class="toc-l2" href="#6-8-中国-dia-ccts-估计目标工作组">6.8 中国 DIA-CCTS 估计目标工作组</a><a class="toc-l3" href="#6-8-1-背景与目标">6.8.1 背景与目标</a><a class="toc-l3" href="#6-8-2-主要活动">6.8.2 主要活动</a><a class="toc-l3" href="#6-8-3-协作形式">6.8.3 协作形式</a><a class="toc-l3" href="#6-8-4-产出与更多信息">6.8.4 产出与更多信息</a><a class="toc-l2" href="#6-9-结束语">6.9 结束语</a><a class="toc-l2" href="#案例-把一份问题清单路由到七个组">案例　把一份问题清单路由到七个组</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　估计目标框架导论</div>
+      <h1>第 6 章　ICH E9(R1) 发布以来的全球进展</h1>
+      <p class="subtitle">各工作组做了什么、产出了什么、还有哪些未决问题</p>
+    </div>
+
+    <blockquote>
+<p>原书第 6 章，印刷页 91–111。作者：Jingjun Qiu、Hans Ulrich Burger、Paul Delmar、Evgeny Degtyarev、Christine Fletcher、Elena Polverejan、Chris Price、Stephen J. Ruberg、Kaspar Rufibach、Nikolaos Sfikas、Lori Van Meter、Siyue Wang。</p>
+<p>前五讲讲的是「框架是什么、怎么写、为什么是因果量」。这一讲换一个视角：<strong>框架发布之后，全世界有哪几拨人在做落地工作，各自产出了什么。</strong> 它更像一张地图，而不是一章方法论。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出原书介绍的七个工作组，以及它们各自覆盖的领域。</li>
+<li>解释这七个组的分工逻辑：有的按<strong>职能</strong>分（统计实施、数据标准），有的按<strong>治疗领域</strong>分（神经科学、肿瘤），有的按<strong>区域</strong>分（中国）。</li>
+<li>复述 EIWG 在非劣效性情境下提出的问题清单，并说明「两个估计目标」这个提法想解决什么。</li>
+<li>说明神经科学工作组为什么从一个拆成三个（外加阿尔茨海默病组与去中心化试验组）。</li>
+<li>说出肿瘤工作组最初的研究问题，特别是「Cox 风险比不直接具备因果解释」这一条的含义。</li>
+<li>解释三方工作组（TWT）的「估计目标 3」与意向治疗（ITT）原则的差别，以及 AdACE 指什么。</li>
+<li>说明 PHUSE 项目要解决的问题：ICH E9(R1) 管到了哪一步、没管到哪一步。</li>
+<li>说出 ISCTM 工作组的主要产出，以及它强调的「先问题、后策略」的顺序。</li>
+<li>说出中国 DIA-CCTS 工作组与本书的关系。</li>
+<li>从肿瘤工作组的经验中提取至少四条可迁移的协作做法。</li>
+<li>判断某个具体问题应该去查哪个工作组的产出，并说清理由。</li>
+<li>区分「工作组产出」与「监管要求」——前者不是后者。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素与五种策略</td>
+  <td>人群、变量、治疗、伴发事件、汇总；治疗／假设／复合／治疗期间／主要层</td>
+  <td>第 2 讲 2.4、2.5</td>
+</tr>
+<tr>
+  <td>七步流程</td>
+  <td>从试验目标到记录</td>
+  <td>第 3 讲 3.2</td>
+</tr>
+<tr>
+  <td>ADaM</td>
+  <td>CDISC 的分析数据模型</td>
+  <td>第 4 讲 4.3.3</td>
+</tr>
+<tr>
+  <td>PPS 与因果</td>
+  <td>按方案分析集不估计因果效应（除非强假定）</td>
+  <td>第 5 讲 5.2.4</td>
+</tr>
+<tr>
+  <td>TTE 终点</td>
+  <td>事件发生时间；风险比是常用的效应度量</td>
+  <td>常识；第 18 讲讲细节</td>
+</tr>
+<tr>
+  <td>ITT</td>
+  <td>意向治疗原则，指分析集而非估计目标</td>
+  <td>第 5 讲 5.2.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果「SIG」这个词你不熟：它是 Special Interest Group（特别兴趣小组）的缩写，是学会或联合会下设的常设兴趣团体，本身通常不发布监管文件。</p>
+<hr />
+<h2 id="6-1-引言-七个工作组的分工">6.1 引言：七个工作组的分工</h2>
+<p>原书开宗明义（印刷页 92）：这一章要概览的是<strong>为响应 ICH E9(R1) 发布而创立的全球性举措</strong>，并明确承认「来自不同区域的多个工作组与同行所做的并行贡献」。它列出的七个组是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>工作组</th>
+  <th>成立时间</th>
+  <th>覆盖范围</th>
+  <th>本书对应章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>EFPIA/EFSPI 估计目标实施工作组（EIWG）</td>
+  <td>2019 年 10 月</td>
+  <td>跨行业统计实施、培训、非劣效性、报告规范</td>
+  <td>通篇</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>神经科学估计目标工作组</td>
+  <td>社群 2015；SIG 2017</td>
+  <td>帕金森病、多发性硬化、疼痛／偏头痛、阿尔茨海默病、去中心化试验</td>
+  <td>第 9 章</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>肿瘤估计目标工作组</td>
+  <td>2018 年 2 月</td>
+  <td>TTE 终点、删失、治疗转换、主要层、PRO、安全性</td>
+  <td>第 7 章、第 19 章</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>三方工作组（TWT）</td>
+  <td>本章未给日期</td>
+  <td>依从者效应、AdACE、CITIES 模拟器</td>
+  <td>第 5 章相关</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>PHUSE 估计目标工作组</td>
+  <td>项目 2022 年 3 月启动</td>
+  <td>CDISC 数据标准落地（SDTM／ADaM）</td>
+  <td>第 4 章 4.3.3</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>ISCTM 估计目标与缺失数据工作组</td>
+  <td>2017 年 2 月</td>
+  <td>跨学科流程、缺失数据、MDD 示例</td>
+  <td>第 3 章、第 9 章</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>中国 DIA-CCTS 估计目标工作组（DC-EWG）</td>
+  <td>2017 年秋</td>
+  <td>中文共识、术语翻译、蓝皮书</td>
+  <td>本书本身</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　看这张表要看出<strong>三种切分方式同时在用</strong>：第 1、5 组按职能切（统计实施、数据标准），第 2、3 组按治疗领域切，第 6 组按方法学主题切（缺失数据），第 7 组按区域切，第 4 组按「一种特定的估计目标哲学」切。这不是分类混乱，而是因为「落地」这件事本来就有多个维度：你可以按「我关心什么病」找组，也可以按「我卡在哪个技术环节」找组。<strong>同一个问题往往同时属于两三个组</strong>——这是正常的。</p>
+</blockquote>
+<p>原书还交代了各组的共同结构（印刷页 93）：每一节都按<strong>背景与目标、主要活动、协作形式、产出与更多信息</strong>四段写。这个统一结构本身就是一种设计：它让读者能横向比较七个组，而不只是纵向读七个故事。</p>
+<h3 id="交互演示-这个问题该找谁">交互演示：这个问题该找谁</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 6-A　把问题路由到工作组</p>
+    <p class="viz-sub">教学构造：场景由教程编写，不来自原书；每个场景对应的组与产出，据原书 6.2–6.8 节整理。点击左侧场景，看该找谁、读什么、注意什么。</p>
+  </div>
+  <div class="viz-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 18px;align-items:start">
+      <div id="wg-list" style="display:flex;flex-direction:column;gap:5px"></div>
+      <div id="wg-detail" style="border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--surface-2);min-height:280px"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var CASES = [
+    {
+      q: "终点是总生存，但对照组患者大量转换到了试验药",
+      who: "肿瘤估计目标工作组（6.4）",
+      read: "Manitz et al. (2022) 关于治疗转换下总生存的估计目标；Siegel et al. (2024) 关于失访。",
+      why: "治疗转换是肿瘤试验里最典型的伴发事件。工作组最初的五个子团队里就有一个专做「治疗转换」，产出的正是这一情形下的估计目标与分析。",
+      caveat: "原书只给到文献指引，没有给「转换后该怎么算」的现成公式；具体方法仍要回到该文献与第 18 章。"
+    },
+    {
+      q: "我们想把估计目标落到 ADaM 数据集里，但不知道伴发事件的数据往哪放",
+      who: "PHUSE 估计目标工作组（6.6）",
+      read: "PHUSE 白皮书（2023 年 12 月发布草案，原书写作时计划 2024 年底出终版）及其示例。",
+      why: "ICH E9(R1) 讲的是统计与临床考量，明确不管数据流层面的技术实现。这个落差正是 PHUSE 项目立项的理由。",
+      caveat: "白皮书给的是「轻量、灵活、前后一致」的框架，不是强制标准；对 CDISC 标准的扩展建议还要提交 CDISC 审议。"
+    },
+    {
+      q: "方案要在下个月定稿，估计目标这一段不知道按什么格式写",
+      who: "EIWG（6.2）",
+      read: "EIWG 的最佳实践建议与估计目标培训学院（Estimand Training Academy）的课程录像。",
+      why: "EIWG 的定位就是跨行业交流实施经验、给出最佳实践建议，并把培训做成可点播的视频。",
+      caveat: "培训学院是「怎么用」的材料，不替代方案模板本身；模板要看 TransCelerate CPT 或 ICH M11（见第 4 讲）。"
+    },
+    {
+      q: "神经科学试验缺失率很高，标准做法套不上",
+      who: "神经科学估计目标工作组（6.3）",
+      read: "Donohue et al. (2020)、Noci et al. (2022)；去中心化试验见 Burger et al. (2023)。",
+      why: "这个组认为神经科学适应证异质性太强，一个组不够，因此按帕金森病、多发性硬化、疼痛／偏头痛拆成三个，另与 ASA 的阿尔茨海默病组协同。",
+      caveat: "原书说最初计划四篇，写作时只发表了两篇，另两篇在最后阶段——所以可引用的证据是有限的。"
+    },
+    {
+      q: "我们想估「真正坚持服药的患者」的效应，而不是「被分配到这个药」的效应",
+      who: "三方工作组 TWT（6.5）",
+      read: "Akacha et al. (2017) 的估计目标 3；AdACE 相关方法；CITIES 模拟器（R 包 cities）。",
+      why: "TWT 的名称就来自三方估计目标方法（TEA），主要研究依从者的直接效应，与 ITT 的「启动治疗」效应形成对照。",
+      caveat: "这是与 ITT 不同的问题，不是「更好的 ITT」；换成它意味着换了一个估计目标，需要重新论证临床相关性。"
+    },
+    {
+      q: "伴发事件和缺失数据混在一起，团队吵不清哪个假定在管哪件事",
+      who: "ISCTM 估计目标与缺失数据工作组（6.7）",
+      read: "Polverejan et al. (2023)，开放获取，用 MDD 假想试验演示跨学科流程。",
+      why: "这个组的主要目标就是发展一套「在试验规划阶段落实估计目标框架」的跨学科流程，并且强调先用自然语言把临床问题说清楚。",
+      caveat: "该文的目标不是为 MDD 推荐最佳估计目标，而是给研究团队一套可迁移的流程。"
+    },
+    {
+      q: "我们在中国做多区域试验，想知道中文语境下术语怎么统一",
+      who: "中国 DIA-CCTS 估计目标工作组（6.8）",
+      read: "DC-EWG 的中文估计目标专著（蓝皮书）2021、2022 两版。",
+      why: "这个组的起点之一就是 ICH E9(R1) 关键术语与句子的翻译共识；蓝皮书收集并解读了各治疗领域的案例。",
+      caveat: "蓝皮书是行业共识与案例集，不是监管文件；中国的监管要求仍以 NMPA 发布的为准。"
+    }
+  ];
+
+  function init() {
+    var list = document.getElementById("wg-list");
+    var detail = document.getElementById("wg-detail");
+    if (!list || !detail) return;
+    var buttons = [];
+
+    function render(i) {
+      var c = CASES[i];
+      detail.innerHTML =
+        '<p style="font-size:.9rem;font-weight:600;margin:0 0 11px;line-height:1.55">' + c.q + '</p>' +
+        '<div style="font-size:.8rem;line-height:1.8">' +
+        '<div><span style="color:var(--ink-3)">找谁：</span><strong>' + c.who + '</strong></div>' +
+        '<div style="margin-top:7px"><span style="color:var(--ink-3)">读什么：</span>' + c.read + '</div>' +
+        '<div style="margin-top:7px"><span style="color:var(--ink-3)">为什么：</span>' + c.why + '</div></div>' +
+        '<div style="margin-top:12px;padding:9px 11px;border-radius:7px;background:var(--warm-soft);font-size:.8rem;line-height:1.65">' +
+        '<strong>注意　</strong>' + c.caveat + '</div>';
+      buttons.forEach(function (b, j) { b.classList.toggle("on", j === i); });
+    }
+
+    CASES.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = (i + 1) + "　" + c.q;
+      b.style.textAlign = "left";
+      b.style.whiteSpace = "normal";
+      b.style.fontSize = ".78rem";
+      b.style.lineHeight = "1.45";
+      b.addEventListener("click", function () { render(i); });
+      list.appendChild(b);
+      buttons.push(b);
+    });
+
+    render(0);
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>教学补充</strong>　这张图里的七个场景，每一个都对应原书某一节的真实内容，但<strong>场景本身是我编的</strong>。之所以要编，是因为原书按「组」组织材料，而读者遇到问题时是按「症状」找答案的。把两种组织方式对照起来看，才知道这张地图该怎么用。</p>
+</blockquote>
+<hr />
+<h2 id="6-2-efpia-efspi-估计目标实施工作组">6.2 EFPIA/EFSPI 估计目标实施工作组</h2>
+<h3 id="6-2-1-背景与目标">6.2.1 背景与目标</h3>
+<p>原书说（印刷页 93）：估计目标实施工作组（EIWG）成立于 <strong>2019 年 10 月</strong>，由欧洲制药工业统计学家联合会（EFSPI）与欧洲制药工业协会联合会（EFPIA）共同发起。成员构成值得注意——<strong>不只是统计师</strong>：申办方企业、合同研究组织（CRO）、独立顾问、学术界与监管机构的临床和统计代表都在里面。</p>
+<p>EIWG 的定位是「跨行业论坛」，做三件事：</p>
+<ul>
+<li>分享工业界、学术界与监管机构在落实框架方面的<strong>经验</strong>；</li>
+<li>讨论实施中涌现的<strong>实际问题</strong>；</li>
+<li>就框架的<strong>益处与应用</strong>开展科学讨论。</li>
+</ul>
+<p>目标是给出最佳实践的反馈与建议、促进统计学科内外对框架的理解、并<strong>汇编实施中出现的议题</strong>。</p>
+<blockquote>
+<p><strong>一处日期上的出入</strong>　原书（印刷页 93）写 ICH E9(R1) 指南于 <strong>2019 年 12 月</strong>发布。ICH 官网常见的 Step 4 日期是 <strong>2019 年 11 月</strong>。我未能直接访问 ich.org 核对（该域名在当前环境中不可抓取），因此只在此记录差异，不替原书判定。这不影响本章任何实质内容——EIWG 成立于 2019 年 10 月，无论指南是 11 月还是 12 月定稿，它都成立于指南发布前后。</p>
+</blockquote>
+<h3 id="6-2-2-主要活动">6.2.2 主要活动</h3>
+<p>原书把 EIWG 的活动概括为五类（印刷页 94）：提高对指南重要性的认识、制定并分享最佳实践建议、支持指南在各类试验中的广泛实施、开展方法学研究、与受影响的多元干系人协作。</p>
+<p>这五类听起来笼统，但对照 6.2.3 节就能落地。</p>
+<h3 id="6-2-3-协作形式">6.2.3 协作形式</h3>
+<p>这一节信息量最大，值得逐条看。</p>
+<p><strong>第一，培训学院。</strong> EIWG 设立了<strong>估计目标培训学院</strong>（Estimand Training Academy），提供培训并用案例演示框架的应用。</p>
+<p><strong>第二，把框架推到确证性试验之外。</strong> 原书给了两个具体方向（印刷页 94）：</p>
+<ul>
+<li>一组统计师与<strong>药代动力学</strong>专家在研究早期阶段的应用——剂量探索、临床药理学、生物等效性与生物利用度研究；</li>
+<li>另一组<strong>估计目标专家与健康结局研究者</strong>在探索后期研究中支持<strong>健康技术评估（HTA）</strong>的应用。</li>
+</ul>
+<p>原书在这里插了一个法规时间点：欧盟《健康技术评估条例》(EU) 2021/2282 于 <strong>2022 年 1 月 11 日生效，自 2025 年 1 月 12 日起适用</strong>。这解释了为什么 HTA 方向值得单独开一组——支付方的证据要求正在被法规化。</p>
+<p><strong>第三，非劣效性情境下的一串问题。</strong> 原书列了六个（印刷页 94–95），这六个问题值得完整记住，因为它们几乎每一个都能在本书其他章找到回响：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>问题</th>
+  <th>回响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>非劣效性试验背后的根本临床问题是什么？</td>
+  <td>第 3 讲「先问题后策略」</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>为体现 EMA 关于优效性与非劣效性相互转换指南的要旨，是否需要两个针对伴发事件采用不同策略的估计目标？</td>
+  <td>第 4 讲「同一终点、多个估计目标」</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>方案违背能否作为伴发事件来处理？</td>
+  <td>第 2 讲伴发事件的定义</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>按方案分析集是否仍有一席之地？</td>
+  <td>第 5 讲 5.2.4 对 PPS 的批评</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>同一试验中能否用不同估计目标分别证明非劣效性与优效性（层级式设定）？</td>
+  <td>第 2 讲主分析／敏感性／补充的分工</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>估计目标框架如何影响非劣效性界值的选择？</td>
+  <td>本章不展开</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　第 4 个问题与第 5 讲形成了一个很有意思的对照。第 5 讲从潜在结局出发，论证了「按方案分析集不估计因果效应，除非假定依从性与分配独立」；而 EIWG 在这里问的是「PPS 还有没有用武之地」。两个说法不矛盾：<strong>PPS 作为一个分析集当然可以用，但它对应的估计目标需要单独写出来，而不能假装它就是「疗效」本身。</strong> 这也正是 ICH E9(R1) 那句话的意思——可能根本无法为 PPS 构造一个相关的估计目标。</p>
+</blockquote>
+<p><strong>第四，报告规范的外联。</strong> EIWG 在制定临床试验报告、论文与新闻稿中报告估计目标的指南，并与 <strong>Cochrane</strong>（拟把估计目标纳入 CONSORT 系统综述手册）、<strong>CONSORT</strong> 以及美国 <strong>NIH</strong>（拟纳入 ClinicalTrials.gov 的注册与报告）接触。</p>
+<p><strong>第五，与其他组的协作。</strong> 与 TransCelerate 分享经验以更新通用方案模板；与 PHUSE（6.6 节）合作把估计目标纳入分析数据集。</p>
+<h3 id="6-2-4-产出与更多信息">6.2.4 产出与更多信息</h3>
+<p>原书说（印刷页 95）：成员在学术会议与研讨会上展示研究，并就核心主题发表论文；完整清单在工作组网页上；培训学院还举办了一系列网络研讨会，<strong>全部课程提供视频点播</strong>，可通过 EFPIA 的 YouTube 频道获取。</p>
+<blockquote>
+<p><strong>一处原书交叉引用错误</strong>　这里写「官方网页见 6.6.1 节」，但 6.6.1 是 <strong>PHUSE</strong> 小节的背景与目标，不是网页清单。七个组的网址实际列在 <strong>6.1 节</strong>（印刷页 92–93）。本章共有五处这类引用错误，逐处清单见练习 6.9 的答案。本讲按 6.1 引用。</p>
+</blockquote>
+<hr />
+<h2 id="6-3-神经科学估计目标工作组">6.3 神经科学估计目标工作组</h2>
+<h3 id="6-3-1-背景与目标">6.3.1 背景与目标</h3>
+<p>时间线很清楚（印刷页 95）：</p>
+<ul>
+<li><strong>2015 年</strong>，神经科学领域的统计负责人发起一个社群，交流共同的统计挑战；</li>
+<li><strong>2017 年</strong>，该社群正式注册为特别兴趣组（SIG），由 EFSPI 与制药工业统计师学会（PSI）共同管理；</li>
+<li><strong>2017 年 8 月</strong>，ICH E9(R1) 草案发布，该组随即开始讨论框架在各类神经科学适应证中的应用。</li>
+</ul>
+<p>SIG 认识到这件事特别难，原因有两个：<strong>适应证异质性</strong>，以及<strong>往往伴随很高的缺失数据率</strong>。原书由此得出结论：神经系统疾病需要<strong>量身定制</strong>的方法。</p>
+<h3 id="6-3-2-主要活动">6.3.2 主要活动</h3>
+<p>这是本章最能体现「组织设计跟着问题走」的一段（印刷页 96）。</p>
+<p>因为「一个聚焦单一适应证的工作组不够用」，他们拆成了<strong>三个</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>聚焦</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>帕金森病</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>多发性硬化</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>疼痛／偏头痛</td>
+</tr>
+</tbody>
+</table></div>
+<p>此外还与 <strong>ASA 下设的阿尔茨海默病既有工作组</strong>协同——所以实际是<strong>四个</strong>组在覆盖终点谱系。原书说这四个组合起来覆盖了长期随访的纵向终点、中短期随访的终点、以及 TTE 终点。</p>
+<p>再往外，SIG 还单设了一个<strong>去中心化试验</strong>工作组，尤其聚焦神经科学。随着这些组建立，SIG 扩展到<strong>来自欧洲与美国 40 余位统计学家</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「拆组」这个决定值得当作组织经验来读。拆分的依据不是「人多」，而是<strong>终点类型与随访结构不同</strong>：长期纵向、中短期、TTE，这三类终点对伴发事件与缺失的处理方式本来就不一样。如果一个组硬要同时覆盖，产出的建议会含糊到没法用。这与第 3 讲「伴发事件要归并成少数类别」是同一个思路的反面——<strong>该分的地方要分，该并的地方要并</strong>。</p>
+</blockquote>
+<h3 id="6-3-3-协作形式">6.3.3 协作形式</h3>
+<p>原书列了参与的企业与机构（印刷页 96–97）：AbbVie、AstraZeneca、Biogen、Denali、Janssen、Lilly、Lundbeck、Novartis、PPD、Roche，以及监管机构如英国 MHRA。</p>
+<p>协作方式是<strong>定期线上会议，通常每月一次</strong>：既有面向全体成员的会议，也有各分组自己的会议；由指定同事协调。会议排期的稳定性被原书点名为「确保进展的关键」。线下会面只在学术会议期间凑够人时才安排，原书对它的评价很实在——<strong>对凝聚力和交往有价值，但对推进目标并非不可或缺</strong>。</p>
+<h3 id="6-3-4-产出与更多信息">6.3.4 产出与更多信息</h3>
+<p>原书说（印刷页 97）：SIG 最初计划<strong>四篇</strong>文章，写作本章时已发表<strong>两篇</strong>（Donohue et al., 2020；Noci et al., 2022），另两篇在最后阶段；去中心化试验组已发表首篇（Burger et al., 2023）。</p>
+<p>除论文外，各组在会议上做口头报告与海报。原书特别提到 EFSPI 英国分会与比利时分会组织的一场研讨会，<strong>完全由 SIG 主导，主题唯一聚焦神经科学中的估计目标框架</strong>。</p>
+<p>原书对「最重要的成果」的判断值得注意：不是某篇论文，而是<strong>企业与监管机构之间持续开展的协作</strong>本身。</p>
+<hr />
+<h2 id="6-4-肿瘤估计目标工作组">6.4 肿瘤估计目标工作组</h2>
+<h3 id="6-4-1-背景与目标">6.4.1 背景与目标</h3>
+<p>原书先讲了一个不对称（印刷页 97）：估计目标框架是为各类情境与终点开发的，但<strong>早期示例大多集中在症状性研究与连续型纵向终点</strong>。而肿瘤的主要终点通常是 TTE——总生存、无进展生存、无事件生存。</p>
+<p>于是留下了一堆未决问题：估计目标怎么定义、怎么分析、数据怎么采、试验怎么解读、肿瘤终点在药物开发中怎么用。原书说，很快就能看出<strong>产业界与监管机构的协作不可或缺</strong>。</p>
+<p>工作组于 <strong>2018 年 2 月</strong>正式成立，缘起是巴塞尔一批统计学家的非正式讨论。最初的研究问题有五条（印刷页 97–98）：</p>
+<ol>
+<li>TTE 终点如何纳入估计目标框架？</li>
+<li>肿瘤试验中最相关的估计目标与伴发事件是什么？</li>
+<li>ICH E9(R1) 的五种策略如何应用于 TTE 终点？</li>
+<li>肿瘤学传统分析方法（如处理治疗转换的方案、缺失数据设定）如何纳入框架？这些分析<strong>隐含指向</strong>的估计目标能否被更明确地表述？</li>
+<li>药物研发生命周期中是否存在需要<strong>因果解读</strong>估计目标的环节？鉴于 <strong>Cox 回归的风险比并不直接具备因果解释</strong>，哪些 TTE 效应度量更适合作因果解读？</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　第 4 条和第 5 条是这一章里技术含量最高的两句。</p>
+<p>第 4 条说的是：很多传统分析<strong>已经在估某个东西</strong>，只是没人把它写出来。把它写出来，往往就发现它对应的是五种策略里的某一种，而不是「标准做法」。</p>
+<p>第 5 条直接接上第 5 讲：风险比是<strong>条件于幸存者集合</strong>的度量，随时间变化，且不同删失机制下含义不同——所以它不是一个可以直接读成「因果效应」的参数。第 18 讲会展开。</p>
+</blockquote>
+<h3 id="6-4-2-主要活动">6.4.2 主要活动</h3>
+<p>原书给了几个可核查的数字（印刷页 98）：</p>
+<ul>
+<li><strong>2018 年 11 月</strong>，被 EFSPI 与 PSI 正式认定为肿瘤领域的 SIG；</li>
+<li><strong>2019 年 6 月</strong>，获 ASA 生物制药部「科学工作组」正式地位；</li>
+<li><strong>截至 2023 年 6 月</strong>，成员 <strong>99 人</strong>——欧洲 37、美国 52、亚洲 10，代表 <strong>48 家</strong>制药公司或学术机构。</li>
+</ul>
+<h3 id="6-4-3-协作形式">6.4.3 协作形式</h3>
+<p>组织方式（印刷页 98–99）：最初由<strong>五个子团队</strong>分担科学目标——实体瘤、血液疾病、因果推断、删失、治疗转换。第一波产出<strong>七篇</strong>论文：Lawrance et al. (2020)、Degtyarev et al. (2020)、Casey et al. (2021)、Sun et al. (2021)、Bornkamp et al. (2021)、Manitz et al. (2022)、Siegel et al. (2024)。</p>
+<p><strong>第二波</strong>改设任务组，主题转向：估计目标的引入与参与（estimand engagement）、主要分层、患者报告结局、缓解持续时间；以及随访的量化、真实世界数据与估计目标、条件效应与边际效应、含预后或预测生物标志物亚组的 TTE 终点、早期开发阶段的估计目标关联、安全性分析中的估计目标。</p>
+<p>监管外联是这一节的重点（印刷页 99）：在 ICH E9(R1) 工作组成员 Frank Bretz 与 Devan Mehrotra 的支持下，工作组早期就与<strong>八家监管机构</strong>的统计师建立了联系：</p>
+<p>EMA、MHRA、FDA、PMDA（日本）、Health Canada、Swissmedic、NMPA（中国）、CDE（中国台湾）。</p>
+<p>工作组定期与这些监管同事开电话会，分享各任务组进展，并请对方分享经验与未解问题。</p>
+<p>原书还给了五条「给未来工作组的建议」（印刷页 99–100），这是全章最可迁移的一段：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>原书的说法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>共同领导</strong></td>
+  <td>把两个学术网络、两种领导风格与两种视角结合起来，共同负责人相互支持，增强凝聚力</td>
+</tr>
+<tr>
+  <td><strong>扁平组织</strong></td>
+  <td>两位共同负责人只管初期的沟通与行政，任务组很快自我运转，成员主动组队、自行把握节奏</td>
+</tr>
+<tr>
+  <td><strong>沟通策略</strong></td>
+  <td>尽早规划会议投稿、研讨会与论文，确保成果按时对外呈现</td>
+</tr>
+<tr>
+  <td><strong>网页</strong></td>
+  <td>工作组网页在维系沟通上「举足轻重」</td>
+</tr>
+<tr>
+  <td><strong>代表行业</strong></td>
+  <td>成立之初不需要挂靠大学会；后来取得 EFSPI SIG 与 ASA 科学工作组身份，使跨组合作与监管交流更容易——即便没有直接动用上级学会的资源</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　这五条之所以可信，是因为它们都带着<strong>代价或限定</strong>：扁平组织的前提是「初期有人把行政事务扛下来」；挂靠学会的价值被明确限定为「更容易合作」，而不是「拿到资源」。一份只讲优点的经验总结通常没法用；这一份可以。</p>
+</blockquote>
+<h3 id="6-4-4-产出与更多信息">6.4.4 产出与更多信息</h3>
+<p>原书说（印刷页 100）：<strong>截至 2025 年 4 月，已发表 16 篇</strong>。除前面七篇外，还有 Sridhara et al. (2022)、Rufibach et al. (2023)、Liu et al. (2023)、Englert et al. (2023)、Weber et al. (2024)、Lawrance et al. (2023)、Mercier et al. (2024)、Wei et al. (2024)、Mozumder et al. (2025)。</p>
+<blockquote>
+<p><strong>核对</strong>　7 + 9 = 16，与原书给的合计数一致。这九篇的年份分布在 2022–2025，与「第二波任务组」的启动时间吻合。</p>
+</blockquote>
+<p>原书点出的重要成果包括：COVID-19 对临床试验影响的文章（另见第 23 章）、在 <em>Pharmaceutical Statistics</em> 上被广泛引用的论文、对制药业界理解<strong>主要层</strong>的重要贡献（另见第 19 章）。其中若干论文<strong>直接影响了欧洲卫生技术评估网络（EuNetHTA）的指南</strong>。</p>
+<p>原书最后一句是这一组的自我定位：公司内部的工作线有用且必要，但<strong>跨公司、跨干系人的协作</strong>才是应对共同挑战、引领落地的关键；这个组的历程说明一个非正式起步的小组如何成长为全球网络。</p>
+<hr />
+<h2 id="6-5-三方工作组-twt">6.5 三方工作组（TWT）</h2>
+<h3 id="6-5-1-背景与目标">6.5.1 背景与目标</h3>
+<p>原书说（印刷页 101）：TWT 由多家制药公司的志愿者组成，名字来自 <strong>Tripartite Estimand Approach（TEA，三方估计目标方法）</strong>，最早由 Akacha et al. (2017) 与 Ruberg &amp; Akacha (2017) 发表。经费来自若干制药公司与普渡大学。</p>
+<p>TEA 遵循 ICH E9(R1) 对治疗效应的定义，聚焦<strong>三个</strong>关键治疗效应——这三个效应来自与医生和患者就「他们如何理解治疗」的讨论。目标是回答药物研发与上市许可中的关键问题，尤其是：</p>
+<ul>
+<li>因不良事件或缺乏疗效而<strong>中止治疗的概率</strong>；</li>
+<li>对<strong>依从</strong>治疗的患者，治疗效果如何。</li>
+</ul>
+<h3 id="6-5-2-主要活动">6.5.2 主要活动</h3>
+<p>原书说（印刷页 101）：TWT 主要研究<strong>治疗的直接效应</strong>相关的估计目标与估计量，特别针对依从处方的患者——即 Akacha et al. (2017) 中的<strong>估计目标 3</strong>。</p>
+<p>这与 ITT 形成对照：<strong>ITT 估计的是「启动治疗」这一决策的效应，不考虑是否依从。</strong></p>
+<p>TWT 的活动包括：短期课程与会议报告，重点传播<strong>依从者平均因果效应（Adherer Average Causal Effect，AdACE）</strong>；以及开发<strong>含伴发事件的临床试验模拟器（CITIES）</strong>——一个模仿已发表试验的数据生成模型，用来在不同试验情境下考察统计方法的表现（Wahab et al., 2024）。</p>
+<p>在研方向：评价五种策略表现的仿真研究、扩展 CITIES 以纳入更多结局、继续 AdACE 方法学研究，以及研究不同疾病状态下依从者与非依从者的<strong>基线特征</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　最后这条「依从者与非依从者的基线特征」是整段里最容易被跳过、但最要紧的一句。如果依从者与非依从者在基线上就不同，那么「依从者的效应」所对应的人群，本身就是一个由<strong>治疗后行为</strong>定义的子人群——这正是第 5 讲讲主要层时的核心困难。TWT 研究它，说明他们清楚这个问题的分量。</p>
+</blockquote>
+<h3 id="6-5-3-协作形式">6.5.3 协作形式</h3>
+<p>每月聚会一次，<strong>向所有对 TEA 或 AdACE 感兴趣的人开放</strong>。现任负责人是 Stephen Ruberg。成员来自 Analytix Thinking、Gilead、Janssen、Lilly、Merck、Moderna、Novartis、Unlearn AI。经费由 Janssen、Lilly 与普渡大学提供，各参与方另有实物贡献（时间、计算资源、视频会议）。</p>
+<h3 id="6-5-4-产出与更多信息">6.5.4 产出与更多信息</h3>
+<p>原书说（印刷页 102）：CITIES 模型已随 R 语言的 <strong>cities</strong> 包发布（Wahab et al., 2023），研究者可用它评估治疗效应、探索伴发事件的影响。此外还有短期课程、会议报告与 AdACE 方法学研究。</p>
+<blockquote>
+<p><strong>未核验</strong>　本机<strong>未安装</strong> R 的 <code>cities</code> 包（已用 <code>Rscript -e 'packageVersion(&quot;cities&quot;)'</code> 确认，返回「不存在叫 cities 这个名称的程序包」）。因此本讲没有运行任何 CITIES 模拟，也不报告任何模拟输出。要复现，需先 <code>install.packages(&quot;cities&quot;)</code>。</p>
+</blockquote>
+<hr />
+<h2 id="6-6-phuse-估计目标工作组">6.6 PHUSE 估计目标工作组</h2>
+<h3 id="6-6-1-背景与目标">6.6.1 背景与目标</h3>
+<p>这一节的立论是全章最清楚的一处「边界划分」（印刷页 102）：</p>
+<blockquote>
+<p>ICH E9(R1) 论述了落地实施中的重要统计学与临床考量，包括试验设计与实施的各个方面，<strong>但并未涉及数据流层面的技术实现</strong>。</p>
+</blockquote>
+<p>而许多监管机构要求遵循 CDISC 数据标准。于是问题变成：<strong>现有 CDISC 标准是否足以支撑 ICH E9(R1)？</strong> 临床数据科学家与数据标准专家的非正式讨论，识别出 PHUSE 与 CDISC 联合工作的价值——既能指导如何使用现有标准，也能发现哪里需要扩展。</p>
+<p>项目启动时（<strong>2022 年 3 月</strong>）已有<strong>来自 30 余家机构的 70 余名</strong>参与者，专长涵盖生物统计、统计编程、数据管理与标准制定。</p>
+<p>初始范围三条（印刷页 103）：</p>
+<ol>
+<li>采集<strong>精确的数据</strong>来刻画伴发事件，尤其是与研究药物中止、合并用药相关的数据；</li>
+<li>在<strong>分析数据集</strong>中存储伴发事件数据；</li>
+<li>针对不同的伴发事件策略，<strong>识别用于分析的观测值</strong>。</li>
+</ol>
+<h3 id="6-6-2-主要活动">6.6.2 主要活动</h3>
+<p>最终交付物是 PHUSE 发布的一篇<strong>白皮书</strong>，给出用 CDISC 数据标准实施估计目标的框架，并配示例。原书强调这个框架要「<strong>轻量、灵活、前后一致</strong>」，以适应各种情形。</p>
+<p>同时划了一条边界：<strong>在方案与 SAP 中设计某一个具体估计目标，不在本项目范围内。</strong></p>
+<p>此外还做了一次调查：<strong>2023 年春</strong>在 PHUSE 社区内评估估计目标在内部数据标准中的采纳程度，结果用于确定后续努力方向。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这条边界划得很关键。PHUSE 管的是「估计目标定好之后，数据怎么存、怎么标、怎么取」；它不管「估计目标该怎么定」。前者是工程问题，后者是科学问题。把两者混在一起，就会得到一份既不能指导方案、也不能指导编程的文件。</p>
+</blockquote>
+<h3 id="6-6-3-协作形式">6.6.3 协作形式</h3>
+<p>志愿者分成<strong>两个子团队</strong>：数据采集、数据分析。子团队共同负责人与项目负责人定期开会。团队做了三件事：全面梳理现有标准、识别需进一步发展的领域、考察已有实施研究与参与机构的当前做法；在此基础上提出技术实现框架。</p>
+<p>原书还提到一个容易被忽略的目标：<strong>帮助此前对估计目标了解有限的参与者提升能力</strong>，使他们能有效贡献自己的专长。为此安排了大量介绍性与工作性会议。</p>
+<p>知识共享过程凸显出一个需求：<strong>端到端示例</strong>——用来说明估计目标对 CRF、对 SDTM 与 ADaM 数据集的影响。团队在 Qu et al. (2023) 与 Polverejan et al. (2023) 的已发表工作上继续推进。</p>
+<h3 id="6-6-4-产出与更多信息">6.6.4 产出与更多信息</h3>
+<p>原书说（印刷页 104）：<strong>2023 年 12 月</strong>发布白皮书草案及示例，公开征求意见；收到监管机构、行业组织、制药公司与个人的反馈；团队审阅后与 EIWG、CDISC 开协作会议吸收意见。计划<strong>2024 年底</strong>前在 PHUSE 网页发布终版。后续拟对数据标准的扩展，将提交 CDISC 审议。</p>
+<hr />
+<h2 id="6-7-isctm-估计目标与缺失数据工作组">6.7 ISCTM 估计目标与缺失数据工作组</h2>
+<h3 id="6-7-1-背景与目标">6.7.1 背景与目标</h3>
+<p>ISCTM 是国际中枢神经系统临床试验与方法学学会，多学科组织，成员来自学术界、工业界、政府、支付方、政策制定者与公众。</p>
+<p>工作组于 <strong>2017 年 2 月</strong>成立，缘起是 <strong>2016 年 ISCTM 秋季会议</strong>上关于缺失数据的一场报告；此后不久（2017 年 8 月）ICH E9(R1) 草案发布。</p>
+<p>工作组起初召集对估计目标感兴趣的成员广泛讨论，议题从伴发事件一直延伸到对指南建议的解读。由此浮现出一个需求：<strong>发展一套跨学科流程，在临床试验规划阶段落实估计目标框架</strong>。这成为它的主要目标。</p>
+<h3 id="6-7-2-主要活动">6.7.2 主要活动</h3>
+<p><strong>2020 年</strong>组建核心小组（临床与统计职能、有试验与监管经验的代表），撰写学术文章；<strong>2023 年</strong>作为开放获取资源发表，由 ISCTM 资助（Polverejan et al., 2023）。</p>
+<p>文章用<strong>重性抑郁障碍（MDD）</strong>的假想试验演示估计目标的选择与构建过程。原书解释了这个选择（印刷页 105）：MDD 患病率高、研究充分、终点被广泛接受；但它也复杂，治疗退出率高。在 MDD 试验中定义估计目标遇到的若干问题——较多的治疗中止、（部分）依从、因同一疾病开始其他药物治疗——<strong>可以推广到其他疾病领域</strong>。</p>
+<p>原书特意澄清了这篇文章的定位：<strong>主要目标不是为 MDD 推荐最佳估计目标</strong>，而是给研究团队一套定义估计目标的实务指南。</p>
+<p>文章的统一模板（印刷页 105）值得记住，它把「流程」变成了可检查的清单：</p>
+<ul>
+<li>识别试验<strong>干系人</strong>；</li>
+<li>识别他们在自身角色上就所研究治疗需要作出的<strong>决策</strong>；</li>
+<li>提出能支持其决策的<strong>问题</strong>。</li>
+</ul>
+<p>原书说，五种策略每一种都<strong>至少由一个示例覆盖</strong>，终点类型涵盖连续型、二元与 TTE；若干示例还给出了潜在试验设计的规格、落实估计目标所需的关键实施要素、以及主要与敏感性估计量。这个模板可用于方案与 SAP。</p>
+<p>原书还强调了顺序（印刷页 105–106）：<strong>不同的问题表述会对应不同的伴发事件策略，团队讨论应引导按这一顺序展开，而不是反过来。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>　这句话是本章与第 3 讲之间最直接的连接。第 3 讲的七步流程是「目标 → 伴发事件 → 问题 → 估计目标 → 设计 → 分析 → 记录」；而这里的说法是「先有问题，才有策略」。两者不冲突：七步里的第 2 步（识别伴发事件）是<strong>发现有哪些岔路</strong>，第 3 步（提出临床问题）才<strong>决定走哪条</strong>。真正的错误是反过来——先定「我们用治疗策略」，再去凑一个能自圆其说的问题。</p>
+</blockquote>
+<p>原书还给了一个具体例子说明临床与统计协作如何影响设计（印刷页 106）：MDD 维持期单药治疗的目标人群被定义为「已确诊 MDD、对新研究治疗的初始治疗显示稳定应答、且继续单药治疗在临床上可以接受的患者」；随机退出试验被认为是适宜的；但<strong>停用试验药后可能出现撤药综合征引发的复发</strong>，这是所提议估计目标与设计的一个顾虑，因此<strong>另设了一个补充估计目标</strong>来缓解。</p>
+<h3 id="6-7-3-协作形式">6.7.3 协作形式</h3>
+<p>通过定期会议与持续沟通协作。每次 ISCTM 年度科学会议期间举行一场<strong>公开会议</strong>，欢迎任何感兴趣的与会者。2020 与 2024 年的估计目标专题环节由该组组织。ISCTM 为工作组提供持续支持，包括出版物的开放获取资助。</p>
+<h3 id="6-7-4-产出与更多信息">6.7.4 产出与更多信息</h3>
+<p><strong>2020 年</strong> ISCTM 年度会议举办半天估计目标专题，讲者来自制药企业、EMA 与 FDA；<strong>2024 年</strong>另一场专题用大量示例，并在每场报告中把<strong>临床人员与统计人员配对讲演</strong>。历届会议幻灯片与录像开放获取。</p>
+<p>原书说，工作组的初始主要目标已通过 Polverejan et al. (2023) 的发表实现。未来方向：面向非统计群体外联、改进各职能之间的沟通、讨论特定 CNS 研究领域的估计目标。</p>
+<blockquote>
+<p><strong>一处原书交叉引用错误</strong>　这里写「ISCTM 网页见 6.6.1 节」，同样应为 <strong>6.1 节</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="6-8-中国-dia-ccts-估计目标工作组">6.8 中国 DIA-CCTS 估计目标工作组</h2>
+<h3 id="6-8-1-背景与目标">6.8.1 背景与目标</h3>
+<p>原书说（印刷页 107）：<strong>2017 年秋</strong>，中国的药物统计专家开始了解 ICH E9(R1)；一个工作组很快成立，用以审阅和讨论指南对中国临床试验的影响。在与药物信息协会（DIA）统计社区的业界专家协作下，中国临床试验统计（CCTS）成立了 <strong>DIA-CCTS 估计目标工作组（DC-EWG）</strong>。</p>
+<p>主要目标四条：就指南解读<strong>达成共识</strong>、更深入理解框架、解答未决问题、为实施提供<strong>参考性指导</strong>。</p>
+<h3 id="6-8-2-主要活动">6.8.2 主要活动</h3>
+<p>工作组做了广泛文献综述与多次电话会议。<strong>第一次 DC-EWG 研讨会在南京医科大学举行</strong>，议题包括：</p>
+<ul>
+<li>指南概览与配套培训材料；</li>
+<li>国际工作组与专家的见解分享；</li>
+<li>肿瘤、糖尿病、心血管疾病等领域的应用案例。</li>
+</ul>
+<p>研讨会的相当一部分专门讨论<strong>伴发事件与缺失数据</strong>，深入探讨这两类问题在估计目标框架内为何、如何得到不同处理。</p>
+<p>工作组还审阅了不同公司的方案与 SAP 中框架的应用方式，发现<strong>各家做法存在显著差异</strong>；并讨论了监管反馈，尤其关注<strong>所选估计目标、估计量以及缺失数据处理方式的理由说明</strong>。由此认识到需要<strong>纳入估计目标框架的方案与 SAP 模板</strong>。</p>
+<p>另一个关键主题是 <strong>ICH E9(R1) 关键术语与句子的翻译</strong>——工作组致力于就准确译法达成共识，以确保实施中的一致性。</p>
+<p>研讨会提出的待讨论挑战包括（印刷页 108）：框架对试验设计、实施、统计分析、注册审评的影响；对样本量的影响；以及<strong>多区域临床试验中如何对待不同药品审评机构对估计目标的不同要求</strong>。</p>
+<h3 id="6-8-3-协作形式">6.8.3 协作形式</h3>
+<p>每年在 DIA 中国年会、定量科学论坛、中国生物统计高峰论坛等场合组织培训与讨论。</p>
+<p><strong>中国加入 ICH 之后</strong>，NMPA 及其药品审评中心与 DC-EWG 积极合作：就指南在中国的实施提供培训与讨论，鼓励申办方<strong>主动考虑潜在的伴发事件及处理策略</strong>，并把框架融入方案。原书评价这种做法的效果：<strong>使数据得以更早采集，也能更有效地回答科学问题。</strong></p>
+<h3 id="6-8-4-产出与更多信息">6.8.4 产出与更多信息</h3>
+<p><strong>2021 年</strong>，DC-EWG 组织撰写中文估计目标专著（「蓝皮书」），以支持指南在中国的实施。编写团队由制药企业与学术界的统计人员组成，协作收集并解读各治疗领域的案例研究。<strong>该专著的两个中文版本（DC-EWG, 2021, 2022）构成了本书的基础。</strong></p>
+<blockquote>
+<p><strong>一处原书内部不一致</strong>　正文统一用 <strong>DC-EWG</strong>（DIA-China CCTS），但参考文献（印刷页 109）两条都写作 <strong>CD-EWG</strong>（China Clinical Trial Statistics—DIA）。教程按正文用 DC-EWG，并在此记录差异；不替原书判定哪个是笔误。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　这一节对中文读者有一层额外的意义：<strong>你手上这本英文书，源头是一本中文书。</strong> 原书作者把「中文蓝皮书 → 英文专著」这条路径写进了章节，本身就是在说明一件事——估计目标框架的落地不是单向的「从欧美传到各地」，而是各地在实践中发现问题、形成案例、再回流到全球讨论。第 7–10 章的案例研究，很多就来自这条路径。</p>
+</blockquote>
+<hr />
+<h2 id="6-9-结束语">6.9 结束语</h2>
+<p>原书收尾分三层（印刷页 109）。</p>
+<p><strong>第一层：定性。</strong> ICH E9(R1) 与估计目标框架的实施，是临床试验设计、实施与分析方面的一次<strong>重大进步</strong>；众多全球工作组跨越治疗领域与统计学科协作，在完善并落实这些概念上发挥了关键作用。</p>
+<p><strong>第二层：价值与未决问题。</strong> 本章凸显了<strong>全球协作、知识共享、与监管机构持续互动</strong>的价值，以确保框架应用的一致性。但持续存在的挑战仍在：<strong>需要标准化的文档记录实践</strong>、<strong>需要应对不同的监管要求</strong>。</p>
+<p><strong>第三层：展望。</strong> 迄今的集体进展证明了框架的潜力——它能强化<strong>学科之间</strong>的对话（参与制定目标、设计、实施、分析、解读的各学科），也能强化<strong>申办方与监管方之间</strong>就「试验应当回答哪个感兴趣疗效问题」的对话。</p>
+<hr />
+<h2 id="案例-把一份问题清单路由到七个组">案例　把一份问题清单路由到七个组</h2>
+<p>这是一个<strong>教学构造</strong>的案例：假设你在一家做多区域试验的公司，团队列了六个问题。下面演示怎么用本章的地图去路由——重点不是答案本身，而是<strong>判断依据</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>团队的问题</th>
+  <th>该找谁</th>
+  <th>依据</th>
+  <th>但要注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>我们的非劣效试验要不要用两个估计目标？</td>
+  <td>EIWG（6.2.3）</td>
+  <td>这正是它列出的六个非劣效问题之一</td>
+  <td>原书只列问题，没给答案；这是开放议题</td>
+</tr>
+<tr>
+  <td>总生存终点上有大量治疗转换</td>
+  <td>肿瘤组（6.4.3）</td>
+  <td>五个子团队里有「治疗转换」，产出 Manitz et al. (2022)</td>
+  <td>需结合第 18 章的 TTE 方法</td>
+</tr>
+<tr>
+  <td>伴发事件数据在 ADaM 里怎么存</td>
+  <td>PHUSE（6.6）</td>
+  <td>该项目的三条初始范围之一就是「在分析数据集中存储伴发事件数据」</td>
+  <td>白皮书是框架，不是强制标准</td>
+</tr>
+<tr>
+  <td>我们想估依从者的效应</td>
+  <td>TWT（6.5）</td>
+  <td>估计目标 3 与 AdACE 正是它的主题</td>
+  <td>这是换了一个估计目标，不是改进了 ITT</td>
+</tr>
+<tr>
+  <td>神经科学试验缺失率 40%，怎么办</td>
+  <td>神经科学组（6.3）</td>
+  <td>该组的成立理由就是高缺失率与适应证异质性</td>
+  <td>已发表证据只有两篇，另两篇未出</td>
+</tr>
+<tr>
+  <td>中文方案里「伴发事件」怎么统一</td>
+  <td>DC-EWG（6.8）</td>
+  <td>术语翻译共识是该组的起点之一</td>
+  <td>蓝皮书是行业共识，不是监管文件</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　这张表最想教的不是「哪个问题对应哪个组」，而是<strong>最后一列</strong>。每一个「找谁」都带着一个限定：有的组只提了问题没给答案，有的组产出还在草案阶段，有的组的东西不是监管要求。<strong>会查地图的人和不查地图的人，差别往往不在第一步，而在第三步——知不知道这份材料的效力边界在哪。</strong></p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 6.1　七个组的切分方式</div>
+<p>原书介绍的七个工作组，分别按什么维度切分？请指出哪几个按职能、哪几个按治疗领域、哪几个按其他维度。为什么会出现「同一个问题同时属于两三个组」的情况？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>按职能</strong>：EIWG（跨行业统计实施）、PHUSE（数据标准）。<strong>按治疗领域</strong>：神经科学、肿瘤。<strong>按方法学主题</strong>：ISCTM（缺失数据 + 跨学科流程）。<strong>按区域</strong>：中国 DIA-CCTS。<strong>按一种特定的估计目标哲学</strong>：TWT（三方估计目标、依从者效应）。</p>
+<p><strong>为什么会重叠</strong>：因为「落地」有多个维度。一个肿瘤试验的 TTE 终点上有治疗转换，这个问题同时属于「肿瘤」（领域）、「TTE 方法」（终点类型）、「因果推断」（方法学）。不同的组从不同侧面切进去，产出的是互补的材料，而不是互相替代的答案。真正要避免的是<strong>以为找到一个组就等于找到了唯一答案</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.2　非劣效性的两个估计目标</div>
+<p>EIWG 问：「为体现 EMA 关于优效性与非劣效性相互转换指南的要旨，是否需要两个针对伴发事件采用不同策略的估计目标？」请解释这个提法想解决什么问题，并说明为什么它和第 4 讲的「同一终点、多个估计目标」是同一件事。</p>
+<details><summary>展开答案</summary>
+<p><strong>想解决的问题</strong>：非劣效试验里，「试验药不劣于对照」和「试验药优于对照」这两个论断，对伴发事件的处理可能有不同要求。比如在非劣效方向上，我们可能希望尽量保留真实世界的数据（治疗策略），因为要证明「在真实使用条件下不更差」；而在优效方向上，如果大量患者用了补救药，疗效可能被稀释，需要假设策略来估「药物本身的效应」。一个估计目标很难同时服务两个论断。</p>
+<p><strong>与第 4 讲的关系</strong>：第 4 讲 4.4.1.3 讲的就是「同一终点、多个估计目标」——图 4.1 里主要估计目标用假设策略、补充估计目标用治疗策略，各自带一套敏感性分析。EIWG 这个问题是同一结构在非劣效情境下的具体化：<strong>不是「一个估计目标加几个敏感性分析」，而是「两个估计目标，各自回答一个问题」。</strong></p>
+<p><strong>边界</strong>：原书只列出这个问题，没有给答案。它是开放议题，不能当作已解决的规范来引用。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.3　神经科学为什么拆成三个组</div>
+<p>神经科学 SIG 把工作拆成帕金森病、多发性硬化、疼痛／偏头痛三个组，另与 ASA 的阿尔茨海默病组协同。请说明这个拆分的依据，并解释为什么「拆」在这里比「并」更合理。</p>
+<details><summary>展开答案</summary>
+<p><strong>依据</strong>：原书给的理由是适应证异质性——临床特征、试验设计、终点都不同。四个组合起来覆盖的终点谱系包括长期随访的纵向终点、中短期随访终点、以及 TTE 终点。</p>
+<p><strong>为什么拆更合理</strong>：伴发事件与缺失数据的处理方式，强依赖于<strong>终点类型与随访结构</strong>。长期纵向终点上，「治疗中止后还继续测」与 TTE 终点上「事件发生后怎么删失」是完全不同的问题。如果硬并成一个组，产出的建议只能停留在「要仔细考虑伴发事件」这种没法执行的层面。</p>
+<p><strong>对照</strong>：这与第 3 讲「伴发事件要归并成少数类别」不矛盾——那里并的是<strong>同一试验内</strong>的事件类别，这里拆的是<strong>不同疾病／终点结构</strong>下的工作组。判断标准都是：并或拆之后，产出的东西还能不能指导具体决策。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.4　核对一个合计数</div>
+<p>原书说肿瘤工作组截至 2025 年 4 月发表了 16 篇，其中第一波 7 篇，其余 9 篇逐一列出。请核对 7 + 9 是否等于 16，并说明这类核对为什么值得做。</p>
+<details><summary>展开答案</summary>
+<p><strong>核对</strong>：第一波七篇为 Lawrance (2020)、Degtyarev (2020)、Casey (2021)、Sun (2021)、Bornkamp (2021)、Manitz (2022)、Siegel (2024)；其余九篇为 Sridhara (2022)、Rufibach (2023)、Liu (2023)、Englert (2023)、Weber (2024)、Lawrance (2023)、Mercier (2024)、Wei (2024)、Mozumder (2025)。7 + 9 = 16，与合计数一致。</p>
+<p><strong>为什么值得做</strong>：合计数与分项数不一致，是文献里最常见的内部矛盾之一，而且一旦出现，读者就不知道该信哪个。这类核对成本极低（数一遍），但能立刻告诉你这份材料有没有经过仔细校对。本章这一处是对的——<strong>但本章确实有别的内部矛盾</strong>（见练习 6.9）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.5　TWT 的估计目标 3 与 ITT</div>
+<p>三方工作组主要研究「依从处方的患者」的治疗效应（估计目标 3），原书说这与 ITT 形成对照——ITT 估计的是「启动治疗」这一决策的效应。请说清这两个估计目标的差别，并解释为什么不能说「AdACE 是更好的 ITT」。</p>
+<details><summary>展开答案</summary>
+<p><strong>差别</strong>：ITT 对应的人群是<strong>所有被随机化的患者</strong>，变量是「被分配到这个治疗」之后的结局，伴发事件（不依从、停药）用治疗策略保留。估计目标 3 对应的人群是<strong>依从者</strong>——一个由治疗后行为定义的子人群，问的是「如果这些人都坚持治疗，效应如何」。</p>
+<p><strong>为什么不能说「更好」</strong>：因为它们回答的是<strong>不同的问题</strong>。监管决策通常关心「把这个药开给这类患者，平均会怎样」——那是 ITT 式的问题；临床医生和患者在诊室里关心的可能是「如果我坚持吃，会怎样」——那更接近依从者效应。两者都有用，但不能互相替代。</p>
+<p><strong>代价</strong>：依从者效应依赖更强的假定。依从性是治疗后变量，依从者与非依从者在基线上可能就不同（TWT 正在研究这一点），所以「依从者」这个子人群本身需要额外的识别假定才能定义。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.6　PHUSE 的边界</div>
+<p>PHUSE 项目明确说「在方案与 SAP 中设计某一个具体估计目标，不在本项目范围内」。请解释这条边界的必要性，并说明如果去掉它会出什么问题。</p>
+<details><summary>展开答案</summary>
+<p><strong>必要性</strong>：ICH E9(R1) 管的是统计与临床考量（怎么定义、怎么分析），不管数据流的技术实现（数据怎么存、怎么标、怎么取）。PHUSE 补的正是这一段。它的产出是数据标准层面的框架，服务对象是统计程序员与数据管理者。</p>
+<p><strong>去掉会怎样</strong>：白皮书会被迫同时承担「教你定估计目标」和「教你存数据」两个任务。前者需要临床判断与监管沟通，后者需要标准知识——两个作者群、两套评审逻辑。混在一起的结果通常是：方案部分写得空泛（因为不是本行），标准部分写得僵硬（因为它假设了一个固定的估计目标结构）。原书用「轻量、灵活、前后一致」三个词描述这个框架，正是在说它<strong>只做一件事，所以能做得很薄</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.7　先问题、后策略</div>
+<p>ISCTM 工作组强调「不同的问题表述会对应不同的伴发事件策略，团队讨论应引导按这一顺序展开，而不是反过来」。请举一个「反过来」的例子，并说明它为什么错。</p>
+<details><summary>展开答案</summary>
+<p><strong>反过来的例子</strong>：团队开会，统计师说「我们按惯例用治疗策略吧」，然后临床同事被要求写一个能配得上治疗策略的临床问题。这就是先定策略、再凑问题。</p>
+<p><strong>为什么错</strong>：策略是对「这个伴发事件在临床问题里算不算数」的回答。如果先定了「算数」，那么问题就被迫写成「在允许停药和补救用药的条件下，效果如何」——这可能根本不是临床团队想问的。更糟的是，这样写出来的问题往往自己说不通：患者和医生不会用「允许补救用药」这种方式描述他们关心的事。</p>
+<p><strong>正确顺序</strong>：先问「如果患者停药了，我们还关心他之后的结局吗？」——这个问题的答案自然决定了策略。第 3 讲的七步流程里，第 2 步（识别伴发事件）是发现岔路，第 3 步（提出临床问题）才是选路。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.8　术语翻译为什么值得单独立项</div>
+<p>中国 DC-EWG 把「ICH E9(R1) 关键术语与句子的翻译」当作一个关键主题，专门就准确译法达成共识。请说明这件事为什么重要，并举一个你知道的中文术语歧义例子。</p>
+<details><summary>展开答案</summary>
+<p><strong>为什么重要</strong>：估计目标框架是一套<strong>靠定义运作</strong>的框架。五要素里每一项都要精确到能被审阅者复现；如果「intercurrent event」在不同公司的方案里译法不同，跨公司比较、监管沟通、培训都会出现系统性偏差。而且术语一旦进入方案模板与 SAP，就会沿用到 CSR、说明书、发表——错一次会传很远。</p>
+<p><strong>例子</strong>：本教程统一把 intercurrent event 译作「伴发事件」。译法一偏，后果很实在：若用了容易被读成「同时发生、次要」的译法，读者对「为什么它要单独进五要素」的理解就会松掉——而 intercurrent event 的关键恰恰在于它<strong>打断或改变了</strong>原本要测量的结局，不是「顺便发生」。</p>
+<p><strong>延伸</strong>：本教程另一处记录的不一致是「变量」与「终点」——estimand 的第二个要素在英文里是 variable（或 endpoint），中文译本有时混用，读者会以为是两个不同的要素。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.9　找出本章的内部矛盾</div>
+<p>本章至少有两处内部不一致：一处是交叉引用，一处是缩写。请指出它们，并说明「发现矛盾之后该怎么处理」——是替原书改掉，还是保留并注明？</p>
+<details><summary>展开答案</summary>
+<p><strong>交叉引用</strong>：本章共有五处用「见 6.6.1 节」或「见 6.6.2 节」来指各工作组的网页或 EIWG，但 6.6.1／6.6.2 是 <strong>PHUSE</strong> 的小节，七个组的网址实际列在 6.1 节。逐处核对（印刷页）如下：</p>
+<ul>
+<li>印刷页 95：EIWG 的网页「provided in Sect. 6.6.1」——应为 6.1；</li>
+<li>印刷页 99：肿瘤组协作名单里的「EIWG (see Sect. 6.6.2)」——应为 6.2；</li>
+<li>印刷页 99：肿瘤组的网页「provided in Sect. 6.6.1」——应为 6.1；</li>
+<li>印刷页 100：肿瘤组的网页「provided in Sect. 6.6.1」——应为 6.1；</li>
+<li>印刷页 106：ISCTM 的网页「provided in Sect. 6.6.1」——应为 6.1。</li>
+</ul>
+<p>同一页（印刷页 95）另有一处「PHUSE, see Sect. 6.6」，那处是<strong>对的</strong>——它确实指 PHUSE 那一节。所以不能说「所有 6.6.x 都错」，只能逐处核对。</p>
+<p><strong>缩写</strong>：正文统一用 DC-EWG（DIA-China CCTS），参考文献两条写作 CD-EWG（China Clinical Trial Statistics—DIA）。</p>
+<p><strong>怎么处理</strong>：保留并注明。理由是：读者手上的可能是任何一次印刷，如果他按书上的 6.6.1 去翻，会翻到 PHUSE；告诉他「书上写错了、应该是 6.1」比替他改掉更有用。而且替原书改正文，会让教程与纸书对不上页码与小节号，反而增加核对成本。<strong>唯一不能做的是默默改掉而不说。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.10　边界题：工作组产出不是监管要求</div>
+<p>有人说：「PHUSE 白皮书都写了伴发事件数据要这么存，所以我们照做就行，监管不会挑毛病。」请指出这句话里的三处问题。</p>
+<details><summary>展开答案</summary>
+<p><strong>第一处：把「框架」当成「要求」。</strong> 原书明确说 PHUSE 的框架力求「轻量、灵活、前后一致」，而且对 CDISC 标准的扩展建议还要提交 CDISC 审议。它是<strong>建议性</strong>的，不是强制标准。</p>
+<p><strong>第二处：把「数据怎么存」当成「估计目标怎么定」。</strong> PHUSE 明确把「设计具体估计目标」排除在范围之外。数据存得再规范，也救不了一个定义不清的估计目标。</p>
+<p><strong>第三处：假设监管只有一套要求。</strong> 本章结束语把「应对不同的监管要求」列为持续挑战；中国工作组也专门讨论过「多区域试验中如何对待不同审评机构的不同要求」。同一份数据标准做法，在不同机构面前可能有不同的接受度。</p>
+<p><strong>正确说法</strong>：PHUSE 白皮书是<strong>降低沟通成本</strong>的材料——它让「我们是怎么存的」这件事有共同语言可讲；但它不构成合规依据，合规依据是各监管机构发布的指南与法规。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估计目标实施工作组</td>
+  <td>Estimand Implementation Working Group (EIWG)</td>
+  <td>EFPIA/EFSPI 联合发起，2019 年 10 月</td>
+</tr>
+<tr>
+  <td>特别兴趣组</td>
+  <td>Special Interest Group (SIG)</td>
+  <td>学会下设的兴趣团体，通常不发布监管文件</td>
+</tr>
+<tr>
+  <td>三方估计目标方法</td>
+  <td>Tripartite Estimand Approach (TEA)</td>
+  <td>Akacha et al. (2017) 提出</td>
+</tr>
+<tr>
+  <td>依从者平均因果效应</td>
+  <td>Adherer Average Causal Effect (AdACE)</td>
+  <td>TWT 的核心方法学主题</td>
+</tr>
+<tr>
+  <td>含伴发事件的临床试验模拟器</td>
+  <td>Clinical Trials with Intercurrent Events Simulator (CITIES)</td>
+  <td>R 包 <code>cities</code>；本机未安装，未运行</td>
+</tr>
+<tr>
+  <td>估计目标培训学院</td>
+  <td>Estimand Training Academy</td>
+  <td>EIWG 的培训项目，课程可点播</td>
+</tr>
+<tr>
+  <td>健康技术评估</td>
+  <td>health technology assessment (HTA)</td>
+  <td>支付方视角的证据评估</td>
+</tr>
+<tr>
+  <td>药品评价中心（中国台湾）</td>
+  <td>Center for Drug Evaluation (CDE, Taiwan)</td>
+  <td>注意与 NMPA 的药品审评中心区分</td>
+</tr>
+<tr>
+  <td>临床数据交换标准协会</td>
+  <td>Clinical Data Interchange Standards Consortium (CDISC)</td>
+  <td>SDTM／ADaM／CDASH 的制定方</td>
+</tr>
+<tr>
+  <td>研究数据制表模型</td>
+  <td>Study Data Tabulation Model (SDTM)</td>
+  <td>提交用数据集标准</td>
+</tr>
+<tr>
+  <td>分析数据模型</td>
+  <td>Analysis Data Model (ADaM)</td>
+  <td>分析用数据集标准</td>
+</tr>
+<tr>
+  <td>临床数据获取标准协调</td>
+  <td>Clinical Data Acquisition Standards Harmonization (CDASH)</td>
+  <td>CRF 层面的标准</td>
+</tr>
+<tr>
+  <td>去中心化试验</td>
+  <td>decentralized trial</td>
+  <td>远程／居家实施的试验形式</td>
+</tr>
+<tr>
+  <td>缓解持续时间</td>
+  <td>duration of response</td>
+  <td>肿瘤终点之一</td>
+</tr>
+<tr>
+  <td>估计目标的引入与参与</td>
+  <td>estimand engagement</td>
+  <td>肿瘤组第二波任务组主题</td>
+</tr>
+<tr>
+  <td>随访的量化</td>
+  <td>quantification of follow-up</td>
+  <td>肿瘤组第二波任务组主题</td>
+</tr>
+<tr>
+  <td>条件效应与边际效应</td>
+  <td>conditional and marginal effects</td>
+  <td>肿瘤组第二波任务组主题</td>
+</tr>
+<tr>
+  <td>蓝皮书</td>
+  <td>Bluebook</td>
+  <td>DC-EWG 的中文估计目标专著，本书的基础</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把七个组当成七个「监管机构」。</strong> 它们都是行业／学术／学会性质的工作组，产出是白皮书、论文、培训材料、共识。唯一与监管直接相关的，是它们与监管机构<strong>开会讨论</strong>，而不是它们<strong>发布要求</strong>。</li>
+<li><strong>以为「组越多说明框架越乱」。</strong> 恰恰相反：拆组反映的是问题的结构——终点类型、疾病领域、数据环节各自需要专门处理。一个组包打天下，产出的建议通常没法执行。</li>
+<li><strong>把「治疗策略」当成「ITT」。</strong> 第 5 讲已经讲过：ITT 是<strong>分析集</strong>原则，治疗策略是<strong>伴发事件策略</strong>。原书在这里也说，治疗策略「可以说是精神上最接近 ITT 的」，但两者有细微差别（Fletcher et al., 2022 讨论过）。「接近」不等于「相同」。</li>
+<li><strong>以为 TWT 在改进 ITT。</strong> TWT 研究的是另一个估计目标（依从者效应），不是 ITT 的升级版。换估计目标要重新论证临床相关性。</li>
+<li><strong>把 PHUSE 的白皮书当成合规依据。</strong> 它是框架与建议；合规依据是监管机构发布的指南。</li>
+<li><strong>以为 ICH E9(R1) 管到了数据存储。</strong> 原书说得很清楚：它管统计与临床考量，不管数据流的技术实现。这个落差正是 PHUSE 项目存在的原因。</li>
+<li><strong>以为「工作组发布了」就等于「可以引用为定论」。</strong> 本章多处材料的状态是：白皮书是草案（2023 年 12 月）、神经科学四篇里两篇未出、TWT 的 CITIES 在持续扩展。引用时要看年份与版本。</li>
+<li><strong>把「先问题后策略」理解成「先有策略再写问题也没关系，反正最后能对上」。</strong> 顺序反了，写出来的问题往往在临床语言里说不通——这是原书特意警告的。</li>
+<li><strong>忽略监管差异。</strong> 多区域试验里，不同机构对同一估计目标可能有不同接受度。这是本章结束语点名的持续挑战，不是已经解决的问题。</li>
+<li><strong>把 CDE（中国台湾）与 NMPA 的药品审评中心混为一谈。</strong> 原书列的是八个机构，其中 CDE 标注为台湾，与 NMPA 并列。</li>
+<li><strong>以为「蓝皮书」是另一本无关的书。</strong> 原书明说：DC-EWG 的两个中文版本构成了本书的基础。你读的这本英文书，是从那本中文书长出来的。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出七个工作组，并指出每个组覆盖的领域。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释七个组为什么按三种不同维度切分，以及「同一个问题属于多个组」为什么正常。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 EIWG 的六个非劣效问题中的至少四个。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「两个估计目标」这个提法与第 4 讲图 4.1 的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 EIWG 在报告规范上接触的三个外部组织（Cochrane、CONSORT、NIH）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明神经科学 SIG 的时间线（2015 社群、2017 SIG、2017 年 8 月草案）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出神经科学拆出的三个疾病组，以及额外协同的阿尔茨海默病组与去中心化试验组。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出肿瘤工作组的成立时间、成员规模与地区分布。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述肿瘤工作组最初五个研究问题中的至少三个。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「Cox 风险比不直接具备因果解释」意味着什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能核对肿瘤组的 16 篇 = 7 + 9。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出肿瘤组给未来工作组的五条建议，并指出每条带什么限定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 TWT 的估计目标 3 与 ITT 的差别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 AdACE 与 CITIES 分别指什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 PHUSE 项目的三条初始范围。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 PHUSE 为什么把「设计具体估计目标」排除在外。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 ISCTM 工作组的成立缘起（2016 年秋季会议的缺失数据报告）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Polverejan et al. (2023) 的统一模板三要素（干系人、决策、问题）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「先问题、后策略」的顺序为什么不能反。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出中国 DC-EWG 的两个关键主题（术语翻译、模板需求）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明蓝皮书与本书的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出本章的交叉引用错误与缩写不一致，并说明为什么保留而不改。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分「工作组产出」与「监管要求」，并举一个把两者混淆的例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能给一个具体问题，判断该查哪个组，并说出这份材料的效力边界。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="07-oncology.html">第 7 章　肿瘤与血液疾病案例</a> —— 从「谁在做什么」转到「具体怎么做」：肾细胞癌、CAR-T 与非霍奇金淋巴瘤的估计目标，以及患者报告结局的处理。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="05-causal.html"><span>上一章</span>5 · 因果推断</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="07-oncology.html"><span>下一章</span>7 · 肿瘤与血液</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+term,estimate,SE
+intercept,26.3422,0.4991
+time,-1.6296,0.7818
+hinge1,1.4305,0.8777
+group_time,-11.25,1.0924
+group_hinge1,12.5822,1.2278

@@ -1,0 +1,31 @@
+R 4.6.0 survival 3.8.6 
+2000 constructed people; events 183 
+     method term        beta          SE        HR
+x      full    x 0.657216175 0.076042581 1.9294137
+z      full    z 0.190458839 0.149069160 1.2098046
+x1      NCC    x 0.707802395 0.109281294 2.0295263
+z1      NCC    z 0.040903589 0.209925726 1.0417517
+x2 Prentice    x 0.623227407 0.114882370 1.8649373
+z2 Prentice    z 0.237574709 0.216999330 1.2681697
+x3  LinYing    x 0.621776979 0.112487611 1.8622343
+z3  LinYing    z 0.222084528 0.214588890 1.2486769
+x4 BorganII    x 0.725379711 0.091743473 2.0655153
+z4 BorganII    z 0.315465083 0.201371025 1.3708967
+    full      NCC Prentice BorganII 
+    2000      494      403      404 
+Prentice direct score -1.2700006e-08 -3.3614889e-11 IPW direct score 6.894485e-14 -2.4980018e-15 
+    designSE curvatureOnly
+x 0.11488237   0.069548485
+z 0.21699933   0.149118652
+           method  mean_beta          SD    mean_SE   coverage    MCSE_mean
+full         full 0.61428327 0.086411156 0.08217367 0.91666667 0.0078882233
+NCC           NCC 0.61343397 0.128876675 0.11397259 0.94166667 0.0117647770
+Prentice Prentice 0.63350085 0.137203380 0.12319386 0.92500000 0.0125248977
+  n_low n_high m_low m_high HR     p_high
+1    80     10     1      1  2 0.20000000
+2    80     20     1      1  2 0.33333333
+3    80     40     1      1  2 0.50000000
+4    80     80     1      1  2 0.66666667
+  s t HR Hdiff        risk
+1 2 6  2  0.04 0.076883654
+120 regenerated cohorts; no radiation data refit, no NCC re-use/calibration/full missing-covariate ML fitted.

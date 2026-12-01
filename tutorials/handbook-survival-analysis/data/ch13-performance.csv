@@ -1,0 +1,4 @@
+"method","variables","development_apparent_C","holdout_C","chosen_in_development"
+"Forward_AIC",10,0.83435546155599,0.769754579849838,FALSE
+"Forward_event_BIC",7,0.825458460593343,0.765163263434546,FALSE
+"Full16",16,0.83509375882719,0.770503131323526,TRUE

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · 成组序贯与确证性自适应设计</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/gsdesign.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">GS</span>
+    <span class="brand-text">成组序贯与确证性自适应设计<small>Group Sequential and Confirmatory Adaptive Designs in Clinical Trials — Wassmer &amp; Brannath (2e, 2025)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">{{PART}} · 第 {{NUM}} 讲</div>
+    <nav class="toc">{{TOC}}</nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">{{PART}}</div>
+      <h1>{{TITLE}}</h1>
+      <p class="subtitle">{{SUBTITLE}}</p>
+    </div>
+
+    {{BODY}}
+
+    <nav class="pager">
+      {{PREV}}
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      {{NEXT}}
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Gernot Wassmer、Werner Brannath，
+      <em>Group Sequential and Confirmatory Adaptive Designs in Clinical Trials</em>
+      （Springer Series in Pharmaceutical Statistics，第 2 版，2025；ISBN 978-3-031-89669-9）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是确证性临床试验中的重复显著性检验、成组序贯边界、
+      α/β 消耗函数、组合检验、条件错误函数、样本量重估、多重假设与自适应富集；
+      教程把<strong>作者观点、定理条件与教学补充</strong>分开标注。原书没有附受试者级数据；
+      模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

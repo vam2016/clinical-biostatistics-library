@@ -1,0 +1,38 @@
+  id time status      S_pseudo CIF1_pseudo RMST5_pseudo
+1  1    2      2  4.440892e-16   0.0000000     2.000000
+2  2    3      0  5.000000e-01   0.5000000     4.750000
+3  3    4      1 -1.666667e-01   1.1666667     3.750000
+4  4    5      1 -1.666667e-01   1.1666667     5.083333
+5  5    6      2  1.166667e+00  -0.1666667     5.083333
+6  6    7      0  1.166667e+00  -0.1666667     5.083333
+Full S,F1,RMST5: 0.4166667 0.4166667 4.291667 
+      parameter   estimate working_HW_SE
+time1     time1 -1.8115142    0.09130491
+time2     time2 -1.2841820    0.07990809
+time4     time4 -0.9086181    0.07747906
+x             x  0.6667357    0.09795451
+Score max: 2.273725e-10  convergence: 0  true beta=.6
+At5 p0,p1,ever recovery: 0.1737739 0.4891796 0.7081938  QAS10: 5.366976 
+CHECKS PASSED: exact leave-one-out vs survfit; complete-data indicators; pseudo mass; estimating equation.
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] survival_3.8-6
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0 Matrix_1.7-5   splines_4.6.0  grid_4.6.0     lattice_0.22-9

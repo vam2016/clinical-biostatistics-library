@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创新临床试验案例 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CS</span>
+    <span class="brand-text">创新临床试验案例<small>Case Studies in Innovative Clinical Trials — Broglio · Yu (eds., 2024)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Kristine Broglio · Binbing Yu（主编）· Chapman &amp; Hall/CRC Biostatistics Series · 2024</div>
+    <h1>创新临床试验案例<br>交互式学习教程</h1>
+    <p class="subtitle">预测概率、主方案、样本量重估、层级复合终点、数字工具、真实世界证据、BOIN——
+      方法只有落到真实试验的设计、执行与监管沟通里，才知道哪里会出问题。这本书用 <strong>16 个案例</strong>把方法放回现场。
+      共 17 讲，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">17<span class="unit"> 讲已完成</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">16 <span class="unit">章正文</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">46</div></div>
+    <div class="stat"><div class="label">已生成练习</div><div class="value" id="ex-count">173</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    这本书不是系统教材，而是案例集；讲义不强行统一 16 章的记号，每讲先回答「这个案例要解决什么问题、作者怎么做的、结果如何、经验教训是什么」。</p>
+    <p style="margin-bottom:0">它的定位可以压成一句话：
+    <strong>创新不是换一个统计量，而是在监管、运营与伦理约束下重新分配证据</strong>。
+    读每个案例时问三件事：它想省下什么（样本、时间、成本）？它把风险转移到了哪里（I 类错误、偏倚、解释难度）？监管与实施团队为此做了什么准备？</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem">00–16 讲全部生成（全书 16 章 + 规划）。每讲标为 <code>material_ready</code>：资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">17 讲速览、四条主线、16 个案例怎么读、页码偏移 +11、译本页码元信息错误与三处原书编号问题、R 环境与缺包对策，以及图 0.1「16 章的篇幅与四条主线」、图 0.2「印刷页 ↔ PDF 页换算器」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一段 · 总览与贝叶斯自适应（第 1–4 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-review-complex-innovative-trials.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">复杂创新试验研究进展综述</div>
+      <div class="road-desc">创新试验为什么出现；自适应与主方案、替代终点、RWD/RWE、AI/ML、去中心化与多样性；图 1.1 共享对照样本量、图 1.2 设计选择图</div></div>
+    </a>
+    <a class="road-row" href="02-anbl1531-bayesian.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">ANBL1531：COG 运用贝叶斯方法的经验</div>
+      <div class="road-desc">五臂伞式 Ⅲ 期；Gamma-指数模型与预测概率做期中监测与删臂；5%/90% 阈值、30/40/50% 事件门槛；图 2.1 EFS 情景、图 2.2 预测概率</div></div>
+    </a>
+    <a class="road-row" href="03-smart-behavioral.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">让慢性病管理的行为干预试验做到 SMART</div>
+      <div class="road-desc">两次随机化回答「先给什么、不响应再换什么」；CVD/Coping-Together 两项预试验；图 3.1 两阶段流程图、图 3.2 应答判定假阳性</div></div>
+    </a>
+    <a class="road-row" href="04-tulip2-hybrid.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">TULIP 2 主要终点的适应性调整</div>
+      <div class="road-desc">TULIP 1 失败后用 MUSE/TULIP1 外部信息重设计 TULIP 2；assurance 积分、bootstrap 先验、七种终点/人群组合；图 4.1 assurance、图 4.2 设计选择图</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二段 · 样本量重估与层级复合终点（第 5–7 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="05-unblinded-ssr.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">非盲样本量重新估计：一项案例研究</div>
+      <div class="road-desc">条件检验效能、反正态 p 值组合、信息分数权重与两阶段最终分析；表 5.1 决策地图、表 5.4 权重敏感性；图 5.1 CP、图 5.2 SSR 决策、图 5.3 权重</div></div>
+    </a>
+    <a class="road-row" href="06-ssr-two-test-treatments.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">确证性 Ⅲ 期试验的样本量重新估计：两种试验治疗与对照</div>
+      <div class="road-desc">两个试验治疗（高/低剂量）对对照；sTST/WASO、四种确证性范式与表 6.2 决策格；方法 1/2 加权、PA 门控、10,000 次模拟与 6.5 附录；图 6.1 希望区、图 6.2 决策地图、图 6.3 功效对比</div></div>
+    </a>
+    <a class="road-row" href="07-dare19-hierarchical-composite.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">COVID-19 中的层级复合终点：DARE-19</div>
+      <div class="road-desc">固定随访、成对比较、获胜概率/获胜优势/WR/NNT；ACTT-1 八类量表与应答者对照、表 7.3 的 816/874/826/850；DARE-19 五类 HCE、estimand、分层 Cox 与 WO 1.09（0.97–1.22）；附录 A 的 U 统计量、样本量、并列、分层/调整；图 7.1 序数 vs 应答、图 7.2 五类阶梯与 maraca、图 7.3 WO 功效/样本量</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第三段 · AI/ML、数字工具、替代终点与 RWE（第 8–12 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="08-deep-learning-statistics.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">深度学习构造统计量及其在自适应设计中的应用</div>
+      <div class="road-desc">两阶段 DNN：TS-DNN 学检验统计量、CV-DNN 学临界值；RABR 的 400 预热 + 400/40、表 8.1 的 DNN 83.0/92.4/97.2%，MUSEC 样本量重评估与表 8.2 的 87.4/91.3/93.8%、0.034 阈值；图 8.1 流程、图 8.2 柱状对比、图 8.3 校准</div></div>
+    </a>
+    <a class="road-row" href="09-bart-phase3-prediction.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">借助 BART 扩展纳入历史数据预测 Ⅲ 期结果</div>
+      <div class="road-desc">CoxBART：保留 PH、用树集成替代线性协变量；表 9.1 的 1.04/1.27 nuance 与 S1–S3；案例 281/69 对孪生、5000 后验样本、对照/治疗中位 12.2/22.0 个月（差 9.8、+80.3%）；图 9.1 树与划分、图 9.2 逐格对比、图 9.3 预测生存曲线</div></div>
+    </a>
+    <a class="road-row" href="10-digital-tools-review.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">释放临床试验中数字工具的力量：基于实施经验的数字测量考量系统综述</div>
+      <div class="road-desc">测量/终点（表征、误差、唯一性）；设备价值–可行性与数据流、本地监管与物流；估计目标/伴随事件、数字生物标志物与 eCOA、监管路径、去中心化矩阵、替代终点与伦理；图 10.1 准确 vs 精密、图 10.2 设备组合、图 10.3 去中心化矩阵</div></div>
+    </a>
+    <a class="road-row" href="11-surrogate-endpoints.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">临床开发中替代终点的使用</div>
+      <div class="road-desc">Prentice 定义与验证、加速批准；2-in-1 的 X/Y/Z 决策与 type I；MCP 公式与三种加权；延迟效应、亚组富集、平台试验；MM 2-in-1（X=3.157、阈值 2.206、CP 81.3%、227 事件、HR 0.749）、MM 亚组富集（CR 0.66→168 事件、HR 0.68）、NSCLC 剂量反转（C 240 事件、HR 0.62）；图 11.1 决策树、图 11.2 线性关系、图 11.3 MCP</div></div>
+    </a>
+    <a class="road-row" href="12-rwe-designs.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">利用真实世界证据的先进临床试验设计</div>
+      <div class="road-desc">平台 RWE 的多重合成对照与 DLBCL 案例（3454/961/282/235、配对 76/75/74、HR 0.553/0.418/0.467）；混合设计的条件性借用与中间结局辅助借用（HC/CC/CA、ASD 0.25/0.1、相关性决定 type I）；罕见血液病 HR 0.655→0.629/0.6141；图 12.1 匹配流程、图 12.2 借用决策、图 12.3 相关性</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第四段 · 安全、借用、BOIN 与运营（第 13–16 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="13-safety-monitoring.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">统计安全性监测案例研究</div>
+      <div class="road-desc">去铁胺 ICH（MTD 62 mg/kg/day、ARDS 6/21、iDEF 1.4%）与 ALIAS（434 例暂停）；表 13.1 七步、MedDRA/中央裁定、SAE/DSMB；表 13.3 贝叶斯后验（B 组 0.82→0.93→0.97）、SHINE 停止规则（CI 下限 >4%/RR >1）、MDE 与火山/森林/热图；图 13.1 后验监测、图 13.2 MDE、图 13.3 火山图</div></div>
+    </a>
+    <a class="road-row" href="14-dynamic-borrowing.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">贝叶斯动态借用信息与监管考量</div>
+      <div class="road-desc">drift 与动态折扣、power prior/MAP/层次模型、PS 借用；Cyberonics（30 例 4–11 岁）、Orsiro（BIOFLOW-V）、REBYOTA（99.1%）、COMIRNATY（VE 95%）、BENLYSTA（93 例/OR 1.5）与监管考量；图 14.1 漂移-借用、图 14.2 幂先验、图 14.3 案例地图</div></div>
+    </a>
+    <a class="road-row" href="15-boin.html">
+      <div class="road-num">15</div>
+      <div><div class="road-title">贝叶斯最优区间设计（BOIN）</div>
+      <div class="road-desc">剂量寻找的边界公式、剂量决策表与模拟；15.1–15.2、15.3–15.5 两单元；图 15.1 边界、图 15.2 表 15.11 交互、图 15.3 运行特性</div></div>
+    </a>
+    <a class="road-row" href="16-project-management.html">
+      <div class="road-num">16</div>
+      <div><div class="road-title">创新临床试验设计中的项目管理</div>
+      <div class="road-desc">PMBOK 第七版 12 原则如何落到创新试验设计；六项重点原则与三个案例速写、范围/干系人/沟通/复杂性/变更管理；图 16.1 原则地图、图 16.2 迭代时间线、图 16.3 干系人矩阵</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书没有受试者级数据，只有已发表试验的汇总结果与模拟设定。
+  教程的数字分三类：<strong>原书数据</strong>（逐格转录并复算，注明印刷页）、<strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、<strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。PDF 物理页 = 印刷页 + 11，全书恒定、章界不跳变；18 个章首/索引锚点已逐一核实，明细见 <code>progress.json</code>。
+  译本文件头标注的「原书第 A–B 页」是 PDF 物理页，不是印刷页；16 章的 pagemark 连续无缺页号，但公式、表格、图题仍需回英文 PDF 核对后才引用。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Kristine Broglio、Binbing Yu 主编，
+    <em>Case Studies in Innovative Clinical Trials</em>（Chapman &amp; Hall/CRC Biostatistics Series，2024）编写。
+    中文讲解、交互图与练习为教学增补。原书是两位主编组织的案例集：每一章用一个真实试验或真实开发问题，
+    说明方法在监管、运营与伦理约束下怎样落地。教程把<strong>作者观点、领域共识与监管要求</strong>分开标注；
+    案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("cs-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("cs-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

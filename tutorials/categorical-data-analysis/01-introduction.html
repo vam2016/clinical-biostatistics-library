@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　引言：分类数据与比例推断 · 分类数据分析精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/chart.js"></script>
+<script defer src="assets/categorical.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">π</span>
+    <span class="brand-text">分类数据分析<small>An Introduction to Categorical Data Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">I · 概率与推断 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-分类反应数据-先决定你在回答什么">1.1 分类反应数据：先决定你在回答什么</a><a class="toc-l3" href="#1-1-1-反应变量与解释变量">1.1.1 反应变量与解释变量</a><a class="toc-l3" href="#1-1-2-二元-名义与有序-编码不会改变测量尺度">1.1.2 二元、名义与有序：编码不会改变测量尺度</a><a class="toc-l3" href="#1-1-3-本书主线-独立数据-再到相关数据">1.1.3 本书主线：独立数据，再到相关数据</a><a class="toc-l2" href="#1-2-分类数据的概率分布">1.2 分类数据的概率分布</a><a class="toc-l3" href="#1-2-1-从伯努利试验到二项分布">1.2.1 从伯努利试验到二项分布</a><a class="toc-l3" href="#1-2-2-多项分布-计数和固定-维度减少">1.2.2 多项分布：计数和固定，维度减少</a><a class="toc-l2" href="#1-3-一个比例的统计推断">1.3 一个比例的统计推断</a><a class="toc-l3" href="#1-3-1-数据概率与似然-同一个式子-不同的提问">1.3.1 数据概率与似然：同一个式子，不同的提问</a><a class="toc-l3" href="#1-3-2-得分检验-在原假设的世界中衡量偏离">1.3.2 得分检验：在原假设的世界中衡量偏离</a><a class="toc-l3" href="#1-3-3-原书-gss-案例-数值很精确-解释仍有范围">1.3.3 原书 GSS 案例：数值很精确，解释仍有范围</a><a class="toc-l3" href="#1-3-4-wald-区间-为什么好记-也为什么危险">1.3.4 Wald 区间：为什么好记，也为什么危险</a><a class="toc-l3" href="#1-3-5-从检验反演出-wilson-得分区间">1.3.5 从检验反演出 Wilson 得分区间</a><a class="toc-l2" href="#1-4-离散数据推断-三种渐近方法与小样本方法">1.4 离散数据推断：三种渐近方法与小样本方法</a><a class="toc-l3" href="#1-4-1-wald-得分与似然比看的是哪一处">1.4.1 Wald、得分与似然比看的是哪一处？</a><a class="toc-l3" href="#1-4-2-贯穿案例-10-次中-9-次成功">1.4.2 贯穿案例：10 次中 9 次成功</a><a class="toc-l3" href="#1-4-3-精确二项检验与-mid-p">1.4.3 精确二项检验与 mid P</a><a class="toc-l3" href="#1-4-4-教学补充-覆盖率是方法的长期表现">1.4.4 教学补充：覆盖率是方法的长期表现</a><a class="toc-l2" href="#1-5-比例的贝叶斯推断">1.5 比例的贝叶斯推断</a><a class="toc-l3" href="#1-5-1-从给定参数的数据概率-到给定数据的参数概率">1.5.1 从给定参数的数据概率，到给定数据的参数概率</a><a class="toc-l3" href="#1-5-2-beta-先验与二项似然的共轭更新">1.5.2 Beta 先验与二项似然的共轭更新</a><a class="toc-l3" href="#1-5-3-再访-gss-数值相近不等于解释相同">1.5.3 再访 GSS：数值相近不等于解释相同</a><a class="toc-l3" href="#1-5-4-其他先验-知道扩展方向-不混淆模型层次">1.5.4 其他先验：知道扩展方向，不混淆模型层次</a><a class="toc-l2" href="#1-6-用-r-实施分析与选择方法">1.6 用 R 实施分析与选择方法</a><a class="toc-l3" href="#1-6-1-数据结构与可复算的输入">1.6.1 数据结构与可复算的输入</a><a class="toc-l3" href="#1-6-2-各函数分别在做什么">1.6.2 各函数分别在做什么</a><a class="toc-l3" href="#1-6-3-方法选择-先问需要什么保证">1.6.3 方法选择：先问需要什么保证</a><a class="toc-l2" href="#完整案例-把-9-10-写成一份可审阅的分析">完整案例：把 9/10 写成一份可审阅的分析</a><a class="toc-l3" href="#迁移一-配对偏好为什么也能用单比例">迁移一：配对偏好为什么也能用单比例？</a><a class="toc-l3" href="#迁移二-直到首次事件才停止-不再是固定-n-的二项计数">迁移二：直到首次事件才停止，不再是固定 n 的二项计数</a><a class="toc-l2" href="#练习-先写自己的解释-再展开答案">练习：先写自己的解释，再展开答案</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点-错误来自哪一层">易错点：错误来自哪一层</a><a class="toc-l2" href="#复习验收">复习验收</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content" id="main-content">
+    <div class="chapter-head">
+      <div class="eyebrow">I · 概率与推断</div>
+      <h1>第 1 章　引言：分类数据与比例推断</h1>
+      <p class="subtitle">从数据生成机制出发，理解估计、区间、检验与贝叶斯更新。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>读完本章，你应该能够：</p>
+<ol>
+<li>从研究问题中区分反应变量与解释变量，并判断二元、名义、有序尺度。</li>
+<li>把个体的 0/1 反应、成功总数与样本比例联系起来，列明二项模型的条件。</li>
+<li>计算二项概率、均值、标准差与样本比例的标准误，解释正态近似的边界。</li>
+<li>写出多项概率模型，说明为什么独立个体并不意味着各类别计数独立。</li>
+<li>区分数据概率、似然、参数后验概率，说明 MLE 的含义及边界估计的局限。</li>
+<li>从原假设标准误推出得分检验，从检验反演理解 Wilson 区间。</li>
+<li>对比 Wald、得分与似然比推断，识别小样本和边界失效。</li>
+<li>手算普通精确 P 值与 mid P 值，解释离散性、保守性及错误率权衡。</li>
+<li>推导 Beta–二项共轭更新，区分置信区间与可信区间的概率对象。</li>
+<li>用 R 复算案例，并把数值、分析条件、研究范围写成可审阅的统计结论。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>你需要会看均值、方差、标准差，知道概率总和为 1，并了解原假设、显著性水平与置信区间。微积分只出现在可折叠的推导中，不影响主线阅读。</p>
+<p><strong>三分钟补充。</strong> 随机变量是观测前取值未定的量；观测后得到的是一个具体数。参数描述假定总体或生成机制，统计量由样本算出。标准差描述个体或计数的波动，标准误描述估计量在重复抽样中的波动。Ⅰ类错误是在原假设为真时拒绝它；Ⅱ类错误是在指定备择为真时未拒绝原假设。</p>
+<p>本章使用 $Y$ 表示成功总数，$y$ 表示实际成功数，$\pi$ 表示总体成功概率，$\hat\pi=Y/n$ 表示估计量；代入数据后同一符号也表示估计值。$\pi_0$ 是待检验的原假设值。记似然为 $\mathcal L$、对数似然为 $\ell=\log\mathcal L$；原书的对应符号是 $\ell$ 和 $L$，两套记号含义一致。$z=z_{\alpha/2}$ 指标准正态右尾概率为 $\alpha/2$ 的临界值，95% 区间使用约 1.96。</p>
+<blockquote>
+<p><strong>学习定位。</strong> 本章对应原书 1.1–1.6 节及章末习题，印刷页 1–24（PDF 物理页 16–39）。建议分六次学习：数据与分布 → 似然 → 比例区间 → 三类检验 → 离散推断 → 贝叶斯与 R。原书带星号的内容也纳入本课。正文以中文重新讲解；「教学补充」标出推导、边界或职业实践上的延伸。</p>
+</blockquote>
+<hr />
+<h2 id="1-1-分类反应数据-先决定你在回答什么">1.1 分类反应数据：先决定你在回答什么</h2>
+<h3 id="1-1-1-反应变量与解释变量">1.1.1 反应变量与解释变量</h3>
+<p>假设研究问题是「年龄、治疗方案与 12 周时是否缓解有关吗？」反应变量是是否缓解，解释变量包括年龄和治疗方案。反应的二元性质决定了我们需要描述一个概率，而年龄仍可作为连续解释变量。<strong>分类数据分析并不要求所有变量都是分类变量。</strong></p>
+<p>「因变量／自变量」是常见名称，但“自变量”并不表示各解释变量相互独立，也不表示它对反应有因果作用。同一数据表中，哪一列是反应取决于研究问题。例如，预测治疗选择与评价治疗反应可以采用不同的反应变量。</p>
+<p><strong>教学补充：统计分析起点。</strong> 先写清分析单位、事件定义、时间点、目标人群及分母，再选方法。若 100 名入组者只有 80 名有结局，$y/80$ 描述的是有结局者的比例；除非有额外假设，不能直接当作所有入组者或目标人群的成功概率。类别必须互斥且覆盖所有允许结果；缺失值的处理要另行明确。</p>
+<h3 id="1-1-2-二元-名义与有序-编码不会改变测量尺度">1.1.2 二元、名义与有序：编码不会改变测量尺度</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>临床或统计例子</th>
+  <th>保留的信息</th>
+  <th>应避免的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>二元 binary</td>
+  <td>缓解／未缓解；发生／未发生不良事件</td>
+  <td>两类概率，一个自由参数</td>
+  <td>把“成功”误当有益结果；把未知结局编码成 0</td>
+</tr>
+<tr>
+  <td>名义 nominal</td>
+  <td>病原体类型、血型、治疗选择</td>
+  <td>类别不同，无自然高低</td>
+  <td>把 1/2/3 的代码当等距连续数值</td>
+</tr>
+<tr>
+  <td>有序 ordinal</td>
+  <td>无、轻、中、重；疾病分期</td>
+  <td>类别顺序有意义，间距未必相等</td>
+  <td>假定“中→重”的差异等同于“无→轻”</td>
+</tr>
+</tbody>
+</table></div>
+<p>二元中的“成功”只是被指定为 1 的那类，完全可以指不良事件。换成相反编码会把 $\pi$ 变为 $1-\pi$，也会改变有方向的解释，因此报告必须说明编码。</p>
+<p>名义模型应在类别重新排列时保持实质结论一致；回归中换参照组会改变系数的写法，却不应改变拟合概率。有序方法利用次序，可能比完全忽略顺序更有效率，但它也会附加有关趋势或累积关系的结构。不能因为有序变量能用数字编码，就自动认为它是连续变量。</p>
+<p><strong>计数与分类的关系。</strong> 某人的子女数是一个定量计数；一组人的“有／无子女”是二元反应；按子女数分组后的频数表则可以作为分类计数。分组会改变可利用的信息。本书也包括计数模型，后续在 GLM 与对数线性模型中展开。</p>
+<h3 id="1-1-3-本书主线-独立数据-再到相关数据">1.1.3 本书主线：独立数据，再到相关数据</h3>
+<p>原书第 1–2 章建立比例与列联表推断；第 3 章用 GLM 统一普通回归、二元与计数模型；第 4–5 章集中讲 logistic 回归；第 6 章处理多分类反应；第 7 章分析计数与联合关联结构。第 8–10 章依次处理配对、边际模型和随机效应，第 11 章进入分类、平滑及正则化，第 12 章回顾历史。</p>
+<p><strong>作者的教学立场。</strong> 原书强调通过模型统一理解方法，尤其重视 logistic 回归。第 1–7 章的主要分析以独立观测为基础；同一患者的重复测量、医院内聚类或匹配数据，需要第 8–10 章的扩展。此时问题首先是依赖结构，单纯增加行数不能增加同样多的独立信息。</p>
+<h2 id="1-2-分类数据的概率分布">1.2 分类数据的概率分布</h2>
+<h3 id="1-2-1-从伯努利试验到二项分布">1.2.1 从伯努利试验到二项分布</h3>
+<p>令个体反应 $X_i\in\{0,1\}$，$P(X_i=1)=\pi$。若固定 $n$，并且 $X_1,\ldots,X_n$ 相互独立、成功概率相同，则成功总数</p>
+<div class="formula">$$Y=\sum_{i=1}^n X_i\sim\operatorname{Bin}(n,\pi).$$</div>
+<p>为什么仅凭「有两个结局」还不够？因为二元反应只是个体尺度，二项分布还规定了这些反应如何共同生成。相同患者的两次测量可能相关；病情严重程度不同可能带来不同成功概率；观察到第 10 个成功才停止则没有固定总例数。</p>
+<p><strong>教学补充：常见失效机制。</strong> 若个体相互独立但概率分别为 $\pi_i$，总数一般服从 Poisson–binomial，而非共同参数的二项分布；若来自共享环境的正相关，二项方差往往低估真实波动。有限总体不放回抽样在抽样比例不可忽略时，需要考虑超几何结构或有限总体修正。这些问题不能靠选择一个“精确检验”自动消除。</p>
+<p>原书公式 (1.1) 是：</p>
+<div class="formula">$$P(Y=y)=\binom ny\pi^y(1-\pi)^{n-y},\qquad y=0,1,\ldots,n.\tag{1.1}$$</div>
+<p>某一个具体排列（例如前 6 人成功、后 4 人失败）的概率是 $\pi^6(1-\pi)^4$。观察到“总共 6 次成功”包含 $\binom{10}{6}$ 种互斥排列，所以需要乘组合数。二项概率是<strong>计数事件</strong>的概率，不是某个既定顺序的概率。</p>
+<p>原书用 10 道五选一试题的随机猜测作例子，$n=10,\pi=.2$：</p>
+<div class="formula">$$P(Y=0)=.8^{10}=.107374,\qquad P(Y=1)=10(.2)(.8)^9=.268435.$$</div>
+<p>均值与方差来自独立伯努利变量的和：</p>
+<div class="formula">$$E(Y)=n\pi,\qquad \operatorname{Var}(Y)=n\pi(1-\pi),\qquad \operatorname{SD}(Y)=\sqrt{n\pi(1-\pi)}.$$</div>
+<p>$n=10,\pi=.2$ 时均值为 2，标准差约 1.265；$\pi=.8$ 时均值为 8，标准差相同。$\pi=.5$ 时分布对称；$\pi=.2$ 与 $.8$ 的分布互为左右镜像。</p>
+<p><div class="viz" id="viz-binomial" data-viz>
+<div class="viz-head"><p class="viz-title">实验 1 · 二项分布的形状与事件概率</p><p class="viz-sub">原书表 1.1 的概率模型；滑块产生教学参数。先固定 n=10，依次比较 π=.2、.5、.8。</p></div>
+<div class="viz-body"><div class="viz-controls">
+<div class="ctl"><label for="bin-n">试验数 n <output id="bin-n-out"></output></label><input id="bin-n" type="range" min="2" max="60" step="1" value="10"></div>
+<div class="ctl"><label for="bin-p">成功概率 π <output id="bin-p-out"></output></label><input id="bin-p" type="range" min="0.01" max="0.99" step="0.01" value="0.2"></div>
+<div class="ctl"><label for="bin-k">关注的成功数 y <output id="bin-k-out"></output></label><input id="bin-k" type="range" min="0" max="10" step="1" value="1"></div></div>
+<div id="bin-plot"></div><div class="viz-readout" id="bin-read" aria-live="polite"></div></div></div>
+</p>
+<p><strong>怎么解释图。</strong> 固定 $\pi$ 增大 $n$，成功总数的标准差变大，但比例 $Y/n$ 的标准误变小。把「总数更分散」和「比例估计更精确」混为一谈，是读二项模型时常见的第一处错误。</p>
+<p><strong>正态近似。</strong> 原书给出经验条件 $n\pi$ 与 $n(1-\pi)$ 都至少约为 5。它提示两类事件都需要足够的期望数，不能只看总 $n$。这是经验规则，不是保证尾概率足够精确的定理；极端尾部和边界参数可能需要更谨慎。检验时应检查原假设下的期望数 $n\pi_0$ 与 $n(1-\pi_0)$；区间推断面对未知参数，不能机械地仅以观测数判断所有端点都可靠。</p>
+<h3 id="1-2-2-多项分布-计数和固定-维度减少">1.2.2 多项分布：计数和固定，维度减少</h3>
+<p>若每个独立个体有 $c$ 个互斥且穷尽的类别，类别概率为 $\pi_1,\ldots,\pi_c$，且所有个体共享同一个概率向量，则</p>
+<div class="formula">$$(Y_1,\ldots,Y_c)\sim\operatorname{Multinomial}(n;\pi_1,\ldots,\pi_c),\qquad \sum_j\pi_j=1.$$</div>
+<div class="formula">$$P(Y_1=y_1,\ldots,Y_c=y_c)=\frac{n!}{\prod_j y_j!}\prod_j\pi_j^{y_j},\qquad \sum_j y_j=n.$$</div>
+<p>二项是 $c=2$ 的特例。每个 $Y_j$ 单独看都服从 $\operatorname{Bin}(n,\pi_j)$，但不能把它们作为独立二项变量相乘来表示联合分布。因为一个类别多了，在固定 $n$ 下，其他类别可分到的人数就少了。</p>
+<p><strong>教学补充：联合结构。</strong></p>
+<div class="formula">$$E(Y_j)=n\pi_j,\quad \operatorname{Var}(Y_j)=n\pi_j(1-\pi_j),\quad \operatorname{Cov}(Y_j,Y_k)=-n\pi_j\pi_k\quad(j\ne k).$$</div>
+<p>$n=100,\boldsymbol\pi=(.2,.3,.5)$ 时，期望计数为 $(20,30,50)$，$\operatorname{Cov}(Y_1,Y_2)=-6$。<strong>独立的是不同个体，负相关的是同一样本中的不同类别计数。</strong> 知道前 $c-1$ 个计数，就知道最后一个；同样，只有 $c-1$ 个自由概率参数。这为下一章列联表的自由度打基础。</p>
+<p><div class="viz" id="viz-multinomial" data-viz>
+<div class="viz-head"><p class="viz-title">实验 2 · 多项概率必须一起移动</p><p class="viz-sub">教学构造的三分类反应，n=100。先预测：A 的概率增加时，B、C 能否保持不变？</p></div>
+<div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="multi-p">A 的概率 <output id="multi-p-out"></output></label><input id="multi-p" type="range" min=".01" max=".98" step=".01" value=".2"></div><div class="ctl"><label for="multi-r">剩余概率分给 B 的比例 <output id="multi-r-out"></output></label><input id="multi-r" type="range" min=".01" max=".99" step=".005" value=".375"></div></div><div id="multi-plot"></div><div class="viz-readout" id="multi-read" aria-live="polite"></div></div></div>
+</p>
+<h2 id="1-3-一个比例的统计推断">1.3 一个比例的统计推断</h2>
+<h3 id="1-3-1-数据概率与似然-同一个式子-不同的提问">1.3.1 数据概率与似然：同一个式子，不同的提问</h3>
+<p>观察前固定 $\pi$、让 $Y$ 变化，公式 (1.1) 是概率分布，遍历 $y=0,\ldots,n$ 的和为 1。观察到 $y$ 后固定数据、让 $\pi$ 变化，同一式子成为似然函数：</p>
+<div class="formula">$$\mathcal L(\pi;y)=\binom ny\pi^y(1-\pi)^{n-y},\qquad 0\le\pi\le1.$$</div>
+<p>似然比较的是不同参数值对<strong>同一份数据</strong>的相对支持。它不是参数概率分布，不要求在 $\pi$ 上积分为 1，也不直接给出 $P(\pi&gt;.5\mid y)$。把似然曲线缩放不会改变最大值位置或似然比。</p>
+<p>极大似然估计 MLE 选择使 $\mathcal L$ 最大的参数。二项模型中：</p>
+<div class="formula">$$\hat\pi=\frac yn.$$</div>
+<p>$y=6,n=10$ 的 MLE 是 $.6$；$y=0,n=10$ 的似然是 $(1-\pi)^{10}$，在 0 处最大。但“最支持的参数值是 0”不等于“总体中该事件绝不会发生”。小样本中，许多正的 $\pi$ 仍与零事件数据相容。</p>
+<details><summary>教学补充：用微积分推导 MLE，并处理边界</summary><div>
+<p>去掉与参数无关的组合数，对数似然为 $\ell(\pi)=C+y\log\pi+(n-y)\log(1-\pi)$。内部解满足 $\ell'(\pi)=y/\pi-(n-y)/(1-\pi)=0$，所以 $\hat\pi=y/n$。当 $0\lt y\lt n$ 时，二阶导数为 $-y/\pi^2-(n-y)/(1-\pi)^2\lt0$，解是唯一最大值。</p>
+<p>当 y=0 或 y=n 时，不能照搬内部导数等于零的步骤；直接考察单调性，在边界取得最大值。多项模型在总和为 1 的约束下同样得到 $\hat\pi_j=y_j/n$。</p>
+</div></details>
+
+<p>如果把个体成功编码为 1、失败编码为 0，则比例就是样本均值：$\hat\pi=\bar X$。因此，在独立同分布模型下，大数定律说明它随 $n$ 增大趋近于 $\pi$；中心极限定理解释其大样本正态近似。</p>
+<div class="formula">$$E(\hat\pi)=\pi,\qquad \operatorname{Var}(\hat\pi)=\frac{\pi(1-\pi)}n,\qquad \operatorname{SE}(\hat\pi)=\sqrt{\frac{\pi(1-\pi)}n}.$$</div>
+<p><strong>估计量与估计值。</strong> 重复抽样之前 $Y/n$ 是随机变量；得到样本后 $9/10=.9$ 是一个固定数。标准误属于前一种重复抽样分布。MLE 的良好大样本性质需要可识别性、内部参数和其他正则条件；不能把这些性质无条件推广到小样本边界。</p>
+<p><div class="viz" id="viz-likelihood" data-viz><div class="viz-head"><p class="viz-title">实验 3 · 固定数据，移动参数</p><p class="viz-sub">二项教学构造，可重现原书图 1.1 的 0/10 与 6/10。试把 n 从 10 增到 50，并保持相近样本比例。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="like-n">样本量 n <output id="like-n-out"></output></label><input id="like-n" type="range" min="2" max="80" step="1" value="10"></div><div class="ctl"><label for="like-y">成功数 y <output id="like-y-out"></output></label><input id="like-y" type="range" min="0" max="10" step="1" value="6"></div></div><div id="like-plot"></div><div class="viz-readout" id="like-read" aria-live="polite"></div></div></div>
+</p>
+<p>横轴是参数，不是未来的成功数。样本量增大后曲线通常更尖，意味着对参数的辨别力增强；峰值高度已标准化，不能用峰有多高比较两份不同数据的信息量。虚线阈值对应本章稍后介绍的渐近似然比区间，仍不是一个后验概率阈值。</p>
+<h3 id="1-3-2-得分检验-在原假设的世界中衡量偏离">1.3.2 得分检验：在原假设的世界中衡量偏离</h3>
+<p>检验 $H_0:\pi=\pi_0$。若它为真，比例的标准误应在 $\pi_0$ 处计算：</p>
+<div class="formula">$$SE_0=\sqrt{\frac{\pi_0(1-\pi_0)}n},\qquad z_S=\frac{\hat\pi-\pi_0}{SE_0}.\tag{1.2}$$</div>
+<p>它回答「观测比例离原假设值有多少个原假设标准误」。当二项的正态近似适当、$0&lt;\pi_0&lt;1$ 时，$z_S$ 在 $H_0$ 下近似 $N(0,1)$。双侧 P 值为 $2[1-\Phi(|z_S|)]$；向大方向的单侧 P 值为 $1-\Phi(z_S)$；向小方向为 $\Phi(z_S)$。</p>
+<p><strong>为什么分母不用观测比例？</strong> 因为检验正在询问原假设能否解释数据，分母首先应描述原假设下的波动。换成观测比例就得到另一个方法——Wald 检验，小样本时两者可以相差很大。</p>
+<p><strong>P 值的概率对象。</strong> P 值是在 $H_0$ 及抽样模型成立时，得到至少同样不利于 $H_0$ 的统计量的概率；它不是 $H_0$ 为真的概率，也不是未来治疗失败的概率。单侧方向应由研究问题预先决定，不能看完正负号后选择能给出更小 P 值的方向。</p>
+<h3 id="1-3-3-原书-gss-案例-数值很精确-解释仍有范围">1.3.3 原书 GSS 案例：数值很精确，解释仍有范围</h3>
+<p>原书使用 2016 年调查的一个特定问题：当孕妇「因任何理由」希望获得合法堕胎时，受访者是否支持。1810 名回答者中 837 人回答是、973 人回答否。这里仅把这些<strong>历史教材数据</strong>作为简单二项分析例子，不将其解释为当下民意。</p>
+<div class="formula">$$\hat\pi=\frac{837}{1810}=.462431,\quad SE_0=\sqrt{.5(.5)/1810}=.011752,$$</div>
+<div class="formula">$$z_S=\frac{.462431-.5}{.011752}=-3.19668,\qquad P_{\text{双侧}}\approx.001390.$$</div>
+<p>在本章模型下，对该问题回答“是”的总体比例低于 .5 的证据很强。但差异的量级是低于 .5 约 <strong>3.76 个百分点</strong>，P 值本身不表达这一量级。题目措辞尤其重要：这一问题的回答不能等同于受访者对所有情形的态度。</p>
+<p><strong>教学补充：复杂抽样限制。</strong> 原书在这里采用近似简单随机抽样的教学处理；实际调查的多阶段设计、抽样权重、非应答和设计效应，应在真实数据分析中结合设计信息处理。把原书汇总数代入二项公式能够复现教材计算，但不足以替代完整的调查统计分析。统计显著性不会消除代表性偏差。</p>
+<h3 id="1-3-4-wald-区间-为什么好记-也为什么危险">1.3.4 Wald 区间：为什么好记，也为什么危险</h3>
+<p>用样本比例代入真标准误得到</p>
+<div class="formula">$$\widehat{SE}=\sqrt{\frac{\hat\pi(1-\hat\pi)}n}.$$</div>
+<p>最熟悉的近似区间是原书公式 (1.3)：</p>
+<div class="formula">$$\hat\pi\pm z_{\alpha/2}\widehat{SE}.\tag{1.3}$$</div>
+<p>这是 Wald 区间。它围绕 MLE 对称，把标准误当作已较稳定的量。GSS 例子的 95% Wald 区间约为 $(.439462,.485400)$。样本量大、比例远离边界时，这个近似可以工作得不错。</p>
+<p>但 $9/10$ 的标准误只有 $.094868$，Wald 区间为 $(.714061,1.085939)$，超过概率允许的上界。若 $10/10$，代入标准误为 0，区间退化为 $(1,1)$；若 $0/10$，则为 $(0,0)$。这些结果把「样本里没看到不确定性」误当成「总体参数没有不确定性」。</p>
+<p>把上限截到 1 只能让显示值合法，<strong>不能修复覆盖率不足</strong>。选择更合适的区间方法，比修剪一个差区间更重要。</p>
+<h3 id="1-3-5-从检验反演出-wilson-得分区间">1.3.5 从检验反演出 Wilson 得分区间</h3>
+<p>一个区间可以定义为「所有尚未被相应检验拒绝的参数值」。给定观测 $\hat\pi$，逐个检验 $\pi_0$，保留满足</p>
+<div class="formula">$$\frac{(\hat\pi-\pi_0)^2}{\pi_0(1-\pi_0)/n}\le z^2$$</div>
+<p>的参数值，便得到 Wilson 得分区间。重点在于：对每个候选值，用它自己的原假设标准误；这会自然产生不以 $\hat\pi$ 为中心的区间。</p>
+<p><strong>教学补充：显式公式。</strong> 把不等式整理为关于 $\pi_0$ 的二次不等式：</p>
+<div class="formula">$$(n+z^2)\pi_0^2-(2n\hat\pi+z^2)\pi_0+n\hat\pi^2\le0.$$</div>
+<p>两根之间就是区间。可写成</p>
+<div class="formula">$$c_W=\frac{\hat\pi+z^2/(2n)}{1+z^2/n},\qquad h_W=\frac{z}{1+z^2/n}\sqrt{\frac{\hat\pi(1-\hat\pi)}n+\frac{z^2}{4n^2}},\qquad [c_W-h_W,c_W+h_W].$$</div>
+<p>$9/10$ 的 95% Wilson 区间为 $(.595850,.982124)$。下限约 .596 的含义是：把该值代入得分检验，观测比例正好离它约 1.96 个原假设标准误。$10/10$ 的区间为 $(.722467,1)$，承认尚存在明显不确定性。Wilson 一般比 Wald 稳健，但也不是对所有 $n,\pi$ 都保证至少 95% 覆盖的精确方法。</p>
+<p><strong>Agresti–Coull 调整。</strong> 另一个办法先增加伪计数，再使用 Wald 形状的公式。一般置信水平下令</p>
+<div class="formula">$$\widetilde n=n+z^2,\qquad \widetilde\pi=\frac{y+z^2/2}{n+z^2},\qquad \widetilde\pi\pm z\sqrt{\frac{\widetilde\pi(1-\widetilde\pi)}{\widetilde n}}.$$</div>
+<p>95% 时 $z^2\approx3.84$，于是近似为「加 2 次成功、加 2 次失败」。这只是计算调整，没有真的多观察 4 人。一般公式不应在 90% 或 99% 时仍机械“加四”。其中心与 Wilson 相同，宽度一般略大，越界时按参数范围截断。$10/10$ 用一般公式得到约 $(.679113,1)$；用加四近似则约 $(.674,1)$。</p>
+<h2 id="1-4-离散数据推断-三种渐近方法与小样本方法">1.4 离散数据推断：三种渐近方法与小样本方法</h2>
+<h3 id="1-4-1-wald-得分与似然比看的是哪一处">1.4.1 Wald、得分与似然比看的是哪一处？</h3>
+<p>对一般参数 $\beta$ 检验 $H_0:\beta=\beta_0$，三类方法的关注点不同。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>它比较什么</th>
+  <th>二项模型中的量</th>
+  <th>主要局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Wald</td>
+  <td>估计值到原假设的距离，以估计值处标准误缩放</td>
+  <td>$(\hat\pi-\pi_0)/\widehat{SE}$</td>
+  <td>小样本和边界时标准误差，区间可能越界</td>
+</tr>
+<tr>
+  <td>Score 得分</td>
+  <td>原假设附近数据推动参数变化的程度</td>
+  <td>$(\hat\pi-\pi_0)/SE_0$</td>
+  <td>正态／卡方标定仍是渐近近似</td>
+</tr>
+<tr>
+  <td>Likelihood ratio 似然比</td>
+  <td>限制为原假设后，最大拟合程度损失多少</td>
+  <td>$G^2=2\{\ell(\hat\pi)-\ell(\pi_0)\}$</td>
+  <td>小样本或正则条件失效时，卡方近似也可能不准</td>
+</tr>
+</tbody>
+</table></div>
+<p>原假设约束下的最大似然不会高于不加约束时，因此 $G^2\ge0$。单个内部参数、可识别模型及相应正则条件下，三者的平方型统计量在 $H_0$ 下渐近服从 $\chi^2_1$。标准正态两尾概率等于其平方对应的 $\chi^2_1$ 右尾概率：</p>
+<div class="formula">$$P(|Z|&gt;1.96)=P(\chi^2_1&gt;1.96^2)\approx.05.$$</div>
+<p>二项似然比可以直接写成</p>
+<div class="formula">$$G^2=2\left[y\log\frac{\hat\pi}{\pi_0}+(n-y)\log\frac{1-\hat\pi}{1-\pi_0}\right].$$</div>
+<p>对计数为零的项使用连续极限 $0\log0=0$。这处理了计算端点，但<strong>没有保证端点下的渐近分布也有效</strong>。用似然比检验反演的 95% 区间为</p>
+<div class="formula">$$\left\{\pi_0:2[\ell(\hat\pi)-\ell(\pi_0)]\le3.841459\right\}.$$</div>
+<p><strong>教学补充：等价的范围。</strong> 在适当正则条件下三种方法渐近等价；当对数似然恰为参数的二次函数（例如方差已知的正态均值模型）时，它们可以完全相同。对于还要估计误差方差的普通回归，有限样本中常用的 $t/F$ 标定与渐近 LR 标定应区别对待，不能把“都叫回归”理解为任何情况下三个软件 P 值都相同。</p>
+<h3 id="1-4-2-贯穿案例-10-次中-9-次成功">1.4.2 贯穿案例：10 次中 9 次成功</h3>
+<p>这是<strong>原书用于示范的玩具临床试验</strong>，不是一项真实有效性研究。检验 $H_0:\pi=.5$，双侧备择为 $\pi\ne.5$。</p>
+<ul>
+<li>Wald：$\widehat{SE}=\sqrt{.9(.1)/10}=.094868$，$z_W=4.21637$，$z_W^2=17.7778$，近似 $P=.0000248$。</li>
+<li>得分：$SE_0=\sqrt{.5(.5)/10}=.158114$，$z_S=2.52982$，$z_S^2=6.4$，近似 $P=.011412$。</li>
+<li>似然比：$\mathcal L(.5)=10(.5)^{10}=.009765625$，$\mathcal L(.9)=10(.9)^9(.1)=.387420489$，$G^2=7.361284$，近似 $P=.006664$。</li>
+</ul>
+<p>Wald 在接近 1 的估计值处算出的标准误很小，因此给出最夸张的统计量。这种分歧提醒我们检查近似，而不是在三种结果里挑最小的 P 值。当前原假设下两类期望计数都是 5，也说明「达到经验阈值」不等于每种方法的尾概率都已足够准确。</p>
+<p><div class="viz" id="viz-intervals" data-viz><div class="viz-head"><p class="viz-title">实验 4 · 同一份数据，六种区间</p><p class="viz-sub">默认重现原书玩具例子 9/10；其余参数为教学构造。所有区间固定为双侧 95%。先比较 y=8、9、10。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="ci-n">样本量 n <output id="ci-n-out"></output></label><input id="ci-n" type="range" min="2" max="80" step="1" value="10"></div><div class="ctl"><label for="ci-y">成功数 y <output id="ci-y-out"></output></label><input id="ci-y" type="range" min="0" max="10" step="1" value="9"></div><div class="ctl"><label for="ci-p0">检验值 π₀ <output id="ci-p0-out"></output></label><input id="ci-p0" type="range" min=".05" max=".95" step=".01" value=".5"></div></div><div id="ci-plot"></div><div class="viz-readout" id="ci-read" aria-live="polite"></div></div></div>
+</p>
+<p><strong>观察任务。</strong> $y=8,n=10$ 时，Wald 双侧 $P\approx.0177$，得分约 $.0578$，LR 约 $.0496$，普通双侧精确检验约 $.1094$。结论可以跨越 .05。应预先定义分析方法，并解释证据不确定性；不能按显著与否倒推选法。实验中的 CP 区间和 mid P 区间在下一节解释。</p>
+<h3 id="1-4-3-精确二项检验与-mid-p">1.4.3 精确二项检验与 mid P</h3>
+<p><strong>先从一个方向开始。</strong> 如果事先要检验 $H_a:\pi&gt;.5$，观测到 $y=9,n=10$，普通单侧精确 P 值直接用原假设二项分布计算：</p>
+<div class="formula">$$P_{\text{exact},+}=P_{.5}(Y\ge9)=\frac{10+1}{1024}=.0107421875.$$</div>
+<p>不需要把成功数替换成正态变量。对 $\pi_0=.5$ 的对称原假设，这个例子的双侧精确 P 值为 $P(Y\ge9\ \text{或}\ Y\le1)=.021484375$。</p>
+<p><strong>双侧不是唯一一种“更极端”。</strong> 常见定义包括两倍较小单尾概率，以及将原假设下概率不大于观测点概率的所有结果相加。二项分布不对称时，两者可能不同。教学例 $y=1,n=10,\pi_0=.2$：概率排序双侧 P 为 $.698010$，两倍较小单尾为 $.751619$。说明方法时应交代双侧定义。不能把对称 $.5$ 例子的“两倍”规则套到所有 $\pi_0$。</p>
+<p><strong>为什么精确检验可能很保守？</strong> 在 $n=10,\pi_0=.5$ 的单侧检验中，拒绝域只能由整数成功数构成。若拒绝阈值设 $Y\ge9$，实际Ⅰ类错误率只有 $.010742$；若包含 $Y=8$，则为 $.054688$，已超过 .05。没有一个不随机化的整数阈值能恰好命中 .05。</p>
+<p>这里“精确”表示使用了模型的实际离散分布，不表示实际错误率必等于名义水平，也不表示研究设计、独立性和测量都没有问题。在简单原假设及相应精确构造下，通常精确检验控制错误率不超过 $\alpha$，代价可能是检验力下降。</p>
+<p><strong>mid P 的折中。</strong> 对大方向单侧检验定义：</p>
+<div class="formula">$$P_{\text{mid},+}=P_{\pi_0}(Y&gt;y)+\tfrac12P_{\pi_0}(Y=y).$$</div>
+<p>本例为 $1/1024+(10/1024)/2=6/1024=.005859375$。它只计入观测点的一半概率。小方向则为 $P(Y&lt;y)+\tfrac12P(Y=y)$。两者之和为 1；普通两个单尾之和则是 $1+P(Y=y)$，因为观测点被重复计入。</p>
+<p>对单侧 mid P，原假设下的平均值为 .5，但“平均值好”不意味着所有显著性阈值下都控制错误率。当前例子 $y=8$ 的右侧 mid P 为 $.032715$，因此 .05 水平的拒绝域变为 $Y\ge8$，实际Ⅰ类错误率为 $.054688$。<strong>mid P 减轻保守性，也可能超出名义错误率。</strong> 原书推荐其折中表现，这是一项方法选择立场，不应改述成严格错误率保证。</p>
+<p><div class="viz" id="viz-tails" data-viz><div class="viz-head"><p class="viz-title">实验 5 · P 值中的那一整柱与半柱</p><p class="viz-sub">二项教学模型，固定 n=10；默认是原书 9/10、π₀=.5。将 y 改为 8，观察 P 值和长期Ⅰ类错误率的区别。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="tail-y">观察成功数 y <output id="tail-y-out"></output></label><input id="tail-y" type="range" min="0" max="10" step="1" value="9"></div><div class="ctl"><label for="tail-p">原假设 π₀ <output id="tail-p-out"></output></label><input id="tail-p" type="range" min=".05" max=".95" step=".01" value=".5"></div><div class="ctl"><label for="tail-side">事先指定方向</label><select id="tail-side"><option value="upper">π &gt; π₀</option><option value="lower">π &lt; π₀</option></select></div></div><div id="tail-plot"></div><div class="viz-readout" id="tail-read" aria-live="polite"></div></div></div>
+</p>
+<p><strong>精确与 mid P 区间。</strong> 双侧等尾 Clopper–Pearson（CP）区间通过单侧精确检验反演：下端使 $P_{\pi_L}(Y\ge y)=.025$，上端使 $P_{\pi_U}(Y\le y)=.025$，边界计数作相应处理。$9/10$ 得 $(.554984,.997471)$。在二项模型下，它保证覆盖率至少为名义水平，通常较宽。</p>
+<p>等尾 mid P 区间把上述两个尾概率换成对应 mid P 尾概率。依这个明确的反演定义，$9/10$ 得 $(.596524,.994999)$。它没有 CP 那样的逐参数覆盖保证。CP 等尾区间也不应被想当然地称为 R 默认“概率排序双侧精确 P 值”的完全对偶区间，因为两者的双侧构造不同。</p>
+<h3 id="1-4-4-教学补充-覆盖率是方法的长期表现">1.4.4 教学补充：覆盖率是方法的长期表现</h3>
+<p>固定真实参数 $\pi$，假想从相同模型重复抽样。每个可能计数 $y$ 产生一个区间 $I(y)$，实际覆盖率为</p>
+<div class="formula">$$C(\pi;n)=\sum_{y=0}^n\mathbf1\{\pi\in I(y)\}\binom ny\pi^y(1-\pi)^{n-y}.$$</div>
+<p>它是关于未来数据的概率。一个具体区间落地后，固定参数在里面或不在里面；你不能仅凭频率学派区间说“给定当前数据，参数以 .95 概率在里面”。标称 95% 不代表实际 $C(\pi;n)$ 对每个参数恰为 .95。</p>
+<p><div class="viz" id="viz-coverage" data-viz><div class="viz-head"><p class="viz-title">实验 6 · 95% 的标签，实际覆盖多少？</p><p class="viz-sub">教学构造；逐一枚举二项样本空间，没有随机模拟。先看 n=10、真实 π=.1，再增大 n。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="cov-n">重复抽样的样本量 n <output id="cov-n-out"></output></label><input id="cov-n" type="range" min="5" max="80" step="1" value="10"></div><div class="ctl"><label for="cov-p">固定的真实比例 π <output id="cov-p-out"></output></label><input id="cov-p" type="range" min=".01" max=".99" step=".01" value=".1"></div></div><div id="cov-plot"></div><div class="viz-legend"><span class="item"><span class="swatch" style="background:var(--series-1)"></span>Wald</span><span class="item"><span class="swatch" style="background:var(--series-2)"></span>Wilson</span><span class="item"><span class="swatch" style="background:var(--series-3)"></span>Agresti–Coull（虚线）</span></div><div class="viz-readout" id="cov-read" aria-live="polite"></div></div></div>
+</p>
+<p>$n=10,\pi=.1$ 时，Wald 实际覆盖率只有 $.649687$，Wilson 与 Agresti–Coull 在这个特定点均为 $.929809$。后两者的区间并非相同，只是在该点包含真值的计数集合相同。曲线的起伏体现离散性；“改进”指总体运行表现改善，不等于每个点都更接近 .95，也不等于增大 $n$ 后覆盖率逐点单调上升。</p>
+<h2 id="1-5-比例的贝叶斯推断">1.5 比例的贝叶斯推断</h2>
+<h3 id="1-5-1-从给定参数的数据概率-到给定数据的参数概率">1.5.1 从给定参数的数据概率，到给定数据的参数概率</h3>
+<p>频率学派固定参数，考察数据在重复研究中的变化。贝叶斯分析为参数指定先验分布，再用数据更新。两者使用相同的二项采样模型，但概率陈述的对象不同。</p>
+<div class="formula">$$p(\pi\mid y)=\frac{P(y\mid\pi)p(\pi)}{\int_0^1P(y\mid u)p(u)\,du}\propto\mathcal L(\pi;y)p(\pi).$$</div>
+<p>先验可以来自既往研究、领域知识或一种弱信息约定；后验则结合先验与当前数据。归一化分母使后验密度积分为 1，恰好补足似然本身没有提供的参数概率结构。</p>
+<p>先验平坦时，后验与似然在该尺度上形状相同；但“在 $\pi$ 上平坦”不等于“在 logit$(\pi)$ 上平坦”。先验总是在某个参数化和模型背景下表达信息。实际后验结论必须连同先验说明，尤其在样本量小或数据稀少时。</p>
+<p><strong>可信区间。</strong> 95% 等尾区间由后验 2.5% 与 97.5% 分位数构成，条件于模型、先验与当前数据，其内部的后验概率为 .95。等尾区间不一定是最短区间，也不等同于最高后验密度区间。连续先验下，某个精确点如 $\pi=.5$ 的后验概率仍为 0；这里讨论 $\pi\ge.5$ 的后验尾概率，而非给一个点原假设分配了正后验概率。</p>
+<p>原书还介绍一般贝叶斯模型可以用 MCMC 近似后验。本章共轭问题可以直接计算，不需要模拟。<strong>教学补充：</strong> 真正使用 MCMC 时，长链本身不足以保证正确；还要检查收敛、混合与有效样本量，区分后验不确定性和 Monte Carlo 误差。</p>
+<h3 id="1-5-2-beta-先验与二项似然的共轭更新">1.5.2 Beta 先验与二项似然的共轭更新</h3>
+<p>令先验为 $\pi\sim\operatorname{Beta}(a,b)$，$a,b&gt;0$。这里用 $a,b$ 替代原书的 $\alpha,\beta$，以免与显著性水平混淆。先验密度、均值与方差为</p>
+<div class="formula">$$p(\pi)=\frac{\pi^{a-1}(1-\pi)^{b-1}}{B(a,b)},\quad E(\pi)=\frac a{a+b},\quad\operatorname{Var}(\pi)=\frac{ab}{(a+b)^2(a+b+1)}.$$</div>
+<p>当 $a=b=1$ 是 $[0,1]$ 上均匀分布；$a=b=.5$ 是对称 U 形 Jeffreys 先验；$a=b&gt;1$ 是中央较高的对称形状。密度可以大于 1，因为概率来自面积而非一个点的高度。</p>
+<p>把似然与先验的幂相乘：</p>
+<div class="formula">$$\pi^y(1-\pi)^{n-y}\cdot\pi^{a-1}(1-\pi)^{b-1}=\pi^{a+y-1}(1-\pi)^{b+n-y-1}.$$</div>
+<p>因此</p>
+<div class="formula">$$\pi\mid y\sim\operatorname{Beta}(a+y,b+n-y).$$</div>
+<p>先验与后验属于同一家族，称为<strong>共轭</strong>。后验均值为</p>
+<div class="formula">$$E(\pi\mid y)=\frac{y+a}{n+a+b}=\frac n{n+a+b}\hat\pi+\frac{a+b}{n+a+b}\frac a{a+b}.$$</div>
+<p>这个恒等式把后验均值写成样本比例与先验均值的加权平均。$a+b$ 可用作这一均值公式中的“先验等效样本量”来建立直觉，但不能把它当作在所有比较、所有先验下唯一的有效样本量定义。后验众数、均值、中位数也不是同一个估计。</p>
+<p>$y=0,n=2$ 配均匀先验，后验是 Beta$(1,3)$，均值 $.25$；MLE 是 0。收缩并没有抹除数据，而是承认只有两次失败不足以把所有正概率都排除。$n$ 增大且先验固定时，数据的权重趋近 1；强先验或严重先验冲突时，不能仅说“样本挺大”就忽略先验敏感性。</p>
+<p><strong>作者观点。</strong> 没有理由选择其他先验时，原书建议 Jeffreys 或均匀先验，并在本章总结中侧重 Jeffreys。Jeffreys 的优势在于作为概率测度的参数变换一致性；它变换到其他尺度后的密度形状一般会改变，并不表示每个尺度上都保持 U 形或平坦。弱信息是相对于参数和问题而言，不代表完全没有假设。</p>
+<p><div class="viz" id="viz-bayes" data-viz><div class="viz-head"><p class="viz-title">实验 7 · 相同数据，不同先验</p><p class="viz-sub">二项教学构造。默认 9/10；Beta(2,8) 是教学用的偏低先验，Beta(20,20) 是教学用的集中先验。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="bay-n">样本量 n <output id="bay-n-out"></output></label><input id="bay-n" type="range" min="2" max="80" step="1" value="10"></div><div class="ctl"><label for="bay-y">成功数 y <output id="bay-y-out"></output></label><input id="bay-y" type="range" min="0" max="10" step="1" value="9"></div><div class="ctl"><label for="bay-prior">先验</label><select id="bay-prior"><option value="0.5,0.5">Jeffreys Beta(0.5,0.5)</option><option value="1,1">均匀 Beta(1,1)</option><option value="2,8">偏低 Beta(2,8)</option><option value="20,20">集中 Beta(20,20)</option></select></div></div><div id="bay-plot"></div><div class="viz-legend"><span class="item"><span class="swatch" style="background:var(--series-2)"></span>先验（虚线）</span><span class="item"><span class="swatch" style="background:var(--series-3)"></span>后验；浅色带标示 95% 等尾区间</span></div><div class="viz-readout" id="bay-read" aria-live="polite"></div></div></div>
+</p>
+<p><strong>观察任务。</strong> 把先验从 Beta$(.5,.5)$ 换成 Beta$(20,20)$，比较后验均值离 $.9$ 有多远；然后把样本量改成 80、成功数改成 72，比较相同样本比例下的数据权重。端点的密度不必在图上完整绘出，后验区间仍由分布函数反演得到，而非由图形面积粗算。</p>
+<h3 id="1-5-3-再访-gss-数值相近不等于解释相同">1.5.3 再访 GSS：数值相近不等于解释相同</h3>
+<p>用 Jeffreys 先验和 $y=837,n=1810$，得到 Beta$(837.5,973.5)$ 后验。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>结果</th>
+  <th>数值</th>
+  <th>概率或解释对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MLE</td>
+  <td>.462431</td>
+  <td>数据下的最优似然参数</td>
+</tr>
+<tr>
+  <td>后验均值</td>
+  <td>.462452</td>
+  <td>指定先验和模型后，参数的后验平均</td>
+</tr>
+<tr>
+  <td>95% Wilson 区间</td>
+  <td>(.439565, .485456)</td>
+  <td>频率学派区间程序的长期覆盖性质</td>
+</tr>
+<tr>
+  <td>95% 等尾后验区间</td>
+  <td>(.439537, .485445)</td>
+  <td>当前后验分布的 95% 质量</td>
+</tr>
+<tr>
+  <td>得分单侧 P，$H_a:\pi&lt;.5$</td>
+  <td>.0006951</td>
+  <td>给定 $\pi=.5$ 时，出现至少如此低统计量的概率</td>
+</tr>
+<tr>
+  <td>后验 $P(\pi\ge.5\mid y)$</td>
+  <td>.0006918</td>
+  <td>给定数据、先验和模型，参数不低于 .5 的概率</td>
+</tr>
+</tbody>
+</table></div>
+<p>本例样本量大、先验分散，数值很接近。但概率的条件与对象交换了，不能说两者“是同一个 P 值”。频率区间的实际覆盖率有离散和近似误差；后验区间的后验质量则由所指定的模型和先验定义。</p>
+<p><strong>教学补充：边界真值。</strong> 若先验是连续 Beta 分布，给精确的 0 或 1 分配的概率均为零，等尾后验区间通常不含端点。$10/10$ 的 Jeffreys 区间约 $(.782804,.999952)$。这不是概率算错，也不代表它对真值 $\pi=1$ 保证 95% 频率覆盖；若精确边界是实质性的模型可能性，必须重新考虑参数空间和先验结构。</p>
+<h3 id="1-5-4-其他先验-知道扩展方向-不混淆模型层次">1.5.4 其他先验：知道扩展方向，不混淆模型层次</h3>
+<p>多项概率的 Beta 对应物是 Dirichlet 分布，它定义在各分量非负、总和为 1 的单纯形上。<strong>教学补充：</strong> 若先验为 Dirichlet$(a_1,\ldots,a_c)$，多项计数更新为 Dirichlet$(a_1+y_1,\ldots,a_c+y_c)$；每个后验均值是 $(a_j+y_j)/(\sum_k a_k+n)$。</p>
+<p>也可以给 Beta 超参数再指定先验，形成层次模型。回归效应可取整个实数轴时，常以正态先验表达其信息。这里的“层次先验”和后续“个体／医院随机效应”有关联但不相同；需要明确先验作用在哪一层、哪些个体共享参数。不能把给一个比例加 Beta 先验直接当成已经处理了医院内相关。</p>
+<h2 id="1-6-用-r-实施分析与选择方法">1.6 用 R 实施分析与选择方法</h2>
+<h3 id="1-6-1-数据结构与可复算的输入">1.6.1 数据结构与可复算的输入</h3>
+<p>原书演示从网站读取数据、安装包并载入。本课把玩具例子放在本地 CSV，避免读取外网后数据发生变化。R 的表格输入中，<code>header=TRUE</code> 表示第一行为列名；本地 CSV 用 <code>read.csv()</code>。本章配套脚本仅使用 R 自带函数，mid P 和似然比区间采用明确公式自行反演。</p>
+<pre><code class="language-r"># 在教程目录下交互执行这段；也可运行附件中的完整脚本。
+clinical &lt;- read.csv(&quot;data/clinical-toy.csv&quot;)
+stopifnot(all(clinical$response %in% c(0, 1)))
+y &lt;- sum(clinical$response)
+n &lt;- nrow(clinical)
+prop.test(y, n, p = 0.5, correct = FALSE)
+</code></pre>
+<p>每行是一名教学对象，<code>response</code> 的 1 表示成功、0 表示失败。CSV 来自原书 9/10 玩具例子的编码重建。若存在缺失，直接 <code>sum(..., na.rm=TRUE)</code> 却仍以所有行数作分母，会把缺失隐含算成失败；正确做法取决于分析目标及预设缺失处理，而非只为让函数不报错。</p>
+<p>原书还说明 <code>attach()</code> 可能引起同名对象混淆。直接写 <code>clinical$response</code> 或使用 <code>with(clinical, ...)</code>，能更清楚地知道数据来自哪里。安装扩展包与载入扩展包也不同：前者把包放进库，后者在会话中使用它。本章主要计算不需要安装额外包。</p>
+<h3 id="1-6-2-各函数分别在做什么">1.6.2 各函数分别在做什么</h3>
+<pre><code class="language-r"># 得分检验与 Wilson 区间；明确关闭连续性校正
+prop.test(9, 10, p = 0.5, correct = FALSE)
+
+# 普通精确检验；返回 Clopper-Pearson 区间
+binom.test(9, 10, p = 0.5, alternative = &quot;two.sided&quot;)
+binom.test(9, 10, p = 0.5, alternative = &quot;greater&quot;)
+
+# 单侧 mid P，直接根据本章定义计算
+p_exact &lt;- pbinom(8, 10, 0.5, lower.tail = FALSE) # P(Y &gt;= 9)
+p_mid &lt;- p_exact - 0.5 * dbinom(9, 10, 0.5)
+
+# Jeffreys 后验的等尾区间与尾概率
+qbeta(c(0.025, 0.975), 837.5, 973.5)
+pbeta(0.5, 837.5, 973.5, lower.tail = FALSE)
+</code></pre>
+<p><code>prop.test()</code> 返回的 <code>X-squared</code> 没有方向，二项单样本情形可由 $\operatorname{sign}(\hat\pi-\pi_0)\sqrt{X^2}$ 恢复 $z_S$。函数默认可能应用连续性校正，所以复现本章必须明确 <code>correct=FALSE</code>；输出中的近似警告提醒你检查小样本条件，不应被视为软件错误。<code>alternative=&quot;less&quot;</code> 会同时改变 P 值和返回区间的单双侧含义，不能拿它的单侧区间与本章表格中的双侧 95% 区间混比。</p>
+<p><code>binom.test()</code> 的默认双侧 P 值使用概率排序；它返回的区间采用 CP 构造。<code>qbeta()</code> 求 Beta 分位数，<code>pbeta()</code> 求累积概率；用 <code>lower.tail=FALSE</code> 可以直接得到上尾概率。函数语义参见 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prop.test.html">R 官方 prop.test 文档</a>、<a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html">binom.test 文档</a> 与 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html">Beta 分布文档</a>。</p>
+<p>完整计算见 <a href="code/chapter-01.R">R 附件</a>，配套 <a href="data/intervals-9-of-10.csv">9/10 区间表</a>、<a href="data/table-1-1.csv">原书表 1.1 的概率复算</a> 与 <a href="data/coverage-n10.csv">n=10 覆盖率数据</a>。<strong>这些数值已在 R 4.6.0 实际运行。</strong> 脚本可从任意目录执行；上面的短代码片段则以教程目录为当前工作目录。读数保留多位是为了复算，正式报告应按问题和精度选择合理位数，不把软件打印的小数位数当作推断可靠性。</p>
+<h3 id="1-6-3-方法选择-先问需要什么保证">1.6.3 方法选择：先问需要什么保证</h3>
+<p><strong>作者观点。</strong> 原书在本节推荐单比例问题使用 mid P 的频率学派推断，或 Jeffreys 先验的 Beta 后验推断，并认为此处无需依赖大样本近似。</p>
+<p><strong>教学补充：统计师的决策表。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>你的主要目的</th>
+  <th>可考虑的方法</th>
+  <th>报告时必须说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>快速理解单比例不确定性，建立较稳健的近似</td>
+  <td>Wilson；Agresti–Coull 作简洁对照</td>
+  <td>近似标定，置信水平，是否连续性校正</td>
+</tr>
+<tr>
+  <td>需要二项模型下逐参数的保守覆盖或错误率控制</td>
+  <td>普通精确检验、CP 区间</td>
+  <td>单双侧定义、保守性、与研究设计的相容性</td>
+</tr>
+<tr>
+  <td>希望减轻精确推断保守性，接受运行特征权衡</td>
+  <td>明确定义的 mid P 检验／区间</td>
+  <td>不保证每个原假设参数下错误率不超标</td>
+</tr>
+<tr>
+  <td>直接表达参数不确定性并可明确先验</td>
+  <td>Beta–二项后验</td>
+  <td>先验、可信水平、敏感性、模型条件</td>
+</tr>
+<tr>
+  <td>向广义线性模型与多参数问题衔接</td>
+  <td>得分／似然比推断</td>
+  <td>正则条件、嵌套关系、参数差产生的自由度</td>
+</tr>
+</tbody>
+</table></div>
+<p>不要把五种方法都运行一遍后选最满意的结果。先写分析问题、目标参数和所需保证，再指定主方法；方法对照可作为对近似或敏感性的解释。独立性、抽样与结局定义有问题时，应先处理设计与数据机制。</p>
+<h2 id="完整案例-把-9-10-写成一份可审阅的分析">完整案例：把 9/10 写成一份可审阅的分析</h2>
+<p><strong>数据来源：原书玩具例子。</strong> 假设固定纳入 10 名相互独立、共享成功概率的对象，每人均可评估，9 人成功。这里“共享概率”和“独立”是教学模型条件，实际项目必须有相应设计依据。</p>
+<p><strong>问题与目标。</strong> 估计该假定人群中的成功概率 $\pi$；本例演示预先约定的双侧 $H_0:\pi=.5$ 检验。观察比例为 .9，比基准高 40 个百分点。</p>
+<p><strong>主结果示范。</strong> 若事先选择普通精确双侧检验与 CP 区间，得到 $P=.0215$，95% CP 区间 $(.5550,.9975)$。可以写成：“在固定样本、独立共同二项概率模型下，观察成功比例为 90%（9/10），95% CP 置信区间为 55.5%–99.7%。针对成功概率等于 50% 的概率排序双侧精确检验，P=.0215。”</p>
+<p><strong>方法对照。</strong> Wilson 区间为 59.6%–98.2%；等尾 mid P 区间为 59.7%–99.5%；Wald 原始区间为 71.4%–108.6%，不能作为可靠主区间。若事先指定了“高于 .5”的单侧检验，普通精确 $P=.0107$，mid P 为 $.00586$；不能在已经做完双侧检验后，为更显著而改变方向。</p>
+<p><strong>贝叶斯对照。</strong> 使用 Jeffreys Beta$(.5,.5)$ 先验，后验为 Beta$(9.5,1.5)$，均值 $9.5/11=.863636$，95% 等尾区间约 $(.618685,.988988)$。它可以表达后验概率，但所有陈述均条件于先验与模型。它与 CP/Wilson 的目标保证不同，不应按“哪个区间更短”直接评判优劣。</p>
+<p><strong>结论边界。</strong> 这份分析描述一个比例相对固定基准的证据与不确定性，没有随机比较组，不能仅凭 $P&lt;.05$ 建立与另一疗法的因果优越性。样本只有 10 人，区间很宽。若有中途看数据决定停止、结局不可评估、中心聚类或个体概率不同，当前标定需重新审视。</p>
+<p><strong>教学补充：从精度倒推样本量。</strong> 章末习题提出区间半宽设计。在二项近似下，期望 95% 区间半宽约为 $d$，有</p>
+<div class="formula">$$n\approx\frac{z^2\pi(1-\pi)}{d^2}.$$</div>
+<p>若预期 $\pi=.75,d=.08$，向上取整约 113 人；没有可靠概率信息时取 $.5$，约 151 人。这是基于近似标准误的精度规划，未保证每次实现区间都达到同一宽度，也未处理失访、聚类或多重分析。它与指定检验力的样本量规划是不同问题。</p>
+<h3 id="迁移一-配对偏好为什么也能用单比例">迁移一：配对偏好为什么也能用单比例？</h3>
+<p>原书章末还有 100 名女性比较两种止痛药缓解程度的例子，其中 60 人认为新药更好、40 人认为标准药更好。这里是<strong>原书习题情境</strong>，不是本课新增的真实试验。若每人恰有一个明确偏好、不同人的偏好相互独立，共同参数为“偏好新药”的概率，则 60/100 可以按二项推断处理。检验两种偏好概率相同，就是检验 $\pi=.5$；这是符号检验的基本思想。</p>
+<p><strong>教学补充：条件在哪里？</strong> 同一个人的两次缓解程度不必独立；我们先把它们压缩成一个有方向的配对比较，再要求不同人的比较结果独立。如果存在无差异的平局，要说明保留、建模还是剔除；剔除后估计的是非平局者中的方向概率，分母和目标都改变了。不能把两种药的 200 次测量简单当成独立观察。本例也说明：独立性必须相对于你真正建模的分析单位来表述。</p>
+<h3 id="迁移二-直到首次事件才停止-不再是固定-n-的二项计数">迁移二：直到首次事件才停止，不再是固定 n 的二项计数</h3>
+<p><strong>教学构造。</strong> 对相互独立且故障概率相同为 $0&lt;\pi&lt;1$ 的元件逐个检查，记录首次故障发生在第几个。若随机变量为 $T$，那么 $T=t$ 表示前 $t-1$ 个没有故障、第 $t$ 个故障：</p>
+<div class="formula">$$P(T=t)=(1-\pi)^{t-1}\pi,\qquad t=1,2,\ldots.$$</div>
+<p>这称为几何分布，是原书章末关于停止时点问题的同类概率结构。它与固定检查 n 个后数故障数，是不同的随机实验。若真实研究在不断查看结果后按另一种复杂规则停止，必须把停止规则纳入推断设计，不能只把最终人数塞进一个固定样本量检验就假定标定仍然成立。</p>
+<h2 id="练习-先写自己的解释-再展开答案">练习：先写自己的解释，再展开答案</h2>
+<p>以下 10 题为教学编写，数值来源在题内说明。建议按「模型／公式／结果／解释／限制」五步作答，答案只是反馈参考。</p>
+<div class="exercise"><div class="ex-num">练习 1 · 尺度与目标</div><p>教学研究记录：医院编号、病情等级（轻／中／重）、12 周是否缓解、年龄。要分析治疗反应与基线病情的关系，应选什么反应？医院编号可以当成连续数吗？把病情等级编码 1/2/3 后是否自然等距？</p><details><summary>展开答案</summary><div><p>反应是 12 周是否缓解，病情等级是解释变量；年龄也可作为解释变量。医院编号是名义标识，编号差值没有数量意义。病情等级有序但未给出等距依据，1/2/3 的编码不能自行制造尺度性质。还应检查医院内聚类以及缓解的定义和缺失。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 2 · 二项条件与计数概率</div><p>教学构造：5 名独立且相同成功概率为 .2 的对象。写出成功总数的分布，求恰好 1 次成功的概率、均值、标准差。若这 5 个记录其实来自同一患者的 5 次随访，哪一步失去依据？</p><details><summary>展开答案</summary><div><p>$Y\sim\operatorname{Bin}(5,.2)$，$P(Y=1)=5(.2)(.8)^4=.4096$；均值 1，标准差 $\sqrt{.8}\approx.8944$。同一患者的重复反应可能相关，独立性失去依据；二项联合分布和方差不能直接使用，不能只因每条反应是二元就认定总数二项。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 3 · 多项中的两个“独立”</div><p>教学构造：3 次独立观察，每次属于 A/B/C 的概率为 (.25,.50,.25)。求计数 (1,1,1) 的概率；已知前两个计数后第三个是什么？A、B 计数独立吗？</p><details><summary>展开答案</summary><div><p>联合概率为 $3!/(1!1!1!)\times.25\times.50\times.25=.1875$；$Y_C=3-Y_A-Y_B$。$\operatorname{Cov}(Y_A,Y_B)=-3(.25)(.5)=-.375$，所以不是独立计数。独立观察与独立类别计数是两件事。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 4 · 似然不等于参数概率</div><p>教学构造：n=2，观察 y=0。写似然与 MLE；求候选 π=.5 相对 π=0 的似然比。能否据此说 P(π=0|y)=1？均匀先验的后验均值又是多少？</p><details><summary>展开答案</summary><div><p>$\mathcal L(\pi)=(1-\pi)^2$，MLE 为 0，$\mathcal L(.5)/\mathcal L(0)=.25$。这只是相对支持，无法给参数概率；连续均匀先验下，精确点 π=0 的后验概率仍为零。后验为 Beta(1,3)，均值为 .25。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 5 · 原假设标准误</div><p>教学构造：100 名独立对象中 60 人选择新方案，检验 π=.5 对双侧备择。求得分 z 与近似 P，解释为什么它不是“原假设只有约 4.6% 概率成立”。</p><details><summary>展开答案</summary><div><p>$SE_0=\sqrt{.25/100}=.05$，$z=(.6-.5)/.05=2$，双侧近似 $P=.0455$。这是给定 π=.5 的数据尾概率；并未给原假设指定先验，也未计算参数后验概率。点估计比基准高 10 个百分点，量级与 P 值应分别报告。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 6 · 所有人成功时的区间</div><p>教学构造：n=10，y=10。解释 Wald 区间为何退化，写出 Wilson 区间，并说明把 Wald 的值限制在 [0,1] 能否解决问题。</p><details><summary>展开答案</summary><div><p>代入标准误 $\sqrt{1(1-1)/10}=0$，Wald 区间为 (1,1)。Wilson 为约 (.7225,1)，承认未知总体概率仍有不确定性。Wald 已在 [0,1] 内，截断完全没有帮助；问题是错误地用边界估计推断零标准误，造成覆盖性质差。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 7 · 为什么三类检验不同</div><p>原书玩具例子 9/10、H₀:π=.5。分别写 Wald 与得分分母，解释 Wald 的 P 值为什么小得多。似然比用哪两个拟合值？三者分歧能否通过挑最小 P 值解决？</p><details><summary>展开答案</summary><div><p>Wald 分母约 .09487，得分分母约 .15811。前者在接近边界的样本估计处计算，显著缩小分母，得到约 4.216 的 z；得分 z 约 2.530。LR 比较最大似然 $\mathcal L(.9)=.387420489$ 与原假设似然 $\mathcal L(.5)=.009765625$，$G^2\approx7.3613$。差异是近似在小样本下不稳定的信号；应按预定方法和所需保证选择，不能以最小 P 值为准。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 8 · 普通尾概率、mid P 与错误率</div><p>二项教学模型 n=10、π₀=.5、观察 y=8。求向大的普通与 mid P 值，并求向小的对应值。为什么两种方法在 α=.05 下可能给不同结论？这能否证明 mid P 严格控制在 .05？</p><details><summary>展开答案</summary><div><p>$P(Y=8)=45/1024$，$P(Y\gt8)=11/1024$。向大普通 P 为 $56/1024=.0546875$，mid P 为 $33.5/1024=.0327148$。向小普通 P 为 $1013/1024=.9892578$，mid P 为 $990.5/1024=.9672852$。普通两尾之和为 $1+45/1024$，mid 两尾之和为 1。当前 mid P 拒绝域为 Y≥8，真实Ⅰ类错误率 .0546875，反而是它不保证逐点 .05 控制的反例。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 9 · 后验与敏感性</div><p>教学构造：y=8，n=10，分别用 Beta(1,1) 与 Beta(2,8) 先验。求后验、后验均值及数据权重。能否因第一个后验均值较大就选择第一个先验？如何解释 95% 可信区间？</p><details><summary>展开答案</summary><div><p>前者更新为 Beta(9,3)，均值 .75，数据权重 10/12；后者更新为 Beta(10,10)，均值 .5，数据权重 10/20。先验需要研究依据和事前约定；不能为得到更有利结果而反向选择。可信区间是在给定该先验、模型及数据后包含 .95 后验概率质量的区间，可通过先验敏感性对照说明证据依赖。</p></div></details></div>
+
+<div class="exercise"><div class="ex-num">练习 10 · 精度、代码与结论审核</div><p>计划把单比例的近似 95% 区间半宽控制在 .08，预计比例 .75，需要多少人？无可靠概率信息时呢？同事对一项 10 人试验写道：“10 人全成功，95% Wald 区间 100%–100%，所以新药必优于标准药”，请指出至少三处问题，并说明本章 R 附件能核实什么、不能核实什么。</p><details><summary>展开答案</summary><div><p>近似设计用 $n=z^2\pi(1-\pi)/d^2$ 向上取整，分别约 113 和 151；仍要另外考虑可评估比例、相关性与所需区间方法。报告问题包括：边界 Wald 区间失效；没有给标准药对照信息；从单组比例跳到因果优越性；忽略样本小与模型条件；“必优于”超出证据。附件可核实二项模型下的区间、P 值与覆盖率数值，不能核实数据真实性、抽样代表性、独立性或疗效因果结论。</p></div></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>本章含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>分类反应变量</td>
+  <td>categorical response variable</td>
+  <td>取有限类别的分析反应</td>
+</tr>
+<tr>
+  <td>解释变量</td>
+  <td>explanatory variable</td>
+  <td>用于解释或预测反应的变量，不自动具因果含义</td>
+</tr>
+<tr>
+  <td>二元／名义／有序</td>
+  <td>binary / nominal / ordinal</td>
+  <td>两类／无自然顺序／有自然顺序</td>
+</tr>
+<tr>
+  <td>伯努利试验</td>
+  <td>Bernoulli trial</td>
+  <td>成功概率为 π 的 0/1 试验</td>
+</tr>
+<tr>
+  <td>二项／多项分布</td>
+  <td>binomial / multinomial distribution</td>
+  <td>共同类别概率下独立试验的计数分布</td>
+</tr>
+<tr>
+  <td>参数空间</td>
+  <td>parameter space</td>
+  <td>参数允许取值的集合</td>
+</tr>
+<tr>
+  <td>似然／对数似然</td>
+  <td>likelihood / log-likelihood</td>
+  <td>固定数据后对参数的相对支持及其对数</td>
+</tr>
+<tr>
+  <td>极大似然估计</td>
+  <td>maximum likelihood estimate, MLE</td>
+  <td>使观测数据似然最大的参数值</td>
+</tr>
+<tr>
+  <td>估计量／估计值</td>
+  <td>estimator / estimate</td>
+  <td>抽样前随机统计量／观察后的实现值</td>
+</tr>
+<tr>
+  <td>标准误</td>
+  <td>standard error, SE</td>
+  <td>估计量抽样分布的标准差</td>
+</tr>
+<tr>
+  <td>原假设标准误</td>
+  <td>null standard error</td>
+  <td>在被检验参数值处计算的标准误</td>
+</tr>
+<tr>
+  <td>得分检验／区间</td>
+  <td>score test / score interval</td>
+  <td>从原假设处衡量偏离；二项区间常称 Wilson</td>
+</tr>
+<tr>
+  <td>Wald 推断</td>
+  <td>Wald inference</td>
+  <td>基于 MLE 及其估计标准误的渐近推断</td>
+</tr>
+<tr>
+  <td>似然比检验</td>
+  <td>likelihood-ratio test, LRT</td>
+  <td>比较约束与不约束最大似然</td>
+</tr>
+<tr>
+  <td>检验反演</td>
+  <td>test inversion</td>
+  <td>收集未被检验拒绝的参数值得到区间</td>
+</tr>
+<tr>
+  <td>覆盖率</td>
+  <td>coverage probability</td>
+  <td>重复抽样区间包含固定真参数的概率</td>
+</tr>
+<tr>
+  <td>保守性</td>
+  <td>conservatism</td>
+  <td>实际拒绝率低于名义水平或覆盖率高于目标</td>
+</tr>
+<tr>
+  <td>中点 P 值</td>
+  <td>mid P-value</td>
+  <td>更极端概率加观测点概率的一半</td>
+</tr>
+<tr>
+  <td>先验／后验</td>
+  <td>prior / posterior</td>
+  <td>数据前／结合数据后的参数概率分布</td>
+</tr>
+<tr>
+  <td>超参数</td>
+  <td>hyperparameter</td>
+  <td>先验分布的参数，如 Beta 的 a、b</td>
+</tr>
+<tr>
+  <td>共轭先验</td>
+  <td>conjugate prior</td>
+  <td>更新后仍属于同一分布族的先验</td>
+</tr>
+<tr>
+  <td>等尾可信区间</td>
+  <td>equal-tail credible interval</td>
+  <td>后验两尾留同样概率的区间</td>
+</tr>
+<tr>
+  <td>收缩</td>
+  <td>shrinkage</td>
+  <td>估计向先验中心等结构性目标移动</td>
+</tr>
+<tr>
+  <td>单纯形</td>
+  <td>simplex</td>
+  <td>非负概率分量总和为 1 的约束空间</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点-错误来自哪一层">易错点：错误来自哪一层</h2>
+<ol>
+<li><strong>把“成功”理解成有益事件。</strong> 它只是被编码为 1 的事件；先写清事件，否则方向、参数和结论都会混乱。</li>
+<li><strong>把 100 次记录当作 100 个独立单位。</strong> 同人重复测量或中心聚类改变联合分布；核实单位与依赖结构后再选方法。</li>
+<li><strong>只检查 n 足够大。</strong> 极端比例下，一类事件的期望数仍很少；应检查参数所处范围和所用尾近似。</li>
+<li><strong>把似然读成参数概率。</strong> 似然在参数上没有自动归一化；参数概率需要先验和贝叶斯更新。</li>
+<li><strong>把 MLE=0 读成事件不可能。</strong> 小样本零计数只说明峰在边界，区间和似然仍允许正概率。</li>
+<li><strong>认为截断 Wald 就能修复它。</strong> 合法范围与覆盖质量不是同一个问题；使用合适的区间构造。</li>
+<li><strong>把普通精确与 mid P 都称严格精确控制。</strong> 前者可保守控制，后者减轻保守性却可能超水平；报告权衡。</li>
+<li><strong>默认所有双侧 P 都是两倍单侧。</strong> 非对称离散分布有不同排序；注明定义及与区间的对应关系。</li>
+<li><strong>把 95% 置信与 95% 可信混写。</strong> 前者针对随机区间的长期表现，后者针对当前模型下参数后验概率。</li>
+<li><strong>凭显著性选择方法或方向。</strong> 这改变了分析规则，不能继续声称原来的名义标定；预设主分析，另作透明对照。</li>
+<li><strong>让软件输出小数位替代统计判断。</strong> 尾近似、样本结构与模型条件决定可信度，多打印几位不能改善这些条件。</li>
+<li><strong>用单组比例证明治疗优越性。</strong> 目标参数只描述成功概率；比较或因果判断需要适当设计、对照与假设。</li>
+</ol>
+<h2 id="复习验收">复习验收</h2>
+<p>可以勾选自己已能独立解释的条目；勾选只保存在本机浏览器，供自检使用。</p>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能先说清反应、解释变量、分析单位、事件与分母。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明名义编码不等于连续尺度，有序也不自动等距。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能逐项列出二项模型的固定 n、共同概率、独立性及二元反应条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释二项组合数为何出现。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能由伯努利和得到二项均值与方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分成功数标准差与比例标准误。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明正态近似的两类期望数条件与其局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出多项概率约束及 c−1 个自由参数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释多项计数负相关与独立个体并不冲突。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用固定项／变化项解释概率与似然的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释内部 MLE 与边界 MLE，且不把零计数当零风险证明。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能分别写出得分和 Wald 的标准误。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能从检验反演解释 Wilson 区间为何不对称于 MLE。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 Agresti–Coull 的调整随置信水平改变。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用 9/10 案例说明三类渐近检验为何不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能手算 9/10 或 8/10 的普通与 mid P 单尾值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能举出 mid P 可能超名义Ⅰ类错误率的反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明离散性、覆盖率与“精确”的正确含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能推导 Beta 共轭更新及后验均值收缩公式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分先验、可信区间、后验尾概率与频率学派 P 值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 R 各函数的单双侧与连续性校正选项。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能把统计结果写成包含条件、数值、解释和限制的一段报告。</li>
+</ul>
+<p><strong>独立验收任务。</strong> 不看正文，为 $y=8,n=10$ 写一个不超过 200 字的报告：说明模型、主方法、点估计、区间或检验、方法分歧与适用边界。如果只能复述数值，还不能说明“为什么这个概率成立”，应回到相应实验重新解释。</p>
+<p><strong>下一章：第 2 章《列联表分析》。</strong> 将一个比例扩展到两个或多个分类变量：联合／边际／条件概率、风险差与相对风险、优势比、独立性检验、有序关联、精确推断与三维表的混杂。可在<a href="00-plan.html">全书路线</a>查看位置。</p>
+<p class="source-line">阅读对照：<a href="../../books-unavailable.html">第 1 章中英对照</a> · <a href="../../books-unavailable.html">原书 PDF，第 1 章</a>。公式 (1.1)–(1.3) 沿用原书编号，其余无原书编号的展开式与交互实验为教学补充。原书题材、历史数据及玩具例子均在文中分别标明。</p>
+
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>00 · 学习路线</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-contingency-tables.html"><span>下一章</span>02 · 列联表分析</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Alan Agresti《An Introduction to Categorical Data Analysis》第三版 (Wiley, 2019) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

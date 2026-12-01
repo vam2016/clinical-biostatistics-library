@@ -1,0 +1,429 @@
+{
+  "book": "Multiple Imputation and its Application",
+  "edition": "Second Edition",
+  "authors": [
+    "James R. Carpenter",
+    "Jonathan W. Bartlett",
+    "Tim P. Morris",
+    "Angela M. Wood",
+    "Matteo Quartagno",
+    "Michael G. Kenward"
+  ],
+  "publisher": "Wiley",
+  "series": "Statistics in Practice",
+  "year": 2023,
+  "isbn": {
+    "hardback": "978-1-119-75608-8",
+    "pdf": "978-1-119-75609-5",
+    "epub": "978-1-119-75610-1"
+  },
+  "real_chapters": 14,
+  "parts": 3,
+  "appendix": "附录 A（Markov Chain Monte Carlo，印刷 384–387）与附录 B（Probability distributions，印刷 388–393）并入第 02 讲教学补充；附录 C（Overview of multiple imputation in R, Stata，印刷 394–397）并入第 14 讲",
+  "tutorial_lectures": 15,
+  "source_format": "PDF（467 个物理页；无 EPUB）",
+  "source_path": "books/Multiple Imputation and its Application/Multiple Imputation and its Application.pdf",
+  "translation_path": "books/Multiple Imputation and its Application/中文译本/chapter01.html–chapter33.html",
+  "pagination": {
+    "method": "印刷页 = PDF 物理页 − 22。用 PyMuPDF 逐点定位章、附录、References 与三个索引的起始物理页，共 21 个锚点，偏移全部为 22；译本每个内容块的 p.N 锚点也是 PDF 物理页（不是印刷页）。章末页由译本锚点连续性与下一章起点共同确定。",
+    "offset": 22,
+    "warning": "译本元信息写的「原书第 X–Y 页」是 PDF 物理页范围，不是纸书印刷页；引用时必须减 22。讲义一律写印刷页，必要时同时注 PDF 物理页。",
+    "part_divider_pages": {
+      "Part I FOUNDATIONS": {
+        "pdf": 23,
+        "printed": 1
+      },
+      "Part II MULTIPLE IMPUTATION FOR SIMPLE DATA STRUCTURES": {
+        "pdf": 101,
+        "printed": 79
+      },
+      "Part III MULTIPLE IMPUTATION IN PRACTICE": {
+        "pdf": 155,
+        "printed": 133
+      }
+    },
+    "verified": [
+      {
+        "item": "第 1 章",
+        "printed": 3,
+        "pdf": 25
+      },
+      {
+        "item": "第 2 章",
+        "printed": 39,
+        "pdf": 61
+      },
+      {
+        "item": "第 3 章",
+        "printed": 81,
+        "pdf": 103
+      },
+      {
+        "item": "第 4 章",
+        "printed": 96,
+        "pdf": 118
+      },
+      {
+        "item": "第 5 章",
+        "printed": 119,
+        "pdf": 141
+      },
+      {
+        "item": "第 6 章",
+        "printed": 135,
+        "pdf": 157
+      },
+      {
+        "item": "第 7 章",
+        "printed": 175,
+        "pdf": 197
+      },
+      {
+        "item": "第 8 章",
+        "printed": 200,
+        "pdf": 222
+      },
+      {
+        "item": "第 9 章",
+        "printed": 213,
+        "pdf": 235
+      },
+      {
+        "item": "第 10 章",
+        "printed": 245,
+        "pdf": 267
+      },
+      {
+        "item": "第 11 章",
+        "printed": 294,
+        "pdf": 316
+      },
+      {
+        "item": "第 12 章",
+        "printed": 312,
+        "pdf": 334
+      },
+      {
+        "item": "第 13 章",
+        "printed": 333,
+        "pdf": 355
+      },
+      {
+        "item": "第 14 章",
+        "printed": 355,
+        "pdf": 377
+      },
+      {
+        "item": "附录 A",
+        "printed": 384,
+        "pdf": 406
+      },
+      {
+        "item": "附录 B",
+        "printed": 388,
+        "pdf": 410
+      },
+      {
+        "item": "附录 C",
+        "printed": 394,
+        "pdf": 416
+      },
+      {
+        "item": "References",
+        "printed": 398,
+        "pdf": 420
+      },
+      {
+        "item": "Author Index",
+        "printed": 419,
+        "pdf": 441
+      },
+      {
+        "item": "Index of Examples",
+        "printed": 429,
+        "pdf": 451
+      },
+      {
+        "item": "Subject Index",
+        "printed": 431,
+        "pdf": 453
+      }
+    ],
+    "front_matter_pages": "封面 PDF 1–4、扉页 5、Copyright 6、目录 7–14、第二版前言 15–16、数据致谢 17–18、致谢 19–20、Glossary 21–22。",
+    "back_matter_note": "References 印刷 398–417；印刷 418（PDF 440）为空白页；Author Index 419–428；Index of Examples 429–430；Subject Index 431–444；EULA 445。"
+  },
+  "translation_metadata": {
+    "count": 33,
+    "mapping": {
+      "chapter01.html": "封面（PDF 1–4）",
+      "chapter02.html": "扉页（PDF 5）",
+      "chapter03.html": "Copyright（PDF 6）",
+      "chapter04.html": "目录（PDF 7–14）",
+      "chapter05.html": "第二版前言（PDF 15–16）",
+      "chapter06.html": "数据致谢（PDF 17–18）",
+      "chapter07.html": "致谢（PDF 19–20）",
+      "chapter08.html": "Glossary（PDF 21–22）",
+      "chapter09.html": "Part I FOUNDATIONS 分隔页（PDF 23–24）",
+      "chapter10.html": "第 1 章 引言（PDF 25–60 = 印刷 3–38）",
+      "chapter11.html": "第 2 章 多重填补程序及其理据（PDF 61–100 = 印刷 39–78）",
+      "chapter12.html": "Part II 分隔页（PDF 101–102 = 印刷 79–80）",
+      "chapter13.html": "第 3 章 定量数据的多重填补（PDF 103–117 = 印刷 81–95）",
+      "chapter14.html": "第 4 章 二元与有序数据的多重填补（PDF 118–140 = 印刷 96–118）",
+      "chapter15.html": "第 5 章 无序分类数据的填补（PDF 141–154 = 印刷 119–132）",
+      "chapter16.html": "Part III 分隔页（PDF 155–156 = 印刷 133–134）",
+      "chapter17.html": "第 6 章 非线性关系、交互作用与其他派生变量（PDF 157–196 = 印刷 135–174）",
+      "chapter18.html": "第 7 章 生存数据（PDF 197–221 = 印刷 175–199）",
+      "chapter19.html": "第 8 章 预后模型、缺失数据与多重填补（PDF 222–234 = 印刷 200–212）",
+      "chapter20.html": "第 9 章 多水平多重填补（PDF 235–266 = 印刷 213–244）",
+      "chapter21.html": "第 10 章 敏感性分析：解放 MI（PDF 267–315 = 印刷 245–293）",
+      "chapter22.html": "第 11 章 测量误差与误分类的多重填补（PDF 316–333 = 印刷 294–311）",
+      "chapter23.html": "第 12 章 加权多重填补（PDF 334–354 = 印刷 312–332）",
+      "chapter24.html": "第 13 章 因果推断的多重填补（PDF 355–376 = 印刷 333–354）",
+      "chapter25.html": "第 14 章 在实践中使用多重填补（PDF 377–405 = 印刷 355–383）",
+      "chapter26.html": "附录 A Markov Chain Monte Carlo（PDF 406–409 = 印刷 384–387）",
+      "chapter27.html": "附录 B Probability distributions（PDF 410–415 = 印刷 388–393）",
+      "chapter28.html": "附录 C Overview of multiple imputation in R, Stata（PDF 416–419 = 印刷 394–397）",
+      "chapter29.html": "References（PDF 420–439 = 印刷 398–417）",
+      "chapter30.html": "Author Index（PDF 441–450 = 印刷 419–428）",
+      "chapter31.html": "Index of Examples（PDF 451–452 = 印刷 429–430）",
+      "chapter32.html": "Subject Index（PDF 453–466 = 印刷 431–444）",
+      "chapter33.html": "EULA（PDF 467 = 印刷 445）"
+    },
+    "note": "33 个 HTML 不是 33 章。正文只有 14 章，对应 chapter10、11、13、14、15、17–25；chapter09/12/16 是 Part 分隔页；chapter01–08 是前置；chapter26–28 是附录 A/B/C；chapter29–33 是 References、Author Index、Index of Examples、Subject Index、EULA。"
+  },
+  "source_assets": {
+    "pdf": "467 个物理页；书名页题 Multiple Imputation and Its Application；PDF 创建于 2023-07-07。正文有图、表与大量公式；图不复制进教程，只重绘交互图并标注「原书图 X.Y 的重新绘制」或「教学构造」。",
+    "code": "原书没有随书代码压缩包或数据文件；正文与附录 C 给出 R（mice、mitml、jomo、smcfcs 等）与 Stata 命令片段，属于印刷文本。教程所有脚本为教学实现，标「教学实现，不是原书代码」。",
+    "data": "原书示例来自已发表研究（如哮喘试验、官员俑陈列、青少年队列、病例–队列研究等）的汇总结果或文献值，不附受试者级数据。教程自制数据一律标「教学构造，非原书数据」。",
+    "homepage": "https://missingdata.lshtm.ac.uk（第二版前言 2022 年 9 月署名处给出）；该站点的练习解答与补充材料不复制进教程。"
+  },
+  "environment": {
+    "R": "4.6.0",
+    "library": "/Users/lerist/work/Rlib",
+    "checked_on": "2026-11-19",
+    "installed": [
+      "mice 3.19.0",
+      "mitools 2.7",
+      "jomo",
+      "mitml",
+      "pan",
+      "ordinal",
+      "foreach",
+      "iterators",
+      "glmnet",
+      "shape",
+      "ucminf"
+    ],
+    "not_installed": [
+      "smcfcs",
+      "Stata"
+    ],
+    "note": "mice 与 mitools 已装入 /Users/lerist/work/Rlib；所有 R 脚本开头把该目录加入 .libPaths()。smcfcs 未安装，涉及 SMC-FCS 的章节用 base R 复现核心公式并明确标注；本机没有 Stata，讲义不假装运行 Stata。"
+  },
+  "accent": {
+    "color": "#8a2f4a",
+    "dark_variant": "#e3b3c2",
+    "contrast_light": "8.04:1（#8a2f4a 对 #fdfefe）；白字对主色 8.12:1",
+    "contrast_dark": "9.33:1（#e3b3c2 对 #161d21）；对 #0f1417 为 10.15:1",
+    "note": "WCAG AA 正文 4.5:1 与大字 3:1 均通过；实测值由 code/chapter-00.R 输出。"
+  },
+  "lectures": [
+    {
+      "num": "00",
+      "title": "学习规划与工作流",
+      "file": "00-plan.html",
+      "src": "src/00-plan.md",
+      "printed_start": null,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。结构：学习目标 15 条、先修检查、这本书是什么（一句话主张、MI 五步流程、三部分、不是什么、原书数据、本书主页）、三部分与六问主线（六问、三个缺失机制预告、Rubin 规则预告）、全书地图、15 讲编排与四条路径、每讲固定骨架、页码系统（印刷 = PDF − 22、译本 p.N 是物理页、章末页如何确定）、33 个译本 HTML ≠ 14 章（已译 n/n 的含义与边界、章节结构易错点）、数据/代码/主页、代码与图表政策、教学补充（为什么先学缺失机制）、图 0.1（14 章与三部分章起点地图）、图 0.2（33 个译本文件定位器）、图 0.3（四条学习路径）、案例 0.1（六问拆解，教学构造）、R 复算 code/chapter-00.R、10 道练习（答案折叠）、50 条术语、16 条易错点、12 条原书问题记录、25 项复习清单、3 道自检。R 复算（R 4.6.0 实跑 exit 0，输出原样贴入）：14 章/100 个一级小节/三部分 2-3-9；21 个页码锚点偏移全为 22；33 = 8 + 3 + 14 + 3 + 5；MAR 模拟 n=300、M=20、1000 次重复，完整记录偏倚 −0.1977、覆盖率 0.183，MI 偏倚 −0.0010、覆盖率 0.948，平均 FMI 0.283；主色明暗对比度全部通过。验收：build.py 00 成功 67 KB；3 个交互图；13 个折叠答案（10 练习 + 3 自检）；无重复 id；KaTeX 错误 0、字面 ** 0、残留反引号 0；1200px 与 390px 无横向溢出；明暗主题与三图截图逐一看过，修过图 0.1 Part II/Part III 标签重叠和练习 0.6 的 HTML 内反引号。"
+    },
+    {
+      "num": "01",
+      "title": "第 1 章　引言",
+      "file": "01-introduction.html",
+      "src": "src/01-introduction.md",
+      "printed_start": 3,
+      "printed_end": 38,
+      "translation": "chapter10.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 1.1–1.10 逐节讲解：缺失数据问题的历史与三个来源（Rubin 1976 的正式化）、三个缺失机制（MCAR/MAR/MNAR，含图 1.1 的机制示意与条件分布写法）、可忽略性（MAR + distinctness）、完整记录分析何时有效何时有偏（图 1.2 用「收入—就业」与「转氨酶—疾病严重度」两种机制对比完整记录与 MI）、MI 的直观流程与 Rubin 规则预告、选择模型与模式混合模型、delta 调整、子样本可忽略性（Little & Zhang 2011）、优势比对称性（Bartlett et al. 2015a）、本书主线。3 张交互图：图 1.1「收入—就业」MAR 机制（滑块调缺失概率参数，看观测分布与完整分布错位）；图 1.2 完整记录回归的偏倚（五种机制场景下拉选择，显示完整记录估计、MI 估计与真值）；图 1.3 哮喘数据的 delta 调整敏感性（滑块 ΔP 0–0.2 与下拉 ΔA，effect = 0.18 − fA·ΔA + fP·ΔP，fP=53/90、fA=19/90）。R 复算 code/chapter-01.R（R 4.6.0 实跑 exit 0）：MAR/MNAR/协变量缺失三类机制下完整记录与 MI 的系数对照、delta 网格表、覆盖率模拟；输出原样贴入。练习 10 道（全部折叠答案）、术语 26 条、易错点 12 条、原书问题记录 9 条、复习清单 25 项。验收：build.py 01 成功 46 KB；KaTeX 错误 0、字面 ** 0、重复 id 无；三图单独截图逐一检查，修过图 1.1 右侧标签与数据点重叠；390px 无横向溢出。"
+    },
+    {
+      "num": "02",
+      "title": "第 2 章　多重填补程序及其理据（含附录 A/B）",
+      "file": "02-mi-procedure-and-justification.html",
+      "src": "src/02-mi-procedure-and-justification.md",
+      "printed_start": 39,
+      "printed_end": 78,
+      "translation": "chapter11.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 2.1–2.10 逐节讲解：直观流程（先补 Y₂|Y₁ 再反向回归）、通用三步（填补—分析—合并）、鲁宾规则（Q̄、Ū、B、T = Ū + (1+1/K)B、FMI、ν = (K−1)/FMI²）、为什么不是单次填补（Rubin 1996「重建缺失值不是目标」）、贝叶斯理据（把 Y_M 当参数、全期望与全方差公式）、congeniality（Meng 1994 的定义与可嵌入共同联合模型的条件）、uncongenial 的方向（填补模型更一般时保守、更窄时偏小；Hughes et al. 2016 的 99/98/92/86%）、频率学推断（K 大用正态、K 有限用 t、Barnard–Rubin 修正、向量参数 Li et al. 1991 的 F 近似、Meng–Rubin 似然比）、K 的选择（RE = (1+γ/K)⁻¹，p 值与 FMI 需要更多次）、四个简单例子（σ² 已知/只有填补者知道/未知、一般线性回归）、proper imputation 的三个条件、辅助变量、调查权重、构造 congenial 填补模型的联合建模与 MCMC 两条路、讨论。教学补充：鲁宾规则的三层不确定性（抽样、缺失值、Monte Carlo）。附录 A（Metropolis–Hastings 的接受概率与 Hastings 比、对称提议、burn-in 与 mixing、Gibbs 是全条件提议的特例、缺失数据 Gibbs 的两步更新、data augmentation）与附录 B（一元/多元正态、条件正态、gamma、χ²、t、F、Wishart、逆 gamma/逆 Wishart、B.1 多元正态的后验与 λ→0、S_p⁻¹→0、ν→−1 的极限）并入「教学补充」与正文，不单独成讲。3 张交互图：图 2.1 填补次数与相对效率（γ 与 K 两个滑块，五条 γ 曲线）；图 2.2 组内/组间/总方差随 K 变化（W=0.60、B=0.09，滑块 K，读数含 FMI 与 ν）；图 2.3 uncongenial 覆盖率（五个情景柱状图 + 高亮下拉，Hughes et al. 2016 数值重绘）。R 复算 code/chapter-02.R（R 4.6.0 实跑 exit 0，输出原样贴入）：自写 proper_mi（先抽 σ²、再抽 β、再抽缺失值）、n=10 的 K=4 一次实现（均值 6.6942、SE 0.7866、W 0.6140、B 0.0038、T 0.6188、FMI 0.0077、df 50284.8、CI 5.1524–8.2360）、每个 K 平均 200 次的方差分解表（K=2–200）、2000 次重复的覆盖率表（K=3–100，覆盖率 95.6–96.7%）、RE 表（γ=0.1–0.9 × K=3–100）。练习 10 道（全部折叠答案）、术语 27 条、易错点 12 条、原书问题记录 9 条、复习清单 22 项。验收：build.py 02 成功 41 KB；KaTeX 错误 0、字面 ** 0、重复 id 无；三图单独截图逐一检查，修过图 2.1 的 x 轴从 0 起与图 2.2 图例中的 LaTeX 残留；390px 无横向溢出。"
+    },
+    {
+      "num": "03",
+      "title": "第 3 章　定量数据的多重填补",
+      "file": "03-quantitative-data.html",
+      "src": "src/03-quantitative-data.md",
+      "printed_start": 81,
+      "printed_end": 95,
+      "translation": "chapter13.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 3.1–3.6 逐节讲解：单调模式与序贯回归（x_ij、σ*²=σ̂²(n_j−j)/z、β*~N(β̂,σ*²(XᵀX)⁻¹)、填补式 (3.2)、已填补值的使用）、单调 MAR 的逐个退出解释、例 3.1 哮喘研究（基线/2 周无缺失、4/8/12 周 74/52/37 人，表 3.2 只转述定性结论）、联合分布分解理据、联合建模 Y~N(β,Ω)（p(p+1)/2 参数）、Gibbs（β、Ω⁻¹、条件正态 Y_M、更新 Ȳ/S、burn-in 与 between）、REML 近似后验三步、带协变量的 Z=I₂⊗W 与 Gibbs、FCS（循环、收敛、填补间隔）、FCS 不是真 Gibbs（只用响应观测单位、6 参数 vs 5、穷人的 Gibbs）、Hughes 2014/Liu 2013 的等价性、FCS vs 联合建模、软件、偏态变换与 Lee & Carlin 2017。教学补充：变量顺序、抽签顺序、迭代顺序三个易混点。3 张交互图：图 3.1 单调缺失模式（90 人 × 5 访视，滑块退出强度，阶梯图）；图 3.2 二元正态边际/条件密度（ρ 与 y₁ 滑块，条件均值与方差读数，修正了 mi.js 的 dnorm 只支持标准正态、改为手写条件密度）；图 3.3 完整记录/全部可得/序贯 MI/FCS MI 五条均值曲线（教学模拟固定数值，下拉高亮）。R 复算 code/chapter-03.R（R 4.6.0 实跑 exit 0，输出原样贴入）：n=90、5 访视 AR(1)、低值更易退出、单调性 TRUE、人数 90/90/75/56/46；完整记录 12 周偏差 +0.101、全部可得 +0.101、序贯 MI +0.004、FCS +0.004；FMI 4/8/12 周 0.136/0.358/0.287；条件正态数值核对 ρ=0.7、y₁=1 → 0.7、0.51、SD 0.7141。练习 10 道、术语 24 条、易错点 12 条、原书问题记录 9 条、复习清单 23 项。验收：build.py 03 成功 41 KB；KaTeX 错误 0、字面 ** 0、重复 id 无；三图单独截图检查，修过图 3.1 的完成率为 0 与条纹、图 3.2 的 dnorm 参数误用与字幕 LaTeX 残留。"
+    },
+    {
+      "num": "04",
+      "title": "第 4 章　二元与有序数据的多重填补",
+      "file": "04-binary-and-ordinal.html",
+      "src": "src/04-binary-and-ordinal.md",
+      "printed_start": 96,
+      "printed_end": 118,
+      "translation": "chapter14.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 4.1–4.9 逐节讲解：单调模式 logistic 序贯填补（Σ̂=(WᵀV̂⁻¹W)⁻¹、β*~N(β̂,Σ̂)、π*=expit、Bernoulli 抽签；无 σ² 抽签；二项用 Bin、有序用比例优势）、多元正态先当连续再取整（简单/抛硬币/自适应；自适应阈值 c=p−Φ⁻¹(p)√(p(1−p)) 的均值保留推导；Bernaards 2007 的模拟结论；二项与有序的处理）、潜正态模型（probit 等价、Albert–Chib、连续+二元模型与条件正态 (4.6)、Ω 约束与 Browne 2006 逐元素 MH、REALCOM 提议方差、EM 初值的 ±2.5 编码、p>2 变量、二项 arcsin 变换、有序比例 probit 与切点更新：Albert–Chib/Chib–Greenberg 区间抽样与 Cowles MH ν²=5.8/n、连续+有序 β₀₂=0）、广义位置模型（指向第 5 章）、FCS（二元用 logreg）、FCS 不相容的推导（广义位置模型、混合正态边际含条件参数信息、末端效应）、完美预测（机制、对 MI 的后果、White 2010 增广 4(p−1) 条记录与权重 p/(4(p−1))、m 水平推广、模拟结论、潜正态界约束与 Beta(1,1)）、例 4.1/4.2 牙痛数据（只转述定性结论与 p 值）、方法利弊（Lee & Carlin 2010、Demirtas 2008、Quartagno 2019、<1/3 与 (0.1,0.9) 条件、高阶关联与广义位置模型）、软件。教学补充：三个诊断问题。3 张交互图：图 4.1 自适应阈值曲线（p 滑块，与 c=p 对照）；图 4.2 Φ(0.6x) 与 expit(x)（x 滑块，实时概率差）；图 4.3 完全分离下的 logistic（λ 滑块，自写 Newton/IRLS + ridge 惩罚，无惩罚曲线截断）。R 复算 code/chapter-04.R（R 4.6.0 实跑 exit 0，输出原样贴入）：n=400 混合数据、X 缺失 173、Z 缺失 56、完整记录 194；完整记录截距 −1.179、X 1.189、Z 0.933；FCS 截距 −0.588、X 1.012、Z 1.0 0.976；简单取整 −0.593/1.026/0.999；自适应 −0.592/1.026/0.997；自适应阈值例子 p=0.4882→c=0.503；完全分离 MLE 截距 −245.85（SE 337834）、斜率 44.70（SE 61172），ridge λ=1 截距 −1.195、斜率 0.324。练习 10 道、术语 24 条、易错点 12 条、原书问题记录 9 条、复习清单 24 项。验收：build.py 04 成功 45 KB；KaTeX 错误 0、字面 ** 0、重复 id 无；三图截图检查，修过图 4.2 多余等值线与字幕 LaTeX 残留、图 4.3 字幕的 60 说法。"
+    },
+    {
+      "num": "05",
+      "title": "第 5 章　无序分类数据的填补",
+      "file": "05-unordered-categorical.html",
+      "src": "src/05-unordered-categorical.md",
+      "printed_start": 119,
+      "printed_end": 132,
+      "translation": "chapter15.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 5.1–5.8 逐节讲解：多项 logit 填补（M−1 组系数、softmax 抽签、基准类别、由系数渐近正态后验抽样）、多元正态哑变量法（K 个哑变量、回归中须去掉一个基准、归类规则「全 <0.5 → 基准类，否则取最大哑变量」、与广义位置模型的关系、「比例约束」缺失导致关联被低估）、最大指标模型（Z_m=β_m+ε_m 独立正态、区域归类、π=(0.375,0.375,0.25) 的核对、与潜正态/多项 probit 的关系、Schafer 1999 的 MCMC、REALCOM-impute 与 jomo）、广义位置模型（Olkin–Tate、分类变量对数线性饱和、单元格内连续变量正态、与 logistic/对数线性相容但不与潜正态相容、简化必要性）、FCS（polyreg/logreg、二变量时与对数线性相容、三变量时「另外两个作分类协变量但不含交互」对应全部二向交互、要饱和须含完整交互）、软件（CAT/MIX、mice、jomo、REALCOM-impute）。教学补充：三个诊断问题。3 张交互图：图 5.1 三类别多项 logit 概率曲线（4 个系数滑块，X=0.5 处 π 读数）；图 5.2 最大指标归类区域（两均值滑块，三区域多边形填充，标 Z₁=0、Z₂=0、Z₁=Z₂ 三条边界）；图 5.3 FCS 协变量结构↔对数线性模型对应（独立/部分关联/饱和三选一，含 λ_ABC 三角形填充与 FCS 回归式）。R 复算 code/chapter-05.R（R 4.6.0 实跑 exit 0，输出原样贴入）：n=800、Z 缺失 308、W 缺失 94、完整记录 440；Z2/Z3 真值 1.0/−0.5，FCS 给 1.170/−0.399，哑变量法给 0.958/−0.475；FMI 约 0.32–0.34。练习 10 道、术语 26 条、易错点 12 条、原书问题记录 9 条、复习清单 24 项。验收：build.py 05 成功 43 KB；KaTeX 错误 0、字面 ** 0、重复 id 无；三图截图检查，修过图 5.1 字幕误导（曾写「决策区域」）、图 5.2 网格矩形接缝（改为多边形填充）、图 5.3 结构图重做（原表格式面板改为 A/B/C 节点图 + FCS 回归式，修面板空、字幕声称「左表/右表」不符、饱和模式三角形填充错位）。R 输出重跑一次后原样替换，解释段概率同步更新为 0.212/0.221/0.567。"
+    },
+    {
+      "num": "06",
+      "title": "第 6 章　非线性关系、交互作用与其他派生变量",
+      "file": "06-nonlinear-interactions-derived.html",
+      "src": "src/06-nonlinear-interactions-derived.md",
+      "printed_start": 135,
+      "printed_end": 174,
+      "translation": "chapter17.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 6.1–6.5 逐节讲解：派生变量全景（交互、平方、比值、总分、复合终点）与 Qrisk 例子；完全观测派生变量（平方项条件下均值含 X² 的推导 6.4–6.8、一般规则「实质模型中涉及完全观测变量的任何非线性项都要进入每个部分观测协变量的填补线性预测子」）；简单方法（先填补后变换在 MCAR 下即有偏；JAV/先变换后填补仅 MCAR+线性下相合、logistic 下中位绝对偏倚 23%/66%、不保证 Rubin 方差；调整标准模型：二元交互时 X 的模型放 Y×Z、Z 的模型放 Y×X（Tilling 2016），连续情形无通用解；被动填补只保确定性不保相容；PMM 六步与 0/1/2 型、供体池 d、尾部缺失失效；分组填补与哮喘案例 6.1）；SMC（f(X|Y)∝f(Y|X)f(X)、对称提议的 MH、拒绝抽样 κ=1/√(2πσ²)、接受概率 exp[−(Y−η)²/(2σ²)]、与 FCS 的关系）；专门模型与软件（潜正态 jomo、因子分解条件 JointAI/mdmb/BLIMP、SMC-FCS smcfcs 与 Stata、辅助变量不能严格相容的 Cox 例）；相容性与 congeniality 的区别（Meng 1994、Bartlett 2015b、Liu 2013）；比值与对数变换（Morris 2014b、Qrisk 70% 缺失）；样条与分数多项式（p 为离散参数、贝叶斯自助、Morris 2015 FP1 算法 log L + J）；跳过的内容。教学补充：方法选择表（先填补后变换/JAV/调整标准模型/被动填补/PMM/分组填补/SMC/专门模型）。3 张交互图：图 6.1 二次模型下 X|Y 的双峰条件分布与线性正态近似（β₂、Y 滑块，判别式 0.2²+4β₂Y、峰值点）；图 6.2 PMM 尾部/中部缺失（供体池 d 滑块，观测/真值/填补/两条回归线，MAE 与斜率读数）；图 6.3 SMC 拒绝抽样（β₂、Y 滑块，目标曲线、提议 N(0.5,1)、600 次接受值直方图与接受率）。R 复算 code/chapter-06.R（R 4.6.0 实跑约 105 秒 exit 0，输出原样贴入）：二元交互模型 n=2000、R=100、K=10；MCAR 下 ITT 交互项偏倚 −0.412（覆盖率 0.09）、SMC 0.017（0.95）、完整记录 −0.009（0.94）；MAR 下完整记录截距偏 −0.220、交互项偏 −0.070，ITT −0.389（0.05），SMC 0.003（0.89）；比值例：组件式正态填补出现 2 个负分母、最大比值 1161，对数尺度 0 个负分母、最大比值 45.29；离散 SMC 后验核对 0.298/0.702。练习 10 道、术语 26 条、易错点 14 条、原书问题记录 10 条、复习清单 25 项。验收：build.py 06 成功 60 KB（index 21 图、73 练习）；KaTeX 错误 0、字面 ** 0、viz 3、details 10、重复 id 无；图 6.1–6.3 截图检查，图 6.1 调整峰值点阈值使左峰也被标出。"
+    },
+    {
+      "num": "07",
+      "title": "第 7 章　生存数据",
+      "file": "07-survival-data.html",
+      "src": "src/07-survival-data.md",
+      "printed_start": 175,
+      "printed_end": 199,
+      "translation": "chapter18.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 7.1–7.5 逐节讲解：7.1 事件时间数据中的缺失协变量——条件独立删失下的对数似然 (7.1)、Cox 模型 (7.2)–(7.3)、f(X1|T,D,X2)∝f(T,D|X1,X2)f(X1|X2) (7.4)、对数条件分布 (7.5)、二元精确 logit (7.6) 与线性化 (7.6′)（需 X2 方差小）、连续情形 (7.7) 非标准族；White–Royston 六种实现（logT、T、T²、Nelson–Aalen 累积风险、加 X×Ĥ(T) 交互、每轮重估基线），方法 4 为一般情形最佳（MCAR 下 β1 偏倚约 −5%、MAR 下约 −10%，MI 标准误高 15–16%，覆盖率 94–97%）；变换正态/Tobit 路线（仅在事件时间近似对数正态时可靠）；分类事件时间（≤m′ 类别先验 0、以上均匀先验）；示例 7.2 Nur 等 2010 癌症登记库（29,563 例，分期 40%/形态学 12%/分级 25% 缺失，CRA 16,233=55%，表 7.1）；7.1.2 实质模型相容——联合模型 MCMC 与 MH 接受比 (7.8)（jomo）、SMC-FCS 删失接受概率 (7.9)→(7.11)、事件接受概率 (7.10)→(7.13)（峰值 H0e^η=1）、Bartlett 2015b 模拟（n=1000 时 FCS β2 覆盖率仅 47%，SMC 无偏；n=100 两者轻微向上偏倚，SMC 更有效）。7.2 删失事件时间填补——CCAR/CAR/CNAR 三分与「何时值得填补」三类情形；7.2.1 条件生存抽签 (7.14)–(7.15)（u~U(p_i,1) 保证 T*>T_i1，尾部需参数外推）、CNAR 敏感性因子。7.3 热卡填补——分组借近邻、双重重抽样近似贝叶斯自助、Kim 2002 n^{-2} 方差偏倚；7.3.2 Hsu 最近邻 KM 距离 √(w_S d^S+w_C d^C) (7.16)–(7.17)、N=10、双重稳健、K=100。7.4 病例队列——7.4.1 标准分析 (7.18)–(7.20)；7.4.2 设计性缺失与零星缺失、三种数据可得情形（全队列/中间/子研究）；7.4.3 全队列 MI；7.4.4 中间方法；7.4.5 子研究 MI——伪偏似然、H_CC=(n_S(0)/n)Σd/n_S (7.21)、H_CC* (7.22)、修正 Breslow (7.23)；示例 7.3 ARIC（15,792 人、1089 例 CVD 死亡、650 人子队列、约 10% 零星缺失、表 7.3）。7.5 讨论。教学补充：方法选择表 8 行。案例：ARIC 病例队列六步分析计划（教学重述）。3 张交互图：图 7.1 f(X1|T,D,X2) 随 D 与 H0(T) 变化（H0、X2 滑杆与 D 下拉，精确式 7.5 vs 忽略结局 logistic，读数给出条件概率与差值）；图 7.2 SMC 删失/事件接受概率曲线（H0、X2 滑杆，H0e^η=1 峰值虚线，读数给出峰位与机制解释）；图 7.3 条件生存抽签（T1、X1、尾部位置 q 滑杆，整条 S(t) 与重新归一化尾部，读数给出 p1、u 映射与 T*）。R 复算 code/chapter-07.R（R 4.6.0 实跑 exit 0，输出原样贴入）：①n=1000、K=10、R=100 的 Cox 协变量填补比较——CR 偏倚 0.025/−0.017（覆盖率 0.97/0.96）、忽略结局 FCS −0.289/0.188（0.11/0.03）、含 D+NA 累积风险 FCS −0.023/0.014（0.96/0.96），印证 White–Royston 方法 4；②SMC 接受概率数值核对——6 个单位精确枚举 vs 8000 次拒绝抽样，最大绝对差 0.0096（MC 误差约 0.006）；③Weibull 删失时间填补——122 例删失，条件填补中位数 13.375（真实 13.425），分组 14.255/12.136 vs 真实 15.529/11.461，边际填补 14.026/14.703 把组间差异抹平（方向反转）；④病例队列——全队列 0.837/−0.405、子队列 CRA 0.793/−0.443、伪偏似然 0.794/−0.452，H_CC/H_CC*≈0.200 与 n_S(0)/n=0.2 一致。本机未安装 smcfcs，SMC-FCS 覆盖率模拟未重跑（原书表 7.2 结果在正文复述）。练习 10 道、术语 36 条、易错点 14 条、原书问题记录 11 条、复习清单 26 项。验收：build.py 07 成功 56 KB（index 24 图、83 练习）；KaTeX 错误 0、字面 ** 0、viz 3、details 10、重复 id 无；图 7.1–7.3 截图核对。复核 PDF 印刷页 175–199（物理页 197–221），记录 PDF 排版问题：(7.8) 的 exp{ℓ(...;β} 缺右花括号；接受概率上界印作 e1H0(t)/h0(t)（应为 e·H0/h0）；译本未收表 7.2/7.3 的数值。"
+    },
+    {
+      "num": "08",
+      "title": "第 8 章　预后模型、缺失数据与多重填补",
+      "file": "08-prognostic-models.html",
+      "src": "src/08-prognostic-models.md",
+      "printed_start": 200,
+      "printed_end": 212,
+      "translation": "chapter19.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 8.1–8.8 逐节讲解：8.1 引言（预后建模与参数估计的三点差别：估计对象从系数变为预测、样本外性能成为验收标准、实施情境必须提前确定）；8.2 Qrisk-3 引例（70% 缺失、开发/验证用 MI 而实施用分年龄性别族裔人群均值、替代法未验证、actual/estimated 评分之分）；8.3 实施时数据完整 vs 不完全两种情境与四条判断清单；8.4 预后建模中 MI 的两条要点（以结局为条件、与实质模型相容）与 β_MI 预测；8.5 模型构建——完整记录/可用案例、单一填补、每填补内选择再汇总、基于合并规则的逐步选择、堆叠数据（Wang–Robins 渐近等价、1/K 权重、复杂权重膨胀 I 类错误）；对照表；8.5.2 填补模型须含全部候选变量与可能考察的交互/非线性；8.6 模型性能——式 (8.1) 填补内估计再 Rubin 合并、把性能度量当估计目标、先合并预测的目标不同（线性模型分解：填补内≈σ²、先合并≈σ²[1−(p/n)(1−1/K)]）；8.6.2 校准（截距/斜率可合并、图叠加需固定分组）；8.6.3 区分度（AUROC/C-index 有界、近边界先 logit 变换）；8.6.4 灵敏度/特异度/NRI/需筛查人数；8.7 验证——表观性能的乐观度 E[R²_app]≈ρ²+(1−ρ²)(p+1)/n 与调整 R²；内部验证两种做法（先 MI 再拆分的数据泄漏、子集内分别 MI 的残余担忧）；外部验证；8.8 实施时不完全数据——逐个体 MI 的步骤、Hoogland FCS 多变量缺失的迭代、Janssen 追加个体再跑 MI、软件不返回拟合对象/计算与隐私困难；均值/条件均值填补、缺失示性变量（Sperrin 与 van Smeden 之争）、模式子模型（与缺失示性变量的等价关系、稀疏性）、Marshall 2002 法；反馈环。教学补充：实施策略选择表 5 行、四问判断清单。案例：Qrisk 型模型实施说明六步（教学重述）。3 张交互图（原书第 8 章无图，全部为教学构造）：图 8.1 两种合并顺序的 MSPE（n/p/K 滑杆，式 8.1 vs 先合并预测，读数给出差距与 (p/n)(1−1/K)）；图 8.2 表观/调整/真实 R²（n、真实 R²、p 滑杆，乐观度公式）；图 8.3 实施时缺失处理的 MSPE（β₂、ρ、π 滑杆，完整/均值填补/条件均值三条曲线）。R 复算 code/chapter-08.R（R 4.6.0 实跑 exit 0，输出原样贴入）：①n=60、p=5、K=20、R=500：填补内 MSPE 1.0043、先合并 0.9250、理论 0.9208；②n=50、p=5、真实 R²=0.5、R=500：表观 0.5493、调整 0.4879、独立验证 0.4265；相对真值乐观度 0.0493（近似公式 0.06）、验证损失 0.0735；③n_train=2000、n_test=20000、β₂=1、ρ=0.6、π=0.4：完整 0.9964、均值填补 1.4086、条件均值 1.2531，与理论 1/1.4/1.256 一致。练习 10 道、术语 34 条、易错点 14 条、原书问题记录 10 条、复习清单 24 项。验收：build.py 08 成功 47 KB（index 27 图、93 练习）；KaTeX 错误 0、字面 ** 0、viz 3、details 10、重复 id 无；三图截图核对（viz-sub 中 LaTeX 改为纯文本、图 8.2 标题的 $R^2$ 改为 R²）。复核 PDF 印刷页 200–212（物理页 222–234）：译本缺式 (8.1) 的两个显示公式；FCS 多变量缺失表述前后矛盾；numbers need to screen 语法；缺失示性变量段落括号不配对；MSPE/MSPR 混用；本章无图无表。"
+    },
+    {
+      "num": "09",
+      "title": "第 9 章　多水平多重填补",
+      "file": "09-multi-level.html",
+      "src": "src/09-multi-level.md",
+      "printed_start": 213,
+      "printed_end": 244,
+      "translation": "chapter20.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 9.1–9.7 逐节讲解：9.1 班级规模示例（表 9.1 读数：组内相关 0.237/0.372、簇间方差占 39%、完整记录 3313 人；随机截距 (9.1) 与随机截距–斜率 (9.2) 的区别；9.1.1 (9.4)/(9.5) 两类联合模型，表 9.2 的比较——单水平 MI 低估 σ_u²、高估 σ_e²，群间效应 SE 偏小、群内效应 SE 偏大，性别与免费校餐系数被高估；9.1.2 PAR/CME 分解 (9.6)/(9.7)、一般模型 (9.8)、纵向数据的协方差结构；9.1.3 相容性、条件均值公式与 SMC-JM 因子分解 (9.9)）；9.2 六步 MCMC（(9.10) 更新第二水平残差、潜正态表示与 MH 抽样、表 9.4 的 PAR/CME 结果——全模型 +10%、仅 CME −5% 显著、CME+PAR +0.9% 不显著、方差分量落在 MI 置信区间外）；9.2.4 收敛（轨迹图、自相关图、R̂<1.1）；9.3 三水平与交叉分类（Yucel (9.12) 随机第一水平协方差、DIC）；9.4 FCS 路线（Jolani 一步、Resche-Rigon–White 两步、SMC-FCS 拒绝抽样 vs MH、SMC-SM、Vidotto/Husson 非参数、Audigier/Enders/Mistler/Grund/Huque 的比较结论）；9.5 IPD 荟萃分析（第二水平协方差 p(p+1)/2、ridge 与约束为零、σ_{u1,u2}=0 的影响、横断面固定效应替代、9.5.1 测量尺度、9.5.2 策略 1/2 的 Rubin 规则位置与 Burgess 2013、9.5.3 异方差）；9.6 软件（jomo/mitml/pan/mice/micemd/mdmb/jointAI/REALCOM/MPlus/Blimp；Stata 无现成多水平 MI，SAS MMI_IMPUTE）；9.7 小结。教学补充：填补策略选择表 10 行。3 张交互图（原书仅图 9.1 轨迹/自相关截图，未复制；全部为教学构造）：图 9.1 单水平填补把簇间方差压进簇内（ICC 读数、两条正态密度）；图 9.2 随机斜率下 (9.5) 型模型相容性失败的几何表现（ρ、σ²_u1 滑杆，两簇斜率线与平行灰虚线）；图 9.3 p(p+1)/2 与 J 的比较（J、p 滑杆，参数数曲线与 J 水平线交点 1.00 倍）。R 复算 code/chapter-09.R（R 4.6.0 实跑 exit 0，输出原样贴入）：J=40 簇×20 人、缺失 0.304、K=10；完整数据 0.981/0.515/1.05/1.01；完整记录 0.955 (0.241)/0.414 (0.333)/1.033/1.015；单水平 MI 1.021 (0.215)/0.444 (0.299)/0.775/1.387；多水平 MI（jomo1rancon）1.008 (0.246)/0.480 (0.341)/1.091/1.019——单水平 MI 把 σ_u² 从 1.03 压到 0.78、把 σ_e² 从 1.02 抬到 1.39，多水平 MI 恢复。练习 10 道、术语 38 条、易错点 14 条、原书问题记录 10 条、复习清单 24 项。验收：build.py 09 成功 56 KB（index 30 图、103 练习）；KaTeX 错误 0、字面 ** 0、viz 3、details 10、重复 id 无；三图截图核对通过。复核 PDF 印刷页 213–244（物理页 235–266）：译本缺式 (9.3)、(9.11)，(9.12) 只留文字；式 (9.10) 维数印成 p₂f₂×p₁q₁（应为 p₂×p₁q₁）；表 9.1–9.4 数值未收入译本，本讲据英文正文；9.2.3 的「第 6 节」应指第 6 章。"
+    },
+    {
+      "num": "10",
+      "title": "第 10 章　敏感性分析：解放 MI",
+      "file": "10-sensitivity-analysis.html",
+      "src": "src/10-sensitivity-analysis.md",
+      "printed_start": 245,
+      "printed_end": 293,
+      "translation": "chapter21.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 10.1–10.7 逐节讲解：10.1 MNAR 建模回顾（(10.1) 选择/模式混合分解、MAR 两种形式、δ 调整 (10.2)–(10.4)、选择模型 (10.5)–(10.6) 与「不应检验 MNAR」）；10.2 估计目标（五属性、伴随事件、假设策略 E(Y^{1,0})−E(Y^{0,0}) 与治疗策略 E(Y^{1,M})−E(Y^{0,M})、控制直接效应、MAR 成立条件 Olarte Parra 2022）；10.3 用 MI 拟合模式混合模型（MI1/MI2、构造 η_m 的两条路线、同行评审试验表 10.1 基线分解与表 10.2 读数（MAR 0.237/0.070；MNAR ρ=0 K=10000 0.193/0.151，ρ=1 0.190/0.123；ρ 越大 SE 越小）、缺失协变量青少年队列研究 (10.11)–(10.12) 与表 10.3–10.4、NAR FCS 的两个敏感性参数 δ₁/δ₂、CNAR 风险 (10.13)、δ 先验 (10.14)、Weibull (10.15) 与条件生存抽样、表 10.5 Lighthouse/AMPATH 死亡率 10.9→16.9% 与 5.7→10.2%）；10.4 纵向模式混合（伴随事件定义、假设 vs 治疗策略下哪些事件相关、斜率变化累积 δ、表 10.6 哮喘研究 0.247→0.335→0.361→0.388 与表 10.7 的 HY1–HY4、TP1–TP7 读数，TP2 J2R 参照=活性 0.141 p=0.24）；10.5 参照基准填补（六步算法、五种假定 RARM/J2R/LMCF/CIR/CR、J2R 协方差三约束与解、CIR/LMCF/CR 的均值公式、软件 rbmi/RefbasedMI/mimix、信息锚定（例 10.5 的 σ_m² 曲线与 (10.16)、δ 固定=锚定、δ 先验=负性、参照基准近似锚定））；10.6 重要性加权（(10.17) 重要性抽样、(10.18)–(10.23) 权重化简为 exp(−α₁Y*)、Carpenter 填补级 (10.24)–(10.28)、I1/I2 与 Smuk 厚尾校正、Beesley–Taylor 个体级 (10.29)–(10.30) 与刀切方差、例 10.6 表 10.8 读数、例 10.7 logistic 模拟、例 10.8 表 10.9–10.10 同行评审重加权）；10.7 讨论。教学补充：7 行方法选择表 + 6 个分析前问题。3 张交互图（图 10.1 教学构造：δ 平移与两臂缺失比例；图 10.2 教学构造仿原书图 10.1/10.2：五种参照假定的均值轨迹，ρ 滑杆控制 CR 衰减；图 10.3 原书图 10.3 重绘：信息随 σ_m² 变化，n_d 滑杆）。R 复算 code/chapter-10.R（base R + MASS，R 4.6.0 实跑 exit 0，输出原样贴入）：①n=1200 两臂、缺失 22.1%/32.7%、K=1000：完整记录 0.338 (0.066)、MAR 0.337 (0.067)、MNAR ρ=0 0.310 (0.190)、ρ=0.5 0.311 (0.145)、ρ=1 0.317 (0.084)；②信息锚定 n=100 n_d=20：σ_m²=0.5/1/1.5/2.25/3 时信息 111.1/100/90.9/80/71.4；③重要性加权 R=200：MCAR≈0.50、MAR MI≈0.33、Carpenter K=10/50 0.155/0.094、Beesley–Taylor 0.007/−0.012。练习 10 道、术语 36 条、易错点 14 条、原书问题记录 12 条、复习清单 25 项。验收：build.py 10 成功 85 KB（index 33 图、113 练习）；KaTeX 错误 0、字面 ** 0、viz 3、details 10、重复 id 无；三图截图核对（图 10.1 蓝线在 δ 变化时保持水平、橙线斜率正确；图 10.2 五条轨迹与图例一致；图 10.3 两交点 1.0 与 2.25 正确）。复核 PDF 印刷页 245–293（物理页 267–315）：译本缺式 (10.1)–(10.6)、(10.16)、(10.17)、(10.30) 等显示公式；表 10.2 的 ρ=0.5 K=20 行 CI 上界印错；表 10.4 的「分别」顺序说反；10.3.1 δ_W 漏等号；10.3.2 的 X₁ 应为 X；表 10.5 死亡率/生存率混用；10.4 的「p.335」指向第 13 章；10.5 把 TP 误写成 HY、DF；(10.4.1) 编号异常；K/M 记号混用。"
+    },
+    {
+      "num": "11",
+      "title": "第 11 章　测量误差与误分类的多重填补",
+      "file": "11-measurement-error.html",
+      "src": "src/11-measurement-error.md",
+      "printed_start": 294,
+      "printed_end": 311,
+      "translation": "chapter22.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。按 11.1–11.5 逐节讲解：11.1 缺失与测量误差的区别、Heitjan–Rubin 粗化、验证/复制/外部信息三种设计的对照表、经典误差的衰减因子与混杂系数偏倚；11.2 验证数据：f(X|W,Y,Z) 的分解 (11.1) 与三个模型、(11.2)–(11.4) 三元正态与正态填补的相容性、非差异假定 Y⊥⊥W|X,Z ⇔ α_W=0、误分类 (11.5)–(11.6) 与 P(X=1|W,Y,Z) logistic 填补、二元 X 线性结局的异方差与稳健三明治；例 11.1 Cole 等 (2006) 五种方法与结论；11.2.3 非差异约束与 SMC-FCS（W 进 X 模型、不进 Y 模型；经典误差约束尚无实现）；11.2.4 非线性结局（Freedman 等 2004、Keogh 等 2012、Gray 2018）；例 11.2 与表 11.1 全表转录（8 情景 × 回归校准/FCS log(T)/FCS T²/SMC-FCS 的偏倚与经验 SE，K=40，2000 次重复）；11.3 复制数据：Var(W1−W2)=2σ_U²、由 (11.2)+(11.4) 诱导的随机截距混合模型 (11.8)、b_i|W1 与 b_i|W1,W2 的条件后验；例 11.3 NHANES III 表 11.2/11.3 四种方法（CRA 天真 0.088、CRA RC 0.118、SMC-FCS 生存 0.138、竞争风险 0.126）；11.3.2 不当先验（Gustafson 2003；Hobert–Casella 1996）；11.3.3 二元复制数据不可识别（Exercise 4）与 Hui–Walter 1980；11.4 Reiter 外部信息：Rubin 方差上偏、嵌套 K1×K2、(11.9) 的 W̄、B_K2、B_K1 与负值替代 (1+1/K1)B_K1；11.5 讨论（高 FMI、更多填补、MCMC 收敛慢、Rubin 正态基础可能失效、完全贝叶斯、结局测量误差常可忽略）。三张自绘图：图 11.1 衰减与混杂偏倚（σ_U 滑块，教学构造）；图 11.2 复制数据识别 σ_U²（16 人两测，教学构造）；图 11.3 Reiter 嵌套填补方差分解（K1/K2 滑块，原书 11.4 重新绘制，数值为教学构造）。R 复算 code/chapter-11.R：R 4.6.0，exit 0；第 1 节 naive 0.426 (0.020)、Z 1.083 (0.030)、验证子样本 1.113 (0.078)、MI 1.037 (0.062)、不含 Y 0.452 (0.046)；第 2 节 naive 0.589 (0.035)、验证 0.979 (0.102)、logistic MI 0.998 (0.073)；第 3 节 Var(W1−W2)/2 = 0.638（真值 0.640，n_rep=309）、混合模型 0.496/0.646、naive 0.603、MI 1.002 (0.037)；第 4 节 1000 次重复：经验方差 0.00800、Reiter 0.00814（比 1.02）、普通 Rubin 0.01192（比 1.49），Wbar=0.00516、B_K2=0.00228、B_K1=0.00520。QA：74 KB；katex-error 0；字面 ** 0；viz 3；details 10；重复 id 0；index 36 图 / 123 练习。译本 chapter22.html：147 块、已译 129/129；按印刷 294–311（PDF 316–333）逐节核对；译文缺 (11.1)–(11.7) 独立公式块，按 PDF 补全。原书问题记录 10 条：译文缺公式块；Var(W1−W2) 中间式应为 U1−U2；(11.5) 线性概率模型未说明有界约束；11.2.3 交叉引用 Exercise 11.3 与练习编号 3 不一致；表 11.2 的「约 5%」与 6.1% 有第二次测量不完全一致；表 11.3 小数位不一致；(11.8)/(11.9) 出现在练习中；复制数据的混合模型未给完整方程；Reiter 公式跨页；本章无图。"
+    },
+    {
+      "num": "12",
+      "title": "第 12 章　加权多重填补",
+      "file": "12-weights.html",
+      "src": "src/12-weights.md",
+      "printed_start": 312,
+      "printed_end": 332,
+      "translation": "chapter23.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "完整覆盖原书第 12 章（印刷 312–332）：12.1 加权与不加权估计目标不同（含设计权重、无应答权重、域估计）；12.2 加权数据的偏倚机制，含 (12.1)–(12.6) 的分解与自效率失效；12.3 权重与部分观测变量交互；12.4 MLMI：MLMI-Hom（共同第一水平协方差）、MLMI-Het（层间随机协方差 (12.14)）、MLMI-SMC，含 (12.10) 的分组近似探讨；12.5 模拟比较（表 12.1、12.2）；12.6 实践建议。译文 596 行全部读过，公式 (12.1)–(12.24) 回查 PDF（物理 334–354）核对。教学补充：表 12.3 方法选择速查、三条关键公式、「一个反直觉的事实」。自绘交互图 3 张（图 12.1 加权目标、12.2 权重依赖缺失下的偏倚机制、12.3 MLMI 随机截距收缩），均截图验证。R 实跑 code/chapter-12.R：§1 加权目标 2.220 vs 不加权 2.500（实现 2.114 / 2.341）；§2 十层 n=400、K=20、R=200 六方法比较：CR 4.271（覆盖 0.570）、MI-noW 4.260、MI-W 4.259、MI-xW 4.220、MI-S 3.954（覆盖 0.880）、MLMI-Hom（jomo1rancon）4.239（覆盖 0.615）；§3 jomo1rancon 输出结构验证（8400 行 = 400×21，Imputation 0..20）。环境限制：jomo 的 meth=\"random\"（MLMI-Het）在 R 4.6.0 下 segfault，未实跑，正文只按原书讲 (12.14)，R 输出中已注明。QA：katex-error 0、字面 ** 0、viz 3、details 10、重复 id 0。原书问题记录 10 条（含 12.4 表 12.1/12.2 列标签与正文表述不一致、12.2 节 (12.6) 的权重符号前后不一等）。"
+    },
+    {
+      "num": "13",
+      "title": "第 13 章　因果推断的多重填补",
+      "file": "13-causal-inference.html",
+      "src": "src/13-causal-inference.md",
+      "printed_start": 333,
+      "printed_end": 354,
+      "translation": "chapter24.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "完整覆盖原书第 13 章（印刷 355–376）：13.1 点暴露研究（潜在结局、反事实一致性、表 13.1、随机化试验与观察性研究、无未测量混杂 (13.1) = MAR、g 公式 (13.2) 与 MI (13.3) 的等价性推导）；13.2 倾向评分（IPW (13.4) 与相合性证明、匹配瞄准 ATT、混杂填补的历史脉络 Qu&Lipkovich 2009 / Seaman&White 2014 / Mitra&Reiter 2016 / Leyrat 2019 的「必须含 Y」结论、Eiset&Frydenberg 反例、(13.5) 的相容分解与按 Z 分层填补）；13.3 主要分层（四类潜在类型表、算法 13.3.2、(13.6) 加权差、(13.7)(13.8) 两条跨世界假定）；13.4 工具变量（CACE、三条 IV 假定、(13.9)、单调性推导、Imbens-Rubin 1997、Little-Yau (13.10)(13.11)、SMC-FCS、有总是接受者时的识别困难）；13.5 讨论（因果推断与缺失数据的三个差别）。译文 492 行全部读过，公式 (13.1)–(13.12) 回查 PDF（物理 355–376）。自绘交互图 3 张（图 13.1 g 公式 vs MI、13.2 填补漏掉结局的匹配错位、13.3 弱工具变量下 IV 的散布），均截图验证。R 实跑 code/chapter-13.R：§1 g 公式 ATE 1.038 vs MI 1.039（差 0.0012），正则链接恒等式 1.9590 = 1.9590；§2 n=3000、X 缺失 50%、R=300、K=10：完整记录 IPW 1.007、MI-Z 1.530（覆盖 0）、MI-ZY 1.005（覆盖 0.997）；§3 主要分层 n=800、R=300、K=20：全数据 0.999、朴素 0.506（覆盖 0.103）、MI 含 X 1.001（覆盖 0.997）、MI 无 X 0.506（覆盖 0.587）；§4 IV：设定 A 依从 0.55 → IV 0.997(SD 0.145)，设定 B 依从 0.11 → IV 1.003(SD 0.698)。环境限制：smcfcs、riskRegression、prodlim 未安装；13.2 的三明治方差、13.3 的 logistic 后验抽样、13.4 的 IV 均为手写教学实现。QA：katex-error 0、字面 ** 0、viz 3、details 10、重复 id 0。原书问题记录 10 条（13.1.2 的作者观点、13.1.4 的后验抽样措辞、13.3.1 的 D 编码与常见约定相反、13.4.2 的 IV 假定缩写、13.2.2 的覆盖率方向等）。"
+    },
+    {
+      "num": "14",
+      "title": "第 14 章　在实践中使用多重填补（含附录 C）",
+      "file": "14-using-mi-in-practice.html",
+      "src": "src/14-using-mi-in-practice.md",
+      "printed_start": 355,
+      "printed_end": 383,
+      "translation": "chapter25.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "2026-11-19 生成并验收。完整覆盖原书第 14 章（印刷 355–383 = PDF 377–405）与附录 C（印刷 394–397 = PDF 416–419）。14.1 十步工作流（缺失模式、机制、MAR、辅助变量四准则 (a)–(d)、策略、种子、先 3 份、迭代、MCSE、敏感性）；14.2 十一条反对意见与回应（含「MAR 相当于 δ=0」「MI 自身成功的牺牲品」与 ITT 三条件）；14.3 报告九要素与 Carroll 2020 的 pre-filtering（148 篇中 106 篇）；14.4 可用记录/完整记录/填补数据三种基线口径；14.5 诊断量合并三方式（参数型优先）；14.6 K 选择（Bodner 线性、von Hippel 二次 (14.1)、MCSE 目标、95% 置信上限保守做法）；14.6.1 刀切两阶段算法 5 步与 K_total 公式（原书注明尚未全面评估）；14.7 每个模型/项目/数据集三策略；14.8 大型数据（病态协方差两原因、n>10p、ridge (14.2)、Schafer S* 替代、混合类型 λĨ、antedependence、twofold MI 与 Cw/Ca、Welch、旋转窗口）；14.9 记录连锁 PII（w_ij、δ_jm、(14.3)、选项 1/2 与 Goldstein 的警告）；14.10 种子与精确复现六因素、跨软件不对应；14.11 模拟研究（循环内设种子的陷阱与正确写法、rngstate、固定完整数据的覆盖率 0/1 与超效率、模拟中的 K 与 RE、MI 生成数据五步法 norm.nob/nodraw）；14.12 讨论。附录 C：mice 的 mice/with/pool 与 defaultMethod 四方法、Stata 的 mi set/register/impute/estimate/mcerror/vartable/convert、四种存储样式 wide/mlong/flong/flongsep、表 C.1 按正文重建、R-Stata 对照表。3 张自绘交互图：图 14.1 缺失模式与完整记录（原书图 14.1 UpSet 的简化重绘，教学构造）；图 14.2 蒙特卡洛误差两种子路径（原书图 14.2 重绘，教学构造）；图 14.3 线性与二次 K 规则（教学构造，按原书公式）。R 复算 code/chapter-14.R（R 4.6.0 实跑 exit 0，输出原样贴入 129 行）：§1 n=500、mice 3.19.0、m=20、seed=2026，缺失 Y 10.0%/X2 44.0%/X3 42.8%、完整记录 148/500=29.6%，MI 估计 1.0428/0.7953/0.6410/−0.4437，FMI 0.418/0.481/0.466/0.345，完整记录 0.816/0.679/0.575/−0.363，Bodner 建议 K≥71、按最大 FMI 建议 K≥49（本次 K=20 两条都不满足，正文已说明是演示）；§2 MCSE：经验 SD 0.0120、平均 Rubin SE 0.0829、平均 sqrt(B/K) 0.0128、比值 1.068，K=3/5/10/20/40 两种子差 0.0267/−0.0048/−0.0065/0.0091/0.0058；§3 K 规则表（γ=0.5、τ=0.025 时线性 50 vs 二次 400）；§4 种子陷阱错误写法 2–4 行相同 vs 正确写法四行不同；§5 固定数据覆盖率 1.000 vs 重模拟 0.954；§6 R/Stata 命令对照与 mice 版本 3.19.0。环境事实：本机没有 Stata，Stata 命令按原书附录 C 转录、未实际执行；mice 已装 3.19.0；smcfcs/micemd/InformativeCensoring/riskRegression/prodlim/survey 未安装，本讲未依赖。验收：build.py 14 成功 74 KB（index 45 图、153 练习）；katex-error 0、字面 ** 0、viz 3、details 10、重复 id 无；三图截图逐一检查并修过图 14.1 左侧标签裁切、图 14.2 默认 K 改 20 使两路径差异可见、图 14.3 纵轴标签改 K。原书问题记录 12 条（outcome 译「反应」、von Hippel 2020/2009 前后不一、14.8.2 译文拆句错误、norm.nob 未解释、附录 C 输出/表 C.1 为 [FIGURE]、页码 416–419 是物理页、图 14.2 符号、p.73 交叉引用等）。"
+    }
+  ],
+  "next_chapter_to_generate": null,
+  "generated_on": "2026-11-19",
+  "last_material_generated": "2026-11-19",
+  "notes": "2026-11-19 建书：读 AGENTS.md、工作计划第 3.4/4/6 节、学习计划；用 PyMuPDF 定位 14 章、3 个 Part 分隔页（PDF 23/101/155 = 印刷 1/79/133）、附录 A/B/C、References 与三个索引，21 个锚点偏移全部为 22。译本 33 个 HTML 已逐一开首核对并建立映射：正文只有 14 章，对应 chapter10、11、13、14、15、17–25。逐节抽查第 1 章：目录中的 1.3.1、1.4.1、1.6.7 等三级标题在译本中存在，未发现缺页；其余章在生成讲义时逐节对照 PDF，若发现缺块、缺页或公式缺失，追加到该讲 notes。「已译 n/n」只统计已有块，不等于整章覆盖。原书无随书代码与数据；主页 https://missingdata.lshtm.ac.uk 的练习解答不复制。脚手架复制自 group-sequential-confirmatory-adaptive-designs，主色改为 #8a2f4a（明暗对比见 accent 字段）。"
+}

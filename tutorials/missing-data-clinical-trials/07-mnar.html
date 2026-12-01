@@ -1,0 +1,2495 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章　非随机缺失假设下的分析 · 缺失数据教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/missing.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">临床试验缺失数据<small>Clinical Trials with Missing Data: A Guide for Practitioners</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　技术方法：从似然到加权 · 第 07 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#7-1-引言">7.1 引言</a><a class="toc-l2" href="#7-2-敏感性分析与模式混合模型">7.2 敏感性分析与模式混合模型</a><a class="toc-l3" href="#7-2-1-敏感性分析要回答的问题">7.2.1 敏感性分析要回答的问题</a><a class="toc-l3" href="#7-2-2-模式混合模型与欠识别">7.2.2 模式混合模型与欠识别</a><a class="toc-l3" href="#7-2-2-1-三种传统约束-以及它们为什么都不好用">7.2.2.1 三种传统约束，以及它们为什么都不好用</a><a class="toc-l3" href="#7-2-2-2-模式混合模型的多变性">7.2.2.2 模式混合模型的多变性</a><a class="toc-l2" href="#7-3-两种实现">7.3 两种实现</a><a class="toc-l3" href="#7-3-1-序贯建模-用数据子集表达假设">7.3.1 序贯建模：用数据子集表达假设</a><a class="toc-l3" href="#7-3-2-用-pmm-做压力测试的-假若">7.3.2 用 PMM 做压力测试的「假若」</a><a class="toc-l3" href="#7-3-3-两种实现的骨架">7.3.3 两种实现的骨架</a><a class="toc-l3" href="#7-3-4-序贯建模的特性与局限">7.3.4 序贯建模的特性与局限</a><a class="toc-l3" href="#7-3-5-联合建模-在参数上做文章">7.3.5 联合建模：在参数上做文章</a><a class="toc-l3" href="#7-3-6-联合建模的特性与局限">7.3.6 联合建模的特性与局限</a><a class="toc-l3" href="#7-3-7-七点差异">7.3.7 七点差异</a><a class="toc-l2" href="#7-4-一套工具箱">7.4 一套工具箱</a><a class="toc-l3" href="#7-4-1-回顾-基于回归的-mi">7.4.1 回顾：基于回归的 MI</a><a class="toc-l3" href="#7-4-2-假定退出者具有对照组的轨迹">7.4.2 假定退出者具有对照组的轨迹</a><a class="toc-l3" href="#7-4-3-假定退出者具有对照组的分布">7.4.3 假定退出者具有对照组的分布</a><a class="toc-l3" href="#7-4-4-类-bocf-与类-locf">7.4.4 类 BOCF 与类 LOCF</a><a class="toc-l3" href="#7-4-5-一般原则">7.4.5 一般原则</a><a class="toc-l3" href="#7-4-6-按退出原因混合">7.4.6 按退出原因混合</a><a class="toc-l3" href="#7-4-7-δ-调整与转折点">7.4.7 δ 调整与转折点</a><a class="toc-l2" href="#7-5-三个适应证的完整策略">7.5 三个适应证的完整策略</a><a class="toc-l3" href="#7-5-1-帕金森病-所有敏感性分析都削弱主要结论">7.5.1 帕金森病：所有敏感性分析都削弱主要结论</a><a class="toc-l3" href="#7-5-2-失眠症-主要分析反而比-mar-有利">7.5.2 失眠症：主要分析反而比 MAR 有利</a><a class="toc-l3" href="#7-5-3-躁狂症-一条敏感性分析反而有利于试验组">7.5.3 躁狂症：一条敏感性分析反而有利于试验组</a><a class="toc-l2" href="#教学补充-与-e9-r1-伴发事件框架的对接">教学补充：与 E9(R1) 伴发事件框架的对接</a><a class="toc-l3" href="#五属性速览">五属性速览</a><a class="toc-l3" href="#四种伴发事件策略与本章假定的对应">四种伴发事件策略与本章假定的对应</a><a class="toc-l3" href="#用这套语言重读-7-5-的三节">用这套语言重读 7.5 的三节</a><a class="toc-l3" href="#一条实操建议">一条实操建议</a><a class="toc-l2" href="#案例-一份敏感性分析结果的审阅备忘">案例：一份敏感性分析结果的审阅备忘</a><a class="toc-l3" href="#背景">背景</a><a class="toc-l3" href="#逐行审阅">逐行审阅</a><a class="toc-l3" href="#这份备忘改了什么">这份备忘改了什么</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l3" href="#确证的错误">确证的错误</a><a class="toc-l3" href="#确证不是错误的">确证不是错误的</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　技术方法：从似然到加权</div>
+      <h1>第 7 章　非随机缺失假设下的分析</h1>
+      <p class="subtitle">模式混合模型、δ 调整与临界点分析：把「如果假设错了」变成可算的量</p>
+    </div>
+
+    <blockquote>
+<p>本章作者：Michael O'Kelly、Bohdana Ratitch。原书印刷页 257–368（PDF 物理页 289–400），<strong>112 页，全书最长的一章</strong>。</p>
+<p>前六讲一直在 MAR 的圈子里打转：第 5 讲的 MMRM、第 6 讲的 MI，都假定「缺失只取决于已观测到的量」。这一讲把这条假定拿掉。拿掉之后会立刻遇到一个数学事实——<strong>参数不可识别</strong>：同一批观测数据，可以由无穷多组「缺失值长什么样」的假设生成。所以这一讲的真正内容不是「估一个 MNAR 模型」，而是<strong>怎样把不可识别的部分变成一个可以明说、可以预先规定、可以被人反驳的假设</strong>。</p>
+<p>全章的组织方式：先讲清敏感性分析要回答什么问题（7.2.1），再讲 PMM 为什么适合承担这个任务（7.2.2），然后拆开两种实现（7.3），铺开一整套工具箱（7.4），最后用三个适应证走一遍完整策略（7.5）。附录 7.I 与 7.J 简记选择模型与共享参数模型，本讲把它们压缩成一节（7.6）。</p>
+<p><strong>数据说明</strong>：原书三个示例数据集（帕金森病、失眠症、躁狂症）都没有公开受试者级数据。本讲所有模拟数字都标为「<strong>教学构造</strong>」，不能与书上数字逐位对照。<code>code/chapter-07.R</code> 已实际运行（R 4.6.0，2026-10-20），输出原样贴在文中。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出敏感性分析应当回答的那个问题，并解释为什么它不是「找拟合最好的缺失机制」；</li>
+<li>说明为什么敏感性分析通常只对试验组施加不利假定、对对照组保留 MAR，并说出这样做的两条理由；</li>
+<li>写出 PMM 的两级分解（式 7.1 与式 7.2），指出哪一项不可识别、为什么；</li>
+<li>解释「识别性约束」是什么，并说明为什么「必须把附加假设讲清楚」反而是 PMM 的优点；</li>
+<li>复述 CCMV、NCMV、ACMV 三种传统约束的定义，并各说出它不能当敏感性分析用的理由；</li>
+<li>用「数据子集」的语言写出一项序贯建模的填补步骤：每一步纳入谁、排除谁、用谁的模型；</li>
+<li>说明序贯建模中「回归参数只用子集估计」的代价与好处；</li>
+<li>写出联合建模的两阶段结构，以及式 (7.3)–(7.5) 中 $A$、$A^*$、$B_{pjk}$ 各自的含义；</li>
+<li>证明 $A$ 随协变量编码而变、$A^*$ 不变，并解释为什么「what if」必须写在 $A^*$ 上；</li>
+<li>写出条件正态的填补式 (7.6)，并说明 $\Sigma_{21}\Sigma_{11}^{-1}$ 与 $(Y_1-\mu_1)$ 各自控制什么；</li>
+<li>用表 7.2 查出 MAR、CIR、J2R、CR、ALMCF 五种假定下 $B_{pjk}$ 的取值；</li>
+<li>复述联合建模与序贯建模的七点差异，并指出其中哪两点只是实现方式的产物；</li>
+<li>说明 BOCF-like 与 LOCF-like 如何借 MI 摆脱「方差低估」这条罪状；</li>
+<li>说出 δ 调整的三种变体，并判断哪一种的终点累积量更大、为什么；</li>
+<li>区分二分类转折点的两个版本（偏离填补概率 / 偏离填补成功），并各说出它回答的问题；</li>
+<li>给定一张结果表，判断「敏感性分析是支持还是削弱了主要结论」，并说明依据；</li>
+<li>解释为什么「CR 比 MAR 更有利于试验组」在特定数据上可能出现；</li>
+<li>说出选择模型与共享参数模型各自的分解式，以及原书对它们的保留意见。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MAR / MNAR</td>
+  <td>第 1 讲 1.1.3</td>
+  <td>缺失是否依赖<strong>未观测</strong>的结局。</td>
+</tr>
+<tr>
+  <td>偏倚方向</td>
+  <td>第 3 讲 3.6</td>
+  <td>由「轨迹 × 谁退出更多」共同决定。</td>
+</tr>
+<tr>
+  <td>受控填补</td>
+  <td>第 4 讲 4.2.2.3</td>
+  <td>用对照组的数据给试验组退出者定轨迹。</td>
+</tr>
+<tr>
+  <td>MMRM</td>
+  <td>第 5 讲</td>
+  <td>极大似然，不填补，用协方差借信息。</td>
+</tr>
+<tr>
+  <td>多重填补与 Rubin 规则</td>
+  <td>第 6 讲</td>
+  <td>填补、分析、合并三步；$T=W+(1+1/M)B$。</td>
+</tr>
+<tr>
+  <td>后验抽样</td>
+  <td>第 6 讲 6.2.2</td>
+  <td>先抽 $\sigma$，再抽 $\beta$，最后加噪声。</td>
+</tr>
+<tr>
+  <td>条件正态</td>
+  <td>一般统计训练</td>
+  <td>多元正态下给一部分变量，另一部分的分布仍是正态。本讲式 (7.6) 会重述。</td>
+</tr>
+</tbody>
+</table></div>
+<p>本章符号沿用原书表 7.1（印刷页 272）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>记号</th>
+  <th>取值</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$i$</td>
+  <td>$1\ldots n$</td>
+  <td>受试者</td>
+</tr>
+<tr>
+  <td>$j$</td>
+  <td>$1\ldots q$</td>
+  <td>受试者被分配到的治疗组</td>
+</tr>
+<tr>
+  <td>$k$</td>
+  <td>$1\ldots t$</td>
+  <td>时间点（访视）</td>
+</tr>
+<tr>
+  <td>$r$</td>
+  <td>$1\ldots q$</td>
+  <td>参照治疗组（通常是对照组）</td>
+</tr>
+<tr>
+  <td>$p$</td>
+  <td>$0\ldots t$</td>
+  <td>退出访视：末次观测所在的那次访视（0 表示没有任何基线后观测，$t$ 表示完成）</td>
+</tr>
+<tr>
+  <td>$s$</td>
+  <td>—</td>
+  <td>协变量的下标</td>
+</tr>
+</tbody>
+</table></div>
+<p>$\mathbf{Y}_{obs}$ 是观测到的结局，$\mathbf{Y}_{mis}$ 是缺失的结局，$\mathbf{R}$ 是缺失指示矩阵，$\mathbf{X}$ 是协变量。</p>
+<hr />
+<h2 id="7-1-引言">7.1 引言</h2>
+<p>原书在第 1 章就埋了伏笔：帕金森病与失眠症两个示例数据集里，<strong>主要分析本身就可能应该假定 MNAR</strong>——不是因为统计上更优雅，而是因为临床上「退出的人比留下的人更糟」这件事在这两个适应证里几乎是常识。第 4 章的规划讨论把这条线索展开成了「按退出原因分别假定」的策略。</p>
+<p>这一章要回答的是技术问题：<strong>这些假定怎么算出来。</strong></p>
+<p>原书给了三条理由，说明为什么全章押在 PMM 上而不是选择模型上：</p>
+<blockquote>
+<p>我们大量使用 PMM 做 MNAR 分析，是因为这类 PMM 的假定可以被清楚地陈述，其结果通常容易被非统计学家理解，而且其实现透明、能够被典型的研究统计团队做质量控制（QC）与审阅。</p>
+</blockquote>
+<p>这三条不是修辞。它们对应三个可以检验的性质：</p>
+<ul>
+<li><strong>假定可陈述</strong>——你能用一句临床医生听得懂的话说出「我假定退出者的结局比 MAR 所设想的差多少」；</li>
+<li><strong>结果可解释</strong>——输出的仍然是「组间差 ± 标准误」，不是某个潜变量的回归系数；</li>
+<li><strong>实现可复核</strong>——第二个人独立编程，能算出同一批填补值。</li>
+</ul>
+<p>选择模型在这三条上都不太合格：它的关键参数是「缺失概率对未观测结局的回归系数」，既不可直接观察，也难以向临床团队解释「这个系数等于 −1.33 意味着什么」（见 7.6 节）。</p>
+<p>本章的路线是：先讲清楚敏感性分析要回答什么（7.2.1），再讲 PMM 的数学骨架（7.2.2），然后用两种实现把它落地（7.3），接着铺开工具箱（7.4），最后用三个适应证走完整套策略（7.5）。</p>
+<hr />
+<h2 id="7-2-敏感性分析与模式混合模型">7.2 敏感性分析与模式混合模型</h2>
+<h3 id="7-2-1-敏感性分析要回答的问题">7.2.1 敏感性分析要回答的问题</h3>
+<p>这是全章最该背下来的一段：</p>
+<blockquote>
+<p>我们认为，敏感性分析在绝大多数情况下所回答的那个隐含问题应当是：「<strong>如果我们从临床角度对退出者身上会发生什么持一种对试验组不利但合乎情理的做法，那么主要统计检验的结论是否依然可信？</strong>」</p>
+</blockquote>
+<p>这句话里有三个限定词，每一个都在排除一种常见的错误做法。</p>
+<p><strong>「从临床角度」</strong>——排除纯数学的极端情形。把退出者的结局全部设成无穷差，当然能推翻任何结论，但这不是临床问题。</p>
+<p><strong>「对试验组不利」</strong>——排除「双向都试试」。原书明确：</p>
+<blockquote>
+<p>敏感性分析的用意并不在于检验一批假设，从中找出对缺失数据拟合最好的那一个——<strong>我们并不掌握缺失的数据，因此永远无从知晓哪个假设最接近真相</strong>。</p>
+</blockquote>
+<p>这句话值得停一下。它说的是：敏感性分析<strong>不是一个估计问题</strong>。它没有「正确答案」，因为正确答案需要 $\mathbf{Y}_{mis}$，而 $\mathbf{Y}_{mis}$ 按定义就是没有的。它是一次<strong>压力测试</strong>：在一个刻意不利但仍然可信的世界里，结论还站得住吗？</p>
+<p><strong>「合乎情理」</strong>——排除不可信的极端。原书接着写：</p>
+<blockquote>
+<p>另一方面，我们不推荐这样的敏感性分析：其假设对试验组不利到了在临床上不可信的地步。这类分析并未回答任何有临床用处的问题，还会带来一种风险——事实上并没有临床依据可以怀疑试验报告结论的可信度，而这些分析却显得在削弱它。</p>
+</blockquote>
+<p>唯一的例外是<strong>转折点分析</strong>。它的逻辑正好相反：不是先定一个可信的不利假定再看结论，而是<strong>一路加严直到结论翻转，然后回过头问「翻转所需的那个假定有多不可信」</strong>。这个「不可信的程度」本身就是结论可信度的度量。原书把这一点单列出来，是因为它把敏感性分析从「是/否」变成了「刻度」。</p>
+<h4 id="为什么只压试验组">为什么只压试验组</h4>
+<p>原书的做法有一个很具体的取舍：<strong>敏感性分析一般只质疑主要分析关于试验组的假设，对对照组保留 MAR 作为工作假设。</strong></p>
+<p>理由有两条。</p>
+<p>第一条是临床的。对大多数以有效性为终点的研究目标，MAR 至少能给对照组一个可以接受的工作估计。原书给了两个方向的分析：</p>
+<ul>
+<li>若预计对照组退出者结局<strong>差于</strong>留下者，那么「按受试者继续接受对照治疗来估计」仍然可以接受；</li>
+<li>若预计对照组退出者结局<strong>好于</strong>留下者，而研究目标是比较「可归因于试验治疗的效应」与「可归因于对照治疗的效应」，那么按 MAR 估计对照效应<strong>同样</strong>可以接受。</li>
+</ul>
+<p>第二条是沟通的：</p>
+<blockquote>
+<p>我们认为这种处理使敏感性分析更易于解读——临床研究报告的读者在阅读结果时<strong>一次只需应对一组假设</strong>。</p>
+</blockquote>
+<p>这条听起来像小事，其实很实用。如果一项敏感性分析同时改了试验组和对照组的假定，那么结果变化就无法归因——读者不知道是哪个改动起了作用。一次只动一个，结论才可读。</p>
+<p><strong>但要记住这是一个约定，不是定理。</strong> 7.5.3 节的躁狂症案例会给出反例：当对照组的退出者<strong>多于</strong>试验组时，「两组都做最差情形填补」这条敏感性分析反而<strong>有利于试验组</strong>，因为惩罚更多地落在了对照组头上。原书对这个结果的评论是「in the planning stage, this imbalance in rate of withdrawal was not predicted」——计划阶段没人预料到。这正是「只压试验组」这条约定需要被明确写出来的原因：它不是普适的，只是通常好用。</p>
+<h3 id="7-2-2-模式混合模型与欠识别">7.2.2 模式混合模型与欠识别</h3>
+<p>PMM 的数学骨架只有两步。</p>
+<p>把结局矩阵记作 $\mathbf{Y}$，拆成观测部分 $\mathbf{Y}_{obs}$ 与缺失部分 $\mathbf{Y}_{mis}$；$\mathbf{R}$ 是缺失指示矩阵（也可以读作「缺失模式的编码」）；$\mathbf{X}$ 是观测到的协变量。PMM 把联合分布分解成：</p>
+<div class="formula">$$
+p(\mathbf{Y}_{obs},\mathbf{Y}_{mis},\mathbf{R}\mid\mathbf{X})
+= p(\mathbf{R}\mid\mathbf{X})\;p(\mathbf{Y}_{obs},\mathbf{Y}_{mis}\mid\mathbf{R},\mathbf{X})
+\tag{7.1}
+$$</div>
+<p>第一项 $p(\mathbf{R}\mid\mathbf{X})$ 是「哪些模式会出现」的分布；第二项是「在每个模式内部，结局长什么样」的分布。<strong>关键在于第二项可以随模式而变</strong>——这正是「模式混合」四个字的来历。</p>
+<p>第二步再拆一次，把每个模式内部的观测与缺失分开：</p>
+<div class="formula">$$
+p(\mathbf{Y}_{obs},\mathbf{Y}_{mis},\mathbf{R}\mid\mathbf{X})
+= p(\mathbf{R}\mid\mathbf{X})\;p(\mathbf{Y}_{obs}\mid\mathbf{R},\mathbf{X})\;p(\mathbf{Y}_{mis}\mid\mathbf{Y}_{obs},\mathbf{R},\mathbf{X})
+\tag{7.2}
+$$</div>
+<p>到这里，问题出现了。</p>
+<blockquote>
+<p>遗憾的是，由于各模式内部数据不完整，分布 $p(\mathbf{Y}_{obs},\mathbf{Y}_{mis}\mid\mathbf{R},\mathbf{X})$ 的某些参数无法仅凭可用数据估计——我们无从由数据导出 $\mathbf{Y}_{mis}$ 与 $\mathbf{X}$ 之间的关系，因为当然不存在观测到的 $\mathbf{Y}_{mis}$。正因如此，PMM 被称为<strong>欠识别</strong>（under-identified）。</p>
+</blockquote>
+<p>这句话要读慢一点。它说的不是「样本量不够」，而是<strong>结构性的</strong>：式 (7.2) 的最后一项 $p(\mathbf{Y}_{mis}\mid\mathbf{Y}_{obs},\mathbf{R},\mathbf{X})$ 描述的是「已知观测值，缺失值会是什么」，而这个条件分布的形状<strong>完全由观测不到的数据决定</strong>。任何一组关于它的假设，都能与同一批观测数据相容。</p>
+<p>数学上，这就是「自由度比数据多」。统计上，这就是为什么 MNAR 问题没有「无假设」的解。</p>
+<p>补救办法只有一个：<strong>对不可估的参数施加显式假设</strong>。Little (1993) 把这类假设叫作<strong>识别性约束</strong>（identifying restrictions）。</p>
+<p>原书在这里有一个很重要的态度：</p>
+<blockquote>
+<p>必须把这些附加假设讲清楚，这一要求其实可视为 PMM 的<strong>优点</strong>之一，因为它迫使分析者十分明确地说明：对受缺失数据影响的模型成分做了什么处理，它们与直接用可用数据估计的模型成分有何相似、又有何不同。</p>
+</blockquote>
+<p>换句话说：欠识别不是 PMM 的缺陷，而是<strong>所有</strong> MNAR 方法共有的处境。PMM 只是把它摆到了台面上。选择模型也欠识别，只是它的假设藏在「缺失概率对未观测结局的回归系数」里，不容易被看见。</p>
+<h4 id="模式怎么定义">模式怎么定义</h4>
+<p>「模式」不是一个抽象概念，它有具体的定义方式。原书列了四种：</p>
+<ul>
+<li><strong>按退出时间</strong>：在同一次访视之后停药的所有受试者属于同一模式；</li>
+<li><strong>按退出原因</strong>：因 AE、因缺乏疗效、因撤回同意……各成一个模式；</li>
+<li><strong>按治疗组</strong>：甚至只按随机分到的组来分；</li>
+<li><strong>完成者</strong>：完成试验的受试者<strong>也构成一个模式</strong>。</li>
+</ul>
+<p>按退出时间定义往往最合理，理由很实在：</p>
+<blockquote>
+<p>因为就症状而言，大多数适应证预期会随时间推移而恶化或改善。因此，我们从观测数据中得到的受试者健康状况图景，预期会随退出时间而变化。</p>
+</blockquote>
+<p>这句话解释了为什么「退出时间」几乎是必选的一个维度：第 2 次访视后退出的受试者与第 6 次访视后退出的受试者，其观测到的轨迹形状本身就不同，用一个模型去套两边是不合理的。</p>
+<h4 id="信息怎么-借">信息怎么「借」</h4>
+<p>PMM 的运作方式可以概括成一句话：<strong>用一批观测数据的信息，去填补另一批缺失数据。</strong></p>
+<p>原书把这个过程拆成三问：</p>
+<ol>
+<li><strong>哪些</strong>观测数据与<strong>哪些</strong>缺失模式相链接（link function）；</li>
+<li>观测数据提供<strong>什么</strong>信息；</li>
+<li>接受方模式<strong>如何</strong>把这些信息纳入。</li>
+</ol>
+<p>落地时通常是：先在选定的观测子集里估一个统计模型，再用这个模型给缺失模式抽填补值。填补值可以原样用（若假定两边分布相似），也可以按事先规定的差异做修正。</p>
+<p>NRC (2010) 报告把这一填补模型称为缺失结局的<strong>预测分布</strong>，即「以观测到的结局以及推断所用的任何建模假设为条件」。这个说法很准确：预测分布的形状，一半来自数据，一半来自假设。</p>
+<h3 id="7-2-2-1-三种传统约束-以及它们为什么都不好用">7.2.2.1 三种传统约束，以及它们为什么都不好用</h3>
+<p>Little (1993) 给了几种「识别性约束」的原型。原书逐一评价，结论是：<strong>它们展示了 PMM 的多变性，但都不适合当敏感性分析。</strong></p>
+<h4 id="ccmv-完整病例缺失值">CCMV：完整病例缺失值</h4>
+<p><strong>定义</strong>：时间点 $j$ 的缺失值，由完成了试验的相似受试者来填补。</p>
+<p><strong>问题</strong>：第 1 章已经讲过，完整病例的疗效评分系统性地好于提前退出者。所以 CCMV 给出的治疗效应估计<strong>偏乐观</strong>。在 ITT 估计目标下，这是有偏的。</p>
+<p>原书在这里加了一个脚注式的澄清，值得记住：</p>
+<blockquote>
+<p>（注：「estimand」意为「待估计的目标」。）</p>
+</blockquote>
+<p>这个括号说明原书用的「estimand」是<strong>狭义的</strong>——「待估计的那个量」，而不是 ICH E9(R1) 那套五属性框架。本讲后面会做一次对接（见「教学补充」一节），但要说清楚：<strong>那个框架不在原书里</strong>。</p>
+<h4 id="ncmv-邻近情形缺失值">NCMV：邻近情形缺失值</h4>
+<p><strong>定义</strong>：访视 $j$ 的缺失值，由「观测到访视 $j+1$、但止于该访视」的受试者来填补。想法是：这些人可能最像在访视 $j$ 退出的人。</p>
+<p><strong>问题</strong>有两条，原书列得很干脆：</p>
+<ul>
+<li>(a) 在某些访视 $j+1$ 处退出的人可能<strong>极少甚至一个也没有</strong>，策略无法实施；</li>
+<li>(b) 它没有利用「与第 $j$ 次访视退出者极为相似、但退得更晚」的那批人，<strong>浪费</strong>。</li>
+</ul>
+<p>原书的预判是：NCMV 的估计会接近 MAR，但方差更大。它「可以充当对 MAR 假定的一种温和的敏感性分析，而且很可能得不出结论性结果」。</p>
+<h4 id="acmv-可用数据案例缺失值">ACMV：可用数据案例缺失值</h4>
+<p><strong>定义</strong>：汇总全部在访视 $j$ 有可用数据的受试者的信息。</p>
+<p><strong>问题</strong>：它<strong>就是</strong> MAR 的 PMM 版本。原书说得很直接：</p>
+<blockquote>
+<p>ACMV 不过是 MAR 估计的一个类比，因此既不能用作 MAR 分析的敏感性分析，也不能用来回答任何关于试验结果稳健性的问题——这类问题用经由 MI 或诸如 MMRM 这类直接似然途径实施的 MAR 分析都能更容易地回答。</p>
+</blockquote>
+<p>不过原书也补了一句缓和的话：假定 MAR 的 MI 可以看作一类 ACMV 分析，所以在这个有限意义上，ACMV 对统计师是有用的——它可以当主要分析，也可以在 MMRM 与 MI 敏感性分析之间「架桥」。</p>
+<p><strong>三种约束的共同问题</strong>：它们都是「用观测数据原样填补」，没有一个能表达「退出者的结局比观测到的更差」。而这恰恰是敏感性分析要问的问题。</p>
+<h3 id="7-2-2-2-模式混合模型的多变性">7.2.2.2 模式混合模型的多变性</h3>
+<p>Little 在同一篇 1993 年的论文里指出，把由<strong>任意</strong>定义群组导出的模型应用到<strong>任意</strong>缺失模式，可以非常灵活地填补——原书引了他的原话：「the possibilities seem almost endless」。</p>
+<p>后来的发展把这条思路做成了工具：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>时间</th>
+  <th>工作</th>
+  <th>贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1986</td>
+  <td>Glynn et al.</td>
+  <td>提出 mixture model</td>
+</tr>
+<tr>
+  <td>1993</td>
+  <td>Little</td>
+  <td>加上「pattern」一词，给出识别性约束的框架</td>
+</tr>
+<tr>
+  <td>1996</td>
+  <td>Little &amp; Yau</td>
+  <td>给出具体的「假若」建议</td>
+</tr>
+<tr>
+  <td>2008–2012</td>
+  <td>Roger et al. / Roger</td>
+  <td>一系列「受控填补」实现（联合建模）</td>
+</tr>
+<tr>
+  <td>2011–2013</td>
+  <td>Ratitch &amp; O'Kelly / Ratitch et al.</td>
+  <td>序贯建模的实现与推广</td>
+</tr>
+<tr>
+  <td>2013</td>
+  <td>Mallinckrodt</td>
+  <td>把这一族方法统称「controlled imputation」</td>
+</tr>
+</tbody>
+</table></div>
+<p>「受控填补」这个统称值得注意：它强调的是<strong>受控</strong>——填补不是随便猜，而是按一个明确指定、可以写进 SAP、可以被别人重算的规则来做。</p>
+<hr />
+<h2 id="7-3-两种实现">7.3 两种实现</h2>
+<p>PMM 是数学框架，落到软件上需要具体的算法。原书讲两种，都用 MI 实现：</p>
+<ul>
+<li><strong>序贯建模</strong>（sequential modeling）：把数据切成子集，一个子集估一个模型，一步填一个访视；</li>
+<li><strong>联合建模</strong>（joint modeling）：估一个联合模型，然后改它的参数来构造填补模型。</li>
+</ul>
+<p>两者的关系可以先用一句话概括：<strong>序贯建模在「数据」这一层施加约束，联合建模在「参数」这一层施加约束。</strong> 这句话是 7.3.7 节七点差异的第一点，也是理解全章的关键。</p>
+<h3 id="7-3-1-序贯建模-用数据子集表达假设">7.3.1 序贯建模：用数据子集表达假设</h3>
+<p>先看一个最小例子。设想一个只有两次基线后访视的试验，结局连续，基线全部观测到，缺失是单调的（只由退出造成）。填补模型是：</p>
+<ul>
+<li>访视 1：用基线 + 治疗组；</li>
+<li>访视 2：用基线 + 治疗组 + 访视 1 的结局。</li>
+</ul>
+<h4 id="用序贯-mi-实现-ccmv">用序贯 MI 实现 CCMV</h4>
+<p>如果按标准 MI 把<strong>全部</strong>受试者放进一个步骤，那么访视 1 的模型会用「完成者 + 在访视 1 后退出的受试者」来估——这是 ACMV，不是 CCMV。</p>
+<p>要得到 CCMV，得<strong>分两步</strong>：</p>
+<p><strong>第一步（填访视 1）</strong>：输入数据集只放两类人——</p>
+<ul>
+<li>访视 1 缺失的受试者（要被填的）；</li>
+<li><strong>完成了试验</strong>的受试者（提供模型）。</li>
+</ul>
+<p><strong>排除</strong>在访视 1 之后退出的受试者，因为他们不是完整病例。这样 PROC MI 只能用完成者的数据估访视 1 的回归参数，再用这些参数的后验抽样去填访视 1。</p>
+<p><strong>第二步（填访视 2）</strong>：输入数据集只放——</p>
+<ul>
+<li>访视 2 缺失的受试者；</li>
+<li>完成者。</li>
+</ul>
+<p>原书在这里插了一句提醒读者的话：「If you are reading this carefully, you will see that this means we are including all subjects for this last imputation.」——因为「访视 2 缺失」加上「完成者」，正好是全部受试者。访视 1 和访视 2 都缺的人不提供任何关于访视 2 的信息，他们的值由完整病例估出的模型填补。</p>
+<p><strong>这就是序贯建模的全部机制</strong>：每一步选一个数据子集，用这个子集估模型，用这个模型填一批人。假设不是写在公式里的，是<strong>写在「选谁进这个子集」里的</strong>。</p>
+<p>原书把 NCMV 的步骤留成了习题（答案在附录 7.A）：</p>
+<ul>
+<li>第一步：只纳入「访视 1 缺失」与「访视 1 非缺失但访视 2 缺失」的受试者——即「邻近情形」；</li>
+<li>第二步：只纳入「访视 2 缺失」与完成者。</li>
+</ul>
+<h4 id="用序贯-mi-实现-对照组的轨迹">用序贯 MI 实现「对照组的轨迹」</h4>
+<p>再看一个真正有用的例子：假定<strong>试验组退出者与对照组中相似受试者具有相似的相关结构</strong>（即斜率大致相同）。</p>
+<p><strong>第一步（填访视 1）</strong>：纳入——</p>
+<ul>
+<li>所有访视 1 缺失的受试者；</li>
+<li>对照组中访视 1 有观测的受试者。</li>
+</ul>
+<p><strong>排除</strong>试验组中访视 1 有观测的受试者。于是 MI 只能用对照组的数据估访视 1 的回归参数。</p>
+<p>结果是什么？试验组某受试者访视 1 的填补值，会与对照组中相似受试者的填补值相仿。如果访视间相关强且为正（通常如此），那么从基线到访视 1 的轨迹就会像对照组的轨迹。</p>
+<p>原书在这里补了一个容易被忽略的细节：</p>
+<blockquote>
+<p>请注意，若对照组受试者基线与第 1 次访视之间的相关较弱，那么用这一方法，两个治疗组的缺失值都会被填补成向该时间点对照组的均值漂移。</p>
+</blockquote>
+<p>这条很重要：<strong>「借用对照组的相关结构」不等于「借用对照组的均值」</strong>。相关弱的时候，残差的贡献被压缩，填补值就退化成对照组均值。这是一个连续谱，不是两个离散选项。</p>
+<p><strong>第二步（填访视 2）</strong>：纳入「访视 2 缺失的受试者」+「仅来自对照组的完成者」。同样，试验组的访视 2 也只能用对照组的模型来填。</p>
+<h3 id="7-3-2-用-pmm-做压力测试的-假若">7.3.2 用 PMM 做压力测试的「假若」</h3>
+<p>上一节的机制一旦掌握，就能表达各种各样的假设。原书在进入 7.4 的工具箱之前，先用它做了一次预告：<strong>只要改「选谁进子集」，就能改假设。</strong></p>
+<p>这正是序贯建模最讨人喜欢的地方——它把「统计假设」翻译成了「数据筛选条件」。SAP 里可以写：</p>
+<blockquote>
+<p>第 3 次访视的填补模型，用对照组中第 3 次访视有观测的全部受试者估计；试验组第 3 次访视有观测的受试者不纳入。</p>
+</blockquote>
+<p>这句话临床医生看得懂，程序员能直接写成 <code>WHERE trt = 1</code>，QC 的人能一眼核对。相比之下，联合建模的对应写法是「令 $B_{pjk} = A_{rk}$」，需要先理解 $A$ 是什么。</p>
+<h3 id="7-3-3-两种实现的骨架">7.3.3 两种实现的骨架</h3>
+<p>在比较之前，原书提醒了一件容易混淆的事：<strong>PMM 要用两个模型</strong>。</p>
+<ol>
+<li><strong>由观测数据估计的模型</strong>——数据告诉我们什么；</li>
+<li><strong>用于填补的模型</strong>——我们假定缺失部分是什么。</li>
+</ol>
+<p>模型 (2) 可以与 (1) 相同，也可以不同。<strong>这个「不同」就是 MNAR 假设的全部内容。</strong></p>
+<p>两种实现的差别，就在于「在哪里制造这个不同」：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>序贯建模</th>
+  <th>联合建模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估什么</td>
+  <td>每一步一个回归模型</td>
+  <td>一个联合 MMRM 型模型</td>
+</tr>
+<tr>
+  <td>怎么制造不同</td>
+  <td>换数据子集；或对填补值加 δ</td>
+  <td>换参数（$A \to B$）</td>
+</tr>
+<tr>
+  <td>填补与估计</td>
+  <td>同一步完成</td>
+  <td>分开两步</td>
+</tr>
+<tr>
+  <td>实现</td>
+  <td><code>PROC MI</code> 的单调方法</td>
+  <td><code>PROC MCMC</code> + 五段宏</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书对两种方法的定位很明确：Roger 的联合建模宏「提供了更为丰富的『成套』选项」，而序贯建模的优势在「简明与透明」——</p>
+<blockquote>
+<p>在实践中我们也觉得序贯建模方法好用，因为其 SAS 实现的简洁短小，使对这些敏感性分析进行独立编程的质量控制成为可行，而这又使监管者易于审评。</p>
+</blockquote>
+<p>这句话值得记住。在监管语境下，「能被第二个人独立重算」是一个硬指标，它比「模型更灵活」重要。</p>
+<h3 id="7-3-4-序贯建模的特性与局限">7.3.4 序贯建模的特性与局限</h3>
+<p>原书按同一组小标题列了两种方法的特点。先看序贯建模。</p>
+<h4 id="非单调缺失">非单调缺失</h4>
+<p><strong>中间缺失或非单调缺失一律按 MAR 填补。</strong></p>
+<p>理由：中间缺失往往与结局无关，而是后勤问题（受试者另有预约）或管理问题（测量仪器坏了）造成的，这类原因预期产生 MCAR 或 MAR。所以「对退出者施加 MNAR 假定」这个目标，通常不会被「对退出前的中间缺失假定 MAR」妨碍。</p>
+<p>原书同时提醒：如何处理非单调缺失「是一个争论颇为激烈的问题」（见 3.4、3.5 节）。这句话的意思是：这个约定是<strong>工作约定</strong>，不是共识。</p>
+<p>DIA 宏里还有一个细节：实现序贯建模时，研究中心（<code>poolsite=</code>）这个多类别变量在<strong>非单调填补的 MCMC 步骤里会被略去</strong>。用户还可以选择非单调缺失是跨治疗组统一建模，还是按组分别建模。</p>
+<h4 id="回归参数怎么估-代价与好处">回归参数怎么估：代价与好处</h4>
+<p>这是序贯建模最需要想清楚的一点。</p>
+<p><strong>做法</strong>：每个访视的 MNAR 填补，回归参数<strong>只用观测数据的一个子集</strong>来估。子集是按假设选的。</p>
+<p><strong>代价</strong>：参数精度下降。原书的例子很具体——「基线与结局之间的关联」这个参数，本来可以用全部数据估得更准，现在只用了对照组。</p>
+<p><strong>好处</strong>：回归中<strong>所有</strong>解释变量的参数，都以与假设一致的方式估计。</p>
+<p>原书举的例子正是「试验组退出者与对照组相关结构相似」：既然假定他们的相关像对照组，那么用对照组估「基线与结局的关联」就是<strong>自洽</strong>的。用试验组的数据去估这个关联，反而与假设矛盾。</p>
+<p>还有一个容易被忽略的推论：</p>
+<blockquote>
+<p>对序贯建模方法而言，受试者已观测到的基线后结局与缺失结局之间的<strong>相关性</strong>，也将只用对照组来估计。</p>
+</blockquote>
+<p>也就是说，不只是均值借了对照组，<strong>协方差也借了</strong>。这一点在解释结果时很重要。</p>
+<h4 id="与访视的交互-没有选择">与访视的交互：没有选择</h4>
+<blockquote>
+<p>当模式的定义把中止访视包括在内时（即在不同访视中止的受试者被归入不同模式），填补模型要对每个访视分别估计——<strong>统计师在这件事上没有选择的余地</strong>。</p>
+</blockquote>
+<p>这句话是序贯建模的结构性后果：你既然按访视切了数据，模型就自然是逐访视的。所以每个访视都有自己的回归系数，等价于「所有协变量 × 访视」的交互全都放进去了。</p>
+<p>这带来一个对齐问题。如果想拿序贯 MI 去对照一个 MMRM，那么 MMRM 里也得加「按访视的交互」，否则两者估的不是同一个东西。</p>
+<p>原书接着讲了一个更细的点：MMRM 里的<strong>相关结构</strong>在做着与序贯 MI 里<strong>基线后协变量</strong>同样的工作。所以：</p>
+<ul>
+<li>若 MMRM 的协方差是<strong>跨组</strong>估的，序贯 MI 不必加「治疗 × 基线后结局」的交互；</li>
+<li>若 MMRM 的协方差是<strong>按组</strong>估的（<code>GROUP=trt</code>），序贯 MI 就<strong>必须</strong>加这个交互，否则对不上。</li>
+</ul>
+<p>原书用 SAS 代码片段 7.1（MI 模型）与 7.2（MMRM）做了对照：7.1 里有 <code>trt</code> 因子，所以第 3 次访视的<strong>均值</strong>可以随组变；但没有 <code>trt*score_1</code>，所以「访视 1 与访视 3 的关系」<strong>不随组变</strong>。而 7.2 的 <code>GROUP=trt</code> 允许这个关系随组变。要一致，7.1 就得加上交互。</p>
+<p>在 MNAR 语境下，这个交互往往是<strong>应该</strong>加的——因为缺失假设本身就常常按组不同。</p>
+<h4 id="其余几条">其余几条</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>特性</th>
+  <th>序贯建模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>与治疗组的交互</td>
+  <td>任何变量都可以与治疗组交互</td>
+</tr>
+<tr>
+  <td>缺失的协变量</td>
+  <td>可以作为方法的一部分填补</td>
+</tr>
+<tr>
+  <td>分类解释变量</td>
+  <td>可用 logistic 回归「正确」建模，不必当近似正态</td>
+</tr>
+<tr>
+  <td>分类结局</td>
+  <td>可以用二项分布建模</td>
+</tr>
+<tr>
+  <td>附带变量</td>
+  <td>可以像「普通」MI 一样纳入</td>
+</tr>
+<tr>
+  <td>灵活性</td>
+  <td>能实现联合建模的绝大多数假设；δ 可以按退出原因取不同值</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一条附带一个技术细节：序贯建模通常在<strong>一步</strong>里同时完成建模与填补。若要对同一访视的不同退出组施加不同假定，就执行若干次序贯填补，每组一次。例外是 δ 调整——对不同退出组施加不同 δ，有时可以在一步里做完。</p>
+<h3 id="7-3-5-联合建模-在参数上做文章">7.3.5 联合建模：在参数上做文章</h3>
+<p>现在换一种做法。不切数据，而是<strong>先把整个试验用一个模型拟合出来，再去改这个模型的参数</strong>。</p>
+<h4 id="两阶段结构">两阶段结构</h4>
+<p>Roger (2012) 的实现分两个阶段，这个划分是全节的主干：</p>
+<p><strong>阶段一：估计。</strong> 用一个联合的、类 MMRM 的纵向模型，把所有时间点、所有解释变量（含治疗）<strong>同时</strong>放进去，通过 <code>PROC MCMC</code> 得到参数的后验分布。</p>
+<p>原书特别强调「联合」二字的含义，以及它的代价：</p>
+<blockquote>
+<p>于是，与标准 MMRM 一样，没有办法简便地利用附带的基线后变量……也就是说，除结局变量以外的基线后变量不能用来减少缺失值填补的偏倚、提高其精密度。</p>
+</blockquote>
+<p><strong>阶段二：构造填补模型。</strong> 从后验里抽参数，用这些参数的<strong>函数</strong>搭一个「改了均值/方差」的填补模型。改法就是 MNAR 假定。</p>
+<p>这个分离带来一个序贯建模做不到的性质：<strong>残差的计算与缺失假定无关</strong>。你可以用同一个 MMRM 残差，配上不同的组均值，得到不同的假定。原书把它列为七点差异里的第三点。</p>
+<h4 id="式-7-3-一个看起来自然-其实有坑的写法">式 (7.3)：一个看起来自然、其实有坑的写法</h4>
+<p>通常我们把纵向模型写成：</p>
+<div class="formula">$$
+E[Y_{ik}] = A_{jk} + \sum_s X_{iks}\beta_s
+\tag{7.3}
+$$</div>
+<p>$Y_{ik}$ 是受试者 $i$ 在访视 $k$ 的结局，$A_{jk}$ 是「访视 × 治疗」的截距（第 $j$ 组在第 $k$ 次访视），$\beta_s$ 是第 $s$ 个解释变量的回归系数，$X_{iks}$ 是对应的取值。</p>
+<p>最后一项 $\sum_s X_{iks}\beta_s$ 可以理解成「这名受试者相对于一般人的协变量偏移」。</p>
+<p><strong>问题在于</strong>：$A_{jk}$ 的数值依赖于 $X$ 的设计矩阵怎么编码。</p>
+<p>原书举的例子很具体：对某个分类解释变量，如果你把<strong>某一类</strong>的回归系数约束为零（这是参照编码的标准做法），那么这一类与结局的关系就被<strong>吸收进 $A_{jk}$</strong> 里了。换一种编码（比如和为零编码），吸收进去的量就变了，$A_{jk}$ 也就变了。</p>
+<p><strong>约束是任意的，所以 $A$ 对约束不具有不变性。</strong></p>
+<p>这一点很致命。因为整个方法的核心就是让统计师用 $A$ 来写「what if」——「假定试验组退出者的均值等于对照组的均值」，这句话必须翻译成对 $A$ 的操作。如果 $A$ 的数值取决于你怎么给国家这个变量编码，那么这个翻译就不成立。</p>
+<h4 id="式-7-4-把不变量找出来">式 (7.4)：把不变量找出来</h4>
+<p>补救办法是重新参数化：</p>
+<div class="formula">$$
+E[Y_{ik}] = A^*_{jk} + \sum_s X_{iks}\beta_s - \frac{1}{n}\sum_{i,s} X_{iks}\beta_s
+\tag{7.4}
+$$</div>
+<p>做法是：从最后一项里<strong>减去</strong>全部受试者的平均协变量偏移，同时把这个量<strong>加回</strong> $A_{jk}$，得到 $A^*_{jk}$。</p>
+<p>原书对这个「悄然加上」的动作有一段很清楚的解释：</p>
+<blockquote>
+<p>式 (7.4) 的最后一项是平均受试者协变量偏移项。最后两项此刻刻画的是某受试者相对于平均协变量偏移的差异。于是 $A^*_{jk}$ 现在可以被理解为某受试者的时间点 × 治疗截距，再加上平均协变量偏移。</p>
+</blockquote>
+<p>关键在于 $A^*$ 的含义：</p>
+<blockquote>
+<p>注意，这里的 $A^*_{jk}$ 估计的是某治疗在某一时间点的<strong>平均结局</strong>，加上在该时间点跨治疗估计出的<strong>平均协变量偏移</strong>。正是这个 $A^*_{jk}$ 估计了「各时间点结局的后验分布」的均值。</p>
+</blockquote>
+<p>换句话说：$A^*_{jk}$ 就是「第 $j$ 组在第 $k$ 次访视的平均结局」，再加上一个所有组共用的常数（平均协变量偏移）。<strong>换编码时，$\beta$ 和 $X$ 一起变，但 $\sum X\beta$ 的样本均值这个量在 $A$ 与最后一项之间的分配方式变了，$A^*$ 却保持不变。</strong></p>
+<p>为简便，原书此后去掉星号，用 $A_{jk}$ 表示「各时间点结局的后验分布」。</p>
+<p>下面的演示把这件事算给你看。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 7.1　$A$ 随编码而变，$A^*$ 不变</p>
+    <p class="viz-sub">同一批数据、同一个模型，只改国家这个分类变量的编码方式。看 $A$ 怎么整体平移，而 $A^*$ 一动不动。<b>教学构造</b>：数值由 <code>code/chapter-07.R</code> 第 4 节算出，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="p71-code">协变量编码</label>
+        <select id="p71-code" class="ctl-select">
+          <option value="ref">参照编码（国家 2、3 各一个哑变量）</option>
+          <option value="sum">和为零编码（−1 / 0 / +1）</option>
+        </select>
+      </div>
+    </div>
+    <div id="fig-astar"></div>
+    <div class="viz-readout prose" id="read-astar"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>参照编码下的 $A$</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>和为零编码下的 $A$</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>零线：两种编码的 $A^*$ 都在这里</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-astar");
+    var sel = document.getElementById("p71-code");
+    var read = document.getElementById("read-astar");
+    if (!host || !sel || !window.MD) return;
+
+    // code/chapter-07.R 第 4 节的实际输出
+    var A = {
+      ref: { off: 0.1473, label: "参照编码" },
+      sum: { off: 0.0864, label: "和为零编码" }
+    };
+    var visits = [1, 2, 3];
+
+    function draw() {
+      var k = sel.value;
+
+      var c = new window.MD.Chart(host, {
+        height: 300, xDomain: [0.7, 3.3], yDomain: [-0.20, 0.03],
+        xLabel: "访视", yLabel: "A − A*（各组各访视相同）",
+        xTicks: 3, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c.setScales(visits, [-0.20, 0.03]);
+      c.axes();
+
+      // 零线 = A* 的位置
+      c.hline(0, { color: "var(--ink-3)", dash: "4 4", label: null });
+
+      // 两种编码各一条水平线；选中的那条加粗上色
+      var styles = {
+        ref: { color: k === "ref" ? "var(--series-1)" : "var(--ink-3)", width: k === "ref" ? 2.4 : 1.2 },
+        sum: { color: k === "sum" ? "var(--series-2)" : "var(--ink-3)", width: k === "sum" ? 2.4 : 1.2 }
+      };
+      ["ref", "sum"].forEach(function (key) {
+        var y = -A[key].off;
+        c.line([[1, y], [2, y], [3, y]], { color: styles[key].color, width: styles[key].width });
+      });
+      var cur = -A[k].off;
+      c.dots([[1, cur], [2, cur], [3, cur]], { color: k === "ref" ? "var(--series-1)" : "var(--series-2)", r: 4 });
+
+      var shift = A.ref.off - A.sum.off;
+      var msg = "<p>纵轴是 $A_{jk}-A^*_{jk}$，也就是<b>负的</b>平均协变量偏移 " +
+                "$-\\frac{1}{n}\\sum_{is}X_{iks}\\beta_s$。零线就是 $A^*$ 的位置。</p>" +
+                "<p>两种编码下，$A$ 分别落在 −0.1473 与 −0.0864——<b>两条线的间距 " +
+                shift.toFixed(4) + " 就是换编码造成的整体平移</b>。当前选中：" +
+                A[k].label + "。</p>" +
+                "<p>关键在这一句：这个平移<b>对两组、对三个访视完全一样</b>，因为它是同一个常数。所以图上是水平线，" +
+                "不是斜线——换编码不会改变轨迹形状，只会改变 $A$ 这个「截距」的读数。</p>" +
+                "<p>而 $A^*$ 始终在零线上：两种编码下六个 $A^*$ 值的最大绝对差是 $3.55\\times10^{-15}$（浮点误差）。" +
+                "所以「what if」必须写在 $A^*$ 上——写在 $A$ 上，同一个数字会随编码方式代表不同的均值。</p>";
+      read.innerHTML = msg;
+      if (window.renderMathInElement) {
+        window.renderMathInElement(read, { delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ] });
+      }
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>演示里两组 $A$ 相差恒为 0.0609，而两组 $A^*$ 的最大绝对差是 $3.55\times10^{-15}$——就是浮点误差。<code>code/chapter-07.R</code> 第 4 节的输出：</p>
+<pre><code>参照编码的 A（行 = 对照/试验，列 = 访视 1–3）：
+        [,1]    [,2]    [,3]
+[1,] 13.0081 15.8833 18.8375
+[2,] 15.5110 19.0174 22.3914
+和为零编码的 A：
+        [,1]    [,2]    [,3]
+[1,] 13.0690 15.9442 18.8984
+[2,] 15.5719 19.0783 22.4523
+两者之差（编码不同，A 就不同）：
+        [,1]    [,2]    [,3]
+[1,] -0.0609 -0.0609 -0.0609
+[2,] -0.0609 -0.0609 -0.0609
+
+平均协变量偏移：参照编码 0.1473，和为零编码 0.0864
+
+A* = A + 平均协变量偏移，参照编码：
+        [,1]    [,2]    [,3]
+[1,] 13.1553 16.0305 18.9848
+[2,] 15.6582 19.1647 22.5387
+A*，和为零编码：
+        [,1]    [,2]    [,3]
+[1,] 13.1553 16.0305 18.9848
+[2,] 15.6582 19.1647 22.5387
+两者之差（应接近 0）：
+     [,1] [,2] [,3]
+[1,]    0    0    0
+[2,]    0    0    0
+最大绝对差：3.55e-15
+</code></pre>
+<p>注意这里的 $A^*$ 比 $A$ 大，而不是相等。原因在演示数据的构造：三个国家的样本量不均衡（20:12:8），所以「平均协变量偏移」不为零。<strong>如果各国样本量完全相等，且用和为零编码，这个偏移恰好是零</strong>——那时 $A$ 与 $A^*$ 就重合了。这一点很容易让人误以为 $A$ 本来就够用；换成不平衡的数据，差别立刻显出来。</p>
+<h4 id="式-7-5-填补模型">式 (7.5)：填补模型</h4>
+<p>有了 $A^*$，就可以写填补模型：</p>
+<div class="formula">$$
+E[Y_{ik}\mid p] = B_{pjk} + \sum_s X_{iks}\beta_s - \frac{1}{n}\sum_{i,s}X_{iks}\beta_s
+\tag{7.5}
+$$</div>
+<p>与式 (7.4) 唯一的区别是 $A^*_{jk}$ 换成了 $B_{pjk}$。</p>
+<p>$B_{pjk}$ 的读法：<strong>在缺失模式 $p$ 下、第 $j$ 组、第 $k$ 次访视，用来填补的均值。</strong> 它可以是 $A$ 的各分量的任意线性组合——这就是「what if」的全部自由度。</p>
+<p>原书对这个记号有一句关键的补充（表 7.2 的脚注）：</p>
+<blockquote>
+<p>$B_{pjk} = A_{jk}$ 对 $k \le p$ 成立，除另有说明外。</p>
+</blockquote>
+<p>意思是：<strong>退出之前的那几个访视，均值不动。</strong> 只有退出之后的访视才允许改。这与直觉一致——已经观测到的部分不该被假设改写。</p>
+<h4 id="式-7-6-条件正态">式 (7.6)：条件正态</h4>
+<p>有了均值，还要把「这名受试者跟别人不一样」这一点带进去。做法是条件正态。</p>
+<p>把某受试者的结局向量 $Y$ 按观测/缺失切成 $Y_1$、$Y_2$，均值向量 $\mu$ 同样切成 $\mu_1$、$\mu_2$，协方差矩阵切成四块。那么：</p>
+<div class="formula">$$
+Y_2 \mid Y_1 \;\sim\; N\!\left(\mu_2 + \Sigma_{21}\Sigma_{11}^{-1}(Y_1-\mu_1),\;\;
+\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\right)
+\tag{7.6}
+$$</div>
+<p>原书对这两个修正项的解释值得逐字读：</p>
+<blockquote>
+<p>$\mu_2$ 是由式 (7.5) 估计出的某受试者缺失值的均值向量。$Y_1-\mu_1$ 则量化了某一特定受试者的观测值与该治疗组全部受试者均值之间「不同」的程度。某受试者越是「不同」于他人（例如改善更多或健康状况更差），其缺失值的条件均值也就被估计得越不同，但<strong>这只在 $\mu_2$ 中的时间点与 $\mu_1$ 中的时间点相关的限度之内</strong>（因而有 $\Sigma_{21}\Sigma_{11}^{-1}$）。</p>
+</blockquote>
+<p>三个要点：</p>
+<ul>
+<li>$(Y_1-\mu_1)$ 是<strong>残差</strong>——这名受试者偏离本组均值多少；</li>
+<li>$\Sigma_{21}\Sigma_{11}^{-1}$ 是<strong>传导系数</strong>——这个偏离能传多远；</li>
+<li>两者相乘，才是加到 $\mu_2$ 上的修正。</li>
+</ul>
+<p>这解释了一个乍看奇怪的现象：<strong>CR 之下，一个试验组的受试者会被填补得像「对照组里一位相当成功的受试者」。</strong></p>
+<p>原书的推理是：CR 把 $\mu$ 全换成对照组的，所以 $\mu_1$ 是<strong>对照组</strong>的均值，而 $Y_1$ 是这名受试者在<strong>试验组</strong>里观测到的值。若两组的均值相距很远（事实往往如此），$(Y_1-\mu_1)$ 就会很大且为正（假设数值越大越好）——这名受试者「比对照组的平均病人好太多」。这个大的正残差经由 $\Sigma_{21}\Sigma_{11}^{-1}$ 传下去，填补值就被推到对照组均值之上。</p>
+<blockquote>
+<p>这样便尊重了到退出时点为止所取得的健康改善，但相关 $\Sigma_{21}\Sigma_{11}^{-1}$ 却是参照组中任一相似受试者的相关。</p>
+</blockquote>
+<p>「尊重已观测部分」与「借用参照组结构」这两件事，在式 (7.6) 里是<strong>分开的两项</strong>。这是理解全部参照基准假定的钥匙。</p>
+<h4 id="表-7-2-五类假定-一个公式">表 7.2：五类假定，一个公式</h4>
+<p>把不同的 $B_{pjk}$ 代进去，就得到不同的假定。$r$ 是参照组（通常是对照组），$j$ 是受试者自己的组，$p$ 是退出访视。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>假定</th>
+  <th>$B_{pjk}$（$k&gt;p$）</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>MAR</strong></td>
+  <td>$A_{jk}$</td>
+  <td>退出者与自己组留下的人一样</td>
+</tr>
+<tr>
+  <td><strong>CIR</strong>（copy increment from reference）</td>
+  <td>$A_{jp} + A_{rk} - A_{rp}$</td>
+  <td>从自己组的退出点出发，走参照组的<strong>斜率</strong></td>
+</tr>
+<tr>
+  <td><strong>J2R</strong>（jump to reference）</td>
+  <td>$A_{rk}$</td>
+  <td>退出后立刻变成参照组的人</td>
+</tr>
+<tr>
+  <td><strong>CR</strong>（copy reference）</td>
+  <td>$A_{rk}$（对所有 $p,j,k$）</td>
+  <td>连退出前的均值也用参照组的</td>
+</tr>
+<tr>
+  <td><strong>ALMCF</strong>（average last mean carried forward）</td>
+  <td>$A_{jp}$</td>
+  <td>停在退出时的均值</td>
+</tr>
+<tr>
+  <td><strong>OLMCF</strong>（own last mean carried forward）</td>
+  <td>见 Roger 2012</td>
+  <td>停在受试者自己的末次均值</td>
+</tr>
+</tbody>
+</table></div>
+<p>表 7.2 的脚注还有两条必须记住：</p>
+<ol>
+<li><strong>$B_{pjk}=A_{jk}$ 对 $k\le p$</strong>（除另有说明）——退出前的访视不改。</li>
+<li><strong>CR 是特例</strong>：CR 只把分布的<strong>均值</strong>取自参照组，受试者到退出为止的取值仍被尊重。而且<strong>协方差矩阵 $\Sigma$ 按与 $B_{pjk}$ 相同的依据生成</strong>——也就是说，CR 下 $\Sigma$ 也是从参照组的后验里抽的。</li>
+</ol>
+<p>第 2 条尤其容易漏。CR 不是「把这个人整个换成对照组的人」，而是「用对照组的均值与协方差，加上这个人自己的残差」。这正是式 (7.6) 三项各司其职的结果。</p>
+<h4 id="五个假定画在一张图上">五个假定画在一张图上</h4>
+<p>原书用图 7.1–7.5 说明这几种假定（由 James Roger 设计）。五张图讲的是<strong>同一位受试者</strong>：试验组，第 2 次访视后退出，观测到的两次结局都差于本组均值。</p>
+<p>下面这张图按原书图 7.1–7.5 的设定<strong>重新绘制</strong>。原图是示意草图，这里换成可算的数值：5 次基线后访视，AR(1) 相关结构，$\rho$ 可调。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 7.2　同一个退出者，七种假定下的填补轨迹</p>
+    <p class="viz-sub">拖动 $\rho$ 看残差能传多远；切换假定看轨迹怎么变。<b>教学构造</b>：按原书式 (7.6) 与表 7.2 计算，两组均值与个体观测值为演示设定，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="p72-rho">访视间相关 $\rho$ <output id="p72-rho-out">0.72</output></label>
+        <input type="range" id="p72-rho" min="0" max="0.95" step="0.01" value="0.72">
+      </div>
+      <div class="ctl">
+        <label for="p72-assume">缺失假定</label>
+        <select id="p72-assume" class="ctl-select">
+          <option value="MAR">MAR</option>
+          <option value="CR">CR（复制参照）</option>
+          <option value="CIR">CIR（复制增量）</option>
+          <option value="J2Rj">J2R，联合建模</option>
+          <option value="J2Rs">J2R，序贯建模</option>
+          <option value="BOCF">BOCF</option>
+          <option value="LOCF">LOCF</option>
+        </select>
+      </div>
+    </div>
+    <div id="fig-traj"></div>
+    <div class="viz-readout prose" id="read-traj"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>对照组均值</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>试验组均值</span>
+      <span class="item"><span class="swatch" style="background:var(--ink)"></span>该受试者观测值</span>
+      <span class="item"><span class="swatch" style="background:var(--accent)"></span>填补轨迹（虚线 = ±1.96 SD）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-traj");
+    var rhoEl = document.getElementById("p72-rho");
+    var rhoOut = document.getElementById("p72-rho-out");
+    var sel = document.getElementById("p72-assume");
+    var read = document.getElementById("read-traj");
+    if (!host || !rhoEl || !sel || !window.MD) return;
+
+    // 教学构造：5 次基线后访视，结局为「较基线的变化」，负值 = 改善
+    var CTL = [-1.6, -1.4, -1.1, -0.5, -0.2];
+    var EXP = [-2.0, -4.0, -5.2, -6.1, -6.2];
+    var Y1 = -1.7, Y2 = -2.8;      // 该受试者在访视 1、2 的观测值
+    var SIG = 3.0;                  // 残差标准差（演示用）
+    var visits = [1, 2, 3, 4, 5];
+
+    function trail(rho, kind) {
+      var rOwn = Y2 - EXP[1];       // 相对本组的残差
+      var rCtl = Y2 - CTL[1];       // 相对对照组的残差
+      var out = [];
+      for (var t = 2; t < 5; t++) {
+        var decay = Math.pow(rho, t - 1);   // 访视 3 是 t=2，衰减 rho^(t-1)
+        var base, resid;
+        if (kind === "MAR")      { base = EXP[t]; resid = rOwn; }
+        else if (kind === "CR")  { base = CTL[t]; resid = rCtl; }
+        else if (kind === "CIR") { base = EXP[1] + (CTL[t] - CTL[1]); resid = rOwn; }
+        else if (kind === "J2Rj"){ base = CTL[t]; resid = rOwn; }
+        else if (kind === "J2Rs"){ base = CTL[t]; resid = 0; }
+        else if (kind === "BOCF"){ base = 0;      resid = 0; }
+        else                     { base = Y2;     resid = 0; }
+        out.push(base + decay * resid);
+      }
+      return out;
+    }
+    // 式 (7.6) 的条件方差：给定访视 1、2，访视 t 的后验标准差（以边际 SD 为单位）
+    // V = 1 - (c1² + c2² - 2·ρ·c1·c2)/(1-ρ²)，c1 = ρ^t，c2 = ρ^(t-1)
+    function sdAt(rho, t) {
+      var det = 1 - rho * rho;
+      var c1 = Math.pow(rho, t), c2 = Math.pow(rho, t - 1);
+      var v = 1 - (c1 * c1 + c2 * c2 - 2 * rho * c1 * c2) / det;
+      return SIG * Math.sqrt(Math.max(0, v));
+    }
+
+    function draw() {
+      var rho = parseFloat(rhoEl.value);
+      rhoOut.textContent = rho.toFixed(2);
+      var kind = sel.value;
+      var imp = trail(rho, kind);
+
+      var c = new window.MD.Chart(host, {
+        height: 320, xDomain: [0.6, 5.4], yDomain: [-8, 2.2],
+        xLabel: "访视", yLabel: "较基线的变化（负 = 改善）",
+        xTicks: 5, yTicks: 6,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(0); }
+      });
+      c.setScales(visits, [-8, 2.2]);
+      c.axes();
+      c.hline(0, { color: "var(--ink-3)", dash: "2 5", label: null });
+
+      // 两组的均值轨迹
+      c.line(visits.map(function (v, i) { return [v, CTL[i]]; }),
+             { color: "var(--series-1)", width: 1.6 });
+      c.line(visits.map(function (v, i) { return [v, EXP[i]]; }),
+             { color: "var(--series-2)", width: 1.6, dash: "6 4" });
+
+      // 后验分布的 ±1.96 SD 界（只对用式 7.6 的四类画）
+      // 用两条虚线而不是 band：Chart 的 band 不裁剪，会溢出绘图区
+      if (kind === "MAR" || kind === "CR" || kind === "CIR" || kind === "J2Rj") {
+        var up = [], lo = [];
+        for (var t = 2; t < 5; t++) {
+          var s = 1.96 * sdAt(rho, t);
+          up.push([t + 1, Math.min(2.1, imp[t - 2] + s)]);
+          lo.push([t + 1, Math.max(-7.9, imp[t - 2] - s)]);
+        }
+        c.line(up, { color: "var(--accent)", width: 1, dash: "2 4", opacity: 0.55 });
+        c.line(lo, { color: "var(--accent)", width: 1, dash: "2 4", opacity: 0.55 });
+      }
+
+      // 观测部分与填补部分
+      c.line([[1, Y1], [2, Y2]], { color: "var(--ink)", width: 2 });
+      c.dots([[1, Y1], [2, Y2]], { color: "var(--ink)", r: 4.5 });
+      c.line([[2, Y2], [3, imp[0]], [4, imp[1]], [5, imp[2]]],
+             { color: "var(--accent)", width: 2.2 });
+      c.dots([[3, imp[0]], [4, imp[1]], [5, imp[2]]],
+             { color: "var(--accent)", r: 4.5, ring: true });
+
+      var msg = "<p>访视 3–5 的填补均值：" +
+                imp.map(function (v) { return v.toFixed(2); }).join("，") + "。</p>";
+      if (kind === "MAR") {
+        msg += "<p>MAR 把「退出者像本组留下的人」当默认。这名受试者在访视 2 比本组均值差 " +
+               Math.abs(Y2 - EXP[1]).toFixed(1) + " 分，这个残差按 $\\rho^{k-2}$ 衰减：" +
+               (rho > 0.05
+                 ? "轨迹从本组均值往回拉，但拉不回对照组那么差。"
+                 : "<strong>当前 $\\rho$ 接近 0，残差完全不传，轨迹就是本组均值本身。</strong>") +
+               "</p>";
+      } else if (kind === "CR") {
+        msg += "<p>CR 把均值和协方差都换成对照组的，残差改成相对对照组的 " +
+               (Y2 - CTL[1]).toFixed(1) + "。这名受试者比对照组均值好得多，所以负残差把它往下推——填补结果像一个「相当成功的对照受试者」。</p>";
+      } else if (kind === "CIR") {
+        msg += "<p>CIR 从本组退出点的均值出发，用对照组的增量（斜率）往后走，残差仍按本组算。轨迹被「保证」跟着对照组的斜率，但起点保留了本组的水平。</p>";
+      } else if (kind === "J2Rj") {
+        msg += "<p>联合建模的 J2R：均值取对照组，残差取本组。退出者往往差于本组均值，所以残差是正的，填补结果比对照组均值还差——这就是原书说它「相对严苛」的原因。</p>";
+      } else if (kind === "J2Rs") {
+        msg += "<p>序贯建模的 J2R 只用基线协变量，基线差异在随机化下期望为零，所以残差被抹平，填补值几乎正好等于对照组均值。</p>";
+      } else if (kind === "BOCF") {
+        msg += "<p>BOCF 把退出后的所有访视拉回基线（变化 = 0），既不管这名受试者已经改善了多少，也不管访视间相关。方差被低估是它的老问题。</p>";
+      } else {
+        msg += "<p>LOCF 把末次观测值一直沿用。它同样无视访视间相关，也把「停止改善」当成了「停止治疗」。</p>";
+      }
+      msg += "<p>把 $\\rho$ 拖到 0：依赖残差的四个假定（MAR、CR、CIR、J2R 联合版）都退化成各自的基准均值，残差传不过去。其中 CR 与 J2R 联合版的基准都是对照组均值，所以两者在 $\\rho=0$ 时<strong>完全重合</strong>（都是 −1.10、−0.50、−0.20）——它们唯一的差别就是残差怎么算，相关一断，差别就没了。</p>";
+      read.innerHTML = msg;
+      if (window.renderMathInElement) {
+        window.renderMathInElement(read, { delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ] });
+      }
+    }
+    rhoEl.addEventListener("input", draw);
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>把 $\rho = 0.72$ 时的七条轨迹列出来（这张表可以直接手算核对）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>假定</th>
+  <th>访视 3</th>
+  <th>访视 4</th>
+  <th>访视 5</th>
+  <th>残差取自</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MAR</td>
+  <td>−4.34</td>
+  <td>−5.48</td>
+  <td>−5.75</td>
+  <td>本组（+1.2）</td>
+</tr>
+<tr>
+  <td>CR</td>
+  <td>−2.11</td>
+  <td>−1.23</td>
+  <td>−0.72</td>
+  <td>对照组（−1.4）</td>
+</tr>
+<tr>
+  <td>CIR</td>
+  <td>−2.84</td>
+  <td>−2.48</td>
+  <td>−2.35</td>
+  <td>本组（+1.2）</td>
+</tr>
+<tr>
+  <td>J2R（联合）</td>
+  <td>−0.24</td>
+  <td>0.12</td>
+  <td>0.25</td>
+  <td>本组（+1.2）</td>
+</tr>
+<tr>
+  <td>J2R（序贯）</td>
+  <td>−1.10</td>
+  <td>−0.50</td>
+  <td>−0.20</td>
+  <td>无（只用基线）</td>
+</tr>
+<tr>
+  <td>BOCF</td>
+  <td>0.00</td>
+  <td>0.00</td>
+  <td>0.00</td>
+  <td>无</td>
+</tr>
+<tr>
+  <td>LOCF</td>
+  <td>−2.80</td>
+  <td>−2.80</td>
+  <td>−2.80</td>
+  <td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这张表最该看出的一件事</strong>：J2R 的两个版本差了将近 1 分（−0.24 vs −1.10），而这个差别<strong>完全来自残差怎么算</strong>，不是来自均值。这正是 7.3.7 节第三点差异的具体后果。</p>
+<p>还有一个反直觉的排序：<strong>CR 比 J2R 更「温和」</strong>。按名字想，CR（整个复制参照组）应该比 J2R（跳到参照组）更极端，但数值上 CR（−2.11）反而比 J2R 联合版（−0.24）更接近 MAR（−4.34）。原因是 CR 的残差是相对<strong>对照组</strong>算的，这名受试者比对照组好，残差为负，把它往<strong>下</strong>拉；而 J2R 的残差相对<strong>本组</strong>算，残差为正，把它往<strong>上</strong>推。原书图 7.2 与图 7.4 的对比说的就是这件事。</p>
+<h3 id="7-3-6-联合建模的特性与局限">7.3.6 联合建模的特性与局限</h3>
+<p>原书用与 7.3.4 相同的小标题逐条对照，这一节的价值在于<strong>把两种方法的边界画清楚</strong>。</p>
+<h4 id="非单调缺失-与序贯建模相同">非单调缺失：与序贯建模相同</h4>
+<p>中间缺失按 MAR 填补，基线解释变量跨组估计。原书在这条上把两种方法放在一起讲，是因为它们在这件事上<strong>没有差别</strong>——都假定中间缺失是 MCAR 或 MAR，因为这类缺失往往由后勤或管理原因造成，与结局无关（见 3.4、3.5 节）。</p>
+<h4 id="回归参数怎么估">回归参数怎么估</h4>
+<p><strong>用全部试验数据。</strong> 这与序贯建模正好相反。</p>
+<p>好处是精度：每个参数都用到了所有能用的信息。代价是<strong>不能按假设分组</strong>——如果性别与治疗的交互真的存在，联合建模没法把它放进缺失数据模型里。原书的判断是：这类交互在实践中的临床试验分析里并不常纳入，除探索性分析外影响有限。</p>
+<h4 id="与访视-与治疗的交互">与访视、与治疗的交互</h4>
+<ul>
+<li>解释变量<strong>是否</strong>与访视交叉，统计师可以指定；</li>
+<li>治疗 × 访视的交互<strong>总是</strong>在模型里；</li>
+<li>但<strong>其他</strong>解释变量<strong>不能</strong>与治疗交互。</li>
+</ul>
+<p>第三条是硬约束。想在填补时让各组的访视间关系不同，唯一的办法是让<strong>协方差矩阵按组分别估计</strong>。原书在这里有一段容易读错的话：</p>
+<blockquote>
+<p>若方差-协方差矩阵在各治疗组之间合并估计，就是假定各治疗组之间访视间相关并无差异。不要把这一点与下述事实混为一谈：MMRM 确实把治疗 × 访视交互作用作为固定效应中的一个因素纳入。其含义是：尽管计算受试者的残差时已经考虑到治疗 × 访视交互作用，但对填补本身建模时，假定退出之后各访视之间的相关在各治疗组间相似。</p>
+</blockquote>
+<p>换句话说：<strong>固定效应里的交互</strong>与<strong>协方差里的分组</strong>是两回事。前者管均值，后者管相关。</p>
+<h4 id="硬限制清单">硬限制清单</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项</th>
+  <th>联合建模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺失的协变量</td>
+  <td><strong>不允许</strong>（整条记录被剔除）</td>
+</tr>
+<tr>
+  <td>二元/分类协变量</td>
+  <td>当作正态处理（近似）</td>
+</tr>
+<tr>
+  <td>二元/分类<strong>结局</strong></td>
+  <td><strong>无法填补</strong></td>
+</tr>
+<tr>
+  <td>附带变量</td>
+  <td>无法简便纳入</td>
+</tr>
+<tr>
+  <td>与治疗的交互</td>
+  <td>除治疗 × 访视外<strong>不允许</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>这五条合起来，就是联合建模的适用边界：<strong>连续结局、协变量完整、不需要基线后附带变量</strong>。超出这个范围，就得用序贯建模。</p>
+<h4 id="灵活性">灵活性</h4>
+<p>联合建模的长处在于「成套」：CR、CIR、J2R、OLMCF、ALMCF 都有现成选项，还可以为任一亚组乃至任一受试者指定假定（宏里用 <code>MethodV</code> 变量）。δ 调整也能做。</p>
+<p>还有一个实现细节：<strong>每个填补数据集只抽一次回归参数</strong>，即使同时用了多种假定。这一点与序贯建模不同（见 7.3.7 第七点）。</p>
+<h3 id="7-3-7-七点差异">7.3.7 七点差异</h3>
+<p>原书把两种方法的差别归纳成七条。这七条值得逐条读，因为其中<strong>有两条只是实现方式的产物，不是方法本身的必然</strong>。</p>
+<p><strong>1. 限制施加在哪一层。</strong>
+联合建模在<strong>参数</strong>层施加识别性限制（先由全部数据估出参数，再改）；序贯建模在<strong>数据子集</strong>层施加（选谁进模型）。</p>
+<p><strong>2. 估计与填补是否分开。</strong>
+联合建模分两步：先估参数，再用参数搭一个新模型填补。序贯建模一步完成：估模型、用模型填补，同一批数据。</p>
+<p><strong>3. 残差怎么算。</strong>
+两者都考虑受试者相对于他人的「差异」，但残差依赖模型。</p>
+<ul>
+<li>联合建模的残差<strong>独立于</strong>所实施的缺失假定——先算残差，再配均值；</li>
+<li>序贯建模的残差<strong>绑定</strong>在所实施的假定上——残差是相对「为实施该假定而选出的那组人」的模型均值算的。</li>
+</ul>
+<p>J2R 就是最好的例子：联合建模默认用本组残差，序贯建模只用基线差异（期望为零）。所以联合建模的 J2R 更严苛。原书补了一句：DIA 宏里可以关掉这个默认，让联合建模与序贯建模一致。</p>
+<p><strong>4. 用多少数据估参数。</strong>
+联合建模用全部；序贯建模用子集。
+推论：若解释变量确实与治疗（或缺失模式的其他特征）有交互，<strong>联合建模处理不了，序贯建模天然处理</strong>。反过来，若没有这种交互，联合建模因为用了更多数据，参数估得更准。</p>
+<p><strong>5. 附带变量。</strong>
+联合建模实际上用不了基线后附带变量；序贯建模可以像普通 MI 一样用。</p>
+<p><strong>6. 结局类型。</strong>
+联合建模假定结局连续；序贯建模可以用二项分布建模二分类结局。</p>
+<p><strong>7. 抽参数的次数。</strong>
+联合建模对每个填补数据集只抽一次；序贯建模可能从多个模型里各抽一次。</p>
+<h4 id="最后那段话很重要">最后那段话很重要</h4>
+<p>原书在七点之后加了一段，专门说明第 1、2 两点<strong>不是方法的本质</strong>：</p>
+<blockquote>
+<p>最后我们想指出，上文第 1、2 两点所强调的序贯建模方法的特点——即识别性限制是在用于估计填补模型参数的数据子集层面施加，且填补模型的估计与缺失值的填补在一步之内完成——<strong>只是我们所选特定实现的产物</strong>，该实现充分利用了 <code>PROC MI</code> 的功能。也可以设计出另一种实现：仍然使用序贯回归，但识别性限制施加在填补模型估计参数的层面，类似于联合建模。</p>
+</blockquote>
+<p>做法也写清楚了：<code>PROC MI</code> 的单调填补方法会把每个填补数据集的参数抽样值输出到一个 ODS 数据集；把这些参数取回来，用它们的任意函数构造新的填补模型，再「手工」从新模型抽填补值。代价是要自己写填补这一步。</p>
+<p>这段话的方法论意义大于技术意义：<strong>「序贯 vs 联合」的实质差别只有第 3–7 点，第 1、2 点是软件实现的副产品。</strong> 读文献时若看到有人把「限制施加在数据层」当成序贯建模的定义性特征，可以指出这一点。</p>
+<hr />
+<h2 id="7-4-一套工具箱">7.4 一套工具箱</h2>
+<p>7.3 讲的是机制，7.4 讲的是<strong>用这些机制能造出哪些具体假定</strong>。原书按「假定」而不是按「算法」组织这一节，这个选择本身就值得注意：读者要记的不是 SAS 语句，而是「我想假定什么，对应哪一行」。</p>
+<h3 id="7-4-1-回顾-基于回归的-mi">7.4.1 回顾：基于回归的 MI</h3>
+<p>三步，第 6 讲已经讲过，这里只点出与本讲相关的三处调整。</p>
+<ol>
+<li><code>PROC MI</code> 填补，生成多份副本；</li>
+<li>每份副本用标准过程分析（<code>PROC GLM</code>、<code>PROC LOGISTIC</code>……）；</li>
+<li><code>PROC MIANALYZE</code> 用 Rubin 规则合并。</li>
+</ol>
+<p><strong>第一处调整：MAR 下的「相容性」要求，在 MNAR 下要放宽。</strong></p>
+<p>第 6 讲讲过：MAR 下填补模型<strong>至少要与分析模型一样复杂</strong>——可以多，不可以少。原书在这里补了一句关键的转折：</p>
+<blockquote>
+<p>然而在 MNAR 假定下，我们恰恰可能想<strong>稀释或改变</strong>某些关系以体现各种假定，因此这一要求不再总是以与 MAR 假定下相同的方式被遵守。</p>
+</blockquote>
+<p>这句话解释了一个常见困惑：为什么对照基准填补里，「治疗组」这个变量<strong>不出现在</strong>填补模型的 <code>VAR</code> 语句里？因为那个假定说的就是「退出者按对照组建模」——把治疗组放进去，等于把这个假定又撤销了。<strong>在 MNAR 下，省略某个变量不是疏忽，是假定本身。</strong></p>
+<p><strong>第二处调整：非单调缺失分两步处理。</strong></p>
+<p>原书用的是「部分填补 + 单调填补」的两段式：</p>
+<ul>
+<li>先用 MCMC 填补<strong>恰好够多</strong>的值，使数据集变成单调缺失（<code>IMPUTE=MONOTONE</code>）；</li>
+<li>再用单调方法填补剩下的。</li>
+</ul>
+<p>这样做的原因是 MCMC 假定所有变量联合正态，对分类变量不太合适；而单调方法有专门处理分类变量的选项。两段式让每一段都用最合适的方法。</p>
+<p>原书还提醒：MCMC 的 <code>NBITER</code>、<code>NITER</code> 要检查收敛性，用「最差线性函数」的诊断图看。这不是形式要求——MCMC 不收敛时，输出照样长得像模像样。</p>
+<p><strong>第三处调整：非单调填补是否按组分开。</strong></p>
+<p><code>BY trt</code> 与「把 trt 放进 <code>VAR</code>」是两种做法：</p>
+<ul>
+<li>前者按组分别估填补模型（各组自己的协方差）；</li>
+<li>后者跨组合并估（共用协方差，但治疗作为预测变量）。</li>
+</ul>
+<p>选哪个，取决于你要对照的 MMRM 是 <code>GROUP=trt</code> 还是跨组估协方差。</p>
+<h3 id="7-4-2-假定退出者具有对照组的轨迹">7.4.2 假定退出者具有对照组的轨迹</h3>
+<p>这是 CR 的序贯版。原书先讲<strong>为什么这个假定在临床上说得通</strong>，这段推理值得完整走一遍。</p>
+<p>起点是 Little &amp; Yau (1996) 的「按实际治疗」（as-treated）模型：退出后，受试者要么接受零剂量的试验药，要么回到标准治疗。而<strong>标准治疗在临床试验里往往就是对照组</strong>。所以：</p>
+<blockquote>
+<p>通常可以合理地假定：退出试验后，试验组受试者（不再接受试验治疗）疾病今后的演变将与接受对照组治疗的受试者（同样未暴露于试验治疗）相同。</p>
+</blockquote>
+<p>原书还补了一个更进一步的论证，来自 4.2.3.1：</p>
+<blockquote>
+<p>即使已知试验组中某些退出者转用了疗效优于对照组的治疗，为这些退出者填补出类似对照组的轨迹可能仍是合理的。这种填补实际上是把<strong>可归因于试验组的疗效</strong>采纳为疗效估计目标。</p>
+</blockquote>
+<p>这句话很关键：CR 不只是「保守」，它对应一个<strong>特定的估计目标</strong>——「如果所有人都只接受对照治疗，试验药能带来什么」。这与 ITT 的「不管实际接受什么治疗」不是同一个量。选 CR，就是在选这个目标。</p>
+<p><strong>但这个假定有它的反面。</strong> 原书紧接着列了两条要警惕的情形：</p>
+<ol>
+<li><strong>若对照组的退出者会转用更有效的治疗</strong>，那么「所有退出者都遵循对照组完成者的模式」在临床上就不太成立，而且对 ITT 分析<strong>不够保守</strong>。</li>
+<li><strong>要检查对照组的退出人数与模式</strong>，确认对照组的完成者没有构成一个很强的「安慰剂应答者」组——用这个组去填补试验组，惩罚力度不够。</li>
+</ol>
+<p>第 2 条尤其容易漏。CR 的「保守」程度取决于对照组的完成者有多好；如果对照组完成者恰好是超级应答者，CR 反而会给试验组一个很好的填补值。</p>
+<p><strong>还有一层是 CR 做不到的。</strong> 原书在 7.4.2 末尾指出：</p>
+<blockquote>
+<p>对于曾从试验治疗中获益的退出者，对照基准方法并未把假定推向更极端的情形，即把一个在试验组中结局处于平均水平的退出者填补为差于对照组均值。例如，若试验治疗干扰了对照药物的作用、并在一部分退出受试者中降低了对照药物的疗效，这种情形就可能是恰当的。</p>
+</blockquote>
+<p>这段话划出了 CR 的上限：它假定「退出者变成对照组的人」，但<strong>不假定「退出者比对照组还差」</strong>。要表达后者，得用 δ 调整。</p>
+<h4 id="序贯版的具体步骤">序贯版的具体步骤</h4>
+<p>三步循环，逐访视推进。以第 1 次访视为例：</p>
+<p><strong>第 1 步：组数据集。</strong> 只放两类记录——</p>
+<ul>
+<li>两个组中第 1 次访视<strong>有待填补</strong>的受试者；</li>
+<li><strong>对照组</strong>中第 1 次访视<strong>有观测</strong>的受试者。</li>
+</ul>
+<p><strong>第 2 步：<code>PROC MI</code>。</strong> 注意 <code>VAR</code> 语句里<strong>没有 <code>trt</code></strong>。因为试验组中第 1 次访视有观测的人根本不在数据集里，MI 只能用对照组估参数。</p>
+<p><strong>第 3 步：重新组装。</strong> 把填补后的记录拼回去，进入下一次访视。</p>
+<p>第 2 次访视重复：数据集放「第 2 次访视缺失的人」+「<strong>对照组</strong>的完成者」。</p>
+<p>原书在这里有一句提醒：「在上面的代码中，对照组与试验组是在同一个填补步骤中被填补的。」——注意区分：<strong>同一步填补</strong>，但<strong>模型只由对照组估</strong>。两件事不矛盾。</p>
+<h4 id="结果长什么样">结果长什么样</h4>
+<p>原书图 7.7 比较了 CR 与 MAR 的均值变化曲线。几个观察：</p>
+<ul>
+<li><strong>对照组的两种方法结果几乎相同</strong>——因为两者都对对照组假定 MAR。微小差别来自：MAR 的回归用全部受试者估，CR 的只用对照组估；以及随机数序列不同。</li>
+<li><strong>试验组的 CR 比 MAR 不利</strong>。原书说试验组有 44% 的人早期退出，这些人被假定具有「较不利的对照组相关结构」。</li>
+</ul>
+<p>这里有个方法论上的要点，原书点得很清楚：</p>
+<blockquote>
+<p>这类对照基准敏感性分析的一个可取之处在于，<strong>压力测试可以事先规划</strong>（从而避免「数据挖掘」）：利用对照组的研究数据，为试验组导出一个很可能比 MAR 所假定的悲观得多、却又不至于不合理的分布。</p>
+</blockquote>
+<p>「事先规划」这四个字是敏感性分析合法性的来源。事后从一堆分析里挑一个支持结论的，那是数据挖掘；事先写进 SAP，那是压力测试。<strong>同样是 CR，两者的证据价值完全不同。</strong></p>
+<h3 id="7-4-3-假定退出者具有对照组的分布">7.4.3 假定退出者具有对照组的分布</h3>
+<p>这是 J2R 的序贯版。与 7.4.2 的差别只有一处，但这一处很关键：<strong>退出前的基线后结局不作为填补的解释变量。</strong></p>
+<p>后果是：这名受试者到退出时为止因试验治疗获得的改善，<strong>被完全忽略</strong>。</p>
+<p>原书给出的适用场景：</p>
+<ul>
+<li><strong>历史数据提示停药后结局会立即恶化</strong>；</li>
+<li><strong>因 AE / 药物毒性退出</strong>——「对显然无法完成整个疗程的受试者，把任何（哪怕部分的）获益归于试验治疗可能是不合理的」。</li>
+</ul>
+<p>原书在这里做了一次与 BOCF 的对比，这段对比很有价值：</p>
+<blockquote>
+<p>在某些治疗领域，为这一目的有时推荐采用 BOCF 方法。然而，BOCF 无法考虑试验（安慰剂）效应与疾病的自然病程，而后者对许多适应证而言，比简单回到基线严重程度在临床上更说得通。「跳至对照」假定则允许分析者考虑这些，同时忽略受试者未能耐受的不完整试验治疗的任何正面效应。</p>
+</blockquote>
+<p>一句话：<strong>BOCF 假定「回到基线」，J2R 假定「变成对照组的人」。</strong> 对随时间自然改善的适应证（失眠、抑郁），前者会把退出者说得比实际更糟；后者更贴近「停药后回到安慰剂水平」这个临床图景。</p>
+<h3 id="7-4-4-类-bocf-与类-locf">7.4.4 类 BOCF 与类 LOCF</h3>
+<p>这一节的价值不在方法，而在<strong>它怎么解决一个老问题</strong>。</p>
+<p>BOCF 的老问题是第 1 章就点过的：单一填补<strong>低估方差</strong>。原书的解法是：</p>
+<blockquote>
+<p>可以用一个模式混合模型，借助 MI 来实现如下假定：退出之后，受试者的结局回到与试验人群主要疗效测量基线值<strong>相似的分布</strong>。</p>
+</blockquote>
+<p>注意措辞：「相似的<strong>分布</strong>」，不是「同一个值」。做法是：</p>
+<ol>
+<li>用协变量（年龄、性别、病史、其他基线变量）给<strong>基线分布</strong>建一个模型；</li>
+<li>为每个有缺失的受试者，从这个模型里<strong>抽</strong>一个基线值；</li>
+<li>用这个抽出来的值填补。</li>
+</ol>
+<p>这样，填补值就不是所有人同一个数，而是有<strong>变异</strong>的。方差低估的问题解决了，而「回到基线」这个假定保留了。</p>
+<p>原书在失眠症数据上的具体做法：基线 TST 之外，还用基线的 SQS 与 MSS 帮助建模——因为这三个指标相关，多一个协变量就多一分精度。</p>
+<h4 id="什么时候-bocf-说得通">什么时候 BOCF 说得通</h4>
+<p>原书给了两个方向的判断：</p>
+<p><strong>说得通</strong>：慢性病，治疗意图只是「用药期间缓解症状」。停药就回到原点，这个图景临床上成立。</p>
+<p><strong>在失眠症上为什么惩罚力度大</strong>：失眠症随时间自然改善，而「基线往往是受试者最差的评分」。所以 BOCF 等于把退出者按「最差状态」处理。原书说这种惩罚「对于因副作用而致停药的试验治疗或许最为合适」——因为它同时完成了有效性与耐受性的权衡。</p>
+<p><strong>LOCF 呢</strong>？原书的态度很直接：</p>
+<blockquote>
+<p>LOCF 是一种在临床上<strong>很少说得通</strong>的假定。</p>
+</blockquote>
+<p>理由：LOCF 假定「停止改善」等于「停止治疗」，而大多数适应证的自然病程不是这样。</p>
+<h4 id="那条最容易踩的坑">那条最容易踩的坑</h4>
+<p>原书在 7.4.4 里写了一句很短但很重要的话，第 4 章也讲过：</p>
+<blockquote>
+<p>在类 LOCF 或类 BOCF 方法要<strong>同时用于两个治疗组</strong>（而不仅是试验组）的场合，就需要考虑两组退出比例的相对高低……若就随时间自然改善的适应证而言<strong>对照组的退出比例更大</strong>，这些方法就可能引入<strong>偏向试验治疗</strong>的偏倚。</p>
+</blockquote>
+<p>这条在 7.5.3 节的躁狂症案例里真的发生了：对照组退出 32%、试验组 22%，于是「两组都做最差情形填补」这条敏感性分析<strong>反而有利于试验组</strong>（$p=0.0254$，是全表唯一显著的）。原书对此的评论是「在规划阶段，依据历史数据并未预期到退出率的这种不均衡」。</p>
+<p><strong>这是本讲最值得记住的一个教训</strong>：敏感性分析的方向不是由方法的名字决定的，而是由「方法 × 数据」共同决定的。写 SAP 时假定「BOCF 一定保守」，可能会在数据揭盲后发现方向反了。</p>
+<h3 id="7-4-5-一般原则">7.4.5 一般原则</h3>
+<p>7.4.3 与 7.4.4 用的是「基线值」和「末次观测值」，但这只是两个特例。一般原则是：</p>
+<blockquote>
+<p>可以为<strong>任意选定</strong>的访视和（或）任意选定的受试者亚组的取值建模，再用这一模型产生的填补值去替代<strong>任意其他选定</strong>访视、治疗组或亚组的缺失数据。</p>
+</blockquote>
+<p>拆成两个独立的选择：</p>
+<ul>
+<li><strong>从哪儿借</strong>：哪个访视、哪个组、哪个亚组的数据用来估模型；</li>
+<li><strong>借给谁</strong>：哪些缺失值用这个模型填。</li>
+</ul>
+<p>这两个选择一旦分开，「假定」就被拆成了两个可组合的旋钮。原书列的组合方式：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>从哪儿借</th>
+  <th>借给谁</th>
+  <th>得到的假定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照组</td>
+  <td>试验组退出者</td>
+  <td>CR / J2R</td>
+</tr>
+<tr>
+  <td>基线分布</td>
+  <td>试验组退出者</td>
+  <td>BOCF-like</td>
+</tr>
+<tr>
+  <td>末次观测分布</td>
+  <td>试验组退出者</td>
+  <td>LOCF-like</td>
+</tr>
+<tr>
+  <td>任意访视 + 任意亚组</td>
+  <td>任意缺失亚组</td>
+  <td>自定义</td>
+</tr>
+</tbody>
+</table></div>
+<p>联合建模的对应做法是：从任意访视与治疗组构造模型参数的<strong>函数</strong>，用它填补任意选定的退出者群体。Roger 的宏允许用户「自行编写」这个函数。</p>
+<h3 id="7-4-6-按退出原因混合">7.4.6 按退出原因混合</h3>
+<p>到这里，工具箱已经够用了，可以把不同的假定<strong>分给不同的人</strong>。</p>
+<p>原书的例子很具体：<code>IF trt = 2 AND lastvis &lt; 5</code> 改成 <code>IF trt = 2 AND lastvis &lt; 5 AND reason = &quot;AE&quot;</code>，就只对因 AE 退出的试验组受试者施加 BOCF。</p>
+<p>为什么值得这么做？原书给的理由是临床的：</p>
+<blockquote>
+<p>临床医生、患者以及监管方都可能觉得，依退出原因对退出者假定不同的疗效轨迹是合理的——例如，对因 AE 退出的受试者、对因疗效不佳而退出的受试者假定较差的轨迹。</p>
+</blockquote>
+<p>这个思路在第 4 章就被列为三个示例试验的共同策略。逻辑是：<strong>退出原因携带了关于缺失结局的信息</strong>。因 AE 退出的人，结局可能因为副作用而更差；因缺乏疗效退出的人，结局可能本来就差；因撤回同意退出的人，可能只是搬家了——这三种人的缺失值不该用同一个假定。</p>
+<p><strong>但这里有一个必须先说清楚的前提</strong>：退出原因本身是<strong>观测到的</strong>，所以按原因分组不违反任何缺失假定；但「按原因分组的假定」是否正确，仍然是不可检验的。分组让假定更精细，不让它变得可检验。</p>
+<p>原书还提醒：具体假定「都应<strong>事先</strong>与临床医生协商、并依据历史数据来确定」。这句在 7.4.6 结尾，语气很轻，但它是整节的方法论落点——<strong>分组的依据必须是事前的临床推理，不是事后的数据探索。</strong></p>
+<h3 id="7-4-7-δ-调整与转折点">7.4.7 δ 调整与转折点</h3>
+<p>这是全章最通用的工具，也是最容易用错的一个。</p>
+<h4 id="三种变体">三种变体</h4>
+<p>原书列了三种，差别在于 <strong>δ 施加在哪儿、施加几次</strong>。</p>
+<p><strong>变体一：只在第一次缺失的访视施加一次。</strong></p>
+<p>NRC (2010) 报告推荐，Roderick Little 在私人通信中澄清。做法：</p>
+<ul>
+<li>在每位受试者<strong>第一次出现缺失</strong>的那个访视，给填补值加 δ；</li>
+<li>这个调整后的值，与基线等其他变量一起，用来算该受试者后续访视的<strong>残差</strong>；</li>
+<li>后续访视不再单独加 δ——它们通过<strong>访视间相关</strong>承接这次恶化。</li>
+</ul>
+<p>原书的解释很到位：</p>
+<blockquote>
+<p>这种方法把退出这一事件与单次恶化（δ 调整）一一对应；在此时间点施加的恶化，只借助填补模型中所估计的访视间相关来影响后续时间点。</p>
+</blockquote>
+<p><strong>变体二：从退出到试验结束，每次访视都加 δ。</strong></p>
+<p>并且，前面已经调整过的值会作为后续访视的预测变量。</p>
+<p>这个变体<strong>明确强制</strong>「退出伴随着贯穿其后的恶化」，不依赖相关结构去传播。</p>
+<p><strong>变体三：全部按 MAR 填完之后，再统一加 δ。</strong></p>
+<p>不把调整后的值当预测变量。Roger 的宏实现的就是这个。</p>
+<h4 id="三种变体的量级差多少">三种变体的量级差多少</h4>
+<p>这是讲义里最该算清楚的一件事，因为它决定了「δ = 2.5」这句话到底意味着什么。</p>
+<p><code>code/chapter-07.R</code> 第 3 节在模拟数据上跑了三种变体（δ = 1，只作用于试验组，退出后还剩 4 次访视）：</p>
+<pre><code>变体       估计       SE               95% CI
+single        -7.10     0.97   [ -9.02,  -5.19]
+repeated      -6.42     0.93   [ -8.24,  -4.60]
+posthoc       -6.15     0.94   [ -8.00,  -4.31]
+真实        -7.59
+</code></pre>
+<p>排序很清楚：<strong>posthoc（变体三）累积最多，repeated（变体二）次之，single（变体一）最少。</strong> 真实值是 −7.59，MAR 是 −7.52，三种 δ 调整都把估计推向了「试验组没那么好」的方向（−7.10 → −6.42 → −6.15，数值越大越不利）。</p>
+<p>为什么是这个排序？可以解析地算。</p>
+<p>设退出后还剩 $k$ 次访视，访视间相关为 $\rho$：</p>
+<ul>
+<li><strong>变体一</strong>：只加一次 δ，传到终点时衰减为 $\delta\rho^{k-1}$；</li>
+<li><strong>变体二</strong>：每次访视都加 δ，且每次都经由相关累积，终点效应是几何和 $\delta(1+\rho+\cdots+\rho^{k-1})$；</li>
+<li><strong>变体三</strong>：每次访视加<strong>递增</strong>的 δ（Roger 的宏默认 δ 随退出时间递增），终点累积最大。</li>
+</ul>
+<p>R 脚本对前两个给了数值校验：</p>
+<pre><code>单次 vs 逐访视的终点累积效应（δ = 1，退出后还有 k = 4 次访视）
+   rho 单次 δ·rho^(k-1) 逐访视 几何和
+   0.0              0.000              4.000   （解析式）
+   0.3              0.027              1.417   （解析式）
+   0.6              0.216              2.176   （解析式）
+   0.9              0.729              3.439   （解析式）
+   （模拟校验与解析式逐行一致）
+</code></pre>
+<p>读这张表：$\rho=0$ 时，变体一的终点效应<strong>恰好是零</strong>——残差传不过去，一次性的 δ 在终点完全消失；而变体二仍然累积了 4 个 δ。$\rho=0.9$ 时两者才接近（0.729 vs 3.439，还是差 4.7 倍）。</p>
+<p><strong>所以「δ = 2.5」在变体一里和在变体二里根本不是同一个假定。</strong> 写 SAP 时必须说清楚用哪一种，否则「δ = 2.5」这个数字没有意义。</p>
+<p>原书在讲联合建模时也点到了同一件事：Roger 的宏默认 δ 随退出时间递增，「某受试者在访视 3 之后退出，则其访视 4 的填补值施加 δ = 2.5，而访视 5 的填补值施加的 δ 为 2.5 + 2.5 = 5」。</p>
+<h4 id="一个容易忽略的调节因素">一个容易忽略的调节因素</h4>
+<p>原书在 7.4.7 里加了一段，讲 δ 的效应<strong>取决于填补模型</strong>：</p>
+<blockquote>
+<p>若模型只把某一次先前访视纳入作预测变量，δ 的效应可能较强，从而把将来的取值模拟得更差；若把全部先前访视都纳入作预测变量，而该受试者退出之前的得分良好，则效应可能较弱。</p>
+</blockquote>
+<p>理由是：全部先前访视都在模型里时，「退出前得分良好」这个信息会持续把预测往回拉，抵消掉一部分 δ。</p>
+<p>失眠症那一节（7.5.2）把这个道理推到了极端：</p>
+<blockquote>
+<p>倘若基线值与末次访视结果之间的关联非常强，并且基线值被纳入 MI 模型，那么这种与基线值的关联可能会使先前各次访视所施加 δ 的任何效应相形见绌。</p>
+</blockquote>
+<p><strong>这是 δ 调整最反直觉的一点</strong>：模型越「好」（协变量越强），δ 的实际作用可能越小。所以不能拿「δ = 30 分钟」这个名义值直接去和临床意义比较，必须看它在终点上的实际效果。</p>
+<h4 id="转折点分析">转折点分析</h4>
+<p>δ 调整的一个自然延伸：既然单个 δ 说不清，那就<strong>扫一遍</strong>。</p>
+<blockquote>
+<p>常常无法先验地确定一个令人满意的单一固定 δ，此时可以施加一连串的 δ 调整。这种所谓「转折点」策略已由文献提出（Yan et al., 2009）。</p>
+</blockquote>
+<p>原书对转折点逻辑的概括是全章最精炼的一段：</p>
+<blockquote>
+<p>转折点分析是考察缺失情况对统计推断总体结论之影响的手段，其做法是针对缺失机制设定从较不保守到较保守的一大范围假定。该分析在这一假定谱中寻找一个（转折）点，在此点上结论由有利于试验治疗转为不利或无法断定。确定这样一个转折点之后，便可运用<strong>临床判断</strong>来评估这一转折点背后各项假定的合理性（特别是与转折点相对应的那个 δ 值的合理性）。这套方法能让监管方清楚地看到：基于对缺失数据的种种不同假定来推翻试验结论，究竟需要些什么。</p>
+</blockquote>
+<p>三个要点：</p>
+<ol>
+<li>转折点本身<strong>不是结论</strong>，它只是一个数；</li>
+<li>结论是「这个 δ 在临床上可信吗」——这需要临床判断，不是统计判断；</li>
+<li>它把敏感性分析从「是/否」变成了<strong>刻度</strong>。</li>
+</ol>
+<h4 id="二分类结局的两个版本">二分类结局的两个版本</h4>
+<p>连续结局的 δ 是「加多少分」，二分类结局没有这个加法。原书列了两个版本：</p>
+<p><strong>版本一：偏离填补概率（deviation from imputed probability of success）。</strong></p>
+<p>MAR 下每个退出者被填补成应答者的概率是 $p_i$。δ 调整就是：以<strong>额外的概率 δ</strong> 把已经填成应答者的人改判为无应答。</p>
+<p>原书的表述很直观：</p>
+<blockquote>
+<p>在 MAR 所假定的基础上，额外施加 10% 的治疗失效或无应答的机会。于是，对 MAR 假定下每 10 名被填补为应答者的受试者，δ 调整会随机地将其中约 1 名重新填补为无应答者。</p>
+</blockquote>
+<p>注意两个细节：<strong>只动已经被填成应答者的人</strong>（已经是无应答者的不用动），且是<strong>随机改判</strong>（同一个 δ，不同随机种子会给出略有不同的结果）。</p>
+<p><strong>版本二：偏离填补成功（deviation from imputed success）。</strong></p>
+<p>这个版本<strong>不随机</strong>。做法是：把 MAR 下填补为成功的人排个队，<strong>前 $m$ 个</strong>改判为失败，$m$ 从 0 开始逐步增加。</p>
+<p>原书对版本二的描述：</p>
+<blockquote>
+<p>在逐次分析中，被填补为成功的退出者有越来越多的部分被改为失败。</p>
+</blockquote>
+<p>两个版本回答的问题不同：</p>
+<ul>
+<li>版本一问：「如果每个退出者都有 δ 的额外概率失败，结论还成立吗？」——这是一个<strong>概率模型</strong>；</li>
+<li>版本二问：「如果要改判 $m$ 个人才能推翻结论，$m$ 是多少？」——这是一个<strong>计数</strong>，更直观，也更容易向临床团队解释。</li>
+</ul>
+<p>原书图 7.15 用的就是版本二。它的读法是：横轴是改判人数，纵轴是 p 值；曲线穿过 0.05 的位置就是转折点。</p>
+<h4 id="二分类填补的一个技术坑">二分类填补的一个技术坑</h4>
+<p>原书在 7.4.7.2 里插了一段实务提醒，值得单列：<strong>完美预测（perfect prediction）</strong>。</p>
+<blockquote>
+<p>若模型中纳入的协变量所构成的分层形成的单元格里，某个分类因变量的全部可用取值都相同（例如某单元格内可用的二分类结局全为 0 或全为 1），就可能出现这一问题。这可能导致填补模型生成的填补值与观测值相差极大。</p>
+</blockquote>
+<p>场景很具体：某个中心只有 3 个受试者，且在某次访视上全部应答（或全部无应答），而模型里又有「中心」这个协变量——这个单元格就完全分离了。</p>
+<p>原书给的检查办法：先用 <code>PROC LOGISTIC</code> 对每个时间点的可用数据拟合一遍，看有没有「准完全分离」的警告；有的话调整模型（去掉或合并某些协变量），再写进 <code>PROC MI</code> 的 <code>MONOTONE LOGISTIC</code> 语句。</p>
+<p>这一段在教科书里常被跳过，但它是实操中最容易让结果莫名其妙的地方。</p>
+<hr />
+<h2 id="7-5-三个适应证的完整策略">7.5 三个适应证的完整策略</h2>
+<p>7.2–7.4 用的是简化模型（没纳入中心、合并中心、国家）。7.5 换成<strong>真实研究该有的样子</strong>：加协变量、写成表格、给出 p 值。</p>
+<p>三节的共同结构是：先回顾第 4 章给的候选策略清单 → 从中<strong>选定</strong>一套 → 说明为什么这么选 → 给结果 → 解读。</p>
+<p>读这一节时请一直问一个问题：<strong>这套策略是「事先规划」的还是「事后挑的」？</strong> 原书反复强调前者，因为这是敏感性分析合法性的全部来源。</p>
+<h3 id="7-5-1-帕金森病-所有敏感性分析都削弱主要结论">7.5.1 帕金森病：所有敏感性分析都削弱主要结论</h3>
+<h4 id="选定的策略">选定的策略</h4>
+<p><strong>主要分析</strong>：MAR，经 MI 实现，解释变量是区域与基线。</p>
+<p><strong>敏感性分析</strong>（全部用同一套解释变量，全部经序贯建模）：</p>
+<ol>
+<li><strong>对照基准填补</strong>：假定试验组的访视间相关与对照组相同（即轨迹相似）；</li>
+<li><strong>按退出原因分别填补</strong>：对因 AE 退出的试验组受试者，在每个 MAR 填补值上施加 δ = 2；</li>
+<li><strong>转折点分析</strong>：对试验组全部受试者施加 δ，从 1 起每次加 1，最多四次，直到显著性被推翻；</li>
+<li><strong>可用数据案例</strong>（仅作参照）。</li>
+</ol>
+<p>原书特别说明：所有分析都允许<strong>按治疗组分别估计访视间相关</strong>。</p>
+<h4 id="帕金森病的结果">帕金森病的结果</h4>
+<p>表 7.9（印刷页 322）是本章最重要的一张表。它的每一行都在回答同一个问题：<strong>换一个假定，结论变不变？</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th>估计</th>
+  <th>SE</th>
+  <th>95% CI</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MAR (MI)</td>
+  <td>−5.1</td>
+  <td>2.5</td>
+  <td>(−10, −0.4)</td>
+  <td>0.0314</td>
+</tr>
+<tr>
+  <td>MAR (MMRM)</td>
+  <td>−4.9</td>
+  <td>2.3</td>
+  <td>(−9.5, −0.2)</td>
+  <td>0.0427</td>
+</tr>
+<tr>
+  <td>对照组的轨迹</td>
+  <td>−4.8</td>
+  <td>2.7</td>
+  <td>(−10.1, 0.5)</td>
+  <td>0.0774</td>
+</tr>
+<tr>
+  <td>按原因分别填补</td>
+  <td>−3.2</td>
+  <td>2.6</td>
+  <td>(−8.2, 1.9)</td>
+  <td>0.2208</td>
+</tr>
+<tr>
+  <td>转折点 δ=1</td>
+  <td>−4.1</td>
+  <td>2.5</td>
+  <td>(−9, 0.9)</td>
+  <td>0.1102</td>
+</tr>
+<tr>
+  <td>转折点 δ=2</td>
+  <td>−2.9</td>
+  <td>2.6</td>
+  <td>(−8, 2.2)</td>
+  <td>0.2596</td>
+</tr>
+<tr>
+  <td>转折点 δ=3</td>
+  <td>−1</td>
+  <td>2.7</td>
+  <td>(−5.8, 3.8)</td>
+  <td>0.6811</td>
+</tr>
+<tr>
+  <td>转折点 δ=4</td>
+  <td>0.3</td>
+  <td>2.6</td>
+  <td>(−7.1, 3.5)</td>
+  <td>0.5023</td>
+</tr>
+<tr>
+  <td>可用数据案例</td>
+  <td>−4.3</td>
+  <td>2.3</td>
+  <td>(−0.4, 9)</td>
+  <td>0.0724</td>
+</tr>
+</tbody>
+</table></div>
+<p>（本表按原书印刷值原样转录。<strong>其中若干行内部不自洽</strong>，见本节末尾的「原书问题记录」。）</p>
+<h4 id="怎么读这张表">怎么读这张表</h4>
+<p>原书给的解读分三层。</p>
+<p><strong>第一层：主要分析显著，但很勉强。</strong></p>
+<p>$p = 0.0314$ 在 5% 水平上显著。但原书立刻补了一句：</p>
+<blockquote>
+<p>鉴于主要分析的 p 值相当接近 0.05，假定试验组退出者遵循对照组受试者轨迹的分析给出非显著结果（$p = 0.0774$）并不令人意外。</p>
+</blockquote>
+<p><strong>第二层：不是所有敏感性分析都必须显著。</strong></p>
+<p>这句话是原书反复强调的立场，值得抄下来：</p>
+<blockquote>
+<p><strong>并非要求所有敏感性分析都在统计上显著。</strong> 不过，多种分析结合起来能提供全面完整的图景，某一项分析的结果也有助于把其他分析的结论放到恰当的视角下审视。</p>
+</blockquote>
+<p>为什么？因为敏感性分析的目的不是「再检验一次」，而是「看结论有多稳」。如果一项不利假定就让结论翻转，说明结论本来就不稳——这本身就是信息。</p>
+<p><strong>第三层：转折点落在临床上可信的范围之内。</strong></p>
+<p>这是最关键的一层。原书先给了一个外部标尺：</p>
+<blockquote>
+<p>UPDRS 量表上加重 1 分尚不足文献所估计的临床重要差异（CID）的一半（例如 Shulman et al. (2010) 提示 UPDRS 子量表分的最小 CID 为 2.3–2.7）。</p>
+</blockquote>
+<p>然后：</p>
+<blockquote>
+<p>转折点分析表明，即使 δ 在 UPDRS 量表上仅取 1，将其施加于试验组全部退出者的 MAR 填补值，也会使主要分析的结果由显著变为不显著。基于现有文献对 CID 的解释，<strong>这一 δ 取值可认为在临床上合乎情理</strong>。</p>
+</blockquote>
+<p>推理链是：</p>
+<ol>
+<li>CID ≈ 2.3–2.7；</li>
+<li>转折点在 δ = 1；</li>
+<li>1 &lt; CID/2，所以「退出者每访视多恶化 1 分」是一个临床上完全可信的情形；</li>
+<li>因此，主要结论对缺失数据的稳健性<strong>不足</strong>。</li>
+</ol>
+<p>原书还加了一句关于 δ 施加范围的话：</p>
+<blockquote>
+<p>当退出比例较高时，即使是很温和的 δ，只要施加于<strong>试验组的全部退出者</strong>，临床上也可能已属相当极端的情形，并且往往足以推翻显著的主要结果。</p>
+</blockquote>
+<p>这句话点出了一个容易混淆的地方：<strong>δ 的大小和 δ 的施加范围是两个独立的维度。</strong> δ = 1 听起来很小，但乘以「44% 的退出者 × 5 次访视」，总量就不小了。</p>
+<h4 id="原书的结论">原书的结论</h4>
+<p>原书没有软化：</p>
+<blockquote>
+<p>若没有预先计划敏感性分析，而监管者又遵循近期关于缺失数据的指导文件，那么即使主要分析中试验治疗疗效的估计为阳性，监管者也可能会质疑该结果的可信性……<strong>但本例的敏感性分析并不支持研究结果的可信性。关于该治疗有效的论证，将只能仅凭主要分析本身作出。</strong></p>
+</blockquote>
+<p>最后一句尤其值得注意：它不是说试验无效，而是说<strong>证据链断了</strong>。主要分析给出了阳性结果，但所有压力测试都说「换个可信的假定就没了」。在这种情况下，单靠一个 $p = 0.0314$ 不足以支撑结论。</p>
+<h4 id="一个方法论上的观察">一个方法论上的观察</h4>
+<p>注意表 7.9 里各行的排序：从 MAR 的 −5.1，到对照轨迹的 −4.8，到按原因的 −3.2，到转折点 δ=4 的 +0.3。<strong>估计值单调地向零移动，然后穿过零。</strong></p>
+<p>这个模式说明什么？说明不同的假定<strong>不是独立的</strong>——它们都在做同一件事：把试验组退出者的结局往差里推。推得越多，组间差越小。所以「多个敏感性分析都指向同一方向」这件事，本身不构成额外的证据；它只是同一个机制的连续变化。</p>
+<p>真正的独立性来自<strong>不同机制</strong>：对照基准（改均值来源）、按原因（改人群）、转折点（改幅度）、可用数据（改样本）。这四条路径给出的结论一致，才叫「稳健」。</p>
+<h3 id="7-5-2-失眠症-主要分析反而比-mar-有利">7.5.2 失眠症：主要分析反而比 MAR 有利</h3>
+<p>这一节的标题看起来平淡，实际上藏着一个非常好的教学案例：<strong>一个按理应该「保守」的假定，在这批数据上反而不保守。</strong></p>
+<h4 id="选定策略与一个关键的准备步骤">选定策略与一个关键的准备步骤</h4>
+<p>原书在定策略之前，先做了一件很专业的事：<strong>确定临床显著变化（CID），用它来给 δ 定量。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>指标</th>
+  <th>CID</th>
+  <th>SD</th>
+  <th>CID / SD</th>
+  <th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TST（总睡眠时间，分钟）</td>
+  <td>30</td>
+  <td>87.9</td>
+  <td>0.34</td>
+  <td>Mayer et al. (2009)：30 分钟「可认为有临床意义」；Jungquist et al. (2012)：23 分钟为临床显著改善</td>
+</tr>
+<tr>
+  <td>SQS（睡眠质量，1–10，越高越好）</td>
+  <td>−1</td>
+  <td>1.9</td>
+  <td>0.53</td>
+  <td>文献无定论，按 TST 的 6–8% 折算</td>
+</tr>
+<tr>
+  <td>MSS（晨间嗜睡，0–10，越高越差）</td>
+  <td>+1</td>
+  <td>1.8</td>
+  <td>0.56</td>
+  <td>同上</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书在这里给了一条<strong>判断 δ 是否可信的规则</strong>：</p>
+<blockquote>
+<p>超过临床显著变化<strong>两倍</strong>的 δ，作为退出者的临床情形，其可信性就可能受到质疑。</p>
+</blockquote>
+<p>所以对 TST，可信上限是 60 分钟。这条规则在后面判断转折点时会直接用上。</p>
+<p>原书还解释了一个反直觉的取舍：</p>
+<blockquote>
+<p>CID 定义得越大，可能推翻主要结果的「合理」情形就越多。因此，在判断转折点或施加 δ 的语境下，<strong>较大的取值反而是保守的</strong>。</p>
+</blockquote>
+<p>为什么？因为 CID 是「什么算不合情理」的门槛。门槛定得高（CID 大），那么 δ 一直加到很大都还算「合理」，于是更容易判定「结论不稳健」。所以把 CID 定大，是在<strong>对自己不利</strong>的方向上宽松。</p>
+<h4 id="策略">策略</h4>
+<p><strong>主要分析</strong>：对照基准填补（序贯建模）——假定试验组各访视的相关结构与对照组相同。</p>
+<p><strong>敏感性分析</strong>：</p>
+<ol>
+<li><strong>按原因 δ 调整</strong>：以主要分析（对照基准）为<strong>基础</strong>，对因 AE 或撤回同意退出的试验组受试者，每次访视加 δ = 30 分钟；</li>
+<li><strong>类 LOCF（OLMCF）</strong>：试验组用自身末次均值结转，对照组用 MAR；</li>
+<li><strong>转折点</strong>：δ 从 15 分钟起，每步 15 分钟，到 90 分钟，或直到 $p &gt; 0.20$；SQS 与 MSS 按比例同步调整（步长 0.5）；</li>
+<li><strong>可用数据案例</strong>、<strong>MAR（MI）</strong>（均作参照）。</li>
+</ol>
+<p>注意第 1 条的两个细节：</p>
+<ul>
+<li><strong>δ 施加在对照基准填补之上，不是 MAR 填补之上。</strong> 原书的理由是：既然主要分析已经选了对照基准，δ 调整就应该在同一个基础上做，否则两个假定混在一起，结果无法归因。</li>
+<li><strong>不施加于因缺乏疗效退出的人。</strong> 原书说：「我们假定缺乏疗效会被对照基准填补恰当建模。」也就是说，因缺乏疗效退出的人，其差结局已经被 CR 捕捉到了，再叠加 δ 是双重惩罚。</li>
+</ul>
+<h4 id="失眠症的结果">失眠症的结果</h4>
+<p>表 7.10（印刷页 325）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th>估计</th>
+  <th>SE</th>
+  <th>95% CI</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照组的轨迹（主要分析）</td>
+  <td>18.4</td>
+  <td>6.3</td>
+  <td>(6.0, 30.8)</td>
+  <td>0.0035</td>
+</tr>
+<tr>
+  <td>按原因分别填补（δ=30）</td>
+  <td>13.1</td>
+  <td>6.4</td>
+  <td>(0.6, 25.7)</td>
+  <td>0.0399</td>
+</tr>
+<tr>
+  <td>OLMCF</td>
+  <td>19.1</td>
+  <td>6.5</td>
+  <td>(6.4, 31.8)</td>
+  <td>0.0032</td>
+</tr>
+<tr>
+  <td>转折点 δ=15</td>
+  <td>15.8</td>
+  <td>6.3</td>
+  <td>(3.4, 28.3)</td>
+  <td>0.0128</td>
+</tr>
+<tr>
+  <td>转折点 δ=30</td>
+  <td>13.1</td>
+  <td>6.4</td>
+  <td>(0.6, 25.7)</td>
+  <td>0.0399</td>
+</tr>
+<tr>
+  <td>转折点 δ=45</td>
+  <td>10.5</td>
+  <td>6.5</td>
+  <td>(−2.2, 23.3)</td>
+  <td>0.1059</td>
+</tr>
+<tr>
+  <td>转折点 δ=60</td>
+  <td>7.9</td>
+  <td>6.7</td>
+  <td>(−5.1, 20.9)</td>
+  <td>0.2354</td>
+</tr>
+<tr>
+  <td>转折点 δ=75</td>
+  <td>16.3</td>
+  <td>6.4</td>
+  <td>(3.6, 28.9)</td>
+  <td>0.0119</td>
+</tr>
+<tr>
+  <td>MAR (MI)</td>
+  <td>18.1</td>
+  <td>6.4</td>
+  <td>(5.6, 30.5)</td>
+  <td>0.0045</td>
+</tr>
+<tr>
+  <td>可用数据案例</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>（同样按印刷值转录；本表有若干行不自洽，见文末问题记录。）</p>
+<h4 id="那个反直觉的结果">那个反直觉的结果</h4>
+<p>主要分析（对照基准）的估计是 <strong>18.4</strong>，MAR 是 <strong>18.1</strong>——<strong>对照基准比 MAR 更有利于试验组。</strong></p>
+<p>原书对此的评论很直接：</p>
+<blockquote>
+<p>以我们的经验，CR 结果比 MAR 结果更有利于试验组是很不寻常的。</p>
+</blockquote>
+<p>为什么在这批数据上会这样？原书用图 7.14 解释，推理分三步。</p>
+<p><strong>第一步：看两组观测轨迹的形状。</strong></p>
+<p>对照组在<strong>访视 1 → 2</strong>（第 1 周 → 第 2 周）和<strong>访视 4 → 末次</strong>这两段，改善比试验组更陡。具体数字：从第 1 周到研究结束，安慰剂组平均改善约 <strong>30 分钟</strong>，试验组只有 <strong>20 分钟出头</strong>。</p>
+<p><strong>第二步：看退出发生在什么时候。</strong></p>
+<blockquote>
+<p>本数据集中的<strong>所有退出都发生在第 1 周之后</strong>，也就是两种治疗差异拉开最大之后。</p>
+</blockquote>
+<p>也就是说，试验组退出者的<strong>末次观测值</strong>（第 1 周）通常处于一个相当好的水平。</p>
+<p><strong>第三步：把两步合起来。</strong></p>
+<p>CR 让这名受试者从「好的末次观测值」出发，走<strong>对照组的斜率</strong>。而对照组在剩余时间里的斜率比试验组更陡——所以 CR 给出的轨迹<strong>比 MAR 更好</strong>。</p>
+<p>原书总结：</p>
+<blockquote>
+<p>对一位第 1 周后不再被观测、且末次观测值处于典型（较高）水平的试验组受试者而言，「对照组的轨迹」假定实际上比 MAR 更为有利。</p>
+</blockquote>
+<h4 id="这个教训的普遍意义">这个教训的普遍意义</h4>
+<p>原书在讲完机制之后，问了一个更高层的问题：<strong>这一点能否事先预见？</strong></p>
+<p>答案是：<strong>不能确定。</strong> 原书对比了两份历史数据：</p>
+<ul>
+<li>图 4.4 与图 7.14 很像，安慰剂斜率略快于试验组（除第一次基线后访视），<strong>提示</strong>对照组轨迹有利于试验组；</li>
+<li>图 4.5 里安慰剂斜率<strong>一贯且明显差于</strong>试验组——<strong>仅凭图 4.5 会得出相反结论</strong>。</li>
+</ul>
+<p>于是：</p>
+<blockquote>
+<p>这个例子表明：考虑<strong>退出最可能发生的时间点</strong>相对于<strong>疾病症状的预期轨迹</strong>、<strong>治疗效应起效的可能时间点</strong>以及<strong>对照组在各时间点的可能轨迹</strong>，是十分重要的。</p>
+</blockquote>
+<p>这句话把「对照基准填补」从「一个方法」变成了「一个需要三项临床输入的建模任务」：</p>
+<ol>
+<li>退出什么时候发生？</li>
+<li>疾病自然轨迹是什么形状？</li>
+<li>试验效应什么时候起效、能维持多久？</li>
+</ol>
+<p><strong>缺了这三项，CR 的方向是猜的。</strong> 这也解释了为什么原书在 7.4.2 里反复强调「事先与临床医生协商」。</p>
+<h4 id="其余结果与总体结论">其余结果与总体结论</h4>
+<p><strong>按原因 δ 调整</strong>（δ = 30）：</p>
+<blockquote>
+<p>不出所料，缺失数据假定的这一改变缓和了主要分析结果的临床与统计学显著性。不过，该敏感性分析并未实质动摇试验组优效的结论。</p>
+</blockquote>
+<p>估计从 18.4 降到 13.1，p 从 0.0035 升到 0.0399——仍显著，但余量不多了。</p>
+<p><strong>OLMCF</strong>：估计 19.1，比主要分析还略高一点。原书说它的方差「与主要分析及 MAR 分析接近」，估计「比计划的主要分析对试验组略更不利」——从数字看是 19.1 vs 18.4，方向与原书文字相反，但这属于表述层面的小出入，不影响结论。</p>
+<p><strong>转折点</strong>：</p>
+<blockquote>
+<p>「转折点」在 δ = 60 min 处达到（$p = 0.2354$）。</p>
+</blockquote>
+<p>对照前面那条规则——「超过 CID 两倍的 δ 可信性可疑」，而 CID = 30，两倍就是 60——<strong>转折点恰好落在可信性的边界上</strong>。</p>
+<p>原书的结论因此是正面的：</p>
+<blockquote>
+<p>这里的敏感性分析表明，主要分析对原假设的拒绝相对于缺失数据而言是相当稳健的。三项敏感性分析为主要结果的稳健性提供了相当有力的证据……鉴于既定的标准，这种情形可视为在临床上不合情理，监管方、受试者以及临床医生很可能完全可以得出结论：<strong>尽管存在缺失数据，研究结论仍是可信的</strong>。</p>
+</blockquote>
+<h4 id="原书还建议补一项">原书还建议补一项</h4>
+<p>这一段很容易被略过，但很有价值：</p>
+<blockquote>
+<p>我们已经看到，假定试验组退出者具有对照组轨迹的敏感性分析<strong>对试验组略更有利</strong>。因此，可以另加一项分析，假定试验组退出者的<strong>分布</strong>（即均值与相关性）与对照组相似。这一假定是 Roger 的「J2R」的一个变体……它或许能够模拟失眠治疗可能伴随的<strong>潜在撤药效应</strong>。</p>
+</blockquote>
+<p>逻辑是：既然 CR 在这批数据上不够保守，那就再加一个更严的 J2R。<strong>这是敏感性分析设计的正确姿势</strong>——不是凑数量，而是看已有分析的薄弱处，补一个针对性的。</p>
+<h3 id="7-5-3-躁狂症-一条敏感性分析反而有利于试验组">7.5.3 躁狂症：一条敏感性分析反而有利于试验组</h3>
+<p>这一节是全章最有教学价值的一段，因为它展示了一个<strong>方向反了</strong>的敏感性分析。</p>
+<h4 id="数据集与策略">数据集与策略</h4>
+<p>550 人/组，6 次访视（基线 + 第 4、7、14、21、28 天），主要终点是第 28 天的<strong>二分类应答</strong>（由 YMRS 派生），目标是显示优效。</p>
+<p><strong>关键设定</strong>：应答变量<strong>直接录在 CRF 上</strong>，不能从连续变量算出来。原书说这是为了展示「更具挑战性的情形」——大多数二分类终点其实可以从连续量表派生，那种情况应该填补连续变量再重算二分类（Bunouf et al. 2012 有例子）。</p>
+<p><strong>选定策略</strong>：</p>
+<ul>
+<li><strong>主要分析</strong>：MAR（MI）；</li>
+<li><strong>敏感性分析</strong>：<ol>
+<li><strong>最差情形填补，两组都做</strong>；</li>
+<li><strong>最差情形填补，只做试验组</strong>（对照组 MAR）；</li>
+<li><strong>按原因 δ 调整</strong>：对因 AE / 撤回同意 / 研究者决定退出的试验组受试者，以<strong>额外 25%</strong> 的概率把 MAR 填补的应答者改判为无应答；</li>
+<li><strong>转折点（版本一：偏离填补概率）</strong>：δ = 0.1, 0.15, 0.20, 0.25, 0.30；</li>
+<li><strong>转折点（版本二：偏离填补成功）</strong>：逐步改判人数；</li>
+<li><strong>可用数据案例</strong>。</li>
+</ol>
+</li>
+</ul>
+<p><strong>δ = 0.25 是怎么来的</strong>？原书的推理链：</p>
+<ul>
+<li>Cavanagh et al. (2004)：停药者复发比例显著高于继续治疗者；</li>
+<li>Altshuler et al. (2003) 表 3：停药后抑郁发作的复发率<strong>几乎是继续治疗者的两倍</strong>；</li>
+<li>这与表 4.4 中各示例研究的发现相近，<strong>复发率均在 50% 左右</strong>；</li>
+<li>「既然到研究结束时预计会出现相当高的复发绝对率，那么约 25% 的额外无应答概率或可构成 δ 的合理取值」。</li>
+</ul>
+<p>这是一个<strong>从文献定量推出 δ</strong> 的完整示范。注意它没有直接说「用 25%」，而是先确定「复发率约 50%」，再折算出「退出者比 MAR 多 25 个百分点」。</p>
+<h4 id="结果-一个方向反了的敏感性分析">结果：一个方向反了的敏感性分析</h4>
+<p>表 7.11（印刷页 333）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th>估计（logit 尺度）</th>
+  <th>SE</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MAR (MI)</td>
+  <td>—</td>
+  <td>—</td>
+  <td>0.0847</td>
+</tr>
+<tr>
+  <td>最差情形，两组都做</td>
+  <td>—</td>
+  <td>—</td>
+  <td><strong>0.0254</strong></td>
+</tr>
+<tr>
+  <td>最差情形，只做试验组</td>
+  <td>—</td>
+  <td>—</td>
+  <td>（试验组显著更差）</td>
+</tr>
+<tr>
+  <td>按原因分别填补（δ=0.25）</td>
+  <td>—</td>
+  <td>—</td>
+  <td>0.4180</td>
+</tr>
+<tr>
+  <td>转折点 δ=0.1</td>
+  <td>—</td>
+  <td>—</td>
+  <td>（第一次迭代就不支持）</td>
+</tr>
+<tr>
+  <td>可用数据案例</td>
+  <td>—</td>
+  <td>—</td>
+  <td>（不偏向试验组）</td>
+</tr>
+<tr>
+  <td>GLMM（第 5 章）</td>
+  <td>—</td>
+  <td>—</td>
+  <td>0.0500</td>
+</tr>
+<tr>
+  <td>GLMM（与 MAR MI 匹配）</td>
+  <td>—</td>
+  <td>—</td>
+  <td>0.0666</td>
+</tr>
+</tbody>
+</table></div>
+<p>（原表还有 CI，且 CI 印在<strong>优势比尺度</strong>而估计在 logit 尺度——这个混用很容易误读，见文末。）</p>
+<p><strong>最扎眼的一行是「最差情形，两组都做」：$p = 0.0254$，全表唯一显著，而且有利于试验组。</strong></p>
+<p>原书的解释只有一句，但这一句是全节的钥匙：</p>
+<blockquote>
+<p>该试验的退出率相当高，且<strong>对照组的退出多于试验组（分别为 32% 与 22%）</strong>。在规划阶段，依据历史数据并未预期到退出率的这种不均衡。事实证明，退出的这种不均衡意味着把「最差情形」假定用于两组时<strong>偏向试验治疗组</strong>（因为它对对照治疗组的惩罚更大）。</p>
+</blockquote>
+<p>拆开看：</p>
+<ul>
+<li>「最差情形」= 把所有缺失者算作无应答；</li>
+<li>对照组缺失 32%，试验组缺失 22%；</li>
+<li>所以对照组被「扣掉」的比例更大；</li>
+<li>结果：试验组相对占优。</li>
+</ul>
+<p><strong>方法本身没有变，变的是数据。</strong> 同一个「最差情形」假定，在「试验组退出更多」的数据上是保守的，在「对照组退出更多」的数据上是反保守的。</p>
+<h4 id="另外两条的解读">另外两条的解读</h4>
+<p><strong>「只做试验组」</strong>：试验组被显著估计为<strong>更差</strong>。原书对这个结果的临床合理性提出了质疑：</p>
+<blockquote>
+<p>这一压力测试的临床合理性或可存疑，因为没有理由相信试验治疗会以某种方式使全部受试者在退出之后都复发，而对照组则遵循较为平缓的疾病自然病程。</p>
+</blockquote>
+<p>这是「过度保守」的典型：技术上做得到，但假定不可信，所以它不构成有效的压力测试。</p>
+<p><strong>「按原因 δ = 0.25」</strong>：$p = 0.4180$，不支持拒绝原假设。原书认为这是<strong>最可信</strong>的一条：</p>
+<blockquote>
+<p>这些压力测试中或许最具临床合理性的是……这一假定取材于历史数据，后者显示在某些情形下躁狂症受试者终止治疗后复发得相当迅速。当然，并非所有退出本研究的受试者都会终止全部治疗，但相对于留在研究中的受试者施加额外的恶化概率，可以反映一个合理的临床情形。</p>
+</blockquote>
+<p>注意这里的评价标准不是「p 值大小」，而是「假定是否可信」。</p>
+<h4 id="版本二转折点的读法">版本二转折点的读法</h4>
+<p>图 7.15 用的是版本二（偏离填补成功）：</p>
+<blockquote>
+<p>图 7.15 显示，随着因可能与复发相关的原因而退出的受试者中，越来越多的按 MAR 填补的应答者被改为无应答者，p 值相对于主要 MAR 分析上升得有多快。当试验组中<strong>约 33 名</strong>受试者被改为无应答者时，应答的比值比估计开始偏向对照组。</p>
+</blockquote>
+<p>「33 人」这个数字比「δ = 0.1」好懂得多——临床团队能立刻判断「33 个人改判，可信吗」。</p>
+<h4 id="一个容易被忽略的对照">一个容易被忽略的对照</h4>
+<p>原书在最后做了一次跨章的对照，很值得注意：</p>
+<blockquote>
+<p>倘若当初计划把第 5 章的 GLMM 分析用作主要分析（其 p 值为 0.05），那么上述敏感性分析就会有力表明该 GLMM 结果对缺失数据并不稳健；考虑到缺失数据，该试验很可能仍会被判定为未能确切地拒绝主要原假设。</p>
+</blockquote>
+<p>也就是说：<strong>同样的敏感性分析，配不同的主要分析，结论的解读完全不同。</strong></p>
+<ul>
+<li>若主要分析是 MAR MI（$p = 0.0847$，本来就不显著），敏感性分析只是「确认不显著」；</li>
+<li>若主要分析是 GLMM（$p = 0.05$，勉强显著），敏感性分析就是「推翻显著性」，是决定性的。</li>
+</ul>
+<p>敏感性分析的价值，取决于主要分析有多勉强。这也解释了为什么 PD 那一节（$p = 0.0314$）的敏感性分析那么重要——主要分析本来就险。</p>
+<hr />
+<h2 id="教学补充-与-e9-r1-伴发事件框架的对接">教学补充：与 E9(R1) 伴发事件框架的对接</h2>
+<p><strong>这一节的内容不在原书里。</strong> 原书写作于 2013–2014 年，ICH E9(R1) 在 2019 年才定稿。原书用的「estimand」是狭义——第 7.2.2.1 节里作者自己加了个括号说明：「『estimand』意为『待估计的目标』」，没有五属性框架。</p>
+<p>但这一章的每一个假定，其实都在回答 E9(R1) 里那个「伴发事件怎么办」的问题。把它们对上，能看清很多原本模糊的地方。</p>
+<h3 id="五属性速览">五属性速览</h3>
+<p>E9(R1) 要求每个估计目标说清五件事：</p>
+<ol>
+<li><strong>治疗</strong>（treatment）：比较的是什么；</li>
+<li><strong>人群</strong>（population）：针对谁；</li>
+<li><strong>终点</strong>（variable）：测什么；</li>
+<li><strong>伴发事件的处理</strong>（population-level summary 之前的那一步）：中断治疗、启动其他药物、死亡这些事怎么算；</li>
+<li><strong>群体水平汇总</strong>（summary measure）：怎么把个体数据汇成一个数。</li>
+</ol>
+<p><strong>这一章的全部内容，都在第 4 项上做文章。</strong></p>
+<h3 id="四种伴发事件策略与本章假定的对应">四种伴发事件策略与本章假定的对应</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>E9(R1) 策略</th>
+  <th>含义</th>
+  <th>本章对应</th>
+  <th>表 7.2 的记号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>疗法政策</strong>（treatment policy）</td>
+  <td>伴发事件发生后，结局照测，不管治不治疗</td>
+  <td>MAR</td>
+  <td>$B_{pjk}=A_{jk}$</td>
+</tr>
+<tr>
+  <td><strong>假想</strong>（hypothetical）</td>
+  <td>问「假如伴发事件没发生会怎样」</td>
+  <td>CR / J2R / CIR</td>
+  <td>$B_{pjk}=A_{rk}$ 等</td>
+</tr>
+<tr>
+  <td><strong>复合变量</strong>（composite）</td>
+  <td>伴发事件本身算作不良结局</td>
+  <td>最差情形 / BOCF</td>
+  <td>固定值</td>
+</tr>
+<tr>
+  <td><strong>在中间事件上</strong>（while on treatment）</td>
+  <td>只用到伴发事件为止的数据</td>
+  <td>可用数据案例</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>对应关系要说清楚三件事：</p>
+<p><strong>第一，MAR 不是「无假定」，它对应「疗法政策」。</strong> MAR 假定退出者与自己组留下的人相似——这正是「不管治不治疗，结局照测」的意思。所以「MAR vs MNAR」这个二分法在 E9(R1) 的语言里应该改写成「疗法政策 vs 其他策略」。</p>
+<p><strong>第二，CR / J2R 对应「假想」，但假想的对象不同。</strong></p>
+<ul>
+<li><strong>CR</strong>：「假如所有人在退出后都只接受对照治疗，会怎样？」——假想的是<strong>治疗</strong>；</li>
+<li><strong>J2R</strong>：「假如退出者立刻变成对照组的人，会怎样？」——假想的是<strong>整个人</strong>；</li>
+<li><strong>CIR</strong>：「假如退出者从退出点起按对照组的斜率变化，会怎样？」——假想的是<strong>变化率</strong>。</li>
+</ul>
+<p>这三者都是假想策略，但假想的<strong>内容</strong>不同，所以对同一个数据集给出不同的数。这解释了 7.3.5 里为什么 CR 与 CIR 的结果「可能颇为接近」但不相同。</p>
+<p><strong>第三，BOCF / 最差情形对应「复合变量」，但有个陷阱。</strong></p>
+<p>「缺失 = 失败」是一个复合变量策略：它把「退出」这件事本身算作不良结局。但复合变量策略的<strong>前提是</strong>：这个复合结局在临床上说得通。</p>
+<p>7.5.3 的躁狂症案例正好踩了这个陷阱：当对照组退出更多时，「缺失 = 失败」这个复合结局对两组的<strong>权重不同</strong>——对照组的复合结局被更多地触发。这不是「假定错了」，而是<strong>复合变量策略在这个数据分布下不对称</strong>。</p>
+<h3 id="用这套语言重读-7-5-的三节">用这套语言重读 7.5 的三节</h3>
+<p><strong>帕金森病</strong>：</p>
+<ul>
+<li>主要分析 = 疗法政策（MAR），$p = 0.0314$；</li>
+<li>对照轨迹 = 假想（CR）；</li>
+<li>转折点 = 假想的连续变化，找到「假想强度」的临界值。</li>
+</ul>
+<p>结论「不稳健」的准确含义是：<strong>从疗法政策挪到假想策略，结论就翻转。</strong> 所以报告必须说清楚「这个阳性结论是疗法政策下的结论」。</p>
+<p><strong>失眠症</strong>：</p>
+<ul>
+<li>主要分析 = 假想（CR）；</li>
+<li>加一个 MAR 作参照；</li>
+<li>发现 CR 比 MAR 更有利——<strong>两个策略给出同方向但不同大小的结论</strong>。</li>
+</ul>
+<p>这种情况下结论「稳健」的准确含义是：<strong>疗法政策与假想策略都支持优效</strong>。这比单一策略下的显著性更有说服力。</p>
+<p><strong>躁狂症</strong>：</p>
+<ul>
+<li>主要分析 = 疗法政策（MAR），不显著；</li>
+<li>复合变量（最差情形）反而显著——<strong>策略换了，方向也换了</strong>。</li>
+</ul>
+<p>原书的结论「试验未能推翻原假设」在 E9(R1) 语言里是：<strong>疗法政策下不显著；换成复合变量策略后显著，但那个策略在两组退出率不均衡时不对称，所以不能作为支持性证据。</strong></p>
+<h3 id="一条实操建议">一条实操建议</h3>
+<p>写 SAP 时，如果用了这一章的方法，建议在「缺失数据」一节里加一句模板：</p>
+<blockquote>
+<p>主要分析采用疗法政策策略（对应 MAR 假定）。敏感性分析采用假想策略（对照基准填补），假想内容为：试验组退出者在退出后其结局演变与对照组相似。若主要结论在假想策略下翻转，将在讨论部分说明该结论依赖于疗法政策策略。</p>
+</blockquote>
+<p>这句话把「用了什么方法」翻译成了「在回答什么问题」。监管审评时，后者才是他们要看的。</p>
+<hr />
+<h2 id="案例-一份敏感性分析结果的审阅备忘">案例：一份敏感性分析结果的审阅备忘</h2>
+<p>下面这份备忘是<strong>教学构造</strong>，不对应任何真实试验。它的目的是示范：拿到一张像表 7.9 那样的结果表，该怎么逐行读。</p>
+<h3 id="背景">背景</h3>
+<p>某试验，主要终点是 12 周时较基线的变化，负值表示改善。试验组 $n = 180$，对照组 $n = 175$。试验组退出 38%，对照组退出 21%。</p>
+<p>主要分析（MMRM，MAR）：估计 −3.4，SE 1.3，95% CI (−5.9, −0.9)，$p = 0.0072$。</p>
+<p>敏感性分析结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th>估计</th>
+  <th>95% CI</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照基准（CR）</td>
+  <td>−1.9</td>
+  <td>(−4.4, 0.6)</td>
+  <td>0.1350</td>
+</tr>
+<tr>
+  <td>J2R</td>
+  <td>−1.2</td>
+  <td>(−3.8, 1.4)</td>
+  <td>0.3600</td>
+</tr>
+<tr>
+  <td>按原因 δ（δ = 2，仅 AE）</td>
+  <td>−2.6</td>
+  <td>(−5.1, −0.1)</td>
+  <td>0.0420</td>
+</tr>
+<tr>
+  <td>转折点 δ = 1</td>
+  <td>−2.4</td>
+  <td>(−4.9, 0.1)</td>
+  <td>0.0610</td>
+</tr>
+<tr>
+  <td>转折点 δ = 2</td>
+  <td>−1.4</td>
+  <td>(−3.9, 1.1)</td>
+  <td>0.2700</td>
+</tr>
+<tr>
+  <td>最差情形（两组）</td>
+  <td>−1.1</td>
+  <td>(−3.5, 1.3)</td>
+  <td>0.3700</td>
+</tr>
+<tr>
+  <td>可用数据</td>
+  <td>−3.1</td>
+  <td>(−5.8, −0.4)</td>
+  <td>0.0250</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="逐行审阅">逐行审阅</h3>
+<p><strong>第 1 步：先看主要分析有多勉强。</strong></p>
+<p>$p = 0.0072$，CI 上限 −0.9，距离零有 0.9 个单位。不算勉强，但也不宽裕。</p>
+<p><strong>第 2 步：看退出率。</strong></p>
+<p>试验组 38% vs 对照组 21%。<strong>试验组退出多得多</strong>——这决定了后面所有「惩罚试验组」的分析都会有效果。</p>
+<p><strong>第 3 步：按「假定的严苛程度」排序，而不是按表格顺序。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>严苛程度</th>
+  <th>分析</th>
+  <th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>最轻</td>
+  <td>可用数据</td>
+  <td>−3.1, p = 0.025（仍显著）</td>
+</tr>
+<tr>
+  <td>↓</td>
+  <td>主要分析（MAR）</td>
+  <td>−3.4, p = 0.0072</td>
+</tr>
+<tr>
+  <td>↓</td>
+  <td>按原因 δ=2</td>
+  <td>−2.6, p = 0.042（勉强）</td>
+</tr>
+<tr>
+  <td>↓</td>
+  <td>转折点 δ=1</td>
+  <td>−2.4, p = 0.061（翻转）</td>
+</tr>
+<tr>
+  <td>↓</td>
+  <td>CR</td>
+  <td>−1.9, p = 0.135</td>
+</tr>
+<tr>
+  <td>↓</td>
+  <td>转折点 δ=2</td>
+  <td>−1.4, p = 0.27</td>
+</tr>
+<tr>
+  <td>↓</td>
+  <td>J2R</td>
+  <td>−1.2, p = 0.36</td>
+</tr>
+<tr>
+  <td>最重</td>
+  <td>最差情形（两组）</td>
+  <td>−1.1, p = 0.37</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 4 步：找转折点，再判断它是否可信。</strong></p>
+<p>从 δ = 1 起结论就翻转了。</p>
+<p>现在问：<strong>「退出者每访视多恶化 1 分」可信吗？</strong> 需要外部标尺——这个终点的 CID 是多少？假设文献给的 CID 是 3 分，那么 δ = 1 只有 CID 的三分之一，<strong>完全可信</strong>。</p>
+<p><strong>结论：不稳健。</strong></p>
+<p><strong>第 5 步：检查有没有方向反了的分析。</strong></p>
+<p>「最差情形（两组）」估计 −1.1，是所有分析里最接近零的。这里试验组退出更多（38% vs 21%），所以「最差情形」惩罚试验组更重——方向正确。<strong>如果反过来（对照组退出更多），这一行就应该被质疑。</strong></p>
+<p><strong>第 6 步：检查「可用数据」为什么反而更显著。</strong></p>
+<p>可用数据 −3.1 比主要分析 −3.4 的绝对值小，但 p 更小（0.025 vs 0.0072）？这不可能——除非 SE 小得多。核对：−3.1 / 0.025 反推 SE ≈ 1.37，而主要分析的 SE 是 1.3。所以 p 应该更大，不是更小。</p>
+<p><strong>这一行有问题。</strong>（本案例的这张表是教学构造，这个不一致是故意留的，用来练习「逐行核对」。）</p>
+<h3 id="这份备忘改了什么">这份备忘改了什么</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>常见做法</th>
+  <th>这里的做法</th>
+  <th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>按表格顺序逐行读</td>
+  <td>按严苛程度重排</td>
+  <td>表格顺序是软件输出顺序，不是逻辑顺序</td>
+</tr>
+<tr>
+  <td>只报 p 值</td>
+  <td>同时看估计、CI、p</td>
+  <td>CI 宽度携带 SE 信息</td>
+</tr>
+<tr>
+  <td>看到「不显著」就说「不稳健」</td>
+  <td>先找转折点，再用 CID 判断</td>
+  <td>转折点落在不可信区间 = 仍然稳健</td>
+</tr>
+<tr>
+  <td>假定「最差情形」一定保守</td>
+  <td>检查两组退出率</td>
+  <td>7.5.3 的反例</td>
+</tr>
+<tr>
+  <td>不核对内部一致性</td>
+  <td>逐行验算 est/SE/CI/p</td>
+  <td>印刷错误与真实结果要分开</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 7.1　敏感性分析在回答什么问题</div>
+<p>有人提出：「我们应该做一系列 MNAR 分析，然后选那个拟合最好的作为主要结果。」请指出这句话错在哪，并说明敏感性分析的正确提问方式。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>错在两处。</strong></p>
+<p>第一，「拟合最好」这个判据在 MNAR 下<strong>不存在</strong>。拟合优度只能用观测数据算，而所有 MNAR 假定对观测数据的拟合是<strong>完全相同的</strong>——它们只在 $p(\mathbf{Y}_{mis}\mid\mathbf{Y}_{obs},\mathbf{R},\mathbf{X})$ 上不同，而这一项按定义无法用数据检验。原书的原话是：「我们并不掌握缺失的数据，因此永远无从知晓哪个假设最接近真相。」</p>
+<p>第二，「选一个作为主要结果」把敏感性分析变成了<strong>模型选择</strong>，而模型选择需要判据。没有判据的选择就是挑结果。</p>
+<p><strong>正确的提问方式</strong>（原书原话）：「如果我们从临床角度对退出者身上会发生什么持一种对试验组不利但合乎情理的做法，那么主要统计检验的结论是否依然可信？」</p>
+<p>三个限定词各有作用：「对试验组不利」排除双向试探；「合乎情理」排除极端情形；「依然可信」说明问的是稳健性，不是真值。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.2　为什么只压试验组</div>
+<p>原书说敏感性分析通常只对试验组施加不利假定，对照组保留 MAR。给出两条理由，并说明这个约定在什么情况下会失效。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>理由一（临床）</strong>：对大多数有效性终点，MAR 至少能给对照组一个可接受的工作估计。若预计对照组退出者结局差于留下者，「按继续接受对照治疗来估计」可以接受；若预计好于留下者，而研究目标是「可归因于试验治疗的效应」，按 MAR 估计对照效应同样可以接受。</p>
+<p><strong>理由二（沟通）</strong>：一次只动一组，读者「一次只需应对一组假设」。若同时改两组，结果变化无法归因——不知道是哪个改动起了作用。</p>
+<p><strong>何时失效</strong>：当<strong>对照组退出比例显著高于试验组</strong>时。这时若对两组都施加「最差情形」，惩罚更多落在对照组头上，分析反而有利于试验组。</p>
+<p>原书 7.5.3 的躁狂症案例就是实例：对照组退出 32%、试验组 22%，「最差情形（两组）」得到 $p = 0.0254$，是全表唯一显著且有利于试验组的结果。原书说这个不均衡「在规划阶段依据历史数据并未预期到」。</p>
+<p><strong>推论</strong>：这不是一条定理，是一个<strong>通常好用的约定</strong>。写 SAP 时必须检查两组的退出率是否接近；不接近时，这个约定的方向可能反了。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.3　PMM 的欠识别</div>
+<p>写出式 (7.1) 与式 (7.2) 的分解，指出哪一项不可识别，并解释「不可识别」在这里的确切含义——它和「样本量不够」有什么区别？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>式 (7.1)</strong>：$p(\mathbf{Y}_{obs},\mathbf{Y}_{mis},\mathbf{R}\mid\mathbf{X}) = p(\mathbf{R}\mid\mathbf{X})\,p(\mathbf{Y}_{obs},\mathbf{Y}_{mis}\mid\mathbf{R},\mathbf{X})$</p>
+<p><strong>式 (7.2)</strong>：$= p(\mathbf{R}\mid\mathbf{X})\,p(\mathbf{Y}_{obs}\mid\mathbf{R},\mathbf{X})\,p(\mathbf{Y}_{mis}\mid\mathbf{Y}_{obs},\mathbf{R},\mathbf{X})$</p>
+<p><strong>不可识别的是最后一项</strong> $p(\mathbf{Y}_{mis}\mid\mathbf{Y}_{obs},\mathbf{R},\mathbf{X})$——它描述「已知观测值，缺失值会是什么」，而它的形状完全由观测不到的数据决定。</p>
+<p><strong>与「样本量不够」的区别</strong>：样本量不够是<strong>量的</strong>问题——数据多了就能估准。欠识别是<strong>结构的</strong>问题——无论样本多大，同一批观测数据都能与无穷多组关于这一项的假设相容。增加样本只会让观测部分的估计更精确，对缺失部分毫无帮助。</p>
+<p><strong>补救</strong>：只能施加显式的<strong>识别性约束</strong>（Little 1993）。原书的态度是：这不是 PMM 的缺陷，而是<strong>所有</strong> MNAR 方法共有的处境；PMM 只是把它摆到了台面上。「必须把这些附加假设讲清楚，这一要求其实可视为 PMM 的优点之一。」</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.4　$A$ 与 $A^*$</div>
+<p>设某纵向模型的协变量只有一个二分类变量「国家」（两个水平：A 国、B 国）。分别用参照编码（A 国为参照）与和为零编码（A 国 = +1，B 国 = −1）拟合式 (7.3)。</p>
+<p>(a) $A_{jk}$ 会不会变？(b) $A^*_{jk}$ 会不会变？(c) 用一句话说明为什么「what if」必须写在 $A^*$ 上。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>(a) 会变。</strong> 参照编码下，B 国的效应被放进 $\beta$，$A_{jk}$ 对应「A 国的基线水平」；和为零编码下，两国的效应对称地分进 $\beta$，$A_{jk}$ 对应「两国平均」。两者相差一个常数（本讲演示 7.1 里是 0.0609，因为三国样本量不均衡）。</p>
+<p><strong>(b) 不会变。</strong> $A^*_{jk} = A_{jk} + \frac{1}{n}\sum_{is}X_{iks}\beta_s$。换编码时，$A$ 平移了多少，平均协变量偏移就反向平移了多少，两者相抵。演示 7.1 的实测最大绝对差是 $3.55\times10^{-15}$（浮点误差）。</p>
+<p><strong>(c)</strong> 因为「what if」是一句<strong>关于结局均值</strong>的话（「假定试验组退出者的均值等于对照组的均值」）。这句话只有在 $A^*$ 上才有确定的数值含义；写在 $A$ 上，同一个数值会随编码方式代表不同的均值，假设就失去了可解释性。</p>
+<p><strong>补充</strong>：如果两国样本量完全相等<strong>且</strong>用和为零编码，平均协变量偏移恰好为零，$A$ 与 $A^*$ 重合。这时看不出区别——但换成不平衡数据立刻显出来。这是本讲最容易产生「$A$ 本来就够用」错觉的地方。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.5　五种假定的 $B_{pjk}$</div>
+<p>设 $t = 4$，某受试者在第 2 次访视后退出（$p = 2$）。写出 MAR、CIR、J2R、CR、ALMCF 五种假定下 $B_{pjk}$ 在 $k = 3, 4$ 时的取值。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>设 $j$ 为该受试者所在组，$r$ 为参照组。</p>
+<div class="table-wrap"><table>
+<tr><th>假定</th><th>$B_{pjk}$，$k=3,4$</th><th>读法</th></tr>
+<tr><td>MAR</td><td>$A_{j3}$，$A_{j4}$</td><td>自己组留下的人</td></tr>
+<tr><td>CIR</td><td>$A_{j2} + A_{r3} - A_{r2}$；$A_{j2} + A_{r4} - A_{r2}$</td><td>从自己组退出点出发，加参照组的增量</td></tr>
+<tr><td>J2R</td><td>$A_{r3}$，$A_{r4}$</td><td>参照组的人</td></tr>
+<tr><td>CR</td><td>$A_{r3}$，$A_{r4}$（且 $k \le p$ 时也用 $A_{rk}$）</td><td>连退出前也用参照组均值</td></tr>
+<tr><td>ALMCF</td><td>$A_{j2}$，$A_{j2}$</td><td>停在退出时的均值</td></tr>
+</table></div>
+<p><strong>注意 J2R 与 CR 在 $k &gt; p$ 时公式相同</strong>——差别在 $k \le p$：J2R 用 $A_{jk}$，CR 用 $A_{rk}$。所以 CR 连「退出前已观测部分的均值」都换了，这正是表 7.2 脚注说「CR 是特例」的地方。</p>
+<p><strong>再注意</strong>：表 7.2 脚注说「$B_{pjk}=A_{jk}$ 对 $k \le p$ 成立，除另有说明外」——CR 就是那个「另有说明」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.6　J2R 的两个版本</div>
+<p>演示 7.2 里，$\rho = 0.72$ 时联合建模的 J2R 给出访视 3 的填补值 −0.24，序贯建模的 J2R 给出 −1.10。两者差 0.86，而两者的均值都取对照组。差别从哪来？哪一个更严苛？为什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>差别在残差。</strong> 两者都令 $B_{pjk} = A_{rk}$（均值取对照组），但：</p>
+<ul>
+<li><strong>联合建模</strong>：残差按<strong>本组</strong>算。该受试者在访视 2 的值是 −2.8，试验组均值是 −4.0，残差 $= -2.8 - (-4.0) = +1.2$。正值意味着「比本组差」，加上去把填补值往上推（更差）。</p>
+<li><strong>序贯建模</strong>：只用基线协变量，基线差异在随机化下期望为零，残差被抹平。填补值几乎正好等于对照组均值（−1.1）。</li>
+</ul>
+<p><strong>联合建模更严苛</strong>（−0.24 比 −1.10 更差）。原书的解释：「由于退出者往往差于其所在治疗组的平均水平，这就使得默认的联合建模 J2R 对试验组的假定相对严苛。」</p>
+<p><strong>能否让两者一致？</strong> 能。原书说 DIA 宏里可以选择「在计算残差时忽略退出者的基线后结局」，从而让联合建模与序贯建模一致。</p>
+<p><strong>这个例子的意义</strong>：它说明「J2R」不是一个单一的假定，而是<strong>一族</strong>假定，成员之间的差别可以很大（这里差 0.86 分，而整个组间差才几个分）。写 SAP 时只说「用 J2R」是不够的，必须说清哪个实现。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.7　三种 δ 变体的量级</div>
+<p>某试验有 5 次基线后访视，受试者在第 2 次访视后退出，访视间相关 $\rho = 0.6$。取 δ = 1。</p>
+<p>(a) 变体一（只在第一次缺失访视加一次）在终点的效应是多少？(b) 变体二（每次访视都加）呢？(c) 若 $\rho = 0$，两者分别是多少？(d) 这说明什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>退出后还剩访视 3、4、5，即 $k = 3$ 次。</p>
+<p><strong>(a) 变体一</strong>：$\delta\rho^{k-1} = 1 \times 0.6^2 = 0.36$。</p>
+<p><strong>(b) 变体二</strong>：几何和 $\delta(1+\rho+\rho^2) = 1 + 0.6 + 0.36 = 1.96$。</p>
+<p><strong>(c) $\rho = 0$</strong>：变体一 $= 1 \times 0^2 = 0$；变体二 $= 1 + 0 + 0 = 1$。</p>
+<p><strong>(d) 说明</strong>：</p>
+<ul>
+<li>「δ = 1」在两种变体里<strong>不是同一个假定</strong>——终点效应差 5 倍多（0.36 vs 1.96）。</li>
+<li>$\rho = 0$ 时，变体一的效应<strong>完全消失</strong>：一次性的调整传不过去。这时它根本不构成对终点的压力测试。</li>
+<li>变体二的效应<strong>不依赖相关</strong>，因为它每次访视都直接加。</li>
+</ul>
+<p><strong>实操含义</strong>：SAP 里写 δ 时必须同时写清楚用哪个变体，否则这个数字没有意义。原书还提醒第三种变体（全部填完后统一加，且 δ 可随退出时间递增）的累积量更大——本讲 R 脚本在模拟数据上的结果是 −7.10（变体一）、−6.42（变体二）、−6.15（变体三），排序与解析一致。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.8　转折点的判断</div>
+<p>某试验主要分析 $p = 0.0072$。转折点分析显示，δ = 1 时 $p$ 升到 0.061，结论翻转。文献给出的该终点 CID 是 3 分。</p>
+<p>(a) 这个结果说明结论稳健还是不稳健？(b) 若 CID 是 1 分呢？(c) 为什么原书说「CID 定义得越大，较大的 δ 取值反而是保守的」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>(a) 不稳健。</strong> 转折点在 δ = 1，而 δ = 1 只有 CID 的三分之一——「退出者每访视多恶化 1 分」在临床上完全可信。一个可信的假定就能推翻结论，说明结论依赖于一个不可信的假设（MAR 下的「退出者像留下的人」）。</p>
+<p><strong>(b) 如果 CID 是 1 分</strong>，那么 δ = 1 恰好等于 CID——这是一个相当大的恶化，可信性开始受质疑。原书给的更严的规则是「超过 CID 两倍的 δ 可信性可疑」，所以 δ = 1 还在两倍以内。这时结论是<strong>边缘</strong>的：需要更细致的临床讨论。</p>
+<p><strong>(c)</strong> CID 是「什么算不合情理」的门槛。门槛定得高，那么 δ 一直加到很大都还算「合理」，于是更容易判定「结论不稳健」——也就是说，把 CID 定大，是在<strong>对自己不利</strong>的方向上宽松。原书的原话：「CID 定义得越大，可能推翻主要结果的『合理』情形就越多。因此，在判断转折点或施加 δ 的语境下，较大的取值反而是保守的。」</p>
+<p><strong>反过来</strong>：把 CID 定得很小，很容易得出「结论稳健」的结论——但这是因为门槛太低，不是真的稳。这是一个可以自欺的环节，必须在 SAP 里事先锁定 CID 的来源。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.9　方向反了的敏感性分析</div>
+<p>某试验中对照组退出 32%、试验组退出 22%，主要终点随时间自然改善。「最差情形（两组都做）」得到 $p = 0.0254$，是全部敏感性分析中唯一显著且有利于试验组的结果。请解释原因，并说明这条结果应当如何报告。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>原因</strong>：「最差情形」把所有缺失者算作无应答。对照组缺失 32%，试验组缺失 22%——对照组被「扣掉」的比例更大。对于随时间自然改善的终点，缺失者的真实结局往往比完成者差，所以这个惩罚在方向上是合理的；但<strong>惩罚的力度与缺失比例成正比</strong>，于是对照组受罚更重，试验组相对占优。</p>
+<p><strong>机制拆解</strong>：</p>
+<ol>
+<li>终点随时间改善 → 早期退出者的真实值较差 → 「缺失 = 失败」方向正确；</li>
+<li>但两组的缺失比例不同 → 惩罚力度不同；</li>
+<li>对照组缺失更多 → 对照组被扣得更多 → 组间差被<strong>放大</strong>而非缩小。</li>
+</ol>
+<p><strong>如何报告</strong>：</p>
+<ul>
+<li><strong>不能</strong>把它当作「支持有效性」的证据——它的方向是数据分布造成的，不是假定本身的性质；</li>
+<li>应当明确说明：该分析在两组退出率均衡时是保守的，本试验中因对照组退出更多而方向反转；</li>
+<li>原书的处理是把它列出来并解释，然后指出「最可信的是按原因 δ 调整那条」（$p = 0.4180$）。</li>
+</ul>
+<p><strong>更深一层</strong>：这条分析在 E9(R1) 的语言里是一个<strong>复合变量</strong>策略。复合变量策略要求「伴发事件本身算作不良结局」在临床上说得通，且<strong>对两组的权重可比</strong>。退出率悬殊时，后一个条件不成立。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.10　设计一套敏感性分析</div>
+<p>某 II 期单组肿瘤试验，主要终点是 12 周时的客观缓解率（ORR，二分类），无对照组。退出率 15%，退出原因以「疾病进展」和「撤回同意」为主。</p>
+<p>请设计一套敏感性分析，说明每一项针对什么、用什么方法、δ 怎么定。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>关键约束：没有对照组，所以对照基准填补（CR / J2R / CIR）全部不可用。</strong> 原书明确指出这正是 δ 调整的用武之地：「当试验没有对照组（因而对照基准填补无从选择）时，例如单组 II 期肿瘤学试验，δ 调整这种敏感性分析是尤为有用的途径。」</p>
+<p><strong>建议的四项：</strong></p>
+<ol>
+<li><strong>主要分析</strong>：MAR（MI 或直接似然）。二分类结局建议用 logistic 填补模型，并先检查完美预测（每个中心/分层的应答是否全同）。</li>
+<li><strong>按原因 δ 调整</strong>：对因「疾病进展」退出的受试者施加更大的 δ（因为进展者几乎肯定无应答），对「撤回同意」者施加较小的 δ。依据：进展是<strong>可观测的退出原因</strong>，它携带了关于缺失结局的强信息。</li>
+<li><strong>转折点（版本二：偏离填补成功）</strong>：把 MAR 填补为应答的人逐个改判为无应答，看改判多少人后结论翻转。单组试验里这个版本比版本一好解释——「如果这 8 个人其实都没缓解，ORR 会掉到多少」。</li>
+<li><strong>最差情形</strong>：全部缺失者算无应答。作为上界，不作为主要证据。</li>
+</ol>
+<p><strong>δ 怎么定</strong>：肿瘤学有历史数据可用——同类药物在进展后患者的缓解率。若历史数据显示进展后缓解率接近 0，那么对「因进展退出」者施加 δ ≈ 1（即全部算无应答）是有依据的，不算极端。</p>
+<p><strong>要避免的</strong>：不要用「只压试验组」的逻辑——单组试验没有对照组，这条约定不适用。所有假定都作用在同一组人身上。</p>
+<p><strong>一个额外提醒</strong>：单组试验的「稳健性」含义与随机对照试验不同。没有对照组时，敏感性分析回答的不是「组间差还在不在」，而是「ORR 的估计值会不会掉到临床无意义的水平以下」。所以报告时应给出 ORR 在各假定下的<strong>区间</strong>，而不只是一个 p 值。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model (PMM)</td>
+  <td>按缺失模式分解联合分布；模式内部允许不同参数</td>
+</tr>
+<tr>
+  <td>识别性约束</td>
+  <td>identifying restriction</td>
+  <td>对不可估参数施加的显式假设</td>
+</tr>
+<tr>
+  <td>欠识别</td>
+  <td>under-identified</td>
+  <td>同一批数据与无穷多组参数相容</td>
+</tr>
+<tr>
+  <td>完整病例缺失值</td>
+  <td>complete-case missing value (CCMV)</td>
+  <td>用完成者填补；偏乐观</td>
+</tr>
+<tr>
+  <td>邻近情形缺失值</td>
+  <td>neighboring case missing value (NCMV)</td>
+  <td>用「晚一访视退出」者填补；捐赠池可能为空</td>
+</tr>
+<tr>
+  <td>可用数据案例缺失值</td>
+  <td>available-case missing value (ACMV)</td>
+  <td>即 MAR 的 PMM 版本</td>
+</tr>
+<tr>
+  <td>序贯建模</td>
+  <td>sequential modeling</td>
+  <td>在数据子集层面施加限制；逐步填补</td>
+</tr>
+<tr>
+  <td>联合建模</td>
+  <td>joint modeling</td>
+  <td>在参数层面施加限制；先估后改</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>copy reference (CR)</td>
+  <td>均值与协方差都取自参照组</td>
+</tr>
+<tr>
+  <td>从参照组复制增量</td>
+  <td>copy increment from reference (CIR)</td>
+  <td>从自己组退出点出发，用参照组斜率</td>
+</tr>
+<tr>
+  <td>跃至参照组</td>
+  <td>jump to reference (J2R)</td>
+  <td>退出后立刻变成参照组的人</td>
+</tr>
+<tr>
+  <td>自身末次均值结转</td>
+  <td>own last mean carried forward (OLMCF)</td>
+  <td>LOCF 的 MI 版本</td>
+</tr>
+<tr>
+  <td>末次观测访视的平均均值</td>
+  <td>average last mean carried forward (ALMCF)</td>
+  <td>停在退出时的组均值</td>
+</tr>
+<tr>
+  <td>受控填补</td>
+  <td>controlled imputation</td>
+  <td>Mallinckrodt 对该族方法的统称</td>
+</tr>
+<tr>
+  <td>类基线观测结转</td>
+  <td>BOCF-like</td>
+  <td>用基线<strong>分布</strong>填补，而非单一值</td>
+</tr>
+<tr>
+  <td>类末次观测结转</td>
+  <td>LOCF-like</td>
+  <td>用末次观测<strong>分布</strong>填补</td>
+</tr>
+<tr>
+  <td>δ 调整</td>
+  <td>delta adjustment</td>
+  <td>给填补值加一个预先规定的恶化量</td>
+</tr>
+<tr>
+  <td>转折点分析</td>
+  <td>tipping point analysis</td>
+  <td>逐步加严直到结论翻转</td>
+</tr>
+<tr>
+  <td>偏离填补概率</td>
+  <td>deviation from imputed probability of success</td>
+  <td>以额外概率把已填的应答改判为无应答</td>
+</tr>
+<tr>
+  <td>偏离填补成功</td>
+  <td>deviation from imputed success</td>
+  <td>逐个改判固定人数</td>
+</tr>
+<tr>
+  <td>平均受试者协变量偏移</td>
+  <td>average subject covariates offset</td>
+  <td>式 (7.4) 中的 $\frac{1}{n}\sum X\beta$</td>
+</tr>
+<tr>
+  <td>完美预测</td>
+  <td>perfect prediction</td>
+  <td>logistic 填补中某单元格结局全同导致的分离</td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>intercurrent event</td>
+  <td>E9(R1) 概念；本讲「教学补充」部分使用</td>
+</tr>
+<tr>
+  <td>疗法政策</td>
+  <td>treatment policy</td>
+  <td>E9(R1) 策略；对应 MAR</td>
+</tr>
+<tr>
+  <td>假想</td>
+  <td>hypothetical</td>
+  <td>E9(R1) 策略；对应 CR / J2R / CIR</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>以为敏感性分析要「找对模型」。</strong> 欠识别意味着没有「对」的模型。敏感性分析问的是「换一个可信的不利假定，结论还在吗」，不是「哪个模型最真」。</li>
+<li><strong>把「不显著」直接等同于「不稳健」。</strong> 原书明确：「并非要求所有敏感性分析都在统计上显著。」判断稳健性要看<strong>转折点落在哪里</strong>，以及那个转折点是否在临床上可信。</li>
+<li><strong>忘了检查两组的退出率就套用「只压试验组」。</strong> 躁狂症案例里，对照组退出更多时，「最差情形」反而有利于试验组。这是本讲最重要的反例。</li>
+<li><strong>以为「对照基准」一定保守。</strong> 失眠症案例里 CR 比 MAR 更有利于试验组，因为对照组在退出后的那段时间斜率更陡，而所有退出都发生在治疗差异拉开之后。</li>
+<li><strong>把 $A$ 当成可解释的组均值。</strong> $A$ 随协变量编码而变；只有 $A^*$ 不变。所有「what if」必须写在 $A^*$ 上。</li>
+<li><strong>以为 $A$ 与 $A^*$ 差不多所以无所谓。</strong> 在平衡数据 + 和为零编码时两者恰好相等，这是巧合，不是性质。不平衡数据上立刻分开。</li>
+<li><strong>说「用 δ = 2.5」却不说用哪个变体。</strong> 三种变体在终点的效应可以差好几倍；$\rho = 0$ 时变体一的效应完全消失。</li>
+<li><strong>以为 δ 的名义值等于它的实际效果。</strong> 填补模型里协变量越强（尤其基线），δ 的效应被抵消得越多。原书在失眠症一节明确说了这一点。</li>
+<li><strong>忽略 J2R 的实现版本。</strong> 联合建模默认用本组残差，序贯建模只用基线——同一批数据上访视 3 的填补值可以差 0.86 分。</li>
+<li><strong>把 CR 与 J2R 当成一回事。</strong> $k &gt; p$ 时公式相同，但 $k \le p$ 时 CR 连已观测部分的均值也换。而且 CR 的协方差也取自参照组。</li>
+<li><strong>在 MNAR 下还坚持「填补模型 ⊇ 分析模型」。</strong> 这条 MAR 下的相容性要求在 MNAR 下要放宽——有时<strong>必须</strong>省略某个变量（比如对照基准填补里省略治疗组），省略本身就是假定。</li>
+<li><strong>忘了检查完美预测。</strong> logistic 填补里，某中心全部应答（或全部无应答）会让填补值离谱。先用 <code>PROC LOGISTIC</code> 查「准完全分离」警告。</li>
+<li><strong>把 δ 施加在错误的基准上。</strong> 失眠症的主要分析是 CR，δ 调整就必须施加在 CR 填补之上，不是 MAR 之上。否则两个假定混在一起，结果无法归因。</li>
+<li><strong>对因缺乏疗效退出的人也加 δ。</strong> 失眠症案例里明确不加——因为 CR 已经捕捉到了「疗效差」这个信息，再叠加 δ 是双重惩罚。</li>
+<li><strong>以为敏感性分析可以事后补。</strong> 原书反复强调「事先规划，从而避免数据挖掘」。同样一套分析，写进 SAP 和事后挑出来，证据价值完全不同。</li>
+<li><strong>不核对表内数字的一致性。</strong> 本讲的表 7.3、7.5、7.9 都有印刷错误（见下）。引用前应验算 est/SE/CI/p 是否自洽。</li>
+</ul>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>本讲的数字核对由 <code>code/chapter-07.R</code> 第 6、8、9 节完成，判据是「CI 应为 est ± q·SE，p 应为 2×P(T &gt; |est/SE|)」，容差按印刷精度取（est ±0.05，SE ±0.05，CI ±0.05，p ±0.00005）。以下是<strong>确证</strong>的不一致。</p>
+<h3 id="确证的错误">确证的错误</h3>
+<ol>
+<li><p><strong>表 7.3 第 3 行（印刷页 296）</strong>，「Jump to control, sequential modeling」：CI 下限印成 <strong><code>9.4</code></strong>，应为 <strong><code>−9.4</code></strong>（丢了负号）。若照印值算，CI 中点是 +5.04，而估计是 −4.4，半宽/SE 比是 −1.68——都不成立。补回负号后：est −4.4、SE 2.6 → CI (−9.50, 0.70)、p = 0.0906，与印刷的 0.0893 相容。</p>
+</li>
+<li><p><strong>表 7.5（印刷页 306），两行都有问题。</strong> CI 中点分别是 21.15 与 22.25，而估计是 19.7 与 19.9；半宽/SE 比是 1.51 与 2.34（应约为 1.96）。用 est ± 1.96·SE 算得 (5.00, 34.40) 与 (7.36, 32.44)。<strong>CI 列与 SE 列互相矛盾。</strong></p>
+</li>
+<li><p><strong>表 7.9 第 1 行（印刷页 322，MAR (MI)）</strong>，印的是 est −5.1、SE 2.5、CI (−10, −0.4)、p = 0.0314。四个数不能同时成立：</p>
+<ul>
+<li>est/SE = 2.040 → 正态 p = 0.0414，而 t 分布的 p 只会更大（df 越小平越大）。<strong>0.0314 是这一行在任何自由度下都达不到的</strong>；</li>
+<li>CI 中点 −5.20，而 est 印的是 −5.1；</li>
+<li>反推：p = 0.0314 需要 |z| = 2.152，est = 5.1 时 SE 需为 2.370，而 CI 半宽 4.80 要求 SE ≈ 2.449。</li>
+<li><strong>最可能是 p 印错</strong>（应约 0.041），其次 est 应为 −5.2。</li>
+</ul>
+</li>
+<li><p><strong>表 7.9 第 7 行（转折点 δ=3）</strong>：SE 印成 <strong>2.7</strong>，但 CI (−5.8, 3.8) 的半宽是 4.80 → SE ≈ 2.45；p = 0.6811 也要求 SE ≈ 2.43。取 est = −1.0、SE = 2.45 时 CI = (−5.80, 3.80)、p = 0.6832，与书上完全一致。<strong>SE 应为 2.45，不是 2.7。</strong></p>
+</li>
+<li><p><strong>表 7.9 第 8 行（转折点 δ=4）</strong>：估计印成 <strong>0.3</strong>，但 CI (−7.1, 3.5) 的中点是 <strong>−1.80</strong>。取 est = −1.8、SE = 2.685 时 CI = (−7.06, 3.46)、p = 0.5026，与书上 0.5023 相符。<strong>估计应为约 −1.8。</strong></p>
+</li>
+<li><p><strong>表 7.9 第 9 行（可用数据案例）</strong>：CI 印成 <strong>(−0.4, 9.0)</strong>，两个符号都反了。取 est = −4.3、SE = 2.4 时 CI = <strong>(−9.00, 0.40)</strong>、p = 0.0732，与印刷的 0.0724 相符。<strong>应为 (−9.0, 0.4)。</strong></p>
+</li>
+<li><p><strong>正文印刷页 312（PDF 344）</strong>：「compared to 2.6 (SE = 6.8, p = 0.0001) under MAR」。est 2.6、SE 6.8 给出 p = 0.7022；SE <strong>0.68</strong> 才给出 p = 0.00013（四舍五入 0.0001）。<strong>小数点错位，「6.8」应为「0.68」。</strong></p>
+</li>
+<li><p><strong>SAS 代码片段 7.22（印刷页 312）</strong>：代码写 <code>delta=0.56;</code>，而紧邻的正文说 δ = <strong>2.5</strong>，图 7.11 的标题也写 2.5。<strong>代码里的 0.56 与正文不符。</strong></p>
+</li>
+<li><p><strong>正文印刷页 334（PDF 366）</strong>：「more withdrawals from the control arm than from the experimental arm (<strong>32% and 22%</strong>, respectively)」。这与表 7.6（完成 75% / 70%）和表 7.7（第 4 次访视后剩 75% / 70%）都矛盾——按表算应是 <strong>30% / 25%</strong>。第 1 章的躁狂症数据说明给出完成率 70% / 75%，同样是 30% / 25%。<strong>32/22 与全书其他数字不符。</strong></p>
+</li>
+<li><p><strong>表 7.8 的小数位不统一（印刷页 317）</strong>：9、53、54、60 四格印成整数，其余一位小数；且 333/550 = 60.545 印成 60.6（应 60.5），354/550 = 64.364 印成 64.3（应 64.4）。<strong>排版/显示口径问题，不影响任何结论。</strong></p>
+</li>
+<li><p><strong>表 7.11（印刷页 333）的 CI 与估计不在同一尺度</strong>：估计在 logit 尺度，CI 印在<strong>优势比尺度</strong>。这本身合法，但极易误读（例如估计 0.0847 的 p 对应 CI (−0.041, 0.560)，看着像「估计 0.0847 落在 CI 外」）。按对数尺度复算，各行都自洽（差 ≤0.02）。</p>
+</li>
+</ol>
+<h3 id="确证不是错误的">确证不是错误的</h3>
+<p>这些行经过同样的可行性检验，<strong>在印刷精度内自洽</strong>，不应列为错误：</p>
+<ul>
+<li><strong>表 7.3 第 1、4 行</strong>；</li>
+<li><strong>表 7.3 第 2 行</strong>：差一个末位（CI 中点 −3.80 vs est −3.7），属舍入，不是结构性错误；</li>
+<li><strong>表 7.9 第 2、3、4、5、6 行</strong>——包括第 2 行（t 分布 df = 26 时可复现 CI 与 p）；</li>
+<li><strong>表 7.10 全部八行</strong>——包括第 4 行（28.3 vs 28.15）与第 8 行（3.6 vs 3.76），都在一位小数的舍入范围内；</li>
+<li><strong>表 7.6</strong>：两组合计恰为 100（3+9+7+1+4+1+75 = 100；1+11+7+0+11+0+70 = 100）。</li>
+</ul>
+<p><strong>特别说明</strong>：早期核对时曾怀疑表 7.9 第 1、2 行的 p 值「互换了」。精确检验否定了这个猜测——第 2 行自洽，只有第 1 行有问题。<strong>不要把这个已被否定的说法写进任何报告。</strong></p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能背出敏感性分析要回答的那个问题，并说出三个限定词各自排除什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出「只压试验组」的两条理由，以及它在什么情况下失效。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出式 (7.1) 与式 (7.2)，并指出哪一项不可识别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「欠识别」与「样本量不够」的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 CCMV、NCMV、ACMV 各是什么，以及为什么都不能当敏感性分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用「选谁进子集」的语言写出一次序贯填补的步骤。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出序贯建模「回归参数只用子集估」的代价与好处。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出联合建模的两阶段结构。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $A$ 为什么随编码而变、$A^*$ 为什么不随编码变。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 $A^*$ 的统计含义（组均值 + 平均协变量偏移）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出式 (7.6)，并说出 $\Sigma_{21}\Sigma_{11}^{-1}$ 与 $(Y_1-\mu_1)$ 各控制什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 CR 下为什么退出者「像对照组里一位相当成功的受试者」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能默写表 7.2 中 MAR、CIR、J2R、CR、ALMCF 的 $B_{pjk}$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出表 7.2 脚注的两条（$k \le p$ 时 $B=A$；CR 是特例且 $\Sigma$ 同源）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述联合建模与序贯建模的七点差异，并指出哪两点是实现产物。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 J2R 的两个版本为什么差那么多，哪个更严苛。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出类 BOCF 如何解决方差低估问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 δ 调整的三种变体，以及它们在终点的累积量排序。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出 $\rho = 0$ 时变体一的终点效应为零。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出二分类转折点两个版本各回答什么问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么「CID 定得越大反而越保守」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述躁狂症案例中「最差情形反而有利于试验组」的机制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释失眠症案例中 CR 为什么比 MAR 更有利。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出完美预测是什么、怎么查。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把本章的假定对应到 E9(R1) 的四种伴发事件策略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出原书表 7.3、7.5、7.9 中确证的印刷错误，以及哪些行经检验是自洽的。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="08-doubly-robust.html">第 8 章　双重稳健估计</a> —— 前面所有方法都要求「模型对」：要么填补模型对，要么分析模型对。双重稳健估计给出一个更弱的要求：<strong>两个模型只要有一个对就行</strong>。这一讲会讲清这个承诺的确切含义、它成立的条件，以及在缺失数据里为什么这个承诺往往兑现不了。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="06-multiple-imputation.html"><span>上一章</span>6 · 多重填补</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="08-doubly-robust.html"><span>下一章</span>8 · 双重稳健</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael O'Kelly、Bohdana Ratitch 著，
+      <em>Clinical Trials with Missing Data: A Guide for Practitioners</em>
+      （Wiley, 2014，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书作者或监管机构立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

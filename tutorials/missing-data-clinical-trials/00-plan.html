@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习规划与工作流 · 缺失数据教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/missing.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">临床试验缺失数据<small>Clinical Trials with Missing Data: A Guide for Practitioners</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">开始 · 第 00 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#这本书是什么">这本书是什么</a><a class="toc-l3" href="#作者与分工">作者与分工</a><a class="toc-l3" href="#原书结构">原书结构</a><a class="toc-l2" href="#三条学习路径">三条学习路径</a><a class="toc-l3" href="#路径-a-完整路径-推荐">路径 A：完整路径（推荐）</a><a class="toc-l3" href="#路径-b-最小可用-两周">路径 B：最小可用（两周）</a><a class="toc-l3" href="#路径-c-方法学深入">路径 C：方法学深入</a><a class="toc-l2" href="#这本书与-ich-e9-r1-是什么关系">这本书与 ICH E9(R1) 是什么关系</a><a class="toc-l3" href="#时间线">时间线</a><a class="toc-l3" href="#两个-策略-不是一回事">两个「策略」不是一回事</a><a class="toc-l3" href="#为什么这本-2014-年的书今天还值得读">为什么这本 2014 年的书今天还值得读</a><a class="toc-l3" href="#需要读者自己补上的部分">需要读者自己补上的部分</a><a class="toc-l2" href="#每讲的结构">每讲的结构</a><a class="toc-l2" href="#交互图怎么用">交互图怎么用</a><a class="toc-l2" href="#关于公式">关于公式</a><a class="toc-l2" href="#关于代码">关于代码</a><a class="toc-l2" href="#学习产出与进度">学习产出与进度</a><a class="toc-l2" href="#建议的学习节奏">建议的学习节奏</a><a class="toc-l2" href="#这套教程是怎么做出来的">这套教程是怎么做出来的</a><a class="toc-l3" href="#已核实的事实">已核实的事实</a><a class="toc-l3" href="#已知的原书问题">已知的原书问题</a><a class="toc-l2" href="#开始学习">开始学习</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">开始</div>
+      <h1>学习规划与工作流</h1>
+      <p class="subtitle">这本书怎么读、教程怎么用、每一步产出什么</p>
+    </div>
+
+    <blockquote>
+<p>这一讲不讲统计方法，而是把整本书的位置、结构和这套教程的用法讲清楚。<strong>先读这一页，再决定从哪一章开始。</strong></p>
+</blockquote>
+<h2 id="这本书是什么">这本书是什么</h2>
+<p>《Clinical Trials with Missing Data: A Guide for Practitioners》由 Michael O'Kelly 与 Bohdana Ratitch 著，Wiley 2014 年出版，属 Statistics in Practice 丛书。全书正文只有 <strong>8 章</strong>，加上前置材料共 473 页 PDF、印刷页 1–408 的正文与 409–422 的参考文献。</p>
+<p>它是一本<strong>实务指南</strong>，不是方法学专著。前言把读者对象写得很宽：制药行业与监管机构的统计人员<strong>和非统计人员</strong>、学者，以及把它当作实用课程教材的师生。作者明确说第 1–4 章「不涉及技术细节，非统计人员亦能轻松理解」，第 5–8 章才面向统计人员。</p>
+<p>这个「两半结构」决定了本书的读法，也决定了教程的读法：</p>
+<ul>
+<li><strong>第 1–4 章是非技术部分</strong>，写给整个临床团队：缺失数据的定义与分类、LOCF 为什么坏、监管指南怎么说、怎么在方案与 SAP 里预先规划。读它们不需要线性代数，需要的是对临床试验流程的熟悉。</li>
+<li><strong>第 5–8 章是技术部分</strong>：MMRM、多重填补、MNAR 下的敏感性分析（模式混合模型、δ 调整、临界点）、IPW 与双重稳健估计。读它们需要纵向数据模型与似然的基本功。</li>
+</ul>
+<h3 id="作者与分工">作者与分工</h3>
+<p>八章由五位作者分担，这在书里标注得很清楚：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>章</th>
+  <th>作者</th>
+  <th>印刷页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 缺失数据的问题何在？</td>
+  <td>O'Kelly, Ratitch</td>
+  <td>1–35</td>
+</tr>
+<tr>
+  <td>2 缺失数据的预防</td>
+  <td>Sara Hughes</td>
+  <td>36–52</td>
+</tr>
+<tr>
+  <td>3 监管指南速览</td>
+  <td>O'Kelly</td>
+  <td>53–70</td>
+</tr>
+<tr>
+  <td>4 缺失数据的规划指南</td>
+  <td>O'Kelly, Ratitch</td>
+  <td>71–129</td>
+</tr>
+<tr>
+  <td>5 基于分类时间效应的 MMRM</td>
+  <td>Sonia Davis</td>
+  <td>130–184</td>
+</tr>
+<tr>
+  <td>6 多重填补</td>
+  <td>Ratitch</td>
+  <td>185–256</td>
+</tr>
+<tr>
+  <td>7 非随机缺失假设下的分析</td>
+  <td>O'Kelly, Ratitch</td>
+  <td>257–368</td>
+</tr>
+<tr>
+  <td>8 双重稳健估计</td>
+  <td>Hernández, Lipkovich, O'Kelly</td>
+  <td>369–408</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 2 章（预防）与第 5 章（MMRM）是客座作者写的，笔调与其他章略有不同：第 2 章更像项目管理的经验总结，第 5 章则把 MMRM 的 SAS 实现讲得最细。读的时候值得留意这种差别——<strong>同一本书里不同章对「什么算足够」的标准并不完全一致</strong>。</p>
+<h3 id="原书结构">原书结构</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>章</th>
+  <th>印刷页</th>
+  <th>主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>非技术部分</td>
+  <td>1–4</td>
+  <td>1–129</td>
+  <td>问题、预防、监管指南、规划</td>
+</tr>
+<tr>
+  <td>技术部分</td>
+  <td>5–8</td>
+  <td>130–408</td>
+  <td>MMRM、多重填补、MNAR 与敏感性分析、双重稳健</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本教程共 9 讲</strong>：00 讲加 8 章正文，每章一讲。第 6、7 章分别有 72 页与 112 页印刷页，是其他章的两到六倍，按项目约定<strong>在同一份讲义内分学习单元</strong>，不拆成多个 HTML，也不压缩成摘要。</p>
+<h2 id="三条学习路径">三条学习路径</h2>
+<h3 id="路径-a-完整路径-推荐">路径 A：完整路径（推荐）</h3>
+<p>按原书顺序，<strong>00 → 1 → 2 → … → 8</strong>。</p>
+<p>第 1 章是全书的语法：它定义了单调/非单调缺失、MCAR/MAR/MNAR、可忽略性，并用帕金森病数据把「只看完成者」「LOCF」「MAR」三种做法的偏倚方向各演一遍。<strong>后面的每一章都在复用第 1 章的词汇。</strong></p>
+<p>第 2–4 章按顺序读收获最大：第 2 章讲怎么少产生缺失，第 3 章讲监管方怎么看，第 4 章把前两章的内容组装成方案与 SAP 里的具体段落。三章合起来是一条完整的「预防 → 合规 → 落笔」链。</p>
+<p>第 5–8 章是方法核心。建议<strong>第 5、6 章连读</strong>：MMRM 与多重填补在同样 MAR 假设下应该给出相近结果，这个「应该相近」是检验你理解两章的最好标尺（原书 1.5 节明确说了这一点）。第 7 章最长，建议分三次读：先读 7.1–7.3 的概念，再读 7.4 的工具箱，最后读 7.5 的三个数据集结果。第 8 章最短，但需要第 6、7 章的底子。</p>
+<h3 id="路径-b-最小可用-两周">路径 B：最小可用（两周）</h3>
+<p>目标：能在下一次方案讨论里正确使用缺失数据语言，并能审阅一份 SAP 的缺失数据部分。</p>
+<p><strong>00 → 1 → 2 → 3 → 4</strong>，然后读第 7 章的 7.1–7.3 与 7.5。</p>
+<p>这五讲加两节覆盖：缺失数据为什么会毁掉结论、怎么在设计阶段少产生缺失、监管方要求什么、方案里该怎么写、敏感性分析到底在做什么。<strong>不碰 MMRM 与 MI 的数学</strong>——那是「已经有了策略之后怎么算」的问题，可以后补。</p>
+<h3 id="路径-c-方法学深入">路径 C：方法学深入</h3>
+<p>目标：能为给定的估计目标选择并论证主分析与敏感性分析方法，并看懂 SAS/R 输出。</p>
+<p><strong>00 → 1（1.1–1.5 节）→ 5 → 6 → 7 → 8</strong>，第 2–4 章当查阅资料。</p>
+<p>第 5 章建立 MMRM 的参数化与协方差结构直觉；第 6 章讲填补、分析、合并三步与 Rubin 规则；第 7 章把「如果假设错了」变成可计算的 δ 与临界点；第 8 章给出不依赖单一模型正确的替代路线。第 3 章（监管指南）建议至少速读一遍，因为监管方的措辞直接决定了主分析该往哪个方向偏。</p>
+<h2 id="这本书与-ich-e9-r1-是什么关系">这本书与 ICH E9(R1) 是什么关系</h2>
+<p>这是本教程必须专门交代的一件事，因为它是本书与刚做完的《Estimands in Clinical Trials》教程最重要的接口。</p>
+<h3 id="时间线">时间线</h3>
+<p>本书出版于 <strong>2014 年</strong>。ICH E9(R1) 的草案在 2017 年发布，最终版在 2019 年 11 月通过。也就是说，<strong>这本书写作时 E9(R1) 还不存在</strong>。</p>
+<p>全书 <code>estimand</code> 一词只出现 36 次（第 4 章 18 次、第 3 章 6 次、第 1 章 5 次、第 7 章 4 次、前言 2 次、第 6 章 1 次），而且<strong>不是在 E9(R1) 五要素的意义上用的</strong>。书里的 <code>estimand</code> 大致等同于「要估计的那个临床量」，作者用它来提醒读者：<strong>先想清楚要估什么，再决定怎么处理缺失</strong>。这个用法与 E9(R1) 的精神一致，但<strong>没有</strong>人群、变量、伴发事件、汇总、处理五要素的分解。</p>
+<h3 id="两个-策略-不是一回事">两个「策略」不是一回事</h3>
+<p>这是最容易混淆的地方，必须说清楚：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>本书的「缺失数据策略」</th>
+  <th>E9(R1) 的「伴发事件策略」</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>层次</td>
+  <td>分析层面：主分析假设 + 敏感性分析</td>
+  <td>估计目标层面：定义伴发事件之后怎么办</td>
+</tr>
+<tr>
+  <td>对象</td>
+  <td>未观测的数据</td>
+  <td>伴发事件发生后的变量取值</td>
+</tr>
+<tr>
+  <td>典型选项</td>
+  <td>MAR、LOCF、BOCF、δ 调整、临界点</td>
+  <td>治疗策略、假设策略、复合策略、在治策略、主层策略</td>
+</tr>
+<tr>
+  <td>谁决定</td>
+  <td>统计师与临床团队</td>
+  <td>临床团队主导，统计师落实</td>
+</tr>
+</tbody>
+</table></div>
+<p>举个具体的例子把两者接上。假设一个疼痛试验，受试者因缺乏疗效开始用补救药物。</p>
+<ul>
+<li><strong>E9(R1) 的问法</strong>是：补救用药这个伴发事件发生后，「疼痛评分」这个变量取什么值？用治疗策略（不管吃没吃补救药，都按随机分配的治疗解释）？用假设策略（假定没吃补救药会怎样）？还是把补救用药算进复合终点？</li>
+<li><strong>本书的问法</strong>是：如果受试者因此退出，退出后的疼痛评分怎么处理？用 MAR 从观测数据推？用 δ 调整假定退出者比 MAR 更差？δ 取多少？临界点在哪？</li>
+</ul>
+<p>两者的接口是：<strong>E9(R1) 的策略决定了「伴发事件发生后的数据该不该进入分析、以什么形式进入」；本书的方法决定了「这些数据没观测到时怎么补」。</strong> 选治疗策略时，补救用药后的数据要保留，缺失处理就落在「后续访视没测到怎么办」；选假设策略时，补救用药后的数据要剔除，缺失处理就多了一层「剔除之后如何填补」。</p>
+<p><strong>教程的处理</strong>：凡涉及这个接口，都会用「教学补充」明确标注，绝不假装原书有 E9(R1) 的框架。第 4 章（规划）与第 7 章（敏感性分析）是与 E9(R1) 对接最紧的两章，会各有一节专门做这个映射。</p>
+<h3 id="为什么这本-2014-年的书今天还值得读">为什么这本 2014 年的书今天还值得读</h3>
+<p>三个理由。</p>
+<p><strong>第一，它讲的是 E9(R1) 没有回答的那一半。</strong> E9(R1) 告诉你「伴发事件发生后变量取什么值」，但它不告诉你「取不到值的时候怎么估」。一个治疗策略的估计目标，遇到受试者退出，仍然要面对「退出后的结局没观测到」这个问题。本书第 5–8 章正是这个问题的完整工具箱。E9(R1) 把问题定义清楚了，本书教你怎么算。</p>
+<p><strong>第二，它对「假设」的诚实态度在今天的讨论里反而更稀缺。</strong> 全书反复讲三句话，教程会一直扣住：</p>
+<ol>
+<li><strong>没有任何分析是「不做假设」的。</strong> 只用观测数据也隐含了对缺失者的假设（1.3 节）。</li>
+<li><strong>主分析回答一个问题，敏感性分析回答「如果假设错了会怎样」。</strong> 两者必须都预先写进 SAP（1.7、1.9 节）。</li>
+<li><strong>缺失比例本身不携带偏倚信息。</strong> 20% 的缺失可以无偏，5% 的缺失可以致命（1.8 节的因素清单）。</li>
+</ol>
+<p><strong>第三，它是 SAS 时代的方法手册，而这恰好补上了 R 生态的空白。</strong> 书里的 MMRM、MI、PMM、δ 调整、IPW 全部有 SAS 实现（<code>PROC MIXED</code>、<code>PROC MI</code>、<code>PROC MIANALYZE</code>、<code>PROC GLIMMIX</code> 等），第 7 章有 8 个 SAS 附录。今天这些方法在 R 里都有对应包（<code>mmrm</code>、<code>mice</code>、<code>rbmi</code>、<code>geepack</code>），但<strong>书里对「为什么这样设定」的解释</strong>——协方差结构怎么选、填补模型该含哪些变量、δ 该往哪个方向调——不会因为换了软件就过时。</p>
+<h3 id="需要读者自己补上的部分">需要读者自己补上的部分</h3>
+<p>本书<strong>没有</strong>覆盖、但今天做缺失数据分析必须知道的：</p>
+<ul>
+<li><strong>E9(R1) 五要素与五种策略</strong>（2019）——见估计目标教程；</li>
+<li><strong>参照基准填补（RDO/J2R/CR）</strong>——本书第 7 章的 δ 调整与它思想相通，但没有用这个术语；</li>
+<li><strong><code>rbmi</code>、<code>mmrm</code>、<code>mice</code> 等 R 包的现代用法</strong>——本书只有 SAS；</li>
+<li><strong>2022 年后的监管更新</strong>——本书引用的 EMA 2010 指南与 NRC 2010 报告仍是主要依据，但 EMA 在 E9(R1) 之后有补充问答。</li>
+</ul>
+<h2 id="每讲的结构">每讲的结构</h2>
+<p>每一讲遵循同一骨架：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>内容</th>
+  <th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>学习目标</strong></td>
+  <td>学完能做什么，动词开头、可检验</td>
+  <td>先读，带着问题往下看</td>
+</tr>
+<tr>
+  <td><strong>先修检查</strong></td>
+  <td>需要的前置概念，注明在第几讲</td>
+  <td>有不懂的先补，不硬读</td>
+</tr>
+<tr>
+  <td><strong>按节讲解</strong></td>
+  <td>对应原书各节，讲清「为什么」</td>
+  <td>主体，配合原书阅读</td>
+</tr>
+<tr>
+  <td><strong>交互演示</strong></td>
+  <td>可操作的图，先预测再动手</td>
+  <td>建立不动手就得不到的直觉</td>
+</tr>
+<tr>
+  <td><strong>案例</strong></td>
+  <td>用原书案例或明确标注的教学构造走一遍</td>
+  <td>跟着算</td>
+</tr>
+<tr>
+  <td><strong>练习</strong></td>
+  <td>5–10 题，答案折叠</td>
+  <td>先独立作答，再展开</td>
+</tr>
+<tr>
+  <td><strong>英汉术语</strong></td>
+  <td>中英对照</td>
+  <td>读英文文献、写方案时查</td>
+</tr>
+<tr>
+  <td><strong>易错点</strong></td>
+  <td>每条说清错在哪、为什么错</td>
+  <td>复习时优先看</td>
+</tr>
+<tr>
+  <td><strong>复习清单</strong></td>
+  <td>15–25 条自检问题</td>
+  <td>能全部回答才算掌握</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="交互图怎么用">交互图怎么用</h2>
+<p>这套教程的交互图不是装饰，每一个都对应一个<strong>需要动手才能建立直觉</strong>的概念。用法固定三步：</p>
+<ol>
+<li><strong>先预测</strong>：看到图和控件，先想「如果我把这个参数调大，结果会往哪走」。</li>
+<li><strong>再操作</strong>：拖动滑块或切换选项，观察变化。</li>
+<li><strong>后解释</strong>：用文字说出为什么。说不出来，回去读对应的讲解。</li>
+</ol>
+<p>第 1 讲会有一个「缺失处理方法对照器」：同一份模拟的帕金森病数据，切换完成者分析 / LOCF / BOCF / MAR / δ 调整，组间差与置信区间都会变。关键不是记住几个数字，而是理解<strong>为什么同样的数据能给出方向相反的结论</strong>。</p>
+<p>图上标注的数据来源要留意。本教程只用三类标注：</p>
+<ul>
+<li><strong>原书表 X.Y / 图 X.Y</strong>：数字逐格转录自 PDF，可以直接引用；</li>
+<li><strong>教学构造</strong>：教程为讲解而模拟，<strong>不能</strong>引用为证据；</li>
+<li><strong>教学补充</strong>：原书没有的解释或框架对接。</li>
+</ul>
+<p>原书<strong>没有公开三个案例数据集的受试者级数据</strong>。第 1.10 节只给了变量定义、完成率、退出原因分布和各访视的描述统计。所以教程里的所有个体轨迹都是按这些边际特征模拟的，图上会明确标「教学构造，非原书数据」。</p>
+<h2 id="关于公式">关于公式</h2>
+<p>公式用 LaTeX 写在 <code>$...$</code> / `</p>
+<div class="formula">$$...$$</div>
+<p>` 里，由 KaTeX 在浏览器离线渲染。编号尽量沿用原书（如式 1.1、式 1.4），方便对照。</p>
+<p>原书不是公式驱动的书。第 1–4 章几乎没有公式（第 1 章附录 1.A 的四个式子除外），第 5–8 章的公式密度也远低于方法学专著。教程不会为了「看起来像教科书」而添加原书没有的推导；但会在<strong>原书只用文字描述的地方补上可计算的式子</strong>，并标注为教学补充。</p>
+<p>读公式时注意三件事：</p>
+<ul>
+<li><strong>适用条件</strong>：每个缺失数据方法都挂在某个假设上（MCAR、MAR、MNAR 的具体形式），这些假设比公式本身更重要；</li>
+<li><strong>符号含义</strong>：本书的记号在 PDF 物理页 23–25（印刷页 xxi–xxiii）统一约定，教程第 1 讲会复述；</li>
+<li><strong>极限情形</strong>：把 δ 推到很大、把退出比例推到 0，看估计量退化成什么，这是检验理解的好办法。</li>
+</ul>
+<h2 id="关于代码">关于代码</h2>
+<p>这是一本 <strong>SAS 书</strong>，不是 R 书。全书的方法实现全部用 SAS，书里提到的宏在 <code>www.missingdata.org.uk</code>（DIA 缺失数据科学工作组），不在书里。</p>
+<p>本教程的处理原则：</p>
+<ul>
+<li><strong>SAS 代码不逐行翻译成 R</strong>，但会讲清楚它在做什么、对应 R 里哪个函数、结果口径是否一致；</li>
+<li>方法章（第 5–8 章）配 R 复算脚本，放在 <code>code/chapter-NN.R</code>；</li>
+<li><strong>凡依赖未安装包的，要么装、要么手写实现并注明</strong>。本机 R 4.6.0 的安装情况见 <code>README.md</code> 的「环境」一节，每次更新会记录日期与版本；</li>
+<li><strong>绝不伪造输出</strong>。讲义里写的每个数字，要么来自实际运行，要么明确标注为书中报告值。</li>
+</ul>
+<h2 id="学习产出与进度">学习产出与进度</h2>
+<p>建议每讲学完后写一份简短笔记：</p>
+<ol>
+<li>这一讲解决的<strong>核心问题</strong>（一句话）；</li>
+<li>最重要的<strong>一个定义或公式</strong>及其适用条件；</li>
+<li>一个你<strong>还不确定</strong>的地方；</li>
+<li>练习题中<strong>做错</strong>的题及原因。</li>
+</ol>
+<p>进度状态分五档：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>状态</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>not_started</code></td>
+  <td>未开始</td>
+</tr>
+<tr>
+  <td><code>material_ready</code></td>
+  <td>资料已就绪，尚未学习</td>
+</tr>
+<tr>
+  <td><code>in_progress</code></td>
+  <td>学习中</td>
+</tr>
+<tr>
+  <td><code>review_needed</code></td>
+  <td>需要复习</td>
+</tr>
+<tr>
+  <td><code>mastered</code></td>
+  <td>已掌握（有作答或应用证据）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>生成资料本身不代表掌握。</strong> 只有你实际作答、应用或讨论之后，状态才会从 <code>material_ready</code> 往上走。</p>
+<h2 id="建议的学习节奏">建议的学习节奏</h2>
+<p>全书 8 章，按每讲 3–5 小时（含练习）估算，完整学习约需 35–50 小时。</p>
+<ul>
+<li><strong>每周 1 章</strong>：约 2 个月，适合工作之余系统学习；</li>
+<li><strong>每周 2 章</strong>：约 1 个月，适合有项目驱动时；</li>
+<li><strong>只读非技术部分</strong>：第 1–4 章约 10 小时，一周可以读完。</li>
+</ul>
+<p>第 6、7 章内容最密（72 页与 112 页），建议各留两次学习。第 1 章概念最多但最浅，可以快读，但要保证 MCAR/MAR/MNAR 的定义与「可忽略性」的含义真的懂了——后面每一章都建立在这两个概念上。第 8 章最短，但建议在第 6、7 章之后再读。</p>
+<h2 id="这套教程是怎么做出来的">这套教程是怎么做出来的</h2>
+<p>为了让内容可核查，说明制作流程：</p>
+<ol>
+<li><strong>章节映射</strong>：从中文译本 <code>index.html</code> 的链接文字建立真实章号，再用 PDF 逐章核对章首页的印刷页码。<strong>HTML 文件编号不是章号</strong>——<code>chapter01.html</code> 是封面，<code>chapter09.html</code> 才是第 1 章。</li>
+<li><strong>页码核对</strong>：正文部分的偏移<strong>恒为 +32</strong>（PDF 33 = 印刷 1，PDF 163 = 131，PDF 290 = 258，PDF 402 = 370，PDF 442 = 410，逐点核对）。前置部分用罗马数字，偏移 +2。所有引用一律用<strong>印刷页码</strong>。</li>
+<li><strong>中英对照</strong>：以中文译本为底本，遇歧义回查英文原文；公式、表格、图注回查 PDF。</li>
+<li><strong>数值核对</strong>：原书报告的完成率、退出原因分布、表 1.1–1.7 的数字逐格转录自 PDF，教程的模拟数据以这些数字为生成参数。</li>
+<li><strong>代码</strong>：交互图在浏览器内用 JavaScript 实时计算，并用可手算的小例子验证（如 Rubin 合并规则在 $q=(1,2,3)$、$u=(0.1,0.1,0.1)$ 时给出 $T=1.4333$、$\lambda=0.9302$）；R 脚本实际运行，未运行的标注清楚。</li>
+</ol>
+<h3 id="已核实的事实">已核实的事实</h3>
+<ul>
+<li>中文译本 8 章全部译完（各章显示「已译 n/n」），正文完整，无需补译；</li>
+<li>正文从印刷页 1 开始，PDF 共 473 页；</li>
+<li>译本每个文件顶部标注的「原书第 A–B 页」是 <strong>PDF 物理页</strong>，不是印刷页。例如 <code>chapter09.html</code> 标「33–67」，而第 1 章的印刷页是 1–35。八个文件全部如此，教程一律用印刷页；</li>
+<li>原书表 1.2（印刷页 20）与正文（同页）对试验组因 AE 退出的比例给出 <strong>39% 与 38%</strong> 两个数字。教程以表为准并保留这一差异，见第 1 讲「核验说明」。</li>
+</ul>
+<h3 id="已知的原书问题">已知的原书问题</h3>
+<p>教程在遇到原书内部不一致时，<strong>如实记录、不替原书修正</strong>。已发现的第一处见第 1 讲。后续各章若再发现，会记在对应讲次的「核验说明」里，并汇总到 <code>README.md</code>。</p>
+<h2 id="开始学习">开始学习</h2>
+<p>准备好了就从<a href="01-whats-the-problem.html">第 1 讲：缺失数据的问题何在？</a>开始。</p>
+<p>如果你已经有缺失数据方法学的基础，可以先做<a href="01-whats-the-problem.html">第 1 讲</a>的练习自测；如果你只想知道方案里该怎么写，读完第 1 讲后直接跳到<a href="04-planning.html">第 4 讲</a>。</p>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="01-whats-the-problem.html">第 1 章　缺失数据的问题何在？</a> —— 先把「缺失」这件事本身说清楚：它分几种、为什么不能忽略、以及三种常见处理方式各自把偏倚推到哪里。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="01-whats-the-problem.html"><span>下一章</span>1 · 问题何在</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael O'Kelly、Bohdana Ratitch 著，
+      <em>Clinical Trials with Missing Data: A Guide for Practitioners</em>
+      （Wiley, 2014，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书作者或监管机构立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

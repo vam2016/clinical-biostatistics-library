@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多重填补及其应用 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MI</span>
+    <span class="brand-text">多重填补及其应用<small>Multiple Imputation and its Application — Carpenter et al. (2e, 2023)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">James R. Carpenter · Jonathan W. Bartlett · Tim P. Morris · Angela M. Wood · Matteo Quartagno · Michael G. Kenward · Wiley Statistics in Practice · 2023 年第 2 版</div>
+    <h1>多重填补及其应用<br>交互式学习教程</h1>
+    <p class="subtitle">把缺失值删掉，回归系数会偏到哪里去？均值填补为什么把标准误压小？
+      MCAR、MAR 与 MNAR 的差别究竟改变了什么假定？为什么 MI 要从后验预测分布抽 M 次，
+      而不是补一个「最好的值」？鲁宾规则怎样把组内与组间方差合成总方差？
+      填补模型与实质模型为什么要 congenial？MAR 不可检验，敏感性分析又该怎样做？
+      这本书用 <strong>14 章、三部分</strong>把缺失数据的推断问题从机制一路讲到实践。
+      教程共 15 讲，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">15<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">14 <span class="unit">章 + 附录 A–C</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">45</div></div>
+    <div class="stat"><div class="label">已生成练习/自检</div><div class="value" id="ex-count">153</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 教学补充 → 交互演示 → 案例 → R 复算 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    全书的主线可以压成六个问题：
+    <strong>缺了什么、为什么缺？要估计什么？填补模型是什么？抽多少个填补？怎样合并与推断？假定错了怎么办、怎样报告？</strong>
+    教程每一讲都把方法放回这六问里，不把「跑一个 <code>mice()</code>」当成分析的起点或终点。</p>
+    <p style="margin-bottom:0">这本书的定位也可以压成一句话：
+    <strong>多重填补不是「把缺失值补得像真的」，而是把缺失数据的假定写成一个模型，从模型里抽签，把抽签的不确定性带进最终推断，再用敏感性分析检查假定本身</strong>。
+    它的收益是有效利用观测信息并给出诚实的不确定性；代价是补齐模型、诊断、合并与敏感性分析上的额外工作。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem"><strong>当前进度（2026-11-19）：</strong>第 00–14 讲已生成并验收，全书 15 讲完成。每讲标为 <code>material_ready</code> 只表示资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">15 讲速览、三部分与 14 章地图、印刷页 = PDF 物理页 − 22、33 个译本 HTML ≠ 14 章、「已译 n/n」的含义、原文数值与教学构造的分界、R 与 Stata 的取材规则；图 0.1「14 章与三部分章起点地图」、图 0.2「33 个译本文件定位器」、图 0.3「四条学习路径」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一部分 · 基础（第 1–2 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">引言</div>
+      <div class="road-desc">缺失数据为什么是方法问题；哮喘试验、官员俑陈列、青少年队列三个示例；缺失模式；MCAR / MAR / MNAR 与可忽略性；用观测数据审视假定；机制对回归分析的后果；完整记录分析何时有效</div></div>
+    </a>
+    <a class="road-row" href="02-mi-procedure-and-justification.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">多重填补程序及其理据</div>
+      <div class="road-desc">MI 的直觉流程与通用步骤；贝叶斯理据；频率学性质与大/小 M 下的鲁宾规则；填补次数的选择；四个简单例子；proper 与 congenial；不相容填补；构造相容填补模型。教学补充：附录 A（MCMC）与附录 B（概率分布）</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二部分 · 面向简单数据结构的多重填补（第 3–5 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="03-quantitative-data.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">定量数据的多重填补</div>
+      <div class="road-desc">单调模式下的回归填补及其 MAR 相容性；多元正态联合模型；加入协变量；完全条件设定（FCS）及其理据；联合模型与 FCS 的比较；软件</div></div>
+    </a>
+    <a class="road-row" href="04-binary-and-ordinal.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">二元与有序数据的多重填补</div>
+      <div class="road-desc">单调模式下的序贯填补；多元正态联合模型；潜正态变量建模二元与有序数据；一般位置模型；FCS 及其理据；过拟合问题；各方法利弊与软件</div></div>
+    </a>
+    <a class="road-row" href="05-unordered-categorical.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">无序分类数据的填补</div>
+      <div class="road-desc">单调缺失下的无序分类数据；多元正态填补；最大指示模型；一般位置模型；含分类变量的 FCS；完美预测问题；软件</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第三部分 · 多重填补的实践（第 6–14 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-nonlinear-interactions-derived.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">非线性关系、交互作用与其他派生变量</div>
+      <div class="road-desc">交互、平方、比值、总分与复合终点；先填补再变换与先变换再填补；被动填补与 PMM；分组建模；实质模型相容（SMC）填补；SMC-FCS；辅助变量与缺失结局；样条、分数多项式与跳问</div></div>
+    </a>
+    <a class="road-row" href="07-survival-data.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">生存数据</div>
+      <div class="road-desc">事件时间数据中的缺失协变量；近似相容与实质模型相容两类途径；填补删失事件时间；非参数（热 deck）填补；病例–队列设计的标准分析、MI 与全队列/子研究途径</div></div>
+    </a>
+    <a class="road-row" href="08-prognostic-models.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">预后模型、缺失数据与多重填补</div>
+      <div class="road-desc">预后模型的动机示例；建模时的缺失与实施时的缺失；模型构建、校准、区分度与可临床解释指标；内部/外部验证中的 MI；实施阶段的 MI 与替代方案</div></div>
+    </a>
+    <a class="road-row" href="09-multi-level.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">多水平多重填补</div>
+      <div class="road-desc">多水平填补模型；1 水平与 2 水平变量的填补；兼容实质模型；MCMC 算法与收敛检查；交叉分类与三水平、随机 1 水平协方差；一步/两步 FCS、SMC 与非参数方法；个体参与者数据元分析</div></div>
+    </a>
+    <a class="road-row" href="10-sensitivity-analysis.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">敏感性分析：解放 MI</div>
+      <div class="road-desc">MNAR 建模回顾；以估计目标框定敏感性分析；MI 下的模式混合模型（横断面与纵向、NAR FCS、生存应用）；参照臂填补与信息锚定；用重要性加权近似选择模型</div></div>
+    </a>
+    <a class="road-row" href="11-measurement-error.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">测量误差与误分类的多重填补</div>
+      <div class="road-desc">测量误差与误分类的后果；有验证数据时的 MI（非差异误差、非线性结局模型）；有重复测量数据时的 MI；外部测量过程信息的使用</div></div>
+    </a>
+    <a class="road-row" href="12-weights.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">加权多重填补</div>
+      <div class="road-desc">各层中的模型基预测；MI 方差估计的偏倚；带权 MI 下点估计与方差估计一致的条件；处理调查权重的多水平途径及其评价；域估计、两阶段分析与权重模型中的缺失</div></div>
+    </a>
+    <a class="road-row" href="13-causal-inference.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">因果推断的多重填补</div>
+      <div class="road-desc">点暴露研究中的因果推断（随机试验与观察性研究）；MI 与倾向评分（混杂调整、混杂因素填补、填补模型设定）；主分层；工具变量分析与非依从</div></div>
+    </a>
+    <a class="road-row" href="14-using-mi-in-practice.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">在实践中使用多重填补（含附录 C）</div>
+      <div class="road-desc">一般工作流十步；对 MI 的常见反对与回应；含缺失数据的报告与基线表；模型诊断；填补次数与蒙特卡洛误差；大数据的联合建模与参数约束收缩；记录链接；随机数种子；含 MI 的模拟研究。教学补充：附录 C（R 与 Stata 概览）</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书没有随书公开的受试者级数据，正文以已发表研究的汇总结果、公式与模拟为主。
+  教程的数字分三类：<strong>原书数值</strong>（按 PDF 英文正文转录并复算，注明印刷页）、
+  <strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、
+  <strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律写<strong>印刷页</strong>：全书固定<strong>印刷页 = PDF 物理页 − 22</strong>（第 1 章 3 = PDF 25；第 14 章 355 = PDF 377；附录 A 384 = PDF 406；References 398 = PDF 420；21 个锚点已验证）。
+  译本每个块的 <code>p.N</code> 是 <strong>PDF 物理页</strong>，不是纸书页码；译本元信息写的「原书第 267–315 页」也是物理页，对应第 10 章印刷 245–293。
+  33 个译本 HTML 的构成是 8 前置 + 3 个 Part 分隔页 + 14 章 + 3 附录 + 5 后置；「已译 n/n」只统计已有块，不等于整章覆盖，每讲仍逐节对照 PDF。</p>
+  <p class="muted" style="font-size:.86rem">原书软件是 R（<code>mice</code>、<code>mitml</code>、<code>jomo</code>、<code>smcfcs</code> 等）与 Stata；本机没有 Stata，教程用 R 实跑，<code>smcfcs</code> 未安装处用 base R 复现核心公式。所有脚本标「教学实现，不是原书代码」。原书插图不复制，每讲自绘 2–3 张交互图并标注「原书图 X.Y 的重新绘制」或「教学构造」。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 James R. Carpenter、Jonathan W. Bartlett、Tim P. Morris、Angela M. Wood、
+    Matteo Quartagno、Michael G. Kenward，
+    <em>Multiple Imputation and its Application</em>
+    （Wiley，Statistics in Practice，第 2 版，2023；ISBN 978-1-119-75608-8）编写。
+    中文讲解、交互图与练习为教学增补。原书讨论的是缺失机制、多重填补的理据与各类数据结构的填补模型、
+    敏感性分析以及在实践中的使用；教程把<strong>作者观点、定理条件与教学补充</strong>分开标注，
+    模拟数据除注明外均为教学构造，不构成临床、统计或软件建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("mia-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("mia-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

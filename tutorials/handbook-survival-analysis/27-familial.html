@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 27 章　家族研究 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/chapters07-09.js"></script>
+<script defer src="assets/chapters10-12.js"></script>
+<script defer src="assets/chapters13-14.js"></script>
+<script defer src="assets/chapter15-data.js"></script>
+<script defer src="assets/chapters15-16.js"></script>
+<script defer src="assets/chapters17-19.js"></script>
+<script defer src="assets/chapter21-data.js"></script>
+<script defer src="assets/chapters20-22.js"></script>
+<script defer src="assets/chapter23-data.js"></script>
+<script defer src="assets/chapter24-data.js"></script>
+<script defer src="assets/chapters23-24.js"></script>
+<script defer src="assets/chapter25.js"></script>
+<script defer src="assets/chapter26.js"></script>
+<script defer src="assets/chapter27.js"></script>
+<script defer src="assets/chapter28.js"></script>
+<script defer src="assets/chapter29-data.js"></script>
+<script defer src="assets/chapter29.js"></script>
+<script defer src="assets/chapter30-data.js"></script>
+<script defer src="assets/chapter30.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">V · 多变量与多状态模型 · 第 27 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修与学习路线">先修与学习路线</a><a class="toc-l2" href="#27-1-家族研究的科学问题与资料结构">27.1 家族研究的科学问题与资料结构</a><a class="toc-l3" href="#27-1-1-先区分三个问题">27.1.1 先区分三个问题</a><a class="toc-l3" href="#27-1-2-一张可分析的数据表">27.1.2 一张可分析的数据表</a><a class="toc-l2" href="#27-2-记号-时间起点与可观察性">27.2 记号、时间起点与可观察性</a><a class="toc-l2" href="#27-3-个体发病风险-关联先作为相关结构处理">27.3 个体发病风险：关联先作为相关结构处理</a><a class="toc-l3" href="#27-3-1-边际cox模型">27.3.1 边际Cox模型</a><a class="toc-l3" href="#27-3-2-效率与模型选择">27.3.2 效率与模型选择</a><a class="toc-l2" href="#27-4-家族关联-一个参数到底在比较什么">27.4 家族关联：一个参数到底在比较什么？</a><a class="toc-l3" href="#27-4-1-总体相关与局部条件关联">27.4.1 总体相关与局部条件关联</a><a class="toc-l3" href="#27-4-2-家族史hr与累计风险比是另外两个量">27.4.2 家族史HR与累计风险比是另外两个量</a><a class="toc-l3" href="#27-4-3-从共享脆弱性到copula">27.4.3 从共享脆弱性到Copula</a><a class="toc-l3" href="#27-4-4-多层家系-两阶段与复合似然">27.4.4 多层家系、两阶段与复合似然</a><a class="toc-l3" href="#27-4-5-先证者与病例对照家族抽样">27.4.5 先证者与病例对照家族抽样</a><a class="toc-l2" href="#27-5-关联会随发病年龄改变吗">27.5 关联会随发病年龄改变吗？</a><a class="toc-l3" href="#27-5-1-参数copula的拟合诊断">27.5.1 参数Copula的拟合诊断</a><a class="toc-l3" href="#27-5-2-非参数年龄变化">27.5.2 非参数年龄变化</a><a class="toc-l3" href="#27-5-3-cache-county-不同定义下的证据">27.5.3 Cache County：不同定义下的证据</a><a class="toc-l2" href="#27-6-死亡竞争-先确定可识别目标">27.6 死亡竞争：先确定可识别目标</a><a class="toc-l3" href="#27-6-1-死亡后-潜在发病年龄-不是自然观测量">27.6.1 死亡后“潜在发病年龄”不是自然观测量</a><a class="toc-l3" href="#27-6-2-条件病因特异性交叉风险比-ccshr">27.6.2 条件病因特异性交叉风险比 CCSHR</a><a class="toc-l3" href="#27-6-3-如何建模和估计">27.6.3 如何建模和估计</a><a class="toc-l3" href="#27-6-4-累积关联与固定年龄风险">27.6.4 累积关联与固定年龄风险</a><a class="toc-l3" href="#27-6-5-原书竞争风险病例如何阅读">27.6.5 原书竞争风险病例如何阅读</a><a class="toc-l2" href="#完整r案例-校正先证者选择">完整R案例：校正先证者选择</a><a class="toc-l3" href="#设计和似然">设计和似然</a><a class="toc-l3" href="#实际计算结果">实际计算结果</a><a class="toc-l2" href="#易错点与实践决策">易错点与实践决策</a><a class="toc-l2" href="#练习与答案">练习与答案</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#原文对照与继续学习">原文对照与继续学习</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">V · 多变量与多状态模型</div>
+      <h1>第 27 章　家族研究</h1>
+      <p class="subtitle">成员风险、家族关联、先证者抽样及竞争死亡。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>本讲覆盖 Bandeen-Roche 的原书27.1—27.6：从家族抽样与成员风险，到关联函数、年龄变化及竞争死亡。完成后应能：</p>
+<ol>
+<li>区分个体危险因素分析与家族关联分析的目标。</li>
+<li>说明为什么家族聚集性不能直接当作遗传率。</li>
+<li>选择成员、成员对或家族加权的目标总体。</li>
+<li>写出边际Cox模型、家族稳健方差及其适用条件。</li>
+<li>推导条件交叉风险比，区分精确发病年龄、累计家族史与累计风险。</li>
+<li>从共享脆弱性得到Copula，识别参数化限制。</li>
+<li>解释嵌套家系、两阶段和复合似然的推断。</li>
+<li>识别先证者选择、年龄截断和病例对照抽样的影响。</li>
+<li>用局部关联曲线检查常数关联假设。</li>
+<li>在竞争死亡下定义可识别的CCSHR及CIF关联。</li>
+<li>评价Cache County的不同结果，而不将估计差异说成因果机制已证实。</li>
+<li>实施并解释一个有明确抽样校正的R教学例子。</li>
+</ol>
+<h2 id="先修与学习路线">先修与学习路线</h2>
+<p>需要<a href="01-cox.html">第1章</a>的风险集、<a href="08-competing-risks.html">第8章</a>的CIF、<a href="22-frailty.html">第22章</a>的混合和<a href="24-copula.html">第24章</a>的联合分布。四单元：研究设计；个体与家族关联；时变关联诊断；死亡竞争与报告。</p>
+<p><strong>教学补充</strong>：同一家族的人既共享基因，也可能共享饮食、居住地、医疗机会和诊断习惯。家族数据能检验“是否聚集”，却不能在没有遗传结构、环境资料和识别假设时，把聚集性全部归给基因。</p>
+<h2 id="27-1-家族研究的科学问题与资料结构">27.1 家族研究的科学问题与资料结构</h2>
+<h3 id="27-1-1-先区分三个问题">27.1.1 先区分三个问题</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>可能目标</th>
+  <th>不能混同的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>暴露是否关联成员的发病年龄？</td>
+  <td>边际或条件回归系数</td>
+  <td>稳健SE不估计家族关联强度</td>
+</tr>
+<tr>
+  <td>亲属发病是否改变本人的条件风险？</td>
+  <td>交叉风险比、局部Kendall关联</td>
+  <td>不是自然等同于“有任何家族史”</td>
+</tr>
+<tr>
+  <td>基因与环境各解释多少差异？</td>
+  <td>特定遗传模型、方差或责任度分解</td>
+  <td>Copula参数或脆弱性方差不是遗传率</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书贯穿Cache County研究：1995年起以犹他州该县65岁及以上居民为基础，收集参与者及其一级亲属的痴呆发病、死亡或当前年龄，包含逾5000个家族簇。资料涉及跨代年龄、不同亲属关系、回顾报告及选择进入，不能当成一张独立同分布的个人记录表。</p>
+<h3 id="27-1-2-一张可分析的数据表">27.1.2 一张可分析的数据表</h3>
+<p>每行至少有family、member、relationship、sex、birth cohort、entry age、exit age、first-event cause、诊断信息来源。需保留先证者身份、招募方式、病例/对照定义以及家族内成员纳入规则。</p>
+<p>“母亲—最年长子女”“全部同胞对”“任意一级亲属”不是同一对的总体。大家族贡献更多成员对，若抽样和疾病风险关联，按每对等权和每家族等权的目标还会不同。</p>
+<h2 id="27-2-记号-时间起点与可观察性">27.2 记号、时间起点与可观察性</h2>
+<p>家族 $i=1,\ldots,n$，成员 $j=1,\ldots,m_i$，事件年龄 $T_{ij}$，独立删失年龄 $C_{ij}$，观测 $X_{ij}=\min(T_{ij},C_{ij})$ 及 $\delta_{ij}$。成员间可以依赖，作为渐近独立单元的是家族；不同家族也有亲缘联系时，这个独立单元要重新定义。</p>
+<p>以年龄为时间轴时，出生是概念起点，实际风险集仍需处理进入年龄 $L_{ij}$。例如仅招募65岁时存活且符合条件的人，观察似然应以相应进入事件为条件；<code>Surv(entry,exit,event)</code>只能在给定变量后截断机制可忽略等条件下解决延迟进入，不能自动恢复已经去世、未被招募家族的信息。</p>
+<p>右删失是“到某年龄未观察到发病”，不是“终生不会发病”。对二元年龄阈值状态，若在阈值之前已失访，其状态未知，不能填0。亲属回忆中的年龄区间还可能需要区间删失，而不是人为取中点当精确年龄。</p>
+<h2 id="27-3-个体发病风险-关联先作为相关结构处理">27.3 个体发病风险：关联先作为相关结构处理</h2>
+<h3 id="27-3-1-边际cox模型">27.3.1 边际Cox模型</h3>
+<p>原书式(27.1)为</p>
+<div class="formula">$$
+\lambda_j(t\mid X_{ij})=\lambda_{0j}(t)\exp\{\beta^TX_{ij}(t)\}.\tag{27.1}
+$$</div>
+<p>这里是对家族潜在异质性边际化后的成员模型。基线下标j可以表示母亲、子女或其他事先定义的成员类型；不能在高度稀疏的不等大家族中随意给每位成员一个不可比较的基线。若使用共同基线，需要说明合理性；也可按代际、性别或关系类别分层。</p>
+<p>工作独立部分似然在边际模型正确、删失及截断条件适当时可给一致的β。成员分数先在家族内相加 $U_i=\sum_jU_{ij}$，三明治方差为</p>
+<div class="formula">$$
+\widehat V(\hat\beta)=A^{-1}\left(\sum_iU_iU_i^T\right)A^{-T}.
+$$</div>
+<p><code>cluster(family)</code>调整的是不确定性；它不改变点估计的边际目标，也不校正先证者选择、错误时间起点、混杂或非比例风险。独立家族数很少时，大样本稳健SE可能不可靠，应考虑设计相符的小样本方法或家族重抽样。</p>
+<h3 id="27-3-2-效率与模型选择">27.3.2 效率与模型选择</h3>
+<p>在独立工作模型之外，关联加权估计方程有时能提高效率，但依赖相关结构估计、删失程度和协变量分布。原书总结的经验是：关联不强或删失明显时，额外建模的收益可能有限。AFT、变换、分位数以及分组年龄的离散时间模型也可以适用，取决于问题；并不是家族数据一律必须使用共享脆弱性。</p>
+<pre><code class="language-r"># 模型框架，未将下列代码用于真实家族数据拟合。
+library(survival)
+fit &lt;- coxph(Surv(entry_age, exit_age, dementia) ~
+  exposure + sex + strata(generation) + cluster(family), data = dat)
+# dementia=0也可能包含竞争死亡；此时系数是相应病因特异性风险的目标。
+</code></pre>
+<h2 id="27-4-家族关联-一个参数到底在比较什么">27.4 家族关联：一个参数到底在比较什么？</h2>
+<h3 id="27-4-1-总体相关与局部条件关联">27.4.1 总体相关与局部条件关联</h3>
+<p>Pearson相关依赖时间尺度，且右尾受删失影响。Kendall $\tau=P(一致)-P(不一致)$ 对单调变换不变，但只保留可比较的删失对并当普通tau计算，一般不一致；可比较概率随事件时间和依赖结构变化。需要合适的删失权重或联合分布估计，并检查可识别的年龄区域。</p>
+<p>设 $S(t_1,t_2)=P(T_1&gt;t_1,T_2&gt;t_2)$，$S_1,S_2$ 为偏导，$f=S_{12}$ 为联合密度。连续且相应风险集非空时，正确的局部交叉风险比是</p>
+<div class="formula">$$
+\theta(t_1,t_2)=\frac{S(t_1,t_2)f(t_1,t_2)}{S_1(t_1,t_2)S_2(t_1,t_2)}
+=\frac{\lambda_1(t_1\mid T_2=t_2)}{\lambda_1(t_1\mid T_2&gt;t_2)}.
+$$</div>
+<p>两边还隐含本人 $T_1&gt;t_1$ 的风险条件。分子是亲属<strong>恰在</strong>t₂发病的密度条件；分母是亲属活过t₂且未发病。精确事件条件按密度/极限理解，不是要求实际样本出现无限多个相同年龄。</p>
+<p><strong>原书公式核对</strong>：PDF纸书552页的(27.2)印为S/f；由条件风险定义和量纲可知应为S乘f。两者不能通用。以下使用上述由定义推导的正确形式，而不沿用印刷错误。</p>
+<h3 id="27-4-2-家族史hr与累计风险比是另外两个量">27.4.2 家族史HR与累计风险比是另外两个量</h3>
+<p>以生存Copula $S=C(u,v)$、$u=S_1^m(t)$、$v=S_2^m(s)$ 表示边际，$\lambda_1^m$ 为边际风险，则</p>
+<div class="formula">$$
+h_{&gt;s}=\frac{\lambda_1^m(t)uC_u}{C},\qquad
+h_{\le s}=\frac{\lambda_1^m(t)u(1-C_u)}{u-C}.
+$$</div>
+<p>累计家族史HR为 $h_{\le s}/h_{&gt;s}$，而累计发病风险比为</p>
+<div class="formula">$$
+RR_{\rm cum}(t,s)=\frac{1-u-v+C(u,v)}{(1-u)(1-v)}.
+$$</div>
+<p>这两个量即便在常数交叉风险比模型下也随年龄变化。前者比较“亲属此前已经发病/仍未发病”，后者比较“有家族史条件下本人累计风险/本人总体累计风险”。报告必须写出条件人群和时间。</p>
+<p><div class="viz" id="c27-history" data-viz><div class="viz-head"><p class="viz-title">交互27.1 · 同一个家族模型，三种不同的比值</p><p class="viz-sub">指数边际率0.10、0.08；亲属家族史阈值s=5。蓝：精确年龄交叉HR；橙：既往家族史HR；绿：累计风险比。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c27-history-a">Clayton a <output id="c27-history-a-out"></output></label><input id="c27-history-a" type="range" min="0.2" max="3" step="0.1" value="1.4"></div></div><div id="c27-history-plot"></div><div class="viz-readout" id="c27-history-readout"></div></div></div>
+</p>
+<h3 id="27-4-3-从共享脆弱性到copula">27.4.3 从共享脆弱性到Copula</h3>
+<p>给定家族脆弱性 $A$，成员条件独立且 $S_j(t\mid A)=\{S_j^*(t)\}^A$。记Laplace变换 $p(x)=E(e^{-xA})$、其反函数 $q=p^{-1}$，则</p>
+<div class="formula">$$
+S(t_1,\ldots,t_m)=p\left[\sum_j\{-\log S_j^*(t_j)\}\right]
+=p\left[\sum_jq\{S_j^m(t_j)\}\right].
+$$</div>
+<p>第一种写法的S*是条件单位脆弱性生存，第二种的S^m是边际生存，不能把二者混用。原书PDF554页(27.4)首个积分漏掉指数函数；应为 $\int\exp\{a\sum_j\log S_j^*(t_j)\}dG(a)$。否则积分可为负，不能是生存概率。</p>
+<p>对光滑阿基米德生成元，链式求导得到</p>
+<div class="formula">$$
+\theta(t_1,t_2)=-\frac{v q''(v)}{q'(v)}\bigg|_{v=S(t_1,t_2)}.
+$$</div>
+<p>原书同页(27.5)印为乘积 $vq''q'$，遗漏负号与除法；以独立生成元 $q(v)=-\log v$ 代入，正确式得到1，可作为自检。</p>
+<p>Gamma共享脆弱性均值1、方差a时，边际Copula为 $C(u,v)=(u^{-a}+v^{-a}-1)^{-1/a}$，$\theta=1+a$，Kendall $\tau=a/(a+2)=(\theta-1)/(\theta+1)$。正稳定族则可产生随年龄减弱的局部关联，且在标准条件PH构建下具有边际PH性质。一般脆弱性模型的条件β不等于边际β；选择Gamma并非对家族关联“无假设”。</p>
+<h3 id="27-4-4-多层家系-两阶段与复合似然">27.4.4 多层家系、两阶段与复合似然</h3>
+<p>家族可能包含两个同胞群、不同代际和多种关系。相关脆弱性向量 $A_1,\ldots,A_K$ 可让各子群拥有不同潜在风险；遗传与环境方差的分解还需亲缘矩阵、共享环境结构及识别条件。相关随机效应不是直接测得的基因效应。</p>
+<p>嵌套Copula将“同胞内”组合后再组合两个子家族。常见同族嵌套需满足生成元的有效嵌套条件，例如正关联强度通常要求子群内不弱于上层群间；任意指定每一对的合法Copula，不保证存在合法的全家族联合分布。</p>
+<p>两阶段先估边际，再估关联；第二阶段不能把第一阶段当已知。全家族bootstrap应同时重做边际与关联拟合。家族数大、每家成员较少时，可用加权成对复合似然</p>
+<div class="formula">$$
+\ell_c(\eta)=\sum_i\sum_{(j,h)\in M_i}w_{ijh}\log L_{ijh}(\eta).
+$$</div>
+<p>得分按家族汇总，用Godambe/三明治方差；似然Hessian本身不是完整方差。四人家庭有6对，十人家庭45对；每对等权让后者贡献7.5倍。每家庭总权重1则对应不同的加权目标。权重应在分析前明确，不能为获得显著性随意调整。</p>
+<h3 id="27-4-5-先证者与病例对照家族抽样">27.4.5 先证者与病例对照家族抽样</h3>
+<p>若通过病例先证者寻找家族，观察到的联合分布已条件化于被选中。稳健SE不会去掉这一选择偏差。若已知选中概率 $q(D)$，选中样本的正确密度是</p>
+<div class="formula">$$
+p_\eta(D\mid A=1)=\frac{q(D)p_\eta(D)}{P_\eta(A=1)}.
+$$</div>
+<p>若设计确实允许条件于先证者的精确诊断年龄及状态，也可构建亲属的条件似然；匹配病例与对照的年龄可形成匹配层，但必须与病例是新发、患病存量、还是按某年龄疾病状态选取一致。诊断后存活影响入样时，还需处理病程长度选择。所谓“病例对照家族设计可像队列一样直接分析”只有在特定条件模型/抽样校正下才成立。</p>
+<p><div class="viz" id="c27-sample" data-viz><div class="viz-head"><p class="viz-title">交互27.2 · 病例先证者过度入样如何改变亲属风险</p><p class="viz-sub">解析总体概率；病例入样率固定0.8，控制非病例入样率。曲线不是拟合结果。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c27-sample-q">非病例入样概率 <output id="c27-sample-q-out"></output></label><input id="c27-sample-q" type="range" min="0.04" max="0.8" step="0.02" value="0.12"></div></div><div id="c27-sample-plot"></div><div class="viz-readout" id="c27-sample-readout"></div></div></div>
+</p>
+<h2 id="27-5-关联会随发病年龄改变吗">27.5 关联会随发病年龄改变吗？</h2>
+<h3 id="27-5-1-参数copula的拟合诊断">27.5.1 参数Copula的拟合诊断</h3>
+<p>全局tau相近不保证早、晚发病关联相近。原书综述三种诊断思路：</p>
+<ol>
+<li><strong>Kendall分布</strong>：对分布Copula，$K(v)=P\{C(F_1(T_1),F_2(T_2))\le v\}$；经验曲线与各族特征曲线比较。删失版要用专门的联合估计，不能把KM值塞进未删失经验公式便声称已有同样置信带。</li>
+<li><strong>局部一致/不一致比</strong>：在具有指定逐分量最小事件年龄的家族间比较中，局部tau和交叉风险比满足 $\tau_{loc}=(\theta-1)/(\theta+1)$。连续年龄下逐点极稀疏，需要分箱或平滑。</li>
+<li><strong>模型专属检验</strong>：Gamma、正稳定等有专门图形及检验。模型选取后的P值、边际拟合误差和多重比较均会影响解释。</li>
+</ol>
+<p>分布Copula使用F，生存Copula使用S：反射变换及边界要一致。不能把两种定义的K(v)或尾部解释未经变换互换。</p>
+<h3 id="27-5-2-非参数年龄变化">27.5.2 非参数年龄变化</h3>
+<p>可以二维分箱后估计局部关联，也可在有限年龄矩形内对非参数联合密度作加权积分，得到平均交叉风险比、其倒数或局部Kendall关联。积分扩大区域可减少稀疏性，但得到的是区域平均，不能声称每一个年龄点的关联相同。</p>
+<p>需要报告每箱事件数、可比较家族数和风险集支持。尾部只剩少数亲属对时，曲线尖峰可能来自分母接近0；平滑带宽改变的不是生物学真值，而是偏差与方差的权衡。检验“常数关联”应考虑整条曲线的协方差或预设区域比较，不能仅凭两个点估计大小不同下结论。</p>
+<p><div class="viz" id="c27-age" data-viz><div class="viz-head"><p class="viz-title">交互27.3 · 相同Kendall tau，不同的年龄关联</p><p class="viz-sub">横轴为联合无事件生存概率v，越右通常代表更早事件区域。Gamma为常数，正稳定为时变。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c27-age-tau">Kendall tau <output id="c27-age-tau-out"></output></label><input id="c27-age-tau" type="range" min="0.1" max="0.7" step="0.05" value="0.4"></div></div><div id="c27-age-plot"></div><div class="viz-readout" id="c27-age-readout"></div></div></div>
+</p>
+<h3 id="27-5-3-cache-county-不同定义下的证据">27.5.3 Cache County：不同定义下的证据</h3>
+<p>原书母亲—最年长子女Gamma两阶段估计交叉风险比2.44，95%CI1.78—3.33；在该参数化下a=1.44、Kendall tau约0.419。这不表示“痴呆有41.9%由基因决定”。</p>
+<p>按双变量无痴呆生存概率五分位分箱，原书给出8.86、2.58、2.20、2.92、2.39。最早事件区域估计更强，但该章后来说明这里实际上使用了CCSHR，涉及死亡竞争；不能将它们解释成没有竞争事件的普通发病时间相关。</p>
+<h2 id="27-6-死亡竞争-先确定可识别目标">27.6 死亡竞争：先确定可识别目标</h2>
+<h3 id="27-6-1-死亡后-潜在发病年龄-不是自然观测量">27.6.1 死亡后“潜在发病年龄”不是自然观测量</h3>
+<p>令 $T=\min(T_{onset},T_{death})$，K=1痴呆、K=2发病前死亡。死亡可在痴呆后发生，因此是半竞争终末事件。痴呆后仍能定义、随访死亡时间，但“死后将在哪天发病”需要反事实或潜在时间假设，观测资料通常不能识别其联合分布。</p>
+<p>原书列出几种定义选择，包括死前未发病者置 $T_{onset}=\infty$、仅在发病者内定义年龄、另设潜在时间等。它们回答不同问题。PDF560页B项同时写 $P(T_O&gt;t\mid K=2)=0$ 又说“发病概率为0”，二者不相容；不能当成可用的概率恒等式。教学上直接从观察事件和目标概率出发更清楚。</p>
+<p>把死亡作为删失估计病因特异性Cox，可描述仍活着且未发病者的发病瞬时风险；并不需要假定可观测死后发病。反之，将其KM曲线解释为现实累计发病风险，或据此恢复死亡消失世界的家族关联，则额外需要假设。</p>
+<h3 id="27-6-2-条件病因特异性交叉风险比-ccshr">27.6.2 条件病因特异性交叉风险比 CCSHR</h3>
+<p>正确目标为</p>
+<div class="formula">$$
+\theta_{CS}(t_1,t_2;k_1,k_2)=
+\frac{\lambda_{1,k_1}(t_1\mid T_2=t_2,K_2=k_2)}{\lambda_{1,k_1}(t_1\mid T_2&gt;t_2)}.
+$$</div>
+<p>令 $S=P(T_1&gt;t_1,T_2&gt;t_2)$，$f_{k_1k_2}$ 为两人首次事件的联合病因密度，</p>
+<div class="formula">$$
+A=\int_{t_2}^{\infty}\sum_k f_{k_1k}(t_1,s)ds,\quad
+B=\int_{t_1}^{\infty}\sum_k f_{kk_2}(s,t_2)ds,\quad
+\theta_{CS}=\frac{Sf_{k_1k_2}}{AB}.
+$$</div>
+<p>这是从条件密度比直接得到的式子。原书PDF560页(27.8)分母条件错印为 $T_2&lt;t_2$，密度项也错印为除法；按定义应为 $T_2&gt;t_2$ 且S乘f。注意A、B只对另一人的病因求和；不能将指定本人的病因也求和。</p>
+<p>CCSHR分母不条件于亲属将来最终死于何种原因，避免了“必须先知道未来病因才能进入当前比较”的目标。它仍是关联，亲属病因并非随机分配。不同原因对，如痴呆—痴呆与痴呆—死亡，有不同的科学含义。</p>
+<h3 id="27-6-3-如何建模和估计">27.6.3 如何建模和估计</h3>
+<p>原书综述：共同首次事件脆弱性加病因倾向过程；按病因设置相关脆弱性；首次事件时间关联与病因关联的两部分分解；以及非参数/半参数CCSHR。</p>
+<p>分箱一致/不一致法进一步要求最小事件对应指定的病因；经验过程代入方法提供联合病因风险及方差。扩展到不等大家族时，同一家族内多个成员对的相关必须保留。模型的抗误设表现是相应研究条件下的结果，不表示所有病因结构、删失和抽样下都稳健。</p>
+<h3 id="27-6-4-累积关联与固定年龄风险">27.6.4 累积关联与固定年龄风险</h3>
+<p>另可选择累积病因风险比 $\Lambda_{12}/(\Lambda_1\Lambda_2)$、联合CIF比</p>
+<div class="formula">$$
+\psi(t_1,t_2)=\frac{F_{11}(t_1,t_2)}{F_1(t_1)F_2(t_2)},
+$$</div>
+<p>或固定年龄家族史的交叉优势比</p>
+<div class="formula">$$
+\pi_{1|2}(t)=\frac{P(A_1\mid A_2)/P(A_1^c\mid A_2)}{P(A_1)/P(A_1^c)},\quad
+A_j=\{T_j\le t,K_j=1\}.
+$$</div>
+<p>该优势比的分母是总体优势，不是无家族史人群的优势；它也不等于CCSHR。CIF联合模型必须满足概率界和跨时间一致性。Fine–Gray家族脆弱性、边际CIF加法回归和两阶段交叉比估计各有不同的边际/条件解释，见<a href="25-clustered-competing.html">第25章</a>。</p>
+<p><div class="viz" id="c27-death" data-viz><div class="viz-head"><p class="viz-title">交互27.4 · 同一家族风险结构，不同死亡竞争</p><p class="viz-sub">虚构二点家族风险U=0.5或1.5，各概率1/2；给定U成员独立。发病率0.08U，死亡率d，观测首次事件。蓝/橙：个人现实CIF/无死亡净风险；绿：两人现实联合CIF。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c27-death-d">独立竞争死亡率 d <output id="c27-death-d-out"></output></label><input id="c27-death-d" type="range" min="0" max="0.25" step="0.01" value="0.06"></div></div><div id="c27-death-plot"></div><div class="viz-readout" id="c27-death-readout"></div></div></div>
+</p>
+<h3 id="27-6-5-原书竞争风险病例如何阅读">27.6.5 原书竞争风险病例如何阅读</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析/对象</th>
+  <th>原书CCSHR结果</th>
+  <th>解释边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>母亲—最年长子女，BRN</td>
+  <td>2.98，95%CI1.98—4.30</td>
+  <td>特定成员对、病因及总体平均</td>
+</tr>
+<tr>
+  <td>同一对象，CF</td>
+  <td>2.90，95%CI1.72—4.08</td>
+  <td>两估计相近不等于所有模型正确</td>
+</tr>
+<tr>
+  <td>母亲—最年长子女，年龄象限</td>
+  <td>共同早发3.81、共同晚发5.89</td>
+  <td>区间重叠，不能声称年龄差异已确立</td>
+</tr>
+<tr>
+  <td>纳入全部同胞，CFBR-A同胞对</td>
+  <td>早发3.45、晚发2.16</td>
+  <td>改变成员总体与信息量</td>
+</tr>
+<tr>
+  <td>CFBR-B同胞—母亲</td>
+  <td>早发3.55、晚发2.90</td>
+  <td>不能与仅最年长子女差异直接作生物学归因</td>
+</tr>
+</tbody>
+</table></div>
+<p>年龄象限使用最年长子女≤75/＞75、母亲≤80/＞80。较完整地纳入成员可改善估计，但原书估计次序的改变既涉及样本信息，也可能涉及人群构成。严谨结论应说明目标、调整、区间和抽样机制，不从点估计排序直接推断早发病更“遗传”。</p>
+<h2 id="完整r案例-校正先证者选择">完整R案例：校正先证者选择</h2>
+<h3 id="设计和似然">设计和似然</h3>
+<p>这是教学增补的虚构数据，<strong>不是Cache County重拟合</strong>。生成5000个独立家庭，每家先证者与一名亲属；年龄从共同的教学起点计，指数边际率0.08和0.10，Clayton参数a=1.44。为单独展示抽样问题，两个事件时间均完全观察，无删失、截断和竞争死亡。</p>
+<p>先证者5年内发病者入样概率0.8，其余0.12，实际选中1743家。正确选择概率</p>
+<div class="formula">$$
+P_\eta(A=1)=0.12+0.68\{1-e^{-5\lambda_0}\}.
+$$</div>
+<p>将联合事件密度乘q，再除上式。若只删掉分母，虽然q与参数无关、可从优化目标中消去，但选择归一化随lambda₀变化，不能省略。另一方案是已知q下IPW加权联合工作似然；其稳健/重抽样不确定性与普通加权Hessian不同。</p>
+<h3 id="实际计算结果">实际计算结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">先证者率lambda₀</th>
+  <th style="text-align:right">亲属率lambda₁</th>
+  <th style="text-align:right">a</th>
+  <th style="text-align:right">亲属5年风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>未经抽样校正</td>
+  <td style="text-align:right">0.160752</td>
+  <td style="text-align:right">0.159590</td>
+  <td style="text-align:right">0.663243</td>
+  <td style="text-align:right">0.549748</td>
+</tr>
+<tr>
+  <td>已知入样概率IPW</td>
+  <td style="text-align:right">0.076268</td>
+  <td style="text-align:right">0.093333</td>
+  <td style="text-align:right">1.528161</td>
+  <td style="text-align:right">0.372909</td>
+</tr>
+<tr>
+  <td>正确选择密度MLE</td>
+  <td style="text-align:right">0.077943</td>
+  <td style="text-align:right">0.096188</td>
+  <td style="text-align:right">1.611902</td>
+  <td style="text-align:right">0.381799</td>
+</tr>
+</tbody>
+</table></div>
+<p>真总体风险为 $1-e^{-0.5}=0.393469$。这次有限模拟总体经验风险0.3908；样本直接比例0.558233，已知概率IPW比例0.403452。校正不是保证每次恰好回到真值，两个校正估计也不必完全一致。</p>
+<p>选择密度MLE的99次独立家族bootstrap：lambda₀区间0.073862—0.082334、lambda₁区间0.090598—0.102206、a区间1.441658—1.794665。次数较少，百分位端点仅供教学；正式研究应增加次数、诊断参数约束和模型拟合，并按实际病例对照/分层/匹配方案重抽样。</p>
+<p><a href="code/chapter-27.R">完整可运行R</a> · <a href="code/chapter-27-results.txt">实际运行结果</a> · <a href="data/ch27-sample.csv">入样家庭数据</a> · <a href="data/ch27-estimates.csv">参数估计</a> · <a href="data/ch27-bootstrap.csv">bootstrap</a> · <a href="data/ch27-reference.csv">图形数值参照</a>。R脚本已实际运行；上文边际Cox框架没有真实家族数据，未实际拟合。未执行原书CCSHR非参数估计器或遗传率分解。</p>
+<h2 id="易错点与实践决策">易错点与实践决策</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>常见错误</th>
+  <th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>家族稳健SE能解决病例先证者偏差</td>
+  <td>SE和抽样偏差是两件事；需要设计相符似然/权重</td>
+</tr>
+<tr>
+  <td>脆弱性方差就是遗传率</td>
+  <td>它混合未测风险，缺少遗传环境识别结构</td>
+</tr>
+<tr>
+  <td>交叉风险比2.44表示有家族史者终生风险2.44倍</td>
+  <td>必须区分精确年龄条件、既往家族史、累计风险</td>
+</tr>
+<tr>
+  <td>删失状态按未发病处理</td>
+  <td>阈值前删失者未知；使用合适估计与支持区域</td>
+</tr>
+<tr>
+  <td>每个成员对当独立</td>
+  <td>独立单元仍为家庭；包含两阶段估计不确定性</td>
+</tr>
+<tr>
+  <td>死亡删失后的KM是现实痴呆风险</td>
+  <td>现实风险用CIF；潜在世界需额外假设</td>
+</tr>
+<tr>
+  <td>早晚点估计排序证明年龄交互</td>
+  <td>需要预设对比、相关方差和区间/检验</td>
+</tr>
+<tr>
+  <td>任意拼接成对Copula得到家系模型</td>
+  <td>需验证高维联合分布与嵌套条件</td>
+</tr>
+</tbody>
+</table></div>
+<p>实际工作先写目标人群和条件事件，再列家系成员规则、时间轴、观察和抽样机制。分别拟合成员风险与家族关联，检查年龄支持、模型形状、死亡竞争和权重敏感性，最后报告效应、区间及不能识别的部分。</p>
+<h2 id="练习与答案">练习与答案</h2>
+<p><div class="exercise"><div class="ex-num">练习27.1 · 参数换算</div><p>Gamma模型交叉HR=2.44，对应a和Kendall tau多少？能称为遗传率吗？</p><details><summary>展开答案</summary><div><p>a=1.44，tau=1.44/3.44≈0.4186。不能称遗传率；它是发病年龄关联，包含共享环境及模型限制。</p></div></details></div><div class="exercise"><div class="ex-num">练习27.2 · 三个目标</div><p>同一个常数交叉HR模型，累计家族史HR和累计风险比一定恒定吗？</p><details><summary>展开答案</summary><div><p>不一定。其条件事件分别是亲属此前已发病、本人累计发病；由本讲两条公式可知随u、v变化，即随年龄变化。</p></div></details></div><div class="exercise"><div class="ex-num">练习27.3 · 成员权重</div><p>4人家族与10人家族在成对复合似然中各有几对？</p><details><summary>展开答案</summary><div><p>6与45。每对等权时后者贡献7.5倍；每家庭总权重1则改变目标加权。两者均需保留家族内相关。</p></div></details></div><div class="exercise"><div class="ex-num">练习27.4 · 抽样归一化</div><p>先证者5年病例入样0.8、其他0.12，为什么不能直接最大化样本联合密度？</p><details><summary>展开答案</summary><div><p>入样密度是q(D)p(D)/[0.12+0.68P(T0≤5)]。分母随参数改变，忽略它把富集病例样本误当人口样本。稳健SE不纠正点估计偏差。</p></div></details></div><div class="exercise"><div class="ex-num">练习27.5 · 不可观察阈值</div><p>亲属70岁失访，研究75岁前痴呆状态。能记成0吗？</p><details><summary>展开答案</summary><div><p>不能，只知70岁前未观察到发病；70—75岁状态未知，需要独立删失等条件下适当的生存/CIF估计。若70岁是死亡，应按竞争事件目标处理。</p></div></details></div><div class="exercise"><div class="ex-num">练习27.6 · 公式自检</div><p>用独立生成元q(v)=−log(v)检验−vq″/q′。结果是什么？</p><details><summary>展开答案</summary><div><p>q′=−1/v、q″=1/v²，得到1。原书印刷的乘积形式不能通过这一检验。</p></div></details></div><div class="exercise"><div class="ex-num">练习27.7 · 竞争目标</div><p>CCSHR的分母是否应限定亲属最终也患痴呆？</p><details><summary>展开答案</summary><div><p>不应。它条件于亲属在指定年龄前尚无任何首次事件；不限定其未来病因，避免把未来标签作为当前风险集条件。</p></div></details></div><div class="exercise"><div class="ex-num">练习27.8 · 解释证据</div><p>早发3.81、晚发5.89且CI重叠，可以宣称晚发更具遗传性吗？</p><details><summary>展开答案</summary><div><p>不能。先需年龄关联差异的正确联合推断；即使差异成立，也是指定家族成员及CCSHR的关联差异，还不能等同遗传机制或遗传率。</p></div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文</th>
+  <th>本章含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>proband / ascertainment</td>
+  <td>先证者 / 查明与入样机制</td>
+  <td>决定家族怎样被观察到</td>
+</tr>
+<tr>
+  <td>familial aggregation</td>
+  <td>家族聚集性</td>
+  <td>共享基因与环境等的综合现象</td>
+</tr>
+<tr>
+  <td>heritability</td>
+  <td>遗传率</td>
+  <td>依赖遗传模型与目标尺度，不能由tau直接给出</td>
+</tr>
+<tr>
+  <td>marginal hazard</td>
+  <td>边际风险</td>
+  <td>对家族潜在风险边际化</td>
+</tr>
+<tr>
+  <td>cross hazard ratio</td>
+  <td>交叉风险比</td>
+  <td>精确事件年龄条件的局部关联</td>
+</tr>
+<tr>
+  <td>localized Kendall's tau</td>
+  <td>局部Kendall关联</td>
+  <td>特定最小事件年龄附近的一致性</td>
+</tr>
+<tr>
+  <td>nested copula</td>
+  <td>嵌套Copula</td>
+  <td>家系层次联合模型</td>
+</tr>
+<tr>
+  <td>pairwise composite likelihood</td>
+  <td>成对复合似然</td>
+  <td>依赖成员对贡献构成的工作目标</td>
+</tr>
+<tr>
+  <td>ascertainment correction</td>
+  <td>入样校正</td>
+  <td>按选择事件构建似然或加权</td>
+</tr>
+<tr>
+  <td>CCSHR</td>
+  <td>条件病因特异性交叉风险比</td>
+  <td>亲属指定病因事件/尚无任何首次事件</td>
+</tr>
+<tr>
+  <td>semi-competing risk</td>
+  <td>半竞争风险</td>
+  <td>死亡可阻断发病，发病不阻断死亡</td>
+</tr>
+<tr>
+  <td>joint cumulative incidence</td>
+  <td>联合累积发生概率</td>
+  <td>两名成员均于阈值前发生指定事件</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分个体回归、家族关联和遗传率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明家族为何是独立推断单元。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出成员和亲属关系的数据字段。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能处理年龄时间轴与延迟进入。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明稳健SE不校正选择偏差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出边际Cox及家族三明治。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分条件与边际回归参数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释删失Kendall比较的选择性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能从条件密度推导交叉HR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分精确年龄与既往家族史HR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能计算累计家族史风险比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用独立模型检验公式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能从Laplace变换得到Copula。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能换算Gamma方差交叉HR和tau。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明嵌套联合模型的限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能比较每对与每家庭加权。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释两阶段bootstrap需重做第一阶段。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出先证者选择密度的分母。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释年龄分箱和局部稀疏性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能辨别死亡后潜在发病年龄的假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能定义CCSHR及其分母风险条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分CIF比与交叉优势比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能完整解释本讲模拟和原书病例的局限。</li>
+</ul>
+<h2 id="原文对照与继续学习">原文对照与继续学习</h2>
+<p>依据原书第27章英文与中文译文全部正文，来源译本chapter39.html。已回查PDF纸书552、554、560页的关键公式与竞争风险定义（PDF物理555、557、563页），页码已核实。上述乘除、生成元、遗漏指数与条件方向问题同时见于PDF，讲义依据概率定义作了明确修正；没有把印刷式直接当可计算模型。作者研究实例与本讲虚构数据分开标明。</p>
+<p>下一讲：<a href="28-sample-size.html">第28章：临床试验的样本量计算</a>。从家族中“多少独立信息”转向临床试验中“需要多少事件、多少人以及多长日历时间”。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="26-joint-models.html"><span>上一章</span>26 · 纵向数据与生存数据的联合模型</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="28-sample-size.html"><span>下一章</span>28 · 临床试验的样本量计算</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

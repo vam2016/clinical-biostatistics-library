@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 章　高维模型的模型选择 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/chapters07-09.js"></script>
+<script defer src="assets/chapters10-12.js"></script>
+<script defer src="assets/chapters13-14.js"></script>
+<script defer src="assets/chapter15-data.js"></script>
+<script defer src="assets/chapters15-16.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">III · 模型选择与验证 · 第 15 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修与本章路线">先修与本章路线</a><a class="toc-l2" href="#15-1-先把-重要-说清楚">15.1 先把“重要”说清楚</a><a class="toc-l2" href="#15-2-用预测模型选择变量">15.2 用预测模型选择变量</a><a class="toc-l3" href="#选择一致性-筛选性质与神谕性质">选择一致性、筛选性质与神谕性质</a><a class="toc-l3" href="#15-2-1-惩罚方法-一份短名单为何并非真模型">15.2.1 惩罚方法：一份短名单为何并非真模型？</a><a class="toc-l3" href="#理论保证需要哪些条件">理论保证需要哪些条件？</a><a class="toc-l3" href="#调参与两阶段方法">调参与两阶段方法</a><a class="toc-l3" href="#15-2-2-单变量筛选-sis-psis与fast-sis">15.2.2 单变量筛选：SIS、PSIS与FAST-SIS</a><a class="toc-l3" href="#15-2-3-理论稀疏与实际基因名单">15.2.3 理论稀疏与实际基因名单</a><a class="toc-l3" href="#15-2-4-van-de-vijver病例-少测量有价值-机制结论另论">15.2.4 Van de Vijver病例：少测量有价值，机制结论另论</a><a class="toc-l2" href="#15-3-用假设检验选择相关变量">15.3 用假设检验选择相关变量</a><a class="toc-l3" href="#单个原假设和基本错误率">单个原假设和基本错误率</a><a class="toc-l3" href="#15-3-1-fwer控制">15.3.1 FWER控制</a><a class="toc-l3" href="#为什么闭合检验能控制错误">为什么闭合检验能控制错误？</a><a class="toc-l3" href="#15-3-2-fdr控制">15.3.2 FDR控制</a><a class="toc-l3" href="#一次fdp与重复实验fdr">一次FDP与重复实验FDR</a><a class="toc-l3" href="#15-3-3-真实发现数的同时下界">15.3.3 真实发现数的同时下界</a><a class="toc-l2" href="#15-4-背景知识-预先过滤与聚合">15.4 背景知识、预先过滤与聚合</a><a class="toc-l3" href="#临床变量先进入问题定义">临床变量先进入问题定义</a><a class="toc-l3" href="#过滤不能偷看后再改假设族">过滤不能偷看后再改假设族</a><a class="toc-l2" href="#完整r实操-把三种目标分开计算">完整R实操：把三种目标分开计算</a><a class="toc-l3" href="#预测与真实联合支持集">预测与真实联合支持集</a><a class="toc-l3" href="#抑制变量-校正p与闭合结果">抑制变量、校正P与闭合结果</a><a class="toc-l2" href="#15-5-形成合适的研究结论">15.5 形成合适的研究结论</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#练习-8题-附答案">练习（8题，附答案）</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#对照阅读与下一章">对照阅读与下一章</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">III · 模型选择与验证</div>
+      <h1>第 15 章　高维模型的模型选择</h1>
+      <p class="subtitle">区分预测名单与统计发现，贯通筛选条件、多重检验和事后子集保证。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>本讲沿原书15.1–15.5组织。它与第5章的分工是：第5章着重建立高维预测模型，本章着重判断<strong>被选中的变量能承载哪一种科学结论</strong>。学习后应能：</p>
+<ol>
+<li>区分预测变量、联合模型非零系数、边际相关变量和因果靶点。</li>
+<li>写出模型选择一致性、sure screening与oracle性质，并说明成立条件。</li>
+<li>解释稀疏性、beta-min、相关结构和调参如何影响变量名单。</li>
+<li>比较Lasso、Ridge、弹性网络、自适应/松弛Lasso和SCAD的选择目标。</li>
+<li>用反例说明单变量筛选为什么会漏掉联合预测因子。</li>
+<li>定义FWER、FDP与FDR，选择适合的错误控制目标。</li>
+<li>正确实施Bonferroni、Holm、Hochberg、Hommel、BH与BY。</li>
+<li>理解闭合检验为何能保护事后挑选的子集，并计算真实发现下界。</li>
+<li>将临床背景变量、预先过滤和基因/通路聚合纳入设计。</li>
+<li>完成可复算案例，区分优化收敛、预测表现和统计发现保证。</li>
+</ol>
+<h2 id="先修与本章路线">先修与本章路线</h2>
+<p>需要<a href="01-cox.html">第1章</a>的Cox似然与检验、<a href="05-high-dimensional.html">第5章</a>的标准化和正则化、<a href="13-model-selection.html">第13章</a>的完整流程验证，以及<a href="14-bayesian-selection.html">第14章</a>对模型空间和不确定性的认识。</p>
+<p><strong>短补充</strong>：若检验的是“只放入Xj的Cox模型中系数是否为0”，那是一个边际工作模型的问题；若拟合所有变量后的βj不为0，那是条件联合模型的问题。两套假设一般不同。多重检验只校正重复检验机会，不会把错误的单个检验、信息性删失或因果混杂自动修好。</p>
+<h2 id="15-1-先把-重要-说清楚">15.1 先把“重要”说清楚</h2>
+<p>原书由基因、SNP、探针和蛋白的高维测量出发，提出两个目标：建立测量较少的预后工具；识别与生存相关、值得继续研究的指标。它们相互联系，却不能用同一份入选名单直接作答。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>“重要”的含义</th>
+  <th>对应目标</th>
+  <th>不能直接推出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>加入后改善新患者预测</td>
+  <td>增量预测价值、测量成本</td>
+  <td>生物机制或干预作用</td>
+</tr>
+<tr>
+  <td>联合模型中βj≠0</td>
+  <td>给定其他变量后的条件关系</td>
+  <td>边际模型也显著</td>
+</tr>
+<tr>
+  <td>边际/临床调整模型有关联</td>
+  <td>明确假设下的统计发现</td>
+  <td>联合真模型支持集或因果靶点</td>
+</tr>
+<tr>
+  <td>干预该因素改变结局</td>
+  <td>因果目标与实验/识别设计</td>
+  <td>单靠Cox P值即可确认</td>
+</tr>
+</tbody>
+</table></div>
+<p>相关的一组基因可能互相替代，稀疏模型只留一个；这个模型可以好用，但没有给出其他基因不重要的证据。相反，一个边际上无关联的指标可能提供条件信息，帮助区分另一个指标中的信号与背景变化。</p>
+<p>作者把探索潜在治疗靶点与边际检验联系起来，这是<strong>筛查候选的研究建议</strong>；从关联到治疗靶点仍需要机制、混杂控制和独立实验。不能把「拒绝统计原假设」写成「已证明该基因致病」。</p>
+<h2 id="15-2-用预测模型选择变量">15.2 用预测模型选择变量</h2>
+<h3 id="选择一致性-筛选性质与神谕性质">选择一致性、筛选性质与神谕性质</h3>
+<p>设真实联合模型为</p>
+<div class="formula">$$
+\lambda(t\mid x)=\lambda_0(t)e^{x^\top\beta},\qquad
+M=\{j:\beta_j\ne0\},\quad\widehat M_n=\{j:\widehat\beta_j\ne0\}.
+$$</div>
+<p><strong>模型选择一致性</strong>要求</p>
+<div class="formula">$$
+P(\widehat M_n=M)\longrightarrow1.\tag{15.1}
+$$</div>
+<p>既不能漏真变量，也不能多收噪声。<strong>Sure screening</strong>只要求</p>
+<div class="formula">$$
+P(\widehat M_n\supseteq M)\longrightarrow1,
+$$</div>
+<p>允许留下额外候选，目标是预筛时不漏掉真信号。选全体变量当然满足包含关系，因此有意义的screening还要限制保留集合规模和后续可估性。</p>
+<p><strong>Oracle性质</strong>通常同时涉及选择一致性及非零参数达到“已知真实支持集时”的渐近分布/效率。原书用“渐近无偏”作直观说明，但它不是有限样本无偏承诺，也不保证选择后的普通Wald区间在所有弱信号附近有均匀良好的覆盖。不能把某篇定理的结论直接贴到任何软件的默认调参输出上。</p>
+<h3 id="15-2-1-惩罚方法-一份短名单为何并非真模型">15.2.1 惩罚方法：一份短名单为何并非真模型？</h3>
+<p>采用对数偏似然ℓ，Lasso为</p>
+<div class="formula">$$
+\widehat\beta=\arg\min_\beta\left\{-\ell(\beta)+\lambda\sum_{j=1}^m|\beta_j|\right\},
+$$</div>
+<p>亦可在$\sum_j|\beta_j|\le s$下最大化ℓ。两种写法在相应凸优化条件下有关联，但λ和s的数值关系依数据与解而定，不是一个通用换算常数。原书15.2.1把ℓ称作likelihood，这里应理解为<strong>对数</strong>似然，才与加性罚项一致。</p>
+<p>L1在0处不可导，能产生精确0；非负garrote则先依赖初始估计再收缩，传统OLS初始在高维不唯一，不能未经修改直接套用。Ridge采用L2二次罚项，通常不作精确选择，但通过连续收缩降低方差；弹性网络结合L1与L2，往往更能保留相关变量群。</p>
+<p>原书关于“Lasso不会选超过n项”的说法应加条件：在一般位置、唯一解等相应设计条件下，常有与设计秩有关的稀疏解界；共线、不唯一或不同惩罚模型下不能把它当成所有解的绝对规则。它也不意味着“事件数足够”或所有入选系数可无惩罚稳定重拟合。</p>
+<h3 id="理论保证需要哪些条件">理论保证需要哪些条件？</h3>
+<ol>
+<li><strong>稀疏性</strong>：真非零项相对于信息量不能太多。原书式15.2给出某类理论中的$d\le c_1\sqrt{n/\log m}$；这不是所有Cox筛选方法的普遍必要界，更不能由未知c1算出本数据的“安全变量数”。</li>
+<li><strong>信号下界beta-min</strong>：最弱非零系数必须相对于误差、维度和惩罚足够大。很弱的生物作用并不会因为被称为“真实”就可被样本可靠检出。</li>
+<li><strong>设计/信息条件</strong>：精确恢复常需不可表示条件等；screening可在某些理论中使用较弱的限制特征值条件。Cox的信息来自随时间变化的风险集，不能只查看原始相关矩阵便确认全部条件。</li>
+<li><strong>观察与模型条件</strong>：删失、协变量可预测性、函数形式、事件与随访支持等仍需成立。原书引用的不少结果来自线性模型，推广到高维生存模型需要对应定理。</li>
+</ol>
+<p>不可表示条件在线性标准化设计中的一种典型形式是</p>
+<div class="formula">$$
+\left\|\Sigma_{M^cM}\Sigma_{MM}^{-1}\operatorname{sign}(\beta_M)\right\|_\infty&lt;1.
+$$</div>
+<p>它约束噪声变量能多大程度模仿真变量的符号组合，并不是简单要求“所有两两相关都小”。这里是帮助理解的<strong>教学补充</strong>，不把该线性式当作已核验的Cox数据证书。</p>
+<h3 id="调参与两阶段方法">调参与两阶段方法</h3>
+<p>预测CV选择的λ是为预测损失服务，并不自动控制FWER/FDR或保证完整恢复M。选更大的λ往往得到更短名单，却可能漏真信号；选更小的λ往往留下更多候选，但噪声和不稳定性也会增加。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>核心做法</th>
+  <th>需要保留的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>自适应Lasso</td>
+  <td>对不同变量使用依初始估计构造的权重，如$w_j=(|\widetilde\beta_j|+\epsilon)^{-\gamma}$</td>
+  <td>初始估计漏掉/严重压低真信号时，后续可能无法恢复</td>
+</tr>
+<tr>
+  <td>松弛Lasso</td>
+  <td>先选支持集，再降低惩罚或在其中重拟合</td>
+  <td>重拟合偏倚可能减小，方差和选择不确定性仍在</td>
+</tr>
+<tr>
+  <td>SCAD</td>
+  <td>非凸罚项对大系数减轻收缩</td>
+  <td>局部解、初值、调参和理论条件都重要</td>
+</tr>
+<tr>
+  <td>弹性网络</td>
+  <td>L1稀疏与L2群体收缩结合</td>
+  <td>群效应不等于整条生物通路都被证明相关</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如SCAD对$u=|\beta|$的导数可写为λ（$u\le\lambda$）、$(a\lambda-u)/(a-1)$（$\lambda&lt;u\le a\lambda$）、0（$u&gt;a\lambda$），$a&gt;2$。它解释“大系数少受罚”的动机，不保证有限样本完全无偏。原书引用Benner等的比较：极稀疏时两阶段法接近真模型，中度稀疏时却可能过度缩小名单。这是特定模拟的发现，不是今天所有算法的普遍排名。</p>
+<h3 id="15-2-2-单变量筛选-sis-psis与fast-sis">15.2.2 单变量筛选：SIS、PSIS与FAST-SIS</h3>
+<p>PSIS先为每个变量拟合边际Cox，再按标准化强度筛选，例如</p>
+<div class="formula">$$
+\widehat M_n=\{j:\sqrt{I_j(\widehat\beta_j)}|\widehat\beta_j|\ge\gamma_n\}.
+$$</div>
+<p>这相当于使用某种边际Wald强度；它是<strong>筛选阈值</strong>，不自动是多重校正的发现阈值。FAST-SIS用生存时刻风险集中的特征偏离构造较少依赖特定模型的筛选量。典型FAST形式可理解为对$\sum_i\int\{X_{ij}-\overline X_j(t)\}dN_i(t)$作适当归一化；具体标准化和条件以所用方法为准。</p>
+<p>这些方法要让边际统计量反映联合相关性，须有相应的信号与设计条件；原书所述定理还对删失与变量的独立性作较强要求。“model-free”不表示不需要观察机制或正则条件。</p>
+<p><strong>精确反例</strong>：设$(X_1,X_2)$为标准二元正态，相关ρ，真实线性预测子$\eta=X_1-\rho X_2$。则</p>
+<div class="formula">$$
+\operatorname{Cov}(X_2,\eta)=\rho-\rho=0,
+$$</div>
+<p>而联合正态下这意味着X2与η独立。若事件时间仅通过η生成，则X2边际上与事件时间独立；可是在联合Cox中$\beta_2=-\rho\ne0$。仅按边际显著筛选会漏掉它。这里β是条件效应，不存在逻辑矛盾。</p>
+<p><div class="viz" id="c15-suppression" data-viz><div class="viz-head"><p class="viz-title">交互15.1 · 边际无信号，为什么联合模型仍需要它？</p><p class="viz-sub">正态教学机制：η=X1−ρX2。蓝线为E(η|X2)=0，橙线为固定X1=0后的η=−ρX2；画的是线性预测子，不把边际生存强行设成PH。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c15-rho">相关系数 ρ <output id="c15-rho-out">0.80</output></label><input id="c15-rho" type="range" min="0" max="0.95" step="0.05" value="0.8"></div></div><div id="c15-suppression-plot"></div><div class="viz-readout" id="c15-suppression-readout" aria-live="polite"></div></div></div>
+</p>
+<p>ISIS先少量筛选、在已选项内收缩，再对未选项作条件于当前名单的重新评价并迭代。它有机会找回抑制变量，但也带来搜索路径和不稳定性；所有迭代必须在当前训练部分内完成，不能先用全体结局筛选后再声称独立CV。</p>
+<h3 id="15-2-3-理论稀疏与实际基因名单">15.2.3 理论稀疏与实际基因名单</h3>
+<p>原书区分边际稀疏与联合稀疏，并对基因表达中的稀疏假设持怀疑态度。需要把<strong>作者的解释性论证</strong>和数学必然分开：相关变量很多，并不强迫联合β都非零。若真实机制就是$\lambda=\lambda_0e^{X_1}$，即使X2与X1高度相关，给定X1后β2仍可为0。</p>
+<p>同样，Ridge预测好、存在多份近似等效基因名单，都能提示冗余、弱信号和识别困难，却不能单独证明真实模型必定稠密。实际问题也可能根本不存在唯一、完全正确的有限PH模型；应明确自己要找的是近似预测规则还是特定模型中的支持集。</p>
+<h3 id="15-2-4-van-de-vijver病例-少测量有价值-机制结论另论">15.2.4 Van de Vijver病例：少测量有价值，机制结论另论</h3>
+<p>原书使用295名乳腺癌患者、4919个探针；以CV偏对数似然调参，报告Ridge为−476.2、Lasso为−479.5，后者只选16项。逐批删除Lasso入选项后重新拟合，删除112项时Lasso不再选变量，而剩余资料的Ridge仍有−480.7。作者据此认为名单之外仍有预测信息。</p>
+<p>这些是原书报告，<strong>本讲未重拟合该患者数据</strong>。删除过程反复使用资料、方法使用同一CV调参和比较，数值不是新外部样本的无偏性能证据，也不能从16项推导其余4903项都与结局无关。</p>
+<p><figure class="original-figure"><img src="assets/figures/ch15-prediction-comparison.jpg" alt="原书图15.1：Lasso与Ridge交叉验证5年生存预测的散点比较"><figcaption>原书图15.1，PDF文件第319页、印刷第310页。横轴Lasso、纵轴Ridge，参考线为预测相同。两套概率相近，不等于均已校准，更不证明基因名单等同于生物机制。</figcaption></figure>
+</p>
+<p>原书因探针同一测量尺度而选择不做方差标准化，认为高方差可能有生物信息。这是一项具体建模选择；同量纲也可能有噪声、批次和测量精度差异。标准化与否应在训练内规定并验证，不能把“总该标准化”或“基因表达永不标准化”当成原则。</p>
+<h2 id="15-3-用假设检验选择相关变量">15.3 用假设检验选择相关变量</h2>
+<h3 id="单个原假设和基本错误率">单个原假设和基本错误率</h3>
+<p>原书检验$H_j:\beta_j^{\rm marginal}=0$，βj来自只纳入第j项的Cox。若同时纳入临床背景，原假设相应变成“在该指定临床调整模型中，新增该指标系数为0”。Wald、得分和似然比检验渐近相关，但有限样本、少事件、分离或模型失配时P值可不同。</p>
+<p>P值小是观察证据与原假设不相容，不是原假设为真的后验概率；未拒绝也不是接受无效应。对失配的边际PH模型，普通模型方差的检验有效性需检查，不能只因用了多重校正就确认了所有P值均有效。</p>
+<p>记R为拒绝数、V为其中真原假设的个数、S为正确发现数；$R=V+S$。定义</p>
+<div class="formula">$$
+\mathrm{FDP}=\frac{V}{\max(R,1)},\qquad
+\mathrm{FWER}=P(V\ge1),\qquad
+\mathrm{FDR}=E(\mathrm{FDP}).
+$$</div>
+<p>V和S通常未知，R可见。FWER保护“不犯任何一个假阳性”的概率；FDR保护重复实验中错误比例的期望。FDR≤.05不表示本次恰有5%错误，也不表示每一个发现有95%概率为真。因为FDP≤I(V&gt;0)，FWER控制蕴含FDR控制；全体原假设都真时，两者相等。</p>
+<p>作者偏好确证时FWER、可广泛后续验证时FDR，这是合理的研究设计取向；具体目标还应看错误代价、决策及验证资源，不能笼统断言所有科学结论只有FWER才合法。</p>
+<h3 id="15-3-1-fwer控制">15.3.1 FWER控制</h3>
+<p><strong>Bonferroni</strong>在$P_j\le\alpha/m$时拒绝。只要每个真原假设P值均有效（super-uniform），</p>
+<div class="formula">$$
+P(V&gt;0)\le\sum_{j\in\mathcal T}P(P_j\le\alpha/m)
+\le m_0\alpha/m\le\alpha.
+$$</div>
+<p>不需要独立P值，相关也不破坏此证明；“不作依赖假设”仍不等于不需要有效的单个P值。</p>
+<p><strong>Holm逐步向下</strong>：升序排P值，依次比较$p_{(i)}$与$\alpha/(m-i+1)$；遇到第一次不通过即停止，只拒绝此前通过者。必须连续通过，不能跳过失败项再向后挑。校正P为</p>
+<div class="formula">$$
+p_{(i)}^{\rm Holm}=\min\{1,\max_{j\le i}(m-j+1)p_{(j)}\}.
+$$</div>
+<p>它在同样条件下至少不比Bonferroni少拒绝。</p>
+<p><strong>Hochberg逐步向上</strong>使用同样临界值，却找最后一个通过的位置j，拒绝最小的j项；通常可多拒绝，但需要额外依赖条件。<strong>Hommel</strong>则对应Simes局部检验的精确闭合，单项拒绝通常不少于Hochberg。</p>
+<p>Simes局部P值是</p>
+<div class="formula">$$
+p_I^{\rm Simes}=\min\left\{1,\min_{1\le j\le|I|}\frac{|I|p_{(j:I)}}j\right\}.
+$$</div>
+<p>它在独立和某些合适正依赖等条件下对真交集有效，不是任意相关数据均成立。对不同双侧检验和任意复杂基因相关结构，不能只看相关矩阵“多数为正”就确认条件。</p>
+<h3 id="为什么闭合检验能控制错误">为什么闭合检验能控制错误？</h3>
+<p>为每个非空集合I定义$H_I=\bigcap_{j\in I}H_j$，对每个交集用有效的水平α局部检验。闭合P值为</p>
+<div class="formula">$$
+p_I^{\rm closed}=\max_{J\supseteq I}p_J^{\rm local};
+$$</div>
+<p>只有所有包含I的交集都通过，才拒绝I。设𝒯为全部真原假设集合，任何真单项被闭合拒绝都要求真交集$H_\mathcal T$被局部拒绝，故其概率≤α。可先计算全部局部检验再作闭合判断，不必真的按书中叙述的顺序逐个运行。</p>
+<p>用Bonferroni作局部检验的单项闭合等价于Holm，用Simes作局部检验对应Hommel；快捷算法避免枚举$2^m-1$个交集。Westfall–Young类重抽方法可利用依赖结构，但需要适当交换性、单个/交集零分布及相关条件；生存资料不能无条件只打乱死亡时间而固定事件指示。</p>
+<p>原书4919探针的似然比P在α=.05时：Bonferroni203、Holm206、Hochberg206、Hommel209。Wald和得分得到不同数量，提醒我们单个检验选择与有效性同样重要；这不是各方法在所有资料中的检出数。</p>
+<h3 id="15-3-2-fdr控制">15.3.2 FDR控制</h3>
+<p><strong>BH</strong>找最大j使$p_{(j)}\le j q/m$，拒绝最小j项；若无通过者则不拒绝。原书用“Simes条件”概括其依赖要求，学习时应更精确：标准BH保证在独立或合适的PRDS等正依赖条件下成立，不能仅凭某一个全局Simes检验有效，就推断任何依赖结构下BH均控制FDR。</p>
+<p><strong>BY</strong>把q换成$q/H_m$，其中$H_m=\sum_{k=1}^m1/k$，在任意依赖且单个P有效时控制FDR。它比BH保守，但并不在每一份数据上都比Holm拒绝得多。</p>
+<p>BH校正P为 $\min\{1,\min_{j\ge i}mp_{(j)}/j\}$；BY再乘$H_m$后截1。该数是特定程序拒绝此项的最小目标水平，不是该项自身为假的概率。在一些独立等设定下BH的FDR为/界于$(m_0/m)q$；估计π0的自适应方法还需对应有效性论证，不能直接用乐观估计放大阈值。</p>
+<p>原书BH拒绝1340、BY拒绝614，明显多于FWER方法；回答的是不同错误目标。若从BH发现里再按有趣程度选一个很小子集，其FDR并不自动仍≤q；FWER的已拒绝子集则继承“不出现任何假阳性”的同时保护。</p>
+<p><div class="viz" id="c15-adjust" data-viz><div class="viz-head"><p class="viz-title">交互15.2 · 同一组P值，不同的错误目标</p><p class="viz-sub">八个教学P值：.001/.008/.009/.010/.020/.030/.040/.900，无患者数据。纵轴为−log10(P)：蓝为原始、橙为校正；绿点表示在当前水平拒绝。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c15-method">程序</label><select id="c15-method"><option value="bonferroni">Bonferroni</option><option value="holm">Holm</option><option value="hochberg">Hochberg</option><option value="hommel">Hommel</option><option value="BH" selected>BH</option><option value="BY">BY</option></select></div><div class="ctl"><label for="c15-alpha">目标水平 <output id="c15-alpha-out">0.05</output></label><input id="c15-alpha" type="range" min="0.01" max="0.15" step="0.01" value="0.05"></div></div><div id="c15-adjust-plot"></div><div class="viz-readout" id="c15-adjust-readout" aria-live="polite"></div></div></div>
+</p>
+<h3 id="一次fdp与重复实验fdr">一次FDP与重复实验FDR</h3>
+<p>本讲运行2000次独立P值教学实验：100项中10项备择P∼U(0,.005)，90项真零P∼U(0,1)，用BH q=.05。观察到平均FDP <strong>.041922</strong>，Monte Carlo标准误.001366；至少一次假阳性的比例为.367，FDP&gt;.05的比例也为.367。强备择使每次至少发现10项，但仍有不少实现的错误比例超过5%。这些并不违反FDR的期望控制。</p>
+<p><div class="viz" id="c15-fdp" data-viz><div class="viz-head"><p class="viz-title">交互15.3 · FDR≤5%，本次FDP就一定≤5%吗？</p><p class="viz-sub">上述2000次独立P值模拟的前60次，纵轴为每次实际FDP。蓝点为各次，橙点突出当前一次；绿线为全部2000次平均，灰线为q=.05。真值因教学机制而已知。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c15-draw">模拟次数索引 <output id="c15-draw-out">1</output></label><input id="c15-draw" type="range" min="1" max="60" step="1" value="1"></div></div><div id="c15-fdp-plot"></div><div class="viz-readout" id="c15-fdp-readout" aria-live="polite"></div></div></div>
+</p>
+<p>这些是独立P值模拟，没有声称等同于4919个相关基因的运行特性。真实资料不知道V，不能把R乘.05后当作已观察到的错误个数。</p>
+<h3 id="15-3-3-真实发现数的同时下界">15.3.3 真实发现数的同时下界</h3>
+<p>如果研究者想在看过结果后自己选R，Goeman–Solari的思路是先做一次闭合检验，再对<strong>所有子集</strong>同时提供错误数上界。定义</p>
+<div class="formula">$$
+t_\alpha(R)=\max\{|I|:I\subseteq R,\ H_I\text{未被闭合拒绝}\},
+$$</div>
+<p>空集提供0。于是至少以$1-\alpha$的覆盖概率，对所有R同时有</p>
+<div class="formula">$$
+|R\cap\mathcal T|\le t_\alpha(R),\qquad
+|R\cap\mathcal F|\ge|R|-t_\alpha(R).
+$$</div>
+<p>理由是：在真交集没有被错误局部拒绝的事件上，R里的全部真原假设交集不可能被闭合拒绝，因此其大小不会超过上式最大值。保护来自整个预定假设族及其有效局部检验；它不允许临时发明新检验或删除原族后重新当作从未探索。</p>
+<p><div class="viz" id="c15-closure" data-viz><div class="viz-head"><p class="viz-title">交互15.4 · 看过结果后挑子集，还能说至少几个真发现？</p><p class="viz-sub">同一八项教学P值，枚举255个交集，α=.05。蓝为子集大小，绿为同时真实发现下界；差为错误发现数上界。Simes版本需要相应依赖条件。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c15-subset">拟跟进的子集</label><select id="c15-subset"><option value="0">最小2项</option><option value="1">最小4项</option><option value="2" selected>最小6项</option><option value="3">全部8项</option><option value="4">自选第1/3/7项</option></select></div><div class="ctl"><label for="c15-local">局部检验</label><select id="c15-local"><option value="simes">Simes</option><option value="bonferroni">Bonferroni</option></select></div></div><div id="c15-closure-plot"></div><div class="viz-readout" id="c15-closure-readout" aria-live="polite"></div></div></div>
+</p>
+<p>本例Simes闭合给最小6项至少4个真发现、全部8项至少4个、自选1/3/7项至少2个；Bonferroni闭合对这些集合仅给至少1个。单项闭合P分别与R的Hommel/Holm核对一致。这是条件满足时的同时置信下界，不能指认未逐项拒绝集合中的哪几个必定为真，也不是某项的后验概率。</p>
+<p>原书报告全部4919项中真发现区间[640,4919]；最小500项为[476,500]；Lasso选的16项为[10,16]。图15.2显示这16项按边际P从小到大累积，前11项已能给10个真发现下界。这里“真发现”仍指所检验的<strong>边际原假设为假</strong>，不是联合非零系数或因果靶点。</p>
+<p><figure class="original-figure"><img src="assets/figures/ch15-true-discoveries.jpg" alt="原书图15.2：Lasso所选探针子集的真发现数同时下界"><figcaption>原书图15.2，PDF文件第327页、印刷第318页。灰柱是95%同时保证的正确拒绝数下界，白色部分是尚未由此保证的余项；并不是白色部分已证实为假阳性。</figcaption></figure>
+</p>
+<h2 id="15-4-背景知识-预先过滤与聚合">15.4 背景知识、预先过滤与聚合</h2>
+<h3 id="临床变量先进入问题定义">临床变量先进入问题定义</h3>
+<p>预测模型中可把年龄、分期等作为不惩罚项：</p>
+<div class="formula">$$
+\arg\min_{\gamma,\beta}\{-\ell(\gamma,\beta)+\lambda\sum_j|\beta_j|\}.
+$$</div>
+<p>临床γ与分子β同时估计，只对后者收缩。多重检验中，可在每个基因的原/备择模型里同时加入同一套临床协变量，再检验该基因的增量。这样避免花大成本重新测量一个仅仅代理年龄的信号；但指定“临床调整”并不保证全部混杂、非线性和删失问题已解决。</p>
+<h3 id="过滤不能偷看后再改假设族">过滤不能偷看后再改假设族</h3>
+<p>按事先生物学范围、测量可靠性或研究目标过滤，可能降低多重负担。若按同一结局的小P值筛掉大多数项，再对留下者用较小m校正，会忽略选择机会。结局无关过滤也应确认与零假设P值有效性相容，不能只因没有直接调用死亡列就一律视为安全。</p>
+<p>原书举未注释探针约占35%的例子，认为可以预先排除；这是由研究目的驱动的历史选择，未注释不等于必然无生物信息。预先过滤规则、保留项数、重复探针与注释版本应可追踪。</p>
+<p>在基因或通路层面聚合可以更贴近科学目标，但零假设也改变：检验“通路内全部无关联”与“通路平均效应为0”不同。不能平均相反方向信号后，误说整个通路不重要；也不能拿一个探针显著直接代替基因家族的完整结论。</p>
+<h2 id="完整r实操-把三种目标分开计算">完整R实操：把三种目标分开计算</h2>
+<p><a href="code/chapter-15.R">完整脚本</a>、<a href="code/highdim-tools.R">共用优化函数</a>和<a href="code/chapter-15-results.txt">实际输出</a>均可离线复算。运行环境R4.6.0、survival3.8.6；仅用自写近端梯度、<code>coxph</code>及<code>p.adjust</code>，未执行glmnet、penalized、cherry或hommel包。所有新增患者数据为<strong>教学构造</strong>。</p>
+<h3 id="预测与真实联合支持集">预测与真实联合支持集</h3>
+<p>360人中固定120人训练、240人独立测试，240个基因分为6个相关块（块内相关机制.6）；30个条件非零基因系数分别为±.08，另有不惩罚的标准化教学临床指标age，效应.35（不是以年计的真实年龄）。训练58个事件，测试131个。所有中心化/标准化仅用当前训练部分，4折CV选择λ，最终测试未用于调参。</p>
+<p>CVPL采用风险集全体减训练部分的定义：</p>
+<div class="formula">$$
+\mathrm{CVPL}(\lambda)=\sum_{k=1}^K\{\ell_D(\widehat\beta_{-k,\lambda})-\ell_{D_{-k}}(\widehat\beta_{-k,\lambda})\}.
+$$</div>
+<p>两项在同一折学到的尺度上评价；它不等于把验证者单独组成小风险集计算偏似然。优化使用负对数偏似然按拟合人数归一化的罚项约定，因此本例λ不可直接与别的软件数字比较。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th style="text-align:right">λ</th>
+  <th style="text-align:right">入选基因</th>
+  <th style="text-align:right">条件真支持中选中/漏掉</th>
+  <th style="text-align:right">选中但条件系数为0</th>
+  <th style="text-align:right">独立测试3年C</th>
+  <th style="text-align:right">3年IPCW Brier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Lasso</td>
+  <td style="text-align:right">.1</td>
+  <td style="text-align:right">17</td>
+  <td style="text-align:right">6 / 24</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">.744420</td>
+  <td style="text-align:right">.179734</td>
+</tr>
+<tr>
+  <td>Ridge</td>
+  <td style="text-align:right">.8</td>
+  <td style="text-align:right">240</td>
+  <td style="text-align:right">30 / 0</td>
+  <td style="text-align:right">210</td>
+  <td style="text-align:right">.733837</td>
+  <td style="text-align:right">.187793</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里“条件系数为0”与“边际无关联”不同；许多代理变量与非零指标相关，所以不能把这11项直接叫作多重边际检验中的假发现。Ridge保留240项也不是一个错误率控制的发现名单。一个实例中Lasso测试略好，不证明Lasso普遍胜过Ridge。</p>
+<p>所有折内KKT残差&lt;10⁻⁵，最终残差分别约8.95×10⁻⁷与4.57×10⁻⁷，说明所设凸优化问题已求到规定容差；这不证明模型正确、选择一致或预测已获外部验证。原书Van de Vijver分析与Benner模拟均未重拟合。</p>
+<h3 id="抑制变量-校正p与闭合结果">抑制变量、校正P与闭合结果</h3>
+<p>3000人正态抑制例ρ=.8：X2边际系数约−.02195、P=.3757；联合系数约−.81403，接近真值−.8。联合X1约.98476，接近真值1。它说明边际不显著与联合需要不矛盾，不用这次P值去证明已知独立性的数学机制。</p>
+<p>八项算法例在.05时，Bonferroni/Holm各拒绝1项，Hochberg/Hommel各4项，BH为7项，BY为1项；完整<a href="data/ch15-adjusted-p.csv">校正P表</a>和<a href="data/ch15-closed-bounds.csv">闭合下界表</a>可手算核对。全部255个交集均已枚举，单项闭合P与独立的<code>p.adjust</code>实现差&lt;10⁻¹²。原书4919项场景使用快捷算法，本讲没有声称枚举了$2^{4919}-1$个交集。</p>
+<h2 id="15-5-形成合适的研究结论">15.5 形成合适的研究结论</h2>
+<p>稀疏工具的价值可以是低成本预测；发现工具的价值可以是错误受控的关联候选；两者都不是自动的机制证明。报告至少交代目标原假设、临床调整、完整候选族、预处理和过滤、依赖/删失条件、调参和验证结构、错误控制类型，以及名单稳定性和未测信号的可能性。</p>
+<p>作者关于当时理论进展、软件普及和方法推荐的文字按历史背景理解。本讲的数学保证逐项附条件，不把历史“目前尚无”当成今天的研究现状。</p>
+<h2 id="易错点">易错点</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>易错判断</th>
+  <th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>稀疏名单就是全部真机制</td>
+  <td>好的近似预测规则可能遗漏信号、保留代理</td>
+</tr>
+<tr>
+  <td>相关强就必然联合不稀疏</td>
+  <td>相关与条件非零系数不是同一概念</td>
+</tr>
+<tr>
+  <td>CV调参自动控制FDR</td>
+  <td>预测损失与发现错误率是不同目标</td>
+</tr>
+<tr>
+  <td>P大证明没有生物作用</td>
+  <td>可能低功效、错误模型或边际抵消</td>
+</tr>
+<tr>
+  <td>BH发现任意子集仍有同样FDR</td>
+  <td>子集FDR不自动继承；需合适同时推断</td>
+</tr>
+<tr>
+  <td>原表“Simes”可涵盖任意相关</td>
+  <td>相应局部检验与BH需要各自有效性条件</td>
+</tr>
+<tr>
+  <td>FDR=.05表示本次5%是假的</td>
+  <td>FDR是重复实验的期望，V本次通常未知</td>
+</tr>
+<tr>
+  <td>真发现下界能指出哪些一定真</td>
+  <td>集合计数保证不必给逐项身份</td>
+</tr>
+<tr>
+  <td>只对筛出的P值再校正就够</td>
+  <td>结局驱动过滤必须保留原来的选择机会</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="练习-8题-附答案">练习（8题，附答案）</h2>
+<p><div class="exercise"><div class="ex-num">练习15.1 · 三种集合</div><p>真联合支持集M={1,2,3}，A={1,2}、B={1,2,3,4}、C={1,2,3}。哪些实现了本次screening，哪些本次精确恢复？能否从一次结果宣布渐近一致性？</p><details><summary>展开答案</summary><div>B和C包含M，C恰等于M；A漏掉3。一致性是特定数据序列与条件下概率趋于1的性质，不能由一个实现或一次好预测宣布。</div></details></div>
+<div class="exercise"><div class="ex-num">练习15.2 · 边际遗漏</div><p>标准二元正态相关ρ=.8，η=X1−.8X2，计算Cov(X2,η)。为何联合模型仍需要X2？</p><details><summary>展开答案</summary><div>Cov=.8−.8=0，正态下X2与η独立，故给定该生成机制边际与T独立。但固定X1后η随X2以−.8变化，联合系数非零。边际筛选的目标不能直接替代联合支持恢复。</div></details></div>
+<div class="exercise"><div class="ex-num">练习15.3 · FDR不保护每次FDP</div><p>某程序90%的实验FDP=0、10%的实验FDP=.4。FDR是多少？是否违反FDR≤.05？</p><details><summary>展开答案</summary><div>FDR=.1×.4=.04，未违反.05期望控制，但有10%的实验FDP高达40%。不能把FDR解释为本次FDP上限或逐个发现为真的概率。</div></details></div>
+<div class="exercise"><div class="ex-num">练习15.4 · Holm与Hochberg</div><p>用本讲8个P值、α=.05。Holm在第几项停止？Hochberg可拒绝到哪一项？</p><details><summary>展开答案</summary><div>Holm第1项.001≤.00625通过，第2项.008&gt;.05/7停止，只拒绝1项。Hochberg向上查到第4项.010≤.05/5=.010，拒绝前4项；它需要额外依赖条件，不能因拒绝多就忽略条件。</div></details></div>
+<div class="exercise"><div class="ex-num">练习15.5 · Bonferroni证明</div><p>说明为什么Bonferroni不需要各P值独立。若单个P值在真零假设下本来就偏小，校正能保证FWER吗？</p><details><summary>展开答案</summary><div>用联合界P(至少一个错)≤Σ真零P(Pj≤α/m)≤m0α/m≤α，不使用独立性。若单个P不满足相应有效性，上界失效；多重校正不能修复错误的单个检验。</div></details></div>
+<div class="exercise"><div class="ex-num">练习15.6 · 事后子集</div><p>闭合推断对所选6项给真发现区间[4,6]。能说具体前4项都真吗？能看过该下界后改选其他子集吗？</p><details><summary>展开答案</summary><div>只从该计数区间不能指出身份；逐项结论需另看单项闭合拒绝。若下界来自覆盖整个预定假设族的同时推断，可在结果后选子集并用其对应下界；不能新增未经保护的假设或检验。</div></details></div>
+<div class="exercise"><div class="ex-num">练习15.7 · 代理指标</div><p>某基因与年龄高度相关，单变量P很小；加入年龄后P变大。应如何定义后续检验和解释？</p><details><summary>展开答案</summary><div>先明确要检验边际关联还是超过年龄的增量。后者在原备择模型都纳入合理年龄函数，再检验基因项，并对预定基因族校正。P变化可能反映调整目标与相关性，不直接证明基因无生物作用或已控制全部混杂。</div></details></div>
+<div class="exercise"><div class="ex-num">练习15.8 · 优化与科学保证</div><p>Lasso KKT误差&lt;10⁻⁶、测试C=.74，是否足以证明名单正确且FDR&lt;.05？</p><details><summary>展开答案</summary><div>不够。KKT只检查所设优化问题，C检查特定验证目标的排序，支持恢复和FDR分别需要额外理论/设计与错误控制。还需考察删失、函数形式、独立验证和名单稳定性。</div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>support / sparsity pattern</td>
+  <td>支持集/稀疏模式</td>
+  <td>联合模型非零系数的下标</td>
+</tr>
+<tr>
+  <td>model selection consistency</td>
+  <td>模型选择一致性</td>
+  <td>精确恢复支持集概率趋于1</td>
+</tr>
+<tr>
+  <td>sure screening</td>
+  <td>确信筛选/保真筛选</td>
+  <td>包含全部真变量，允许额外候选</td>
+</tr>
+<tr>
+  <td>oracle property</td>
+  <td>神谕性质</td>
+  <td>选择与非零参数的特定渐近表现</td>
+</tr>
+<tr>
+  <td>beta-min condition</td>
+  <td>最小信号条件</td>
+  <td>非零系数须足够强</td>
+</tr>
+<tr>
+  <td>irrepresentable condition</td>
+  <td>不可表示条件</td>
+  <td>限制噪声模仿真变量组合</td>
+</tr>
+<tr>
+  <td>marginal association</td>
+  <td>边际关联</td>
+  <td>未给定全部联合变量时的关系</td>
+</tr>
+<tr>
+  <td>suppressor variable</td>
+  <td>抑制变量</td>
+  <td>边际弱但有条件信息的变量</td>
+</tr>
+<tr>
+  <td>family-wise error rate</td>
+  <td>族错误率</td>
+  <td>至少一次假阳性概率</td>
+</tr>
+<tr>
+  <td>false discovery proportion</td>
+  <td>错误发现比例</td>
+  <td>本次V/max(R,1)</td>
+</tr>
+<tr>
+  <td>false discovery rate</td>
+  <td>错误发现率</td>
+  <td>错误比例的重复实验期望</td>
+</tr>
+<tr>
+  <td>closed testing</td>
+  <td>闭合检验</td>
+  <td>通过全部相关超集局部检验才拒绝</td>
+</tr>
+<tr>
+  <td>simultaneous lower bound</td>
+  <td>同时下界</td>
+  <td>对所有受保护子集共同覆盖的保证</td>
+</tr>
+<tr>
+  <td>independent filtering</td>
+  <td>独立过滤</td>
+  <td>与有效检验条件相容的预先过滤</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分预测、条件支持、边际关联与因果靶点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出精确选择一致性和screening的不同定义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释oracle不是有限样本保证。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说清稀疏、beta-min及设计条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释原书稀疏界不是普遍Cox安全阈值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明Lasso、Ridge与弹性网络的名单区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释两阶段方法依赖初始筛选。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用正态抑制例说明SIS遗漏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能识别强相关不必导致联合稠密。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释原图预测相近不等于校准正确。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分FWER、FDP、FDR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出Bonferroni联合界证明。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能实施Holm与Hochberg的不同停止规则。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明Simes局部检验需要何种条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释闭合检验的错误控制机制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能正确执行BH与BY并解释校正P。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明FDR不保护任意事后子集。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能计算小例的真发现同时下界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明计数下界不能总是指认身份。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能纳入临床背景而保持检验目标明确。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能识别结局驱动过滤的机会成本。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区别基因、探针和通路层面的假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能把优化、预测与发现保证分开报告。</li>
+</ul>
+<h2 id="对照阅读与下一章">对照阅读与下一章</h2>
+<p>依据Meijer与Goeman原书第15章，中英对照 <a href="../../books-unavailable.html">chapter25.html</a>，PDF文件第310–331页、印刷第301–322页。已回查选择/筛选定义、理论条件、表15.1–15.3、Simes与闭合论证、事后真发现区间及两幅原图；重要概括的适用边界在相应段落说明。</p>
+<p>当前R接口与依赖条件核对于2026-10-20：<a href="https://stat.ethz.ch/R-manual/R-patched/RHOME/library/stats/html/p.adjust.html">官方p.adjust说明</a>。同时推断原理见<a href="https://doi.org/10.1214/11-STS356">Goeman–Solari原始论文</a>。本讲闭合例采用直接枚举，不要求安装其原书软件。</p>
+<p>下一讲：<a href="16-robustness.html">第16章比例风险回归的稳健性</a>，追问工作模型失配时，回归系数为何会随删失与随访设计改变。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="14-bayesian-selection.html"><span>上一章</span>14 · 贝叶斯模型选择</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="16-robustness.html"><span>下一章</span>16 · 比例风险回归的稳健性</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

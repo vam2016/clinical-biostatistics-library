@@ -1,0 +1,2758 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章　治疗效应的度量 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 08 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#8-1-背景-一种病有许多症状-一种药有许多效应">8.1 背景：一种病有许多症状，一种药有许多效应</a><a class="toc-l2" href="#8-2-议题">8.2 议题</a><a class="toc-l3" href="#8-2-1-加法性">8.2.1 加法性</a><a class="toc-l3" href="#交互演示-同一个-logit-效应-三种读法">交互演示：同一个 logit 效应，三种读法</a><a class="toc-l3" href="#8-2-2-个体应答">8.2.2 个体应答</a><a class="toc-l3" href="#8-2-3-临床相关性与统计学相关性">8.2.3 临床相关性与统计学相关性</a><a class="toc-l3" href="#8-2-4-将连续测量二分化">8.2.4 将连续测量二分化</a><a class="toc-l3" href="#8-2-5-趋势效应的测量">8.2.5 趋势效应的测量</a><a class="toc-l3" href="#交互演示-四种汇总测量-同一个试验">交互演示：四种汇总测量，同一个试验</a><a class="toc-l3" href="#8-2-6-混合模型用于重复测量时的一个潜在议题">8.2.6 混合模型用于重复测量时的一个潜在议题</a><a class="toc-l3" href="#8-2-7-使用替代终点">8.2.7 使用替代终点</a><a class="toc-l3" href="#8-2-8-剂量滴定">8.2.8 剂量滴定</a><a class="toc-l3" href="#8-2-9-需治数-nnt">8.2.9 需治数（NNT）</a><a class="toc-l3" href="#8-2-10-使用与解读-σ-相除型度量的问题">8.2.10 使用与解读 σ 相除型度量的问题</a><a class="toc-l3" href="#8-2-11-应答者分析与因果推断">8.2.11 应答者分析与因果推断</a><a class="toc-l2" href="#8-a-技术附录">8.A 技术附录</a><a class="toc-l3" href="#8-a-1-15-的支气管扩张">8.A.1 15% 的支气管扩张</a><a class="toc-l3" href="#8-a-2-头痛缓解的概率">8.A.2 头痛缓解的概率</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补-8-1-为什么-加法性-这个概念值得单独学">补 8.1　为什么「加法性」这个概念值得单独学</a><a class="toc-l3" href="#补-8-2-pitman-效率的完整推导">补 8.2　Pitman 效率的完整推导</a><a class="toc-l3" href="#补-8-3-为什么-条件独立-是替代终点的正确准则">补 8.3　为什么「条件独立」是替代终点的正确准则</a><a class="toc-l3" href="#补-8-4-为什么-重复测量两次-能分解方差">补 8.4　为什么「重复测量两次」能分解方差</a><a class="toc-l2" href="#案例">案例</a><a class="toc-l3" href="#案例-8-1-同一批数据-五种-效应度量">案例 8.1　同一批数据，五种「效应度量」</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 8 章　治疗效应的度量</h1>
+      <p class="subtitle">加法性、个体应答、连续变量二分化的代价、NNT 与标准化均值差，以及应答者分析的因果陷阱</p>
+    </div>
+
+    <blockquote>
+<p>原书印刷页 133–157（PDF 物理页 150–174），偏移 +17。25 页，含 1 张表、9 张图、两节技术附录。</p>
+<p>第 7 章问的是「基线怎么用」，这一章问的是<strong>「结局怎么量」</strong>。11 个小节各拆一种度量习惯：变换、个体应答、临床相关性、二分化、趋势、混合模型、替代终点、滴定、NNT、标准化均值差、应答者分析。</p>
+<p>全章的骨架可以压成一句话：<strong>「药物做了什么」和「药物把我们希望它做的事做得多好」是两件事；把前者换算成后者的每一种捷径——取百分比、二分、除以标准差、算 NNT——都会顺手塞进一个假的因果含义。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说明「加法性」是什么意思，并判断一个治疗在原始尺度上还是在某个变换尺度上具有加法性；</li>
+<li>复算表 8.1，说明为什么 $\log 1.15 \cong 0.14$，以及换成以 10 为底为什么只改数值不改现象；</li>
+<li>说明对数变换对「有绝对零点的度量」为什么在理论上特别有吸引力（Keene 1995）；</li>
+<li>用 logit 尺度解释「概率差」与「比例差」为什么随基线风险变化，并复算图 8.1 的最大值与位置；</li>
+<li>说明「变换挖掘」为什么会让结果有偏，以及预先指定变换为什么能解决这个问题；</li>
+<li>复述 FDA「15% 支气管扩张」这条要求的五个歧义，并用式 (8.A.1)–(8.A.3) 复算 55% 与 70%；</li>
+<li>说明为什么「只有 55% 的患者达标」与「100% 的患者都达标」在单次测量下无法区分；</li>
+<li>复算二分化的 Pitman 效率 $2/\pi \approx 64\%$，并说明为什么切点一偏离中位数损失就急剧放大；</li>
+<li>复算高血压那条应答定义在 95 mmHg 处的跳变，并解释它为什么与药效无关；</li>
+<li>写出 $b_1,b_2,b_3,b_4$ 四个汇总测量的权重，说明它们各自在什么情况下才估计同一个量；</li>
+<li>说明混合模型给出的 $1,-1,1$ 权重为什么不自然，以及汇总测量为什么可以作为备选分析；</li>
+<li>复述 Prentice 准则，并用 CAST 说明「相关再高也不能证明替代终点合格」；</li>
+<li>复算指数模型下 0.49 与 0.59 两个概率，并解释「10 人里 1 人受益」这句话错在哪；</li>
+<li>说明 $\sigma$ 相除型度量在随机化推断下为什么有问题，以及「分布重叠」为什么不能读成因果概率；</li>
+<li>用图 8.9 说明「观测应答」与「引起应答」的区别，以及为什么它关乎个体化医学的范围。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>反事实与效应定义</td>
+  <td>第 3 讲 3.2 节</td>
+  <td>效应 = 发生了什么 − 本会发生什么。</td>
+</tr>
+<tr>
+  <td>加法性与交互作用</td>
+  <td>第 3 讲 3.9 节</td>
+  <td>标准模型假定效应在某个尺度上与患者无关。</td>
+</tr>
+<tr>
+  <td>协方差分析与变化分值</td>
+  <td>第 7 讲 7.2.2–7.2.3 节</td>
+  <td>变化分值是基线的低效用法；ANCOVA 更优。</td>
+</tr>
+<tr>
+  <td>对数变换与百分比变化</td>
+  <td>第 7 讲 7.2.6 节</td>
+  <td>百分比变化的分母可能含治疗效应。</td>
+</tr>
+<tr>
+  <td>假设检验与 P 值</td>
+  <td>第 4 讲 4.6–4.8 节</td>
+  <td>$P$ 值不是「效应为真的概率」。</td>
+</tr>
+<tr>
+  <td>正态分布与分位数</td>
+  <td>第 4 讲 4.3 节</td>
+  <td>$\Phi$、$z$ 与标准化的基本运算。</td>
+</tr>
+<tr>
+  <td>指数分布</td>
+  <td>第 4 讲 4.5 节</td>
+  <td>密度 $\theta^{-1}e^{-y/\theta}$，分布函数 $1-e^{-t/\theta}$。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本章需要的数学</strong>：初等微积分（换元积分）、一点矩阵运算（8.2.6 的最优组合）、正态与指数分布。全部可以在纸面上推完。</p>
+<p><strong>本章需要的软件</strong>：无。<code>code/chapter-08.R</code> 只用 base R，运行环境 R 4.6.0。</p>
+<hr />
+<h2 id="8-1-背景-一种病有许多症状-一种药有许多效应">8.1 背景：一种病有许多症状，一种药有许多效应</h2>
+<p>Senn 开篇列了四条「为什么度量不简单」的理由，值得逐条记住，因为后面 11 节几乎都在展开它们：</p>
+<blockquote>
+<p>一种疾病可能有许多症状，一种治疗也可能有许多效应。某种疾病对不同个体的影响可能不同，某一治疗对不同个体的影响亦然。我们并不研究所有最终可能施用该治疗的个体，而只研究一个相当不具代表性的子集……我们希望能用在这些患者身上获得的经验，就未来的患者说些什么。尽我们所能去度量某种特定治疗做了什么，与度量它把我们希望它做的事做得多好，并不是一回事。此外，某些标准统计工具要求特定形式的度量。</p>
+</blockquote>
+<p>拆开就是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>理由</th>
+  <th>后果</th>
+  <th>对应小节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一种药有许多效应</td>
+  <td>选哪个终点本身就是价值判断</td>
+  <td>8.2.3、8.2.7</td>
+</tr>
+<tr>
+  <td>个体之间不同</td>
+  <td>「平均效应」与「个体效应」会分家</td>
+  <td>8.2.2、8.2.11</td>
+</tr>
+<tr>
+  <td>试验患者不具代表性</td>
+  <td>效应从一个风险水平换到另一个需要尺度</td>
+  <td>8.2.3、8.2.10</td>
+</tr>
+<tr>
+  <td>统计工具要求特定形式</td>
+  <td>为了套模型而改造数据，会丢信息</td>
+  <td>8.2.4、8.2.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这一章在全书的地位</strong>：它夹在第 7 章（基线）与第 9 章（亚组）之间，但真正承接的是第 3 章 3.9 节的「加法性」和第 7 章 7.2.6 节的「百分比变化」。第 10 章（多重性）、第 16 章（荟萃分析）、第 21 章（药代动力学）、第 23 章（安全性）、第 24 章（药物经济学）、第 25 章（药物基因组学）都会回来引用这里。</p>
+<p><strong>作者观点提示</strong>：本章的写法比第 7 章更尖锐。8.2.4 节把二分化称作「一种很糟、却泛滥得太过普遍的习气」，8.2.9 节说 NNT「极其误导」，8.2.10 节说 $\sigma$ 相除型度量「应当避免使用」。这些是 <strong>Senn 的个人立场</strong>，不是统计学界的统一意见——NNT 在循证医学与临床指南里仍然广泛使用，效应量在荟萃分析里几乎是唯一可行的手段。教程会在每处标出哪些是作者观点、哪些是领域共识。</p>
+<hr />
+<h2 id="8-2-议题">8.2 议题</h2>
+<h3 id="8-2-1-加法性">8.2.1 加法性</h3>
+<h4 id="两种加法性">两种加法性</h4>
+<p><strong>加法性（additivity）</strong> 的定义很朴素：<strong>治疗效应不随基线值变化</strong>。</p>
+<p>Senn 用 FEV₁ 举了两个对照的例子：</p>
+<ul>
+<li>若某种哮喘治疗在 12 小时后把 FEV₁ 提高 <strong>300 ml</strong>，无论未治疗时本会是多少——那么它在 FEV₁ 尺度上具有加法性；</li>
+<li>若它把 FEV₁ 提高 <strong>15%</strong>，那么 2000 ml 变成 2300（+300），1500 ml 变成 1725（+225），1000 ml 变成 1150（+150）——<strong>它在 FEV₁ 尺度上不具有加法性</strong>。</li>
+</ul>
+<p>第二个例子里，绝对增量随基线成比例变化，但<strong>相对增量恒定</strong>。于是：</p>
+<blockquote>
+<p>若对数据取对数，加法性便可恢复，表 8.1 对此作了说明。</p>
+</blockquote>
+<p><strong>表 8.1</strong>（原书印刷页 134）逐格如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">FEV₁ (ml) 反事实</th>
+  <th style="text-align:right">实际</th>
+  <th style="text-align:right">差</th>
+  <th style="text-align:right">log 反事实</th>
+  <th style="text-align:right">log 实际</th>
+  <th style="text-align:right">log 差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1000</td>
+  <td style="text-align:right">1150</td>
+  <td style="text-align:right">150</td>
+  <td style="text-align:right">6.91</td>
+  <td style="text-align:right">7.05</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+<tr>
+  <td style="text-align:right">1500</td>
+  <td style="text-align:right">1725</td>
+  <td style="text-align:right">225</td>
+  <td style="text-align:right">7.31</td>
+  <td style="text-align:right">7.45</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+<tr>
+  <td style="text-align:right">2000</td>
+  <td style="text-align:right">2300</td>
+  <td style="text-align:right">300</td>
+  <td style="text-align:right">7.60</td>
+  <td style="text-align:right">7.74</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>code/chapter-08.R</code> 第 1 节把这张表重算了一遍：</p>
+<pre><code>  反事实  实际     原始差 log(反) log(实) log 差  差/原
+  1000       1150       150      6.91     7.05     0.1398   0.1500
+  1500       1725       225      7.31     7.45     0.1398   0.1500
+  2000       2300       300      7.60     7.74     0.1398   0.1500
+=&gt; 原始差随基线成比例变化（150 / 225 / 300），不是常数；
+   对数差恒等于 log(1.15) = 0.1398（书上印 0.14）。
+</code></pre>
+<p><strong>三列「差」的关系</strong>：</p>
+<ul>
+<li>原始差：$150, 225, 300$ —— 与基线成正比；</li>
+<li>对数差：$0.1398, 0.1398, 0.1398$ —— 恒定；</li>
+<li>「差/原」：$0.15, 0.15, 0.15$ —— 恒定，但这是<strong>比例</strong>，不是<strong>差</strong>。</li>
+</ul>
+<p>第三列值得单说。很多人会说「15% 的效应在比例尺度上就是可加的」，严格说不对：可加的是<strong>对数</strong>，比例只是对数的线性化近似。对小效应，$\log(1+r) \approx r$；15% 时 $\log 1.15 = 0.1398$，与 $0.15$ 差 7%。效应越大，差得越多。</p>
+<h4 id="换底只改数值-不改现象">换底只改数值，不改现象</h4>
+<p>Senn 特意补了一句：</p>
+<blockquote>
+<p>若取以 10 为底的对数，对加法性这一现象并无影响，只是所观察到的差会变成 $\cong (\log_{10} e) \times 0.14 \cong 0.434 \times 0.14 \cong 0.061$。</p>
+</blockquote>
+<p>复算：</p>
+<pre><code>   以 10 为底：log10(1.15) = 0.0607；
+   而 (log10 e) x 0.14 = 0.4343 x 0.14 = 0.0608（书上印 0.061）。
+</code></pre>
+<p><strong>为什么要强调这一点</strong>：因为「换底」是初学者最常见的困惑来源。底只影响单位，不影响「差是否恒定」这个性质。就像把身高从厘米换成英寸，不会让「甲比乙高 5 厘米」变成「甲比乙高 5 英寸」——但「甲比乙高 5%」两种单位下都一样。</p>
+<p><strong>教学补充</strong>：统计学默认自然对数，因为 $e$ 让导数与积分形式最简（$\frac{d}{dx}\ln x = 1/x$）。药代动力学里 log 浓度对时间作图求半衰期、生物等效性里取对数算几何均值比，用的都是自然对数。看到文献里的「log」而未注明底数时，默认是 $\ln$。</p>
+<h4 id="为什么对数尺度更合理">为什么对数尺度更合理</h4>
+<p>Senn 的立场很明确：</p>
+<blockquote>
+<p>事实上，对大多数治疗与度量来说，假定治疗在对数尺度上具有加法性，比假定它在原始尺度上具有加法性远为合理，当然，在任一尺度上具有加法性都谈不上是必需。</p>
+</blockquote>
+<p><strong>「更合理」的理由</strong>（这是 Senn 的论证，不是定理）：</p>
+<ol>
+<li><strong>生物过程常常是乘性的</strong>。药物抑制一个酶、占据一个受体、改变一个清除率，作用的往往是<strong>速率</strong>或<strong>比例</strong>，不是绝对量。两个基线差一倍的患者，接受同样的抑制，绝对变化自然差一倍。</li>
+<li><strong>正值的度量天然适合对数</strong>。FEV₁、血压、病毒载量、抗体滴度、房价——这些量不能为负，且分布右偏。取对数后近似对称。</li>
+<li><strong>效应不会撞到零</strong>。见下一条。</li>
+</ol>
+<h4 id="keene-的论证-反变换不会为负">Keene 的论证：反变换不会为负</h4>
+<p>Senn 引 Keene（1995）：</p>
+<blockquote>
+<p>对任何有绝对零点的度量而言，对数尺度在理论上颇具吸引力，因为它有一个特点：对任一预测值施加其逆变换即反对数，所得的值不可能为负。</p>
+</blockquote>
+<p><strong>把这句话展开</strong>：</p>
+<p>假设你在原始尺度上拟合了一个线性模型，得到一个预测值 $\hat y = a + b x$。如果 $b &lt; 0$ 且 $x$ 很大，$\hat y$ 可以是负数。对 FEV₁、血压、病毒载量这些量，<strong>负数没有物理意义</strong>——你不能有 $-50$ ml 的肺活量。</p>
+<p>换成对数尺度：模型给出 $\widehat{\log y}$，反变换 $\hat y = e^{\widehat{\log y}}$。指数函数<strong>永远为正</strong>。所以无论模型外推多远，预测值都落在物理可行域内。</p>
+<p><strong>这不是小事</strong>。在剂量-反应建模、暴露-反应分析、儿科剂量外推里，「模型外推给出负值」是真实发生过的尴尬。对数尺度把这类错误从「可能」变成「不可能」。</p>
+<p><strong>代价</strong>：对数尺度上的加法性意味着原始尺度上的<strong>乘性</strong>。一个「对数上加 0.14」的效应，在 1000 ml 上是 +150，在 2000 ml 上是 +300。临床医生看到「平均提高 300 ml」时，要知道这个数字依赖于试验人群的平均基线。</p>
+<h4 id="对数变换往往提高效能">对数变换往往提高效能</h4>
+<p>Senn 给了一个经验证据：</p>
+<blockquote>
+<p>Deyoreo 与 Smith 分析来自 6 项临床试验与 3 项临床前试验的 70 个取正值的连续型度量，发现使用对数变换可把所需样本量降低约 20–35%（Deyoreo, M. and Smith, B.P. 2017）。</p>
+</blockquote>
+<p><strong>为什么变换能提高效能</strong>：因为变换改变了「噪声的结构」。若原始数据的方差随均值增大（异方差），取对数后方差近似恒定——这正是一元线性模型的前提。前提满足得越好，检验越灵敏。</p>
+<p><strong>注意一个跨章陷阱</strong>：第 7 章（印刷页 111）引的是<strong>同一篇</strong> Deyoreo &amp; Smith，但数字是 <strong>20–33%</strong>，比较对象是「协方差分析 vs 简单的基线差值」。本章的数字是 <strong>20–35%</strong>，比较对象是「对数变换 vs 不变换」。<strong>同一篇论文、两个不同的比较、两个相近但不同的区间</strong>。读文献时看到「Deyoreo &amp; Smith 说能省 20–3x%」，必须问清楚省的是哪一步。</p>
+<h4 id="logit-尺度-概率的加法性">logit 尺度：概率的加法性</h4>
+<p>Senn 接着转向二分类结局。若结局是「存活 / 未存活」，概率被限制在 $(0,1)$。在概率尺度上做加法会出事：</p>
+<blockquote>
+<p>若我们用概率尺度来做分析，就可能得出诸如「治疗使存活概率提高 0.23」这样的结论。然而，假设我们现在想把该治疗用于一类患者，而我们相信这类患者不经治疗的存活概率为 0.86，那么套用我们的治疗效应估计就会得出荒唐的结论：她的存活机会如今是 $0.86 + 0.23 = 1.09$！</p>
+</blockquote>
+<p><strong>这个例子的杀伤力在于它是算术，不是统计</strong>。概率不能超过 1，所以「概率尺度上的常数效应」这个模型在接近边界时必然崩溃。</p>
+<p>出路是换一个<strong>有界但不受 $[0,1]$ 限制</strong>的尺度。Senn 给的是 <strong>logit</strong>：</p>
+<div class="formula">$$\mathrm{logit}(p) = \log\frac{p}{1-p} = \log p - \log(1-p)$$</div>
+<p><strong>性质</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$p$</th>
+  <th style="text-align:right">logit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">0.001</td>
+  <td style="text-align:right">−6.91</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.01</td>
+  <td style="text-align:right">−4.60</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.1</td>
+  <td style="text-align:right">−2.20</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.5</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.9</td>
+  <td style="text-align:right">2.20</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.99</td>
+  <td style="text-align:right">4.60</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.999</td>
+  <td style="text-align:right">6.91</td>
+</tr>
+</tbody>
+</table></div>
+<p>logit 把 $(0,1)$ 映到 $(-\infty,+\infty)$，且<strong>反函数是 logistic 函数</strong> $\mathrm{logit}^{-1}(z) = 1/(1+e^{-z})$，永远落在 $(0,1)$ 内。</p>
+<p><strong>这就是 8.2.1 节标题「加法性」与 logit 的连接点</strong>：加法性不要求原始尺度，只要求<strong>某个</strong>尺度。概率尺度不行，logit 尺度可以。</p>
+<p>复算那个 0.86 的例子：</p>
+<pre><code>    而在 logit 尺度上：0.8855，仍在 (0,1) 内。
+    若 logit 效应真的是 1：0.9435。
+</code></pre>
+<p>若「效应 0.23」指的是 logit 尺度上的 0.23，那么 $0.86 \to 0.8855$——一个完全合理的小幅提升，不是 1.09 这种荒谬值。</p>
+<h4 id="图-8-1-同一效应-三种读法">图 8.1：同一效应，三种读法</h4>
+<p><strong>图 8.1</strong>（原书印刷页 135）画的是：假设治疗在 logit 尺度上具有加法性且效应恰好为 1，那么</p>
+<ul>
+<li><strong>概率差</strong> $p_1 - p_0$ 如何随安慰剂组概率 $p_0$ 变化；</li>
+<li><strong>比例差</strong> $(p_1-p_0)/p_0$ 如何随 $p_0$ 变化。</li>
+</ul>
+<p><code>code/chapter-08.R</code> 第 2 节复算：</p>
+<pre><code>  概率差的最大值 = 0.2449，出现在安慰剂概率 p = 0.3780
+  （原图标注：0.245 与 0.378）
+  解析解：p* = (sqrt(1+a)-1)/a，a = e-1 -&gt; p* = 0.3775
+</code></pre>
+<p><strong>解析解怎么来的</strong>：设 $a = e^{\tau}-1$（$\tau=1$ 时 $a=e-1$），则</p>
+<div class="formula">$$p_1 = \frac{e^{\tau}p_0}{1-p_0+e^{\tau}p_0} = \frac{(1+a)p_0}{1+a p_0}$$</div>
+<div class="formula">$$p_1 - p_0 = \frac{a p_0(1-p_0)}{1+a p_0}$$</div>
+<p>对 $p_0$ 求导并令其为零，得到 $p_0^* = \frac{\sqrt{1+a}-1}{a}$。代入 $a=e-1\approx 1.718$，$p_0^* = 0.3775$，最大值 $0.2449$。<strong>与图上的 0.378 和 0.245 完全对上。</strong></p>
+<p><strong>比例差为什么在左端爆炸</strong>：$p_0 \to 0$ 时，$(p_1-p_0)/p_0 \to e^{\tau}-1 = e-1 = 1.718$。也就是说，安慰剂概率极低时，治疗能把成功率提高到 2.7 倍。这就是 Senn 举的「安慰剂概率 0.1 时比例提高 1.32 倍、成功率是 2.32 倍」：</p>
+<pre><code>    安慰剂概率 0.1 -&gt; 治疗组 0.2320，比例提高 1.3197 倍，成功率是 2.3197 倍
+    安慰剂概率 0.9 -&gt; 治疗组 0.9607，比例提高 0.0675 倍，成功率是 1.0675 倍
+  （书上印 1.32 倍与 0.07）
+</code></pre>
+<p><strong>这张图要看的不是哪条曲线「对」</strong>，而是：<strong>同一个 logit 效应，在不同基线风险下，临床含义可以差 20 倍</strong>。8.2.3 节会回来处理这件事。</p>
+<h3 id="交互演示-同一个-logit-效应-三种读法">交互演示：同一个 logit 效应，三种读法</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 8.1　logit 尺度上的常数效应，在概率尺度上不是常数</p>
+    <p class="viz-sub">按原书图 8.1 重绘：治疗效应在 logit 尺度上恒为 τ，横轴是安慰剂组的成功率。蓝线是概率差，红虚线是比例差。滑块改变 τ。数据按书中公式重算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="lg-tau">logit 效应 τ <output id="lg-tau-out">1.00</output></label>
+        <input type="range" id="lg-tau" min="0.25" max="1.5" step="0.05" value="1">
+      </div>
+    </div>
+    <div id="fig-logit"></div>
+    <div class="viz-readout prose" id="read-logit"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>概率差</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>比例差</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>概率差最大处</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-logit");
+    var read = document.getElementById("read-logit");
+    var tEl = document.getElementById("lg-tau");
+    var tOut = document.getElementById("lg-tau-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var tau = +tEl.value;
+      tOut.textContent = tau.toFixed(2);
+      var pts = S.logitCurve(tau, 601);
+      var diff = pts.map(function (p) { return [p.p0, p.diff]; });
+      var rel = pts.filter(function (p) { return p.rel <= 2.0; })
+                   .map(function (p) { return [p.p0, p.rel]; });
+      var mx = S.logitMax(tau);
+
+      var chart = new S.Chart(host, {
+        height: 320, xLabel: "安慰剂组成功率", yLabel: "效应（同一尺度）",
+        xDomain: [0, 1], yDomain: [0, 2], xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      chart.setScales([0, 1], [0, 2]).axes();
+
+      chart.line(rel, { color: "var(--series-2)", width: 2, dash: "6 4" });
+      chart.line(diff, { color: "var(--series-1)", width: 2.5 });
+      chart.vline(mx.p0, { color: "var(--ink-3)", dash: "4 4" });
+      chart.dots([[mx.p0, mx.diff]], { color: "var(--series-1)", r: 4.5 });
+      chart.label(mx.p0, Math.min(1.9, mx.diff + 0.18), "最大 " + mx.diff.toFixed(3),
+        { color: "var(--series-1)", anchor: "middle" });
+      chart.label(mx.p0, 0.12, "p = " + mx.p0.toFixed(3),
+        { color: "var(--ink-3)", anchor: "middle" });
+
+      var lo = S.logitAt(tau, 0.1), hi = S.logitAt(tau, 0.9);
+      var msg = "概率差在 <b>p = " + mx.p0.toFixed(3) + "</b> 处最大，为 <b>" +
+        mx.diff.toFixed(3) + "</b>。";
+      msg += "<br>同一个 τ，在 p = 0.1 时比例提高 <b>" + lo.rel.toFixed(2) +
+        " 倍</b>（成功率是 " + (lo.p1 / lo.p0).toFixed(2) + " 倍）；";
+      msg += "在 p = 0.9 时只提高 <b>" + hi.rel.toFixed(2) + " 倍</b>。";
+      msg += "<br>红虚线在左端被截断：p 很小时比例差会超过 2，图上只画到 2。";
+      read.innerHTML = msg;
+    }
+
+    tEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>蓝线（概率差）是钟形的</strong>，峰值在 $p \approx 0.38$ 附近，两端趋于 0——这就是「效应在中间最明显」的几何来源；</li>
+<li><strong>红虚线（比例差）单调下降</strong>，从左端的 $e^{\tau}-1$ 一路降到右端的 0；</li>
+<li><strong>两条线都是同一个 logit 效应的「翻译」</strong>。没有哪条更「真」——它们回答的是不同的问题。</li>
+</ol>
+<p><strong>第三点是本章的伏笔</strong>：8.2.3 节会说，正因为「同一个效应有多种翻译」，临床试验才不能只在一种背景风险下做。</p>
+<h4 id="变换与-最大诚信">变换与「最大诚信」</h4>
+<p>Senn 接下来处理一个伦理-方法学交叉的问题：</p>
+<blockquote>
+<p>一个没有操守的试验者可能对数据试用若干种变换，对已经这样做过只字不提，而只挑选最有利者加以报告。</p>
+</blockquote>
+<p><strong>为什么这是问题</strong>：每种变换对应一次检验，挑最有利的就是<strong>多重比较</strong>——第 10 章的主题。Senn 举了 TRIPOD 指南（Collins et al. 2015）作为对照：在预后与诊断模型研究里，人们拟合大量模型却不报告，这种关切直接催生了报告规范。</p>
+<p><strong>解决办法很简单</strong>：</p>
+<blockquote>
+<p>只要申办方在方案中指明要进行的变换，这一具体议题就不难解决。</p>
+</blockquote>
+<p>预先指定（pre-specification）把「选择」从「看到结果之后」挪到「看到结果之前」，于是选择不再受结果左右。</p>
+<p><strong>Senn 立刻自己拆了一步</strong>：</p>
+<blockquote>
+<p>然而它由此引出一个进一步的议题：认为变换的选择绝不应受结果左右，并不总是完全合理。一般说来，正确的变换会更灵敏，因而检验效能更高。于是也许可以辩驳说，最好的变换就是显示最显著结果的那个变换！</p>
+</blockquote>
+<p>这句是<strong>反讽</strong>。逻辑上它成立——正确变换确实更灵敏——但操作上无法区分「因为正确所以显著」与「因为挑选所以显著」。Senn 的答案不是逻辑上的，是实践上的：</p>
+<blockquote>
+<p>我在开展临床试验时很少觉得这是个特别的困难。我多次使用过变换，并且几乎总能预先在方案中把它规定下来，一个重要原因在于：等到这个问题真正变得严重的时候，亦即到了 Ⅲ 期，某一项特定试验不过是某一特定药物的众多试验中的一项，而这种药本身又往往是某一特定适应证下试过的众多药物中的一种。</p>
+</blockquote>
+<p><strong>这段话的分量在于它给出了一个「证据预算」的论证</strong>：Ⅲ 期试验不是孤立的。要推翻一个基于大量同类试验与理论考虑的变换选择，单个试验的证据必须极强。所以实践中「坚持原定分析」很少真的吃亏。</p>
+<p><strong>两条操作建议</strong>（Senn 明确给出）：</p>
+<ol>
+<li><strong>诊断性检查应在残差上做，不在原始数据上做</strong>。理由很妙：残差是观测值减模型预测值，所以「看残差」意味着<strong>分析已经发生过了</strong>。在原始数据上挑变换，等于在分析之前就偷看了一次结果。</li>
+<li><strong>若确有不可抗力要加做分析，两个都报</strong>。原定分析已写进方案，所以两个分析都要呈现。若结论冲突，申办方必须接受监管方可能认为结果不可信——Senn 说这「很可能恰恰是一种正当而必要的困难」。</li>
+</ol>
+<p><strong>最后一段是时代观察</strong>：经济压力让分析编程在揭盲之前完成，从数据库锁定到分析初稿可能只隔几天（过去要数周）。这客观上强化了预先指定——因为<strong>根本没时间改程序</strong>。Senn 的评价是「在许多场合是有益的，却也并非没有弊病」。</p>
+<h3 id="8-2-2-个体应答">8.2.2 个体应答</h3>
+<h4 id="标准模型为什么假定加法性">标准模型为什么假定加法性</h4>
+<p>Senn 引 3.9 节，给出四条理由：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>理由</th>
+  <th>内容</th>
+  <th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>更易应用与解释</td>
+  <td>实用</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>其他条件相同，简单模型优先</td>
+  <td>奥卡姆剃刀</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>许多试验里根本无法分辨效应是否人人相同</strong></td>
+  <td>认识论</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>即便如此，假定加法性对正式分析也无害</td>
+  <td>稳健性</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 3 条是全节的核心</strong>。在一项平行组试验里，每位患者<strong>只接受一种治疗</strong>。所以你观测到的是「患者 $i$ 在治疗 $A$ 下的结局」，永远看不到「同一位患者在治疗 $B$ 下的结局」。个体效应 $Y_i(A) - Y_i(B)$ <strong>在原理上不可观测</strong>。</p>
+<p><strong>例外</strong>：交叉设计与 n-of-1 设计。这两种设计让同一位患者在不同时间接受不同治疗，于是个体效应<strong>变得可以估计</strong>——前提是携带效应可以忽略（第 17、18 章）。</p>
+<h4 id="应答者-的诱惑">「应答者」的诱惑</h4>
+<p>Senn 的批评很直接：</p>
+<blockquote>
+<p>但这似乎并不妨碍临床医生乃至某些统计学家按个体应答去过度解读标准临床试验的数据。</p>
+</blockquote>
+<p>他点出一个具体的领域：</p>
+<blockquote>
+<p>事实上，大量药物基因组学研究都是基于一个未经检验的假定开展的，即我们在临床试验中所见的「应答」变异，主要源于患者之间的遗传差异。</p>
+</blockquote>
+<p><strong>反驳只需一个思想实验</strong>：</p>
+<blockquote>
+<p>假如我们对某一患者再次施治，该患者完全可能表现出截然不同的应答。这就意味着，这一变异来源绝不可能是遗传性的。</p>
+</blockquote>
+<p>逻辑链条：遗传是固定的；若同一位患者两次治疗反应不同，则至少部分变异不是遗传的；而标准试验<strong>没有结构</strong>去区分「患者间变异」与「患者内变异」。</p>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>在临床试验中试图识别应答者与非应答者，无异于放弃试验的逻辑，把结果当作一连串独立个案研究所得来加以分析。</p>
+</blockquote>
+<p><strong>为什么这等于放弃试验逻辑</strong>：临床试验的整个设计——随机化、对照、盲法——都是为了回答「<strong>如果给这类患者用这个药，平均会怎样</strong>」。个案研究回答的是「这位患者这次好转是不是因为药」。前者是群体因果问题，后者是个体因果问题。用平行组数据回答后者，是<strong>用错了工具</strong>。</p>
+<p><strong>平行组试验能做的极限</strong>：在<strong>群体层面</strong>考察加法性。例如「女性与男性的反应是否不同」——这是第 9 章的主题。注意这仍然是<strong>群体 × 群体</strong>的比较，不是个体识别。</p>
+<h4 id="fda-的-15-支气管扩张-一条要求-五个歧义">FDA 的「15% 支气管扩张」：一条要求，五个歧义</h4>
+<p>Senn 用一个具体监管要求做案例：</p>
+<blockquote>
+<p>一种支气管扩张剂要在某一给定时间点被认定有效，其支气管扩张程度按 FEV₁ 计须达 15%。</p>
+</blockquote>
+<p>他提出五个问题：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>问题</th>
+  <th>Senn 的看法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(1)</td>
+  <td>单次给药研究还是稳态？</td>
+  <td>大概应当是<strong>稳态</strong></td>
+</tr>
+<tr>
+  <td>(2)</td>
+  <td>要证明它成立（如 CI 下限 &gt; 15%），还是仅指观测值？</td>
+  <td>CI 下限 &gt; 15% 逻辑上合理，但<strong>可能过严</strong>，会大幅推高样本量</td>
+</tr>
+<tr>
+  <td>(3)</td>
+  <td>与安慰剂比，还是与基线比？</td>
+  <td><strong>肯定</strong>与安慰剂比——哮喘患者易受暗示、受昼夜节律支配</td>
+</tr>
+<tr>
+  <td>(4)</td>
+  <td>全体均值要求，还是个体要求？</td>
+  <td>若 (4) 指向个体，则 (5) 必须是长期平均</td>
+</tr>
+<tr>
+  <td>(5)</td>
+  <td>个体层面用单次测量还是多次平均？</td>
+  <td>见下</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这五个问题不是修辞</strong>。同一条要求，按不同解读会得出完全不同的样本量与结论。Senn 说：</p>
+<blockquote>
+<p>这些问题一经提出，我们便开始意识到，这条要求并不简单明了，按其字面表述其实是含混的。</p>
+</blockquote>
+<h4 id="式-8-a-1-8-a-3-把歧义算成数字">式 (8.A.1)–(8.A.3)：把歧义算成数字</h4>
+<p>技术附录 8.A.1 给出模型。设每位患者的治疗估计值是 $n$ 次「活性 vs 安慰剂」对比的平均：</p>
+<div class="formula">$$\operatorname{var}(\hat\tau_n) = \sigma_\tau^2 + \frac{\sigma_W^2}{n} \tag{8.A.1}$$</div>
+<p>其中 $\sigma_\tau^2$ 是<strong>真治疗效应</strong>在患者间的方差，$\sigma_W^2$ 是<strong>同一位患者内单次对比</strong>的方差。</p>
+<p>于是：</p>
+<div class="formula">$$\Pr(\hat\tau_n &gt; k) = 1 - \Phi\!\left(\frac{k-\mu_\tau}{\sqrt{\sigma_\tau^2+\sigma_W^2/n}}\right) \tag{8.A.2}$$</div>
+<p>当 $n \to \infty$，$\sigma_W^2/n \to 0$：</p>
+<div class="formula">$$\Pr(\hat\tau_\infty &gt; k) = 1 - \Phi\!\left(\frac{k-\mu_\tau}{\sigma_\tau}\right) \tag{8.A.3}$$</div>
+<p><strong>这两个式子分别对应问题 (5) 的两个答案</strong>：</p>
+<ul>
+<li><strong>(8.A.2)</strong>：用单次测定（$n=1$）——这是平行组试验实际能给的东西；</li>
+<li><strong>(8.A.3)</strong>：用无限多次测定的平均——这是「长期或真实效应」。</li>
+</ul>
+<p><strong>书上的参数</strong>：$k = \log 1.15 = 0.140$，$\mu_\tau = 0.166$（对应平均效应 18%），$\sigma_\tau = 0.05$，$\sigma_W = 0.18$。</p>
+<p><code>code/chapter-08.R</code> 第 3 节：</p>
+<pre><code>  k = log(1.15) = 0.1398（书上印 0.140）
+  mu = log(1.18) = 0.1655（书上印 0.166）
+  sigma_tau = 0.05, sigma_w = 0.18
+
+  式 (8.A.3)  n -&gt; 无穷：prob(tau &gt; k) = 0.6967  -&gt; 书上印 70%
+  式 (8.A.2)  n = 1  ：prob(tau &gt; k) = 0.5548  -&gt; 书上印 55%
+  单次测定的标准差 sqrt(0.18^2+0.05^2) = 0.1868（书上印 0.19）
+</code></pre>
+<p><strong>手算核对 55%</strong>：</p>
+<div class="formula">$$z = \frac{0.1398 - 0.1655}{\sqrt{0.18^2 + 0.05^2}} = \frac{-0.0257}{0.1868} = -0.1376$$</div>
+<div class="formula">$$1 - \Phi(-0.1376) = \Phi(0.1376) = 0.5548$$</div>
+<p><strong>手算核对 70%</strong>：</p>
+<div class="formula">$$z = \frac{0.1398 - 0.1655}{0.05} = -0.514$$</div>
+<div class="formula">$$1 - \Phi(-0.514) = \Phi(0.514) = 0.6967$$</div>
+<p><strong>两个数都复现了。</strong> 但要注意一个细节：$\sqrt{0.18^2+0.05^2}$ 的精确值是 $0.1868$，书上写 $0.19$——四舍五入，没问题。用 $0.19$ 算会得到 $0.5553$，仍是 55%。</p>
+<h4 id="图-8-2-测定次数越多-表观应答率-越高">图 8.2：测定次数越多，「表观应答率」越高</h4>
+<p><strong>图 8.2</strong>（原书印刷页 138）横轴是 $n$，纵轴是「表观达到 15% 支气管扩张的患者比例」，虚线在 0.70。</p>
+<pre><code>  图 8.2 的曲线（n = 1..20）：
+    n    方差         标准差   表观应答比例
+    1    0.034900     0.1868   0.5548
+    2    0.018700     0.1367   0.5747
+    3    0.013300     0.1153   0.5883
+    5    0.008980     0.0948   0.6071
+    8    0.006550     0.0809   0.6248
+    10   0.005740     0.0758   0.6330
+    15   0.004660     0.0683   0.6470
+    20   0.004120     0.0642   0.6559
+=&gt; n 增大时表观比例从 55% 单调爬向 70% 的极限。
+   图上最后一个点（n = 20）约 0.66，虚线在 0.70。
+</code></pre>
+<p><strong>这张图的杀伤力</strong>：同一个药、同一批患者、同一个效应，只因为<strong>测量次数不同</strong>，「有多少比例的患者达标」这个数字就能从 55% 变到 66% 再到 70%。</p>
+<p><strong>Senn 的解读</strong>：</p>
+<blockquote>
+<p>这里的教训并不是说我们必须无休止地测量患者，而是说审视个体应答时必须格外小心。我的看法是：要回答「有多大比例的患者因该药而真正获得 15% 的益处」这个问题，应当引用的正确数字是 80%，它对应于长期或「真实」效应。</p>
+</blockquote>
+<h4 id="那个-80-复算不出来">那个 80%：复算不出来</h4>
+<p>Senn 说正确数字是 80%。但用他给的参数复算式 (8.A.3)，得到的是 70%。<code>code/chapter-08.R</code> 第 3 节检查了各种可能：</p>
+<pre><code>  书上接着说的「正确数字是 80%」——它对应什么参数？
+    保持 mu = 0.1655，要得到 80%，需要 sigma_tau = 0.0306（不是 0.05）
+    保持 sigma_tau = 0.05，要得到 80%，需要 mu = 0.1818，即平均效应 19.9%（不是 18%）
+    用书上的 18% 与 0.05 复算式 (8.A.3)：0.6967，即 70%。
+    反过来：若平均效应是 20%（log 1.20 = 0.1823），式 (8.A.3) 给出 0.8027。
+    =&gt; 80% 这个数在书给的参数下复算不出来；它恰好对应「平均效应 20%」。
+</code></pre>
+<p><strong>这意味着什么</strong>：书上 8.2.2 节说「平均效应 18%」，附录说 $\mu_\tau = 0.166 = \log 1.18$，两者一致；但接着说的 80% 对应的是<strong>平均效应 20%</strong>。要么书里有个未说明的参数变化（比如 18% 是「18% 的患者达标」而不是「平均效应 18%」），要么 80% 是另一次计算的残留。</p>
+<p><strong>处理方式</strong>：本讲按书给的参数复算，如实报告 70% 与 80% 的差异，不调参数去凑。这属于 <strong>原书问题记录第 1 条</strong>。</p>
+<h4 id="55-与-100-无法区分">「55% 与 100% 无法区分」</h4>
+<p>Senn 给了一个更强的论断：</p>
+<blockquote>
+<p>若患者每种药只被测量过一次，那就无从分辨每位患者治疗效应估计值的观测变异中有多少纯属「噪声」、有多少代表真实的个体治疗应答。在此情形下，「只有 55% 的患者支气管扩张充分」与「100% 的患者都充分」这两种说法将无法区分。</p>
+</blockquote>
+<p><strong>为什么</strong>：单次测量下，你看到的「效应」= 真实个体效应 + 测量噪声。两者的方差加在一起，<strong>无法分解</strong>。而「有多少比例的患者达标」完全取决于总方差。</p>
+<p><strong>换个说法</strong>：一个「人人都有 18% 效应、但测量噪声很大」的世界，和一个「只有 70% 的人有 18% 效应、测量噪声较小」的世界，可以产生<strong>完全相同</strong>的观测分布。</p>
+<p><strong>要分解它，需要重复测量</strong>。Senn 给了一个具体设计：</p>
+<blockquote>
+<p>每位患者在安慰剂上测量两次、在活性治疗上测量两次的设计，就足以回答这一问题，朴素分析则不行。</p>
+</blockquote>
+<p><strong>为什么是「两次 + 两次」</strong>：两位患者各测两次，才能把「患者间方差」与「患者内方差」分开——这是方差分解的最小设计。一次不够（噪声与真效应混在一起），三次当然更好但通常没必要。</p>
+<h4 id="骨质疏松的平行案例">骨质疏松的平行案例</h4>
+<p>Senn 引 Hassager 等（1994）：</p>
+<blockquote>
+<p>这些作者回顾了三项已发表的研究，其中对激素替代疗法的应答表面上存在相当大的差异。他们通过对测量误差影响骨矿物质含量这一效应进行细致建模，得以表明：患者-治疗交互作用远小于原先的设想、且几乎所有患者都从治疗中获益，这在情理上是站得住的。</p>
+</blockquote>
+<p><strong>这个案例的价值</strong>：它证明「表面上存在大量无应答者」可以<strong>完全是测量误差的假象</strong>。骨密度测量的误差相当大，而治疗效应相对小——于是观测到的「应答」分布被噪声撑得很宽，看起来像「有人有效、有人无效」。</p>
+<p><strong>注意</strong>：这是<strong>领域内的实证研究</strong>，不是 Senn 的个人主张。它支持 Senn 的立场，但结论来自数据，不是来自论证。</p>
+<h3 id="8-2-3-临床相关性与统计学相关性">8.2.3 临床相关性与统计学相关性</h3>
+<h4 id="冲突没有想象的大">冲突没有想象的大</h4>
+<p>Senn 的立场：</p>
+<blockquote>
+<p>我的看法是，这一表面上的冲突并不如人们有时设想的那么严重。</p>
+</blockquote>
+<p><strong>为什么</strong>：因为「临床相关性」本身依赖于背景风险，而背景风险是可以在分析之后换算的——只要你有一个加法性尺度。</p>
+<p>回到图 8.1 的两个点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">安慰剂成功率</th>
+  <th style="text-align:right">治疗组成功率</th>
+  <th style="text-align:right">比例提高</th>
+  <th style="text-align:right">成功率倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">0.1</td>
+  <td style="text-align:right">0.232</td>
+  <td style="text-align:right">1.32 倍</td>
+  <td style="text-align:right">2.32 倍</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.9</td>
+  <td style="text-align:right">0.961</td>
+  <td style="text-align:right">0.07 倍</td>
+  <td style="text-align:right">1.07 倍</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同样的 logit 效应 1，在低风险人群里是「成功率翻倍还多」，在高风险人群里是「几乎没变」。</strong> 这就是「临床相关性」的差异。</p>
+<p><strong>Senn 的论证</strong>：这个差异<strong>不构成放弃 logit 尺度的理由</strong>。理由是：</p>
+<blockquote>
+<p>我们不可能这样开展临床试验，使某一试验中招募的全部患者不仅拥有相同的背景风险水平，而且还能让我们考察一切可能的背景风险水平。于是我们被迫设法把效应从一个风险水平换算到另一个风险水平，无论在试验之内还是试验之外。若能找到一条加法性尺度，用它来做这种换算无疑是最好的办法。</p>
+</blockquote>
+<p><strong>拆解这个论证</strong>：</p>
+<ol>
+<li>一项试验只能在一个（或几个）背景风险水平上做；</li>
+<li>但决策要覆盖所有风险水平；</li>
+<li>所以要<strong>换算</strong>；</li>
+<li>换算需要「效应在不同风险水平下不变」——这正是<strong>加法性</strong>；</li>
+<li>所以加法性尺度是换算的工具，不是「忽略临床差异」的借口。</li>
+</ol>
+<p><strong>这条论证的边界</strong>：它假设<strong>存在</strong>一个加法性尺度。若治疗在 logit 上也不可加（即存在「治疗 × 背景风险」交互），换算就不成立。Senn 在 8.2.1 节已经说过「在任一尺度上具有加法性都谈不上是必需」——所以这是一个<strong>工作假设</strong>，需要检验（第 9 章）。</p>
+<h4 id="估计与预测是两件事">估计与预测是两件事</h4>
+<p>Senn 引 Lane &amp; Nelder（1982）：</p>
+<blockquote>
+<p>是坚持区分估计与预测，并认识到：虽然在简单情形下前者可能相当直接地导出后者，但更一般地说，一个数据集的分析完成之后，要预测应答可能还需要付出进一步的建模努力。</p>
+</blockquote>
+<p><strong>这句话的技术含义</strong>：</p>
+<ul>
+<li><strong>估计</strong>：这项试验里，治疗组比对照组高多少？——一个数。</li>
+<li><strong>预测</strong>：如果给一位基线风险 0.86 的患者用这个药，她的成功率会是多少？——需要把估计<strong>加上</strong>背景风险，可能还需要额外的模型。</li>
+</ul>
+<p><strong>为什么这个区分重要</strong>：很多人把「试验里效应是 X」直接读成「这位患者会得到 X」。这是把估计当预测用。在加法性尺度上，这个跳跃是合法的（因为效应不随基线变）；在其他尺度上，不合法。</p>
+<h4 id="全局决策-vs-个人决策">全局决策 vs 个人决策</h4>
+<p>Senn 给出一个我认为是全章最重要的区分：</p>
+<blockquote>
+<p>依我看来，当我们认为该试验将用于为全局性决策提供依据时，后者才是恰当的对象：今后我们对某一宽泛类型的全体患者，要么都以该治疗施治，要么都不。然而，若我们认为试验的目的在于使患者（连同其医生）能够就哪种治疗最佳作出个人决定，并且承认患者各有不同的侧重，那么本来就不存在单一具临床意义的度量，即使把它构造成其他度量的组合也不例外。</p>
+</blockquote>
+<p><strong>拆开</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>决策类型</th>
+  <th>目标</th>
+  <th>合适的度量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>全局决策</strong>（报销、指南、公共卫生）</td>
+  <td>「对这类患者整体，用还是不用」</td>
+  <td>「它把我们希望它做的事做得多好」——需要单一的、可汇总的度量</td>
+</tr>
+<tr>
+  <td><strong>个人决策</strong>（这位患者用哪个药）</td>
+  <td>「对我而言哪个最好」</td>
+  <td><strong>不存在单一度量</strong>——因为患者侧重不同（疗效 vs 副作用 vs 便利性）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>在这种情形下，依我看来，寻求加法性尺度（或为多个度量分别寻求尺度）的统计学进路最为妥当。</p>
+</blockquote>
+<p><strong>注意这句话的微妙之处</strong>：个人决策下，Senn 不是主张「造一个综合评分」，而是主张<strong>为每个度量分别找尺度</strong>，然后把选择权留给患者。这与「全局决策需要单一度量」形成对照。</p>
+<p><strong>这是作者观点，且是有争议的</strong>。药物经济学里的 QALY、患者报告结局里的复合终点，走的都是「造一个综合度量」的路。Senn 在 8.2.10 节与第 24 章会继续批评这类做法。</p>
+<h3 id="8-2-4-将连续测量二分化">8.2.4 将连续测量二分化</h3>
+<h4 id="一句不留情面的判断">一句不留情面的判断</h4>
+<blockquote>
+<p>这是一种很糟、却泛滥得太过普遍的习气。统计学家之间在这上面其实没什么可争的，然而临床医生仍然常常盼着能按某个连续型结局度量把患者分成绵羊与山羊。</p>
+</blockquote>
+<p><strong>「统计学家之间没什么可争的」</strong>——这句话说明：二分化在方法学上<strong>没有争议</strong>，它就是低效的。争议只存在于「临床习惯 vs 统计效率」之间。</p>
+<p><strong>Senn 列的三宗罪</strong>：</p>
+<ol>
+<li><strong>概念上虚妄</strong>：连续量本来没有「达标 / 未达标」的自然分界；</li>
+<li><strong>全然任意</strong>：切点选在哪里没有客观依据；</li>
+<li><strong>抛掉信息</strong>：把连续值压成一个比特。</li>
+</ol>
+<p><strong>讽刺之处</strong>：</p>
+<blockquote>
+<p>面对二分类结局时，logistic 回归或 probit 分析这类标准统计程序反倒试图重构一个连续的「原型测量」，也就是那个被假定产生二分类取值的量。</p>
+</blockquote>
+<p><strong>这句话的结构</strong>：你先花力气把连续量压成 0/1，统计学家再花力气用 logistic 回归把它「还原」成一个潜在的连续量。<strong>两步互相抵消，净损失是信息与效率。</strong></p>
+<h4 id="一条完整的信息损失链">一条完整的信息损失链</h4>
+<p>Senn 把流程拆开：</p>
+<ol>
+<li>把结局与基线比（<strong>忽略趋势效应与测量误差</strong>）；</li>
+<li>按支气管扩张是否超过 15% 标为 1 / 0；</li>
+<li>统计学家拿到二元结局，只好建二元模型；</li>
+<li>为把概率约束在 0–1，引入一个「关于某个连续却未测得的变量的容许函数」；</li>
+<li>这个函数的选择（正态 / logistic / 极值）决定用哪个链接（probit / logit / cloglog）；</li>
+<li>用广义线性模型拟合。</li>
+</ol>
+<p><strong>每一步都在丢东西</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>步骤</th>
+  <th>丢了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>趋势、测量误差的信息</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>连续量的全部幅度信息</td>
+</tr>
+<tr>
+  <td>4–5</td>
+  <td>链接函数的选择本身是任意的，且<strong>无法从数据检验</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 4–5 步值得单说</strong>：probit、logit、cloglog 在中间概率处几乎重合，只在尾部有差别。所以「选哪个链接」在大多数数据上<strong>不可识别</strong>。这意味着模型的一部分是<strong>假设</strong>，不是<strong>估计</strong>。</p>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>直接使用实际的、真实的取值，岂不是好得多！</p>
+</blockquote>
+<h4 id="pitman-效率-2-pi-approx-64">Pitman 效率：$2/\pi \approx 64\%$</h4>
+<p>Senn 给了一个经典结果：</p>
+<blockquote>
+<p>符号检验的 Pitman 渐近效率为 $2/\pi \approx 64\%$，这就是说，在其他条件相同的情况下，若按二分类而非连续度量来分析，一项试验为达到同样的检验效能，所需患者数看来要增至 $\pi/2 \approx 1.57$ 倍。</p>
+</blockquote>
+<p><strong>Pitman 效率的定义</strong>：两个检验在<strong>局部备择</strong>（效应趋于 0）下，达到同样效能所需样本量的反比。</p>
+<p><strong>为什么是 $2/\pi$</strong>：设原数据服从正态，切点取在中位数。二分类后的检验统计量是两组比例之差，其渐近方差与「原均值之差」的方差之比为 $\pi/2$。所以效率 = $2/\pi$。</p>
+<p><strong><code>code/chapter-08.R</code> 第 4 节验证</strong>：</p>
+<pre><code>  c = 0（中位数切点，两类人数相等）：0.6366
+  2/pi = 0.6366 —— 这就是「符号检验效率 64%」的来源
+</code></pre>
+<p><strong>一般切点</strong>：设切点在标准化尺度上的位置为 $c$，则</p>
+<div class="formula">$$\mathrm{ARE}(c) = \frac{\phi(c)^2}{\Phi(c)\,[1-\Phi(c)]}$$</div>
+<p><strong>推导</strong>（教学补充）：二分类后的比例 $p = \Phi(c)$，其方差 $p(1-p)$。原均值 $\mu$ 的微小变化 $\delta$ 使 $p$ 变化 $\phi(c)\delta$。所以「用比例差估计 $\delta$」的方差正比于 $p(1-p)/\phi(c)^2$，而「用均值差估计 $\delta$」的方差正比于 1。比值就是上式。</p>
+<p><strong>数值</strong>：</p>
+<pre><code>  切点    效率      需要的人数倍数
+  0.00    0.6366    1.57
+  0.25    0.6223    1.61
+  0.50    0.5810    1.72
+  0.75    0.5174    1.93
+  1.00    0.4386    2.28
+  1.50    0.2691    3.72
+  2.00    0.1311    7.63
+  2.50    0.0498    20.09
+  3.00    0.0146    68.63
+</code></pre>
+<p><strong>这张表的杀伤力</strong>：切点在 2 个标准差处（约对应「只有 2.3% 的人达标」这种极端定义），效率只剩 13%，需要 <strong>7.6 倍</strong>的样本。切点在 3 个标准差处，需要 <strong>69 倍</strong>。</p>
+<p><strong>这就是图 8.3 的钟形曲线</strong>（原书印刷页 141）：纵轴是 Pitman 效率，横轴是标准化切点，峰值 $2/\pi$ 在 $c=0$。</p>
+<p><strong>模拟核对</strong>：</p>
+<pre><code>  模拟（每组 100 人，B = 20000）：
+    二分类估计量的方差（换算回位置尺度）= 0.0313
+    均值估计量的方差                   = 0.0200
+    方差比 = 1.5642；理论 pi/2 = 1.5708
+    效率   = 0.6393；理论 2/pi = 0.6366
+</code></pre>
+<p><strong>模拟的做法</strong>：把二分类的「比例差」除以切点处的密度 $\phi(0)$，换算回位置尺度；再和直接算的均值差比方差。$B=20000$ 次后比值 1.564，理论 $\pi/2 = 1.571$——差 0.4%，在蒙特卡洛误差内。</p>
+<h4 id="这一说法大大低估了损失">「这一说法大大低估了损失」</h4>
+<p>Senn 立刻补了一刀：</p>
+<blockquote>
+<p>然而，这一说法大大低估了损失（Fedorov et al. 2009）。该效率数值所适用的情形，是选取了最优切点，而该切点会把患者分成人数相等的两类，并由它来定义这一二分类。更一般的情形由图 8.3 给出。</p>
+</blockquote>
+<p><strong>两层意思</strong>：</p>
+<ol>
+<li><strong>$2/\pi$ 是最乐观的情形</strong>——它假设你选到了最优切点，而且恰好对半分。实践中切点是按临床习惯定的（比如 15%），通常<strong>不在</strong>最优位置。</li>
+<li><strong>若二分类基于变化分值，还要再叠加一层损失</strong>——变化分值本身是基线的低效用法（第 7 章）。所以真实损失是「二分化损失 × 变化分值损失」。</li>
+</ol>
+<p><strong>部分补救</strong>：</p>
+<blockquote>
+<p>这一损失可以部分挽回：在用 logistic 回归分析二分类时把基线作为协变量纳入。然而，变换已造成某种无可补救的损害，挽回不会是完全的。</p>
+</blockquote>
+<p><strong>为什么「部分」</strong>：把基线放进 logistic 回归，相当于在<strong>二分类之后</strong>再做一次协变量调整。但二分化已经把「基线到结局的连续关系」压成了一个阈值判断，这个信息<strong>丢了就回不来</strong>。</p>
+<h4 id="高血压那条定义-不止低效-而且扭曲">高血压那条定义：不止低效，而且扭曲</h4>
+<p>Senn 举了一个具体例子（引 Goetghebeur et al. 1998）：</p>
+<blockquote>
+<p>舒张压（DBP）下降 10%，或从 ≥95 mmHg 降到 ≤90 mmHg，即算达到应答。</p>
+</blockquote>
+<p><strong>两个刺眼的例子</strong>（<code>code/chapter-08.R</code> 第 5 节）：</p>
+<pre><code>  两个刺眼的例子：
+    101 -&gt; 91：降 10 mmHg、9.9%，应答 = 否
+     95 -&gt; 90：降  5 mmHg、5.3%，应答 = 是
+</code></pre>
+<p><strong>第一个</strong>：从 101 降到 91，绝对降幅 10 mmHg（很大），相对降幅 9.9%（差 0.1% 到 10%）——<strong>不算应答</strong>。</p>
+<p><strong>第二个</strong>：从 95 降到 90，绝对降幅只有 5 mmHg，相对降幅 5.3%——<strong>算应答</strong>（因为基线 ≥ 95 且结局 ≤ 90）。</p>
+<p><strong>Senn 的评价</strong>：</p>
+<blockquote>
+<p>这显然荒谬。……它已不止于精密的损失，而是造成了真正的扭曲。</p>
+</blockquote>
+<p><strong>「扭曲」比「低效」更严重</strong>：低效只是「需要更多样本」，扭曲是「把有效的患者判成无效、把无效的判成有效」——<strong>方向性错误</strong>。</p>
+<h4 id="图-8-4-应答区域的几何">图 8.4：应答区域的几何</h4>
+<p><strong>图 8.4</strong>（原书印刷页 142）横轴基线 DBP，纵轴结局 DBP，红色区域是「应答」。</p>
+<p>边界是<strong>两条线取较高者</strong>：</p>
+<div class="formula">$$y \le \max(0.9x,\; 90 \cdot \mathbf{1}\{x \ge 95\})$$</div>
+<p><code>code/chapter-08.R</code> 逐点算：</p>
+<pre><code>  应答区域的边界（图 8.4）：
+    基线 80 ：结局 &lt;=  72.0 mmHg 即算应答
+    基线 90 ：结局 &lt;=  81.0 mmHg 即算应答
+    基线 94 ：结局 &lt;=  84.6 mmHg 即算应答
+    基线 95 ：结局 &lt;=  90.0 mmHg 即算应答
+    基线 96 ：结局 &lt;=  90.0 mmHg 即算应答
+    基线 100：结局 &lt;=  90.0 mmHg 即算应答
+    基线 105：结局 &lt;=  94.5 mmHg 即算应答
+    基线 110：结局 &lt;=  99.0 mmHg 即算应答
+    基线 120：结局 &lt;= 108.0 mmHg 即算应答
+  =&gt; 在基线 95 处边界从 85.5 跳到 90，形成图上那个台阶。
+</code></pre>
+<p><strong>看图 8.4 的红色区域</strong>：</p>
+<ul>
+<li>$x &lt; 95$：边界是 $0.9x$，一条斜率 0.9 的直线；</li>
+<li>$95 \le x \le 100$：边界是 90，一条水平线；</li>
+<li>$x &gt; 100$：边界又是 $0.9x$，斜率 0.9 的直线。</li>
+</ul>
+<p><strong>在 $x=95$ 处，边界从 85.5 跳到 90</strong>——一个 4.5 mmHg 的垂直台阶。这就是图上那个缺口。</p>
+<h4 id="图-8-5-应答概率的跳变">图 8.5：应答概率的跳变</h4>
+<p><strong>图 8.5</strong>（原书印刷页 142）把图 8.4 的定义套到一群患者上。设定：</p>
+<ul>
+<li>基线 $\sim N(100, 10^2)$；</li>
+<li>结局 $\sim N(85, 10^2)$；</li>
+<li>相关系数 $\rho = 0.7$。</li>
+</ul>
+<p><strong>条件分布</strong>：给定基线 $x$，</p>
+<div class="formula">$$Y \mid X=x \sim N\big(85 + 0.7(x-100),\; 10^2(1-0.7^2)\big)$$</div>
+<p>所以应答概率是</p>
+<div class="formula">$$\Pr(\text{应答} \mid x) = \Phi\!\left(\frac{\text{边界}(x) - [85+0.7(x-100)]}{10\sqrt{1-0.49}}\right)$$</div>
+<p><code>code/chapter-08.R</code> 第 5 节：</p>
+<pre><code>  基线   应答概率
+  90     0.6628
+  92     0.6830
+  94     0.7027
+  95     0.8830
+  96     0.8626
+  100    0.7581
+  105    0.7996
+  110    0.8365
+  =&gt; 概率总体随基线下降而下降，但在 95 处突然跳高——
+     这不是药物的可变效应，是应答定义的产物。
+</code></pre>
+<p><strong>这个结果的荒诞之处</strong>：</p>
+<ul>
+<li>基线 94 的人：应答概率 0.70；</li>
+<li>基线 95 的人：应答概率 <strong>0.88</strong>；</li>
+<li>基线 96 的人：应答概率 0.86。</li>
+</ul>
+<p><strong>只差 1 mmHg，应答概率跳了 18 个百分点。</strong> 而这 1 mmHg 的差别，在生物学上与药效毫无关系——它只是跨过了「≥95」这条人为的线。</p>
+<p><strong>Senn 的总结</strong>：</p>
+<blockquote>
+<p>这与药物任何真实的可变效应都毫不相干，纯粹是那愚蠢的应答定义导致的后果。</p>
+</blockquote>
+<p><strong>模拟核对</strong>：</p>
+<pre><code>  模拟核对（N = 2000000，窗口 ±0.1 mmHg）：
+    注意 95 处是断点：窗口跨在断点上会把两侧混在一起，所以取 94.9 与 95.1
+    基线 94.0 处：模拟 0.7020，公式 0.7027
+    基线 94.9 处：模拟 0.7128，公式 0.7113
+    基线 95.1 处：模拟 0.8815，公式 0.8811
+    基线 96.0 处：模拟 0.8632，公式 0.8626
+</code></pre>
+<p><strong>四行全部对上。</strong> 注意我在 95 处特意取了 94.9 与 95.1——若直接用「95 ± 0.1」，窗口会跨过断点，把两侧混在一起，得到 0.796 这种「介于两者之间」的无意义数。<strong>这个细节本身就是个教训</strong>：处理有断点的函数时，数值方法要小心窗口位置。</p>
+<h3 id="8-2-5-趋势效应的测量">8.2.5 趋势效应的测量</h3>
+<h4 id="从-一个数-到-一条曲线">从「一个数」到「一条曲线」</h4>
+<p>第 7 章讨论的是<strong>单个</strong>结局。当试验期间有多次测量时，选择变多了：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>说明</th>
+  <th>什么时候合适</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>逐时间点分析</strong></td>
+  <td>每个时间点独立做同一套分析</td>
+  <td>各时点都是独立的科学问题</td>
+</tr>
+<tr>
+  <td><strong>重复测量分析</strong></td>
+  <td>一次性建模</td>
+  <td>想看整体模式</td>
+</tr>
+<tr>
+  <td><strong>汇总测量</strong></td>
+  <td>先把每人的多次测量合成一个统计量，再分析</td>
+  <td>有明确的「效应形状」假设</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的重点是第三种</strong>，因为它的选择最容易被忽视。</p>
+<h4 id="三种汇总测量">三种汇总测量</h4>
+<p><strong>（1）算术平均</strong>：$b_4 = (Y_1+Y_2+Y_3+Y_4)/4$</p>
+<blockquote>
+<p>对于任何一种慢性病，如果预期治疗所提供的缓解程度是迅速出现、此后又较为稳定地维持，算术平均通常就是合适的测量。用于哮喘治疗的支气管扩张剂或许是个好例子。</p>
+</blockquote>
+<p><strong>（2）末值</strong>：$Y_4$</p>
+<p><strong>（3）趋势（斜率）</strong>：$b_1 = (2Y_4+Y_3-Y_1-2Y_0)/10$</p>
+<p>Senn 用骨质疏松举例：</p>
+<blockquote>
+<p>在一项为期 12 个月、每 3 个月测量一次的试验中，把 3、6、9、12 个月各次应答取平均，（实际上）是在估计 $7\frac{1}{2}$ 个月时的治疗效应，而该效应可能在 12 个月时才最大。</p>
+</blockquote>
+<p><strong>这句话要展开</strong>：</p>
+<p>若效应随时间<strong>线性增长</strong>，$E[Y_t] = \alpha + \beta t$，那么四次测量的平均</p>
+<div class="formula">$$\frac{1}{4}\sum_{t=1}^{4}(\alpha+\beta t) = \alpha + \beta \cdot \frac{1+2+3+4}{4} = \alpha + 2.5\beta$$</div>
+<p><strong>$t=2.5$ 对应 7.5 个月</strong>（因为 $t=1$ 是 3 个月，$t=4$ 是 12 个月）。所以均值估计的是 <strong>7.5 个月时的效应</strong>，不是 12 个月的。</p>
+<p><strong>若效应在 12 个月时最大</strong>，均值就<strong>低估</strong>了最终效应——低估多少取决于增长形状。</p>
+<h4 id="斜率的权重-回归就是加权和">斜率的权重：回归就是加权和</h4>
+<p>Senn 强调：</p>
+<blockquote>
+<p>尽管回归看起来是一种复杂的统计程序，斜率的估计说到底不过是观测结局的一个加权和。</p>
+</blockquote>
+<p><strong>把 $b_1$ 展开</strong>：</p>
+<div class="formula">$$b_1 = \frac{2Y_4 + Y_3 - Y_1 - 2Y_0}{10} = -0.2Y_0 - 0.1Y_1 + 0\cdot Y_2 + 0.1Y_3 + 0.2Y_4$$</div>
+<p><strong>权重</strong>：$(-0.2, -0.1, 0, 0.1, 0.2)$。</p>
+<p><strong>验证</strong>：<code>code/chapter-08.R</code> 第 6 节用一个具体例子：</p>
+<pre><code>  一个具体例子：Y = (2.0, 2.3, 2.5, 2.7, 2.9)
+    OLS 斜率（含基线）   = 0.2200
+    b1                  = 0.2200   （与 OLS 斜率相同）
+    b2                  = 0.6200
+    b3 = 4 b2           = 2.4800
+    b4（均值）           = 2.6000
+</code></pre>
+<p><strong>$b_1$ 与 OLS 斜率相同</strong>——这不是巧合。当 $t = 0,1,2,3,4$ 等间距时，OLS 斜率的公式就是</p>
+<div class="formula">$$\hat\beta = \frac{\sum (t_i-\bar t)(Y_i-\bar Y)}{\sum (t_i-\bar t)^2}$$</div>
+<p>而 $\sum(t_i-\bar t)^2 = 10$，$\sum (t_i-\bar t)Y_i = -2Y_0 - Y_1 + 0\cdot Y_2 + Y_3 + 2Y_4$。除以 10 就是 $b_1$。</p>
+<p><strong>所以「回归」在这里没有神秘之处</strong>——它就是一组固定权重的加权和。</p>
+<h4 id="b_1-与-b_2-的协方差分析等价">$b_1$ 与 $b_2$ 的协方差分析等价</h4>
+<p>Senn 给了一个漂亮的结果：</p>
+<blockquote>
+<p>如果基线终究要用，它就应该在协方差分析中被纳入拟合。结果表明，这与对测量值 $b_2 = (2Y_4+Y_3-Y_1)/10$ 做协方差分析在形式上是等价的。</p>
+</blockquote>
+<p><strong>为什么</strong>：</p>
+<div class="formula">$$b_1 = b_2 - 0.2Y_0$$</div>
+<p>而 $Y_0$ 已经在协方差分析的模型里（作为协变量）。所以「用 $b_1$ 做 ANCOVA」与「用 $b_2$ 做 ANCOVA」是<strong>同一个模型</strong>——两者的差只是 $Y_0$ 的倍数，而 $Y_0$ 已经在模型里，它的系数会被吸收掉，不改变治疗效应的估计。</p>
+<p><strong>验证</strong>（<code>code/chapter-08.R</code> 第 6 节模拟）：</p>
+<pre><code>  （a）效应线性增长，12 个月时达 0.4：
+    估计量            均值     标准差
+    b1 (含基线的斜率) 0.1005     0.0178
+    b2 (不含基线)    0.1005     0.0178
+    b3 (年化速率)    0.4019     0.0713
+    Y4 (末值)          0.4036     0.0792
+    b4 (全程均值)    0.2532     0.0599
+</code></pre>
+<p><strong>$b_1$ 与 $b_2$ 的均值、标准差完全相同</strong>——到四位小数。这就是「形式上等价」的数值体现。</p>
+<h4 id="b_3-年化速率">$b_3$：年化速率</h4>
+<div class="formula">$$b_3 = 4b_2 = \frac{4Y_4+2Y_3-2Y_1}{5} = 0.8Y_4 + 0.4Y_3 - 0.4Y_1$$</div>
+<p><strong>权重</strong>：$(0, -0.4, 0, 0.4, 0.8)$。</p>
+<p>Senn 的解释：</p>
+<blockquote>
+<p>就统计显著性而言，对于假定保持不变的速率，年速率与每 3 个月速率之间实际上没有差别，只有一个四倍的换算因子。</p>
+</blockquote>
+<p><strong>「就显著性而言没有差别」</strong>：乘以常数不改变 $t$ 统计量（分子分母同乘 4）。但<strong>估计值的解释</strong>变了：$b_2$ 是「每 3 个月变化多少」，$b_3$ 是「每年变化多少」。</p>
+<p><strong>平滑的解读</strong>：</p>
+<blockquote>
+<p>对末次测量值取 $4/5$，加上倒数第二次测量值的 $2/5$，再减去首次治疗后测量值的 $2/5$。</p>
+</blockquote>
+<p><strong>这是一个「外推」</strong>：用 9 个月与 6 个月的数据，把 12 个月的趋势<strong>推</strong>到「一年」的位置。若趋势真的是线性的，这个外推恰好无偏；若不是，就有偏。</p>
+<h4 id="什么时候-b_3-好-什么时候坏">什么时候 $b_3$ 好，什么时候坏</h4>
+<p>Senn 给了一个清晰的对照：</p>
+<p><strong>情形 (a)：效应线性增长</strong></p>
+<pre><code>  （a）效应线性增长，12 个月时达 0.4：
+    b3 (年化速率)    0.4019     0.0713
+    Y4 (末值)          0.4036     0.0792
+</code></pre>
+<p><strong>$b_3$ 与 $Y_4$ 都估到 0.4，但 $b_3$ 的标准差更小</strong>（0.071 vs 0.079）。这就是「平滑」的收益：用上了中间时点的信息。</p>
+<p><strong>情形 (b)：效应恒定</strong></p>
+<pre><code>  （b）效应从一开始就恒定 0.4：
+    b3 (年化速率)    0.3219     0.0713
+    Y4 (末值)          0.4036     0.0792
+    b4 (全程均值)    0.4032     0.0599
+</code></pre>
+<p><strong>$b_3$ 只估到 0.322 = 0.4 × 4/5</strong>——<strong>系统性低估 20%</strong>。因为 $b_3$ 的权重是 $(0, -0.4, 0, 0.4, 0.8)$，当效应恒定时：</p>
+<div class="formula">$$0\cdot 0 + (-0.4)\cdot 0.4 + 0\cdot 0.4 + 0.4\cdot 0.4 + 0.8\cdot 0.4 = -0.16 + 0.16 + 0.32 = 0.32$$</div>
+<p><strong>这正是 Senn 说的</strong>：</p>
+<blockquote>
+<p>如果治疗效应并不随时间增长，这样做就不是好事。……$b_3$ 只估计出治疗效应的 $4/5$，代价却是掺进了大量无关的噪声。</p>
+</blockquote>
+<p><strong>此时正确的选择是 $b_4$（全程均值）</strong>：均值 0.403，标准差 0.060——<strong>比 $b_3$ 和 $Y_4$ 都更准也更稳</strong>。</p>
+<h4 id="末值-均值与趋势可以估计同一件事">「末值、均值与趋势可以估计同一件事」</h4>
+<p>Senn 的总结：</p>
+<blockquote>
+<p>尽管末值、均值与趋势看似是对很不相同的东西的估计，却存在这样一些情形，在其中它们可以被看作对同一件事的估计。</p>
+</blockquote>
+<p><strong>三种情形</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>效应的形状</th>
+  <th>最优汇总测量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>线性增长</td>
+  <td>斜率（$b_3$）或末值（$Y_4$），斜率更稳</td>
+</tr>
+<tr>
+  <td>恒定</td>
+  <td>均值（$b_4$）</td>
+</tr>
+<tr>
+  <td>快速起效、平台维持</td>
+  <td>均值（$b_4$）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键</strong>：选择<strong>必须在看到数据之前</strong>做，依据是<strong>背景知识</strong>（这个病、这个药的效应大概是什么形状）。</p>
+<h4 id="为什么不能看个体时间图来选">为什么不能看个体时间图来选</h4>
+<p>Senn 反驳 Matthews 等（1990）：</p>
+<blockquote>
+<p>检视给定患者的个体时间图，未必是确定该用哪种汇总测量形式的恰当途径。</p>
+</blockquote>
+<p><strong>两个理由</strong>：</p>
+<ol>
+<li><strong>噪声可能掩盖信号</strong>。个体的时间序列噪声很大，看不出系统效应的形状。</li>
+<li><strong>要提取的信号只是与治疗效应有关的那部分</strong>。个体时间图里混着「所有患者都有的长期趋势」（secular trend），这个趋势与治疗无关，却会主导图形。</li>
+</ol>
+<p><strong>Senn 的替代方案</strong>：</p>
+<blockquote>
+<p>通常在每个时间点独立地拟合一个标准线性模型，就能识别出合适的汇总测量。</p>
+</blockquote>
+<p><strong>为什么这样对</strong>：每个时间点独立拟合，得到的是<strong>组间差</strong>随时间的曲线。这条曲线<strong>滤掉了</strong>个体噪声与共同的长期趋势，只留下治疗效应。看它的形状，就能选汇总测量。</p>
+<h4 id="过原点的回归-一个折中">过原点的回归：一个折中</h4>
+<p>Senn 给了一个有趣的选择：</p>
+<blockquote>
+<p>在拟合均值与用普通最小二乘拟合趋势之间取一个折中，是拟合一条通过原点的回归。当它针对基线作出调整时，（就我们的例子而言）相当于使用组合式 $Y_1+2Y_2+3Y_3+4Y_4$。</p>
+</blockquote>
+<p><strong>为什么有意思</strong>：</p>
+<blockquote>
+<p>与常规的斜率估计不同，这个统计量有一个有趣的性质：受治疗影响的取值没有一个以负号进入。</p>
+</blockquote>
+<p><strong>对比权重</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>统计量</th>
+  <th style="text-align:right">$Y_1$</th>
+  <th style="text-align:right">$Y_2$</th>
+  <th style="text-align:right">$Y_3$</th>
+  <th style="text-align:right">$Y_4$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$b_1$（斜率）</td>
+  <td style="text-align:right">−0.1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">+0.1</td>
+  <td style="text-align:right">+0.2</td>
+</tr>
+<tr>
+  <td>$b_3$（年化）</td>
+  <td style="text-align:right">−0.4</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">+0.4</td>
+  <td style="text-align:right">+0.8</td>
+</tr>
+<tr>
+  <td>过原点回归</td>
+  <td style="text-align:right">+1</td>
+  <td style="text-align:right">+2</td>
+  <td style="text-align:right">+3</td>
+  <td style="text-align:right">+4</td>
+</tr>
+<tr>
+  <td>$b_4$（均值）</td>
+  <td style="text-align:right">+0.25</td>
+  <td style="text-align:right">+0.25</td>
+  <td style="text-align:right">+0.25</td>
+  <td style="text-align:right">+0.25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>过原点回归的权重全为正</strong>——所以它既像斜率（权重递增），又像均值（不出现负号）。Senn 说它可以看作「两者之间的某种折中」。</p>
+<p><strong>什么时候用它</strong>：当你不确定效应是「恒定」还是「线性增长」，但又不想让早期时点的负权重放大噪声时。</p>
+<h3 id="交互演示-四种汇总测量-同一个试验">交互演示：四种汇总测量，同一个试验</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 8.2　效应形状决定该用哪种汇总测量</p>
+    <p class="viz-sub">按 8.2.5 节的权重合成三种汇总测量（趋势、末值、均值），再各自做协方差分析。滑块控制「效应是恒定还是线性增长」。教学构造的模拟数据，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="sm-g">效应形状：<output id="sm-g-out">线性增长</output></label>
+        <input type="range" id="sm-g" min="0" max="1" step="0.05" value="1">
+      </div>
+      <div class="ctl">
+        <label for="sm-n">每组人数 <output id="sm-n-out">60</output></label>
+        <input type="range" id="sm-n" min="20" max="200" step="10" value="60">
+      </div>
+    </div>
+    <div id="fig-sm"></div>
+    <div class="viz-readout prose" id="read-sm"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>趋势（斜率）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>末值</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>全程均值</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>真实效应</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-sm");
+    var read = document.getElementById("read-sm");
+    var gEl = document.getElementById("sm-g");
+    var nEl = document.getElementById("sm-n");
+    var gOut = document.getElementById("sm-g-out");
+    var nOut = document.getElementById("sm-n-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function summarise(d) {
+      var n = d.trt.length, b3 = [], b4 = [], y4 = [];
+      for (var i = 0; i < n; i++) {
+        b3.push((4 * d.Y[i][4] + 2 * d.Y[i][3] - 2 * d.Y[i][1]) / 5);
+        b4.push((d.Y[i][1] + d.Y[i][2] + d.Y[i][3] + d.Y[i][4]) / 4);
+        y4.push(d.Y[i][4]);
+      }
+      function est(v) {
+        var y = v, X = d.trt.map(function (g, i) { return [1, g, d.Y[i][0]]; });
+        var f = S.ols(y, X);
+        return f ? { b: f.beta[1], se: f.se[1] } : { b: NaN, se: NaN };
+      }
+      return { slope: est(b3), final: est(y4), mean: est(b4) };
+    }
+
+    function trial(nArm, g, rep) {
+      var rng = S.mulberry32(8801 + Math.round(g * 100) * 7 + nArm * 13 + rep * 7919);
+      var trt = [], Y = [];
+      for (var i = 0; i < 2 * nArm; i++) {
+        var t = i < nArm ? 0 : 1;
+        var u = S.rnorm(rng);
+        var row = [2 + u + 0.3 * S.rnorm(rng)];
+        for (var k = 1; k <= 4; k++) {
+          var eff = 0.4 * g * k / 4 + 0.4 * (1 - g);
+          row.push(2 + u + eff * t + 0.3 * S.rnorm(rng));
+        }
+        trt.push(t); Y.push(row);
+      }
+      return { trt: trt, Y: Y };
+    }
+
+    function draw() {
+      var g = +gEl.value, nArm = +nEl.value;
+      gOut.textContent = g > 0.85 ? "线性增长" : (g < 0.15 ? "恒定" : "介于两者之间（" + g.toFixed(2) + "）");
+      nOut.textContent = nArm;
+
+      var reps = 120, acc = { slope: [], final: [], mean: [] };
+      for (var r = 0; r < reps; r++) {
+        var s = summarise(trial(nArm, g, r));
+        acc.slope.push(s.slope); acc.final.push(s.final); acc.mean.push(s.mean);
+      }
+      function stats(a) {
+        var m = a.reduce(function (x, q) { return x + q.b; }, 0) / a.length;
+        var v = a.reduce(function (x, q) { return x + (q.b - m) * (q.b - m); }, 0) / (a.length - 1);
+        return { mean: m, sd: Math.sqrt(v) };
+      }
+      var S1 = stats(acc.slope), S2 = stats(acc.final), S3 = stats(acc.mean);
+
+      var chart = new S.Chart(host, {
+        height: 300, xLabel: "估计值（ml 或 每 3 个月）", yLabel: "",
+        xDomain: [0.05, 0.75], yDomain: [0, 4], xTicks: 6, yTickValues: [],
+        margin: { top: 16, right: 24, bottom: 44, left: 24 },
+        xFormat: function (v) { return v.toFixed(1); },
+      });
+      chart.setScales([0.05, 0.75], [0, 4]).axes();
+      chart.vline(0.4, { color: "var(--ink-3)", dash: "4 4", label: "真实效应 0.4" });
+      chart.errorBar(S1.mean, S1.mean - 1.96 * S1.sd, S1.mean + 1.96 * S1.sd, 3.0, { color: "var(--series-1)" });
+      chart.errorBar(S2.mean, S2.mean - 1.96 * S2.sd, S2.mean + 1.96 * S2.sd, 2.0, { color: "var(--series-2)" });
+      chart.errorBar(S3.mean, S3.mean - 1.96 * S3.sd, S3.mean + 1.96 * S3.sd, 1.0, { color: "var(--series-3)" });
+      chart.label(0.06, 3.0, "趋势 " + S1.mean.toFixed(3), { color: "var(--series-1)", dy: -10 });
+      chart.label(0.06, 2.0, "末值 " + S2.mean.toFixed(3), { color: "var(--series-2)", dy: -10 });
+      chart.label(0.06, 1.0, "均值 " + S3.mean.toFixed(3), { color: "var(--series-3)", dy: -10 });
+
+      var msg = "120 次模拟的估计值（均值 ± 1.96 SD）：";
+      msg += "<br>趋势 <b>" + S1.mean.toFixed(3) + "</b>（SD " + S1.sd.toFixed(3) + "）；";
+      msg += "末值 <b>" + S2.mean.toFixed(3) + "</b>（SD " + S2.sd.toFixed(3) + "）；";
+      msg += "均值 <b>" + S3.mean.toFixed(3) + "</b>（SD " + S3.sd.toFixed(3) + "）。";
+      if (g > 0.85) {
+        msg += "<br><b>线性增长</b>：趋势与末值都无偏，但趋势的 SD 更小——中间时点提供了信息。";
+      } else if (g < 0.15) {
+        msg += "<br><b>效应恒定</b>：趋势系统性低估到 0.4 × 4/5 = 0.32，均值才无偏且最稳。";
+      } else {
+        msg += "<br>介于两者之间时，趋势的偏倚与它的精度收益在拉锯。";
+      }
+      read.innerHTML = msg;
+    }
+
+    gEl.addEventListener("input", draw);
+    nEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>滑块在最右（线性增长）</strong>：趋势与末值都落在 0.4 上，但趋势的区间更窄；</li>
+<li><strong>滑块在最左（效应恒定）</strong>：趋势稳定地落在 0.32 附近——<strong>系统性偏倚</strong>，不是随机波动；</li>
+<li><strong>无论哪种情形，均值都不偏</strong>（在恒定情形下还最稳），但它在增长情形下<strong>低估</strong>到 0.25。</li>
+</ol>
+<p><strong>第三点是关键</strong>：没有哪个汇总测量在所有情形下都最优。选择必须基于<strong>对效应形状的先验判断</strong>——这就是 Senn 说「背景知识在这里会有帮助」的意思。</p>
+<h3 id="8-2-6-混合模型用于重复测量时的一个潜在议题">8.2.6 混合模型用于重复测量时的一个潜在议题</h3>
+<h4 id="混合模型的兴起">混合模型的兴起</h4>
+<p>Senn 承认：</p>
+<blockquote>
+<p>自本书第一版以来，混合模型的做法急剧增长，这在很大程度上得益于计算方面的进展。</p>
+</blockquote>
+<p>他引 Brown &amp; Prescott 的《Mixed Models in Medicine》（1999, 2006, 2014），说它「给出了详尽的建议」。</p>
+<p><strong>但 Senn 的立场是有保留的</strong>：</p>
+<blockquote>
+<p>汇总测量法在分析之前先按某种加权方案把各次测量合并起来，因而未必是以最有效的方式合并它们。</p>
+</blockquote>
+<p><strong>注意这句话的方向</strong>：Senn 不是说汇总测量<strong>更有效</strong>，而是说混合模型<strong>可能</strong>更有效——但它的有效性依赖于模型假设。</p>
+<h4 id="一个具体的算例">一个具体的算例</h4>
+<p>Senn 的设定：</p>
+<ul>
+<li>三次等间距测量，无缺失；</li>
+<li>治疗效应在观察期内<strong>恒定</strong>；</li>
+<li>朴素组合：权重 $1/3, 1/3, 1/3$；</li>
+<li>混合模型：利用相关结构找<strong>有效</strong>组合。</li>
+</ul>
+<p><strong>相关系数结构</strong>：</p>
+<ul>
+<li>相邻观测之间：$r_1 = 0.8$；</li>
+<li>第一次与最后一次：$r_2 = 0.4$。</li>
+</ul>
+<p><strong>协方差矩阵</strong>：</p>
+<div class="formula">$$S = \begin{pmatrix} 1 &amp; 0.8 &amp; 0.4 \\ 0.8 &amp; 1 &amp; 0.8 \\ 0.4 &amp; 0.8 &amp; 1 \end{pmatrix}$$</div>
+<p><strong>最优线性组合</strong>：在约束 $\sum w_i = 1$ 下最小化 $w^\top S w$。拉格朗日解是 $w \propto S^{-1}\mathbf{1}$，再归一化。</p>
+<p><code>code/chapter-08.R</code> 第 7 节：</p>
+<pre><code>  相关系数：相邻 0.8，首末 0.4；方差都相同
+  朴素组合权重        (0.333, 0.333, 0.333)
+  最优组合权重        (1.000, -1.000, 1.000)  &lt;- 形如 1, -1, 1
+  朴素组合方差        0.7778
+  最优组合方差        0.6000
+  比值                1.2963  -&gt; 朴素组合高约 30%
+</code></pre>
+<p><strong>手算核对</strong>：</p>
+<p><strong>朴素组合</strong>：</p>
+<div class="formula">$$w^\top S w = \frac{1}{9}\left[3 + 2(0.8) + 2(0.8) + 2(0.4)\right] = \frac{1}{9}(3 + 1.6 + 1.6 + 0.8) = \frac{7}{9} = 0.7778$$</div>
+<p><strong>最优组合</strong> $w = (1, -1, 1)$：</p>
+<div class="formula">$$w^\top S w = 1\cdot 1 + 1\cdot 1 + 1\cdot 1 + 2(1)(-1)(0.8) + 2(1)(1)(0.4) + 2(-1)(1)(0.8)$$</div>
+<div class="formula">$$= 3 - 1.6 + 0.8 - 1.6 = 0.6$$</div>
+<p><strong>比值</strong>：$0.7778/0.6 = 1.296$——朴素组合的方差高约 30%。<strong>与书上印的 30% 对上。</strong></p>
+<h4 id="为什么-1-1-1-令人不安">为什么 $1,-1,1$ 令人不安</h4>
+<p>Senn 的评价：</p>
+<blockquote>
+<p>从某个角度看，这说明了混合模型法的优效性。然而，在这个具体场合，结果是有些令人不安的。把第一次就诊与最后一次就诊的取值加在一起，再减去中间那次就诊的取值，以此作为判断治疗疗效的办法，似乎颇为不自然。这需要对所用的模型抱有很大的信念。</p>
+</blockquote>
+<p><strong>为什么 $1,-1,1$ 会赢</strong>：</p>
+<ul>
+<li>相邻相关 0.8（高），首末相关 0.4（低）；</li>
+<li>相减<strong>相邻</strong>两项能抵消掉大部分共同变异；</li>
+<li>相加<strong>首末</strong>两项，因为它们的相关低，和的方差相对小。</li>
+</ul>
+<p><strong>数学上正确，直觉上荒谬</strong>：如果治疗效应恒定，那么三次测量的<strong>任何</strong>加权和（权重和为 1）都无偏。$1,-1,1$ 之所以方差最小，纯粹是因为它恰好匹配了这个相关结构。</p>
+<p><strong>风险</strong>：如果相关结构估计错了（比如首末相关其实是 0.7 而不是 0.4），$1,-1,1$ 可能比朴素组合<strong>更差</strong>。这就是「对模型抱有很大信念」的意思。</p>
+<h4 id="癫痫数据的例子">癫痫数据的例子</h4>
+<p>Senn 引 Thall &amp; Vail（1990）的数据——改编自 Leppik 等（1987）的抗癫痫药试验，四个周期的癫痫发作次数：</p>
+<blockquote>
+<p>在这份改编后的示例中，若干患者被分配到两种抗癫痫药之一，并记录了四个周期中每个周期的癫痫发作次数。汇总测量法会十分自然地使用四个周期的合计。于是，两种药是否成功将由癫痫发作的总次数来判定。然而，如果我们使用某种混合非线性模型（也许是泊松回归与某种相关结构的某种组合），很可能就不会使用这样简单的合计，而会给出四个取值的某种更复杂的组合。甚至不能排除（虽然可能性不大）其中某个周期的合计会以相反的符号出现，那就会令人不安。</p>
+</blockquote>
+<p><strong>这个例子的价值</strong>：它把「抽象的相关结构」落到一个<strong>具体的临床终点</strong>上。如果混合模型给出的权重里，某个周期的发作次数<strong>带负号</strong>，那就意味着「这个周期发作越多，说明药越好」——<strong>临床上荒谬</strong>。</p>
+<h4 id="混合模型的边界">混合模型的边界</h4>
+<blockquote>
+<p>这里的议题不只是简单与复杂之间的取舍。……其中的教训是：使用某些类型的混合模型时可能需要谨慎，并仔细思量正在发生的是什么。汇总测量法可以作为一种有用的备选分析。</p>
+</blockquote>
+<p><strong>注意「备选」而不是「首选」</strong>：Senn 在 7.2.9 节说过「采用更复杂的模型可以获益良多」，这里他说的是<strong>结局之间关系</strong>的建模（不是结局与基线之间）。所以他不是反模型，而是主张：<strong>模型的权重必须能用临床语言解释</strong>。</p>
+<p><strong>「备选分析」的实际含义</strong>：主分析用混合模型，敏感性分析用汇总测量；或者反过来。若两者结论一致，信心更强；若不一致，要解释为什么。</p>
+<h3 id="8-2-7-使用替代终点">8.2.7 使用替代终点</h3>
+<h4 id="支票与现金">支票与现金</h4>
+<p>Senn 给了一个漂亮的比喻：</p>
+<blockquote>
+<p>替代终点与治疗终点之间的差别，就像支票与现金之间的差别。支票往往可以更早拿到，但当然了，它可能遭退票。</p>
+</blockquote>
+<p><strong>拆解</strong>：</p>
+<ul>
+<li><strong>现金</strong>（真终点）：骨折率、死亡率、中风率——直接就是患者关心的东西；</li>
+<li><strong>支票</strong>（替代终点）：骨密度、CD4 计数、血压——<strong>承诺</strong>会兑现成真终点，但可能不兑现。</li>
+</ul>
+<p><strong>常见的替代终点</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>疾病</th>
+  <th>替代终点</th>
+  <th>真终点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>骨质疏松</td>
+  <td>骨密度（BMD）</td>
+  <td>骨折率</td>
+</tr>
+<tr>
+  <td>艾滋病</td>
+  <td>CD4 计数</td>
+  <td>死亡率</td>
+</tr>
+<tr>
+  <td>心血管</td>
+  <td>血压、LDL</td>
+  <td>心梗、中风</td>
+</tr>
+<tr>
+  <td>肿瘤</td>
+  <td>无进展生存（PFS）</td>
+  <td>总生存（OS）</td>
+</tr>
+<tr>
+  <td>糖尿病</td>
+  <td>HbA1c</td>
+  <td>微血管并发症</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="好处与坏处">好处与坏处</h4>
+<p><strong>好处</strong>：</p>
+<blockquote>
+<p>我们有理由指望，用比真终点更少的功夫就获得疗效的提示。</p>
+</blockquote>
+<ul>
+<li>更早（骨折要几年，骨密度几个月）；</li>
+<li>更便宜（样本量小）；</li>
+<li>更少伦理问题（不用等到患者死亡）。</li>
+</ul>
+<p><strong>坏处</strong>：</p>
+<blockquote>
+<p>我们可能在治疗的疗效上自欺欺人。</p>
+</blockquote>
+<p><strong>Senn 的具体例子</strong>：</p>
+<blockquote>
+<p>骨密度流失会使骨骼变弱，并使骨折风险上升。然而，如果一种治疗以增加骨密度为代价，反而损害骨骼的构造，它对骨折率实际上可能产生有害的作用。</p>
+</blockquote>
+<p><strong>这个例子的结构</strong>：</p>
+<ol>
+<li>骨密度 ↑ → 骨折风险 ↓（观察性事实）；</li>
+<li>但治疗可能<strong>通过改变骨结构</strong>来增加密度；</li>
+<li>而结构改变可能<strong>同时</strong>让骨头更脆；</li>
+<li>净效应：密度上升，骨折率也上升。</li>
+</ol>
+<p><strong>关键洞察</strong>：</p>
+<blockquote>
+<p>这类例子意味着一种替代指标的恰当与否可能取决于治疗。</p>
+</blockquote>
+<p><strong>这句话是全节的枢纽</strong>。它意味着：<strong>替代终点不是终点的固有属性，而是「治疗-终点」配对的属性</strong>。</p>
+<p><strong>监管的回应</strong>：</p>
+<blockquote>
+<p>FDA 1994 年发布的骨质疏松症指南草案就反映了这一点：它要求双膦酸盐提供骨折研究，却对激素替代疗法接受了骨密度。</p>
+</blockquote>
+<p><strong>为什么区别对待</strong>：HRT 与双膦酸盐<strong>作用机制不同</strong>。对 HRT，骨密度与骨折率的关系有充分证据；对双膦酸盐（当时），没有。所以同一个替代终点，在两种药上的「可信度」不同。</p>
+<h4 id="prentice-准则">Prentice 准则</h4>
+<p>Senn 引 Prentice（1989）——这是替代终点领域最重要的论文：</p>
+<blockquote>
+<p>一个终点与另一个终点高度相关，并不能证明它就是恰当的替代终点。关于替代终点必须问的关键问题是这个：「知道了替代终点的取值，是否使所给治疗的信息对于预测真结局而言变得无关紧要？」</p>
+</blockquote>
+<p><strong>把这句话形式化</strong>（教学补充）：</p>
+<p>设 $T$ 是真终点，$S$ 是替代终点，$Z$ 是治疗分配。Prentice 准则要求：</p>
+<div class="formula">$$T \perp Z \mid S$$</div>
+<p>即<strong>给定 $S$ 后，$T$ 与 $Z$ 条件独立</strong>。</p>
+<p><strong>直觉</strong>：如果 $S$ 捕捉了治疗对 $T$ 的<strong>全部</strong>效应，那么知道 $S$ 之后，治疗分配 $Z$ 就不再提供关于 $T$ 的额外信息。</p>
+<p><strong>这个准则的严苛之处</strong>：它要求<strong>完全</strong>中介。实践中很少完全满足，所以通常用「比例被解释」这样的近似指标。</p>
+<h4 id="图-8-6-与图-8-7-合格与不合格">图 8.6 与图 8.7：合格与不合格</h4>
+<p><strong>图 8.6</strong>（原书印刷页 147）：合格的替代终点。</p>
+<ul>
+<li>实验组的 $S$ 高于对照组；</li>
+<li>实验组的 $T$ 也高于对照组；</li>
+<li>两组的点云<strong>平行上移</strong>。</li>
+</ul>
+<p><strong>图 8.7</strong>（原书印刷页 147）：不合格的替代终点。</p>
+<ul>
+<li>实验组的 $S$ <strong>高于</strong>对照组；</li>
+<li>但实验组的 $T$ <strong>低于</strong>对照组；</li>
+<li>两组的点云<strong>交叉</strong>。</li>
+</ul>
+<p><strong>Senn 的解读</strong>：</p>
+<blockquote>
+<p>图 8.7 展示的情形是，尽管实验组的替代结局高于对照组，治疗结局却恰恰相反。强相关并没有让这个替代终点成为治疗反应的预测指标。</p>
+</blockquote>
+<p><strong>为什么相关高还不够</strong>：因为相关是<strong>个体层面</strong>的（$S$ 与 $T$ 在人与人之间一起变），而替代终点要回答的是<strong>组间层面</strong>的问题（治疗对 $T$ 的效应是否通过 $S$ 传递）。<strong>这两个问题可以有不同的答案。</strong></p>
+<h4 id="数值演示-两个-dag">数值演示：两个 DAG</h4>
+<p><code>code/chapter-08.R</code> 第 8 节构造了两个情形：</p>
+<pre><code>  情形 A：corr(S, T) = 0.774
+    不调整 S：治疗系数 0.4977 (SE 0.0355)
+    调整 S  ：治疗系数 0.1549 (SE 0.0234)
+    治疗效应被 S 解释掉的比例 = 68.9%
+
+  情形 B：corr(S, T) = 0.748
+    不调整 S：治疗系数 0.4675 (SE 0.0361)
+    调整 S  ：治疗系数 0.4967 (SE 0.0232)
+    治疗效应被 S 解释掉的比例 = -6.3%
+</code></pre>
+<p><strong>构造方式</strong>（教学构造）：</p>
+<ul>
+<li><strong>情形 A</strong>：$S = U + \varepsilon_S + 0.5Z$，$T = U + \varepsilon_T + 0.5Z$。治疗<strong>同时</strong>作用于 $S$ 与 $T$，通过共同因素 $U$ 关联。</li>
+<li><strong>情形 B</strong>：$S = U + \varepsilon_S$，$T = U + \varepsilon_T + 0.5Z$。治疗<strong>只</strong>作用于 $T$，$S$ 只是相关的旁观者。</li>
+</ul>
+<p><strong>结果</strong>：</p>
+<ul>
+<li>两个情形的 $S$–$T$ 相关<strong>几乎相同</strong>（0.774 vs 0.748）；</li>
+<li>但调整 $S$ 后，A 的治疗效应<strong>掉了 69%</strong>，B 的<strong>几乎没变</strong>（甚至是 −6%，模拟噪声）。</li>
+</ul>
+<p><strong>这正是 Prentice 准则的数值版</strong>：问的不是「$S$ 与 $T$ 相关多高」，而是「给定 $S$ 后，治疗还有没有信息」。</p>
+<h4 id="给猫系铃">给猫系铃</h4>
+<p>Senn 用了一个寓言：</p>
+<blockquote>
+<p>老鼠们决定，只要在猫的脖子上系上一只铃铛，猫就可以变得无害；于是那只会在老鼠毫无察觉时悄悄爬近的可恶的猫，其难题只是被换成了同样困难的另一桩——找出一只敢于悄悄爬近猫的老鼠。</p>
+</blockquote>
+<p><strong>对应到替代终点</strong>：</p>
+<blockquote>
+<p>要证明这些终点是恰当的，你必须开展这类终点本应让你得以避免的那种试验。</p>
+</blockquote>
+<p><strong>这是一个真正的两难</strong>：</p>
+<ul>
+<li>要<strong>证明</strong> $S$ 合格，需要同时测 $S$ 与 $T$ 的试验；</li>
+<li>但如果能测 $T$，$S$ 就<strong>多余</strong>了；</li>
+<li>所以替代终点的价值只在「<strong>还不能</strong>测 $T$」时才存在——而这恰恰是<strong>无法验证</strong>它的时候。</li>
+</ul>
+<p><strong>Senn 的辩证</strong>：</p>
+<blockquote>
+<p>有人或许会说，这恰恰表明使用替代终点这整件事多么没有根基，因而索性根本不该使用它们；但这本身又引出问题。在某些适应证中，它会急剧增加我们必须研究的患者数量，而有些人会认为这在伦理上站不住脚。</p>
+</blockquote>
+<p><strong>然后是那个尖锐的问题</strong>：</p>
+<blockquote>
+<p>我们也许无法证明对替代终点的有益作用终会转化为真正的益处，可假如我们强烈地相信它会转化，那么在我们如今相信某一治疗较差之后，还是否有理由继续把患者随机分配到该治疗？另一方面，如果单凭相信就足以证明治疗选择的正当，那谁还需要证据，而谁的相信又算可被接受？</p>
+</blockquote>
+<p><strong>这段话没有给答案</strong>。Senn 把它作为一个<strong>真正的伦理-认识论困境</strong>呈现——这与他在别处的风格不同（通常他会给出明确立场）。</p>
+<h4 id="cast-替代终点最惨烈的失败">CAST：替代终点最惨烈的失败</h4>
+<p>Senn 引 Fleming（1996）：</p>
+<blockquote>
+<p>在讨论替代终点时，Fleming 提请注意心律失常抑制试验（CAST）这一案例，该试验把 encainide 和 flecainide 与安慰剂相比较。这些药物在抑制心律失常方面极为有益，这一点早已确凿无疑。然而，令许多心脏病学家大为惊讶的是，CAST 显示这些药物使死亡率增至三倍。</p>
+</blockquote>
+<p><strong>CAST 的事实</strong>（领域共识，非 Senn 个人观点）：</p>
+<ul>
+<li>设计：心肌梗死后患者，随机分配至 encainide / flecainide / 安慰剂；</li>
+<li>替代终点：室性早搏（PVC）抑制——药物<strong>非常有效</strong>；</li>
+<li>真终点：死亡率——药物使死亡率<strong>增至约 3 倍</strong>；</li>
+<li>结果：试验提前终止（1989 年）。</li>
+</ul>
+<p><strong>规模</strong>：</p>
+<blockquote>
+<p>由于每年有 200 000 名美国人因这一严重病症接受这两种药的治疗，单在美国，每年就必然有成千上万例死亡由其使用造成。</p>
+</blockquote>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>这个例子支持了某些人为随机化临床试验所作的辩白：在选择的伦理上，单凭相信是不够的；需要的是知识。</p>
+</blockquote>
+<p><strong>这句话的分量</strong>：CAST 不只是「一个失败的替代终点」，它是<strong>随机化临床试验必要性的论据</strong>。如果当时只做替代终点试验就批准，死亡人数会持续累积。</p>
+<h4 id="肿瘤领域的现状">肿瘤领域的现状</h4>
+<p>Senn 引 Kemp &amp; Prasad（2017）：</p>
+<blockquote>
+<p>他们指出，近年来在肿瘤中以无进展生存代替总生存的做法似乎愈发常见。</p>
+</blockquote>
+<p><strong>为什么值得警惕</strong>：PFS 与 OS 的相关在有些瘤种高（如某些血液肿瘤），在有些瘤种低（如免疫治疗，因为 PFS 的获益可能不转化为 OS）。<strong>「越来越常用」不等于「越来越可靠」</strong>。</p>
+<p><strong>监管视角</strong>：Senn 引 IQWiG（2011）的报告作为德国监管机构的立场。</p>
+<p><strong>这一段的性质</strong>：这是<strong>领域内的持续争论</strong>，不是已解决的问题。Senn 站在「更谨慎」的一边。</p>
+<h3 id="8-2-8-剂量滴定">8.2.8 剂量滴定</h3>
+<h4 id="滴定本身就是一种测量">滴定本身就是一种测量</h4>
+<p>有些终点靠<strong>滴定</strong>得到：</p>
+<ul>
+<li>心绞痛：让患者运动，直到出现<strong>给定程度的疼痛</strong>；</li>
+<li>哮喘：确定引发 FEV₁ 下降 <strong>20%</strong> 所需的乙酰甲胆碱剂量。</li>
+</ul>
+<p><strong>这类测量的共同结构</strong>：测量的是「<strong>需要多少刺激才能达到某个反应阈值</strong>」。剂量越大，说明患者越「耐受」；剂量越小，说明越「敏感」。</p>
+<h4 id="滴定会毁掉其他测量">滴定会毁掉其他测量</h4>
+<p>Senn 的判断很硬：</p>
+<blockquote>
+<p>常常被忽略的一点是，滴定这一过程会毁掉其他测量的意义。正如酸一旦被碱中和，再去测它的 pH 就毫无意义，临床试验中一旦做过滴定，再去采集其他测量就极其误导人。</p>
+</blockquote>
+<p><strong>「酸碱中和」这个类比</strong>要展开：</p>
+<ul>
+<li>未中和的酸，pH 反映它<strong>本来</strong>的酸性；</li>
+<li>中和之后，pH 反映的是「你加了多少碱」——<strong>你自己的操作</strong>，不是样品本来的性质。</li>
+</ul>
+<p><strong>临床试验里的对应</strong>：</p>
+<ul>
+<li>未滴定：疼痛程度反映患者的<strong>病情</strong>；</li>
+<li>滴定之后：疼痛程度反映「你让他运动到哪一步」——<strong>你的操作</strong>。</li>
+</ul>
+<p><strong>所以</strong>：</p>
+<blockquote>
+<p>一旦做过运动试验滴定或乙酰甲胆碱激发滴定，再以疼痛或 FEV₁ 作为心绞痛或哮喘的结局度量就没有多大意义。</p>
+</blockquote>
+<h4 id="重复滴定-两组从第二次起就不平衡">重复滴定：两组从第二次起就不平衡</h4>
+<p>Senn 给了一个具体场景：</p>
+<blockquote>
+<p>考虑这样的情形：在一项哮喘的 β-受体激动剂单剂量试验中，重复进行滴定的组胺激发，用以考察时间进程。比方说，每隔四小时做一次激发，共做三次。</p>
+</blockquote>
+<p><strong>问题的机制</strong>：</p>
+<ol>
+<li>第一次激发：两组起点相同；</li>
+<li>若治疗有效，<strong>活性组</strong>需要<strong>更多</strong>组胺才能让 FEV₁ 降 20%；</li>
+<li>于是第一次激发结束时，活性组<strong>接受的组胺总量更多</strong>；</li>
+<li>从这一刻起，<strong>两组在「累积组胺暴露」上不再平衡</strong>；</li>
+<li>第二次、第三次激发的结果，混入了「累积暴露不同」的影响。</li>
+</ol>
+<p><strong>两条出路</strong>（Senn 给的）：</p>
+<ul>
+<li><strong>条件化解读</strong>：把后两次结果解释为「在第一次激发的组胺剂量条件下」的效应；</li>
+<li><strong>假定完全可逆</strong>：假定组胺的一切效应都完全可逆，所以累积暴露不影响后续。</li>
+</ul>
+<p><strong>Senn 对第二条的质疑</strong>：</p>
+<blockquote>
+<p>如果组胺能以某种方式干扰 β-受体激动剂与效应部位的结合，那么药物的作用持续时间就可能受滴定的影响。</p>
+</blockquote>
+<p><strong>这是一个真实的药理风险</strong>：组胺引起支气管收缩，可能改变气道几何形状、影响药物沉积；也可能通过炎症介质影响受体敏感性。这些都不是「完全可逆」的。</p>
+<h4 id="自我滴定-患者也在做实验">自我滴定：患者也在做实验</h4>
+<p>Senn 给了一个极妙的例子：</p>
+<blockquote>
+<p>假设在花粉季节，得到部分有效治疗的枯草热患者，比未经治疗的患者更可能在晴天到乡间外出活动。（不妨称之为乡间外出活动性。）这样一来，他们就在某种程度上完成了滴定。</p>
+</blockquote>
+<p><strong>「乡间外出活动性」（rural mobility）</strong> 是个生造词，但它精确描述了现象：<strong>患者根据症状调整行为</strong>。</p>
+<p><strong>后果</strong>：</p>
+<blockquote>
+<p>既然乡间外出活动是令人愉悦的，那么只测枯草热症状就会漏掉药物的全部益处，我们还必须把乡间外出活动性也测量下来。</p>
+</blockquote>
+<p><strong>极端情形</strong>：</p>
+<blockquote>
+<p>如果他们完全按症状来滴定，那么唯有乡间外出活动性才能捕捉到治疗效应。</p>
+</blockquote>
+<p><strong>为什么</strong>：如果患者调整行为直到「症状回到可接受水平」，那么<strong>症状</strong>在两组间就没有差别了——但<strong>生活质量</strong>有差别（一组能出去玩，一组只能待在家里）。只测症状，会得出「药没用」的结论。</p>
+<p><strong>这个例子的普适性</strong>：任何「患者可以自我调整」的慢性病都有这个问题——哮喘（避开过敏原）、关节炎（减少活动）、抑郁（减少社交）、糖尿病（调整饮食）。<strong>自我滴定是临床试验的普遍隐忧</strong>。</p>
+<h4 id="引出的两个议题">引出的两个议题</h4>
+<p>Senn 明确列出：</p>
+<blockquote>
+<p>第一，即使我们自以为只关心一个结局的测量，也可能不得不测量许多不同的结局。第二，若我们只想解读一个度量，就很难摆脱意向治疗（intention to treat）这一概念。</p>
+</blockquote>
+<p><strong>第一个</strong>：自我滴定意味着「单一终点」可能<strong>系统性遗漏</strong>治疗效应。需要测量「行为」与「生活质量」，而不只是「症状」。</p>
+<p><strong>第二个</strong>：</p>
+<blockquote>
+<p>我们所能比较的，只是给患者分配这一治疗方案而非另一治疗方案的策略；至于患者拿到这一分配之后怎么做，则已非我们所能控制。</p>
+</blockquote>
+<p><strong>这是 ITT 原则的另一种论证</strong>。常见的 ITT 论证是「随机化只在分配层面有效」；Senn 这里给的是<strong>行为层面</strong>的论证：患者会根据治疗调整行为，所以「实际接受的治疗」不是一个良定义的比较对象。第 11 章会详细展开。</p>
+<h3 id="8-2-9-需治数-nnt">8.2.9 需治数（NNT）</h3>
+<h4 id="定义与算法">定义与算法</h4>
+<p><strong>NNT</strong> 的定义：</p>
+<blockquote>
+<p>需治数所度量的是：为了多获得一例「治愈」，需要治疗多少患者。</p>
+</blockquote>
+<p><strong>记号</strong>：对照治疗下结局<strong>未成功</strong>的概率 $\pi_1$，治疗组 $\pi_2$，风险降低量 $\pi_1 - \pi_2$。</p>
+<div class="formula">$$\mathrm{NNT} = \frac{1}{\pi_1-\pi_2}$$</div>
+<p><strong>Senn 的例子</strong>：</p>
+<ul>
+<li>对照组 10 人里 8 人未成功：$\pi_1 = 0.8$；</li>
+<li>治疗组 10 人里 7 人未成功：$\pi_2 = 0.7$；</li>
+<li>$\pi_1-\pi_2 = 0.1$；</li>
+<li>$\mathrm{NNT} = 1/0.1 = 10$。</li>
+</ul>
+<p><strong>解读</strong>：</p>
+<blockquote>
+<p>在本应接受对照治疗的 10 名患者中，若改予治疗干预，结局未成功者将少一人。</p>
+</blockquote>
+<h4 id="争议的双方">争议的双方</h4>
+<p>Senn 摆出了两边的立场：</p>
+<p><strong>支持方</strong>：Altman 等（1996）——他们甚至把「难以由比值比算出 NNT」当作<strong>不使用比值比</strong>的理由。</p>
+<p><strong>反对方</strong>：Grieve（2003）、Hutton（2000）、Senn（1998）——理由包括 NNT <strong>极不可能具有可加性</strong>。</p>
+<p><strong>Senn 的讽刺</strong>：</p>
+<blockquote>
+<p>NNT 在循证医学（EBM）运动中如此流行，以至于大量精力被用于（我会说被误用于）考虑如何为连续数据计算 NNT。于是，想要得到 NNT 这一愿望本身就成了把度量二分化的理由，随之而来的便是 8.2.4 节所讨论的那些全部缺点。</p>
+</blockquote>
+<p><strong>这段话揭示了一个因果链</strong>：</p>
+<ol>
+<li>EBM 喜欢 NNT；</li>
+<li>但 NNT 只定义在二分类上；</li>
+<li>于是人们<strong>为了算 NNT 而把连续数据二分</strong>；</li>
+<li>于是 8.2.4 节的效率损失全部发生。</li>
+</ol>
+<p><strong>换句话说</strong>：NNT 的流行<strong>制造</strong>了二分化的需求。</p>
+<h4 id="不可加性-一个算术演示">不可加性：一个算术演示</h4>
+<p>Senn 的核心批评：</p>
+<blockquote>
+<p>临床试验中的患者是异质的，单一一个需治数几乎不可能对他们都适用；人们总能找到需治数不同的亚组。换言之，这类度量极不可能具有可加性。</p>
+</blockquote>
+<p><strong>「不可加」是什么意思</strong>：若两个亚组的 NNT 分别是 20 与 5，合并后的 NNT <strong>不是</strong> 12.5，也不是加权平均——它取决于两组的<strong>基线风险</strong>。</p>
+<p><code>code/chapter-08.R</code> 第 9 节用一个算术事实演示：</p>
+<pre><code>  NNT 不可加的一个算术事实（同一个比值比 2，风险差却随基线风险变）：
+    基线风险  治疗风险  风险差   NNT
+    0.05      0.0952    0.0452  22.11
+    0.10      0.1818    0.0818  12.22
+    0.20      0.3333    0.1333  7.50
+    0.40      0.5714    0.1714  5.83
+    0.50      0.6667    0.1667  6.00
+=&gt; 同一个药、同一个比值比，NNT 从 22 一路变到 6。它不具备可加性。
+</code></pre>
+<p><strong>构造</strong>：固定<strong>比值比</strong> = 2，改变基线风险 $p_0$。治疗风险</p>
+<div class="formula">$$p_1 = \frac{2p_0}{1-p_0+2p_0}$$</div>
+<p><strong>为什么固定比值比</strong>：因为<strong>比值比是可加的</strong>（在对数尺度上）——这正是 Senn 主张的。同一个药、同一个效应，在不同基线风险下 NNT 从 22 变到 6。</p>
+<p><strong>这个表的杀伤力</strong>：</p>
+<ul>
+<li>如果一项试验的人群基线风险是 0.05，报 NNT = 22；</li>
+<li>如果另一项试验的人群基线风险是 0.4，报 NNT = 6；</li>
+<li>两个试验用的是<strong>同一个药、同样的效应</strong>；</li>
+<li>但 NNT 差 3.7 倍。</li>
+</ul>
+<p><strong>荟萃分析时，把 NNT 平均是毫无意义的</strong>——因为被平均的量本身依赖于人群。</p>
+<h4 id="简单-的辩护与反驳">「简单」的辩护与反驳</h4>
+<p>Senn 承认支持方的理由：</p>
+<blockquote>
+<p>有时被拿来支持 NNT 的另一个理由是它解读起来简单。</p>
+</blockquote>
+<p><strong>反驳</strong>：</p>
+<blockquote>
+<p>这是在宁取一个简单的谎言，而不要一个复杂的真相。</p>
+</blockquote>
+<p><strong>Hutton 的类比</strong>：</p>
+<blockquote>
+<p>微分方程是一个难以理解的主题，但并没有人主张把它从药代动力学中剔除。</p>
+</blockquote>
+<p><strong>Senn 的补充</strong>：</p>
+<blockquote>
+<p>对数比值比是处理二分类数据时重要而基本的概念。它们带来若干复杂性这一事实，不能成为把它们消灭掉的理由。</p>
+</blockquote>
+<h4 id="10-人里-1-人受益-一个具体的误读">「10 人里 1 人受益」：一个具体的误读</h4>
+<p>Senn 引 Stephens 等（2016）的 Cochrane 综述——对乙酰氨基酚治疗发作性紧张型头痛，约 6000 名患者。其通俗语言摘要：</p>
+<blockquote>
+<p>服用 1000 mg 对乙酰氨基酚的 100 人中有 59 人报告两小时后无痛或仅有轻度疼痛，服用安慰剂的 100 人中有 49 人如此报告（高质量证据），这意味着只有 100 人中的 10 人因服用 1000 mg 对乙酰氨基酚而获益。</p>
+</blockquote>
+<p><strong>Senn 的批评</strong>：</p>
+<blockquote>
+<p>这里算出了需治数 10，并被解读成只有 100 人中的 10 人获益。然而这类陈述的危险在于，它会被理解成对乙酰氨基酚只对 10 人中的 1 人起作用，而不是对 10 次头痛中的 1 次起作用。</p>
+</blockquote>
+<p><strong>两种误读</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>读法</th>
+  <th>含义</th>
+  <th>是否正确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>「100 人里只有 10 人<strong>有效</strong>」</td>
+  <td>药只对 10% 的人起作用</td>
+  <td><strong>错</strong>——这是把群体效应读成个体异质性</td>
+</tr>
+<tr>
+  <td>「10 次头痛里只有 1 次<strong>被治好</strong>」</td>
+  <td>药只对 10% 的发作有效</td>
+  <td><strong>也误导</strong>——因为二分法本身有问题</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 说第二种也误导</strong>：</p>
+<blockquote>
+<p>即便说只有 10 次头痛中的 1 次被治好了，也可能极其误导，因为这里所用的二分法本身就有危险，其危险在 8.2.4 节已经讨论过。</p>
+</blockquote>
+<h4 id="指数模型-人人受益-25-也能造出-nnt-10">指数模型：人人受益 25%，也能造出 NNT = 10</h4>
+<p>Senn 构造了一个模型来展示这一点：</p>
+<blockquote>
+<p>有一个人人头痛的持续时间都因服用对乙酰氨基酚而非安慰剂而缩短 ¼ 的简单模型（尽管它无疑并不真实），就能分毫不差地产生这些结果。</p>
+</blockquote>
+<p><strong>模型设定</strong>：</p>
+<ul>
+<li>安慰剂下头痛持续时间 $\sim \mathrm{Exp}(\theta_1)$，$\theta_1 = 2.970$ 小时；</li>
+<li>对乙酰氨基酚把每次头痛缩短到 <strong>0.755 倍</strong>：$Y_2 = 0.755 Y_1$；</li>
+<li>于是 $\theta_2 = 0.755 \times 2.970 = 2.243$ 小时。</li>
+</ul>
+<p><strong>8.A.2 的推导</strong>：</p>
+<p>指数密度：</p>
+<div class="formula">$$f(Y_1 = y_1;\theta_1) = \frac{1}{\theta_1}e^{-y_1/\theta_1} \tag{8.A.4}$$</div>
+<p>分布函数：</p>
+<div class="formula">$$F(Y_1 = t;\theta_1) = 1 - e^{-t/\theta_1} \tag{8.A.5}$$</div>
+<p><strong>换元</strong>：$Y_2 = \lambda Y_1$，即 $Y_1 = Y_2/\lambda$，$dy_1 = dy_2/\lambda$：</p>
+<div class="formula">$$f(Y_2 = y_2;\lambda,\theta_1) = \frac{1}{\lambda\theta_1}e^{-y_2/(\lambda\theta_1)} = \frac{1}{\theta_2}e^{-y_2/\theta_2} \tag{8.A.6}$$</div>
+<p><strong>所以 $Y_2$ 仍是指数分布，均值 $\theta_2 = \lambda\theta_1$</strong>：</p>
+<div class="formula">$$F(Y_2 = t;\theta_2) = 1 - e^{-t/\theta_2} \tag{8.A.7}$$</div>
+<p><strong>这个换元结果的漂亮之处</strong>：指数分布族在<strong>尺度变换</strong>下封闭。乘以一个常数，还是指数分布，只是均值按比例变。</p>
+<p><strong>代入数字</strong>：</p>
+<p><code>code/chapter-08.R</code> 第 9 节：</p>
+<pre><code>  theta1 = 2.970, theta2 = 0.755 x 2.970 = 2.242
+  式 (8.A.5) t = 2：安慰剂   0.4900  -&gt; 书上印 0.49
+  式 (8.A.7) t = 2：对乙酰氨基酚 0.5901  -&gt; 书上印 0.59
+  风险差 0.1001，NNT = 9.99  -&gt; 书上印 10
+</code></pre>
+<p><strong>手算</strong>：</p>
+<div class="formula">$$1 - e^{-2/2.970} = 1 - e^{-0.6734} = 1 - 0.5100 = 0.4900$$</div>
+<div class="formula">$$1 - e^{-2/2.242} = 1 - e^{-0.8921} = 1 - 0.4099 = 0.5901$$</div>
+<p><strong>两个概率与 Cochrane 综述的 0.49 / 0.59 完全一致。</strong></p>
+<p><strong>NNT</strong> = $1/(0.5901-0.4900) = 9.99 \approx 10$。</p>
+<h4 id="10-次里-1-次-到底是什么">「10 次里 1 次」到底是什么</h4>
+<p>Senn 指出：</p>
+<blockquote>
+<p>10 次头痛中只有 1 次是（i）服用安慰剂时到两小时仍未缓解，并且（ii）服用对乙酰氨基酚时在两小时之内缓解；但尽管如此，对每一次头痛来说，它都获得了缓解，或者说若用对乙酰氨基酚而非安慰剂，它会在原需时间的 ¾ 内获得缓解。</p>
+</blockquote>
+<p><strong>这个「恰好十分之一」的概率可以手算</strong>：</p>
+<div class="formula">$$\Pr(Y_1 &gt; 2 \text{ 且 } Y_2 &lt; 2) = \Pr(Y_1 &gt; 2) - \Pr(Y_2 &gt; 2)$$</div>
+<div class="formula">$$= e^{-2/2.970} - e^{-2/2.242} = 0.5100 - 0.4099 = 0.1001$$</div>
+<p><strong>为什么这个等式成立</strong>：$Y_2 = 0.755Y_1 &lt; Y_1$，所以 $Y_2 &gt; 2 \Rightarrow Y_1 &gt; 2$。于是</p>
+<div class="formula">$$\{Y_1&gt;2, Y_2&lt;2\} = \{Y_1&gt;2\} \setminus \{Y_2&gt;2\}$$</div>
+<p><strong>这个 0.1001 与风险差 0.1001 数值相同</strong>——不是巧合，是同一个概率的两种算法。</p>
+<p><strong>关键洞察</strong>：</p>
+<ul>
+<li><strong>配对层面</strong>：<strong>每一次</strong>头痛都缩短了 24.5%；</li>
+<li><strong>阈值层面</strong>：只有 <strong>10%</strong> 的头痛「跨越了 2 小时这条线」；</li>
+<li><strong>NNT = 10 度量的是后者，不是前者</strong>。</li>
+</ul>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>这说明，就个体应答得出任何结论都必须十分小心。</p>
+</blockquote>
+<h4 id="模拟核对">模拟核对</h4>
+<p><code>code/chapter-08.R</code>：</p>
+<pre><code>  模拟 6000 次头痛（随机抹去其中一个取值）：
+    安慰剂组   n = 2992，2 小时内缓解比例 0.4930
+    用药组     n = 3008，2 小时内缓解比例 0.5768
+    配对中「只有用药后缓解」的比例 0.1038
+</code></pre>
+<p><strong>模拟的设计</strong>（严格照 Senn 描述）：</p>
+<ol>
+<li>从 $\mathrm{Exp}(2.970)$ 生成 6000 个安慰剂持续时间 $Y_1$；</li>
+<li>每个乘以 0.755，得到对应的 $Y_2$；</li>
+<li>随机为 3000 人抹去 $Y_1$（他们「服用对乙酰氨基酚」），为另外 3000 人抹去 $Y_2$；</li>
+<li>统计两组「2 小时内缓解」的比例。</li>
+</ol>
+<p><strong>结果</strong>：0.4930 与 0.5768——与理论的 0.49 / 0.59 在蒙特卡洛误差内。<strong>注意这两组数不完全等于理论值</strong>，因为每组只有约 3000 人，标准误约 0.009。这就是<strong>图 8.8</strong> 上模拟曲线与理论曲线「几乎无法分辨」但并非完全重合的原因。</p>
+<h4 id="nnt-的适用边界">NNT 的适用边界</h4>
+<blockquote>
+<p>尽管需治数在处方这一环节上或许有些效用（不过在那里它们必须加以个体化），它们在分析这一环节上却极其误导，不应用来汇总单项试验，更不能作为荟萃分析的基础（Smeeth et al. 1999）。</p>
+</blockquote>
+<p><strong>注意这个区分的精妙</strong>：</p>
+<ul>
+<li><strong>处方环节</strong>：医生面对<strong>具体患者</strong>，可以问「这位患者的基线风险是多少」，然后算个体化的 NNT——<strong>有意义的</strong>；</li>
+<li><strong>分析环节</strong>：研究者面对<strong>异质人群</strong>，报一个 NNT——<strong>误导的</strong>。</li>
+</ul>
+<p><strong>换句话说</strong>：NNT 不是坏概念，是<strong>被用错了地方</strong>。它在需要「个体化」的地方有用，在需要「汇总」的地方有害。</p>
+<h3 id="8-2-10-使用与解读-σ-相除型度量的问题">8.2.10 使用与解读 σ 相除型度量的问题</h3>
+<h4 id="什么是-σ-相除型度量">什么是 σ 相除型度量</h4>
+<p><strong>定义</strong>：</p>
+<blockquote>
+<p>σ 相除型度量是这样一种治疗效应度量：它把组间差异的大小与组内的变异联系起来。</p>
+</blockquote>
+<p><strong>三种常见形式</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>形式</th>
+  <th>公式</th>
+  <th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>合并标准差</td>
+  <td>$d = (\bar y_T - \bar y_C)/s_p$</td>
+  <td>Cohen's $d$，荟萃分析</td>
+</tr>
+<tr>
+  <td>对照标准差</td>
+  <td>$d_C = (\bar y_T - \bar y_C)/s_C$</td>
+  <td>Glass's $\Delta$</td>
+</tr>
+<tr>
+  <td>标准化均值差</td>
+  <td>$(\bar y_T/s_T) - (\bar y_C/s_C)$</td>
+  <td>不同量纲的合并</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的称呼</strong>：他统称它们为「$\sigma$ 相除型度量」（sigma divided measures），这个命名比「效应量」更精确——它点出了<strong>分母是标准差</strong>这个关键。</p>
+<h4 id="可以算出什么-看似有意义-的概率">可以算出什么「看似有意义」的概率</h4>
+<p>Senn 列了三种：</p>
+<ol>
+<li><strong>$P(Y_T &gt; Y_C)$</strong>——随机取一个治疗组个体、一个对照组个体，前者更高的概率。这用于 Mann–Whitney–Wilcoxon 的样本量计算，也是「概率指数模型」（Thas et al. 2012）的基础。</li>
+<li><strong>两条正态曲线下的重叠面积</strong>（Rom &amp; Hwang 1996）。</li>
+<li><strong>$P(Y_T &gt; \bar Y_C)$</strong>——随机取一个治疗组个体，其值高于对照组<strong>均值</strong>的概率（Acion et al. 2006）。</li>
+</ol>
+<p><strong>在等方差正态假设下</strong>，第一种概率是：</p>
+<div class="formula">$$P(Y_T &gt; Y_C) = \Phi\!\left(\frac{\delta}{\sigma\sqrt{2}}\right)$$</div>
+<p>其中 $\delta$ 是均值差。<strong>这就是 $\sigma$ 相除型度量的「概率翻译」</strong>。</p>
+<h4 id="为什么在随机化推断下有问题">为什么在随机化推断下有问题</h4>
+<p>Senn 的核心论证：</p>
+<blockquote>
+<p>当推断的根据是随机化而不是随机抽样时，这类度量就有问题。临床试验中的患者并不代表某个目标人群。</p>
+</blockquote>
+<p><strong>「随机化 vs 随机抽样」的区分</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>推断基础</th>
+  <th>问的问题</th>
+  <th>$\sigma$ 的地位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>随机抽样</strong></td>
+  <td>这个样本能代表什么人群？</td>
+  <td>$\sigma$ 是<strong>人群参数</strong>，有明确含义</td>
+</tr>
+<tr>
+  <td><strong>随机化</strong></td>
+  <td>这个治疗在这个试验里有效吗？</td>
+  <td>$\sigma$ 是<strong>试验条件的产物</strong>，随试验变</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 列出 $\sigma$ 随什么变</strong>：</p>
+<blockquote>
+<p>入选标准、试验开展的中心（centre）、测量达到的精密度，以及一系列其他因素——因而预期它从一个试验到另一个试验是变化的，没有任何理由认为它与目标人群中的相同。</p>
+</blockquote>
+<p><strong>展开</strong>：</p>
+<ul>
+<li><strong>入选标准</strong>：宽入选 → 异质人群 → 大 $\sigma$；窄入选 → 同质人群 → 小 $\sigma$；</li>
+<li><strong>中心</strong>：不同中心的测量习惯、患者构成不同；</li>
+<li><strong>测量精密度</strong>：仪器、操作者、流程。</li>
+</ul>
+<p><strong>后果</strong>：</p>
+<blockquote>
+<p>但同样地，标准差不同的试验会给出不同的效应量。</p>
+</blockquote>
+<p><strong>这句话是 8.2.10 的枢纽</strong>。同一个治疗效应 $\delta$，在不同试验里：</p>
+<ul>
+<li>$\sigma$ 大 → $d$ 小；</li>
+<li>$\sigma$ 小 → $d$ 大。</li>
+</ul>
+<p><strong>所以 $d$ 不是一个「治疗属性」，是「治疗属性 ÷ 试验条件」</strong>。</p>
+<h4 id="但-senn-也说-这不影响通常的分析">但 Senn 也说：这不影响通常的分析</h4>
+<p>一个容易被忽略的转折：</p>
+<blockquote>
+<p>不过，对通常的分析进路而言，这并不造成解读上的困难。只要治疗效应在所选尺度上是可加的，效应就与基线风险无关而保持不变，其期望值也不会随试验而变。</p>
+</blockquote>
+<p><strong>这句话把两件事分开了</strong>：</p>
+<ul>
+<li><strong>$\delta$（原始尺度的效应）</strong>：可加，不随试验变；</li>
+<li><strong>$d = \delta/\sigma$（标准化效应）</strong>：随试验变。</li>
+</ul>
+<p><strong>所以问题不在「效应本身不稳定」，而在「除以 $\sigma$ 之后变得不稳定」</strong>。</p>
+<p><strong>这就是 Senn 反对 $\sigma$ 相除型度量的核心理由</strong>：它把一个稳定的量，除以一个不稳定的量。</p>
+<h4 id="重叠不等于因果概率">重叠不等于因果概率</h4>
+<p>Senn 给了一个思想实验：</p>
+<blockquote>
+<p>倘若临床试验中每一位接受活性治疗的患者，其 FEV₁ 都比其在安慰剂下本会具有的值增加 200 ml，分布之间仍然会有重叠，仍然会有一些安慰剂患者的 FEV₁ 高于一些活性治疗患者的 FEV₁。</p>
+</blockquote>
+<p><strong><code>code/chapter-08.R</code> 第 10 节</strong>：</p>
+<pre><code>  组内标准差   P(随机一个活性患者 &gt; 随机一个安慰剂患者)
+  150          0.8271
+  200          0.7602
+  300          0.6813
+  500          0.6114
+  800          0.5702
+=&gt; 标准差越大，这个概率越接近 0.5，而因果应答始终是 100%。
+   把重叠当成「对一部分人无效」，是把两种概率混为一谈。
+</code></pre>
+<p><strong>手算核对</strong>（$\sigma = 200$）：</p>
+<div class="formula">$$\Phi\!\left(\frac{200}{200\sqrt{2}}\right) = \Phi(0.7071) = 0.7602$$</div>
+<p><strong>这个表要看的</strong>：</p>
+<ul>
+<li>因果应答<strong>恒为 100%</strong>（每位患者都 +200 ml）；</li>
+<li>但 $P(Y_T &gt; Y_C)$ 从 0.83 降到 0.57，<strong>只取决于 $\sigma$</strong>。</li>
+</ul>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>应答的概率是 100%，但随机取出的活性治疗患者其取值高于随机取出的安慰剂患者的概率与此相距甚远，而且后者对前者并无直接说明。</p>
+</blockquote>
+<p><strong>为什么「并无直接说明」</strong>：因为前者是<strong>配对</strong>问题（同一位患者两种治疗下的比较），后者是<strong>边缘</strong>问题（两个不同的人的比较）。<strong>配对问题可以有 100% 的确定答案，边缘问题仍然是 50/50。</strong></p>
+<h4 id="什么时候可以用">什么时候可以用</h4>
+<p>Senn 没有一刀切禁止：</p>
+<blockquote>
+<p>σ 相除型度量应当避免使用，除非数据的问题极其严重（例如合并不同结局的荟萃分析），以致几乎别无替代。</p>
+</blockquote>
+<p><strong>「几乎别无替代」的情形</strong>：</p>
+<ul>
+<li>荟萃分析里，不同研究用不同量表测同一个构念（比如抑郁量表有十几种）；</li>
+<li>没有共同单位，只能标准化；</li>
+<li>此时 $\sigma$ 相除是<strong>不得已</strong>，但要在讨论里说明它的局限。</li>
+</ul>
+<p><strong>这是作者观点，且与主流实践有张力</strong>。Cochrane Handbook 推荐用 SMD（标准化均值差）合并不同量表，Senn 的立场是「不得已才用」。两种立场可以共存：<strong>SMD 是必要之恶，不是首选</strong>。</p>
+<h3 id="8-2-11-应答者分析与因果推断">8.2.11 应答者分析与因果推断</h3>
+<h4 id="危险不在效率-在词">危险不在效率，在词</h4>
+<p>Senn 开篇就把这一节与 8.2.4 分开：</p>
+<blockquote>
+<p>8.2.4 节讨论过把连续度量二分化对效率造成的不良影响。然而，把患者标为「应答者」或「非应答者」这一习惯还有另一个特点，它与效率的影响全然无关，后果却极为有害。危险出在「应答者」这个词上：在这一语境中，它附带了一种没有根据的因果含义。</p>
+</blockquote>
+<p><strong>「没有根据的因果含义」</strong>：</p>
+<ul>
+<li>观测上说「这位患者的指标跨过了阈值」；</li>
+<li>语言上却被读成「这位患者<strong>因为药</strong>而好转」。</li>
+</ul>
+<p><strong>这两件事的差别，就是 8.2.11 的全部内容</strong>。</p>
+<h4 id="图-8-9-一个不可能但有教益的试验">图 8.9：一个不可能但有教益的试验</h4>
+<p><strong>左栏（反事实试验）</strong>：</p>
+<blockquote>
+<p>每位患者都接受一次对照治疗，并在完全相同的条件下接受一次试验治疗。图中所示的情形是：试验减对照这一差对每位患者都恰好相同，尽管取值本身——正如任何临床试验都会如此——在患者之间变异相当大。</p>
+</blockquote>
+<p><strong>关键</strong>：左栏里，<strong>每一位</strong>患者的活性值都恰好比他的安慰剂值高同一个量。</p>
+<blockquote>
+<p>因此，倘若我们能观测到两个取值，那么至少在把差作为标准时，我们会得出每位患者的治疗效应完全相同的结论。</p>
+</blockquote>
+<p><strong>右栏（平行组试验）</strong>：</p>
+<blockquote>
+<p>它的构造办法是：从左栏的两个取值中随机抹去一个。被抹去的值是反事实的那个……剩下的那个值则是实际的值。</p>
+</blockquote>
+<p><strong>这是任何平行组试验的</strong>结构：你只能看到每人两个潜在结局中的一个。</p>
+<p><strong>Senn 指出的现象</strong>：</p>
+<blockquote>
+<p>在图 8.9 的右栏中一些对照值高于一些试验值，而在左栏中试验值总是高于（而且确实高出同一个量）与之相应的那个值。</p>
+</blockquote>
+<p><strong>这就是「重叠」的来源</strong>：不是「有些人没受益」，而是「你看不到同一人的两个值」。</p>
+<p><strong>Senn 的警告</strong>：</p>
+<blockquote>
+<p>左栏那种情形在理论上的存在就应当告诫我们，不要用数据点的重叠来判断治疗对某些患者有效、对另一些患者无效的程度。这样的推断根本没有根据。</p>
+</blockquote>
+<h4 id="数值演示-32-的配对里安慰剂更高">数值演示：32% 的配对里安慰剂更高</h4>
+<p><code>code/chapter-08.R</code> 第 11 节：</p>
+<pre><code>  反事实（左栏）：每位患者的活性值都比安慰剂高 0.20 L
+    安慰剂 1.25 - 3.25 L；活性 1.45 - 3.45 L
+    随机分组后：1995 人用活性，2005 人用安慰剂
+    交叉比较「某个安慰剂患者高于某个活性患者」的比例 = 0.3201
+    理论值 Phi(-0.2/(0.28*sqrt(2))) = 0.3068
+</code></pre>
+<p><strong>手算</strong>：$\Phi(-0.2/(0.28\times 1.414)) = \Phi(-0.505) = 0.3068$。</p>
+<p><strong>结果</strong>：约 <strong>32%</strong> 的「安慰剂 vs 活性」配对里，安慰剂那个人更高。<strong>尽管每个人都受益了 0.20 L。</strong></p>
+<p><strong>这就是图 8.9 右栏的数值版</strong>。</p>
+<h4 id="按阈值分-应答者-同一批数据-nnt-从-4-到-31">按阈值分「应答者」：同一批数据，NNT 从 4 到 31</h4>
+<pre><code>  若按固定阈值 FEV1 &gt; 2.5 L 判「应答」：
+    安慰剂组应答比例 0.2359
+    活性组应答比例   0.4887
+    两者之差 0.2528，对应 NNT 4.0
+  =&gt; 却没有任何一位患者「没受益」：每人都高了 0.20 L。
+
+  同一个「人人受益 0.20 L」的试验，换几个阈值：
+    阈值 2.0 L：安慰剂 0.865，活性 0.957，差 0.092
+    阈值 2.3 L：安慰剂 0.512，活性 0.756，差 0.244
+    阈值 2.5 L：安慰剂 0.236，活性 0.489，差 0.253
+    阈值 2.7 L：安慰剂 0.070，活性 0.233，差 0.163
+    阈值 3.0 L：安慰剂 0.006，活性 0.038，差 0.032
+</code></pre>
+<p><strong>这张表是本章最有力的证据</strong>：</p>
+<ul>
+<li><strong>同一批数据</strong>，因果效应<strong>完全同质</strong>（每人 +0.20 L）；</li>
+<li><strong>NNT 可以从 4 报到 31</strong>，全看阈值；</li>
+<li>阈值 2.0 时 NNT = $1/0.092 \approx 11$；</li>
+<li>阈值 3.0 时 NNT = $1/0.032 \approx 31$。</li>
+</ul>
+<p><strong>「应答率」与「NNT」都是阈值与基线分布的</strong>函数，不是<strong>因果效应的函数</strong>。</p>
+<h4 id="sykes-的演讲-一个真实的混淆">Sykes 的演讲：一个真实的混淆</h4>
+<p>Senn 引 Richard Sykes 爵士（时任 Glaxo Wellcome 董事长）1997 年的演讲：</p>
+<blockquote>
+<p>今天的临床试验中，药物应答率很少超过 50–60%，例外是治疗感染性疾病所能取得的成功。</p>
+</blockquote>
+<p><strong>Senn 的分析</strong>：</p>
+<blockquote>
+<p>如果他所说的应答指的是观测应答，而不必然含任何因果含义，那么以他所处的地位，他很可能是知道这话为真的。</p>
+</blockquote>
+<p><strong>「观测应答」</strong>：指标跨过阈值的人的比例。这个数字确实常在 50–60%。</p>
+<p><strong>但紧接着</strong>：</p>
+<blockquote>
+<p>然而在演讲中他紧接着就谈起「用基因检测来识别那些对候选药物有利应答的个体」（p. 20），这就意味着，恰恰相反，他所指的应答是由药物引起的应答。</p>
+</blockquote>
+<p><strong>「引起应答」</strong>：因为药而好转的人。<strong>这个比例在多数试验里是未知的</strong>——因为反事实不可观测。</p>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>观测应答与引起的应答是截然不同的两回事，我已论证过（Senn 2016a, 2018），把两者混为一谈已使许多人——包括 FDA 在内——完全误解了个体化医学的适用范围。</p>
+</blockquote>
+<p><strong>这是本章最尖锐的一段</strong>，也是对第 25 章（药物基因组学）的预告。</p>
+<p><strong>注意</strong>：Senn 没有说 Sykes <strong>有意</strong>误导。他的论证是：<strong>这句话的结构本身就允许两种读法</strong>，而听众（包括演讲者本人）很容易从第一种滑到第二种。这是一个<strong>语言陷阱</strong>，不是个人诚信问题。</p>
+<hr />
+<h2 id="8-a-技术附录">8.A 技术附录</h2>
+<h3 id="8-a-1-15-的支气管扩张">8.A.1 15% 的支气管扩张</h3>
+<p>这一节在 8.2.2 节已经用过，这里补全推导。</p>
+<p><strong>模型</strong>：每位患者的治疗估计值是 $n$ 次对比的平均 $\hat\tau_n$。</p>
+<div class="formula">$$\operatorname{var}(\hat\tau_n) = \sigma_\tau^2 + \frac{\sigma_W^2}{n} \tag{8.A.1}$$</div>
+<p><strong>为什么是这个形式</strong>：$\hat\tau_n$ 是「真实个体效应 $\tau_i$」加「$n$ 次测量的平均噪声」。前者方差 $\sigma_\tau^2$，后者方差 $\sigma_W^2/n$。两者独立，所以相加。</p>
+<p><strong>正态近似</strong>：$\hat\tau_n \sim N(\mu_\tau, \sigma_\tau^2+\sigma_W^2/n)$。于是</p>
+<div class="formula">$$\Pr(\hat\tau_n &gt; k) = 1 - \Phi\!\left(\frac{k-\mu_\tau}{\sqrt{\sigma_\tau^2+\sigma_W^2/n}}\right) \tag{8.A.2}$$</div>
+<p><strong>$n\to\infty$ 的极限</strong>：</p>
+<div class="formula">$$\Pr(\hat\tau_\infty &gt; k) = 1 - \Phi\!\left(\frac{k-\mu_\tau}{\sigma_\tau}\right) \tag{8.A.3}$$</div>
+<p><strong>两个式子的关系</strong>：$(8.A.3)$ 是 $(8.A.2)$ 令 $n\to\infty$ 的极限。<strong>这就是「测无限多次就能看到真相」的数学表达</strong>。</p>
+<p><strong>数值</strong>（已在上文复算）：$n=1$ 给 0.5548，$n\to\infty$ 给 0.6967。</p>
+<p><strong>一个容易忽略的点</strong>：式 (8.A.2) 假定 $\mu_\tau$、$\sigma_\tau$、$\sigma_W$ <strong>已知</strong>。实践中它们都是估计的。用估计值代入会引入额外的不确定性，尤其是在 $n$ 很小的时候。这类似第 7 章 7.A.1 节的「惩罚因子」问题。</p>
+<h3 id="8-a-2-头痛缓解的概率">8.A.2 头痛缓解的概率</h3>
+<p>这一节也在 8.2.9 节用过。<strong>完整的推导链</strong>：</p>
+<p><strong>（1）指数密度</strong>：</p>
+<div class="formula">$$f(Y_1 = y_1;\theta_1) = \frac{1}{\theta_1}e^{-y_1/\theta_1} \tag{8.A.4}$$</div>
+<p><strong>（2）分布函数</strong>：</p>
+<div class="formula">$$F(Y_1 = t;\theta_1) = \int_0^t \frac{1}{\theta_1}e^{-y_1/\theta_1}\,dy_1 = 1 - e^{-t/\theta_1} \tag{8.A.5}$$</div>
+<p><strong>（3）换元</strong>：$Y_2 = \lambda Y_1$，$y_1 = y_2/\lambda$，$dy_1 = dy_2/\lambda$：</p>
+<div class="formula">$$f(Y_2 = y_2;\lambda,\theta_1) = \frac{1}{\theta_1}e^{-y_2/(\lambda\theta_1)}\cdot\frac{1}{\lambda} = \frac{1}{\lambda\theta_1}e^{-y_2/(\lambda\theta_1)} \tag{8.A.6}$$</div>
+<p><strong>（4）认出这仍是指数分布</strong>，均值 $\theta_2 = \lambda\theta_1$：</p>
+<div class="formula">$$F(Y_2 = t;\theta_2) = 1 - e^{-t/\theta_2} \tag{8.A.7}$$</div>
+<p><strong>Senn 特别提醒的一句</strong>：</p>
+<blockquote>
+<p>这里切不可忘记那隐含的积分元 $dy_1$。</p>
+</blockquote>
+<p><strong>为什么提醒</strong>：换元时<strong>必须</strong>同时换 $dy_1 = dy_2/\lambda$。只换变量不换微分，会漏掉那个 $1/\lambda$ 因子，得到的「密度」积分不等于 1。这是初学者最常犯的错误。</p>
+<p><strong>（5）代入数字</strong>：$t=2$，$\theta_1 = 2.970$，$\theta_2 = 0.755\times 2.970 = 2.243$。</p>
+<div class="formula">$$F_1 = 1 - e^{-2/2.970} = 0.4900$$</div>
+<div class="formula">$$F_2 = 1 - e^{-2/2.243} = 0.5901$$</div>
+<p><strong>与 Cochrane 综述的 0.49 / 0.59 完全一致。</strong></p>
+<p><strong>一个值得注意的细节</strong>：书上写 $\theta_2 = 2.243$，复算 $0.755 \times 2.970 = 2.24235$，四舍五入到 2.242 或 2.243 都行。用 2.243 算得 $1-e^{-2/2.243} = 0.5901$，用 2.242 算得 0.5903。<strong>差异在小数点后第四位</strong>，不影响结论。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补-8-1-为什么-加法性-这个概念值得单独学">补 8.1　为什么「加法性」这个概念值得单独学</h3>
+<p><strong>这是本章的隐藏主线</strong>。8.2.1 节讲加法性，但后面 10 节全都在用它：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>小节</th>
+  <th>加法性在其中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>8.2.2 个体应答</td>
+  <td>「效应是否人人相同」= 「效应在某个尺度上是否可加」</td>
+</tr>
+<tr>
+  <td>8.2.3 临床相关性</td>
+  <td>换算需要加法性尺度</td>
+</tr>
+<tr>
+  <td>8.2.4 二分化</td>
+  <td>二分破坏了尺度，也就破坏了加法性</td>
+</tr>
+<tr>
+  <td>8.2.9 NNT</td>
+  <td>NNT 不可加，所以不能汇总</td>
+</tr>
+<tr>
+  <td>8.2.10 $\sigma$ 相除</td>
+  <td>除以 $\sigma$ 破坏了加法性</td>
+</tr>
+<tr>
+  <td>8.2.11 应答者</td>
+  <td>「应答」暗示了「可加性在个体层面成立」——但没检验</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话</strong>：<strong>加法性不是「数据的一个性质」，是「你选择的尺度的一个性质」</strong>。同一批数据，在原始尺度上不可加，在对数尺度上可加，在 logit 尺度上也可加。选择尺度 = 选择「什么叫同一个效应」。</p>
+<p><strong>这也是为什么 8.2.1 节放在最前面</strong>：后面所有的争论，都是「选哪个尺度」的争论的变体。</p>
+<h3 id="补-8-2-pitman-效率的完整推导">补 8.2　Pitman 效率的完整推导</h3>
+<p><strong>目标</strong>：证明正态数据、中位数切点下，二分类检验相对 $t$ 检验的渐近效率是 $2/\pi$。</p>
+<p><strong>设定</strong>：$X_1,\dots,X_n \sim N(\mu,\sigma^2)$，检验 $H_0:\mu=0$。</p>
+<p><strong>（1）$t$ 检验的渐近方差</strong>：$\bar X$ 的方差是 $\sigma^2/n$。标准化后</p>
+<div class="formula">$$Z_t = \frac{\sqrt n \bar X}{\sigma} \to N(0,1)$$</div>
+<p><strong>（2）二分类检验</strong>：令 $B_i = \mathbf{1}\{X_i &gt; 0\}$，$p = \Pr(X_i&gt;0) = \Phi(\mu/\sigma)$。</p>
+<p>比例 $\hat p$ 的方差是 $p(1-p)/n$。</p>
+<p><strong>（3）局部备择</strong>：令 $\mu = \delta/\sqrt n$，$\delta$ 固定。则</p>
+<div class="formula">$$p = \Phi(\delta/(\sigma\sqrt n)) \approx \frac{1}{2} + \frac{\delta}{\sigma\sqrt{2\pi n}}$$</div>
+<p>所以 $p(1-p) \approx 1/4$。</p>
+<p><strong>（4）检验统计量的漂移</strong>：</p>
+<div class="formula">$$\sqrt n(\hat p - 1/2) \approx \frac{\delta}{\sigma\sqrt{2\pi}}$$</div>
+<p><strong>（5）标准化</strong>：除以 $\sqrt{p(1-p)} \approx 1/2$：</p>
+<div class="formula">$$Z_b = \frac{\sqrt n(\hat p-1/2)}{\sqrt{p(1-p)}} \approx \frac{2\delta}{\sigma\sqrt{2\pi}}$$</div>
+<p><strong>（6）比较</strong>：$Z_t$ 的漂移是 $\delta/\sigma$，$Z_b$ 的漂移是 $\frac{2}{\sqrt{2\pi}}\cdot\frac{\delta}{\sigma} = \sqrt{\frac{2}{\pi}}\cdot\frac{\delta}{\sigma}$。</p>
+<p><strong>（7）效率 = 漂移比的平方</strong>：</p>
+<div class="formula">$$\mathrm{ARE} = \left(\sqrt{\frac{2}{\pi}}\right)^2 = \frac{2}{\pi} \approx 0.6366$$</div>
+<p><strong>这个推导的关键</strong>：效率是<strong>漂移的平方</strong>，因为「达到同样功效所需样本量」与「单位样本的漂移」的平方成反比。</p>
+<p><strong>推广到任意切点 $c$</strong>：把上面的 $0$ 换成 $c$，$p = \Phi(c)$，$p(1-p)$ 不再近似 $1/4$，$\phi(0)$ 换成 $\phi(c)$。得到</p>
+<div class="formula">$$\mathrm{ARE}(c) = \frac{\phi(c)^2}{\Phi(c)[1-\Phi(c)]}$$</div>
+<p><strong>验证 $c=0$</strong>：$\phi(0)^2 = 1/(2\pi)$，$\Phi(0)[1-\Phi(0)] = 1/4$，比值 $= \frac{1/(2\pi)}{1/4} = \frac{2}{\pi}$。<strong>对上。</strong></p>
+<h3 id="补-8-3-为什么-条件独立-是替代终点的正确准则">补 8.3　为什么「条件独立」是替代终点的正确准则</h3>
+<p>Prentice 准则 $T \perp Z \mid S$ 看起来抽象，但可以用<strong>因果图</strong>（DAG）说清楚。</p>
+<p><strong>合格的替代终点</strong>（情形 A）：</p>
+<pre><code>    Z ──→ S ──→ T
+</code></pre>
+<p>治疗只通过 $S$ 影响 $T$。此时给定 $S$，$Z$ 与 $T$ 之间没有通路，所以条件独立成立。</p>
+<p><strong>不合格的替代终点</strong>（情形 B）：</p>
+<pre><code>    Z ──→ S
+    │
+    └────→ T
+</code></pre>
+<p>治疗<strong>同时</strong>影响 $S$ 与 $T$，且 $S$ 与 $T$ 通过共同原因（如基线严重程度 $U$）相关：</p>
+<pre><code>    Z ──→ T
+    U ──→ S, T
+</code></pre>
+<p>此时给定 $S$，$Z$ 仍通过「$Z\to T$」这条直接通路影响 $T$，条件独立<strong>不成立</strong>。</p>
+<p><strong><code>code/chapter-08.R</code> 第 8 节的两种情形正是这两个 DAG</strong>：</p>
+<ul>
+<li>情形 A：$Z$ 只通过 $U$ 与 $S$ 影响 $T$（间接）；</li>
+<li>情形 B：$Z$ 直接作用于 $T$，$S$ 只是 $U$ 的另一个孩子。</li>
+</ul>
+<p><strong>数值结果</strong>：A 调整后治疗效应掉 69%，B 调整后几乎不变——<strong>DAG 预测的完全对上</strong>。</p>
+<p><strong>这个补充的价值</strong>：它把 Prentice 的抽象准则，变成了一个可以画图检查的工具。实践中，如果画出的 DAG 里 $Z$ 有「绕过 $S$ 直接到 $T$」的箭头，那个 $S$ 就不是合格的替代终点。</p>
+<h3 id="补-8-4-为什么-重复测量两次-能分解方差">补 8.4　为什么「重复测量两次」能分解方差</h3>
+<p>8.2.2 节说「每位患者在安慰剂上测两次、在活性上测两次」就足以回答「有多少患者真正达标」。<strong>为什么？</strong></p>
+<p><strong>模型</strong>：</p>
+<div class="formula">$$Y_{ijk} = \mu + \tau_j + u_i + \varepsilon_{ijk}$$</div>
+<p>其中 $i$ 是患者，$j$ 是治疗（$j=0$ 安慰剂，$j=1$ 活性），$k$ 是重复（$k=1,2$），$u_i \sim N(0,\sigma_u^2)$ 是患者随机效应，$\varepsilon \sim N(0,\sigma_W^2)$ 是测量误差。</p>
+<p><strong>个体效应</strong>：$\tau_i = \tau_1 - \tau_0 + (u_i\cdot 0) = \tau_1-\tau_0$——<strong>注意 $u_i$ 在差里消掉了</strong>（因为同一患者在两种治疗下都有同一个 $u_i$）。</p>
+<p><strong>等等，这样个体效应就没有变异了。</strong> 所以正确的模型应该是<strong>患者 × 治疗交互</strong>：</p>
+<div class="formula">$$Y_{ijk} = \mu + \tau_j + u_i + (\tau u)_{ij} + \varepsilon_{ijk}$$</div>
+<p>其中 $(\tau u)_{ij} \sim N(0,\sigma_{\tau u}^2)$ 是<strong>患者-治疗交互</strong>，这才是「个体效应」的方差来源。</p>
+<p><strong>方差分解</strong>：</p>
+<ul>
+<li>患者内、同一治疗下的两次测量之差：方差 $2\sigma_W^2$ → <strong>估计 $\sigma_W^2$</strong>；</li>
+<li>患者内、两种治疗的平均值之差：方差 $2\sigma_{\tau u}^2 + \sigma_W^2$（因为每个平均含 $\sigma_W^2/2$，两个平均相减得 $\sigma_W^2$）→ <strong>估计 $\sigma_{\tau u}^2$</strong>。</li>
+</ul>
+<p><strong>所以两次重复恰好给出两个方程、两个未知数</strong>：</p>
+<div class="formula">$$\hat\sigma_W^2 = \frac{1}{2}\widehat{\operatorname{var}}(Y_{ij1}-Y_{ij2})$$</div>
+<div class="formula">$$\hat\sigma_{\tau u}^2 = \frac{1}{2}\left[\widehat{\operatorname{var}}(\bar Y_{i\cdot 1}-\bar Y_{i\cdot 0}) - \hat\sigma_W^2\right]$$</div>
+<p><strong>一次测量不够</strong>：只有一个方程（$\sigma_{\tau u}^2 + \sigma_W^2$），两个未知数——<strong>不可识别</strong>。</p>
+<p><strong>这就是 Senn 说「单次测量下 55% 与 100% 无法区分」的代数原因</strong>。</p>
+<p><strong>三次更好但不是必需</strong>：第三次提供过度识别，可以检验模型（比如检验 $\sigma_W^2$ 是否随时间变）。但<strong>两次已经足够识别</strong>。</p>
+<hr />
+<h2 id="案例">案例</h2>
+<h3 id="案例-8-1-同一批数据-五种-效应度量">案例 8.1　同一批数据，五种「效应度量」</h3>
+<p><strong>场景</strong>（教学构造，非原书数据）：一项哮喘试验，两组各 200 人，基线 FEV₁ $\sim N(2400, 400^2)$。治疗对<strong>每一位</strong>患者的效应都恰好是 <strong>+120 ml</strong>——因果效应<strong>完全同质</strong>。测量误差 $\sim N(0, 260^2)$。</p>
+<p><strong>问题</strong>：如果用本章讨论的五种度量，会得到什么？</p>
+<p><code>code/chapter-08.R</code> 第 12 节：</p>
+<pre><code>  设定（教学构造）：基线 ~ N(2400, 400^2)，治疗对每个人的效应都恰好是 120 ml，
+  残差 ~ N(0, 260^2)。也就是说，因果效应完全同质。
+
+  (1) 协方差分析：113.0 ml（SE 26.7），95% CI 60.5 到 165.6
+  (2) 未调整的原始结局：127.0 ml（SE 46.9）
+  (3) 变化分值：113.3 ml（SE 26.7）
+  (4) 标准化均值差 d = 0.271；重叠概率 P(随机活性 &gt; 随机安慰剂) = 0.576
+  (5) 按「比基线改善至少 x%」二分，NNT 随阈值变：
+      阈值   安慰剂应答  活性应答   差     NNT
+          5% 0.280       0.445      0.165  6.1
+         10% 0.165       0.250      0.085  11.8
+         15% 0.085       0.155      0.070  14.3
+         20% 0.035       0.080      0.045  22.2
+         25% 0.005       0.030      0.025  40.0
+</code></pre>
+<p><strong>逐条解读</strong>：</p>
+<p><strong>（1）协方差分析：113.0 ml</strong></p>
+<p>真值是 120。估计 113，SE 26.7，95% CI 覆盖 120。<strong>这是这批数据里最接近因果效应的估计</strong>。</p>
+<p><strong>（2）未调整的原始结局：127.0 ml</strong></p>
+<p>比 ANCOVA 高 14 ml，但 SE 几乎翻倍（46.9 vs 26.7）。<strong>为什么 SE 大</strong>：没有利用基线信息。<strong>为什么估计值不同</strong>：随机化让两组基线有轻微不平衡，未调整的估计把这点不平衡算进了治疗效应。</p>
+<p><strong>（3）变化分值：113.3 ml</strong></p>
+<p>与 ANCOVA 几乎相同（113.0 vs 113.3）——因为基线均衡时两者接近（第 7 章）。<strong>但 SE 相同（26.7）</strong>，这一点值得注意：在<strong>基线恰好均衡</strong>的样本里，变化分值与 ANCOVA 精度相同；ANCOVA 的优势在<strong>基线不平衡</strong>时才显现。</p>
+<p><strong>（4）$d = 0.271$，重叠概率 0.576</strong></p>
+<p><strong>这是本章最重要的数字之一</strong>。按 Cohen 的惯例，$d=0.27$ 是「小效应」；重叠概率 0.576 意味着「随机抽一个活性患者、一个安慰剂患者，前者更高的概率只有 58%」。</p>
+<p><strong>但因果效应完全同质</strong>——<strong>每个人都受益了 120 ml</strong>。</p>
+<p><strong>这就是 8.2.10 节的要点</strong>：$d$ 与重叠概率度量的是「<strong>人与人之间的变异相对于效应的大小</strong>」，不是「有多少人受益」。$\sigma = 260$ 很大，所以 $d$ 小；但效应是普适的。</p>
+<p><strong>（5）NNT 从 6 到 40</strong></p>
+<p>同一个「人人 +120 ml」的试验：</p>
+<ul>
+<li>阈值 5%：NNT = 6.1；</li>
+<li>阈值 15%：NNT = 14.3；</li>
+<li>阈值 25%：NNT = 40.0。</li>
+</ul>
+<p><strong>报哪个都是「真的」</strong>——它们都是这批数据里「跨过某个阈值的人数比」。<strong>但哪个都不等于「有多少人受益」</strong>——因为<strong>所有人</strong>都受益了。</p>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>因果效应完全同质（每人 120 ml），但：
+d = 0.27，重叠概率 0.58，看起来像「只对一半人有效」；
+NNT 可以从 6 报到 40，全看阈值；
+而协方差分析给出的 113 ml 才是这批数据里真正在估的量。</p>
+</blockquote>
+<p><strong>这个案例的教学价值</strong>：它把本章 8.2.4、8.2.9、8.2.10、8.2.11 四节的靶子<strong>放在同一批数据上</strong>。读者可以看到：<strong>同一批数据，五种度量，五种叙事</strong>，而真相（每人 +120 ml）只有第一种度量接近。</p>
+<p><strong>一个诚实的补充</strong>：$d = 0.271$ 与重叠概率 0.576 本身<strong>没有错</strong>。它们回答的是「两个分布分得多开」，这是一个合法的问题。<strong>错的是把它们读成「有多少人受益」</strong>。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 8.1　加法性</div>
+<p>一项降压试验，治疗使收缩压下降 10 mmHg（绝对）或 8%（相对）。</p>
+<ol>
+<li>若「下降 10 mmHg」在所有基线水平上都成立，治疗在什么尺度上可加？</li>
+<li>若「下降 8%」在所有基线水平上都成立，治疗在什么尺度上可加？</li>
+<li>基线 180 mmHg 的患者，两种模型分别预测下降多少？</li>
+<li>基线 120 mmHg 的患者呢？</li>
+<li>两个模型在哪个基线值上给出相同预测？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 原始（收缩压）尺度。</p>
+<p><strong>2.</strong> 对数尺度——因为 $\log(0.92 \cdot x) - \log x = \log 0.92$ 恒定。</p>
+<p><strong>3.</strong> 绝对模型：10 mmHg。相对模型：$0.08 \times 180 = 14.4$ mmHg。</p>
+<p><strong>4.</strong> 绝对模型：10 mmHg。相对模型：$0.08 \times 120 = 9.6$ mmHg。</p>
+<p><strong>5.</strong> $0.08x = 10 \Rightarrow x = 125$ mmHg。在 125 处两者重合；高于 125 时相对模型给出更大降幅，低于 125 时更小。</p>
+<p><strong>要点</strong>：加法性不是数据的固有属性，是「尺度 + 基线范围」的性质。在 120–180 这个范围内，两种模型的差别是 9.6 到 14.4 mmHg——不算小。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.2　logit 换算</div>
+<p>某治疗在 logit 尺度上的效应为 0.8。</p>
+<ol>
+<li>安慰剂成功率 0.2 时，治疗组成功率是多少？</li>
+<li>安慰剂成功率 0.8 时呢？</li>
+<li>两种情形下，成功率各提高了几倍？</li>
+<li>如果错误地在概率尺度上做加法（加 0.8），两种情形分别得到什么？</li>
+<li>哪个结果暴露了概率尺度的荒谬？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\mathrm{logit}(0.2) = \log(0.25) = -1.386$。加 0.8 得 $-0.586$。反变换：$1/(1+e^{0.586}) = 0.357$。</p>
+<p><strong>2.</strong> $\mathrm{logit}(0.8) = \log 4 = 1.386$。加 0.8 得 2.186。反变换：$1/(1+e^{-2.186}) = 0.899$。</p>
+<p><strong>3.</strong> 情形 1：$0.357/0.2 = 1.79$ 倍。情形 2：$0.899/0.8 = 1.12$ 倍。</p>
+<p><strong>4.</strong> 情形 1：$0.2+0.8 = 1.0$（刚好在边界）。情形 2：$0.8+0.8 = 1.6$——<strong>超过 1，荒谬</strong>。</p>
+<p><strong>5.</strong> 第二种。概率不能超过 1，所以「概率尺度上的常数效应」在高基线时必然崩溃。logit 尺度永远给不出越界值。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.3　15% 支气管扩张</div>
+<p>用书上的参数 $k = \log 1.15$，$\mu_\tau = \log 1.18$，$\sigma_\tau = 0.05$，$\sigma_W = 0.18$。</p>
+<ol>
+<li>$n=1$ 时「表观达标」的比例是多少？</li>
+<li>$n=4$ 时呢？</li>
+<li>$n\to\infty$ 时呢？</li>
+<li>若想让 $n=1$ 时的表观比例达到 $n\to\infty$ 的 90%，需要多少倍的标准差？</li>
+<li>为什么「增加测量次数」会改变「应答率」这个数字？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\sqrt{0.18^2+0.05^2} = 0.1868$。$z = (0.1398-0.1655)/0.1868 = -0.138$。$\Phi(0.138) = 0.555$。</p>
+<p><strong>2.</strong> $\sqrt{0.18^2/4+0.05^2} = \sqrt{0.0081+0.0025} = 0.103$。$z = -0.0257/0.103 = -0.249$。$\Phi(0.249) = 0.598$。</p>
+<p><strong>3.</strong> $z = -0.0257/0.05 = -0.514$。$\Phi(0.514) = 0.697$。</p>
+<p><strong>4.</strong> 这问有点绕：要让 $n=1$ 的比例接近极限，需要把总标准差压到接近 $\sigma_\tau$。$n=1$ 时 $\sigma_W$ 占主导（0.18 vs 0.05）。$n=13$ 时 $\sigma_W/\sqrt{13} = 0.05$，与 $\sigma_\tau$ 相等。所以大约 <strong>13 次</strong>。</p>
+<p><strong>5.</strong> 因为「达标」是一个<strong>阈值判断</strong>，而判断的对象是<strong>带噪声的估计值</strong>。测量次数越多，估计值越接近真值，于是「真值超过 15% 的人」全部被正确识别；测量少时，噪声把一些人推过阈值、把另一些人推回阈值以下。净效果是：<strong>噪声让分布变宽，而变宽的分布会让「达标率」向 50% 收缩或向真值靠拢</strong>——这里的真值 70% 高于 50%，所以噪声让达标率<strong>下降</strong>到 55%。</p>
+<p><strong>关键</strong>：如果真值低于 50%，噪声反而会让达标率<strong>上升</strong>。所以「测量越少、达标率越低」不是普遍规律，取决于真值在哪一侧。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.4　Pitman 效率</div>
+<p>用 $\mathrm{ARE}(c) = \phi(c)^2/[\Phi(c)(1-\Phi(c))]$。</p>
+<ol>
+<li>证明 $c=0$ 时效率为 $2/\pi$。</li>
+<li>计算 $c=1.5$ 时的效率与所需样本量倍数。</li>
+<li>若切点定在「只有 5% 的人达标」，$c$ 是多少？效率是多少？</li>
+<li>为什么临床上常见的切点（15%、10 mmHg）往往不在最优位置？</li>
+<li>「二分类要 1.57 倍样本」这句话在什么条件下才准确？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\phi(0) = 1/\sqrt{2\pi}$，$\phi(0)^2 = 1/(2\pi)$。$\Phi(0) = 1/2$，$\Phi(0)(1-\Phi(0)) = 1/4$。比值 $= \frac{1/(2\pi)}{1/4} = \frac{2}{\pi}$。</p>
+<p><strong>2.</strong> $\phi(1.5) = 0.1295$，$\phi^2 = 0.01677$。$\Phi(1.5) = 0.9332$，$1-\Phi = 0.0668$，乘积 $= 0.06234$。效率 $= 0.01677/0.06234 = 0.269$。样本量倍数 $= 1/0.269 = 3.72$。</p>
+<p><strong>3.</strong> 「5% 达标」意味着切点在 $1-\Phi(c) = 0.05$ 处，即 $c = 1.645$。$\phi(1.645) = 0.1031$，$\phi^2 = 0.01064$。$\Phi(1.645)(0.05) = 0.95\times 0.05 = 0.0475$。效率 $= 0.01064/0.0475 = 0.224$。需要 $4.46$ 倍样本。</p>
+<p><strong>4.</strong> 因为切点按<strong>临床意义</strong>定，不按<strong>统计效率</strong>定。「15% 支气管扩张」是临床上认为有意义的最小变化；「10 mmHg 降压」同理。这些值与「把人分成两半」没有关系。而最优切点恰好是中位数——一个纯统计的、无临床含义的位置。</p>
+<p><strong>5.</strong> 只在三个条件同时成立时：<strong>（i）</strong> 切点恰好在中位数（把人分成两半）；<strong>（ii）</strong> 原数据近似正态；<strong>（iii）</strong> 效应是局部的（Pitman 效率的定义）。实践中三个都难满足，所以 Senn 说这个数字「大大低估了损失」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.5　高血压的应答定义</div>
+<p>定义：DBP 下降 ≥ 10% <strong>或</strong> 从 ≥ 95 降到 ≤ 90。</p>
+<ol>
+<li>105 → 95 算应答吗？</li>
+<li>96 → 89 算应答吗？</li>
+<li>94 → 84 算应答吗？</li>
+<li>为什么 96 → 89（降 7）算，而 94 → 84（降 10）不算？</li>
+<li>若把「或」改成「且」，会怎样？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 降幅 $10/105 = 9.52\% &lt; 10\%$，且基线 105 ≥ 95 但结局 95 > 90。两条都不满足——<strong>不算</strong>。</p>
+<p><strong>2.</strong> 降幅 $7/96 = 7.29\% &lt; 10\%$。但基线 96 ≥ 95 且结局 89 ≤ 90——<strong>算</strong>。</p>
+<p><strong>3.</strong> 降幅 $10/94 = 10.64\% \ge 10\%$——<strong>算</strong>。</p>
+<p><strong>4.</strong> 因为第二条标准（「从 ≥95 降到 ≤90」）<strong>只看两个绝对水平</strong>，不看降幅。96 刚好跨过 95，89 刚好跨过 90，于是「自动达标」——即使只降了 7 mmHg。而 94 没跨过 95，不能用第二条；第一条要求 10%，$10/94 = 10.6\%$ 刚过线——<strong>这一问里它其实算</strong>。</p>
+<p><strong>追问</strong>：把第三问改成 94 → 85（降 9，$9.57\%$），就不算了。此时「降 9 不算、降 7 算」的荒谬才完全显现。</p>
+<p><strong>5.</strong> 改成「且」后，标准变得极严：必须同时满足相对降幅 10% 与绝对达标。这会大幅降低应答率，且仍然保留了「95 / 90 两个魔法数」的任意性。<strong>改连接词治不了根本问题</strong>——问题是「用两个绝对阈值定义一个连续量的二分」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.6　汇总测量</div>
+<p>一项 12 个月试验，$Y_0$（基线）到 $Y_4$（12 个月）每 3 个月一次。效应在 12 个月时达到 0.40，线性增长。</p>
+<ol>
+<li>写出 $b_3 = (4Y_4+2Y_3-2Y_1)/5$ 的权重向量。</li>
+<li>若效应线性增长（0, 0.1, 0.2, 0.3, 0.4），$b_3$ 的期望是多少？</li>
+<li>若效应恒定（0, 0.4, 0.4, 0.4, 0.4），$b_3$ 的期望是多少？</li>
+<li>为什么 $b_3$ 在恒定情形下低估 20%？</li>
+<li>此时该用哪个汇总测量？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $(0,\;-0.4,\;0,\;+0.4,\;+0.8)$。</p>
+<p><strong>2.</strong> $0\cdot 0 + (-0.4)(0.1) + 0\cdot 0.2 + 0.4\cdot 0.3 + 0.8\cdot 0.4 = -0.04 + 0.12 + 0.32 = 0.40$。<strong>无偏</strong>。</p>
+<p><strong>3.</strong> $0 + (-0.4)(0.4) + 0 + 0.4(0.4) + 0.8(0.4) = -0.16 + 0.16 + 0.32 = 0.32$。<strong>低估 20%</strong>。</p>
+<p><strong>4.</strong> 因为权重之和不是 1，而是 $0 - 0.4 + 0 + 0.4 + 0.8 = 0.8$。在「效应恒定」时，$b_3$ 的期望 = 权重和 × 效应 = $0.8 \times 0.4 = 0.32$。权重和 0.8 正是「年化系数 4/5」的来源——$b_3$ 是 $b_2$ 的 4 倍，而 $b_2$ 的权重和是 0.2。</p>
+<p><strong>5.</strong> $b_4$（全程均值），权重和 = 1，在恒定情形下无偏，且方差最小。代码复算：均值 0.403，SD 0.060；$b_3$ 是 0.322，SD 0.071。</p>
+<p><strong>注意</strong>：$b_3$ 的权重和是 0.8 这件事，在「线性增长」时恰好被趋势补偿了（趋势贡献 +0.08），所以无偏。这是<strong>巧合</strong>，不是设计。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.7　混合模型的最优组合</div>
+<p>三次测量，方差都为 1，相邻相关 0.8，首末相关 0.4。</p>
+<ol>
+<li>写出协方差矩阵。</li>
+<li>验证权重 $(1,-1,1)$ 的和为 1。</li>
+<li>算这个组合的方差。</li>
+<li>算朴素组合 $(1/3,1/3,1/3)$ 的方差。</li>
+<li>比值是多少？为什么 $1,-1,1$ 在临床上「不自然」？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\begin{pmatrix}1&amp;0.8&amp;0.4\\0.8&amp;1&amp;0.8\\0.4&amp;0.8&amp;1\end{pmatrix}$。</p>
+<p><strong>2.</strong> $1-1+1 = 1$。所以它估计的仍是「平均效应」，不是别的量。</p>
+<p><strong>3.</strong> $w^\top S w = 3 - 2(0.8) + 2(0.4) - 2(0.8) = 3 - 1.6 + 0.8 - 1.6 = 0.6$。</p>
+<p><strong>4.</strong> $\frac{1}{9}[3 + 2(0.8) + 2(0.8) + 2(0.4)] = \frac{7}{9} = 0.778$。</p>
+<p><strong>5.</strong> $0.778/0.6 = 1.296$——朴素组合方差高约 30%，与书上一致。<strong>不自然</strong>：它意味着「第一次和第三次都高、第二次低」的患者被认为「疗效好」；而「三次都高」的患者反而不如前者。这个判断在任何临床语境下都说不通——它纯粹是相关结构的产物。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.8　替代终点</div>
+<p>某试验中，$S$ 与 $T$ 的相关系数是 0.85。治疗使 $S$ 显著上升，$T$ 显著下降。</p>
+<ol>
+<li>这个 $S$ 是合格的替代终点吗？</li>
+<li>Prentice 准则要求什么条件？</li>
+<li>为什么「$S$ 与 $T$ 相关 0.85」不能保证 $S$ 合格？</li>
+<li>若只测 $S$，会得出什么结论？</li>
+<li>CAST 试验与这个情形有什么关系？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> <strong>不是</strong>。治疗对 $S$ 与 $T$ 的效应方向相反。</p>
+<p><strong>2.</strong> $T \perp Z \mid S$——给定 $S$ 后，治疗分配 $Z$ 对 $T$ 不再有额外信息。</p>
+<p><strong>3.</strong> 因为相关是<strong>个体层面</strong>的（$S$ 与 $T$ 在人与人之间一起变），而替代终点要回答的是<strong>组间层面</strong>的（治疗对 $T$ 的效应是否通过 $S$ 传递）。个体层面高度相关，组间效应仍可能分道扬镳——图 8.7 就是这种情况。</p>
+<p><strong>4.</strong> 「治疗有效」——因为 $S$ 上升了。而实际上 $T$ 恶化，治疗<strong>有害</strong>。</p>
+<p><strong>5.</strong> CAST 是同一结构的真实案例：encainide/flecainide 大幅抑制心律失常（$S$ 改善），但死亡率增至三倍（$T$ 恶化）。它说明这个「理论上的可能」在真实药物上发生过，且造成了成千上万例死亡。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.9　NNT 与指数模型</div>
+<p>头痛持续时间服从指数分布，安慰剂均值 2.97 小时，对乙酰氨基酚把每次缩短到 0.755 倍。</p>
+<ol>
+<li>用药组的均值是多少？</li>
+<li>2 小时内缓解的概率，两组各是多少？</li>
+<li>NNT 是多少？</li>
+<li>「10 次里 1 次跨越阈值」的概率怎么算？</li>
+<li>「只有 10% 的患者受益」这句话错在哪？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $0.755 \times 2.970 = 2.242$ 小时。</p>
+<p><strong>2.</strong> 安慰剂：$1-e^{-2/2.97} = 0.490$。用药：$1-e^{-2/2.242} = 0.590$。</p>
+<p><strong>3.</strong> $1/(0.590-0.490) = 10$。</p>
+<p><strong>4.</strong> $\Pr(Y_1&gt;2, Y_2&lt;2) = e^{-2/2.97} - e^{-2/2.242} = 0.510 - 0.410 = 0.100$。因为 $Y_2&lt;Y_1$，所以 $\{Y_1&gt;2,Y_2&lt;2\} = \{Y_1&gt;2\}\setminus\{Y_2&gt;2\}$。</p>
+<p><strong>5.</strong> 它把「10% 的<strong>发作</strong>跨过阈值」读成「10% 的<strong>患者</strong>有效」。但在这个模型里，<strong>每一次</strong>发作都被缩短了 24.5%——<strong>百分之百的患者受益</strong>。NNT = 10 度量的是阈值跨越率，不是受益比例。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.10　应答者分析</div>
+<p>一项试验中，每位患者的活性治疗值都恰好比安慰剂值高 0.20 L。组内标准差 0.28 L。</p>
+<ol>
+<li>因果应答比例是多少？</li>
+<li>$P(\text{随机活性} &gt; \text{随机安慰剂})$ 是多少？</li>
+<li>为什么这两个数差这么远？</li>
+<li>若按「FEV₁ > 2.5 L」分应答者，会得到什么？</li>
+<li>改变阈值会改变什么、不会改变什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> <strong>100%</strong>——每一位患者都受益 0.20 L。</p>
+<p><strong>2.</strong> $\Phi(0.20/(0.28\sqrt2)) = \Phi(0.505) = 0.693$。约 <strong>69%</strong>。</p>
+<p><strong>3.</strong> 第一个是<strong>配对</strong>问题（同一人两种治疗下的比较），第二个是<strong>边缘</strong>问题（两个不同的人的比较）。配对问题可以有确定答案（100%），边缘问题受个体间变异支配，永远到不了 100%。</p>
+<p><strong>4.</strong> 代码里模拟的结果：阈值 2.5 L 时安慰剂组 23.6% 达标、活性组 48.9% 达标，差 25.3 个百分点，NNT ≈ 4。但<strong>没有人</strong>「没受益」。</p>
+<p><strong>5.</strong> <strong>会改变</strong>：达标率、达标率之差、NNT（从 4 到 31）。<strong>不会改变</strong>：因果效应（每人 +0.20 L）、真实受益人数（全部）。</p>
+<p><strong>要点</strong>：阈值只改变「怎么数」，不改变「发生了什么」。这就是 8.2.11 节的全部内容。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>加法性</td>
+  <td>additivity</td>
+  <td>治疗效应不随基线变化。</td>
+</tr>
+<tr>
+  <td>原始尺度</td>
+  <td>original scale</td>
+  <td>未变换的测量单位。</td>
+</tr>
+<tr>
+  <td>对数尺度</td>
+  <td>log scale</td>
+  <td>取对数后的尺度；对正值度量常用。</td>
+</tr>
+<tr>
+  <td>logit 尺度</td>
+  <td>logit scale</td>
+  <td>$\log[p/(1-p)]$，把 $(0,1)$ 映到实数轴。</td>
+</tr>
+<tr>
+  <td>优势</td>
+  <td>odds</td>
+  <td>$p/(1-p)$。</td>
+</tr>
+<tr>
+  <td>比值比</td>
+  <td>odds ratio</td>
+  <td>两个优势之比；在对数尺度上可加。</td>
+</tr>
+<tr>
+  <td>变换挖掘</td>
+  <td>model-dredging</td>
+  <td>试多种变换只报最有利者，Senn 视为偏倚来源。</td>
+</tr>
+<tr>
+  <td>预先指定</td>
+  <td>pre-specification</td>
+  <td>在方案中写明分析，防止结果驱动的选择。</td>
+</tr>
+<tr>
+  <td>个体应答</td>
+  <td>individual response</td>
+  <td>同一位患者在不同治疗下的效应之差。</td>
+</tr>
+<tr>
+  <td>患者-治疗交互</td>
+  <td>patient-by-treatment interaction</td>
+  <td>个体效应的方差来源。</td>
+</tr>
+<tr>
+  <td>表观应答</td>
+  <td>apparent response</td>
+  <td>观测到的达标，不等于因果受益。</td>
+</tr>
+<tr>
+  <td>引起应答</td>
+  <td>caused response</td>
+  <td>因治疗而发生的改善。</td>
+</tr>
+<tr>
+  <td>临床相关性</td>
+  <td>clinical relevance</td>
+  <td>效应在临床上的意义，依赖背景风险。</td>
+</tr>
+<tr>
+  <td>统计学相关性</td>
+  <td>statistical relevance</td>
+  <td>效应在统计上的可检出性。</td>
+</tr>
+<tr>
+  <td>二分化</td>
+  <td>dichotomization</td>
+  <td>把连续量压成两类。</td>
+</tr>
+<tr>
+  <td>切点</td>
+  <td>cut-point</td>
+  <td>二分所用的阈值。</td>
+</tr>
+<tr>
+  <td>Pitman 效率</td>
+  <td>Pitman efficiency</td>
+  <td>两检验达同样功效所需样本量的反比。</td>
+</tr>
+<tr>
+  <td>原型测量</td>
+  <td>protomeasurement</td>
+  <td>假定产生二分类值的潜在连续量。</td>
+</tr>
+<tr>
+  <td>链接函数</td>
+  <td>link function</td>
+  <td>广义线性模型里连接均值与线性预测的函数。</td>
+</tr>
+<tr>
+  <td>趋势效应</td>
+  <td>trend effect</td>
+  <td>结局随时间的系统变化。</td>
+</tr>
+<tr>
+  <td>汇总测量</td>
+  <td>summary measure</td>
+  <td>把多次测量合成一个统计量再分析。</td>
+</tr>
+<tr>
+  <td>重复测量分析</td>
+  <td>repeated measures analysis</td>
+  <td>一次性建模多次测量。</td>
+</tr>
+<tr>
+  <td>长期趋势</td>
+  <td>secular trend</td>
+  <td>所有患者共有的、与治疗无关的时间趋势。</td>
+</tr>
+<tr>
+  <td>混合模型</td>
+  <td>mixed model</td>
+  <td>含固定与随机效应的模型。</td>
+</tr>
+<tr>
+  <td>朴素组合</td>
+  <td>naïve combination</td>
+  <td>等权平均。</td>
+</tr>
+<tr>
+  <td>替代终点</td>
+  <td>surrogate endpoint</td>
+  <td>代替真终点的指示性测量。</td>
+</tr>
+<tr>
+  <td>治疗终点</td>
+  <td>therapeutic endpoint</td>
+  <td>真正有实质意义的终点。</td>
+</tr>
+<tr>
+  <td>Prentice 准则</td>
+  <td>Prentice criterion</td>
+  <td>$T \perp Z \mid S$，替代终点的形式化条件。</td>
+</tr>
+<tr>
+  <td>滴定</td>
+  <td>titration</td>
+  <td>调整刺激直到达到给定反应。</td>
+</tr>
+<tr>
+  <td>自我滴定</td>
+  <td>self-titration</td>
+  <td>患者根据症状调整行为。</td>
+</tr>
+<tr>
+  <td>需治数</td>
+  <td>number needed to treat (NNT)</td>
+  <td>$1/(\pi_1-\pi_2)$。</td>
+</tr>
+<tr>
+  <td>风险差</td>
+  <td>risk difference</td>
+  <td>$\pi_1-\pi_2$。</td>
+</tr>
+<tr>
+  <td>σ 相除型度量</td>
+  <td>sigma divided measure</td>
+  <td>组间差除以组内标准差。</td>
+</tr>
+<tr>
+  <td>效应量</td>
+  <td>effect size</td>
+  <td>标准化均值差等。</td>
+</tr>
+<tr>
+  <td>标准化均值差</td>
+  <td>standardized mean difference (SMD)</td>
+  <td>均值差除以合并标准差。</td>
+</tr>
+<tr>
+  <td>重叠概率</td>
+  <td>overlap probability</td>
+  <td>$P(Y_T&gt;Y_C)$。</td>
+</tr>
+<tr>
+  <td>应答者分析</td>
+  <td>responder analysis</td>
+  <td>按阈值把患者分为应答者/非应答者。</td>
+</tr>
+<tr>
+  <td>反事实</td>
+  <td>counterfactual</td>
+  <td>未发生的那一种治疗下的结局。</td>
+</tr>
+<tr>
+  <td>意向治疗</td>
+  <td>intention to treat (ITT)</td>
+  <td>按分配而非实际接受的治疗分析。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<p><strong>1. 以为「加法性」是数据的属性。</strong>
+不是。同一批数据，在原始尺度上不可加，在对数尺度上可加。加法性是<strong>尺度</strong>的属性，而尺度是你选的。</p>
+<p><strong>2. 以为 15% 的效应在比例尺度上「可加」。</strong>
+可加的是<strong>对数</strong>。$\log 1.15 = 0.1398$，不是 0.15。小效应时两者接近，效应越大差越多。</p>
+<p><strong>3. 以为换底会改变加法性。</strong>
+不会。底只改数值，不改「差是否恒定」。$\log_{10}1.15 = 0.0607$，仍恒定。</p>
+<p><strong>4. 以为对数变换只是为了「正态化」。</strong>
+不止。它保证反变换不为负（Keene 的论证），也常提高效能（Deyoreo &amp; Smith）。三个理由独立。</p>
+<p><strong>5. 以为 logit 尺度上的常数效应意味着概率差也恒定。</strong>
+恰恰相反。图 8.1 显示概率差是钟形的，比例差单调下降。同一个 logit 效应，临床含义可以差 20 倍。</p>
+<p><strong>6. 以为「预先指定变换」是个纯粹的官僚要求。</strong>
+它是<strong>防偏倚</strong>的机制。没有它，「试到显著为止」在技术上无法与「选对了变换」区分。</p>
+<p><strong>7. 以为单次测量能告诉你「有多少患者真正受益」。</strong>
+不能。单次测量下，「55% 达标」与「100% 达标」<strong>在数据上无法区分</strong>——因为噪声与真效应混在一起。需要重复测量（补 8.4）。</p>
+<p><strong>8. 以为「表观应答率」是个稳定的数字。</strong>
+它随测量次数变。图 8.2：$n=1$ 时 55%，$n=20$ 时 66%，$n\to\infty$ 时 70%。</p>
+<p><strong>9. 以为 $2/\pi$ 是二分类化的「真实代价」。</strong>
+它是<strong>最乐观</strong>的代价——假设切点恰好在中位数。切点在 2 个标准差处，代价是 7.6 倍样本；在 3 个标准差处是 69 倍。</p>
+<p><strong>10. 以为「应答率 50%」意味着「一半人没受益」。</strong>
+这是把<strong>观测应答</strong>读成<strong>因果应答</strong>。8.2.11 节的反例：人人受益 0.20 L，应答率仍可以是 23.6% vs 48.9%。</p>
+<p><strong>11. 以为混合模型给的权重一定更好。</strong>
+权重是<strong>模型假设</strong>的产物。相关结构估错，$1,-1,1$ 可能比等权更差。且临床上它可能毫无意义。</p>
+<p><strong>12. 以为「末值、均值、趋势」估的是不同的东西。</strong>
+在特定形状假设下，它们估<strong>同一个量</strong>。选哪个取决于你相信效应是什么形状——而这个判断必须基于背景知识，不能看数据。</p>
+<p><strong>13. 以为「$b_3$ 是年化速率」所以总是更好。</strong>
+只有当效应<strong>真的线性增长</strong>时才更好。效应恒定时，$b_3$ 低估 20%（权重和 0.8）。</p>
+<p><strong>14. 以为「$S$ 与 $T$ 相关 0.9」就足以让 $S$ 当替代终点。</strong>
+相关是<strong>个体层面</strong>的，替代终点要的是<strong>组间层面</strong>的中介。CAST 是反例：心律失常抑制与死亡率的相关很高，但方向相反。</p>
+<p><strong>15. 以为 Prentice 准则在实践中容易验证。</strong>
+它要求「同时测 $S$ 与 $T$」——而这正是替代终点想避免的事。这就是「给猫系铃」的两难。</p>
+<p><strong>16. 以为 NNT 是个「简单」的度量。</strong>
+它的简单是<strong>假象</strong>。同一个药、同一个效应，NNT 随基线风险从 22 变到 6。把它汇总或平均是错的。</p>
+<p><strong>17. 以为「10 人里 1 人受益」是对 NNT 的正确解读。</strong>
+NNT 度量的是<strong>阈值跨越率</strong>，不是<strong>受益人数</strong>。指数模型里，人人受益 24.5%，NNT 仍是 10。</p>
+<p><strong>18. 以为 $\sigma$ 相除型度量度量的是「治疗有多强」。</strong>
+它度量的是「效应相对于人群变异有多大」。人群越异质，$d$ 越小，尽管效应不变。</p>
+<p><strong>19. 以为分布重叠说明「治疗对一部分人无效」。</strong>
+重叠是<strong>边缘分布</strong>的性质。即使人人受益，两个分布仍然重叠——因为你看不到同一人的两个值。</p>
+<p><strong>20. 以为「应答者」是个中性的描述词。</strong>
+它携带<strong>因果含义</strong>：暗示「这位患者的好转是药造成的」。这个含义<strong>未经检验</strong>，且在平行组设计里<strong>无法检验</strong>。</p>
+<p><strong>21. 以为滴定只是「测量方法」的一种，不影响其他终点。</strong>
+滴定会<strong>改变患者的后续状态</strong>（累积暴露、行为调整），使其他终点失去意义。酸碱中和的类比。</p>
+<p><strong>22. 以为自我滴定是罕见现象。</strong>
+它普遍存在：哮喘患者避开过敏原、关节炎患者减少活动、抑郁患者减少社交。只测症状会<strong>系统性遗漏</strong>治疗效应。</p>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p><strong>1. 8.2.2 节的「80%」与附录参数不一致。</strong>
+正文说：</p>
+<blockquote>
+<p>我的看法是：要回答「有多大比例的患者因该药而真正获得 15% 的益处」这个问题，应当引用的正确数字是 80%，它对应于长期或「真实」效应。</p>
+</blockquote>
+<p>但附录 8.A.1 给的参数是 $\mu_\tau = 0.166$（$\log 1.18$）、$\sigma_\tau = 0.05$、$k = 0.140$。代入式 (8.A.3)：</p>
+<div class="formula">$$1-\Phi\!\left(\frac{0.140-0.166}{0.05}\right) = \Phi(0.52) = 0.697$$</div>
+<p>得到的是 <strong>70%</strong>，与正文同一段前面说的「70%」一致。<strong>80% 复算不出来</strong>。若要让式 (8.A.3) 给出 80%，需要 $\mu_\tau = 0.182$，即平均效应 <strong>20%</strong>，不是 18%。</p>
+<p>本讲按书给的参数复算，如实报告 70%，不调参数凑 80%。</p>
+<p><strong>2. 8.2.11 节正文引用「图 8.7」，但应指图 8.9。</strong></p>
+<p>原文（PDF 印刷页 153）：</p>
+<blockquote>
+<p>This situation is shown in the right-hand panel of <strong>Figure 8.7</strong>, which has been constructed by randomly erasing one of the two values from the left-hand panel.</p>
+</blockquote>
+<p>紧接着：</p>
+<blockquote>
+<p>The right-hand panel of <strong>Figure 8.7</strong>, therefore, shows what we would observe in any parallel group trial.</p>
+</blockquote>
+<p>但上下文讲的是<strong>图 8.9</strong>（反事实试验）。图 8.7 是替代终点的图（印刷页 147）。<strong>这是原书的笔误</strong>，译本照译。本讲按图 8.9 处理。</p>
+<p><strong>3. 8.2.2 节「18%」与「15%」的关系容易读错。</strong>
+正文说「平均效应 18%」，附录说 $\mu_\tau = 0.166 = \log 1.18$。这两个是一致的（$\log 1.18 = 0.1655$）。但<strong>判定标准是 15%</strong>（$k = \log 1.15 = 0.1398$）。<strong>两个数字不同，不能混用</strong>。本讲在复算时严格区分。</p>
+<p><strong>4. 图 8.3 的纵轴范围与曲线形状。</strong>
+原图纵轴到 1.0，但曲线峰值只有 $2/\pi \approx 0.637$。图上标了「Maximum efficiency = $2/\pi$」的虚线，位置在 0.637 处——但纵轴刻度是 0.5、1.0，视觉上峰值看起来「不到 2/3」。<strong>这不是错误，是刻度选择</strong>，但容易让读者误以为峰值接近 0.6 而非 0.64。本讲在正文给出精确值。</p>
+<p><strong>5. 8.2.5 节 $b_3$ 的权重符号。</strong>
+书上写 $b_3 = (4Y_4+2Y_3-2Y_1)/5$，即权重 $(0,-0.4,0,+0.4,+0.8)$。<strong>注意 $Y_2$ 的权重是 0</strong>——中间那次测量完全不进入年化速率。这一点书上没有明说，但它是「等间距线性趋势」的必然结果。本讲在练习 8.6 中要求读者自己算出来。</p>
+<p><strong>6. 8.2.6 节「方差高约 30%」的精确值。</strong>
+书上说「朴素组合的方差约高出 30%」。精确值是 $7/9 \div 0.6 = 1.2963$，即高 <strong>29.6%</strong>。四舍五入到 30% 没问题，但严格说是 29.6%。本讲在代码输出中给出精确值。</p>
+<p><strong>7. 8.A.2 节 $\theta_2$ 的数值。</strong>
+书上写 $\theta_2 = 0.755 \times 2.970 = 2.243$。精确计算是 $2.24235$。用 2.243 算得 $F_2 = 0.5901$，用 2.242 算得 0.5903。<strong>差异在小数点后第四位</strong>，不影响结论。本讲沿用书上的 2.243。</p>
+<p><strong>8. 8.2.1 节与 7.2.6 节引用同一篇文献但数字不同。</strong>
+第 7 章（印刷页 111）说 Deyoreo &amp; Smith 发现「20–33%」的样本量减少，比较对象是 ANCOVA vs 变化分值。本章（印刷页 134）说「20–35%」，比较对象是对数变换 vs 不变换。<strong>同一篇论文、两个不同的比较、两个不同的区间</strong>。这不是错误，但读者容易混淆。本讲在 8.2.1 节明确标出。</p>
+<p><strong>9. 图 8.4 的纵轴上限。</strong>
+原图纵轴到 120，横轴也到 120。但红色应答区域的上边界（$0.9x$）在 $x=120$ 处是 108，所以在图的右上角有一块<strong>空白三角形</strong>（结局 108–120 不算应答）。这个空白是<strong>正确的</strong>（那些患者血压没降够），但视觉上容易被忽略。本讲在代码中逐点列出边界值。</p>
+<p><strong>10. 8.2.9 节「100 人中有 59 人」的表述。</strong>
+Cochrane 摘要原文是「59 in 100 people」，中文译本作「100 人中有 59 人」。<strong>这个表述本身没错</strong>（它是发生率），但 Senn 批评的是<strong>下一句</strong>「only 10 in 100 people benefited」——这句把发生率读成了受益率。本讲在 8.2.9 节区分了这两句话。</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能定义加法性，并判断一个治疗在原始尺度还是变换尺度上可加。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 8.1，并解释为什么对数差恒为 $\log 1.15$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么以 10 为底只改数值不改现象。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Keene 的论证：为什么对数尺度对正值度量特别有吸引力。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 logit 的定义与反函数，并说明它为什么能避免「概率超过 1」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算图 8.1 的最大概率差（0.245）与其位置（0.378）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「变换挖掘」为什么有偏，以及预先指定为什么能解决它。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 FDA「15% 支气管扩张」的五个歧义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用式 (8.A.1)–(8.A.3) 复算 55% 与 70%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么单次测量下「55%」与「100%」无法区分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导 Pitman 效率 $2/\pi$，并计算任意切点的效率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算高血压定义在 95 mmHg 处的跳变（0.70 → 0.88）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $b_1,b_2,b_3,b_4$ 的权重，并说明 $b_1$ 与 $b_2$ 的 ANCOVA 为什么等价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 $b_3$ 在效应恒定时为什么低估 20%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算混合模型的 $1,-1,1$ 权重与 30% 的方差差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Prentice 准则，并画出「合格」与「不合格」的 DAG。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 CAST 说明「相关高不等于替代合格」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算指数模型的 0.49 与 0.59，并解释「10 次里 1 次」的算法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 NNT 为什么不可加（同一个比值比，NNT 从 22 到 6）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 $\sigma$ 相除型度量在随机化推断下为什么有问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「分布重叠」为什么不能读成「对一部分人无效」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用图 8.9 说明「观测应答」与「引起应答」的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明滴定为什么会毁掉其他测量的意义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明自我滴定为什么让 ITT 成为必需。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述本章对「个体化医学」的警告，并说明它为什么是作者观点而非共识。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="09-subgroups.html">第 9 章　人口学亚组：代表性与分析</a> —— 第 8 章反复说「只能在群体层面考察加法性」，第 9 章就把这句话拆开：亚组该不该分别分析、交互作用检验有多少效能、辛普森悖论怎么骗人。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="07-baselines.html"><span>上一章</span>7 · 基线与协变量</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="09-subgroups.html"><span>下一章</span>9 · 亚组分析</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 19 章 纵向数据的平滑：半参数回归模型 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第五部分 · 进阶专题 · 第 19 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查与范围">先修检查与范围</a><a class="toc-l2" href="#19-1-为什么不事先固定时间曲线">19.1 为什么不事先固定时间曲线</a><a class="toc-l2" href="#19-2-单变量反应的惩罚样条">19.2 单变量反应的惩罚样条</a><a class="toc-l3" href="#19-2-1-从一个折点到一组基函数">19.2.1 从一个折点到一组基函数</a><a class="toc-l3" href="#19-2-2-惩罚解与有效自由度">19.2.2 惩罚解与有效自由度</a><a class="toc-l3" href="#19-2-3-方差比与混合模型表示">19.2.3 方差比与混合模型表示</a><a class="toc-l2" href="#19-3-糖尿病儿童c肽案例">19.3 糖尿病儿童C肽案例</a><a class="toc-l2" href="#19-4-纵向惩罚样条-两类随机效应的职责">19.4 纵向惩罚样条：两类随机效应的职责</a><a class="toc-l3" href="#19-4-1-共同形状与个体相关要同时建模">19.4.1 共同形状与个体相关要同时建模</a><a class="toc-l3" href="#19-4-2-组间差可以比两条曲线简单">19.4.2 组间差可以比两条曲线简单</a><a class="toc-l2" href="#19-5-孕酮代谢物案例-灵活基线与参数化组差">19.5 孕酮代谢物案例：灵活基线与参数化组差</a><a class="toc-l2" href="#19-6-让每个人有自己的平滑偏离">19.6 让每个人有自己的平滑偏离</a><a class="toc-l2" href="#19-7-初潮与体脂案例-总体转折与个体异质性">19.7 初潮与体脂案例：总体转折与个体异质性</a><a class="toc-l2" href="#19-8-计算-区间与本地教学复算">19.8 计算、区间与本地教学复算</a><a class="toc-l3" href="#19-8-1-混合模型表示的语法责任">19.8.1 混合模型表示的语法责任</a><a class="toc-l3" href="#19-8-2-已实际运行的结果">19.8.2 已实际运行的结果</a><a class="toc-l3" href="#19-8-3-区间与诊断的边界">19.8.3 区间与诊断的边界</a><a class="toc-l2" href="#19-9-延伸阅读">19.9 延伸阅读</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第五部分 · 进阶专题</div>
+      <h1>第 19 章 纵向数据的平滑：半参数回归模型</h1>
+      <p class="subtitle">用惩罚和平滑连接总体曲线、个体偏离与可解释预测</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<ol>
+<li>区分参数、非参数和半参数均值模型的科学目标。</li>
+<li>构造截断线性及高阶样条基，解释节点与系数。</li>
+<li>推导惩罚最小二乘估计及平滑参数的两个极限。</li>
+<li>用混合模型表示解释方差比与自动平滑选择。</li>
+<li>区分共同样条系数、个体随机系数和个体平滑偏离。</li>
+<li>在纵向相关模型中构造总体曲线、组间差与个体预测。</li>
+<li>解读糖尿病C肽、孕酮代谢物和初潮体脂三个案例。</li>
+<li>区分逐点区间、同时带、均值区间与预测区间。</li>
+<li>检查节点、相关、稀疏边界与外推的敏感性。</li>
+<li>用R复算惩罚基与带随机截距的平滑模型。</li>
+</ol>
+<h2 id="先修检查与范围">先修检查与范围</h2>
+<p>先修为第6章分段曲线、第7–8章协方差／LMM、第10章诊断、第14–16章预测解释。补充：线性回归不要求拟合曲线是时间的直线；只要参数线性进入设计矩阵，含多个样条基也可以用线性代数估计。平滑减少形状限制，但仍需要基、惩罚和协方差等假设。</p>
+<p>覆盖原书19.1–19.9，纸书553–579页；核对PDF式(19.1)–(19.7)、表19.1–19.5。矩阵推导、有效自由度、预测拆分及R的B样条实现为教学补充。三个原书研究均不作现行临床建议，也不把横断面年龄关联写成个体生长效应。</p>
+<p><a href="../../books-unavailable.html">中英对照</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="19-1-为什么不事先固定时间曲线">19.1 为什么不事先固定时间曲线</h2>
+<p>低维多项式方便解释，但可能无法表达先升后降、不同阶段转折或平台。给时间趋势更灵活的函数，可以减少均值形状误设；仍可把治疗差设为少数参数，从而保留清楚的科学对比。</p>
+<p>写作$Y_{ij}=f(t_{ij})+x_{ij}'\beta+\text{个体偏离}+\epsilon_{ij}$，非参数部分是$f$，参数部分是$x'\beta$。“数据决定形状”不等于没有假设：光滑性、节点覆盖、外推和相关结构都会影响所得到的曲线。</p>
+<p>本章采用惩罚样条，原因是它可看作熟悉回归的扩展，并能用混合模型来选择平滑程度。核平滑是另一大类方法，原书不在本章系统展开。</p>
+<h2 id="19-2-单变量反应的惩罚样条">19.2 单变量反应的惩罚样条</h2>
+<h3 id="19-2-1-从一个折点到一组基函数">19.2.1 从一个折点到一组基函数</h3>
+<p>定义$B_m(x)=(x-\kappa_m)_+=\max(x-\kappa_m,0)$。在节点右边它的斜率为1，左边为0，故</p>
+<div class="formula">$$f(x)=\beta_0+\beta_1x+\sum_{m=1}^M a_mB_m(x). \tag{对应19.2}$$</div>
+<p>$a_m$是该节点处的斜率改变量，不是节点处的均值。区间上的导数为$\beta_1+\sum_{\kappa_m&lt;x}a_m$。线性截断基连续但在节点处导数可跳；“平滑”在这里主要指抑制过大波动，不代表无限可微。二次或三次截断幂可使更多阶导数连续。</p>
+<p>节点过少限制形状；过多而不惩罚可能追随噪声。惩罚方法保留足够丰富的基，再控制系数大小，避免在$M$个节点的$2^M$个子模型中逐一选择。</p>
+<h3 id="19-2-2-惩罚解与有效自由度">19.2.2 惩罚解与有效自由度</h3>
+<p>令$B$为含截距、线性项与截断基的完整设计，$P=\operatorname{diag}(0,0,1,\ldots,1)$。目标为</p>
+<div class="formula">$$\|y-B\theta\|^2+\lambda\theta'P\theta,$$</div>
+<div class="formula">$$\widehat\theta=(B'B+\lambda P)^{-1}B'y.$$</div>
+<p>这是把梯度置零得到的正规方程；需要设计及惩罚共同保证可识别，实际计算宜用稳定分解而非显式求逆。截距和线性趋势不惩罚；截断系数平方惩罚并不等于任何基表示下相同的曲率惩罚，变换基时应一起变换惩罚。</p>
+<p>$\lambda\to0$时回到无惩罚分段线性回归，可能粗糙；$\lambda\to\infty$时截断系数收缩到0，留下直线。若惩罚零空间为二次或三次多项式，极限则是相应多项式，不能普遍称为直线。</p>
+<p>教学上可用平滑矩阵$H_\lambda=B(B'B+\lambda P)^{-1}B'$，$edf=\operatorname{tr}(H_\lambda)$衡量灵活性。edf可非整数，不等于简单节点数。增加惩罚一般降低edf；增加基维数与减小惩罚是不同操作。</p>
+<p><div class="viz" data-viz="19-penalty" id="viz-19-penalty"><div class="viz-head"><p class="viz-title">交互19A · 固定节点，用惩罚控制曲线</p></div><div class="viz-body"><div class="viz-controls"><label>平滑参数λ<select name="lambda"><option value="0.001">0.001</option><option value="0.01">0.01</option><option value="0.1">0.1</option><option value="1">1</option><option value="10">10</option><option value="100">100</option><option value="1000">1000</option></select></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">本章R的90个独立横断面教学观测；蓝线惩罚拟合，金虚线为生成曲线。截断基节点固定为.5至5.5，步长.5；此图不是忽略相关的纵向拟合。</p></div></div>
+</p>
+<h3 id="19-2-3-方差比与混合模型表示">19.2.3 方差比与混合模型表示</h3>
+<p>假设$y=X\beta+Za+e$，$a\sim N(0,\sigma_a^2I)$、$e\sim N(0,\sigma_e^2I)$。给定方差参数，负二倍联合对数密度中的系数部分为</p>
+<div class="formula">$$\|y-X\beta-Za\|^2/\sigma_e^2+a'a/\sigma_a^2.$$</div>
+<p>乘$\sigma_e^2$即惩罚目标，所以$\lambda=\sigma_e^2/\sigma_a^2$。方差比小，曲线更灵活；$\sigma_a^2\to0$，曲线趋于惩罚零空间。REML可估计方差并给出自动平滑选择；这不是把原始数据真的生成了$M$个新个体。</p>
+<p>$a_1,\ldots,a_M$只有一组，所有人共享。混合表示是对共同未知函数的正则化工具；拟合总体曲线应包含$Z\widehat a$。如果对这些全局系数也无条件平均为0，会只剩线性趋势，丢掉已经估计的曲线。</p>
+<h2 id="19-3-糖尿病儿童c肽案例">19.3 糖尿病儿童C肽案例</h2>
+<p><strong>作者案例。</strong> 43名儿童的横断面数据，观察对数C肽与年龄的关系。原书用5至14岁的10个节点。表19.1截距.5246、年龄.0269；方差栏以×100报告，换回后$\sigma_a^2=.000104,\sigma_e^2=.003069$，故$\lambda\approx29.51$。表19.2的$a_m$也以×100报告，必须除100后用于预测。</p>
+<p>8岁时仅5、6、7岁节点基非零：</p>
+<div class="formula">$$\widehat f(8)=.5246+8(.0269)-3(.007728)-2(.008201)-.006290=.693924.$$</div>
+<p>不能只用固定项$.5246+8(.0269)$绘“总体平滑曲线”。</p>
+<p>作者从平滑形态提出8岁处的二次—线性近似，含$Age$、$(Age-8)_+$与$\min(Age^2,64)$。这表达8岁前曲率与8岁后近平台，但未必在8岁处导数连续；应按设计矩阵核对，而不只看模型名称。探索数据后选取节点的模型，其常规区间一般没计入选型不确定性。</p>
+<p>原数据2.2–4.2岁间无观测，出生至5岁的斜率解读尤其薄弱。原书给出的“1岁每年变化”属外推，不是该样本直接支持的幼年生长结论；这里还是不同儿童的年龄关联，不能直接认定是同一儿童随年龄的变化。</p>
+<h2 id="19-4-纵向惩罚样条-两类随机效应的职责">19.4 纵向惩罚样条：两类随机效应的职责</h2>
+<h3 id="19-4-1-共同形状与个体相关要同时建模">19.4.1 共同形状与个体相关要同时建模</h3>
+<div class="formula">$$Y_{ij}=\underbrace{\beta_0+\beta_1t_{ij}+\sum_ma_m(t_{ij}-\kappa_m)_+}_{f(t_{ij})}
++b_{0i}+b_{1i}t_{ij}+\epsilon_{ij}. \tag{对应19.5–19.6}$$</div>
+<p>全局$a_m$由所有人的时间信息估计，控制共同曲线；个体$b_i$每人不同，解释偏移和变化差异。给定共同曲线后，人内协方差为$z_{ij}'Gz_{ik}+R_{i,jk}$。仅随机截距常产生复合对称型；随机斜率可产生时间依赖的异质方差与相关，但一般不只是时间距离的函数，还依赖两个时点的位置。</p>
+<p>如果把全局$a$也作为随机量积分，数学上会在不同人的观测间出现共享曲线的不确定性协方差；这与目标总体中的生物个体相关是不同层面的含义。报告应说清固定了已估计函数还是又对其建模分布平均。</p>
+<h3 id="19-4-2-组间差可以比两条曲线简单">19.4.2 组间差可以比两条曲线简单</h3>
+<p>模型$f(t)+\beta_GG+\beta_{Gt}Gt+b_{0i}+b_{1i}t$允许共同非线性曲线，而组差为</p>
+<div class="formula">$$d(t)=E(Y\mid G=1,t)-E(Y\mid G=0,t)=\beta_G+\beta_{Gt}t.$$</div>
+<p>组差线性不等于各组轨迹线性。检验$\beta_{Gt}=0$只检验差异是否随时间线性改变；若真实组差先升后降，一自由度检验可能漏掉。可以预设分段对比或组别特异平滑，但它们引入新的参数、惩罚和推断问题。</p>
+<p>忽略人内相关会把重复点误作许多独立信息，可能选出过于波动的曲线并低估SE。节点、残差相关与随机结构应共同诊断。交叉验证若以预测新患者为目标，应按患者留出，避免同一个人的其他测量泄漏到验证集。</p>
+<h2 id="19-5-孕酮代谢物案例-灵活基线与参数化组差">19.5 孕酮代谢物案例：灵活基线与参数化组差</h2>
+<p><strong>作者案例。</strong> 22名妇女各一个受孕周期，另29名各一个非受孕周期；按排卵日0对齐，第−8至15天，部分天缺测。不是同一批女性同时处在两组。两组都有高度弯曲的平均轨迹，着床前后差异形态不同。</p>
+<p>作者采用22个−7至14天的共同截断基，加随机截距和斜率，组差在第7天设折点：</p>
+<div class="formula">$$d(t)=.1626-.0479t+.2962(t-7)_+,\quad G=1\text{为受孕组}.$$</div>
+<p>第7天之前组差斜率−.0479，第7天之后为−.0479+.2962=.2483（SE .0203）。$d(7)=-.1727$（SE .2553），当日差异证据不强；$d(15)=1.8137$。这是对数浓度均值之差；其指数对应几何平均／对数尺度中心的比，不能在不处理方差的情况下当作原尺度算术均值之比。</p>
+<p>表19.4给出的共同样条方差.0162、个体截距方差.6576、个体斜率方差.0010、二者协方差.0038、残差方差.2861体现不同职责。第19.7图题有组差顺序与正文不一致，本讲统一按模型$G=1$的“受孕减非受孕”，不混用符号。</p>
+<p>本例第7天折点受到探索图启发。预先制定检验与看图后选取有不同的推断条件；曲线差与区间都不能直接证明某一激素机制导致受孕。</p>
+<p><div class="viz" data-viz="19-contrast" id="viz-19-contrast"><div class="viz-head"><p class="viz-title">交互19B · 两条弯曲轨迹的差可以是简单折线</p></div><div class="viz-body"><div class="viz-controls"><label>排卵相对时间t（天）<input name="time" type="range" min="-8" max="15" step="0.25" value="7"></label><label>显示尺度<select name="scale"><option value="log">对数均值差</option><option value="ratio">指数换算比</option></select></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">原书表19.4系数换算，受孕减非受孕；图不伪造缺失的完整参数协方差，故不绘逐点CI。指数换算不自动等于算术浓度均值之比。</p></div></div>
+</p>
+<h2 id="19-6-让每个人有自己的平滑偏离">19.6 让每个人有自己的平滑偏离</h2>
+<p>随机截距和斜率只允许线性偏离。更丰富的模型为</p>
+<div class="formula">$$Y_{ij}=f(t_{ij})+f_i(t_{ij})+\epsilon_{ij}, \tag{19.7}$$</div>
+<div class="formula">$$f_i(t)=b_{0i}+b_{1i}t+\sum_{k=1}^K u_{ki}(t-\xi_k)_+,\quad u_{ki}\sim N(0,\sigma_u^2).$$</div>
+<p>全局函数用$M$个基，个体函数通常更少$K$个基；个体测量不足时，很多个人折点不能可靠识别。共享惩罚把稀疏人的曲线拉向总体形状，实现部分汇聚。观察时点少的地方，曲线主要由总体函数与惩罚假设决定，不是数据直接显示的细节。</p>
+<p>需要对总体与个体函数作适当中心化或惩罚约束，以避免共同曲率与个体平均偏离重复表示；区分一条总体曲线的样条方差、个体曲率方差和残差相关。增加随机平滑并不能无条件替代连续时间残差过程。</p>
+<h2 id="19-7-初潮与体脂案例-总体转折与个体异质性">19.7 初潮与体脂案例：总体转折与个体异质性</h2>
+<p><strong>作者案例。</strong> MIT研究162名女孩，时间以初潮为0。第8章的分段直线有初潮前后两斜率；本章在总体函数加入−3、−2、−1、1、2、3处的平滑基，并保留0处的未惩罚折点，在个体函数中加入−2、−1、1、2处的平滑偏离。</p>
+<p>表19.5总体固定部分为$21.9412+.3376t+3.3222(t)_+$，还须加6个全局样条预测，不能把$.3376+3.3222$当作整个初潮后恒定斜率。全局$a$分别为−.6826、−.4112、1.6431、−1.4277、−1.9478、.3929。拟合曲线提示增长加速可能在初潮前6–12个月开始，初潮后约2年最陡，然后趋缓。</p>
+<p>个体平滑偏离方差估计.2132，SE .2704，相对较小；作者认为简单的初潮折点偏离可能已足够。这不是严格证明额外方差为0；方差在边界上的检验不能机械使用普通Wald正态。体脂变化的单位是“体脂百分比的百分点／年”，不是对原体脂相对增加同样百分率。</p>
+<h2 id="19-8-计算-区间与本地教学复算">19.8 计算、区间与本地教学复算</h2>
+<h3 id="19-8-1-混合模型表示的语法责任">19.8.1 混合模型表示的语法责任</h3>
+<p>原书SAS第一组随机系数无个体<code>SUBJECT</code>，保证只有一组全局样条；等方差独立约束给出$\sigma_a^2I$，第二组才按个体ID重复产生随机截距／斜率。把全局样条也指定成每人一组，会改变模型。本讲未运行SAS。</p>
+<p>R教学采用两部分：基础R实现原书类型的截断线性惩罚；mgcv拟合共同惩罚B样条加个体随机截距。后者的基和惩罚与原书截断线性基不同，不声称是三个案例的精确复现。<a href="https://stat.ethz.ch/R-manual/R-devel/library/mgcv/html/gam.html">mgcv官方gam说明</a>支持REML平滑估计；<a href="https://stat.ethz.ch/R-manual/R-devel/library/mgcv/html/smooth.construct.re.smooth.spec.html">随机效应说明</a>解释<code>s(id,bs=&quot;re&quot;)</code>的独立正态惩罚。</p>
+<h3 id="19-8-2-已实际运行的结果">19.8.2 已实际运行的结果</h3>
+<p><a href="code/chapter-19.R">本章R脚本</a>已在R 4.6.0、mgcv 1.9-4运行。第一部分90个独立横断面教学观测，11个截断基；$\lambda=.001,1,1000$时edf分别为12.9045、5.8876、2.0859。<a href="data/ch19-penalty-curves.csv">曲线与edf</a>由实际矩阵拟合保存。</p>
+<p>第二部分60人每人8次不规则时间，共480行。生成共同函数$1+.3t+.8\sin(1.2t)$，组差$.4+.12t$，个体随机截距SD .7，残差SD .25。拟合式为：</p>
+<pre><code class="language-r">m &lt;- mgcv::gam(y ~ group + group:time +
+               s(time, k=12, bs=&quot;ps&quot;) + s(id, bs=&quot;re&quot;),
+               data=d, method=&quot;REML&quot;)
+</code></pre>
+<p>时间组差斜率估计.125344（SE .014155），组主效应.220532（SE .206731），共同时间平滑edf为7.4926。平滑项在软件中有中心化约束，模型截距2.104204并不是$t=0$总体均值；应将相应平滑预测加回来。<a href="data/ch19-longitudinal-teaching.csv">原资料</a>、<a href="data/ch19-gam-parametric.csv">参数表</a>、<a href="data/ch19-gam-smooth.csv">平滑表</a>及<a href="data/ch19-gam-curves.csv">预测曲线</a>均可复算。</p>
+<p>总体曲线预测仅排除<code>s(id)</code>，保留<code>s(time)</code>；个体曲线保留两者。不能排除所有平滑项来得到所谓“总体曲线”。<a href="https://stat.ethz.ch/R-manual/R-devel/library/mgcv/html/predict.gam.html">predict.gam官方说明</a>解释<code>exclude</code>及平滑参数不确定性的<code>unconditional</code>选项。</p>
+<p><div class="viz" data-viz="19-population" id="viz-19-population"><div class="viz-head"><p class="viz-title">交互19C · 预测总体时，保留共同平滑项</p></div><div class="viz-body"><div class="viz-controls"><label>已有个体<select name="id"><option value="1">个体1</option><option value="2">个体2</option><option value="3">个体3</option><option value="4">个体4</option></select></label><label>预测类型<select name="target"><option value="population">总体曲线</option><option value="individual">已有个体曲线</option></select></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">本章mgcv实际拟合，图随所选人的组别使用相应总体曲线。阴影为近似逐点均值区间，包含可用的平滑参数不确定性修正；不是新个体观测预测区间。</p></div></div>
+</p>
+<h3 id="19-8-3-区间与诊断的边界">19.8.3 区间与诊断的边界</h3>
+<p>给定平滑参数时，函数估计及其导数是参数的线性组合，方差应使用完整协方差，包括固定项与样条项之间的协方差。逐点95%区间只覆盖每个预先指定时点，不保证整条曲线同时95%覆盖；同时带需要适当的最大偏差校准。已有个体均值的区间、新个体反应的预测区间还包含不同的随机效应与误差来源。</p>
+<p>检查原始点、每人轨迹、残差与残差相关、时间边界、数据空隙、节点／基维数和惩罚敏感性。曲线很平不证明生物平台，曲线很弯也不证明真实转折；稀疏边界及外推尤其受假设影响。离散反应的平滑GLMM又涉及非线性条件／边际区别和高维计算，不能直接套高斯置信带。</p>
+<h2 id="19-9-延伸阅读">19.9 延伸阅读</h2>
+<p>作者主推Ruppert、Wand与Carroll的半参数回归与混合表示，并列出纵向函数混合模型的发展。学习时先能手算一个截断基和惩罚解，再理解REML如何选方差比，最后处理总体、个体与组差三种函数。先画图再转回简单参数模型可以帮助探索，但确认性结论要交代选型及多重比较的影响。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习19.1 · 节点与斜率</div><p>f(x)=1+2x−.5(x−3)+，x=2和4处斜率？</p><details><summary>展开答案</summary><p>节点左边为2，右边2−.5=1.5；−.5是斜率变化，不是x=3处均值差。这里(x−3)+指正部截断基。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.2 · 平滑极限</div><p>截距和线性项不惩罚，λ趋无穷时留下什么？</p><details><summary>展开答案</summary><p>留下惩罚的零空间，即截距加线性项。若选择的惩罚零空间不同，极限也会不同，不能普遍说任何样条都变直线。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.3 · 方差比</div><p>σe²=.3、σa²=.01，λ是多少？增加σa²会怎样？</p><details><summary>展开答案</summary><p>λ=30；其他量不变时σa²增大使λ下降，容许更大曲率。节点基缩放改变时也须调整惩罚，不能跨基直接比较数值λ。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.4 · 总体预测</div><p>把所有随机项置0能否得到本章总体平滑曲线？</p><details><summary>展开答案</summary><p>不能。全局样条系数虽用随机效应表示，却构成已估计的共同函数；只积掉／排除个体偏离，保留全局样条。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.5 · 孕酮组差</div><p>计算d(7)及第7天后差异变化率。</p><details><summary>展开答案</summary><p>d(7)=.1626−7×.0479=−.1727；后段斜率−.0479+.2962=.2483。一个时点差异小不代表随后变化率没有差异。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.6 · 百分比单位</div><p>体脂从20%变到22%，应报告何种绝对变化？</p><details><summary>展开答案</summary><p>增加2个百分点；相对增长为10%。原书体脂斜率应按百分点／年解释，二者不能混用。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.7 · 区间范围</div><p>每天逐点95%带能否称整条曲线95%置信带？</p><details><summary>展开答案</summary><p>不能。逐点覆盖不等于同时覆盖；同时带需校准最大偏差等多重性，通常更宽。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.8 · 数据空隙</div><p>样条在2.2–4.2岁无观测处看起来光滑，能否证明真实增长平稳？</p><details><summary>展开答案</summary><p>不能。空隙内形状依赖惩罚和邻域外推；平滑本身不是数据证据。横断面年龄关联也不自动等于个体生长。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习19.9 · 随机平滑</div><p>每人3次测量，能否稳定估计每人10个自由折点？</p><details><summary>展开答案</summary><p>通常信息不足。共享惩罚可收缩但不会创造个体细节证据，应减少个人基维数、评估识别与预测不确定性。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>惩罚样条</td>
+  <td>penalized spline</td>
+  <td>拟合与粗糙度权衡</td>
+</tr>
+<tr>
+  <td>截断幂基</td>
+  <td>truncated power basis</td>
+  <td>节点右侧起作用</td>
+</tr>
+<tr>
+  <td>平滑参数</td>
+  <td>smoothing parameter</td>
+  <td>λ</td>
+</tr>
+<tr>
+  <td>有效自由度</td>
+  <td>effective degrees of freedom</td>
+  <td>平滑矩阵迹</td>
+</tr>
+<tr>
+  <td>惩罚零空间</td>
+  <td>penalty null space</td>
+  <td>不受惩罚的函数部分</td>
+</tr>
+<tr>
+  <td>混合模型表示</td>
+  <td>mixed model representation</td>
+  <td>用方差比表达惩罚</td>
+</tr>
+<tr>
+  <td>共同曲线</td>
+  <td>population smooth</td>
+  <td>所有人共享</td>
+</tr>
+<tr>
+  <td>个体平滑偏离</td>
+  <td>subject-specific smooth</td>
+  <td>按个体索引的函数</td>
+</tr>
+<tr>
+  <td>部分汇聚</td>
+  <td>partial pooling</td>
+  <td>稀疏者向共同结构收缩</td>
+</tr>
+<tr>
+  <td>逐点区间</td>
+  <td>pointwise interval</td>
+  <td>单个指定位置覆盖</td>
+</tr>
+<tr>
+  <td>同时置信带</td>
+  <td>simultaneous confidence band</td>
+  <td>整条函数联合覆盖</td>
+</tr>
+<tr>
+  <td>基维数</td>
+  <td>basis dimension</td>
+  <td>可表达函数空间大小</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li>把a_m当每个人的一组随机效应：它是共同函数的系数。</li>
+<li>预测时去掉所有随机／平滑项：会把共同非线性也删除。</li>
+<li>把节点数叫edf：惩罚后的edf可以非整数。</li>
+<li>用漂亮曲线掩盖残差相关：错误独立会影响平滑和精度。</li>
+<li>跨基或跨时间单位直接比较λ：基缩放和惩罚规范必须一致。</li>
+<li>将探索节点后的普通区间当作预设确认性推断：未包含选型影响。</li>
+<li>指数化对数均值差就称算术均值比：需考虑方差及目标。</li>
+<li>将个体预测均值区间当新观测预测区间：误差来源不同。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能定义三种回归类型。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能构造截断基并求区间斜率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出惩罚矩阵。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导正规方程。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释λ两个极限及零空间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算edf并区分节点数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导方差比λ。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分全局与个体随机项。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能正确预测总体平滑曲线。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能处理纵向相关而不把重复点当独立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能构造简单组差及其检验目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能读懂C肽表的×100尺度。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明横断面年龄关联的限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释孕酮组差的折点与方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分log比与算术均值比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分个体线性偏离和随机平滑。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明个人基维数的数据限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释初潮案例的百分点单位。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算函数方差并区分逐点／同时带。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能检查残差、边界及节点敏感性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明本章R与原书基表示的不同。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="20-sample-size-power.html">第20章 样本量与检验效能</a>——把预期效应、观测设计和协方差转化为信息量。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="18-imputation-weighting.html"><span>上一章</span>18 · 缺失数据与退出：多重填补与加权方法</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="20-sample-size-power.html"><span>下一章</span>20 · 纵向研究的样本量与检验效能</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

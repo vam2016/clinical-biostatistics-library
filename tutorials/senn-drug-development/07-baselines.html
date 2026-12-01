@@ -1,0 +1,2543 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章　基线与协变量信息 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 07 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#7-1-背景-三种测量-一个词">7.1 背景：三种测量，一个词</a><a class="toc-l3" href="#7-1-1-三类基线">7.1.1 三类基线</a><a class="toc-l3" href="#7-1-2-协方差分析就是分层的一般化">7.1.2 协方差分析就是分层的一般化</a><a class="toc-l3" href="#7-1-3-图-7-1-在基线均值处问问题">7.1.3 图 7.1：在基线均值处问问题</a><a class="toc-l3" href="#7-1-4-一个自由度的差别">7.1.4 一个自由度的差别</a><a class="toc-l3" href="#交互演示-同一批数据-三个答案">交互演示：同一批数据，三个答案</a><a class="toc-l2" href="#7-2-议题">7.2 议题</a><a class="toc-l3" href="#7-2-1-基线均衡的-检验">7.2.1 基线均衡的「检验」</a><a class="toc-l3" href="#7-2-2-均衡与随机化-平均让步">7.2.2 均衡与随机化：平均让步</a><a class="toc-l3" href="#交互演示-覆盖率一样-为什么还要调整">交互演示：覆盖率一样，为什么还要调整</a><a class="toc-l3" href="#7-2-3-变化分值能否处理不平衡">7.2.3 变化分值能否处理不平衡</a><a class="toc-l3" href="#交互演示-图-7-4-的三条方差曲线">交互演示：图 7.4 的三条方差曲线</a><a class="toc-l3" href="#7-2-4-临床相关性是不是该考虑的因素">7.2.4 临床相关性是不是该考虑的因素</a><a class="toc-l3" href="#7-2-5-基线能否用来定义效应">7.2.5 基线能否用来定义效应</a><a class="toc-l3" href="#7-2-6-百分比变化">7.2.6 百分比变化</a><a class="toc-l3" href="#7-2-7-斜率不平行时还能用协方差分析吗">7.2.7 斜率不平行时还能用协方差分析吗</a><a class="toc-l3" href="#7-2-8-协变量不止一个时怎么办">7.2.8 协变量不止一个时怎么办</a><a class="toc-l3" href="#7-2-9-协变量相关不是难题">7.2.9 协变量相关不是难题</a><a class="toc-l3" href="#7-2-10-测量误差会不会让协方差分析失效">7.2.10 测量误差会不会让协方差分析失效</a><a class="toc-l3" href="#7-2-11-什么时候基线不再是基线">7.2.11 什么时候基线不再是基线</a><a class="toc-l3" href="#7-2-12-lord-悖论">7.2.12 Lord 悖论</a><a class="toc-l3" href="#7-2-13-倾向评分">7.2.13 倾向评分</a><a class="toc-l3" href="#7-2-14-关系不太可能是线性的">7.2.14 关系不太可能是线性的</a><a class="toc-l3" href="#7-2-15-外部斜率估计">7.2.15 外部斜率估计</a><a class="toc-l3" href="#7-2-16-单参数模型的棘手之处">7.2.16 单参数模型的棘手之处</a><a class="toc-l2" href="#7-a-技术附录">7.A 技术附录</a><a class="toc-l3" href="#7-a-1-三个估计量的统一框架">7.A.1 三个估计量的统一框架</a><a class="toc-l3" href="#7-a-2-该拟合哪些基线">7.A.2 该拟合哪些基线</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补-7-1-为什么-条件-i-类错误率-能超过-50-的一半">补 7.1　为什么「条件 I 类错误率」能超过 50% 的一半</a><a class="toc-l3" href="#补-7-2-为什么图-7-1-的两条线是平行的">补 7.2　为什么图 7.1 的两条线是平行的</a><a class="toc-l3" href="#补-7-3-平均让步-与-条件推断-的分野">补 7.3　「平均让步」与「条件推断」的分野</a><a class="toc-l3" href="#补-7-4-为什么-3-1-1-3-的例子能成立">补 7.4　为什么 3:1 / 1:3 的例子能成立</a><a class="toc-l2" href="#案例">案例</a><a class="toc-l3" href="#案例-7-1-一个-基线不平衡-的试验该怎么分析">案例 7.1　一个「基线不平衡」的试验该怎么分析</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 7 章　基线与协变量信息</h1>
+      <p class="subtitle">基线均衡要不要检验、变化分值与 ANCOVA 之争、Lord 悖论，以及协变量调整的十六条常见误解</p>
+    </div>
+
+    <blockquote>
+<p>原书印刷页 109–131（PDF 物理页 127–149），偏移 +18。23 页，含 1 张表、6 张图和一个 2 节的技术附录。</p>
+<p>这一章的结构和第 6 章不同：第 6 章是 16 种「分配方式」，本章是 16 种「使用基线的方式」，每一种都配一句常见的错误主张，然后拆掉它。</p>
+<p>全章的骨架可以压成一句话：<strong>基线是提高效率的工具，不是定义效应的工具；一旦把它当后者用，就会同时损失效度和效率。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>区分三类基线测量（人口学特征、名副其实的基线、基线相关量），并说明这个划分为什么是任意的；</li>
+<li>说明为什么「拟合二分类协变量的协方差分析」与「就该协变量分层」给出相同的治疗估计；</li>
+<li>推导并解释 $4n-3$ 与 $4n-4$ 这一个自由度的差别，指出它对应哪个交互作用；</li>
+<li>说明基线均衡检验为什么是对显著性检验的误用，并复算「基线检验通过、条件 I 类错误率仍可接近 50%」；</li>
+<li>解释「平均让步」的含义，以及为什么它只在随机化之下才成立；</li>
+<li>用图 7.2/7.3 说明：未调整与调整的覆盖率相同，但只有前者能让你看出哪次推断不可靠；</li>
+<li>复算三个估计量的方差，并证明变化分值优于原始结局当且仅当 $\rho &gt; 0.5$；</li>
+<li>说明为什么「临床相关性」在选择度量时是烟幕弹，并复述那个赌局；</li>
+<li>说明为什么基线不能定义效应（ICH E10 的立场），以及「组内显著、组间不显著」错在哪；</li>
+<li>说明为什么百分比变化通常该换成对数变换；</li>
+<li>说明斜率不平行时协方差分析仍然优于两个替代方案，以及为什么必须先中心化基线；</li>
+<li>说明重复基线该用均值还是分别拟合，以及「只拟合最后一个」为什么不对；</li>
+<li>说明测量误差为什么不会让协方差分析失效（衰减恰好抵消）；</li>
+<li>复述 Lord 悖论，并用 3:1 / 1:3 的分层反例说明协方差分析无偏、粗变化分值有偏；</li>
+<li>说明倾向评分为什么在随机化试验里「既多余又误导」；</li>
+<li>说明外部斜率估计的两重损失（自由度与方差膨胀），以及单参数模型下拟合协变量的特殊后果。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>回归到均值</td>
+  <td>第 3 讲 3.5 节</td>
+  <td>极端测量下次会向均值靠拢。</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>第 3 讲 3.9 节</td>
+  <td>用基线解释结局变异，提高效率。</td>
+</tr>
+<tr>
+  <td>分层</td>
+  <td>第 6 讲 6.2.4 节</td>
+  <td>按预后因素分别随机化。</td>
+</tr>
+<tr>
+  <td>平衡是效率不是效度</td>
+  <td>第 6 讲 6.2.3 节</td>
+  <td>25:75 的比较仍然有效，只是信息更少。</td>
+</tr>
+<tr>
+  <td>反事实与效应定义</td>
+  <td>第 3 讲 3.2 节</td>
+  <td>效应 = 发生了什么 − 本会发生什么。</td>
+</tr>
+<tr>
+  <td>置信区间的覆盖率</td>
+  <td>第 4 讲 4.9 节</td>
+  <td>95% 区间在重复抽样中覆盖真值 95% 次。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本章需要的数学</strong>：一元线性回归、方差的可加性、一点协方差运算。全部可以在纸面上推完。</p>
+<hr />
+<h2 id="7-1-背景-三种测量-一个词">7.1 背景：三种测量，一个词</h2>
+<h3 id="7-1-1-三类基线">7.1.1 三类基线</h3>
+<p>Senn 开篇就把「基线」这个词拆开：</p>
+<blockquote>
+<p>在试验开始之前测量患者的各种特征，可以获得有用的背景信息。这类测量可分三种。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>例子</th>
+  <th>特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i) 人口学特征</td>
+  <td>性别、身高、年龄</td>
+  <td>试验期间不变、变化很慢、或对所有人同速变化</td>
+</tr>
+<tr>
+  <td>(ii) 名副其实的「基线」</td>
+  <td>治疗前对<strong>结局变量</strong>的测量</td>
+  <td>与结局是同一个量</td>
+</tr>
+<tr>
+  <td>(iii) 基线相关量</td>
+  <td>哮喘试验里的气道阻力（结局是 PEF）</td>
+  <td>试验开始时采集，预期会变，但与结局不是同一个量</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 立刻声明这个划分是任意的</strong>：</p>
+<blockquote>
+<p>这些区分在很大程度上是任意的；事实上，从统计学的观点看，三者都可简单地视作协变量。</p>
+</blockquote>
+<p><strong>为什么还要分？</strong> 因为<strong>医生</strong>会赋予 (ii) 特殊意义，用它来<strong>界定</strong>效应。这正是 7.2.5 节要拆的立场。</p>
+<p><strong>同一个变量可以在不同分析里换类</strong>：一项同时以气道阻力（RAW）和呼气峰流速（PEF）判定疗效的试验里，基线处的 RAW 对「以 RAW 为结局」的分析是 (ii)，对「以 PEF 为结局」的分析就是 (iii)。</p>
+<p><strong>生存是特例</strong>：无法界定名副其实的基线。Senn 半开玩笑地给出路：</p>
+<blockquote>
+<p>我想人们不妨把年龄——它本来是 (i) 类变量——视作迄今已存活的年数。（或者，我们也可以把死亡时的年龄当作结局变量，而把从随机化到治疗期间的生存时间，看作按随机化时年龄校正过的结局。）</p>
+</blockquote>
+<p><strong>作者观点</strong>：Senn 用「协变量」一词统摄三类，是为了让讨论落在统计层面，而不是被「基线」这个临床词带偏。</p>
+<h3 id="7-1-2-协方差分析就是分层的一般化">7.1.2 协方差分析就是分层的一般化</h3>
+<p><strong>这是全章的技术起点。</strong></p>
+<blockquote>
+<p>统计学家偏爱的一种处理连续协变量的技术是协方差分析。它是一种与分层相类比、用于对变量进行调整的方法。事实上，若用协方差分析来拟合一个二分类协变量，所得的治疗估计与就该协变量分层所得的完全相同。</p>
+</blockquote>
+<p><strong>「完全相同」不是近似</strong>。<code>code/chapter-07.R</code> 第 2a 节用一个 2×2、每格 40 人的构造验证：</p>
+<pre><code>ANCOVA 的治疗效应系数        = 0.2319867032
+分层估计 (d_high + d_low) / 2 = 0.2319867032
+两者之差                      = -5.27e-16
+</code></pre>
+<p><strong>差在浮点精度以内</strong>。原因是代数恒等式：当模型里只有一个二分类协变量时，含协变量的回归与「层内比较再按逆方差加权」是同一个估计量的两种写法。</p>
+<p><strong>所以「协方差分析」是个统称</strong>：</p>
+<blockquote>
+<p>因此，「协方差分析」是统计学家泛用来涵盖一切形式的协变量调整的术语，即便所调整的是二分类变量也不例外。</p>
+</blockquote>
+<p><strong>表 7.1</strong> 就是连续变量被硬掰成二分类的样子。一项 160 名哮喘患者（每组 80）的 β-受体激动剂安慰剂对照试验，按两组合并的基线 PEF 中位数分成两层：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>基线（相对中位数）</th>
+  <th>安慰剂</th>
+  <th>β-激动剂</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高 PEF</td>
+  <td>$a$</td>
+  <td>$80-a$</td>
+  <td>80</td>
+</tr>
+<tr>
+  <td>低 PEF</td>
+  <td>$80-a$</td>
+  <td>$a$</td>
+  <td>80</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td>80</td>
+  <td>80</td>
+  <td>160</td>
+</tr>
+</tbody>
+</table></div>
+<p>$a$ 是高 PEF 层里的<strong>安慰剂</strong>人数（原表如此）。</p>
+<p><strong>$a$ 的取值范围与含义</strong>：</p>
+<blockquote>
+<p>依随机化的结果而定，$a$ 会是 0 与 80 之间的某个数，但实践中通常接近 40。在 $a$ 不等于 40 之处，试验就所构造的二分类变量而言并非完全均衡，但这很容易通过同类与同类相比来调整。</p>
+</blockquote>
+<p><strong>关键的一句在后面</strong>：</p>
+<blockquote>
+<p>即便在同一层之内，PEF 的均值也可能在不同治疗组之间有差异；事实上，即使各组关于 PEF 中位数是均衡的、$a$ 等于 40，各组在基线处的 PEF 均值也可能互不相同。协方差分析是与此相类比的一种控制方式：它控制的是这类均值，而不是按某个人为构造的层中的例数来加以控制。</p>
+</blockquote>
+<p><strong>这就是从分层走向协方差的理由</strong>：分层控制的是<strong>计数</strong>，协方差分析控制的是<strong>均值</strong>。后者用上了更多信息。</p>
+<h3 id="7-1-3-图-7-1-在基线均值处问问题">7.1.3 图 7.1：在基线均值处问问题</h3>
+<p><strong>图 7.1 的画法</strong>（原书印刷页 111）：结局对基线作图，两组各画一条拟合直线。</p>
+<p>Senn 特意说明这张图的来历：</p>
+<blockquote>
+<p>两组的基线彼此相差很大，那所对应的是断点回归设计（见第 6 章）而不是随机化试验。尽管如此，从理论上说，即便在随机化试验中这类差异也可能出现（概率极小），而这幅图足以把要点讲明白。</p>
+</blockquote>
+<p><strong>读图的方法</strong>：</p>
+<blockquote>
+<p>治疗效应的估计由两条直线在基线均值处的差给出，因而它是在试图回答这样一个问题：「倘若两组的总体基线均值都恰好处于平均水平，我们会看到多大的治疗差异？」</p>
+</blockquote>
+<p><strong>为什么这个差处处相同？</strong></p>
+<blockquote>
+<p>由于假定两条直线平行，这一在总体均值处的差与两条直线在任一点处的差都相同，原点也包括在内：它因此等于截距之差。</p>
+</blockquote>
+<p><strong>这句话很要紧</strong>：平行假设下，「在均值处的差」「在原点处的差」「截距之差」是同一个数。<strong>斜率不平行时，三者就分家了</strong>——这是 7.2.7 节的主题。</p>
+<p><strong>把图数字化之后能算出什么</strong>：<code>code/chapter-07.R</code> 第 12 节把图 7.1 的 29 个散点按坐标轴刻度数字化（误差约 ±20 ml），复算得到：</p>
+<pre><code>组均值：对照 基线 2500 / 结局 2478；治疗 基线 1886 / 结局 2355
+合并基线均值 = 2182
+原始结局差   = -123.3 ml
+变化分值差   = +490.4 ml
+协方差分析   = +343.0 ml（斜率 0.760）
+两组基线差   = -613.7 ml
+</code></pre>
+<p><strong>同一批数据，三个答案，连符号都不同</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>度量</th>
+  <th>估计</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原始结局</td>
+  <td>$-123$ ml</td>
+  <td>治疗<strong>更差</strong></td>
+</tr>
+<tr>
+  <td>变化分值</td>
+  <td>$+490$ ml</td>
+  <td>治疗<strong>更好</strong></td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>$+343$ ml</td>
+  <td>治疗更好，但没那么好</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>偏差可以精确分解</strong>：</p>
+<pre><code>原始结局 = 343.0 + 0.760 × (-613.7) = -123.3（偏差 -466.3）
+变化分值 = 343.0 + (0.760 - 1) × (-613.7) = 490.4（偏差 +147.4）
+</code></pre>
+<p><strong>两条公式值得记住</strong>（把 ANCOVA 记作 $\hat\tau_\beta$，基线差记作 $d_X$，斜率记作 $\beta$）：</p>
+<div class="formula">$$
+\hat\tau(0) = \hat\tau_\beta + \beta\, d_X, \qquad
+\hat\tau(1) = \hat\tau_\beta + (\beta - 1)\, d_X .
+$$</div>
+<p><strong>为什么？</strong> 因为 $\hat\tau(b) = \hat\tau_\beta + (b-\beta)d_X$ 是恒等式（见 7.A.1 节）。$b=0$ 给原始结局，$b=1$ 给变化分值。</p>
+<p><strong>于是符号由 $d_X$ 与 $\beta$ 的关系决定</strong>：</p>
+<ul>
+<li>若治疗组基线<strong>更低</strong>（$d_X &lt; 0$）且 $\beta &lt; 1$：原始结局<strong>低估</strong>治疗，变化分值<strong>高估</strong>治疗；</li>
+<li>若治疗组基线<strong>更高</strong>（$d_X &gt; 0$）：反过来。</li>
+</ul>
+<p><strong>这正是 7.2.3 节的核心论证的算术版</strong>。</p>
+<p><strong>图上的标注核对</strong>：原书在基线 2135 处标了两条线的值 2210 与 2550，差 340 ml。数字化复算在 $x = 2135$ 处得 2201 与 2544，差 343 ml——<strong>与图上标注一致到数字化误差以内</strong>。</p>
+<h3 id="7-1-4-一个自由度的差别">7.1.4 一个自由度的差别</h3>
+<p><strong>这是全章最精细的一处</strong>，Senn 用一小段讲完，但值得展开。</p>
+<p>设定：两组试验，二分类协变量与治疗的四种交叉分类<strong>每格 $n$ 人</strong>，共 $4n$ 人。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>拟合的参数</th>
+  <th>残差自由度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协方差分析</td>
+  <td>总体截距 + 治疗效应 + 协变量效应（3 个）</td>
+  <td>$4n-3$</td>
+</tr>
+<tr>
+  <td>分层</td>
+  <td>每层一个截距 + 一个治疗效应（$2\times 2 = 4$ 个）</td>
+  <td>$4n-4$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>差一个自由度</strong>。Senn 的解释：</p>
+<blockquote>
+<p>这缺失的一个自由度对应的正是治疗-层交互作用；事实上，若在协方差分析中拟合这一交互作用，残差方差就会与分层所得完全相同。</p>
+</blockquote>
+<p><strong>这句话可以验证</strong>。<code>code/chapter-07.R</code> 第 12 节在图 7.1 的数字化数据上做：</p>
+<pre><code>拟合交互的残差平方和 = 514806.5；分层（各层单独拟合） = 514806.5
+残差自由度：交互模型 25；分层 12 + 13 = 25
+</code></pre>
+<p><strong>残差平方和与自由度都完全相同</strong>。这不是巧合：<code>y ~ g * x</code> 展开就是 <code>y ~ g + x + g:x</code>，而 <code>g:x</code> 恰好允许两条线有不同斜率；分层则让每层各拟合一条线。两者是同一个模型。</p>
+<p><strong>但 Senn 提醒</strong>：</p>
+<blockquote>
+<p>拟合了交互作用之后，主效应的定义就在一定程度上是任意的，必须谨慎从事。</p>
+</blockquote>
+<p><strong>为什么任意？</strong> 一旦斜率不同，「治疗效应」取决于你在哪个基线值上评估它。在基线均值处是一个数，在基线为 0 处是另一个数。7.2.7 节会再回到这一点。</p>
+<p><strong>监管立场</strong>：Senn 指向 CHMP (2015)《Guideline on Adjustment for Baseline Covariates in Clinical Trials》。</p>
+<h3 id="交互演示-同一批数据-三个答案">交互演示：同一批数据，三个答案</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 7.1　沿回归线滑动治疗组，看三个估计怎么分家</p>
+    <p class="viz-sub">散点由原书图 7.1 数字化（±20 ml），是<b>原书数据</b>的近似；滑块把治疗组沿拟合线整体平移，因此协方差分析估计不变，而原始结局与变化分值朝<b>相反方向</b>移动。虚线是合并基线均值。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="f71-d">治疗组整体平移 <output id="f71-d-out">0</output> ml</label>
+        <input type="range" id="f71-d" min="-600" max="600" step="50" value="0">
+      </div>
+    </div>
+    <div id="fig-f71"></div>
+    <div class="viz-readout prose" id="read-f71"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>治疗组</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>对照组</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>合并基线均值</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-f71");
+    var read = document.getElementById("read-f71");
+    var dEl = document.getElementById("f71-d");
+    var dOut = document.getElementById("f71-d-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var delta = +dEl.value;
+      dOut.textContent = delta > 0 ? "+" + delta : String(delta);
+      var r = S.fig71Slide(delta);
+
+      var chart = new S.Chart(host, {
+        height: 320, xLabel: "基线 FEV1（ml）", yLabel: "结局 FEV1（ml）",
+        xDomain: [1400, 3100], yDomain: [1700, 3100], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(0); },
+      });
+      chart.setScales([1400, 3100], [1700, 3100]).axes();
+
+      chart.vline(r.grandMean, { color: "var(--ink-3)", dash: "5 5" });
+      chart.line(r.placeboLine, { color: "var(--series-2)", width: 2 });
+      chart.line(r.verumLine, { color: "var(--series-1)", width: 2 });
+      chart.dots(r.points.placebo, { color: "var(--series-2)", r: 4 });
+      chart.dots(r.points.verum, { color: "var(--series-1)", r: 4 });
+
+      chart.label(r.grandMean, 3040, "合并均值", { color: "var(--ink-3)", anchor: "middle", dy: 0 });
+      chart.dots([[r.grandMean, r.atMean.placebo]], { color: "var(--series-2)", r: 4.5 });
+      chart.dots([[r.grandMean, r.atMean.verum]], { color: "var(--series-1)", r: 4.5 });
+      chart.label(r.grandMean, r.atMean.placebo, "对照线 " + r.atMean.placebo.toFixed(0),
+        { color: "var(--series-2)", dx: 8, dy: 16 });
+      chart.label(r.grandMean, r.atMean.verum, "治疗线 " + r.atMean.verum.toFixed(0),
+        { color: "var(--series-1)", dx: 8, dy: -8 });
+
+      var msg = "两组基线差 <b>" + r.baselineDiff.toFixed(0) + " ml</b>，斜率 <b>" +
+        r.slope.toFixed(3) + "</b>。";
+      msg += "<br>原始结局差 <b>" + r.raw.toFixed(0) + " ml</b>；变化分值差 <b>" +
+        r.change.toFixed(0) + " ml</b>；协方差分析 <b>" + r.ancova.toFixed(0) + " ml</b>。";
+      msg += "<br>偏差分解：原始结局 = " + r.ancova.toFixed(0) + " + " + r.slope.toFixed(3) +
+        " × (" + r.baselineDiff.toFixed(0) + ") = " + r.raw.toFixed(0) +
+        "；变化分值 = " + r.ancova.toFixed(0) + " + (" + (r.slope - 1).toFixed(3) +
+        ") × (" + r.baselineDiff.toFixed(0) + ") = " + r.change.toFixed(0) + "。";
+      if (Math.abs(r.baselineDiff) < 25) {
+        msg += "<br><b>现在两组基线几乎平衡</b>：三个答案几乎重合——这正是理想试验的样子。";
+      } else {
+        msg += "<br>注意：<b>协方差分析估计没有变</b>。三个答案的差别全部来自基线差与斜率的乘积。";
+      }
+      read.innerHTML = msg;
+    }
+
+    dEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li>拖动滑块时，<strong>两条线的竖直间距不变</strong>——协方差分析对基线差免疫；</li>
+<li><strong>两条线的绝对位置随基线差一起移动</strong>，而原始结局（只看高度）与变化分值（看高度差）朝<strong>相反方向</strong>变化；</li>
+<li>当基线差接近 0 时，三个答案重合。</li>
+</ol>
+<p><strong>第三点是关键</strong>：三个度量在<strong>理想试验</strong>里给出相同答案。它们的分歧不是「度量本身的性质」，而是「基线差这个偶然量」的放大器。</p>
+<hr />
+<h2 id="7-2-议题">7.2 议题</h2>
+<h3 id="7-2-1-基线均衡的-检验">7.2.1 基线均衡的「检验」</h3>
+<h4 id="统计学家几乎一致反对">统计学家几乎一致反对</h4>
+<blockquote>
+<p>几乎找不到一位有声望的统计学家肯为医生中间那种常见做法辩护：在随机化临床试验中，用关于协变量的假设检验在基线处比较各治疗组。</p>
+</blockquote>
+<p><strong>为什么反对？</strong></p>
+<blockquote>
+<p>统计学家之所以不悦，是因为这类检验看上去被用来对给定分配的恰当性说点什么，而它只可能是对分配程序的检验，也就是对随机化过程本身的检验。</p>
+</blockquote>
+<p><strong>注意这个逻辑</strong>：基线处的差异<strong>只能</strong>来自随机化（或分配被破坏）。所以「基线差异显著」这个陈述，翻译过来是「随机化没有发生」或「数值此后被干扰了」。</p>
+<p><strong>Senn 说试验者的反应是自相矛盾的</strong>：</p>
+<blockquote>
+<p>事实上，试验者极不愿同意这一结论。于是他们承认，出现显著结果时那是一个 Ⅰ 类错误。但他们进而把这个结果当作对样本恰当性的某种评说。这是对该程序的滥用。</p>
+</blockquote>
+<p><strong>逻辑链</strong>：</p>
+<ol>
+<li>如果基线检验检验的是「随机化是否发生」，显著 = 随机化出了问题；</li>
+<li>试验者不愿接受这个结论，于是承认「那是 5% 的 I 类错误」；</li>
+<li>但如果承认是 I 类错误，那这个检验就<strong>没有提供任何关于样本的信息</strong>——它只是随机波动。</li>
+</ol>
+<p><strong>两头都不成立</strong>。</p>
+<h4 id="berger-的反方论证与它的边界">Berger 的反方论证与它的边界</h4>
+<p><strong>Senn 给了一个例外</strong>：</p>
+<blockquote>
+<p>倘若基线均衡检验是用来说明分配程序方面的某种情况，那它的运用就无可非议。Berger 的论证很有说服力：统计学家对随机化程序可能被治疗医生或其他方面破坏这一可能性，未免过于掉以轻心。</p>
+</blockquote>
+<p><strong>Berger (2005a, b)</strong> 研究的是<strong>选择偏倚</strong>（selection bias）：如果研究者能预测下一个分配，就可能挑选患者入组。</p>
+<p><strong>Senn 接受这个用途，但加了严格限制</strong>：</p>
+<blockquote>
+<p>在我看来，那就必须承认这类检验的目的在于质量控制：试验要么通过，要么被判定为不可用而遭弃。在这种情形下，它不可能构成分析一项试验的总策略的一部分。</p>
+</blockquote>
+<p><strong>这是关键的分界线</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>用途</th>
+  <th>是否正当</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>作为<strong>质量控制</strong>：试验通过 / 不通过</td>
+  <td>正当</td>
+</tr>
+<tr>
+  <td>作为<strong>分析策略</strong>：决定调不调整、调整哪些</td>
+  <td><strong>滥用</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>而后者恰恰是常见做法</strong>：</p>
+<blockquote>
+<p>然而，恰恰是这种事常常发生：基线均衡检验被用来决定是否应当调整、以及应当用哪些协变量来调整治疗效应。</p>
+</blockquote>
+<h4 id="防范机会性失衡-也做不到">「防范机会性失衡」也做不到</h4>
+<p><strong>这是本节最硬的技术论证</strong>：</p>
+<blockquote>
+<p>还应当注意：即使显著性检验的目标在于防范机会性失衡的害处，它也做不到这一点。一个协变量完全可能通过基线均衡检验，而在给定所观测到的失衡程度的条件下，一个无效治疗在结局上被判为显著（用的是名义上的 5% 水平）的概率却可能接近 50%。</p>
+</blockquote>
+<p><strong>这句话要拆成两层读</strong>：</p>
+<ul>
+<li><strong>无条件</strong>地看，I 类错误率是 5%（这是随机化保证的）；</li>
+<li><strong>条件</strong>地看——给定基线差落在某个范围内——错误率可以远高于 5%。</li>
+</ul>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 3 节）。设定：每组 $n=20$，$\sigma_X=\sigma_Y=1$，真实治疗效应为 0，基线与结局的相关为 $\rho$。</p>
+<p>给定基线差 $d$：</p>
+<div class="formula">$$
+D_Y \mid d \sim N\!\left(\rho d,\; \mathrm{SE}_Y\sqrt{1-\rho^2}\right),
+$$</div>
+<p>而未调整的检验仍用<strong>无条件</strong>的标准误 $\mathrm{SE}_Y = \sqrt{2/n}$。于是条件 I 类错误率是</p>
+<div class="formula">$$
+P\big(|D_Y| &gt; 1.96\,\mathrm{SE}_Y \,\big|\, d\big)
+= \Phi\!\left(\frac{\rho d - 1.96\,\mathrm{SE}_Y}{\mathrm{SE}_Y\sqrt{1-\rho^2}}\right)
++ 1 - \Phi\!\left(\frac{\rho d + 1.96\,\mathrm{SE}_Y}{\mathrm{SE}_Y\sqrt{1-\rho^2}}\right).
+$$</div>
+<p><strong>在「基线检验刚过 0.05」处取最大</strong>（$d = 1.96\,\mathrm{SE}_X$，同方差时 $\mathrm{SE}_X = \mathrm{SE}_Y$）：</p>
+<pre><code>  rho    临界基线差 条件 I 类错误率
+  0.50     d = 1.96 se_X  0.129
+  0.70     d = 1.96 se_X  0.205
+  0.80     d = 1.96 se_X  0.257
+  0.90     d = 1.96 se_X  0.326
+  0.95     d = 1.96 se_X  0.377
+  0.99     d = 1.96 se_X  0.445
+</code></pre>
+<p><strong>具体展开</strong>（$n=20$，$\rho=0.95$）：</p>
+<pre><code>  基线差 d 基线检验 p 条件 I 类错误 基线检验
+  0.00       1.000        0.000          不显著（试验「通过」）
+  0.30       0.343        0.000          不显著（试验「通过」）
+  0.50       0.114        0.071          不显著（试验「通过」）
+  0.60       0.058        0.307          不显著（试验「通过」）
+  0.62       0.050        0.378          显著
+</code></pre>
+<p><strong>读法</strong>：基线差 $d=0.60$ 时，基线检验 $p = 0.058$——试验「通过」。但在无效治疗下，结局被判显著的概率已经 <strong>30.7%</strong>。</p>
+<p><strong>模拟核对</strong>（500 万次随机化，取 $d$ 落在 $0.60 \pm 0.02$ 的 41642 次试验）：</p>
+<pre><code>  这类试验中结局检验显著的比例 = 0.305
+  理论值 = 0.307
+</code></pre>
+<p><strong>一致</strong>。</p>
+<p><strong>关于「接近 50%」的诚实说明</strong>：复算显示 $\rho \to 1$ 时上界趋近 0.5，$\rho = 0.99$ 时得 0.445。<strong>「接近 50%」是极限陈述，不是任意情形下的典型值</strong>；$\rho = 0.7$ 时只有 20%。但这已经足够说明「基线检验通过」不提供任何保护。</p>
+<h4 id="抗生素类比">抗生素类比</h4>
+<blockquote>
+<p>简言之，基线均衡检验是对显著性检验的误用。它常被实施这一事实并不构成辩护，正如抗生素常被用来「治疗」病毒感染这一事实并不能证明它们是有效的抗病毒药。而基线检验常被实施却看不出有多大害处，同样不构成辩护，这就好比针对用抗生素治疗感冒的那一政策辩解说大多数患者都会康复。</p>
+</blockquote>
+<p><strong>两个类比打的是两种辩护</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>辩护</th>
+  <th>类比</th>
+  <th>为什么无效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>「大家都在做」</td>
+  <td>抗生素治病毒</td>
+  <td>普遍性不等于有效性</td>
+</tr>
+<tr>
+  <td>「也没见出什么事」</td>
+  <td>感冒患者大多会康复</td>
+  <td>康复与抗生素无关</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="监管要求">监管要求？</h4>
+<blockquote>
+<p>应当指出，检验基线均衡往往被视作一项监管要求。然而，欧洲的统计学指南并不容许这种做法。</p>
+</blockquote>
+<p><strong>「被视作」与「是」是两回事</strong>。这是本章少见的 Senn 直接点出实践与指南脱节的地方。</p>
+<h3 id="7-2-2-均衡与随机化-平均让步">7.2.2 均衡与随机化：平均让步</h3>
+<h4 id="什么是-平均让步">什么是「平均让步」</h4>
+<p>第 3 章已经表明：<strong>均衡不是正确推断的必要条件</strong>。那么不均衡时靠什么？</p>
+<blockquote>
+<p>要害在于，统计分析的标准方法已为协变量失衡留出了平均意义上的余地。这一平均意义上的余地并不完美，但在没有进一步信息可用时，它在逻辑上是充分的。</p>
+</blockquote>
+<p><strong>「平均让步」（average allowance）的意思是</strong>：标准误的计算公式里，已经<strong>在平均意义上</strong>把协变量失衡的代价算进去了。你不需要额外做什么，覆盖率就是 95%。</p>
+<p><strong>但 Senn 立刻指出它的局限</strong>：</p>
+<blockquote>
+<p>然而依我之见，一旦有更多的协变量信息浮现出来，这平均意义上的余地就不再充分：对于比平均情形更均衡的试验，推断很可能过于保守；而对于比平均情形更失衡的试验，推断又很可能过于宽松。</p>
+</blockquote>
+<p><strong>这是本章最精妙的一个论点</strong>。拆开看：</p>
+<ul>
+<li>无条件覆盖率 95% 是<strong>对的</strong>；</li>
+<li>但<strong>给定基线差</strong>，覆盖率会偏离 95%；</li>
+<li>一旦你<strong>看到了</strong>基线差，你就知道这一次的覆盖率是偏高还是偏低。</li>
+</ul>
+<p><strong>换句话说</strong>：平均让步的问题不在于它「平均而言不对」，而在于它<strong>不告诉你这一次对不对</strong>。</p>
+<h4 id="图-7-2-与图-7-3">图 7.2 与图 7.3</h4>
+<p><strong>图 7.2</strong>：模拟 200 项哮喘试验，把<strong>未调整</strong>的 95% 置信区间按基线差作图。</p>
+<blockquote>
+<p>200 个区间中有 10 个，也就是 5%，未能覆盖真实的治疗效应 300 ml……但值得注意的是，未能覆盖真实效应的那些置信区间，恰恰对应于基线不平衡最极端的那几次试验。</p>
+</blockquote>
+<p><strong>图 7.3</strong>：同样的 200 项试验，改用<strong>协方差分析</strong>。</p>
+<blockquote>
+<p>这些区间更窄，反映出这一方法所带来的更高精密度。同样地，有 10 个未覆盖真值，190 个覆盖了，所以覆盖率与先前一样。但此时区间已与基线差无关。</p>
+</blockquote>
+<p><strong>两张图放在一起看，结论是反直觉的</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>覆盖率</th>
+  <th>区间宽度</th>
+  <th>与基线差的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>未调整</td>
+  <td>95%</td>
+  <td>宽</td>
+  <td><strong>强</strong>：失衡越大越可能失手</td>
+</tr>
+<tr>
+  <td>ANCOVA</td>
+  <td>95%</td>
+  <td>窄</td>
+  <td><strong>无</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>覆盖率一样，为什么 ANCOVA 更好？</strong> 因为：</p>
+<ol>
+<li><strong>区间更窄</strong>（同样的覆盖率，更少的信息浪费）；</li>
+<li><strong>失手与基线差无关</strong>——你无法从数据里「预言」哪次推断不可靠，也就意味着<strong>没有可被利用的系统性弱点</strong>。</li>
+</ol>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 5 节）。200 次模拟：</p>
+<pre><code>  未调整：覆盖率 91.0%，平均宽度 313 ml
+  ANCOVA：覆盖率 92.0%，平均宽度 250 ml
+  未调整：未覆盖 18 个，|基线差| 均值 0.223；覆盖 182 个，|基线差| 均值 0.117
+  ANCOVA：未覆盖 16 个，|基线差| 均值 0.142；覆盖 184 个，|基线差| 均值 0.125
+</code></pre>
+<p><strong>200 次的覆盖率估计本身有 ±2% 上下的抖动</strong>（二项标准误约 1.5%），所以 91% 与 92% 的差别不必当真。4000 次模拟更稳：</p>
+<pre><code>（b）4000 次模拟，估计覆盖率本身：
+  未调整：覆盖率 94.5%，平均宽度 312 ml
+  ANCOVA：覆盖率 94.8%，平均宽度 250 ml
+  未调整：未覆盖 222 个，|基线差| 均值 0.236；覆盖 3778 个，|基线差| 均值 0.119
+  ANCOVA：未覆盖 206 个，|基线差| 均值 0.116；覆盖 3794 个，|基线差| 均值 0.126
+</code></pre>
+<p><strong>关键对比</strong>：</p>
+<ul>
+<li>未调整：失手组的平均 $|$基线差$|$ 是覆盖组的<strong>两倍</strong>（0.236 vs 0.119）；</li>
+<li>ANCOVA：两组几乎相同（0.116 vs 0.126）。</li>
+</ul>
+<p><strong>这就是图 7.2 与图 7.3 的量化版本</strong>。</p>
+<h4 id="未观测协变量-只剩平均让步">未观测协变量：只剩平均让步</h4>
+<blockquote>
+<p>因此，对频率学派者而言，协方差分析是处理协变量信息的恰当方式。贝叶斯主义者可采用相应的做法。然而就未观测到的协变量而言，贝叶斯主义者与频率学派者都只剩下那个平均让步。于是问题随之而来：这一平均让步是否恰当？在我看来，答案是：只要用了随机化，它就是恰当的。</p>
+</blockquote>
+<p><strong>作者观点</strong>：Senn 在这里把随机化的价值说得非常清楚——<strong>它不是保证平衡，而是保证「平均让步」成立</strong>。这正是第 6 章 6.2.3 节「平衡是效率不是效度」的推论。</p>
+<h3 id="交互演示-覆盖率一样-为什么还要调整">交互演示：覆盖率一样，为什么还要调整</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 7.2　200 个置信区间：哪一种分析能「预言」自己的失手</p>
+    <p class="viz-sub">每次模拟是一项 80 人/组的哮喘试验，真实效应 300 ml。<b>教学构造</b>：模拟设定，用于重现原书图 7.2 / 7.3 的结构。红点表示未覆盖真值的区间。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ci-rho">基线与结局的相关 ρ <output id="ci-rho-out">0.60</output></label>
+        <input type="range" id="ci-rho" min="0.3" max="0.9" step="0.05" value="0.6">
+      </div>
+      <div class="ctl">
+        <label>分析方式</label>
+        <button class="btn primary" id="ci-mode">未调整（点击切换）</button>
+      </div>
+    </div>
+    <div id="fig-ci"></div>
+    <div class="viz-readout prose" id="read-ci"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--ink-2)"></span>覆盖真值</span>
+      <span class="item"><span class="swatch" style="background:var(--danger)"></span>未覆盖真值</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ci");
+    var read = document.getElementById("read-ci");
+    var rhoEl = document.getElementById("ci-rho");
+    var rhoOut = document.getElementById("ci-rho-out");
+    var modeBtn = document.getElementById("ci-mode");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var adjusted = false;
+
+    function draw() {
+      var rho = +rhoEl.value;
+      rhoOut.textContent = rho.toFixed(2);
+      modeBtn.textContent = adjusted ? "已调整（点击切换）" : "未调整（点击切换）";
+
+      var sim = S.ciSimulation({ reps: 200, rho: rho, seed: 20210708 });
+      var tau = 300;
+      var pts = [];
+      var miss = 0, width = 0, missBd = 0, covBd = 0, nMiss = 0, nCov = 0;
+      for (var i = 0; i < sim.length; i++) {
+        var r = sim[i];
+        var lo = adjusted ? r.ancLo : r.rawLo;
+        var hi = adjusted ? r.ancHi : r.rawHi;
+        var est = adjusted ? r.ancEst : r.rawEst;
+        var bad = !(lo <= tau && hi >= tau);
+        if (bad) { miss++; missBd += Math.abs(r.bd); nMiss++; }
+        else { covBd += Math.abs(r.bd); nCov++; }
+        width += hi - lo;
+        pts.push({ x: r.bd, lo: lo, hi: hi, est: est, bad: bad });
+      }
+
+      var xmax = 0.55;
+      var chart = new S.Chart(host, {
+        height: 340, xLabel: "基线差（基线 SD 的倍数）", yLabel: "治疗效应的 95% 区间（ml）",
+        xDomain: [-xmax, xmax], yDomain: [-100, 860], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(0); },
+      });
+      chart.setScales([-xmax, xmax], [-100, 860]).axes();
+      chart.hline(tau, { color: "var(--accent)", dash: "6 4" });
+
+      for (var j = 0; j < pts.length; j++) {
+        var p = pts[j];
+        var col = p.bad ? "var(--danger)" : "var(--ink-2)";
+        chart.line([[p.x, p.lo], [p.x, p.hi]], { color: col, width: 1, opacity: p.bad ? 0.9 : 0.55 });
+        chart.line([[p.x - 0.008, p.lo], [p.x + 0.008, p.lo]], { color: col, width: 1 });
+        chart.line([[p.x - 0.008, p.hi], [p.x + 0.008, p.hi]], { color: col, width: 1 });
+        chart.dots([[p.x, p.est]], { color: col, r: 1.8, ring: false });
+      }
+
+      chart.label(-xmax + 0.02, tau + 12, "真实效应 300 ml", { color: "var(--accent)", dy: 0 });
+
+      var msg = "200 个区间中 <b>" + miss + "</b> 个未覆盖真值（" +
+        (100 * miss / 200).toFixed(1) + "%），平均宽度 <b>" + (width / 200).toFixed(0) + " ml</b>。";
+      msg += "<br>未覆盖组的平均 |基线差| = <b>" + (missBd / nMiss).toFixed(3) +
+        "</b>；覆盖组 = <b>" + (covBd / nCov).toFixed(3) + "</b>。";
+      if (adjusted) {
+        msg += "<br><b>已调整</b>：区间更窄，而且失手与基线差<b>无关</b>——你没法从图上挑出哪几个不可靠。";
+      } else {
+        msg += "<br><b>未调整</b>：失手集中在基线差大的地方——<b>基线差可以预言哪次推断不可靠</b>。";
+      }
+      msg += "<br>两种分析的覆盖率都约 95%；差别在于区间宽度与「可预言性」。";
+      read.innerHTML = msg;
+    }
+
+    modeBtn.addEventListener("click", function () { adjusted = !adjusted; draw(); });
+    rhoEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>操作建议</strong>：</p>
+<ol>
+<li>先停在「未调整」，把 ρ 从 0.3 拖到 0.9——<strong>区间越来越宽的部分不变</strong>（原始结局的方差与 ρ 无关），但失手与基线差的关系越来越明显；</li>
+<li>切到「已调整」——区间整体收窄，红点散落各处；</li>
+<li>观察读数栏的「未覆盖组 vs 覆盖组平均 $|$基线差$|$」。</li>
+</ol>
+<p><strong>注意</strong>：这里的基线差用的是<strong>基线 SD 的倍数</strong>，不是原书的 ml。原书图 7.2 的横轴是 ml（约 $-75$ 到 $75$），量纲不同但结构相同。</p>
+<h3 id="7-2-3-变化分值能否处理不平衡">7.2.3 变化分值能否处理不平衡</h3>
+<h4 id="答案-不能">答案：不能</h4>
+<blockquote>
+<p>在试验者中间，一种流行的结局度量是与基线之差，即变化分值（结局−基线）。人们有时以为，用这样定义的分值而不再作进一步调整（对变化分值作简单分析）就能处理某个合适的基线变量上的不平衡。这是错的。</p>
+</blockquote>
+<p><strong>论证的骨架</strong>（Senn 写得非常紧凑）：</p>
+<ol>
+<li>若一组基线更高，则<strong>其他条件相同</strong>时，他们的结局也更高；</li>
+<li>但两组之差在结局处<strong>不会</strong>与基线处相同，因为相关不是 1；</li>
+<li>由于相关小于 1，<strong>基线与变化分值的相关一般为负</strong>；</li>
+<li>所以基线差不仅预测原始结局的差，也预测变化分值的差——<strong>方向相反</strong>。</li>
+</ol>
+<p><strong>第 3 步是核心</strong>。证明一行：</p>
+<div class="formula">$$
+\mathrm{cov}(X, Y-X) = \sigma_{XY} - \sigma_X^2 = \sigma_X\sigma_Y\rho - \sigma_X^2
+= \sigma_X^2\left(\rho\frac{\sigma_Y}{\sigma_X} - 1\right) = \sigma_X^2(\beta - 1).
+$$</div>
+<p><strong>当 $\beta &lt; 1$（实践中几乎总是如此），协方差为负</strong>。</p>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>因此，若以原始结局度量效应时治疗组因基线不平衡而处于不公平的不利地位，那么改用变化分值时它就会占不公平的便宜。</p>
+</blockquote>
+<p><strong>「不利」变「有利」</strong>——不是修正，是<strong>反号</strong>。</p>
+<h4 id="图-7-4-三个估计量的方差">图 7.4：三个估计量的方差</h4>
+<p><strong>设定</strong>：基线方差与结局方差相等（$\sigma_X = \sigma_Y$），于是 $\beta = \rho$。</p>
+<p>由式 (7.A.3)（见 7.A.1 节），取 $b=0,1,\beta$：</p>
+<div class="formula">$$
+\mathrm{var}[\hat\tau(0)] = q\sigma_Y^2,\qquad
+\mathrm{var}[\hat\tau(1)] = q(\sigma_Y^2+\sigma_X^2-2\rho\sigma_X\sigma_Y),\qquad
+\mathrm{var}[\hat\tau(\beta)] = q(1-\rho^2)\sigma_Y^2 .
+$$</div>
+<p><strong>令 $\sigma_X=\sigma_Y=1$</strong>，三条曲线变成：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>估计量</th>
+  <th>方差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原始结局</td>
+  <td>$1$</td>
+</tr>
+<tr>
+  <td>变化分值</td>
+  <td>$2-2\rho$</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>$1-\rho^2$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 4 节）：</p>
+<pre><code>  rho      原始结局   变化分值   ANCOVA
+  0.00     1.000          2.000          1.000
+  0.20     1.000          1.600          0.960
+  0.40     1.000          1.200          0.840
+  0.50     1.000          1.000          0.750
+  0.60     1.000          0.800          0.640
+  0.70     1.000          0.600          0.510
+  0.80     1.000          0.400          0.360
+  0.90     1.000          0.200          0.190
+  0.95     1.000          0.100          0.098
+</code></pre>
+<p><strong>三条结论</strong>：</p>
+<ol>
+<li><strong>原始结局的方差是常数</strong>——与 $\rho$ 无关；</li>
+<li><strong>变化分值优于原始结局当且仅当 $2-2\rho &lt; 1$，即 $\rho &gt; 0.5$</strong>。这正是原书那句「除非相关大于 0.5，变化分值估计量实际上还不及原始结局」；</li>
+<li><strong>ANCOVA 在整段上都优于另外两个</strong>（$\rho=0$ 时与原始结局持平，$\rho=1$ 时三者都趋 0）。</li>
+</ol>
+<p><strong>样本量节省</strong>（相对另外两个估计量）：</p>
+<pre><code>  相对原始结局： 1 - (1-rho^2) = rho^2
+  相对变化分值： 1 - (1-rho^2)/(2-2rho) = (1-rho)/2
+  rho      相对原始结局 相对变化分值
+  0.34     11.6%          33.0%
+  0.45     20.2%          27.5%
+  0.50     25.0%          25.0%
+  0.57     32.5%          21.5%
+  0.60     36.0%          20.0%
+</code></pre>
+<p><strong>原书的 20–33% 该对哪一列？</strong></p>
+<blockquote>
+<p>Deyoreo 和 Smith 分析了 6 项临床试验与 3 项临床前试验的 70 个终点，发现与简单的基线差值相比，使用协方差分析（ANCOVA）时所需样本量可减少 20–33%。</p>
+</blockquote>
+<p><strong>「简单的基线差值」= 变化分值</strong>。所以对应第二列：$\rho$ 约 0.34–0.60。若与原始结局相比，同样的百分比对应 $\rho$ 约 0.45–0.57。<strong>两列都说明数量级一致</strong>。</p>
+<h4 id="技术上的保留">技术上的保留</h4>
+<blockquote>
+<p>还有一个技术问题，那就是图 7.4 略微夸大了协方差分析（ANCOVA）的优势，因为它假定式中的滋扰参数是已知的。</p>
+</blockquote>
+<p><strong>这是诚实的自我限制</strong>。实际分析里 $\sigma_X,\sigma_Y,\rho$ 要估计，方差要乘上式 (7.A.7) 的惩罚因子 $F \ge 1$。附录 7.A.1 处理这件事。</p>
+<h3 id="交互演示-图-7-4-的三条方差曲线">交互演示：图 7.4 的三条方差曲线</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 7.3　三个估计量的方差，以及 0.5 那个交点</p>
+    <p class="viz-sub">纵轴是相对方差（基线方差与结局方差相等时）。拖动 ρ，看变化分值什么时候才赢过原始结局。<b>原书图 7.4 的重新绘制</b>，按公式直接计算，无模拟。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="vr-rho">相关系数 ρ <output id="vr-rho-out">0.60</output></label>
+        <input type="range" id="vr-rho" min="0" max="1" step="0.01" value="0.6">
+      </div>
+    </div>
+    <div id="fig-vr"></div>
+    <div class="viz-readout prose" id="read-vr"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>原始结局</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>变化分值</span>
+      <span class="item"><span class="swatch" style="background:var(--accent)"></span>协方差分析</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-vr");
+    var read = document.getElementById("read-vr");
+    var rEl = document.getElementById("vr-rho");
+    var rOut = document.getElementById("vr-rho-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var rho = +rEl.value;
+      rOut.textContent = rho.toFixed(2);
+      var curves = S.varianceCurves(81);
+
+      var chart = new S.Chart(host, {
+        height: 300, xLabel: "基线与结局的相关系数 ρ", yLabel: "相对方差",
+        xDomain: [0, 1], yDomain: [0, 2.1], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); },
+      });
+      chart.setScales([0, 1], [0, 2.1]).axes();
+
+      chart.vline(0.5, { color: "var(--line-strong)", dash: "4 4" });
+      chart.line(curves.map(function (c) { return [c.rho, c.raw]; }), { color: "var(--ink-3)", width: 2 });
+      chart.line(curves.map(function (c) { return [c.rho, c.change]; }), { color: "var(--series-1)", width: 2.2 });
+      chart.line(curves.map(function (c) { return [c.rho, c.ancova]; }), { color: "var(--accent)", width: 2.4 });
+
+      var v = S.estimatorVariance(rho);
+      chart.dots([[rho, v.raw]], { color: "var(--ink-3)", r: 4 });
+      chart.dots([[rho, v.change]], { color: "var(--series-1)", r: 4 });
+      chart.dots([[rho, v.ancova]], { color: "var(--accent)", r: 4 });
+      chart.label(0.52, 0.06, "ρ = 0.5", { color: "var(--ink-3)", dy: 0 });
+
+      var msg = "ρ = <b>" + rho.toFixed(2) + "</b>：原始结局 <b>" + v.raw.toFixed(3) +
+        "</b>，变化分值 <b>" + v.change.toFixed(3) + "</b>，协方差分析 <b>" + v.ancova.toFixed(3) + "</b>。";
+      msg += "<br>样本量（相对原始结局）：变化分值需要 <b>" +
+        (v.change / v.raw).toFixed(2) + " 倍</b>；协方差分析需要 <b>" +
+        (v.ancova / v.raw).toFixed(2) + " 倍</b>。";
+      if (rho < 0.5) {
+        msg += "<br><b>ρ &lt; 0.5</b>：变化分值的方差<b>大于</b>原始结局——用它反而更费样本。";
+      } else if (rho > 0.5) {
+        msg += "<br><b>ρ &gt; 0.5</b>：变化分值开始赢过原始结局，但始终赢不过协方差分析。";
+      } else {
+        msg += "<br><b>ρ = 0.5</b>：变化分值与原始结局打平。";
+      }
+      read.innerHTML = msg;
+    }
+
+    rEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>看点</strong>：把 ρ 拖到 0.5 以下，蓝线跑到灰线上方——<strong>变化分值比什么都不做还差</strong>。这是很多人没意识到的一点。</p>
+<h3 id="7-2-4-临床相关性是不是该考虑的因素">7.2.4 临床相关性是不是该考虑的因素</h3>
+<p><strong>Senn 的判决很直接</strong>：</p>
+<blockquote>
+<p>在这一语境下，临床相关性是个烟幕弹（red herring）。</p>
+</blockquote>
+<p><strong>四条论证</strong>：</p>
+<p><strong>（1）如果临床相关性真有关，它就该与治疗、疾病或患者有关。但实际不是。</strong></p>
+<blockquote>
+<p>若把治疗效应定义为「治疗−安慰剂」之差，那么凡治疗组基线值偏高的试验，基于原始结局的度量都会高于基于变化分值的度量；反之，若安慰剂组基线偏高，情形就颠倒过来；而对基线完全平衡的理想试验，两者的答案相同。</p>
+</blockquote>
+<p><strong>这就是演示 7.1 展示的东西</strong>。差别是<strong>偶然的属性</strong>（基线差的符号），不是治疗、疾病或患者的属性。</p>
+<p><strong>平均而言</strong>：</p>
+<blockquote>
+<p>事实上，就长期而言，用原始结局、变化分值还是协方差分析，给出的答案完全一样。对一项随机化试验来说，这些度量的期望值是相同的：真正的问题其实是「哪种度量最可靠？」</p>
+</blockquote>
+<p><strong>（2）只要用了 ANCOVA，这个争论就不存在。</strong></p>
+<blockquote>
+<p>若我们采用以基线为协变量的协方差分析，那么度量用原始结局还是变化分值就毫无分别。从形式上看，就治疗效应的估计及其标准误而言，产出的结果完全相同（Laird, N.M. 1983）。</p>
+</blockquote>
+<p><strong>这条最狠</strong>：ANCOVA 对结局做一个线性变换（减去 $\beta X$），而<strong>变化分值只是 $\beta = 1$ 的特例</strong>。在 ANCOVA 框架下，选哪个「度量」等价于选哪个 $b$，而 $b$ 的最优值由数据决定。</p>
+<p><strong>（3）治疗只能影响结局，不能影响基线。</strong></p>
+<blockquote>
+<p>倘若治疗确实产生了效应，那么它所影响的是两组之间结局上的差异。基线所能发挥的唯一作用，大概就是引导我们推断：若治疗效应之间毫无差异，这一差异本会是多少。</p>
+</blockquote>
+<p><strong>（4）那个赌局。</strong></p>
+<blockquote>
+<p>假设一位医师对这些论证不以为然，坚持要用变化分值来度量治疗效应。假设我们正在进行两项试验，以满足 FDA 的要求。我向他提出下面这个赌局：我们各自依据第一项试验、按自己偏好的度量（他用变化分值，我用协方差分析）来预测第二项试验的结果（活性药−安慰剂）会是多少；并且为了让这赌局对他格外有趣，我还让他一筹——我们在第二项试验中要预测的效应，就按变化分值来定义。我用协方差分析去预测按变化分值定义的效应，他用变化分值去预测按变化分值定义的效应。谁预测得更准谁就赢，赌注对等。他该接受吗？不该。因为赢面本来就偏向我！</p>
+</blockquote>
+<p><strong>为什么赢面偏向 ANCOVA？</strong> 因为：</p>
+<ul>
+<li>ANCOVA 用上了基线信息，<strong>方差更小</strong>；</li>
+<li>方差更小 = 预测更准；</li>
+<li>而且<strong>即使目标量按变化分值定义</strong>，ANCOVA 的预测仍然更准——因为它估的是同一个东西，只是估得更好。</li>
+</ul>
+<p><strong>这是一个「让对手先选尺子」的赌局</strong>。Senn 的修辞很漂亮：我不跟你争尺子，我只要在<strong>你的尺子</strong>上比你量得准。</p>
+<h3 id="7-2-5-基线能否用来定义效应">7.2.5 基线能否用来定义效应</h3>
+<p><strong>答案：不能。</strong></p>
+<blockquote>
+<p>治疗的效应，是给予治疗时所发生的与若不给予治疗本会发生的之间的差异。在对照临床试验中，我们选择去度量各治疗效应之间的差异：给予活性药（verum）而非安慰剂的效应。与基线之差不能用来定义效应。</p>
+</blockquote>
+<p><strong>但 Senn 立刻做了一个重要区分</strong>：</p>
+<blockquote>
+<p>这并不意味着它不能用来<strong>度量</strong>效应。若我们深信基线值正是未予治疗本会看到的值，就可以这样使用它。然而，我们恰恰觉得有必要开展一项临床试验，这一事实本身就说明我们缺乏这种信心。</p>
+</blockquote>
+<p><strong>「定义」与「度量」的分工</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>动作</th>
+  <th>基线能不能承担</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>定义</strong>效应（反事实的对照）</td>
+  <td>不能</td>
+</tr>
+<tr>
+  <td><strong>度量</strong>效应（在强假设下）</td>
+  <td>可以，但要说明假设</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>然后是最有力的一句</strong>：</p>
+<blockquote>
+<p>因此，临床试验中认为非有对照组不可这一事实，就证明了基线值作为一种对照并不称职。</p>
+</blockquote>
+<p><strong>逻辑</strong>：如果我们相信基线就是「不治疗会怎样」，就不需要对照组了。<strong>我们设对照组，恰恰是因为不信</strong>。</p>
+<h4 id="两种常见错误">两种常见错误</h4>
+<p><strong>错误一：组内比较「显著」</strong></p>
+<blockquote>
+<p>临床试验里相当常见的做法是：把每组内部的差（结局–基线）拿去检验它「显著」与否。</p>
+</blockquote>
+<p><strong>为什么错</strong>：组内差 = 治疗效应 + 自然史 + 回归到均值 + 测量误差 + 安慰剂效应……<strong>你检验的不是治疗效应</strong>。</p>
+<p><strong>错误二：组间间接比较</strong></p>
+<blockquote>
+<p>更糟的是，试验者有时继而作组间的间接比较，依据是相对基线的差在一组显著而另一组不显著。</p>
+</blockquote>
+<p><strong>这是「显著 vs 不显著」的经典谬误</strong>（Gelman &amp; Stern 2006 的「差异的显著性 ≠ 显著性的差异」）。两组各自检验，一个 $p&lt;0.05$、一个 $p&gt;0.05$，<strong>不构成两者有差异的证据</strong>。</p>
+<p><strong>ICH E10 的原文</strong>（Senn 引用）：</p>
+<blockquote>
+<p>在所谓的基线对照研究中，患者随时间变化的状态要与其基线状态相比较。尽管这类研究有时被认为是「以患者自身为对照」，它们实际上并没有内对照。</p>
+</blockquote>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>简言之，基线不应用于定义效应。</p>
+</blockquote>
+<h3 id="7-2-6-百分比变化">7.2.6 百分比变化</h3>
+<p><strong>Senn 的语气少见地直白</strong>：</p>
+<blockquote>
+<p>这一度量如此流行，很难说得出道理。就统计分析的目的而言，它不太可能具备很好的分布性质。</p>
+</blockquote>
+<p><strong>替代方案</strong>：</p>
+<blockquote>
+<p>若我们相信治疗效应很可能是乘性的，从而它会使反事实差值发生百分比变化，例如把 FEV₁ 提高到它本会达到的水平之上 15%，那么可取的做法是取对数变换。若要把基线信息纳入分析，就应对基线作对数变换，并在协方差分析中对它们进行拟合。</p>
+</blockquote>
+<p><strong>为什么对数？</strong> 因为乘性效应在对数尺度上变成加性：</p>
+<div class="formula">$$
+\log Y = \log(\text{基线}) + \log(1 + 0.15) \approx \log(\text{基线}) + 0.14 .
+$$</div>
+<p><strong>百分比变化 $ (Y-X)/X $ 的问题</strong>：</p>
+<ol>
+<li>分布性质差（分母是随机变量，$X$ 接近 0 时爆炸）；</li>
+<li>不对称（$+50\%$ 与 $-50\%$ 不对称）；</li>
+<li>与基线强相关（这正是 7.2.11 节要利用的）。</li>
+</ol>
+<p><strong>教学补充</strong>：如果一定要用百分比，至少用 $\log(Y/X) = \log Y - \log X$，它在数学上就是「对数尺度的变化分值」，且分布性质好得多。</p>
+<h3 id="7-2-7-斜率不平行时还能用协方差分析吗">7.2.7 斜率不平行时还能用协方差分析吗</h3>
+<h4 id="能-而且替代方案更糟">能，而且替代方案更糟</h4>
+<blockquote>
+<p>若结局对基线的斜率在各治疗组之间都相同，协方差分析自然更容易解释。情形并非如此，本身就是证据，说明治疗效应在所选尺度上并非简单可加：治疗可能依基线值不同而有不同效应。</p>
+</blockquote>
+<p><strong>但 Senn 指出这是共同的问题</strong>：</p>
+<blockquote>
+<p>变化分值法同样假定结局与基线的关系在各治疗组之间完全一致。因此，若治疗效应随基线水平而变，那么只分析结局所得的那个单一答案，同样具有误导性，也不如基于协方差分析的单一答案精确。</p>
+</blockquote>
+<p><strong>比喻</strong>：</p>
+<blockquote>
+<p>以这种理由反对使用协方差分析，继而回头去分析原始结局或变化分值，就如同说「乘划艇横渡英吉利海峡太危险，我宁愿游过去」。</p>
+</blockquote>
+<p><strong>这个比喻的结构值得拆开</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方案</th>
+  <th>比喻中的位置</th>
+  <th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协方差分析</td>
+  <td>划艇</td>
+  <td>有风险，但能过</td>
+</tr>
+<tr>
+  <td>原始结局 / 变化分值</td>
+  <td>游泳</td>
+  <td><strong>风险更大</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么更大？</strong> 因为两者都<strong>隐含</strong>了更强的假设（$\beta = 0$ 或 $\beta = 1$），而且没有利用基线信息。</p>
+<h4 id="一个反直觉的观察">一个反直觉的观察</h4>
+<blockquote>
+<p>在各治疗严格等同的原假设下，不可能存在治疗-基线交互作用。</p>
+</blockquote>
+<p><strong>证明</strong>：若两治疗完全相同，则两组是同一个分布，斜率必然相同。<strong>所以交互作用只在有治疗效果时可能出现</strong>——这让「先检验交互再决定」的逻辑有点绕。</p>
+<p>Senn 对这个可能性的态度：</p>
+<blockquote>
+<p>尽管可以设想随机不平衡确会发生，因而以某种方式反应的患者可能恰好落到这一组而不是另一组。这特定的可能性，在我看来并不值得担忧。</p>
+</blockquote>
+<h4 id="中心化-一个实操警告">中心化：一个实操警告</h4>
+<p><strong>这是本节最实用的一段</strong>：</p>
+<blockquote>
+<p>除非先减去总均值对基线作中心化，否则拟合这样的模型是危险的。这是因为：若不这样做，治疗效应便是在协变量的原点处被估计的，而对未经中心化的值来说，原点就是基线值为零（许多情形下这等于一名已死的患者！）。</p>
+</blockquote>
+<p><strong>展开</strong>：模型</p>
+<div class="formula">$$
+Y = \alpha + \tau G + \beta X + \gamma\, G X + \varepsilon
+$$</div>
+<p>里，$\tau$ 是「$X = 0$ 时的治疗效应」。若 $X$ 是未中心化的基线 FEV₁，$X=0$ 意味着<strong>没有肺</strong>。</p>
+<p><strong>中心化后</strong>（$X' = X - \bar X$）：</p>
+<div class="formula">$$
+Y = \alpha' + \tau' G + \beta X' + \gamma\, G X' + \varepsilon,
+$$</div>
+<p>$\tau'$ 变成「<strong>在平均基线处</strong>的治疗效应」——这才是你想报告的量。</p>
+<p><strong>Senn 的建议更强</strong>：</p>
+<blockquote>
+<p>事实上，无论如何都对基线作中心化恐怕反而更安全。这能确保原点位于基线均值处，从而位于原点处的治疗效应（即截距）与平均患者的治疗效应一致。</p>
+</blockquote>
+<p><strong>监管建议</strong>：</p>
+<blockquote>
+<p>把不含交互作用的模型作为主要分析来拟合，恐怕是审慎之举，这也正是 ICH E9 所给出的建议。</p>
+</blockquote>
+<h3 id="7-2-8-协变量不止一个时怎么办">7.2.8 协变量不止一个时怎么办</h3>
+<h4 id="只需要联合效应">只需要联合效应</h4>
+<blockquote>
+<p>既然我们真正关心的只是治疗对结局的效应，能够分辨出各协变量各自的效应便不重要（除非是为了给将来试验的规划搜集情报），重要的只是它们合起来的共同效应。</p>
+</blockquote>
+<p><strong>这是 7.2.9 节的前置结论</strong>：共线性不是问题，因为你不需要拆开系数。</p>
+<h4 id="随机化试验的一个有用性质">随机化试验的一个有用性质</h4>
+<blockquote>
+<p>随机化临床试验有个有用的特点：协变量彼此之间常常混杂得很厉害，但它们与治疗却很少强混杂。这意味着拟合协变量通常能换来方差的降低。</p>
+</blockquote>
+<p><strong>「协变量彼此混杂」与「协变量与治疗混杂」是两件事</strong>：</p>
+<ul>
+<li>前者常见（年龄与性别、BMI 与体重）；</li>
+<li>后者罕见（随机化就是为了这个）。</li>
+</ul>
+<p><strong>前者不影响治疗效应的估计，后者会增大它的方差</strong>。</p>
+<h4 id="但协变量越多-偶然混杂的机会越大">但协变量越多，偶然混杂的机会越大</h4>
+<blockquote>
+<p>然而，收集到的协变量越多，偶然发生混杂的机会就越大。与治疗强混杂会使治疗效应估计的方差增大；在没有进一步的见识来指导我们分析的情况下，它理应如此增大。</p>
+</blockquote>
+<p><strong>这句话承认了代价的合理性</strong>：如果某个协变量真的与治疗混杂了，方差增大是<strong>正确的惩罚</strong>，不是 bug。</p>
+<p><strong>但无谓的代价不该付</strong>：</p>
+<blockquote>
+<p>倘若我们已有充分的先验理由相信某个因素——例如出生星象——对结局毫无效应，那么我们还要去冒险付出代价就是愚蠢的。</p>
+</blockquote>
+<h4 id="senn-的方案-先列清单-再看结局">Senn 的方案：先列清单，再看结局</h4>
+<blockquote>
+<p>依我之见，频率学派者可行的最明智做法，是在查看结局之前先列出一份疑为重要的协变量清单，并且不管其他理由都把它们拟合进去。</p>
+</blockquote>
+<p><strong>注意这个方案的两个特点</strong>：</p>
+<ol>
+<li><strong>事前</strong>（prior to looking at the outcomes）——避免数据驱动；</li>
+<li><strong>无条件拟合</strong>（regardless）——避免「检验后决定」。</li>
+</ol>
+<p><strong>这正是 7.2.1 节批评的反面</strong>：基线检验决定调整哪些协变量，是「看了数据再决定」；预先列清单是「不看数据就决定」。</p>
+<h4 id="重复基线-用均值">重复基线：用均值</h4>
+<blockquote>
+<p>有一种特殊情形：我们对一个名副其实的基线作了重复测量。这些测量的均值很可能比任何单次测量与结局的相关都更强，而且它与治疗的混杂程度也低于它所依据的各次测量中混杂最强的那一次。通常把这些测量分别拟合没有多少价值，用均值即可。</p>
+</blockquote>
+<p><strong>两个理由</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>理由</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>相关更强</td>
+  <td>均值去掉了测量误差，与结局的相关更高</td>
+</tr>
+<tr>
+  <td>混杂更轻</td>
+  <td>均值把各次测量的偶然失衡平均掉了</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Frison &amp; Pocock (1992)</strong> 详细研究过这个做法。</p>
+<h4 id="例外-间隔很长时">例外：间隔很长时</h4>
+<blockquote>
+<p>一个例外是：各次基线测量之间的间隔，相对于到结局的间隔而言相当长。此时不仅可以对观察到的患者基线水平作校正，还可能对基线的趋势作校正。</p>
+</blockquote>
+<p><strong>两个基线的特殊情形</strong>：</p>
+<blockquote>
+<p>就仅有两个基线的情形而言，拟合基线的均值与基线的差在形式上等价于把两个基线分别拟合。</p>
+</blockquote>
+<p><strong>这是一个线性变换的恒等式</strong>：$(\bar X, \Delta X)$ 与 $(X_1, X_2)$ 张成同一个空间。</p>
+<p><strong>但 Senn 加了一个警告</strong>：</p>
+<blockquote>
+<p>若个体内误差服从某种自回归过程，那么较近的基线比较早的基线预测性更强；这时拟合全部基线的均值或许效率不高，分别拟合反而更明智。</p>
+</blockquote>
+<p><strong>而最该避免的做法</strong>：</p>
+<blockquote>
+<p>不过，通常只拟合最后一个基线是不合适的。</p>
+</blockquote>
+<p><strong>为什么？</strong> 因为它丢掉了更早基线的信息，而这些信息可能仍有预测力。7.A.2 节给出了精确的条件。</p>
+<h3 id="7-2-9-协变量相关不是难题">7.2.9 协变量相关不是难题</h3>
+<p><strong>常见主张</strong>：协变量彼此相关会让协方差分析失效。</p>
+<p><strong>Senn 的回应</strong>：</p>
+<blockquote>
+<p>这种说法时常有人坚持。其实这算不上真正的问题，只要主要关注点在于治疗效应——临床试验里通常正是如此。</p>
+</blockquote>
+<p><strong>举例</strong>：</p>
+<blockquote>
+<p>设想一项试验只纳入老年妇女与年轻男性。显然，我们无法把性别效应与年龄效应分离得很好，二者估计的方差会非常大。然而年龄与性别的联合效应却可以估得很成功；只要试验治疗与对照在这两个人群组里都有充分的代表，我们就能把治疗效应估好。</p>
+</blockquote>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 11 节）：</p>
+<pre><code>  只放治疗：       估计 1.914，SE 1.404
+  放治疗+年龄+性别：估计 1.686，SE 0.649
+  年龄系数 0.250 (SE 0.085)；性别系数 3.362 (SE 4.191)
+</code></pre>
+<p><strong>读法</strong>：性别系数 3.362 的标准误是 4.191——<strong>完全估不出来</strong>（这正对应「老年女性 vs 年轻男性」的设计）。但<strong>治疗效应的标准误从 1.404 降到 0.649</strong>。</p>
+<p><strong>结论</strong>：你不需要拆开协变量，只需要它们的<strong>联合预测力</strong>。</p>
+<p><strong>教学补充</strong>：这也是为什么「方差膨胀因子」在临床试验里不像在观察性研究里那样可怕——<strong>只要协变量与治疗不共线</strong>，治疗效应的方差就仍然可控。</p>
+<h3 id="7-2-10-测量误差会不会让协方差分析失效">7.2.10 测量误差会不会让协方差分析失效</h3>
+<h4 id="错误论证">错误论证</h4>
+<p><strong>Senn 先把对方的论证完整复述一遍</strong>（这很重要，因为它听起来很有道理）：</p>
+<blockquote>
+<p>若某个因子测得有误差，结局与该因子的关系就会被衰减。……若基线血压测得有误差，我们就会低估「真」血压对结局的影响。于是论证就说，若我们就基线血压观测到的不平衡加以校正，将会校正不足，因为我们用以校正的系数会偏小。</p>
+</blockquote>
+<p><strong>拆成两步</strong>：</p>
+<ol>
+<li>观测基线 $X = T + u$（$T$ 是真值，$u$ 是误差）；</li>
+<li>$Y$ 对 $X$ 的回归系数被衰减：$\beta_X = \beta_T \cdot \lambda$，其中 $\lambda = \sigma_T^2/(\sigma_T^2+\sigma_u^2) &lt; 1$。</li>
+</ol>
+<p><strong>结论似乎是</strong>：用 $\beta_X$ 校正会「校正不足」。</p>
+<h4 id="错在哪">错在哪</h4>
+<blockquote>
+<p>这一结论是错的，因为它隐含地假定基线血压的真实均差必定与观测均差相同，或至少假定二者期望相同。</p>
+</blockquote>
+<p><strong>关键的一步</strong>：</p>
+<blockquote>
+<p>事实上，若血压测得有误差，观测血压的方差必然高于真实血压的方差。因此，由于二者在所有随机化上的均值都为零，便可推出：给定一个观测差，真实差平均而言必然更小（也就是更接近零）。</p>
+</blockquote>
+<p><strong>用公式写出来</strong>：</p>
+<div class="formula">$$
+E[T_v - T_p \mid X_v - X_p = d] = \lambda\, d .
+$$</div>
+<p><strong>而校正后的估计是</strong>：</p>
+<div class="formula">$$
+\hat\tau = ( \bar Y_v - \bar Y_p ) - \beta_X\, d
+= \hat\tau_\text{真} - \beta_T \lambda\, d + \beta_T \lambda\, d .
+$$</div>
+<p><strong>两项恰好抵消</strong>。</p>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 10 节）：</p>
+<pre><code>sd_T = 10, sd_u = 6 -&gt; lambda = 0.7353, beta_T = 0.80, beta_X = 0.5882
+  两种估计的均值：ANCOVA(观测) 5.086；用真系数 5.077（真值 5.0）
+  把估计对观测基线差回归：
+    ANCOVA(观测)  斜率 = +0.0058（应接近 0）
+    用真系数       斜率 = -0.2060（应接近 -beta_T(1-lambda) = -0.2118）
+</code></pre>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>用<strong>观测基线 + 衰减系数</strong>：估计对基线差的斜率是 <strong>0.006</strong>——几乎完全条件无偏；</li>
+<li>硬把系数「校正」回 $\beta_T$：斜率是 <strong>-0.206</strong>——<strong>反而制造了偏差</strong>。</li>
+</ul>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>结果发现，这一份额外的衰减恰好补偿了结局与基线之间关系上的衰减，所以使用观测基线的协方差分析不仅够用，而且胜过那些试图改进它的做法。</p>
+</blockquote>
+<h4 id="那个比喻">那个比喻</h4>
+<blockquote>
+<p>把药物的效应量作结局与治疗开始之后才建立的基线之差，就好比从运动员的头顶量起他能跳多高。这给了个子极矮的人以取胜的机会，却绝不是举办奥运会的办法。</p>
+</blockquote>
+<p><strong>注意这个比喻是为 7.2.11 节准备的</strong>，不是讲测量误差的。它的意思是：<strong>过晚的基线</strong>（治疗后才测）会让基线本身带上治疗效应，于是「从头顶量起」——起点已经被抬高，跳得矮的人反而占便宜。</p>
+<h3 id="7-2-11-什么时候基线不再是基线">7.2.11 什么时候基线不再是基线</h3>
+<p><strong>判据</strong>：</p>
+<blockquote>
+<p>当基线是在治疗开始之后测量、其本身就可能反映治疗效应时，它就不再是基线了。</p>
+</blockquote>
+<p><strong>后果</strong>：</p>
+<blockquote>
+<p>情形既然如此，对这类基线作调整——无论是简单相减以得到变化分值（change score）、构成比值，还是用协方差分析——都可能造成极大的误导。</p>
+</blockquote>
+<p><strong>注意</strong>：这里 Senn 说的是<strong>三种做法都可能误导</strong>，不只是变化分值。因为问题出在<strong>基线本身</strong>，不在分析方法。</p>
+<h4 id="哮喘激发试验">哮喘激发试验</h4>
+<p><strong>场景</strong>：比较支气管扩张剂与安慰剂，激发试验在<strong>治疗开始 3 小时后</strong>才做。「基线」取在激发前即刻——<strong>此时治疗已经起效 3 小时</strong>。</p>
+<p><strong>图 7.5</strong> 显示时间进程：支气管扩张剂使 FEV₁ 升高，效应随时间衰减；激发后两组都下降，但最终趋同。</p>
+<p><strong>图 7.6</strong> 把同样的数据表示成「相对于激发前对照值的百分比下降」：</p>
+<blockquote>
+<p>当比较两种治疗时，只要试验足够大且治疗效应可逆，FEV₁ 的绝对值最终必定趋于一致。可是若考察的是百分比下降这一量度，那么只要在取对照值的那个时刻存在可观的差异，二者就永远不会趋于一致。</p>
+</blockquote>
+<p><strong>为什么？</strong></p>
+<blockquote>
+<p>因为这个量度只是以相反的形式反映了当时的治疗效应。（其余条件相同，对照值越高，下降的幅度就越大。）</p>
+</blockquote>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 8 节）：</p>
+<pre><code>t = 3 时的「基线」：安慰剂 2.000 L，支气管扩张剂 2.243 L
+激发后：安慰剂 1.400 L，支气管扩张剂 1.570 L
+绝对下降：安慰剂 0.600 L，支气管扩张剂 0.673 L
+百分比下降：安慰剂 30.0%，支气管扩张剂 30.0%
+</code></pre>
+<p><strong>两个量给出相反的印象</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>度量</th>
+  <th>结果</th>
+  <th>印象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>绝对下降</td>
+  <td>0.673 vs 0.600</td>
+  <td>支气管扩张剂<strong>下降更多</strong>（更差）</td>
+</tr>
+<tr>
+  <td>百分比下降</td>
+  <td>30% vs 30%</td>
+  <td>两组<strong>一样</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>而真相是</strong>：支气管扩张剂让 FEV₁ 高了 0.243 L。<strong>两个度量都没抓住这一点</strong>，因为「基线」已经被治疗污染了。</p>
+<p><strong>Senn 的总结</strong>：</p>
+<blockquote>
+<p>这揭示了使用过晚测得的基线所共有的问题：它们会削去一部分治疗效应，因而可能得出令人惊讶的结果。</p>
+</blockquote>
+<h3 id="7-2-12-lord-悖论">7.2.12 Lord 悖论</h3>
+<h4 id="悖论本身">悖论本身</h4>
+<p><strong>Lord (1967)</strong> 的原始设定是心理学，Senn 改造成临床试验：</p>
+<blockquote>
+<p>设想一项高血压的两组试验，以 DBP 作为结局变量。再假设每组中结局时的 DBP 与该受试者基线时一样，但两组的基线值彼此相差颇大。</p>
+</blockquote>
+<p><strong>两种分析的结论</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>变化分值</td>
+  <td>每组内差都是 0，两样本 t 检验<strong>不显著</strong></td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>斜率小于 1，差异只被校正掉一部分，<strong>可能显著</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的表述</strong>：</p>
+<blockquote>
+<p>这样一来，校正后的差异便不为零，甚至还可能显著。这就是 Lord 悖论。</p>
+</blockquote>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 6a 节）：</p>
+<pre><code>观测基线均值：A 组 104.11，P 组 95.02，差 9.09
+结局均值：    A 组 103.91，P 组 94.75，差 9.16
+变化分值均值：A 组 -0.201，P 组 -0.272；两样本 t 检验 p = 0.902
+ANCOVA：治疗效应 1.972，SE 0.620，p = 0.0016；基线斜率 0.791
+</code></pre>
+<p><strong>变化分值 $p = 0.90$，ANCOVA $p = 0.0016$</strong>——同一个数据集，天壤之别。</p>
+<h4 id="反方论证与它的漏洞">反方论证与它的漏洞</h4>
+<p><strong>反方</strong>（Liang &amp; Zeger 2000; Samuels 1986）：这说明基线差不为零时 ANCOVA 有偏。</p>
+<p><strong>Senn 的反例</strong>：</p>
+<blockquote>
+<p>假设我们设计一项古怪的临床试验：只在两个层内招募患者，即 DBP 为 95 mmHg 者与 DBP 为 100 mmHg 者……第一层把患者按 3 : 1 的安慰剂对活性药比例随机分配，第二层按 1 : 3 分配，且每层各有 400 名患者。</p>
+</blockquote>
+<p><strong>分层估计</strong>：</p>
+<blockquote>
+<p>把第一层的 300 名安慰剂患者与该层的 100 名活性药患者比较，把第二层的 100 名安慰剂患者与该层的 300 名活性药患者比较，再对这两个结果取平均。</p>
+</blockquote>
+<p><strong>Senn 的关键断言</strong>：</p>
+<blockquote>
+<p>然而所得的治疗估计，与把基线值用作协变量所得者恰好相同。</p>
+</blockquote>
+<p><strong>为什么相同？</strong> 因为基线<strong>只有两个取值</strong>（95 和 100），所以「把基线作为协变量」等价于「按基线分层」。这正是 7.1.2 节那个恒等式的特例。</p>
+<p><strong>而粗变化分值</strong>：</p>
+<blockquote>
+<p>若只按变化分值把接受活性药的全部 400 名患者与接受安慰剂的全部 400 名患者加以比较，则几乎肯定得不出无偏估计。</p>
+</blockquote>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 6b 节）：</p>
+<pre><code>层 1 内：活性 - 安慰剂 = 0.00；层 2 内：活性 - 安慰剂 = 0.00
+分层（每层内比较再平均）        = 0.00（正确）
+把 400 对 400 混在一起比变化分值 = -2.00（虚假效应）
+</code></pre>
+<p><strong>机制</strong>：活性药组 75% 来自层 2（自然变化 $-2$），安慰剂组 75% 来自层 1（自然变化 $+2$）。粗比较把<strong>层的构成差异</strong>误当成了治疗效应。</p>
+<p><strong>这里的数值是教学构造</strong>——原书没给具体数值，只给了「几乎肯定得不出无偏估计」这个定性结论。</p>
+<h4 id="悖论的解">悖论的解</h4>
+<p><strong>Senn 的核心论证</strong>：</p>
+<blockquote>
+<p>假定变化分值的简单分析会给出无偏估计，其隐含假设是：在不存在任何治疗效应时结局上会看到的差异，就是基线上观测到的差异。这就无视了回归效应。</p>
+</blockquote>
+<p><strong>这句话可以写成公式</strong>：</p>
+<ul>
+<li>变化分值的隐含假设：$E[Y_v - Y_p \mid d_X] = d_X$（即 $\beta = 1$）；</li>
+<li>真相：$E[Y_v - Y_p \mid d_X] = \beta\, d_X$。</li>
+</ul>
+<p><strong>当 $\beta &lt; 1$，变化分值高估了「无治疗时本会看到的差异」</strong>——它把回归到均值当成了治疗效应。</p>
+<p><strong>而在随机化试验里</strong>：</p>
+<blockquote>
+<p>在随机化临床试验中，回归是向零回归的，也就是向所有随机化上的平均差异回归，而事实表明协方差分析恰当地估计了这一回归效应。</p>
+</blockquote>
+<p><strong>这是随机化的第二个价值</strong>（第一个是 7.2.2 节的「平均让步」）：它保证了「向零回归」是<strong>正确的</strong>回归方向。</p>
+<h4 id="非随机化研究为什么不同">非随机化研究为什么不同</h4>
+<p><strong>Senn 没有一刀切</strong>：</p>
+<blockquote>
+<p>固然存在一些流行病学研究，其中协方差分析不能妥善处理基线不平衡……不过，就临床试验而言，ANCOVA 是恰当的。</p>
+</blockquote>
+<p><strong>差别在哪？</strong> 在非随机化研究里，基线差可能<strong>不是随机的</strong>，而是选择的结果。此时「向零回归」未必是正确答案——真正的反事实可能更接近基线差本身。</p>
+<p><strong>Van Breukelen (2006) 的例子</strong>：荷兰奈梅亨的 88 名青少年接受抑郁症预防方案，阿纳姆的 92 名相似者作对照。</p>
+<blockquote>
+<p>取决于使用变化分值还是协方差分析，关于疗效会得出不同的结果。</p>
+</blockquote>
+<p><strong>Senn 用整群随机的视角分析</strong>：</p>
+<blockquote>
+<p>可以设想，与此最接近的随机化研究是把城镇随机分配去接受治疗或充当对照。果真如此，那么显然应当把城镇而不是青年视为恰当的推断单元。</p>
+</blockquote>
+<p><strong>批评</strong>：标准 ANCOVA 用<strong>个体间斜率</strong>，而这里恰当的是<strong>城镇间斜率</strong>。</p>
+<p><strong>但 Senn 的反击（a fortiori 论证）</strong>：</p>
+<blockquote>
+<p>若用个体间协方差代替城镇间协方差是不恰当的，那么更有力的理由是（a fortiori）：使用个体间方差同样不恰当。因此变化分值的分析也是无效的。</p>
+</blockquote>
+<p><strong>逻辑结构</strong>：</p>
+<ol>
+<li>变化分值的方差 = 个体间方差（不加调整）；</li>
+<li>若个体间<strong>协方差</strong>不恰当，个体间<strong>方差</strong>更不恰当；</li>
+<li>所以变化分值分析也无效。</li>
+</ol>
+<p><strong>这是「你批评的武器会打到自己」的论证</strong>。</p>
+<h3 id="7-2-13-倾向评分">7.2.13 倾向评分</h3>
+<h4 id="在随机化试验里-它退化为-不调整">在随机化试验里，它退化为「不调整」</h4>
+<p><strong>Rosenbaum &amp; Rubin (1983)</strong> 的想法：按「被分入治疗组的概率」分层。</p>
+<p><strong>Senn 的观察</strong>：</p>
+<blockquote>
+<p>在一项经典随机化临床试验中，被分入任一组的概率都是 1/2，而不论何种协变量。如此，倾向评分的理路就成了：层只有一个，即评分为 1/2 的那一层，所以无须调整。</p>
+</blockquote>
+<p><strong>这等价于那个熟悉的论证</strong>：经典随机化试验无须调整。</p>
+<p><strong>在 3:1 / 1:3 的例子里</strong>：</p>
+<blockquote>
+<p>若基线 DBP 为 95 mmHg，分入活性药的概率是 1/4；若 DBP 为 100 mmHg，概率是 3/4，于是倾向评分就取这两个值。因此，按倾向评分分层的理路与我们当时提出的论证完全吻合。</p>
+</blockquote>
+<p><strong>所以在这个例子里，倾向评分与 ANCOVA 给出相同答案</strong>。</p>
+<h4 id="为什么-多余又误导">为什么「多余又误导」</h4>
+<p><strong>Senn 的判决</strong>：</p>
+<blockquote>
+<p>然而在我看来，倾向评分既多余又误导。我的立场实质上是：协方差分析之外既无更多，也无更高明者——它主张我们必须因协变量对结局有预测力而对其加以调整，而不是因它们对分配有预测力。</p>
+</blockquote>
+<p><strong>这句话是本节的核心</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>选择协变量的依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协方差分析</td>
+  <td>对<strong>结局</strong>的预测力</td>
+</tr>
+<tr>
+  <td>倾向评分</td>
+  <td>对<strong>分配</strong>的预测力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>在随机化试验里，这两个依据可能完全脱节</strong>。</p>
+<h4 id="激素分层的例子">激素分层的例子</h4>
+<blockquote>
+<p>设想一项哮喘临床试验，随机化时按患者当前是否使用激素分为两层，并设结局变量为 FEV₁……若分配比——最常见的取值为 1 : 1——在两层中相同，那么不论是否对分析作分层，治疗估计都会相同。两层的倾向评分会是一样的，按照那一理路这就意味着无须调整。</p>
+</blockquote>
+<p><strong>但</strong>：</p>
+<blockquote>
+<p>若像情理之中很可能的那样，两层的 FEV₁ 有所不同，那么总体治疗估计的标准误就会大不相同，取决于模型中是否有激素使用一项。</p>
+</blockquote>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>协方差分析的理路选取的是对结局有预测力的因子，它会把这一项放进模型；倾向评分的理路选取的是对分配有预测力的因子，它不会。在我看来，这是个错误。</p>
+</blockquote>
+<p><strong>这是一个干净的对照实验</strong>（思想实验）：同一个协变量，在倾向评分看来「无关」（因为分配比相同），在 ANCOVA 看来「有关」（因为预测结局）。<strong>后者才对</strong>。</p>
+<h3 id="7-2-14-关系不太可能是线性的">7.2.14 关系不太可能是线性的</h3>
+<p><strong>Tukey 的回应</strong>（Senn 引用）：</p>
+<blockquote>
+<p>调整并不指望完美——只求它有所帮助！</p>
+</blockquote>
+<p><strong>Senn 的展开</strong>：</p>
+<blockquote>
+<p>假设协变量与结局的真实关系是某个非线性函数。那么对该关系作线性近似，极有可能比完全不近似要好。人们尽可以遗憾所实施的调整不够完美，但作为对「真相」的近似，线性调整很可能胜于什么都不做。因此，调整的不完美不能成为彻底拒斥调整的理由。</p>
+</blockquote>
+<p><strong>这是一个「次优 vs 无」的比较</strong>：不是「线性 vs 正确」，而是「线性 vs 什么都不做」。</p>
+<h4 id="平滑调整优于分组">平滑调整优于分组</h4>
+<blockquote>
+<p>与其把患者划分为若干年龄组，如 $\le 45, 46\text{–}55, 56\text{–}65, 66\text{–}74, \ge 75$，再对分析分层，不如考虑各种平滑调整程序，后者是更优的替代。</p>
+</blockquote>
+<p><strong>为什么？</strong> 分组把组内的变异全部丢掉，还引入了任意的切点。平滑调整用上了全部信息。</p>
+<p><strong>监管上的可行性</strong>：</p>
+<blockquote>
+<p>要确保监管方的信心得以保持，一个重要的考虑是调整程序能够预先指定，并在必要时重复。就此处而言，拟合年龄的 b 样条可以满足这些要求，预先指定其他某种调整技术也一样，例如使用分数多项式（Royston &amp; Altman 1994; Sauerbrei et al. 2006）。</p>
+</blockquote>
+<p><strong>关键词是「预先指定」</strong>——这是 7.2.8 节「先列清单」的同一原则。</p>
+<h4 id="目标不是建模协变量">目标不是建模协变量</h4>
+<blockquote>
+<p>要点在于：协变量与结局之间的关系本身并非我们直接关心的对象，它只需以某种方式加以建模，使我们对治疗与结局之间关系的理解以及估计这一关系时的精密度都得到提升。</p>
+</blockquote>
+<p><strong>协变量模型是手段，不是目的</strong>。</p>
+<h3 id="7-2-15-外部斜率估计">7.2.15 外部斜率估计</h3>
+<h4 id="两重损失">两重损失</h4>
+<p><strong>Senn (2011)</strong> 把拟合协变量的代价分成两类：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>损失</th>
+  <th>性质</th>
+  <th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>自由度减少</td>
+  <td><strong>二阶</strong>效率</td>
+  <td>$t$ 分布上取更不利的点</td>
+</tr>
+<tr>
+  <td>方差膨胀</td>
+  <td><strong>一阶</strong>效率</td>
+  <td>设计矩阵的平衡被削弱</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>二阶损失的量级</strong>：</p>
+<blockquote>
+<p>$t$ 的方差是 $\nu/(\nu-2)$，其中 $\nu$ 为自由度。</p>
+</blockquote>
+<p><strong>举例</strong>：$\nu = 30$ 时 $30/28 = 1.071$；$\nu = 100$ 时 $100/98 = 1.020$。<strong>很小</strong>。</p>
+<p><strong>一阶损失更严重</strong>：</p>
+<blockquote>
+<p>线性模型中治疗效应的真实方差等于 $q_{d,m}\hat\sigma^2_m$，其中……第二个因子是残差方差，依赖于所拟合的模型；第一个因子是一个乘数，既依赖于所拟合的模型，也依赖于协变量在设计矩阵中的排布。</p>
+</blockquote>
+<p><strong>两个因子的方向相反</strong>：</p>
+<ul>
+<li>$\hat\sigma^2_m$：拟合更多协变量 → <strong>不可能增大</strong>（期望意义上）；</li>
+<li>$q_{d,m}$：拟合更多协变量 → <strong>充其量保持不变</strong>，通常会增大。</li>
+</ul>
+<blockquote>
+<p>除非向设计矩阵中增加行，否则增加列往往会削弱「平衡」的程度，而这又会使因子 $q_{d,m}$ 增大。</p>
+</blockquote>
+<p><strong>「增加列削弱平衡」</strong> 的具体含义：每加一个协变量，就多一个可能偶然失衡的方向，而治疗效应的方差正是被这些方向上的失衡放大的。</p>
+<h4 id="规避办法-用外部斜率">规避办法：用外部斜率</h4>
+<blockquote>
+<p>一种可能的规避办法是预先指定各预测变量的系数取值。若据此用测得的协变量构造一个线性预测子，从结局值中减去它以校正结局值，再在各治疗组之间比较这一校正后的值，方差膨胀的问题就得以避免。</p>
+</blockquote>
+<p><strong>这就是「外部斜率」</strong>：不从本次试验估计 $\beta$，而从历史数据或文献取一个固定值 $\beta_0$，然后分析 $Y - \beta_0 X$。</p>
+<p><strong>性质</strong>：</p>
+<blockquote>
+<p>由此得到的估计量在全部随机化之下是无偏的：无论使用什么系数、无论这些系数准确与否，所构造线性预测子的平均值在两组之间必定相同。</p>
+</blockquote>
+<p><strong>为什么无偏？</strong> 因为随机化保证 $E[\bar X_v - \bar X_p] = 0$，所以减去 $\beta_0 \bar X$ 的期望是 0——<strong>不管 $\beta_0$ 是多少</strong>。</p>
+<p><strong>但</strong>：</p>
+<blockquote>
+<p>这一估计量并非条件无偏。</p>
+</blockquote>
+<p><strong>条件无偏 vs 无条件无偏</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>性质</th>
+  <th>含义</th>
+  <th>谁有</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>无条件无偏</td>
+  <td>对所有随机化平均，估计正确</td>
+  <td>所有 $\hat\tau(b)$，包括外部斜率</td>
+</tr>
+<tr>
+  <td>条件无偏</td>
+  <td>给定基线差，估计仍正确</td>
+  <td>只有 $b = \beta$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>外部斜率牺牲了条件无偏，换取了方差不膨胀</strong>。</p>
+<p><strong>Senn 的谨慎评价</strong>：</p>
+<blockquote>
+<p>但看来有理由认为，对于小规模试验——比如罕见病研究中迫于必要而不得不开展的那类试验——它可能比单纯的差异检验或经典的协方差分析更有效率。</p>
+</blockquote>
+<p><strong>以及那个必须说的限制</strong>：</p>
+<blockquote>
+<p>不过要提醒读者，据作者所知，尚无任何监管方接受过这种做法的先例。</p>
+</blockquote>
+<h3 id="7-2-16-单参数模型的棘手之处">7.2.16 单参数模型的棘手之处</h3>
+<h4 id="什么是单参数模型">什么是单参数模型</h4>
+<blockquote>
+<p>所谓单参数模型，是指其设定中只有一个预测子、而没有独立不确定性项的模型，这与常见的双参数模型恰好相反。</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>例子</th>
+  <th>参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>双参数</td>
+  <td>正态分布</td>
+  <td>均值 $\mu$ + 方差 $\sigma^2$</td>
+</tr>
+<tr>
+  <td>单参数</td>
+  <td>泊松回归</td>
+  <td>只有均值（方差 = 均值）</td>
+</tr>
+<tr>
+  <td>单参数</td>
+  <td>logistic 回归</td>
+  <td>只有概率</td>
+</tr>
+<tr>
+  <td>单参数</td>
+  <td>比例风险模型</td>
+  <td>只有风险</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>泊松的推广是负二项</strong>——加了一个离散参数，就变成双参数。</p>
+<h4 id="后果-方差与均值绑定">后果：方差与均值绑定</h4>
+<blockquote>
+<p>其结果是，拟合一个有预测力的协变量不可能在减小方差的同时让期望值保持不变，因为方差与期望值彼此相连。</p>
+</blockquote>
+<p><strong>这句话的技术含义</strong>：在双参数模型里，你可以「减掉」协变量解释的那部分均值变异，同时把残差方差单独估出来。在单参数模型里，<strong>减掉均值变异就等于减掉方差</strong>，没有独立的旋钮。</p>
+<p><strong>进一步</strong>：</p>
+<blockquote>
+<p>事实上，即便某个有预测力的协变量在各治疗组之间完全平衡，拟合它也不会使治疗效应的估计值保持不变。</p>
+</blockquote>
+<p><strong>这与线性模型形成鲜明对比</strong>：线性模型里，协变量平衡时拟合它<strong>不改变</strong>治疗效应估计（只是减小标准误）；单参数模型里会改变。</p>
+<p><strong>而且</strong>：</p>
+<blockquote>
+<p>实践中这类协变量不可能完全平衡，所以治疗效应的估计方差很可能会增大，哪怕只是略有增大。</p>
+</blockquote>
+<h4 id="但仍然该拟合">但仍然该拟合</h4>
+<p><strong>这是本节最重要的一句</strong>：</p>
+<blockquote>
+<p>然而这并不意味着拟合协变量会降低检验效能（power）。凡是没有拟合有预测力协变量之处，治疗效应的估计往往朝零值方向偏倚。因此，拟合这类协变量之后，即便「噪声」有所增大，信噪比仍可能提高。</p>
+</blockquote>
+<p><strong>拆开</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>不拟合</th>
+  <th>拟合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估计偏向零（<strong>偏倚</strong>）</td>
+  <td>估计接近真值</td>
+</tr>
+<tr>
+  <td>方差小</td>
+  <td>方差略大</td>
+</tr>
+<tr>
+  <td><strong>信噪比低</strong></td>
+  <td><strong>信噪比高</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「噪声增大但信号增得更多」</strong>——这就是为什么仍然该拟合。</p>
+<h4 id="标准误被低估的问题">标准误被低估的问题</h4>
+<blockquote>
+<p>另一个相关议题是：倘若（情形几乎总是如此）遗漏了有预测力的协变量，标准误就可能被估计得过小，从而抬高 Ⅰ 类错误。</p>
+</blockquote>
+<p><strong>这是泊松回归的著名问题</strong>。两种处理：</p>
+<blockquote>
+<p>或者用残差方差对标准误重新定标（Liu &amp; Menjoge 2008），或者改用负二项模型作为替代（Keene et al. 2007）。</p>
+</blockquote>
+<p><strong>Senn 的总结</strong>：</p>
+<blockquote>
+<p>要传达的信息是：尽管在单参数模型的情形下拟合有预测力协变量的后果有所不同，但仍然应当拟合它们，因为推断的质量会得到改善。</p>
+</blockquote>
+<p><strong>这一节的地位</strong>：它是全章的收尾，把「拟合协变量」的原则从线性模型推广到广义线性模型与生存模型，并指出<strong>代价的形式变了，但结论不变</strong>。</p>
+<hr />
+<h2 id="7-a-技术附录">7.A 技术附录</h2>
+<h3 id="7-a-1-三个估计量的统一框架">7.A.1 三个估计量的统一框架</h3>
+<p><strong>设定</strong>：两平行组，简单随机化，治疗效应 $\tau$ 可加。$X_{i,t}$ 是基线，$Y_{i,t}$ 是结局，$t \in \{v, p\}$，样本量 $n_v, n_p$。</p>
+<p><strong>构造分值</strong>：</p>
+<div class="formula">$$
+D_i(b) = Y_{i,t} - b X_{i,t}, \qquad b \text{ 为常数}.
+$$</div>
+<p><strong>估计量</strong>：</p>
+<div class="formula">$$
+\hat\tau(b) = \bar D_v(b) - \bar D_p(b) = (\bar Y_v - \bar Y_p) - b(\bar X_v - \bar X_p). \tag{7.A.1}
+$$</div>
+<p><strong>两个特例</strong>：</p>
+<ul>
+<li>$b = 0$：原始结局；</li>
+<li>$b = 1$：变化分值。</li>
+</ul>
+<p><strong>定理 1（无偏性）</strong>：$\hat\tau(b)$ 在<strong>全部随机化</strong>之下无偏，<strong>对任意 $b$</strong>。</p>
+<p><strong>证明</strong>：随机化保证 $E[\bar X_v - \bar X_p] = 0$，且 $E[\bar Y_v - \bar Y_p] = \tau$。于是</p>
+<div class="formula">$$
+E[\hat\tau(b)] = \tau - b\cdot 0 = \tau .
+$$</div>
+<p><strong>这个证明很短，但结论很强</strong>：<strong>没有任何 $b$ 会引入偏倚</strong>。所以「ANCOVA 有偏」这个说法在随机化试验里根本站不住——7.2.12 节的整个争论由此瓦解。</p>
+<p><strong>定理 2（与基线差的协方差）</strong>：</p>
+<div class="formula">$$
+\mathrm{cov}\big[\hat\tau(b),\, \bar X_v - \bar X_p\big] = q(\sigma_{XY} - b\sigma_X^2), \tag{7.A.2}
+$$</div>
+<p>其中 $q = 1/n_v + 1/n_p$。</p>
+<p><strong>定理 3（方差）</strong>：</p>
+<div class="formula">$$
+\mathrm{var}[\hat\tau(b)] = q(\sigma_Y^2 + b^2\sigma_X^2 - 2b\sigma_{XY}). \tag{7.A.3}
+$$</div>
+<p><strong>关键的观察</strong>：令 (7.A.2) 为零，得</p>
+<div class="formula">$$
+b = \frac{\sigma_{XY}}{\sigma_X^2} = \rho\frac{\sigma_Y}{\sigma_X} = \beta .
+$$</div>
+<p><strong>而 $\beta$ 同时使 (7.A.3) 取最小</strong>（对 $b$ 求导：$2b\sigma_X^2 - 2\sigma_{XY} = 0$）。</p>
+<p><strong>这就是「从两个角度看都恰当」的含义</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>角度</th>
+  <th>条件</th>
+  <th>解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>与基线差独立</td>
+  <td>(7.A.2) = 0</td>
+  <td>$b = \beta$</td>
+</tr>
+<tr>
+  <td>方差最小</td>
+  <td>(7.A.3) 最小</td>
+  <td>$b = \beta$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同一个 $b$ 同时满足两个目标</strong>——这不是巧合，而是「条件无偏」与「最小方差」在正态线性模型里的等价性。</p>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 6d 节，$\sigma_X = \sigma_Y = 10$，$\rho = 0.7$，$n_v = n_p = 40$）：</p>
+<pre><code>  b = 0.00 ：cov = 3.5000   ；var = 5.0000   
+  b = 0.50 ：cov = 1.0000   ；var = 2.7500   
+  b = 0.70 ：cov = 0.0000   ；var = 2.5500   
+  b = 1.00 ：cov = -1.5000  ；var = 3.0000   
+</code></pre>
+<p><strong>$\beta = 0.7$ 处协方差为零、方差最小</strong>。</p>
+<h4 id="三个特例的方差">三个特例的方差</h4>
+<p>把 $b = 0, 1, \beta$ 代入 (7.A.3)：</p>
+<div class="formula">$$
+\mathrm{var}[\hat\tau(0)] = q\sigma_Y^2, \tag{7.A.4}
+$$</div>
+<div class="formula">$$
+\mathrm{var}[\hat\tau(1)] = q(\sigma_Y^2 + \sigma_X^2 - 2\rho\sigma_X\sigma_Y), \tag{7.A.5}
+$$</div>
+<div class="formula">$$
+\mathrm{var}[\hat\tau(\beta)] = q(1-\rho^2)\sigma_Y^2. \tag{7.A.6}
+$$</div>
+<p><strong>比较 (7.A.4) 与 (7.A.5)</strong>：</p>
+<div class="formula">$$
+\mathrm{var}[\hat\tau(1)] &lt; \mathrm{var}[\hat\tau(0)]
+\iff \sigma_X^2 - 2\rho\sigma_X\sigma_Y &lt; 0
+\iff \rho\frac{\sigma_Y}{\sigma_X} &gt; \frac12
+\iff \beta &gt; \frac12 .
+$$</div>
+<p><strong>这就是图 7.4 那个 0.5 交点的来源</strong>——它不是 $\rho &gt; 0.5$ 的一般结论，而是 $\sigma_X = \sigma_Y$ 时的特例。</p>
+<p><strong>而 (7.A.6) 小于另外两个</strong>，除非 $\rho = 0$ 或 $\beta = 1$。</p>
+<h4 id="线性组合">线性组合</h4>
+<p><strong>Senn 指出一个漂亮的恒等式</strong>：</p>
+<div class="formula">$$
+\hat\tau(\beta) = (1-\beta)\hat\tau(0) + \beta\hat\tau(1).
+$$</div>
+<p><strong>证明</strong>：两边都是 $(\bar Y_v - \bar Y_p) - b(\bar X_v - \bar X_p)$ 的形式，$b$ 分别是 $\beta$、$0$、$1$，而 $b$ 是线性的。</p>
+<p><strong>推论</strong>：</p>
+<blockquote>
+<p>由于实践中 $\beta$ 通常小于 1，经协方差调整后的结局通常落在原始结局与变化分值估计量之间。</p>
+</blockquote>
+<p><strong>这把三个估计量排成一条线段</strong>：</p>
+<div class="formula">$$
+\hat\tau(0) \;-\!\!-\!\!-\; \hat\tau(\beta) \;-\!\!-\!\!-\; \hat\tau(1)
+$$</div>
+<p>（$\beta \in (0,1)$ 时）。</p>
+<p><strong>演示 7.1 里看到的正是这个顺序</strong>。</p>
+<h4 id="式-7-a-7-惩罚因子">式 (7.A.7)：惩罚因子</h4>
+<p><strong>实践问题</strong>：$\sigma_X, \sigma_Y, \rho$ 未知，要估计。于是 (7.A.6) 不精确，要乘一个因子：</p>
+<div class="formula">$$
+F = \frac{\sum_{p,v}(x - \bar x_{..})^2}{\sum_{p,v}(x-\bar x_{..})^2 - \dfrac{(\sum_v x)^2}{n_v} - \dfrac{(\sum_p x)^2}{n_p}} . \tag{7.A.7}
+$$</div>
+<p><strong>结构</strong>：分子是<strong>总平方和</strong>，分母是<strong>组内平方和</strong>。所以</p>
+<div class="formula">$$
+F = \frac{SS_\text{总}}{SS_\text{组内}} = 1 + \frac{SS_\text{组间}}{SS_\text{组内}} \ge 1 .
+$$</div>
+<p><strong>等号成立当且仅当组间平方和为 0</strong>，即基线完全平衡。</p>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 7 节，每组 $n$，20000 次模拟）：</p>
+<pre><code>  每组 n 模拟 E[F]  1 + 1/(2n-4)  
+  10       1.0633       1.0625        
+  20       1.0277       1.0278        
+  50       1.0103       1.0104        
+  100      1.0051       1.0051        
+</code></pre>
+<p><strong>期望值是 $1 + 1/(2n-4)$</strong>——这与第 6 章 6.2.5 节最小化法那个 $1 + 1/(2n-4)$ 是<strong>同一个量</strong>。两处都来自「两个均值之差的方差被估计时损失的自由度」。</p>
+<p><strong>量级</strong>：$n = 10$ 时 6.3%，$n = 100$ 时 0.5%。<strong>样本量一大就无关紧要</strong>。</p>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>不过，涉及真正的基线时，式 (7.A.7) 所加之代价超过式 (7.A.6) 带来之好处的情形很少出现。</p>
+</blockquote>
+<h3 id="7-a-2-该拟合哪些基线">7.A.2 该拟合哪些基线</h3>
+<p><strong>设定</strong>：两个基线 $X_1, X_2$，一个结局 $Y$，全部标准化（均值 0、方差 1）。相关矩阵分块：</p>
+<div class="formula">$$
+\begin{pmatrix} A &amp; B \\ B' &amp; 1 \end{pmatrix},
+\qquad
+A = \begin{pmatrix} 1 &amp; \rho_{12} \\ \rho_{12} &amp; 1 \end{pmatrix},
+\qquad
+B = \begin{pmatrix} \rho_{13} \\ \rho_{23} \end{pmatrix}.
+$$</div>
+<h4 id="同时调整两个">同时调整两个</h4>
+<div class="formula">$$
+E[Y \mid \mathbf X = \mathbf x] = \mathbf x' A^{-1} B,
+\qquad
+\mathrm{var}[Y \mid \mathbf X = \mathbf x] = 1 - B'A^{-1}B. \tag{7.A.8}
+$$</div>
+<h4 id="只调整第二个">只调整第二个</h4>
+<div class="formula">$$
+E[Y \mid X_2 = x_2] = \rho_{23}x_2,
+\qquad
+\mathrm{var}[Y \mid X_2 = x_2] = 1 - \rho_{23}^2. \tag{7.A.9}
+$$</div>
+<h4 id="什么时候相等">什么时候相等</h4>
+<blockquote>
+<p>式 (7.A.9) = 式 (7.A.8) 成立的条件是 $\rho_{13} = \rho_{12}\rho_{23}$，亦即在给定第二个基线的条件下第一个基线与结局的偏相关应为零。这一条件在实践中极难满足。其余情形下式 (7.A.8) &lt; 式 (7.A.9)。</p>
+</blockquote>
+<p><strong>复算</strong>（<code>code/chapter-07.R</code> 第 9 节，$\rho_{12} = 0.7$，$\rho_{23} = 0.65$）：</p>
+<pre><code>  rho12    rho13    rho23    调整两个 只调整第二个 比较
+  0.700    0.455    0.650    0.5775       0.5775       相等
+  0.700    0.600    0.650    0.5363       0.5775       两个更好
+  0.700    0.300    0.650    0.5304       0.5775       两个更好
+</code></pre>
+<p><strong>$0.7 \times 0.65 = 0.455$ 处恰好相等</strong>——与 (7.A.9) 的条件一致。</p>
+<h4 id="和-差参数化">和/差参数化</h4>
+<p><strong>构造</strong> $Z_1 = X_1 + X_2$，$Z_2 = X_2 - X_1$。</p>
+<p><strong>同时用和与差</strong>：</p>
+<div class="formula">$$
+E[Y \mid \mathbf Z = \mathbf z] = \frac{(\rho_{13}+\rho_{23})z_1}{2(1+\rho_{12})} + \frac{(\rho_{23}-\rho_{13})z_2}{2(1-\rho_{12})}, \tag{7.A.10}
+$$</div>
+<div class="formula">$$
+\mathrm{var}[Y \mid \mathbf Z = \mathbf z] = 1 - \frac{(\rho_{13}+\rho_{23})^2}{2(1+\rho_{12})} - \frac{(\rho_{23}-\rho_{13})^2}{2(1-\rho_{12})}. \tag{7.A.11}
+$$</div>
+<p><strong>只用和</strong>：</p>
+<div class="formula">$$
+E[Y \mid Z_1 = z_1] = \frac{(\rho_{13}+\rho_{23})z_1}{2(1+\rho_{12})}, \tag{7.A.12}
+$$</div>
+<div class="formula">$$
+\mathrm{var}[Y \mid Z_1 = z_1] = 1 - \frac{(\rho_{13}+\rho_{23})^2}{2(1+\rho_{12})}. \tag{7.A.13}
+$$</div>
+<p><strong>条件</strong>：</p>
+<blockquote>
+<p>式 (7.A.12) = 式 (7.A.10) 成立的条件是 $\rho_{13} = \rho_{23}$。许多情形下这一条件可以近似成立，尤其是基线观测期相对于治疗期较短时。其余情形下式 (7.A.11) &lt; 式 (7.A.13)。</p>
+</blockquote>
+<p><strong>复算</strong>：</p>
+<pre><code>  rho13 = 0.65, rho23 = 0.65：和+差 0.5029；只用和 0.5029  （相等）
+  rho13 = 0.60, rho23 = 0.65：和+差 0.5363；只用和 0.5404  （和+差更好）
+  rho13 = 0.75, rho23 = 0.65：和+差 0.4069；只用和 0.4235  （和+差更好）
+</code></pre>
+<p><strong>实践含义</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>两个基线离治疗很近、间隔短</td>
+  <td>用<strong>均值</strong>（只用和）通常够</td>
+</tr>
+<tr>
+  <td>间隔长、或有趋势</td>
+  <td><strong>分别拟合</strong>（和 + 差）</td>
+</tr>
+<tr>
+  <td>只拟合<strong>最后一个</strong></td>
+  <td><strong>不合适</strong>（丢掉早期信息）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么「只用和」在 $\rho_{13}=\rho_{23}$ 时最优？</strong> 因为此时两个基线与结局的关系<strong>强度相同</strong>，所以「差」不含额外信息——它只反映测量噪声。</p>
+<p><strong>为什么「只用最后一个」总是不对？</strong> 因为 $\rho_{13} = \rho_{23}$ 要求第一个基线在给定第二个后无信息，这比 $\rho_{13} = \rho_{23}$ 更苛刻（后者是「同等预测力」，前者是「零增量预测力」）。<strong>「同等」不等于「为零」</strong>。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补-7-1-为什么-条件-i-类错误率-能超过-50-的一半">补 7.1　为什么「条件 I 类错误率」能超过 50% 的一半</h3>
+<p>7.2.1 节说 $\rho \to 1$ 时条件错误率趋近 0.5。这个 0.5 从哪来？</p>
+<p><strong>设定</strong>：基线差 $d$ 刚好在临界值上，$d = z_{1-\alpha/2}\mathrm{SE}_X$，同方差时 $\mathrm{SE}_X = \mathrm{SE}_Y = s$。</p>
+<p><strong>条件分布</strong>：$D_Y \mid d \sim N(\rho d, s\sqrt{1-\rho^2})$。</p>
+<p><strong>令 $\rho \to 1$</strong>：标准差 $\to 0$，分布退化为一个点 $\rho d \to d = 1.96s$。</p>
+<p><strong>于是</strong>：</p>
+<div class="formula">$$
+P(|D_Y| &gt; 1.96s \mid d) \to P(1.96s &gt; 1.96s) = \frac12 .
+$$</div>
+<p><strong>因为退化分布正好落在边界上</strong>，概率取 $1/2$。</p>
+<p><strong>这就是「接近 50%」的来历</strong>——不是某个典型值，而是<strong>极限</strong>。$\rho = 0.95$ 时只有 37.7%，$\rho = 0.7$ 时只有 20.5%。</p>
+<p><strong>实践含义</strong>：真实数据里 $\rho$ 很少超过 0.9（除了某些肺功能指标），所以「50%」是<strong>警示性的上界</strong>，不是常见值。但即使 20%，也足以说明「基线检验通过」不提供任何保护。</p>
+<h3 id="补-7-2-为什么图-7-1-的两条线是平行的">补 7.2　为什么图 7.1 的两条线是平行的</h3>
+<p>原书图 7.1 的两条拟合线<strong>看起来平行</strong>，而且数字化后斜率都是 0.760。这不是巧合。</p>
+<p><strong>Senn 的模型假设</strong>是「治疗效应 $\tau$ 可加」——即</p>
+<div class="formula">$$
+Y_{i,t} = \mu + \tau\cdot \mathbf 1[t=v] + \beta X_{i,t} + \varepsilon_{i,t}.
+$$</div>
+<p><strong>这个模型里斜率对两组相同</strong>。所以：</p>
+<ul>
+<li>平行是<strong>假设</strong>，不是<strong>发现</strong>；</li>
+<li>如果数据真的不平行，这个模型就是错的（7.2.7 节）。</li>
+</ul>
+<p><strong>为什么假设可加？</strong> 因为在<strong>原假设</strong>（两治疗相同）下，不可能有交互作用（7.2.7 节的论证）。所以「先拟合无交互模型」在逻辑上是自洽的：<strong>如果原假设成立，这个模型是对的；如果原假设不成立，你本来就要拒绝它</strong>。</p>
+<p><strong>这是一个「检验的逻辑」而非「估计的逻辑」</strong>。作为估计，无交互模型可能漏掉真实的结构；作为检验，它是恰当的起点。</p>
+<h3 id="补-7-3-平均让步-与-条件推断-的分野">补 7.3　「平均让步」与「条件推断」的分野</h3>
+<p>7.2.2 节的核心区分值得单独拎出来：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层次</th>
+  <th>陈述</th>
+  <th>真假</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>无条件</td>
+  <td>未调整分析的覆盖率是 95%</td>
+  <td><strong>真</strong></td>
+</tr>
+<tr>
+  <td>条件</td>
+  <td>给定这次基线差，覆盖率是 95%</td>
+  <td><strong>假</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这两句话不矛盾</strong>。无条件覆盖率是所有随机化的平均，条件覆盖率是某一类随机化的覆盖率。<strong>平均 95% 可以由「一半 100%、一半 90%」构成</strong>。</p>
+<p><strong>Senn 的论点</strong>是：<strong>一旦你看到了基线差，你就进入了条件世界</strong>。此时「平均 95%」不再是对<strong>这一次</strong>推断的描述。</p>
+<p><strong>这与第 4 章置信区间的解释是同一个主题</strong>：95% 是<strong>程序</strong>的性质，不是<strong>区间</strong>的性质。但 Senn 在这里加了一层：<strong>程序的性质在条件化之后会变</strong>。</p>
+<p><strong>教学补充</strong>：这也是为什么「事后看了数据再决定要不要调整」是错的——你已经在条件世界里，而调整前的覆盖率保证属于无条件世界。</p>
+<h3 id="补-7-4-为什么-3-1-1-3-的例子能成立">补 7.4　为什么 3:1 / 1:3 的例子能成立</h3>
+<p>7.2.12 节的分层反例有一个容易漏掉的前提：<strong>基线只有两个取值</strong>（95 和 100）。</p>
+<p><strong>若基线是连续的</strong>，「把基线作为协变量」就<strong>不等价于</strong>「按基线分层」——因为连续变量有无穷多层，每层只有一个人，无法估计层内方差。</p>
+<p><strong>所以那个例子的力量来自离散化</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>基线类型</th>
+  <th>ANCOVA 与分层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>二分类（或少数几个值）</td>
+  <td><strong>完全相同</strong>（7.1.2 节的恒等式）</td>
+</tr>
+<tr>
+  <td>连续</td>
+  <td>不同（分层要人为切分）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 用这个特例不是为了说「一般情况下 ANCOVA = 分层」，而是为了构造一个「分层显然无偏」的场景</strong>，然后指出 ANCOVA 在这个场景里给出同样的答案。<strong>如果分层无偏，ANCOVA 就无偏</strong>——反方的指控不成立。</p>
+<p><strong>这是一个「在最有利的战场上击败对手」的论证策略</strong>。</p>
+<hr />
+<h2 id="案例">案例</h2>
+<h3 id="案例-7-1-一个-基线不平衡-的试验该怎么分析">案例 7.1　一个「基线不平衡」的试验该怎么分析</h3>
+<p><strong>情境（教学构造）</strong>：某 II 期哮喘试验，160 人，两组各 80。主要终点是 12 周后的 FEV₁ 相对基线的变化。入组时记录了基线 FEV₁、年龄、性别、是否使用激素。</p>
+<p><strong>结果</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>n</th>
+  <th>基线 FEV₁（ml）</th>
+  <th>12 周 FEV₁（ml）</th>
+  <th>变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>安慰剂</td>
+  <td>80</td>
+  <td>2210</td>
+  <td>2185</td>
+  <td>$-25$</td>
+</tr>
+<tr>
+  <td>活性药</td>
+  <td>80</td>
+  <td>2135</td>
+  <td>2520</td>
+  <td>$+385$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>基线差</strong>：活性药组低 75 ml。</p>
+<p><strong>四个分析师给出四个答案</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析师</th>
+  <th>方法</th>
+  <th>估计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>变化分值的 t 检验</td>
+  <td>$+410$ ml</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>原始结局的 t 检验</td>
+  <td>$+335$ ml</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>协方差分析（基线）</td>
+  <td>$+362$ ml</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>协方差分析（基线 + 年龄 + 性别 + 激素）</td>
+  <td>$+358$ ml</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>问题</strong>：谁对？</p>
+<p><strong>第一步：确认三者的关系</strong>。</p>
+<p>由 7.A.1 节的恒等式：</p>
+<div class="formula">$$
+\hat\tau(1) = \hat\tau(\beta) + (1-\beta)d_X, \qquad
+\hat\tau(0) = \hat\tau(\beta) + \beta\, d_X .
+$$</div>
+<p><strong>设 $\beta = 0.65$</strong>，$d_X = -75$：</p>
+<ul>
+<li>$\hat\tau(1) = 362 + 0.35\times(-75) = 362 - 26 = 336$——<strong>但表里是 410</strong>。</li>
+<li>说明 $\beta$ 不是 0.65。</li>
+</ul>
+<p><strong>反推</strong>：$410 - 362 = 48 = (1-\beta)(-75)$，所以 $1-\beta = -0.64$，$\beta = 1.64$。</p>
+<p><strong>$\beta &gt; 1$ 意味着什么？</strong> 基线越高，结局越高，而且<strong>超过一对一</strong>——这在 FEV₁ 上不常见（通常 $\beta &lt; 1$，因为有回归到均值）。</p>
+<p><strong>所以这四个数里至少有一个是编的</strong>。<strong>这个案例的第一个教训</strong>：三个估计必须满足那个线性关系，不满足就说明有人算错了或假设不一致。</p>
+<p><strong>修正后的自洽版本</strong>（$\beta = 0.65$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>估计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>变化分值</td>
+  <td>$+336$</td>
+</tr>
+<tr>
+  <td>原始结局</td>
+  <td>$+313$</td>
+</tr>
+<tr>
+  <td>ANCOVA</td>
+  <td>$+362$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第二步：判断哪个可信</strong>。</p>
+<p><strong>A 的问题</strong>：变化分值<strong>高估</strong>了治疗效应，因为活性药组基线更低（$d_X &lt; 0$），而 $\beta &lt; 1$ 时变化分值的偏差是 $(1-\beta)d_X &gt; 0$。</p>
+<p><strong>B 的问题</strong>：原始结局<strong>低估</strong>了治疗效应，偏差是 $\beta d_X &lt; 0$。</p>
+<p><strong>C 是对的</strong>（在「基线是有效协变量」的前提下）。</p>
+<p><strong>D 更精确</strong>：加入年龄、性别、激素后，如果它们有预测力，标准误会更小。<strong>但估计值应该接近 C</strong>——若差很多，说明协变量与治疗有偶然混杂（7.2.8 节）。</p>
+<p><strong>第三步：基线检验在这里该不该做</strong>。</p>
+<p><strong>不该</strong>。理由（7.2.1 节）：</p>
+<ol>
+<li>基线差 $-75$ ml 是随机化的结果，检验它等于检验随机化；</li>
+<li>即使检验「不显著」，也不能保证结局检验的 I 类错误率；</li>
+<li>是否调整<strong>不该由数据决定</strong>——应该在揭盲前就写进 SAP。</li>
+</ol>
+<p><strong>第四步：如果基线是治疗后才测的呢？</strong></p>
+<p><strong>整个分析作废</strong>（7.2.11 节）。因为「基线」已经含了治疗效应，减掉它等于减掉一部分你要估的东西。</p>
+<p><strong>案例的教训</strong>：</p>
+<ol>
+<li><strong>三个估计满足一个线性关系</strong>——可以用来查错；</li>
+<li><strong>ANCOVA 落在另外两个之间</strong>（$\beta \in (0,1)$ 时）；</li>
+<li><strong>是否调整要事前定</strong>，不能看基线检验的 $p$ 值；</li>
+<li><strong>基线的时点决定一切</strong>——治疗后的「基线」不是基线。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 7.1　三种测量</div>
+<p>把下列变量按 Senn 的三分法归类，并说明在什么情况下会换类：</p>
+<ol>
+<li>一项糖尿病试验里的糖化血红蛋白（HbA1c），结局也是 HbA1c；</li>
+<li>同一试验里的体重；</li>
+<li>一项肿瘤试验里的 ECOG 体力状态评分，主要终点是总生存期；</li>
+<li>同一试验里的肿瘤直径，主要终点是无进展生存期。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 名副其实的基线（ii）——与结局是同一个量。</p>
+<p><strong>2.</strong> 基线相关量（iii）——试验期间会变，但不是结局。</p>
+<p><strong>3.</strong> 基线相关量（iii）——预测生存，但不是生存本身。若把「体力状态恶化时间」作为结局，它就变成（ii）。</p>
+<p><strong>4.</strong> 取决于主要终点。若主要终点是「肿瘤直径变化」，它是（ii）；若主要终点是无进展生存期，它是（iii）——直径是 PFS 事件的定义成分，但不是结局变量本身。</p>
+<p><strong>要点</strong>：分类不是变量的固有属性，而是「这个变量在这次分析里扮演什么角色」。Senn 说这个划分「在很大程度上是任意的」，正是这个意思。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.2　一个自由度</div>
+<p>一项两组试验，二分类协变量（高/低）与治疗交叉分类，每格 $n = 25$ 人。</p>
+<ol>
+<li>总人数是多少？</li>
+<li>协方差分析的残差自由度是多少？</li>
+<li>分层的残差自由度是多少？</li>
+<li>差的那一个自由度对应什么？</li>
+<li>如果拟合这个交互，残差平方和会怎样？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $4 \times 25 = 100$ 人。</p>
+<p><strong>2.</strong> $4n - 3 = 100 - 3 = 97$。拟合了截距、治疗、协变量三个参数。</p>
+<p><strong>3.</strong> $4n - 4 = 96$。每层拟合截距与治疗两个参数，共 4 个。</p>
+<p><strong>4.</strong> 治疗 × 层的交互作用。分层隐含允许两层的治疗效应不同；协方差分析强制它们相同。</p>
+<p><strong>5.</strong> 与分层<b>完全相同</b>。`code/chapter-07.R` 第 12 节在图 7.1 数据上验证：交互模型残差平方和 514806.5，分层也是 514806.5，自由度都是 25。</p>
+<p><strong>补充</strong>：估计值相同时方差不完全相同，因为自由度差 1，$t$ 分布的临界值略有不同。样本量越大，这个差别越小。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.3　条件 I 类错误率</div>
+<p>每组 $n = 20$，$\sigma_X = \sigma_Y = 1$，$\rho = 0.8$，真实治疗效应为 0。基线差 $d = 0.60$。</p>
+<ol>
+<li>基线检验的 $p$ 值是多少？</li>
+<li>给定 $d = 0.60$，结局差的条件均值与条件标准差是多少？</li>
+<li>条件 I 类错误率是多少？</li>
+<li>为什么这个数能超过 5%，而不违反「I 类错误率是 5%」？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\mathrm{SE}_X = \sqrt{2/20} = 0.316$。$z = 0.60/0.316 = 1.90$，双侧 $p = 0.058$——<b>不显著</b>。</p>
+<p><strong>2.</strong> 条件均值 $= \rho d = 0.8 \times 0.6 = 0.48$。条件标准差 $= \mathrm{SE}_Y\sqrt{1-\rho^2} = 0.316 \times 0.6 = 0.190$。</p>
+<p><strong>3.</strong> 检验用无条件 $\mathrm{SE}_Y = 0.316$，临界值 $1.96 \times 0.316 = 0.620$。$P(|D_Y| &gt; 0.620)$，其中 $D_Y \sim N(0.48, 0.190^2)$。标准化：$(0.620-0.48)/0.190 = 0.74$，$( -0.620-0.48)/0.190 = -5.79$。所以概率 $\approx 1 - \Phi(0.74) = 0.23$。<b>约 23%</b>。</p>
+<p><strong>4.</strong> 因为 5% 是<b>无条件</b>的：对所有随机化平均。条件是「基线差恰好落在 0.60 附近」，这是一个<b>子集</b>。在子集上错误率高，在另一个子集（基线差接近 0）上错误率低，平均下来仍是 5%。<b>平均正确不等于每一次正确</b>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.4　三个估计量的排序</div>
+<p>$\sigma_X = \sigma_Y = 1$，$\rho = 0.6$，$q = 1$。</p>
+<ol>
+<li>三个估计量的方差各是多少？</li>
+<li>哪个最小？</li>
+<li>变化分值相对原始结局的样本量倍数是多少？</li>
+<li>若 $\rho = 0.4$，答案会怎么变？</li>
+<li>$\rho$ 取什么值时变化分值与原始结局打平？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 原始 $= 1$；变化 $= 2 - 2(0.6) = 0.8$；ANCOVA $= 1 - 0.36 = 0.64$。</p>
+<p><strong>2.</strong> ANCOVA（0.64），然后变化分值（0.8），最后原始结局（1）。</p>
+<p><strong>3.</strong> $0.8/1 = 0.8$ 倍——变化分值省 20% 样本。</p>
+<p><strong>4.</strong> $\rho = 0.4$：变化 $= 2 - 0.8 = 1.2$，<b>大于</b>原始结局的 1。此时变化分值需要 $1.2$ 倍样本——<b>更费</b>。</p>
+<p><strong>5.</strong> $2 - 2\rho = 1 \Rightarrow \rho = 0.5$。这就是图 7.4 那个交点。</p>
+<p><strong>注意</strong>：$\rho = 0.5$ 只在 $\sigma_X = \sigma_Y$ 时成立。一般条件是 $\beta = \rho\sigma_Y/\sigma_X &gt; 1/2$。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.5　偏差分解</div>
+<p>一项试验，ANCOVA 估计 $\hat\tau_\beta = 5.0$，斜率 $\beta = 0.8$，两组基线差 $d_X = +10$。</p>
+<ol>
+<li>原始结局的估计是多少？偏差是多少？</li>
+<li>变化分值的估计是多少？偏差是多少？</li>
+<li>为什么两个偏差方向相反？</li>
+<li>如果 $d_X = 0$，三个估计是什么关系？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\hat\tau(0) = 5.0 + 0.8 \times 10 = 13.0$。偏差 $+8.0$。</p>
+<p><strong>2.</strong> $\hat\tau(1) = 5.0 + (0.8-1)\times 10 = 5.0 - 2.0 = 3.0$。偏差 $-2.0$。</p>
+<p><strong>3.</strong> 因为偏差系数是 $\beta$ 与 $(\beta - 1)$。$\beta &gt; 0$ 而 $\beta - 1 &lt; 0$（当 $0 &lt; \beta &lt; 1$），所以对同一个 $d_X$，一个加、一个减。直观上：治疗组基线更高时，原始结局「占了便宜」，变化分值「吃了亏」。</p>
+<p><strong>4.</strong> 三者重合，都等于 5.0。这就是「理想试验」——三个度量给出相同答案。所以争论的本质不是度量，而是基线差这个偶然量。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.6　Lord 悖论</div>
+<p>回到 7.2.12 节的 3:1 / 1:3 设计：层 1（DBP 95）300 安慰剂 + 100 活性，层 2（DBP 100）100 安慰剂 + 300 活性。</p>
+<ol>
+<li>分层估计是多少？为什么？</li>
+<li>把 400 对 400 混在一起比较，两组的平均基线各是多少？</li>
+<li>若两层的自然变化分别是 $+2$ 与 $-2$，粗变化分值的估计是多少？</li>
+<li>这个例子想证明什么？</li>
+<li>为什么这个论证依赖于「基线只有两个值」？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 0。层 1 内活性与安慰剂的结局相同（都是 95 加自然变化），层 2 内也相同。两层的差都是 0，平均还是 0。</p>
+<p><strong>2.</strong> 活性组：$100\times 95 + 300\times 100 = 39500$，除以 400 得 $98.75$。安慰剂组：$300\times 95 + 100\times 100 = 38500$，除以 400 得 $96.25$。<b>活性组平均基线高 2.5。</b></p>
+<p><strong>3.</strong> 活性组的平均变化 $= (100\times 2 + 300\times(-2))/400 = (200-600)/400 = -1$。安慰剂组 $= (300\times 2 + 100\times(-2))/400 = (600-200)/400 = +1$。粗估计 $= -1 - 1 = -2$。<b>虚假的 $-2$ mmHg 效应。</b></p>
+<p><strong>4.</strong> 证明「ANCOVA 有偏」的指控不成立。分层在这个设计里显然无偏（层内是随机化的），而 ANCOVA 给出<b>相同</b>的估计。所以 ANCOVA 也无偏；反倒是粗变化分值有偏。</p>
+<p><strong>5.</strong> 因为只有两个基线值时，「把基线作为协变量」才等价于「按基线分层」（7.1.2 节的恒等式）。连续基线时两者不同，这个例子的「显然无偏」就不成立了。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.7　测量误差</div>
+<p>真基线 $T$ 的标准差是 10，测量误差的标准差是 6。结局对真基线的斜率是 0.8。</p>
+<ol>
+<li>信度系数 $\lambda$ 是多少？</li>
+<li>观测基线对结局的斜率是多少？</li>
+<li>给定观测基线差 $d = 5$，真基线差的条件期望是多少？</li>
+<li>用观测斜率校正 $d = 5$，校正量是多少？</li>
+<li>为什么这个校正「恰好够」？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $\lambda = 10^2/(10^2+6^2) = 100/136 = 0.735$。</p>
+<p><strong>2.</strong> $\beta_X = 0.8 \times 0.735 = 0.588$。</p>
+<p><strong>3.</strong> $E[T_v - T_p \mid d = 5] = \lambda d = 0.735 \times 5 = 3.68$。</p>
+<p><strong>4.</strong> $0.588 \times 5 = 2.94$。</p>
+<p><strong>5.</strong> 因为真正的校正量应该是「真斜率 × 真基线差」$= 0.8 \times 3.68 = 2.94$——<b>恰好等于</b>观测斜率乘观测差。衰减系数与「真差更小」两个效应精确抵消。若硬把斜率「校正」回 0.8，就会过度校正 $0.8\times 5 = 4.0 &gt; 2.94$，制造偏差。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.8　过晚的基线</div>
+<p>一项支气管扩张剂试验，激发试验在治疗 3 小时后进行。治疗使 FEV₁ 从 2.0 L 升到 2.24 L。激发使 FEV₁ 下降 30%。</p>
+<ol>
+<li>两组的「基线」（激发前即刻）各是多少？</li>
+<li>激发后各是多少？</li>
+<li>绝对下降各是多少？百分比下降各是多少？</li>
+<li>哪个度量能反映治疗有效？</li>
+<li>如果「基线」取在治疗前，结果会怎样？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 安慰剂 2.00 L，支气管扩张剂 2.24 L。</p>
+<p><strong>2.</strong> 安慰剂 1.40 L，支气管扩张剂 1.57 L。</p>
+<p><strong>3.</strong> 绝对：0.60 与 0.67 L。百分比：都是 30%。</p>
+<p><strong>4.</strong> <b>都不行</b>。绝对下降说支气管扩张剂「更差」（降得更多），百分比说「一样」。真相是支气管扩张剂让 FEV₁ 高了 0.24 L。两个度量都被污染的基线扭曲了。</p>
+<p><strong>5.</strong> 若基线取在治疗前（都是 2.0 L），那么激发后的绝对差 $1.57 - 1.40 = 0.17$ L 就<b>反映</b>了治疗效应（虽然被激发削弱了）。<b>关键是基线的时点，不是分析的方法</b>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.9　倾向评分</div>
+<p>一项试验按「是否使用激素」分层随机化，每层内 1:1 分配。激素使用者的 FEV₁ 平均低 200 ml。</p>
+<ol>
+<li>两层的倾向评分各是多少？</li>
+<li>按倾向评分的逻辑，该不该把激素放进分析模型？</li>
+<li>按协方差分析的逻辑呢？</li>
+<li>哪个对？为什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 都是 0.5。因为层内 1:1，与激素状态无关。</p>
+<p><strong>2.</strong> 不该。倾向评分只有一个值（0.5），「层」只有一个，无须调整。</p>
+<p><strong>3.</strong> 该。激素使用预测结局（差 200 ml），放进模型能减小残差方差。</p>
+<p><strong>4.</strong> 协方差分析对。倾向评分选协变量的依据是「对分配的预测力」，而在随机化试验里这个依据失效了——分配概率被设计固定了。<b>该选的是「对结局的预测力」</b>。这正是 Senn 说倾向评分「既多余又误导」的意思。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.10　边界与反例</div>
+<p>判断下列说法，并给出理由或反例：</p>
+<ol>
+<li>「只要样本量够大，基线不平衡就无所谓。」</li>
+<li>「ANCOVA 假设斜率平行，所以斜率不平行时不能用。」</li>
+<li>「基线检验不显著，说明两组可比。」</li>
+<li>「变化分值总能消除基线不平衡的影响。」</li>
+<li>「倾向评分能替代协方差分析。」</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> <b>错，但方向对了一半。</b> 样本量增大时，随机化的基线差本身会变小（标准差 $\propto 1/\sqrt{n}$），所以不平衡的<b>程度</b>会减轻。但「无所谓」是错的：一旦出现大的基线差，它造成的偏差不随样本量消失——偏差是 $\beta d_X$，而 $d_X$ 的<b>期望</b>是 0，<b>实现值</b>不为 0。大样本下 $d_X$ 更接近 0，但这是概率性的，不是保证。</p>
+<p><strong>2.</strong> <b>错。</b> 变化分值与原始结局也隐含平行假设（$\beta=1$ 或 $\beta=0$）。斜率不平行时，三者都只能给「平均」答案，但 ANCOVA 的答案最精确，且落在另外两个之间（Senn 的「划艇 vs 游泳」）。正确做法是：主分析用无交互模型，敏感性分析拟合交互并中心化。</p>
+<p><strong>3.</strong> <b>错。</b> 基线检验不显著可能只是样本量不够（检验效能低）。而且如练习 7.3 所示，即使检验通过，条件 I 类错误率仍可能远高于 5%。<b>不显著 ≠ 可比</b>。</p>
+<p><strong>4.</strong> <b>错，而且方向相反。</b> 基线与变化分值的协方差是 $\sigma_X^2(\beta-1)$，当 $\beta &lt; 1$ 时为负。所以基线差在原始结局上是「不利」，在变化分值上就变成「有利」——不是消除，是<b>反号</b>。</p>
+<p><strong>5.</strong> <b>错。</b> 在随机化试验里倾向评分退化为「不调整」（7.2.13 节）；在非随机化研究里它有用，但那不是本书讨论的场景。Senn 的立场：协方差分析之外「既无更多，也无更高明者」。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协方差分析</td>
+  <td>analysis of covariance (ANCOVA)</td>
+  <td>把基线作为协变量放进模型。</td>
+</tr>
+<tr>
+  <td>基线</td>
+  <td>baseline</td>
+  <td>治疗前对结局变量的测量。</td>
+</tr>
+<tr>
+  <td>基线相关量</td>
+  <td>baseline correlate</td>
+  <td>试验开始时采集、但不是结局的测量。</td>
+</tr>
+<tr>
+  <td>变化分值</td>
+  <td>change score</td>
+  <td>结局减基线。</td>
+</tr>
+<tr>
+  <td>平均让步</td>
+  <td>average allowance</td>
+  <td>标准方法在平均意义上为失衡留的余地。</td>
+</tr>
+<tr>
+  <td>基线均衡检验</td>
+  <td>test of baseline balance</td>
+  <td>对基线做假设检验，Senn 视为误用。</td>
+</tr>
+<tr>
+  <td>条件 I 类错误率</td>
+  <td>conditional type I error rate</td>
+  <td>给定基线差时的错误率。</td>
+</tr>
+<tr>
+  <td>向零回归</td>
+  <td>regression towards zero</td>
+  <td>随机化下基线差向 0 回归。</td>
+</tr>
+<tr>
+  <td>回归到均值</td>
+  <td>regression to the mean</td>
+  <td>极端测量下次向均值靠拢。</td>
+</tr>
+<tr>
+  <td>衰减</td>
+  <td>attenuation</td>
+  <td>测量误差使回归系数绝对值变小。</td>
+</tr>
+<tr>
+  <td>信度系数</td>
+  <td>reliability coefficient</td>
+  <td>$\sigma_T^2/(\sigma_T^2+\sigma_u^2)$。</td>
+</tr>
+<tr>
+  <td>条件无偏</td>
+  <td>conditionally unbiased</td>
+  <td>给定基线差仍无偏。</td>
+</tr>
+<tr>
+  <td>滋扰参数</td>
+  <td>nuisance parameter</td>
+  <td>不关心但必须估计的参数。</td>
+</tr>
+<tr>
+  <td>惩罚因子</td>
+  <td>penalty factor</td>
+  <td>式 (7.A.7)，估计滋扰参数的代价。</td>
+</tr>
+<tr>
+  <td>设计矩阵</td>
+  <td>design matrix</td>
+  <td>回归的自变量矩阵。</td>
+</tr>
+<tr>
+  <td>方差膨胀</td>
+  <td>variance inflation</td>
+  <td>增加协变量导致的方差增大。</td>
+</tr>
+<tr>
+  <td>外部斜率</td>
+  <td>external slope</td>
+  <td>用历史数据预先指定的回归系数。</td>
+</tr>
+<tr>
+  <td>倾向评分</td>
+  <td>propensity score</td>
+  <td>被分入治疗组的概率。</td>
+</tr>
+<tr>
+  <td>单参数模型</td>
+  <td>single parameter model</td>
+  <td>方差由均值决定的模型。</td>
+</tr>
+<tr>
+  <td>负二项回归</td>
+  <td>negative binomial regression</td>
+  <td>泊松回归的双参数推广。</td>
+</tr>
+<tr>
+  <td>比例风险模型</td>
+  <td>proportional hazards model</td>
+  <td>Cox 模型，单参数。</td>
+</tr>
+<tr>
+  <td>分数多项式</td>
+  <td>fractional polynomials</td>
+  <td>预指定非线性关系的建模方法。</td>
+</tr>
+<tr>
+  <td>中心化</td>
+  <td>centring</td>
+  <td>减去均值，使原点落在均值处。</td>
+</tr>
+<tr>
+  <td>治疗-基线交互</td>
+  <td>treatment-by-baseline interaction</td>
+  <td>两组斜率不同。</td>
+</tr>
+<tr>
+  <td>Lord 悖论</td>
+  <td>Lord's paradox</td>
+  <td>变化分值与 ANCOVA 结论相反。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<p><strong>1. 以为随机化能保证基线平衡。</strong>
+不能（第 6 章 6.2.3 节）。本章补充：<strong>即使不平衡，未调整分析的覆盖率仍是 95%</strong>——只是这个 95% 是平均意义上的。</p>
+<p><strong>2. 以为基线检验能「证明」两组可比。</strong>
+不能。检验的是随机化，不是可比性。而且条件错误率可以远高于 5%。</p>
+<p><strong>3. 以为基线检验通过就不用调整。</strong>
+<strong>恰恰相反</strong>。是否调整应该在揭盲前决定，与基线检验无关。Senn 的方案是「先列清单，再看结局」。</p>
+<p><strong>4. 以为变化分值能消除基线不平衡。</strong>
+<strong>反号</strong>，不是消除。基线与变化分值的协方差是 $\sigma_X^2(\beta-1) &lt; 0$。</p>
+<p><strong>5. 以为 ANCOVA 有偏。</strong>
+在随机化试验里，<strong>任意 $b$ 的 $\hat\tau(b)$ 都无偏</strong>（式 7.A.1）。差别只在方差与条件性质。</p>
+<p><strong>6. 以为 ANCOVA 在 $\rho$ 小时没用。</strong>
+$\rho = 0$ 时它与原始结局持平（方差都是 $q$），不会更差。<strong>最差的情况也就是打平</strong>。</p>
+<p><strong>7. 以为「变化分值优于原始结局」是普遍结论。</strong>
+只在 $\beta &gt; 1/2$ 时成立。$\beta &lt; 1/2$ 时变化分值更差。$\beta$ 是 $\rho\sigma_Y/\sigma_X$，不是 $\rho$。</p>
+<p><strong>8. 以为斜率不平行就该放弃 ANCOVA。</strong>
+三个方法都假设平行。放弃 ANCOVA 去游泳，风险更大。正确做法是主分析用无交互模型，敏感性分析拟合交互。</p>
+<p><strong>9. 以为拟合交互时不需要中心化。</strong>
+<strong>必须中心化</strong>。否则「治疗效应」是在基线为 0 处估的——那可能是一个死人。</p>
+<p><strong>10. 以为重复基线该分别拟合。</strong>
+通常用<strong>均值</strong>。均值相关更强、混杂更轻。例外是间隔很长、或有趋势。</p>
+<p><strong>11. 以为「只拟合最后一个基线」也行。</strong>
+<strong>不行</strong>。这要求早期基线在给定最后一个后无增量信息，比「同等预测力」苛刻得多。</p>
+<p><strong>12. 以为协变量相关会让 ANCOVA 失效。</strong>
+不会。你只需要联合预测力，不需要拆开系数（练习里的年龄/性别例子：性别系数估不出来，但治疗效应 SE 减半）。</p>
+<p><strong>13. 以为测量误差会让 ANCOVA 校正不足。</strong>
+<strong>恰好抵消</strong>。观测方差的增大补偿了系数的衰减。硬「校正」反而制造偏差。</p>
+<p><strong>14. 以为过晚的基线只是「不太理想」。</strong>
+它会<strong>削去一部分治疗效应</strong>，可能得出方向相反的结论（7.2.11 节的 30% vs 30%）。</p>
+<p><strong>15. 以为百分比变化是个中性的度量。</strong>
+它的分母含治疗效应（当基线过晚时），会系统性地抹平差异。该用对数。</p>
+<p><strong>16. 以为倾向评分比 ANCOVA 更现代所以更好。</strong>
+在随机化试验里它退化为「不调整」，而且选协变量的依据是错的（对分配的预测力，不是对结局的预测力）。</p>
+<p><strong>17. 以为外部斜率估计是免费的午餐。</strong>
+它牺牲了<strong>条件无偏</strong>，换取方差不膨胀。而且<strong>尚无监管先例</strong>。</p>
+<p><strong>18. 以为单参数模型里拟合协变量会降低效能。</strong>
+方差可能增大，但<strong>偏倚减小得更多</strong>，信噪比提高。仍然该拟合。</p>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p><strong>1. 7.2.3 节自我引用。</strong>
+原文：</p>
+<blockquote>
+<p>The solution is to use analysis of covariance. As discussed and illustrated in Section 7.2.3, analysis of covariance produces a measure which is adjusted by baseline…</p>
+</blockquote>
+<p>这一段<strong>就在 7.2.3 节之内</strong>，却引用「Section 7.2.3」。按上下文应指 7.2.2 节（图 7.2/7.3 的讨论）。译本照译，未加注。</p>
+<p><strong>2. 图 7.1 的纵轴标签拼写错误。</strong>
+原图纵轴印作 <code>FEV1 at outcoeme</code>，应为 <code>outcome</code>。这是图内文字，PDF 提取可见。<strong>属排版错误</strong>。</p>
+<p><strong>3. 7.2.7 节把 ICH E9 写成「ICH9」。</strong>
+原文：</p>
+<blockquote>
+<p>It is probably prudent to follow the advice given in ICH9 International Conference on Harmonisation (1999)…</p>
+</blockquote>
+<p>参考文献表作「ICH E9」。<strong>正文漏了空格与 E</strong>。</p>
+<p><strong>4. 7.2.14 节把 Lesaffre 写成「Lesaffr」。</strong>
+原文：</p>
+<blockquote>
+<p>(Koch, G.G. et al. 1998; Lesaffr, E. and Senn, S. 2003)</p>
+</blockquote>
+<p>参考文献表与 7.A.1 节均作「Lesaffre」。<strong>正文漏了最后一个 e</strong>。</p>
+<p><strong>5. 7.2.12 节引 Holland &amp; Rubin 的书名拼写。</strong>
+参考文献作：</p>
+<blockquote>
+<p>Holland, P.W. and Rubin, D.B. (1983). On Lord's paradox. In: <strong>Principals</strong> of Modern Psychological Measurement…</p>
+</blockquote>
+<p>书名应为 <em>Principles</em>（原理），印作 <em>Principals</em>（校长）。<strong>这是原书参考文献的错误</strong>，译本照译。</p>
+<p><strong>6. 7.2.5 节引 ICH E10 后缺句号。</strong>
+原文：</p>
+<blockquote>
+<p>…they do not in fact have an internal control (Section 2.5.1)
+In short, baselines should not be used to define effects.</p>
+</blockquote>
+<p>引文末尾缺句号，下一句紧接。<strong>属排版问题</strong>，不影响理解。</p>
+<p><strong>7. 图 7.2 与图 7.3 的排列顺序。</strong>
+PDF 中图 7.3 印在图 7.2 之前（同一页的上半部分是 7.3，下半部分是 7.2）。正文先讨论 7.2 再讨论 7.3。<strong>读者按正文顺序读会先看到下面的图</strong>。这是排版顺序问题，不是内容错误。</p>
+<p><strong>8. 7.2.12 节的分层反例未给数值。</strong>
+原书只说「几乎肯定得不出无偏估计」，没有给出粗变化分值具体偏多少。<code>code/chapter-07.R</code> 第 6b 节的 $-2.00$ 是<strong>教学构造</strong>（假设两层的自然变化为 $\pm 2$），不是原书数字。</p>
+<p><strong>9. 式 (7.A.7) 的排版在 PDF 中严重错乱。</strong>
+PDF 提取得到：</p>
+<pre><code>F
+x
+x
+x
+x
+x
+(x
+)
+(
+)
+2
+p,v
+2
+.v
+.p
+p,v
+..
+..
+(
+) .
+2
+</code></pre>
+<p>按上下文与标准形式，应为「总平方和除以组内平方和」。<strong>译本此处也无法辨认</strong>。本讲按 $F = SS_\text{总}/SS_\text{组内}$ 复算，模拟期望 $1+1/(2n-4)$ 与理论一致，可确认这个读法正确。</p>
+<p><strong>10. 式 (7.A.10)–(7.A.13) 在 PDF 中同样错乱。</strong>
+只能从文字描述（「$\rho_{13}=\rho_{23}$ 时 (7.A.12) = (7.A.10)」）反推结构。本讲的公式是按标准多元回归推导的，并已用 <code>code/chapter-07.R</code> 第 9 节数值验证两个等号条件。</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分三类基线测量，并说明这个划分为什么是任意的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「拟合二分类协变量」与「分层」给出相同估计的代数理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出表 7.1 的结构，并说明 $a$ 的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释图 7.1 中「在均值处取差」等于「截距之差」的条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导 $4n-3$ 与 $4n-4$，并指出缺失的自由度对应哪个交互。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明基线均衡检验为什么是对显著性检验的误用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算条件 I 类错误率，并解释它为什么不违反 5%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「平均让步」的含义与它的局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用图 7.2/7.3 解释「覆盖率相同但可预言性不同」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算三个估计量的方差，并证明 $\beta &gt; 1/2$ 是变化分值取胜的条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么临床相关性是烟幕弹，并复述那个赌局。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明基线为什么不能定义效应（ICH E10）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「组内显著、组间不显著」错在哪。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么百分比变化该换成对数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明斜率不平行时三个方法的相对优劣。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释拟合交互前为什么必须中心化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明重复基线该用均值还是分别拟合。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明协变量相关为什么不影响治疗效应的估计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述测量误差「恰好抵消」的论证。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明过晚的基线如何削去治疗效应。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Lord 悖论，并说明 ANCOVA 为什么无偏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 a fortiori 论证回应「城镇间斜率」的批评。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明倾向评分在随机化试验里为什么多余。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Tukey 那句话的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明外部斜率估计的两重损失与它的监管现状。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明单参数模型下拟合协变量的特殊后果。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="08-treatment-effects.html">第 8 章　治疗效应的度量</a> —— 加法性是否成立、「个体应答者」能不能被识别、连续变量二分化的代价、替代终点，以及 NNT 与标准化均值差。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="06-allocation.html"><span>上一章</span>6 · 治疗分配</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="08-treatment-effects.html"><span>下一章</span>8 · 效应的度量</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

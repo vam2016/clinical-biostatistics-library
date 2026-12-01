@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习规划与工作流 · 临床试验设计的统计方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/ctdsm.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">临</span>
+    <span class="brand-text">临床试验设计的统计方法<small>尹国圣、石昊伦 · 高等教育出版社 2018 · 中文原著逐章教程</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">开始 · 第 00 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#0-1-这本书是什么">0.1 这本书是什么</a><a class="toc-l3" href="#0-1-1-书目与定位">0.1.1 书目与定位</a><a class="toc-l3" href="#0-1-2-两部分-十三章">0.1.2 两部分、十三章</a><a class="toc-l3" href="#0-1-3-这本书不是什么">0.1.3 这本书不是什么</a><a class="toc-l2" href="#0-2-十三章地图-一章一个设计问题">0.2 十三章地图：一章一个设计问题</a><a class="toc-l3" href="#交互演示-图-0-1-十三章依赖图">交互演示：图 0.1　十三章依赖图</a><a class="toc-l2" href="#0-3-三条学习路径">0.3 三条学习路径</a><a class="toc-l3" href="#路径-a-标准路径-第一次系统读这本书">路径 A：标准路径（第一次系统读这本书）</a><a class="toc-l3" href="#路径-b-最小可用路径-手上有具体设计问题">路径 B：最小可用路径（手上有具体设计问题）</a><a class="toc-l3" href="#路径-c-方法学深入路径-要复现论文或自己写模拟">路径 C：方法学深入路径（要复现论文或自己写模拟）</a><a class="toc-l3" href="#怎么选-一张决策表">怎么选：一张决策表</a><a class="toc-l2" href="#0-4-先修补课-置信区间到底在说什么">0.4 先修补课：置信区间到底在说什么</a><a class="toc-l3" href="#交互演示-图-0-2-95-置信区间的覆盖率">交互演示：图 0.2　95% 置信区间的覆盖率</a><a class="toc-l2" href="#0-5-符号约定">0.5 符号约定</a><a class="toc-l3" href="#估计与检验">估计与检验</a><a class="toc-l3" href="#贝叶斯">贝叶斯</a><a class="toc-l3" href="#生存与序贯">生存与序贯</a><a class="toc-l2" href="#0-6-每一讲的固定结构">0.6 每一讲的固定结构</a><a class="toc-l2" href="#0-7-交互图怎么用">0.7 交互图怎么用</a><a class="toc-l2" href="#0-8-关于公式与页码">0.8 关于公式与页码</a><a class="toc-l2" href="#0-9-关于代码与-r-环境">0.9 关于代码与 R 环境</a><a class="toc-l2" href="#0-10-案例-一条贯穿全书的决策链">0.10 案例：一条贯穿全书的决策链</a><a class="toc-l2" href="#0-11-学习产出与五档进度">0.11 学习产出与五档进度</a><a class="toc-l2" href="#0-12-建议的学习节奏">0.12 建议的学习节奏</a><a class="toc-l2" href="#0-13-这套教程是怎么做出来的">0.13 这套教程是怎么做出来的</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复现记录">复现记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">开始</div>
+      <h1>学习规划与工作流</h1>
+      <p class="subtitle">13 章怎么排、三条学习路径、符号约定、印刷页偏移 +14、R 环境与每讲骨架</p>
+    </div>
+
+    <blockquote>
+<p><strong>一句话地图</strong>：这本书用 13 章，把「一个药物从第一次人体试验到确证性 III 期」拆成 13 个统计设计问题——第 1–4 章造工具，第 5 章给语言，第 6–13 章按试验阶段给设计。这一讲不推导任何方法，只回答：从哪开始、每讲产出什么、页码和公式按什么规矩核对。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出本书「两部分、十三章」的结构，并解释第 1–4 章为什么不能当成可跳过的前言；</li>
+<li>给定一个临床问题，判断它属于哪一期试验、对应本书哪一章；</li>
+<li>把印刷页码换算成 PDF 物理页（本书偏移恒为 +14），并指出 <code>pagemark</code> 的陷阱；</li>
+<li>用一句话区分频率学派与贝叶斯学派对「参数不确定性」的表述；</li>
+<li>写出已知方差的正态均值 95% 置信区间，并正确解释「覆盖率」而不是「单个区间的概率」；</li>
+<li>区分 $\theta$、$\hat\theta$、$p(\theta)$、$p(y\mid\theta)$、$p(\theta\mid y)$、$L(\theta\mid y)$ 六个记号；</li>
+<li>按先修关系复述 13 章的三条学习路径，并为自己的背景选择一条；</li>
+<li>说出每讲固定十个板块各自的作用；</li>
+<li>说明 <code>material_ready</code> 与 <code>mastered</code> 的差别，以及为什么教程不替你判定掌握；</li>
+<li>说出本书与同一作者英文书的关系，并解释为什么不能照搬那本书的进度与数据。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲是规划，不要求先修。但后面 13 讲会反复用到下面五项；缺哪项，先在本讲或对应章节补，不要带着空洞往后读。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪补</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机变量、期望、方差、常见分布</td>
+  <td>第 1 讲 1.2</td>
+  <td>分布描述随机变量取值的概率规律；期望是长期平均，方差是离散程度</td>
+</tr>
+<tr>
+  <td>似然、最大似然估计</td>
+  <td>第 1 讲 1.6.1</td>
+  <td>把观测数据的概率看作参数的函数，最大化它的参数就是 MLE</td>
+</tr>
+<tr>
+  <td>假设检验、p 值、第一/二类错误</td>
+  <td>第 1 讲 1.6.3</td>
+  <td>在 $H_0$ 下控制错误拒绝的概率 $\alpha$；功效是 $H_1$ 为真时正确拒绝的概率 $1-\beta$</td>
+</tr>
+<tr>
+  <td>置信区间的频率解释</td>
+  <td>本讲 0.4 与图 0.2</td>
+  <td>重复抽样下约 95% 的区间覆盖真值；单个区间没有「95% 概率」之说</td>
+</tr>
+<tr>
+  <td>R 基础</td>
+  <td>本讲 0.8</td>
+  <td>能写脚本、用 <code>rnorm</code>/<code>qnorm</code>/<code>pbinom</code>，看懂 <code>data.frame</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>先修补课（5 行）</strong>：若你只记得「p&lt;0.05 就是显著」，先记住三件事：p 值是「$H_0$ 为真时，出现当前或更极端结果的概率」，不是「$H_0$ 为真的概率」；$\alpha$ 是犯第一类错误的长期频率；置信区间的 95% 说的是<strong>产生区间的方法</strong>，不是某一次算出的区间。第 1 讲会把这三句话逐条证明。</p>
+</blockquote>
+<hr />
+<h2 id="0-1-这本书是什么">0.1 这本书是什么</h2>
+<h3 id="0-1-1-书目与定位">0.1.1 书目与定位</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>作者</td>
+  <td>尹国圣、石昊伦</td>
+</tr>
+<tr>
+  <td>书名</td>
+  <td>《临床试验设计的统计方法》</td>
+</tr>
+<tr>
+  <td>出版社</td>
+  <td>高等教育出版社，北京</td>
+</tr>
+<tr>
+  <td>版次</td>
+  <td>2018 年 12 月第 1 版</td>
+</tr>
+<tr>
+  <td>ISBN</td>
+  <td>978-7-04-050829-1</td>
+</tr>
+<tr>
+  <td>正文</td>
+  <td>13 章，印刷页 1–322</td>
+</tr>
+<tr>
+  <td>参考文献</td>
+  <td>印刷页 323–342</td>
+</tr>
+<tr>
+  <td>定价</td>
+  <td>79.00 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是一本<strong>中文原著</strong>，不是英文教材的译本。写作时以中文正文为准，不生成中英双语块；术语表附英文，只是为了你查国际文献时能对上词。</p>
+<p>作者在前言里把立场说得很清楚（<strong>作者观点</strong>，前言第 4–6 页）：频率学派与贝叶斯学派「各有所依的理据」，本书不偏倚任何一方，而是按试验的实际需要选用方法。前言用了一个物理学比喻：参数的固定性与随机性，类似量子力学里的波粒二象性——不是谁取代谁，而是两套描述在不同问题上的分工。</p>
+<p>这句话决定了整本书的读法：<strong>不要问「贝叶斯和频率学派哪个对」，要问「这个设计问题里，哪种不确定性是我必须量化的」</strong>。一期剂量探索要借用历史信息、要随时更新，贝叶斯后验很自然；三期确证要事先承诺错误率，频率学派的检验与成组序贯仍是主干。</p>
+<h3 id="0-1-2-两部分-十三章">0.1.2 两部分、十三章</h3>
+<p>全书分两部分（前言第 5 页）：</p>
+<ul>
+<li><strong>第一部分（第 1–4 章）：统计基础。</strong> 概率分布、贝叶斯推断、广义线性模型、生存分析。它不是「复习」，而是后面所有设计方法的工具箱。</li>
+<li><strong>第二部分（第 5–13 章）：临床试验设计。</strong> 第 5 章建立试验的语言；第 6 章讲随机化；第 7–9 章是一期剂量探索（含延迟毒性与联合用药）；第 10 章二期；第 11 章三期样本量；第 12 章成组序贯；第 13 章适应性设计。</li>
+</ul>
+<h3 id="0-1-3-这本书不是什么">0.1.3 这本书不是什么</h3>
+<ul>
+<li><strong>不是软件手册。</strong> 书里给模型、算法与模拟结果，不教点按钮；本教程的 R 代码是教学补充，不是原书附件。</li>
+<li><strong>不是监管指南。</strong> 书里会引用 ICH-E9 的背景（序言，第 2 页），但具体申报要求以监管机构最新文件为准。</li>
+<li><strong>不是零基础科普。</strong> 默认你会一元微积分、概率论、假设检验和线性回归；不会贝叶斯、生存分析、GLM 或临床试验设计——这四块正是第 1–4 章和本教程要补的。</li>
+</ul>
+<h2 id="0-2-十三章地图-一章一个设计问题">0.2 十三章地图：一章一个设计问题</h2>
+<p>先看全书。页数是印刷页，讲次是本教程的编号（00 是这一讲）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>章</th>
+  <th>印刷页</th>
+  <th>页数</th>
+  <th>这一章解决什么问题</th>
+  <th>直接先修</th>
+  <th>讲次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 统计学基础</td>
+  <td>1–22</td>
+  <td>22</td>
+  <td>用什么分布描述数据；多元与 Copula；大样本定理；MLE、置信区间、假设检验</td>
+  <td>微积分、概率论</td>
+  <td>01</td>
+</tr>
+<tr>
+  <td>2 贝叶斯统计方法</td>
+  <td>23–71</td>
+  <td>49</td>
+  <td>先验怎么选；后验怎么算；p 值与后验为何冲突；BMA、分层、MCMC</td>
+  <td>第 1 章</td>
+  <td>02</td>
+</tr>
+<tr>
+  <td>3 广义线性模型</td>
+  <td>72–82</td>
+  <td>11</td>
+  <td>线性模型如何推广到二分类、计数与生存类数据</td>
+  <td>第 1 章</td>
+  <td>03</td>
+</tr>
+<tr>
+  <td>4 生存分析</td>
+  <td>83–96</td>
+  <td>14</td>
+  <td>删失时间如何描述与比较；Cox、AFT、治愈模型</td>
+  <td>第 1 章</td>
+  <td>04</td>
+</tr>
+<tr>
+  <td>5 临床试验的简介及相关概念</td>
+  <td>97–109</td>
+  <td>13</td>
+  <td>一至四期各做什么；方案、目标、入组、效能、盲法、随机化</td>
+  <td>第 1 章</td>
+  <td>05</td>
+</tr>
+<tr>
+  <td>6 适应性随机化方法</td>
+  <td>110–140</td>
+  <td>31</td>
+  <td>如何按已累积的结果改变后续分配概率</td>
+  <td>第 2、5 章</td>
+  <td>06</td>
+</tr>
+<tr>
+  <td>7 一期临床试验设计的统计方法</td>
+  <td>141–171</td>
+  <td>31</td>
+  <td>如何在少量病人中找 MTD；3+3、CRM、BMA-CRM、BOIN/ROI</td>
+  <td>第 2、5 章</td>
+  <td>07</td>
+</tr>
+<tr>
+  <td>8 延迟型毒性结果的剂量探寻方法</td>
+  <td>172–178</td>
+  <td>7</td>
+  <td>DLT 还没观察到就要决定加量，怎么办</td>
+  <td>第 7 章</td>
+  <td>08</td>
+</tr>
+<tr>
+  <td>9 联合用药的剂量探寻方法</td>
+  <td>179–213</td>
+  <td>35</td>
+  <td>两种药组合的二维剂量空间如何探索</td>
+  <td>第 2、7 章</td>
+  <td>09</td>
+</tr>
+<tr>
+  <td>10 二期临床试验设计的统计方法</td>
+  <td>214–251</td>
+  <td>38</td>
+  <td>单臂筛活性；两阶段停止；后验/预测概率；单臂转双臂</td>
+  <td>第 2、5、7 章</td>
+  <td>10</td>
+</tr>
+<tr>
+  <td>11 三期临床试验的统计方法</td>
+  <td>252–276</td>
+  <td>25</td>
+  <td>优效/非劣效/等效；连续、二分类、生存终点的样本量</td>
+  <td>第 1、5 章</td>
+  <td>11</td>
+</tr>
+<tr>
+  <td>12 成组序贯设计</td>
+  <td>277–313</td>
+  <td>37</td>
+  <td>多次期中检验如何不膨胀第一类错误；贝叶斯成组序贯</td>
+  <td>第 1、11 章</td>
+  <td>12</td>
+</tr>
+<tr>
+  <td>13 适应性试验设计</td>
+  <td>314–322</td>
+  <td>9</td>
+  <td>期中改设计；Fisher 组合、条件效能、自适应成组序贯</td>
+  <td>第 12 章</td>
+  <td>13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三块主干</strong>：</p>
+<ol>
+<li><strong>第 1–4 章是底座。</strong> 第 2 章的 Beta-Binomial 会在第 7、10 章反复出现；第 4 章的生存模型会在第 6、11、12 章出现；第 3 章的 Probit 联接会在第 6 章的毒性模型里出现。跳过它们，后面的公式只能背。</li>
+<li><strong>第 5 章是闸门。</strong> 它把「临床试验」的词汇（方案、主要终点、入组、盲法、效能）一次性交代清楚；不读第 5 章直接读第 7 章，你会不知道 DLT 为什么必须在第一周期定义。</li>
+<li><strong>第 7–13 章按阶段排。</strong> 一期（7–9）→ 二期（10）→ 三期（11–13）。第 6 章随机化是横向主题，放在一期之前讲，是因为它处理的是「病人怎么进组」，而不是「剂量怎么定」。</li>
+</ol>
+<h3 id="交互演示-图-0-1-十三章依赖图">交互演示：图 0.1　十三章依赖图</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 0.1　十三章的先修与后续</p>
+    <p class="viz-sub">点任一章，橙色实线框标出它的先修，蓝色虚线框标出以它为先修的后续章。第 1 章是全书公共先修，图中只在它是唯一先修时标出。依赖关系据原书目录与各章交叉引用整理，是教学整理，不是原书明示的图。</p>
+  </div>
+  <div class="viz-body">
+    <div class="depmap" id="depmap">
+      <div class="dm-band">
+        <div class="dm-label">第一部分　统计基础</div>
+        <div class="dm-row" id="dm-band-1"></div>
+      </div>
+      <div class="dm-band">
+        <div class="dm-label">第二部分　设计与方法</div>
+        <div class="dm-row" id="dm-band-2"></div>
+      </div>
+    </div>
+    <div class="viz-readout prose" id="dm-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--accent)"></span>当前章</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>先修章</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>后续章（虚线框）</span>
+    </div>
+  </div>
+</div>
+<style>
+.depmap { display: grid; gap: 10px; }
+.dm-band { border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; background: var(--surface-2); }
+.dm-label { font-size: .72rem; letter-spacing: .08em; color: var(--ink-3); font-weight: 650; margin-bottom: 8px; }
+.dm-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.dm-node {
+  font: inherit; font-size: .8rem; cursor: pointer; text-align: left;
+  border: 1.5px solid var(--line-strong); background: var(--surface-1);
+  color: var(--ink-2); border-radius: 7px; padding: 6px 10px; line-height: 1.35;
+}
+.dm-node:hover { border-color: var(--accent); color: var(--ink); }
+.dm-node .n { font-weight: 700; color: var(--accent); margin-right: 5px; }
+.dm-node.is-sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dm-node.is-sel .n { color: #fff; }
+.dm-node.is-need { border-color: var(--series-2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--series-2) 28%, transparent); }
+.dm-node.is-next { border-color: var(--series-1); border-style: dashed; }
+.dm-node.is-sel.is-need, .dm-node.is-sel.is-next { box-shadow: none; }
+</style>
+<script>
+(function () {
+  var INFO = {
+    1:  { t: "统计学基础", p: "1–22", need: [], next: [2, 3, 4],
+          q: "把「数据 + 参数」写成分布，再用 MLE、区间和检验做推断。" },
+    2:  { t: "贝叶斯统计方法", p: "23–71", need: [1], next: [7, 8, 9, 10, 12],
+          q: "先验 + 似然 = 后验；先验怎么选，后验怎么用，p 值与后验为何会打架。" },
+    3:  { t: "广义线性模型", p: "72–82", need: [1], next: [6],
+          q: "线性预测子经联接函数连到非正态均值；Probit/Logistic 是第 6 章毒性模型的零件。" },
+    4:  { t: "生存分析", p: "83–96", need: [1], next: [6, 11, 12],
+          q: "删失时间怎么估计生存函数、怎么比较组间、怎么建 Cox/AFT/治愈模型。" },
+    5:  { t: "临床试验的简介及相关概念", p: "97–109", need: [1], next: [6, 7, 10, 11],
+          q: "一至四期的分工，以及方案、目标、入组、效能、盲法、随机化这套语言。" },
+    6:  { t: "适应性随机化方法", p: "110–140", need: [2, 5], next: [],
+          q: "按已累积的结果改变分配概率：偏币、urn、最优分配、贝叶斯、疗效-毒性权衡。" },
+    7:  { t: "一期临床试验设计的统计方法", p: "141–171", need: [2, 5], next: [8, 9, 10],
+          q: "少量病人中找 MTD：3+3、CRM、BMA-CRM、控制过高剂量的递增设计、BOIN/ROI。" },
+    8:  { t: "延迟型毒性结果的剂量探寻方法", p: "172–178", need: [7], next: [],
+          q: "DLT 有延迟、数据有删失时，如何给未观察到的结局重新加权再决定剂量。" },
+    9:  { t: "联合用药的剂量探寻方法", p: "179–213", need: [2, 7], next: [],
+          q: "两药组合的二维剂量空间：分级亚组、Copula、列联表、双药 BOIN/ROI、无缝。" },
+    10: { t: "二期临床试验设计的统计方法", p: "214–251", need: [2, 5, 7], next: [],
+          q: "单臂筛活性与两阶段停止；后验/预测概率；随机化监控；单臂转双臂。" },
+    11: { t: "三期临床试验的统计方法", p: "252–276", need: [1, 5], next: [12],
+          q: "优效/非劣效/等效的定义与样本量：连续、二分类、生存三类终点。" },
+    12: { t: "成组序贯设计", p: "277–313", need: [1, 11], next: [13],
+          q: "多次期中检验如何把总第一类错误压回 α；Pocock/OF；贝叶斯成组序贯与决策论。" },
+    13: { t: "适应性试验设计", p: "314–322", need: [12], next: [],
+          q: "期中改设计：Fisher 组合检验、条件效能、适应性成组序贯。" }
+  };
+
+  function init() {
+    var host = document.getElementById("depmap");
+    if (!host) return;
+    var out = document.getElementById("dm-readout");
+    var bands = { 1: document.getElementById("dm-band-1"), 2: document.getElementById("dm-band-2") };
+
+    Object.keys(INFO).forEach(function (k) {
+      var ch = +k, b = document.createElement("button");
+      b.type = "button";
+      b.className = "dm-node";
+      b.setAttribute("data-ch", ch);
+      b.innerHTML = '<span class="n">' + ch + '</span>' + INFO[ch].t;
+      b.addEventListener("click", function () { select(ch); });
+      (ch <= 4 ? bands[1] : bands[2]).appendChild(b);
+    });
+
+    function select(ch) {
+      var info = INFO[ch];
+      var nodes = host.querySelectorAll(".dm-node");
+      nodes.forEach(function (n) {
+        var c = +n.getAttribute("data-ch");
+        n.classList.toggle("is-sel", c === ch);
+        n.classList.toggle("is-need", info.need.indexOf(c) >= 0);
+        n.classList.toggle("is-next", info.next.indexOf(c) >= 0);
+      });
+      var needTxt = info.need.length
+        ? info.need.map(function (c) { return "第 " + c + " 章"; }).join("、")
+        : "无（只需微积分与概率论）";
+      var nextTxt = info.next.length
+        ? info.next.map(function (c) { return "第 " + c + " 章"; }).join("、")
+        : "无；它是本路径的终点，或只被专题章节引用";
+      out.innerHTML =
+        "<p><strong>第 " + ch + " 章　" + info.t + "</strong>（印刷页 " + info.p + "）</p>" +
+        "<p><strong>这一章解决：</strong>" + info.q + "</p>" +
+        "<p><strong>先修：</strong>" + needTxt + "　<strong>后续：</strong>" + nextTxt + "</p>";
+    }
+
+    select(1);
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>怎么读</strong>：先别看正文，点第 7 章，看它的两个先修（2、5）和三个后续（8、9、10）。再点第 12 章，看到它同时依赖第 1 章（检验与正态分布）和第 11 章（样本量）。最后点第 6 章：它没有后续——这不是说它不重要，而是说它是一条横向专题，读完第 5 章就可以插入，不必等前面所有设计章。</p>
+<h2 id="0-3-三条学习路径">0.3 三条学习路径</h2>
+<p>不同背景的人不该用同一条路线。下面三条都以本讲为起点，差别在「读多深、跳什么、先读哪一章」。</p>
+<h3 id="路径-a-标准路径-第一次系统读这本书">路径 A：标准路径（第一次系统读这本书）</h3>
+<p><code>00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11 → 12 → 13</code></p>
+<ul>
+<li>适合：研究生、医院/药企生物统计新人、准备系统补临床试验设计的临床研究者。</li>
+<li>节奏：每周一讲；第 02、09、10、12 讲各留两周（49、35、38、37 页），第 06、07 讲各 31 页，视情况加一周。</li>
+<li>代价：前四讲全是基础，看不到「试验设计」；但第 07 讲的 CRM 会直接用第 02 讲的后验，第 12 讲的边界会直接用第 01 讲的正态分布。<strong>不建议跳。</strong></li>
+<li>过关标准：读到第 07 讲时，能不看书画出 Beta-Binomial 后验更新；读到第 12 讲时，能解释为什么两次期中分析不能用两个 1.96。</li>
+</ul>
+<h3 id="路径-b-最小可用路径-手上有具体设计问题">路径 B：最小可用路径（手上有具体设计问题）</h3>
+<p><code>00 → 01（1.2、1.5、1.6）→ 02（2.1–2.3、2.5–2.7）→ 05 → 07（7.1–7.4）→ 10（10.1–10.4）→ 11 → 12（12.1）</code></p>
+<ul>
+<li>适合：正在写方案、需要判断「这个方法能不能用」的人；已经有概率论与回归基础。</li>
+<li>取舍：第 3、4 章只查不读；第 6、8、9、13 章按需插入；第 2 章跳过 MCMC 与 GMM。</li>
+<li>代价：对延迟毒性、联合用药、适应性设计的理解会停在「知道有这个方法」。</li>
+<li>过关标准：给定一个二期单臂方案，能算出 Simon 两阶段的两个临界值，并说清为什么第二阶段只在第一阶段有效时才继续。</li>
+</ul>
+<h3 id="路径-c-方法学深入路径-要复现论文或自己写模拟">路径 C：方法学深入路径（要复现论文或自己写模拟）</h3>
+<p><code>00 → 01 → 02 → 03 → 04 → 11 → 12 → 13 → 07 → 08 → 09 → 10 → 06</code></p>
+<ul>
+<li>适合：要做方法学研究、复现期刊模拟、写学位论文的人。</li>
+<li>逻辑：先把概率、贝叶斯、GLM、生存分析四块底座打牢；再用第 11–13 章建立「样本量 → 错误率 → 信息」的主轴；然后进入一期三连（7–9）与二期（10）；最后读第 6 章随机化，把它当作横向专题回看。</li>
+<li>代价：第 6 章放到最后，可能一开始看不懂「为什么自适应随机化会影响后续检验」；建议在第 07 讲后先读 6.1–6.5。</li>
+<li>过关标准：能独立写出一期 CRM 与成组序贯的模拟脚本，且模拟结果与书中的表/图同量级；能解释每一次偏离的原因。</li>
+</ul>
+<h3 id="怎么选-一张决策表">怎么选：一张决策表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>你的情况</th>
+  <th>选</th>
+  <th>第一周做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>没系统学过贝叶斯、生存分析、GLM</td>
+  <td>A</td>
+  <td>读第 1 讲，补分布与检验</td>
+</tr>
+<tr>
+  <td>正在写方案，两周内要定设计</td>
+  <td>B</td>
+  <td>先读第 5 讲与第 11 讲，遇到公式回查第 1 讲</td>
+</tr>
+<tr>
+  <td>要复现论文或做方法学模拟</td>
+  <td>C</td>
+  <td>先读第 1–2 讲，装好 R；第 1 讲生成后跑通 <code>code/chapter-01.R</code></td>
+</tr>
+<tr>
+  <td>只关心一期剂量探索</td>
+  <td>B 的前半 + 07–09</td>
+  <td>第 2 章 2.1–2.3，然后直接第 7 讲</td>
+</tr>
+<tr>
+  <td>只关心三期与期中分析</td>
+  <td>B 的后半 + 11–12</td>
+  <td>第 1 章 1.6，第 5 章，然后第 11、12 讲</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="0-4-先修补课-置信区间到底在说什么">0.4 先修补课：置信区间到底在说什么</h2>
+<p>这是全书最容易「以为自己懂」的地方。第 1 讲 1.6.2 会给公式，这里先建立直觉。</p>
+<p>设 $Y_1,\dots,Y_n$ 独立同分布于 $\mathrm{N}(\mu,\sigma^2)$，$\sigma$ 已知。样本均值 $\bar Y_n$ 的抽样分布是 $\mathrm{N}(\mu,\sigma^2/n)$，于是</p>
+<div class="formula">$$
+Z=\sqrt{n}\,\frac{\bar Y_n-\mu}{\sigma}\sim \mathrm{N}(0,1).
+$$</div>
+<p>因为 $\Pr(-1.96\le Z\le 1.96)=0.95$，反解不等式得到</p>
+<div class="formula">$$
+\left[\bar Y_n-1.96\frac{\sigma}{\sqrt n},\ \bar Y_n+1.96\frac{\sigma}{\sqrt n}\right].
+$$</div>
+<p>这个区间是<strong>随机的</strong>：换一批数据，$\bar Y_n$ 变，区间就变。95% 指的是：如果把「抽样本 → 算区间」重复很多次，大约 95% 的区间会盖住固定的 $\mu$。它<strong>不是</strong>「当前这个区间有 95% 的概率盖住 $\mu$」——当前区间一旦算出来，盖住就是盖住，没盖住就是没盖住。</p>
+<h3 id="交互演示-图-0-2-95-置信区间的覆盖率">交互演示：图 0.2　95% 置信区间的覆盖率</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 0.2　重复抽样下，95% 区间覆盖真值的比例</p>
+    <p class="viz-sub">每次实验抽 $n$ 个 $\mathrm{N}(0,1)$ 样本，算一个已知 $\sigma=1$ 的均值区间；纵轴是第几次实验。蓝色覆盖 0，橙色未覆盖。数据为教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="cv-n">每次实验的样本量 $n$ <output id="cv-n-out">25</output></label>
+        <input type="range" id="cv-n" min="5" max="100" step="5" value="25">
+      </div>
+      <div class="ctl">
+        <label for="cv-level">置信水平</label>
+        <select id="cv-level">
+          <option value="0.80">80%</option>
+          <option value="0.90">90%</option>
+          <option value="0.95" selected>95%</option>
+          <option value="0.99">99%</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="cv-batch">抽样批次（换一批 100 次实验）<output id="cv-batch-out">1</output></label>
+        <input type="range" id="cv-batch" min="1" max="12" step="1" value="1">
+      </div>
+    </div>
+    <div id="fig0"></div>
+    <div class="viz-readout" id="readout0"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>覆盖真值</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>未覆盖</span>
+      <span class="item"><span class="swatch dot" style="background:var(--ink-3)"></span>样本均值</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig0");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var nIn = document.getElementById("cv-n"), lvIn = document.getElementById("cv-level"),
+        bIn = document.getElementById("cv-batch");
+    var nOut = document.getElementById("cv-n-out"), bOut = document.getElementById("cv-batch-out"),
+        out = document.getElementById("readout0");
+    var reps = 100, mu = 0;
+
+    function draw() {
+      var n = +nIn.value, level = +lvIn.value, batch = +bIn.value;
+      var seed = 1000 + batch;
+      var sim = C.coverageSim(n, level, reps, seed, mu, 1);
+      nOut.textContent = n; bOut.textContent = batch;
+
+      var lo = Infinity, hi = -Infinity;
+      sim.intervals.forEach(function (d) { lo = Math.min(lo, d.lo); hi = Math.max(hi, d.hi); });
+      var pad = (hi - lo) * 0.04;
+      var x0 = Math.min(lo - pad, -0.5), x1 = Math.max(hi + pad, 0.5);
+
+      var chart = new C.Chart(host, {
+        height: 360,
+        xDomain: [x0, x1], yDomain: [0, reps + 1],
+        xLabel: "均值与置信区间", yLabel: "第几次实验",
+        xFormat: function (v) { return C.fmt(v, 1); },
+        yFormat: function (v) { return String(Math.round(v)); },
+        xTicks: 5, yTicks: 5
+      });
+      chart.setScales([x0, x1], [0, reps + 1]).axes();
+      chart.vline(mu, { color: "var(--ink-3)", dash: "2 3" });
+
+      sim.intervals.forEach(function (d, i) {
+        var y = i + 1;
+        chart.line([[d.lo, y], [d.hi, y]], {
+          color: d.ok ? "var(--series-1)" : "var(--series-2)",
+          width: d.ok ? 1.1 : 1.7, opacity: d.ok ? 0.55 : 0.95
+        });
+        chart.dots([[d.xbar, y]], { color: d.ok ? "var(--series-1)" : "var(--series-2)", r: 1.5, ring: false });
+      });
+
+      var width = sim.intervals[0].hi - sim.intervals[0].lo;
+      out.innerHTML =
+        "<p><strong>本批覆盖率：" + sim.covered + " / " + reps + " = " + C.pct(sim.rate, 1) +
+        "</strong>（名义水平 " + C.pct(level, 0) + "）</p>" +
+        "<p>已知 $\\sigma=1$ 时所有区间等宽：宽 = " + C.fmt(width, 3) +
+        "；样本量 $n=" + n + "$。批次 " + batch + "，随机种子 " + seed + "。</p>" +
+        "<p>把 $n$ 从 5 拉到 100：区间变窄，但覆盖率仍在名义水平附近波动；把置信水平改成 99%：区间变宽、覆盖率上升。单个区间是否覆盖 0，只有算完才知道。</p>";
+    }
+    nIn.oninput = bIn.oninput = draw;
+    lvIn.onchange = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：</p>
+<ol>
+<li>保持 $n=25$、95%，先把纵轴从上往下扫一遍，数一数橙色大概有几条。再读读数栏，看实际是不是 5 条左右。</li>
+<li>把 $n$ 拉到 5，再拉到 100。先猜区间宽度会变成几倍，再看读数栏的「宽」。理论上前者是后者的 $\sqrt{100/5}\approx 4.47$ 倍。</li>
+<li>把置信水平改成 99%。先猜覆盖率与宽度各往哪走，再操作。</li>
+</ol>
+<p><strong>最后解释</strong>：覆盖率是<strong>方法</strong>的性质，不是<strong>单个区间</strong>的性质。第 11 讲算样本量时，正是在用这个性质：先规定 $\alpha$ 与功效，再反推 $n$。</p>
+<h2 id="0-5-符号约定">0.5 符号约定</h2>
+<p>全书符号以各章符号表为准；下面是最常跨章出现的约定。第一次读不必背，遇到时回来查。</p>
+<h3 id="估计与检验">估计与检验</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>符号</th>
+  <th>含义</th>
+  <th>首次系统出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$Y$, $y_i$</td>
+  <td>随机变量与第 $i$ 个观测</td>
+  <td>1.2</td>
+</tr>
+<tr>
+  <td>$n$</td>
+  <td>样本量</td>
+  <td>1.2</td>
+</tr>
+<tr>
+  <td>$\theta$, $\Theta$</td>
+  <td>参数与参数空间</td>
+  <td>1.6</td>
+</tr>
+<tr>
+  <td>$\theta_0$</td>
+  <td>参数真值（或原假设下的取值）</td>
+  <td>1.6</td>
+</tr>
+<tr>
+  <td>$\hat\theta$</td>
+  <td>估计量；$\mathrm{se}(\hat\theta)$ 为标准误</td>
+  <td>1.6.1</td>
+</tr>
+<tr>
+  <td>$L(\theta\mid y)$</td>
+  <td>似然函数</td>
+  <td>1.6.1</td>
+</tr>
+<tr>
+  <td>$\alpha$, $\beta$, $1-\beta$</td>
+  <td>显著性水平、第二类错误率、功效</td>
+  <td>1.6.3</td>
+</tr>
+<tr>
+  <td>$z_{\alpha/2}$, $\Phi(\cdot)$</td>
+  <td>标准正态上分位数、标准正态分布函数</td>
+  <td>1.6.2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="贝叶斯">贝叶斯</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>符号</th>
+  <th>含义</th>
+  <th>首次系统出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$p(\theta)$</td>
+  <td>先验分布</td>
+  <td>2.1</td>
+</tr>
+<tr>
+  <td>$p(y\mid\theta)$</td>
+  <td>数据分布（似然）</td>
+  <td>2.1</td>
+</tr>
+<tr>
+  <td>$p(\theta\mid y)$</td>
+  <td>后验分布</td>
+  <td>2.1</td>
+</tr>
+<tr>
+  <td>$\mathrm{Beta}(a,b)$</td>
+  <td>Beta 分布；共轭更新为 $\mathrm{Beta}(a+x,b+n-x)$</td>
+  <td>2.2.2</td>
+</tr>
+<tr>
+  <td>$\mathrm{BF}$</td>
+  <td>贝叶斯因子（具体记号见 2.7）</td>
+  <td>2.7</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="生存与序贯">生存与序贯</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>符号</th>
+  <th>含义</th>
+  <th>首次系统出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$T$, $C$, $\delta$</td>
+  <td>生存时间、删失时间、事件指示 $\delta=I(T\le C)$</td>
+  <td>4.1</td>
+</tr>
+<tr>
+  <td>$S(t)$, $h(t)$</td>
+  <td>生存函数、风险函数</td>
+  <td>4.1</td>
+</tr>
+<tr>
+  <td>$\mathrm{HR}$</td>
+  <td>风险比</td>
+  <td>4.4</td>
+</tr>
+<tr>
+  <td>$\tau_k$, $t_k$</td>
+  <td>第 $k$ 次分析的时间、信息分数 $t_k=\mathcal{I}_k/\mathcal{I}_K$</td>
+  <td>12.1.4</td>
+</tr>
+<tr>
+  <td>$Z(t_k)$, $\mathcal{I}_k$</td>
+  <td>第 $k$ 次分析的 Wald 统计量、累积 Fisher 信息</td>
+  <td>12.1.4</td>
+</tr>
+<tr>
+  <td>$c_{\mathrm{Po}}$, $c_{\mathrm{OF}}$</td>
+  <td>Pocock、O'Brien–Fleming 临界常量</td>
+  <td>12.1.2–12.1.3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三条硬约定</strong>：</p>
+<ol>
+<li><strong>向量与矩阵加粗</strong>：$\boldsymbol{\theta}$、$\mathbf{y}$、$\boldsymbol{\Sigma}$；标量不加粗。原书 OCR 有时会丢加粗，教程按数学含义还原并注明。</li>
+<li><strong>贝叶斯一律用 $p(\cdot)$</strong>，不用 $\pi(\cdot)$；后验写作 $p(\theta\mid y)$，不写作 $p(y\mid\theta)$——这两个方向相反，是最常见的抄错。</li>
+<li><strong>下标从 1 开始</strong>：剂量 $d=1,\dots,D$，期中分析 $k=1,\dots,K$，与 R 的 1 基索引一致；写代码时不要再转成 0 基。</li>
+</ol>
+<h2 id="0-6-每一讲的固定结构">0.6 每一讲的固定结构</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>板块</th>
+  <th>作用</th>
+  <th>你该怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>学习目标</td>
+  <td>8–12 条动词句，读完能自查</td>
+  <td>先读一遍，读完再回来逐条打勾</td>
+</tr>
+<tr>
+  <td>先修检查</td>
+  <td>列出前置概念与所在讲次；缺什么补什么</td>
+  <td>有缺口先看本讲补课，不要硬读</td>
+</tr>
+<tr>
+  <td>按节讲解</td>
+  <td>跟原书节号走；公式给条件、符号与失效情形</td>
+  <td>主线先读，推导选读，拓展选读</td>
+</tr>
+<tr>
+  <td>交互演示</td>
+  <td>2–4 张，先预测再操作</td>
+  <td>每张至少玩三次：默认、极端、你认为会失效的参数</td>
+</tr>
+<tr>
+  <td>案例</td>
+  <td>原书案例或明确标注的教学构造</td>
+  <td>先自己算，再看讲义</td>
+</tr>
+<tr>
+  <td>练习</td>
+  <td>8–12 题，答案默认折叠</td>
+  <td>合上讲义做，做完再展开</td>
+</tr>
+<tr>
+  <td>英汉术语</td>
+  <td>20–30 条，中文为主、英文补充</td>
+  <td>读国际文献时回来对词</td>
+</tr>
+<tr>
+  <td>易错点</td>
+  <td>10–15 条，说清错在哪、为什么错</td>
+  <td>每读完一节扫一眼</td>
+</tr>
+<tr>
+  <td>原书问题记录</td>
+  <td>笔误、符号冲突、图表错位、未说明的假设</td>
+  <td>引用前先看，不确定的标「待核」</td>
+</tr>
+<tr>
+  <td>复现记录</td>
+  <td>R 版本、耗时、真实输出</td>
+  <td>对照自己的运行结果</td>
+</tr>
+<tr>
+  <td>复习清单</td>
+  <td>15–25 条可自检问题</td>
+  <td>勾出答不上来的，下一讲前回看</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三层阅读标记</strong>（写在每节标题后）：</p>
+<ul>
+<li><strong>主线必读</strong>：不懂这一节，后面的方法无法使用；</li>
+<li><strong>推导选读</strong>：想理解「为什么」时读，跳过不影响套用；</li>
+<li><strong>拓展选读</strong>：方法学方向或做研究时读，第一次读可略。</li>
+</ul>
+<h2 id="0-7-交互图怎么用">0.7 交互图怎么用</h2>
+<p>三步：<strong>先预测 → 再操作 → 最后解释</strong>。</p>
+<ol>
+<li><strong>先预测</strong>：只看标题、坐标轴和控件，写下「我猜曲线往哪走、读数大概是多少」。不写下来，你会事后合理化。</li>
+<li><strong>再操作</strong>：拖滑块、换下拉、点按钮。一次只改一个参数，否则不知道是谁造成的。</li>
+<li><strong>最后解释</strong>：用自己的话说明为什么。说不出来，说明图只是动画，不是理解。</li>
+</ol>
+<p>每张图的标题下都注明数据来源：原书表 X、原书图 X，或「教学构造，非原书数据」。图的数字要能被独立复现：随机模拟固定种子，读数栏给出种子；解析计算给出公式与代码。</p>
+<h2 id="0-8-关于公式与页码">0.8 关于公式与页码</h2>
+<ul>
+<li>行内公式用 <code>$...$</code>，独立公式用 `</li>
+</ul>
+<div class="formula">$$...$$</div>
+<p>`；离线 KaTeX 渲染，不需要联网。</p>
+<ul>
+<li>原书有编号的公式沿用原编号，如 (1.1)、(12.3)；教程补充的推导标「教学补充推导（原书未展开）」，不冒充原书。</li>
+<li><strong>页码引用一律用印刷页。</strong> 本书 PDF 物理页 = 印刷页 + 14，全书恒定：印刷页 1 在 PDF 第 15 页，印刷页 322 在 PDF 第 336 页，参考文献 323 在 PDF 337。</li>
+<li>原书整理 HTML 里的 <code>&lt;span class=&quot;pagemark&quot;&gt;p.N&lt;/span&gt;</code> 是 <strong>PDF 物理页</strong>，不是印刷页；目录页给的反而是印刷页。两者不能混用。</li>
+<li>引用原书表格时，若表格是位图，教程会重建成可读的 HTML 表，并注明「据原书表 X（印刷页 Y）重建」。数字与原文不一致时，以 PDF 为准并在「原书问题记录」里写明。</li>
+</ul>
+<h2 id="0-9-关于代码与-r-环境">0.9 关于代码与 R 环境</h2>
+<ul>
+<li>数学与模拟优先 R；脚本放 <code>code/chapter-NN.R</code>，数据放 <code>data/*.csv</code>（本讲不需要数据文件）。</li>
+<li>每个脚本头部写清：R 版本、依赖包、随机种子、运行日期。讲义里的输出必须是<strong>实际运行</strong>的结果，不是手写。</li>
+<li>本机环境：R 4.6.0 (2026-04-24)，<code>ggplot2</code>、<code>survival</code>、<code>boot</code> 已安装；Python 3.14 + <code>mistune 3.3.2</code>；Node v24.16.0；浏览器验收用 headless Chrome。</li>
+<li>包没装：能装就装；不能装就手写实现，并注明「本机未安装 X，此处为自写实现」。模拟结果报重复次数与 Monte Carlo 标准误；与原文不一致时，如实写差多少、试过哪些口径。</li>
+<li>教学构造的数据必须在图题、表题与代码注释里同时标注。</li>
+</ul>
+<h2 id="0-10-案例-一条贯穿全书的决策链">0.10 案例：一条贯穿全书的决策链</h2>
+<p>这一讲没有「本章方法」可走数据，但需要一个贯穿 13 讲的案例骨架。下面是一条<strong>教学构造</strong>（虚构药物 CT-101，非原书案例、非真实试验）的研发链。它的作用不是给结论，而是让你每进入一章都能问：<strong>这一章替哪个决策提供证据？</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>决策问题</th>
+  <th>主要终点</th>
+  <th>书中的候选设计</th>
+  <th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一期剂量递增</td>
+  <td>哪个剂量是 MTD？</td>
+  <td>第一周期 DLT</td>
+  <td>3+3 起步；CRM/BMA-CRM/BOIN 复核</td>
+  <td>7</td>
+</tr>
+<tr>
+  <td>一期延迟毒性</td>
+  <td>DLT 第二周期才出现，还能加量吗？</td>
+  <td>到 DLT 的时间</td>
+  <td>分数化 CRM；时间跟进型 CRM</td>
+  <td>8</td>
+</tr>
+<tr>
+  <td>联合用药</td>
+  <td>A+B 的哪个组合可接受？</td>
+  <td>DLT</td>
+  <td>分级亚组；Copula；列联表；双药 BOIN</td>
+  <td>9</td>
+</tr>
+<tr>
+  <td>二期单臂</td>
+  <td>有效率是否值得进三期？</td>
+  <td>客观缓解率</td>
+  <td>Simon 两阶段；贝叶斯后验/预测</td>
+  <td>10</td>
+</tr>
+<tr>
+  <td>二期转三期</td>
+  <td>单臂结果能否支持随机对照？</td>
+  <td>缓解率 → 无进展生存</td>
+  <td>单臂转双臂；一期二期无缝</td>
+  <td>10</td>
+</tr>
+<tr>
+  <td>三期确证</td>
+  <td>生存获益是否显著？</td>
+  <td>总生存</td>
+  <td>固定样本；成组序贯</td>
+  <td>11、12</td>
+</tr>
+<tr>
+  <td>期中监测</td>
+  <td>是否提前停止？</td>
+  <td>总生存</td>
+  <td>O'Brien–Fleming + 无效性边界</td>
+  <td>12</td>
+</tr>
+<tr>
+  <td>设计变更</td>
+  <td>期中能否改样本量或人群？</td>
+  <td>总生存</td>
+  <td>适应性设计；条件效能</td>
+  <td>13</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三个追问</strong>（每读一章都回来答一次）：</p>
+<ol>
+<li><strong>证据强度</strong>：这一阶段的结论要错得起吗？一期选错 MTD，二期三期会把多少病人暴露在错误剂量下？三期把无效药判有效，代价是什么？</li>
+<li><strong>错误控制</strong>：这一章控制的是第一类错误、第二类错误，还是两者都不直接控制（例如一期主要控制用药过量的风险）？</li>
+<li><strong>可操作性</strong>：这个方法需要哪些数据、多少病人、多长随访？书里的模拟假设了什么？现实里哪一条最容易破？</li>
+</ol>
+<h2 id="0-11-学习产出与五档进度">0.11 学习产出与五档进度</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>状态</th>
+  <th>含义</th>
+  <th>谁来定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>not_started</code></td>
+  <td>尚未生成资料</td>
+  <td>教程</td>
+</tr>
+<tr>
+  <td><code>material_ready</code></td>
+  <td>讲义、图、练习已生成，可读可练</td>
+  <td>教程</td>
+</tr>
+<tr>
+  <td><code>in_progress</code></td>
+  <td>已开始学习，但还没有作答证据</td>
+  <td>你 + 教程据实记录</td>
+</tr>
+<tr>
+  <td><code>review_needed</code></td>
+  <td>有作答证据，但存在明确薄弱点</td>
+  <td>据你的作答</td>
+</tr>
+<tr>
+  <td><code>mastered</code></td>
+  <td>能独立复述、推导与应用</td>
+  <td>只能由你的作答/应用证据支持</td>
+</tr>
+</tbody>
+</table></div>
+<p>本教程只把新生成的讲标为 <code>material_ready</code>。没有你的作答，不会写 <code>studied_on</code>、<code>mastery_evidence</code>，也不会说「你已掌握」。</p>
+<h2 id="0-12-建议的学习节奏">0.12 建议的学习节奏</h2>
+<ul>
+<li>每周一讲；第 02、09、10、12 讲各留两周。</li>
+<li>每讲开始前，用 10 分钟回看上一讲复习清单里没答上的条目。</li>
+<li>读法：先读「学习目标」与「先修检查」→ 读主线（跳过「推导选读」）→ 做练习 → 再回头读推导 → 玩交互图 → 勾复习清单。</li>
+<li>不要连续读三讲方法章而不动手。第 7、9、10、12 讲都有模拟，至少自己跑一次 R 脚本，哪怕只是改一个参数。</li>
+</ul>
+<h2 id="0-13-这套教程是怎么做出来的">0.13 这套教程是怎么做出来的</h2>
+<ol>
+<li><strong>建映射</strong>：先读原书目录（HTML 第 7–14 页）与版权页，建立「HTML 文件 → 原书章号」的映射；<code>chapter01</code>–<code>chapter04</code> 是版权页、序、前言、目录，<code>chapter05</code> 才是第 1 章。</li>
+<li><strong>核页码</strong>：用 PyMuPDF 逐页取页眉 <code>· N ·</code>；页眉缺页码的页即章首页。14 个锚点（13 章 + 参考文献）全部满足「PDF 物理页 = 印刷页 + 14」，无跳页。</li>
+<li><strong>读原文</strong>：每讲读完整章中文正文（不是摘要），公式、表格、图回 PDF 印刷页复核；位图表格看原图后重建。</li>
+<li><strong>写讲义</strong>：按固定骨架写 Markdown 源稿；公式给条件与失效情形；补充推导标「教学补充」；模拟数据标「教学构造」。</li>
+<li><strong>跑代码</strong>：每讲 R 脚本实际运行，记录版本、耗时与真实输出；跑不出来就写「未执行」或「复现失败」，不编。</li>
+<li><strong>构建验收</strong>：<code>build.py</code> 生成 HTML；检查 KaTeX 0 error、无字面 <code>**</code>、id 不重复、无死链、答案默认折叠、交互图读数随控件变化。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 0.1　页码换算</div>
+<p>（a）第 7 章的印刷页范围是 141–171，对应的 PDF 物理页是多少？（b）你在 PDF 第 291 页看到一章的首页，它是原书第几章、印刷页从多少开始？（c）原书整理 HTML 里某段标着 <code>pagemark p.85</code>，它对应印刷页多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（a）偏移 +14：141+14=155，171+14=185，所以 PDF 155–185。</p>
+<p>（b）291−14=277；印刷页 277 是第 12 章「成组序贯设计」的首页（目录与章首页均核对过）。</p>
+<p>（c）85−14=71，即印刷页 71，属于第 2 章末页。</p>
+<p><strong>要点</strong>：偏移恒定是核对出来的，不是假设；换一本书偏移可能分段变化，必须逐章首核对。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.2　为什么 chapter05 是第 1 章</div>
+<p>有人看到文件名 <code>chapter05.html</code>，就说「这是第 5 章」。请写出三条反驳依据，并说明正确的建映射方法。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）文件 <code>chapter01</code>–<code>chapter04</code> 的标题分别是版权页、序、前言、目录，不是正文；（2）<code>chapter05.html</code> 的 <code>&lt;h1&gt;</code> 是「第一章 统计学基础」，页眉页码从印刷页 1 开始；（3）原书目录第 7 页列「第一章 统计学基础 1」，与 <code>chapter05</code> 的首页一致。</p>
+<p>正确方法：读目录链接文字与章首页标题，再用 PDF 页眉/页脚核印刷页；文件编号只用来排序，不能当章号。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.3　推导：置信区间的覆盖概率</div>
+<p>设 $Y_1,\dots,Y_n$ 独立同分布于 $\mathrm{N}(\mu,\sigma^2)$，$\sigma$ 已知。证明区间 $\bar Y_n\pm z_{1-\alpha/2}\sigma/\sqrt n$ 的覆盖概率恰好是 $1-\alpha$。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>令 $Z=\sqrt n(\bar Y_n-\mu)/\sigma$。由正态样本均值的分布，$\bar Y_n\sim\mathrm{N}(\mu,\sigma^2/n)$，故 $Z\sim\mathrm{N}(0,1)$。</p>
+<p>区间覆盖 $\mu$ 等价于</p>
+<p>
+
+<div class="formula">$$\left|\bar Y_n-\mu\right|\le z_{1-\alpha/2}\frac{\sigma}{\sqrt n}
+\iff \left|\sqrt n\frac{\bar Y_n-\mu}{\sigma}\right|\le z_{1-\alpha/2}
+\iff |Z|\le z_{1-\alpha/2}.$$</div>
+</p>
+<p>由 $z_{1-\alpha/2}$ 的定义，$\Pr(|Z|\le z_{1-\alpha/2})=1-\alpha$。证毕。</p>
+<p><strong>注意</strong>：这里用的是「已知 $\sigma$」；$\sigma$ 未知时用 $S_n$ 替代，枢轴量变为 $t_{n-1}$，区间用 $t_{n-1,1-\alpha/2}$，覆盖概率仍为 $1-\alpha$（第 1 讲 1.6.2）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.4　推导：p 值在 $H_0$ 下服从均匀分布</div>
+<p>设检验统计量 $T_n$ 在 $H_0$ 下连续且分布函数为 $F$。定义单边 p 值 $Q=1-F(T_n)$。证明 $Q\sim\mathrm{Unif}(0,1)$，并说明这个结论为什么不能反过来解释为「$H_0$ 为真的概率」。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>对任意 $q\in(0,1)$：</p>
+<p>
+
+<div class="formula">$$\Pr(Q\le q)=\Pr(1-F(T_n)\le q)=\Pr(F(T_n)\ge 1-q).$$</div>
+</p>
+<p>因 $F$ 连续且单调不减，$F(T_n)\sim\mathrm{Unif}(0,1)$（概率积分变换），故</p>
+<p>
+
+<div class="formula">$$\Pr(F(T_n)\ge 1-q)=1-(1-q)=q.$$</div>
+</p>
+<p>这正是 $\mathrm{Unif}(0,1)$ 的分布函数，所以 $Q\sim\mathrm{Unif}(0,1)$。</p>
+<p><strong>不能反推</strong>：推导全程只在 $H_0$ 下进行，给出的是「$H_0$ 为真时 p 值的分布」。它没有、也不能给出 $\Pr(H_0\mid \text{数据})$；后者需要先验，是第 2 章的主题。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.5　数值：手算一个区间</div>
+<p>设 $n=25$，$\sigma=1$，观测到 $\bar y=0.30$。算 95% 置信区间与区间宽度；这个区间覆盖 0 吗？如果把 $n$ 提高到 100，宽度变成多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>标准误 $\sigma/\sqrt n=1/5=0.2$；$z_{0.975}=1.95996$。</p>
+<p>区间 $=0.30\pm1.95996\times0.2=0.30\pm0.39199=[-0.0920,\ 0.6920]$，宽 $0.7840$。</p>
+<p>区间包含 0，所以按这个区间，在 5% 显著性水平下不能拒绝 $\mu=0$。</p>
+<p>$n=100$ 时标准误 $=0.1$，宽 $=2\times1.95996\times0.1=0.3920$，是原来的 $1/2$（因为宽度 $\propto 1/\sqrt n$）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.6　数值与代码：覆盖率模拟</div>
+<p>用 R 重复 1000 次：每次抽 $n=10$ 个 $\mathrm{N}(0,1)$ 样本，算 95% 区间，统计覆盖 0 的比例。报告结果与 Monte Carlo 标准误；再解释为什么结果不会恰好等于 0.95。</p>
+<details><summary>展开答案</summary>
+<div>
+<pre><code>set.seed(1)
+n &lt;- 10; reps &lt;- 1000; z &lt;- qnorm(0.975)
+hit &lt;- replicate(reps, {
+  x &lt;- rnorm(n)
+  abs(mean(x)) &lt;= z / sqrt(n)
+})
+mean(hit)                       # 覆盖率
+sqrt(mean(hit) * (1 - mean(hit)) / reps)  # MC 标准误</code></pre>
+<p>某次运行得到覆盖率约 0.95（你的结果会因种子不同略有差异），MC 标准误约 $\sqrt{0.95\times0.05/1000}\approx0.0069$。所以 0.95 上下一个标准误是 0.943–0.957，偏离 0.95 在 0.01 以内都正常。</p>
+<p><strong>为什么不必恰好 0.95</strong>：覆盖率是长期频率，1000 次只是有限次抽样；每次「覆盖/不覆盖」是伯努利，总次数是二项随机变量，自然有抽样波动。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.7　反例与边界：这句话错在哪</div>
+<p>「这个 95% 置信区间是 [0.10, 0.50]，所以参数有 95% 的概率落在里面。」请指出错误，并给出一个能暴露错误的边界情形。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>错误：把「区间覆盖参数的概率」说成了「参数落在区间内的概率」。在频率学派框架下，参数 $\mu$ 是固定的，区间是随机的；一旦算出 [0.10, 0.50]，$\mu$ 要么在里面要么不在，没有 95% 可言。95% 是<strong>重复抽样下区间覆盖 $\mu$ 的比例</strong>。</p>
+<p>边界情形：若 $\mu$ 的真值是 0.60，这个区间根本不覆盖它；但产生这个区间的方法仍有 95% 的长期覆盖率。另一个边界：模型假设错误（例如数据严重偏态、$n$ 很小却用正态近似）时，名义 95% 的实际覆盖率可能远低于 95%，这时连「方法的覆盖率」都不成立。</p>
+<p><strong>正确说法</strong>：「用这个方法重复抽样，约 95% 的区间会覆盖真值；本次区间是其中之一。」若要说「参数落在区间内的概率」，需要贝叶斯可信区间与先验（第 2 章 2.3），且解释仍依赖先验。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.8　符号辨析</div>
+<p>把下列记号与含义配对：$p(\theta)$、$p(y\mid\theta)$、$p(\theta\mid y)$、$L(\theta\mid y)$、$\hat\theta$、$\theta_0$。含义：① 后验；② 先验；③ 似然；④ 数据分布；⑤ 估计值；⑥ 真值。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$p(\theta)$ → ② 先验；$p(y\mid\theta)$ → ④ 数据分布（看作 $\theta$ 的函数时即似然）；$p(\theta\mid y)$ → ① 后验；$L(\theta\mid y)$ → ③ 似然；$\hat\theta$ → ⑤ 估计值；$\theta_0$ → ⑥ 真值。</p>
+<p><strong>易错</strong>：$p(y\mid\theta)$ 与 $p(\theta\mid y)$ 方向相反；前者是「给定参数时数据的分布」，后者是「给定数据后参数的分布」。贝叶斯公式把它们连起来：$p(\theta\mid y)\propto p(y\mid\theta)p(\theta)$。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.9　路径选择</div>
+<p>一位临床医生，学过回归与 t 检验，没学过贝叶斯与生存分析，三个月后要审阅一个非劣效三期方案。按三条路径，你会建议他从哪几讲开始？说明取舍。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>建议走路径 B 的三期支线：第 01 讲的 1.6（检验、区间、样本量直觉）→ 第 05 讲（试验语言）→ 第 11 讲（非劣效与样本量）→ 第 12 讲的 12.1（成组序贯）。第 02、03、04 讲先查不读；第 2 章的贝叶斯部分等有实际问题再补。</p>
+<p>理由：非劣效方案的核心是「界值怎么定、样本量怎么算、期中怎么看不膨胀错误率」，分别对应 11.3–11.5 与 12.1。生存分析只在生存终点时查 11.6；贝叶斯不是必需。</p>
+<p>代价：读第 11 讲时遇到生存终点会卡住，需要回查第 4 讲的 4.1–4.4；这是可接受的按需补课。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.10　读图 0.1</div>
+<p>不点开正文，仅用图 0.1 回答：（a）第 12 章的直接先修是哪两章？（b）第 7 章直接支撑哪三章？（c）为什么第 6 章没有后续章，却仍建议在读第 7 章前读它？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（a）第 1 章与第 11 章：前者给正态分布与检验，后者给样本量与三期设计。（b）第 8、9、10 章：延迟毒性、联合用药、二期设计都以一期剂量探索为前置。（c）第 6 章讲「病人怎么进组」，是横向主题；它不直接被某一章当作公式前提，但第 7、9、10 章的自适应分配与疗效-毒性权衡都以它为语言。所以它是「建议先读」，不是「形式先修」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.11　设计判断：一期与三期怕的不是同一种错</div>
+<p>用第一类/第二类错误的语言，说明一期剂量探索与三期确证试验各自最怕什么错误；为什么一期不能简单套用「$\alpha=0.05$」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>三期最怕第一类错误（无效药被判有效），所以要把 $\alpha$ 控制在 0.05 甚至更小；同时用功效 $1-\beta$ 控制第二类错误。一期最怕的是<strong>把病人推到过高的剂量</strong>，这是安全性/伦理问题，不是「$H_0$ 为真却拒绝」的假阳性问题；一期的样本量只有 20–100，估计 MTD 的精度有限，无法用常规 $\alpha$ 来承诺。</p>
+<p>一期的「错误」更接近决策损失：选高了，后续病人暴露于毒性；选低了，有效药被埋没。第 2 章 2.11 与第 12 章 12.4 的决策理论，正是把这类损失写进模型的语言；第 7 章的 BOIN/ROI 则用后验概率与区间直接控制「过高剂量」的概率。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.12　元认知：material_ready 不等于 mastered</div>
+<p>你读完了第 7 讲、看懂了 CRM 的公式，但没有做练习、也没有跑模拟。此时进度应该是什么？要升到 `mastered` 需要什么证据？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>进度最多是 `in_progress`（已开始），不是 `material_ready`（那是资料生成状态），更不是 `mastered`。仅仅「看懂」不构成掌握证据。</p>
+<p>要支持 `mastered`，至少需要：独立推导一次 CRM 的后验更新；手算或写代码复现一个剂量递增路径；解释模型假设（单调性、目标毒性概率）被违反时会发生什么；做对本章的推导题与反例题。教程不会替你判定，只会据实记录你的作答与薄弱点。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>临床试验</td>
+  <td>clinical trial</td>
+  <td>在人体上评价药物/器械/疗法的前瞻性研究</td>
+</tr>
+<tr>
+  <td>一期临床试验</td>
+  <td>phase I trial</td>
+  <td>首次人体试验，主要看安全性与剂量</td>
+</tr>
+<tr>
+  <td>二期临床试验</td>
+  <td>phase II trial</td>
+  <td>初步评价疗效，常为单臂或随机筛活性</td>
+</tr>
+<tr>
+  <td>三期临床试验</td>
+  <td>phase III trial</td>
+  <td>确证性试验，与对照比较，支持注册</td>
+</tr>
+<tr>
+  <td>四期临床试验</td>
+  <td>phase IV trial</td>
+  <td>上市后监测，关注罕见不良反应与真实世界效果</td>
+</tr>
+<tr>
+  <td>最大耐受剂量</td>
+  <td>maximum tolerated dose (MTD)</td>
+  <td>毒性概率最接近目标毒性概率的剂量</td>
+</tr>
+<tr>
+  <td>剂量限制性毒性</td>
+  <td>dose-limiting toxicity (DLT)</td>
+  <td>严重到必须停止当前剂量治疗的毒性</td>
+</tr>
+<tr>
+  <td>目标毒性概率</td>
+  <td>target toxicity probability</td>
+  <td>一期设计预先规定的 MTD 毒性水平，常用 0.2–0.35</td>
+</tr>
+<tr>
+  <td>剂量递增</td>
+  <td>dose escalation</td>
+  <td>按规则从低剂量向高剂量推进</td>
+</tr>
+<tr>
+  <td>研究方案</td>
+  <td>protocol</td>
+  <td>试验目的、设计、入排、终点、分析计划的正式文件</td>
+</tr>
+<tr>
+  <td>主要终点</td>
+  <td>primary endpoint</td>
+  <td>用来回答主要科学问题的结局指标</td>
+</tr>
+<tr>
+  <td>统计效能</td>
+  <td>statistical power</td>
+  <td>$H_1$ 为真时正确拒绝 $H_0$ 的概率 $1-\beta$</td>
+</tr>
+<tr>
+  <td>显著性水平</td>
+  <td>significance level</td>
+  <td>允许的第一类错误率 $\alpha$</td>
+</tr>
+<tr>
+  <td>第一类错误</td>
+  <td>type I error</td>
+  <td>$H_0$ 为真却拒绝，假阳性</td>
+</tr>
+<tr>
+  <td>第二类错误</td>
+  <td>type II error</td>
+  <td>$H_1$ 为真却未拒绝，假阴性</td>
+</tr>
+<tr>
+  <td>盲法</td>
+  <td>blinding</td>
+  <td>受试者/研究者/统计人员不知道分组</td>
+</tr>
+<tr>
+  <td>随机化</td>
+  <td>randomization</td>
+  <td>用随机机制分配治疗，控制选择偏倚</td>
+</tr>
+<tr>
+  <td>适应性随机化</td>
+  <td>adaptive randomization</td>
+  <td>按已累积结果改变后续分配概率</td>
+</tr>
+<tr>
+  <td>成组序贯设计</td>
+  <td>group sequential design</td>
+  <td>在预先设定的信息时点做多次检验</td>
+</tr>
+<tr>
+  <td>期中分析</td>
+  <td>interim analysis</td>
+  <td>试验进行中的阶段性分析</td>
+</tr>
+<tr>
+  <td>无效性停止</td>
+  <td>futility stopping</td>
+  <td>证据显示不可能达到目标时提前终止</td>
+</tr>
+<tr>
+  <td>优效性试验</td>
+  <td>superiority trial</td>
+  <td>证明试验组优于对照</td>
+</tr>
+<tr>
+  <td>非劣效性试验</td>
+  <td>non-inferiority trial</td>
+  <td>证明试验组不差于对照超过预设界值</td>
+</tr>
+<tr>
+  <td>等效性试验</td>
+  <td>equivalence trial</td>
+  <td>证明两组差异落在预设等效区间内</td>
+</tr>
+<tr>
+  <td>贝叶斯推断</td>
+  <td>Bayesian inference</td>
+  <td>用先验与似然得到后验，再做推断</td>
+</tr>
+<tr>
+  <td>先验分布</td>
+  <td>prior distribution</td>
+  <td>观测数据前对参数的信念</td>
+</tr>
+<tr>
+  <td>后验分布</td>
+  <td>posterior distribution</td>
+  <td>观测数据后更新的参数分布</td>
+</tr>
+<tr>
+  <td>可信区间</td>
+  <td>credible interval</td>
+  <td>后验分位数构成的区间</td>
+</tr>
+<tr>
+  <td>置信区间</td>
+  <td>confidence interval</td>
+  <td>重复抽样下具有指定覆盖率的随机区间</td>
+</tr>
+<tr>
+  <td>贝叶斯因子</td>
+  <td>Bayes factor</td>
+  <td>两个假设下边际似然之比</td>
+</tr>
+<tr>
+  <td>马尔可夫链蒙特卡罗</td>
+  <td>Markov chain Monte Carlo (MCMC)</td>
+  <td>从后验抽样的计算方法</td>
+</tr>
+<tr>
+  <td>生存分析</td>
+  <td>survival analysis</td>
+  <td>处理事件时间与删失数据的统计方法</td>
+</tr>
+<tr>
+  <td>删失</td>
+  <td>censoring</td>
+  <td>未观察到确切事件时间</td>
+</tr>
+<tr>
+  <td>风险比</td>
+  <td>hazard ratio (HR)</td>
+  <td>两组风险函数之比</td>
+</tr>
+<tr>
+  <td>广义线性模型</td>
+  <td>generalized linear model (GLM)</td>
+  <td>经联接函数推广的线性模型</td>
+</tr>
+<tr>
+  <td>联接函数</td>
+  <td>link function</td>
+  <td>把均值与线性预测子连起来的函数</td>
+</tr>
+<tr>
+  <td>Copula</td>
+  <td>copula</td>
+  <td>用边际分布构造联合分布的函数</td>
+</tr>
+<tr>
+  <td>信息分数</td>
+  <td>information fraction</td>
+  <td>当前累积信息与总信息之比 $t_k$</td>
+</tr>
+<tr>
+  <td>样本量膨胀因子</td>
+  <td>sample size inflation factor</td>
+  <td>成组序贯相对固定设计的样本量倍数</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 HTML 文件编号当章号。</strong> <code>chapter05.html</code> 是第 1 章，不是第 5 章。错在把整理工具的排序当原书结构；正确做法是读目录链接文字与章首页 <code>&lt;h1&gt;</code>，再核 PDF 页眉。</li>
+<li><strong>把 <code>pagemark</code> 当印刷页。</strong> 原书整理的 <code>p.N</code> 是 PDF 物理页，印刷页要减 14。错在把转换工具的页面标记当书页；正确做法是回 PDF 看页眉/页脚。</li>
+<li><strong>把「95% 置信区间」解释成「参数有 95% 概率落入」。</strong> 频率学派下参数固定、区间随机；95% 是方法的覆盖率。见练习 0.7。</li>
+<li><strong>把 p 值当「$H_0$ 为真的概率」。</strong> p 值只在 $H_0$ 下计算，不含 $H_1$ 的信息；要比较两个假设需要贝叶斯因子或后验概率（第 2 章 2.5–2.7）。</li>
+<li><strong>把可信区间与置信区间混用。</strong> 两者数值可能接近，解释不同：可信区间是后验分位数，依赖先验；置信区间依赖抽样分布。第 2 章 2.3 会对照。</li>
+<li><strong>以为本书是译本、需要中英对照。</strong> 本书是中文原著；把中文回译成英文再对照，只会增加错误。术语表附英文是查文献用的。</li>
+<li><strong>跳过第 1–4 章直接读方法章。</strong> 第 7 章的 CRM 用第 2 章的后验，第 12 章的边界用第 1 章的正态分布；跳过会在公式处反复卡住。</li>
+<li><strong>把 3+3 当成能「估计」MTD 的模型方法。</strong> 3+3 是一套操作规则，不估计剂量-毒性曲线；它给出的 MTD 是「经验上可接受的剂量」，不是模型参数。第 7 章会对照 CRM。</li>
+<li><strong>以为成组序贯只需最后一次检验用 1.96。</strong> 每次期中检验都看数据，总第一类错误会膨胀；必须用 Pocock/OF 边界或 α 消耗函数。第 12 章 12.1.1 给出膨胀表。</li>
+<li><strong>以为适应性设计可以事后改假设而不控制错误率。</strong> 改设计必须预先规定，且用组合检验、条件效能等方法保住错误率；第 13 章讲边界。</li>
+<li><strong>把教学构造数据当原书数据。</strong> 本教程的模拟图与案例，凡标「教学构造」都不是原书数字；引用前看标注。</li>
+<li><strong>只看公式不看适用条件。</strong> 每个公式都有假设（独立性、正态、单调性、无信息删失等）；条件破了，公式给出的是错误答案，不是「近似」。</li>
+<li><strong>用 OCR 公式直接写进讲义。</strong> 原书整理有识别错误（绝对值变括号、分段函数变竖线）；关键公式必须回 PDF 复核。</li>
+<li><strong>把 <code>material_ready</code> 当 <code>mastered</code>。</strong> 前者是资料状态，后者需要作答/应用证据；教程不替你判定。</li>
+<li><strong>沿用上一本书的进度与内容。</strong> 同一作者的英文书是 10 章、偏移分段；本书是 13 章、偏移恒 +14，结构与符号都不同。每讲重新读原书。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>| 位置 | 现象 | 处理 |
+|---|---|---|
+| 目录（印刷页 7–14） | OCR 把「第三章」「第十章」识别成「三章」「十章」 | 按正文与章首页标题还原；不影响页码 |
+| 目录与章首页（第 11 章） | 用户初查表写作「三期临床试验设计的统计方法」，原书为「三期临床试验的统计方法」 | 采用原书标题；已记入 SCAFFOLD |
+| 第 1 章 1.7 小结（印刷页 36） | HTML 出现两个 1.7 标题（<code>sec-sec:0029</code> 与 <code>p36-b2</code>） | 判定为整理重复；写作时只保留一个 |
+| 第 1 章 1.2.2 分布列表（印刷页 21–22） | 编号从 (5) 跳到 (8)，(6) 指数分布、(7) 卡方分布 的标题层级丢失 | 待核：需回 PDF 印刷页 21–22 确认是 OCR 层级问题还是原书编号问题；讲义按内容补齐，不改原书编号 |
+| 第 12 章 12.1（印刷页 277 起） | 公式 (12.1) OCR 成 <code>| Z_{1} \rangle \geqslant ...</code>，绝对值符号被识别成 <code>\rangle</code> | 待核：回 PDF 印刷页确认；讲义按 <code>|Z_1|\ge c_{(1,\alpha)}</code> 重写并注明 |
+| 全书图表 | 表格多为位图，文本层无表内数字 | 每讲引用表格时看原图并回 PDF；必要时重建 HTML 表，标「据原书表 X 重建」 |</p>
+<blockquote>
+<p>说明：以上「待核」项在对应讲次写作时回 PDF 核实；核实前不当作定论。</p>
+</blockquote>
+<h2 id="复现记录">复现记录</h2>
+<ul>
+<li>环境：R 4.6.0 (2026-04-24)，macOS（Darwin 27.0.0），<code>Rscript</code> 直接运行；无额外包依赖。</li>
+<li>脚本：<code>code/chapter-00.R</code>，随机种子 <code>20261201</code>。</li>
+<li>运行时间：<code>real 0.15 s</code>（<code>/usr/bin/time -p</code>）。</li>
+<li>真实输出：</li>
+</ul>
+<pre><code class="language-text">R: R version 4.6.0 (2026-04-24)
+z_{0.975} = 1.959964
+n = 25, reps = 100, level = 0.95
+覆盖次数 = 95 / 100 = 0.950
+区间宽度 = 0.7840（已知 sigma 时所有区间等宽）
+理论覆盖率 = 0.9500；二项抽样标准误 = 0.0218
+n =  10, reps = 10000, 覆盖率 = 0.9519, MC 标准误 = 0.0021
+n =  25, reps = 10000, 覆盖率 = 0.9514, MC 标准误 = 0.0022
+n = 100, reps = 10000, 覆盖率 = 0.9495, MC 标准误 = 0.0022
+第一次模拟的 95% 区间 = [-0.1191, 0.6649]，覆盖 0 吗？是
+完成。
+</code></pre>
+<ul>
+<li>说明：图 0.2 在浏览器里用 <code>assets/ctdsm.js</code> 的 <code>mulberry32</code> 另算一套随机数，与 R 的 Mersenne–Twister 不同，因此同一批次的覆盖率不会与上表逐位一致；这是两套随机数发生器，不是复现失败。图 0.2 的读数栏给出批次种子，可重复。</li>
+<li>未执行：无。本讲不依赖任何未安装的 R 包。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出本书两部分各含哪几章，以及第 1–4 章为什么是底座。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把第 7 章的印刷页 141–171 换算成 PDF 155–185。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 <code>pagemark p.85</code> 为什么是印刷页 71。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用一句话说出频率学派与贝叶斯学派对参数的处理差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出已知 $\sigma$ 的正态均值 95% 区间，并推导它的覆盖概率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「95% 置信区间」的 95% 指的是什么，不是什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明 $H_0$ 下 p 值服从 $\mathrm{Unif}(0,1)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 $p(\theta)$、$p(y\mid\theta)$、$p(\theta\mid y)$、$L(\theta\mid y)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 $\tau_k$、$t_k$、$\mathcal{I}_k$、$Z(t_k)$ 各自的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能画出 13 章的先修关系，至少说出第 7、12 章的先修。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为自己的背景选一条学习路径，并说明跳过了什么、代价是什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出每讲十个板块各自的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出「先预测、再操作、最后解释」的三步读图法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道本书 PDF 偏移恒为 +14，并能说明是怎么核对的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道原书整理的表格多是位图，引用数字前要回 PDF。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 <code>material_ready</code>、<code>in_progress</code>、<code>mastered</code> 的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出本书与同一作者英文书的至少三处结构差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用「证据强度、错误控制、可操作性」三个追问分析一个试验阶段。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道一期与三期最怕的错误不是同一种。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能在 <code>code/chapter-00.R</code> 里改一个参数并解释输出变化。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：第 1 章　统计学基础 —— 从「随机变量是什么」讲到「p 值怎么算」，把后面 12 章要用的分布、大样本定理与检验工具一次备齐。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="01-statistics-foundations.html"><span>下一章</span>1 · 统计学基础</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据尹国圣、石昊伦《临床试验设计的统计方法》
+      （高等教育出版社，2018 年 12 月第 1 版，ISBN 978-7-04-050829-1）编写。
+      原书为中文原著，本教程以中文正文为准；术语表附英文，便于阅读国际文献。
+      讲解、交互图、模拟与练习为教学增补；案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

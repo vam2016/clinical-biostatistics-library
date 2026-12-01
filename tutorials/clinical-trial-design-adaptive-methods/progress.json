@@ -1,0 +1,304 @@
+{
+ "book": "Clinical Trial Design: Bayesian and Frequentist Adaptive Methods",
+ "authors": "Guosheng Yin",
+ "edition": "First Edition",
+ "publisher": "John Wiley & Sons",
+ "series": "Wiley Series in Probability and Statistics",
+ "year": 2012,
+ "isbn": "978-0-470-58171-1",
+ "real_chapters": 10,
+ "tutorial_lectures": 11,
+ "pdf_pages": 355,
+ "printed_pages": 336,
+ "structure": {
+  "front_matter": "封面、丛书页、扉页、版权页、题献、目录、前言；PDF 1–15，不单独成讲",
+  "body": "第 1–10 章，印刷页 1–309；PDF 物理页 16–320",
+  "references": "References 印刷页 311–327（PDF 321–337）；印刷页 328 为空白页，PDF 未收录",
+  "index": "Author Index 印刷页 329–332（PDF 338–341）；Subject Index 印刷页 333–336（PDF 342–345），均不单独成讲"
+ },
+ "page_offset": {
+  "note": "PDF 物理页 = 印刷页 + 偏移，但偏移分五段递减：第 1 章 +15；第 2–5 章 +14；第 6 章 +13；第 7–9 章 +12；第 10 章 +11。原因是 PDF 省略了部分空白页。引用一律用印刷页。译本 meta 与 p.N 标记给的是 PDF 物理页，不是印刷页。",
+  "verified_on": "2026-11-05",
+  "method": "PyMuPDF 提取每章首页的章号、英文标题与页脚/页眉页码；10 个章首锚点逐一核对，并与译本目录的章首页码交叉核对。",
+  "verified": [
+   {
+    "chapter": 1,
+    "printed": 1,
+    "pdf": 16,
+    "offset": 15,
+    "title": "Introduction"
+   },
+   {
+    "chapter": 2,
+    "printed": 13,
+    "pdf": 27,
+    "offset": 14,
+    "title": "Fundamentals of Clinical Trials"
+   },
+   {
+    "chapter": 3,
+    "printed": 29,
+    "pdf": 43,
+    "offset": 14,
+    "title": "Frequentist versus Bayesian Statistics"
+   },
+   {
+    "chapter": 4,
+    "printed": 77,
+    "pdf": 91,
+    "offset": 14,
+    "title": "Phase I Trial Design"
+   },
+   {
+    "chapter": 5,
+    "printed": 115,
+    "pdf": 129,
+    "offset": 14,
+    "title": "Phase II Trial Design"
+   },
+   {
+    "chapter": 6,
+    "printed": 159,
+    "pdf": 172,
+    "offset": 13,
+    "title": "Phase III Trial Design"
+   },
+   {
+    "chapter": 7,
+    "printed": 223,
+    "pdf": 235,
+    "offset": 12,
+    "title": "Adaptive Randomization"
+   },
+   {
+    "chapter": 8,
+    "printed": 253,
+    "pdf": 265,
+    "offset": 12,
+    "title": "Late-Onset Toxicity"
+   },
+   {
+    "chapter": 9,
+    "printed": 271,
+    "pdf": 283,
+    "offset": 12,
+    "title": "Drug-Combination Trials"
+   },
+   {
+    "chapter": 10,
+    "printed": 297,
+    "pdf": 308,
+    "offset": 11,
+    "title": "Targeted Therapy Design"
+   }
+  ]
+ },
+ "translation_audit": {
+  "verified_on": "2026-11-05",
+  "format": "双语块 <div class=\"bi\">，公式为 $...$ 行内与 div.math-display 的 \\[...\\]，插图与表为 assets/images 下的位图；p.N 为 PDF 物理页。",
+  "chapters": [
+   {
+    "lecture": "01",
+    "file": "chapter08.html",
+    "bi_blocks": 53,
+    "empty_translation": 0,
+    "display_math": 0,
+    "figures": 0,
+    "tables": 0
+   },
+   {
+    "lecture": "02",
+    "file": "chapter09.html",
+    "bi_blocks": 111,
+    "empty_translation": 0,
+    "display_math": 4,
+    "figures": 5,
+    "tables": 0
+   },
+   {
+    "lecture": "03",
+    "file": "chapter10.html",
+    "bi_blocks": 419,
+    "empty_translation": 0,
+    "display_math": 196,
+    "figures": 19,
+    "tables": 3
+   },
+   {
+    "lecture": "04",
+    "file": "chapter11.html",
+    "bi_blocks": 240,
+    "empty_translation": 0,
+    "display_math": 43,
+    "figures": 27,
+    "tables": 8
+   },
+   {
+    "lecture": "05",
+    "file": "chapter12.html",
+    "bi_blocks": 294,
+    "empty_translation": 0,
+    "display_math": 64,
+    "figures": 33,
+    "tables": 12
+   },
+   {
+    "lecture": "06",
+    "file": "chapter13.html",
+    "bi_blocks": 482,
+    "empty_translation": 0,
+    "display_math": 231,
+    "figures": 20,
+    "tables": 7
+   },
+   {
+    "lecture": "07",
+    "file": "chapter14.html",
+    "bi_blocks": 200,
+    "empty_translation": 0,
+    "display_math": 66,
+    "figures": 16,
+    "tables": 5
+   },
+   {
+    "lecture": "08",
+    "file": "chapter15.html",
+    "bi_blocks": 114,
+    "empty_translation": 0,
+    "display_math": 21,
+    "figures": 15,
+    "tables": 3
+   },
+   {
+    "lecture": "09",
+    "file": "chapter16.html",
+    "bi_blocks": 161,
+    "empty_translation": 0,
+    "display_math": 20,
+    "figures": 15,
+    "tables": 8
+   },
+   {
+    "lecture": "10",
+    "file": "chapter17.html",
+    "bi_blocks": 87,
+    "empty_translation": 0,
+    "display_math": 10,
+    "figures": 8,
+    "tables": 4
+   }
+  ],
+  "caveats": [
+   "表格与部分整页插图是位图（page_XX_table_Y.jpg / chart / image），不保证每个数字都能被检索；引用表内数值时须看原图并回 PDF 复核。",
+   "extract.py 只抽取 bi、p、h*、figure，不抽取 div.math-display；读译本时显示公式的段落会暂时空白，公式本身在 HTML 中存在。",
+   "译本 meta 的“原书第 A–B 页”是 PDF 物理页；写作时须按本章偏移换算成印刷页。"
+  ]
+ },
+ "lectures": [
+  {
+   "num": "00",
+   "title": "学习规划与工作流",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-05",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "已生成 src/00-plan.md 与 00-plan.html；1 张交互图、0 道练习；含两条先修路径与三条学习路径。"
+  },
+  {
+   "num": "01",
+   "title": "第 1 章　引言",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-05",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "1 张交互图、10 道练习；AZT 2x2 与 RPW 模拟的 R 脚本已实际运行（0.244 s）。"
+  },
+  {
+   "num": "02",
+   "title": "第 2 章　临床试验基础",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-05",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "2 张交互图（PK 曲线、Sigmoid Emax）、12 道练习；code/chapter-02.R 已用 R 4.6.0 实际运行（0.011 s），含 PK/PD 数值核对与两比例样本量。"
+  },
+  {
+   "num": "03",
+   "title": "第 3 章　频率学派与贝叶斯统计学",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-05",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "3 张交互图（CI vs CrI 覆盖、KM/log-rank、Gibbs）、14 道练习；code/chapter-03.R 已用 R 4.6.0 + survival 实际运行（0.275 s），核对例 3.2 区间、例 3.5 p 值、Beta 后验、覆盖模拟与 Cox 偏似然。"
+  },
+  {
+   "num": "04",
+   "title": "第 4 章　Ⅰ 期试验设计",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-05",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "2 张交互图（3+3 路径、CRM 后验）、14 道练习；code/chapter-04.R 已用 R 4.6.0 实际运行（0.142 s），含 3+3 概率、CRM 网格 vs MCMC 与单次路径。"
+  },
+  {
+   "num": "05",
+   "title": "第 5 章　Ⅱ 期试验设计",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-05",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "3 张交互图（Simon 运行特性、后验 vs 预测概率、AUSC）、14 道练习；code/chapter-05.R 已用 R 4.6.0 实际运行（2.600 s），复现 Gehan/例 5.1、Simon 四设计、例 5.3/5.4 边界、表 5.2 与 AUSC；记录例 5.3 设计 2 的 L_30 不一致。"
+  },
+  {
+   "num": "06",
+   "title": "第 6 章　Ⅲ 期试验设计",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-06",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "3 张交互图（95% CI 四类假设、分配比与效能、成组序贯边界与 IF）、15 道练习；code/chapter-06.R 已用 R 4.6.0 实际运行（8.364 s），复算例 6.2–6.10、表 6.1–6.4、条件效能与 ITT/PP/AT/IV；记录例 6.5 的 3:1 口径、译本表题错位与 OF 消耗函数公式问题。"
+  },
+  {
+   "num": "07",
+   "title": "第 7 章　自适应随机化",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-06",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "4 张交互图（四种随机化累积失衡、BCD/PW/DL、贝叶斯固定/移动参考、非应答者减少）、14 道练习；code/chapter-07.R 已用 R 4.6.0 实际运行（15.021 s），复算表 7.1 的 G=5/7、表 7.2 序列、PW/DL 目标比例、最优分配比、表 7.3 的近似值、式 (7.12) 与疗效-毒性示例；记录表 7.3 参考实现未说明、§7.9.2 示例与公式矛盾、§7.11.1 的 γ 范围不一致。"
+  },
+  {
+   "num": "08",
+   "title": "第 8 章　迟发性毒性",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-06",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "3 张交互图（τ/a 与缺失比例、f3+3t/3+3t/3+3 运行特性、分数化贡献 vs TITE 权重）、12 道练习；code/chapter-08.R 已用 R 4.6.0 实际运行（0.023 s），复算表 8.1 的 λ_j、指数分数化贡献、6 例 KM 分数化案例、TITE 权重、EM 的 E/M 步；表 8.1 三设计模拟为逐格转录、未重跑；记录表 8.1 行交错、试验时长定义不明、§8.3 先验方差未指定、EM 尾部 λ=1 未讨论等问题。"
+  },
+  {
+   "num": "09",
+   "title": "第 9 章　药物联合试验",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-06",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "3 张交互图（序贯搜索空间收缩、Clayton 毒性曲面与 MTD 等值线、潜在 2×2 表）、12 道练习；code/chapter-09.R 已用 R 4.6.0 实际运行（0.027 s），复算 Loewe 指数、Clayton 三条件与曲面、表 9.1/9.2 的选中率合计、表 9.3 目标组合患者份额、潜在 2×2 表与序贯 18→13 收缩；表 9.1/9.2 的 2,000 次模拟为逐格转录、未重跑；记录式 (9.2) 不对称、表 9.1/9.2 行列未标注、表 9.4 阴影与表 9.3 不完全对应等问题。"
+  },
+  {
+   "num": "10",
+   "title": "第 10 章　靶向治疗设计",
+   "status": "material_ready",
+   "last_material_generated": "2026-11-06",
+   "studied_on": null,
+   "mastery_evidence": null,
+   "notes": "3 张交互图（四类标志物 2×2、基于标志物策略的稀释、自适应阈值 HR）、13 道练习；code/chapter-10.R 已用 R 4.6.0 实际运行（0.009 s），复算四类 2×2 的预后/预测效应、标志物策略与改良设计的稀释、RDD 阶段 2 人数、总体/亚组 HR 与置换 p 值；本章无原书模拟表需重跑；记录式 (10.2) 后 HR 分母笔误、策略一阈值下界 0.5 与策略二 0 不一致、常数 2.2 未推导、基于标志物策略不能单独证明预测价值、交叉验证置换未说明重拟合等问题。"
+  }
+ ],
+ "next_chapter_to_generate": null,
+ "notes": [
+  "只生成资料时标 material_ready；没有用户作答证据不得标 mastered。",
+  "第 3 章（印刷页 29–76，48 页）与第 6 章（159–221，63 页）篇幅长，但按用户要求各保持一讲，内部划分学习单元。",
+  "绝不修改 books/ 与 pdf-pipeline/。"
+ ]
+}

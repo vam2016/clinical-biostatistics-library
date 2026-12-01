@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床试验设计：贝叶斯与频率学派自适应方法 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CT</span>
+    <span class="brand-text">临床试验设计<small>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods — Guosheng Yin (Wiley, 2012)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Guosheng Yin · Wiley · 2012</div>
+    <h1>临床试验设计<br>贝叶斯与频率学派自适应方法</h1>
+    <p class="subtitle">早期试验的样本很小，Ⅲ 期试验的错误率不能放松。同一个设计问题，贝叶斯用后验概率说话，频率学派用错误率与效能说话；这本书把两套语言放在一起，
+      <strong>从 Ⅰ 期剂量探索一路讲到 Ⅲ 期确证、自适应随机化、迟发性毒性与靶向治疗</strong>。教程规划 11 讲覆盖 10 章正文，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">11<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">10 <span class="unit">章正文</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">28</div></div>
+    <div class="stat"><div class="label">已生成练习</div><div class="value" id="ex-count">130</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复现记录 → 复习清单</strong>。
+    第 1–2 章建立临床试验的语言；第 3 章同时给贝叶斯与频率学派两套工具箱；第 4–5 章是早期试验的剂量探索与Ⅱ期设计；第 6 章回到Ⅲ期的效能、样本量与成组序贯；第 7–10 章是自适应随机化、迟发性毒性、药物组合与靶向治疗四个专题。</p>
+    <p style="margin-bottom:0">这本书的定位可以压成一句话：
+    <strong>它不是“贝叶斯取代频率学派”的宣言，而是一本按试验阶段选工具的设计手册</strong>。判断一个方法是否适用，先看它借用什么信息、控制什么错误、在什么条件下会失效。
+    教程把作者立场、领域共识与教学补充分开标注，不把任何一方写成教条。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem">00–10 讲已全部生成，按真实章序一讲一章。每讲标为 <code>material_ready</code>：资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">11 讲怎么排、十章地图、贝叶斯工具箱与频率学派对照两条先修路径、三条学习路径、每讲骨架、分段页码偏移（+15 至 +11）、R 环境，以及图 0.1「Beta 先验与后验」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">基础与统计框架（第 1–3 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">第 1 章　引言</div>
+      <div class="road-desc">临床试验的定义与效度；Lind 的坏血病试验；随机化与自适应设计的历史；BATTLE、I-SPY 2、IPASS 三个现代案例；AZT 2×2 复算与 RPW 模拟</div></div>
+    </a>
+    <a class="road-row" href="02-fundamentals.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">第 2 章　临床试验基础</div>
+      <div class="road-desc">方案八要素、主要目标、入选标准与招募、效能与样本量、盲法、随机化、平行与交叉设计；PK/PD；Ⅰ–Ⅳ 期试验；图 2.1–2.2 PK 与 Emax 曲线，12 道练习</div></div>
+    </a>
+    <a class="road-row" href="03-frequentist-bayesian.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">第 3 章　频率学派与贝叶斯统计学</div>
+      <div class="road-desc">概率与分布、Copula、收敛性；MLE、矩估计、GMM、置信区间、假设检验、GLM、GEE、随机效应；KM、log-rank、Cox、治愈模型；Bayes 定理、先验、共轭、可信区间、Bayes 因子、BMA、层次模型、决策与 MCMC；3 张交互图、14 道练习</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">早期试验设计（第 4–5 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="04-phase1-design.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">第 4 章　Ⅰ 期试验设计</div>
+      <div class="road-desc">MTD 与 DLT；起始剂量与间距；3+3、A+B、加速滴定、偏币；CRM、BMA-CRM、EWOC 与贝叶斯混合设计；图 4.1–4.2 剂量路径与 CRM 后验，14 道练习</div></div>
+    </a>
+    <a class="road-row" href="05-phase2-design.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">第 5 章　Ⅱ 期试验设计</div>
+      <div class="road-desc">Gehan 与 Simon 两阶段；后验概率与预测概率监测；BARPP 自适应随机化；毒性与疗效双变量及Ⅰ/Ⅱ期无缝设计；TTE 与 AUSC；图 5.1–5.3，14 道练习</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">确证性试验（第 6 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-phase3-design.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">第 6 章　Ⅲ 期试验设计</div>
+      <div class="road-desc">连续、二分类与生存终点的效能和样本量；成组序贯（Pocock、O'Brien–Fleming、Wang–Tsiatis、α 消耗）；自适应设计与样本量重估；因果推断、非依从与 Ⅳ 期；图 6.1–6.3，15 道练习</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">专题与进阶（第 7–10 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="07-adaptive-randomization.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">第 7 章　自适应随机化</div>
+      <div class="road-desc">简单、区组、分层与最小化；偏币、play-the-winner、drop-the-loser；最优与双重自适应偏币；贝叶斯自适应随机化（固定/移动参考）；疗效-毒性权衡；图 7.1–7.4，14 道练习</div></div>
+    </a>
+    <a class="road-row" href="08-late-onset-toxicity.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">第 8 章　迟发性毒性</div>
+      <div class="road-desc">延迟结局的缺失数据问题；分数化 3+3；fCRM；TITE-CRM 的加权似然；EM-CRM 与稳健 EM-CRM；模型选择与平均；图 8.1–8.3，12 道练习</div></div>
+    </a>
+    <a class="road-row" href="09-drug-combination.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">第 9 章　药物联合试验</div>
+      <div class="road-desc">联合试验的挑战；序贯剂量探索；Clayton Copula 型回归；潜在 2×2 列联表；Ⅰ/Ⅱ 期无缝联合设计；图 9.1–9.3，12 道练习</div></div>
+    </a>
+    <a class="road-row" href="10-targeted-therapy.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">第 10 章　靶向治疗设计</div>
+      <div class="road-desc">细胞抑制药物与 OBD；预后/预测标志物的 2×2 判读；marker-by-treatment 交互、基于标志物策略与稀释；随机停药；自适应标签与自适应阈值；图 10.1–10.3，13 道练习</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书没有统一的受试者级数据附件；书中的表和图多来自作者及其合作者的模拟与试验案例，部分软件需从 M. D. Anderson 癌症中心网站下载。教程不依赖联网，所有交互图在浏览器内用固定种子重算。
+  教程的数字分三类：<strong>原书数据</strong>（逐格转录并复算）、<strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、<strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。本书偏移不恒定：第 1 章 +15，第 2–5 章 +14，第 6 章 +13，第 7–9 章 +12，第 10 章 +11；10 个章首锚点已逐一核实，明细见 <code>progress.json</code> 与 <code>SCAFFOLD.md</code>。
+  译本文件头标注的“原书第 A–B 页”与正文 <code>p.N</code> 标记都是 PDF 物理页，不是印刷页。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Guosheng Yin，
+    <em>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods</em>（Wiley，2012，Wiley Series in Probability and Statistics；ISBN 978-0-470-58171-1）编写。
+    中文讲解、交互图、模拟与练习为教学增补。原书采取务实的双视角：早期试验多用贝叶斯自适应设计，确证性试验仍以频率学派的错误率控制为主；
+    <strong>教程把两条路线并列讲，逐处标明作者立场、领域共识与教学补充</strong>。案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("ctd-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("ctd-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章 纵向数据与聚类数据 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分 · 数据与问题 · 第 1 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-从-发生了什么-走向-怎样变化">1.1 从“发生了什么”走向“怎样变化”</a><a class="toc-l3" href="#为什么只研究事件终点还不够">为什么只研究事件终点还不够</a><a class="toc-l3" href="#两条贯穿全书的线">两条贯穿全书的线</a><a class="toc-l2" href="#1-2-纵向数据-聚类数据与变化的对象">1.2 纵向数据、聚类数据与变化的对象</a><a class="toc-l3" href="#1-2-1-什么使一份资料成为纵向资料">1.2.1 什么使一份资料成为纵向资料</a><a class="toc-l3" href="#1-2-2-为什么横断面年龄差不是个体的成长变化">1.2.2 为什么横断面年龄差不是个体的成长变化</a><a class="toc-l3" href="#1-2-3-自身作对照消除了什么-没消除什么">1.2.3 自身作对照消除了什么，没消除什么</a><a class="toc-l3" href="#1-2-4-相关性为什么影响分析">1.2.4 相关性为什么影响分析</a><a class="toc-l3" href="#1-2-5-400行数据-不等于-400个独立单位">1.2.5 “400行数据”不等于“400个独立单位”</a><a class="toc-l2" href="#1-3-四个原书案例-先认清问题-再谈模型">1.3 四个原书案例：先认清问题，再谈模型</a><a class="toc-l3" href="#1-3-1-tlc试验-治疗是否改变血铅的变化过程">1.3.1 TLC试验：治疗是否改变血铅的变化过程</a><a class="toc-l3" href="#1-3-2-muscatine研究-二分类轨迹与缺失模式">1.3.2 Muscatine研究：二分类轨迹与缺失模式</a><a class="toc-l3" href="#1-3-3-癫痫试验-计数不能脱离观察时长">1.3.3 癫痫试验：计数不能脱离观察时长</a><a class="toc-l3" href="#1-3-4-connecticut儿童调查-有相关-却没有时间轨迹">1.3.4 Connecticut儿童调查：有相关，却没有时间轨迹</a><a class="toc-l3" href="#四例共同的分析起点">四例共同的分析起点</a><a class="toc-l2" href="#1-4-相关反应的回归模型-统一语言与解释边界">1.4 相关反应的回归模型：统一语言与解释边界</a><a class="toc-l3" href="#1-4-1-回归不只指连续结局的直线">1.4.1 回归不只指连续结局的直线</a><a class="toc-l3" href="#1-4-2-线性-究竟线性在哪里">1.4.2 “线性”究竟线性在哪里</a><a class="toc-l3" href="#1-4-3-治疗-时间与交互-让参数对应科学问题">1.4.3 治疗、时间与交互：让参数对应科学问题</a><a class="toc-l3" href="#1-4-4-只有均值方程-分析仍不完整">1.4.4 只有均值方程，分析仍不完整</a><a class="toc-l3" href="#1-4-5-anova-回归与因果解释">1.4.5 ANOVA、回归与因果解释</a><a class="toc-l2" href="#1-5-全书的组织-本章之后怎样深入">1.5 全书的组织：本章之后怎样深入</a><a class="toc-l2" href="#1-6-延伸阅读-补基础时该补什么">1.6 延伸阅读：补基础时该补什么</a><a class="toc-l2" href="#综合案例-把tlc的均值表转成一份有边界的分析说明">综合案例：把TLC的均值表转成一份有边界的分析说明</a><a class="toc-l3" href="#第一步-定义问题与资料范围">第一步：定义问题与资料范围</a><a class="toc-l3" href="#第二步-逐项计算与解释">第二步：逐项计算与解释</a><a class="toc-l3" href="#第三步-说明为什么现在不能给出配对标准误">第三步：说明为什么现在不能给出配对标准误</a><a class="toc-l3" href="#第四步-给下一阶段分析写出任务单">第四步：给下一阶段分析写出任务单</a><a class="toc-l3" href="#第五步-写一段合适的结论">第五步：写一段合适的结论</a><a class="toc-l3" href="#r复算附件">R复算附件</a><a class="toc-l2" href="#练习-先作答-再展开答案">练习：先作答，再展开答案</a><a class="toc-l3" href="#练习1-辨认数据结构">练习1　辨认数据结构</a><a class="toc-l3" href="#练习2-为什么两个年龄比较方向相反">练习2　为什么两个年龄比较方向相反</a><a class="toc-l3" href="#练习3-手算相关与两个标准误">练习3　手算相关与两个标准误</a><a class="toc-l3" href="#练习4-线性与链接">练习4　线性与链接</a><a class="toc-l3" href="#练习5-交互与参考时间">练习5　交互与参考时间</a><a class="toc-l3" href="#练习6-血铅对比与推断边界">练习6　血铅对比与推断边界</a><a class="toc-l3" href="#练习7-计数-率与来源">练习7　计数、率与来源</a><a class="toc-l3" href="#练习8-缺失的反例与分析说明">练习8　缺失的反例与分析说明</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点-错误-原因与正确做法">易错点：错误、原因与正确做法</a><a class="toc-l2" href="#复习清单与验收">复习清单与验收</a><a class="toc-l2" href="#原书对照与数据附件">原书对照与数据附件</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分 · 数据与问题</div>
+      <h1>第 1 章 纵向数据与聚类数据</h1>
+      <p class="subtitle">理解问题、假设、计算与解释</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>完成本章后，应能独立做到以下十件事：</p>
+<ol>
+<li>根据观测单位、个体标识和测量时间，判断数据是纵向、一般聚类还是多水平数据。</li>
+<li>区分同一个人的变化与不同年龄人群的差异，说明队列差异如何混淆两者。</li>
+<li>指出一项研究的结局类型、设计、独立单位与主要科学问题。</li>
+<li>解释相关性为什么会影响标准误，以及影响方向为何取决于目标量。</li>
+<li>读懂TLC、Muscatine、癫痫和儿童多来源调查四个原书案例。</li>
+<li>区分对参数线性、对时间线性和对均值的非线性链接。</li>
+<li>把治疗组、时间及其交互写成具有明确参数解释的回归模型。</li>
+<li>说明均值模型与协方差模型各自负责什么。</li>
+<li>根据资料范围判断哪些描述能计算、哪些推断还缺少信息。</li>
+<li>为一个纵向问题写出初步分析说明，列出解释的条件和局限。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>需要均值、方差、协方差、相关系数、标准误和简单回归概念；不要求已经会拟合混合模型。</p>
+<p><strong>最小补充</strong>：$E(Y)$是总体平均水平；$\operatorname{Var}(Y)$描述个体观测围绕均值的变异。样本均值的标准误描述“反复抽样时这个估计量会有多不稳定”，不等于观测值的标准差。协方差$\operatorname{Cov}(Y_1,Y_2)$表示两个变量共同偏高或偏低的程度，相关系数则把它标准化为无单位的量。</p>
+<p>若这些概念生疏，先结合本章两时点例子理解；向量与矩阵留到第3章并按需查附录A。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>原书小节</th>
+  <th>本讲内容</th>
+  <th>阅读定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1.1</td>
+  <td>为什么研究随时间的变化</td>
+  <td>从终点事件到疾病过程</td>
+</tr>
+<tr>
+  <td>1.2</td>
+  <td>纵向、聚类、多水平与个体内变化</td>
+  <td>两个教学实验</td>
+</tr>
+<tr>
+  <td>1.3.1–1.3.4</td>
+  <td>四个原书研究案例</td>
+  <td>数据结构、问题、解释边界</td>
+</tr>
+<tr>
+  <td>1.4</td>
+  <td>相关反应的回归框架</td>
+  <td>线性、链接、交互、协方差</td>
+</tr>
+<tr>
+  <td>1.5</td>
+  <td>全书结构</td>
+  <td>后续章节解决什么</td>
+</tr>
+<tr>
+  <td>1.6</td>
+  <td>延伸阅读</td>
+  <td>基础知识的补足方向</td>
+</tr>
+</tbody>
+</table></div>
+<p>本章学习材料依据原书第1章，纸书第1–18页。<strong>作者观点</strong>为原书思想的转述；标“教学补充”的推导、构造场景与分析模板用于帮助理解。全章的数值案例均明确标注来源。</p>
+<hr />
+<h2 id="1-1-从-发生了什么-走向-怎样变化">1.1 从“发生了什么”走向“怎样变化”</h2>
+<h3 id="为什么只研究事件终点还不够">为什么只研究事件终点还不够</h3>
+<p><strong>作者观点（转述）</strong>：早期生物医学研究常关注死亡、发病及其时间；随着研究问题发展，血压、疾病严重程度等特征随时间的水平与变化也成为重要对象。纵向分析在应用与理论之间的任务，是让研究者能直接描述这些变化，并分析哪些因素与变化有关。</p>
+<p>假设一种治疗能降低随访末次的疾病评分。这个结论仍未回答：是否在第一周就起效？是否随后回升？是否只有一部分患者持续改善？改善与基线状态是否相关？这些问题需要多个时点的信息；只保留终末一次观测，会把过程压缩成一个终点。</p>
+<p><strong>教学补充</strong>：纵向资料与生存资料常在同一研究中同时存在，但目标不同。连续访视的评分轨迹和首次复发时间并不互相替代。一个分析能很好描述评分变化，也不能自动回答治疗是否延缓复发。</p>
+<h3 id="两条贯穿全书的线">两条贯穿全书的线</h3>
+<p>第一条是<strong>均值怎样变化</strong>：总体平均水平随时间的形状、治疗是否改变形状、协变量是否影响变化。</p>
+<p>第二条是<strong>观测怎样相关</strong>：同一个人的多次测量共享了哪些因素，间隔远近是否改变相关，个体间是否有不同轨迹。相关性既是分析上的挑战，也可能让个体内比较更精确。</p>
+<p>本章先建立判断框架。后续第2章正式展开相关与精度，第3–10章把这一框架用于连续结局，第11–16章推广到离散结局。</p>
+<h2 id="1-2-纵向数据-聚类数据与变化的对象">1.2 纵向数据、聚类数据与变化的对象</h2>
+<h3 id="1-2-1-什么使一份资料成为纵向资料">1.2.1 什么使一份资料成为纵向资料</h3>
+<p><strong>作者观点（转述）</strong>：纵向研究的核心是对同一个体随时间重复测量，因此能直接研究个体内变化。纵向数据具有聚类结构，也具有自然的时间次序。</p>
+<p>用$Y_{ij}$表示第$i$个人在第$j$次测量的结局。这里$i$不是一个无关紧要的编号，而是指出“哪些观测属于同一个人”。$t_{ij}$表示实际时间；不同人的测量次数和时间可以不同，不能仅凭“第3次访视”假定发生在相同研究时间。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数据情形</th>
+  <th>群是什么</th>
+  <th>群内索引是什么</th>
+  <th>是否纵向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>患者在0、1、4、6周测血铅</td>
+  <td>儿童</td>
+  <td>随访时间</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>每名儿童同一时期被家长和教师评价</td>
+  <td>儿童</td>
+  <td>报告来源</td>
+  <td>否，但有聚类</td>
+</tr>
+<tr>
+  <td>学校被随机分组，学生各测一次</td>
+  <td>学校</td>
+  <td>学生</td>
+  <td>否，但有聚类</td>
+</tr>
+<tr>
+  <td>多中心患者反复随访</td>
+  <td>中心及中心内患者</td>
+  <td>患者、时间两层</td>
+  <td>是，且可有多水平结构</td>
+</tr>
+</tbody>
+</table></div>
+<p>“聚类”在这里指共同归属引起的依赖，不是用聚类算法将样本分组。重复测量也不必都是时间重复：不同仪器、不同来源可以产生非纵向的相关观测。</p>
+<h3 id="1-2-2-为什么横断面年龄差不是个体的成长变化">1.2.2 为什么横断面年龄差不是个体的成长变化</h3>
+<p>原书用女孩体脂随年龄变化说明这一点。比较一组10岁女孩与另一组15岁女孩，可以估计两个人群的平均水平差，却没有直接观察任何一个女孩从10岁到15岁的变化。</p>
+<p><strong>教学补充：把两个目标量写开。</strong> 对同一批人，令$Y_i(10)$与$Y_i(15)$是两个年龄时的体脂百分比，关注：</p>
+<div class="formula">$$\Delta_{\mathrm{within}}=E\{Y_i(15)-Y_i(10)\}.$$</div>
+<p>横断面比较的却是：</p>
+<div class="formula">$$\Delta_{\mathrm{cross}}=E(Y\mid A=15)-E(Y\mid A=10).$$</div>
+<p>两个表达式的区别在于第一个把同一个人连接了起来，第二个比较不同人群。出生队列、营养、生活方式与入选机制的不同，都可能使二者不相等。在很强的可比性和结构假设下可建立联系，但横断面资料本身不能验证这些假设。</p>
+<p>设同一队列每个人5年内增加5个百分点，而横断面15岁队列由于其他背景差异，比该队列的15岁水平低8个百分点。个体内变化为$+5$，横断面差却为$5-8=-3$。方向相反无需任何计算错误。</p>
+<p><div class="viz" data-viz id="viz-cohort">
+<div class="viz-head"><p class="viz-title">实验1：个体明明增加，横断面为什么可以下降？</p><p class="viz-sub">教学构造体脂数据。蓝色是同一队列的5名个体；橙色点为独立15岁队列；粗线连接均值。</p></div>
+<div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="cohort-offset">独立15岁队列的水平偏移：<output>-8</output> 个百分点</label><input id="cohort-offset" type="range" min="-12" max="8" step="1" value="-8"></div></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><div class="viz-legend"><span class="item"><span class="swatch" style="background:var(--series-1)"></span>蓝色实线：同一队列</span><span class="item"><span class="swatch" style="background:var(--series-2)"></span>橙色虚线：横断面均值比较</span></div></div></div>
+</p>
+<p>先把偏移调成0：两个均值差恰好相同，仍不能证明任何横断面研究都具有相同解释。再调到$-8$：蓝色每条轨迹不动，横断面差变成负值。改变的是队列组成，个体的增长规律没有改变。</p>
+<h3 id="1-2-3-自身作对照消除了什么-没消除什么">1.2.3 自身作对照消除了什么，没消除什么</h3>
+<p><strong>教学补充</strong>：可以用最简单的分解说明配对的价值：</p>
+<div class="formula">$$Y_{i0}=\alpha_i+\epsilon_{i0},\qquad Y_{i1}=\alpha_i+\delta+\epsilon_{i1}.$$</div>
+<p>相减得到：</p>
+<div class="formula">$$D_i=Y_{i1}-Y_{i0}=\delta+\epsilon_{i1}-\epsilon_{i0}.$$</div>
+<p>稳定、加性地作用于两个时点的个体水平$\alpha_i$被抵消。因此原书说配对比较可以摆脱个体间水平差异的干扰，直观依据就是这个抵消。</p>
+<p>但若个体差异表现为不同斜率，或存在随时间改变的混杂、测量误差、选择性退出，差分并不会自动消除它们。纵向设计提供研究变化的必要信息，不自动保证“年龄的纯因果效应”或“治疗有效”。</p>
+<p>两个时点的平均变化可估计为$\bar D=\sum_iD_i/n$，其标准误是$s_D/\sqrt n$。配对$t$推断要求个体间独立；小样本精确的$t$分布结论还需要差值近似正态。它要求考察的是差值分布，而非简单地要求两次原始结局分别正态。对两个独立样本使用配对检验也没有依据。</p>
+<h3 id="1-2-4-相关性为什么影响分析">1.2.4 相关性为什么影响分析</h3>
+<p>同一人多次观测常共享遗传、环境、基线疾病等影响，因此往往一起偏高或偏低。正相关很常见，但不是任何数据都必须正相关；分析相关应结合均值结构、时间间隔和研究机制。</p>
+<p><strong>教学补充：同一个相关系数，对不同目标产生相反影响。</strong> 假设有$n$个独立个体，每人测两次；两个时点方差均为$\sigma^2$，同一人的两次测量相关为$\rho$。不同个体互相独立。</p>
+<p>由$\operatorname{Var}(U\pm V)=\operatorname{Var}(U)+\operatorname{Var}(V)\pm2\operatorname{Cov}(U,V)$，有：</p>
+<div class="formula">$$\operatorname{Var}\left\{\frac{1}{2n}\sum_{i=1}^{n}(Y_{i0}+Y_{i1})\right\}=\frac{\sigma^2(1+\rho)}{2n},$$</div>
+<div class="formula">$$\operatorname{Var}\left\{\frac{1}{n}\sum_{i=1}^{n}(Y_{i1}-Y_{i0})\right\}=\frac{2\sigma^2(1-\rho)}{n}.$$</div>
+<p>第一式估计两个时点总体均值的平均，正相关使两次测量的新增信息减少。第二式估计平均变化，正相关帮助抵消个体共同水平，反而使差值更稳定。两式成立不需要正态分布，只需要上述二阶矩与独立性条件；正态近似或$t$分布是在进一步构造区间时才涉及。</p>
+<p><div class="viz" data-viz id="viz-correlation"><div class="viz-head"><p class="viz-title">实验2：忽略相关，标准误一定变小吗？</p><p class="viz-sub">教学构造：25个独立个体、每人2次、每时点SD=5。只改变群内相关，比较两个不同目标量。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="correlation-rho">相关系数 ρ = <output>0.60</output></label><input id="correlation-rho" type="range" min="0" max="0.95" step="0.01" value="0.6"></div></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><div class="viz-legend"><span class="item"><span class="swatch" style="background:var(--series-1)"></span>蓝色实线：总体均值的SE</span><span class="item"><span class="swatch" style="background:var(--series-2)"></span>橙色虚线：平均变化的SE</span></div></div></div>
+</p>
+<p>取$n=25,\sigma=5,\rho=0.6$，协方差为$0.6\times25=15$。总体均值方差为$25\times1.6/50=0.8$；平均变化方差为$50\times0.4/25=0.8$，两者的SE均为$\sqrt{0.8}=0.8944$。如果错误地设$\rho=0$，会分别得到0.7071与1.4142：一个偏小，一个偏大。</p>
+<p>这个例子比较的是给定统计量的正确抽样方差和错误独立假设下的方差，不意味着任意回归软件的误设结果都恰好等于这些数。</p>
+<h3 id="1-2-5-400行数据-不等于-400个独立单位">1.2.5 “400行数据”不等于“400个独立单位”</h3>
+<p>在等群大小$m$、共同边际方差$\sigma^2$、群内任意两观测具有相同相关$\rho$、群间独立的条件下，合并总体均值的方差是：</p>
+<div class="formula">$$\operatorname{Var}(\bar Y)=\frac{\sigma^2}{nm}\{1+(m-1)\rho\}.$$</div>
+<p><strong>教学补充</strong>：推导时，$nm$个方差项贡献$nm\sigma^2$；$n$个群内共有$nm(m-1)$个有序协方差项，贡献$nm(m-1)\rho\sigma^2$；最后除以$(nm)^2$。相对同样行数的独立观测，方差倍数为设计效应$1+(m-1)\rho$。</p>
+<p>例如100人每人4次，$\rho=0.6$，对这个合并均值的设计效应为2.8，对应独立观测有效数为$400/2.8=142.86$。<strong>这个有效数属于特定目标和相关结构，不是所有纵向分析通用的样本量。</strong> 估计斜率、变化之差或采用不同时间设计时，应重新求目标对比的方差。</p>
+<p>随机化单位也须另外说明。个人随机治疗的重复测量中，随机化单位是人；整群随机试验中，随机化单位是群。把所有访视行数当作独立随机化次数，会造成错误的精度直觉。</p>
+<h2 id="1-3-四个原书案例-先认清问题-再谈模型">1.3 四个原书案例：先认清问题，再谈模型</h2>
+<h3 id="1-3-1-tlc试验-治疗是否改变血铅的变化过程">1.3.1 TLC试验：治疗是否改变血铅的变化过程</h3>
+<p><strong>原书案例</strong>：TLC是一项succimer与安慰剂比较的随机试验。入组儿童12–33个月，确认血铅水平20–44 μg/dL。本章关注基线、第1、4、6周的血铅；原研究还有更长随访，不能把本章的四个时点当作整个试验的所有信息。这些是历史研究的入选条件，不用于说明现行临床标准。</p>
+<p>结局为连续型；群为儿童；群内观测按时间排序；治疗组是个体层变量，时间是观测层变量。问题是治疗是否改变了平均轨迹，特别是初期下降和随后回升，而不仅是某一周均值是否不同。</p>
+<p>原书表1.2取自100名儿童的随机子样本，均值如下；括号为各时点的<strong>观测标准差</strong>，不是均值标准误。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组别</th>
+  <th style="text-align:right">基线</th>
+  <th style="text-align:right">第1周</th>
+  <th style="text-align:right">第4周</th>
+  <th style="text-align:right">第6周</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Succimer</td>
+  <td style="text-align:right">26.5（5.0）</td>
+  <td style="text-align:right">13.5（7.7）</td>
+  <td style="text-align:right">15.5（7.8）</td>
+  <td style="text-align:right">20.8（9.2）</td>
+</tr>
+<tr>
+  <td>安慰剂</td>
+  <td style="text-align:right">26.3（5.0）</td>
+  <td style="text-align:right">24.7（5.5）</td>
+  <td style="text-align:right">24.1（5.8）</td>
+  <td style="text-align:right">23.6（5.6）</td>
+</tr>
+</tbody>
+</table></div>
+<p>单位均为μg/dL。另有表1.1的10名示例儿童，目的是显示个体资料的形状；它们不是表1.2汇总数的全部来源。</p>
+<p><div class="viz" data-viz id="viz-tlc"><div class="viz-head"><p class="viz-title">实验3：平均水平、个体轨迹、组间差与变化之差</p><p class="viz-sub">原书表1.1、1.2，纸书第6页。汇总来自100人子样本；个体曲线仅为另列的10名示例。线段连接观测时点。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="tlc-mode">观察对象</label><select id="tlc-mode"><option value="mean">表1.2：组均值</option><option value="change">表1.2：相对基线的均值变化</option><option value="gap">表1.2：每周S−P均值差</option><option value="changegap">表1.2：两组变化之差</option><option value="individual">表1.1：10名儿童的个体轨迹</option></select></div><div class="ctl"><label for="tlc-week">查看第 <output>1</output> 周</label><input id="tlc-week" type="range" min="0" max="3" step="1" value="1"></div></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><div class="viz-legend"><span class="item"><span class="swatch" style="background:var(--series-1)"></span>蓝色：Succimer（S）或所选差值</span><span class="item"><span class="swatch" style="background:var(--series-2)"></span>橙色：安慰剂（P）</span></div></div></div>
+</p>
+<p>先看组均值：两组基线接近，S组第一周明显下降，其后回升；P组变化较平缓。<strong>作者解释（转述）</strong>：回升与骨及组织中储存的铅重新动员、建立新的平衡相联系。图形展示的是结果模式，本章的均值表本身并不能独立验证这一生物机制。</p>
+<p>再切换到个体轨迹：即使同属S组，下降幅度和后续水平也不同。总体均值不能代替某个儿童的预测；选择10条示例线也不能代表总体全部异质性。</p>
+<p>这里时间为0、1、4、6，间隔分别1、3、2周。按访视序号1、2、3、4等距画线会歪曲“每周变化速度”，图中使用实际周数。</p>
+<h3 id="1-3-2-muscatine研究-二分类轨迹与缺失模式">1.3.2 Muscatine研究：二分类轨迹与缺失模式</h3>
+<p><strong>原书案例</strong>：研究在1977–1981年每两年测量儿童身高、体重，按年龄及性别特异参照分类为肥胖或非肥胖。共4856名儿童，五个入组年龄队列。问题之一是肥胖比例是否随年龄变化，以及男孩和女孩的模式是否相同。这是观察性随访，不能依靠随机化保证性别等比较组可比。</p>
+<p>令$Y_{ij}=1$表示按研究定义被分类为肥胖，$0$表示非肥胖。三个时点的完整二分类序列有$2^3=8$种。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>序列（1977、1979、1981）</th>
+  <th>含义</th>
+  <th>与“平均比例”相比多提供什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>000</td>
+  <td>三次均非肥胖</td>
+  <td>持续未发生</td>
+</tr>
+<tr>
+  <td>111</td>
+  <td>三次均肥胖</td>
+  <td>持续状态</td>
+</tr>
+<tr>
+  <td>001</td>
+  <td>最后一次变为肥胖</td>
+  <td>发生时序</td>
+</tr>
+<tr>
+  <td>101</td>
+  <td>肥胖→非肥胖→肥胖</td>
+  <td>反复变化</td>
+</tr>
+<tr>
+  <td>1*0</td>
+  <td>中间一次缺失</td>
+  <td>已知起末状态，中间轨迹未知</td>
+</tr>
+<tr>
+  <td>**1</td>
+  <td>仅最后一次观测为肥胖</td>
+  <td>前两次状态未知，不能填成0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教学补充</strong>：在同一批完整随访者中，即使每个时点的肥胖比例都为20%，也可能一直是相同的20%肥胖，或不同儿童不断进入和离开该状态。边际比例描述总体负担，转移和持续性描述个体过程，两者不能互相恢复。</p>
+<p>原书表1.3把缺失记为<code>*</code>以整理模式。这不表示“缺失”在科学上成为肥胖的第三种状态；缺失的结局仍然未知，不能在二分类模型里直接编码成另一种真实健康状态。</p>
+<p>还要注意分母：原书文字说全研究三次完整资料不足40%；表1.3只列入组7–9岁队列。该表的完整者为男孩225、女孩235，共460人；将该表所有模式计数相加为1014人，完整比例为45.36%。<strong>全研究与单个年龄队列的分母不同，两项比例不能混用。</strong> 不能据该表把全研究完整比例改写为45.36%。</p>
+<p>缺失的问题不仅是少了多少信息，还包括少掉的是谁。因转学、健康状况或其他原因未参加后续测量，可能改变可观测人群组成。第17–18章会讨论何种假设允许有效推断，当前应先保留缺失标志、访视历史和原因。</p>
+<h3 id="1-3-3-癫痫试验-计数不能脱离观察时长">1.3.3 癫痫试验：计数不能脱离观察时长</h3>
+<p><strong>原书案例</strong>：59名患者被随机分配至progabide或安慰剂，作为原有治疗的辅助。基线记录前8周发作次数，随机化后四次访视分别记录此前2周的发作次数。研究目标是比较两组平均发作率的变化。</p>
+<p>这里原始结局是非负整数计数，书中表1.4为便于比较报告<strong>每周平均发作率</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组别</th>
+  <th style="text-align:right">基线</th>
+  <th style="text-align:right">第2周</th>
+  <th style="text-align:right">第4周</th>
+  <th style="text-align:right">第6周</th>
+  <th style="text-align:right">第8周</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Progabide</td>
+  <td style="text-align:right">3.96</td>
+  <td style="text-align:right">4.29</td>
+  <td style="text-align:right">4.21</td>
+  <td style="text-align:right">4.06</td>
+  <td style="text-align:right">3.37</td>
+</tr>
+<tr>
+  <td>安慰剂</td>
+  <td style="text-align:right">3.85</td>
+  <td style="text-align:right">4.68</td>
+  <td style="text-align:right">4.14</td>
+  <td style="text-align:right">4.39</td>
+  <td style="text-align:right">4.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教学补充</strong>：一个人8周内16次和另一个人2周内16次，计数相同，但发生率分别为2和8次/周。基线观察窗长8周，随访窗长2周，直接比较原始次数会把观察时长差异误当作病情变化。</p>
+<p>若$C_{ij}$是观察$e_{ij}$周得到的计数，$\lambda_{ij}$是每周发生率，则均值关系为：</p>
+<div class="formula">$$E(C_{ij}\mid X)=e_{ij}\lambda_{ij},\qquad \log E(C_{ij}\mid X)=\log e_{ij}+\log\lambda_{ij}.$$</div>
+<p>当$\log\lambda_{ij}=X_{ij}^{T}\beta$时，$\log e_{ij}$作为已知、系数固定为1的偏置项（offset）。这首先是均值与单位的关系；若进一步采用Poisson分布，还额外假定在所给条件下方差等于均值。重复计数的相关和过离散仍须另外处理。</p>
+<p>这些内容是后续GLM、GEE与GLMM章节的预备，不表示只加一个offset就完成了本试验分析。书中表里的标准差属于每周率，也不能直接当作原始计数的方差去检验Poisson假设。</p>
+<h3 id="1-3-4-connecticut儿童调查-有相关-却没有时间轨迹">1.3.4 Connecticut儿童调查：有相关，却没有时间轨迹</h3>
+<p><strong>原书案例</strong>：两项儿童调查从家长和教师获得儿童情绪与行为评价。量表可以按既定切点分组，但量表分类不等同于精神障碍诊断。两个来源描述的情境不同，分歧也未必都是随机误差。</p>
+<p>对同一名儿童，家长与教师报告可能相关，因此儿童是群；群内索引是<strong>来源</strong>，不能把“家长”编码为时间0、“教师”编码为时间1后解释成病情变化。</p>
+<p>主要问题是哪些儿童特征与结局有关，以及这种关系是否随报告来源不同。若研究来源差异，模型可以包含来源及其与协变量的交互，同时考虑同一儿童两个报告的依赖。</p>
+<p>原书表1.5中家长报告2501份，教师报告1428份。分母不同，因此“家长16%、教师19%”不是相同儿童群体中的配对风险差，也不能据此重建2×2配对表。需要儿童标识、两个来源的联合结果及报告缺失信息，才能研究同一儿童的来源一致性。</p>
+<h3 id="四例共同的分析起点">四例共同的分析起点</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>案例</th>
+  <th>结局类型</th>
+  <th>设计</th>
+  <th>群内索引</th>
+  <th>首要问题</th>
+  <th>首要陷阱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TLC</td>
+  <td>连续</td>
+  <td>个体随机试验</td>
+  <td>时间</td>
+  <td>治疗是否改变轨迹</td>
+  <td>一条直线掩盖早期下降与回升</td>
+</tr>
+<tr>
+  <td>Muscatine</td>
+  <td>二分类</td>
+  <td>观察性随访</td>
+  <td>时间</td>
+  <td>肥胖比例及变化模式</td>
+  <td>把缺失当成非肥胖或无视队列差异</td>
+</tr>
+<tr>
+  <td>癫痫</td>
+  <td>计数</td>
+  <td>个体随机试验</td>
+  <td>时间/观察窗</td>
+  <td>发作率变化是否不同</td>
+  <td>忽略8周与2周观察时长</td>
+</tr>
+<tr>
+  <td>儿童调查</td>
+  <td>量表或阈值分类</td>
+  <td>横断面、多来源</td>
+  <td>报告来源</td>
+  <td>协变量作用是否随来源不同</td>
+  <td>把来源差异当作时间变化</td>
+</tr>
+</tbody>
+</table></div>
+<p>共同点是相关反应；区别是科学问题、结局支持集和群内索引。这些区别决定均值的尺度和参数解释，不能仅凭“相关数据”四个字选定一个程序。</p>
+<h2 id="1-4-相关反应的回归模型-统一语言与解释边界">1.4 相关反应的回归模型：统一语言与解释边界</h2>
+<h3 id="1-4-1-回归不只指连续结局的直线">1.4.1 回归不只指连续结局的直线</h3>
+<p><strong>作者观点（转述）</strong>：广义地说，回归模型描述反应均值如何依赖协变量。本书通过两个推广处理纵向数据：让结局从连续扩展到二分类、计数等类型，让观测从独立扩展到相关。</p>
+<p><strong>教学补充</strong>：用一个框架表达：</p>
+<div class="formula">$$g(\mu_{ij})=X_{ij}^{T}\beta,\qquad \mu_{ij}=E(Y_{ij}\mid X).$$</div>
+<p>$g$是链接函数，$X_{ij}$含已知的协变量与其变换，$\beta$是待估计参数。这个式子目前描述给定协变量的均值；以后引入随机效应时，要重新说明是否还条件于随机效应$b_i$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>结局</th>
+  <th>链接与均值</th>
+  <th>系数的一单位变化如何解释</th>
+  <th>不能自动解决的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>连续</td>
+  <td>恒等：$\mu=X^T\beta$</td>
+  <td>原结局单位的均值差</td>
+  <td>群内相关、异方差、非线性时间趋势</td>
+</tr>
+<tr>
+  <td>二分类</td>
+  <td>logit：$\log\{p/(1-p)\}=X^T\beta$</td>
+  <td>其他项相同时，$\exp(\beta_k)$为优势比</td>
+  <td>优势比不等于风险比；边际与条件含义仍待说明</td>
+</tr>
+<tr>
+  <td>计数</td>
+  <td>对数：$\log\mu=X^T\beta$</td>
+  <td>无交互时，$\exp(\beta_k)$为计数均值比</td>
+  <td>暴露时长、过离散和相关</td>
+</tr>
+</tbody>
+</table></div>
+<p>存在交互或多项式时，单个系数常不再代表全范围恒定效应，必须把相关项合在一起计算对比。</p>
+<p>要分清$\log E(Y\mid X)$与$E(\log Y\mid X)$。前者是先求均值再取对数，后者是对变换后的观测求均值；由于对数非线性，两者一般不同。计数为0时也可以有合法的Poisson均值模型，无需先对每个0加常数再取对数。</p>
+<h3 id="1-4-2-线性-究竟线性在哪里">1.4.2 “线性”究竟线性在哪里</h3>
+<p>原书在纸书第14页列出以下均值模型，均未编号：</p>
+<div class="formula">$$E(Y\mid X)=\beta_1+\beta_2X,$$</div>
+<div class="formula">$$E(Y\mid X)=\beta_1+\beta_2\log X\quad(X&gt;0),$$</div>
+<div class="formula">$$E(Y\mid X)=\beta_1+\beta_2X+\beta_3X^2.$$</div>
+<p>它们的已知设计列分别是$(1,X)$、$(1,\log X)$和$(1,X,X^2)$，都是<strong>参数的线性组合</strong>。第三个随$X$呈曲线，不妨碍它是线性回归模型。</p>
+<p>原书对照的两种均值形式为：</p>
+<div class="formula">$$E(Y\mid X)=\beta_1+e^{\beta_2X},\qquad E(Y\mid X)=\frac{\beta_1}{1+\beta_2e^{-\beta_3X}}.$$</div>
+<p>参数出现在指数或分母中，不能按当前参数化把均值写成已知设计列乘以参数向量。这属于本书不重点讨论的对参数本质非线性均值模型。</p>
+<p><strong>教学补充</strong>：Poisson模型中的$\mu=e^{X^T\beta}$在均值尺度也不是参数线性的，但$\log\mu$是参数线性的；因此仍属于广义线性模型框架。判断时要先说清是哪个尺度，而不是看到指数就一概判为“本书不讨论”。</p>
+<p>二次时间模型的局部斜率为$\beta_1+2\beta_2t$（此处截距另记为$\beta_0$），会随时间变化。把二次项系数独自解释成“每周变化量”也不对。参数线性不等于效应恒定。</p>
+<h3 id="1-4-3-治疗-时间与交互-让参数对应科学问题">1.4.3 治疗、时间与交互：让参数对应科学问题</h3>
+<p><strong>教学补充：构造一个解释用模型，未对TLC拟合。</strong> 令$G_i=1$为治疗组，0为对照；$t=0$为基线：</p>
+<div class="formula">$$\mu_i(t)=\beta_0+\beta_1t+\beta_2G_i+\beta_3G_it.$$</div>
+<p>逐组代入比背系数名称更可靠：</p>
+<div class="formula">$$\mu_P(t)=\beta_0+\beta_1t,$$</div>
+<div class="formula">$$\mu_S(t)=(\beta_0+\beta_2)+(\beta_1+\beta_3)t.$$</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数或组合</th>
+  <th>在这一参数化下的解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\beta_0$</td>
+  <td>对照组基线均值</td>
+</tr>
+<tr>
+  <td>$\beta_1$</td>
+  <td>对照组每单位时间的均值变化</td>
+</tr>
+<tr>
+  <td>$\beta_2$</td>
+  <td>基线时治疗组减对照组的均值差</td>
+</tr>
+<tr>
+  <td>$\beta_3$</td>
+  <td>两组斜率之差</td>
+</tr>
+<tr>
+  <td>$\beta_2+\beta_3t$</td>
+  <td>时间$t$时组间均值差</td>
+</tr>
+<tr>
+  <td>$\beta_3(t_b-t_a)$</td>
+  <td>两组从$t_a$到$t_b$的变化之差</td>
+</tr>
+</tbody>
+</table></div>
+<p>于是$H_0:\beta_3=0$表示两组变化速率相同，而非两组所有时点均值相同。若$\beta_2\ne0$，两条线可以平行但始终分离；两组完全重合还要求$\beta_2=0$。</p>
+<p><div class="viz" data-viz id="viz-interaction"><div class="viz-head"><p class="viz-title">实验4：平行、重合、变化速率不同，各对应什么假设？</p><p class="viz-sub">教学构造：β₀=26，β₁=−0.4。滑块改变β₃；下拉框改变基线差β₂。本模型不是TLC拟合结果。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="model-b3">斜率差 β₃ = <output>-1.5</output></label><input id="model-b3" type="range" min="-2" max="1.5" step="0.1" value="-1.5"></div><div class="ctl"><label for="model-b2">基线差 β₂</label><select id="model-b2"><option value="0.2">+0.2</option><option value="0">0</option><option value="3">+3</option><option value="-3">−3</option></select></div></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><div class="viz-legend"><span class="item"><span class="swatch" style="background:var(--series-1)"></span>蓝色实线：教学治疗组S</span><span class="item"><span class="swatch" style="background:var(--series-2)"></span>橙色虚线：教学对照组P</span></div></div></div>
+</p>
+<p>先令$\beta_3=0,\beta_2=3$，观察平行但不重合。再令两者均为0，观察重合。最后改变$\beta_3$：第6周组间差随斜率差变化，但并不等于斜率差本身。</p>
+<p><strong>时间中心化</strong>：若改用$u=t-6$，原模型成为：</p>
+<div class="formula">$$\mu_i(u)=(\beta_0+6\beta_1)+\beta_1u+(\beta_2+6\beta_3)G_i+\beta_3G_iu.$$</div>
+<p>曲线没有改变，但新的治疗主效应变成第6周组间差。主效应的解释依赖时间零点和其他变量的参考值，不是一个脱离编码的“总体治疗效果”。</p>
+<p>TLC的先降后升不能被这一个恒定斜率模型充分描述。后续可以用时间类别的反应剖面，或合适的分段与曲线。表达简单不是牺牲科学问题的理由。</p>
+<h3 id="1-4-4-只有均值方程-分析仍不完整">1.4.4 只有均值方程，分析仍不完整</h3>
+<p>令$Y_i=(Y_{i1},\ldots,Y_{im_i})^T$，均值向量为$\mu_i$，协方差矩阵为$\Sigma_i$。写出$\mu_i=X_i\beta$并没有同时指定$\Sigma_i$。</p>
+<p><strong>教学补充</strong>：$\Sigma_i$的对角线是各时点方差，非对角线是同一个体不同时点的协方差。即使两个模型给出相同均值，它们也可能给出不同的标准误与估计权重。不同个体之间是否独立也要说明；患者共同归属于中心时，应考虑是否还有更高层依赖。</p>
+<p>连续结局的一般最小二乘思路通常以$\sigma^2I$作独立同方差设定。纵向模型则可以允许随时间不同的方差及群内相关。第7章处理协方差建模，第8章讨论随机效应如何产生这种结构，第13章再区分工作相关与稳健方差。</p>
+<p>不是每个方法都要求完整地指定联合分布；但每种方法都必须说明如何处理依赖、用什么条件支持标准误，以及独立群的数量是否足以支持所用近似。</p>
+<h3 id="1-4-5-anova-回归与因果解释">1.4.5 ANOVA、回归与因果解释</h3>
+<p><strong>作者观点（转述）</strong>：ANOVA与线性回归的历史来源不同，但前者可以放在一般回归框架内理解。本书重在更一般的相关反应回归，不将重复测量ANOVA与MANOVA当作互不相干的方法体系。</p>
+<p><strong>教学补充</strong>：两组均值模型可写为$\mu=\beta_0+\beta_1G$；加入多个时间指示变量，就是均值剖面的回归表示。分类变量并不会使模型脱离回归，连续时间也不强迫模型只能是一条直线。</p>
+<p>但“可用同一回归语言”不等于观察性研究和随机试验具有相同因果识别条件。协变量调整不能自动消除未测量混杂；随机化后选择性缺失也可能破坏直接比较。原书强调回归主要用于描述可辨识的均值变化模式，因此读到“解释变化”时，应分清统计描述、关联与机制或因果结论。</p>
+<h2 id="1-5-全书的组织-本章之后怎样深入">1.5 全书的组织：本章之后怎样深入</h2>
+<p>第1–2章先解决“什么数据、什么变化、什么相关”；第3–10章处理连续结局，从总体模型、估计与推断，到均值、协方差、混合效应、个体固定效应与诊断；第11–16章处理离散结局，区分边际与条件目标；第17–18章专门处理缺失与退出；第19–22章讨论平滑、设计效能、相关设计与多水平模型。</p>
+<p><strong>作者观点（转述）</strong>：对离散纵向数据，模型之间的差异不仅是如何计算，也涉及推断目标。因此要先保证参数对应科学问题，再比较模型。</p>
+<p><strong>教学补充：本章建立的三条检查链。</strong></p>
+<ol>
+<li>从研究问题到参数：你要的是某周差异、整个剖面、变化速率，还是个体预测？</li>
+<li>从研究结构到方差：独立单位是谁，同一单位里有哪些相关，标准误反映了什么？</li>
+<li>从观测数据到结论：谁被观测到、谁缺失，描述的范围能否扩展到目标人群？</li>
+</ol>
+<p>如果后续某个方法看起来只是一个新程序，应先把它放回这三条链，看它具体解决哪一个环节。</p>
+<h2 id="1-6-延伸阅读-补基础时该补什么">1.6 延伸阅读：补基础时该补什么</h2>
+<p>原书推荐以基础统计与回归为先修，列出Pagano与Gauvreau、Altman的入门著作，以及Kleinbaum等、Gelman与Hill、Neter等的回归教材。这里保留的是原书的阅读方向，并未把这些书的内容作为本章额外依据。</p>
+<p>对统计师而言，现阶段优先补足四项：差值与和的方差、虚拟变量与参考组、交互项的条件解释，以及置信区间与因果解释的区别。若能独立完成本章前五道练习，就可以带着问题继续第2章；不需要把补课变成进入下一章的强制门槛。</p>
+<h2 id="综合案例-把tlc的均值表转成一份有边界的分析说明">综合案例：把TLC的均值表转成一份有边界的分析说明</h2>
+<h3 id="第一步-定义问题与资料范围">第一步：定义问题与资料范围</h3>
+<p><strong>原书数据，教学组织方式</strong>：目标是描述100人子样本的两个治疗组在0、1、4、6周的平均血铅轨迹，并计算各时点组间差及相对基线的变化之差。这里只使用原书表1.2的汇总数，不声称复现原试验全部结果。</p>
+<p>记$\bar Y_{S,t}$和$\bar Y_{P,t}$为两组在$t$周的均值。两个不同的对比为：</p>
+<div class="formula">$$d_t=\bar Y_{S,t}-\bar Y_{P,t},$$</div>
+<div class="formula">$$c_t=(\bar Y_{S,t}-\bar Y_{S,0})-(\bar Y_{P,t}-\bar Y_{P,0})=d_t-d_0.$$</div>
+<p>$d_t$是这一周的组间差，$c_t$是相对基线变化的组间差。除非基线组间差恰好为0，它们不相等。这里把变化差当作描述性对比，并没有断言它一定优于调整基线的模型估计。</p>
+<h3 id="第二步-逐项计算与解释">第二步：逐项计算与解释</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>周</th>
+  <th style="text-align:right">S组均值</th>
+  <th style="text-align:right">P组均值</th>
+  <th style="text-align:right">S组变化</th>
+  <th style="text-align:right">P组变化</th>
+  <th style="text-align:right">$d_t$</th>
+  <th style="text-align:right">$c_t$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td style="text-align:right">26.5</td>
+  <td style="text-align:right">26.3</td>
+  <td style="text-align:right">0.0</td>
+  <td style="text-align:right">0.0</td>
+  <td style="text-align:right">+0.2</td>
+  <td style="text-align:right">0.0</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">13.5</td>
+  <td style="text-align:right">24.7</td>
+  <td style="text-align:right">−13.0</td>
+  <td style="text-align:right">−1.6</td>
+  <td style="text-align:right">−11.2</td>
+  <td style="text-align:right">−11.4</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">15.5</td>
+  <td style="text-align:right">24.1</td>
+  <td style="text-align:right">−11.0</td>
+  <td style="text-align:right">−2.2</td>
+  <td style="text-align:right">−8.6</td>
+  <td style="text-align:right">−8.8</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td style="text-align:right">20.8</td>
+  <td style="text-align:right">23.6</td>
+  <td style="text-align:right">−5.7</td>
+  <td style="text-align:right">−2.7</td>
+  <td style="text-align:right">−2.8</td>
+  <td style="text-align:right">−3.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>全部单位为μg/dL。例如第1周，S组变化$13.5-26.5=-13.0$，P组变化$24.7-26.3=-1.6$，变化之差$-13.0-(-1.6)=-11.4$。负号表示S组相对基线下降更多。</p>
+<p>第1周至第6周，S组均值回升$20.8-13.5=7.3$；但它第6周仍低于自身基线5.7。因此“发生回升”和“仍低于基线”可以同时成立。若只比较0与6周，会漏掉短期强烈下降的过程。</p>
+<h3 id="第三步-说明为什么现在不能给出配对标准误">第三步：说明为什么现在不能给出配对标准误</h3>
+<p>对任一组$g$，假设同一批$n_g$个完整个体在两个时点测量，则：</p>
+<div class="formula">$$\widehat{\operatorname{Var}}(\bar Y_{g,t}-\bar Y_{g,0})=\frac{s_{g,t}^{2}+s_{g,0}^{2}-2s_{g,t0}}{n_g},$$</div>
+<p>其中$s_{g,t0}$代表相应协方差的估计，左侧帽号表示由样本量与样本二阶矩代入得到的方差估计。对于独立的两个治疗组，两组变化差的方差再将两组各自的变化方差相加。</p>
+<p>表1.2提供各时点的标准差，但没有列出同一人的时点间协方差，也未在这张表中给出各组的详细完整观测结构。即使知道各组样本量，仍不能恢复变化标准误。把协方差直接设为0是新加了一个假设，不是从表中读出的事实。</p>
+<p>若时点间观测人群不同，$\bar Y_{g,t}-\bar Y_{g,0}$也未必等于同一批人的平均配对变化；这正是核查缺失和分母的理由。本案例将这些对比限定为汇总表的描述。</p>
+<h3 id="第四步-给下一阶段分析写出任务单">第四步：给下一阶段分析写出任务单</h3>
+<p>完整个体数据到手后，先核对唯一儿童标识、治疗编码、实际时间、单位、重复记录和缺失；用长表保存一行一次测量；同时保留基线及随访测量的配对关系。</p>
+<p>均值方面优先考虑能表示早期下降和随后回升的模型，例如时间类别与治疗交互。协方差方面要处理同一儿童的重复测量，具体结构待第7章比较。还需说明基线如何进入模型、主要对比及其时间、缺失条件、模型诊断和多次比较的解释。</p>
+<p>不能在看过曲线后挑一个差异最大的时点，仍当作预先指定的唯一主要检验；图形探索与正式推断应在报告中明确。</p>
+<h3 id="第五步-写一段合适的结论">第五步：写一段合适的结论</h3>
+<blockquote>
+<p>在原书表1.2的100名儿童子样本汇总中，succimer组均值在第1周下降较大，此后回升；安慰剂组均值较平缓下降。第1周两组相对基线变化之差为−11.4 μg/dL，第6周为−3.0 μg/dL。上述是汇总表的描述性对比；这张表不足以单独给出变化之差的置信区间或P值，也不足以判断长期临床获益。</p>
+</blockquote>
+<p>这段话交代了人群、来源、时间、对比、单位与信息限制。它不把一张均值图扩写成超出资料的结论。</p>
+<h3 id="r复算附件">R复算附件</h3>
+<p><a href="code/chapter-01.R">chapter-01.R</a>及<a href="data/tlc-table-1-2.csv">data目录中的表1.2数据</a>可用于重算上述四行对比。脚本使用基础R，<strong>已实际运行</strong>；同时检查本章相关性例子、教学队列例子与表1.3子队列的完整比例。它没有拟合原研究治疗效应模型。</p>
+<p>下面是摘自附件的计算逻辑，列名<code>mean</code>是表中均值，不是从个体资料重新估计：</p>
+<pre><code class="language-r">s &lt;- a[a$group == &quot;S&quot;, ]
+p &lt;- a[a$group == &quot;P&quot;, ]
+difference &lt;- s$mean - p$mean
+change_difference &lt;- difference - difference[1]
+</code></pre>
+<h2 id="练习-先作答-再展开答案">练习：先作答，再展开答案</h2>
+<p>以下是教学补充练习，围绕本章概念设计，不是原书习题的逐题翻译。</p>
+<h3 id="练习1-辨认数据结构">练习1　辨认数据结构</h3>
+<div class="exercise"><div class="ex-num">1.1　四种“重复”的含义</div><p>①同一儿童在0、1、4、6周测血铅；②同一儿童同一天由家长和教师评价；③20所学校被随机分组，每校抽取30名学生各测一次；④每中心20名患者，每名患者测5次。分别指出群、群内索引、是否纵向以及更高层结构。</p><details><summary>展开答案与解释</summary><p>①群为儿童，索引为时间，是纵向。②群为儿童，索引为报告来源，是横断面聚类。③群为学校，索引为学生，随机化单位为学校；无随访时不是纵向。④测量在患者内、患者在中心内，是纵向多水平数据。识别结构后还需判断群间独立是否合理，不能仅从表格行数决定标准误。</p></details></div>
+
+<h3 id="练习2-为什么两个年龄比较方向相反">练习2　为什么两个年龄比较方向相反</h3>
+<div class="exercise"><div class="ex-num">1.2　个体内变化与队列差异</div><p>教学构造中，10岁队列均值20%，同一批人到15岁变为25%；独立抽取的15岁队列均值17%。计算纵向变化与横断面差，说明是否能从17%推断“成长降低体脂”。</p><details><summary>展开答案与解释</summary><p>同一队列平均变化为25−20=+5个百分点，横断面差为17−20=−3个百分点。不同15岁队列相对原队列的15岁水平低8个百分点，足以使横断面差方向相反。不能据此推断成长降低体脂；两个比较的对象不同，队列差异及选择机制没有被排除。百分比的差应报告“个百分点”，不能直接称相对增加5%。</p></details></div>
+
+<h3 id="练习3-手算相关与两个标准误">练习3　手算相关与两个标准误</h3>
+<div class="exercise"><div class="ex-num">1.3　给结论加上目标量与条件</div><p>有25个独立个体，每人两次测量；两个时点SD均为5，相关系数0.6。计算协方差、两个时点合并均值的SE、平均变化的SE。再用相关为0计算，并评价“忽略相关一定夸大精度”。</p><details><summary>展开答案与解释</summary><p>协方差为0.6×5×5=15。合并均值方差25×1.6/50=0.8，SE=0.8944；平均变化方差2×25×0.4/25=0.8，SE=0.8944。若设相关为0，前者SE=0.7071，后者SE=1.4142。对合并均值，忽略正相关夸大精度；对平均变化，则低估精度。结论仅针对给定统计量、等方差两时点与个体间独立的设定，不能直接推广到任意模型。</p></details></div>
+
+<h3 id="练习4-线性与链接">练习4　线性与链接</h3>
+<div class="exercise"><div class="ex-num">1.4　看清“线性”所处的尺度</div><p>判断下列模型的线性含义：A，E(Y|X)=β₀+β₁X²；B，log E(Y|X)=β₀+β₁X；C，E(Y|X)=β₀+exp(β₁X)。为什么不能把B改读为E(log Y|X)=β₀+β₁X？</p><details><summary>展开答案与解释</summary><p>A的设计列为1和X²，均值对参数线性，曲线可弯。B在对数均值尺度对参数线性，属于广义线性模型的形式。C在当前均值参数化下对参数非线性，与原书的非线性均值例子一致。B是先求均值再取对数，E(log Y|X)是先变换每个观测再求均值，非线性变换一般不与期望交换；计数为0时后者还存在对数未定义的问题。</p></details></div>
+
+<h3 id="练习5-交互与参考时间">练习5　交互与参考时间</h3>
+<div class="exercise"><div class="ex-num">1.5　零交互不等于零治疗差</div><p>教学模型μ=26−0.4t+3G+0×Gt。两组斜率和第6周差分别是多少？将时间改为u=t−6后，治疗主效应是多少？若把Gt系数改为−1.5，新的第6周差与0→6周变化之差是多少？</p><details><summary>展开答案与解释</summary><p>原模型两组斜率均为−0.4，第6周差为3；中心化后治疗主效应仍为3。若交互改为−1.5，对照组斜率−0.4，治疗组斜率−1.9，第6周差为3−1.5×6=−6；0→6周变化之差为−1.5×6=−9。此时以u=t−6编码后的治疗主效应为−6。主效应代表所选时间零点的差，而不是整个研究期间不变的治疗差。</p></details></div>
+
+<h3 id="练习6-血铅对比与推断边界">练习6　血铅对比与推断边界</h3>
+<div class="exercise"><div class="ex-num">1.6　算得出差，不一定算得出SE</div><p>从表1.2计算第4周S−P均值差及相对基线的变化之差。有人把表中SD相加后除以√100，称得到变化之差的SE，错在哪里？</p><details><summary>展开答案与解释</summary><p>均值差15.5−24.1=−8.6 μg/dL；基线差26.5−26.3=0.2，所以变化之差−8.6−0.2=−8.8 μg/dL。SD不能直接相加当作方差；配对变化的方差需要两个时点方差、两者协方差以及各组完整测量的样本结构。100是两个组的子样本总数，也不能不加区分地放进每个组的SE公式。缺少这些信息，不能凭这张表得到该SE。</p></details></div>
+
+<h3 id="练习7-计数-率与来源">练习7　计数、率与来源</h3>
+<div class="exercise"><div class="ex-num">1.7　识别不合适的直接比较</div><p>A：基线8周16次，随访2周8次，是否表示发作率减半？B：家长报告389/2501，教师报告269/1428，是否可直接解释为相同儿童随时间恶化？</p><details><summary>展开答案与解释</summary><p>A：基线2次/周，随访4次/周，发作率反而增加一倍；原始计数减半源于观察窗也改变。建模可考虑计数均值的暴露时长offset，但仍须处理重复相关与分布假设。B：两者是报告来源而不是时间，分母也不同；无法从两个边际比例恢复同一儿童配对变化，更不能解释为恶化。需要儿童层匹配与缺失资料，来源分歧也可能包含情境差异。</p></details></div>
+
+<h3 id="练习8-缺失的反例与分析说明">练习8　缺失的反例与分析说明</h3>
+<div class="exercise"><div class="ex-num">1.8　比例不变，不等于没有个体变化</div><p>教学构造：同样100名儿童在两年里，两个时点都完整观测到20%肥胖。举两种完全不同但边际比例相同的个体过程。若第二次仅80人被观测，其中16人肥胖，能否声称全体比例仍为20%？请写出必须核查的事项。</p><details><summary>展开答案与解释</summary><p>完整数据情形一：同样20名儿童始终肥胖，其他80名始终非肥胖；情形二：原20名全部转为非肥胖，另20名由非肥胖转为肥胖。两个边际比例一样，持续性和转移完全不同。只有80人观测时，16/80=20%是可观测者的比例；全体100人中另20人的状态未知，不能把20%直接推广。应核查哪些人缺失、原因、与已观测状态及协变量的关系、目标人群和支持推断的缺失假设，并考虑替代假设下结论是否改变。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>本章要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>纵向数据</td>
+  <td>longitudinal data</td>
+  <td>同一个体随时间的重复观测</td>
+</tr>
+<tr>
+  <td>重复测量</td>
+  <td>repeated measures</td>
+  <td>可按时间、来源或条件重复，需看具体设计</td>
+</tr>
+<tr>
+  <td>聚类数据</td>
+  <td>clustered data</td>
+  <td>群内单位可能依赖，不是聚类算法的结果</td>
+</tr>
+<tr>
+  <td>群内相关</td>
+  <td>within-cluster correlation</td>
+  <td>同一个群内观测的关联</td>
+</tr>
+<tr>
+  <td>个体内变化</td>
+  <td>within-subject change</td>
+  <td>同一个体两个或多个时点的变化</td>
+</tr>
+<tr>
+  <td>个体间差异</td>
+  <td>between-subject difference</td>
+  <td>不同个体或人群的差异</td>
+</tr>
+<tr>
+  <td>横断面研究</td>
+  <td>cross-sectional study</td>
+  <td>单时期观测不同个体</td>
+</tr>
+<tr>
+  <td>出生队列效应</td>
+  <td>cohort effect</td>
+  <td>不同出生群体背景造成的差异</td>
+</tr>
+<tr>
+  <td>多水平数据</td>
+  <td>multilevel data</td>
+  <td>观测在多个嵌套层次中聚类</td>
+</tr>
+<tr>
+  <td>整群随机试验</td>
+  <td>cluster-randomized trial</td>
+  <td>群而非每个个体接受随机分配</td>
+</tr>
+<tr>
+  <td>反应／结局</td>
+  <td>response / outcome</td>
+  <td>需要建模和解释的变量</td>
+</tr>
+<tr>
+  <td>协变量</td>
+  <td>covariate</td>
+  <td>均值模型中的解释变量，可随时间变化</td>
+</tr>
+<tr>
+  <td>反应剖面</td>
+  <td>response profile</td>
+  <td>按各离散访视时点表示的均值模式</td>
+</tr>
+<tr>
+  <td>链接函数</td>
+  <td>link function</td>
+  <td>将均值映射到线性预测尺度</td>
+</tr>
+<tr>
+  <td>线性预测子</td>
+  <td>linear predictor</td>
+  <td>参数的线性组合$X^T\beta$</td>
+</tr>
+<tr>
+  <td>治疗与时间交互</td>
+  <td>treatment-by-time interaction</td>
+  <td>治疗组差是否随时间改变</td>
+</tr>
+<tr>
+  <td>协方差结构</td>
+  <td>covariance structure</td>
+  <td>各测量方差及两两协方差的组织形式</td>
+</tr>
+<tr>
+  <td>偏置项</td>
+  <td>offset</td>
+  <td>系数固定为1的已知项，如对数暴露时长</td>
+</tr>
+<tr>
+  <td>观察窗／暴露时长</td>
+  <td>observation window / exposure time</td>
+  <td>计数发生的实际时间范围</td>
+</tr>
+<tr>
+  <td>边际均值</td>
+  <td>marginal mean</td>
+  <td>对未条件化的变异来源取平均后的均值；需说清对哪些变量边际化</td>
+</tr>
+<tr>
+  <td>个体条件效应</td>
+  <td>subject-specific effect</td>
+  <td>在特定个体效应等条件下定义的效应</td>
+</tr>
+<tr>
+  <td>退出</td>
+  <td>dropout</td>
+  <td>后续观测中止，常形成单调缺失模式</td>
+</tr>
+<tr>
+  <td>多来源报告</td>
+  <td>multiple-informant reports</td>
+  <td>同一对象由不同报告人提供信息</td>
+</tr>
+<tr>
+  <td>设计效应</td>
+  <td>design effect</td>
+  <td>指定估计量在聚类与独立设定下的方差比</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点-错误-原因与正确做法">易错点：错误、原因与正确做法</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>容易犯的错</th>
+  <th>为什么错</th>
+  <th>正确做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>数据有日期就称纵向</td>
+  <td>不同人各测一次，仍没有同一人的重复轨迹</td>
+  <td>检查ID与重复时间是否连接同一个体</td>
+</tr>
+<tr>
+  <td>用横断面年龄斜率代替成长速度</td>
+  <td>混合了年龄、队列和组成差异</td>
+  <td>明确个体内与个体间目标，必要时分解</td>
+</tr>
+<tr>
+  <td>自身作对照就能消除所有混杂</td>
+  <td>只在特定结构下抵消稳定加性水平</td>
+  <td>列出仍可能存在的时变影响和选择偏差</td>
+</tr>
+<tr>
+  <td>相关性只会使标准误增大</td>
+  <td>差分中的协方差带负号</td>
+  <td>针对所关心的对比推导方差</td>
+</tr>
+<tr>
+  <td>合并行数就是独立样本量</td>
+  <td>群内信息并不独立</td>
+  <td>分清个体、群、随机化单位和观测次数</td>
+</tr>
+<tr>
+  <td>有时间平方项就不是线性模型</td>
+  <td>把参数线性与曲线形状混淆</td>
+  <td>看链接后的均值是否为参数线性组合</td>
+</tr>
+<tr>
+  <td>交互为0就表示完全无治疗差</td>
+  <td>还可能有恒定基线差</td>
+  <td>区分平行、重合与某时点相等</td>
+</tr>
+<tr>
+  <td>每个时点分别显著即可说明轨迹不同</td>
+  <td>单时点检验不直接检验整条变化模式</td>
+  <td>指定交互或目标对比，并考虑检验集合</td>
+</tr>
+<tr>
+  <td>把标准差当均值标准误</td>
+  <td>描述观测变异和估计不确定性混淆</td>
+  <td>写清SD、SE及其对应对象</td>
+</tr>
+<tr>
+  <td>用SD恢复配对SE</td>
+  <td>缺少协方差与配对结构</td>
+  <td>获取个体资料或可靠协方差信息</td>
+</tr>
+<tr>
+  <td>基线次数高说明病情更重</td>
+  <td>观察窗可能更长</td>
+  <td>先核对时间单位与暴露时长</td>
+</tr>
+<tr>
+  <td>只分析完整者一定没有偏差</td>
+  <td>完整者可能不是原人群的可比子集</td>
+  <td>考察缺失原因和假设，开展合适分析</td>
+</tr>
+<tr>
+  <td>报告来源可以当作时间</td>
+  <td>不同情境与时间顺序不同</td>
+  <td>将来源作为有意义的群内因素</td>
+</tr>
+<tr>
+  <td>一个模型能拟合就能作因果解释</td>
+  <td>统计拟合与识别条件不同</td>
+  <td>把设计、混杂和缺失条件写进结论</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习清单与验收">复习清单与验收</h2>
+<p>以下是自检问题，勾选仅为本机阅读标记，不会自动改变学习进度。</p>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能不用软件说明纵向数据的定义及时间顺序的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能给出一个聚类但不纵向的实例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能画出中心、患者、时间的嵌套层次。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么100人×4次不等于400个独立个体。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能分别写出个体内变化与横断面差的目标量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能构造二者方向相反的数值例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明个体差分抵消稳定水平的条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从和与差的方差公式推导两个SE。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明设计效应公式适用的群大小和相关结构。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出TLC四个时间点并解释为何不能等距编码访视序号。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分表1.1的10人示例与表1.2的100人汇总。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出TLC第1、4、6周变化之差并解释负号。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么各时点SD不足以给出配对SE。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明Muscatine完整模式、缺失标记和不同分母的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分边际比例不变与个体状态不变。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把8周与2周计数换算到相同时间单位。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明儿童调查中的来源效应与时间效应有何区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能判断模型在哪个尺度上对参数线性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能逐组代入交互模型，解释斜率差与时间中心化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能分别说明均值模型与协方差模型的职责。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写一段包含人群、对比、时间、单位与局限的结果解释。</li>
+</ul>
+<p><strong>建议验收</strong>：闭卷完成练习2、3、5、6，并为手头一个研究填写“四例共同的分析起点”表。能解释适用条件比只得到数字更重要；可以提交答案获得逐项反馈，也可以直接进入下一章。</p>
+<blockquote>
+<p><strong>下一章：<a href="02-basic-concepts.html">第2章《纵向数据：基本概念》</a></strong>，将正式展开分析目标、纵向设计的优势与局限，以及重复测量相关的来源与后果。章节入口见<a href="index.html#course-map">全书目录</a>。</p>
+</blockquote>
+<h2 id="原书对照与数据附件">原书对照与数据附件</h2>
+<p>原书第1章：<a href="../../books-unavailable.html">本地中英对照</a>；<a href="../../books-unavailable.html">英文PDF</a>。纸书第1–18页对应本地PDF第23–40个物理页，不以HTML文件序号代替原书章号。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>附件</th>
+  <th>来源与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="data/tlc-table-1-1.csv">TLC十人数据</a></td>
+  <td>原书表1.1，纸书第6页；仅作示例轨迹</td>
+</tr>
+<tr>
+  <td><a href="data/tlc-table-1-2.csv">TLC组汇总</a></td>
+  <td>原书表1.2，纸书第6页；均值、SD与描述性对比</td>
+</tr>
+<tr>
+  <td><a href="data/muscatine-table-1-3.csv">Muscatine模式计数</a></td>
+  <td>原书表1.3，纸书第8页；入组7–9岁队列，<code>*</code>表示缺失</td>
+</tr>
+<tr>
+  <td><a href="data/seizures-table-1-4.csv">癫痫每周率汇总</a></td>
+  <td>原书表1.4，纸书第10页；每周率均值与SD</td>
+</tr>
+</tbody>
+</table></div>
+<p>上述四张表已对照PDF页面；均值尺度的线性与非线性例子对照纸书第14页。没有将原研究全部个体数据作为附件，也没有声称复现全书模型。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>00 · 学习路线</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-basic-concepts.html"><span>下一章</span>2 · 纵向数据：基本概念</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

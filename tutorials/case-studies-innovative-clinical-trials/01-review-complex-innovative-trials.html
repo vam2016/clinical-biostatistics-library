@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　复杂创新试验研究进展综述 · 创新临床试验案例</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cases.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CS</span>
+    <span class="brand-text">创新临床试验案例<small>Case Studies in Innovative Clinical Trials — Broglio · Yu (eds., 2024)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">总览与贝叶斯自适应 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-为什么创新-研发经济学与失败率">1.1　为什么创新：研发经济学与失败率</a><a class="toc-l2" href="#1-2-设计创新之一-自适应与贝叶斯自适应">1.2　设计创新之一：自适应与贝叶斯自适应</a><a class="toc-l3" href="#1-2-1-定义与边界">1.2.1　定义与边界</a><a class="toc-l3" href="#1-2-2-贝叶斯范式为什么与自适应天然契合">1.2.2　贝叶斯范式为什么与自适应天然契合</a><a class="toc-l3" href="#1-2-3-案例-dawn-的梗死体积自适应">1.2.3　案例：DAWN 的梗死体积自适应</a><a class="toc-l2" href="#1-3-设计创新之二-主方案">1.3　设计创新之二：主方案</a><a class="toc-l3" href="#1-3-1-三种主方案">1.3.1　三种主方案</a><a class="toc-l3" href="#1-3-2-效率与代价">1.3.2　效率与代价</a><a class="toc-l3" href="#1-3-3-案例-roar-与-recovery">1.3.3　案例：ROAR 与 RECOVERY</a><a class="toc-l2" href="#1-4-终点与分析创新">1.4　终点与分析创新</a><a class="toc-l3" href="#1-4-1-临床获益终点与替代终点">1.4.1　临床获益终点与替代终点</a><a class="toc-l3" href="#1-4-2-新终点-效用评分-层级复合终点-数字终点">1.4.2　新终点：效用评分、层级复合终点、数字终点</a><a class="toc-l3" href="#1-4-3-疾病进展模型-gne-肌病与-mannac">1.4.3　疾病进展模型：GNE 肌病与 ManNAc</a><a class="toc-l2" href="#1-5-真实世界数据与真实世界证据">1.5　真实世界数据与真实世界证据</a><a class="toc-l3" href="#1-5-1-定义与边界">1.5.1　定义与边界</a><a class="toc-l3" href="#1-5-2-rct-的不足与-rwd-的用途">1.5.2　RCT 的不足与 RWD 的用途</a><a class="toc-l3" href="#1-5-3-三个监管案例">1.5.3　三个监管案例</a><a class="toc-l2" href="#1-6-人工智能与机器学习">1.6　人工智能与机器学习</a><a class="toc-l3" href="#1-6-1-为什么此时进入临床试验">1.6.1　为什么此时进入临床试验</a><a class="toc-l3" href="#1-6-2-案例-pfizer-biontech-covid-19-疫苗">1.6.2　案例：Pfizer-BioNTech COVID-19 疫苗</a><a class="toc-l3" href="#1-6-3-教学换算-入组率提升不等于时间缩短">1.6.3　教学换算：入组率提升不等于时间缩短</a><a class="toc-l2" href="#1-7-去中心化与多样性">1.7　去中心化与多样性</a><a class="toc-l3" href="#1-7-1-去中心化临床试验-dct">1.7.1　去中心化临床试验（DCT）</a><a class="toc-l3" href="#1-7-2-多样性">1.7.2　多样性</a><a class="toc-l2" href="#1-8-挑战与机遇">1.8　挑战与机遇</a><a class="toc-l2" href="#1-9-把第-1-章变成一张设计选择表">1.9　把第 1 章变成一张设计选择表</a><a class="toc-l3" href="#图-1-1-共享对照能省多少样本">图 1.1　共享对照能省多少样本？</a><a class="toc-l3" href="#图-1-2-从问题到设计-一张可切换的选择图">图 1.2　从问题到设计：一张可切换的选择图</a><a class="toc-l2" href="#案例精读-dawn-的三次决策">案例精读：DAWN 的三次决策</a><a class="toc-l2" href="#教学补充-三个容易算错的百分比">教学补充：三个容易算错的百分比</a><a class="toc-l3" href="#1-共享对照的节省比例">1. 共享对照的节省比例</a><a class="toc-l3" href="#2-成本降低不能直接相加">2. 成本降低不能直接相加</a><a class="toc-l3" href="#3-入组率提升与招募时间">3. 入组率提升与招募时间</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">总览与贝叶斯自适应</div>
+      <h1>第 1 章　复杂创新试验研究进展综述</h1>
+      <p class="subtitle">创新试验为什么出现：成功率下降、成本上升与范式转变；预测概率、适应性随机化、主方案、RWD/RWE 的设计谱系；全书 16 个案例的四条主线</p>
+    </div>
+
+    <blockquote>
+<p>这一章不提供任何一个完整案例的统计推导，它的作用更像一张<strong>设计选择的地图</strong>：先说清楚为什么传统试验模式不够用了，再把贝叶斯自适应、主方案、替代终点、真实世界证据、AI/ML、去中心化与多样性逐条摆出来，最后讨论创新落地时会遇到什么。读它时不要背名词，而要不断问：<strong>这个方法想省下什么？它把风险转移到了哪里？</strong></p>
+<p>原书这一章由 Kristine Broglio 与 Binbing Yu 撰写（印刷 1–18）。它是全书唯一的一章综述；后面的 15 章才是具体案例。本讲把综述里提到的案例按「问题—设计—代价—对应章节」重新排了一遍，方便你从第 1 章直接跳到最需要的那一章。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>用研发成本、成功率和适应证难度三条线解释「为什么会出现创新试验设计」；</li>
+<li>说出自适应设计与贝叶斯自适应设计的区别，以及贝叶斯范式为什么适合期中决策；</li>
+<li>区分篮式、平台、伞式三种主方案，并说出各自共享什么、可能破坏什么；</li>
+<li>说出主方案在样本量、时间、成本上的效率来源，以及共享对照带来的多重性与非同期对照问题；</li>
+<li>区分临床获益终点、替代终点、效用评分与层级复合终点，并说出各自的适用条件；</li>
+<li>说出疾病进展模型为什么能在进展缓慢、绝对变化小的疾病中提高效能；</li>
+<li>说出 RWD 与 RWE 的定义差别，以及 RCT、PCT、RWE 三种证据来源的互补关系；</li>
+<li>说出 AI/ML 在药物研发与临床试验中的典型用途，以及「入组率提升」与「招募时间缩短」的换算差别；</li>
+<li>说出去中心化试验的适用与不适用场景，以及多样性不足的监管后果；</li>
+<li>说出创新落地的五类挑战（培训、监管观感、工具、组织、沟通），并各举一例；</li>
+<li>用「问题—设计—代价—章节」四列，把第 1 章的设计谱系转成自己的工作查阅表；</li>
+<li>说出第 1 章在全书中的位置，以及它与第 2–16 章的关系。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲是全书总览，不需要高深公式，但下面几个概念会反复出现。不熟的话，先补一句定义再往下读。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>一句话回顾</th>
+  <th>本讲用在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>I 类错误与检验效能</td>
+  <td>原假设为真时错误拒绝的概率控制在 $\alpha$；备择假设为真时正确拒绝的概率是效能</td>
+  <td>自适应、主方案、样本量重估的代价都用这两个词</td>
+</tr>
+<tr>
+  <td>期中分析与操作偏倚</td>
+  <td>期中看数据会改变后续行为；若信息泄露给执行团队，会引入操作偏倚</td>
+  <td>自适应设计与盲态/非盲样本量重估</td>
+</tr>
+<tr>
+  <td>贝叶斯先验、似然、后验</td>
+  <td>后验 $\propto$ 先验 $\times$ 似然；先验把历史信息带进来，也把敏感性带进来</td>
+  <td>贝叶斯自适应、动态借用、BART</td>
+</tr>
+<tr>
+  <td>替代终点</td>
+  <td>不直接度量临床获益、但预期能预测临床获益的指标</td>
+  <td>加速批准、数字终点、疾病进展模型</td>
+</tr>
+<tr>
+  <td>真实世界数据与证据</td>
+  <td>RWD 是日常诊疗中产生的数据；RWE 是对 RWD 做严格分析后得到的临床证据</td>
+  <td>外部对照、实用临床试验、监管决策</td>
+</tr>
+<tr>
+  <td>一期剂量寻找</td>
+  <td>用 DLT 等毒性终点估计最大耐受剂量；3+3、CRM、BOIN 都是方法</td>
+  <td>第 15 章；本讲只提位置</td>
+</tr>
+<tr>
+  <td>R 基础</td>
+  <td>能写脚本、画图、读 <code>data.frame</code></td>
+  <td>本讲复算与交互图</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-1-为什么创新-研发经济学与失败率">1.1　为什么创新：研发经济学与失败率</h2>
+<p>原书开篇给了三个数字：在美国把一款新药从开发做到获批平均约 <strong>10 年</strong>；被评估的疗法只有约 <strong>11%</strong> 最终获批；把失败项目的成本算进去，平均每款获批药物耗资超过 <strong>26 亿美元</strong>（印刷 1）。这三个数字不是用来吓人的，它们决定了药物开发的组织方式：<strong>失败发生在大多数项目上，而成功项目必须承担整个失败组合的成本</strong>。</p>
+<p>作者随后点了两个「难度上升」的典型适应证：</p>
+<ul>
+<li><strong>阿尔茨海默病</strong>：失败率高，原因包括疾病异质性、评估变异大、进展缓慢，治疗效应难以观察；</li>
+<li><strong>肿瘤学</strong>：生物学认识加深后，治疗被切成越来越小的分子亚型，伴随诊断把患者与药物匹配；试验必须在这些小亚型里回答疗效问题。</li>
+</ul>
+<p>这两类疾病正好暴露了传统「一个大样本、一个主要终点、一个固定方案」的局限：患者太少、效应太小、终点太远，或者问题太多而一次只能问一个。<strong>创新试验设计的出现，本质上是为了在患者、时间和证据之间重新分配资源</strong>，而不是为了统计上更花哨。</p>
+<p>作者还提醒：随机对照双盲试验的金标准地位来自 20 世纪 40 年代 Bradford Hill 的链霉素试验；成组序贯设计在 20 世纪 70 年代出现，允许因有效性提前停止；贝叶斯自适应设计在 21 世纪初的肿瘤学中受到重视（印刷 2）。<strong>这些方法都不是新发明，它们是在旧方法不够用时被重新拿起来的。</strong></p>
+<h2 id="1-2-设计创新之一-自适应与贝叶斯自适应">1.2　设计创新之一：自适应与贝叶斯自适应</h2>
+<h3 id="1-2-1-定义与边界">1.2.1　定义与边界</h3>
+<p>自适应设计利用期中分析累积的数据和<strong>预先设定</strong>的规则，对试验后续环节作出调整。作者列出的典型调整包括（印刷 2）：</p>
+<ul>
+<li>因成功提前停止（成组序贯设计也能做）；</li>
+<li>样本量重新估计；</li>
+<li>剔除表现不佳的试验组或调整各组分配比例；</li>
+<li>把纳入/排除标准限定到更可能获益的亚组；</li>
+<li>从一个试验阶段无缝转入下一个阶段。</li>
+</ul>
+<p>这里有两个关键词：<strong>预先设定</strong>与<strong>对累积数据作出反应</strong>。前者是检验有效性的来源；后者是效率的来源。没有预先设定的调整是「看了数据再改」，不是自适应设计。</p>
+<h3 id="1-2-2-贝叶斯范式为什么与自适应天然契合">1.2.2　贝叶斯范式为什么与自适应天然契合</h3>
+<p>作者给出的理由可以拆成三条（印刷 2）：</p>
+<ol>
+<li>贝叶斯推断同时考虑<strong>当前数据的不确定性</strong>与<strong>未来未观测数据的不确定性</strong>，因此能直接为「继续/停止/改」提供决策依据；</li>
+<li>贝叶斯推断给出治疗效应的概率陈述，也给出「试验成功」的概率，便于向非统计人员沟通；</li>
+<li>面对复杂问题（多个治疗、多个亚组、多个阶段），贝叶斯框架可以把信息分层、部分 pooling，而不是全有或全无。</li>
+</ol>
+<p>但作者马上补了代价：自适应设计在确证性场景要用得更谨慎，因为<strong>整体 I 类错误率</strong>与<strong>估计偏倚</strong>的运行特征需要完整刻画；设计往往需要大量模拟；定制化设计常常没有现成商业软件；期中分析还带来操作层面的复杂性，可能需要数据保密方案（印刷 2）。这段话是第 2、4、14 章的引子。</p>
+<h3 id="1-2-3-案例-dawn-的梗死体积自适应">1.2.3　案例：DAWN 的梗死体积自适应</h3>
+<p>DAWN 的全名是 <em>DWI or CTP Assessment with Clinical Mismatch in the Triage of Wake-Up and Late Presenting Strokes Undergoing Neurointervention with Trevo</em>，评价血管内取栓术治疗急性卒中（印刷 3）。设计时不确定：<strong>影像学上梗死体积较大的患者是否也能获益？</strong></p>
+<p>试验的做法是：</p>
+<ul>
+<li>从 <strong>150 名</strong>受试者开始做期中分析，此后每额外入组 <strong>50 名</strong>分析一次；</li>
+<li>每次期中分析都有预先设定的规则，可把后续入组限定到梗死体积较小的患者；</li>
+<li>每次期中分析同时保留「依据当前数据预测成功而提前停止」的可能；</li>
+<li>样本量本身也是自适应的：只入组到足以显示有效性所需的患者数。</li>
+</ul>
+<p>结果：试验在入组 <strong>200 名</strong>患者时的期中分析中因有效性提前停止；各梗死体积范围都观察到有效性，自适应算法始终没有把纳入标准收窄（印刷 3）。这个案例说明：<strong>自适应的价值不一定是「改了很多次」，而是「保留了改的权利，最后可能一次都不用改」</strong>。保留权利本身需要预设规则、模拟校准与数据保密。</p>
+<h2 id="1-3-设计创新之二-主方案">1.3　设计创新之二：主方案</h2>
+<h3 id="1-3-1-三种主方案">1.3.1　三种主方案</h3>
+<p>主方案是在一个总括性方案下回答多个问题的试验（印刷 3）。作者把常见类型分成三种，同时提醒不同作者命名并不一致：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>共享什么</th>
+  <th>回答什么问题</th>
+  <th>典型结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>篮式试验</strong> basket</td>
+  <td>一个试验治疗，跨多个患者群体/组织学</td>
+  <td>同一药物在不同疾病或分子亚型中是否有效</td>
+  <td>多个队列，可能跨队列借用信息</td>
+</tr>
+<tr>
+  <td><strong>平台试验</strong> platform</td>
+  <td>一个患者群体，多个试验治疗，常共享对照</td>
+  <td>同一疾病下哪个治疗更好</td>
+  <td>多个试验组 + 共同对照，可随子研究完成加入新组</td>
+</tr>
+<tr>
+  <td><strong>伞式试验</strong> umbrella</td>
+  <td>一个疾病，按亚组/生物标志物分成多个治疗组</td>
+  <td>不同亚组各对应哪种治疗</td>
+  <td>一个「伞」下多个亚组，每个亚组可单独评价</td>
+</tr>
+</tbody>
+</table></div>
+<p>「持续性」（perpetual）平台允许子研究完成后不断加入新子研究。主方案还可以把基础设施、筛选、对照、数据管理合并，<strong>运作效率与统计效率是两件事</strong>：前者来自共享流程，后者来自共享信息或共享对照。</p>
+<h3 id="1-3-2-效率与代价">1.3.2　效率与代价</h3>
+<p>作者给出的效率证据包括（印刷 3–4）：</p>
+<ul>
+<li>篮式试验在相关患者群体之间共享信息，可改善决策，尤其在罕见病中提高效能；</li>
+<li>平台试验共享一个共同对照，减少所需患者总数、缩短找到有效治疗的时间、减少随机到对照的患者总数；</li>
+<li>一项研究估计，Ⅱ 期肿瘤试验采用平台做法可使成本降低 <strong>12–15%</strong>、试验时长缩短 <strong>13–18%</strong>（文献 19 的估计，不是本书自己的试验结果）。</li>
+</ul>
+<p>代价同样明确（印刷 4）：</p>
+<ul>
+<li><strong>I 类错误</strong>：跨组借用信息时，不一定能按组控制 I 类错误；平台试验中多个试验组是否要作多重性调整也有争论；</li>
+<li><strong>非同期对照</strong>：未同期随机分配到某组的对照患者能否进入主要分析，存在争议；FDA 对 COVID-19 平台试验的指导原则不建议使用非同期对照，但在疾病、患者群体与可用治疗更稳定的场景下可能合适；</li>
+<li><strong>运营复杂度</strong>：单一基础设施必须比传统试验更大、更复杂，流程要扩容，要预见并适应变化；</li>
+<li><strong>持续性试验的实际问题</strong>：标准治疗变化怎么办？报告一个子研究时如何不损害仍在进行的子研究？</li>
+</ul>
+<h3 id="1-3-3-案例-roar-与-recovery">1.3.3　案例：ROAR 与 RECOVERY</h3>
+<p><strong>ROAR（Rare Oncology Agnostic Research）</strong> 是篮式试验（印刷 4）：Ⅱ 期，评价达拉非尼（dabrafenib）联合曲美替尼（trametinib）在携带 BRAF V600E 突变、不同组织学类型肿瘤患者中的作用。每个组织学队列最多 <strong>25 例</strong>，预先设定用贝叶斯层次模型分析应答率，在相关的组织学组之间共享信息；研究者做了大量模拟，确定不同应答率组合下的 I 类错误与效能。该试验促成了这一组合在部分组织学类型中的获批。</p>
+<p><strong>RECOVERY</strong> 是平台试验（印刷 4–5）：为因疑似或确诊 COVID-19 住院的患者评价多种治疗。它在方案初稿完成仅 <strong>9 天</strong>后就入组首例患者，约 <strong>3 个月</strong>得出首个结论——羟氯喹没有获益；此后随机化了至少 <strong>47,000</strong> 名受试者，评价至少 <strong>10</strong> 种治疗，其中地塞米松降低死亡率的结果改变了临床实践。作者特别指出，RECOVERY 的样板是 20 世纪 80 年代那些<strong>大规模、简单</strong>的心脏病试验：平台试验未必需要在统计上极其复杂，它同样需要处理额外的运营复杂度。</p>
+<p>这两个案例正好对照：ROAR 的效率来自<strong>跨组织学借用</strong>，代价是 I 类错误与异质性；RECOVERY 的效率来自<strong>规模与共享对照</strong>，代价是运营与同期性。<strong>同为「主方案」，统计风险完全不同。</strong></p>
+<h2 id="1-4-终点与分析创新">1.4　终点与分析创新</h2>
+<h3 id="1-4-1-临床获益终点与替代终点">1.4.1　临床获益终点与替代终点</h3>
+<p>用于注册的终点应当是<strong>有临床意义的</strong>：患者的感觉、功能状态或生存。替代终点不直接度量临床获益，而是度量疾病过程中的某个生物标志物，并<strong>预期</strong>能预测临床结局（印刷 5）。例如，在「恰当免疫反应能预防有症状感染」这一假定下，免疫反应可作为疫苗有效性的替代终点。</p>
+<p>替代终点的吸引力很直接：更早判定、变异更小，因此试验更小、更快。但作者强调了三层困难（印刷 5–6）：</p>
+<ol>
+<li><strong>替代关系的确立很难</strong>，候选指标长期预测不佳；</li>
+<li>需要庞大的证据基础，而且替代关系<strong>依赖治疗类别</strong>；新类别出现时，旧证据未必能搬过来；</li>
+<li>FDA 可以基于「可能性合理」的替代终点给予<strong>加速批准</strong>，但通常要求后续确证性研究。</li>
+</ol>
+<h3 id="1-4-2-新终点-效用评分-层级复合终点-数字终点">1.4.2　新终点：效用评分、层级复合终点、数字终点</h3>
+<p>作者列了三类新终点（印刷 6–7）：</p>
+<ul>
+<li><strong>效用评分（utility score）</strong>：把有效性、安全性等多个维度加权成一个单一指标，反映患者在不同健康状态之间的取舍。DAWN 用效用评分替代等级评定量表，因为有序类别之间的「合意性」并不等距。</li>
+<li><strong>层级复合终点（hierarchical composite endpoint）</strong>：把多个终点按临床重要性排序，逐层比较。ARDS 中的「存活且脱离呼吸机评分」（AVF）是例子：先比死亡；若两人都存活，再比机械通气天数；每次比较记为胜、负或平，按胜/负数目排序患者，再比较治疗组与对照组的秩次。第 7 章会用 DARE-19 把这一套讲透。</li>
+<li><strong>数字终点</strong>：可穿戴设备使高频、客观、居家测量成为可能。例子是 <strong>SV95C</strong>（步速第 95 百分位数）：在 180 小时记录期内取最快步幅速度，2019 年被 EMA 认定为杜氏肌营养不良试验的终点。传统注册终点是 6 分钟步行试验，但变异大、受疾病外因素影响；SV95C 与 6 分钟步行相关，并显示能预测临床获益，因此试验可以更小、更短（印刷 6）。</li>
+</ul>
+<p>作者没有说「新终点一定更好」。这三类终点都要求<strong>预先定义、验证、与监管沟通</strong>；数字终点还额外要求设备、数据质量与患者依从性。</p>
+<h3 id="1-4-3-疾病进展模型-gne-肌病与-mannac">1.4.3　疾病进展模型：GNE 肌病与 ManNAc</h3>
+<p>当终点在治疗与随访中按固定间隔纵向测量时，常规做法是分析相对基线的变化，或做重复测量模型。作者提出另一条路：<strong>疾病进展模型</strong>（disease progression model）——刻画临床终点的下降速率，度量<strong>相对改善</strong>而不是绝对变化（印刷 6–7）。在患者可能处于疾病较早阶段、绝对变化很小的人群中，这种方法的效率更高。</p>
+<p>案例是 GNE 肌病：一种引起肌无力的罕见病，不同骨骼肌群按可预测顺序受累，进展跨越数十年但造成明显肌肉丧失。Quintana 等用自然史数据开发了贝叶斯疾病进展模型，对六组肌肉分别估计发病时间、进展速率与个体「疾病年龄」；把六组肌肉的进展综合起来，量化整个疾病谱系。肌力被视为日常生活功能的替代终点；作者还证明模型得到的疾病年龄与 6 分钟步行、功能评定量表强相关。模拟显示，以疾病进展模型为分析方法的试验所需样本量远小于其他策略。该模型用于 ManNAc 的 Ⅱ 期试验，入组 <strong>12 例</strong>，全部接受治疗，与自然史数据比较；尽管样本很小，仍估计出治疗获益并可延续到 <strong>18 个月</strong>。问题包括退出、不依从，以及一组肌群测量设备故障（印刷 6–7）。</p>
+<p><strong>教学提示</strong>：这个例子把「替代终点」「纵向建模」「外部自然史对照」三件事叠在一起。它的效率来自模型与自然史，不是来自随机化；因此它的结论强度取决于自然史是否可比、模型是否校准。读第 9、12、14 章时要把这条线接上。</p>
+<h2 id="1-5-真实世界数据与真实世界证据">1.5　真实世界数据与真实世界证据</h2>
+<h3 id="1-5-1-定义与边界">1.5.1　定义与边界</h3>
+<p>作者给了两个定义（印刷 7）：</p>
+<ul>
+<li><strong>RWD</strong>：有关患者健康状况和/或医疗保健提供情况的数据，来源包括电子健康记录（EHR）、理赔与计费、实用临床试验、产品与疾病登记库、患者生成数据（含家庭场景）、移动或可穿戴设备；</li>
+<li><strong>RWE</strong>：以恰当的分析方法对 RWD 进行严格分析后得到的、关于医疗产品使用及其潜在获益或风险的临床证据。</li>
+</ul>
+<p><strong>RWD 是原料，RWE 是加工后的证据。</strong> 不是所有 RWD 都能变成 RWE；数据质量、分析方法、因果假设缺一不可。</p>
+<h3 id="1-5-2-rct-的不足与-rwd-的用途">1.5.2　RCT 的不足与 RWD 的用途</h3>
+<p>作者先承认 RCT 是监管审批的金标准，再列出它的不足（印刷 7）：成本高、周期长；纳入/排除标准限制了广泛患者；研究时长有限，难以评价长期安全与效果；规律随访与密切监查不反映日常实践。RWE 的价值主要是<strong>补充</strong>：长期安全、真实使用场景、更广泛人群。</p>
+<p>RWD 的用途可以分成四类（印刷 7–8）：</p>
+<ol>
+<li>理解疾病负担与自然史，识别预后生物标志物与可能获益的亚群；</li>
+<li>评估候选终点，帮助确定治疗效应与样本量；</li>
+<li>模拟目标临床试验（在精心设计与患者选择下）；</li>
+<li>支持试验执行：用 EHR 筛选合格患者、按既往表现选择招募快的中心、基于风险的监查。</li>
+</ol>
+<p><strong>实用临床试验（PCT）</strong> 被作者称为 RWE 与 RCT 之间的桥梁：在真实实践场景、典型患者与合格临床医生中开展，但<strong>仍然随机分配</strong>。PCT 可以检验治疗效应，也可以了解不同医疗环境下效应的差异，为监管与支付方决策提供依据（印刷 7）。</p>
+<h3 id="1-5-3-三个监管案例">1.5.3　三个监管案例</h3>
+<ul>
+<li><strong>DAPA-MI（印刷 8）</strong>：基于登记库的实用性试验，把 RCT 要素与真实世界要素结合；达格列净 vs 安慰剂，在未确诊糖尿病、发生急性心肌梗死的患者中评价心衰住院与心血管死亡。它由制药企业以注册为目的申办，同时双盲、安慰剂对照；从瑞典 SWEDEHEART 与英国 MINAP 两个国家登记库入组；常规随访数据自动采集；用手机应用询问临床事件；用 CleverCap Lite 瓶盖记录取药数量，实时追踪依从性。作者称其入组率更高、总体成本更低。</li>
+<li><strong>Prograf（他克莫司，印刷 8）</strong>：FDA 批准其与其他免疫抑制剂联用、用于肺移植患者预防排斥。支持这一新适应证的非介入性研究使用美国移植受者科学登记库（SRTR）的 RWD，并以社会保障署死亡主档补充死亡数据；与无/极少免疫抑制的自然史相比，含 Prograf 的方案结局显著改善。作者用它说明：设计良好、数据可靠的观察性研究可以支持监管批准。</li>
+<li><strong>贝林妥欧单抗（blinatumomab，印刷 8–9）</strong>：基于 <strong>189 例</strong>成人患者的单臂试验获得加速批准；历史对照 <strong>694 例</strong>，来自欧洲各国研究组与大型单中心。两种分析：按预后基线因素频率对历史数据加权；用倾向评分让历史对照与治疗组在重要基线因素上更均衡。两种方法都显示显著获益。</li>
+</ul>
+<p><strong>注意</strong>：这些是作者举的监管案例，不是「RWE 可以随便替代 RCT」的通行证。每个案例都依赖高质量登记库、明确的分析计划与监管互动。第 12 章会把外部对照的设计与偏倚讲细。</p>
+<h2 id="1-6-人工智能与机器学习">1.6　人工智能与机器学习</h2>
+<h3 id="1-6-1-为什么此时进入临床试验">1.6.1　为什么此时进入临床试验</h3>
+<p>作者把 AI/ML 的兴起与 RWD 的增长绑在一起：EHR、医学影像、基因组、可穿戴传感器的数据规模与复杂度，已经超出传统统计模型的常规处理方式；AI/ML 擅长在海量数据中找模式，从既往数据学习，完成诊断、预测治疗结局、预测个体风险等任务（印刷 9）。作者称 AI/ML 已几乎应用于药物研发的各个阶段。</p>
+<p>典型用途包括（印刷 9–10）：</p>
+<ul>
+<li>预测分子化合物的成药性质、寻找药物靶点；</li>
+<li>医学影像的模式识别与分割（视网膜扫描、病理切片、体表/骨骼/内脏图像），加快诊断与追踪进展；</li>
+<li>生成式算法对临床与影像数据进行计算增广；</li>
+<li>多模态数据（基因组 + 临床）的深度学习，发现新的预测模型；</li>
+<li>用关联数据库匹配患者特征与入组标准，识别、招募、监测患者；作者引用一项研究：基于 AI 的匹配使一项肺癌试验入组人数增加 <strong>58.4%</strong>；</li>
+<li>深度学习识别新药候选物、预测性质、研判安全风险；</li>
+<li>AI + 可穿戴设备做连续、实时、个体化监测；用深度学习生成个体化疾病日记；用 ML 在模拟试验中确定缩小脑肿瘤所需的最小剂量与给药次数。</li>
+</ul>
+<h3 id="1-6-2-案例-pfizer-biontech-covid-19-疫苗">1.6.2　案例：Pfizer-BioNTech COVID-19 疫苗</h3>
+<p>作者用疫苗开发说明 AI/ML 不止在「试验设计」里（印刷 10）：</p>
+<ul>
+<li>在从六国招募数万名志愿者之前，ML 算法帮助预测生产阶段产量；</li>
+<li>AI 系统分析受试者症状中的异常差异；</li>
+<li>AI/ML 预测产品温度，并对储存疫苗剂量的 <strong>3,000 余台</strong>冷冻冰箱做预防性维护；</li>
+<li>物联网与传感器监测运输与温度，准确度接近 <strong>100%</strong>。</li>
+</ul>
+<p>这个案例的重点不是「AI 有多强」，而是<strong>AI 已经进入开发链的多个环节</strong>：发现、试验、供应链、分发。对统计师来说，真正要问的是：这些算法在哪个环节承担决策？它的误差如何传播到终点与监管结论？</p>
+<h3 id="1-6-3-教学换算-入组率提升不等于时间缩短">1.6.3　教学换算：入组率提升不等于时间缩短</h3>
+<p>「入组人数增加 58.4%」是<strong>速率</strong>的提升。若基线招募速率为每月 10 人，提升后为每月 15.84 人；招募 500 人的时间从 50 个月降到 31.6 个月，<strong>时间缩短 36.9%</strong>（$1-1/(1+0.584)$），不是 58.4%。这个换算在 <code>code/chapter-01.R</code> 中实跑。很多方案讨论会把「入组率提高 50%」直接说成「时间缩短 50%」，这是错的。</p>
+<h2 id="1-7-去中心化与多样性">1.7　去中心化与多样性</h2>
+<h3 id="1-7-1-去中心化临床试验-dct">1.7.1　去中心化临床试验（DCT）</h3>
+<p>作者先给成本结构：临床试验的操作、行政与中心监查是总成本的最大部分；居家检测与移动技术有望把 Ⅲ 期成本分别降低 <strong>17%</strong> 与 <strong>12%</strong>（印刷 10）。DCT 指受试者不必到研究中心完成全部或部分试验活动，而是在远程、家中或当地医疗机构完成；形式包括药物直送、远程医疗/上门访视、网站/App/可穿戴设备采集数据（印刷 10）。</p>
+<p>适用性有边界（印刷 10）：</p>
+<ul>
+<li><strong>适合</strong>：风险较低、通常可自我管理的慢性病；罕见病（地理限制强，DCT 尤其有价值）；</li>
+<li><strong>不适合或空间有限</strong>：需要密集医疗照护的适应证；药物安全性尚未充分理解；药物不能自行给药（如静脉给药）。</li>
+</ul>
+<p>作者还列出三类顾虑：受试者安全（发现不良事件所需的照护与监督）、个人健康信息保护、数据质量（采集程序、新终点、海量数字化数据）。<strong>去中心化不是「把访视搬到家里」这么简单，它改变了安全监测与数据责任链。</strong></p>
+<h3 id="1-7-2-多样性">1.7.2　多样性</h3>
+<p>作者给出理由：有效性与安全性可能因性别、年龄、种族、民族、生活方式、遗传背景而异；一项肿瘤学试验入组标准的系统评估显示，许多被排除的患者本可能获益；种族/族裔少数群体代表性仍不足；多样化人群能提高可重复性与可外推性（印刷 11）。障碍包括对试验缺乏了解与接受度、时间与资源限制、对试验存在与重要性认识不足。</p>
+<p>监管与行业动作（印刷 11）：NEJM 鼓励多样化并要求报告受试者选择与代表性；FDA 发布新药/生物制品临床试验受试者多样性的最终指南；行业开始建设多样性知识库。</p>
+<p><strong>CHIEF-HF（印刷 11）</strong>：随机、双盲、安慰剂对照，评价坎格列净（canagliflozin）在广泛心衰人群中的优效性；主要终点是 12 周 KCCQ 评分变化（患者报告生活质量）。它被设计成<strong>完全去中心化</strong>：网站入组与电子知情同意、药物直送、App 填写 KCCQ、Fitbit 活动监测、患者自报与全付费方理赔数据库收集不良事件与临床事件。在 COVID-19 期间启动并实施，纳入 <strong>448 名</strong>受试者，证明主要终点优效。</p>
+<p><strong>反面案例（印刷 11）</strong>：surufatinib 与 sintilimab 因缺乏患者代表性被 FDA 拒批。完整回应函要求开展多区域临床试验，纳入能代表美国人群的患者，并采用符合美国当前标准的医疗实践。作者传达的信息是：<strong>多样性不能是事后补充，必须前瞻性规划。</strong></p>
+<h2 id="1-8-挑战与机遇">1.8　挑战与机遇</h2>
+<p>作者在这一节把「为什么创新难」拆成五类（印刷 12–13）：</p>
+<ol>
+<li><strong>培训与教育</strong>：缺乏培训、缺乏可效仿的完整案例。DIA 梳理的贝叶斯方法实施挑战——培训不足、监管观感、工具与内部支持不足——被作者认为广泛适用于一般创新。应对例子：NHLBI 的「创新临床试验资源」、NETT 的「临床试验方法学课程」、CTTI、EU-PEARL、SCT、DIA 的出版物/会议/工作组，以及 Johns Hopkins、Washington 大学的暑期研究所。</li>
+<li><strong>监管接受度</strong>：FDA 已就自适应设计、主方案、替代终点、RWE、去中心化发布指南；设立复杂创新设计（CID）试点，公开案例；肿瘤卓越中心的 Project Significant 讨论主方案、多样性、罕见儿童肿瘤。但作者强调：<strong>没有一种做法获得普遍接受，也没有一种被普遍拒绝</strong>；接受与否取决于设计细节、疗法、人群与开发阶段。</li>
+<li><strong>组织风险规避</strong>：一份为 HHS 撰写的报告把申办方过度风险规避列为障碍；但 Lilly、Amgen 等已设专门团队、设计与分析中心，参与 CID 试点，把自适应设计放进管线。</li>
+<li><strong>工具与实施</strong>：设计端要做大量模拟来刻画方法表现；商业/开源软件可用，但定制设计常需自写程序；大规模模拟需要专职人员、算力与培训。执行端因创新要素而异：自适应随机化/删臂没有固定药物供应；数字设备可能需要新数据库；DCT 需要额外服务商与合同；组织政策与流程要改，并配套质量监测。</li>
+<li><strong>沟通</strong>：创新设计含专门知识，方法及其相对替代方案的收益/风险未必对所有相关方清楚；有人基于过去经验怀疑创新。需要持续教育、透明开放的对话。</li>
+</ol>
+<p>作者结论是：挑战不应低估，但已有克服挑战的实例；教育、监管对话与案例积累使这些方法的应用机会「无限」（印刷 13）。这是作者的观点，不是对每个方法的监管背书。</p>
+<h2 id="1-9-把第-1-章变成一张设计选择表">1.9　把第 1 章变成一张设计选择表</h2>
+<p>下面这张表是本讲的<strong>教学综合</strong>，不是原书表格。它把第 1 章散落的设计谱系压成「问题—设计—主要代价—去哪一章看案例」四列。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>你面对的问题</th>
+  <th>优先考虑的设计</th>
+  <th>主要代价</th>
+  <th>本书案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>同一疾病下有多个候选治疗，想共享对照、加快比较</td>
+  <td>平台试验</td>
+  <td>多重性、非同期对照、运营扩容</td>
+  <td>第 1 章 RECOVERY；第 6 章多臂比较</td>
+</tr>
+<tr>
+  <td>一个治疗，想在多个组织学/患者群体中评价</td>
+  <td>篮式试验，可跨队列借用</td>
+  <td>按组 I 类错误、异质性、监管是否接受借用</td>
+  <td>第 1 章 ROAR；第 9 章 BART 历史数据</td>
+</tr>
+<tr>
+  <td>一个疾病，按生物标志物分成多个亚组</td>
+  <td>伞式试验</td>
+  <td>亚组样本量、多重性、亚组定义</td>
+  <td>第 2 章 ANBL1531</td>
+</tr>
+<tr>
+  <td>先给什么、不响应再换什么</td>
+  <td>SMART（两次随机化）</td>
+  <td>估计量定义、依从性、随访</td>
+  <td>第 3 章</td>
+</tr>
+<tr>
+  <td>效应量不确定，原样本量可能不够</td>
+  <td>期中样本量重估</td>
+  <td>信息分数、组合检验、I 类错误</td>
+  <td>第 5、6 章</td>
+</tr>
+<tr>
+  <td>罕见病、随机对照不可行或样本极少</td>
+  <td>单臂 + 外部/历史对照，贝叶斯借用</td>
+  <td>偏倚、先验敏感性、可解释性</td>
+  <td>第 4、12、14 章</td>
+</tr>
+<tr>
+  <td>临床终点远、随访长、样本大</td>
+  <td>替代终点/数字终点</td>
+  <td>替代关系未必成立、治疗类别依赖</td>
+  <td>第 11 章；第 1 章 SV95C</td>
+</tr>
+<tr>
+  <td>一期找 MTD</td>
+  <td>BOIN/CRM 等剂量寻找</td>
+  <td>MTD 定义、剂量跳跃、模拟校准</td>
+  <td>第 15 章</td>
+</tr>
+<tr>
+  <td>想用日常诊疗数据补充或替代对照</td>
+  <td>RWE/外部对照/PCT</td>
+  <td>混杂、选择偏倚、数据质量</td>
+  <td>第 12 章；第 1 章 DAPA-MI、Prograf</td>
+</tr>
+<tr>
+  <td>安全信号需要系统监测</td>
+  <td>统计安全性监测</td>
+  <td>信号漏检、假阳性、DSMB 流程</td>
+  <td>第 13 章</td>
+</tr>
+<tr>
+  <td>复杂设计落地、角色与决策点混乱</td>
+  <td>项目管理</td>
+  <td>范围、利益相关方、风险、沟通</td>
+  <td>第 16 章</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="图-1-1-共享对照能省多少样本">图 1.1　共享对照能省多少样本？</h3>
+<p><div class="viz" data-viz id="viz-01-shared">
+  <div class="viz-head">
+    <p class="viz-title">图 1.1　平台试验共享对照的样本量算术</p>
+    <p class="viz-sub">教学构造：$k$ 个试验组，每组 $n$ 人；独立试验各配一个 $n$ 人的对照，平台试验共用一个 $n$ 人的对照。假设 1:1 分配、无重叠入组、无多次随机化。条形按「试验组总人数 / 对照总人数」分段。非原书图。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v1-arms">试验组数 k</label>
+        <input id="v1-arms" type="range" min="2" max="6" step="1" value="3">
+        <span class="ctl-val" id="v1-arms-val">3</span>
+      </div>
+      <div class="ctl">
+        <label for="v1-n">每组人数 n</label>
+        <input id="v1-n" type="range" min="50" max="300" step="10" value="100">
+        <span class="ctl-val" id="v1-n-val">100</span>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v1-shared" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v1-shared-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>试验组总人数</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>对照总人数</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v1-shared");
+    if (!host || !window.Cases) return;
+    var C = window.Cases;
+    var arms = document.getElementById("v1-arms");
+    var nper = document.getElementById("v1-n");
+    var armsVal = document.getElementById("v1-arms-val");
+    var nVal = document.getElementById("v1-n-val");
+    var read = document.getElementById("v1-shared-readout");
+
+    function draw() {
+      var k = +arms.value, n = +nper.value;
+      armsVal.textContent = k;
+      nVal.textContent = n;
+      var sep = 2 * k * n;          // 独立：k 个试验组 + k 个对照
+      var pla = (k + 1) * n;        // 平台：k 个试验组 + 1 个共享对照
+      var saved = sep - pla;
+      var pct = 100 * saved / sep;
+      var yMax = Math.ceil(sep * 1.1 / 100) * 100;
+
+      var chart = new C.Chart(host, {
+        height: 340,
+        margin: { top: 34, right: 24, bottom: 54, left: 76 },
+        xDomain: [0, 2], yDomain: [0, yMax],
+        xTickValues: [], yTicks: 5, yLabel: "随机化人数",
+        xFormat: function () { return ""; }
+      });
+      chart.setScales().axes();
+
+      var bw = 0.58, xS = 0.25, xP = 1.17;
+      // 独立试验：试验组总人数在下，对照组总人数在上
+      chart.rect(xS, 0, bw, k * n, { color: "var(--series-1)", opacity: 0.9 });
+      chart.rect(xS, k * n, bw, k * n, { color: "var(--series-2)", opacity: 0.9 });
+      // 平台：试验组总人数在下，共享对照在上
+      chart.rect(xP, 0, bw, k * n, { color: "var(--series-1)", opacity: 0.9 });
+      chart.rect(xP, k * n, bw, n, { color: "var(--series-2)", opacity: 0.9 });
+
+      chart.text(chart.x(xS + bw / 2), chart.H - chart.m.bottom + 22,
+        "独立试验：k 个对照", { anchor: "middle", size: 11, color: "var(--ink-2)" });
+      chart.text(chart.x(xP + bw / 2), chart.H - chart.m.bottom + 22,
+        "平台：1 个共享对照", { anchor: "middle", size: 11, color: "var(--ink-2)" });
+      chart.text(chart.x(xS + bw / 2), chart.y(sep) + 18, sep + " 人",
+        { anchor: "middle", size: 12, weight: 700, color: "var(--ink)" });
+      chart.text(chart.x(xP + bw / 2), chart.y(pla) + 18, pla + " 人",
+        { anchor: "middle", size: 12, weight: 700, color: "var(--ink)" });
+
+      read.innerHTML =
+        "k = <b>" + k + "</b>，n = <b>" + n + "</b>：独立试验 <b>" + sep + "</b> 人；" +
+        "平台 <b>" + pla + "</b> 人；节省 <b>" + saved + "</b> 人（<b>" + pct.toFixed(1) + "%</b>）。" +
+        "节省比例 = (k−1)/(2k)，与 n 无关；k 越大，共享对照的相对收益越大。" +
+        "<br>代价不在这张图里：共享对照会带来多重性、非同期对照与运营复杂度；样本量节省不等于证据强度自动提高。";
+    }
+
+    arms.addEventListener("input", draw);
+    nper.addEventListener("input", draw);
+    document.getElementById("viz-01-shared").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="图-1-2-从问题到设计-一张可切换的选择图">图 1.2　从问题到设计：一张可切换的选择图</h3>
+<p><div class="viz" data-viz id="viz-01-design">
+  <div class="viz-head">
+    <p class="viz-title">图 1.2　第 1 章设计谱系的选择图</p>
+    <p class="viz-sub">选择一个你手头的问题，图会高亮优先考虑的设计，并给出主要代价与对应章节。分类与「优先考虑」是本讲的教学综合，不是原书的强制决策规则；同一问题可能有多条合理路径。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v1-question">问题类型</label>
+        <select id="v1-question">
+          <option value="platform">同一人群、多个候选治疗，想共享对照</option>
+          <option value="basket">一个治疗、多个患者群体/组织学</option>
+          <option value="umbrella">一个疾病、多个生物标志物亚组</option>
+          <option value="smart">先给什么、不响应再换什么</option>
+          <option value="external">罕见病、随机对照不可行或样本极少</option>
+          <option value="surrogate">临床终点远、随访长、样本大</option>
+          <option value="boin">一期剂量寻找</option>
+          <option value="ssr">效应量不确定，原样本量可能不够</option>
+        </select>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v1-design" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v1-design-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v1-design");
+    if (!host || !window.Cases) return;
+    var C = window.Cases;
+    var sel = document.getElementById("v1-question");
+    var read = document.getElementById("v1-design-readout");
+
+    var BOXES = [
+      { key: "platform", x: 0, y: 1, title: "平台试验", sub: "多治疗·共享对照" },
+      { key: "basket",   x: 1, y: 1, title: "篮式试验", sub: "一治疗·多群体" },
+      { key: "umbrella", x: 2, y: 1, title: "伞式试验", sub: "一疾病·多亚组" },
+      { key: "smart",    x: 3, y: 1, title: "SMART",   sub: "两次随机化" },
+      { key: "external", x: 0, y: 0, title: "外部对照", sub: "单臂·借用历史" },
+      { key: "surrogate",x: 1, y: 0, title: "替代终点", sub: "早判读·需验证" },
+      { key: "boin",     x: 2, y: 0, title: "BOIN",    sub: "一期剂量寻找" },
+      { key: "ssr",      x: 3, y: 0, title: "样本量重估", sub: "期中·条件效能" }
+    ];
+
+    var TEXT = {
+      platform: "问题：同一患者群体内有多个候选治疗。设计：平台试验，多个试验组共享一个同期对照，可随子研究完成加入新组。<br>主要代价：多重性、非同期对照、运营扩容。<br>对应：第 1 章 RECOVERY；第 6 章多臂比较；第 12 章外部证据设计。",
+      basket: "问题：一个治疗、多个组织学或患者群体。设计：篮式试验，各队列可借用信息。<br>主要代价：按组 I 类错误、群体异质性、监管是否接受跨组借用。<br>对应：第 1 章 ROAR；第 9 章 BART 历史数据。",
+      umbrella: "问题：一个疾病、多个生物标志物亚组。设计：伞式试验，按亚组分配相应治疗。<br>主要代价：亚组样本量、多重性、亚组定义。<br>对应：第 2 章 ANBL1531 五臂伞式 Ⅲ 期。",
+      smart: "问题：先给什么、不响应再换什么。设计：SMART，两次随机化估计序贯决策规则。<br>主要代价：估计量定义、依从性、随访。<br>对应：第 3 章。",
+      external: "问题：罕见病、随机对照不可行或样本极少。设计：单臂 + 外部/历史对照，贝叶斯动态借用。<br>主要代价：偏倚、先验敏感性、可解释性。<br>对应：第 4、12、14 章。",
+      surrogate: "问题：临床终点远、随访长、样本大。设计：替代终点或数字终点，作为加速批准/中间终点。<br>主要代价：替代关系未必成立、依赖治疗类别。<br>对应：第 11 章；第 1 章 SV95C。",
+      boin: "问题：一期找最大耐受剂量。设计：BOIN，基于 DLT 率的区间决策。<br>主要代价：MTD 定义、剂量跳跃、模拟校准。<br>对应：第 15 章。",
+      ssr: "问题：效应量不确定、原样本量可能不够。设计：期中非盲或盲态样本量重估。<br>主要代价：信息分数、组合检验、I 类错误。<br>对应：第 5、6 章。"
+    };
+
+    function draw() {
+      var key = sel.value;
+      var chart = new C.Chart(host, {
+        height: 300,
+        margin: { top: 18, right: 18, bottom: 18, left: 18 },
+        xDomain: [0, 4], yDomain: [0, 2],
+        yGrid: false, xTickValues: [], yTickValues: []
+      });
+      chart.setScales([0, 4], [0, 2]);
+      chart.plotG = C.el("g", {}, chart.svg);
+
+      for (var i = 0; i < BOXES.length; i++) {
+        var b = BOXES[i], on = b.key === key;
+        chart.rect(b.x + 0.04, b.y + 0.12, 0.92, 0.76, {
+          color: on ? "var(--accent-soft)" : "var(--surface-2)",
+          stroke: on ? "var(--accent)" : "var(--line)",
+          strokeWidth: on ? 2 : 1, radius: 6
+        });
+        chart.text(chart.x(b.x + 0.5), chart.y(b.y + 0.56), b.title, {
+          anchor: "middle", size: 12, weight: on ? 700 : 500,
+          color: on ? "var(--accent)" : "var(--ink-2)"
+        });
+        chart.text(chart.x(b.x + 0.5), chart.y(b.y + 0.31), b.sub, {
+          anchor: "middle", size: 10, color: on ? "var(--accent)" : "var(--ink-3)"
+        });
+      }
+      read.innerHTML = TEXT[key];
+    }
+
+    sel.addEventListener("change", draw);
+    document.getElementById("viz-01-design").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h2 id="案例精读-dawn-的三次决策">案例精读：DAWN 的三次决策</h2>
+<p>把 DAWN 当作一个「自适应设计怎么在真实试验里工作」的样本，按时间顺序看三次决策（印刷 3）：</p>
+<p><strong>第一次：要不要保留「收窄梗死体积」的权利？</strong> 设计时证据不确定。若一开始就限定小梗死体积，可能错过大人群体患者的获益；若完全不限定，又可能在无效人群中浪费样本。自适应设计把这个问题变成期中分析规则，而不是在设计阶段一次性拍板。代价是：规则必须预先写清，模拟必须覆盖不同梗死体积效应组合，数据保密必须到位。</p>
+<p><strong>第二次：什么时候开始看？</strong> 从 150 人开始，此后每 50 人一次。开始太早，数据噪声大，容易误判；开始太晚，浪费样本。这个节奏不是统计教条，而是与入组速度、事件累积、运营能力匹配的设计选择。</p>
+<p><strong>第三次：200 人时停不停？</strong> 期中分析显示有效性，预测成功概率足够高，试验停止。此时自适应算法<strong>没有</strong>收窄纳入标准——保留权利不等于必须使用权利。这个细节很重要：自适应设计的成功不是「改得多」，而是「在需要时能改，不需要时不乱改」。</p>
+<p><strong>教学补充：如果当时没有停，样本量会怎样？</strong> 原书没有给出反事实的样本量。我们不能编造。能说的是：设计允许样本量随数据调整，因此「实际入组 200 人」不是原计划的上限，而是数据与规则共同作用的结果。第 2 章 ANBL1531 会用预测概率做类似决策，第 4、14 章会把「借历史信息」加入同一框架。</p>
+<h2 id="教学补充-三个容易算错的百分比">教学补充：三个容易算错的百分比</h2>
+<h3 id="1-共享对照的节省比例">1. 共享对照的节省比例</h3>
+<p>若 $k$ 个试验组、每组 $n$ 人，独立试验需要 $k$ 个对照，总人数 $2kn$；平台共享一个对照，总人数 $(k+1)n$。节省</p>
+<div class="formula">$$
+\frac{2kn-(k+1)n}{2kn}=\frac{k-1}{2k}.
+$$</div>
+<p>$k=3$ 时节省 $1/3=33.3\%$；$k=4$ 时 $37.5\%$；$k=5$ 时 $40\%$。<strong>与每组人数 $n$ 无关。</strong> 这个公式只算「人数」，不算「信息」：共享对照若引入非同期或分配不均衡，有效信息可能少于人数比例。</p>
+<h3 id="2-成本降低不能直接相加">2. 成本降低不能直接相加</h3>
+<p>居家检测降低 17%、移动技术降低 12%，两项同时采用不是 $17\%+12\%=29\%$，而是</p>
+<div class="formula">$$
+1-(1-0.17)(1-0.12)=1-0.83\times0.88=26.96\%.
+$$</div>
+<p>原书分别报告两项估计，没有报告合并效应；乘法叠加只是教学换算。实际决策还要考虑两项措施的重叠、固定成本与实施成本。</p>
+<h3 id="3-入组率提升与招募时间">3. 入组率提升与招募时间</h3>
+<p>若招募速率提高 $r$，在目标人数不变时，招募时间变为原来的 $1/(1+r)$，时间缩短 $r/(1+r)$。$r=58.4\%$ 时，时间缩短 $36.9\%$。<strong>速率与时间是非线性关系</strong>，不能把百分比直接搬过去。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 1.1　研发经济学</div>
+<p>原书说一款新药平均开发约 10 年、11% 的候选疗法最终获批、含失败的平均成本超过 26 亿美元。若把「26 亿美元」理解为「每个获批药物分摊到的总成本」，那么每个进入开发的候选项目平均成本约是多少？这个换算依赖什么假设？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>若 100 个候选项目中有 11 个获批，总成本为 $100c$，每个获批药物分摊 $100c/11=2.6$ 亿美元（原文为 26 亿美元，即 $2.6$ billion），则 $c=2.6\times0.11=0.286$ 亿美元，即约 <b>2.86 亿美元</b>。它依赖「11% 是稳定的、候选项目成本相同、26 亿美元确实含失败成本」三个假设；原书没有给出这三个假设的完整数据，所以这是教学换算，不是原书直接结论。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.2　自适应设计的边界</div>
+<p>判断以下做法是否属于「自适应设计」，并说明理由：(a) 期中分析后因有效性提前停止；(b) 看了期中数据后把样本量从 500 改到 800，方案没有预先写规则；(c) 预先规定「若 12 周应答率低于 20% 则删去该组」；(d) 入组结束后根据基线特征做亚组分析。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(a) 是，成组序贯设计就是最基本的自适应；(b) 不是，缺少预先设定的规则，属于事后改设计，会破坏检验有效性；(c) 是，有预先规则、对累积数据作出反应、调整后续组；(d) 不是，入组结束后做亚组分析是分析，不是对试验后续环节的调整。自适应的核心是「预先设定的规则 + 对累积数据作出反应 + 调整后续试验环节」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.3　三种主方案</div>
+<p>把下列试验归入篮式、平台或伞式，并说明共享了什么：ROAR；RECOVERY；一个疾病按 BRAF、EGFR、ALK 三个亚组分别给三种药物的试验；一个药物在五个不同组织学肿瘤中各设一个队列的试验。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>ROAR：篮式（一个治疗、多个组织学，跨队列借用信息）。RECOVERY：平台（一个患者群体、多个治疗、共享对照）。按 BRAF/EGFR/ALK 分亚组给三种药物：伞式（一个疾病、多个亚组，各亚组对应治疗）。一个药物在五个组织学各设队列：篮式。注意：作者提醒不同作者命名不一致，判断时看「共享什么、回答什么问题」，不要只背名字。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.4　共享对照的算术</div>
+<p>4 个试验组、每组 150 人，独立试验各配 150 人的对照；平台试验共用一个 150 人的对照。两种设计各需多少人？节省多少人、百分之多少？若把每组人数改成 300，节省比例会变吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>独立：$2\times4\times150=1200$ 人；平台：$(4+1)\times150=750$ 人；节省 450 人，$450/1200=37.5\%$。每组改成 300 人：独立 2400，平台 1500，节省 900，仍是 37.5%。节省比例 $(k-1)/(2k)$ 与 n 无关。这个算术假设 1:1 分配、无重叠入组、无多次随机化，且只算人数不算信息。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.5　替代终点的条件</div>
+<p>某肿瘤试验想用「12 周 MRD 转阴率」作为主要终点，并申请加速批准。按第 1 章的标准，至少要说清哪四件事？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）MRD 转阴与临床获益（生存/生活质量）的替代关系是否有足够证据，是否依赖治疗类别；（2）该终点是否「可能性合理」、能否支持加速批准，以及后续确证性研究怎么安排；（3）终点的定义、测量时点、阈值与缺失处理是否预先写清；（4）监管是否接受、是否需要多重性控制或与临床终点的联合分析。作者强调替代关系确立困难、证据基础庞大、依赖治疗类别，不能只因为「更早、更小」就用。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.6　RWD 与 RWE</div>
+<p>下面哪些是 RWD，哪些是 RWE？(a) 某医院 EHR 中 10 万例患者的实验室值；(b) 基于 (a) 做的、调整混杂后估计治疗效果的论文；(c) 理赔数据库中的住院记录；(d) FDA 基于登记库数据作出的器械批准决定所依据的分析报告。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(a) RWD；(b) RWE；(c) RWD；(d) RWE（严格分析后的临床证据）。关键差别不是数据来源，而是「是否经过恰当分析、能否支持关于获益/风险的结论」。RWD 是原料，RWE 是加工后的证据；不是所有 RWD 都能变成 RWE。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.7　AI 入组率</div>
+<p>某试验基线招募 20 人/月，AI 匹配使入组人数增加 58.4%。目标入组 600 人。原计划需要多少个月？提升后需要多少个月？时间缩短百分之多少？为什么不是 58.4%？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>原计划 $600/20=30$ 个月；提升后速率 $20\times1.584=31.68$ 人/月，时间 $600/31.68=18.94$ 个月；缩短 $(30-18.94)/30=36.9\%$。因为 58.4% 是速率提升，时间与速率成反比：$1-1/(1+0.584)=36.9\%$。把速率百分比直接当时间百分比，会高估收益。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.8　去中心化的适用性</div>
+<p>以下四项试验，哪些适合去中心化？说明理由：(a) 低风险慢性病的行为干预；(b) 需要密集监护的急性心衰试验；(c) 静脉给药的首次人体试验；(d) 罕见病、患者地理分布极广的长期随访。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(a) 适合；(b) 不适合，需要密集医疗照护与安全监测；(c) 不适合或空间有限，药物不能自行给药、安全性尚未充分理解；(d) 适合，地理限制强，DCT 可显著改善入组与留存。作者还提醒：DCT 的顾虑包括受试者安全、健康信息保护、数据质量（采集程序、新终点、海量数据）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.9　多样性与监管</div>
+<p>为什么 surufatinib 与 sintilimab 被 FDA 拒批？完整回应函要求什么？这对试验设计的前瞻性规划意味着什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>原因是缺乏患者代表性。完整回应函要求开展多区域临床试验，纳入能代表美国人群的患者，并采用符合美国当前标准的医疗实践。这意味着多样性不能是事后补充，必须在试验设计阶段就规划：区域分布、入组目标、亚组代表性、与监管的早期沟通。作者还举了 NEJM 与 FDA 多样性指南、行业知识库作为背景。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.10　创新落地的五类挑战</div>
+<p>一家公司想在一个 Ⅲ 期肿瘤试验中采用平台设计 + 外部对照。按第 1 章的框架，列出至少五类落地挑战，并各给一个可执行的应对动作。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）培训与案例：团队不熟平台设计与外部对照 → 组织内部案例复盘、邀请有经验的统计师评审、准备模拟报告；（2）监管观感：监管是否接受非同期对照与借用 → 早期沟通、预写分析计划、做先验敏感性分析、明确确证路径；（3）组织风险规避：申办方不愿承担创新风险 → 设专门设计与分析团队、把创新写进管线决策、明确停止规则；（4）工具与实施：共享对照、动态药物供应、外部数据治理 → 建模拟与数据平台、改药物供应与合同流程、设质量监测；（5）沟通：方法对临床、运营、监管各方不透明 → 用概率陈述与模拟图沟通、开跨职能对齐会、文档化决策。作者还强调：没有一种做法获得普遍监管接受，接受取决于细节。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>complex innovative trial</td>
+  <td>复杂创新试验</td>
+  <td>用非传统设计/终点/数据来源回答复杂问题的试验</td>
+</tr>
+<tr>
+  <td>adaptive design</td>
+  <td>自适应设计</td>
+  <td>按预先规则利用累积数据调整后续试验环节</td>
+</tr>
+<tr>
+  <td>Bayesian adaptive design</td>
+  <td>贝叶斯自适应设计</td>
+  <td>用后验/预测概率驱动期中决策的自适应设计</td>
+</tr>
+<tr>
+  <td>predictive probability</td>
+  <td>预测概率</td>
+  <td>基于当前数据预测未来试验成功的概率</td>
+</tr>
+<tr>
+  <td>master protocol</td>
+  <td>主方案</td>
+  <td>一个总括方案下回答多个问题</td>
+</tr>
+<tr>
+  <td>basket trial</td>
+  <td>篮式试验</td>
+  <td>一个治疗、多个患者群体</td>
+</tr>
+<tr>
+  <td>platform trial</td>
+  <td>平台试验</td>
+  <td>一个群体、多个治疗，常共享对照</td>
+</tr>
+<tr>
+  <td>umbrella trial</td>
+  <td>伞式试验</td>
+  <td>一个疾病、多个亚组，各配治疗</td>
+</tr>
+<tr>
+  <td>substudy</td>
+  <td>子研究</td>
+  <td>主方案下的一个独立问题</td>
+</tr>
+<tr>
+  <td>perpetual trial</td>
+  <td>持续性试验</td>
+  <td>子研究完成后可不断加入新子研究</td>
+</tr>
+<tr>
+  <td>shared control</td>
+  <td>共享对照</td>
+  <td>多个试验组共用一个对照组</td>
+</tr>
+<tr>
+  <td>operation bias</td>
+  <td>操作偏倚</td>
+  <td>期中信息影响执行行为而引入的偏倚</td>
+</tr>
+<tr>
+  <td>sample size reestimation</td>
+  <td>样本量重新估计</td>
+  <td>期中按条件效能等调整样本量</td>
+</tr>
+<tr>
+  <td>clinical benefit endpoint</td>
+  <td>临床获益终点</td>
+  <td>患者感觉、功能或生存</td>
+</tr>
+<tr>
+  <td>surrogate endpoint</td>
+  <td>替代终点</td>
+  <td>预期能预测临床获益的代理指标</td>
+</tr>
+<tr>
+  <td>accelerated approval</td>
+  <td>加速批准</td>
+  <td>基于替代终点/中间终点的有条件批准</td>
+</tr>
+<tr>
+  <td>utility score</td>
+  <td>效用评分</td>
+  <td>多维度加权成的单一指标</td>
+</tr>
+<tr>
+  <td>hierarchical composite endpoint</td>
+  <td>层级复合终点</td>
+  <td>按重要性排序、逐层比较的复合终点</td>
+</tr>
+<tr>
+  <td>win/lose/tie</td>
+  <td>胜/负/平</td>
+  <td>成对比较的三种结果</td>
+</tr>
+<tr>
+  <td>disease progression model</td>
+  <td>疾病进展模型</td>
+  <td>刻画终点下降速率、估计相对改善的模型</td>
+</tr>
+<tr>
+  <td>real-world data (RWD)</td>
+  <td>真实世界数据</td>
+  <td>日常诊疗与生活中产生的数据</td>
+</tr>
+<tr>
+  <td>real-world evidence (RWE)</td>
+  <td>真实世界证据</td>
+  <td>严格分析 RWD 后得到的临床证据</td>
+</tr>
+<tr>
+  <td>pragmatic clinical trial (PCT)</td>
+  <td>实用临床试验</td>
+  <td>真实实践场景中仍随机分配的试验</td>
+</tr>
+<tr>
+  <td>external control</td>
+  <td>外部对照</td>
+  <td>用试验外的患者作为对照</td>
+</tr>
+<tr>
+  <td>dynamic borrowing</td>
+  <td>动态借用</td>
+  <td>按兼容性调整历史信息借用强度</td>
+</tr>
+<tr>
+  <td>decentralized clinical trial (DCT)</td>
+  <td>去中心化临床试验</td>
+  <td>全部或部分活动在远程/家中/当地完成</td>
+</tr>
+<tr>
+  <td>digital endpoint</td>
+  <td>数字终点</td>
+  <td>由数字设备采集、定义的终点</td>
+</tr>
+<tr>
+  <td>electronic informed consent</td>
+  <td>电子知情同意</td>
+  <td>通过电子方式获取的知情同意</td>
+</tr>
+<tr>
+  <td>representative population</td>
+  <td>代表性人群</td>
+  <td>能反映目标患者多样性的入组人群</td>
+</tr>
+<tr>
+  <td>complete response letter (CRL)</td>
+  <td>完整回应函</td>
+  <td>FDA 拒批时说明缺陷与要求的函件</td>
+</tr>
+<tr>
+  <td>Complex Innovative Design (CID) Pilot</td>
+  <td>复杂创新设计试点</td>
+  <td>FDA 推动复杂新颖设计的试点计划</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把篮式、平台、伞式当成互斥的「三种药」</strong>。作者明确说命名不一致；判断看「共享什么、回答什么问题」，不要只背名字。</li>
+<li><strong>以为平台试验只是把多个试验合并</strong>。共享对照带来多重性、非同期对照与运营扩容；统计效率和运作效率不是同一件事。</li>
+<li><strong>把替代终点当临床终点</strong>。加速批准通常要求后续确证；替代关系依赖治疗类别，旧证据未必能搬。</li>
+<li><strong>把 RWD 当 RWE</strong>。没有恰当分析、因果假设与数据质量，RWD 只是原料。</li>
+<li><strong>把「入组率提升 58.4%」当成「招募时间缩短 58.4%」</strong>。速率与时间成反比，实际时间缩短 36.9%。</li>
+<li><strong>把成本降低百分比直接相加</strong>。17% 与 12% 同时采用是 27.0%（乘法叠加），不是 29%。</li>
+<li><strong>以为去中心化适用于所有试验</strong>。密集监护、安全性未明、不能自行给药的试验不适合。</li>
+<li><strong>以为创新必然更好</strong>。创新必须匹配科学问题；简单问题用传统设计可能更稳、更快、更便宜。</li>
+<li><strong>忽略期中信息泄露</strong>。自适应设计的操作偏倚与数据保密不是形式主义；没有保密方案，规则会被执行行为污染。</li>
+<li><strong>把作者观点当监管指南</strong>。第 1 章是综述与作者判断；具体监管接受度取决于设计细节、疗法、人群与阶段，需查官方一手资料并早期沟通。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>译本页码元信息</strong>：本章译本文件头标「原书第 12–29 页」，那是 PDF 物理页；印刷页是 <strong>1–18</strong>（减 11）。本讲所有页码均为印刷页。</li>
+<li><strong>小节编号重复</strong>：1.4 之后出现两个 <code>1.5</code>——「去中心化与多样性」与「挑战与机遇」；「去中心化与多样性」之下又有一个标成 <code>1.4.2</code> 的「去中心化与多样性的案例研究」。按原书保留编号，本讲引用时用标题定位。位置在印刷 <strong>10–12</strong>（<code>1.4.2</code> 在印刷 11）。</li>
+<li><strong>本章没有编号表格或图</strong>。原书第 1 章为纯文字综述；本讲的两张交互图是教学重绘，不是原书图。</li>
+<li><strong>参考文献 82 条</strong>，印刷 13–18；本讲只引用与案例直接相关的条目编号，不逐条转录。</li>
+</ol>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 10 年、11%、26 亿美元三个数字，并解释它们为什么共同推动创新</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出自适应设计的三个核心要素（预先规则、累积数据、调整后续环节）</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出贝叶斯范式适合自适应设计的三条理由</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出贝叶斯自适应在确证性场景的三个代价（I 类错误、估计偏倚、模拟/软件/保密）</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 DAWN 的期中分析节奏与 200 人停止这一事实</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分篮式、平台、伞式，并各举一个本书案例</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出平台试验共享对照的样本量节省比例公式</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出平台试验的至少三个统计/运营代价</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 ROAR 的跨组织学借用与 I 类错误模拟</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 RECOVERY 的规模、速度与「大规模简单试验」的样板</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分临床获益终点、替代终点、效用评分、层级复合终点</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出替代终点确立困难的三层原因</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 AVF 的逐层比较逻辑</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 SV95C 的定义、记录期与监管意义</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出疾病进展模型为什么在 GNE 肌病中提高效能</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 RWD 与 RWE 的定义差别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出 RCT 的四项不足与 RWD 的四类用途</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 PCT 为什么是 RWE 与 RCT 的桥梁</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 DAPA-MI 的至少三个实用性要素</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 Prograf 与贝林妥欧单抗案例各依赖什么数据/分析</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 AI/ML 在 Pfizer-BioNTech 疫苗案例中的至少三个用途</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能做「入组率提升 → 招募时间缩短」的换算</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 DCT 的适用与不适用场景各两个</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 CHIEF-HF 为什么是完全去中心化试验</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 surufatinib/sintilimab 被拒批的教训</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出创新落地的五类挑战并各给一个应对</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用「问题—设计—代价—章节」表定位下一讲</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>第 2 章 <strong>ANBL1531：COG 运用贝叶斯方法的经验</strong>（印刷 19–27）。这是全书第一个完整案例：儿童肿瘤协作组在一个五臂伞式 Ⅲ 期试验里，用贝叶斯预测概率做期中监测与删臂。第 1 章已经埋下三个问题——<strong>先验怎么选、模拟怎么校准、监管与运营怎么接受</strong>——下一讲会把它们放到一个真实试验的时间线上。</p>
+<blockquote>
+<p><strong>读法建议</strong>：先把本讲的图 1.2 切到「伞式试验」，读一遍「主要代价」，再进入第 2 章。读到预测概率时，回来对比 DAWN 的「保留改的权利」：两者都在期中做决策，但 ANBL1531 的决策对象是<strong>多个试验组</strong>，而不是一个纳入标准。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>规划与工作流</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-anbl1531-bayesian.html"><span>下一章</span>2 · ANBL1531</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Kristine Broglio、Binbing Yu 主编，
+      <em>Case Studies in Innovative Clinical Trials</em>（Chapman &amp; Hall/CRC Biostatistics Series，2024）编写。
+      中文讲解、交互图与练习为教学增补。原书是两位主编组织的案例集：每一章用一个真实试验或真实开发问题，
+      说明方法在监管、运营与伦理约束下怎样落地。教程把<strong>作者观点、领域共识与监管要求</strong>分开标注；
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

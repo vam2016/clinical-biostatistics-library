@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章　可重复性研究 · 监管科学中的创新统计学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/regstats.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">IS</span>
+    <span class="brand-text">监管科学中的创新统计学<small>Innovative Statistics in Regulatory Science — Shein-Chung Chow (2020)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">证据质量 · 第 09 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#9-1-引言-显著一次-不等于可重复">9.1 引言：显著一次，不等于可重复</a><a class="toc-l3" href="#9-1-1-变异来源与四分类">9.1.1 变异来源与四分类</a><a class="toc-l3" href="#9-1-2-reliability-repeatability-reproducibility">9.1.2 reliability、repeatability、reproducibility</a><a class="toc-l3" href="#9-1-3-fdama-第-115-节">9.1.3 FDAMA 第 115 节</a><a class="toc-l2" href="#9-2-再现概率的概念">9.2 再现概率的概念</a><a class="toc-l3" href="#9-2-1-三个数不是-估计值与真值">9.2.1 三个数不是「估计值与真值」</a><a class="toc-l2" href="#9-3-估计效能进路">9.3 估计效能进路</a><a class="toc-l3" href="#9-3-1-两组等方差-非中心-t">9.3.1 两组等方差：非中心 t</a><a class="toc-l3" href="#9-3-2-不等方差-配对与交叉">9.3.2 不等方差、配对与交叉</a><a class="toc-l3" href="#9-3-3-a-组平行设计">9.3.3 $a$ 组平行设计</a><a class="toc-l3" href="#9-3-4-小结-估计效能的计算步骤">9.3.4 小结：估计效能的计算步骤</a><a class="toc-l2" href="#9-4-再现概率的替代方法">9.4 再现概率的替代方法</a><a class="toc-l3" href="#9-4-1-置信限进路">9.4.1 置信限进路</a><a class="toc-l3" href="#9-4-2-贝叶斯进路">9.4.2 贝叶斯进路</a><a class="toc-l3" href="#9-4-3-教学图-同一数据上的三种再现概率">9.4.3 教学图：同一数据上的三种再现概率</a><a class="toc-l2" href="#9-5-应用">9.5 应用</a><a class="toc-l3" href="#9-5-1-单试验的实质性证据">9.5.1 单试验的实质性证据</a><a class="toc-l3" href="#9-5-2-用第一次结果调整第二次试验的样本量">9.5.2 用第一次结果调整第二次试验的样本量</a><a class="toc-l3" href="#教学图-样本量重估-接-9-5-2">教学图：样本量重估（接 9.5.2）</a><a class="toc-l3" href="#9-5-3-可推广性-从成人到老年-从高加索到亚洲">9.5.3 可推广性：从成人到老年、从高加索到亚洲</a><a class="toc-l2" href="#9-6-未来展望">9.6 未来展望</a><a class="toc-l2" href="#案例-9-1-一项精神分裂症试验的再现评估-教学整理">案例 9.1　一项精神分裂症试验的再现评估（教学整理）</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l3" href="#练习-1-估计效能与-p-值">练习 1　估计效能与 p 值</a><a class="toc-l3" href="#练习-2-下置信限">练习 2　下置信限</a><a class="toc-l3" href="#练习-3-推导-9-22-的等分配特例">练习 3　推导 (9.22) 的等分配特例</a><a class="toc-l3" href="#练习-4-目标-90-的样本量">练习 4　目标 90% 的样本量</a><a class="toc-l3" href="#练习-5-方差已知的贝叶斯公式">练习 5　方差已知的贝叶斯公式</a><a class="toc-l3" href="#练习-6-三种进路的排序">练习 6　三种进路的排序</a><a class="toc-l3" href="#练习-7-样本量对下置信限的影响">练习 7　样本量对下置信限的影响</a><a class="toc-l3" href="#练习-8-可推广性的-δ">练习 8　可推广性的 Δ</a><a class="toc-l3" href="#练习-9-表-9-5-的口径">练习 9　表 9.5 的口径</a><a class="toc-l3" href="#练习-10-审查一份再现性报告">练习 10　审查一份再现性报告</a><a class="toc-l3" href="#自检-1">自检 1</a><a class="toc-l3" href="#自检-2">自检 2</a><a class="toc-l3" href="#自检-3">自检 3</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录-第-107-118-条">原书问题记录（第 107–118 条）</a><a class="toc-l2" href="#复习验收清单-25-项">复习验收清单（25 项）</a><a class="toc-l2" href="#下一讲">下一讲</a><a class="toc-l2" href="#r-复算输出">R 复算输出</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">证据质量</div>
+      <h1>第 9 章　可重复性研究</h1>
+      <p class="subtitle">可重复性的定义与监管要求；内部/外部可重复性；统计方法与报告规范；可重复与可推广的关系</p>
+    </div>
+
+    <blockquote>
+<p>第 8 章问「一个试验需要多少人才够」，第 9 章问「这一次显著了，下一次还会显著吗」。这两个问题看起来只差一个样本量公式，实际上差了一个认识论层次：样本量是在<strong>设计阶段</strong>对未知参数的假设，再现概率是在<strong>观察到第一次结果之后</strong>对同一个参数的条件判断。</p>
+<p>本章印刷 219–240 / PDF 242–263，译本 <code>chapter16.html</code>。原书本章<strong>没有编号图</strong>，有 <strong>Table 9.1–9.5</strong>。本讲另做 3 幅教学图（图 9.1–9.3），都标为「教学构造」，不是原书图片的复制。原书没有随书程序；<code>code/chapter-09.R</code> 是教学实现，不是原书代码/SAS 输出。</p>
+<p>一句话主线：同一份阳性数据，<strong>估计效能</strong>给出最乐观的再现概率，<strong>贝叶斯后验均值</strong>居中，<strong>95% 下置信限</strong>最保守。三种数不是「谁对谁错」，而是回答了三个不同的问题。</p>
+</blockquote>
+<p><strong>建议分三遍读</strong>：第一遍读 9.1–9.2（问题与定义）；第二遍读 9.3–9.4（三种进路与公式）；第三遍读 9.5–9.6（单试验、样本量、可推广性与展望）。公式 (9.4)–(9.7) 是非中心 t 的骨架；其余设计（不等方差、配对、交叉、a 组）主要是换统计量与自由度，不要每节从零背。</p>
+<p><strong>公式编号说明</strong>：本章公式编号 (9.1)–(9.23) 按原书；本讲对书中未编号的若干推导式使用「教学式」标签，均不是原书编号。表 9.1–9.3 只转录节选，完整表见原书印刷 224、229、233；节选值已逐格对照 PDF。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>区分<strong>检验效能</strong>（power）与<strong>再现概率</strong>（reproducibility probability），说清为什么第一次试验显著会改变对第二次试验的判断；</li>
+<li>写出再现概率的三种定义：估计效能、95% 下置信限、贝叶斯后验均值，并说明各自的保守程度；</li>
+<li>写出两组等方差设计的 $T$、非中心参数 $\theta$、效能 $p(\theta)$ 与再现概率 $\hat P$（式 (9.3)–(9.8)）；</li>
+<li>把同一框架推广到不等方差（Welch）、配对平行、$2\times2$ 交叉与 $a$ 组 F 设计（式 (9.9)–(9.17)）；</li>
+<li>由非中心 t 分布对 $\theta$ 的单调性，推出置信区间与 $|\theta|_-$，写出 (9.18)–(9.19)，并用表 9.2 查下置信限；</li>
+<li>写出贝叶斯后验均值的积分 (9.20)，说明无信息先验下的后验分布与蒙特卡洛算法 (9.21)；</li>
+<li>用表 9.1–9.3 复算书中的 $T=2.9,n=40$、$T=5,n=30$、$T=3.96,n=40$ 等例子；</li>
+<li>解释为什么三种进路满足「估计效能 &gt; 贝叶斯 &gt; 下置信限」，并说明这不是数学定理而是同一数据的三种问题；</li>
+<li>复述 9.5.1 的单试验应用：$n=40$ 时 90% 门槛为 $|T|\ge5.7$（置信限）或 $3.96$（贝叶斯）；</li>
+<li>用 (9.22) 由第一次试验的 $T$ 调整第二次试验的样本量，并解释 $n^*/n=(T^*/T)^2$ 的等分配特例；</li>
+<li>写出可推广概率的信噪比变化 $\Delta$（式 (9.23)），用表 9.4 做敏感性分析，并说明表 9.5 的桥接样本量；</li>
+<li>对一份「再现性/单试验上市」论证做审查：方法、先验、置信水平、目标人群偏移、样本量口径是否自洽。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>假设检验与 $p$ 值</td>
+  <td>第 03 讲</td>
+  <td>双侧 $p=2P(T&gt;|t_{\rm obs}|)$；拒绝域由临界值决定</td>
+</tr>
+<tr>
+  <td>非中心 t 分布</td>
+  <td>第 03、04 讲</td>
+  <td>备择下 $T\sim t_{\nu}(\theta)$；$\theta$ 是标准化效应</td>
+</tr>
+<tr>
+  <td>检验效能</td>
+  <td>第 03、08 讲</td>
+  <td>power $=P(\text{拒绝}H_0\mid H_a)$；与 $\alpha$、$n$、效应量有关</td>
+</tr>
+<tr>
+  <td>置信区间与检验对偶</td>
+  <td>第 03 讲</td>
+  <td>95% CI 与双侧 5% 检验对偶；置信限可反解参数</td>
+</tr>
+<tr>
+  <td>贝叶斯后验</td>
+  <td>基础概率/第 07 讲</td>
+  <td>先验 × 似然 → 后验；后验均值是平方损失下的点估计</td>
+</tr>
+<tr>
+  <td>Gamma/逆 Gamma</td>
+  <td>基础概率</td>
+  <td>正态方差的无信息后验常为逆 Gamma；$\tau^2=1/\sigma^2$ 时为 Gamma</td>
+</tr>
+<tr>
+  <td>非中心 F 分布</td>
+  <td>第 03 讲</td>
+  <td>$a$ 组均值相等检验的备择分布；非中心参数是加权平方和</td>
+</tr>
+<tr>
+  <td>分配比与总样本量</td>
+  <td>第 08 讲</td>
+  <td>$n=n_1+n_2$；等分配 $n_1=n_2=n/2$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>术语约定</strong>：本讲用 $T(x)$ 表示<strong>第一次试验</strong>的观测检验统计量；$T(y)$ 表示未来试验的随机统计量；$c$ 或 $t_{0.975;\nu}$ 是临界值；$\theta$ 是非中心参数；$\hat P$ 是估计效能进路，$\hat P_-$ 是下置信限进路，$\hat P_N$ 是贝叶斯蒙特卡洛近似。书中有时把三者都叫「reproducibility probability」，读公式时必须看帽子/下标。</p>
+<p><strong>一个重要提醒</strong>：本章的「概率」有三种解释。估计效能是<strong>把估计值当成真值</strong>的频率概率；下置信限是<strong>置信覆盖</strong>意义下的保守界；贝叶斯是<strong>给定先验与数据</strong>的后验概率。三者不能混用，也不能把贝叶斯概率解释成「重复试验的频率」。</p>
+<h2 id="9-1-引言-显著一次-不等于可重复">9.1 引言：显著一次，不等于可重复</h2>
+<p>（印刷 219–221 / PDF 242–244）</p>
+<p>临床研发中，主要研究者有两类担忧：</p>
+<ol>
+<li>研究结果没有达到统计显著，即所谓「阳性」只是偶然；</li>
+<li>结果显著了，但在相同实验条件、相同实验单元下重复，却不再显著。</li>
+</ol>
+<p>书里给了两类典型场景：</p>
+<ul>
+<li><strong>基因组学研究</strong>：筛数千个基因，选少数与临床结局最相关的基因，构建预测模型。换一种统计方法、换一个数据集，选出的基因集可能不同；研究者于是面对「该报告哪一组基因」「为什么不可重复」两个问题。</li>
+<li><strong>两项关键试验</strong>：FDA 通常要求至少两项充分且良好对照的研究，作为有效性/安全性的实质性证据。两项关键试验的目的之一，就是看第一次的阳性结果能否在相同方案、相同目标人群中再现。</li>
+</ul>
+<p>书里还提醒：<strong>两项阳性关键试验也不能「保证」未来研究一定阳性</strong>。它们只是提高了证据强度；「保证」是概率陈述，不是逻辑蕴涵。</p>
+<h3 id="9-1-1-变异来源与四分类">9.1.1 变异来源与四分类</h3>
+<p>Chow 与 Liu（2013）把变异来源分为四类：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类别</th>
+  <th>例子</th>
+  <th>处理思路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>可预期且可控</td>
+  <td>新设备、新技术员</td>
+  <td>标准化、培训、校准</td>
+</tr>
+<tr>
+  <td>可预期但不可控</td>
+  <td>新剂量、新疗程</td>
+  <td>在设计/分析中分层或建模</td>
+</tr>
+<tr>
+  <td>不可预期但可控</td>
+  <td>依从性</td>
+  <td>监测、干预、依从性分析</td>
+</tr>
+<tr>
+  <td>不可预期且不可控</td>
+  <td>纯随机误差</td>
+  <td>增大样本、改进设计、重复</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教学评注</strong>：这四类不是「误差分类学」练习，而是提醒你：可重复性差的来源中，只有最后一类靠增大样本量解决；前三类要靠设计、培训、监测、分析。把所有不重复都归因于「样本量不够」，是常见的误诊。</p>
+<h3 id="9-1-2-reliability-repeatability-reproducibility">9.1.2 reliability、repeatability、reproducibility</h3>
+<p>书里三个词常交替出现，但监管/计量语境下有细微差别：</p>
+<ul>
+<li><strong>可靠性（reliability）</strong>：同一测量/方法在重复使用中保持一致的程度；</li>
+<li><strong>重复性（repeatability）</strong>：<strong>相同条件</strong>（同一实验室、同一操作者、短时间）下重复结果的一致程度；</li>
+<li><strong>再现性（reproducibility）</strong>：<strong>同一方案、不同患者/中心/时间</strong>下结果的一致程度。</li>
+</ul>
+<p>本章的「reproducibility probability」更接近第三种，但它不是实验室计量学中的方差分量，而是<strong>对未来试验拒绝 $H_0$ 的条件概率</strong>。读文献时先确认作者用的是哪一个意义，避免把「重复性标准差」和「再现概率」混为一谈。</p>
+<h3 id="9-1-3-fdama-第-115-节">9.1.3 FDAMA 第 115 节</h3>
+<p>1997 年《FDA 现代化法案》（FDAMA）第 115 节允许：一项充分且良好对照的试验，加上确证性证据，用于有效性/风险获益评估。该条款把此前有限使用的政策成文化，早期主要用于 CBER 批准的生物制品和少数孤儿药（如齐多夫定、拉莫三嗪）。</p>
+<p><strong>教学评注</strong>：单试验上市不是「降低证据标准」，而是把「第二项试验」替换成「其他确证性证据 + 对再现概率的定量陈述」。如果没有后半句，单试验论证就只是行政便利，不是统计学论证。</p>
+<h2 id="9-2-再现概率的概念">9.2 再现概率的概念</h2>
+<p>（印刷 221–222 / PDF 244–245）</p>
+<p>设原假设 $H_0$ 为受试药与对照均值相同，备择 $H_a$ 为不同。若检验规则是「$|T|&gt;c$ 时拒绝 $H_0$」，则在 $H_a$ 为真、参数为 $\theta$ 时，检验效能为</p>
+<div class="formula">$$
+P(\text{reject }H_0\mid H_a)=P(|T|&gt;c\mid H_a)=P(|T|&gt;c\mid\theta). \tag{9.1}
+$$</div>
+<p>$\theta$ 是 $H_a$ 下的未知参数（或参数向量）。</p>
+<p>现在假设第一次试验已经做完且显著。第二次试验也独立、同一方案、同一人群。<strong>如果 $\theta$ 已知</strong>，第二次显著的依概率仍然是 (9.1)，与第一次结果无关。问题在于 $\theta$ 未知：第一次的显著结果提供了关于 $\theta$ 的信息，于是对第二次的预测应当<strong>条件于第一次数据</strong>。这正是再现概率与检验效能的区别。</p>
+<p>三种定义：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>进路</th>
+  <th>定义</th>
+  <th>直观</th>
+  <th>保守程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估计效能</td>
+  <td>把 $\theta$ 换成第一次的 $T(x)$，代入 (9.1)</td>
+  <td>「假设第一次的 $T$ 就是真参数」</td>
+  <td>最乐观</td>
+</tr>
+<tr>
+  <td>下置信限</td>
+  <td>先求 $\theta$ 的 95% 下界，再代入效能函数</td>
+  <td>「即使真实 $\theta$ 在可信下界，第二次也有这么多机会」</td>
+  <td>最保守</td>
+</tr>
+<tr>
+  <td>贝叶斯</td>
+  <td>对 $\theta$ 的后验分布求平均：$P(|T|&gt;c\mid x)=\int P(|T|&gt;c\mid\theta)\pi(\theta\mid x)d\theta$</td>
+  <td>「把 $\theta$ 的不确定性积分掉」</td>
+  <td>居中</td>
+</tr>
+</tbody>
+</table></div>
+<p>贝叶斯定义的一般式是</p>
+<div class="formula">$$
+P(|T|&gt;c\mid x)=\int P(|T|&gt;c\mid\theta)\,\pi(\theta\mid x)\,d\theta, \tag{9.2}
+$$</div>
+<p>其中 $T=T(y)$ 基于未来试验的数据 $y$，$\pi(\theta\mid x)$ 是给定第一次数据 $x$ 的后验密度。</p>
+<p><strong>为什么估计效能乐观？</strong> 不是因为它「算错」，而是因为它把 $\hat\theta=T(x)$ 当成真值。第一次试验的 $T$ 是经过<strong>筛选</strong>的：只有 $|T|&gt;c$ 才被拿来讨论，条件在显著之后，$T$ 的条件期望通常高于 $\theta$（所谓 winner's curse）。把筛选后的 $T$ 当参数，系统性地高估未来效能。</p>
+<h3 id="9-2-1-三个数不是-估计值与真值">9.2.1 三个数不是「估计值与真值」</h3>
+<p>初学者常问：「既然贝叶斯更合理，为什么还要估计效能？」因为三者回答不同问题：</p>
+<ul>
+<li>估计效能：<strong>如果</strong>第一次的效应量就是真实效应量，未来试验的效能是多少？这是设计/解释的参考值。</li>
+<li>下置信限：在 95% 置信覆盖意义下，能保证的<strong>最低</strong>再现概率是多少？监管用来判断「单试验是否足够」。</li>
+<li>贝叶斯：在给定先验下，未来试验显著的后验概率是多少？用于整合历史信息、做决策。</li>
+</ul>
+<p>报告时应把方法、先验、置信水平、临界值一起写清楚；只写「reproducibility probability = 0.81」而不说哪一种，等于没写。</p>
+<h2 id="9-3-估计效能进路">9.3 估计效能进路</h2>
+<p>（印刷 222–227 / PDF 245–250）</p>
+<p>要计算再现概率，必须先指定检验统计量 $T$ 的形式。书里依次讨论等方差两组、不等方差两组、配对、交叉、$a$ 组。</p>
+<h3 id="9-3-1-两组等方差-非中心-t">9.3.1 两组等方差：非中心 t</h3>
+<p>设 $n=n_1+n_2$ 名患者随机分到治疗组（$n_1$）与对照组（$n_2$），响应 $x_{ij}\sim N(\mu_i,\sigma^2)$，独立。假设</p>
+<div class="formula">$$
+H_0:\ \mu_1-\mu_2=0 \quad\text{vs.}\quad H_a:\ \mu_1-\mu_2\ne0. \tag{9.3}
+$$</div>
+<p>双侧 t 检验在 $|T|&gt;t_{0.975;n-2}$ 时拒绝，其中</p>
+<div class="formula">$$
+T=\frac{\bar x_1-\bar x_2}
+{\sqrt{\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n-2}}
+ \sqrt{\dfrac1{n_1}+\dfrac1{n_2}}}. \tag{9.4}
+$$</div>
+<p>备择下 $T$ 服从自由度为 $n-2$、非中心参数为</p>
+<div class="formula">$$
+\theta=\frac{\mu_1-\mu_2}
+{\sigma\sqrt{\dfrac1{n_1}+\dfrac1{n_2}}} \tag{9.6}
+$$</div>
+<p>的非中心 t 分布。第二项试验的效能为</p>
+<div class="formula">$$
+\begin{aligned}
+p(\theta)&amp;=P(|T(y)|&gt;t_{0.975;n-2})\\
+&amp;=1-\mathcal T_{n-2}(t_{0.975;n-2}\mid\theta)
+ +\mathcal T_{n-2}(-t_{0.975;n-2}\mid\theta),
+\end{aligned} \tag{9.5}
+$$</div>
+<p>其中 $\mathcal T_\nu(\cdot\mid\theta)$ 是非中心 t 的分布函数。注意 $p(\theta)=p(|\theta|)$：效应方向未知时，双侧检验只看绝对值。</p>
+<p>把 $\theta$ 换成第一次的 $T(x)$，得<strong>估计效能</strong>：</p>
+<div class="formula">$$
+\hat P=1-\mathcal T_{n-2}(t_{0.975;n-2}\mid T(x))
++\mathcal T_{n-2}(-t_{0.975;n-2}\mid T(x)). \tag{9.7}
+$$</div>
+<p>当 $|T(x)|&gt;t_{0.975;n-2}$ 时，远离零的那一侧尾概率很小，可近似为</p>
+<div class="formula">$$
+\hat P\approx
+\begin{cases}
+1-\mathcal T_{n-2}(t_{0.975;n-2}\mid T(x)), &amp; T(x)&gt;0,\\[2mm]
+\mathcal T_{n-2}(-t_{0.975;n-2}\mid T(x)), &amp; T(x)&lt;0.
+\end{cases} \tag{9.8}
+$$</div>
+<p>式 (9.8) 是书里的「单尾近似」；它把另一侧尾概率忽略。$|T|$ 刚过临界值时不要用它，误差不可忽略。</p>
+<h4 id="表-9-1-效能函数-p-theta-节选">表 9.1：效能函数 $p(\theta)$（节选）</h4>
+<p>下表从原书 Table 9.1（印刷 224 / PDF 247）节选 12 行；完整表有 34 行（$|\theta|=1.96$ 到 $3.94$，步长 .06）与 8 个总样本量列（10、20、30、40、50、60、100、$\infty$）。</p>
+<p>| $|\theta|$ | $n=10$ | 20 | 30 | 40 | 50 | 60 | 100 | $\infty$ |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.96 | .407 | .458 | .473 | .480 | .484 | .487 | .492 | .500 |
+| 2.20 | .490 | .549 | .565 | .573 | .578 | .581 | .586 | .594 |
+| 2.44 | .573 | .636 | .654 | .662 | .667 | .670 | .676 | .684 |
+| 2.56 | .613 | .678 | .695 | .704 | .708 | .711 | .717 | .725 |
+| 2.68 | .652 | .717 | .735 | .743 | .747 | .750 | .756 | .764 |
+| 2.80 | .690 | .754 | .771 | .779 | .783 | .786 | .792 | .799 |
+| 2.92 | .725 | .789 | .805 | .812 | .816 | .819 | .824 | .830 |
+| 3.04 | .759 | .820 | .835 | .842 | .846 | .848 | .853 | .860 |
+| 3.28 | .819 | .873 | .886 | .892 | .895 | .897 | .901 | .906 |
+| 3.52 | .868 | .914 | .925 | .929 | .932 | .933 | .936 | .940 |
+| 3.76 | .907 | .944 | .952 | .956 | .958 | .959 | .961 | .965 |
+| 3.94 | .930 | .961 | .967 | .970 | .971 | .972 | .974 | .977 |</p>
+<p><strong>读表</strong>：$\theta$ 越大，效能越高；$n$ 越大，效能越高；但 $\theta$ 是<strong>标准化效应</strong>，已经含了 $n$（见 (9.6)），所以表里的 $n$ 列不是「同样的 $\theta$ 换样本量」，而是<strong>同一個 $|\theta|$ 值在不同自由度下的效能</strong>。当 $n\to\infty$ 时，非中心 t 趋于正态，效能趋于 $\Phi(\theta-z_{.975})+\Phi(-\theta-z_{.975})$。</p>
+<p>书里的两个例子：</p>
+<ul>
+<li>$T(x)=2.9$，$n=40$：$\hat P=0.807$；</li>
+<li>$T(x)=2.9$，$n=36$：在 $n=30$ 与 $40$ 两列之间外推，得 $0.803$。</li>
+</ul>
+<p><strong>复算</strong>：R 的非中心 t 给出 $p(2.9,40)=0.807$，$p(2.9,36)=0.804$；与书中的 $0.803$ 差 0.001，来自表内外推/舍入。</p>
+<h4 id="教学评注-为什么-t-2-9-的-p-值约-006-再现概率却有-807">教学评注：为什么 $T=2.9$ 的 p 值约 .006，再现概率却有 .807？</h4>
+<p>$T=2.9$、$n=40$（df 38）对应双侧 $p\approx.006$。估计效能 .807 似乎在说「八成会重复」；但这只是<strong>假设 $T=2.9$ 就是真参数</strong>时的效能。真实 $\theta$ 若只有 2.0，效能就只有 .480（表 9.1）。所以 .807 是乐观上界，不是保证。</p>
+<h3 id="9-3-2-不等方差-配对与交叉">9.3.2 不等方差、配对与交叉</h3>
+<p>（印刷 227–229 / PDF 248–250）</p>
+<h4 id="不等方差-welch-型">不等方差：Welch 型</h4>
+<p>设 $x_{ij}\sim N(\mu_i,\sigma_i^2)$，$\sigma_1^2\ne\sigma_2^2$。小样本下没有精确检验；大样本近似 5% 检验在 $|T|&gt;z_{.975}$ 时拒绝，其中</p>
+<div class="formula">$$
+T=\frac{\bar x_1-\bar x_2}{\sqrt{\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}}}. \tag{9.9}
+$$</div>
+<p>$T$ 近似 $N(\theta,1)$，$\theta$ 为</p>
+<div class="formula">$$
+\theta=\frac{\mu_1-\mu_2}{\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}}. \tag{9.10}
+$$</div>
+<p>于是估计效能进路下的再现概率为</p>
+<div class="formula">$$
+\hat P=\Phi(T(x)-z_{.975})+\Phi(-T(x)-z_{.975}). \tag{9.11}
+$$</div>
+<p><strong>注意</strong>：(9.11) 用的是<strong>正态</strong>分位数，不是 t 分位数；这是「$n_1,n_2$ 都大」的近似。小样本时书建议改用配对或交叉设计，而不是硬套 (9.11)。</p>
+<h4 id="配对平行设计">配对平行设计</h4>
+<p>$m$ 对配对患者，每对一个治疗、一个对照。差值 $x_{1j}-x_{2j}\sim N(\mu_1-\mu_2,\sigma_D^2)$，独立同分布。5% 检验在 $|T|&gt;t_{.975;m-1}$ 时拒绝：</p>
+<div class="formula">$$
+T=\frac{\sqrt m(\bar x_1-\bar x_2)}{\hat\sigma_D}, \tag{9.12}
+$$</div>
+<p>其中 $\hat\sigma_D$ 是差值的样本标准差。$T$ 服从自由度 $m-1$、非中心参数</p>
+<div class="formula">$$
+\theta=\frac{\sqrt m(\mu_1-\mu_2)}{\sigma_D} \tag{9.13}
+$$</div>
+<p>的非中心 t。再现概率仍用 (9.7)，只需把 $n-2$ 换成 $m-1$。</p>
+<h4 id="2-times2-交叉设计">$2\times2$ 交叉设计</h4>
+<p>$n_1$ 例先治疗再安慰剂，$n_2$ 例先安慰剂再治疗。治疗效应 $\mu_D$ 的无偏估计为</p>
+<div class="formula">$$
+\hat\mu_D=\frac{\bar x_{11}-\bar x_{12}-\bar x_{21}+\bar x_{22}}2
+\sim N\!\left(\mu_D,\frac{\sigma_D^2}{4}\left(\frac1{n_1}+\frac1{n_2}\right)\right).
+$$</div>
+<p>$\sigma_D^2$ 的无偏估计为</p>
+<div class="formula">$$
+\hat\sigma_D^2=\frac1{n_1+n_2-2}
+\sum_{l=1}^2\sum_{j=1}^{n_l}
+(x_{l1j}-x_{l2j}-\bar x_{l1}+\bar x_{l2})^2,
+$$</div>
+<p>独立于 $\hat\mu_D$，且 $\hat\sigma_D^2/(n_1+n_2-2)$ 乘卡方。检验统计量为</p>
+<div class="formula">$$
+T=\frac{\hat\mu_D}{\dfrac{\hat\sigma_D}{2}\sqrt{\dfrac1{n_1}+\dfrac1{n_2}}}. \tag{9.14}
+$$</div>
+<p>$T$ 服从自由度 $n-2$（$n=n_1+n_2$）、非中心参数</p>
+<div class="formula">$$
+\theta=\frac{\mu_D}{\dfrac{\sigma_D}{2}\sqrt{\dfrac1{n_1}+\dfrac1{n_2}}} \tag{9.15}
+$$</div>
+<p>的非中心 t。再现概率用 (9.7)，$T$ 换成 (9.14)。</p>
+<p><strong>教学评注</strong>：交叉设计把「患者间变异」从治疗效应的标准误中消掉，代价是假设无携带效应、无时期效应。若这些假设不成立，$T$ 的分布就不是 (9.14) 的非中心 t，再现概率也会偏。公式的适用条件比公式本身更重要。</p>
+<h3 id="9-3-3-a-组平行设计">9.3.3 $a$ 组平行设计</h3>
+<p>（印刷 229–230 / PDF 250）</p>
+<p>设 $a\ge3$ 组，$x_{ij}\sim N(\mu_i,\sigma^2)$，$j=1,\dots,n_i$，$n=\sum n_i$。原假设</p>
+<div class="formula">$$
+H_0:\ \mu_1=\mu_2=\cdots=\mu_a.
+$$</div>
+<p>5% 水平拒绝域为 $T&gt;F_{.95;a-1,n-a}$，其中</p>
+<div class="formula">$$
+T=\frac{SS_T/(a-1)}{SS_E/(n-a)}, \tag{9.16}
+$$</div>
+<div class="formula">$$
+SS_T=\sum_{i=1}^a n_i(\bar x_i-\bar x)^2,\qquad
+SS_E=\sum_{i=1}^a\sum_{j=1}^{n_i}(x_{ij}-\bar x_i)^2.
+$$</div>
+<p>$T$ 服从自由度 $a-1,n-a$、非中心参数</p>
+<div class="formula">$$
+\theta=\sum_{i=1}^a\frac{n_i(\mu_i-\bar\mu)^2}{\sigma^2},\qquad
+\bar\mu=\frac{\sum n_i\mu_i}{n} \tag{9.17}
+$$</div>
+<p>的非中心 F 分布。第二项试验的效能为</p>
+<div class="formula">$$
+P(T(y)&gt;F_{.95;a-1,n-a})=1-\mathcal F_{a-1,n-a}(F_{.95;a-1,n-a}\mid\theta).
+$$</div>
+<p>把 $\theta$ 换成观测 $T(x)$，得估计再现概率</p>
+<div class="formula">$$
+\hat P=1-\mathcal F_{a-1,n-a}(F_{.95;a-1,n-a}\mid T(x)). \tag{9.16′}
+$$</div>
+<p><strong>注意</strong>：F 检验是<strong>单侧</strong>的（只在 $T$ 很大时拒绝），所以没有「另一侧尾」项；这与双侧 t 的 $1-\mathcal T(t)+T(-t)$ 不同。不要把 t 的公式照搬到 F。</p>
+<h3 id="9-3-4-小结-估计效能的计算步骤">9.3.4 小结：估计效能的计算步骤</h3>
+<ol>
+<li>确定设计、检验统计量 $T$ 与临界值；</li>
+<li>写出备择下的非中心参数 $\theta$；</li>
+<li>用非中心 t/F 的分布函数写出 $p(\theta)$；</li>
+<li>把第一次的 $T(x)$ 代入 $\theta$，得 $\hat P$；</li>
+<li>检查大样本/等方差/无携带效应等近似条件。</li>
+</ol>
+<p><strong>常见错误</strong>：把 $\hat P$ 当成「第二次一定显著的概率」。它只是「若 $\theta=T(x)$」的效能；$\theta$ 本身的不确定性没有积分掉。下一节的两种进路就是来补这个缺口的。</p>
+<h2 id="9-4-再现概率的替代方法">9.4 再现概率的替代方法</h2>
+<p>（印刷 227–234 / PDF 251–257）</p>
+<p>估计效能 $\hat P$ 把 $\theta$ 换成 $T(x)$，因此偏乐观。两种替代：</p>
+<ol>
+<li><strong>置信限进路</strong>：先求 $\theta$ 的 95% 下置信限，再把它代入效能函数；给出「即使真实 $\theta$ 在可信下界，第二次仍有多大的效能」。</li>
+<li><strong>贝叶斯进路</strong>：把 $\theta$ 看成随机变量，对后验分布积分；给出「在给定先验与第一次数据下，第二次显著的后验概率」。</li>
+</ol>
+<h3 id="9-4-1-置信限进路">9.4.1 置信限进路</h3>
+<p>（印刷 227–230 / PDF 251–253）</p>
+<p>对固定 $t$，非中心 t 的分布函数 $\mathcal T_{n-2}(t\mid\theta)$ 是 $\theta$ 的<strong>严格递减函数</strong>：$\theta$ 越大，$T$ 超过固定 $t$ 的概率越大。因此可以用分布函数反解 $\theta$ 的置信区间。</p>
+<p>设第一次观测为 $T(x)$。95% 置信区间 $(\hat\theta_-,\hat\theta_+)$ 由</p>
+<div class="formula">$$
+\mathcal T_{n-2}(T(x)\mid \hat\theta_-)=0.975,\qquad
+\mathcal T_{n-2}(T(x)\mid \hat\theta_+)=0.025
+$$</div>
+<p>确定。于是 $|\theta|$ 的 95% 下置信限为</p>
+<div class="formula">$$
+|\hat\theta|_-=
+\begin{cases}
+\hat\theta_-, &amp; \hat\theta_-&gt;0,\\
+-\hat\theta_+, &amp; \hat\theta_+&lt;0,\\
+0, &amp; \hat\theta_-\le0\le\hat\theta_+.
+\end{cases} \tag{9.18}
+$$</div>
+<p>把 $|\hat\theta|_-$ 代入效能函数，得<strong>下置信限再现概率</strong>：</p>
+<div class="formula">$$
+\hat P_-=1-\mathcal T_{n-2}(t_{.975;n-2}\mid |\hat\theta|_-)
++\mathcal T_{n-2}(-t_{.975;n-2}\mid |\hat\theta|_-). \tag{9.19}
+$$</div>
+<p><strong>约定</strong>：若 $|\hat\theta|_-=0$，书里取 $\hat P_-=0$。这是一个<strong>保守定义</strong>：$\theta=0$ 时真实效能是 $\alpha=.05$，不是 0；取 0 是为了让「置信区间跨零」直接给出最低保证。读表时要知道这是定义，不是 $p(0)$。</p>
+<h4 id="表-9-2-95-下置信限-hat-theta-_-节选">表 9.2：95% 下置信限 $|\hat\theta|_-$（节选）</h4>
+<p>原书 Table 9.2（印刷 229 / PDF 252）有 $|T(x)|=4.5$ 到 $6.5$（步长 .1）与 8 个总样本量列。节选：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$|T(x)|$</th>
+  <th>$n=10$</th>
+  <th>20</th>
+  <th>30</th>
+  <th>40</th>
+  <th>50</th>
+  <th>60</th>
+  <th>100</th>
+  <th>$\infty$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>4.5</td>
+  <td>1.51</td>
+  <td>2.01</td>
+  <td>2.18</td>
+  <td>2.26</td>
+  <td>2.32</td>
+  <td>2.35</td>
+  <td>2.42</td>
+  <td>2.54</td>
+</tr>
+<tr>
+  <td>5.0</td>
+  <td>1.83</td>
+  <td>2.41</td>
+  <td>2.60</td>
+  <td>2.71</td>
+  <td>2.77</td>
+  <td>2.81</td>
+  <td>2.90</td>
+  <td>3.04</td>
+</tr>
+<tr>
+  <td>5.7</td>
+  <td>2.26</td>
+  <td>2.95</td>
+  <td>3.20</td>
+  <td>3.32</td>
+  <td>3.40</td>
+  <td>3.45</td>
+  <td>3.56</td>
+  <td>3.74</td>
+</tr>
+<tr>
+  <td>6.0</td>
+  <td>2.45</td>
+  <td>3.19</td>
+  <td>3.45</td>
+  <td>3.59</td>
+  <td>3.67</td>
+  <td>3.73</td>
+  <td>3.85</td>
+  <td>4.04</td>
+</tr>
+<tr>
+  <td>6.5</td>
+  <td>2.75</td>
+  <td>3.57</td>
+  <td>3.86</td>
+  <td>4.02</td>
+  <td>4.12</td>
+  <td>4.18</td>
+  <td>4.32</td>
+  <td>4.54</td>
+</tr>
+</tbody>
+</table></div>
+<p>书里的例子：$|T(x)|=5$、$n=30$，表 9.2 给 $|\hat\theta|_-=2.60$，再查表 9.1 得 $\hat P_-=0.709$。<strong>复算</strong>：精确下界是 2.615，四舍五入到 2.61；用 2.60 查表确实给 0.709，用 2.615 给 0.714。书中把下界截到 2.60 后再查表，属于表格精度问题，不是方法错误。</p>
+<h4 id="不等方差与配对-交叉">不等方差与配对/交叉</h4>
+<p>当 $n_1,n_2$ 都大、$T$ 近似 $N(\theta,1)$ 时，$\theta$ 的 95% 下界为 $T(x)-z_{.975}$，于是</p>
+<div class="formula">$$
+\hat P_-=\Phi\big(|T(x)|-2z_{.975}\big). \tag{9.19′}
+$$</div>
+<p>配对设计用 (9.12) 的 $T$、自由度换成 $m-1$；交叉设计用 (9.14) 的 $T$。公式形式仍是 (9.19)，只是 $\mathcal T$ 的自由度与 $T$ 的定义不同。</p>
+<h4 id="a-组-f-设计">$a$ 组 F 设计</h4>
+<p>F 分布对非中心参数 $\theta$ 也严格递减。设 $\hat\theta_-$ 是</p>
+<div class="formula">$$
+\mathcal F_{a-1,n-a}(T(x)\mid\theta)=0.95
+$$</div>
+<p>的解，则</p>
+<div class="formula">$$
+\hat P_-=1-\mathcal F_{a-1,n-a}(F_{.95;a-1,n-a}\mid\hat\theta_-). \tag{9.19″}
+$$</div>
+<p>书里未编号此式；本讲用 (9.19″) 区分。注意 F 是单侧检验，95% 下界对应 0.95 分位，而不是 0.975。</p>
+<h4 id="置信限进路的直觉">置信限进路的直觉</h4>
+<p>$T(x)=5$、$n=30$ 时，估计效能 $\hat P\approx.754$（表 9.1 在 $|\theta|=5$ 附近远高于 .90）；但下置信限只给 .709。为什么差这么多？因为 $T=5$ 虽然很大，$n=30$ 的自由度只有 28；$\theta$ 的 95% 区间下界可能低到 2.6，而 $\theta=2.6$ 的效能只有 .709。置信限进路问的是：<strong>在 $\theta$ 的合理低端，第二次还有多少机会？</strong> 这是一个保证下界，不是点预测。</p>
+<h3 id="9-4-2-贝叶斯进路">9.4.2 贝叶斯进路</h3>
+<p>（印刷 230–234 / PDF 253–257）</p>
+<p>贝叶斯进路把 $\theta$ 视为随机变量，先验 $\pi(\theta)$ 已知，后验 $\pi(\theta\mid x)$ 由第一次数据更新。再现概率是效能函数的后验均值 (9.2)。</p>
+<h4 id="方差已知的两组设计">方差已知的两组设计</h4>
+<p>设 $\sigma^2$ 已知，$\theta=(\mu_1-\mu_2)/[\sigma\sqrt{1/n_1+1/n_2}]$，先验 $\pi(\mu_1,\mu_2)\equiv1$。则后验 $\theta\mid x\sim N(T(x),1)$，其中 $T$ 用已知 $\sigma$ 的版本。后验均值为</p>
+<div class="formula">$$
+\begin{aligned}
+\hat P&amp;=\int\big[\Phi(\theta-z_{.975})+\Phi(-\theta-z_{.975})\big]\pi(\theta\mid x)d\theta\\
+&amp;=\Phi\!\left(\frac{T(x)-z_{.975}}{\sqrt2}\right)
+ +\Phi\!\left(\frac{-T(x)-z_{.975}}{\sqrt2}\right).
+\end{aligned} \tag{9.20′}
+$$</div>
+<p>当 $|T(x)|&gt;z_{.975}$ 时，近似为</p>
+<div class="formula">$$
+\hat P\approx\Phi\!\left(\frac{|T(x)|-z_{.975}}{\sqrt2}\right),
+$$</div>
+<p>这正是 Goodman（1992）在方差已知情形下的结果。</p>
+<h4 id="方差未知的两组设计">方差未知的两组设计</h4>
+<p>取无信息先验 $\pi(\sigma^2)=\sigma^{-2}$（Lebesgue 非正常先验），并设 $\mu_1,\mu_2,\sigma^2$ 先验独立。定义</p>
+<div class="formula">$$
+\delta=\frac{\mu_1-\mu_2}
+{\sqrt{\dfrac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n-2}}
+ \sqrt{\dfrac1{n_1}+\dfrac1{n_2}}},\qquad
+u^2=\frac{(n-2)\sigma^2}{(n_1-1)s_1^2+(n_2-1)s_2^2}.
+$$</div>
+<p>则后验</p>
+<div class="formula">$$
+\pi(\delta\mid u^2,x)=\frac1u\phi\!\left(\frac{\delta-T(x)}u\right),
+\qquad
+\pi(u^2\mid x)=f(u),
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+f(u)=\left[\Gamma\!\left(\frac{n-2}2\right)\right]^{-1}
+\left(\frac{n-2}2\right)^{(n-2)/2}
+u^{-n}e^{-(n-2)/(2u^2)}.
+$$</div>
+<p>由于 $\theta=\delta/u$，效能 $p(\theta)$ 的后验均值为</p>
+<div class="formula">$$
+\hat P=\int_0^\infty\left[
+\int_{-\infty}^{\infty}p\!\left(\frac\delta u\right)
+\frac1u\phi\!\left(\frac{\delta-T(x)}u\right)d\delta
+\right]2f(u)\,du. \tag{9.20}
+$$</div>
+<p><strong>原书问题（第 107 条）</strong>：PDF 255 的 (9.20) 内层写的是 $\phi((\delta-T(x))/u)d\delta$，漏了 $1/u$。后验密度 $\pi(\delta\mid u^2,x)$ 在上一行明确定义为 $(1/u)\phi(\cdot)$；漏掉 $1/u$ 会使内层积分随 $u$ 增大而趋于 $u$ 而不是 1，数值结果不对。本讲按后验密度定义补上 $1/u$。书中的表 9.3 数值与补上后的公式一致，说明这是排版遗漏，不是理论错误。</p>
+<h4 id="蒙特卡洛算法-9-21">蒙特卡洛算法 (9.21)</h4>
+<ol>
+<li>从 $\gamma_j\sim\mathrm{Gamma}\big((n-2)/2,\ \text{scale}=2/(n-2)\big)$ 抽 $N$ 个；</li>
+<li>令 $u_j^2=\gamma_j^{-1}$，从 $N(T(x),u_j^2)$ 抽 $\delta_j$；</li>
+<li>计算</li>
+</ol>
+<div class="formula">$$
+\check P_N=1-\frac1N\sum_{j=1}^N
+\left[\mathcal T_{n-2}\!\left(t_{.975;n-2}\mid\frac{\delta_j}{u_j}\right)
+-\mathcal T_{n-2}\!\left(-t_{.975;n-2}\mid\frac{\delta_j}{u_j}\right)\right]. \tag{9.21}
+$$</div>
+<p><strong>符号核对</strong>：括号内是 $F(t)-F(-t)$，外面是 $1-\frac1N\sum[\cdot]$，所以整体是</p>
+<div class="formula">$$
+\frac1N\sum_j\left[1-F(t\mid\theta_j)+F(-t\mid\theta_j)\right]
+=\frac1N\sum_j p(\theta_j),
+$$</div>
+<p>正是后验均值。<strong>这里的减号没有错</strong>；不要把它误读成「两个尾概率相减」。</p>
+<h4 id="表-9-3-贝叶斯再现概率-节选">表 9.3：贝叶斯再现概率（节选）</h4>
+<p>原书 Table 9.3（印刷 233 / PDF 256）由 $N=10{,}000$ 蒙特卡洛生成，节选：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$|T(x)|$</th>
+  <th>$n=10$</th>
+  <th>20</th>
+  <th>30</th>
+  <th>40</th>
+  <th>50</th>
+  <th>60</th>
+  <th>100</th>
+  <th>$\infty$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2.02</td>
+  <td>.435</td>
+  <td>.482</td>
+  <td>.495</td>
+  <td>.501</td>
+  <td>.504</td>
+  <td>.508</td>
+  <td>.517</td>
+  <td>.519</td>
+</tr>
+<tr>
+  <td>2.50</td>
+  <td>.546</td>
+  <td>.609</td>
+  <td>.624</td>
+  <td>.631</td>
+  <td>.634</td>
+  <td>.636</td>
+  <td>.640</td>
+  <td>.650</td>
+</tr>
+<tr>
+  <td>2.92</td>
+  <td>.636</td>
+  <td>.702</td>
+  <td>.718</td>
+  <td>.730</td>
+  <td>.733</td>
+  <td>.738</td>
+  <td>.742</td>
+  <td>.752</td>
+</tr>
+<tr>
+  <td>3.22</td>
+  <td>.701</td>
+  <td>.762</td>
+  <td>.777</td>
+  <td>.790</td>
+  <td>.792</td>
+  <td>.794</td>
+  <td>.804</td>
+  <td>.814</td>
+</tr>
+<tr>
+  <td>3.52</td>
+  <td>.745</td>
+  <td>.816</td>
+  <td>.834</td>
+  <td>.843</td>
+  <td>.845</td>
+  <td>.846</td>
+  <td>.855</td>
+  <td>.865</td>
+</tr>
+<tr>
+  <td>3.96</td>
+  <td>.806</td>
+  <td>.873</td>
+  <td>.890</td>
+  <td>.897</td>
+  <td>.904</td>
+  <td>.907</td>
+  <td>.910</td>
+  <td>.919</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读表</strong>：同样 $|T|$ 下，$n$ 越大，贝叶斯再现概率越高；但增速很慢。$T=2.92$ 从 $n=10$ 的 .636 到 $n=\infty$ 的 .752，约增加 0.116；而估计效能从 .725 到 .830，约增加 0.105。贝叶斯曲线整体低于估计效能，高于下置信限。</p>
+<h4 id="先验敏感性">先验敏感性</h4>
+<p>贝叶斯结果依赖先验。书里选无信息先验，得到「比估计效能保守、比置信限宽松」的结果。若换有信息先验（例如历史试验的效应分布），结论会变；书建议做敏感性分析。<strong>报告时必须写先验</strong>；只写「贝叶斯再现概率 .73」无法复现。</p>
+<h3 id="9-4-3-教学图-同一数据上的三种再现概率">9.4.3 教学图：同一数据上的三种再现概率</h3>
+<p>图 9.1 把三条曲线画在一起：横轴是第一次观察到的 $|T(x)|$，纵轴是再现概率；固定 $n=40$、双侧 $\alpha=.05$。三条曲线分别是估计效能（蓝）、贝叶斯后验均值（橙）、95% 下置信限（绿）。<strong>这是教学构造，不是原书图片。</strong></p>
+<p><div class="viz" data-viz id="viz-09-approaches">
+  <div class="viz-head">
+    <p class="viz-title">图 9.1　估计效能、贝叶斯与下置信限：三种再现概率（教学构造）</p>
+    <p class="viz-sub">固定 n=40，双侧 α=.05。横轴为第一次试验的 |T(x)|；纵轴为再现概率。虚线为 90% 水平。拖动滑块看三种进路的差距：估计效能最乐观，贝叶斯居中，下置信限最保守。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v9a-t">第一次的 |T(x)|</label>
+        <input type="range" id="v9a-t" min="2.00" max="6.50" step="0.05" value="2.90">
+        <span class="ctl-val" id="v9a-t-val">2.90</span>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>估计效能</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>贝叶斯后验均值</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>95% 下置信限</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v9a-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v9a-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var X = [2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.0, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 6.0, 6.1, 6.2, 6.3, 6.4, 6.5];
+  var EST = [0.496, 0.535, 0.573, 0.611, 0.648, 0.683, 0.717, 0.749, 0.779, 0.807, 0.832, 0.856, 0.877, 0.895, 0.912, 0.927, 0.939, 0.950, 0.959, 0.967, 0.974, 0.979, 0.983, 0.987, 0.990, 0.992, 0.994, 0.996, 0.997, 0.998, 0.998, 0.999, 0.999, 0.999, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000];
+  var BAY = [0.496, 0.523, 0.550, 0.576, 0.602, 0.628, 0.653, 0.677, 0.701, 0.723, 0.745, 0.766, 0.785, 0.804, 0.821, 0.838, 0.853, 0.867, 0.881, 0.893, 0.904, 0.914, 0.924, 0.932, 0.940, 0.947, 0.953, 0.959, 0.964, 0.968, 0.972, 0.976, 0.979, 0.982, 0.984, 0.986, 0.988, 0.990, 0.991, 0.993, 0.994, 0.995, 0.995, 0.996, 0.997, 0.997];
+  var LOW = [0.000, 0.051, 0.053, 0.057, 0.064, 0.072, 0.082, 0.095, 0.109, 0.125, 0.144, 0.165, 0.187, 0.212, 0.238, 0.266, 0.296, 0.327, 0.360, 0.393, 0.427, 0.462, 0.497, 0.532, 0.567, 0.601, 0.634, 0.666, 0.697, 0.726, 0.754, 0.781, 0.805, 0.828, 0.849, 0.868, 0.886, 0.901, 0.915, 0.928, 0.939, 0.948, 0.957, 0.964, 0.970, 0.975];
+  function interp(arr, x) {
+    var i = Math.floor((x - 2.0) / 0.1);
+    if (i < 0) return arr[0];
+    if (i >= arr.length - 1) return arr[arr.length - 1];
+    var f = (x - X[i]) / 0.1;
+    return arr[i] * (1 - f) + arr[i + 1] * f;
+  }
+  function init() {
+    var host = document.getElementById("v9a-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var tIn = document.getElementById("v9a-t");
+    var tVal = document.getElementById("v9a-t-val");
+    var read = document.getElementById("v9a-readout");
+    function draw() {
+      var t = +tIn.value;
+      tVal.textContent = t.toFixed(2);
+      var chart = new P.Chart(host, {
+        height: 330,
+        margin: { top: 28, right: 28, bottom: 54, left: 58 },
+        xDomain: [2, 6.5], yDomain: [0, 1],
+        xTicks: 5, yTicks: 4,
+        xTickValues: [2, 3, 4, 5, 6],
+        yTickValues: [0, 0.25, 0.5, 0.75, 1],
+        yFormat: function (v) { return (v * 100).toFixed(0) + "%"; },
+        xFormat: function (v) { return v.toFixed(0); },
+        xLabel: "第一次试验的 |T(x)|",
+        yLabel: "再现概率"
+      });
+      chart.setScales().axes();
+      chart.hline(0.90, { color: "var(--ink-3)", dash: "4 4", label: "90%" });
+
+      var estPts = X.map(function (x, i) { return [x, EST[i]]; });
+      var bayPts = X.map(function (x, i) { return [x, BAY[i]]; });
+      var lowPts = X.map(function (x, i) { return [x, LOW[i]]; });
+      chart.line(lowPts, { color: "var(--series-3)", width: 2.6 });
+      chart.line(bayPts, { color: "var(--series-2)", width: 2.6 });
+      chart.line(estPts, { color: "var(--series-1)", width: 2.6 });
+
+      var e = interp(EST, t), b = interp(BAY, t), l = interp(LOW, t);
+      chart.vline(t, { color: "var(--ink-3)", dash: "3 4" });
+      chart.dots([[t, e]], { color: "var(--series-1)", r: 4.5, ring: true });
+      chart.dots([[t, b]], { color: "var(--series-2)", r: 4.5, ring: true });
+      chart.dots([[t, l]], { color: "var(--series-3)", r: 4.5, ring: true });
+
+      function tag(v, th) { return v >= th ? "已达 90%" : "不足 90%"; }
+      read.innerHTML =
+        "<span class='k'>|T(x)|=" + t.toFixed(2) + "</span>：" +
+        "估计效能 <b>" + (e * 100).toFixed(1) + "%</b>；" +
+        "贝叶斯 <b>" + (b * 100).toFixed(1) + "%</b>；" +
+        "下置信限 <b>" + (l * 100).toFixed(1) + "%</b>。" +
+        "<br><span class='k'>90% 门槛</span>估计效能 " + tag(e, 0.90) + "（约 3.33）；" +
+        "贝叶斯 " + tag(b, 0.90) + "（3.96）；下置信限 " + tag(l, 0.90) + "（5.69）。" +
+        "<br><span class='k'>读法</span>同一点上，估计效能最高、贝叶斯居中、下置信限最低。" +
+        "把滑块拖到 5.0：估计效能接近 100%，贝叶斯约 97%，下置信限约 75%；" +
+        "拖到 3.0：估计效能约 83%，贝叶斯约 75%，下置信限约 14%。";
+    }
+    tIn.addEventListener("input", draw);
+    document.getElementById("viz-09-approaches").__redraw = draw;
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<p><strong>图 9.1 读法</strong>：</p>
+<ul>
+<li>三条曲线在 $|T|$ 刚过临界值时差距最大：估计效能约 .73（$T=2.92$）对贝叶斯 .73、下置信限 .13；到 $|T|=5$ 时差距缩小到 .998 / .972 / .754。</li>
+<li>90% 门槛：估计效能约 3.33，贝叶斯 3.96，下置信限 5.69。书中 9.5.1 说 $n=40$ 时「置信限 90% 需要 $|T|\ge5.7$；贝叶斯需要 3.96」，与图一致。</li>
+<li>下置信限在 $|T|\le2.06$ 时按书定义取 0，所以曲线从 0 跳到约 .05；这是<strong>定义造成的不连续</strong>，不是计算错误。</li>
+</ul>
+<h2 id="9-5-应用">9.5 应用</h2>
+<p>（印刷 234–239 / PDF 258–262）</p>
+<h3 id="9-5-1-单试验的实质性证据">9.5.1 单试验的实质性证据</h3>
+<p>（印刷 234–235 / PDF 258）</p>
+<p>问题：第一次试验已有较强显著结果（如 $p&lt;.001$），其他因素（中心一致性、性别/种族差异、安全性）都满意，还需要第二次试验吗？</p>
+<p>FDAMA 第 115 节允许「一项充分且良好对照的试验 + 确证性证据」。书里的定量版本是：</p>
+<blockquote>
+<p>若第二次试验再现显著结果的概率至少 90%，则不必做第二次。若第一次显著，且下置信限 $\hat P_-\ge.90$，则有 95% 的统计保证：真实效能至少 .90。</p>
+</blockquote>
+<p>在等方差两组设计、$n=40$ 下：</p>
+<ul>
+<li>置信限进路：$\hat P_-\ge.90$ 当且仅当 $|T(x)|\ge5.7$；</li>
+<li>贝叶斯进路：$\hat P\ge.90$ 当且仅当 $|T(x)|\ge3.96$。</li>
+</ul>
+<p><strong>复算</strong>：$n=40$ 的置信限门槛是 5.692，贝叶斯是 3.962；与书一致。$|T|=5.7$、$n=40$ 对应双侧 $p\approx2\times10^{-6}$ 量级（极显著）；$|T|=3.96$ 对应 $p\approx3.2\times10^{-4}$。书里另一句「$p&lt;.001$ 的单试验结果约 90% 可重复」用的是估计效能口径：$p=.001$ 约 $|T|=3.55$，估计效能约 .925；若用置信限，则远不到 90%。<strong>同一句「约 90%」在不同进路下对应完全不同的 $|T|$ 门槛</strong>，这是本章最容易被忽略的坑。</p>
+<h4 id="95-统计保证的准确含义">95% 统计保证的准确含义</h4>
+<p>「95% 保证真实效能 ≥.90」不是「未来试验有 95% 概率显著」，而是：</p>
+<ul>
+<li>把第一次数据代入，构造 $\theta$ 的 95% 下置信限；</li>
+<li>若该下界对应的效能 ≥.90，则<strong>在 95% 置信覆盖意义下</strong>，真实效能至少 .90。</li>
+</ul>
+<p>它仍然是频率学派的置信陈述，不是贝叶斯后验概率。书里用「statistical assurance」一词，读者不要把它和「assurance（对成功概率的期望）」混同；后者在 8.7 节是另一概念。</p>
+<h3 id="9-5-2-用第一次结果调整第二次试验的样本量">9.5.2 用第一次结果调整第二次试验的样本量</h3>
+<p>（印刷 235–236 / PDF 259）</p>
+<p>若再现概率低于目标，第二次试验应增大样本量；若高于目标，可减小。以等方差两组设计为例，第一次 $T(x)$ 由 (9.4) 给出，$\hat\sigma^2$ 是合并方差。固定 $\bar x_i$ 与 $\hat\sigma^2$，第二次总样本量为 $n^*$（两组各 $n^*/2$）时，统计量变为</p>
+<div class="formula">$$
+T^*=\frac{\sqrt{n^*}(\bar x_1-\bar x_2)}{2\hat\sigma}. \tag{9.21′}
+$$</div>
+<p>令 $T^*$ 取达到目标再现概率所需的值 $T^*$（注意符号冲突：左边是随机统计量，右边是目标值；书里都用 $T^*$，本讲在需要时写 $T^*_{\rm target}$），则</p>
+<div class="formula">$$
+n^*=\left(\frac{T^*}{T}\right)^2
+\Bigg/\left(\frac1{4n_1}+\frac1{4n_2}\right). \tag{9.22}
+$$</div>
+<p><strong>推导</strong>：$T\propto\sqrt n$，所以 $T^*/T=\sqrt{n^*/n}$。等分配 $n_1=n_2=n/2$ 时，</p>
+<div class="formula">$$
+\frac1{4n_1}+\frac1{4n_2}=\frac1{4\cdot n/2}+\frac1{4\cdot n/2}=\frac1{2n}+\frac1{2n}=\frac1n,
+$$</div>
+<p>所以 $1/[\cdot]=n$，从而 $n^*=n(T^*/T)^2$。<strong>分母的倒数正好是总样本量 $n$</strong>，不是 $2n$；这就是 (9.22) 直接给总样本量的原因。</p>
+<p>书里的两个例子（$n=30$，$n_1=n_2=15$，目标 80%，$T^*=2.91$）：</p>
+<ul>
+<li>$T(x)=2.58$：$n^*=(2.91/2.58)^2\cdot30=38.17\approx38$，增加约 27%；</li>
+<li>$T(x)=3.30$：$n^*=(2.91/3.30)^2\cdot30=23.33$，减少约 22%；书中写 $\approx24$，是把 23.3 向上取整。</li>
+</ul>
+<p><strong>复算</strong>：表 9.1 在 $n=30$ 处给出 80% 的精确 $T^*=2.902$，所以 $n^*=38.0$ 与 23.2；书中用 2.91 是查表值，差 0.1 例。方向与量级一致。</p>
+<p><strong>重要警告</strong>：这里的样本量调整是<strong>为第二次独立试验做规划</strong>，不是把两次数据合并检验。若把第一次数据用于调整、又把两次数据合并做最终检验，会破坏预先指定的 $\alpha$；需要自适应设计的正式误差控制（见第 8 章多阶段设计）。监管提交中要写清：调整依据、是否盲态、最终检验用什么数据。</p>
+<h3 id="教学图-样本量重估-接-9-5-2">教学图：样本量重估（接 9.5.2）</h3>
+<p>图 9.2 画 $n^*/n=(T^*/T)^2$（等分配）随第一次 $|T(x)|$ 的变化。三条线对应目标再现概率 70%、80%、90%；固定 $n=30$。<strong>这是教学构造，不是原书图片。</strong></p>
+<p><div class="viz" data-viz id="viz-09-sample-size">
+  <div class="viz-head">
+    <p class="viz-title">图 9.2　由第一次 |T(x)| 调整第二次样本量（教学构造）</p>
+    <p class="viz-sub">等分配 n₁=n₂=n/2 下，n*/n=(T*/T)²。横轴为第一次的 |T(x)|，纵轴为所需总样本量相对现有 n=30 的倍数；虚线为 1（不增不减）。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v9s-t">第一次的 |T(x)|</label>
+        <input type="range" id="v9s-t" min="2.00" max="4.20" step="0.01" value="2.58">
+        <span class="ctl-val" id="v9s-t-val">2.58</span>
+      </div>
+      <div class="ctl">
+        <label for="v9s-l">目标再现概率</label>
+        <input type="range" id="v9s-l" min="0" max="2" step="1" value="1">
+        <span class="ctl-val" id="v9s-l-val">80%</span>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>70%</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>80%</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>90%</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v9s-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v9s-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var TS = [2.573, 2.902, 3.359];
+  var LAB = ["70%", "80%", "90%"];
+  var COL = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
+  function init() {
+    var host = document.getElementById("v9s-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var tIn = document.getElementById("v9s-t");
+    var lIn = document.getElementById("v9s-l");
+    var tVal = document.getElementById("v9s-t-val");
+    var lVal = document.getElementById("v9s-l-val");
+    var read = document.getElementById("v9s-readout");
+    function draw() {
+      var t = +tIn.value, li = +lIn.value;
+      tVal.textContent = t.toFixed(2);
+      lVal.textContent = LAB[li];
+      var chart = new P.Chart(host, {
+        height: 330,
+        margin: { top: 28, right: 28, bottom: 54, left: 58 },
+        xDomain: [2, 4.2], yDomain: [0, 3],
+        xTicks: 6, yTicks: 3,
+        xTickValues: [2, 2.5, 3, 3.5, 4],
+        yTickValues: [0, 1, 2, 3],
+        yFormat: function (v) { return v.toFixed(0) + "×"; },
+        xFormat: function (v) { return v.toFixed(1); },
+        xLabel: "第一次试验的 |T(x)|",
+        yLabel: "n*/n"
+      });
+      chart.setScales().axes();
+      chart.hline(1, { color: "var(--ink-3)", dash: "4 4", label: "不增不减" });
+      var xs = [];
+      for (var x = 2.0; x <= 4.201; x += 0.02) xs.push(x);
+      TS.forEach(function (ts, k) {
+        var pts = xs.map(function (x) { return [x, Math.pow(ts / x, 2)]; });
+        chart.line(pts, { color: COL[k], width: k === li ? 3.2 : 1.8, opacity: k === li ? 1 : 0.55 });
+      });
+      var ratio = Math.pow(TS[li] / t, 2);
+      chart.vline(t, { color: "var(--ink-3)", dash: "3 4" });
+      chart.dots([[t, ratio]], { color: COL[li], r: 5, ring: true });
+      chart.text(chart.x(4.05), chart.y(Math.pow(TS[0] / 4.05, 2)), "70%", { anchor: "start", size: 10, color: COL[0] });
+      chart.text(chart.x(4.05), chart.y(Math.pow(TS[1] / 4.05, 2)), "80%", { anchor: "start", size: 10, color: COL[1] });
+      chart.text(chart.x(4.05), chart.y(Math.pow(TS[2] / 4.05, 2)), "90%", { anchor: "start", size: 10, color: COL[2] });
+
+      var nstar = 30 * ratio;
+      var pct = 100 * (ratio - 1);
+      read.innerHTML =
+        "<span class='k'>|T(x)|=" + t.toFixed(2) + "，目标 " + LAB[li] + "</span>：" +
+        "$n^*/n=$ <b>" + ratio.toFixed(3) + "</b>，" +
+        "所需总样本量约 <b>" + Math.round(nstar) + "</b> 例（现有 30 例），" +
+        "变化 <b>" + (pct > 0 ? "+" : "") + pct.toFixed(1) + "%</b>。" +
+        "<br><span class='k'>读法</span>曲线是 $1/T^2$ 形状：第一次的 $|T|$ 略低于目标值，样本量增加很快；" +
+        "略高于目标值，样本量可减少。三条曲线在 $T\\approx2.57,2.90,3.36$ 处穿过 1。" +
+        "<br><span class='k'>书中两例</span>$T=2.58$ 目标 80%：$n^*\\approx38$（+27%）；" +
+        "$T=3.30$：$n^*\\approx23.3$（书中取 24，−22%）。";
+    }
+    tIn.addEventListener("input", draw);
+    lIn.addEventListener("input", draw);
+    document.getElementById("viz-09-sample-size").__redraw = draw;
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<p><strong>图 9.2 的注意点</strong>：</p>
+<ul>
+<li>目标 90% 的曲线在 $T=2.58$ 处给 $n^*/n=(3.359/2.58)^2=1.69$，即约 51 例；目标 80% 只给 38 例。<strong>目标定得越高，样本量增长越快</strong>。</li>
+<li>曲线在 $T=T^*$ 处穿过 1；低于 $T^*$ 增样本，高于 $T^*$ 减样本。</li>
+<li>若第一次 $T$ 只是勉强显著（$T=2.0$），目标 90% 需要 $n^*/n=2.82$，即 85 例；这说明「勉强阳性」的试验要重复，代价很高。</li>
+</ul>
+<h3 id="9-5-3-可推广性-从成人到老年-从高加索到亚洲">9.5.3 可推广性：从成人到老年、从高加索到亚洲</h3>
+<p>（印刷 236–239 / PDF 259–262）</p>
+<p>前面的再现概率假设<strong>同一目标人群</strong>。实践中常要把结果推广到相似但不同的人群（老年、不同种族），用于补充新药申请（SNDA）或桥接研究。书里提出<strong>可推广概率（generalizability probability）</strong>：未来试验人群较前一试验略有偏离时的再现概率。</p>
+<p>设两组平行设计，原人群均值差 $\mu_1-\mu_2$、方差 $\sigma^2$。未来人群均值差变为 $\mu_1-\mu_2+\varepsilon$，方差变为 $C^2\sigma^2$（$C&gt;0$）。原信噪比为 $|\mu_1-\mu_2|/\sigma$，未来信噪比为</p>
+<div class="formula">$$
+\frac{|\mu_1-\mu_2+\varepsilon|}{C\sigma}
+=\frac{|\Delta(\mu_1-\mu_2)|}{\sigma},
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+\Delta=\frac{1+\varepsilon/(\mu_1-\mu_2)}{C}. \tag{9.23}
+$$</div>
+<p>$\Delta$ 是信噪比变化倍数。多数实际问题 $|\varepsilon|&lt;|\mu_1-\mu_2|$，故 $\Delta&gt;0$。$\Delta&lt;1$ 表示未来人群的信噪比更差（效应更小或变异更大）；$\Delta&gt;1$ 表示更好（例如老年人群变异更小）。<strong>注意符号</strong>：若 $\mu_1-\mu_2&lt;0$，$\varepsilon/(\mu_1-\mu_2)$ 的符号会翻转；实际计算应先用绝对效应与相对变化定义，再确认 $\Delta&gt;0$。</p>
+<p>若原试验效能为 $p(\theta)$，未来试验效能为 $p(\Delta\theta)$。于是：</p>
+<ul>
+<li>频率学派：$\hat P_\Delta$ 是 (9.7) 中 $T(x)$ 换成 $\Delta T(x)$；$\hat P_{\Delta-}$ 是 (9.19) 中 $|\hat\theta|_-$ 换成 $\Delta|\hat\theta|_-$；</li>
+<li>贝叶斯：$\hat P_\Delta$ 是 (9.20) 中 $p(\delta/u)$ 换成 $p(\Delta\delta/u)$。</li>
+</ul>
+<p>$\Delta$ 未知时，取一组 $\Delta$ 值做敏感性分析。</p>
+<h4 id="表-9-4-varepsilon-与-c-对-delta-的影响-节选">表 9.4：$\varepsilon$ 与 $C$ 对 $\Delta$ 的影响（节选）</h4>
+<p>原书 Table 9.4（印刷 238 / PDF 261）按三档 $|\varepsilon/(\mu_1-\mu_2)|$，每档列 $C=.8$ 到 $1.5$（步长 .1）的 $\Delta$ 范围。节选 $C=.8$ 与 $C=1.5$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$|\varepsilon/(\mu_1-\mu_2)|$</th>
+  <th>$C=.8$ 的 $\Delta$ 范围</th>
+  <th>$C=1.5$ 的 $\Delta$ 范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$&lt;5\%$</td>
+  <td>1.188–1.313</td>
+  <td>0.633–0.700</td>
+</tr>
+<tr>
+  <td>$\ge5\%$ 但 $&lt;10\%$</td>
+  <td>1.125–1.375</td>
+  <td>0.600–0.733</td>
+</tr>
+<tr>
+  <td>$\ge10\%$ 但 $&lt;20\%$</td>
+  <td>1.000–1.500</td>
+  <td>0.533–0.800</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：$C$ 越大（未来人群变异越大），$\Delta$ 越小；$\varepsilon$ 的绝对值越大（均值差偏得越多），$\Delta$ 的范围越宽。$C=1.5$、$|\varepsilon|$ 接近 20% 时，$\Delta$ 可低到 0.533，信噪比几乎减半。</p>
+<h4 id="精神分裂症例">精神分裂症例</h4>
+<p>书里用一项双盲随机试验：104 例慢性精神分裂症，受试药组 56、标准治疗组 48；主要终点 PANSS 总分变化。受试药组 $\bar x_1=-3.51$，标准治疗 $\bar x_2=1.41$，$s_1^2=76.1$，$s_2^2=74.86$，差值 $-4.92$，$T=-2.88$，$p=.004$（复算双侧 $p=.00487$），估计效能 .814，贝叶斯 .742（书中）。</p>
+<p><strong>复算</strong>：合并标准差 8.691，$T=-2.878$；估计效能 $p(2.878,104)=.814$；贝叶斯精确值 .734，书中 .742 与 $n=\infty$ 的已知方差极限 .743 吻合（见第 111 条问题说明）。</p>
+<p>设 $\Delta$ 在 0.75–1.2 之间，表 9.5 给出可推广概率与所需样本量。</p>
+<h4 id="表-9-5-可推广概率与桥接样本量-完整转录">表 9.5：可推广概率与桥接样本量（完整转录）</h4>
+<p>原书 Table 9.5（印刷 239 / PDF 262），两平行组，$n_1=56$、$n_2=48$、$T=-2.8$（表题；正文为 $-2.88$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$\Delta$</th>
+  <th>估计效能 $\hat P_\Delta$</th>
+  <th>$n^*$（70%）</th>
+  <th>$n^*$（80%）</th>
+  <th>贝叶斯 $\hat P_\Delta$</th>
+  <th>$n^*$（70%）</th>
+  <th>$n^*$（80%）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1.20</td>
+  <td>.929</td>
+  <td>52</td>
+  <td>66</td>
+  <td>.821</td>
+  <td>64</td>
+  <td>90</td>
+</tr>
+<tr>
+  <td>1.10</td>
+  <td>.879</td>
+  <td>62</td>
+  <td>80</td>
+  <td>.792</td>
+  <td>74</td>
+  <td>102</td>
+</tr>
+<tr>
+  <td>1.00</td>
+  <td>.814</td>
+  <td>74</td>
+  <td>96</td>
+  <td>.742</td>
+  <td>86</td>
+  <td>118</td>
+</tr>
+<tr>
+  <td>0.95</td>
+  <td>.774</td>
+  <td>84</td>
+  <td>106</td>
+  <td>.711</td>
+  <td>98</td>
+  <td>128</td>
+</tr>
+<tr>
+  <td>0.90</td>
+  <td>.728</td>
+  <td>92</td>
+  <td>118</td>
+  <td>.680</td>
+  <td>104</td>
+  <td>140</td>
+</tr>
+<tr>
+  <td>0.85</td>
+  <td>.680</td>
+  <td>104</td>
+  <td>132</td>
+  <td>.645</td>
+  <td>114</td>
+  <td>154</td>
+</tr>
+<tr>
+  <td>0.80</td>
+  <td>.625</td>
+  <td>116</td>
+  <td>150</td>
+  <td>.610</td>
+  <td>128</td>
+  <td>170</td>
+</tr>
+<tr>
+  <td>0.75</td>
+  <td>.571</td>
+  <td>132</td>
+  <td>170</td>
+  <td>.562</td>
+  <td>144</td>
+  <td>190</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读表</strong>：</p>
+<ul>
+<li>$\Delta=1$（人群不变）时，$n^*$ 应等于原 104 例；估计效能列却给 96，贝叶斯列给 118。为什么？因为表 9.5 的 $n^*$ 用的是目标再现概率对应的 $T^*$（约 2.77/2.44），不是 9.5.2 明说的 2.91；贝叶斯列又用不同的 $T^*_\Delta$。<strong>同一张表里两列的口径并不相同</strong>，这是原书内部不一致（见第 112–114 条）。</li>
+<li>$\Delta=0.9$、目标 80%：估计效能列 118，贝叶斯列 140；正文说「$n^*=118$（估计效能）和 140（贝叶斯）」，与表一致。</li>
+<li>$\Delta\ge1$（未来人群变异更小）时，$n^*$ 可小于 104；$\Delta&lt;1$ 时需增大。$\Delta=0.75$ 时，估计效能列要 170 例，约为原来的 1.6 倍。</li>
+</ul>
+<p><strong>复算</strong>：用 (9.22) 与 $T=2.88$ 逐行算，若取 $T^*=2.77$（80%），$\Delta=1$ 给 95.8、$\Delta=.9$ 给 118.2、$\Delta=.75$ 给 170.2，与表 9.5 的估计效能列几乎逐项相同；若取 9.5.2 的 $T^*=2.91$，$\Delta=1$ 给 105.7，而不是 96。<strong>表 9.5 实际上用的是 2.77，不是 2.91</strong>。这是原书的一个内部不一致，不是本讲算错。贝叶斯列的精确后验均值与表中值在 $\Delta\le1$ 时差约 .01–.02，$\Delta=1.2$ 时差 .025（.846 vs .821），可能来自 $N=10{,}000$ 模拟与舍入；正文的 .742 则更接近 $n=\infty$ 的极限。</p>
+<h4 id="教学图-可推广概率随-delta-的变化">教学图：可推广概率随 $\Delta$ 的变化</h4>
+<p>图 9.3 把表 9.5 的三条曲线画出来：横轴 $\Delta$，纵轴可推广概率；固定 $n=104$、$T=2.88$。<strong>这是教学构造，不是原书图片。</strong></p>
+<p><div class="viz" data-viz id="viz-09-generalize">
+  <div class="viz-head">
+    <p class="viz-title">图 9.3　可推广概率随信噪比变化 $\Delta$（教学构造）</p>
+    <p class="viz-sub">固定 n=104、T(x)=2.88。横轴 Δ，纵轴可推广概率；虚线为 70% 与 80%。Δ&lt;1 表示未来人群信噪比更差，Δ&gt;1 表示更好。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v9g-d">Δ</label>
+        <input type="range" id="v9g-d" min="0.60" max="1.30" step="0.01" value="0.90">
+        <span class="ctl-val" id="v9g-d-val">0.90</span>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>估计效能</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>贝叶斯</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>95% 下置信限</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v9g-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v9g-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var D = [0.60, 0.62, 0.64, 0.66, 0.68, 0.70, 0.72, 0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90, 0.92, 0.94, 0.96, 0.98, 1.00, 1.02, 1.04, 1.06, 1.08, 1.10, 1.12, 1.14, 1.16, 1.18, 1.20, 1.22, 1.24, 1.26, 1.28, 1.30];
+  var EST = [0.402, 0.424, 0.447, 0.469, 0.492, 0.515, 0.538, 0.560, 0.582, 0.605, 0.626, 0.648, 0.669, 0.689, 0.709, 0.728, 0.747, 0.765, 0.782, 0.798, 0.814, 0.829, 0.843, 0.856, 0.869, 0.881, 0.892, 0.902, 0.911, 0.920, 0.928, 0.936, 0.943, 0.949, 0.955, 0.960];
+  var BAY = [0.434, 0.449, 0.465, 0.480, 0.496, 0.512, 0.527, 0.543, 0.559, 0.574, 0.590, 0.605, 0.620, 0.635, 0.650, 0.665, 0.679, 0.693, 0.707, 0.721, 0.734, 0.747, 0.759, 0.771, 0.783, 0.795, 0.806, 0.816, 0.827, 0.836, 0.846, 0.855, 0.864, 0.872, 0.880, 0.888];
+  var LOW = [0.000, 0.000, 0.000, 0.000, 0.000, 0.050, 0.051, 0.052, 0.055, 0.057, 0.061, 0.065, 0.071, 0.076, 0.083, 0.091, 0.099, 0.108, 0.117, 0.128, 0.139, 0.151, 0.164, 0.178, 0.193, 0.208, 0.224, 0.240, 0.258, 0.276, 0.294, 0.314, 0.333, 0.353, 0.374, 0.395];
+  function interp(arr, x) {
+    var i = Math.floor((x - 0.60) / 0.02);
+    if (i < 0) return arr[0];
+    if (i >= arr.length - 1) return arr[arr.length - 1];
+    var f = (x - D[i]) / 0.02;
+    return arr[i] * (1 - f) + arr[i + 1] * f;
+  }
+  function init() {
+    var host = document.getElementById("v9g-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var dIn = document.getElementById("v9g-d");
+    var dVal = document.getElementById("v9g-d-val");
+    var read = document.getElementById("v9g-readout");
+    function draw() {
+      var d = +dIn.value;
+      dVal.textContent = d.toFixed(2);
+      var chart = new P.Chart(host, {
+        height: 330,
+        margin: { top: 28, right: 28, bottom: 54, left: 58 },
+        xDomain: [0.6, 1.3], yDomain: [0, 1],
+        xTicks: 5, yTicks: 4,
+        xTickValues: [0.6, 0.8, 1.0, 1.2],
+        yTickValues: [0, 0.25, 0.5, 0.75, 1],
+        yFormat: function (v) { return (v * 100).toFixed(0) + "%"; },
+        xFormat: function (v) { return v.toFixed(1); },
+        xLabel: "Δ（信噪比变化倍数）",
+        yLabel: "可推广概率"
+      });
+      chart.setScales().axes();
+      chart.hline(0.70, { color: "var(--ink-3)", dash: "4 4", label: "70%" });
+      chart.hline(0.80, { color: "var(--ink-3)", dash: "4 4", label: "80%" });
+      chart.vline(1.0, { color: "var(--ink-3)", dash: "2 4" });
+
+      var estPts = D.map(function (x, i) { return [x, EST[i]]; });
+      var bayPts = D.map(function (x, i) { return [x, BAY[i]]; });
+      var lowPts = D.map(function (x, i) { return [x, LOW[i]]; });
+      chart.line(lowPts, { color: "var(--series-3)", width: 2.6 });
+      chart.line(bayPts, { color: "var(--series-2)", width: 2.6 });
+      chart.line(estPts, { color: "var(--series-1)", width: 2.6 });
+
+      var e = interp(EST, d), b = interp(BAY, d), l = interp(LOW, d);
+      chart.dots([[d, e]], { color: "var(--series-1)", r: 4.5, ring: true });
+      chart.dots([[d, b]], { color: "var(--series-2)", r: 4.5, ring: true });
+      chart.dots([[d, l]], { color: "var(--series-3)", r: 4.5, ring: true });
+
+      var n80_277 = Math.pow(2.77 / (d * 2.88), 2) / (1 / (4 * 56) + 1 / (4 * 48));
+      read.innerHTML =
+        "<span class='k'>Δ=" + d.toFixed(2) + "</span>：" +
+        "估计效能 <b>" + (e * 100).toFixed(1) + "%</b>；" +
+        "贝叶斯 <b>" + (b * 100).toFixed(1) + "%</b>；" +
+        "下置信限 <b>" + (l * 100).toFixed(1) + "%</b>。" +
+        "<br><span class='k'>目标 80% 的桥接样本量</span>按表 9.5 的 $T^*=2.77$ 口径：<b>" + Math.round(n80_277) + "</b> 例；" +
+        "若用 9.5.2 的 2.91，则为 <b>" + Math.round(Math.pow(2.91 / (d * 2.88), 2) / (1 / (4 * 56) + 1 / (4 * 48))) + "</b> 例。" +
+        "<br><span class='k'>读法</span>$\Delta=1$ 时三条曲线分别约 81%、73%、14%；$\Delta=0.75$ 时降到 57%、55%、5%；" +
+        "$\Delta=1.2$ 时升到 93%、85%、29%。$\Delta$ 对贝叶斯/估计效能的影响较缓，对下置信限的影响很大。";
+    }
+    dIn.addEventListener("input", draw);
+    document.getElementById("viz-09-generalize").__redraw = draw;
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<p><strong>图 9.3 的读法</strong>：</p>
+<ul>
+<li>$\Delta=1$（不推广）时，估计效能 .814、贝叶斯 .733、下置信限 .139；与正文的 .814/.742 和复算的 .139 一致（贝叶斯 .742 是 $n=\infty$ 极限）。</li>
+<li>$\Delta$ 从 1 降到 .75，估计效能从 .814 降到 .571，贝叶斯从 .733 降到 .551；下置信限早在 $\Delta&lt;.70$ 时就掉到 0（因为 $\Delta|\theta|_-$ 跨零）。</li>
+<li>目标 80% 的桥接样本量在 $\Delta=.9$ 时约 118（表 9.5 口径）或 130（9.5.2 的 2.91 口径）；<strong>同一张表里两种口径并存</strong>，报告时必须写清用的是哪一个 $T^*$。</li>
+</ul>
+<h2 id="9-6-未来展望">9.6 未来展望</h2>
+<p>（印刷 239–240 / PDF 262–263）</p>
+<p>书末提出几个方向：</p>
+<ol>
+<li><strong>贝叶斯方法</strong>：用历史试验、同行数据构造先验；用后验概率替代 p 值式的「显著/不显著」二分。</li>
+<li><strong>可重复性作为持续过程</strong>：不是一次算完的指标，而是随新数据更新的证据。</li>
+<li><strong>监管沟通</strong>：单试验上市、桥接研究、SNDA 中如何报告再现概率、先验、敏感性分析。</li>
+<li><strong>方法学扩展</strong>：基因组、预测模型、真实世界数据中的可重复性；高维筛选的 winner's curse 更严重。</li>
+</ol>
+<p><strong>教学评注</strong>：本章的三种进路各有用途，但没有一种能「证明」未来一定可重复。它们是把「不确定性」量化的三种语言。监管决策还要结合临床意义、安全性、获益风险比；不要把再现概率当成唯一的上市门槛。</p>
+<h2 id="案例-9-1-一项精神分裂症试验的再现评估-教学整理">案例 9.1　一项精神分裂症试验的再现评估（教学整理）</h2>
+<p>某双盲随机试验比较受试药与标准治疗，104 例慢性精神分裂症患者，受试药组 56 例、标准治疗组 48 例，主要终点为 PANSS 总分变化。观察值：</p>
+<ul>
+<li>$\bar x_1=-3.51$，$\bar x_2=1.41$，差值 $-4.92$；</li>
+<li>$s_1^2=76.1$，$s_2^2=74.86$；</li>
+<li>合并标准差 $s_p=8.691$，$T(x)=-2.878$，双侧 $p=.00487$（书中写 .004）。</li>
+</ul>
+<p><strong>问题 1</strong>：三种再现概率各是多少？</p>
+<ul>
+<li>估计效能：$p(2.878,104)=.814$；</li>
+<li>贝叶斯：后验均值 .734（书中 .742，接近 $n=\infty$ 极限 .743）；</li>
+<li>95% 下置信限：$|\hat\theta|_-=0.874$，$\hat P_-=.139$。</li>
+</ul>
+<p><strong>解读</strong>：第一次试验显著（$p&lt;.005$），但下置信限只有 14%。这意味着：在 95% 置信覆盖下，真实效能可能低到使第二次只有 14% 的机会显著。若监管要「单试验 + 90% 保证」，这个结果远不够；即使按贝叶斯 .734，也低于 90%。</p>
+<p><strong>问题 2</strong>：如果要再做一次独立试验，目标 80%，样本量多少？</p>
+<p>用 (9.22)、$T^*=2.91$：$n^*=(2.91/2.88)^2/(1/(4\cdot56)+1/(4\cdot48))=105.5$，与现有 104 例几乎相同。若按表 9.5 的 $T^*=2.77$ 口径，则 $n^*=96$。<strong>两种口径差约 10%</strong>，报告时要注明。</p>
+<p><strong>问题 3</strong>：若推广到老年人群，$\Delta=.9$，可推广概率与样本量？</p>
+<ul>
+<li>估计效能：$p(.9\cdot2.88,104)=.728$；</li>
+<li>贝叶斯：.665；</li>
+<li>下置信限：$p(.9\cdot0.874,104)=.091$；</li>
+<li>目标 80%、$T^*=2.91$：$n^*=130.3$；表 9.5 的 2.77 口径给 118。</li>
+</ul>
+<p><strong>结论</strong>：同一条数据，三种进路 + 人群偏移 + 两种 $T^*$ 口径，可以给出 14% 到 81% 的再现概率和 96 到 130 的样本量。<strong>报告再现概率时，必须同时报告方法、先验、置信水平、目标人群与 $T^*$ 的来源</strong>；否则数字不可比较。</p>
+<blockquote>
+<p><strong>数据说明</strong>：本例的均值、方差、组样本量来自原书 9.5.3 的示例（书中引用 Shao 与 Chow, 2002 的精神分裂症试验）。本讲只做公式复算与教学整理；没有原始个体数据，不构造额外病例。所有复算标为「教学实现，不是原书代码/SAS 输出」。</p>
+</blockquote>
+<h2 id="练习">练习</h2>
+<blockquote>
+<p>先自己写，再展开答案。计算题允许用 R；答案里的数字来自 <code>code/chapter-09.R</code> 的复算（教学实现，不是原书代码/SAS 输出）。</p>
+</blockquote>
+<h3 id="练习-1-估计效能与-p-值">练习 1　估计效能与 p 值</h3>
+<p>设两组等方差、$n=40$、双侧 $\alpha=.05$。第一次观察到 $T(x)=2.50$。</p>
+<ol>
+<li>双侧 $p$ 值是多少？是否显著？</li>
+<li>估计效能 $\hat P$ 是多少？</li>
+<li>为什么 $\hat P$ 可以大于 $1-p$？这两者回答的问题有什么不同？</li>
+</ol>
+<details><summary>答案</summary>
+
+<ol>
+<li>自由度 $40-2=38$，$p=2P(t_{38}&gt;2.50)=2\times.0087\approx.017$，在 5% 水平显著。</li>
+<li>$\hat P=1-\mathcal T_{38}(2.024\mid2.50)+\mathcal T_{38}(-2.024\mid2.50)\approx.683$。</li>
+<li>$p$ 值是在 $H_0$ 下观察到至少这么极端结果的概率；$\hat P$ 是<strong>假设真实 $\theta=2.50$</strong> 时未来试验拒绝 $H_0$ 的概率。一个是「零假设下的尾概率」，一个是「备择下的效能」，尺度不同，不能直接比较。$T=2.5$ 虽显著，但若真实效应就是 2.5，未来也只有约 68% 机会显著。</li>
+</ol>
+</details>
+
+<h3 id="练习-2-下置信限">练习 2　下置信限</h3>
+<p>设 $T(x)=5.0$、$n=30$。</p>
+<ol>
+<li>求 $|\hat\theta|_-$（用表 9.2 或 R）。</li>
+<li>求 $\hat P_-$（用表 9.1 或 R）。</li>
+<li>与估计效能 $\hat P$ 比较，差多少？为什么？</li>
+</ol>
+<details><summary>答案</summary>
+
+<ol>
+<li>解 $\mathcal T_{28}(5.0\mid\theta)=.975$，得 $\theta\approx2.61$；表中截为 2.60。</li>
+<li>用 2.60 查表 9.1，$\hat P_-=0.709$；精确用 2.615 得约 .714。</li>
+<li>估计效能 $p(5,30)\approx.754$。差约 .04–.045。原因：$T=5$ 的 95% 置信下界只到 2.6 左右，而 $\theta=2.6$ 的效能约 .71；下置信限问的是「真实 $\theta$ 在合理低端时的效能」，所以更低。</li>
+</ol>
+</details>
+
+<h3 id="练习-3-推导-9-22-的等分配特例">练习 3　推导 (9.22) 的等分配特例</h3>
+<p>设第二次试验两组各 $n^*/2$，第一次两组各 $n/2$。由 $T\propto\sqrt{n}$ 推出 $n^*/n=(T^*/T)^2$，并说明 (9.22) 的分母为什么等于 $1/n$。</p>
+<details><summary>答案</summary>
+
+<p>第一次 $T=(\bar x_1-\bar x_2)/[\hat\sigma\sqrt{2/(n)}]$，第二次 $T^*=(\bar x_1-\bar x_2)/[\hat\sigma\sqrt{2/(n^*)}]$，两式相除得 $T^*/T=\sqrt{n^*/n}$，平方即 $n^*/n=(T^*/T)^2$。</p>
+<p>(9.22) 的分母：$n_1=n_2=n/2$ 时，</p>
+<div class="formula">$$
+\frac1{4n_1}+\frac1{4n_2}=\frac1{2n}+\frac1{2n}=\frac1n,
+$$</div>
+<p>所以 $1/[\cdot]=n$，公式化为 $n^*=n(T^*/T)^2$。注意 $n$ 是<strong>总</strong>样本量，不是每组。</p>
+</details>
+
+<h3 id="练习-4-目标-90-的样本量">练习 4　目标 90% 的样本量</h3>
+<p>$n=30$、$T(x)=2.58$，目标再现概率 90%。用表 9.1 的 $T^*\approx3.36$ 计算 $n^*$ 与增减百分比；再算目标 70%（$T^*\approx2.57$）。</p>
+<details><summary>答案</summary>
+
+<p>目标 90%：$n^*=(3.36/2.58)^2\times30=50.9\approx51$，增加约 70%。
+目标 70%：$n^*=(2.57/2.58)^2\times30=29.8\approx30$，几乎不变（−0.6%）。
+目标越高，$T^*$ 越大，样本量按平方增长。</p>
+</details>
+
+<h3 id="练习-5-方差已知的贝叶斯公式">练习 5　方差已知的贝叶斯公式</h3>
+<p>设 $\theta\mid x\sim N(T,1)$，效能 $p(\theta)=\Phi(\theta-z)+\Phi(-\theta-z)$。证明后验均值等于</p>
+<div class="formula">$$
+\Phi\!\left(\frac{T-z}{\sqrt2}\right)+\Phi\!\left(\frac{-T-z}{\sqrt2}\right).
+$$</div>
+<details><summary>答案</summary>
+
+<p>对第一项：</p>
+<div class="formula">$$
+\int\Phi(\theta-z)\frac1{\sqrt{2\pi}}e^{-(\theta-T)^2/2}d\theta
+=\Phi\!\left(\frac{T-z}{\sqrt{1+1}}\right)
+=\Phi\!\left(\frac{T-z}{\sqrt2}\right),
+$$</div>
+<p>用正态卷积/全概率公式（$\theta=T+Z$，$Z\sim N(0,1)$，则 $\theta-z=T-z+Z\sim N(T-z,1)$，再对 $Z$ 积分得 $\Phi((T-z)/\sqrt2)$）。第二项同理，$\theta=T+Z$ 代入 $-\theta-z$ 得 $N(-T-z,1)$，积分得 $\Phi((-T-z)/\sqrt2)$。</p>
+</details>
+
+<h3 id="练习-6-三种进路的排序">练习 6　三种进路的排序</h3>
+<p>为什么在同一数据上通常有「估计效能 &gt; 贝叶斯 &gt; 下置信限」？这是数学定理吗？</p>
+<details><summary>答案</summary>
+
+<p>不是普遍定理，而是本章设定下的典型排序：</p>
+<ul>
+<li>估计效能把 $\theta$ 固定在 $T(x)$，而 $T(x)$ 是经过显著性筛选的，通常高估 $\theta$；</li>
+<li>贝叶斯对后验分布取平均，后验以 $T(x)$ 为中心但有权重，积分后通常低于点代入；</li>
+<li>下置信限取 $\theta$ 的 95% 下界，再代入单调递增的效能函数，通常最低。</li>
+</ul>
+<p>若先验很强、或 $T(x)$ 恰好等于后验均值且效能函数线性，排序可能改变。报告时不要把它当定理，要写明方法和先验。</p>
+</details>
+
+<h3 id="练习-7-样本量对下置信限的影响">练习 7　样本量对下置信限的影响</h3>
+<p>固定 $T(x)=5.0$，比较 $n=10$ 与 $n=100$ 的 $|\hat\theta|_-$ 与 $\hat P_-$。为什么 $n$ 越大，下置信限越高？</p>
+<details><summary>答案</summary>
+
+<p>$n=10$：$|\hat\theta|_-\approx1.84$，$\hat P_-\approx.36$（表 9.1 在 1.84 附近约 .36）。
+$n=100$：$|\hat\theta|_-\approx2.91$，$\hat P_-\approx.82$。
+$n$ 越大，$\theta$ 的估计标准误越小，95% 置信区间越窄，下界越靠近 $T(x)$；因此下置信限提高。注意 $T(x)$ 相同并不表示证据强度相同——自由度不同。</p>
+</details>
+
+<h3 id="练习-8-可推广性的-δ">练习 8　可推广性的 Δ</h3>
+<p>设 $\mu_1-\mu_2=-4.92$、$\varepsilon=+0.50$、$C=1.1$。求 $\Delta$，并判断未来人群的信噪比是变好还是变差。</p>
+<details><summary>答案</summary>
+
+<div class="formula">$$
+\Delta=\frac{1+0.50/(-4.92)}{1.1}
+=\frac{1-0.1016}{1.1}=0.817.
+$$</div>
+<p>$\Delta&lt;1$，未来人群信噪比变差（效应相对缩小或变异增大）。若用 $\Delta=0.817$ 代入 (9.7)/(9.20)，可推广概率会低于原人群。</p>
+</details>
+
+<h3 id="练习-9-表-9-5-的口径">练习 9　表 9.5 的口径</h3>
+<p>表 9.5 在 $\Delta=1$、目标 80% 时给 $n^*=96$；但 9.5.2 说 $T^*=2.91$。用 (9.22) 分别取 $T^*=2.91$ 与 $2.77$，算 $n^*$，解释差异。</p>
+<details><summary>答案</summary>
+
+<p>分母 $1/(4\cdot56)+1/(4\cdot48)=.0096726$，倒数 103.4。</p>
+<ul>
+<li>$T^*=2.91$：$n^*=(2.91/2.88)^2\times103.4=105.7$；</li>
+<li>$T^*=2.77$：$n^*=(2.77/2.88)^2\times103.4=95.8\approx96$。</li>
+</ul>
+<p>表 9.5 的 96 对应 $T^*\approx2.77$，不是 9.5.2 的 2.91。可能因为表 9.5 用正态近似/不同的查表值；两种口径差约 10%。<strong>报告时要写清 $T^*$ 的来源</strong>。</p>
+</details>
+
+<h3 id="练习-10-审查一份再现性报告">练习 10　审查一份再现性报告</h3>
+<p>某申办方提交：「本试验 $T=3.2$，$n=60$，p=.002，再现概率 91%，故单试验足够上市。」请列出至少 5 个需要追问的问题。</p>
+<details><summary>答案</summary>
+
+<ol>
+<li>91% 是哪一种进路？估计效能、贝叶斯还是下置信限？三者在 $T=3.2,n=60$ 下差别很大。</li>
+<li>若用贝叶斯，先验是什么？无信息还是有信息？是否做了敏感性分析？</li>
+<li>单双侧 $\alpha$ 与临界值是多少？$T=3.2$ 的自由度是 58 还是别的？</li>
+<li>目标人群是否与未来一致？有无 $\Delta$ 分析？老年/种族/中心差异？</li>
+<li>单试验上市的法律依据是什么（FDAMA 115？其他确证性证据？），监管是否接受该进路？</li>
+<li>样本量 60 是否足以达到 90% 保证？下置信限门槛可能远高于 3.2。</li>
+<li>是否把第一次数据用于后续调整/合并？是否控制 I 类错误？</li>
+<li>安全性、临床意义、获益风险比是否支持？</li>
+</ol>
+</details>
+
+<h3 id="自检-1">自检 1</h3>
+<p>用自己的话解释：为什么独立第二次试验的<strong>效能</strong>仍是 $p(\theta)$，而<strong>再现概率</strong>会因第一次结果而变化？</p>
+<details><summary>参考答案</summary>
+
+<p>效能是在 $\theta$ 已知（或固定）时的拒绝概率；两次独立试验若 $\theta$ 相同，效能当然相同。再现概率是<strong>在观察到第一次数据后</strong>对 $\theta$ 仍不确定，把第一次信息用于更新 $\theta$ 的分布（贝叶斯）或取置信下界（频率保守），所以条件在 $x$ 上，数值会变。区别的根源是「$\theta$ 是否已知」，不是「两次试验是否独立」。</p>
+</details>
+
+<h3 id="自检-2">自检 2</h3>
+<p>「95% 下置信限 $\hat P_-\ge.90$」与「贝叶斯后验概率 $\hat P\ge.90$」分别在保证什么？可以互相替代吗？</p>
+<details><summary>参考答案</summary>
+
+<p>前者保证：在 95% 置信覆盖意义下，真实效能至少 .90；它不依赖先验，但保守。后者保证：在给定先验与第一次数据下，未来显著的后验概率至少 .90；依赖先验，通常没有频率覆盖保证。两者回答不同问题，不能互相替代；报告时要写清方法与先验/置信水平。</p>
+</details>
+
+<h3 id="自检-3">自检 3</h3>
+<p>若 $|\hat\theta|_-=0$，书里取 $\hat P_-=0$。这个 0 是「真实效能为 0」吗？</p>
+<details><summary>参考答案</summary>
+
+<p>不是。$\theta=0$ 时真实效能是 $\alpha=.05$（双侧 5%）。书里取 0 是一个<strong>保守约定</strong>，表示置信区间跨零时不给任何正的下界保证。读表时要区分「定义值 0」与「$p(0)=.05$」；后者是实际效能，前者是保证下界。</p>
+</details>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>reproducibility probability</td>
+  <td>再现概率</td>
+  <td>条件在未来试验显著的概率</td>
+</tr>
+<tr>
+  <td>estimated power approach</td>
+  <td>估计效能进路</td>
+  <td>把 $\theta$ 换成 $T(x)$</td>
+</tr>
+<tr>
+  <td>confidence bound approach</td>
+  <td>置信限进路</td>
+  <td>用 $\theta$ 的 95% 下界</td>
+</tr>
+<tr>
+  <td>Bayesian approach</td>
+  <td>贝叶斯进路</td>
+  <td>对后验分布积分</td>
+</tr>
+<tr>
+  <td>non-central t distribution</td>
+  <td>非中心 t 分布</td>
+  <td>备择下的 $T$ 分布</td>
+</tr>
+<tr>
+  <td>non-centrality parameter</td>
+  <td>非中心参数</td>
+  <td>$\theta$</td>
+</tr>
+<tr>
+  <td>lower confidence bound</td>
+  <td>下置信限</td>
+  <td>$|\hat\theta|_-$</td>
+</tr>
+<tr>
+  <td>posterior mean</td>
+  <td>后验均值</td>
+  <td>贝叶斯点估计</td>
+</tr>
+<tr>
+  <td>non-informative prior</td>
+  <td>无信息先验</td>
+  <td>如 $\pi(\sigma^2)=\sigma^{-2}$</td>
+</tr>
+<tr>
+  <td>proper/improper prior</td>
+  <td>正常/非正常先验</td>
+  <td>Lebesgue 先验是非正常的</td>
+</tr>
+<tr>
+  <td>sensitivity analysis</td>
+  <td>敏感性分析</td>
+  <td>换先验/换 $\Delta$ 看结论</td>
+</tr>
+<tr>
+  <td>substantial evidence</td>
+  <td>实质性证据</td>
+  <td>FDA 有效性标准</td>
+</tr>
+<tr>
+  <td>FDAMA Section 115</td>
+  <td>FDAMA 第 115 节</td>
+  <td>单试验 + 确证性证据</td>
+</tr>
+<tr>
+  <td>pivotal trial</td>
+  <td>关键试验</td>
+  <td>支撑上市的主要试验</td>
+</tr>
+<tr>
+  <td>winner's curse</td>
+  <td>赢家诅咒</td>
+  <td>筛选后的效应量偏高</td>
+</tr>
+<tr>
+  <td>generalizability probability</td>
+  <td>可推广概率</td>
+  <td>人群偏移后的再现概率</td>
+</tr>
+<tr>
+  <td>signal-to-noise ratio</td>
+  <td>信噪比</td>
+  <td>效应/标准差</td>
+</tr>
+<tr>
+  <td>bridging study</td>
+  <td>桥接研究</td>
+  <td>不同人群/地区间推广</td>
+</tr>
+<tr>
+  <td>SNDA</td>
+  <td>补充新药申请</td>
+  <td>新适应症/人群等</td>
+</tr>
+<tr>
+  <td>reliability</td>
+  <td>可靠性</td>
+  <td>测量一致性</td>
+</tr>
+<tr>
+  <td>repeatability</td>
+  <td>重复性</td>
+  <td>相同条件下重复</td>
+</tr>
+<tr>
+  <td>reproducibility</td>
+  <td>再现性</td>
+  <td>同方案、不同患者/中心</td>
+</tr>
+<tr>
+  <td>assurance</td>
+  <td>保证概率</td>
+  <td>对成功概率的期望（第 8 章另有定义）</td>
+</tr>
+<tr>
+  <td>coverage</td>
+  <td>覆盖</td>
+  <td>置信区间的长期频率性质</td>
+</tr>
+<tr>
+  <td>two-group parallel design</td>
+  <td>两组平行设计</td>
+  <td>独立组比较</td>
+</tr>
+<tr>
+  <td>matched-pair design</td>
+  <td>配对设计</td>
+  <td>按配对分配</td>
+</tr>
+<tr>
+  <td>crossover design</td>
+  <td>交叉设计</td>
+  <td>同一患者两期</td>
+</tr>
+<tr>
+  <td>carry-over effect</td>
+  <td>携带效应</td>
+  <td>交叉设计的关键假设</td>
+</tr>
+<tr>
+  <td>non-central F distribution</td>
+  <td>非中心 F 分布</td>
+  <td>$a$ 组检验的备择分布</td>
+</tr>
+<tr>
+  <td>Monte Carlo simulation</td>
+  <td>蒙特卡洛模拟</td>
+  <td>用随机抽样近似积分</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 power 当 reproducibility</strong>：power 是设计阶段的 $P(\text{reject}\mid\theta)$；再现概率是条件在第一次数据上的概率。</li>
+<li><strong>把估计效能当保证</strong>：$\hat P$ 把 $T(x)$ 当真值，通常乐观；不能写成「未来有 81% 把握」。</li>
+<li><strong>忽略 winner's curse</strong>：只有显著才被讨论，$T(x)$ 的条件期望高于 $\theta$。</li>
+<li><strong>单双侧混用</strong>：$t_{.975}$ 是双侧 5%；若用单侧 5%，临界值改为 $t_{.95}$，所有数会变。</li>
+<li><strong>自由度写成 $n-1$</strong>：两组等方差是 $n-2$；配对是 $m-1$；交叉是 $n-2$。</li>
+<li><strong>等方差公式用于不等方差</strong>：小样本应改用 Welch 或配对/交叉；正态近似 (9.11) 只适用于大样本。</li>
+<li><strong>交叉设计忽略携带效应</strong>：公式 (9.14) 的非中心 t 依赖无携带效应假设。</li>
+<li><strong>$|\hat\theta|_-=0$ 时以为真实效能是 0</strong>：真实 $p(0)=\alpha$；0 是保守约定。</li>
+<li><strong>查表截断误差</strong>：表 9.2 的 2.60 是截断值；精确 2.615 给 .714，不是 .709。</li>
+<li><strong>贝叶斯不写先验</strong>：无信息先验、有信息先验、先验尺度都会改变结果。</li>
+<li><strong>把贝叶斯概率当频率</strong>：「后验 .73」不是「重复 100 次有 73 次显著」。</li>
+<li><strong>$T^*$ 一词两用</strong>：9.5.2 的目标值是 $T^*$，随机统计量也是 $T^*$；读公式时注意上下文。</li>
+<li><strong>$n^*$ 当成每组样本量</strong>：(9.22) 在等分配下给<strong>总</strong>样本量；若报告每组，要除以 2。</li>
+<li><strong>$\Delta$ 符号</strong>：$\mu_1-\mu_2&lt;0$ 时 $\varepsilon/(\mu_1-\mu_2)$ 变号；先确认 $\Delta&gt;0$。</li>
+<li><strong>表 9.5 的 $n^*$ 直接照抄</strong>：它用 $T^*\approx2.77$，与 9.5.2 的 2.91 不同；先确认口径。</li>
+<li><strong>把 $p$ 值小当成再现概率高</strong>：$p=.001$ 的估计效能约 .925，但下置信限可能远低于 .90。</li>
+<li><strong>置信水平弄错</strong>：$\hat P_-$ 是 95% 下置信限；若用 90% 或 99%，门槛不同。</li>
+<li><strong>F 检验加双侧尾</strong>：F 是单侧，公式 (9.19″) 只有 0.95 分位，没有「另一侧」。</li>
+<li><strong>样本量调整破坏 $\alpha$</strong>：用第一次数据调整、又合并检验，会 inflate type I；需自适应设计。</li>
+<li><strong>把人群偏移当同一人群</strong>：$\Delta$ 分析是桥接研究的最低要求；不能默认外推。</li>
+</ol>
+<h2 id="原书问题记录-第-107-118-条">原书问题记录（第 107–118 条）</h2>
+<p>以下问题均对照英文 PDF；条号接第 8 章的 106。</p>
+<ol start="107">
+<li><strong>式 (9.20) 漏 $1/u$</strong>：PDF 255 内层写 $\phi((\delta-T(x))/u)d\delta$，但上一行后验密度是 $(1/u)\phi(\cdot)$。漏掉 $1/u$ 会使内层积分随 $u$ 增大而趋于 $u$，数值不对。表 9.3 与补上 $1/u$ 的公式一致，说明是排版遗漏。本讲公式已补。</li>
+<li><strong>式 (9.18) 下方文字下标误植</strong>：PDF 251 说 $\hat\theta_-$ 解 .975、$\hat\theta_\pm$ 解 .025；第二个应是 $\hat\theta_+$，不是 $\hat\theta_\pm$。符号本身在 (9.18) 分三段时已定义，文字与公式不一致。</li>
+<li><strong>式 (9.19) 的 $\hat P_-=0$ 约定与 $p(0)=\alpha$ 冲突</strong>：PDF 251 写「若 $|\theta|_-=0$ 则 $\hat P_-=0$」，但 $\theta=0$ 的真实效能是 .05。书里把 0 当作保守下界，未说明；读者容易误以为真实效能为 0。</li>
+<li><strong>表 9.2 与例子的截断/舍入</strong>：PDF 252 表给 2.60，精确解是 2.615；用 2.60 查表得 .709，用 2.615 得 .714。书中未说明「先截断再查表」，造成第三位小数差。</li>
+<li><strong>9.5.3 贝叶斯 .742 与 $n=104$ 不一致</strong>：PDF 261 正文说 $n=56+48=104$、贝叶斯 .742；表 9.3 的 $n=100$ 列在 $T=2.88$ 处约 .733，精确后验均值 .734。.742 正好是 $n=\infty$（已知方差）极限 .743。可能作者用了无穷样本/正态近似。</li>
+<li><strong>表 9.5 表题 $T=-2.8$ 与正文 $T=-2.88$ 冲突</strong>：PDF 262 表题写 $-2.8$，PDF 261 正文写 $-2.88$。按正文复算，估计效能 .814，表 9.5 的 $\Delta=1$ 行也是 .814，说明表实际用 $-2.88$；表题是笔误。</li>
+<li><strong>表 9.5 的 $n^*$ 与 9.5.2 的 $T^*=2.91$ 不自洽</strong>：PDF 259 明说目标 80% 用 $T^*=2.91$；但 PDF 262 表 9.5 在 $\Delta=1$ 给 96，按 (9.22) 用 2.91 应得约 106。表 9.5 实际对应 $T^*\approx2.77$（80%）与 $\approx2.44$（70%）。书中未说明两个口径。</li>
+<li><strong>表 9.5 贝叶斯列不可完全复现</strong>：PDF 262 的贝叶斯概率与精确后验均值在低 $\Delta$ 端差 .01–.02，高 $\Delta$ 端差 .025（$\Delta=1.2$：.821 vs .846）。书里注明 $N=10{,}000$ 模拟；差异可能来自模拟/舍入，但无法从表中判断先验与随机种子。</li>
+<li><strong>精神分裂症例 $p$ 值 .004 与精确 .00487</strong>：PDF 261 写 $p=.004$；复算双侧 $p=.00487$。按四舍五入应为 .005。属于报告精度/截断问题，不影响 $T=-2.88$ 与 .814 的主结论。</li>
+<li><strong>表 9.3 注释的先验记号不严谨</strong>：PDF 256 注写「Prior for $(\mu_1,\mu_2,\sigma^{-2})=\sigma^{-2}$ with respect to Lebesgue measure」；应写「$\pi(\sigma^2)=\sigma^{-2}$」，即对 $\sigma^2$ 的 Lebesgue 密度取 $\sigma^{-2}$，不是对 $\sigma^{-2}$ 本身取值 $\sigma^{-2}$。记号混淆但不影响数值。</li>
+<li><strong>§9.5.2 的 $T^*$ 记号冲突</strong>：PDF 259 用 $T^*$ 既表示第二次试验的随机统计量，又表示达到目标效能的目标值；同一段里两个含义。读公式时要用上下文区分，否则会把「目标值」当成「观测值」。</li>
+<li><strong>§9.5.1「$p&lt;.001$ 约 90% 可重复」未说明进路</strong>：PDF 258 的这句话若按估计效能成立（$p=.001$ 约 $T=3.55$，效能约 .925），但按下置信限远不到 90%（$n=40$ 需 $|T|\ge5.7$）。书里未标明是估计效能口径，容易被误读为「任何进路都 90%」。</li>
+</ol>
+<h2 id="复习验收清单-25-项">复习验收清单（25 项）</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>1. 能用一句话区分 power 与 reproducibility probability。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>2. 能写出 (9.1) 与 (9.2)，并说明条件在 $x$ 的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>3. 能写出两组等方差的 $T$、$\theta$、$p(\theta)$、$\hat P$（(9.3)–(9.8)）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>4. 能解释 $p(\theta)=p(|\theta|)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>5. 能说出 (9.8) 单尾近似的适用条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>6. 能写出不等方差的 (9.9)–(9.11)，并指出它用正态分位数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>7. 能写出配对设计的 (9.12)–(9.13) 与自由度 $m-1$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>8. 能写出交叉设计的 (9.14)–(9.15) 与无携带效应假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>9. 能写出 $a$ 组 F 的 (9.16)–(9.17)，并说明 F 是单侧。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>10. 能由非中心 t 的单调性推出 (9.18)–(9.19)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>11. 能解释 $|\hat\theta|_-=0$ 时 $\hat P_-=0$ 的保守约定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>12. 能查表 9.2 并复算 $T=5,n=30$ 的 .709/.714。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>13. 能写出贝叶斯后验均值 (9.20)，并说明 $1/u$ 的来源。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>14. 能写出蒙特卡洛 (9.21)，并核对符号 $1-F(t)+F(-t)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>15. 能说明无信息先验 $\pi(\sigma^2)=\sigma^{-2}$ 与后验 $f(u)$ 的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>16. 能解释三种进路的典型排序，并指出它不是普遍定理。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>17. 能复算 $n=40$ 时 90% 门槛：置信限 5.7、贝叶斯 3.96。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>18. 能说明「95% 保证」的置信覆盖含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>19. 能用 (9.22) 由 $T=2.58$ 算 $n^*\approx38$，由 $T=3.30$ 算 $\approx23$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>20. 能推导等分配下 $n^*/n=(T^*/T)^2$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>21. 能写出 $\Delta$ (9.23)，并判断 $\Delta&lt;1$ 的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>22. 能用表 9.4 做 $\varepsilon,C$ 的敏感性分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>23. 能读表 9.5，指出 $T=-2.8$/$-2.88$ 与 $T^*=2.77$/$2.91$ 的两处口径冲突。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>24. 能审查一份单试验上市论证，追问方法、先验、置信水平、人群偏移。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>25. 能写一段 150 字以内的「再现性报告模板」，包含方法、点估计、区间、假设与局限。</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>第 10 章《外推》把再现概率换成「目标患者总体的迁移」：从成人到儿童、从高加索到亚洲、从富集人群到全人群。核心是敏感度指数与桥接证据；本章的 $\Delta$ 与第 10 章的外推因子会再次出现，但第 10 章更强调<strong>监管可接受性与临床假设</strong>，而不是单一概率。先记住本章的三句话：同一数据有三种再现概率；方法、先验、口径必须一起报告；$\Delta&lt;1$ 时样本量按平方反比上升。</p>
+<h2 id="r-复算输出">R 复算输出</h2>
+<p>以下输出由 <code>Rscript code/chapter-09.R</code> 实际运行（R 4.6.0，base R）；是教学实现，不是原书代码/SAS 输出。脚本中 <code>pt()</code> 的非中心 t 计算会给出精度警告，不影响本讲保留的三位小数。</p>
+<pre><code class="language-text">============================================================
+第 9 章《可重复性研究》复算 —— 教学实现，不是原书代码/SAS 输出
+============================================================
+
+=== 1. 式 (9.5) 与表 9.1（原书印刷 224 / PDF 247）===
+         n=10  n=30  n=40 n=100
+θ=1.96 0.407 0.473 0.480 0.492
+θ=2.56 0.613 0.695 0.704 0.717
+θ=2.92 0.725 0.805 0.812 0.824
+θ=3.4  0.844 0.907 0.912 0.920
+θ=3.94 0.930 0.967 0.970 0.974
+例：T(x)=2.9, n=40 -&gt; 0.807（书中 0.807）；n=36 -&gt; 0.804（书中 0.803，外推）。
+表 9.1 由 (9.5) 的非中心 t 分布直接生成；p(θ)=p(|θ|)。
+
+=== 2. 三种进路在同一 T(x) 上的数值（教学构造，n=40）===
+T(x)=2.90, n=40：估计效能 0.807；贝叶斯后验均值 0.723；95% 下置信限 0.125。
+下置信限对应的 |θ|_- = 0.818；θ 的 95% 区间下界只有 0.818，
+所以 T=2.9 虽已显著（单次试验 p≈.006），下置信限进路只给约 13% 的再现概率；
+贝叶斯给约 72%，估计效能给约 81%。三种进路的排序正是书中的核心信息。
+达到 90% 所需的 |T(x)|：
+  估计效能 3.33；贝叶斯 3.96（书中 3.96）；下置信限 5.69（书中 5.7）。
+
+=== 3. 表 9.2（原书印刷 229 / PDF 252）与例（印刷 229）===
+T(x)=5.0, n=30：|θ|_-=2.61（书中 2.60），P_-=0.714（书中 0.709）。
+T(x)=5.7, n=30：|θ|_-=3.21，P_-=0.872（书中未给这一格的算例）。
+T(x)=6.0, n=30：|θ|_-=3.46，P_-=0.916（书中未给这一格的算例）。
+表 9.2 的 n=10/20/30/40/100 行（T=5.0）：
+   n theta_low book
+  10      1.84 1.83
+  20      2.42 2.41
+  30      2.61 2.60
+  40      2.72 2.71
+ 100      2.91 2.90
+差别来自书中把 |θ|_- 截到两位小数后再查表；例如精确 2.615 被写成 2.60，
+再用表 9.1 得 0.709，而 2.60 本身对应的 p 就是 0.709。
+T=5.7, n=40 时精确 |θ|_-=3.33，P_-=0.901，故 90% 门槛取 5.7 是成立的。
+
+=== 4. 表 9.3（原书印刷 233 / PDF 256）与式 (9.21) ===
+精确数值积分（20 点 Gauss–Hermite × Gamma 后验）：
+T=2.92, n=10：0.639（书中 0.636）
+T=2.92, n=30：0.719（书中 0.718）
+T=2.92, n=40：0.728（书中 0.730）
+T=2.92, n=100：0.742（书中 0.742）
+T=3.96, n=40：0.900（书中 0.900）。
+式 (9.21) 的 N=10,000 蒙特卡洛（T=2.92, n=40）：
+  N=10,000：P_N=0.726；精确值 0.728；
+  单次抽样的标准误约 0.0025（用后验 p(θ) 的样本标准差/sqrt(N)）。
+注意 (9.21) 括号内是 T(t|θ)−T(−t|θ)，外面的 1− 使它等于 1−T(t)+T(−t)；
+这正是双侧 p(θ) 的定义，符号没有错。
+
+精神分裂症例（n=56+48=104, T=-2.88，原书印刷 238 / PDF 261）：
+  估计效能 0.814（书中 0.814）；
+  贝叶斯精确值 0.734（书中 0.742）；n=∞ 的已知方差极限 0.743。
+  0.742 与 n=∞ 列（已知方差、正态近似）吻合；n=104 的精确值约 0.734，
+  表 9.3 的 n=100 列在 T=2.88 处也约 0.733。
+
+=== 5. 式 (9.22) 的样本量重估（原书印刷 259 / PDF 282）===
+n=30, n1=n2=15：1/(4n1)+1/(4n2)=0.033333，其倒数为 30.00（即总样本量 n）。
+T(x)=2.58，目标 80%（T*=2.91）：n*=38.17，n*/n=1.272（+27.2%）；
+  书中取 n*≈38（2.58 例写 38，3.30 例写 24，后者是把 23.3 向上取整）。
+T(x)=3.30，目标 80%（T*=2.91）：n*=23.33，n*/n=0.778（-22.2%）；
+  书中取 n*≈24（2.58 例写 38，3.30 例写 24，后者是把 23.3 向上取整）。
+但表 9.1 在 n=30 处给出 80% 的精确 T*=2.902；书中用 2.91 是查表/外推。
+式 (9.22) 的分母在等分配时正好等于 n，所以 n*/n=(T*/T)^2；
+若第二次试验仍按 1:1 分配，样本量按 |T| 的平方反比缩放。
+
+=== 6. 可推广概率（原书印刷 238–239 / PDF 261–262）===
+合并标准差 8.691；T(x)=-2.878；双侧 p=0.00487（书中 T=-2.88, p=0.004）。
+估计效能 0.814；贝叶斯 0.733（书中 0.814 / 0.742）。
+表 9.4 的 Δ 范围抽查（Δ=(1+ε/(μ1−μ2))/C）：
+ eps_ratio   C Delta_min Delta_max
+       &lt;5% 0.8     1.187     1.312
+       &lt;5% 1.5     0.633     0.700
+     5-10% 0.8     1.125     1.375
+     5-10% 1.5     0.600     0.733
+    10-20% 0.8     1.000     1.500
+    10-20% 1.5     0.533     0.800
+书中表 9.4 按同样的三档 ε 比例，每档列 C=.8 至 1.5 各行的 Δ 范围：
+&lt;5%, C=.8: 1.188–1.313；&lt;5%, C=1.5: 0.633–0.700；
+5–10%, C=.8: 1.125–1.375；5–10%, C=1.5: 0.600–0.733；
+10–20%, C=.8: 1.000–1.500；10–20%, C=1.5: 0.533–0.800。复算与表中端点一致。
+
+表 9.5 的估计效能列与 n* 列（n1=56, n2=48, T=-2.88）：
+ Delta P_est n80_T277 n80_T291 book_n80
+  0.75 0.571    170.2    187.9      170
+  0.80 0.626    149.6    165.1      150
+  0.85 0.678    132.5    146.3      132
+  0.90 0.728    118.2    130.5      118
+  0.95 0.773    106.1    117.1      106
+  1.00 0.814     95.8    105.7       96
+  1.10 0.880     79.1     87.3       80
+  1.20 0.928     66.5     73.4       66
+结论：表 9.5 的 n* 列与 T*=2.77 的公式吻合（80% 行逐项约等于），
+但与 9.5.2 明说的 T*=2.91 不自洽：用 2.91 时 Δ=1 给 n*≈106，不是 96。
+表 9.5 的贝叶斯列抽查（精确后验均值）：
+ Delta P_bayes_exact book_bayes
+  0.75         0.551      0.562
+  0.80         0.589      0.610
+  0.85         0.628      0.645
+  0.90         0.664      0.680
+  0.95         0.700      0.711
+  1.00         0.733      0.742
+  1.10         0.794      0.792
+  1.20         0.846      0.821
+贝叶斯列与精确值在低 Δ 端接近，在高 Δ 端差约 0.02；书中为 N=10,000 模拟，
+且表题写 T=-2.8、正文写 T=-2.88，读数时需按正文的 -2.88 理解。
+
+=== 7. a 组 F 设计的效能（式 (9.16)–(9.17)，教学算例）===
+a=3, n_i=(20,20,20), μ=(0,1,1.5), σ=1：θ=23.33，F_0.95=3.159，效能=0.992。
+若第一次试验观察到 T(x)=5.2，估计再现概率=1−F(F_0.95|T(x))=0.498。
+注意 F 检验是单侧（只拒绝“所有组相等”），其非中心参数 θ 由 (9.17) 加权平方和定义。
+
+=== 8. 案例：T=-2.88, n=104 的三种再现概率 ===
+估计效能 0.814；贝叶斯 0.734；95% 下置信限 0.139。
+下置信限只有约 14%：第一次试验虽显著，仍不能以 95% 保证第二次有 90% 把握。
+若目标 80%、T*=2.91：n*=(2.91/2.88)^2/(1/(4*56)+1/(4*48))=105.5，
+与现有 104 例几乎相同；若把 T*=2.77（表 9.5 的口径）代入则得 96。
+若推广到 Δ=0.9 的老年人群：估计效能 0.728，贝叶斯 0.665，下置信限 0.091；
+目标 80% 所需 n*=（2.91/(0.9*2.88))^2/den=130.3（表 9.5 给 118）。
+=== 复算结束 ===
+</code></pre>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="08-sample-size.html"><span>上一章</span>8 · 样本量</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="10-extrapolation.html"><span>下一章</span>10 · 外推</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Shein-Chung Chow，
+      <em>Innovative Statistics in Regulatory Science</em>（Chapman &amp; Hall/CRC Biostatistics Series，2020）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是监管审评与批准过程中使用的统计方法、证据标准与监管政策：
+      什么样的证据能被接受，假设检验与置信区间怎样对应，终点与界值怎么选，缺失/多重性/样本量怎样影响结论，
+      特殊产品（中医药、仿制药/生物类似药、精准医学、大数据、罕见病）走什么监管路径。
+      教程把<strong>作者观点、领域共识、监管要求与教学补充</strong>分开标注；原书没有受试者级数据，
+      模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

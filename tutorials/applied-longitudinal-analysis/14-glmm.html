@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章 广义线性混合效应模型 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第三部分 · 离散结局 · 第 14 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查-范围与学习单元">先修检查、范围与学习单元</a><a class="toc-l2" href="#14-1-从相关观测到异质个体">14.1 从相关观测到异质个体</a><a class="toc-l2" href="#14-2-glmm的完整规格">14.2 GLMM的完整规格</a><a class="toc-l3" href="#14-2-1-四个必须同时写出的成分">14.2.1 四个必须同时写出的成分</a><a class="toc-l3" href="#14-2-2-四类结局的具体模型">14.2.2 四类结局的具体模型</a><a class="toc-l3" href="#14-2-3-随机截距与随机斜率怎样产生相关">14.2.3 随机截距与随机斜率怎样产生相关</a><a class="toc-l2" href="#14-3-系数解释-先说条件-再说比较">14.3 系数解释：先说条件，再说比较</a><a class="toc-l3" href="#14-3-1-个体特定-究竟固定了什么">14.3.1 “个体特定”究竟固定了什么</a><a class="toc-l3" href="#14-3-2-三种预测不能互换">14.3.2 三种预测不能互换</a><a class="toc-l3" href="#14-3-3-三种风险类型与or不可折叠性">14.3.3 三种风险类型与OR不可折叠性</a><a class="toc-l2" href="#14-4-过离散-相关以外的另一种变异">14.4 过离散：相关以外的另一种变异</a><a class="toc-l3" href="#14-4-1-条件泊松已经允许边际过离散">14.4.1 条件泊松已经允许边际过离散</a><a class="toc-l3" href="#14-4-2-观测层gamma混合与负二项">14.4.2 观测层Gamma混合与负二项</a><a class="toc-l3" href="#14-4-3-识别和诊断">14.4.3 识别和诊断</a><a class="toc-l2" href="#14-5-估计与随机效应预测">14.5 估计与随机效应预测</a><a class="toc-l3" href="#14-5-1-积分似然在积分什么">14.5.1 积分似然在积分什么</a><a class="toc-l3" href="#14-5-2-gaussian-quadrature与自适应求积">14.5.2 Gaussian quadrature与自适应求积</a><a class="toc-l3" href="#14-5-3-经验贝叶斯预测-均值不等于众数">14.5.3 经验贝叶斯预测：均值不等于众数</a><a class="toc-l3" href="#14-5-4-分布假设的敏感性">14.5.4 分布假设的敏感性</a><a class="toc-l2" href="#14-6-条件极大似然-消去稳定个体效应">14.6 条件极大似然：消去稳定个体效应</a><a class="toc-l3" href="#14-6-1-为什么不直接估计n个截距">14.6.1 为什么不直接估计N个截距</a><a class="toc-l3" href="#14-6-2-哪些信息保留下来">14.6.2 哪些信息保留下来</a><a class="toc-l3" href="#14-6-3-优点与代价">14.6.3 优点与代价</a><a class="toc-l2" href="#14-7-三个原书案例">14.7 三个原书案例</a><a class="toc-l3" href="#14-7-1-dmpa闭经-二元资料与较大的异质性">14.7.1 DMPA闭经：二元资料与较大的异质性</a><a class="toc-l3" href="#14-7-2-癫痫计数-暴露量-随机变化与过离散">14.7.2 癫痫计数：暴露量、随机变化与过离散</a><a class="toc-l3" href="#14-7-3-关节炎有序结局-改善方向与随机斜率">14.7.3 关节炎有序结局：改善方向与随机斜率</a><a class="toc-l2" href="#14-8-实际计算-一份可复算的二元glmm">14.8 实际计算：一份可复算的二元GLMM</a><a class="toc-l3" href="#14-8-1-教学数据与实际运行结果">14.8.1 教学数据与实际运行结果</a><a class="toc-l3" href="#14-8-2-对照原书的sas职责">14.8.2 对照原书的SAS职责</a><a class="toc-l3" href="#14-8-3-分析与报告顺序">14.8.3 分析与报告顺序</a><a class="toc-l2" href="#14-9-延伸阅读与原书习题的分析路线">14.9 延伸阅读与原书习题的分析路线</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第三部分 · 离散结局</div>
+      <h1>第 14 章 广义线性混合效应模型</h1>
+      <p class="subtitle">从条件分布到积分似然：异质性、预测、条件ML与三个案例</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<ol>
+<li>写出GLMM的条件分布、链接、随机效应分布和条件独立假设。</li>
+<li>为连续、计数、二元和有序结局选择可解释的条件模型。</li>
+<li>区分条件均值、随机效应为0的预测和总体边际均值。</li>
+<li>解释随机截距、随机斜率及个体内／个体间协变量的效应。</li>
+<li>用全期望和全方差区分共享异质性与观测层过离散。</li>
+<li>构造积分似然，理解自适应求积及其精度检查。</li>
+<li>区分经验贝叶斯后验均值、后验众数与后验预测。</li>
+<li>推导条件logistic似然，说明哪些个体和变量提供信息。</li>
+<li>解读DMPA、癫痫计数和关节炎有序结局的模型与限制。</li>
+<li>独立完成一份包含目标、假设、数值诊断和敏感性分析的GLMM报告。</li>
+</ol>
+<h2 id="先修检查-范围与学习单元">先修检查、范围与学习单元</h2>
+<p>需要第8章随机效应与收缩、第9章个体内／间效应、第11章指数族和有序logit、第12–13章边际均值与GEE。补充：全期望是$E(Y)=E_b\{E(Y\mid b)\}$；全方差是$\operatorname{Var}(Y)=E_b\{\operatorname{Var}(Y\mid b)\}+\operatorname{Var}_b\{E(Y\mid b)\}$。前者负责求总体均值，后者区分条件抽样波动与个体异质性。</p>
+<p>覆盖原书14.1–14.9、文献及习题主题，纸书395–439页。核对PDF的模型、表14.1–14.4及14.6–14.9；本章数学解释、预测区分和计算诊断为教学补充。可分四个单元学习：模型及解释；过离散与估计；条件似然；三个案例与实际分析。原书案例参数是已发表分析的转述，另附明确标注的教学模拟复算。</p>
+<p><a href="../../books-unavailable.html">本章中英对照</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="14-1-从相关观测到异质个体">14.1 从相关观测到异质个体</h2>
+<p>GEE直接描述总体均值，再选择工作相关。GLMM从另一端出发：不同人的基础风险或变化轨迹不同；一个人的观测之所以相关，是因为它们共享同一组潜在参数。给定这些参数后，标准GLMM把各次观测视为独立。</p>
+<p>例如，同为40岁的两个人仍可能有不同的潜在发病倾向。随机截距把这种稳定差异纳入模型；随机时间斜率则允许变化速度也不同。这里的随机效应是一项概率模型假设，不是已经测量到的生物机制。引入随机效应能够解释相关的统计来源，并不能证明相关只有这一种来源。</p>
+<p>作者将GLMM视为线性混合模型向离散反应的自然扩展。但一旦采用非线性逆链接，固定效应的解释就发生重要变化。理解这种变化比记住软件语法更重要。</p>
+<h2 id="14-2-glmm的完整规格">14.2 GLMM的完整规格</h2>
+<h3 id="14-2-1-四个必须同时写出的成分">14.2.1 四个必须同时写出的成分</h3>
+<p>令$Y_{ij}$为个体$i$在第$j$次的反应，$x_{ij}$、$z_{ij}$分别为$p$维固定效应和$q$维随机效应设计向量。标准模型为</p>
+<div class="formula">$$g\{\mu_{ij}(b_i)\}=x_{ij}'\beta+z_{ij}'b_i,\qquad b_i\sim N_q(0,G),$$</div>
+<div class="formula">$$Y_{ij}\mid b_i,X_i\sim f\{\mu_{ij}(b_i),\phi\},\qquad \operatorname{Var}(Y_{ij}\mid b_i,X_i)=\phi v\{\mu_{ij}(b_i)\}.$$</div>
+<p>还要声明：不同个体独立；同一人的各$Y_{ij}$在给定$b_i,X_i$后独立；通常假设$b_i$与纳入的协变量独立，至少其条件分布与所用模型一致。若随机效应与协变量均值相关，直接使用零均值独立随机效应可能混合个体内与个体间关系，见第9章。</p>
+<p>$G$必须半正定。用Cholesky分解估计可以保持合法性；估计某个方差为0意味着落在边界。无结构$G$是随机系数间的协方差，不是每对观测的任意协方差。</p>
+<h3 id="14-2-2-四类结局的具体模型">14.2.2 四类结局的具体模型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>结局</th>
+  <th>条件模型示例</th>
+  <th>必须补充的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>连续正态</td>
+  <td>$Y_{ij}=x'\beta+z'b_i+\epsilon_{ij}$，$\epsilon\sim N(0,\sigma^2)$</td>
+  <td>误差独立及方差模型；这是恒等链接特例</td>
+</tr>
+<tr>
+  <td>计数</td>
+  <td>$Y\mid b\sim\operatorname{Poisson}(\mu^b)$，$\log\mu^b=\log T+x'\beta+z'b$</td>
+  <td>$T&gt;0$为暴露量；条件方差等于条件均值</td>
+</tr>
+<tr>
+  <td>二元</td>
+  <td>$Y\mid b\sim\operatorname{Bernoulli}(p^b)$，$\operatorname{logit}p^b=x'\beta+z'b$</td>
+  <td>$\phi=1$；不在0/1观测上另加正态误差</td>
+</tr>
+<tr>
+  <td>有序$K$级</td>
+  <td>$\operatorname{logit}P(Y\le k\mid b)=\alpha_k+x'\beta+z'b$</td>
+  <td>$\alpha_1&lt;\cdots&lt;\alpha_{K-1}$；比例优势与事件方向</td>
+</tr>
+</tbody>
+</table></div>
+<p>连续结局也可用其他合适的条件分布和链接；“GLMM”并不专指二元模型。反过来，模型必须尊重反应的取值范围，不能为了统一语法而任意选择链接。</p>
+<p>有序模型的类别概率为$P(Y=k\mid b)=F_k(b)-F_{k-1}(b)$，约定$F_0=0,F_K=1$。每个时点贡献一次多项类别概率，不能把同次的$K-1$个累计指标当作独立Bernoulli观测。阈值已经承担固定截距的作用，$x'\beta$里不应再放一个冗余公共截距。</p>
+<h3 id="14-2-3-随机截距与随机斜率怎样产生相关">14.2.3 随机截距与随机斜率怎样产生相关</h3>
+<p>给定$b$独立，所以$j\ne k$时</p>
+<div class="formula">$$\operatorname{Cov}(Y_{ij},Y_{ik}\mid X_i)=\operatorname{Cov}_b\{\mu_{ij}(b_i),\mu_{ik}(b_i)\}.$$</div>
+<p>随机截距使潜在倾向共同偏高或偏低；随机斜率使不同时间的共享部分依赖时间。在线性模型里，协方差直接是$z_{ij}'Gz_{ik}$；在二元logit模型里，还需对非线性概率求积分。因此，<strong>随机截距不意味着观测二元反应具有相同的相关系数</strong>：即使随机效应方差不变，不同时间的均值变化也会改变观测相关。</p>
+<p>时间中心化会改变随机截距及其与斜率的协方差解释，但在相应参数变换后不改变同一模型的预测。不要因重新中心化后协方差变号，就认定生物关系反转。</p>
+<h2 id="14-3-系数解释-先说条件-再说比较">14.3 系数解释：先说条件，再说比较</h2>
+<h3 id="14-3-1-个体特定-究竟固定了什么">14.3.1 “个体特定”究竟固定了什么</h3>
+<p>在随机截距logit模型中，时间增加1、其他协变量及$b_i$保持不变时，条件log odds改变$\beta_t$，条件OR为$e^{\beta_t}$。概率差依赖该人的原始风险，因此相同OR不等于相同概率变化。</p>
+<p>若模型还包含随机时间斜率$b_{1i}$，同一个人的时间效应变为$\beta_t+b_{1i}$；$e^{\beta_t}$是随机斜率为0者的OR，也是个体log OR分布中心的指数，不是所有人的共同OR，更不是所有个体OR的算术平均。</p>
+<p>对于时间不变的治疗组，解释应为：比较两个具有相同$b$和相同其他协变量、但治疗不同的个体。治疗没有在同一个人的观测中切换，不能把“条件于$b$”自动等同于真实的个体内治疗比较。条件关联也不自动成为某个患者的因果治疗效应；因果解释仍需设计、混杂控制及相应可识别条件。</p>
+<h3 id="14-3-2-三种预测不能互换">14.3.2 三种预测不能互换</h3>
+<p>记$h=g^{-1}$。新个体总体平均预测为</p>
+<div class="formula">$$\mu^{pop}(x,z)=\int h(x'\beta+z'b)f(b;G)\,db.$$</div>
+<p>随机效应为0的“典型个体”预测为$h(x'\beta)$。对已有观测$Y_i$的人，后验预测为$\int h(x_{new}'\beta+z_{new}'b)f(b\mid Y_i)db$。三者分别使用随机效应的总体分布、一个固定值和该人的后验分布。</p>
+<p>对非线性$h$，通常有$E_bh(\eta+z'b)\ne h(\eta)$。因此，软件关闭随机效应后的预测通常是$b=0$预测，不能仅因它使用固定效应，就称为总体平均概率。</p>
+<p><strong>原书数值例。</strong> $\operatorname{logit}p=1.5-3t+b$，$b\sim N(0,1)$，$t=0,1$。典型个体概率约为0.8176与0.1824；积分后总体概率约为0.7785与0.2215。条件log OR为$-3$，两时点总体log OR约$-2.514$。总体概率的变化和典型个体的概率变化都可以报告，但应说清所指对象。</p>
+<p><div class="viz" data-viz="14-average" id="viz-14-average"><div class="viz-head"><p class="viz-title">交互14A · 典型个体与总体平均</p></div><div class="viz-body"><div class="viz-controls"><label>随机截距标准差τ<input name="tau" type="range" min="0" max="3" step="0.1" value="1"></label><label>固定时间效应βt<input name="effect" type="range" min="-4" max="0" step="0.1" value="-3"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">原书14.3节的模型，参数可调。金线为b=0，蓝线为正态分布积分；不是观察到的个体资料。</p></div></div>
+</p>
+<h3 id="14-3-3-三种风险类型与or不可折叠性">14.3.3 三种风险类型与OR不可折叠性</h3>
+<p>原书表14.1构造三类等权个体，治疗前概率为0.80、0.50、0.20，治疗后为0.67、0.33、0.11。平均风险差为$(-.13-.17-.09)/3=-.13$，也等于总体概率$.37-.50=-.13$。但个体log OR约$-.68,-.71,-.70$，均值约$-.697$；总体log OR为$\log\{(.37/.63)/(.50/.50)\}\approx-.532$。</p>
+<p>风险差的平均与平均风险的差可交换，logit对比一般不可交换。这是OR不可折叠性的例子，不应一看到条件与边际OR不同，就断言有混杂或其中一个模型错了。也不要把$e^{-.532}$写为风险比：它仍是总体优势比。</p>
+<p><strong>教学补充：不要把“一般不同”理解成“任何系数都不同”。</strong> 恒等链接保留均值关系；正态随机截距配log链接只把边际截距增加$\tau^2/2$，其他斜率可以相同。第16章将推导这些例外。</p>
+<h2 id="14-4-过离散-相关以外的另一种变异">14.4 过离散：相关以外的另一种变异</h2>
+<h3 id="14-4-1-条件泊松已经允许边际过离散">14.4.1 条件泊松已经允许边际过离散</h3>
+<p>对随机截距泊松模型，$\mu_{ij}(b)=e^{\eta_{ij}+b}$，$b\sim N(0,\tau^2)$。用正态矩母函数得</p>
+<div class="formula">$$m_{ij}=E(Y_{ij})=e^{\eta_{ij}+\tau^2/2},$$</div>
+<div class="formula">$$\operatorname{Var}(Y_{ij})=m_{ij}+m_{ij}^2(e^{\tau^2}-1),\qquad
+\operatorname{Cov}(Y_{ij},Y_{ik})=m_{ij}m_{ik}(e^{\tau^2}-1).$$</div>
+<p>因此，边际方差大于边际均值不直接证明条件泊松失配。要问的是：在已解释共享个体效应之后，还剩多少额外变异？</p>
+<h3 id="14-4-2-观测层gamma混合与负二项">14.4.2 观测层Gamma混合与负二项</h3>
+<p>令独立观测层乘数$U_{ij}$满足$E(U)=1,\operatorname{Var}(U)=\theta$，且$U$服从Gamma分布。给定$b,U$，令$Y\sim\operatorname{Poisson}\{\mu(b)U\}$。先积掉$U$得到</p>
+<div class="formula">$$E(Y\mid b)=\mu(b),\qquad \operatorname{Var}(Y\mid b)=\mu(b)+\theta\mu(b)^2.$$</div>
+<p>这是条件NB2模型。$b$共享，产生跨时点协方差；$U$逐次独立，额外增加条件方差。两种变异不能随意互相替代。进一步积掉$b$：</p>
+<div class="formula">$$\operatorname{Var}(Y)=m+m^2\{(1+\theta)e^{\tau^2}-1\},\quad
+\operatorname{Cov}(Y_j,Y_k)=m_jm_k(e^{\tau^2}-1).$$</div>
+<p>若改用正态观测层对数随机效应$e_{ij}$，同样可产生额外方差，但$E(e^{e_{ij}})$一般不为1，需处理均值偏移；它也不与Gamma混合给出完全相同的计数分布。单次Bernoulli反应则总满足$\operatorname{Var}(Y)=p(1-p)$，不能机械增加独立的自由尺度参数而仍称它为Bernoulli完整分布。</p>
+<p><div class="viz" data-viz="14-dispersion" id="viz-14-dispersion"><div class="viz-head"><p class="viz-title">交互14B · 共享异质性与观测层过离散</p></div><div class="viz-body"><div class="viz-controls"><label>共享方差τ²<input name="variance" type="range" min="0" max="1.5" step="0.05" value="0.3"></label><label>观测层Gamma方差θ<input name="theta" type="range" min="0" max="1" step="0.05" value="0.2"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">教学模型：比较两个边际均值同为m的时点。蓝线为方差，虚线为协方差；保持边际均值不变，分别调整两种来源。</p></div></div>
+</p>
+<h3 id="14-4-3-识别和诊断">14.4.3 识别和诊断</h3>
+<p>如果每人只有少量稀疏计数，随机截距、随机斜率和观测层过离散可能竞争解释同一变异。检查条件分布、极端计数、零值、随时间的拟合及方差参数的敏感性，而不能只看一个Pearson尺度。复杂模型出现近零方差、接近±1的随机效应相关或巨大SE时，应检查识别与数据支持。</p>
+<h2 id="14-5-估计与随机效应预测">14.5 估计与随机效应预测</h2>
+<h3 id="14-5-1-积分似然在积分什么">14.5.1 积分似然在积分什么</h3>
+<p>标准GLMM的个体贡献为</p>
+<div class="formula">$$L_i(\beta,G,\phi)=\int \left\{\prod_{j=1}^{n_i}f(y_{ij}\mid b;\beta,\phi)\right\}f(b;G)\,db,\qquad L=\prod_iL_i.$$</div>
+<p>必须先把同一个人内的条件概率相乘，再对共享$b$积分。把每次概率分别积分后相乘，会丢掉相关。这常被称为边际／积分似然，但其中估计的$\beta$仍是<strong>条件均值模型</strong>的固定效应；“似然对$b$边际化”不等于“系数已经变成边际logit系数”。</p>
+<p>正态恒等链接可解析积掉$b$，但方差分量的ML估计仍常需数值优化。离散GLMM一般连积分本身也需近似。正确的观测结局似然在MAR、参数可区分和可忽略机制等条件下可使用不完整的$Y$；这不自动解决MNAR、缺失协变量或反馈型时变协变量问题，见第17章。</p>
+<h3 id="14-5-2-gaussian-quadrature与自适应求积">14.5.2 Gaussian quadrature与自适应求积</h3>
+<p>一维$b=\tau Z$，$Z\sim N(0,1)$时，若节点和权重对应标准正态测度，$E\{F(b)\}\approx\sum_{k=1}^Kw_kF(\tau z_k)$，$\sum w_k=1$。若使用经典权函数$e^{-x^2}$的Hermite节点，应改为$F(\sqrt2\tau x_k)$并把权重除以$\sqrt\pi$。混用这两种规范会算错方差。</p>
+<p>普通求积围绕先验中心铺点；自适应求积依据该人的后验众数和曲率重新定位、缩放节点，并包含相应密度与Jacobian修正，使节点集中到被积函数重要区域。$q$维张量积每轴$K$点总共$K^q$次求值，而不是$Kq$。</p>
+<p>实际检查应逐渐增加$K$，同时比较全部固定效应、$G$、SE和同一定义下的似然。原书DMPA表14.3中，1点时随机截距方差4.3366，5点4.8369，10点5.0539，20点5.0648，30–100点稳定在5.0646。不同点数的近似似然不必单调。原书CPU时间是历史设备结果，不能当作当前性能承诺。</p>
+<p><div class="viz" data-viz="14-quadrature" id="viz-14-quadrature"><div class="viz-head"><p class="viz-title">交互14C · “成功收敛”之后还要检查求积精度</p></div><div class="viz-body"><div class="viz-controls"><label>查看指标<select name="metric"><option value="variance">随机截距方差</option><option value="likelihood">近似对数似然</option></select></label><label>表中求积点数<select name="nodes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option><option>20</option><option selected>30</option><option>40</option><option>50</option><option>100</option></select></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">原书表14.3的已发表结果。横轴为点数的log10；本图没有重拟合DMPA个体资料。</p></div></div>
+</p>
+<p>还需检查多个初值、时间尺度、梯度、Hessian、边界与局部最优。提高求积点数修复不了错误的均值模型，也不能增加数据对复杂随机效应的识别信息。</p>
+<h3 id="14-5-3-经验贝叶斯预测-均值不等于众数">14.5.3 经验贝叶斯预测：均值不等于众数</h3>
+<p>把参数估计代入后，后验密度正比于</p>
+<div class="formula">$$f(b_i\mid Y_i;\widehat\beta,\widehat G)\propto f(Y_i\mid b_i;\widehat\beta)f(b_i;\widehat G).$$</div>
+<p>原书讨论的经验贝叶斯预测为后验均值</p>
+<div class="formula">$$\widehat b_i^{EB}=\frac{\int b\,f(Y_i\mid b)f(b)db}{\int f(Y_i\mid b)f(b)db}.$$</div>
+<p>正态线性模型中它与后验众数一致，也与BLUP联系紧密；非线性GLMM里后验一般不对称，均值与众数不同，不宜严格称为“线性最佳预测”。许多软件返回条件众数，必须核对定义。<a href="https://lme4.github.io/lme4/reference/ranef.html">lme4的随机效应提取说明</a>明确其输出为条件众数。</p>
+<p>已有个体的未来概率应对后验再积分，通常不等于$h(x'\widehat\beta+z'\widehat b_i^{EB})$。后者只把一个点估计代入非线性函数，还忽略了$b_i$的不确定性。对参数不确定性的进一步传播可用适当bootstrap或参数抽样，不能把给定拟合参数的后验区间当作全部不确定性。</p>
+<p><div class="viz" data-viz="14-posterior" id="viz-14-posterior"><div class="viz-head"><p class="viz-title">交互14D · 同样6次观测，后验可以很不对称</p></div><div class="viz-body"><div class="viz-controls"><label>6次中阳性次数<input name="success" type="range" min="0" max="6" step="1" value="1"></label><label>先验标准差τ<input name="tau" type="range" min="0.3" max="3" step="0.1" value="1.5"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">教学构造：6次条件线性预测子均为−1，只用于隔离后验收缩。蓝线后验、虚线先验；以数值积分计算均值和下一次风险，未包含总体参数估计误差。</p></div></div>
+</p>
+<h3 id="14-5-4-分布假设的敏感性">14.5.4 分布假设的敏感性</h3>
+<p>作者指出固定效应在一些情形下对随机效应形状比方差更稳健；这不是普遍的鲁棒性保证。少数测量、强异质性、极端阳性比例或$b$与$X$相关时，形状误设可能影响固定效应及边际预测。EB预测的直方图经过收缩，也继承先验假设，不能直接当作随机效应正态性的独立验证。</p>
+<h2 id="14-6-条件极大似然-消去稳定个体效应">14.6 条件极大似然：消去稳定个体效应</h2>
+<h3 id="14-6-1-为什么不直接估计n个截距">14.6.1 为什么不直接估计N个截距</h3>
+<p>固定效应logistic模型写为$\operatorname{logit}p_{ij}=\alpha_i+x_{ij}'\gamma$。若每人只有少量测量而个体数不断增加，$\alpha_i$的个数也增加，直接联合估计会出现偶然参数问题；线性模型里有效的“加个体虚拟变量”经验不能原样推广。</p>
+<p>对于随机截距型logistic结构，条件于充分统计量$S_i=\sum_jY_{ij}$可消去$\alpha_i$：</p>
+<div class="formula">$$L_i^c(\gamma)=\frac{\exp\{\sum_jy_{ij}x_{ij}'\gamma\}}{\sum_{a\in\mathcal A(S_i)}\exp\{\sum_ja_jx_{ij}'\gamma\}},\quad
+\mathcal A(s)=\{a\in\{0,1\}^{n_i}:\sum_ja_j=s\}.$$</div>
+<p>分子、分母共同含$e^{\alpha_i S_i}$，所以该项约掉。这是条件似然，而不是把$b_i$的正态先验设成很大的方差。</p>
+<h3 id="14-6-2-哪些信息保留下来">14.6.2 哪些信息保留下来</h3>
+<p>当$S_i=0$或$n_i$时只有一个允许序列，$L_i^c=1$，该人不提供$\gamma$的信息。时间不变协变量在每个允许序列中的加权和同为$x_iS_i$，也约掉，不能估计其主效应；与时间的交互若随人内变化则可能保留。</p>
+<p>两次观测且$S_i=1$时，第二次为阳性的条件概率为</p>
+<div class="formula">$$P\{(0,1)\mid S_i=1\}=\operatorname{expit}\{(x_{i2}-x_{i1})'\gamma\}.$$</div>
+<p>所以只有不一致配对贡献信息。这也解释了为什么第16章交叉试验的稀疏不一致格子会产生巨大SE甚至分离。</p>
+<h3 id="14-6-3-优点与代价">14.6.3 优点与代价</h3>
+<p>不必为稳定截距指定正态分布，可容许其与某些协变量相关；但不能恢复所有个体截距或其总体分布，效率也可能较低。它不自动消去任意随机斜率，不消除时变混杂或反馈，也不普遍继承正确观测似然在MAR下的可忽略性。完整／MCAR资料是更安全的起点。</p>
+<p>条件ML与随机效应ML的差异可作敏感性诊断。两者来自同一份数据，正式比较需要考虑估计量之间的协方差，不能把两个SE当作独立后直接相加；不显著也不能证明正态随机效应假设正确。</p>
+<h2 id="14-7-三个原书案例">14.7 三个原书案例</h2>
+<h3 id="14-7-1-dmpa闭经-二元资料与较大的异质性">14.7.1 DMPA闭经：二元资料与较大的异质性</h3>
+<p><strong>作者案例。</strong> 1151名女性接受100或150 mg DMPA，每90天一个注射间隔，二元结局表示该间隔是否闭经。约37%提前退出，依次为17%、13%、7%。这是四个治疗后区间的结局，不是含一次治疗前二元基线的五时点资料。分析的是出血模式，不应把结果解释成避孕有效率。</p>
+<p>令$t=1,2,3,4$，$D=1$为150 mg，模型省略剂量主效应，假设外推$t=0$时两组相同：</p>
+<div class="formula">$$\operatorname{logit}p_{ij}(b)=\beta_1+\beta_2t+\beta_3t^2+\beta_4Dt+\beta_5Dt^2+b_i.$$</div>
+<p>PDF表14.2（纸书416页）的50点自适应求积结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>截距</td>
+  <td style="text-align:right">−3.8057</td>
+  <td style="text-align:right">0.3050</td>
+</tr>
+<tr>
+  <td>时间</td>
+  <td style="text-align:right">1.1332</td>
+  <td style="text-align:right">0.2682</td>
+</tr>
+<tr>
+  <td>时间平方</td>
+  <td style="text-align:right">−0.0419</td>
+  <td style="text-align:right">0.0548</td>
+</tr>
+<tr>
+  <td>剂量×时间</td>
+  <td style="text-align:right">0.5644</td>
+  <td style="text-align:right">0.1922</td>
+</tr>
+<tr>
+  <td>剂量×时间平方</td>
+  <td style="text-align:right">−0.1096</td>
+  <td style="text-align:right">0.0496</td>
+</tr>
+<tr>
+  <td>随机截距方差</td>
+  <td style="text-align:right">5.0646</td>
+  <td style="text-align:right">0.5840</td>
+</tr>
+</tbody>
+</table></div>
+<p>第12个月即$t=4$，条件组间OR为</p>
+<div class="formula">$$\exp(4\times.5644+16\times(-.1096))\approx1.66,$$</div>
+<p>原书95%CI为1.03–2.66。区间需要系数的完整协方差，不能只用两项各自的SE拼接。GEE对应总体OR约1.30（0.98–1.71）；区别既涉及目标，也可能涉及缺失处理和模型规格，不能把所有差异都归因于不可折叠性。两模型的联合剂量交互检验均约$\chi^2_2=12$，单个时点区间与整个轨迹检验并不是同一个问题。</p>
+<p>潜在logistic变量表示给出</p>
+<div class="formula">$$ICC_{latent}=\frac{\tau^2}{\tau^2+\pi^2/3}=\frac{5.0646}{5.0646+3.2899}\approx.606.$$</div>
+<p>它不是观测二元反应的相关。原书计算的$t=0$风险范围0.03%–64.68%是随机效应分布诱导的个体风险范围，而且对应未观察的外推基线；不是均值的置信区间。仅四次二元观测且有退出时，更复杂随机斜率模型收敛困难提示数据支持不足，不能推成“所有四时点二元模型都不能含随机斜率”。</p>
+<p><div class="viz" data-viz="14-dmpa" id="viz-14-dmpa"><div class="viz-head"><p class="viz-title">交互14E · 同一个DMPA模型的三种风险读法</p></div><div class="viz-body"><div class="viz-controls"><label>风险类型<select name="kind"><option value="typical">随机效应为0</option><option value="population">对随机效应积分</option><option value="individual">指定随机截距</option></select></label><label>指定随机截距b<input name="b" type="range" min="-4" max="4" step="0.2" value="0"></label><label>注射间隔t<input name="time" type="range" min="1" max="4" step="0.1" value="4"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">表14.2的模型换算；蓝／金线分别为100／150 mg。只绘已观察的t=1–4；总体积分是GLMM诱导结果，不是另一次GEE拟合。</p></div></div>
+</p>
+<h3 id="14-7-2-癫痫计数-暴露量-随机变化与过离散">14.7.2 癫痫计数：暴露量、随机变化与过离散</h3>
+<p><strong>作者案例。</strong> 59名患者随机接受progabide或安慰剂；有8周基线计数和四次2周随访计数。模型中的$Time$是“治疗后”指示变量0/1，四次随访均为1，<strong>不是周数的连续斜率</strong>：</p>
+<div class="formula">$$\log E(Y_{ij}\mid b_i)=\log T_{ij}+\beta_1+b_{0i}+(\beta_2+b_{1i})Post_{ij}+\beta_3Trt_i+\beta_4Trt_iPost_{ij}.$$</div>
+<p>$T=8$或2，offset系数固定为1。$b_1$表示个体从基线到治疗后的额外变化。表14.6中$\widehat\beta_4=-.3065$（SE .1513），随机变化方差为.2334。治疗组典型变化率比约$e^{-.0004-.3065}=.736$；交互$e^{-.3065}$是两组变化率比之比。</p>
+<p>随机斜率分布给出的$e^{-.307\pm1.96\sqrt{.233}}\approx(.29,1.88)$是个体变化率比的模型分布范围，不是$\beta_4$均值的95%CI，也不是个体治疗获益的直接因果分布。</p>
+<p>49号患者基线151，随访计数102、65、72、63。随访总暴露同为8周，其率约是基线的2倍。原书给出排除该人的敏感性分析（58人），而不是提供一般删除规则：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型与样本</th>
+  <th style="text-align:right">交互估计（SE）</th>
+  <th style="text-align:right">随机截距方差</th>
+  <th style="text-align:right">随机变化方差</th>
+  <th style="text-align:right">额外分散</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>泊松，全部59人</td>
+  <td style="text-align:right">−.3065（.1513）</td>
+  <td style="text-align:right">.5010</td>
+  <td style="text-align:right">.2334</td>
+  <td style="text-align:right">无</td>
+</tr>
+<tr>
+  <td>泊松，排除49号</td>
+  <td style="text-align:right">−.3461（.1489）</td>
+  <td style="text-align:right">.4529</td>
+  <td style="text-align:right">.2163</td>
+  <td style="text-align:right">无</td>
+</tr>
+<tr>
+  <td>条件NB，排除49号</td>
+  <td style="text-align:right">−.3585（.1629）</td>
+  <td style="text-align:right">.4414</td>
+  <td style="text-align:right">.1278</td>
+  <td style="text-align:right">$\theta=.1173$</td>
+</tr>
+</tbody>
+</table></div>
+<p>条件NB模型固定两随机效应协方差为0。加入观测层变异后，随机变化方差下降约41%，说明原来的随机效应可能吸收部分条件过离散。替代的正态观测层效应给出近似的固定效应结果，但不是同一分布模型。</p>
+<p><strong>PDF数值校正。</strong> 纸书425页把$\chi^2_1=.08$写作$p&gt;.95$，按该统计量应约$p=.777$；仍不拒绝零协方差。加入NB分散参数的LR统计量77.9很大，但$\theta=0$位于边界，不能无条件套用常规1自由度卡方参考分布。保留“有强过离散证据”的判断，同时明确检验校准条件。</p>
+<h3 id="14-7-3-关节炎有序结局-改善方向与随机斜率">14.7.3 关节炎有序结局：改善方向与随机斜率</h3>
+<p><strong>作者案例。</strong> 303名患者，五等级从1“很好”到5“很差”，在0、2、4、6个月评价。取$s=\sqrt{Month}$：</p>
+<div class="formula">$$\operatorname{logit}P(Y\le k\mid b)=\alpha_k+.1140Trt+(.4000+.4005Trt)s+b_0+b_1s.$$</div>
+<p>四阈值为−5.2945、−2.0085、1.0753、3.8683；$G$的方差为4.1424、.3243，协方差−.0516（表14.9，30点自适应求积）。较低类别更好，因此正的时间系数代表改善。交互SE为.1432，$z=2.80$。</p>
+<p>到第6个月，典型安慰剂患者相对基线的累计改善OR为$e^{.4\sqrt6}=2.66$，治疗患者为$e^{(.4+.4005)\sqrt6}=7.11$，<strong>改善OR之比</strong>为2.67。若问该月两组直接累计OR，还应包括基线项：$e^{.1140+.4005\sqrt6}\approx2.99$。不要把“优势增加”写作“发生更好结局的概率增加同样倍数”。原书正文出现“week 6”，本案例实际单位是月。</p>
+<p>安慰剂时间斜率分布中心.4000，SD$\sqrt{.3243}$，约95%范围为(−.72,1.52)；治疗组中心.8005，约(−.32,1.92)。模型给出正斜率比例约76%与92%，指潜在条件均值随时间改善的比例，不是观察到改善者的比例，更不是证明92%患者由药物获得个体因果获益。</p>
+<h2 id="14-8-实际计算-一份可复算的二元glmm">14.8 实际计算：一份可复算的二元GLMM</h2>
+<h3 id="14-8-1-教学数据与实际运行结果">14.8.1 教学数据与实际运行结果</h3>
+<p><a href="code/chapter-14.R">本章R脚本</a>和<a href="data/ch14-binary-teaching.csv">240人×6次二元教学资料</a>已实际运行。生成模型是$\operatorname{logit}p=-1+.35t-.6D+.15tD+b$，$b\sim N(0,1.4^2)$，随机种子141516；这不是三个原书案例的个体数据。有限样本估计不必等于生成值。</p>
+<pre><code class="language-r">library(lme4)
+m &lt;- glmer(y ~ time * group + (1 | id),
+           family = binomial, data = d, nAGQ = 40,
+           control = glmerControl(optimizer = &quot;bobyqa&quot;))
+fixef(m)
+VarCorr(m)
+</code></pre>
+<p>脚本本次40点结果为：截距−1.080151，时间.378020，组别−.164427，交互−.017961，随机截距方差1.682534，交互SE .075505。此样本没有充分证据支持非零交互，不能因为生成参数设为.15就改变拟合输出。20与40点的结果已稳定；1点方差为1.545017。完整<a href="data/ch14-agq-results.csv">求积比较表</a>供复算。</p>
+<p>第1人的序列101011，独立一维积分得到后验均值.641862、众数.610110；第6个时间单位的后验预测概率.839307，而将后验均值直接代入得到.861741。<a href="data/ch14-posterior.csv">后验结果表</a>保留这些差异。后验预测按已有组别并使用$t=6$，它超出该人0–5的观测时间，属于明确的一步外推。</p>
+<p><a href="https://lme4.github.io/lme4/reference/glmer.html">lme4的glmer官方说明</a>区分$nAGQ=1$的Laplace与多点自适应求积；当前实现的多点求积仅支持单个标量随机效应。不要把此处随机截距的代码机械改成随机截距加斜率，再假定还能使用40点AGHQ。公式里的积分、算法与软件支持范围应分别核对。</p>
+<h3 id="14-8-2-对照原书的sas职责">14.8.2 对照原书的SAS职责</h3>
+<p>原书使用GLIMMIX的<code>METHOD=QUAD</code>请求积分ML；<code>MODEL</code>指定条件分布、链接、协变量和offset；<code>RANDOM</code>给出随机设计、个体及$G$。<code>TYPE=UN</code>允许随机系数相关，<code>TYPE=VC</code>使其不相关。显式写估计方法，避免默认的伪似然被误读为积分ML。SAS例仅作原书方法解读，未在本机运行。</p>
+<p>G侧表示随机效应，R侧表示残差／工作协方差。对离散反应，添加R侧结构不意味着自动构造出了一个合法且可识别的完整联合分布；拟合方法、条件独立及随机效应识别必须一起考虑。第15章解释这些伪似然选项。</p>
+<h3 id="14-8-3-分析与报告顺序">14.8.3 分析与报告顺序</h3>
+<p>先写目标与事件方向，再列$X,Z$和时间单位；画原始资料，检查计数的暴露量及有序类别稀疏性；从有数据支持的随机结构开始；比较求积精度和初值；检查分布、影响个体及过离散；最后给出条件对比、其区间，以及有需要时经积分得到的总体概率。方差成分边界检验、均值对比和随机效应预测是不同任务，应分别说明不确定性。</p>
+<h2 id="14-9-延伸阅读与原书习题的分析路线">14.9 延伸阅读与原书习题的分析路线</h2>
+<p>作者的文献注记围绕GLMM、数值积分、经验贝叶斯预测和条件似然展开；方法深入时可沿McCulloch等的混合模型资料、Breslow与Clayton的近似估计及条件logistic文献阅读。第15章将专门比较近似估计。</p>
+<p>原书习题有三条有价值的实务路线。趾甲感染资料含294人、1908次二元评价，拟合时应使用真实<code>Month</code>而非把访视1–7当作等间隔月数，再比较2、5、10、20、30、50点精度。皮肤癌计数习题要求区分过去肿瘤数这一协变量与真正的人时暴露量，考察个体影响和EB收缩。精神分裂症有序资料要求比较周数与平方根时间；两种均值形式一般非嵌套，不能直接用一个普通1自由度LR检验互比，且忽略退出只是一项计算练习设定，不是一般推断许可。这里未取得这些习题的完整个体资料，因此不给出伪造的重拟合结果。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习14.1 · 写全模型</div><p>“用随机截距logistic分析四次二元资料”还缺少哪些必须报告的假设？</p><details><summary>展开答案</summary><p>说明事件编码、固定设计和链接；给定随机效应的Bernoulli分布及条件独立；随机截距分布和方差；不同个体独立；随机效应与协变量的关系；缺失处理。只说随机截距没有给出完整的可检验模型。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.2 · 三种概率</div><p>β0=1.5、βt=−3、τ=1。为什么不能用expit(1.5)代表总体基线风险？</p><details><summary>展开答案</summary><p>它将b固定为0，得到约.8176；总体应对正态b积分，约.7785。expit是非线性函数，不能把平均操作移入。已有个体的预测还应使用其后验分布。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.3 · 过离散来源</div><p>两时点边际均值均为2，τ²=log(2)，θ=.25，求方差、协方差及相关。</p><details><summary>展开答案</summary><p>e^(τ²)=2。方差=2+4{1.25×2−1}=8；协方差=4(2−1)=4；相关=.5。若θ变为0，协方差仍4、方差降到6，相关变为2/3。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.4 · 求积不是加法</div><p>每轴30点、两个随机效应时需多少个张量积点？把点数加倍会怎样？</p><details><summary>展开答案</summary><p>30²=900点；改60点为3600，四倍。还需逐人、逐优化步计算，因此总运行量不等于单次节点数。精度要看参数、SE和目标函数的稳定性。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.5 · 条件似然</div><p>四次序列0000、1111、0101，哪些人贡献条件logistic斜率信息？时间不变性别主效应能否估计？</p><details><summary>展开答案</summary><p>只有0101对应0&lt;S&lt;4，有多个允许序列，能贡献信息。全0、全1条件似然均为1。性别在一个人内不变，条件后约掉，无法估计主效应；与时间的交互可能保留。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.6 · 12个月DMPA对比</div><p>按表14.2计算12个月条件剂量OR，并说明为何仅凭两项SE不能重建其95%CI。</p><details><summary>展开答案</summary><p>exp(4×.5644−16×.1096)=exp(.504)=1.6553。线性对比的方差为16 Var(β4)+256 Var(β5)+128 Cov(β4,β5)，缺协方差无法准确重建区间。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.7 · 斜率是什么时间</div><p>癫痫模型中随机变化项乘Post=0/1，能否解释为每周变化？</p><details><summary>展开答案</summary><p>不能。它是从8周基线率到治疗后率的变化，四次随访共享Post=1。每周率的单位由offset处理，但这不会把Post系数变为每周趋势。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.8 · OR与改善</div><p>关节炎第6个月改善OR之比为2.67。为什么该月直接组间OR约2.99？</p><details><summary>展开答案</summary><p>前者只含交互exp(.4005√6)。后者还含基线治疗主效应exp(.1140)，故为exp(.1140+.4005√6)。累计OR涉及Y≤k，不能直接理解为类别概率之比。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.9 · “BLUP”输出</div><p>软件返回b的条件众数，能否当作后验均值并直接代入得到完整后验预测？</p><details><summary>展开答案</summary><p>GLMM后验可能不对称，众数不等于均值；即便取均值，非线性函数在均值处的值也不等于函数的后验均值。应核对软件定义并对预测概率积分，必要时再传播参数不确定性。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习14.10 · 反例与边界</div><p>评估：“GLMM的非线性链接使所有斜率都异于边际斜率；条件ML解决MAR；高点数保证模型正确。”</p><details><summary>展开答案</summary><p>三句均不成立。log链接正态随机截距可只改变截距；普通条件ML不普遍适用于结局依赖的MAR；高点数只能改善既定积分的数值近似，不能修正均值、分布或缺失假设错误。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>本章含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>广义线性混合模型</td>
+  <td>generalized linear mixed model</td>
+  <td>条件GLM加随机系数分布</td>
+</tr>
+<tr>
+  <td>条件独立</td>
+  <td>conditional independence</td>
+  <td>给定随机效应与设计后独立</td>
+</tr>
+<tr>
+  <td>个体特定效应</td>
+  <td>subject-specific effect</td>
+  <td>保持随机效应固定的对比</td>
+</tr>
+<tr>
+  <td>总体平均效应</td>
+  <td>population-averaged effect</td>
+  <td>对随机效应积分后的均值对比</td>
+</tr>
+<tr>
+  <td>典型个体</td>
+  <td>typical individual</td>
+  <td>此处特指b=0者</td>
+</tr>
+<tr>
+  <td>积分似然</td>
+  <td>integrated likelihood</td>
+  <td>每人条件联合密度对b积分</td>
+</tr>
+<tr>
+  <td>自适应高斯求积</td>
+  <td>adaptive Gaussian quadrature</td>
+  <td>根据后验位置和曲率调整节点</td>
+</tr>
+<tr>
+  <td>经验贝叶斯预测</td>
+  <td>empirical Bayes prediction</td>
+  <td>代入总体参数估计后的后验预测</td>
+</tr>
+<tr>
+  <td>条件众数</td>
+  <td>conditional mode</td>
+  <td>随机效应后验的最大密度位置</td>
+</tr>
+<tr>
+  <td>观测层随机效应</td>
+  <td>observation-level random effect</td>
+  <td>每次测量独立的额外变异</td>
+</tr>
+<tr>
+  <td>偶然参数问题</td>
+  <td>incidental parameter problem</td>
+  <td>短序列中干扰参数随N增多</td>
+</tr>
+<tr>
+  <td>条件极大似然</td>
+  <td>conditional maximum likelihood</td>
+  <td>条件于充分统计量消去截距</td>
+</tr>
+<tr>
+  <td>潜变量组内相关</td>
+  <td>latent-variable ICC</td>
+  <td>潜在logistic尺度上的相关</td>
+</tr>
+<tr>
+  <td>不可折叠性</td>
+  <td>non-collapsibility</td>
+  <td>条件与边际OR可在无混杂时不同</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li>把固定效应预测叫总体概率：非线性链接下还需对随机效应积分。</li>
+<li>用每次边际密度的乘积代替联合积分：这会丢掉同一人的依赖。</li>
+<li>把随机截距方差当观测相关：二元相关还依赖均值；潜在ICC也不同。</li>
+<li>把个体斜率分布范围写成固定效应CI：前者描述异质性，后者描述均值估计精度。</li>
+<li>把稳定治疗组的条件效应说成已观察到的个体内因果效应：须明确比较方式和识别条件。</li>
+<li>看到边际方差大于均值就改NB：先区分共享异质性和剩余条件过离散。</li>
+<li>只检查一次收敛：还需多点数、多初值和识别检查。</li>
+<li>条件ML后仍报告时间不变变量主效应：这类效应已经被条件化消掉。</li>
+<li>对方差为0的LR检验机械套常规卡方：零方差是参数空间边界。</li>
+<li>把有序累计指标独立拟合当完整有序似然：应使用互斥类别的概率贡献。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出GLMM的全部分布和独立性假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分X、Z和G的维数与职责。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为四类结局写出条件均值和方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明有序模型阈值为什么不能再加冗余截距。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从全协方差解释随机效应如何产生相关。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释时间中心化对随机参数的影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分随机截距与随机斜率下的时间OR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释时间不变治疗组的条件比较。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算典型、总体和已有个体的三种预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用三类风险例子说明OR不可折叠性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导泊松对数正态的边际均值和方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分共享异质性和观测层Gamma混合。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出正确的个体积分似然。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能核对求积权重与节点的规范。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能设计求积点数和初值敏感性检查。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分EB后验均值、众数及预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明收缩直方图检验随机效应分布的限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导条件logistic似然的截距消去。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明全0／全1和时间不变变量为何无贡献。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释DMPA的外推基线和潜在ICC。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能正确解释癫痫模型的Post和暴露量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分关节炎改善OR之比与直接组间OR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能辨认分布范围、置信区间和因果获益的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明教学模拟、汇总表复算和原书完整数据重拟合的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能撰写带目标、诊断与敏感性分析的GLMM结果段落。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="15-approximate-estimation.html">第15章 近似估计方法</a>——从工作反应推导PQL与MQL，辨别计算近似和推断目标。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="13-gee.html"><span>上一章</span>13 · 边际模型：广义估计方程（GEE）</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="15-approximate-estimation.html"><span>下一章</span>15 · 广义线性混合效应模型：近似估计方法</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

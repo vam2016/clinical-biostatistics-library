@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章　临床试验的简介及相关概念 · 临床试验设计的统计方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/ctdsm.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">临</span>
+    <span class="brand-text">临床试验设计的统计方法<small>尹国圣、石昊伦 · 高等教育出版社 2018 · 中文原著逐章教程</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　设计与方法 · 第 05 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#5-1-一至四期临床试验的简介">5.1 一至四期临床试验的简介</a><a class="toc-l3" href="#5-1-0-研发漏斗-四期不是四门课-是一条决策链">5.1.0 研发漏斗：四期不是四门课，是一条决策链</a><a class="toc-l3" href="#5-1-1-一期临床试验-主线必读">5.1.1 一期临床试验（主线必读）</a><a class="toc-l3" href="#5-1-2-二期临床试验-主线必读">5.1.2 二期临床试验（主线必读）</a><a class="toc-l3" href="#5-1-3-三期临床试验-主线必读">5.1.3 三期临床试验（主线必读）</a><a class="toc-l3" href="#5-1-4-四期临床试验-主线必读">5.1.4 四期临床试验（主线必读）</a><a class="toc-l2" href="#5-2-临床试验的基本概念与结构">5.2 临床试验的基本概念与结构</a><a class="toc-l3" href="#5-2-1-研究方案-protocol-主线必读">5.2.1 研究方案（protocol，主线必读）</a><a class="toc-l3" href="#5-2-2-研究目标与反应变量-主线必读">5.2.2 研究目标与反应变量（主线必读）</a><a class="toc-l3" href="#5-2-3-参与标准与病人招募-主线必读">5.2.3 参与标准与病人招募（主线必读）</a><a class="toc-l3" href="#5-2-4-统计效能及样本量的计算-主线必读-推导选读">5.2.4 统计效能及样本量的计算（主线必读，推导选读）</a><a class="toc-l3" href="#5-2-5-盲法-主线必读">5.2.5 盲法（主线必读）</a><a class="toc-l3" href="#5-2-6-随机化分组-主线必读">5.2.6 随机化分组（主线必读）</a><a class="toc-l3" href="#5-2-7-病人的不良反应与-dsmb-dmc-主线必读">5.2.7 病人的不良反应与 DSMB/DMC（主线必读）</a><a class="toc-l3" href="#5-2-8-收尾工作-主线必读">5.2.8 收尾工作（主线必读）</a><a class="toc-l2" href="#5-3-试验类型图谱-同一个问题-不同设计">5.3 试验类型图谱：同一个问题，不同设计</a><a class="toc-l2" href="#5-4-伦理与监管框架">5.4 伦理与监管框架</a><a class="toc-l2" href="#5-5-方案设计一页清单与常见失败模式">5.5 方案设计一页清单与常见失败模式</a><a class="toc-l2" href="#交互演示-图-5-1-样本量随四个旋钮变化">交互演示：图 5.1　样本量随四个旋钮变化</a><a class="toc-l2" href="#交互演示-图-5-2-四期监测-罕见不良反应为何必须上市后看">交互演示：图 5.2　四期监测：罕见不良反应为何必须上市后看</a><a class="toc-l2" href="#交互演示-图-5-3-四期试验的目标-终点与错误类型对照">交互演示：图 5.3　四期试验的目标、终点与错误类型对照</a><a class="toc-l2" href="#案例">案例</a><a class="toc-l3" href="#案例-5-2-非劣效三期-itt-与-pp-给出相反结论-教学构造-非原书数据">案例 5.2　非劣效三期：ITT 与 PP 给出相反结论（教学构造，非原书数据）</a><a class="toc-l2" href="#原书例题精讲">原书例题精讲</a><a class="toc-l3" href="#例-5-1-原书-5-1-4-的罕见不良事件计算-印刷页-101">例 5.1　原书 5.1.4 的罕见不良事件计算（印刷页 101）</a><a class="toc-l3" href="#例-5-2-原书-5-2-4-的四要素与样本量-印刷页-105-106">例 5.2　原书 5.2.4 的四要素与样本量（印刷页 105–106）</a><a class="toc-l3" href="#例-5-3-原书-5-1-1-的-3-3-与-dlt-概率-印刷页-98">例 5.3　原书 5.1.1 的 3+3 与 DLT 概率（印刷页 98）</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复现记录">复现记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#延伸阅读">延伸阅读</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　设计与方法</div>
+      <h1>第 5 章　临床试验的简介及相关概念</h1>
+      <p class="subtitle">一至四期试验的分工、研究方案、研究目标、入组、效能与样本量、盲法、随机化、不良反应与收尾</p>
+    </div>
+
+    <blockquote>
+<p><strong>一句话地图</strong>：第 1–4 章把统计工具备齐了，但还不知道「工具装到哪台机器上」。本章切换语言，把「药物从第一次人体试验到上市后监测」拆成一至四期的分工，并给出方案、目标、终点、入组、效能、盲法、随机化、安全性、收尾这套真实流程——它是第一部分基础到第二部分设计的桥梁，第 6–13 章每一章都是这里某个环节的方法展开。先修：第 1 章假设检验与功效。本章公式极少，重点是把决策逻辑说透，不可压缩成名词表。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出一至四期试验各自的主要目标、典型样本量、终点类型与设计特征，并画出「研发漏斗」；</li>
+<li>解释一期为何以 MTD/DLT 为目标、为何常单臂且不随机，区分 MTD 与 RP2D、健康志愿者与患者、SAD 与 MAD；</li>
+<li>判断某个临床问题属于哪一期、应对应本书哪一章；</li>
+<li>列出研究方案（protocol）与统计分析计划（SAP）必须写明的条目，区分方案修订、方案偏离与违例；</li>
+<li>区分主要/次要目标、主要/次要/关键次要终点、复合终点、替代终点，并说出替代终点与复合终点的风险；</li>
+<li>用 $\alpha,\beta,\delta,\sigma$ 手算连续、二分类与生存终点的样本量，并解释各量的方向；</li>
+<li>说明「效能不足」与「样本量过大」各自带来的伦理与解释问题，知道何时该用精度而非功效；</li>
+<li>区分非盲/单盲/双盲/三盲与 PROBE 设计，解释盲法如何切断主观偏倚、盲态破坏如何补救；</li>
+<li>解释随机化为何能平衡已知与未知混杂，以及简单/区组/分层/协变量自适应各解决什么；区分随机化与分配隐藏；</li>
+<li>说出 DSMB/DMC 的职责、章程要素与提前终止的三个理由；</li>
+<li>解释 ITT、mITT、PP、安全性人群的差别，以及「为达预期结果改人群」为何致命；</li>
+<li>用「1/5000 不良事件」算清四期监测为什么必须上市后做，并说出药物警戒的常用信号检测方法；</li>
+<li>区分平行、交叉、析因、集群、篮式、伞式、平台、实用性等试验类型，按问题选设计；</li>
+<li>说出赫尔辛基宣言、ICH-GCP、IRB/EC、知情同意与试验注册的基本要求。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪补</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$H_0/H_1$、$\alpha$、$\beta$、功效</td>
+  <td>第 1 讲 1.6.3</td>
+  <td>$\alpha$ 是假阳性率，$1-\beta$ 是真效应被检出的概率</td>
+</tr>
+<tr>
+  <td>置信区间与覆盖率</td>
+  <td>第 1 讲 1.6.2 / 00 讲 0.4</td>
+  <td>$n$ 增大精度提高</td>
+</tr>
+<tr>
+  <td>二项分布</td>
+  <td>第 1 讲 1.2.1</td>
+  <td>响应人数、DLT 人数服从 $\mathrm{Bin}(n,p)$</td>
+</tr>
+<tr>
+  <td>生存终点与删失</td>
+  <td>第 4 讲 4.1</td>
+  <td>总生存期 OS、无进展生存期 PFS 需 KM/Cox</td>
+</tr>
+<tr>
+  <td>贝叶斯后验</td>
+  <td>第 2 讲 2.2</td>
+  <td>一期/二期会借历史信息随时更新</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>先修补课（约 18 行）</strong>：本章几乎不推公式，但有两条从第 1 章带过来的直觉必须带着走。第一，<strong>样本量的来源</strong>：要检验两组均值差异，若真实差异 $\delta$、标准差 $\sigma$、双侧 $\alpha$、功效 $1-\beta$，则每组约需 $n\approx 2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2/\delta^2$（第 11 章正式推导）。四个旋钮里，$\delta$ 变小（想检出更小差异）或 $\sigma$ 变大（数据更噪）都让 $n$ 按平方增长——这就是「为什么罕见终点、微小获益的试验要几千人」。第二，<strong>错误率是整个设计的主轴</strong>：一期怕把病人推到过高剂量（安全性/决策损失，不是 $\alpha$ 问题，见 00 讲练习 0.11），三期怕无效药被判有效（$\alpha$ 问题）。把「这一期在防哪种错」想清楚，后面 8 章的方法选择就都有了线索。再补三点本章会反复用的术语：<strong>分配隐藏</strong>（allocation concealment）是随机化时不让入组者预知下一个分组，和盲法是两件事；<strong>ITT</strong> 按随机分组分析所有随机化者，<strong>PP</strong> 只分析完整遵循方案者；<strong>替代终点</strong>必须经过「与硬终点的关联被验证」才能用于注册，不是「短期好测」就行。</p>
+</blockquote>
+<hr />
+<h2 id="5-1-一至四期临床试验的简介">5.1 一至四期临床试验的简介</h2>
+<blockquote>
+<p><strong>阅读层级</strong>：主线必读。原书印刷页 97–101（PDF 111–115）。</p>
+</blockquote>
+<p><strong>临床问题</strong>：一种新分子在动物实验显示抗肿瘤活性，要进入人体。第一个病人该给多少剂量？凭什么说它有效？凭什么批准上市？上市后为什么还要继续看？</p>
+<p><strong>领域共识 / 作者观点</strong>：原书（印刷页 97）把临床试验定义为「在动物试验后，以病人或健康志愿者为对象，评价介入药物或疗法的治愈作用与不良反应」的前瞻性研究，并按研发阶段分四期。下表是全书的路线图。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>期</th>
+  <th>主要目标</th>
+  <th>典型规模</th>
+  <th>设计</th>
+  <th>终点</th>
+  <th>本书对应章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一期</td>
+  <td>安全性、耐受性、确定 MTD</td>
+  <td>20–100</td>
+  <td>单臂、剂量递增、不随机</td>
+  <td>DLT（二分类）</td>
+  <td>第 7–9 章</td>
+</tr>
+<tr>
+  <td>二期</td>
+  <td>概念验证、初步疗效、筛活性</td>
+  <td>30–200</td>
+  <td>单臂或随机对照</td>
+  <td>短期响应率、ORR</td>
+  <td>第 10 章</td>
+</tr>
+<tr>
+  <td>三期</td>
+  <td>确证性、支持注册</td>
+  <td>数百–数千</td>
+  <td>随机、双盲、对照</td>
+  <td>OS/PFS 等硬终点</td>
+  <td>第 11–13 章</td>
+</tr>
+<tr>
+  <td>四期</td>
+  <td>上市后监测、罕见/长期不良反应</td>
+  <td>数千–数万</td>
+  <td>观察性/实用试验</td>
+  <td>安全性、真实世界效果</td>
+  <td>本章 5.1.4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-1-0-研发漏斗-四期不是四门课-是一条决策链">5.1.0 研发漏斗：四期不是四门课，是一条决策链</h3>
+<p>原书按「一期→二期→三期→四期」介绍，容易让人误以为四期是四套并列的方法。实际上它们是一条<strong>逐级过滤的决策链</strong>：每一期都在回答「是否值得进入下一期」，而下一期的样本量、终点、对照与统计方法都由上一期的结论决定。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>核心问题</th>
+  <th>典型持续时间</th>
+  <th>典型人数</th>
+  <th>失败后的代价</th>
+  <th>统计语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>药物发现/临床前</td>
+  <td>有没有活性、安不安全（动物）</td>
+  <td>3–6 年</td>
+  <td>—</td>
+  <td>停在实验室</td>
+  <td>毒理、药代</td>
+</tr>
+<tr>
+  <td>一期</td>
+  <td>人体能耐受多少、怎么代谢</td>
+  <td>1–2 年</td>
+  <td>20–100</td>
+  <td>病人暴露于无效/有毒剂量</td>
+  <td>剂量探索、DLT</td>
+</tr>
+<tr>
+  <td>二期</td>
+  <td>有没有初步疗效、哪个瘤种敏感</td>
+  <td>2–3 年</td>
+  <td>30–200</td>
+  <td>错过有效药或推进无效药</td>
+  <td>响应率、两阶段</td>
+</tr>
+<tr>
+  <td>三期</td>
+  <td>与标准治疗比是否更好</td>
+  <td>3–5 年</td>
+  <td>数百–数千</td>
+  <td>巨大资源浪费、病人暴露</td>
+  <td>随机对照、样本量</td>
+</tr>
+<tr>
+  <td>四期</td>
+  <td>真实世界长期获益/风险</td>
+  <td>上市后持续</td>
+  <td>数千–数万</td>
+  <td>撤市、标签修改</td>
+  <td>药物警戒、观察性</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>领域共识</strong>：药物从一期到获批的总体成功率通常只有约 10% 量级，肿瘤药更低；越往后失败，损失越大。因此「早期淘汰」不是浪费，而是把资源留给更可能成功的候选。二期的两阶段设计、一期的贝叶斯剂量探索，本质上都是<strong>用最小的暴露换取「继续/停止」的信息</strong>。</p>
+<p><strong>教学补充：四期与本书章节的对应不是一一映射</strong>。第 7–9 章是一期的剂量探索（含延迟毒性、联合用药），第 10 章是二期，第 11–13 章是三期与适应性设计；四期没有单独的方法章，因为它的统计工具（观察性比较、聚类、药物警戒）更接近流行病学，本章只给概念。读后面各章时，先问「这一章在研发漏斗的哪一格」，比记公式更重要。</p>
+<h3 id="5-1-1-一期临床试验-主线必读">5.1.1 一期临床试验（主线必读）</h3>
+<p><strong>为什么</strong>：首次人体试验，首要目标是了解药物对人体的危害、毒性及不同剂量的耐受程度，从而找出<strong>最大耐受剂量（MTD）</strong>。原书（印刷页 98）强调：安全并非完全无害，只要效益远大于风险、且风险可控，药仍可用；对威胁生命的疾病，可容忍更高风险。</p>
+<p><strong>记号与结构</strong>：结局 $Y=1$ 表示发生<strong>剂量限制性毒性（DLT）</strong>（毒性达到无法继续当前剂量治疗的程度），否则 $Y=0$。基本假设是「剂量越高，毒性概率越大」（单调性，第 7 章反复用）。病人常按入组时间 3 人一组，从预设最低剂量开始，按累积数据自适应升降剂量（3+3、CRM、BOIN，第 7 章）。</p>
+<p><strong>关键决策与失效</strong>：原书（印刷页 98）用一段话点出 MTD 定错的双向代价——<strong>定高了</strong>，后续二期/三期大量病人暴露于过毒剂量，有效药可能因剂量选择不当被终止；<strong>定低了</strong>，病人剂量不足、疗效不显，有潜力的药被埋没。所以「有些失败不是药无效，而是 MTD 没定好」。这正是第 7 章要用模型借全部剂量信息、而非单组硬估的理由。</p>
+<p><strong>为何不能用 $\alpha=0.05$</strong>：一期的「错」是把病人推到过高剂量（安全/伦理/损失），不是「$H_0$ 真却拒绝」的假阳性；样本量只有几十、估计精度有限，无法用常规 $\alpha$ 承诺（00 讲练习 0.11）。第 2 章决策论、第 12 章损失函数是它的语言。</p>
+<p><strong>健康志愿者还是患者？</strong> 细胞毒类抗癌药的一期通常在患者身上做，因为毒性大、健康人不应暴露；疫苗、降压药等可在健康志愿者身上做。前者看 DLT 与初步抗肿瘤活性，后者看安全性、耐受性与药代动力学（PK）。一期的终点不只是「最大耐受剂量」，还包括：</p>
+<ul>
+<li><strong>PK</strong>：吸收、分布、代谢、排泄；半衰期、峰浓度、曲线下面积；</li>
+<li><strong>PD</strong>：药物对靶点/生物标志物的作用；</li>
+<li><strong>SAD/MAD</strong>：单次递增剂量（single ascending dose）与多次递增剂量（multiple ascending dose）；</li>
+<li><strong>食物效应、药物相互作用</strong>：同一药物与餐食/其他药的相互影响；</li>
+<li><strong>RP2D</strong>：推荐二期剂量（recommended phase 2 dose）。MTD 只是「可耐受的最高剂量」，RP2D 还要综合长期毒性、疗效信号、PK/PD、给药便利性；很多现代靶向药/免疫药的 RP2D 低于 MTD。</li>
+</ul>
+<p><strong>DLT 的定义要写清</strong>：通常指在观察窗内（如第一个周期 21/28 天）发生的、达到一定 CTCAE 等级（如 3 级非血液学毒性、4 级血液学毒性）且被判定与药物相关的不良事件；不同方案对「观察窗、等级、例外（如短暂实验室异常）」定义不同。DLT 定义变了，MTD 就变了，跨试验比较必须看原文。</p>
+<p><strong>3+3 的直觉与局限</strong>：从最低剂量开始，3 人一组；若 0/3 出现 DLT，升到下一剂量；若 1/3，扩到 6 人；若 ≥2/6 或 ≥2/3，则超过 MTD，回到上一剂量。它简单、透明，但只用到当前剂量组的信息，估计粗糙、容易把 MTD 定在过高或过低处；第 7 章的 CRM/BOIN 用模型借全部剂量信息，正是为了解决这个问题。<strong>教学构造小例子</strong>：某剂量组 3 人 0 例 DLT，按 3+3 升到下一剂量；若下一组 6 人中 2 例 DLT，则判定超过 MTD，MTD 为前一剂量。这里「2/6」的 95% CI 大约从 5% 到 70%，信息非常少——不要把它当成精确的毒性率。</p>
+<p><strong>首例受试者与哨兵给药</strong>：首次人体试验常先给 1 例「哨兵」受试者，观察一段时间无严重毒性后再给同组其余人；这是安全措施，不是统计设计，但会影响剂量递增的时间与数据完整性。</p>
+<h3 id="5-1-2-二期临床试验-主线必读">5.1.2 二期临床试验（主线必读）</h3>
+<p><strong>目标</strong>：概念验证（proof of concept），评估药物是否「有任何治愈作用」，并继续监测毒性，为「是否推进到大型确证性三期」提供依据（印刷页 99–100）。要回答三件事：药对疾病是否有效、哪类疾病敏感、剂量/方案是否可行。</p>
+<p><strong>设计特征</strong>：探索性、较灵活，可单臂（与历史标准反应率比）或多臂随机对照。原书提醒：即使单臂，结果也必须与<strong>标准反应率或历史数据</strong>对比；有公认标准疗法时应设随机对照（印刷页 100）。终点要能在短期内观测、能充分评估受益、可精准测量——肿瘤里常用「部分缓解（目标病灶直径和减少 30%）/完全缓解」。</p>
+<p><strong>对应章</strong>：第 10 章 Simon 两阶段、贝叶斯后验/预测概率、随机化预测监控。二期最怕「无效药没被尽早淘汰」浪费资源、也最怕「有效药被过早放弃」，所以停止规则（无效性/有效性）是核心。</p>
+<p><strong>单臂还是随机？</strong> 单臂二期用历史对照，最大的威胁是<strong>人群漂移</strong>：当前试验入组的是更早期、更健康的病人，响应率自然更高，看起来像药物有效。历史对照的响应率还可能因诊断标准、影像技术、支持治疗改变而失真。因此：</p>
+<ul>
+<li>若疾病有公认标准治疗、且随机可行，优先做<strong>随机二期</strong>（试验组 vs 标准组），即使样本不大；</li>
+<li>若做单臂，要预先定义历史对照的来源、时间窗、人群匹配标准，并做敏感性分析；</li>
+<li>用<strong>生物标志物富集</strong>（只入组有靶点的病人）可提高响应率，但会缩小适用人群，三期必须验证。</li>
+</ul>
+<p><strong>ORR 的定义</strong>：客观缓解率通常指完全缓解（CR）+ 部分缓解（PR）的比例，按 RECIST 等标准在固定时间点评估；疾病稳定（SD）不算缓解。ORR 的优点是短期、可测；缺点是「肿瘤缩小」不等于「活得久」，且评估者间一致性、评估间隔会影响结果。二期也可用 PFS、DOR（缓解持续时间）、生物标志物变化等，但要预先说清哪个是主要终点。</p>
+<p><strong>Go/No-Go 决策</strong>：二期结束时要回答「是否进入三期」。常见的决策规则不是单一 $p$ 值，而是「响应率下限 + 安全性 + 生物标志物 + PK/PD + 商业/临床需求」的综合判断。统计上可设定：若真实响应率低于 $p_0$ 则希望尽早停止（无效性），高于 $p_1$ 则值得推进（有效性）；Simon 两阶段把这两个错误率 $\alpha,\beta$ 显式写进设计（第 10 章）。<strong>教学补充</strong>：二期样本量小，估计的响应率 CI 很宽（如 12/40=30%，95% CI 约 17%–47%），三期设计不能直接把二期的点估计当真实效应，通常要<strong>打折</strong>（shrinkage）或用保守的 $p_1$。</p>
+<h3 id="5-1-3-三期临床试验-主线必读">5.1.3 三期临床试验（主线必读）</h3>
+<p><strong>目标</strong>：确证性研究，用随机对照评价特定人群中的有效性与长期受益（印刷页 100–101）。投入最大、周期最长，是研发最关键的阶段。标准模式是<strong>随机、双盲、对照</strong>，对照多用当前标准疗法；仅当标准疗法不存在才用安慰剂，且启动前所有病人签署知情同意。</p>
+<p><strong>终点</strong>：典型是生存时间（总生存期 OS、无疾病进展存活期 PFS，第 4 章），随访长、资源大，所以<strong>中期应考虑阶段性数据分析</strong>（有效性/安全性监测，第 12 章成组序贯），并可据中期结果做适应性决策。</p>
+<p><strong>对应章</strong>：第 11 章样本量与优效/非劣效/等效、第 12 章成组序贯、第 13 章适应性设计。三期最怕第一类错误（无效药被判有效），故 $\alpha$、多重性、中期边界都要预先承诺且可审计。</p>
+<p><strong>三类确证性假设</strong>（第 11 章会逐一展开）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>原假设</th>
+  <th>备择</th>
+  <th>统计表述</th>
+  <th>临床场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>优效性</td>
+  <td>$\delta\le0$</td>
+  <td>$\delta&gt;0$</td>
+  <td>$H_0:\mu_T-\mu_C\le0$</td>
+  <td>新药比标准更好</td>
+</tr>
+<tr>
+  <td>非劣效</td>
+  <td>$\delta\le-\Delta$</td>
+  <td>$\delta&gt;-\Delta$</td>
+  <td>$H_0:\mu_T-\mu_C\le-\Delta$</td>
+  <td>新药不差于标准（$\Delta$ 为界值）</td>
+</tr>
+<tr>
+  <td>等效</td>
+  <td>$\delta\le-\Delta$ 或 $\delta\ge\Delta$</td>
+  <td>$-\Delta&lt;\delta&lt;\Delta$</td>
+  <td>两个单侧检验</td>
+  <td>新药与标准可互换</td>
+</tr>
+</tbody>
+</table></div>
+<p>非劣效的界值 $\Delta$ 必须<strong>事先由历史证据与临床可接受损失</strong>确定，不能看完数据再选；界值定得越宽，越容易「非劣」，也越可能把真正更差的药放行。非劣效试验通常需要 ITT 与 PP 结论一致（5.2.8）。</p>
+<p><strong>终点层级</strong>：三期常设一个主要终点、若干关键次要终点（key secondary）、其他次要终点与安全性终点。主要终点决定样本量；关键次要终点用于支持标签，需要<strong>多重性控制</strong>（层级检验、Bonferroni、Hochberg 等，第 11 章）。若主要终点是 OS，PFS/ORR 可作为关键次要；若主要终点是 PFS，OS 必须继续随访。复合终点（如 DFS = 复发或死亡）把多个事件合并，提高事件数、缩短试验，但「哪个成分驱动了结果」需要成分分析，且各成分的临床重要性可能不同。</p>
+<p><strong>注册路径与安全性数据库</strong>：常规审批要求两项充分且对照良好的三期试验（或一项加确证性证据）；加速审批可用替代终点，但上市后需确证性试验。ICH E1 对安全性数据库有最低暴露要求（如 100 例 1 年、300 例 6 个月等，具体按适应症与指南），这也是三期样本量不能只看主要疗效的原因之一。</p>
+<h3 id="5-1-4-四期临床试验-主线必读">5.1.4 四期临床试验（主线必读）</h3>
+<p><strong>为什么</strong>：前三期有五个固有限制（印刷页 101）：入组标准严导致受试者选择性强、样本量相对总体小、随访期短、可能用替代终点、方案化操作缺乏真实世界普适性。获批后需大型监视性研究，录入更宽松、病情更多样的病人。</p>
+<blockquote>
+<p><strong>教学补充推导（原书未展开）：为什么罕见不良反应必须上市后看</strong>。原书（印刷页 101）给数字：新药获批前通常只有 1000–10000 名病人参与前三期。若某不良反应发生率 $p=1/5000=0.0002$，则在 $n$ 名受试者中至少观察到 1 例的概率为</p>
+</blockquote>
+<div class="formula">$$1-(1-p)^n.$$</div>
+<blockquote>
+<p>代入：$n=3000$ 时 $1-(0.9998)^{3000}\approx0.45$（近一半概率漏掉）；$n=10000$ 时 $\approx0.86$；要在 95% 把握下至少看到 1 例，需 $1-(1-p)^n\ge0.95\Rightarrow n\ge\ln(0.05)/\ln(1-p)\approx14978$ 人。这远超三期规模，且真实世界里病人常同时用多种药、病情更复杂，交互作用更难在前三期发现。原书还给出量级：约 50% 获批药因安全性改标签、20% 加黑框警告、3%–4% 最终撤市（Strom, 2006）。<strong>教学补充</strong>：这是「用二项尾概率反推所需暴露人数」的最小演示，第 11 章样本量公式是它的连续型表亲。</p>
+</blockquote>
+<p><strong>四期还研究</strong>：不同剂量/频率/给药途径、新适应症、与其他药比较、真实世界有效性与安全性。原书提醒：四期病人按医生/诊所/地区群集，数据有组内相关，算效能与样本量时必须考虑聚类（第 11 章的扩展）。</p>
+<p><strong>药物警戒（pharmacovigilance）的常用工具</strong>：</p>
+<ul>
+<li><strong>自发报告</strong>（spontaneous reporting）：医生/患者主动上报，能发现罕见、严重、非预期反应，但分母不清、漏报严重；</li>
+<li><strong>主动监测</strong>：基于电子病历/保险数据库的队列或病例对照，能算发生率；</li>
+<li><strong>信号检测</strong>：比例失衡分析（如 PRR、ROR）、贝叶斯方法（如 MGPS），从大量报告里筛「某个药与某个事件是否异常同时出现」；</li>
+<li><strong>登记研究/真实世界证据</strong>：特定疾病的患者登记，长期随访；</li>
+<li><strong>实用性试验</strong>（pragmatic trial）：在常规医疗环境下比较策略，强调外部有效性。</li>
+</ul>
+<p><strong>四期与三期的根本差别</strong>：三期回答「在严格条件下是否有效」（efficacy），四期回答「在真实人群中是否有效且安全」（effectiveness/safety）。前者内部有效性高、外部有效性有限；后者外部有效性强、但混杂与依从性问题多。两者不能互相替代：三期显著不代表真实世界有效（人群、依从性、合并用药不同），四期观察到差异也不代表因果（适应证混杂、健康使用者偏倚）。</p>
+<p><strong>聚类与样本量</strong>：四期常按医院/地区整群抽样，病人不是独立观测。若群内相关系数为 $\rho$、每群 $m$ 人，设计效应约为 $1+(m-1)\rho$；样本量要乘以这个因子。$\rho$ 通常很小（0.01–0.05），但 $m$ 大时影响可观。第 11 章的样本量扩展会再提。</p>
+<h2 id="5-2-临床试验的基本概念与结构">5.2 临床试验的基本概念与结构</h2>
+<blockquote>
+<p><strong>阅读层级</strong>：主线必读。原书印刷页 102–109（PDF 116–123）。</p>
+</blockquote>
+<h3 id="5-2-1-研究方案-protocol-主线必读">5.2.1 研究方案（protocol，主线必读）</h3>
+<p><strong>定义</strong>（印刷页 102）：方案是指导整个试验实施的详细、严谨、科学的文件，可视为研究人员、参与者、医学界与机构之间的书面协议，通常保密。必须写明：背景与合理性；主要/次要目标与终点定义；设计方法（总体设计、样本量估计、入排标准、对照选择、随机化方法、盲法与揭盲条件、有效性与安全性评估、方案偏离处理）；统计分析方法（目标人群、模型、假设、缺失数据、多重检验）；安全性数据收集与汇报；规则章程与法律义务。</p>
+<p><strong>为什么是核心</strong>：多中心/跨国试验里，不同机构严格照同一份方案，数据才可靠、可合并。原书（印刷页 103）明确：统计方法必须在方案里<strong>预先</strong>规定——分析人群、试验类型（优效/等效/非劣效）、主次终点、样本量、模型、中期分析与偏离评估。</p>
+<blockquote>
+<p><strong>教学补充</strong>：方案偏离（protocol deviation）几乎不可避免（误解规则、偶然事件）。有些不影响结果，有些会<strong>完全改变结论</strong>。关键纪律：任何改动（换治疗方案、样本量重估）都记入方案修订文件，写明时间、理由、目的，并评估对结果的影响。这与第 13 章「适应性设计必须预先规定规则才能保住 $\alpha$」是同一条原则——<strong>可以改，但不能事后偷偷改</strong>。</p>
+</blockquote>
+<p><strong>方案、SAP 与 GCP 的关系</strong>：方案（protocol）是临床试验的宪法；统计分析计划（SAP）是方案中统计部分的详细展开，通常在揭盲前定稿，写明分析人群、主要/次要终点、模型、缺失值处理、多重性、敏感性分析。ICH-GCP（良好临床实践）要求方案有版本号、修订记录、伦理委员会批准；任何修订（amendment）在实施前要获批（除非为消除对受试者的紧急危害）。<strong>方案偏离</strong>（deviation）是实施与方案不一致；<strong>违例</strong>（violation）是严重到可能影响受试者安全或数据可靠性的偏离。两者都要记录、分级、评估，不能只在分析时「删除有问题的病人」。</p>
+<p><strong>方案必须写清的统计条目（清单）</strong>：</p>
+<ol>
+<li>主要/次要目标与对应的终点定义（含时间窗、评估方法）；</li>
+<li>试验类型：优效/非劣效/等效；单侧/双侧；界值来源；</li>
+<li>分析人群：ITT、mITT、PP、安全性人群，各自定义；</li>
+<li>样本量：$\alpha$、功效、效应量、方差、脱落率、分配比、计算依据；</li>
+<li>随机化：方法、区组、分层因素、分配隐藏；</li>
+<li>盲法：谁盲、如何揭盲、紧急揭盲流程；</li>
+<li>主要分析模型：协变量、中心效应、缺失数据、敏感性分析；</li>
+<li>多重性：主要与关键次要终点的检验顺序/校正；</li>
+<li>中期分析：次数、时点、停止边界、DSMB 章程；</li>
+<li>方案偏离与违例的处理、数据质量与稽查。</li>
+</ol>
+<h3 id="5-2-2-研究目标与反应变量-主线必读">5.2.2 研究目标与反应变量（主线必读）</h3>
+<p><strong>目标</strong>（印刷页 103）：一项试验通常只有<strong>一个主要目标</strong>（最关心、样本量计算的基础），可有多个次要目标。主要目标须有临床意义且可行、在方案中明确阐述、试验结束时有足够信息下结论。初期（一/二期）与后期（三期）的目标和反应变量差别大，同期则类似。</p>
+<p><strong>反应变量（endpoint）</strong>三标准（印刷页 103–104）：可精确测量、对目标敏感、有实际临床意义。类型：离散（二分类/多分类）、连续、生存时间。常见：DLT 发生率、缓解率、疾病稳定率、PFS、OS。原书警告：终点过多会导致不同终点结果互相矛盾，降低可解释性。</p>
+<p><strong>替代终点（surrogate endpoint）</strong>：需长期随访时，用短期有临床意义的指标替代长期结局——肿瘤体积缩小替代生存、CD4 计数替代 HIV 病情、PSA 替代前列腺癌状态（印刷页 104）。</p>
+<blockquote>
+<p><strong>教学补充 / 边界</strong>：替代终点必须「有科学依据及临床意义」，否则会出大错——某药把肿瘤缩小了却没延长生存，替代终点「成功」而硬终点「失败」，是药物研发史上反复出现的教训。教程立场（<strong>领域共识</strong>）：替代终点用于早期决策可以，用于确证性注册需验证其与真实临床获益的关联。第 11 章的「临床意义界值」与这里呼应。</p>
+</blockquote>
+<p><strong>依从性</strong>：入组后需监督病人按方案接受治疗；退出/改方案的原因（严重毒性、不愿改生活习惯、不理解指示、缺支持）都须记录（印刷页 104）——这些正是第 4 章删失、第 11 章 ITT/PP 的现实来源。</p>
+<p><strong>终点层级：一个主要，多个关键次要，其余探索</strong>。终点越多，多重检验问题越大；「所有终点都显著」几乎不可能，事后挑一个显著的报会严重膨胀假阳性。正确做法是预先排层级：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层级</th>
+  <th>作用</th>
+  <th>是否用于注册</th>
+  <th>多重性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>主要终点</td>
+  <td>决定样本量与主要结论</td>
+  <td>是</td>
+  <td>控制 $\alpha$</td>
+</tr>
+<tr>
+  <td>关键次要终点</td>
+  <td>支持标签、证明临床价值</td>
+  <td>视监管沟通</td>
+  <td>层级检验/校正</td>
+</tr>
+<tr>
+  <td>其他次要终点</td>
+  <td>支持性、机制、亚组</td>
+  <td>通常否</td>
+  <td>名义 $p$，标注探索</td>
+</tr>
+<tr>
+  <td>探索性/生物标志物</td>
+  <td>假设生成</td>
+  <td>否</td>
+  <td>不校正，但标明</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复合终点</strong>：把多个事件合并（如 DFS=复发或死亡、MACE=心血管死亡/心梗/卒中），优点是提高事件数、缩短试验、避免「竞争事件」；缺点是各成分的临床重要性不同，某一成分可能驱动全部效应，甚至出现「某成分变好、另一成分变差」的抵消。报告时必须给<strong>成分分析</strong>与「首次事件」的定义，不能只报复合终点。</p>
+<p><strong>替代终点的验证</strong>：Prentice 准则要求替代终点与真实终点相关、且能捕获治疗的全部效应；实际中很难完全满足。替代终点可分为：</p>
+<ul>
+<li><strong>已验证</strong>（validated）：如高血压试验中的血压、HIV 试验中的病毒载量，与硬终点的关系有大量证据；</li>
+<li><strong>可能合理</strong>（reasonably likely）：如肿瘤的 ORR/PFS 用于加速审批，需上市后确证；</li>
+<li><strong>仅生物活性</strong>：如某生物标志物变化，不能单独支持注册。</li>
+</ul>
+<p><strong>测量与临床意义</strong>：连续终点要区分「统计显著」与「临床重要」；最小临床重要差异（MCID）应事先定义。患者报告结局（PRO）要说明量表、频率、缺失处理与临床意义阈值。<strong>教学补充</strong>：终点选择是「科学问题 + 监管要求 + 可行性」三者的折中，不是纯统计问题；样本量再大也救不了一个测不准或不重要的终点。</p>
+<h3 id="5-2-3-参与标准与病人招募-主线必读">5.2.3 参与标准与病人招募（主线必读）</h3>
+<p>目标群体是全体病人的子集，须预先定入排标准（印刷页 104–105）。标准要在「设计、可行性、招募」间权衡：入选者应是有望受益且会遵守方案的人，易受伤害者排除；不同治疗组的基线（人口学、病理、社会经济、既往史）应可比，故每人的基线数据要完整采集。</p>
+<p>招募不足时的四个选项（印刷页 105）：降低样本量、放宽入选标准、延长招募期、增加试验点（多中心/多国）。多中心利于快速招募、提高代表性，但也引入<strong>中心间异质与聚类相关</strong>（第 11 章样本量、第 2 章分层模型会处理）。</p>
+<blockquote>
+<p><strong>教学补充 / 边界</strong>：放宽标准或降样本量不是「免费」的——前者可能引入异质人群稀释疗效、后者直接损害功效。任何调整都要评估对 $\alpha$、功效与结论外推性的影响，并写入修订（呼应 5.2.1）。</p>
+</blockquote>
+<p><strong>招募漏斗</strong>：从「目标人群」到「随机化」通常要经过筛查、知情同意、基线评估、入排审核，最终入组率可能只有 5%–20%。方案要估计：目标人群规模、筛查失败率、各中心启动速度、入组速率、随访脱落率。招募计划不是「总共招 N 人」一句话，而是「在 M 个中心、用 T 个月、按每月每中心 r 人」的可行曲线；否则样本量算得再准也招不满。</p>
+<p><strong>外部有效性（generalizability）</strong>：入排标准越严，内部有效性越高、外部有效性越差。肿瘤试验常排除器官功能差、脑转移、老年、合并症多的病人，而真实世界恰恰是这些人。监管越来越要求<strong>代表性</strong>：儿童、老年、孕妇、肾功能不全、少数族裔的入组证据。放宽标准要以「不会掩盖安全性信号」为前提，并预设亚组分析。</p>
+<p><strong>去中心化与远程随访</strong>：远程知情、电子知情、居家给药、可穿戴设备可以提高可及性，但会带来数据质量、依从性、隐私与监管合规问题。方案要说明哪些评估可以远程、设备校准、数据溯源。</p>
+<h3 id="5-2-4-统计效能及样本量的计算-主线必读-推导选读">5.2.4 统计效能及样本量的计算（主线必读，推导选读）</h3>
+<p><strong>四要素</strong>（印刷页 105–106）：显著性水平 $\alpha$（第一类错误率）、效能 $1-\beta$、预期疗效差异 $\delta$、差异的方差 $\sigma^2$。$\delta$ 与 $\sigma^2$ 通常来自历史数据或专家咨询。</p>
+<blockquote>
+<p><strong>教学补充推导（原书未展开）：连续终点样本量公式从哪来</strong>。设两组各 $n$ 人，$\bar Y_T-\bar Y_C$ 的方差为 $2\sigma^2/n$。在 $H_0:\delta=0$ 下，拒绝域为 $|\bar Y_T-\bar Y_C|&gt;z_{1-\alpha/2}\sqrt{2\sigma^2/n}$。要求真实差异 $\delta$ 下以概率 $1-\beta$ 落入拒绝域：</p>
+</blockquote>
+<div class="formula">$$\frac{\delta}{\sqrt{2\sigma^2/n}}-z_{1-\alpha/2}\approx z_{1-\beta}\ \Longrightarrow\ n\approx\frac{2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2}{\delta^2}.$$</div>
+<blockquote>
+<p>手算：$\delta=5,\sigma=10,\alpha=0.05,1-\beta=0.8$，$z_{0.975}=1.96,z_{0.8}=0.842$，则 $n\approx\frac{2\times100\times(2.802)^2}{25}=62.8$，每组约 63 人。把 $\delta$ 减半到 2.5，$n$ 变 4 倍约 251 人——平方关系。第 11 章 11.4 会把优效/非劣效/等效的 $\delta$ 定义逐一改写。
+<strong>两个方向的代价</strong>：效能不足（$n$ 太小）→ 真有效也检不出，既浪费资源又让病人白白暴露；样本量过大 → 微小无临床意义的差异也「统计显著」，且多招病人不必要暴露。方案须预设「有临床意义的最小差异 $\delta$」，而不是事后挑一个好看的数。</p>
+</blockquote>
+<p><strong>中期/样本量重估</strong>（印刷页 106）：历史与当前人群差异会让 $\delta,\sigma$ 估不准；若高估 $\delta$ 或低估 $\sigma$，$n$ 会偏小、效能不足。故希望按累积数据重估样本量——但这需要更严谨的方法维持整体 $\alpha$（第 12、13 章的适应性设计）。这一段是第 12、13 章的伏笔。</p>
+<p><strong>三类终点的样本量公式（教学补充，第 11 章正式推导）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>终点</th>
+  <th>公式（每组，等分配）</th>
+  <th>需要的输入</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>连续</td>
+  <td>$n=\dfrac{2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2}{\delta^2}$</td>
+  <td>$\delta,\sigma$</td>
+  <td>正态近似；小样本用 $t$ 分布修正</td>
+</tr>
+<tr>
+  <td>二分类</td>
+  <td>$n=\dfrac{(z_{1-\alpha/2}\sqrt{2\bar p(1-\bar p)}+z_{1-\beta}\sqrt{p_1(1-p_1)+p_0(1-p_0)})^2}{(p_1-p_0)^2}$</td>
+  <td>$p_0,p_1$</td>
+  <td>$\bar p=(p_0+p_1)/2$；或用 $\delta=p_1-p_0$ 的简化式</td>
+</tr>
+<tr>
+  <td>生存</td>
+  <td>$D=\dfrac{4(z_{1-\alpha/2}+z_{1-\beta})^2}{(\ln\HR)^2}$</td>
+  <td>HR</td>
+  <td>$D$ 是事件数；人数由事件率反推</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>分配比与脱落</strong>：以上都是 1:1。若 2:1 分配，总样本量会增加（约 12.5% 当 2:1 时），但试验组精度更高；脱落率 $r$ 要在最后除以 $(1-r)^2$（两组独立脱落）或 $(1-r)$（粗略）。<strong>精度 vs 功效</strong>：若目标是「估计效应及 CI」而非「检验」，样本量按 CI 宽度算：$n\approx4\sigma^2/z^2$（每组），与功效无关。很多二期/四期试验是精度驱动，不是功效驱动。</p>
+<p><strong>模拟样本量</strong>：当设计复杂（适应性随机化、成组序贯、聚类、非比例风险、多重终点）时，闭式公式不够用，常用 Monte Carlo 模拟：设定真实参数 → 生成数千次试验 → 算拒绝率/偏倚/覆盖率 → 选 $n$。模拟方案要写清数据生成机制、随机种子、重复次数、性能指标；第 12、13 章会用到。</p>
+<h3 id="5-2-5-盲法-主线必读">5.2.5 盲法（主线必读）</h3>
+<p><strong>偏倚</strong>（印刷页 106）：统计偏差是与设计、实施、分析、评价相关的系统误差，使估计偏离真值。随机化、盲法、恰当分析是三种控制手段。盲法主要目的是<strong>减少研究者与受试者主观因素</strong>对过程与评价的影响。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>谁处于盲态</th>
+  <th>用途/备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>非盲（开放）</td>
+  <td>无</td>
+  <td>双方知分组，易生期望偏倚</td>
+</tr>
+<tr>
+  <td>单盲</td>
+  <td>受试者</td>
+  <td>研究者仍知，检查/评价可能偏乐观</td>
+</tr>
+<tr>
+  <td>双盲</td>
+  <td>受试者 + 随访研究者</td>
+  <td>三期最常用</td>
+</tr>
+<tr>
+  <td>三盲</td>
+  <td>再加数据分析者</td>
+  <td>不常见，最严</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书（印刷页 107）强调盲法须<strong>自始至终</strong>贯穿：随机分组、用药、记录评价、监督、数据管理、统计分析。三期双盲常委托第三方（如 DSMB）生成并保存分组信息。</p>
+<blockquote>
+<p><strong>教学补充 / 边界</strong>：开放标签下，病人因「对新疗法期望高」而报告更好、研究者因知道分组而加强关注并乐观估计——这是<strong>心理/行为通道</strong>造成的系统偏倚，不是随机误差，增大 $n$ 也消不掉。盲法一旦在期中被破坏（如因不良反应特征暴露分组），剩余数据的评价偏倚难修复，须记录并做敏感性分析。</p>
+</blockquote>
+<p><strong>盲法不是「全或无」</strong>：完全双盲在手术、器械、行为干预、细胞治疗里往往做不到。常用折中：</p>
+<ul>
+<li><strong>PROBE 设计</strong>（prospective randomized open, blinded endpoint）：随机与治疗开放，但终点由独立盲态委员会判定（如影像中心、事件裁定委员会）；</li>
+<li><strong>盲态评估者</strong>：只让做终点评估的人不知道分组，给药护士/医生知道；</li>
+<li><strong>盲法指数</strong>（blinding index）：问受试者/研究者猜分组，若猜中率显著高于 50%，提示盲态可能破坏；</li>
+<li><strong>紧急揭盲</strong>：严重不良事件需要知道分组才能救治时，按预案揭盲并记录；揭盲后该受试者的后续终点评估要标注。</li>
+</ul>
+<p><strong>安慰剂效应 vs 盲法</strong>：安慰剂对照能分离「药物特异效应」与「期望/自然病程效应」；但安慰剂的使用必须符合伦理——有公认有效标准治疗时，不能为了安慰剂对照而让病人用安慰剂，除非标准治疗不可及或试验设计有充分理由（如加载设计 add-on）。盲法保护的是「比较」的无偏性，不是「让病人不知道自己在吃药」本身。</p>
+<blockquote>
+<p><strong>原书问题记录预告</strong>：整理版 5.2.5 出现重复标题，且 <code>sec-sec:0096</code> 标题下的段落讲的是「中期分析/样本量重估」（应属 5.2.4 或 5.2.5 之前的内容），疑似图文/段落错置。详见文末「原书问题记录」，标「待核」。</p>
+</blockquote>
+<h3 id="5-2-6-随机化分组-主线必读">5.2.6 随机化分组（主线必读）</h3>
+<p><strong>定义</strong>（印刷页 107）：每名病人以随机方式分到试验/对照组，不受研究者或病人主观影响。它是控制<strong>选择偏倚</strong>最有效的方法，也是后续统计分析的基础：能平衡已知与未知混杂因素，使组间疗效可比。原书举例：若研究者倾向把更健康/年轻者分到新药组、虚弱/年长者分到对照，就会得出「新药优于标准」的误论；随机化切断这条通道。</p>
+<p><strong>最简单</strong>：均等随机化 $1:1$（掷均质硬币，各 $1/2$，印刷页 107）。<strong>扩展</strong>：随机概率可保持不变，也可按累积基线特征（协变量自适应）或反应结果（反应变量自适应）调整——后者让新病人更可能分到当前较好的疗法、提高整体反应率（印刷页 107–108）。这正是<strong>第 6 章适应性随机化</strong>的主题。</p>
+<blockquote>
+<p><strong>教学补充</strong>：随机化不等于「两组一定一样」。小样本下随机仍可能碰巧不平衡（尤其重要预后因子）；区组随机化保证各时点组人数接近，分层随机化保证关键协变量在组内均衡。第 6 章 6.2–6.5 会从「简单随机」逐步推到「协变量自适应」，并讨论适应性分配对后续检验的影响。</p>
+</blockquote>
+<p><strong>随机化的四种常见实现</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>做法</th>
+  <th>优点</th>
+  <th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>简单随机</td>
+  <td>每次按固定概率（如 1:1）独立分配</td>
+  <td>简单、不可预测</td>
+  <td>小样本可能不平衡</td>
+</tr>
+<tr>
+  <td>区组随机</td>
+  <td>每 block（如 4/6 人）内保证比例</td>
+  <td>组间人数接近、时间趋势平衡</td>
+  <td>block 大小若泄露，末尾可预测</td>
+</tr>
+<tr>
+  <td>分层随机</td>
+  <td>按预后因素分层，层内随机</td>
+  <td>关键协变量均衡</td>
+  <td>层太多导致每层样本小</td>
+</tr>
+<tr>
+  <td>协变量自适应</td>
+  <td>按已入组者的协变量平衡情况调整概率</td>
+  <td>多维平衡</td>
+  <td>分析需考虑分配机制（第 6 章）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>分配隐藏</strong>（allocation concealment）：随机序列由独立方生成，入组者通过电话/系统查询下一个分组，不能预知。若用「信封」但信封可透光/可拆，或研究者能推算 block 末尾，随机化的保护就被破坏。分配隐藏不等于盲法：它保护的是「入组时不偏」，盲法保护的是「入组后评价不偏」。</p>
+<p><strong>集群随机化</strong>：按医院/社区/学校整群分配，常用于教育、疫苗、卫生政策。分析要处理组内相关（设计效应 $1+(m-1)\rho$），样本量按「群数 × 群大小」算；个体随机化在集群层面往往不可行或会被污染（contamination）。</p>
+<p><strong>随机化检验</strong>：在零假设下，治疗标签可交换，可枚举/模拟所有分配，得到精确 $p$ 值；小样本、非正态、复杂设计时比正态近似更稳健。第 6 章会讨论适应性随机化下检验的合法性。</p>
+<h3 id="5-2-7-病人的不良反应与-dsmb-dmc-主线必读">5.2.7 病人的不良反应与 DSMB/DMC（主线必读）</h3>
+<p>毒性/不良反应须<strong>持续监控</strong>，通过选择剂量与给药频率把毒性压在可容忍水平；任何时刻毒性超预期，立即采取措施甚至提前终止（印刷页 108）。拒绝用药的原因、病人不满意程度及原因，都要记录（呼应 5.2.2 依从性、第 4 章删失）。</p>
+<p><strong>DSMB / DMC</strong>（Data and Safety Monitoring Board / Data Monitoring Committee，印刷页 108）：独立于试验的团体，含若干医学专家与一名统计学家，是随机试验不可缺少的部分。职责：定期据累积数据评估疗效与安全性，保护受试者权益与试验可靠性。</p>
+<p><strong>提前终止的三个理由</strong>（原书明确列出）：① 危害超出可控安全范围（安全性）；② 疗效远超预期，可考虑停止把病人分到疗效较低组（有效性/伦理）；③ 当前数据已明确显示到结束也得不出定论（无效性/ futility，第 10、12 章）。</p>
+<blockquote>
+<p><strong>教学补充 / 边界</strong>：这三个理由分别对应「安全性」「有效性」「无效性」停止，但每一次「看数据」都是一次多重检验，会膨胀 $\alpha$（第 1 章 1.6.3、第 12 章 12.1.1）。所以 DSMB 的停止边界必须<strong>预先写进方案/章程</strong>，用成组序贯或 α 消耗函数控制整体错误率——这正是第 12 章 12.1 的主题，也是「可以提前停、不能随便停」的统计纪律。</p>
+</blockquote>
+<p><strong>不良事件的层级</strong>：不是所有不舒服都是「不良反应」。常用链条：</p>
+<ul>
+<li><strong>AE</strong>（adverse event）：任何不良医学事件，不一定与药物有因果关系；</li>
+<li><strong>ADR</strong>（adverse drug reaction）：与药物有合理因果关系；</li>
+<li><strong>SAE</strong>（serious adverse event）：导致死亡、危及生命、住院/延长住院、永久残疾、先天异常或重要医学事件；</li>
+<li><strong>SUSAR</strong>（suspected unexpected serious adverse reaction）：可疑、非预期、严重的不良反应，需快速报告监管与伦理委员会。</li>
+</ul>
+<p>严重程度（severity）用 CTCAE 1–5 级；严重性（seriousness）是 regulatory 定义，两者不是一回事。一个 3 级头痛可能不严重，一个 1 级但导致住院的事件可能是 SAE。因果关系判断要有统一标准，不能各中心各说各话。</p>
+<p><strong>DSMB 章程要素</strong>：成员独立性与利益冲突声明、职责范围、会议频率（定期/临时）、看哪些数据（按组/合并）、停止边界（安全性/有效性/无效性）、揭盲规则、与申办方/监管的沟通、会议记录与保密。DSMB 不是「顾问委员会」，它可以建议暂停/终止试验；申办方可以不接受建议，但必须记录理由并报告监管。</p>
+<p><strong>安全性监测的统计难点</strong>：罕见事件在中小样本里看不到（5.1.4 的 $1-(1-p)^n$）；多次看安全性数据也会产生「信号过多」；AE 的收集频率、随访长度、判定标准变化都会影响比较。安全性分析通常是描述性 + 因果推断的混合，不能只看 $p$ 值。</p>
+<h3 id="5-2-8-收尾工作-主线必读">5.2.8 收尾工作（主线必读）</h3>
+<p>试验结束需缜密计划（印刷页 108–109）：最后一名参与者的入组/随机/数据收集；最后一名达到方案规定的最短随访时间以保证数据完整。完成后及时清理核实数据，按数据类型选正确分析方法——不适当的假设/模型/方法会产生误导甚至完全错误的结论。</p>
+<p><strong>质量四问</strong>（印刷页 109）：是否按方案进行、偏离影响几何？与其他研究有何不同？对医学进展的影响？如何改善临床实践？最后，原书给出<strong>临床试验设计的四点目标</strong>（印刷页 109）：减少/消除偏差；正确估计与比较疗效；提高可信度、可重复性、内在与外在可靠性；在保证质量下加快研发、改进治疗。</p>
+<p><strong>目标人群的纪律</strong>（印刷页 109）：数据分析须谨慎选取分析对象与目标人群，<strong>不能为达预期结果人为改变目标人群</strong>——那样会导致严重错误与偏差。这就是 ITT（意向性治疗，按随机分组分析所有随机化者）与 PP（符合方案，只分析完整体方案者）之争的伦理核心。</p>
+<blockquote>
+<p><strong>教学补充 / 边界</strong>：在非劣效试验里 ITT 与 PP 可能给出不同方向结论（不依从/脱落会把两组拉平、让 ITT 偏向「非劣」），因此常要求两种分析都做、结论一致才稳（第 11 章 11.7）。「为显著而事后换人群」本质是第 12、13 章反复警告的事后改规则。</p>
+</blockquote>
+<p><strong>数据库锁与揭盲</strong>：收尾不是「最后一个人随访完」就结束，而是：最后一名受试者完成末次访视 → 数据清理（query、源数据核对）→ 医学编码（MedDRA、WHO Drug）→ 数据库锁（database lock）→ 揭盲 → 按 SAP 分析。锁库前不能看分组结果；锁库后改数据要有审计轨迹。<strong>数据管理计划</strong>（DMP）要写明录入、核查、质疑、编码、锁库的流程。</p>
+<p><strong>缺失数据</strong>：几乎每个试验都有缺失。要区分：</p>
+<ul>
+<li><strong>完全随机缺失（MCAR）</strong>：缺失与任何变量无关；</li>
+<li><strong>随机缺失（MAR）</strong>：缺失可由已观测变量解释；</li>
+<li><strong>非随机缺失（MNAR）</strong>：缺失与未观测值有关。</li>
+</ul>
+<p>ITT 分析通常用多重插补、混合模型、或「最差情况」敏感性分析；不能简单删掉缺失者（完整病例分析）而不评估偏倚。第 11 章会讲缺失处理与敏感性分析。</p>
+<p><strong>报告与可重复性</strong>：CONSORT 声明要求报告：受试者流程图（筛查、随机、完成、脱落）、随机化与盲法细节、主要/次要终点、样本量依据、分析人群、不良事件、方案偏离、注册号。统计分析要报告效应量 + 95% CI + $p$ 值，不能只报 $p&lt;0.05$。数据共享（去标识化个体数据）越来越被期刊与资助方要求。</p>
+<h2 id="5-3-试验类型图谱-同一个问题-不同设计">5.3 试验类型图谱：同一个问题，不同设计</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>结构</th>
+  <th>适用问题</th>
+  <th>优点</th>
+  <th>主要威胁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>平行组</td>
+  <td>随机分到不同治疗，各自随访</td>
+  <td>优效/非劣效/等效</td>
+  <td>简单、解释直接</td>
+  <td>样本量大、组间基线不平衡</td>
+</tr>
+<tr>
+  <td>交叉</td>
+  <td>同一受试者按顺序接受两种治疗，中间洗脱</td>
+  <td>慢性稳定病、可逆终点</td>
+  <td>自身对照、效率高</td>
+  <td>携带效应、顺序效应、脱落</td>
+</tr>
+<tr>
+  <td>析因</td>
+  <td>同时随机两个因素（如 2×2）</td>
+  <td>两药单独及交互效应</td>
+  <td>一次试验回答多个问题</td>
+  <td>交互解释复杂、样本量按交互算很大</td>
+</tr>
+<tr>
+  <td>剂量-反应</td>
+  <td>多剂量组 + 对照</td>
+  <td>找最佳剂量</td>
+  <td>直接估计剂量效应</td>
+  <td>样本量随组数增加</td>
+</tr>
+<tr>
+  <td>集群</td>
+  <td>按中心/社区整群随机</td>
+  <td>疫苗、教育、政策</td>
+  <td>可行、减少污染</td>
+  <td>组内相关、样本量膨胀</td>
+</tr>
+<tr>
+  <td>篮式</td>
+  <td>同一靶点、不同瘤种</td>
+  <td>靶向药跨瘤种</td>
+  <td>高效筛信号</td>
+  <td>异质性、多重性</td>
+</tr>
+<tr>
+  <td>伞式</td>
+  <td>同一瘤种、不同靶点/药物</td>
+  <td>精准医学</td>
+  <td>平台化、共享对照</td>
+  <td>多重比较、亚组小</td>
+</tr>
+<tr>
+  <td>平台</td>
+  <td>多药物持续加入/退出</td>
+  <td>传染病、快速验证</td>
+  <td>共享对照、快速</td>
+  <td>时间趋势、非平稳</td>
+</tr>
+<tr>
+  <td>实用性</td>
+  <td>常规医疗环境下比较策略</td>
+  <td>真实世界效果</td>
+  <td>外部有效性高</td>
+  <td>混杂、依从性差</td>
+</tr>
+<tr>
+  <td>非劣效</td>
+  <td>证明不差于标准超过界值</td>
+  <td>新药更方便/更安全</td>
+  <td>伦理、可及性</td>
+  <td>界值选择、分析人群</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么选</strong>：先问「估计目标是什么」（优效/非劣效/剂量-反应/机制），再问「可行性与伦理」（能不能随机、能不能设盲、能不能找到足够病人），最后问「统计效率」（平行 vs 交叉 vs 析因）。没有一种设计对所有问题都最优；同一问题在不同阶段可用不同设计（二期单臂 → 三期随机平行）。</p>
+<h2 id="5-4-伦理与监管框架">5.4 伦理与监管框架</h2>
+<p><strong>赫尔辛基宣言</strong>（World Medical Association）：人体研究的伦理基石，强调知情同意、伦理委员会审查、风险-受益平衡、弱势群体保护、试验注册与结果公开。<strong>ICH-GCP</strong>（E6）：临床试验的设计、实施、记录、报告的国际标准，核心是受试者安全与数据可靠性。<strong>IRB/EC</strong>（机构审查委员会/伦理委员会）：独立审查方案、知情同意、受试者保护；任何修订需再批准。</p>
+<p><strong>知情同意</strong>：必须自愿、充分告知、可理解、可撤回；不能有胁迫或不当诱导。弱势群体（儿童、孕妇、囚犯、认知障碍者、经济弱势）需要额外保护与代理同意/ assent。<strong>临床均势</strong>（equipoise）：随机分配在伦理上可接受，是因为目前证据不能判断哪组更好；若已有确凿证据某组更优，继续随机就不伦理。</p>
+<p><strong>监管机构</strong>：美国 FDA、欧洲 EMA、中国 NMPA 等；申报路径包括 IND/CTA（临床试验申请）、NDA/BLA（上市申请）、加速审批/条件批准、孤儿药、突破性疗法等。<strong>试验注册</strong>：ClinicalTrials.gov、WHO ICTRP 等，要求事先注册主要终点与样本量，事后改主要终点会被视为结果操纵。<strong>数据完整性</strong>：ALCOA+ 原则（可归因、清晰、同步、原始、准确、完整、一致、持久、可用），电子系统需 21 CFR Part 11 合规。</p>
+<p><strong>伦理与统计的交汇</strong>：样本量不足让受试者白白暴露、样本量过大让更多人暴露于不确定风险、事后改分析计划、选择性报告、不公开阴性结果——这些既是统计问题也是伦理问题。统计学家在方案阶段的职责，不只是算 $n$，还包括确保比较公平、终点预先定义、分析计划可审计。</p>
+<h2 id="5-5-方案设计一页清单与常见失败模式">5.5 方案设计一页清单与常见失败模式</h2>
+<p><strong>一页清单</strong>（可打印）：</p>
+<ol>
+<li>研究问题一句话：在什么人群、比较什么、主要终点是什么、多久；</li>
+<li>设计类型：平行/交叉/析因/集群/平台；优效/非劣效/等效；</li>
+<li>入排标准与目标人群；招募可行性；</li>
+<li>随机化与分配隐藏；盲法/盲态评估；</li>
+<li>主要终点定义、评估时点、测量方法；</li>
+<li>次要/关键次要终点与多重性策略；</li>
+<li>样本量：$\alpha$、功效、效应量、方差、脱落、分配比；</li>
+<li>分析人群：ITT/mITT/PP/安全性；</li>
+<li>主要分析模型、协变量、中心效应、缺失数据；</li>
+<li>中期分析：次数、边界、DSMB；</li>
+<li>安全性监测与报告；</li>
+<li>伦理、注册、数据管理、稽查。</li>
+</ol>
+<p><strong>常见失败模式</strong>：</p>
+<ul>
+<li>终点太多、没有主次，最后挑一个显著的；</li>
+<li>样本量按「最好情况」的效应量算，实际效应更小，功效不足；</li>
+<li>非劣效界值没有历史依据，事后选一个宽松的；</li>
+<li>单臂二期与历史对照比，人群漂移被误读为疗效；</li>
+<li>盲法破坏不记录，开放性偏倚污染结果；</li>
+<li>中期分析看多次、不校正 $\alpha$；</li>
+<li>方案偏离/缺失数据在分析时才处理，未预设敏感性分析；</li>
+<li>只报 $p$ 值、不报效应量与 CI；阴性结果不发表。</li>
+</ul>
+<hr />
+<h2 id="交互演示-图-5-1-样本量随四个旋钮变化">交互演示：图 5.1　样本量随四个旋钮变化</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 5.1　连续终点样本量公式的四个旋钮</p>
+    <p class="viz-sub">调 $\delta,\sigma,\alpha,1-\beta$，看每组所需 $n$ 怎么变。公式 $n\approx 2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2/\delta^2$ 为教学补充推导，数据为教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="c5-d">有临床意义差异 $\delta$ <output id="c5-d-out">5</output></label>
+        <input type="range" id="c5-d" min="1" max="15" step="0.5" value="5">
+      </div>
+      <div class="ctl">
+        <label for="c5-s">标准差 $\sigma$ <output id="c5-s-out">10</output></label>
+        <input type="range" id="c5-s" min="3" max="25" step="1" value="10">
+      </div>
+      <div class="ctl">
+        <label for="c5-a">$\alpha$ <output id="c5-a-out">0.05</output></label>
+        <input type="range" id="c5-a" min="0.01" max="0.20" step="0.01" value="0.05">
+      </div>
+      <div class="ctl">
+        <label for="c5-p">功效 $1-\beta$ <output id="c5-p-out">0.80</output></label>
+        <input type="range" id="c5-p" min="0.60" max="0.95" step="0.05" value="0.80">
+      </div>
+    </div>
+    <div id="c5-fig1"></div>
+    <div class="viz-readout" id="c5-readout1"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("c5-fig1");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var dIn = document.getElementById("c5-d"), sIn = document.getElementById("c5-s"),
+        aIn = document.getElementById("c5-a"), pIn = document.getElementById("c5-p"),
+        out = document.getElementById("c5-readout1");
+    function nfun(delta, sigma, alpha, power) {
+      var z1 = C.qnorm(1 - alpha / 2), z2 = C.qnorm(power);
+      return 2 * sigma * sigma * Math.pow(z1 + z2, 2) / (delta * delta);
+    }
+    function draw() {
+      var d = +dIn.value, s = +sIn.value, a = +aIn.value, pw = +pIn.value;
+      document.getElementById("c5-d-out").textContent = C.fmt(d, 1);
+      document.getElementById("c5-s-out").textContent = C.fmt(s, 0);
+      document.getElementById("c5-a-out").textContent = C.fmt(a, 2);
+      document.getElementById("c5-p-out").textContent = C.fmt(pw, 2);
+      var n = nfun(d, s, a, pw);
+      // 画 n 随 delta 变化的曲线（其余参数固定为当前值）
+      var pts = [], ymax = 0;
+      for (var j = 0; j <= 100; j++) {
+        var dd = 1 + 14 * j / 100, nn = nfun(dd, s, a, pw);
+        pts.push([dd, nn]); ymax = Math.max(ymax, nn);
+      }
+      ymax = Math.min(ymax, 1200);
+      var chart = new C.Chart(host, { height: 300, xDomain: [1, 15], yDomain: [0, ymax * 1.05],
+        xLabel: "delta", yLabel: "每组 n", xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return C.fmt(v, 0); }, yFormat: function (v) { return String(Math.round(v)); } });
+      chart.setScales([1, 15], [0, ymax * 1.05]).axes();
+      chart.area(pts, { color: "var(--series-1)", opacity: 0.12 });
+      chart.line(pts, { color: "var(--series-1)", width: 2.4 });
+      chart.dots([[d, n]], { color: "var(--series-2)", r: 6 });
+      chart.vline(d, { color: "var(--series-2)", dash: "3 3" });
+      var n_half = nfun(d / 2, s, a, pw);
+      out.innerHTML = "<p><strong>当前每组 $n=" + Math.ceil(n) + "$</strong>（总共 " + 2 * Math.ceil(n) + " 人），$\\delta=" + C.fmt(d, 1) + ",\\ \\sigma=" + s + ",\\ \\alpha=" + C.fmt(a, 2) + ",\\ 1-\\beta=" + C.fmt(pw, 2) + "$。</p>" +
+        "<p>把 $\\delta$ 减半到 " + C.fmt(d / 2, 2) + "：$n$ 变约 " + Math.ceil(n_half) + "（平方关系，约 4 倍）。把 $\\sigma$ 拉大：同样平方增长。把 $\\alpha$ 调小或功效调高：$(z_{1-\\alpha/2}+z_{1-\\beta})^2$ 变大，$n$ 增加。</p>" +
+        "<p>四个旋钮都必须在方案里预先定；事后挑一个让 $n$ 好看的 $\\delta$ 等于事后改规则。</p>";
+    }
+    dIn.oninput = sIn.oninput = aIn.oninput = pIn.oninput = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：(1) 默认 $\delta=5,\sigma=10,\alpha=0.05,1-\beta=0.8$，先按公式手算 $n\approx 63$，再核对读数。(2) 把 $\delta$ 拉到 2.5，预测 $n$ 是否约 4 倍。(3) 把功效从 0.8 拉到 0.95，看 $n$ 增加多少；把 $\alpha$ 从 0.05 调到 0.01 呢。</p>
+<p><strong>最后解释</strong>：$n$ 对 $\delta,\sigma$ 是平方关系、对 $\alpha$、功效是「分位数平方」关系。样本量是伦理文件，不是凑数：太小浪费病人暴露、太大让无意义差异显著。第 11 章会把这个公式按优效/非劣效/等效/二分类/生存逐一改写。</p>
+<h2 id="交互演示-图-5-2-四期监测-罕见不良反应为何必须上市后看">交互演示：图 5.2　四期监测：罕见不良反应为何必须上市后看</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 5.2　暴露人数与「至少看到 1 例」的概率</p>
+    <p class="viz-sub">公式 $1-(1-p)^n$ 为教学补充推导；$p=1/5000$ 来自原书印刷页 101 举例。数据为教学构造计算，不是原书图表。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="c5-pa">不良反应发生率 $1/p$ 的分母 <output id="c5-pa-out">5000</output></label>
+        <input type="range" id="c5-pa" min="500" max="20000" step="500" value="5000">
+      </div>
+      <div class="ctl">
+        <label for="c5-nmax">最大暴露人数 <output id="c5-nmax-out">20000</output></label>
+        <input type="range" id="c5-nmax" min="5000" max="50000" step="5000" value="20000">
+      </div>
+    </div>
+    <div id="c5-fig2"></div>
+    <div class="viz-readout" id="c5-readout2"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("c5-fig2");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var pIn = document.getElementById("c5-pa"), nIn = document.getElementById("c5-nmax"),
+        out = document.getElementById("c5-readout2");
+    function draw() {
+      var denom = +pIn.value, nmax = +nIn.value, p = 1 / denom;
+      document.getElementById("c5-pa-out").textContent = denom;
+      document.getElementById("c5-nmax-out").textContent = nmax;
+      var pts = [];
+      for (var j = 0; j <= 200; j++) {
+        var n = nmax * j / 200;
+        pts.push([n, 1 - Math.pow(1 - p, n)]);
+      }
+      var chart = new C.Chart(host, { height: 300, xDomain: [0, nmax], yDomain: [0, 1.02],
+        xLabel: "暴露人数 n", yLabel: "至少 1 例的概率", xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return String(Math.round(v)); }, yFormat: function (v) { return C.fmt(v, 2); } });
+      chart.setScales([0, nmax], [0, 1.02]).axes();
+      chart.line(pts, { color: "var(--series-1)", width: 2.5 });
+      chart.hline(0.95, { color: "var(--series-2)", dash: "4 3", label: "95%" });
+      var n95 = Math.ceil(Math.log(0.05) / Math.log(1 - p));
+      var n3k = 1 - Math.pow(1 - p, 3000), n10k = 1 - Math.pow(1 - p, 10000);
+      if (n95 <= nmax) chart.vline(n95, { color: "var(--accent)", dash: "3 3" });
+      out.innerHTML = "<p><strong>$p=1/" + denom + "$，95% 把握至少看到 1 例需 $n\\ge" + n95 + "$ 人</strong></p>" +
+        "<p>三期常见规模：$n=3000$ 时概率 " + C.fmt(n3k, 3) + "（近一半漏掉），$n=10000$ 时概率 " + C.fmt(n10k, 3) + "。</p>" +
+        "<p>把分母拉到 20000（$p=1/20000$）：所需人数约 6 万，远超任何三期试验——这就是罕见/长期不良反应必须靠四期上市后监测的理由。原书还指出真实世界病人合并用药、病情复杂，交互风险更难在前三期出现。</p>";
+    }
+    pIn.oninput = nIn.oninput = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：(1) $p=1/5000$ 时先猜 $n=3000$ 的「至少 1 例」概率（提示：约 0.45），再看读数。(2) 把最大暴露人数拉到 50000，看曲线是否逼近 1。(3) 把分母拉到 20000，看 95% 所需人数跳到多少。</p>
+<p><strong>最后解释</strong>：$1-(1-p)^n$ 把「罕见事件 + 有限样本」变成一道可手算的题。它与第 1 章的二项分布、第 11 章的样本量是同一套概率语言；结论是「有些安全性问题，设计上就只能靠上市后大规模暴露发现」。</p>
+<h2 id="交互演示-图-5-3-四期试验的目标-终点与错误类型对照">交互演示：图 5.3　四期试验的目标、终点与错误类型对照</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 5.3　点选某一期，看它的设计画像</p>
+    <p class="viz-sub">把 5.1 的四期分工与「最怕哪种错」放在一起对照。数据为教学构造（据原书印刷页 97–109 归纳），不是原书表格数字。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="c5-phase">试验分期</label>
+        <select id="c5-phase">
+          <option value="1">一期</option>
+          <option value="2">二期</option>
+          <option value="3">三期</option>
+          <option value="4">四期</option>
+        </select>
+      </div>
+    </div>
+    <div id="c5-fig3"></div>
+    <div class="viz-readout" id="c5-readout3"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("c5-fig3");
+    if (!host || !window.CTDSM) return;
+    var C = window.CTDSM;
+    var sel = document.getElementById("c5-phase"), out = document.getElementById("c5-readout3");
+    var INFO = {
+      1: { name: "一期", goal: "安全性、耐受性、找 MTD", n: "20–100", design: "单臂剂量递增、不随机",
+           end: "DLT（二分类）", fear: "把病人推到过高剂量（安全/决策损失）", ch: "第 7–9 章", color: "var(--series-2)" },
+      2: { name: "二期", goal: "概念验证、筛活性", n: "30–200", design: "单臂或随机对照、两阶段",
+           end: "ORR / 短期响应率", fear: "无效药没被早淘汰、有效药被早放弃", ch: "第 10 章", color: "var(--series-1)" },
+      3: { name: "三期", goal: "确证性、支持注册", n: "数百–数千", design: "随机双盲对照、可中期分析",
+           end: "OS / PFS 等硬终点", fear: "第一类错误：无效药被判有效", ch: "第 11–13 章", color: "var(--series-3)" },
+      4: { name: "四期", goal: "上市后监测、罕见/长期不良反应", n: "数千–数万", design: "观察性/实用试验、多中心",
+           end: "安全性、真实世界效果", fear: "罕见不良反应、人群外推失效", ch: "本章 5.1.4", color: "var(--accent)" }
+    };
+    function draw() {
+      var k = +sel.value, I = INFO[k];
+      var dims = [
+        { lab: "典型规模", v: [20, 100, 200, 500][k - 1] },
+        { lab: "受试者数(相对)", v: [1, 2, 8, 30][k - 1] },
+        { lab: "证据强度", v: [1, 2, 4, 3][k - 1] },
+        { lab: "错误控制严格度", v: [1, 2, 5, 2][k - 1] }
+      ];
+      var chart = new C.Chart(host, { height: 280, xDomain: [0, 32], yDomain: [0, 5],
+        xLabel: "相对刻度（教学构造）", yLabel: "", xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return C.fmt(v, 0); }, yFormat: function () { return ""; } });
+      chart.setScales([0, 32], [0, 5]).axes();
+      dims.forEach(function (d, i) {
+        var y = 4 - i;
+        chart.rect(0, y - 0.3, d.v, 0.6, { color: I.color, opacity: 0.75 });
+        chart.label(0, y, d.lab, { dx: 6, dy: -10, color: "var(--ink-2)" });
+      });
+      out.innerHTML = "<p><strong>" + I.name + "临床试验：" + I.goal + "</strong></p>" +
+        "<p>规模 " + I.n + "；设计「" + I.design + "」；主要终点「" + I.end + "」。</p>" +
+        "<p><strong>最怕的错：</strong>" + I.fear + "。对应本书 " + I.ch + "。</p>" +
+        "<p>条形是四期在「规模/证据/错误控制」上的相对示意（教学构造，非原书数字）。注意一期与三期怕的不是同一种错：前者是剂量决策损失，后者是 $\\alpha$ 假阳性。</p>";
+    }
+    sel.onchange = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>先预测，再操作</strong>：(1) 不点开正文，先凭 5.1 记忆说出三期的设计与最怕的错，再选「三期」核对。(2) 切到一期，看「错误控制严格度」为何低——因为它的错不是 $\alpha$ 能描述的。(3) 切到四期，看规模条为何最长。</p>
+<p><strong>最后解释</strong>：四期是按「证据强度、错误类型、可操作性」分层的一套流程。把这张图与 00 讲图 0.1 的章节依赖图并看，就知道第 6–13 章各自落在哪个环节。</p>
+<h2 id="案例">案例</h2>
+<p><strong>教学构造，非原书数据</strong>：某新药准备启动二期，历史对照响应率 $p_0=0.20$，希望新药达 $p_1=0.40$，单侧 $\alpha=0.05$、功效 0.8。用本章工具走一遍方案要点：</p>
+<ol>
+<li><strong>分期与目标</strong>（5.1.2）：二期概念验证，主要目标「初步疗效」，主要终点「客观缓解率 ORR」，单阶段或 Simon 两阶段（第 10 章）。</li>
+<li><strong>样本量</strong>（5.2.4 的教学补充，连续型公式仅示意；二分类正式公式见第 11 章 11.5）：若用正态近似，$\delta=0.2,\sigma^2\approx p(1-p)\approx0.24$，每组约 $n\approx 2\times0.24\times(1.645+0.842)^2/0.2^2\approx74$ 人；Simon 两阶段会按 $p_0,p_1,\alpha,\beta$ 枚举出 $n_1,r_1,n,r$，并给 $E[n\mid H_0]$。</li>
+<li><strong>方案条目</strong>（5.2.1）：写明入排（晚期实体瘤、既往治疗失败）、对照（历史 $p_0$ 或随机标准疗法）、盲法（单臂时难盲，须说明偏倚控制）、中期分析（若两阶段）、缺失数据处理、分析人群（ITT）。</li>
+<li><strong>偏倚控制</strong>（5.2.5–5.2.6）：单臂与历史对照比，最大隐患是「人群漂移」——当前病人比历史更健康会假造疗效；故应优先考虑随机对照，或做人群匹配的敏感性分析。</li>
+<li><strong>安全与收尾</strong>（5.2.7–5.2.8）：DSMB 定期看 DLT，预设无效性/毒性停止边界；收尾时核对最短随访、锁库、按预设人群分析，不因结果不好改人群。</li>
+<li><strong>边界</strong>：若主要终点改用「肿瘤缩小」这一替代终点，结论只能说「生物学活性」，不能替代 OS 的注册证据（5.2.2）；若中途把 $\delta$ 从 0.2 调成 0.15 以「达标」，等于事后改规则，$\alpha$ 不再可信（呼应 5.2.4、第 13 章）。</li>
+</ol>
+<h3 id="案例-5-2-非劣效三期-itt-与-pp-给出相反结论-教学构造-非原书数据">案例 5.2　非劣效三期：ITT 与 PP 给出相反结论（教学构造，非原书数据）</h3>
+<p>某三期非劣效试验比较新药 T 与标准 C，主要终点是 12 个月无事件率（越高越好）。历史标准 12 个月无事件率约 70%，非劣效界值 $\Delta=10$ 个百分点（新药最多允许差 10%），单侧 $\alpha=0.025$、功效 90%。</p>
+<p><strong>样本量</strong>：按最保守的 $p_T=p_C=0.70$ 计算，</p>
+<div class="formula">$$
+n=\frac{(z_{0.975}+z_{0.90})^2\,2p(1-p)}{\Delta^2}
+=\frac{(1.96+1.282)^2\times2\times0.7\times0.3}{0.1^2}=441.3,
+$$</div>
+<p>每组约 442 人，总样本 884；考虑 10% 脱落，实际招募约 982 人。</p>
+<p><strong>结果（ITT，n=442/组）</strong>：T 组 300/442=67.9%，C 组 314/442=71.0%，差 $-3.2\%$，95% CI $[-9.2\%,2.9\%]$。CI 下限 $-9.2\%&gt;-10\%$，按 ITT 判断<strong>非劣效成立</strong>。</p>
+<p><strong>结果（PP，n≈420/组）</strong>：T 组 260/420=61.9%，C 组 300/425=70.6%，差 $-8.7\%$，95% CI $[-15.0\%,-2.3\%]$。CI 下限 $-15.0\%&lt;-10\%$，按 PP 判断<strong>非劣效不成立</strong>。</p>
+<p><strong>为什么相反</strong>：T 组脱落/不依从者更多，且这些人往往预后较差；ITT 把他们按随机分组保留，T 组事件率被「拉高」；PP 剔除他们后，T 组剩下的是更健康、更依从的人，但本例中 PP 的 T 组事件率反而更低（61.9%），说明脱落模式不是简单的「拉平」。无论方向如何，<strong>非劣效试验必须预先指定主分析人群，并同时报告 ITT 与 PP</strong>；两者矛盾时不能挑一个支持结论的报，而要解释脱落机制、做敏感性分析，并请监管判断。</p>
+<p><strong>边界</strong>：非劣效界值 $\Delta=10\%$ 必须有历史证据与临床可接受性依据；若实际标准组事件率低于历史（如 71% vs 70%），界值的绝对尺度会变化，需预先考虑。非劣效试验的「成功」不等于「有效」——它只说明「不差于标准超过界值」，若新药有更差的安全性，仍需权衡。</p>
+<h2 id="原书例题精讲">原书例题精讲</h2>
+<h3 id="例-5-1-原书-5-1-4-的罕见不良事件计算-印刷页-101">例 5.1　原书 5.1.4 的罕见不良事件计算（印刷页 101）</h3>
+<p>原书给「新药获批前通常 1000–10000 人」与「不良反应率 1/5000」的量级。把「至少看到 1 例」的概率写成 $1-(1-p)^n$：$p=1/5000$ 时，$n=3000$ 为 0.451、$n=10000$ 为 0.865；要 95% 把握需 $n\ge\ln(0.05)/\ln(1-p)=14978$。这说明<strong>前三期的样本量在设计上就不可能排除罕见不良反应</strong>，四期监测不是「可选项」，而是安全评估的必要组成。原书还引 Strom (2006) 的 50%/20%/3–4% 量级，本讲按原书转述并标「待核」。</p>
+<h3 id="例-5-2-原书-5-2-4-的四要素与样本量-印刷页-105-106">例 5.2　原书 5.2.4 的四要素与样本量（印刷页 105–106）</h3>
+<p>原书列出 $\alpha$、$1-\beta$、预期疗效差异、方差四要素，但没有给公式。用连续终点补全：$\delta=5,\sigma=10,\alpha=0.05,1-\beta=0.8$ 时，每组 $n=2\times100\times(1.96+0.842)^2/25=62.8\Rightarrow63$。四个旋钮的方向：$\delta$ 减半 → $n$ 变 4 倍；$\sigma$ 翻倍 → $n$ 变 4 倍；$\alpha$ 从 0.05 降到 0.01 → $n$ 从 63 增到 94；功效从 80% 升到 95% → $n$ 增到 104。原书的四要素是「输入」，公式是「输出」，方案里必须把四个输入都写明来源（历史数据、预试验、临床共识），不能只写一个 $n$。</p>
+<h3 id="例-5-3-原书-5-1-1-的-3-3-与-dlt-概率-印刷页-98">例 5.3　原书 5.1.1 的 3+3 与 DLT 概率（印刷页 98）</h3>
+<p>原书描述 3+3 的升/停规则，但没有算「真实 DLT 率较高时仍会升级」的概率。设某剂量真实 DLT 率 $p$，3 人中 0 例 DLT 的概率为 $(1-p)^3$，1 例为 $3p(1-p)^2$，≥2 例为 $1-(1-p)^3-3p(1-p)^2$。数值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>真实 $p$</th>
+  <th>$P(0/3)$</th>
+  <th>$P(1/3)$</th>
+  <th>$P(\ge2/3)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.10</td>
+  <td>0.729</td>
+  <td>0.243</td>
+  <td>0.028</td>
+</tr>
+<tr>
+  <td>0.20</td>
+  <td>0.512</td>
+  <td>0.384</td>
+  <td>0.104</td>
+</tr>
+<tr>
+  <td>0.30</td>
+  <td>0.343</td>
+  <td>0.441</td>
+  <td>0.216</td>
+</tr>
+<tr>
+  <td>0.40</td>
+  <td>0.216</td>
+  <td>0.432</td>
+  <td>0.352</td>
+</tr>
+</tbody>
+</table></div>
+<p>即使真实 DLT 率高达 30%，仍有 34.3% 的概率出现「0/3」而升级；若出现「1/3」，还会扩到 6 人，进一步增加暴露。3+3 的「规则简单」不等于「统计高效」——这正是第 7 章要用模型借全部剂量信息（CRM/BOIN）的理由。表中数字为教学补充计算，不是原书表格。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 5.1　分期归类</div>
+<p>把下列问题配到某一期，并说出对应本书哪一章：① 20 人里找 MTD；② 单臂两阶段筛 ORR；③ 随机双盲检验 OS 且要做两次期中分析；④ 上市后发现 1/8000 的肝损伤。</p>
+<details><summary>展开答案</summary>
+<div><p>① 一期，第 7 章（3+3/CRM/BOIN）或第 8–9 章（延迟毒性/联合用药）。② 二期，第 10 章（Simon / 贝叶斯两阶段）。③ 三期，第 11 章（样本量与检验）+ 第 12 章（成组序贯）。④ 四期，本章 5.1.4（上市后监测）。四期的关键差别在目标、规模、终点与错误类型，见 图 5.3。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.2　推导：连续终点样本量公式</div>
+<p>由 $\bar Y_T-\bar Y_C\sim$ 方差 $2\sigma^2/n$ 与拒绝域，推导 $n\approx2\sigma^2(z_{1-\alpha/2}+z_{1-\beta})^2/\delta^2$，并说明 $\delta$ 减半时 $n$ 如何变。</p>
+<details><summary>展开答案</summary>
+<div><p>$H_0$ 下拒绝域 $|\bar Y_T-\bar Y_C|&gt;z_{1-\alpha/2}\sqrt{2\sigma^2/n}$。真实差异 $\delta$ 下要求 $P(\text{拒绝})=1-\beta$：$\frac{\delta-z_{1-\alpha/2}\sqrt{2\sigma^2/n}}{\sqrt{2\sigma^2/n}}=z_{1-\beta}$，解出 $\sqrt n=\frac{(z_{1-\alpha/2}+z_{1-\beta})\sqrt{2\sigma^2}}{\delta}$，即公式。$\delta\to\delta/2$ 时 $n\to4n$（平方反比），$\sigma$ 翻倍也是 4 倍。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.3　推导：罕见不良事件的检出人数</div>
+<p>由 $1-(1-p)^n\ge0.95$ 解出 $n\ge\ln(0.05)/\ln(1-p)$，代入 $p=1/5000$ 给数值。</p>
+<details><summary>展开答案</summary>
+<div><p>$(1-p)^n\le0.05\Rightarrow n\ln(1-p)\le\ln(0.05)$（$\ln(1-p)&lt;0$，不等号反向）$\Rightarrow n\ge\ln(0.05)/\ln(1-p)$。$p=2\times10^{-4}$，$\ln(0.05)=-2.996$，$\ln(0.9998)\approx-2.0002\times10^{-4}$，故 $n\ge14978$。$n=3000$ 时概率仅 $1-(0.9998)^{3000}\approx0.451$，近一半会漏，见 图 5.2。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.4　反例与边界：替代终点</div>
+<p>某药把肿瘤缩小率从 20% 提到 45%（p<0.001），但 OS 无差异。能否据「替代终点显著」申报？错在哪？</p>
+<details><summary>展开答案</summary>
+<div><p>不能据替代终点直接确证临床获益。替代终点只在与真实硬终点（OS）的关联被验证、且有临床意义时才可作注册证据；本例 OS 无差异，说明「缩小肿瘤」未转化为「活得久」，甚至可能有毒性抵消。错把生物活性当临床获益，是 5.2.2 明确警告的风险。二期可用它做 go/no-go，三期确证须以硬终点或经验证的替代终点为主。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.5　反例与边界：事后改人群</div>
+<p>三期试验 ITT 分析 p=0.08 未显著，PP 分析 p=0.03。研究者想只报 PP 并称「有效」。指出问题，尤其在非劣效试验里的方向。</p>
+<details><summary>展开答案</summary>
+<div><p>为达预期结果事后换人群违反方案（5.2.8），属事后改规则；ITT 保留随机化的可比性，PP 剔除了不依从/脱落者，可能引入选择偏倚。非劣效试验里不依从常把两组拉平，使 ITT 偏向「非劣」，而 PP 可能不非劣——两者方向相反，故通常要求两种分析都做且结论一致才稳（第 11 章 11.7）。应预先在方案中指定主分析人群并同时报告敏感性分析。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.6　数值/代码：样本量手算与 R</div>
+<p>$\delta=5,\sigma=10,\alpha=0.05,1-\beta=0.8$，手算每组 $n$，写 R 核对；再把 $\delta$ 改 2.5 看倍数。</p>
+<details><summary>展开答案</summary>
+<div><p>$z_{0.975}=1.96,z_{0.8}=0.8416$，$n=2\cdot100\cdot(2.8016)^2/25=62.8\Rightarrow63$。R：<code>2*10^2*(qnorm(.975)+qnorm(.8))^2/5^2</code> 得 62.79。$\delta=2.5$ 时 251.2，恰约 4 倍。见 `code/chapter-05.R` 第 1 节。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.7　数值/代码：四期检出概率</div>
+<p>$p=1/5000$，算 $n=3000,10000,15000$ 时「至少 1 例」的概率，写 R 核对。</p>
+<details><summary>展开答案</summary>
+<div><p>$1-(1-p)^n$ 分别约 0.451、0.865、0.950。R：<code>p&lt;-1/5000; 1-(1-p)^c(3000,10000,15000)</code>。见 `code/chapter-05.R` 第 2 节。15000 人恰达 95% 把握——远超三期规模。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.8　设计判断：随机化与盲法各防什么</div>
+<p>① 研究者倾向把年轻病人分到新药组；② 知道分组后研究者更乐观地判读影像。各用哪种手段控制？</p>
+<details><summary>展开答案</summary>
+<div><p>① 选择偏倚：用随机化分组（5.2.6），必要时分层/区组保证关键协变量均衡；这是第 6 章的主题。② 评价/期望偏倚：用盲法（5.2.5），三期双盲，必要时三盲并让独立盲态阅片。两者是不同类型的系统偏倚，增大 $n$ 都消不掉，必须靠设计切断。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.9　设计判断：DSMB 提前终止</div>
+<p>列出 DSMB 提前终止的三个理由，并说明为什么「看数据」本身需要预先写边界。</p>
+<details><summary>展开答案</summary>
+<div><p>三理由：毒性超可控范围（安全性）、疗效远超预期（有效性/伦理）、已明确到结束也无法得定论（无效性/futility）。每次期中看数据都是一次多重检验，若各用常规 1.96，整体 $\alpha$ 会膨胀（第 1 章 1.6.3、第 12 章 12.1.1）；故停止边界须预先用 Pocock/OF 或 α 消耗函数写进方案/DSMB 章程，才能既灵活又保住错误率。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.10　概念：一期为何不能用 α=0.05</div>
+<p>用「怕哪种错」的语言解释一期与三期的根本差别，并说出对应的本书章节。</p>
+<details><summary>展开答案</summary>
+<div><p>三期确证怕第一类错误（无效药被判有效），需事先承诺 $\alpha$ 与功效，对应第 11 章样本量、第 12 章成组序贯边界。一期怕把病人推到过高剂量（安全性/决策损失，第 5.1.1 的 MTD 定错双向代价），样本只有几十、不能用常规 $\alpha$ 承诺，语言是后验概率与损失函数，对应第 2 章决策论、第 7 章 CRM/BOIN、第 12 章决策论成组序贯。00 讲练习 0.11 已埋此对照。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.11　推导：非劣效样本量</div>
+<p>非劣效界值 $\Delta=0.08$，$p_T=p_C=0.70$，单侧 $\alpha=0.025$、功效 90%。按 $n=(z_{1-\alpha}+z_{1-\beta})^2\,2p(1-p)/\Delta^2$ 算每组人数；若 $\Delta$ 放宽到 0.10，人数怎么变？</p>
+<details><summary>展开答案</summary>
+<div><p>$(1.96+1.282)^2=10.51$，$2p(1-p)=0.42$，$\Delta^2=0.0064$，故 $n=10.51\times0.42/0.0064=689.5$，每组 690（总 1380）。$\Delta=0.10$ 时 $n=441.3$，每组 442。界值放宽 25%，样本量降到约 64%（$0.08^2/0.10^2=0.64$）——界值越宽越容易「非劣」，但临床可接受的损失也越大；界值必须由历史证据与临床判断预先确定，不能为了省样本而放宽。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.12　推导：二分类样本量</div>
+<p>$p_0=0.20,p_1=0.40$，双侧 $\alpha=0.05$、功效 80%，用二分类公式算每组人数；与简化式 $2\bar p(1-\bar p)(z_{1-\alpha/2}+z_{1-\beta})^2/\delta^2$ 比较。</p>
+<details><summary>展开答案</summary>
+<div><p>$\bar p=0.30$，$\delta=0.20$。完整式：$z_{0.975}\sqrt{2\times0.3\times0.7}=1.96\times0.6481=1.270$；$z_{0.8}\sqrt{0.4\times0.6+0.2\times0.8}=0.8416\times0.6325=0.532$；和 1.803，平方 3.250，除以 $0.04$ 得 81.2，每组 82。简化式：$2\times0.3\times0.7\times(2.802)^2/0.04=82.4$，每组 83。两者接近；完整式考虑了 $p_0\ne p_1$ 时两组方差不同，通常更准。若预期脱落 15%，实际招募 $82/0.85^2\approx114$/组（或粗略 $82/0.85\approx97$）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.13　数值：3+3 在真实 DLT 率 25% 时的行为</div>
+<p>某剂量真实 DLT 率 $p=0.25$。算 3 人中 0 例、1 例、≥2 例 DLT 的概率，并说明 3+3 会在多大比例上「错误升级」。</p>
+<details><summary>展开答案</summary>
+<div><p>$P(0/3)=(0.75)^3=0.4219$；$P(1/3)=3(0.25)(0.75)^2=0.4219$；$P(\ge2/3)=1-0.4219-0.4219=0.1563$。若 0/3 则升级（42.2%）；若 1/3 则扩到 6 人，仍有相当概率 <2/6 而继续升级。也就是说，在真实 DLT 率已高于常见 MTD 目标（20%–25%）时，3+3 仍有很大机会把剂量继续往上推。这是 3+3 只利用当前组信息、没有目标毒性率约束的结构性缺陷；CRM/BOIN 用模型与目标 DLT 率直接控制。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.14　反例与边界：复合终点</div>
+<p>某试验复合终点为「非致死性心梗或心血管死亡」。新药降低了非致死性心梗，却增加了心血管死亡，复合终点仍显示「显著获益」。怎么解释？应补什么分析？</p>
+<details><summary>展开答案</summary>
+<div><p>复合终点把各成分等权合并，事件数增加、检验功效提高，但也可能被某一成分驱动，甚至掩盖另一成分的危害。本例中非致死性心梗减少、心血管死亡增加，复合终点可能仍为正，但临床意义完全相反：病人可能「少心梗、多死亡」。必须补：① 各成分的单独分析与方向；② 首次事件的定义与竞争风险；③ 临床重要性权重（如 win ratio、加权复合）；④ 安全性终点与全因死亡。监管通常要求复合终点的各成分都报告，不能只报总分。第 11 章会讲复合终点的样本量与解释。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.15　反例与边界：非劣效界值过宽</div>
+<p>某非劣效试验把界值从 5% 放宽到 15%，样本量减少、结果「非劣」。这样做有什么问题？在什么情况下可以接受较宽界值？</p>
+<details><summary>展开答案</summary>
+<div><p>界值代表「临床可接受的最大损失」。放宽到 15% 意味着允许新药比标准差 15% 仍称「非劣」，可能把真正更差的药放行；同时样本量按 $\Delta^2$ 反比缩小，看起来「省事」，但代价是临床可接受性。较宽界值只有在：① 新药有其他明确优势（更安全、更方便、更便宜、可及性）；② 历史证据表明标准疗效很大，15% 的绝对损失仍保留大部分获益；③ 监管事先同意；④ 有长期安全性/有效性随访。界值不能看完数据再选，也不能为了样本量而选。ITT 与 PP 结论不一致时，不能挑支持非劣的报。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.16　设计判断：篮式、伞式还是平台？</div>
+<p>① 一个靶向药想同时在五种有同一靶点的瘤种中试；② 一个瘤种有多个靶点，想为每个靶点配不同药；③ 某传染病流行，想同时快速评估多种药物并共享对照。各选哪种设计？</p>
+<details><summary>展开答案</summary>
+<div><p>① 篮式（basket）：同一靶点、不同瘤种，统一药物，按瘤种分层分析；优点是高效筛信号，缺点是多瘤种异质性与多重性。② 伞式（umbrella）：同一瘤种、按生物标志物分多个子组，每组不同药；需要预先定义生物标志物与多重性。③ 平台（platform）：多药物持续加入/退出，共享对照；优点是快速、共享对照，缺点是时间趋势、非平稳、对照组的可比性。三者都依赖生物标志物检测质量与预先注册的分析计划，不能事后按结果分组。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.17　概念/伦理：注册、终点切换与数据完整性</div>
+<p>某试验注册时主要终点是 OS，发表时改成 PFS 并称「显著」。为什么这是问题？注册与 SAP 的作用是什么？</p>
+<details><summary>展开答案</summary>
+<div><p>事后把主要终点从 OS 换成 PFS，等于看了数据再选一个更容易显著的终点，会膨胀假阳性、破坏 $p$ 值的解释；这也是选择性报告。试验注册（ClinicalTrials.gov/WHO ICTRP）要求事先登记主要终点、样本量、分析计划，发表时必须与注册一致；SAP 在揭盲前定稿，规定主要/次要终点、分析人群、模型、缺失与多重性。若确需改终点，要在揭盲前以修订形式记录理由并说明对 $\alpha$ 的影响；揭盲后改只能作为探索性结果报告。数据完整性（ALCOA+）与审计轨迹是监管核查的基础。</p></div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>临床试验</td>
+  <td>clinical trial</td>
+  <td>人体上评价药物/疗法的前瞻性研究</td>
+</tr>
+<tr>
+  <td>一至四期临床试验</td>
+  <td>phase I–IV trials</td>
+  <td>首次人体/概念验证/确证注册/上市后监测</td>
+</tr>
+<tr>
+  <td>最大耐受剂量</td>
+  <td>maximum tolerated dose (MTD)</td>
+  <td>一期确定的可接受最高剂量</td>
+</tr>
+<tr>
+  <td>剂量限制性毒性</td>
+  <td>dose-limiting toxicity (DLT)</td>
+  <td>严重到须停止当前剂量治疗的毒性</td>
+</tr>
+<tr>
+  <td>客观缓解率</td>
+  <td>objective response rate (ORR)</td>
+  <td>二期常用短期疗效终点</td>
+</tr>
+<tr>
+  <td>总生存期</td>
+  <td>overall survival (OS)</td>
+  <td>三期硬终点</td>
+</tr>
+<tr>
+  <td>无进展生存期</td>
+  <td>progression-free survival (PFS)</td>
+  <td>三期常用替代/硬终点</td>
+</tr>
+<tr>
+  <td>研究方案</td>
+  <td>protocol</td>
+  <td>试验目的、设计、分析计划的正式文件</td>
+</tr>
+<tr>
+  <td>方案偏离/违例/修订</td>
+  <td>protocol deviation / violation / amendment</td>
+  <td>实施与方案的差异及变更</td>
+</tr>
+<tr>
+  <td>主要/次要/替代/复合/共同主要/关键次要终点</td>
+  <td>primary / secondary / surrogate / composite / co-primary / key secondary endpoint</td>
+  <td>按科学问题与标签需求分层</td>
+</tr>
+<tr>
+  <td>入排标准</td>
+  <td>eligibility / inclusion-exclusion criteria</td>
+  <td>界定目标人群</td>
+</tr>
+<tr>
+  <td>病人招募</td>
+  <td>patient accrual / recruitment</td>
+  <td>按时招够受试者</td>
+</tr>
+<tr>
+  <td>统计效能</td>
+  <td>statistical power</td>
+  <td>$1-\beta$</td>
+</tr>
+<tr>
+  <td>显著性水平</td>
+  <td>significance level</td>
+  <td>$\alpha$，第一类错误率</td>
+</tr>
+<tr>
+  <td>盲法</td>
+  <td>blinding / masking</td>
+  <td>隐藏分组以控偏倚</td>
+</tr>
+<tr>
+  <td>双盲</td>
+  <td>double-blind</td>
+  <td>受试者与随访研究者均盲</td>
+</tr>
+<tr>
+  <td>随机化</td>
+  <td>randomization</td>
+  <td>随机分配治疗，控选择偏倚</td>
+</tr>
+<tr>
+  <td>选择偏倚</td>
+  <td>selection bias</td>
+  <td>分组不随机导致的系统误差</td>
+</tr>
+<tr>
+  <td>依从性</td>
+  <td>compliance / adherence</td>
+  <td>病人按方案接受治疗的程度</td>
+</tr>
+<tr>
+  <td>意向性治疗</td>
+  <td>intention-to-treat (ITT)</td>
+  <td>按随机分组分析所有随机化者</td>
+</tr>
+<tr>
+  <td>符合方案</td>
+  <td>per-protocol (PP)</td>
+  <td>只分析完整遵循方案者</td>
+</tr>
+<tr>
+  <td>数据安全监察委员会（DSMB/DMC）与章程</td>
+  <td>DSMB / DMC and charter</td>
+  <td>独立评估疗效与安全</td>
+</tr>
+<tr>
+  <td>无效性停止</td>
+  <td>futility stopping</td>
+  <td>已不可能得出阳性结论时提前终止</td>
+</tr>
+<tr>
+  <td>知情同意</td>
+  <td>informed consent</td>
+  <td>受试者签署的同意文件</td>
+</tr>
+<tr>
+  <td>多中心试验</td>
+  <td>multicenter trial</td>
+  <td>多机构协作，需考虑聚类相关</td>
+</tr>
+<tr>
+  <td>研发漏斗</td>
+  <td>development funnel</td>
+  <td>从发现到上市的逐级筛选</td>
+</tr>
+<tr>
+  <td>首次人体与剂量递增</td>
+  <td>FIH / SAD / MAD / RP2D</td>
+  <td>一期剂量探索链条</td>
+</tr>
+<tr>
+  <td>药代/药效动力学</td>
+  <td>PK / PD</td>
+  <td>药物暴露与效应</td>
+</tr>
+<tr>
+  <td>哨兵给药</td>
+  <td>sentinel dosing</td>
+  <td>首例先给、观察后再给同组</td>
+</tr>
+<tr>
+  <td>概念验证与剂量探索</td>
+  <td>proof of concept / dose finding</td>
+  <td>二期核心任务</td>
+</tr>
+<tr>
+  <td>疗效反应分类</td>
+  <td>objective/complete/partial response, stable disease, duration of response</td>
+  <td>CR+PR=ORR；DoR 从缓解到进展/死亡</td>
+</tr>
+<tr>
+  <td>确证性试验</td>
+  <td>confirmatory trial</td>
+  <td>三期支持注册的试验</td>
+</tr>
+<tr>
+  <td>优效/非劣效/等效与界值</td>
+  <td>superiority / non-inferiority / equivalence / margin</td>
+  <td>三类结论与临床可接受损失</td>
+</tr>
+<tr>
+  <td>患者报告结局</td>
+  <td>patient-reported outcome (PRO)</td>
+  <td>患者自评的结局</td>
+</tr>
+<tr>
+  <td>最小临床重要差异</td>
+  <td>minimal clinically important difference (MCID)</td>
+  <td>有临床意义的最小变化</td>
+</tr>
+<tr>
+  <td>分配隐藏</td>
+  <td>allocation concealment</td>
+  <td>入组时隐藏下一个分组</td>
+</tr>
+<tr>
+  <td>区组/分层/协变量自适应/集群随机化</td>
+  <td>block / stratified / covariate-adaptive / cluster randomization</td>
+  <td>不同平衡与相关结构</td>
+</tr>
+<tr>
+  <td>交叉/析因/篮式/伞式/平台/实用性试验</td>
+  <td>crossover / factorial / basket / umbrella / platform / pragmatic trial</td>
+  <td>特殊设计形态</td>
+</tr>
+<tr>
+  <td>不良事件与药物警戒</td>
+  <td>AE / SAE / SUSAR / pharmacovigilance / signal detection</td>
+  <td>安全监测与快速报告</td>
+</tr>
+<tr>
+  <td>临时揭盲</td>
+  <td>emergency unblinding</td>
+  <td>紧急医疗需要时揭盲</td>
+</tr>
+<tr>
+  <td>盲法指数</td>
+  <td>blinding index</td>
+  <td>评估盲态是否被破坏</td>
+</tr>
+<tr>
+  <td>良好临床实践</td>
+  <td>Good Clinical Practice (GCP)</td>
+  <td>临床试验的国际伦理/质量标准</td>
+</tr>
+<tr>
+  <td>伦理委员会</td>
+  <td>Institutional Review Board (IRB) / Ethics Committee (EC)</td>
+  <td>独立审查受试者保护</td>
+</tr>
+<tr>
+  <td>临床均势</td>
+  <td>clinical equipoise</td>
+  <td>随机分配在伦理上可接受</td>
+</tr>
+<tr>
+  <td>统计分析计划</td>
+  <td>statistical analysis plan (SAP)</td>
+  <td>揭盲前定稿的分析细则</td>
+</tr>
+<tr>
+  <td>数据库锁</td>
+  <td>database lock</td>
+  <td>分析前冻结数据</td>
+</tr>
+<tr>
+  <td>缺失数据</td>
+  <td>missing data</td>
+  <td>MCAR/MAR/MNAR</td>
+</tr>
+<tr>
+  <td>试验注册</td>
+  <td>trial registration</td>
+  <td>事先公开终点与设计</td>
+</tr>
+<tr>
+  <td>数据完整性</td>
+  <td>data integrity</td>
+  <td>ALCOA+ 原则</td>
+</tr>
+<tr>
+  <td>内部/外部有效性</td>
+  <td>internal / external validity</td>
+  <td>比较无偏 vs 结果可推广</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把一期当「小样本三期」</strong>，套用 $\alpha=0.05$：一期怕的是剂量决策损失，不是假阳性（练习 5.10）。</li>
+<li><strong>把二期单臂结果与「历史对照」直接比而不查人群漂移</strong>：当前人群更健康会假造疗效，应优先随机对照或做匹配敏感性。</li>
+<li><strong>把替代终点当硬终点的注册证据</strong>：缩小肿瘤 ≠ 延长生存（练习 5.4）。</li>
+<li><strong>终点设太多</strong>：不同终点结论互相矛盾，降低可解释性；应明确一个主要终点。</li>
+<li><strong>事后改 $\delta$ / 样本量 / 人群以求显著</strong>：等于事后改规则，$\alpha$ 不再可信（练习 5.5、第 13 章）。</li>
+<li><strong>以为随机化保证两组「一样」</strong>：小样本仍可能碰巧不平衡，需区组/分层（第 6 章）。</li>
+<li><strong>以为增大 $n$ 能消除偏倚</strong>：偏倚是系统误差，随机化/盲法是设计层面的解法。</li>
+<li><strong>盲法期中被破坏不记录</strong>：剩余数据评价偏倚难修复，须记并做敏感性分析。</li>
+<li><strong>忽视多中心数据的聚类相关</strong>：四期/多中心病人按医生/中心群集，样本量须考虑组内相关。</li>
+<li><strong>把 DSMB 的「看数据」当免费</strong>：每次看都膨胀 $\alpha$，须预先定停止边界（练习 5.9）。</li>
+<li><strong>效能不足仍硬上</strong>：既浪费资源又让病人白白暴露；样本量过大则让无意义差异显著。</li>
+<li><strong>忽略 MTD 定错的双向代价</strong>：定高害病人、定低埋没有效药（5.1.1）。</li>
+<li><strong>把 <code>pagemark p.N</code> 当印刷页</strong>：本书 PDF 物理页 = 印刷页 + 14，$p.111$ 其实是印刷页 97。</li>
+<li><strong>照抄 OCR 整理</strong>：5.2.5 有重复标题与段落错置（原书问题记录），须回 PDF 核对。</li>
+<li><strong>沿用上一本英文书的期数/术语/数据</strong>：本书按中文原书四期划分与术语，例子独立。</li>
+<li><strong>把 MTD 当 RP2D</strong>：MTD 是「可耐受最高」，RP2D 还要看长期毒性、疗效信号、PK/PD 与给药便利性；很多靶向药/免疫药的 RP2D 低于 MTD。</li>
+<li><strong>把 ORR 当生存获益</strong>：ORR 是短期替代，肿瘤缩小不等于活得久；注册需硬终点或经验证的替代终点。</li>
+<li><strong>复合终点只看总分</strong>：不报成分分析，可能掩盖某一成分的危害（练习 5.14）。</li>
+<li><strong>非劣效界值事后放宽</strong>：界值是临床可接受损失，不是「让结果好看」的旋钮（练习 5.15）。</li>
+<li><strong>把分配隐藏当盲法</strong>：分配隐藏防止入组时偏倚，盲法防止入组后评价偏倚，两者缺一不可。</li>
+<li><strong>中期分析看多次不校正</strong>：每次看数据都膨胀 $\alpha$，必须预设停止边界/α 消耗函数（练习 5.9）。</li>
+<li><strong>只看 $p$ 值不看效应量与 CI</strong>：$p&lt;0.05$ 不等于临床重要；报告应给效应量、CI、绝对风险差与临床意义。</li>
+<li><strong>把四期当「走流程」</strong>：四期能发现前三期看不到的罕见/长期风险，也能因真实世界无效而改变标签；不是可有可无。</li>
+<li><strong>忽略伦理与注册</strong>：事后改主要终点、选择性报告、不公开阴性结果，既破坏统计解释也违反伦理/监管。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>现象</th>
+  <th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>5.2.5 盲法（印刷页 106）</td>
+  <td>整理版出现两个 5.2.5 标题（<code>sec-sec:0096</code> 与 <code>p120-b4</code>），且前者标题下的段落讲的是「中期分析显示获益 / 样本量重估」，内容与盲法不符</td>
+  <td>待核：需回 PDF 印刷页 106 确认是段落错置还是 OCR 层级问题；本讲把该段内容归入 5.2.4（样本量重估）的叙述，不冒充盲法内容</td>
+</tr>
+<tr>
+  <td>5.2.4–5.2.5 之间</td>
+  <td>上段「中期分析/重估」疑似本应接在样本量讨论之后</td>
+  <td>待核：同上；讲义按逻辑重排并标注</td>
+</tr>
+<tr>
+  <td>全章</td>
+  <td>原书整理 display_math = 0，样本量公式以文字/位图呈现</td>
+  <td>教学补充：本讲用可手算公式补齐并标注「教学补充推导（原书未展开）」，不冒充原书公式</td>
+</tr>
+<tr>
+  <td>5.1.4 撤市比例</td>
+  <td>原书引 Strom (2006) 给「50% / 20% / 3–4%」</td>
+  <td>按原书转述并注出处；属作者引用，未独立核 PDF 之外来源，标「待核（如需引用请查原文）」</td>
+</tr>
+<tr>
+  <td>5.1.1 3+3 描述（印刷页 98）</td>
+  <td>原书描述升/停规则，但未给「真实 DLT 率下仍会升级」的概率</td>
+  <td>教学补充：本讲补二项概率表（例 5.3）并标注，不冒充原书表</td>
+</tr>
+<tr>
+  <td>5.1.3 确证性设计（印刷页 100–101）</td>
+  <td>原书只说随机双盲对照，未展开优效/非劣效/等效的区别</td>
+  <td>教学补充：本讲补三类假设表，正式推导留第 11 章</td>
+</tr>
+<tr>
+  <td>5.2.2 替代终点（印刷页 104）</td>
+  <td>原书给例子但未给验证标准</td>
+  <td>教学补充：本讲补 Prentice 准则与「已验证/可能合理/仅生物活性」分层，标「教学补充」</td>
+</tr>
+<tr>
+  <td>5.2.6 随机化（印刷页 107–108）</td>
+  <td>原书讲简单随机与自适应，未讲分配隐藏</td>
+  <td>教学补充：本讲补分配隐藏与盲法的区别；属领域共识，不冒充原书</td>
+</tr>
+<tr>
+  <td>5.2.7 DSMB（印刷页 108）</td>
+  <td>原书列职责与三个终止理由，未展开章程</td>
+  <td>教学补充：本讲补章程要素与 AE/SAE/SUSAR 层级，标「教学补充」</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>说明：以上「待核」项在对应精读时回 PDF 核实；核实前不当作定论。</p>
+</blockquote>
+<h2 id="复现记录">复现记录</h2>
+<ul>
+<li>环境：R 4.6.0（以集成者实际运行为准）。</li>
+<li>脚本：<code>code/chapter-05.R</code>，固定种子 <code>20261205</code>；只用 R 基础包。</li>
+<li>复算内容：① 连续终点样本量公式与四旋钮方向（图 5.1、练习 5.6）；② 罕见不良事件检出概率 $1-(1-p)^n$ 与 95% 所需人数（图 5.2、练习 5.7）；③ 二分类样本量完整式与简化式（练习 5.12）；④ 非劣效样本量（案例 5.2、练习 5.11）；⑤ 案例 5.2 的 ITT/PP 差异与 CI；⑥ 3+3 在真实 DLT 率下的升级概率（例 5.3、练习 5.13）；⑦ 四期规模/证据强度相对示意（图 5.3，仅打印核对用）。</li>
+<li>实际运行（2026-11-07，命令 <code>/usr/bin/time -p Rscript code/chapter-05.R</code>）：</li>
+</ul>
+<pre><code class="language-text">R: R version 4.6.0 (2026-04-24) 
+
+[1] 连续终点样本量
+delta=5, sigma=10, alpha=0.05, power=0.80 -&gt; n/组 = 62.79 
+delta 减半 2.5 -&gt; n/组 = 251.16  (约 4 倍)
+sigma 翻倍 20 -&gt; n/组 = 251.16  (约 4 倍)
+alpha=0.01 -&gt; n/组 = 93.43 
+power=0.95 -&gt; n/组 = 103.96 
+
+[2] 四期监测 p = 1/5000
+n=3000 检出概率 = 0.4512 
+n=10000 检出概率 = 0.8647 
+n=15000 检出概率 = 0.9502 
+95% 把握所需暴露人数 &gt;= 14978
+p=1/20000 时 95% 所需人数 &gt;= 59914
+
+[3] 二分类样本量（双侧 alpha=0.05, power=0.80）
+p0=0.2, p1=0.4 -&gt; 完整式 n/组 = 81.22 （取整 82 ）；简化式 = 82.41 
+
+[4] 非劣效样本量（p=0.70, 单侧 alpha=0.025, power=0.90）
+  margin=0.1 -&gt; n/组 =441.3（取整442）
+  margin=0.08 -&gt; n/组 =689.5（取整690）
+
+[5] 案例 5.2：非劣效的 ITT 与 PP
+ITT: pT=0.6787 pC=0.7104 diff=-0.0317 95% CI=[-0.0924,0.029]
+PP : pT=0.619 pC=0.7059 diff=-0.0868 95% CI=[-0.1503,-0.0233]
+
+[6] 3+3 的 3 人组结果概率
+  p   P(0/3)  P(1/3)  P(&gt;=2/3)
+0.10  0.7290  0.2430  0.0280
+0.20  0.5120  0.3840  0.1040
+0.25  0.4219  0.4219  0.1562
+0.30  0.3430  0.4410  0.2160
+0.40  0.2160  0.4320  0.3520
+
+[7] 四期相对示意（教学构造，非原书数字）
+ phase  size evidence alpha_control
+     1    20        1             1
+     2   100        2             2
+     3  2000        4             5
+     4 30000        3             2
+
+完成。
+real 0.10
+user 0.07
+sys 0.02
+</code></pre>
+<ul>
+<li>未执行：无。本脚本退出码 0；上方 <code>real</code> 行为实际耗时。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出一至四期各自的目标、规模、设计、终点与对应章节。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释一期为何以 MTD/DLT 为目标、为何单臂不随机。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 MTD 定高/定低的双向代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释一期与三期「怕的错」根本不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出研究方案必须写明的统计条目。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明方案偏离为什么要记录、评估并写入修订。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分主要/次要目标、主要/次要终点、替代终点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能给一个替代终点误导的反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导连续终点样本量公式并手算一个例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道 $\delta$ 减半、$\sigma$ 翻倍各让 $n$ 变 4 倍。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道效能不足与样本量过大各自的伦理/解释问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分四种盲法并说出盲法切断哪条偏倚通道。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释随机化为何平衡已知与未知混杂。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 DSMB/DMC 的职责与三个提前终止理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道每次「看数据」都要预先定停止边界以控 $\alpha$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 ITT 与 PP，知道非劣效下两者可能反向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 $1-(1-p)^n$ 算清四期为何必须上市后做。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把 <code>pagemark p.N</code> 换算成印刷页（减 14）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复现 <code>code/chapter-05.R</code> 的样本量与检出概率数值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道本章哪些内容是「教学补充」而非原书正文。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能画出研发漏斗，解释为什么早期淘汰不是浪费。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 MTD、RP2D、DLT 观察窗与 3+3 的升/停规则。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出单臂二期与历史对照的三大威胁，以及何时必须随机。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出优效/非劣效/等效的原假设与界值方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分主要、关键次要、复合、替代终点与多重性策略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出连续、二分类、生存三类样本量公式并手算。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道 2:1 分配、脱落率与精度驱动如何改变样本量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分分配隐藏、盲法与盲态评估（PROBE）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出简单/区组/分层/协变量自适应/集群随机化的取舍。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 AE、SAE、SUSAR 与 CTCAE 等级。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 DSMB 章程的关键要素与三类停止。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出方案与 SAP 的十条统计清单。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 ITT/mITT/PP/安全性人群的差别与非劣效下的反向风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出篮式/伞式/平台/实用性设计的适用场景。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出赫尔辛基、ICH-GCP、IRB、知情同意与试验注册的基本要求。</li>
+</ul>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul>
+<li>原书第 5 章（印刷页 97–109）给出一至四期、方案、目标、入排、样本量、盲法、随机化、安全性、收尾的框架；本讲补了研发漏斗、MTD/RP2D、ORR/RECIST、非劣效/等效、终点层级、样本量三公式、分配隐藏、DSMB 章程、AE/SAE、试验类型图谱与伦理监管。</li>
+<li>原书参考文献（印刷页 323–342）中与本章相关的经典包括 Friedman–Furberg–DeMets 的 <em>Fundamentals of Clinical Trials</em>、Piantadosi 的 <em>Clinical Trials: A Methodologic Perspective</em>、ICH-GCP E6、赫尔辛基宣言；具体页码以原书参考文献为准。</li>
+<li>想深入方案设计与监管，可读 ICH E6（GCP）、E9（统计原则）、E10（对照选择）、E1（安全性数据库）、FDA/EMA 关于非劣效与适应性设计的指南；这些是<strong>外部监管资料</strong>，条款以官方最新版本为准。</li>
+<li>想深入试验类型，可读 CONSORT 声明（平行试验）、SPIRIT（方案）、PRISMA（系统评价）；篮式/伞式/平台试验可读 FDA 的 master protocol 指南。这些是<strong>领域经典/监管文件</strong>，不冒充原书内容。</li>
+<li>代码练习：跑 <code>code/chapter-05.R</code>，改样本量四旋钮与非劣效界值，观察 $n$ 的变化；再改 3+3 的真实 DLT 率，算「错误升级」概率。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="06-adaptive-randomization.html">第 6 章　适应性随机化方法</a> —— 5.2.6 留了个尾巴：当随机分配概率可以随累积结果改变，会既能让更多病人用上较好疗法、又给后续检验带来麻烦；这一讲从简单/区组/分层一路推到偏币、优者首选与最优分配。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="04-survival-analysis.html"><span>上一章</span>4 · 生存分析</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="06-adaptive-randomization.html"><span>下一章</span>6 · 适应性随机化</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据尹国圣、石昊伦《临床试验设计的统计方法》
+      （高等教育出版社，2018 年 12 月第 1 版，ISBN 978-7-04-050829-1）编写。
+      原书为中文原著，本教程以中文正文为准；术语表附英文，便于阅读国际文献。
+      讲解、交互图、模拟与练习为教学增补；案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章　临床试验中为患者分配治疗 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 06 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#6-1-背景-治疗者与科学家的两难">6.1 背景：治疗者与科学家的两难</a><a class="toc-l3" href="#6-1-1-两拨人不是同一拨人">6.1.1 两拨人不是同一拨人</a><a class="toc-l3" href="#6-1-2-病情轻重带来的第二个分歧">6.1.2 病情轻重带来的第二个分歧</a><a class="toc-l3" href="#6-1-3-随机区组的农业起源">6.1.3 随机区组的农业起源</a><a class="toc-l3" href="#6-1-4-两种批评方向相反">6.1.4 两种批评方向相反</a><a class="toc-l2" href="#6-2-议题">6.2 议题</a><a class="toc-l3" href="#6-2-1-安慰剂导入期">6.2.1 安慰剂导入期</a><a class="toc-l3" href="#6-2-2-安慰剂作为对照">6.2.2 安慰剂作为对照</a><a class="toc-l3" href="#6-2-3-随机化与平衡">6.2.3 随机化与平衡</a><a class="toc-l3" href="#6-2-4-分层">6.2.4 分层</a><a class="toc-l3" href="#6-2-5-最小化法">6.2.5 最小化法</a><a class="toc-l3" href="#6-2-6-最小化法的更优替代">6.2.6 最小化法的更优替代</a><a class="toc-l3" href="#6-2-7-截断设计">6.2.7 截断设计</a><a class="toc-l3" href="#6-2-8-完整队列设计">6.2.8 完整队列设计</a><a class="toc-l3" href="#6-2-9-追随胜者-与-老虎机-设计">6.2.9 「追随胜者」与「老虎机」设计</a><a class="toc-l3" href="#交互演示-追随胜者-vs-等人数随机化">交互演示：追随胜者 vs 等人数随机化</a><a class="toc-l3" href="#6-2-10-盲法的问题">6.2.10 盲法的问题</a><a class="toc-l3" href="#6-2-11-让患者猜自己吃了什么">6.2.11 让患者猜自己吃了什么</a><a class="toc-l3" href="#6-2-12-混杂因素有无穷多">6.2.12 混杂因素有无穷多</a><a class="toc-l3" href="#6-2-13-整群随机试验">6.2.13 整群随机试验</a><a class="toc-l3" href="#6-2-14-历史对照">6.2.14 历史对照</a><a class="toc-l3" href="#6-2-15-入选标准是推广的基础">6.2.15 入选标准是推广的基础</a><a class="toc-l3" href="#6-2-16-首次人体试验">6.2.16 首次人体试验</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补-6-1-为什么表-6-2-的期望方差是-合理的近似">补 6.1　为什么表 6.2 的期望方差是「合理的近似」</a><a class="toc-l3" href="#补-6-2-最小化法的-得分-为什么是那个形式">补 6.2　最小化法的「得分」为什么是那个形式</a><a class="toc-l3" href="#补-6-3-2-75-倍的另一种算法">补 6.3　2.75 倍的另一种算法</a><a class="toc-l3" href="#补-6-4-历史对照-的贝叶斯视角">补 6.4　「历史对照」的贝叶斯视角</a><a class="toc-l2" href="#案例">案例</a><a class="toc-l3" href="#案例-6-1-一个-平衡得很好-的试验">案例 6.1　一个「平衡得很好」的试验</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 6 章　临床试验中为患者分配治疗</h1>
+      <p class="subtitle">安慰剂导入期、分层、最小化法、截断设计与「追随胜者」，以及盲法检验这个反直觉的建议</p>
+    </div>
+
+    <blockquote>
+<p>原书印刷页 77–108（PDF 物理页 95–126），偏移 +18。32 页，含 6 张表、4 张图和一个 4 页的技术附录。</p>
+<p><strong>第二部分从这里开始。</strong> 第一部分是「四种视角」，第二部分是 20 个可争议议题。本章是其中最长的一章——16 个小节，每一个都是一种「分配治疗的方式」，以及它为什么会被提出、又为什么可疑。</p>
+<p>全章的骨架可以用一句话概括：<strong>分配机制解决的是「谁吃哪个药」，但它的后果同时落在效度、效率与伦理三个维度上，而这三维并不总是一致。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>复述「治疗者 vs 科学家」的两难，并说明它在试验进行中如何随知识增长而变化；</li>
+<li>说明随机区组在临床试验中的特殊性（患者不能被「预先聚拢」）；</li>
+<li>解释为什么随机化的两种批评（伦理的、科学的）方向相反；</li>
+<li>复述安慰剂导入期的两个理由，并说明为什么它依赖「他人愚蠢论证」；</li>
+<li>说明 Senn 对安慰剂对照的立场：为什么「加用设计」能解决伦理难题；</li>
+<li><strong>证明</strong>随机化不保证平衡，并说明平衡是效率问题而非效度问题；</li>
+<li>复算表 6.2，说明「期望方差」的用法，以及它与「分层但不建模」的类比；</li>
+<li>区分分层与最小化法，说明最小化法的得分如何计算（表 6.3/6.4）；</li>
+<li>说明 Atkinson 方法为什么在原理上优于经典最小化法；</li>
+<li>说明截断设计与断点回归设计的三个问题，并复算 2.75 倍的效率损失；</li>
+<li>复述表 6.5 的伦理算术，说明为什么断点回归在伦理上也难以胜出；</li>
+<li>复算「追随胜者」的长期比例，并说明它为什么「学到的东西寥寥」；</li>
+<li>说明为什么「让患者猜自己吃了什么」是<strong>错误</strong>的盲法检验；</li>
+<li>说明「混杂因素有无穷多」为什么不构成对随机化的反驳（两个反例）；</li>
+<li>推导整群随机试验的方差公式 (6.1)–(6.3)，并说明它为什么是理解历史对照的正确类比；</li>
+<li>说明为什么「入选标准是推广的基础」是「完全本末倒置的观念」。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机化的作用</td>
+  <td>第 3 讲 3.7 节</td>
+  <td>处理未知混杂的<strong>分布</strong>，不保证平衡。</td>
+</tr>
+<tr>
+  <td>设盲与区组大小</td>
+  <td>第 3 讲 3.8 节</td>
+  <td>区组越大，揭盲后越难猜。</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>第 3 讲 3.9 节</td>
+  <td>用基线解释结局变异，提高效率。</td>
+</tr>
+<tr>
+  <td>反事实</td>
+  <td>第 3 讲 3.2 节</td>
+  <td>效应 = 发生了什么 − 本会发生什么。</td>
+</tr>
+<tr>
+  <td>置信区间与检验</td>
+  <td>第 4 讲 4.9 节</td>
+  <td>区间与检验是对偶的。</td>
+</tr>
+<tr>
+  <td>试验生命周期</td>
+  <td>第 5 讲 5.8 节</td>
+  <td>随机化在方案阶段就要定下来。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本章需要一点线性代数</strong>（$(X'X)^{-1}$）和一点方差运算。其余都是论证。</p>
+<hr />
+<h2 id="6-1-背景-治疗者与科学家的两难">6.1 背景：治疗者与科学家的两难</h2>
+<h3 id="6-1-1-两拨人不是同一拨人">6.1.1 两拨人不是同一拨人</h3>
+<p>Senn 开篇点明一个常被忽略的事实：</p>
+<blockquote>
+<p>临床试验的目的在于增进我们对治疗的认识，好让<strong>日后的患者</strong>得到好处。然而实际招募进临床试验的患者<strong>并不是为这个缘故才来的</strong>。他们指望医生用<strong>眼下最好的疗法</strong>为自己治。</p>
+</blockquote>
+<p><strong>这两句话把整个第二部分的伦理张力摆出来了</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>角色</th>
+  <th>服务对象</th>
+  <th>时间取向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>作为治疗者的医生</td>
+  <td>眼前这个患者</td>
+  <td>现在</td>
+</tr>
+<tr>
+  <td>作为科学家的医生</td>
+  <td>未来的患者群体</td>
+  <td>将来</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 没有把这说成「冲突不可调和」</strong>，而是指出它<strong>随知识增长而变化</strong>：</p>
+<blockquote>
+<p>试验开始时并不被认为有悖患者利益的一种选择，到计划终点之时或在此之前已变得不可接受。</p>
+</blockquote>
+<p><strong>这就是数据监查委员会（DMC）存在的理由</strong>（第 5 讲 5.15.1 节、第 19 章）：如果中期数据已经显示某组明显更好，继续随机化就变成了伦理问题。</p>
+<h3 id="6-1-2-病情轻重带来的第二个分歧">6.1.2 病情轻重带来的第二个分歧</h3>
+<blockquote>
+<p>作为治疗者，会觉得把<strong>更多病情重的患者分到试验治疗</strong>上去，理由或许更充分……作为科学家，却会担心分到不同治疗组的患者<strong>彼此有别</strong>，会使各治疗之间的比较站不住脚。</p>
+</blockquote>
+<p><strong>注意这里的对称性</strong>：</p>
+<ul>
+<li>治疗者想让<strong>最需要的人</strong>拿到新药；</li>
+<li>科学家想让<strong>两组可比</strong>。</li>
+</ul>
+<p><strong>这两个目标在「按病情分配」这一点上直接冲突</strong>——而按病情分配恰恰是 6.2.7 节「截断设计」的出发点。</p>
+<h3 id="6-1-3-随机区组的农业起源">6.1.3 随机区组的农业起源</h3>
+<p>Senn 讲了 Fisher 在 Rothamsted 的故事：</p>
+<blockquote>
+<p>农业上开展试验，要把田地划分成小区。有时整片地存在某种肥力梯度……这种情况下有时采用的设计，是把小区归成<strong>肥力大致相等的区组</strong>。</p>
+</blockquote>
+<p><strong>但临床试验不能照搬</strong>：</p>
+<blockquote>
+<p>可是在临床试验中，患者<strong>无法在试验开始前被聚集拢来</strong>、按预后因素分成相近的组；他们只能按各自前来的样子加以处理。</p>
+</blockquote>
+<p><strong>这是全章反复出现的约束</strong>：<strong>患者是一个一个来的</strong>。任何「先把人配好再分组」的设计都不可行。</p>
+<p><strong>区组随机化的做法</strong>：</p>
+<blockquote>
+<p>要给予两种治疗，活性药（V）与安慰剂（P），并选定区组大小为六，那么每六名患者中随机分配三人到 V、三人到 P。做法可以是：对任一区组，从 $6!/(3!3!) = 20$ 种 V 与 P 的可能顺序中随机取一种。</p>
+</blockquote>
+<p><strong><code>code/chapter-06.R</code> 第 1 节复算了这个数</strong>：</p>
+<pre><code>区组大小 4（2 个 A、2 个 B）：4!/(2!2!) = 6 种序列
+区组大小 6（3 个 V、3 个 P）：6!/(3!3!) = 20 种序列
+区组大小为 4 的全部序列： AABB  ABAB  ABBA  BAAB  BABA  BBAA
+</code></pre>
+<p><strong>表 6.1 用的正是区组大小 4</strong>：BAAB、ABAB、BAAB 三个区组，每个都在 6 种序列里。</p>
+<h3 id="6-1-4-两种批评方向相反">6.1.4 两种批评方向相反</h3>
+<p><strong>这是本章最漂亮的一句观察</strong>：</p>
+<blockquote>
+<p>颇具讽刺意味的是，这两种批评所朝的方向<strong>并不相同</strong>。从伦理上批评随机化的人希望治疗组之间的差异<strong>比随机化所能产生的更大</strong>，而从科学上批评随机化的人却希望它们<strong>更为相近</strong>。</p>
+</blockquote>
+<p><strong>展开</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>批评者</th>
+  <th>想要什么</th>
+  <th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>伦理批评者</td>
+  <td>组间差异<strong>更大</strong></td>
+  <td>想让病重的人拿到新药</td>
+</tr>
+<tr>
+  <td>科学批评者</td>
+  <td>组间差异<strong>更小</strong></td>
+  <td>想让比较更精确</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的言外之意</strong>：这两拨人不可能同时被满足。<strong>随机化恰好是两者之间的一个平衡点</strong>——它既不让治疗者按病情挑人，也不保证完美平衡。</p>
+<hr />
+<h2 id="6-2-议题">6.2 议题</h2>
+<h3 id="6-2-1-安慰剂导入期">6.2.1 安慰剂导入期</h3>
+<p><strong>做法</strong>：正式试验开始前，所有患者先吃一段时间的安慰剂。</p>
+<p><strong>两个理由</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>理由</th>
+  <th>内容</th>
+  <th>Senn 的评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>筛选依从性</td>
+  <td>看谁按时吃药，只留依从性好的人</td>
+  <td>效果有限，未必提高效率</td>
+</tr>
+<tr>
+  <td>「干净的比较」</td>
+  <td>洗掉此前的治疗</td>
+  <td><strong>更成问题</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>对第一个理由的证据</strong>：</p>
+<blockquote>
+<p>有利的一面是：经过筛选、因而最终被随机分配到治疗的患者，其依从性会高于平均水平。这类导入期的不利之处在于，它们<strong>对患者在试验本身中的依从性预测得并不好</strong>。此外，尽管被随机分配到治疗的患者人数可能较少，<strong>每位被随机化的患者接受考察的总时间却会拉长</strong>，而且一开始就得筛选更多的患者。简言之，<strong>设有导入期未必就能提高试验的效率</strong>。</p>
+</blockquote>
+<p><strong>这是一个纯粹的效率计算</strong>：多筛掉的人 + 多花的时间 vs 少掉的脱落。<strong>结论是不一定划算。</strong></p>
+<h4 id="伦理问题-为什么导入期不能像安慰剂对照那样坦白">伦理问题：为什么导入期不能像安慰剂对照那样坦白</h4>
+<p><strong>Senn 先给了一个对照</strong>：安慰剂<strong>对照</strong>不妨碍知情同意。</p>
+<blockquote>
+<p>医生可以对患者说：「您若同意参加这项试验，就有一半机会接受正在研究的新治疗，也有一半机会接受一种无活性的治疗。」</p>
+</blockquote>
+<p><strong>这句话是诚实的</strong>：它明确说了「一半机会」和「无活性」。</p>
+<p><strong>但导入期不行</strong>：</p>
+<blockquote>
+<p>可是在导入期给安慰剂，就<strong>不可能奉行这样坦率的办法</strong>，因为导入期的要害恰恰在于<strong>所有患者都会接受它</strong>。</p>
+</blockquote>
+<p><strong>为什么「所有患者都接受」就破坏了坦白</strong>：因为如果医生说「头两周先给您一种惰性物质，用来核查您的依从性」，患者会立刻意识到<strong>这两周自己没在治病</strong>——而这正是设计者不想让患者知道的事（否则依从性数据就不真实了）。</p>
+<p><strong>Senn 的判决</strong>：</p>
+<blockquote>
+<p>而就算真这么说，他们自己大概也<strong>不大相信这样做在这方面有多大用处</strong>。更进一步，且不说其中欺骗所引发的伦理问题——试验者们在刊物上对此是<strong>欣然承认</strong>的——这一手段的效力无论如何都得依赖我所说的「<strong>他人愚蠢论证</strong>」：<strong>试验者是聪明的</strong>，知道好的试验该有安慰剂导入期；<strong>患者是愚蠢的</strong>，不知道。</p>
+</blockquote>
+<p><strong>「他人愚蠢论证」（argument from the stupidity of others）是本章最有杀伤力的词组。</strong> 它的结构是：</p>
+<ol>
+<li>这个设计有效，前提是患者不知道自己在吃安慰剂；</li>
+<li>患者不知道，前提是他们没被告知；</li>
+<li>没被告知，前提是他们不会想到问。</li>
+</ol>
+<p><strong>只要患者和试验者一样聪明，这个设计就失效了。</strong> 这就是「依赖他人愚蠢」。</p>
+<h4 id="两个替代方案">两个替代方案</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>替代</th>
+  <th>做法</th>
+  <th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>阳性导入期</td>
+  <td>所有患者都给<strong>活性药</strong></td>
+  <td>常规（稳态效应）</td>
+</tr>
+<tr>
+  <td>洗脱期</td>
+  <td>所有患者<strong>都不给药</strong></td>
+  <td>研究起效过程时</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么阳性导入期通常没问题</strong>：</p>
+<blockquote>
+<p>临床试验的通常目的就是研究治疗的<strong>稳态效应</strong>，就这一目的而言，导入期用了什么治疗<strong>关系不大</strong>：等到该药真正被考察时，它早已<strong>消退了</strong>。</p>
+</blockquote>
+<p><strong>什么时候不行</strong>：快速进展的急性病（如感染）。<strong>但导入期本来就不适用于这类疾病</strong>——这一点 Senn 说得干脆。</p>
+<h4 id="可推广性">可推广性</h4>
+<blockquote>
+<p>导入期的又一个问题是，它可能损害结果的可推广性。</p>
+</blockquote>
+<p><strong>Senn 的反驳</strong>：</p>
+<blockquote>
+<p>正如我已论证过的，临床试验中的患者<strong>本就不该被看作某个目标人群的代表性样本</strong>，所以这是一个有争议的问题。</p>
+</blockquote>
+<p><strong>但他补了一句现实的提醒</strong>：</p>
+<blockquote>
+<p>倘若疗效证明是靠某种繁复的筛查策略才取得的，那么监管方随后要求这一点在<strong>药品的说明书与营销中体现出来</strong>，申办方就很难称意外了。</p>
+</blockquote>
+<p><strong>这是「可推广性」的实际后果</strong>：不是统计问题，是<strong>标签问题</strong>。</p>
+<h4 id="suissa-的变体">Suissa 的变体</h4>
+<blockquote>
+<p>Suissa 还考虑过比较两种活性治疗的情形：其中一种用于导入期，<strong>未应答的患者被筛除</strong>。</p>
+</blockquote>
+<p><strong>问题</strong>：</p>
+<blockquote>
+<p>这会倾向于选出那些<strong>对导入期所给治疗有应答</strong>的患者，而所研究的另一种治疗却<strong>没有相应的选择性</strong>。</p>
+</blockquote>
+<p><strong>但有一个例外</strong>：</p>
+<blockquote>
+<p>可以说，检验「两种治疗的效应<strong>完全相同</strong>」这一严格原假设<strong>仍然有效</strong>，因为若确实如此，用一种药筛查与用另一种药筛出的<strong>正是同一批患者</strong>。</p>
+</blockquote>
+<p><strong>这个论证很精妙</strong>：在严格原假设下，两种药等价，所以「用 A 筛」和「用 B 筛」选出的总体相同。<strong>但一旦要估计效应大小或做非劣效性检验，这个性质就没了。</strong></p>
+<h3 id="6-2-2-安慰剂作为对照">6.2.2 安慰剂作为对照</h3>
+<h4 id="净效应与间接比较">净效应与间接比较</h4>
+<blockquote>
+<p>一种辩护理由是，这样便能测出<strong>净的治疗效应</strong>（即治疗的差异），而这种差异无论如何都容许我们在不同治疗之间就特定的药物效应作出<strong>有效的间接比较</strong>。</p>
+</blockquote>
+<p><strong>关键条件</strong>：</p>
+<blockquote>
+<p>只要效应是<strong>可加的</strong>，即使安慰剂在不同情形下有不同效应，这种比较也是有效的。</p>
+</blockquote>
+<p><strong>「可加」是第 8 章的主题</strong>，这里先埋下伏笔：如果 A 相对安慰剂的效应是 $+3$，B 相对安慰剂是 $+2$，那么 A 相对 B 是 $+1$——<strong>但这要求「安慰剂效应」在两个试验里相同，或者至少差值可加</strong>。</p>
+<h4 id="senn-的伦理立场">Senn 的伦理立场</h4>
+<p><strong>这是全章最明确的作者观点</strong>：</p>
+<blockquote>
+<p>我的观点是，必须区分两类疾病：一类是<strong>慢性病</strong>，患者在治疗过程中可能尝试多种治疗，其间也不时什么治疗都不做；另一类是<strong>危及生命的严重疾病</strong>，情况并非如此，治疗选择上的效应差异在<strong>可观的程度上不可逆转</strong>。对这类疾病，<strong>只要有有效的治疗就必须提供</strong>。我还要进一步说，对这类疾病，<strong>即使指望新疗法更好，通常也不能把有效治疗扣住不给患者</strong>。</p>
+</blockquote>
+<p><strong>这个立场的推论</strong>：</p>
+<blockquote>
+<p>这意味着<strong>所有患者都必须把有效治疗当作背景治疗来接受</strong>。于是试验治疗只能作为<strong>加用治疗</strong>（add-on），而就这一目的而言，<strong>安慰剂加用确实可以充作对照</strong>。</p>
+</blockquote>
+<p><strong>这就是「加用设计」（add-on design）的伦理辩护</strong>：不是「用安慰剂替代有效治疗」，而是「在有效治疗之上加安慰剂」。</p>
+<h4 id="纯粹的比较是个神话">「纯粹的比较是个神话」</h4>
+<blockquote>
+<p>有人或会说这种比较并不纯粹，但<strong>纯粹的比较不过是个神话</strong>。有营养的食物、洁净的水和新鲜的空气，对人的健康无一不可缺，也恰恰是<strong>最有效的治疗手段</strong>。</p>
+</blockquote>
+<p><strong>这个论证的结构</strong>：</p>
+<ol>
+<li>任何试验都有背景治疗（食物、水、空气、护理）；</li>
+<li>所以「纯粹」从来不存在；</li>
+<li>那么「在标准治疗之上加安慰剂」并不比「在食物和水之上加安慰剂」更不纯粹。</li>
+</ol>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>一旦明白了这一点，就会发现<strong>安慰剂的天地比人们以为的更宽</strong>，而对它的伦理反对也<strong>不像人们以为的那么严重</strong>。</p>
+</blockquote>
+<p><strong>这是作者观点，不是共识。</strong> 反方立场是：标准治疗与食物、水不同，它是<strong>已经被证明有效的医疗干预</strong>，扣留它有独立的伦理分量。</p>
+<h3 id="6-2-3-随机化与平衡">6.2.3 随机化与平衡</h3>
+<p><strong>这一节是全章的技术核心，也是第 3 讲 3.7 节的深化。</strong></p>
+<h4 id="一个错误的宣称">一个错误的宣称</h4>
+<blockquote>
+<p>关于随机化，人们有时会给出一项<strong>错误的宣称</strong>，说它能让两组患者的特征保持平衡。</p>
+</blockquote>
+<p><strong>为什么错</strong>：</p>
+<blockquote>
+<p>随机化甚至<strong>不能保证</strong>治疗组与对照组的<strong>例数相等</strong>。</p>
+</blockquote>
+<p><strong>正确的说法</strong>：</p>
+<blockquote>
+<p>随机化是一种分配机制，它在<strong>任何预后因素上都没有偏袒某一组的倾向</strong>。</p>
+</blockquote>
+<p><strong>注意这两个说法的区别</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>说法</th>
+  <th>内容</th>
+  <th>真假</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机化<strong>保证</strong>平衡</td>
+  <td>两组在每个因素上都一样</td>
+  <td><strong>假</strong></td>
+</tr>
+<tr>
+  <td>随机化<strong>不偏袒</strong></td>
+  <td>每个因素上，哪组占优是随机的</td>
+  <td><strong>真</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="血压试验的论证">血压试验的论证</h4>
+<p><strong>Senn 用一个人为简化的例子把问题摆清楚</strong>：</p>
+<p>设总人数 100，活性药组比例 $p$，安慰剂组 $1-p$。</p>
+<p><strong>先看一个「愚蠢的统计量」</strong>：两组血压的<strong>总和</strong>。</p>
+<blockquote>
+<p>除非 $p = 1-p = 1/2$，否则即便活性药不起作用，我们也不会指望活性药组的血压总和与安慰剂组相同。</p>
+</blockquote>
+<p><strong>所以没人用总和。</strong> 大家用<strong>均值</strong>。</p>
+<blockquote>
+<p>这样的比较<strong>即便两组例数不等也是有效的</strong>。</p>
+</blockquote>
+<p><strong>设均值差为 $t$。</strong></p>
+<h4 id="效度-vs-效率">效度 vs 效率</h4>
+<p><strong>这是本节最重要的一段</strong>：</p>
+<blockquote>
+<p>用 $t$ 来比较活性药与安慰剂的效应，无论两组是 25 例对 75 例，还是 40:60，或 50:50……<strong>当然都能给出有效的比较</strong>；但这类比较所<strong>提供的信息在各情形下并不相同</strong>。这在 $t$ 的方差上得到反映：该方差实际上与<strong>两个样本量倒数之和</strong>成正比。</p>
+</blockquote>
+<p><strong>算一下</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>划分</th>
+  <th>方差（比例常数）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>25 : 75</td>
+  <td>$1/25 + 1/75 = 0.0533$</td>
+</tr>
+<tr>
+  <td>40 : 60</td>
+  <td>$1/40 + 1/60 = 0.0417$</td>
+</tr>
+<tr>
+  <td>50 : 50</td>
+  <td>$1/50 + 1/50 = 0.04$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p><strong>平衡时方差更低，但没有人否认两种情形下的比较都是有效的。</strong></p>
+</blockquote>
+<p><strong>这就是「平衡是效率问题，不是效度问题」的完整证明。</strong></p>
+<h4 id="表-6-2-不知道划分时怎么办">表 6.2：不知道划分时怎么办</h4>
+<p><strong>Senn 提了一个思想实验</strong>：</p>
+<blockquote>
+<p>现在假设我们<strong>并不知道</strong>某项试验的划分是什么。</p>
+</blockquote>
+<p><strong>这在实践中不现实</strong>（你总得知道每组多少人才能算均值），<strong>但它是理解随机化的钥匙</strong>。</p>
+<p><strong>如果只知道「患者按等概率随机分配到两组」，那么每种划分有一个概率。</strong> 表 6.2 算了 10 例试验的全部情形。</p>
+<p><strong><code>code/chapter-06.R</code> 第 2 节复算</strong>（实际运行输出）：</p>
+<pre><code>有效分配总数 = 2^10 - 2 = 1022
+
+ split     prob    var    prod
+   1:9 0.009785 1.1111 0.01087
+   2:8 0.044031 0.6250 0.02752
+   3:7 0.117417 0.4762 0.05591
+   4:6 0.205479 0.4167 0.08562
+   5:5 0.246575 0.4000 0.09863
+   6:4 0.205479 0.4167 0.08562
+   7:3 0.117417 0.4762 0.05591
+   8:2 0.044031 0.6250 0.02752
+   9:1 0.009785 1.1111 0.01087
+
+期望方差 = 0.458472（原书印 0.46，是各乘积四舍五入后再相加的结果）
+最小方差（5:5）= 0.4000
+最大方差（1:9）= 1.1111
+期望方差 / 最小方差 = 1.1462
+
+极端划分（1:9、2:8、8:2、9:1）合计占 10.76% 的分配
+</code></pre>
+<p><strong>与原书逐格一致</strong>（0.0098 / 0.0440 / 0.1174 / 0.2055 / 0.2466 …，期望方差 0.46）。</p>
+<p><strong>Senn 对期望方差的三点评论</strong>：</p>
+<blockquote>
+<p>(i) 它比最小值 0.4 要大上一些。
+(ii) 不过，除了最极端的划分……它对<strong>全部方差都给出了合理的近似</strong>；这些情形合计占所有随机化分配的 <strong>11%</strong>。
+(iii) 无论这一单项度量有怎样不足之处，<strong>要想找到一个不必知道例数的实际划分、却能令人信服地更优的真实方差度量，实在难以想象</strong>。</p>
+</blockquote>
+<p><strong>第 (iii) 点是关键</strong>：在「不知道划分」的前提下，<strong>期望方差就是你能做的最好估计</strong>。</p>
+<h4 id="最重要的类比-分层但不建模">最重要的类比：分层但不建模</h4>
+<p><strong>Senn 用一段话把「平衡」和「分析模型」连了起来</strong>：</p>
+<blockquote>
+<p>一旦知道了真实的划分，<strong>没有人会提议使用这个平均度量</strong>。例如，若划分实际上是 5:5，我们会觉得用 0.46 这个平均方差，而不用给定的 0.4，相当古怪。然而，<strong>那些坚持按某个协变量因素（如患者性别）为试验配平、却在所用分析模型中不承认该因素的试验者，做的正是与此颇为类似的事</strong>。</p>
+</blockquote>
+<p><strong>这个类比的精确内容</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>你知道什么</th>
+  <th>你用了什么</th>
+  <th>是否合理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>知道划分是 5:5</td>
+  <td>实际划分</td>
+  <td>平均方差 0.46</td>
+  <td><strong>古怪</strong>（应该用 0.4）</td>
+</tr>
+<tr>
+  <td>按性别配平了</td>
+  <td>实际平衡了</td>
+  <td>不把性别放进模型</td>
+  <td><strong>同样古怪</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么「同样古怪」</strong>：因为你<strong>强行制造了平衡</strong>，却在分析时<strong>假装没有</strong>。结果是：方差估计里包含了本已被你消除的变异，<strong>效率被低估</strong>（或者说，标准误被高估）。</p>
+<h4 id="fisher-的立场">Fisher 的立场</h4>
+<p><strong>这是本章对 Fisher 最重要的一段澄清</strong>：</p>
+<blockquote>
+<p>R.A. Fisher，把随机化引入实验设计的人，在这一手段上<strong>遭到歪曲（或者说是被误解）</strong>。他<strong>并不反对</strong>在可行时针对给定因素把实验配平。他坚持的只是：<strong>既然平衡移除了这些因素对治疗估计量的影响，那么它们对治疗估计量之方差估计的影响也必须一并移除</strong>。</p>
+</blockquote>
+<p><strong>换句话说</strong>：</p>
+<blockquote>
+<p><strong>要点在于自始至终前后一致地移除各因素的效应。</strong></p>
+</blockquote>
+<p><strong>而 Fisher 发展协方差分析正是为了这个目的</strong>（与 A.L. Bailey 共享发明之功）。</p>
+<p><strong>这段话解决了一个常见误解</strong>：「Fisher 反对分层」是错的。<strong>Fisher 反对的是「分层但不建模」。</strong></p>
+<h4 id="平衡是效率-不是效度">平衡是效率，不是效度</h4>
+<blockquote>
+<p>平衡本质上是<strong>效率</strong>问题，不是<strong>效度</strong>问题。随机化是在<strong>效率相等（或大致相等）的实验之间作出选择</strong>的一种方式。通常没有什么理由拒绝以随机方式来作这一选择。<strong>在此情形下，若申办方拒绝随机化，监管方便完全有理由起疑。</strong></p>
+</blockquote>
+<p><strong>最后一句是制度性的</strong>：随机化的价值不只在于统计，还在于<strong>它让监管方可以相信申办方没有挑人</strong>。</p>
+<h3 id="6-2-4-分层">6.2.4 分层</h3>
+<p><strong>分层的做法</strong>：</p>
+<blockquote>
+<p>若想按性别配平例数，我们可以维持<strong>两张随机化清单</strong>，一张用于女性，一张用于男性。</p>
+</blockquote>
+<p><strong>分层有不利之处吗</strong>：</p>
+<blockquote>
+<p>从推断的观点看，分层<strong>几乎没有不利之处</strong>。若某个给定因素被视作预后因素，因而（这也理应如此）该因素要被纳入分析模型，那么该分析将会<strong>更有效</strong>，只要该因素的各水平在治疗组间均匀分布。</p>
+</blockquote>
+<p><strong>注意括号里的条件</strong>：</p>
+<blockquote>
+<p>这并不要求，例如，试验中男性与女性人数相等，<strong>只要求男性在治疗组与对照组之间平分，女性同样如此</strong>。</p>
+</blockquote>
+<p><strong>这是分层的精确含义</strong>：不是「样本里男女各半」，是「男女各自在两组间平分」。</p>
+<h4 id="三个实际问题">三个实际问题</h4>
+<p><strong>问题一：连续变量要变成分类变量。</strong></p>
+<blockquote>
+<p>一个简单的做法似乎是利用分布的<strong>分位数</strong>……最简单的是用<strong>中位数</strong>，从而可以创建两个（频数）相等的层。然而，由于患者是<strong>陆续招募</strong>的，已招募患者的中位数要等到<strong>招募全部完成</strong>才会知道。</p>
+</blockquote>
+<p><strong>所以只能用「预测的分位数」</strong>——而这本身就是一个猜测。</p>
+<p><strong>Senn 举了年龄的例子，并说了一段很有意思的话</strong>：</p>
+<blockquote>
+<p>我有时会遇到统计学家费力地想要调和两种颇为不同的随机化理念。一种是<strong>尊重设计</strong>，例如，若设计按五个年龄组分了层，年龄就在模型中作为具有五个水平的因素纳入。另一种则是<strong>承认这本来就是给这类变量建模的愚蠢方式</strong>，并琢磨是否该用某种更灵活的技术，如<strong>样条</strong>或<strong>分数多项式</strong>。</p>
+</blockquote>
+<p><strong>「尊重设计」vs「正确建模」——这两个理念在实践中经常打架。</strong></p>
+<p><strong>Senn 的调和方案</strong>：</p>
+<blockquote>
+<p>当然，牺牲一些自由度，<strong>两样都做成也未尝不可</strong>，只是许多人会认为这属于<strong>往布丁上多打蛋</strong>（over-egging the pudding）、过分加码了。</p>
+</blockquote>
+<p><strong>问题二：组合数爆炸。</strong></p>
+<blockquote>
+<p>给定五个二元协变量就有 $2^5 = 32$ 种交叉分类。其中一些可能对应<strong>空单元格</strong>。</p>
+</blockquote>
+<p><strong>Senn 说空单元格不是问题</strong>：</p>
+<blockquote>
+<p>事实上，这不算问题，因为<strong>没有纳入的东西无须均衡</strong>。</p>
+</blockquote>
+<p><strong>但更根本的问题是</strong>：</p>
+<blockquote>
+<p>单纯为不同的层使用<strong>不同的随机化名单</strong>，除了随机化本身所提供的均衡之外，<strong>对均衡毫无助益</strong>；果真如此，就<strong>根本不需要分层了</strong>。</p>
+</blockquote>
+<p><strong>这句话很尖锐</strong>：分层要真正起作用，必须配合<strong>区组</strong>（在每个层内做区组随机化）。只分名单不区组，等于什么都没做。</p>
+<h4 id="分层分析-vs-ancova">分层分析 vs ANCOVA</h4>
+<p><strong>Senn 给了一个精确的对比</strong>：三个二元协变量 A、B、C，八个层。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>参数个数</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>拟合「层」这个因素</td>
+  <td>8 个水平，<strong>7 个自由度</strong></td>
+  <td>完全饱和</td>
+</tr>
+<tr>
+  <td>拟合主效应 + 交互</td>
+  <td>3 + 3 + 1 = <strong>7 个自由度</strong></td>
+  <td>等价</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两者数学上等价。</strong> 但：</p>
+<blockquote>
+<p>然而，许多统计学家会认为<strong>交互作用大概解释力甚微</strong>，不值得放进模型。这样一来，为了均衡八个东西而不是三个去分层，似乎就做了<strong>高效分析所不需要的事情</strong>。</p>
+</blockquote>
+<p><strong>这是对分层的实质批评</strong>：分层逼你按「层」处理，而分析上你可能只想按「主效应」处理。<strong>两者不一致时，效率会损失。</strong></p>
+<h3 id="6-2-5-最小化法">6.2.5 最小化法</h3>
+<h4 id="冷冻-解冻-理论">「冷冻—解冻」理论</h4>
+<p><strong>Senn 的讽刺</strong>：</p>
+<blockquote>
+<p>随机化的一些批评者（那些<strong>从未真正筹划过任何试验的人</strong>）似乎笃信一种临床试验的「<strong>冷冻—解冻</strong>」理论：患者可以先冷藏起来，等试验准备就绪时再解冻启用。</p>
+</blockquote>
+<p><strong>这个讽刺针对的是</strong>：任何「先把患者配好对再分组」的想法，都预设了患者可以<strong>等待</strong>。</p>
+<p><strong>现实是</strong>：</p>
+<blockquote>
+<p>患者需要治疗，且须在他们就诊时<strong>立即开始</strong>。</p>
+</blockquote>
+<h4 id="做法">做法</h4>
+<blockquote>
+<p>另一种做法是给下一名患者指定治疗组，使<strong>不均衡度</strong>按某种反映因素当前分布的<strong>评分</strong>达到最小。</p>
+</blockquote>
+<p><strong>提出者</strong>：Taves (1974)、Pocock &amp; Simon (1975)。</p>
+<h4 id="表-6-3-与-6-4-例-6-1">表 6.3 与 6.4：例 6.1</h4>
+<p><strong>背景</strong>：哮喘、长效 β-受体激动剂 vs 安慰剂，按<strong>性别</strong>与<strong>是否合并使用类固醇</strong>均衡。已入组 60 人。</p>
+<p><strong>表 6.3</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>β-激动剂 (A)</th>
+  <th>安慰剂 (B)</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>男 (M)</td>
+  <td>16</td>
+  <td>14</td>
+  <td>30</td>
+</tr>
+<tr>
+  <td>女 (F)</td>
+  <td>14</td>
+  <td>16</td>
+  <td>30</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td>30</td>
+  <td>30</td>
+  <td>60</td>
+</tr>
+<tr>
+  <td>用类固醇 (S)</td>
+  <td>20</td>
+  <td>19</td>
+  <td>39</td>
+</tr>
+<tr>
+  <td>不用 (N)</td>
+  <td>10</td>
+  <td>11</td>
+  <td>21</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td>30</td>
+  <td>30</td>
+  <td>60</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表 6.4 的算法</strong>：第 61 名患者是 MS、MN、FS、FN 之一。<strong>忽略交叉分类，逐个因素相加</strong>。</p>
+<p><strong><code>code/chapter-06.R</code> 第 3 节复算</strong>（实际运行输出）：</p>
+<pre><code>表 6.4：第 61 名患者的得分（beta 合计 - 安慰剂合计）
+  类型 beta     安慰剂 差值   分到
+  MS   36       33       3        安慰剂
+  MN   26       25       1        安慰剂
+  FS   34       35       -1       beta-激动剂
+  FN   24       27       -3       beta-激动剂
+</code></pre>
+<p><strong>与原书表 6.4 逐格一致</strong>（beta 行 36/26/34/24，安慰剂行 33/25/35/27）。</p>
+<p><strong>规则</strong>：<strong>分到得分更低的那一组</strong>。</p>
+<p><strong>为什么</strong>：得分是「该类型患者在两组中的边际计数之和」。<strong>谁小就把下一位给谁</strong>，从而把两组的边际计数拉平。</p>
+<h4 id="连续协变量">连续协变量</h4>
+<blockquote>
+<p>对于连续型协变量……可以采用某种<strong>预先设定的二分化</strong>处理。或者，也可以使用（比如说）<strong>迄今的中位数值</strong>，看每组中小于或大于该值的人数。</p>
+</blockquote>
+<p><strong>注意「迄今的中位数」</strong>：这是<strong>动态</strong>的，随着入组进行而变化。<strong>这与分层要求的「预先固定分层」不同。</strong></p>
+<h4 id="平局怎么办">平局怎么办</h4>
+<blockquote>
+<p>最小化程序通常以<strong>随机分配第一名患者</strong>开始。在其后最小化的进程中，若各组得分<strong>持平</strong>，就必须有某种替代的处理办法……更常见的做法大概是<strong>事先准备一张随机化名单</strong>来处理这类情形。</p>
+</blockquote>
+<h4 id="效率的上限">效率的上限</h4>
+<p><strong>Senn 给了一个可以算的量</strong>：</p>
+<blockquote>
+<p>考虑将拟合一个<strong>连续型协变量</strong>的情形，并把<strong>完全均衡试验的方差取为 1</strong>，则可以证明，两个治疗组人数均为 $n$ 的<strong>随机化试验的期望方差为</strong></p>
+</blockquote>
+<div class="formula">$$
+1 + \frac{1}{2n-4} \tag{6.4}
+$$</div>
+<p><strong><code>code/chapter-06.R</code> 第 4 节复算</strong>（实际运行输出）：</p>
+<pre><code>  n      E[A2]        相对损失
+  3      1.5000       50.00       %
+  4      1.2500       25.00       %
+  5      1.1667       16.67       %
+  6      1.1250       12.50       %
+  8      1.0833       8.33        %
+  10     1.0625       6.25        %
+  15     1.0385       3.85        %
+  20     1.0278       2.78        %
+</code></pre>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>可以看到，随着样本量增大，最小化法试验在这方面的优势<strong>迅速减小</strong>。</p>
+</blockquote>
+<p><strong>$n = 3$ 时是 1.5 倍（图 6.1 的第一个点），$n = 20$ 时只差 2.8%。</strong> 一个 200 人的试验（每组 100），这个优势不到 0.5%。</p>
+<p><strong>附录 6.A.2 给了这个式子的来源</strong>：</p>
+<blockquote>
+<p>对于正态分布的基线，$\mathrm{MSB}/\mathrm{MSW}$ 是自由度为 $1$ 与 $2n-2$ 的 $F$ 变量。由于分母自由度为 $\omega$ 的 $F$ 变量的均值是 $\omega/(\omega-2)$，此处的均值为 $(2n-2)/(2n-4)$。</p>
+</blockquote>
+<p><strong>所以</strong>：</p>
+<div class="formula">$$
+E[A_2] = 1 + \frac{1}{2n-4} = \frac{2n-3}{2n-4}
+$$</div>
+<p><strong>这是一条标准的 $F$ 分布性质</strong>，不是近似。</p>
+<h4 id="图-6-2-分配方案数">图 6.2：分配方案数</h4>
+<p><strong>Senn 区分了三种「平衡人数」的做法</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>方案数</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>目的性分配</td>
+  <td>2</td>
+  <td>ABBAABBA… 或 BAABBAAB…</td>
+</tr>
+<tr>
+  <td>区组大小为 2 的随机化</td>
+  <td>$2^n$</td>
+  <td>每两人一组随机</td>
+</tr>
+<tr>
+  <td>全部等人数方案</td>
+  <td>$\binom{2n}{n}$</td>
+  <td>不做任何限制</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>code/chapter-06.R</code> 第 5 节复算</strong>（实际运行输出）：</p>
+<pre><code>  n    随机化 C(2n,n) 区组2 2^n    目的性 2
+  1    2              2              2
+  2    6              4              2
+  3    20             8              2
+  4    70             16             2
+  5    252            32             2
+  6    924            64             2
+  7    3432           128            2
+  8    12870          256            2
+  9    48620          512            2
+  10   184756         1024           2
+</code></pre>
+<p><strong>原书图 6.2 的纵轴是对数尺度</strong>，$n = 10$ 时红方块（随机化）接近 $2\times10^5$，蓝菱形（区组 2）在 $10^3$。</p>
+<p><strong>Senn 的论点</strong>：</p>
+<blockquote>
+<p>这两个数目都<strong>不及</strong>允许人数均等平衡的全部分配方案数 $(2n)!/(n!n!)$ 大，并且这两种做法例如都会<strong>武断地排除 AAABBBBA 这类同样满足人数均衡要求的方案</strong>。</p>
+</blockquote>
+<p><strong>所以「区组随机化」也是一种限制。</strong> 问题不是「有没有限制」，是「<strong>这种限制值不值得</strong>」。</p>
+<h4 id="最小化法的争议">最小化法的争议</h4>
+<p><strong>支持方</strong>（Buyse &amp; McEntegart 2004、Taves 2012）：平衡更好，分析更有效。</p>
+<p><strong>反对方</strong>（Senn 2004a、Senn et al. 2010、Day et al. 2005）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>可操纵</strong></td>
+  <td>开放试验中，跟踪已分配患者就能推算下一位去哪组</td>
+</tr>
+<tr>
+  <td><strong>可预测</strong></td>
+  <td>若程序指示试验组，研究者可能<strong>不招募</strong>预后差的患者，等下一位</td>
+</tr>
+<tr>
+  <td><strong>盲法保护减弱</strong></td>
+  <td>「治疗分配的可能性较为贫乏」</td>
+</tr>
+<tr>
+  <td><strong>推断基础丧失</strong></td>
+  <td>随机化检验与非参数检验失去理论依据</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「可操纵」的具体场景</strong>：</p>
+<blockquote>
+<p>假设此时程序指示的是试验组。那么，若研究者认为该患者<strong>预后不良</strong>，就可能被诱惑而<strong>不招募</strong>这位患者，等下一位患者前来就诊再说。</p>
+</blockquote>
+<p><strong>这是选择偏倚的经典形式</strong>：不是「把差的患者分到安慰剂」，而是「<strong>在知道下一位会去哪组时，决定招不招</strong>」。</p>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>这些究竟构成最小化法设计的<strong>真实缺点还是想象出来的缺点</strong>，历来存疑。但同样有争议的是，<strong>与随机化相比，最小化法是否带来任何真正的好处</strong>……于是，我们便有了一个<strong>确实悬而未决的议题</strong>的实例。</p>
+</blockquote>
+<p><strong>「悬而未决」是 Senn 少见的表态</strong>——多数时候他会给出明确立场。<strong>这里他不给。</strong></p>
+<h3 id="6-2-6-最小化法的更优替代">6.2.6 最小化法的更优替代</h3>
+<h4 id="经典最小化法的理论缺陷">经典最小化法的理论缺陷</h4>
+<blockquote>
+<p>最小化法得分是对<strong>边际合计的一种临时拼凑式的加总</strong>。</p>
+</blockquote>
+<p><strong>为什么这有问题</strong>：因为它<strong>没有直接瞄准「效率」这个目标</strong>。它瞄准的是「边际计数相等」，而边际计数相等只是效率的<strong>一个粗糙代理</strong>。</p>
+<h4 id="atkinson-的方法">Atkinson 的方法</h4>
+<p><strong>Senn 给了完整的逻辑</strong>：</p>
+<blockquote>
+<p>经典回归理论中的一个标准结果指出，参数估计的<strong>方差-协方差矩阵正比于 $(X'X)^{-1}$</strong>。</p>
+</blockquote>
+<p><strong>新患者到来时</strong>：</p>
+<blockquote>
+<p>这位患者的协变量已是既定事实，但在此人分配治疗之后 $X$ 的最终形式，会因给予的是安慰剂还是活性药而<strong>略有不同</strong>。就这两种情形而言，所得的 $(X'X)^{-1}$ 矩阵将<strong>稍有差异</strong>；而我们当然必定关心该矩阵中<strong>充当治疗估计方差乘数</strong>的那个对角元素，那么要做的只是算出<strong>两种情形中哪一种令该元素更小</strong>，并据此分配这位患者。</p>
+</blockquote>
+<p><strong>这就是 Atkinson (1982) 的提议</strong>：</p>
+<blockquote>
+<p>与最小化法不同，它<strong>并不武断</strong>，而是<strong>直接瞄准确保最优化所需要的那个准则</strong>。</p>
+</blockquote>
+<p><strong>Senn 的判决</strong>：</p>
+<blockquote>
+<p>鉴于以现代算力来实现这一算法<strong>易如反掌</strong>，再使用经典最小化法似乎便<strong>毫无道理可言</strong>。</p>
+</blockquote>
+<h4 id="fedorov-的反驳">Fedorov 的反驳</h4>
+<blockquote>
+<p>Val Fedorov 曾向我指出，Atkinson 的方法<strong>依赖模型</strong>，倘若模型最终被证明是错的，它产生的分配可能<strong>还不如更简单的方法</strong>。</p>
+</blockquote>
+<p><strong>Senn 的回应很有意思</strong>：</p>
+<blockquote>
+<p>我未及彻底研究这一点，但在我看来，这倒又<strong>为随机化打开了大门</strong>，因为随机化<strong>不作任何建模假定</strong>。</p>
+</blockquote>
+<p><strong>这是一个诚实的「我不知道，但这里有个推论」</strong>。Senn 没有假装解决了 Fedorov 的问题。</p>
+<h3 id="6-2-7-截断设计">6.2.7 截断设计</h3>
+<h4 id="动机">动机</h4>
+<blockquote>
+<p>并非所有患者都准备接受被分配至试验治疗的风险……但<strong>病情较重的患者</strong>或许愿意冒这一风险。情况可能是：<strong>中度患者</strong>有一种虽远非完美却<strong>够用</strong>的治疗，而<strong>重度患者</strong>得到的缓解却<strong>不足</strong>。</p>
+</blockquote>
+<p><strong>于是有人提出</strong>：中度给标准治疗，重度随机，最重给试验治疗。</p>
+<h4 id="三个-区域">三个「区域」</h4>
+<p><strong>图 6.3</strong> 用高血压试验示意：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>区域</th>
+  <th>血压</th>
+  <th>分配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>轻</td>
+  <td>低</td>
+  <td>只用标准治疗</td>
+</tr>
+<tr>
+  <td>中</td>
+  <td>中</td>
+  <td><strong>随机</strong>到标准或试验</td>
+</tr>
+<tr>
+  <td>重</td>
+  <td>高</td>
+  <td>只用试验治疗</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>极端情形</strong>：删掉中间的随机化区域 → <strong>断点回归设计</strong>（regression discontinuity design）。</p>
+<h4 id="问题一-必须正确建模协变量">问题一：必须正确建模协变量</h4>
+<p><strong>Senn 的论证很精细</strong>：</p>
+<blockquote>
+<p>考虑在一项 AIDS 试验中，依据 <strong>CD4 计数是否低于某阈值 $k$</strong> 来为患者分配治疗。这等价于依据 $\log X$ 是否小于 $\log k$，或依据 $X^3$ 是否小于 $k^3$，如此等等。（<strong>任何保持 $X$ 取值次序的变换都可以</strong>。）这些规则各自给出的患者分配<strong>完全相同</strong>。</p>
+</blockquote>
+<p><strong>问题</strong>：</p>
+<blockquote>
+<p>若我们非得逐一考虑每条规则，就必须对<strong>所有这些关系建模</strong>，那是不可能的。</p>
+</blockquote>
+<p><strong>所以实践中只能选一个</strong>——通常是线性。</p>
+<p><strong>更深的问题</strong>：</p>
+<blockquote>
+<p>分配规则实际上使用了<strong>示性函数</strong> $I(X)$……而 $I(X)$ <strong>本身与治疗完全混杂</strong>，因此若对示性函数进行调整，治疗效应将<strong>无法估计</strong>。</p>
+</blockquote>
+<p><strong>这句话的含义</strong>：</p>
+<ul>
+<li>$I(X) = 1$ 当 $X &gt; k$，$=0$ 否则；</li>
+<li>在断点回归里，$I(X)=1$ 的患者<strong>全部</strong>拿试验药，$I(X)=0$ 的<strong>全部</strong>拿对照；</li>
+<li>所以 $I(X)$ 与治疗<strong>完全共线</strong>——放进模型就没法估治疗效应。</li>
+</ul>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>与有时想当然的看法相反，<strong>对 $X$ 进行调整并不等价于对分配机制进行调整</strong>。这里的等价性反而依赖于这样一个假定：<strong>指示变量对结局的效应，可以由各组之内 $X$ 对结局的效应估计出来</strong>。</p>
+</blockquote>
+<p><strong>这是一个强假设</strong>，而且<strong>无法从数据中检验</strong>（因为 $I(X)$ 与治疗完全混杂）。</p>
+<h4 id="问题二-无法设盲">问题二：无法设盲</h4>
+<blockquote>
+<p>截断设计<strong>排除了对治疗实施盲法的任何认真尝试</strong>。没有了随机化所提供的<strong>分配不可预测性</strong>，就不可能有真正的盲法试验。</p>
+</blockquote>
+<p><strong>为什么</strong>：患者知道自己属于哪个区域（轻/中/重），也就能推断自己拿的是什么。</p>
+<p><strong>Senn 的伦理反讽</strong>：</p>
+<blockquote>
+<p>人们很难一方面声称<strong>除非患者病情严重否则就将试验治疗分配给他们是不合伦理的</strong>，另一方面又准备对中度与重度患者<strong>一视同仁地隐瞒</strong>他们究竟接受的是安慰剂还是试验药物！</p>
+</blockquote>
+<p><strong>这个矛盾很尖锐</strong>：如果「中度患者不该拿试验药」是伦理理由，那么「中度患者可以拿安慰剂但不知道」就更说不通。</p>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>因此，此类试验中任何使用安慰剂的患者都<strong>必须被告知</strong>自己正在服用的是安慰剂。</p>
+</blockquote>
+<p><strong>而一旦告知，安慰剂对照的意义就没了。</strong></p>
+<h4 id="问题三-效率损失-2-75-倍">问题三：效率损失（2.75 倍）</h4>
+<p><strong>图 6.4</strong> 给出对称截断设计的方差。</p>
+<p><strong><code>code/chapter-06.R</code> 第 6 节复算</strong>（实际运行输出）：</p>
+<pre><code>  随机化比例 a          方差    
+  0.0      0.0000     2.7519    
+  0.2      0.2533     2.4816    
+  0.4      0.5244     1.9363    
+  0.5      0.6745     1.6776    
+  0.6      0.8416     1.4567    
+  0.8      1.2816     1.1405    
+  0.9      1.6449     1.0444    
+  1.0      Inf        1.0000    
+
+a = 0（全部按截断分配，即断点回归）时：
+  1/(1 - 4*phi(0)^2) = 2.7519
+  4*phi(0)^2 = 4/(2*pi) = 2/pi = 0.636620
+  pi/(pi-2) = 2.751938
+</code></pre>
+<p><strong>与原书图 6.4 的 $\pi/(\pi-2)$ 虚线和「约 2.75 倍」完全一致。</strong></p>
+<p><strong>这个数从哪来</strong>：附录 6.A.2 推出</p>
+<div class="formula">$$
+E[A_2] \approx \frac{1}{1-4\phi(a)^2} \tag{6.A.11}
+$$</div>
+<p>当 $a = 0$（无随机化区域）：</p>
+<div class="formula">$$
+4\phi(0)^2 = 4 \cdot \frac{1}{2\pi} = \frac{2}{\pi}
+\quad\Rightarrow\quad
+E[A_2] = \frac{1}{1 - 2/\pi} = \frac{\pi}{\pi - 2} \approx 2.7519
+$$</div>
+<p><strong>这个推导值得看一遍</strong>：它不是经验数，是<strong>正态密度在 0 处的值</strong>直接算出来的。</p>
+<h4 id="问题四-伦理算术也不利">问题四：伦理算术也不利</h4>
+<p><strong>这是本章最精彩的论证之一。</strong></p>
+<p><strong>设定</strong>：随机化设计需要 200 人（$2n$，$n = 100$）。一半重症、一半轻症。</p>
+<p><strong>三种设计</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>做法</th>
+  <th>谁被随机化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R1</td>
+  <td>2n 人全部随机化，不分轻重</td>
+  <td>轻 + 重</td>
+</tr>
+<tr>
+  <td>R2</td>
+  <td>2n 人全部是重症</td>
+  <td>只有重症</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>断点回归：2.75n 重症给 E，2.75n 轻症给 S</td>
+  <td>无随机化</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表 6.5</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>S 更优</th>
+  <th>E 更优</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R1</td>
+  <td>n</td>
+  <td>n</td>
+</tr>
+<tr>
+  <td>R2</td>
+  <td>n</td>
+  <td>3n</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>2.75n</td>
+  <td>2.75n</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>code/chapter-06.R</code> 第 7 节核对</strong>（实际运行输出）：</p>
+<pre><code>  R2 且 E 更优：3n；D 且 S 更优：2.75n；差 = 0.25n
+  R2 且 S 更优：1n；D 且 E 更优：2.75n；差 = 1.75n
+  两方向之比 = 7.00 : 1，即原书说的 7 比 1
+</code></pre>
+<p><strong>Senn 的论证</strong>：</p>
+<blockquote>
+<p>要让断点回归在伦理上胜出，必须先假定 E 一定更优；而若真这么有把握，就<strong>不必担心随机化轻症患者了</strong>——那就该用 R1，而 <strong>R1 在两种结局下都只牺牲 n 人</strong>。</p>
+</blockquote>
+<p><strong>这是一个「两难夹击」</strong>：</p>
+<ul>
+<li>若你对 E 有信心 → 用 R1，断点回归毫无优势；</li>
+<li>若你对 E 没信心 → 断点回归在 S 更优时多牺牲 1.75n 人。</li>
+</ul>
+<p><strong>Senn 的收尾</strong>：</p>
+<blockquote>
+<p>倘若一个人对成功如此有信心，那么坚持认为对病情较轻者进行随机化是<strong>不合伦理</strong>的，就显得<strong>颇为古怪</strong>。</p>
+</blockquote>
+<h3 id="6-2-8-完整队列设计">6.2.8 完整队列设计</h3>
+<p><strong>做法</strong>：拒绝随机化的患者仍被随访，并自行选择一种治疗。</p>
+<p><strong><code>Olschewski et al. 1992</code></strong> 命名。</p>
+<p><strong>两类患者</strong>：随机化的、未随机化的。<strong>四种组合</strong>（两种治疗 × 两类患者）。</p>
+<p><strong>如果两组的治疗估计不同</strong>，有两种解释：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>解释</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机化组不具代表性</td>
+  <td><strong>外部效度</strong>问题</td>
+</tr>
+<tr>
+  <td>未随机化组不可比</td>
+  <td><strong>内部效度</strong>问题</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的判断</strong>：</p>
+<blockquote>
+<p>在任何具体情形下，要在这两种解释之间做出裁决都将<strong>非常困难</strong>。</p>
+</blockquote>
+<p><strong>为什么在药物开发中不重要</strong>：</p>
+<blockquote>
+<p>很少有这样的情形，即拒绝随机化的患者会面临在<strong>一种在研药物</strong>与一种标准疗法之间做选择，而且此后还能被随访。</p>
+</blockquote>
+<p><strong>「在研药物」是关键</strong>：患者拒绝随机化，通常是因为想要<strong>已上市</strong>的药，而不是在研的。</p>
+<p><strong>双阶段设计</strong>（Walter et al. 2019）：先随机选一部分人不随机化，问偏好，按偏好分配；无偏好者再随机。</p>
+<h3 id="6-2-9-追随胜者-与-老虎机-设计">6.2.9 「追随胜者」与「老虎机」设计</h3>
+<h4 id="伦理悖论">伦理悖论</h4>
+<blockquote>
+<p>随机化临床试验的伦理悖论在于：<strong>未来的患者</strong>有望从所获得的知识中受益，但<strong>并非当前的所有患者</strong>（那些被分配至劣效治疗者）都会如此。</p>
+</blockquote>
+<p><strong>「老虎机设计」的目标</strong>：</p>
+<blockquote>
+<p>开展试验时就仿佛希望在未来某个合理的时间跨度内，<strong>将被分配至劣效治疗的患者数目最小化</strong>。</p>
+</blockquote>
+<h4 id="三种策略">三种策略</h4>
+<p>Senn 用赌场比喻：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>做法</th>
+  <th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i) 到处试，找到能赢的就死守</td>
+  <td>找一台</td>
+  <td>可能死守一台<strong>碰巧</strong>赢过的</td>
+</tr>
+<tr>
+  <td>(ii) 每台都玩若干次，再选最好的</td>
+  <td>全面估计</td>
+  <td>选之前<strong>已经输了很多</strong></td>
+</tr>
+<tr>
+  <td>(iii) 输了就换，赢了就守</td>
+  <td>追随胜者</td>
+  <td><strong>目光短浅</strong>：只记最近一次</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="追随胜者-的机制">「追随胜者」的机制</h4>
+<p><strong>规则</strong>：第一名随机；此后<strong>成功就继续用同一治疗，失败就换</strong>。</p>
+<p><strong>原书给了一个序列例子</strong>（B 开始）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>治疗</th>
+  <th>B</th>
+  <th>B</th>
+  <th>B</th>
+  <th>A</th>
+  <th>A</th>
+  <th>A</th>
+  <th>A</th>
+  <th>A</th>
+  <th>B</th>
+  <th>B</th>
+  <th>A</th>
+  <th>B</th>
+  <th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>结局</td>
+  <td>S</td>
+  <td>S</td>
+  <td>F</td>
+  <td>S</td>
+  <td>S</td>
+  <td>S</td>
+  <td>S</td>
+  <td>F</td>
+  <td>S</td>
+  <td>F</td>
+  <td>F</td>
+  <td>S</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：B 成功两次，第三次失败 → 换 A；A 成功四次，第五次失败 → 换 B；B 成功一次，第二次失败 → 换 A；A 失败 → 换 B；B 成功。</p>
+<h4 id="长期比例">长期比例</h4>
+<p><strong>公式</strong>：</p>
+<div class="formula">$$
+P_A = \frac{1-\theta_B}{2-\theta_A-\theta_B} \tag{6.A.13}
+$$</div>
+<p><strong><code>code/chapter-06.R</code> 第 8 节</strong>（实际运行输出）：</p>
+<pre><code>theta_A = 0.8, theta_B = 0.4 -&gt; P_A = 0.7500
+总体成功率 = 0.7500*0.8 + 0.2500*0.4 = 0.7000
+等人数随机化的成功率 = (0.8+0.4)/2 = 0.6000
+两者之差 = 0.1000
+
+模拟 20000 例（theta_A = 0.8, theta_B = 0.4，首例随机）：
+  分到 A 的比例 = 0.7546（理论 0.7500）
+  总体成功率   = 0.7055（理论 0.7000）
+  前 50 例中分到 A 的比例   = 0.840
+  前 500 例中分到 A 的比例  = 0.758
+  后 500 例中分到 A 的比例  = 0.774
+</code></pre>
+<p><strong>模拟与理论一致</strong>（0.7546 vs 0.7500，20000 例的抽样误差约 0.003）。</p>
+<h4 id="为什么它-学到的东西寥寥">为什么它「学到的东西寥寥」</h4>
+<p><strong>这是 Senn 最尖锐的批评</strong>：</p>
+<blockquote>
+<p>即便某种治疗已连串取得多次成功，<strong>一次失败就会转而试用另一种治疗</strong>，哪怕后者此前每次使用都可能导致失败。这套分配系统的<strong>记忆极短</strong>，被分配至优效治疗的患者的期望未来比例，在<strong>仅仅若干名患者之后</strong>与在<strong>众多患者之后几乎相同</strong>。</p>
+</blockquote>
+<p><strong><code>code/chapter-06.R</code> 的模拟验证了这一点</strong>：前 500 例 0.758，后 500 例 0.774——<strong>几乎没变</strong>。</p>
+<p><strong>为什么不变</strong>：因为 $P_A$ 只由 $\theta_A, \theta_B$ 决定，<strong>与样本量无关</strong>。<strong>你永远学不到更多。</strong></p>
+<h3 id="交互演示-追随胜者-vs-等人数随机化">交互演示：追随胜者 vs 等人数随机化</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 6.1　「追随胜者」的分配比例会随样本量改进吗</p>
+    <p class="viz-sub">蓝线是累积「分到 A 的比例」，橙色虚线是理论长期值 (1−θ<sub>B</sub>)/(2−θ<sub>A</sub>−θ<sub>B</sub>)。拖动两个成功率，看蓝线<b>多快</b>收敛、以及收敛到<b>哪里</b>。<b>教学构造</b>：模拟设定，用于演示「记忆极短」这一性质。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ptw-a">A 的成功率 θ<sub>A</sub> <output id="ptw-a-out">0.80</output></label>
+        <input type="range" id="ptw-a" min="0.3" max="0.95" step="0.05" value="0.8">
+      </div>
+      <div class="ctl">
+        <label for="ptw-b">B 的成功率 θ<sub>B</sub> <output id="ptw-b-out">0.40</output></label>
+        <input type="range" id="ptw-b" min="0.3" max="0.95" step="0.05" value="0.4">
+      </div>
+    </div>
+    <div id="fig-ptw"></div>
+    <div class="viz-readout prose" id="read-ptw"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>累积分到 A 的比例</span>
+      <span class="item"><span class="swatch" style="background:var(--accent)"></span>理论长期值</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>0.5（等人数随机化）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ptw");
+    var read = document.getElementById("read-ptw");
+    var aEl = document.getElementById("ptw-a");
+    var bEl = document.getElementById("ptw-b");
+    var aOut = document.getElementById("ptw-a-out");
+    var bOut = document.getElementById("ptw-b-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var tA = +aEl.value, tB = +bEl.value;
+      aOut.textContent = tA.toFixed(2);
+      bOut.textContent = tB.toFixed(2);
+
+      var res = S.playTheWinner({ thetaA: tA, thetaB: tB, n: 4000, seed: 20211006 });
+      var pts = res.running;
+
+      var chart = new S.Chart(host, {
+        height: 280, xLabel: "已入组患者数", yLabel: "累积分到 A 的比例",
+        xDomain: [0, 4000], yDomain: [0.3, 1], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v >= 1000 ? (v / 1000).toFixed(1) + "k" : v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(1); },
+      });
+      chart.setScales([0, 4000], [0.3, 1]).axes();
+
+      chart.hline(0.5, { color: "var(--ink-3)", dash: "5 5" });
+      chart.hline(res.theoryPropA, { color: "var(--accent)", dash: "6 4" });
+      chart.line(pts, { color: "var(--series-1)", width: 2.2 });
+
+      chart.label(3950, res.theoryPropA, "理论 " + res.theoryPropA.toFixed(3),
+        { color: "var(--accent)", anchor: "end", dy: -7 });
+      chart.label(3950, 0.5, "0.5", { color: "var(--ink-3)", anchor: "end", dy: -7 });
+
+      // 找出「累积比例进入理论值 ±0.03 之后再也没离开」的位置
+      var band = 0.03, settle = null;
+      for (var i = pts.length - 1; i >= 0; i--) {
+        if (Math.abs(pts[i][1] - res.theoryPropA) > band) { settle = i + 1; break; }
+      }
+      var settleN = settle === null ? 0 : (pts[Math.min(settle, pts.length - 1)][0]);
+
+      var randSucc = (tA + tB) / 2;
+      var msg = "理论长期比例 <b>" + res.theoryPropA.toFixed(3) +
+        "</b>，模拟 4000 例得到 <b>" + res.propA.toFixed(3) + "</b>。";
+      msg += "<br>累积比例在约 <b>" + settleN + "</b> 例之后就一直待在理论值 ±0.03 内——" +
+        "再增加样本量，这个比例<b>不会继续往 1 靠</b>。";
+      msg += "<br>总体成功率：追随胜者 <b>" + res.successRate.toFixed(3) +
+        "</b>，等人数随机化 <b>" + randSucc.toFixed(3) + "</b>，差 <b>" +
+        (res.successRate - randSucc).toFixed(3) + "</b>。";
+      if (Math.abs(tA - tB) < 0.051) {
+        msg += "<br><b>注意</b>：两个成功率接近时，追随胜者的比例约 0.5——" +
+          "它并不比随机化好，只是看起来更「聪明」。";
+      }
+      msg += "<br><b>关键</b>：长期比例只由两个成功率决定，" +
+        "与已经治疗了多少例<b>无关</b>。这正是原书说它「记忆极短」「学到的东西寥寥」的意思。";
+      read.innerHTML = msg;
+    }
+
+    aEl.addEventListener("input", draw);
+    bEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>要观察什么</strong>：</p>
+<ol>
+<li>默认（$\theta_A = 0.8$、$\theta_B = 0.4$）：蓝线在<strong>前几百例</strong>就收敛到 0.75 附近，之后<strong>一路平着走</strong>到 4000 例。</li>
+<li>把 $\theta_A$ 拖到 0.95：理论值升到 <strong>0.923</strong>，蓝线仍然<strong>很快收敛</strong>——<strong>收敛快不是优点，是缺点</strong>：它说明这个设计<strong>不利用累积的信息</strong>。</li>
+<li>把 $\theta_B$ 也拖到 0.8：两个治疗一样好，理论值回到 0.5，总体成功率 0.799 对随机化的 0.800——<strong>几乎一模一样</strong>。<strong>追随胜者在两药相当时没有任何优势</strong>，却付出了可预测性、盲法与推断基础的代价。</li>
+<li>把 $\theta_A$ 拖到 0.35、$\theta_B$ 拖到 0.9：理论值降到 <strong>0.133</strong>——因为 $P_A$ 是按<strong>下标</strong>算的，A 较差时它自然被分得少。<strong>这说明这个公式对两个治疗是不对称的</strong>（原书式 6.A.13 假定 $\theta_A &gt; \theta_B$）。此时总体成功率 0.821，高于随机化的 0.625——<strong>优势明显，但代价是这个设计几乎不再研究 A</strong>：你永远不知道 A 到底有多差。</li>
+<li><strong>最重要的对比</strong>：无论你把样本量想象成多大，蓝线<strong>都不会继续上升</strong>。<strong>一个「会学习」的设计应该越跑越偏向好的治疗</strong>——追随胜者不会。</li>
+</ol>
+<p><strong>这张图的教训</strong>：<strong>「自适应」不等于「会学习」。</strong> 追随胜者的分配规则只看<strong>最近一次</strong>结果，所以它的长期行为是<strong>一个固定的马尔可夫链</strong>，而不是一个逐渐逼近最优的过程。</p>
+<p><strong>这正是「老虎机设计」要解决的问题</strong>：一个合理的策略应该<strong>随知识积累把越来越多患者送给优效组</strong>。</p>
+<h4 id="老虎机设计的三个争议">老虎机设计的三个争议</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>争议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i)</td>
+  <td>对<strong>未来众多患者</strong>最优 ≠ 对<strong>下一位患者</strong>最优</td>
+</tr>
+<tr>
+  <td>(ii)</td>
+  <td><strong>盲法极难</strong></td>
+</tr>
+<tr>
+  <td>(iii)</td>
+  <td>需要<strong>逐例判断成功</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 (i) 点最深刻</strong>：</p>
+<blockquote>
+<p>一种对治疗众多未来患者而言最优的策略，未必对治疗<strong>下一位患者</strong>也是最优。例如，对迄今已治疗患者所作的贝叶斯分析可能引导我们得出结论：<strong>在 A 与 B 谁更优这一点上，我们最佳的估计是 B</strong>……然而，情况可能是：尽管我们相信 B 优于 A，我们对此却<strong>并不十分有信心</strong>，特别是因为<strong>很少有用 A 治疗过的患者</strong>。那样的话，为了更精确地界定 A 的效应而<strong>研究 A</strong>，对未来患者或许更为有利。</p>
+</blockquote>
+<p><strong>这是「探索 vs 利用」（exploration vs exploitation）的经典权衡</strong>，也是<strong>多臂老虎机问题的核心</strong>。</p>
+<p><strong>Senn 的推论</strong>：</p>
+<blockquote>
+<p>在采纳这类政策的程度上，这类设计<strong>并未完全避开与随机化相关联的伦理困难</strong>。</p>
+</blockquote>
+<p><strong>为什么</strong>：因为你仍然在「为了未来的信息」而给当前患者用可能较差的药——<strong>这和随机化的伦理困境是同一个</strong>。</p>
+<p><strong>第 (iii) 点最实际</strong>：</p>
+<blockquote>
+<p>我们需要能够<strong>逐例地判断治疗是否成功</strong>。……假设随时间存在一种<strong>长期改善</strong>。对随机化设计而言，这不会造成问题，因为我们将随时间<strong>继续研究两种治疗</strong>。然而对别的设计而言，我们可能<strong>困在一种治疗上</strong>，却没有意识到另一种治疗同样也会表现良好。</p>
+</blockquote>
+<p><strong>这是时间趋势与自适应的交互</strong>：如果疗效随时间改善，而你又固定在一种治疗上，你会<strong>误以为这种治疗很好</strong>。</p>
+<p><strong>Bather (1992)</strong> 讨论了这类偏倚。</p>
+<p><strong>其他实际问题</strong>：</p>
+<blockquote>
+<p>患者出现的<strong>间隔</strong>可能不允许我们在决定当前一例的分配时，判定此前所有治疗的结局。
+更为严重的是，需要<strong>一个二分结局</strong>，而这可能迫使一种<strong>任意的二分化</strong>。</p>
+</blockquote>
+<h3 id="6-2-10-盲法的问题">6.2.10 盲法的问题</h3>
+<h4 id="什么时候不该盲">什么时候不该盲</h4>
+<p><strong>Senn 举了一个关键例子</strong>：比较<strong>依从性</strong>。</p>
+<blockquote>
+<p>假设我们正在比较两种高血压治疗，一种<strong>每日给药一次</strong>（A），另一种<strong>每日给药两次</strong>（B）。在其他条件相同的情况下，A 那种<strong>较不繁重的给药方案</strong>可能导致<strong>更高的依从性</strong>。</p>
+</blockquote>
+<p><strong>但要盲法，就得双模拟</strong>（表 6.6）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>时间</th>
+  <th>治疗 A</th>
+  <th>治疗 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>早晨</td>
+  <td>活性 A + B 的安慰剂</td>
+  <td>A 的安慰剂 + 活性 B</td>
+</tr>
+<tr>
+  <td>晚上</td>
+  <td>A 的安慰剂 + B 的安慰剂</td>
+  <td>A 的安慰剂 + 活性 B</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的判决</strong>：</p>
+<blockquote>
+<p>显然，这一安排<strong>消除了 A 在给药方案上的任何优势</strong>。</p>
+</blockquote>
+<p><strong>这就是问题</strong>：你想研究「给药频率对依从性的影响」，但双模拟让两组都是每日两次——<strong>你研究的东西被设计抹掉了</strong>。</p>
+<p><strong>类似问题</strong>：给药途径不同（口服 vs 栓剂）。</p>
+<h4 id="什么时候该放弃盲法">什么时候该放弃盲法</h4>
+<blockquote>
+<p>因此，或许必须承认：<strong>临床研究的某些目的并不适合盲法</strong>。试验要么以<strong>开放</strong>方式运行，要么……加以「<strong>蒙纱</strong>」（veiled）。</p>
+</blockquote>
+<p><strong>「蒙纱」是第 3 讲 3.8 节的概念</strong>：患者知道自己拿的是哪种<strong>方案</strong>，但不知道是活性还是安慰剂。</p>
+<p><strong>做法</strong>：增设两个安慰剂组。</p>
+<blockquote>
+<p>第一种是<strong>每日服用一次的 A 的安慰剂</strong>，第二种是<strong>每日服用两次的 B 的安慰剂</strong>。如此一来，患者会知道自己处于<strong>哪种方案</strong>，却不会知道自己接受的是<strong>活性治疗还是安慰剂</strong>。</p>
+</blockquote>
+<p><strong>代价</strong>：</p>
+<blockquote>
+<p>若要实现完全盲法，A 与 B 的比较就必须经由<strong>每项活性治疗与各自安慰剂的双重对比</strong>来进行，然后再把这些差异相互比较。……这一程序会使<strong>方差大幅增加</strong>。</p>
+</blockquote>
+<p><strong>所以 Senn 的结论是</strong>：</p>
+<blockquote>
+<p>就考察依从性本身这一目的而言，这样做并不合适，而是需要对 A 和 B 作<strong>直接比较</strong>。</p>
+</blockquote>
+<p><strong>并且</strong>：</p>
+<blockquote>
+<p>在许多情形下应当承认：<strong>最合理的做法就是以开放方式开展试验</strong>。……<strong>这一点很可能从未被充分认识</strong>。</p>
+</blockquote>
+<h3 id="6-2-11-让患者猜自己吃了什么">6.2.11 让患者猜自己吃了什么</h3>
+<p><strong>这是本章最反直觉的一节。</strong></p>
+<p><strong>常见建议</strong>：试验结束时问患者「你觉得自己吃的是哪个药」，如果猜对率接近 50%，说明盲法成功。</p>
+<p><strong>Senn 的反对</strong>：</p>
+<blockquote>
+<p>这条建议的问题在于，<strong>说不清它意在达成什么</strong>。我对盲法的看法是：它要确保患者无法凭借<strong>无关特征</strong>（例如药片的颜色或大小）来识别治疗。然而<strong>疗效并非无关特征，它是根本性的</strong>。</p>
+</blockquote>
+<p><strong>关键论证</strong>：</p>
+<blockquote>
+<p>如果被比较的两种治疗在效应上<strong>确有差异</strong>，那么这种差异<strong>本就应当</strong>为患者猜测自己正接受何种治疗提供线索。</p>
+</blockquote>
+<p><strong>举例</strong>：</p>
+<blockquote>
+<p>假设所有认为试验结束时<strong>自身健康状况令人满意</strong>的患者都猜自己接受了试验治疗，而所有认为<strong>健康状况不甚满意</strong>的患者都猜自己接受了安慰剂。<strong>倘若治疗有效，他们猜对的频率就会高于偶然预期。</strong></p>
+</blockquote>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>与常被坚持的说法恰恰相反，<strong>患者无法成功猜出自己接受过哪种治疗这一事实，反倒会使人们怀疑原本可主张的疗效</strong>。</p>
+</blockquote>
+<p><strong>这个论证的强度在于它把「盲法检验」的逻辑翻转过来了</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>结果</th>
+  <th>常见解读</th>
+  <th>Senn 的解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>猜对率 = 50%</td>
+  <td>盲法成功</td>
+  <td><strong>可能说明药没用</strong></td>
+</tr>
+<tr>
+  <td>猜对率 &gt; 50%</td>
+  <td>盲法失败</td>
+  <td><strong>可能说明药有效</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意</strong>：Senn 说的是「会使人们怀疑」，不是「证明无效」。<strong>这是一个方向性的论证，不是一个检验。</strong></p>
+<p><strong>这个观点的实践含义</strong>：盲法检验不能作为「试验质量」的独立指标——<strong>它与疗效本身纠缠</strong>。</p>
+<h3 id="6-2-12-混杂因素有无穷多">6.2.12 混杂因素有无穷多</h3>
+<p><strong>常见声称</strong>：</p>
+<blockquote>
+<p>既然混杂因素有无穷多个，随机化就<strong>无法兑现其均衡协变量的许诺</strong>——几乎可以肯定至少会有少数协变量严重失衡。</p>
+</blockquote>
+<p><strong>Senn 的回答</strong>：</p>
+<blockquote>
+<p>这一声称是<strong>真实的</strong>，但同样是真实的是：它<strong>无关宏旨</strong>。</p>
+</blockquote>
+<h4 id="反例一-交叉试验">反例一：交叉试验</h4>
+<blockquote>
+<p>假设我们在哮喘这类适应证中开展一项<strong>交叉试验</strong>。由于每名患者都<strong>充当自己的对照</strong>，我们实际上已经对 <strong>20 000 个基因</strong>及其全部交互作用，也对患者在试验开始之前所暴露的那<strong>成千上万、也许数以百万计的环境因素</strong>实现了均衡。</p>
+</blockquote>
+<p><strong>所以「所有协变量都平衡」是可以做到的</strong>——交叉试验就做到了。</p>
+<p><strong>但 Senn 立刻指出一个更深的点</strong>：</p>
+<blockquote>
+<p><strong>倘若所有协变量都均衡了，随机化临床试验的标准分析反倒会出错。</strong></p>
+</blockquote>
+<p><strong>为什么</strong>：</p>
+<blockquote>
+<p>正确的分析正是通过<strong>以患者为因子进行条件化</strong>来反映这一点的：实际上，分析是使用<strong>个体内差异</strong>来进行的。若把此类数据当作仿佛来自<strong>平行组试验</strong>的数据来分析，就会犯下严重错误，因为平行组试验会<strong>为协变量失衡留出余地</strong>，而由于开展的是交叉试验，协变量<strong>并不失衡</strong>。</p>
+</blockquote>
+<p><strong>这段话的信息量很大</strong>：</p>
+<ul>
+<li>平行组分析的标准误里<strong>包含了协变量变异</strong>（通过组内方差）；</li>
+<li>交叉试验里这部分变异<strong>已经被消除</strong>；</li>
+<li>如果你还用平行组的公式，<strong>标准误会被高估</strong>（保守），或者更糟——如果你把患者当独立观测，<strong>标准误会严重低估</strong>（因为同一个人的两次测量相关）。</li>
+</ul>
+<p><strong>Senn 的原话是「犯下严重错误」，指的是后者</strong>（把交叉当平行，忽略个体内相关）。</p>
+<h4 id="反例二-无穷级数">反例二：无穷级数</h4>
+<blockquote>
+<p>以为协变量数目无穷便断言其效应之和<strong>不可有界</strong>，是一个简单错误，犹如假定一个<strong>无穷级数之和不可有界</strong>一样；然而举例来说，级数 $1, 1/2, 1/4, \cdots$ 尽管可以无限延续下去，其和<strong>不能超过 2</strong>（Senn 2013a）。</p>
+</blockquote>
+<p><strong>这个论证很简单，但很有力</strong>：无穷多项不等于无穷大。<strong>只要每项衰减得够快，总和就有界。</strong></p>
+<p><strong>而协变量的效应恰恰是衰减的</strong>：越「远」的混杂因素，效应越小。</p>
+<h4 id="真正的答案-组间-vs-组内">真正的答案：组间 vs 组内</h4>
+<blockquote>
+<p>平行组试验留出这种余地的方式，是<strong>把组间差异与组内差异相比较</strong>。<strong>全部协变量的联合效应都体现在患者终点处的实际测量值之中</strong>，无须逐一识别它们各自的贡献。</p>
+</blockquote>
+<p><strong>这是本章对「随机化为什么有效」最清晰的表述</strong>：</p>
+<ul>
+<li>你不需要知道有哪些混杂；</li>
+<li>你只需要假设「组内变异」能代表「如果两组完全一样时的变异」；</li>
+<li>而这个假设<strong>由随机化保证</strong>（在期望意义上）。</li>
+</ul>
+<h3 id="6-2-13-整群随机试验">6.2.13 整群随机试验</h3>
+<p><strong>做法</strong>：不是随机化患者，而是<strong>随机化整个中心</strong>。</p>
+<p><strong>例子</strong>：Orrell et al. (2007) 的 CANE 研究——24 所护理院，每所整体随机为「用 CANE」或「标准做法」。</p>
+<p><strong>为什么药物开发中罕见</strong>：</p>
+<blockquote>
+<p>因为在中心内部对患者进行随机分配<strong>通常并无困难</strong>。</p>
+</blockquote>
+<h4 id="方差推导">方差推导</h4>
+<p><strong>设定</strong>：$2k$ 个中心，每中心 $2n$ 人，共 $4nk$ 人，每臂 $2nk$ 人。</p>
+<p><strong>情形一：中心内随机化（平行组）</strong></p>
+<div class="formula">$$
+\mathrm{var} = \sigma^2\left(\frac{1}{2nk} + \frac{1}{2nk}\right) = \frac{\sigma^2}{nk} \tag{6.1}
+$$</div>
+<p><strong>情形二：整群随机化</strong></p>
+<p>单个中心均值的方差：</p>
+<div class="formula">$$
+\gamma^2 + \frac{\sigma^2}{2n}
+$$</div>
+<p>$k$ 个同治疗中心平均值的方差：</p>
+<div class="formula">$$
+\frac{\gamma^2 + \sigma^2/(2n)}{k} \tag{6.2}
+$$</div>
+<p><strong>对比的方差是它的两倍</strong>：</p>
+<div class="formula">$$
+2\left(\gamma^2 + \frac{\sigma^2}{2n}\right)\Big/k = \frac{2\gamma^2}{k} + \frac{\sigma^2}{nk} \tag{6.3}
+$$</div>
+<p><strong>与 (6.1) 比较</strong>：</p>
+<blockquote>
+<p><strong>除非 $\gamma^2 = 0$，否则它大于平行组试验的方差。</strong></p>
+</blockquote>
+<p><strong><code>code/chapter-06.R</code> 第 9 节复算</strong>（实际运行输出）：</p>
+<pre><code>  gamma^2 = 0.00：个体随机化 0.00833，整群 0.00833，比值 1.00
+  gamma^2 = 0.05：个体随机化 0.00833，整群 0.01667，比值 2.00
+  gamma^2 = 0.10：个体随机化 0.00833，整群 0.02500，比值 3.00
+  gamma^2 = 0.25：个体随机化 0.00833，整群 0.05000，比值 6.00
+</code></pre>
+<p><strong>设计效应</strong>：</p>
+<div class="formula">$$
+\frac{\text{整群方差}}{\text{平行组方差}} = 1 + \frac{2n\gamma^2}{\sigma^2}
+$$</div>
+<p><strong>这个式子说明了整群试验的核心代价</strong>：<strong>每个中心的患者越多（$n$ 越大），代价越大</strong>——因为中心效应被「摊」到了更多人身上。</p>
+<h4 id="不等群的问题">不等群的问题</h4>
+<blockquote>
+<p>群的规模一般<strong>不相等</strong>。由此可知，对各群的信息<strong>赋予相等权重将是低效的</strong>：患者较多的中心应比患者较少的中心获得<strong>更大的权重</strong>。然而，<strong>最优权重</strong>不仅取决于患者数目，还取决于<strong>两个方差分量的相对大小</strong>，即 $\gamma^2$ 与 $\sigma^2$。遗憾的是，这两个分量<strong>并未知悉，必须加以估计</strong>。</p>
+</blockquote>
+<p><strong>后果</strong>：</p>
+<blockquote>
+<p>这转而又意味着，<strong>朴素的分析往往倾向于低估标准误</strong>。</p>
+</blockquote>
+<p><strong>修正</strong>：Kenward &amp; Roger (1997) 的校正「应当始终加以采用」。</p>
+<h4 id="target-研究">TARGET 研究</h4>
+<p><strong>Senn 举了一个很好的例子</strong>：lumiracoxib vs 布洛芬、vs 萘普生，两个子研究用不同中心，但<strong>子研究内</strong>随机化。</p>
+<blockquote>
+<p>各子研究之间在<strong>基线协变量上存在显著差异</strong>，而子研究<strong>内部各治疗之间则没有值得注意的差异</strong>。</p>
+</blockquote>
+<p><strong>这个例子精确地展示了整群与个体的区别</strong>：中心间差异大（所以整群会吃亏），中心内随机化则把这种差异消掉了。</p>
+<h3 id="6-2-14-历史对照">6.2.14 历史对照</h3>
+<p><strong>动机</strong>：</p>
+<blockquote>
+<p>在许多适应证中，围绕对照治疗此前已有<strong>大量研究</strong>。因此，对照治疗的效应会比正在研究的试验治疗得到<strong>远为充分的刻画</strong>。</p>
+</blockquote>
+<p><strong>诱惑</strong>：用历史数据补充或替代当前对照组。</p>
+<h4 id="正确的类比">正确的类比</h4>
+<p><strong>这是本节最重要的判断</strong>：</p>
+<blockquote>
+<p>若说历史对照有什么正确的类比对象，那它对应的<strong>不是平行组试验，而是整群随机试验</strong>。</p>
+</blockquote>
+<p><strong>为什么</strong>：</p>
+<p><strong>平行组试验里</strong>：</p>
+<blockquote>
+<p>试验之间的主要效应差异由于<strong>对照是同期的</strong>而得以消除。若试验是多中心的，患者在每个中心都会被分配到这一种或那一种治疗。于是<strong>中心之间的差异也就大体上被消除</strong>。</p>
+</blockquote>
+<p><strong>历史对照里</strong>：</p>
+<blockquote>
+<p>由于所用的<strong>试验和中心各不相同</strong>，这类效应便<strong>与治疗相混杂</strong>。我们不能把它们当作<strong>固定效应</strong>，因为一旦如此，历史对照就<strong>贡献不了任何信息</strong>。我们必须把它们当作<strong>随机效应</strong>。</p>
+</blockquote>
+<p><strong>为什么「固定效应就贡献不了信息」</strong>：如果每个历史试验都有自己的固定效应参数，那么每个试验的参数只能由它自己的数据估计，<strong>跨试验的信息无法共享</strong>——历史数据等于没用。</p>
+<h4 id="致命的一击-k-1">致命的一击：$k = 1$</h4>
+<blockquote>
+<p>若这样处理，对照治疗效应估计的方差就会适用一个<strong>与式 (6.2) 所给者类似的公式</strong>，其中还添入<strong>试验间方差</strong>的贡献。而当我们来看<strong>试验组</strong>对方差的贡献时，情形甚至更糟。试验组<strong>只在一项试验中开展过</strong>，因此其方差贡献适用的仍是式 (6.2) 给出的形式，只不过 $k = 1$。</p>
+</blockquote>
+<p><strong>看式 (6.3)</strong>：</p>
+<div class="formula">$$
+\frac{2\gamma^2}{k} + \frac{\sigma^2}{nk}
+$$</div>
+<p><strong>当 $k = 1$ 时</strong>：</p>
+<div class="formula">$$
+2\gamma^2 + \frac{\sigma^2}{n}
+$$</div>
+<p><strong>关键</strong>：</p>
+<blockquote>
+<p>这一贡献<strong>不会归零</strong>——无论历史试验或历史患者有多少，也无论当前试验中患者有多少。</p>
+</blockquote>
+<p><strong>为什么</strong>：因为 $2\gamma^2$ 这一项<strong>不含 $n$</strong>。你把当前试验的样本量加到无穷大，这一项<strong>还是 $2\gamma^2$</strong>。</p>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>其结果是：人们满可以自以为凭<strong>患者人数</strong>在对照治疗方面<strong>信息富足</strong>，但一旦查看相关的<strong>方差</strong>，就会发现可得的信息其实<strong>少得可怜</strong>。</p>
+</blockquote>
+<p><strong>这是对「历史对照能省样本」最有力的反驳</strong>：问题不在对照组的信息量，在<strong>试验组只有一次</strong>。</p>
+<h4 id="推荐文献">推荐文献</h4>
+<ul>
+<li>贝叶斯：Schmidli et al. (2014)——<strong>稳健的荟萃分析预测先验</strong></li>
+<li>频率学派：Collignon et al. (2020)、Galwey (2017)</li>
+</ul>
+<h3 id="6-2-15-入选标准是推广的基础">6.2.15 入选标准是推广的基础</h3>
+<p><strong>Senn 的态度很强硬</strong>：</p>
+<blockquote>
+<p>这个<strong>完全本末倒置的观念</strong>屡见不鲜。它出现在第三版里<strong>颇出我的意料</strong>，因为我原以为它<strong>错得显而易见</strong>，以致我把它当成不值得讨论的议题给略过了。</p>
+</blockquote>
+<h4 id="为什么错">为什么错</h4>
+<blockquote>
+<p>把临床试验中的患者当作来自某个<strong>目标人群的代表性样本</strong>——更不用说<strong>随机样本</strong>——来处理，是<strong>完全错误</strong>的。<strong>入选标准无法界定</strong>试验得以作为其代表性样本的那个总体。这类标准界定的是一片患者<strong>不得逾越的「空间」</strong>，却并非他们<strong>必将填满的空间</strong>。</p>
+</blockquote>
+<p><strong>这个「空间」的比喻很精确</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>入选标准定义</th>
+  <th>实际情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一个<strong>边界</strong>（18–80 岁可以入组）</td>
+  <td>实际招募的是 43–72 岁</td>
+</tr>
+<tr>
+  <td>一个<strong>允许的范围</strong></td>
+  <td>不是<strong>实际的分布</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>类比</strong>：</p>
+<blockquote>
+<p>如此设想，无异于假定：一个满足「<strong>有资格在英国大选中投票</strong>」这一入选标准的 1000 名选民的样本，<strong>无论该样本是怎样取得的</strong>，都可合理地用于<strong>预测那次选举的结果</strong>。</p>
+</blockquote>
+<p><strong>这个类比很有力</strong>：入选标准只说「谁有资格」，不说「谁实际会来」。<strong>用资格预测结果，是范畴错误。</strong></p>
+<h4 id="明知不代表性-仍然推广">明知不代表性，仍然推广</h4>
+<blockquote>
+<p>事实上我们还可以走得更远，可以说在许多情形下，我们<strong>明知研究结果毫无代表性</strong>，却仍然用它们来推广发现。</p>
+</blockquote>
+<p><strong>例子：生物等效性</strong>。</p>
+<blockquote>
+<p>它通常在<strong>健康志愿者</strong>中研究。没有人当真相信这类治疗在这些受试者中的<strong>生物利用度会与在患者中的水平相同</strong>……然而，<strong>仿制药制剂与原研制剂的相对生物利用度可以假定为相似</strong>。</p>
+</blockquote>
+<p><strong>为什么这能成立</strong>：</p>
+<blockquote>
+<p>通过对<strong>对数尺度</strong>上的生物利用度进行分析，从而算出<strong>制剂差异</strong>（等价地，比值的对数），我们便可在该尺度上作出<strong>对患者同样有效的推断</strong>。</p>
+</blockquote>
+<p><strong>「对数尺度」是关键</strong>：如果制剂差异在对数尺度上是可加的，那么<strong>这个差异在健康人和患者身上相同</strong>——即使绝对水平不同。</p>
+<p><strong>这就是「加法尺度」的思想</strong>（第 8 章 8.2.1 节会展开）。</p>
+<h4 id="yates-amp-cochran-的总结">Yates &amp; Cochran 的总结</h4>
+<p>Senn 引了 1938 年的一段话作为本章的收尾：</p>
+<blockquote>
+<p>不同地点反应之间的比较<strong>并不受地点选择缺乏随机性的影响</strong>……而且，就确定支配这些反应的精确或经验自然律而言，<strong>有意纳入代表极端条件的地点反倒可能有价值</strong>。缺乏随机性之所以有害，<strong>仅仅在于它会造成某些类型地点的缺失</strong>。</p>
+</blockquote>
+<p><strong>这段话的信息</strong>：</p>
+<ol>
+<li><strong>比较</strong>本身不受选择影响；</li>
+<li><strong>极端条件</strong>反而有用（扩大适用范围）；</li>
+<li>真正的问题是<strong>范围的任意限制</strong>。</li>
+</ol>
+<p><strong>所以「代表性」的真正含义不是「像总体」，是「覆盖了足够宽的范围」。</strong></p>
+<h3 id="6-2-16-首次人体试验">6.2.16 首次人体试验</h3>
+<p><strong>简短的一节</strong>：</p>
+<blockquote>
+<p>在健康志愿者中进行的首次人体试验，在<strong>伦理关切</strong>方面提出了特殊的问题，尤其在于要确保受试者得到<strong>维护合理的标准</strong>。这就可能意味着，别处使用的标准设计<strong>无法采用</strong>。例如，在比较多个剂量时，<strong>在低剂量尚未研究之前使用高剂量可能难被接受</strong>。</p>
+</blockquote>
+<p><strong>指向</strong>：第 20 章（剂量探索）、第 23 章（安全性）。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补-6-1-为什么表-6-2-的期望方差是-合理的近似">补 6.1　为什么表 6.2 的期望方差是「合理的近似」</h3>
+<p><strong>教学补充</strong>：Senn 说期望方差「除了最极端的划分……对全部方差都给出了合理的近似」，但没给数值。<code>code/chapter-06.R</code> 算了：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>划分</th>
+  <th>实际方差</th>
+  <th>期望方差 0.4585</th>
+  <th>相对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>5:5</td>
+  <td>0.400</td>
+  <td>0.4585</td>
+  <td>+14.6%</td>
+</tr>
+<tr>
+  <td>4:6</td>
+  <td>0.417</td>
+  <td>0.4585</td>
+  <td>+10.0%</td>
+</tr>
+<tr>
+  <td>3:7</td>
+  <td>0.476</td>
+  <td>0.4585</td>
+  <td>−3.7%</td>
+</tr>
+<tr>
+  <td>2:8</td>
+  <td>0.625</td>
+  <td>0.4585</td>
+  <td>−26.6%</td>
+</tr>
+<tr>
+  <td>1:9</td>
+  <td>1.111</td>
+  <td>0.4585</td>
+  <td>−58.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：期望方差<strong>高估</strong>平衡划分的方差，<strong>低估</strong>极端划分的方差。<strong>它永远不是一个「保守」的估计</strong>——这正是 Senn 说「一旦知道真实划分就没人会用」的原因。</p>
+<p><strong>但这不影响它的用途</strong>：在<strong>不知道划分</strong>的前提下，它是唯一可算的。</p>
+<h3 id="补-6-2-最小化法的-得分-为什么是那个形式">补 6.2　最小化法的「得分」为什么是那个形式</h3>
+<p><strong>教学补充</strong>：Senn 说最小化法得分是「边际合计的临时拼凑式加总」，但没说清为什么这个拼凑<strong>居然能用</strong>。</p>
+<p><strong>它的逻辑</strong>是：想让两个因素都平衡，但只能给下一位患者一种治疗。<strong>所以把两个因素的「不均衡程度」加起来</strong>，选总和不均衡更小的那一边。</p>
+<p><strong>这个做法的隐含假设</strong>：两个因素<strong>同等重要</strong>。如果性别比类固醇使用重要十倍，这个打分就错了——<strong>而经典最小化法没有给权重的机制</strong>。</p>
+<p><strong>这正是 Atkinson 方法在原理上更优的地方</strong>：$(X'X)^{-1}$ 的对角元素<strong>自动</strong>按各协变量对治疗估计方差的贡献加权。</p>
+<h3 id="补-6-3-2-75-倍的另一种算法">补 6.3　2.75 倍的另一种算法</h3>
+<p><strong>教学补充</strong>：Senn 从附录给出 $E[A_2] = \pi/(\pi-2)$，但读者可能想看一个更直观的推导。</p>
+<p><strong>断点回归的方差为什么是 2.75 倍</strong>：</p>
+<ol>
+<li>没有随机化区域时，治疗组<strong>全是</strong> $X &gt; k$ 的人，对照组<strong>全是</strong> $X &lt; k$ 的人；</li>
+<li>所以两组在 $X$ 上<strong>系统性不同</strong>（不只是随机波动）；</li>
+<li>要在分析中校正这一点，必须<strong>外推</strong>——用 $X &lt; k$ 一侧的斜率去预测 $X &gt; k$ 一侧；</li>
+<li>外推的方差<strong>远大于</strong>内插，尤其在 $X$ 的分布<strong>尾部</strong>。</li>
+</ol>
+<p><strong>2.75 这个数</strong>来自正态分布在阈值处的密度：$4\phi(0)^2 = 2/\pi$。<strong>如果阈值不在均值处</strong>（非对称截断），这个倍数会<strong>更大</strong>。</p>
+<p><strong>换句话说</strong>：2.75 是<strong>最好情况</strong>。<strong>实际设计往往更糟。</strong></p>
+<h3 id="补-6-4-历史对照-的贝叶斯视角">补 6.4　「历史对照」的贝叶斯视角</h3>
+<p><strong>教学补充</strong>：Senn 用频率学派的方差分解说明历史对照的信息量有限。<strong>贝叶斯学派的说法不同，但结论类似。</strong></p>
+<p><strong>贝叶斯做法</strong>：给对照效应一个<strong>荟萃分析预测先验</strong>（MAP prior），其<strong>方差</strong>由历史试验的<strong>组间异质性</strong>决定。</p>
+<p><strong>关键</strong>：如果历史试验之间<strong>同质性高</strong>（$\gamma^2$ 小），先验就<strong>强</strong>，能省样本；如果<strong>异质性大</strong>，先验就<strong>弱</strong>，省不了多少。</p>
+<p><strong>Schmidli et al. (2014)</strong> 的贡献是<strong>稳健化</strong>：给先验加一个「<strong>离群保护</strong>」——如果当前试验与历史数据<strong>明显不符</strong>，先验会自动<strong>变弱</strong>。</p>
+<p><strong>这与 Senn 的论证不矛盾</strong>：Senn 说的是「<strong>试验组只有 $k=1$</strong>，所以 $2\gamma^2$ 消不掉」。贝叶斯方法能<strong>借用对照的信息</strong>，但<strong>借不到试验组的信息</strong>——试验组永远是新的。</p>
+<hr />
+<h2 id="案例">案例</h2>
+<h3 id="案例-6-1-一个-平衡得很好-的试验">案例 6.1　一个「平衡得很好」的试验</h3>
+<p><strong>情境（教学构造）</strong>：某 II 期试验，200 人，两组各 100。设计者做了<strong>性别分层</strong>（男女各一层），并<strong>按层区组随机化</strong>。分析时用了<strong>简单的 t 检验</strong>，没有把性别放进模型。</p>
+<p><strong>结果</strong>：主要终点 $p = 0.048$。</p>
+<p><strong>问题</strong>：这个 $p$ 值可信吗？</p>
+<p><strong>用本章的工具分析</strong>：</p>
+<p><strong>第一步：分层做了什么？</strong></p>
+<p>分层保证了<strong>男女各自在两组间平分</strong>。设男性 80 人（两组各 40），女性 120 人（两组各 60）。</p>
+<p><strong>第二步：分析时没放性别，会怎样？</strong></p>
+<p><strong>如果性别与结局相关</strong>（比如男性基线更差），那么：</p>
+<ul>
+<li><strong>组间方差</strong>里<strong>不含</strong>性别效应（因为两组性别构成相同）；</li>
+<li><strong>组内方差</strong>里<strong>含</strong>性别效应（因为每组内部男女都有）。</li>
+</ul>
+<p><strong>t 检验的分母用的是组内方差</strong>——<strong>它被性别效应撑大了</strong>。</p>
+<p><strong>第三步：后果是什么？</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>有分层、不放性别</th>
+  <th>有分层、放性别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>组间差异</td>
+  <td>相同</td>
+  <td>相同</td>
+</tr>
+<tr>
+  <td>组内方差</td>
+  <td><strong>偏大</strong>（含性别效应）</td>
+  <td>正确（扣掉性别效应）</td>
+</tr>
+<tr>
+  <td>标准误</td>
+  <td><strong>偏大</strong></td>
+  <td>正确</td>
+</tr>
+<tr>
+  <td>$p$ 值</td>
+  <td><strong>偏大</strong>（保守）</td>
+  <td>正确</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>所以这个 $p = 0.048$ 是保守的</strong>——真正的 $p$ 可能更小。</p>
+<p><strong>第四步：但还有另一面。</strong></p>
+<p><strong>如果性别与结局无关</strong>，那么分层<strong>没有带来任何效率提升</strong>，只是增加了实施的复杂性。</p>
+<p><strong>第五步：这正是 Senn 说的「古怪」。</strong></p>
+<blockquote>
+<p>那些坚持按某个协变量因素为试验配平、却在所用分析模型中不承认该因素的试验者，做的正是与此颇为类似的事。</p>
+</blockquote>
+<p><strong>他们制造了平衡，却在分析中假装没有。</strong> 结果是<strong>标准误被高估</strong>——<strong>不是错误，是浪费</strong>。</p>
+<p><strong>案例的教训</strong>：<strong>分层必须配合建模</strong>。分了层不建模，等于花了分层的成本却没拿到收益。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 6.1　两种批评</div>
+<p>Senn 说随机化的伦理批评与科学批评「方向相反」。</p>
+<ol>
+<li>分别说明两种批评想要什么。</li>
+<li>为什么它们不可能同时被满足？</li>
+<li>有没有一种设计能同时回应两者？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> <strong>伦理批评</strong>想要组间差异<strong>更大</strong>——让病情重的患者拿到试验药，因为这符合他们的利益。<strong>科学批评</strong>想要组间差异<strong>更小</strong>——因为差异越小，比较越精确。</p>
+<p><strong>2.</strong> 因为「按病情分配」这个动作<strong>同时</strong>满足了伦理批评、恶化了科学批评。你不可能既让病情重的人集中到一组，又让两组在病情上可比。</p>
+<p><strong>3.</strong> 有，但都不完美：（i）<strong>加用设计</strong>——所有患者都接受标准治疗，只在上面加试验药或安慰剂，这样没人被剥夺有效治疗；（ii）<strong>分层随机化</strong>——按病情分层，层内随机，这样组间可比但病情重的比例相同；（iii）<strong>截断设计</strong>——但本章 6.2.7 节说明了它的问题。<strong>没有一种能完全消除张力。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.2　平衡是效率问题</div>
+<p>某试验 100 人，活性组比例 $p$，安慰剂组 $1-p$。</p>
+<ol>
+<li>若 $p = 0.25$，均值差的方差（比例常数）是多少？</li>
+<li>若 $p = 0.5$ 呢？</li>
+<li>两者之比是多少？这个比值说明什么？</li>
+<li>为什么说「两个比较都有效」？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $1/25 + 1/75 = 0.04 + 0.01333 = 0.05333$。</p>
+<p><strong>2.</strong> $1/50 + 1/50 = 0.04$。</p>
+<p><strong>3.</strong> $0.05333 / 0.04 = 1.333$。<strong>不平衡使方差增大 33%</strong>——等价于损失约 25% 的样本量（因为方差与 $1/n$ 成正比，$1.333$ 倍方差需要 $1.333$ 倍样本才能补偿）。这说明<strong>平衡的价值是效率</strong>，不是效度。</p>
+<p><strong>4.</strong> 因为两个比较都是<strong>无偏</strong>的——$E[t] = \tau$ 在两种划分下都成立。<strong>有效</strong>（valid）指的是无偏且置信区间覆盖率正确；<strong>效率</strong>（efficient）指的是方差大小。25:75 的比较<strong>有效但低效</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.3　表 6.2 的期望方差</div>
+<p>10 例试验，两组，个体方差为 1。</p>
+<ol>
+<li>为什么有效分配数是 1022 而不是 1024？</li>
+<li>5:5 的方差是多少？概率是多少？</li>
+<li>期望方差是多少？为什么它比 0.4 大？</li>
+<li>如果实际划分是 5:5，用期望方差有什么问题？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 因为每组至少要有 1 人。$2^{10} = 1024$ 种分配中，全在 A 组和全在 B 组两种被排除。</p>
+<p><strong>2.</strong> 方差 $= 1/5 + 1/5 = 0.4$。概率 $= \binom{10}{5}/1022 = 252/1022 = 0.2466$。</p>
+<p><strong>3.</strong> 期望方差 $= 0.4585$。它比 0.4 大，因为<strong>包含了所有可能的划分</strong>——包括 1:9 这种方差高达 1.111 的极端情形。期望是加权平均，极端值把均值拉高了。</p>
+<p><strong>4.</strong> 问题在于<strong>你明明知道划分是 5:5</strong>，却用了一个「假装不知道」的方差。这会把标准误<strong>高估 14.6%</strong>——保守，但浪费。这正是 Senn 说的「相当古怪」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.4　最小化法的打分</div>
+<p>用表 6.3 的数据。</p>
+<ol>
+<li>第 61 名患者是 FS（女性、用类固醇），该分到哪组？为什么？</li>
+<li>如果该患者是 MN（男性、不用类固醇）呢？</li>
+<li>这个打分法隐含了什么假设？</li>
+<li>如果性别比类固醇重要十倍，这个方法会怎样？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> FS：β 组 $= 14 + 20 = 34$，安慰剂组 $= 16 + 19 = 35$。β 组更少，所以<strong>分到 β-激动剂</strong>。</p>
+<p><strong>2.</strong> MN：β 组 $= 16 + 10 = 26$，安慰剂组 $= 14 + 11 = 25$。安慰剂组更少，所以<strong>分到安慰剂</strong>。</p>
+<p><strong>3.</strong> 隐含假设：<strong>两个因素同等重要</strong>。打分是把两个边际计数<strong>直接相加</strong>，没有权重。如果性别对预后的影响是类固醇的十倍，这个加法就错了。</p>
+<p><strong>4.</strong> 方法会<strong>仍然按同等权重平衡</strong>——可能为了平衡类固醇而牺牲性别的平衡。<strong>这正是 Atkinson 方法要解决的问题</strong>：$(X'X)^{-1}$ 的对角元素自动按各协变量对治疗估计方差的贡献加权。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.5　效率的上限</div>
+<p>式 (6.4)：随机化试验的期望方差是 $1 + 1/(2n-4)$，完全平衡试验为 1。</p>
+<ol>
+<li>$n = 10$ 时，随机化比完全平衡差多少？</li>
+<li>$n = 100$ 时呢？</li>
+<li>这说明最小化法的优势随样本量怎样变化？</li>
+<li>如果试验只有 20 人（每组 10），值得为此用最小化法吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $1 + 1/16 = 1.0625$，<strong>差 6.25%</strong>。</p>
+<p><strong>2.</strong> $1 + 1/196 = 1.0051$，<strong>差 0.51%</strong>。</p>
+<p><strong>3.</strong> <strong>迅速减小</strong>。$n$ 每翻一倍，损失大约减半。这是 $1/(2n-4)$ 的直接后果。</p>
+<p><strong>4.</strong> <strong>6.25% 的方差优势，等价于省 6% 的样本量</strong>——20 人的试验省 1.2 个人。而代价是：可操纵性、可预测性、盲法保护减弱、随机化检验失效。<strong>Senn 的立场是：不值得。</strong> 但他也承认这是「悬而未决」的议题。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.6　截断设计的 2.75 倍</div>
+<p>图 6.4：断点回归的方差是随机化的 2.75 倍。</p>
+<ol>
+<li>如果随机化设计需要 200 人，断点回归需要多少人才能达到同样效能？</li>
+<li>这些额外的人从哪里来？</li>
+<li>为什么说这削弱了断点回归的伦理论据？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 方差与 $1/n$ 成正比，所以要达到同样效能，样本量要<strong>乘以 2.75</strong>：$200 \times 2.75 = 550$ 人。</p>
+<p><strong>2.</strong> 从<strong>轻症患者</strong>中来——断点回归必须把轻症患者分配至对照治疗，而随机化设计可以只招募重症患者（R2）。</p>
+<p><strong>3.</strong> 因为断点回归的伦理卖点是「<strong>不让轻症患者承担试验药的风险</strong>」。但为了达到同样效能，它必须<strong>招募 2.75 倍的轻症患者</strong>——而且给他们<strong>对照治疗</strong>（不是安慰剂，但也不是试验药）。<strong>如果轻症患者「不该被随机化」，那他们「该被招进来吃对照药」就更说不通。</strong></p>
+<p>更精确地说：Senn 在表 6.5 的算术里说明，只有在「E 一定更优」的假设下，断点回归才在伦理上占优；而若真有这个信心，就该用 R1，此时断点回归毫无优势。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.7　「追随胜者」</div>
+<p>$\theta_A = 0.7$，$\theta_B = 0.3$。</p>
+<ol>
+<li>计算 $P_A$（长期被分到 A 的比例）。</li>
+<li>计算总体成功率。</li>
+<li>与等人数随机化比较。</li>
+<li>为什么说这个设计「学到的东西寥寥」？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $P_A = (1-0.3)/(2-0.7-0.3) = 0.7/1.0 = 0.7$。</p>
+<p><strong>2.</strong> $0.7 \times 0.7 + 0.3 \times 0.3 = 0.49 + 0.09 = 0.58$。</p>
+<p><strong>3.</strong> 随机化：$(0.7+0.3)/2 = 0.50$。<strong>追随胜者高 8 个百分点</strong>。</p>
+<p><strong>4.</strong> 因为 $P_A = 0.7$ <strong>只由 $\theta_A, \theta_B$ 决定</strong>，与已治疗多少例<strong>无关</strong>。第 10 例和第 10000 例之后，分配比例<strong>一样</strong>。这意味着它<strong>不会随知识积累改进</strong>——一个合理的策略本应「越学越准，越准越偏向好的」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.8　盲法检验的悖论</div>
+<p>试验结束时让患者猜自己吃的是哪个药。</p>
+<ol>
+<li>如果猜对率显著高于 50%，说明什么？</li>
+<li>如果猜对率恰好 50%，说明什么？</li>
+<li>Senn 为什么说「猜不出反倒可疑」？</li>
+<li>这个论证有什么局限？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 常见解读是「盲法失败」。但 Senn 指出：<strong>也可能是药有效</strong>——患者因为症状改善而猜对了。</p>
+<p><strong>2.</strong> 常见解读是「盲法成功」。但 Senn 指出：<strong>也可能是药没用</strong>——患者没有可依据的疗效线索，只能靠药片外观猜，而外观被设计成一样的。</p>
+<p><strong>3.</strong> 因为<strong>疗效本身是合法的线索</strong>。如果两种药真的不同，患者<strong>本应</strong>能感觉到差异。所以「完全猜不出」意味着「没有可感知的疗效差异」——这削弱了疗效主张。</p>
+<p><strong>4.</strong> 局限：（i）<strong>不能区分「药无效」与「药有效但症状改善缓慢/主观终点不敏感」</strong>；（ii）<strong>猜对率受患者预期影响</strong>——如果患者被告知「新药可能更好」，他们可能倾向于猜新药，与疗效无关；（iii）<strong>这是一个方向性论证，不是一个检验</strong>——Senn 说「会使人们怀疑」，没说「证明」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.9　整群随机与历史对照</div>
+<p>式 (6.3)：整群方差 $= 2\gamma^2/k + \sigma^2/(nk)$。</p>
+<ol>
+<li>为什么整群随机化的方差比平行组大？</li>
+<li>当 $k = 1$ 时，方差变成什么？</li>
+<li>为什么历史对照相当于 $k = 1$？</li>
+<li>这意味着「历史数据再多也没用」吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 因为<strong>中心之间的差异（$\gamma^2$）混进了治疗对比</strong>。平行组试验里，每个中心都有两种治疗，中心效应被抵消；整群试验里，一个中心只有一种治疗，中心效应直接变成治疗效应的一部分。</p>
+<p><strong>2.</strong> $2\gamma^2 + \sigma^2/n$。<strong>第一项不含 $n$</strong>。</p>
+<p><strong>3.</strong> 因为<strong>试验组只在一项试验中开展过</strong>。历史试验提供的是对照组的额外信息，但试验组永远只有当前这一项——$k = 1$。</p>
+<p><strong>4.</strong> <strong>不是「完全没用」，是「有上限」</strong>。历史数据能降低<strong>对照侧</strong>的方差，但<strong>试验侧的 $2\gamma^2$ 消不掉</strong>。所以历史对照最多能省<strong>一半</strong>的样本（如果两侧方差相等），而且这还是在假设 $\gamma^2$ 很小的情况下。<strong>贝叶斯方法（Schmidli 2014）通过动态借力能做得更精细，但同样受这个上限约束。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 6.10　边界与反例</div>
+<p>本章有多个「作者观点」，也有一个明确的「悬而未决」。</p>
+<ol>
+<li>哪一节明确说议题「悬而未决」？为什么？</li>
+<li>Senn 关于安慰剂对照的立场（6.2.2 节）是共识吗？</li>
+<li>「效率是伦理要求」（第 5 章）与本章的哪个论证相连？</li>
+<li>本章哪个论证最依赖「可加效应」这个假设？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> <strong>6.2.5 节最小化法</strong>。Senn 说「这些究竟构成真实缺点还是想象出来的缺点，历来存疑」，并说「与随机化相比，最小化法是否带来任何真正的好处」也有争议。他<strong>没有给结论</strong>——这在本书中不常见。</p>
+<p><strong>2.</strong> <strong>不是</strong>。Senn 的「加用设计」辩护是<strong>作者观点</strong>。反方立场是：标准治疗与食物、水不同，它是已被证明有效的医疗干预，扣留它有独立的伦理分量。ICH E10 等指南在严重疾病上倾向活性对照，但并未完全接受「加用设计可替代活性对照」。</p>
+<p><strong>3.</strong> 与 <strong>6.2.1 节安慰剂导入期</strong>相连：导入期「未必提高效率」，而低效试验<strong>浪费患者的时间</strong>——这正是第 5 章 5.4.3 节第 (iv) 条伦理理由。也与 <strong>6.2.7 节截断设计</strong>相连：2.75 倍的效率损失意味着<strong>更多患者被暴露</strong>，削弱了它的伦理论据。</p>
+<p><strong>4.</strong> <strong>6.2.2 节的「间接比较」</strong>：只有在效应<strong>可加</strong>时，A 相对安慰剂的效应减去 B 相对安慰剂的效应才等于 A 相对 B 的效应。如果存在<strong>交互作用</strong>（比如安慰剂效应在不同试验里不同），这个减法就失效。第 8 章会展开。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机区组</td>
+  <td>randomized blocks</td>
+  <td>每个区组内各治疗人数相等。</td>
+</tr>
+<tr>
+  <td>安慰剂导入期</td>
+  <td>placebo run-in</td>
+  <td>正式试验前所有患者服安慰剂。</td>
+</tr>
+<tr>
+  <td>加用设计</td>
+  <td>add-on design</td>
+  <td>在标准治疗之上加试验药或安慰剂。</td>
+</tr>
+<tr>
+  <td>条件化</td>
+  <td>conditioning</td>
+  <td>把协变量放进模型，而非要求平衡。</td>
+</tr>
+<tr>
+  <td>分层</td>
+  <td>stratification</td>
+  <td>按预后因素分别随机化。</td>
+</tr>
+<tr>
+  <td>最小化法</td>
+  <td>minimization</td>
+  <td>按不均衡得分动态分配。</td>
+</tr>
+<tr>
+  <td>有偏硬币设计</td>
+  <td>biased coin design</td>
+  <td>Efron 1971，倾向平衡的随机化。</td>
+</tr>
+<tr>
+  <td>截断设计</td>
+  <td>cut-off design</td>
+  <td>按基线严重程度分区分配。</td>
+</tr>
+<tr>
+  <td>断点回归设计</td>
+  <td>regression discontinuity design</td>
+  <td>截断设计的极端形式，无随机化区域。</td>
+</tr>
+<tr>
+  <td>完整队列设计</td>
+  <td>comprehensive cohort design</td>
+  <td>随机化 + 拒绝者的随访。</td>
+</tr>
+<tr>
+  <td>追随胜者</td>
+  <td>play the winner</td>
+  <td>成功继续、失败换药。</td>
+</tr>
+<tr>
+  <td>老虎机设计</td>
+  <td>bandit design</td>
+  <td>多臂老虎机框架下的自适应分配。</td>
+</tr>
+<tr>
+  <td>蒙纱</td>
+  <td>veiled</td>
+  <td>知道方案但不知道活性/安慰剂。</td>
+</tr>
+<tr>
+  <td>双模拟</td>
+  <td>double dummy</td>
+  <td>两组都吃两种药片，掩盖差异。</td>
+</tr>
+<tr>
+  <td>整群随机试验</td>
+  <td>cluster randomized trial</td>
+  <td>随机化整个中心。</td>
+</tr>
+<tr>
+  <td>组内相关系数</td>
+  <td>intraclass correlation</td>
+  <td>$\gamma^2/(\gamma^2+\sigma^2)$。</td>
+</tr>
+<tr>
+  <td>历史对照</td>
+  <td>historical control</td>
+  <td>用既往试验的对照组。</td>
+</tr>
+<tr>
+  <td>荟萃分析预测先验</td>
+  <td>meta-analytic predictive prior</td>
+  <td>用历史试验构造先验。</td>
+</tr>
+<tr>
+  <td>目的性分配</td>
+  <td>purposive allocation</td>
+  <td>有规律的非随机分配。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<p><strong>1. 以为随机化能保证平衡。</strong>
+Senn 明说这是「错误的宣称」。随机化保证的是<strong>不偏袒</strong>，不是<strong>平衡</strong>。</p>
+<p><strong>2. 以为不平衡会让比较失效。</strong>
+不平衡只影响<strong>效率</strong>（方差），不影响<strong>效度</strong>（无偏性）。25:75 的比较仍然有效。</p>
+<p><strong>3. 以为「分层了就等于平衡了」。</strong>
+分层要<strong>配合区组</strong>才有效。只分名单不区组，等于什么都没做。</p>
+<p><strong>4. 以为「分层了就不用建模」。</strong>
+<strong>恰恰相反</strong>。分了层不建模，标准误会被<strong>高估</strong>——这是浪费，不是错误。Fisher 的立场正是「前后一致地移除因素效应」。</p>
+<p><strong>5. 以为最小化法只是「更好的分层」。</strong>
+它在原理上是<strong>另一种东西</strong>：按不均衡得分动态分配。而且经典最小化法的打分是<strong>临时拼凑</strong>的，Atkinson 方法才是「直接瞄准效率」。</p>
+<p><strong>6. 以为最小化法的优势很大。</strong>
+$1 + 1/(2n-4)$——$n = 20$ 时只有 2.8%，$n = 100$ 时 0.5%。<strong>样本量一大就没意义了。</strong></p>
+<p><strong>7. 以为截断设计只是「伦理上更友好」。</strong>
+它还有<strong>三个技术问题</strong>：必须正确建模协变量、无法设盲、效率损失 2.75 倍。而且伦理算术（表 6.5）也不利。</p>
+<p><strong>8. 以为 2.75 倍是「大概」。</strong>
+它是<strong>精确值</strong> $\pi/(\pi-2) = 2.7519$，来自正态密度在 0 处的值。<strong>而且这是最好情况</strong>——非对称截断会更糟。</p>
+<p><strong>9. 以为「追随胜者」会越学越准。</strong>
+<strong>不会</strong>。$P_A$ 只由 $\theta_A, \theta_B$ 决定，与样本量无关。<strong>它的记忆只有一次试验。</strong></p>
+<p><strong>10. 以为让患者猜治疗是检验盲法的好方法。</strong>
+Senn 的论证<strong>反转了它</strong>：猜不出可能说明<strong>药没用</strong>。<strong>疗效本身是合法线索。</strong></p>
+<p><strong>11. 以为「混杂无穷多」推翻了随机化。</strong>
+<strong>两个反例</strong>：交叉试验做到了「全部协变量平衡」；无穷级数可以有界（$1 + 1/2 + 1/4 + \cdots \le 2$）。</p>
+<p><strong>12. 以为交叉试验可以当平行组分析。</strong>
+<strong>不能</strong>。交叉试验里协变量<strong>已经平衡</strong>，平行组分析会<strong>为不平衡留出余地</strong>——这是「严重错误」。</p>
+<p><strong>13. 以为整群随机只是「多一层随机」。</strong>
+它的方差公式 (6.3) 里多出 $2\gamma^2/k$。<strong>这个项不会因样本量增大而消失。</strong></p>
+<p><strong>14. 以为历史对照能省很多样本。</strong>
+<strong>$k = 1$ 的诅咒</strong>：试验组只有一次，$2\gamma^2$ 消不掉。<strong>历史数据再多也有上限。</strong></p>
+<p><strong>15. 以为入选标准能定义「目标人群」。</strong>
+它定义的是<strong>边界</strong>（允许的范围），不是<strong>分布</strong>（实际的构成）。<strong>用资格预测结果是范畴错误。</strong></p>
+<p><strong>16. 以为「不代表性」就不能推广。</strong>
+<strong>生物等效性就是反例</strong>：健康志愿者的数据能推广到患者，因为<strong>对数尺度上的差异可加</strong>。</p>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p><strong>1. 6.2.3 节把「9:1」印成了「1:9」。</strong>
+原文：</p>
+<blockquote>
+<p>These cases together account for 11% of all randomizations.</p>
+</blockquote>
+<p>上一句列的是「(1 : 9, 2 : 8, 8 : 2, or 1 : 9)」。<strong>第四项应为 9:1</strong>——两处 1:9 显然是笔误。<code>code/chapter-06.R</code> 复算确认这四类（1:9、2:8、8:2、9:1）合计占 10.76%，与「11%」一致。<strong>译本照译，未加注。</strong></p>
+<p><strong>2. 6.2.5 节引用 Pocock 与 Matthews 的文献信息不一致。</strong>
+正文先引「Matthews, J.N.S. (2006)」，后文又作「Matthews, J.C. (2006)」；先引「Pocock, S.J. and Simon, R. (1975)」，后文又作「Pocock, W.M. (1983)」。<strong>Pocock 的名字缩写在不同处不一致</strong>（S.J. vs W.M.）。参考文献表中只有 Pocock, S.J. (1983)。<strong>这是排版错误。</strong></p>
+<p><strong>3. 6.2.7 节把 Trochim &amp; Cappelleri (1992) 的作者名印错。</strong>
+正文作「Trochim, M.W. and Cappelleri, J.C.」，参考文献表作「Trochim, W.M. and Cappelleri, J.C.」。<strong>Trochim 的名字缩写应为 W.M.</strong>（William M. Trochim）。正文的「M.W.」是颠倒。</p>
+<p><strong>4. 6.2.15 节对 Yates &amp; Cochran (1938) 的引用页码。</strong>
+正文说「pp. 556–557」，引文末尾说「p. 558」。<strong>两处不同，但可能都对</strong>（引文跨页）。<strong>未核验原文献</strong>，仅记录。</p>
+<p><strong>5. 表 6.2 的期望方差 0.46 与精确值 0.4585 有舍入差异。</strong>
+原书表内各行乘积保留三位小数（0.011, 0.028, 0.056, 0.086, 0.099, 0.086, 0.056, 0.027, 0.011），<strong>相加得 0.46</strong>。精确值是 0.458472。<strong>这是表格舍入的正常结果，不是错误</strong>，但读者若用精确值复算会得到 0.4585。</p>
+<p><strong>6. 图 6.1 的横轴从 3 开始，不是 0。</strong>
+图中第一个点在 $n = 3$（方差 1.5）。公式 $1 + 1/(2n-4)$ 在 $n = 2$ 时分母为 0，<strong>所以 $n \ge 3$ 是定义域</strong>。原书未说明这一点，读者可能疑惑为什么从 3 开始。</p>
+<p><strong>7. 6.2.9 节的序列例子排版混乱。</strong>
+原书用上下两行对齐治疗与结局，但 PDF 提取后变成两个独立的行：</p>
+<pre><code>B B B A A A A A B B A B B
+S S F S S S S F S F F S
+</code></pre>
+<p><strong>第二行只有 12 个符号，第一行有 13 个</strong>——最后一个治疗 B 没有对应结局（因为试验到此结束）。<strong>这是排版意图，不是错误</strong>，但读者容易误以为漏了一个。</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述「治疗者 vs 科学家」的两难，以及它如何随知识增长而变化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么临床试验不能照搬农业的区组设计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释随机化的两种批评为什么方向相反。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述安慰剂导入期的两个理由，并说明「他人愚蠢论证」的结构。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Senn 的「加用设计」伦理辩护，以及它的反方立场。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明「平衡是效率问题，不是效度问题」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 6.2 的期望方差，并说明它的用途与局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「分层但不建模」为什么与「用平均方差」类似。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Fisher 对分层的真实立场。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算最小化法的得分（表 6.3/6.4）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Atkinson 方法为什么在原理上优于经典最小化法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 $1 + 1/(2n-4)$，并说明它随 $n$ 的变化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明截断设计的三个技术问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导 $\pi/(\pi-2) \approx 2.75$ 的来源。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 6.5 的伦理算术与「7 比 1」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算「追随胜者」的 $P_A$ 与总体成功率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「追随胜者」为什么「学到的东西寥寥」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明老虎机设计的三个争议，尤其是「探索 vs 利用」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么「让患者猜治疗」不是好的盲法检验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用两个反例回应「混杂无穷多」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导整群随机试验的方差公式 (6.1)–(6.3)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么历史对照的正确类比是整群试验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「$k = 1$ 的诅咒」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么入选标准不能定义目标人群。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用生物等效性说明「不代表性也能推广」。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="07-baselines.html">第 7 章　基线与协变量信息</a> —— 基线均衡该不该检验、变化分值与 ANCOVA 之争、Lord 悖论、倾向评分，以及协变量调整的十六条常见误解。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="05-pharma-statistician.html"><span>上一章</span>5 · 统计师的工作</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="07-baselines.html"><span>下一章</span>7 · 基线与协变量</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

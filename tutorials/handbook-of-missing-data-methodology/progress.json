@@ -1,0 +1,543 @@
+{
+  "book": "Handbook of Missing Data Methodology",
+  "edition": "First Edition",
+  "editors": [
+    "Geert Molenberghs",
+    "Garrett Fitzmaurice",
+    "Michael G. Kenward",
+    "Anastasios Tsiatis",
+    "Geert Verbeke"
+  ],
+  "publisher": "Chapman & Hall/CRC",
+  "series": "Handbooks of Modern Statistical Methods",
+  "year": 2015,
+  "isbn": {
+    "ebook_pdf": "978-1-4398-5462-4"
+  },
+  "real_chapters": 24,
+  "parts": 6,
+  "tutorial_lectures": 25,
+  "source_format": "PDF（590 个物理页）",
+  "source_path": "books/Handbook of Missing Data Methodology/Handbook of Missing Data Methodology .pdf",
+  "translation_path": "books/Handbook of Missing Data Methodology/中文译本/chapter01.html–chapter39.html",
+  "pagination": {
+    "method": "印刷页 = PDF 物理页 − 25。用 PyMuPDF 逐点核对章首页与下一页页眉：PDF 48 = 第 2 章 = 印刷 23（PDF 49 页眉 24）；PDF 74 = 第 3 章 = 印刷 49（PDF 75 页眉 50）；PDF 344 = 第 15 章 = 印刷 319（PDF 345 页眉 320）；PDF 518 = 第 21 章 = 印刷 493（PDF 519 页眉 494）；PDF 572 = 第 24 章 = 印刷 547（PDF 573 页眉 548）。",
+    "offset": 25,
+    "warning": "译本元信息写的「原书第 X–Y 页」是 PDF 物理页范围，不是纸书印刷页；Part 分隔页的元信息给的是整个 Part 的物理页范围。引用时必须减 25。",
+    "verified": [
+      {
+        "item": "第 1 章",
+        "printed": 3,
+        "pdf": 28
+      },
+      {
+        "item": "第 2 章",
+        "printed": 23,
+        "pdf": 48
+      },
+      {
+        "item": "第 3 章",
+        "printed": 49,
+        "pdf": 74
+      },
+      {
+        "item": "第 4 章",
+        "printed": 53,
+        "pdf": 78
+      },
+      {
+        "item": "第 5 章",
+        "printed": 91,
+        "pdf": 116
+      },
+      {
+        "item": "第 6 章",
+        "printed": 117,
+        "pdf": 142
+      },
+      {
+        "item": "第 7 章",
+        "printed": 139,
+        "pdf": 164
+      },
+      {
+        "item": "第 8 章",
+        "printed": 149,
+        "pdf": 174
+      },
+      {
+        "item": "第 9 章",
+        "printed": 185,
+        "pdf": 210
+      },
+      {
+        "item": "第 10 章",
+        "printed": 213,
+        "pdf": 238
+      },
+      {
+        "item": "第 11 章",
+        "printed": 235,
+        "pdf": 260
+      },
+      {
+        "item": "第 12 章",
+        "printed": 239,
+        "pdf": 264
+      },
+      {
+        "item": "第 13 章",
+        "printed": 267,
+        "pdf": 292
+      },
+      {
+        "item": "第 14 章",
+        "printed": 295,
+        "pdf": 320
+      },
+      {
+        "item": "第 15 章",
+        "printed": 319,
+        "pdf": 344
+      },
+      {
+        "item": "第 16 章",
+        "printed": 325,
+        "pdf": 350
+      },
+      {
+        "item": "第 17 章",
+        "printed": 379,
+        "pdf": 404
+      },
+      {
+        "item": "第 18 章",
+        "printed": 405,
+        "pdf": 430
+      },
+      {
+        "item": "第 19 章",
+        "printed": 435,
+        "pdf": 460
+      },
+      {
+        "item": "第 20 章",
+        "printed": 471,
+        "pdf": 496
+      },
+      {
+        "item": "第 21 章",
+        "printed": 493,
+        "pdf": 518
+      },
+      {
+        "item": "第 22 章",
+        "printed": 499,
+        "pdf": 524
+      },
+      {
+        "item": "第 23 章",
+        "printed": 525,
+        "pdf": 550
+      },
+      {
+        "item": "第 24 章",
+        "printed": 547,
+        "pdf": 572
+      }
+    ],
+    "part_divider_pages": {
+      "Part 1 Preliminaries": {
+        "pdf": 26,
+        "printed": 1
+      },
+      "Part 2 Likelihood and Bayesian Methods": {
+        "pdf": 72,
+        "printed": 47
+      },
+      "Part 3 Semi-Parametric Methods": {
+        "pdf": 162,
+        "printed": 137
+      },
+      "Part 4 Multiple Imputation": {
+        "pdf": 258,
+        "printed": 233
+      },
+      "Part 5 Sensitivity Analysis": {
+        "pdf": 342,
+        "printed": 317
+      },
+      "Part 6 Special Topics": {
+        "pdf": 516,
+        "printed": 491
+      }
+    }
+  },
+  "translation_metadata": {
+    "count": 39,
+    "note": "39 个 HTML 不是 39 章。正文 24 章：chapter10、11、13–16、18–21、23–26、28–33、35–38；Part 分隔页：chapter09/12/17/22/27/34；前置：chapter01–08；封底：chapter39。"
+  },
+  "environment": {
+    "R": "4.6.0",
+    "library": "/Users/lerist/work/Rlib",
+    "checked_on": "2026-11-19",
+    "installed": [
+      "mice 3.19.0",
+      "mitml",
+      "jomo",
+      "lme4",
+      "nlme",
+      "MASS",
+      "survival",
+      "numDeriv",
+      "mvtnorm",
+      "boot",
+      "lattice"
+    ],
+    "not_installed": [
+      "sandwich",
+      "survey",
+      "geepack",
+      "Stata",
+      "SAS"
+    ],
+    "note": "三明治方差用 base R 手写；survey/geepack 未安装，涉及复杂抽样或 GEE 的章节用 base R 教学实现并标注；本机没有 Stata/SAS，讲义不假装运行。"
+  },
+  "accent": {
+    "color": "#3f6078",
+    "dark_variant": "#a8c4dc",
+    "contrast_light": "6.59:1（#3f6078 对 #fdfefe）；白字对主色 6.65:1",
+    "contrast_dark": "9.41:1（#a8c4dc 对 #161d21）；对 #0f1417 为 10.24:1"
+  },
+  "lectures": [
+    {
+      "num": "00",
+      "title": "学习规划与工作流",
+      "file": "00-plan.html",
+      "src": "src/00-plan.md",
+      "printed_start": null,
+      "printed_end": null,
+      "translation": null,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 00 讲（学习规划与工作流）：完成。3 张交互图（图 0.1 24 章与六个 Part 地图、图 0.2 四条学习路径、图 0.3 39 个译本文件定位器），10 道练习，26 条术语。建立全书统一符号表、印刷页=PDF−25 的换算规则、39 个译本 HTML 的真实构成（8 前置 + 6 个 Part 分隔页 + 24 章 + 1 封底）。"
+    },
+    {
+      "num": "01",
+      "title": "第 1 章　缺失数据：导论与统计预备知识",
+      "file": "01-missing-data-introduction.html",
+      "src": "src/01-missing-data-introduction.md",
+      "printed_start": 3,
+      "printed_end": 22,
+      "translation": "chapter10.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 1 章（印刷 3–22，PDF 28–47，译本 chapter10.html）：完成。逐节对照 PDF 核对：补全式 (1.1)–(1.5)、(1.9)、(1.10) 的公式体（译本抽取文本缺公式），修正 D_i 定义与 w_ij 乘积排版。3 张交互图（图 1.1 缺失机制四格与完整病例偏倚、图 1.2 三种联合模型分解、图 1.3 单调退出下可用数据/完整病例/IPW）。code/chapter-01.R 实跑（R 4.6.0，base R，exit 0）：2×2 精确偏倚 MCAR 0、MAR +0.0429、MNAR +0.0954；n=20000 单调退出 IPW 恢复第 2 次均值 0.4958（真值 0.4970）；条件均值填补 sd 压低 1.0159→0.9791，MI m=20 估计 −0.0130、SE 0.0657。10 道练习，34 条术语，14 条易错点，12 条原书问题记录。"
+    },
+    {
+      "num": "02",
+      "title": "第 2 章　部分观测数据分析方法的发展与对 ad hoc 方法的评析",
+      "file": "02-ad-hoc-methods-history.html",
+      "src": "src/02-ad-hoc-methods-history.md",
+      "printed_start": 23,
+      "printed_end": 46,
+      "translation": "chapter11.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 2 章（印刷 23–46，PDF 48–71，译本 chapter11.html）：完成。3 张交互图（图 2.1 三条主流时间线——教学构造；图 2.2 Isolde 表 2.4/2.6 对照——原书数值；图 2.3 边际/条件均值填补散点——教学构造）。code/chapter-02.R 实跑（R 4.6.0 + nlme，exit 0）：n=1200 模拟中完整记录偏差 −0.107、LOCF +0.007、随机效应模型 −0.008；边际填补 sd 0.531→0.432、相关 0.833→0.655，条件填补相关升到 0.876；EM 从粗初值 5 次迭代收敛。原书问题：751 vs 705 例、87 vs 88 例缺失、参考文献 Econometrika 拼写、Louis 1982 重复。10 道练习，32 条术语，15 条易错点，12 条问题记录。"
+    },
+    {
+      "num": "03",
+      "title": "第 3 章　似然与贝叶斯方法：导论与概述",
+      "file": "03-likelihood-bayesian-overview.html",
+      "src": "src/03-likelihood-bayesian-overview.md",
+      "printed_start": 49,
+      "printed_end": 52,
+      "translation": "chapter13.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 3 章（印刷 49–52，PDF 74–77，译本 chapter13.html）：完成。回查 PDF 核对 (3.1)–(3.3) 与五条评注；指出「剩余项恒为 0」的分解陷阱，改为可正确演示的 MAR/NMAR 加权偏差图。1 张交互图（图 3.1 完整病例与 IPW 偏差随 δ 的变化——教学构造）。code/chapter-03.R 实跑（R 4.6.0，base R，exit 0）：MAR 分解差 −0.000000、NMAR 差 43.9075（模拟已知真值下的响应模型依赖度）；δ=0 时 IPW 偏差 0.0000、完整病例 +0.0177；δ=1.2 时 +0.0749 与 +0.0954；观测/期望信息在 20% 缺失时 0.894、80% 时 0.447；后验随先验 sd 0.2 收缩到 0.282。10 道练习，15 条术语，10 条易错点，8 条原书问题记录。"
+    },
+    {
+      "num": "04",
+      "title": "第 4 章　选择模型、模式混合模型与共享参数模型",
+      "file": "04-selection-pattern-mixture-shared-parameter.html",
+      "src": "src/04-selection-pattern-mixture-shared-parameter.md",
+      "printed_start": 53,
+      "printed_end": 90,
+      "translation": "chapter14.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 4 章（印刷 53–90，PDF 78–115，译本 chapter14.html）：完成。逐节对照 PDF 核对式 (4.0)–(4.36)、表 4.1/4.2/4.3/4.4/4.5/4.6/4.8/4.9 与图 4.1/4.2/4.3；补全译本抽取缺失的公式体。3 张交互图（图 4.1 2×2×2 自由度账本——教学构造；图 4.2 Fluvoxamine 表 4.1 重绘——原书数值；图 4.3 共享参数模型的边际 NMAR——教学构造）。code/chapter-04.R 实跑（R 4.6.0，base R，exit 0）：饱和选择模型五个 ψ2 值同得 −2logL=1024.7448、退出者预测从 (7.4,22.6,3.7,41.3) 变到 (28.4,1.6,37.3,7.7)；CCMV/NCMV/ACMV 在 Y1=0.8 处条件均值 1.480/0.980/1.292；共享参数模型边际 P(R=1|Y) 从 0.175 升到 0.836。10 道练习，25 条术语，14 条易错点，12 条原书问题记录。原书问题：Troxel et al. 年份 1988 应为 1998（原书笔误）、Follman 拼写、表 4.4 列序与正文顺序相反。"
+    },
+    {
+      "num": "05",
+      "title": "第 5 章　不完全数据的贝叶斯方法",
+      "file": "05-bayesian-methods.html",
+      "src": "src/05-bayesian-methods.md",
+      "printed_start": 91,
+      "printed_end": 116,
+      "translation": "chapter15.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 5 章 Daniels & Hogan：贝叶斯入门（(5.1) 后验、先验分类）、单变量缺失模型的后验均值/方差与 θ√τ0 下界、外推分解与不变性、贝叶斯可忽略性三条件、A-MAR 与相容性、敏感性参数定义、混合模型与 ACMV/NCMV/NFMV、建模假定识别、Gibbs/M-H/数据增强、非参数贝叶斯。3 张自绘交互图（图 5.1 先验权重、图 5.2 Δ 平坦似然、图 5.3 数据增强链）；code/chapter-05.R 实跑 exit 0（4 节，含 mice 3.19.0 的 Delta 敏感性分析）。已逐式回查 PDF 印刷页 93–108；记录 10 条原书问题。"
+    },
+    {
+      "num": "06",
+      "title": "第 6 章　纵向数据与事件发生时间数据的联合建模",
+      "file": "06-joint-models-longitudinal-survival.html",
+      "src": "src/06-joint-models-longitudinal-survival.md",
+      "printed_start": 117,
+      "printed_end": 136,
+      "translation": "chapter16.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 6 章 Rizopoulos：联合模型框架 (6.1)–(6.3)、轨迹与序列相关设定 (6.4)、联合似然 (6.5)–(6.8)、缺失机制 (6.9) 与 α=0/MCAR/MAR 的关系、间断缺失、四种关联结构 (6.10)–(6.15)、AIDS 表 6.1/6.2 与敏感性分析。3 张自绘交互图（图 6.1 共享随机效应示意、图 6.2 四种关联结构、图 6.3 表 6.2 森林图）；code/chapter-06.R 实跑 exit 0（约 38 秒；survival/lme4/MASS；本机无 JM/joineRML，联合模型为 base R 手写分段常数基线 + 9×9 高斯求积，标注教学实现）：朴素 Cox α=-0.143、BLUP α=-0.255、联合模型 α=-0.283（真值 -0.30）；模型 II α1=-0.409、α2=2.656 展示关联结构敏感性。已逐式回查 PDF 印刷页 117–136（PDF 142–161）；记录 10 条原书问题。10 道练习，26 条术语，14 条易错点，20 条复习项。"
+    },
+    {
+      "num": "07",
+      "title": "第 7 章　半参数方法：导论与概述",
+      "file": "07-semi-parametric-overview.html",
+      "src": "src/07-semi-parametric-overview.md",
+      "printed_start": 139,
+      "printed_end": 148,
+      "translation": "chapter18.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 7 章 Fitzmaurice：半参数导言。参数方法对滋扰参数 α 的依赖、半参数模型两层结构（f(Y|X) 放开 + f(R|Y,X) 参数化）、外推分布不可识别、IPW 权重连乘 (7.1) 与复制直觉、IPWA 两项结构、双稳健「或」逻辑、成对伪似然 (7.2)、缺失下成对联合密度 (7.3) 与加权伪得分 (7.4)、二分类重复应答的 ML 三因素与 2^n−1 vs n(n−1)/2 参数账本。4 张自绘交互图（图 7.1 假定强度、图 7.2 权重分布、图 7.3 双稳健四格、图 7.4 参数数目）。code/chapter-07.R 实跑 exit 0（base R）：IPW 偏差 +0.173→−0.005；双稳健情景 A IPW +0.061/DR +0.0001，情景 B OR +0.168/DR −0.0003；三明治 SE 比值 1.61。已回查 PDF 印刷页 139–148；10 道练习，26 条术语，14 条易错点，10 条原书问题。"
+    },
+    {
+      "num": "08",
+      "title": "第 8 章　缺失数据方法：半参数视角",
+      "file": "08-semi-parametric-perspective.html",
+      "src": "src/08-semi-parametric-perspective.md",
+      "printed_start": 149,
+      "printed_end": 184,
+      "translation": "chapter19.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 8 章 Tsiatis & Davidian：半参数技术核心。RAL 与影响函数 (8.2)、M 估计量展开与三明治 (8.4)–(8.7)、Hilbert 空间投影与有效得分、参数化子模型、缺失记号 R/G_R(V)、MCAR/MAR/NMAR、IPWCC (8.8a) 与 AIPWCC (8.8b)、两层缺失示例、观测数据似然 (8.9)–(8.11) 与 MAR 分解、滋扰切空间 (8.13)(8.20)、正交补 (8.21)、K 映射与增广空间、表示定理 (8.27)–(8.32)、两层/单调缺失 (8.33)–(8.35)、最优增广投影 (8.38)–(8.39)、自适应四步算法、缺失概率 logistic/离散风险模型 (8.46)–(8.48)、估计 γ 的效率结果。3 张自绘交互图（图 8.1 影响函数杠杆、图 8.2 Hilbert 投影、图 8.3 IPWCC vs AIPWCC 贡献）。code/chapter-08.R 实跑 exit 0（base R）：IF 留一法误差 1.18e-16；CC +0.202、IPWCC +0.013、AIPWCC +0.012、AIPWCC* +0.014、Oracle −0.005；bootstrap SE 0.0227–0.0233；(SE_IPWCC/SE_AIPWCC)^2=0.96（如实报告增广未带来效率增益及其原因）；三明治 SE 0.0244。已逐式回查 PDF 印刷页 149–184（关键式 162–177）；10 道练习，29 条术语，15 条易错点，10 条原书问题。"
+    },
+    {
+      "num": "09",
+      "title": "第 9 章　双重稳健方法",
+      "file": "09-doubly-robust.html",
+      "src": "src/09-doubly-robust.md",
+      "printed_start": 185,
+      "printed_end": 212,
+      "translation": "chapter20.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 9 章 Rotnitzky & Vansteelandt「双重稳健方法」，印刷 185–212，译本 chapter20.html，已读全章并核对 PDF 印刷页 187–202 的 (9.1)–(9.30) 编号。讲义含 9.1–9.6 全部小节、Kang–Schafer 批评、三个 DR RI、样本有界 IPW、Tan 2006a/2006b、Cao 2009、Tan 2010a、Rotnitzky 2012、纵向递归。3 张自绘交互图：9.1 四情景偏差/MSE（数值取自 R 复算第 1 节）、9.2 样本有界性与外推（10+2 个小例子）、9.3 纵向反向递归示意。code/chapter-09.R 已实际运行（R 4.6.0，base R），输出原样粘贴；教学构造模拟，非原书数据。10 道练习（折叠答案）、20 条术语、10 条易错点、17 条复习清单、5 条原书问题记录（公式提取缺口、ν=(ν₂,ν₂) 疑似笔误、参考文献 Sarndal/Särndal 不一致等）。"
+    },
+    {
+      "num": "10",
+      "title": "第 10 章　不完全数据的伪似然方法",
+      "file": "10-pseudo-likelihood.html",
+      "src": "src/10-pseudo-likelihood.md",
+      "printed_start": 213,
+      "printed_end": 232,
+      "translation": "chapter21.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 10 章 Molenberghs & Kenward「不完全数据的伪似然方法」，印刷 213–232（PDF 238–257），译本 chapter21.html，已读全章并逐页渲染核对 PDF 的 (10.1)–(10.39) 编号与主要公式（p214–p227）。讲义含 10.1–10.6 全部小节：Arnold–Strauss 定义 (10.2)、三明治 (10.3)–(10.5)、两两与全条件 PL、CC/CP/AC 朴素方程 (10.7)–(10.9)（含遗孀倍数 n_i−d_i+1）、IPWCC/IPWCP/IPWAC (10.10)–(10.12)、三个 DR 版本 (10.13)–(10.15) 与公共表达式 (10.16)、精密度 (10.17)–(10.18)、Bahadur (10.19)–(10.28)、多元正态 (10.29)–(10.35)、甲真菌病与镇痛试验两案例（表 10.1–10.4 主要行转录）。3 张自绘交互图：10.1 配对账本（模式×估计方程，AC 遗孀倍数）、10.2 六种成对估计量的偏差与 95% 区间（取自 R 复算第 2 节）、10.3 递归 RI/DR 与缺失模型误设（取自 R 复算第 2 节 mu4 部分）。code/chapter-10.R 已实际运行（R 4.6.0，base R + MASS），输出原样粘贴；教学构造，非原书数据。10 道练习（折叠答案）、23 条术语、11 条易错点、18 条复习清单、7 条原书问题记录。"
+    },
+    {
+      "num": "11",
+      "title": "第 11 章　多重填补：引言",
+      "file": "11-multiple-imputation-introduction.html",
+      "src": "src/11-multiple-imputation-introduction.md",
+      "printed_start": 235,
+      "printed_end": 238,
+      "translation": "chapter23.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 11 章 Kenward「多重填补：引言」，印刷 235–238（PDF 260–263），译本 chapter23.html，已读全章（15 块、9/9）并对照 PDF 印刷页 235–237；这是第 4 部分导论，约 4 页。讲义含 11.1 历史与定位、相容性、FCS vs 联合模型、敏感性分析，并加教学补充 11.A（Rubin 规则、proper/improper、单一填补误差分解）与教学案例。3 张自绘交互图：11.1 MI 三任务流程、11.2 方差分解（Ubar/B/T，m 滑杆，数值取自 R 复算）、11.3 FCS vs 联合模型。code/chapter-11.R 已实际运行（R 4.6.0 + mice 3.19.0），输出原样粘贴；教学构造，非原书数据。10 道练习（折叠答案）、21 条术语、10 条易错点、16 条复习清单、6 条原书问题记录（含 Nielsen 参考文献疑似刊名/卷号有误）。"
+    },
+    {
+      "num": "12",
+      "title": "第 12 章　多重填补：视角与历史概述",
+      "file": "12-multiple-imputation-perspective-history.html",
+      "src": "src/12-multiple-imputation-perspective-history.md",
+      "printed_start": 239,
+      "printed_end": 266,
+      "translation": "chapter24.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成讲义 src/12-multiple-imputation-perspective-history.md 与 built HTML（59 KB）。覆盖原书 12.1–12.4：三步骤与 Rubin 规则 (12.1)/(12.2)、贝叶斯推导 (12.3)–(12.9)、proper 填补与重复抽样、自由度 (12.10) 与 RVI/FMI (12.11)/(12.12)、m 的选择、回归/DA/FCS 三种填补、congeniality 与 Sterne 结局纳入原则、历史（1970s–2010s）。公式逐条对照 PDF 印刷页 241/248/249/251/252/254。R 脚本 code/chapter-12.R 实跑（N=600 模拟 ANCOVA + N=800×300 次覆盖率实验）。3 张自绘图：12.1 年龄缺失的完整病例偏倚与填补（N=150 模拟）；12.2 后验混合；12.3 r_m/gamma_m 曲线。原书问题记录 8 条（Dempster 年份笔误 1997 vs 1977、Tanner–Wong 页码 528-528、表 12.1/12.2 方向未标、译文公式乱码、图 12.1 未复制、示例数据未给出、缺失机制未给出、m=100 与 m>=50 的关系）。"
+    },
+    {
+      "num": "13",
+      "title": "第 13 章　完全条件设定",
+      "file": "13-fully-conditional-specification.html",
+      "src": "src/13-fully-conditional-specification.md",
+      "printed_start": 267,
+      "printed_end": 294,
+      "translation": "chapter25.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 13 章 van Buuren「完全条件设定」，印刷 267–294（PDF 292–319），译本 chapter25.html，已读全章（582 行、293 块、197/197 已译）。讲义覆盖 13.1–13.8：记号、九类实际问题、单调/连通模式与流量度量 (13.1)–(13.4)、单调分解 (13.5) 与联合建模、FCS 定义、MICE 九步算法（图 13.3 重述）、MCMC 三性质、Besag 相容性、迭代次数、表现、七项建模选择、MAR/NMAR、预测变量四步策略、派生变量 JAV/被动填补、访问顺序、诊断。公式逐条对照 PDF 印刷页 271（(13.1)–(13.4)）与 274（(13.5)），算法对照印刷页 276 图 13.3。code/chapter-13.R 实跑（R 4.6.0 + mice 3.19.0，exit 0，约 1.4 s）：流量度量手算校验 I(age,income)=1.000、O=0.529；mice m=5 maxit=20 的 chainMean 4×20×5，末次链均值 0.0739/链间 SD 0.0739/链内 SD 0.0797；FCS(logreg) X3 系数 0.8322 (0.1159) vs 全正态 0.8208 (0.1108)，全正态填补值 8.4% 落在 0/1 之外；JAV vs 先填补后计算在 211 个不一致个体中 51%–58% 相差 >10%。3 张自绘图：13.1 流量图（与 R 第 1 节同数据）、13.2 五链 20 次迭代轨迹（R 第 2 节 chainMean）、13.3 派生变量 JAV vs 先填补后计算示意。原书问题 8 条（译本页眉用 PDF 物理页、公式乱码、图 13.3 描述不完整、Flzmoser/Filzmoser 不一致、Gilks 等参考文献编者名笔误、原图未复制、图 13.3 是图非表、示例数据未给出）。"
+    },
+    {
+      "num": "14",
+      "title": "第 14 章　多水平多重填补",
+      "file": "14-multilevel-mi.html",
+      "src": "src/14-multilevel-mi.md",
+      "printed_start": 295,
+      "printed_end": 316,
+      "translation": "chapter26.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 14 章 Goldstein & Carpenter「多水平多重填补」，印刷 295–316（PDF 320–341），译本 chapter26.html，已读全章（422 行、234 块、177/177 已译）。讲义覆盖 14.1–14.8：多水平联合建模 vs FCS、实质模型 (14.1)、联合填补模型 (14.2)、相容性、完全观测变量条件化、辅助变量、混合反应类型的潜正态模型（二元 (14.3)/(14.4)、有序切点、无序三分类 (14.5)/(14.6)）、交互作用与一般函数的乘积分解 (14.7)–(14.9)、粗化数据三情形、记录连锁、班级规模与 MAGGIC 两个应用。公式逐条对照 PDF 印刷页 297（(14.1)）、298（(14.2)）、300（(14.3)/(14.4)）、301（(14.5)/(14.6)）、304（(14.7)–(14.9)）、310（(14.10)）。code/chapter-14.R 实跑（R 4.6.0 + mice 3.19.0，exit 0）：第 1 节 100 校×20 生，w 整校缺失 20 所、y 缺失 0.293，完整数据 w 0.461、多水平 MI w 0.473 (SE 0.037, df 49.6)、单水平 MI w 0.479 (SE 0.028, df 179.7)，校内 w 的 SD 0.000 vs 1.092；第 2 节 X^2 系数 完整 0.786、完整病例 0.763、线性填补 0.541、相容 MCMC 0.802；第 3 节粗化符号数据斜率 完整 0.792、完整病例 0.782、0/1 当连续 1.227、条件均值 0.776 (SE 0.0253)、截断正态 MI 0.780 (SE 0.0282, df 60.7)。3 张自绘图：14.1 水平 2 变量填补（校内 SD 0 vs 1.09）、14.2 潜正态阈值（二元/有序滑杆）、14.3 非线性实质模型两种填补。原书问题 10 条（译本页眉用 PDF 物理页；原书引言节号交叉引用整体错位一位；有序 probit 最后切点写成 γ_M；Gosh-Dastida 拼写；BMC Methodology 刊名不完整；表 14.1/14.2 为图片未转录；图注 age 15 笔误；记录连锁公式乱码未逐符号转录；未用 REALCOM，2l.norm 异常改用 2l.pan；示例数据均为教学构造）。"
+    },
+    {
+      "num": "15",
+      "title": "第 15 章　敏感性分析：导论与概述",
+      "file": "15-sensitivity-analysis-overview.html",
+      "src": "src/15-sensitivity-analysis-overview.md",
+      "printed_start": 319,
+      "printed_end": 324,
+      "translation": "chapter28.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 15 章 Molenberghs, Verbeke & Kenward「敏感性分析：导论与概述」，印刷 319–324（PDF 344–349），译本 chapter28.html，已读全章（114 行、53 块、23/23 已译）并通读 PDF 印刷页 319–324。讲义覆盖 15.1–15.4：MAR 与 NMAR 在观测数据上不可区分（同一个观测似然、不同的预测分布）、敏感性分析的定义与三种形式（多个 NMAR 模型并列、主模型+扰动、转折点）、四类扰动策略、SeM/PMM/SPM 与影响分析、潜类别混合模型、WGEE 与 τ、可解释删失 τ=0、无知区间及其与 PMM 的联系。教学补充 15.A（为什么拟合相同：对 Y^m 积分）、15.B（第 15–20 章链条表）。code/chapter-15.R 实跑（R 4.6.0，base R，exit 0）：两臂试验 A 组均值 −0.005、B 组观测均值 0.347（n=200 中缺失 85），观测对数似然 −454.683 在 δ 从 0 变到 1 时完全不变，治疗效应从 0.352（95% 区间 [0.119, 0.584]）滑到 −0.073（[−0.306, 0.159]）；转折点 δ*=0.828、区间开始含 0 的 δ=0.281、δ∈[0,1] 的无知区间 [−0.073, 0.352]。2 张自绘图：15.1 δ 与治疗效应曲线（对数似然读数恒定）、15.2 转折点与无知区间（含四个预设按钮）。原书问题 9 条（译本页眉用 PDF 物理页；本章无编号公式/表/数据集；Bang–Robins 2006 刊名与 Biometrics 61 卷不一致；Rizopoulos 参考文献「Biometrika 94, 000–000」占位页码；Vach–Blettner Statistics in Medicine 12 卷号待核；Jansen CSDA 50 未核；Muthén 姓名 PDF 重音符号异常；SeM 与 SEM 混用；概述性论断未给推导，讲义如实标注为作者立场）。10 道练习，15 条术语，10 条易错点，16 条复习清单。"
+    },
+    {
+      "num": "16",
+      "title": "第 16 章　敏感性分析的似然视角",
+      "file": "16-sensitivity-likelihood.html",
+      "src": "src/16-sensitivity-likelihood.md",
+      "printed_start": 325,
+      "printed_end": 378,
+      "translation": "chapter29.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 16 章 Verbeke, Molenberghs & Kenward「敏感性分析的似然视角」，印刷 325–378（PDF 350–403），译本 chapter29.html，已读全章（918 行、495 块、337/337 已译）并通读 PDF 印刷页 325–378。讲义覆盖 16.1–16.9：不完全数据模型评估的五个问题、BRD 模型族 (16.8)-(16.9)、图 16.5 四种评估情形、Gelman et al. (2005) 完成数据检查、MAR 对应模型 (16.2)-(16.3)、不可知/不确定区间 (16.4)-(16.5)、全局影响与局部影响 (16.6)-(16.9)、Diggle–Kenward 高斯局部影响 (16.10)-(16.19)、大鼠数据、GSPM (16.20)-(16.25)、甲真菌病 SPM、LCMM (16.26)-(16.27)、抑郁试验。教学补充 16.A（9 格拆 16 格的 θ 代数）、16.B（四条敏感性路线位置表）。code/chapter-16.R 实跑（R 4.6.0 + nlme，exit 0）：第 1 节用原书表 16.3 的 9 个格计数拟合 BRD1–9，-2logL 4990.59/4934.86/4926.20/4862.12 与表 16.6 逐位一致，θ 0.892/0.765/0.844/0.884/0.881/0.764/0.819/0.867/0.741（与原书行标签需 j1/j2 对调），BRD6–9 同 -2logL 但 θ 跨 0.741–0.867；非参数界 0.694/0.905、完整病例 0.929 均复现；MAR 对应模型自实现给出 0.874–0.891，无法逐位复现表中的 0.8915/0.8919，已如实标注；局部影响 BRD1→BRD4 峰值在第 6 格（独立 NO、出席缺失，32 人），C_6=0.009，原书图 16.9(a) 同峰值；全局影响一步 Cook 距离第 3、5 格最大。第 3 节 Orthodont：模型 1/7 的 -2logL 416.51/428.64 与表 16.1 的 416.5/428.6 一致；教学删失（5 男+4 女，10 岁剩 11 男 7 女）后共同 CS vs 性别特异 CS 的 LR=18.38, df=2, p=0.0001（原书 0.0003）；增广数据女 10 岁均值 21.97，20 个模拟均值 21.82 [20.77,23.30]，未复现图 16.7(a) 的明显偏低（原书未列出删掉的 9 个观测）。3 张自绘图：16.1 同一观测表不同 θ（BRD1–9+标准分析+非参数界+公投线）、16.2 九格局部/全局影响（可切换）、16.3 抑郁试验五模型森林图（末次治疗效应/交互）。原书问题 16 条（译本页眉用 PDF 物理页；表 16.6 下标与正文相反；16.5.3 格描述与表 16.3 不一致；16.1 说四个引例但 16.2 有五个；16.8 章节交叉引用整体错位一位；表 16.10 模型 12 IU 缺失；表 16.20 LCMM p=0.114 超出正文 0.07–0.11；表 16.18 组别标签疑似笔误；Kenward–Molenberghs 1998 卷号、Vach–Blettner 1995 卷号、Tsonaka 2008 卷号疑点；原图未复制；受试者级数据未给出；正畸删失 9 观测未列出；局部影响绝对尺度未校准；BRD6–9 措辞不精确）。10 道练习，25 条术语，14 条易错点，20 条复习清单。"
+    },
+    {
+      "num": "17",
+      "title": "第 17 章　敏感性分析：半参数视角",
+      "file": "17-sensitivity-semi-parametric.html",
+      "src": "src/17-sensitivity-semi-parametric.md",
+      "printed_start": 379,
+      "printed_end": 404,
+      "translation": "chapter30.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 17 章 Vansteelandt「敏感性分析的半参数视角」，印刷 379–404（正文到 400，参考文献到 404；PDF 物理页 404–429），译本 chapter30.html，已读全章（426 行、257 块、145/145 已译）并通读 PDF 印刷页 379–404。讲义覆盖 17.1–17.4：示例 1 的选择模型与式 (17.2)-(17.4)、非参数识别的两阶段原则、示例 2-3（式 17.5-17.8）、IBCSG 试验 VI（463 人、6 次随访、80.5/63.7/49.2/2.2%）、非单调缺失下 MAR 难以参数化（式 17.9-17.14）、序贯可解释性与模型 (17.15)-(17.16)、三个估计方程 (17.18)-(17.20)、双重稳健、标量 γ 敏感性分析（表 17.1、图 17.4）、不可知区间与 EURO（式 17.21、表 17.2）、向量 γ（图 17.5-17.6）、讨论（不可合并性、标准化敏感性参数）。教学补充 17.A（贝叶斯推导与两成分混合）、17.B（式 17.19=17.20 的代数恒等）、17.C（教学模拟的完整复算）。code/chapter-17.R 实跑（R 4.6.0，exit 0）：第 1 节数值核对式 (17.3) 积分为 1、与式 (17.4) 最大差 5.55e-17、E(Y|X)=x+pγ、h(X)=(1−γ)X−γ²/2；第 2 节教学数据 N=5000、T=6、缺失率 31.0%（至少缺 1 次 80.4%），在真值 γ=0.04 处 α 恢复为 (-2.006,0.039,0.602,0.211)（真值 -2.0,0.04,0.6,0.2），β=(49.578,2.543,-1.951,0.958)，时间效应 -0.993（真值 -1）；γ=0 的参考分析时间效应 -1.299（高估改善约 0.3），α 收敛到伪真值 (-0.168,0.025,-1.241,0.308)；γ 从 -0.067 到 0.067，时间效应从 -1.759 到 -0.787，不可知区间 [-1.759,-0.787]，c=1.645，95% EURO [-1.939,-0.621]；自助 B=100 的 SE 与夹心 SE 同量级。3 张自绘图：17.1 密度随 γ 变形（式 17.3 重绘）、17.2 E(Y|X) 弯曲（式 17.A.1 重绘）、17.3 敏感性曲线与两类区间（教学数据）。原书问题 14 条（译本页眉用 PDF 物理页；式 17.18 的 α 下标平移；式 17.19 的 φ 维数表述含糊；英文原文 responders/non-responders 笔误；表 17.1 正文称 Table 1；QOL 负值=改善的方向；图 17.4-17.6 面板未标注；表 17.2 A-D 的 EURO 上界不变；「降低 QOL」的方向易误读；1/25 与 1/SD 的关系为推断；17.4 节 see Chapter 17 应为 Chapter 16；Rotnitzky 2009 引用与标题不完全吻合；Tan 2007/2008 年份矛盾；Lin et al. 2003 卷号 66 对应 2004）。10 道练习，25 条术语，14 条易错点，21 条复习清单。"
+    },
+    {
+      "num": "18",
+      "title": "第 18 章　贝叶斯视角：评估对未观测数据假定的敏感性",
+      "file": "18-sensitivity-bayesian.html",
+      "src": "src/18-sensitivity-bayesian.md",
+      "printed_start": 405,
+      "printed_end": 434,
+      "translation": "chapter31.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 18 章 Hogan, Daniels & Hu「贝叶斯视角：评估对未观测数据假定的敏感性」，印刷 405–434（正文到 432，参考文献 433–434；PDF 物理页 430–459），译本 chapter31.html，已读全章（582 行、227/227 已译）并通读 PDF 印刷页 430–459。讲义覆盖 18.1–18.6：三种应对策略（假定 MAR / 多模型比较 / 报告界）与界的两个缺点；18.2 记号、模型分解与观测数据似然、式 (18.1) f(y|x)=πf1+(1−π)f0 与 (18.2)-(18.3)；18.3 精确识别（veracity 的潜在结局类比）、非参数不可识别与部分识别界 (18.4)-(18.5)、Dawid 贝叶斯识别判据 p(θ2|y,θ1)=p(θ2|θ1)、示例 5 正态混合（μ0 后验=先验）、示例 6 Heckman 选择模型 (18.6) 与三条评注（ρ 本身可识别故不适合当敏感性参数；p1 是 ρ 的显式函数；一切由联合正态驱动，Kenward 1998 意义上的极端敏感）；18.4 外推分解、敏感性参数三条件定义、示例 7-8、示例 9 位置平移、示例 10 指数倾斜 (18.9)、先验四型（点质量/正态/专家/用可识别量校准）与两个对偶（固定网格 MLE≡点质量先验；界≡极端先验）；18.5 CTQ 研究（281 人；表 18.1 对照组观测 30 戒烟/66 未戒/96、缺失 51；运动组 40/53/93、缺失 41）、加法模型表 18.2（.32/.38/.26，SD .047/.106/.051；Δ .18(.29)、−.16(.10)）、乘性 logit 模型表 18.3（MAR .32、N(0,3²) .35、N(0,10²) .37、λ=−1 .26、半正态 .24、λ=−10 .21；λ≈−4 处渐近到 πμ1）、界 [.21,.56] 与不确定区域 [.15,.62]、体重数据表 18.4 与式 (18.12)-(18.13)、表 18.5（γ 的 SD 从 .89 放大到 3.9–5.0）；18.6 讨论。教学补充 18.A（指数倾斜=位置平移的完整推导，K=exp(λμ1*+½λ²τ1²)、Δ=λτ1²）、18.B（Heckman 三条推导：probit 系数 ρ/(σ√(1−ρ²))、E(Y|R=1)=μ+0.7979ρσ、似然中 ρ 进入观测 probit 因子）、18.C（表 18.2 的手算复核：Beta(31,67)、Beta(97,52)，E[Δ]=.184、E[μ]=.380；关键方差事实 U(−μ1,1−μ1) 宽度恒为 1 故 Var[Δ|μ1]=1/12，Var[μ]=.0112 ⟹ SD=.106 精确对上）、18.D（表 18.5 的 SD 放大纯先验算术：Var[γ]=(1−π1)²Var[Δ1]+(1−π0)²Var[Δ0]，π0=.559、π1=.606、σ10=4.9、σ11=6.2 得 3.77/4.67/4.09 对书中 3.9/5.0/4.3，NMAR 1.88/2.33/2.46 对 2.0/2.4/2.7，据此证明「Unif(−2,2)」实指 Unif(−2σ,2σ)）。code/chapter-18.R 实跑（R 4.6.0，base R，exit 0，63 行输出）：加法模型用精确 Beta 后验 B=400000 逐位复现表 18.2（.32/.38/.26，SD .047/.106/.051，Δ .18(.29)、−.16(.10)）；乘性模型一维网格后验（似然 30α1−96log(1+e^α1)）给出 MAR .32/.046、N(0,3²) .35/.133、N(0,10²) .37/.164、λ=−1 .26/.040、半正态 .24/.050、λ=−10 .21/.033，全部与表 18.3 相差 ≤.01；精确界 [.204,.551]（书中用四舍五入 μ1=.32 得 [.21,.56]）、不确定区域 [.149,.618]（书中 [.15,.62]）；λ 扫描在 λ≈−4 到达渐近线 πμ1=.204；SD 放大算术见 18.D。3 张自绘交互图：图 18.1 二元结局的混合分解与部分识别界（π、μ1、Δ 三滑杆，重绘 18.3.3 的几何）、图 18.2 Heckman 模型 E(Y|R=1)/E(Y|R=0) 随 ρ 的对称曲线（c=√(2/π)）、图 18.3 CTQ 后验密度五情景（MAR/点质量 λ=−1/N(0,3²)/半正态/λ=−10）与 λ 点质量曲线（两图联动）。全部图完成默认态与替代态截图核对。原书问题记录 16 条：式 (18.13) 符号与 g 的定义不一致；表 18.5 的 γ 列符号与列均值方向矛盾；图 18.3 机制把 α0 写成 α1；示例 9 的 f1(y2+Δ) 与密度平移方向相反；「Unif(−2,2)」漏写 σ；N(0,½πσ1z) 量纲错误；表 18.4 的 n=145/132 与表 18.1 的 147/134 不一致；正文 44% 与 42.7% 不符；Corr=.98 与 SD(Y2|Y1)=4.9 不兼容；表 18.2 的 CI (.23,.41) 与正文 (.23,.42) 以及 Δ 均值 .18/.19 不一致；Unif(−μ,0) 应为 −μ1；式 (18.12) 的 η、τ 未加下标且 ȳ0 未定义、求和权重 Pr(R=1) 对 r=0 项误印；示例编号从 5 开始；「for for」笔误与 p(ρ)p(μ,σ) 漏 α；译本问题（页眉用 PDF 物理页、表 18.1 丢失、[FIGURE] 占位符、10² 丢上标变 102、Rosenbaum P.R. 姓名、Moon 单作者引用）。10 道练习，25 条术语，14 条易错点，22 条复习清单。"
+    },
+    {
+      "num": "19",
+      "title": "第 19 章　结合多重填补的敏感性分析",
+      "file": "19-sensitivity-with-mi.html",
+      "src": "src/19-sensitivity-with-mi.md",
+      "printed_start": 435,
+      "printed_end": 470,
+      "translation": "chapter32.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 19 章 Carpenter & Kenward「结合多重填补的敏感性分析」，印刷 435–470（正文到 467，参考文献 467–470；PDF 物理页 460–495），译本 chapter32.html，已读全章（672 行、374 块、293/293 已译）并通读 PDF 印刷页 460–495。讲义覆盖 19.1–19.6：两类敏感性分析（相容的第一类 vs 保留主分析的第二类）与透明性要求；19.2 NMAR 的选择/模式混合分解 (19.1) 与 MAR 两种形式；19.3.1 同行评审试验（式 19.2–19.5、表 19.1/19.2、不可合并性）；19.3.2 YCS 缺失协变量（式 19.6–19.7、表 19.3/19.4）；19.3.3 生存 NCAR（式 19.8–19.10、表 19.5、Brinkhof 2009）；19.4.1–19.4.8 纵向试验（de jure/de facto 式 19.11–19.12、Δ 方法、表 19.6/19.7、五种参照基准方案、式 19.13 协方差三约束与解、表 19.8 DJ1–DJ4/DF1–DF7）；19.5 重要性加权（式 19.14–19.24、条件 I1/I2、K≥50、有效填补数、表 19.9/19.10）；19.6 讨论。教学补充 19.A（表 19.2 的 SE 放大先验算术）、19.B（Weibull 逆 CDF 的 NCAR 填补公式）、19.C（J2R 三约束验证与正定性）、19.D（α0+α2Z2 在归一化权重中抵消的稳健性）。code/chapter-19.R 实跑（R 4.6.0 + survival，exit 0，62 行）：缺失比例 0.0636/0.2771；先验诱导 SD 0.1483/0.1352/0.1206 对书中 SE 0.151/0.167/0.134；式 (19.18) 权重恒等式相对波动 6.88e-15，MC 加权 −0.0436 vs 精确 −0.0398；Weibull 拟合 μ2.687/β−0.463/γ1.529、删失 24.5%，δ=1 一年生存 0.357 复现 KM 0.359，δ=6 降到 0.281；J2R 约束误差 0 与 1.11e-16、最小特征值 0.0538；五种方案零残差偏离者第 8/12 周均值 1.570/1.540、1.920/1.940、1.640/1.660、1.600/1.600、1.783/1.873；教学纵向试验 46/90 与 72/90 完成、195 个缺失格，完整数据 0.409 (0.058)、CC 0.420 (0.076)、MAR MI 0.402 (0.079)、Δ0.1 0.499 (0.084)、Δ0.2 0.593 (0.090)、J2R 0.208 (0.076)；重加权演示真值 0.25、MAR MI 0.202 (0.052)、α1=0.5 → 0.118 (0.083) 有效 K 12、α1=0.3 → 0.112 (0.085) 有效 K 24。已写入 data/chapter-19-profiles.csv（20 行）与 data/chapter-19-weights.csv（51 行）。3 张自绘交互图：19.1 Δ 方法的线性漂移与转折点、19.2 五种参照基准方案均值剖面（可切换）、19.3 重加权敏感性曲线与有效 K（两图联动）。全部完成默认态与替代态截图核对；DOM QA：katex-error 0、字面 ** 0、viz 3、details 10、无重复 id。原书问题记录 20 条：式 (19.5) 交互项符号使漂移变成 δ1−2δ0；表 19.2 的 ρ=0.5 行 CI 上界 0.234 低于点估计 0.205；19.3.3 说 δ=0 应为 δ=1；队列人数四处给四个数对应五个年份；YCS 方向正文与表 19.4 相反；(δ_I=−2, δ_W−2) 缺等号；表 19.4.4 实为 19.6；F(T;Y,β,δ) 应为 X；refch20:dpat 未解析；α4 与 α3 混用；Macro 标签；『精密度提高』实为 SE 从 0.108 升到 0.156；参考文献错误；Brinkhof 2009 未列入参考文献；Mallenckrodt/Mallinkrodt；术语重复与笔误；表 19.7 与 19.8 的 SE 0.100 vs 0.101；转置记号；译本页眉用 PDF 物理页、[FIGURE] 占位、显示公式缺失。10 道练习，30 条术语，15 条易错点，24 条复习清单。"
+    },
+    {
+      "num": "20",
+      "title": "第 20 章　敏感性分析：专家意见的提炼与使用",
+      "file": "20-sensitivity-expert-opinion.html",
+      "src": "src/20-sensitivity-expert-opinion.md",
+      "printed_start": 471,
+      "printed_end": 490,
+      "translation": "chapter33.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 20 章 Ian R. White「敏感性分析：专家意见的提炼与使用」，印刷 471–490（正文到 486，致谢与参考文献 487–490；PDF 物理页 496–515），译本 chapter33.html，已读全章（372 行、194 块、143/143 已译）并通读 PDF 印刷页 471–490。讲义覆盖 20.1–20.7：不可知区间过宽、提炼的定义与两条使用路线（频率学派固定网格 vs 贝叶斯先验）；20.2 三种启发式（可得性/代表性/调整与锚定）与 White 的第一手教训（±1 边界成为锚，改为先让专家自定极端值 a），教学补充 20.A（用 Stein 引理说明选择参数 γ 对应的均值差依赖 σ²、故模式混合 δ 更适合提炼）；20.3.1 模式混合模型 (20.1) 与治疗效应分解 (20.2)；20.3.2 双变量正态先验 (20.3)；20.3.3 敏感性的 (20.4)–(20.7)；20.3.4 贝叶斯后验 (20.8)–(20.12)、V1/V2 分工与 (20.11') 的 r 改写，教学补充 20.B（V1+V2 的矩推导）；20.4 同行评审试验（609 人三臂、论文 1–3、RQI、表 20.1、22 位专家、合并先验 m=−0.21/s=0.46、表 20.3 两半）；20.5 DYD 试验（表 20.4、表 20.5 九格权重与四分位数 −15/3/28、表 20.6 的 3×3 权重与 r=+0.27、图 20.3 等高线与极端/中等选择、表 20.7 十行），教学补充 20.C（组宽为何重要）与 20.D（log 尺度上 0.08δ/0.62δ/0.54δ 的杠杆代数）；20.6 实务（专家选择、形式、反馈、合并、时机）；20.7 讨论（两臂不同步、分层 δ 的方差缩小陷阱、IMOR、重复测量、选择模型路线）。code/chapter-20.R 实跑（R 4.6.0，base R，exit 0，51 行）：表 20.3 的六个 Approx 行全部复现（SD 0.1531/0.1404/0.1264 对书中 0.153/0.140/0.126；面授 0.1005/0.0909/0.0801 对 0.100/0.091/0.080；CI 逐位到 0.001）；表 20.5 的四分位数在格内均匀插值下为 −15.25/3.25/28.25，复现书中 −15/3/28（中点法会得 −20/0/20）；表 20.6 加权相关 0.280 对书中 +0.27；ICC 核算发现书中 0.76 实为组内方差占比、标准 ICC 是 0.244；表 20.7 九行在 0.002 内复现（同向 1.015/1.108/1.122、仅干预 0.698/1.232/1.380、仅对照 1.560/0.951/0.862）；V1 分解给出 V1(r=0)/V1(r=1)=1.773（自学）与 4.257（面授），均衡教学对照 SD 从 0.135 降到 0.077（−43%）；V2/V1 在自学 r=0 为 0.023、面授 r=1 为 0.224（讲义据此不把「V2 可忽略」说成无条件）。3 张自绘交互图：20.1 偏倚项 B 的三种结构（两臂缺失滑杆）、20.2 后验 SD 随 r 的三条曲线（含均衡对照）、20.3 表 20.5 直方图与 CDF（格内均匀 vs 格中点切换）；三图均完成默认态与替代态截图核对。DOM QA：katex-error 0、字面 ** 0、viz 3、details 10、无重复 id。原书问题记录 16 条：ICC 算术（0.76 是 1−ICC）、表 20.6 相关 0.280 vs 0.27、Figure 20.5 不存在、§20.3.1 对照臂方差自指、§20.4.2 的 50% 基数含糊、§20.5.3 把零相关当独立、表 20.7 估计量（几何均值比）未标、§20.5.4「对称处理」未定义、表 20.3 MCMC 区间不对称、Tversky/Kahneman 等姓名、Kalaitzaki/Kahdjesari 前后不一致、参考文献标点、表 20.2 九格示例的重构、§20.2 九类别边界缺失、译本问题（页眉物理页、[FIGURE] 占位、公式缺失、Figure 20.5 未更正）、图 20.1 与分析基数不同。10 道练习，31 条术语，15 条易错点，24 条复习清单。"
+    },
+    {
+      "num": "21",
+      "title": "第 21 章　专题：导论与概述",
+      "file": "21-special-topics-overview.html",
+      "src": "src/21-special-topics-overview.md",
+      "printed_start": 493,
+      "printed_end": 498,
+      "translation": "chapter35.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 21 章 Geert Molenberghs「专题：导论与概述」，印刷 493–498（正文 493–496，参考文献 496–497，498 空白；PDF 物理页 518–523），译本 chapter35.html，已读全章（94 行、43 块、26/26 已译）并通读 PDF 印刷页 493–497。本章是 Part VI 总纲：原书无编号公式、无表格、无数据集、无软件示例，全文约 6 页。讲义覆盖 21.1–21.4：(1) 21.1 引言——Part II–IV 按推断范式组织、Part V 按假定组织，不可验证假定制造实质与方法论两类挑战，Part VI 因此挑临床试验/抽样调查/模型诊断；(2) 21.2 临床试验——赫尔辛基宣言的双向退出权使缺失不可避免（原书写作 Helsinki Convention）、关注点三次转移（平衡与计算→精密度→偏倚）、从 CC/LOCF/单一填补到 Part II–IV 的范式转变、「工具箱必要但不充分」、估计目标迫使从问题出发（四要素为教学补充，ICH E9(R1) 2019 晚于原书）、Carpenter/Roger/Kenward 2013 的模式混合+MI、NRC 报告（Little et al. 2010/2012）的三条贡献与「MAR 乃至 NMAR」措辞；(3) 21.3 抽样调查——不完全比例可极高、list-wise/case-wise deletion、基于设计 vs 基于模型的对照表（教学整理）、两类权重的根本差异（设计权重已知、应答权重未知且只能部分验证）、Rubin 的 MI 与普查渊源；(4) 21.4 模型诊断——整体拟合与个案影响两个方向、诊断的基本前提「数据完整可观察」、缺失下的循环论证（用模型填补再诊断模型）、三条文献线索（Verbeke et al. 2008；Gelman et al. 2005 的 MI 诊断图；Rizopoulos et al. 2010 的联合模型残差）、原书承认「仍需更多工作」；(5) 21.5 三个专题的共同问题与差异对照表（教学整理）。教学补充 21.A：两层总体的小算术，展示设计权重与应答权重是乘法关系。code/chapter-21.R 实跑（R 4.6.0，base R，exit 0，全部为教学构造，原书本章无数据）：① 两层加权算术——未加权 16.667/仅设计权重 13.333/设计×应答 12.000（真实 12），应答率对调时 13.333/11.111/12.000，应答率相等时仅设计权重即无偏；② 200 次重复的临床试验模拟（两臂各 600，退出率 25.8%，真实效应 0.5，缺失同时依赖 y1 残差与臂别）——CC 0.432（MCSE 0.004）、LOCF 0.268（0.003）、MAR-MI 0.431（0.004）、delta-MI(0.5) 0.492（0.004）；CC 与 MAR-MI 接近的机制是同一选择偏差的两次出现（填补分布由完整病例估计），讲义已改掉「两种偏差相抵」的初稿说法；③ 模型诊断模拟（n=800，真实均值 2x²，缺失依赖 x，观测 49.2%）——线性拟合 R² 0.524，四分位残差均值振幅：仅观测 0.352、线性填补 0.173、二次填补 0.302；残差与 x² 相关 0.090/0.042/0.096。4 张自绘交互图（本章原书无图，全部标教学构造）：21.1 Part×专题 十二格结构面板（Part II–V × 临床试验/调查/诊断，默认 Part II×临床试验，替代态 Part IV×调查已截图核对）；21.2 四种方法偏倚条（δ 滑杆与退出倍数滑杆，δ=0 时 δ-MI 与 MAR 重合、δ=0.5 时 0.492 对齐 R 输出，按基准值构造的近似响应面并在图注说明）；21.3 两个权重各修什么（两层应答率滑杆，默认 0.4/0.8 给 16.67/13.33/12.00，替代态 0.8/0.8 给 15.00/12.00/12.00）；21.4 残差四分位图（仅观测/线性填补/二次填补三态，三态均截图核对）。DOM QA：katex-error 0、字面 ** 0、viz 4、details 10、无重复 id；整页分带人工复核至复习清单。原书问题记录 16 条：Helsinki Convention vs Declaration of Helsinki、Ratich/Ratitch 拼写、Little & Rubin 2002 与 2019 第三版、Rubin 与普查的措辞、list-wise/case-wise 未区分、Gelman et al 缺句点、「missingness only」的误读风险、Rizopoulos 2010 一句话概括过简、NRC 2010/2012 作者名单差异、「paradigm shift」无时间点（三次转移表为教学整理）、E9(R1) 在原书时点尚未出台、Part V「各范式各一章」实为五章分工、样本权重「同样悠久」时间线模糊、「virtually all models」是修辞、译本页眉用物理页且 43 块是正常的、healthy volunteer 单复数笔误。10 道练习，30 条术语，15 条易错点，24 条复习清单。"
+    },
+    {
+      "num": "22",
+      "title": "第 22 章　临床试验中的缺失数据",
+      "file": "22-clinical-trials.html",
+      "src": "src/22-clinical-trials.md",
+      "printed_start": 499,
+      "printed_end": 524,
+      "translation": "chapter36.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 22 章 Craig Mallinckrodt「临床试验中的缺失数据」，印刷 499–524（正文 499–521，参考文献 522–524；PDF 物理页 524–549），译本 chapter36.html，已读全章（480 行、236 块、192/192 已译）并通读 PDF 印刷页 499–524。这是第 6 部分最长、最应用的一章，用 11 张表走完「目标→预防→主分析→诊断→敏感性分析→结论」。讲义覆盖 22.1–22.6：(1) 22.1 监管情境——随机化平衡被缺失破坏、偏倚不能靠增大样本量克服、可预测性与 Ⅰ 类错误率要求事先规定主分析/敏感性分析、Carpenter–Kenward 三条件、信息提取的三因素；(2) 22.2 预防——五个设计选项（目标亚群体/富集/导入期/加用/灵活给药）及其局限（主要只减少非安慰剂组因疗效/不良事件的退出），实施与行为四建议与「完成率应与入组率同等关注」，失访特别致命（NMAR 的操作化定义与「患者决定不是原因」）；(3) 22.3 估计目标——五要素、de jure vs de facto（疗效/效果的对举不足以覆盖安全性结局）、NRC 五个 + Mallinckrodt 第六个共六个示例估计目标（讲义整理为表 22.A，并专论 1 vs 6、3 vs 6）、成功/失败终点与 BOCF、Fleming (2011) 的终点相关性约束；(4) 22.4 分析——MCAR 几乎不可能/MAR 无法证明/NMAR 需不可检验假定，MAR 主分析通常合理而 CC 与单一填补不合理、CHMP 对 LOCF 的有限宽容及两条反证、MAR 下似然/MI/WGEE 三类方法、模型诊断（残差假定、局部影响、相关结构、first-to-converge、三明治估计的两个代价）、敏感性分析「比较幅度不比 p 值」、三类 NMAR 族、CCMV/NCMV/ACMV/NFD、受控填补与参照基准填补三子族 J2R/CR/CIR、δ 调整与转折点、包容性模型与双重稳健；(5) 22.5 示例——两个部分人为构造的抗抑郁药数据集（高退出完成 60%/70%、低退出 92%/92%），表 22.1–22.11 全覆盖：主分析 MMRM/REML/KR/无结构协方差（第 8 周高退出 2.29 (1.00) p=0.024、低退出 1.82 (0.70) p=0.010）、相关结构与三明治、中心/患者/残差三组影响诊断、选择模型 16 行 ψ1–ψ6、PMM 三识别性限制、参照基准填补、δ 调整两数据集；原书 22.6 六条操作结论并指出 PDF 末句是残句。教学补充 22.A（MMRM 与 KR 直观）、22.B（J2R/CR/CIR 的简化平均轨迹）、22.C（δ 累积与转折点算术）。code/chapter-22.R 实跑（R 4.6.0，base R，exit 0；原书不附受试者级数据，故不重新拟合模型，只做表格内部一致性复算）：① 表 22.1 四臂各 100、完成率 60%/70%/92%/92%、退出 40/30/8/8；② 表 22.3 协方差→相关重算最大差 0.0005，高退出最小特征值 5.146、低退出 2.975（均正定），第 8 周方差比 1.733→开方 +31.6%（书中 32%），而 SE 比 1.00/0.70=+42.9%（书中 47%，四舍五入复现不出）；③ 表 22.8 contrast=drug−placebo 时 15 行最大偏差 0.010，1 行（ψ5=−0.2, ψ6=0.2）差 0.050；ψ6<ψ5 的 7 行均值 3.117、ψ6>ψ5 的 6 行均值 1.422（另 3 行相等），方向成立但原文第二句是笔误；④ 表 22.10 百分比与 p 反推：高退出 CR 76.4%、J2R 69.9%、CIR 79.9%，低退出三者 93.5%/92.9%/93.5%；高退出 CIR 1.83/0.97→z=1.89→p=0.059，与表中 0.004 严重不相容；低退出 CR 相对表 22.2 的 1.82 是 94.5%（正文 95%），相对表 22.10 的 1.84 是 93.5%；⑤ 表 22.11 平移 0.31/0.41 与累积近似 0.324/0.418 均与书中 0.32/0.42 一致，δ=0.5 与 2.5 的正态 p 0.052 与表中 0.051 一致；⑥ 表 22.9 PMM 三行 z 与 p 自洽，但 NCMV p=0.0895>0.05；⑦ 表 22.4 AIC 最小项与正文一致（高退出 UN 4679.82、低退出 UN GROUP=TRT 4861.70）。3 张自绘交互图：22.1 六个估计目标 × 五个数据位置的 HTML 表格面板（默认估计目标 1，替代态估计目标 6 已截图核对）；22.2 主分析与 CR/J2R/CIR 森林图（高/低退出两态均截图，高退出 2.29/1.75/1.60/1.83 与低退出 1.84/1.72/1.71/1.72 对齐表格）；22.3 δ 调整转折点折线（两态截图，高退出转折 0.5、低退出 2.5，标签避让已修）。DOM QA：katex-error 0、字面 ** 0、viz 3、details 10、无重复 id；整页 22 个分带人工复核至复习清单。原书问题记录 18 条：SE 47% vs 42.9%、表 22.8 一行 contrast 差 0.05、选择模型方向句笔误、表 22.10 CIR p 与 estimate/se 不相容、表 22.10/22.2 两个 MAR 分母、表 22.9 NCMV 不显著与「无实质意义」的张力、表 22.5 剔除中心 121 降幅 15.7% vs 正文 20%、22.6 末句残句、Little & Yau/Yao 拼写、Ratitich/Ratitch、ACMV 句子语法、the he、Cooks D、equivalent that of、Carpenter et al 2013 页码 000–000、表 22.4 UN 与 UN EMPIRICAL 并列易误读、表 22.1 Week of last visit 的含义、译本页眉用物理页。10 道练习（22.1–22.10，含读表题）、47 条术语、15 条易错点、26 条复习清单。"
+    },
+    {
+      "num": "23",
+      "title": "第 23 章　抽样调查中的缺失数据",
+      "file": "23-sample-surveys.html",
+      "src": "src/23-sample-surveys.md",
+      "printed_start": 525,
+      "printed_end": 546,
+      "translation": "chapter37.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 23 章 Thomas R. Belin 与 Juwon Song「抽样调查中的缺失数据」，印刷 525–546（正文 525–540，参考文献 541–546；PDF 物理页 550–571），译本 chapter37.html，已读全章（424 行、221 块、118/118 已译）并通读 PDF 印刷页 525–546。本章不教新方法，而是把「缺失数据」放回有限总体推断的语境：基于设计 vs 基于模型两条路线对同一批无应答给出不同的方差语言。讲义覆盖 23.1–23.11：(1) 23.1 两种范式对照（随机性来源、推断对象、权重、方差、缺失处理、稳健性来源），1990 年美国普查事后访问调查 PES 引例（5,280 个街区簇、匹配→不一致个案→未解决个案），Fay (1991) 的「未解决个案不确定性被低估」批评与 Rubin 的回应，Fay (1992/1993) 更微妙的反例——填补模型正确但分析师模型不相容时传统 MI 方差仍不相容，Rao–Shao 刀切法被拿来对照；(2) 23.2 双系统估计 C×P/M 与漏计率（教学补充 23.A 给公式与算例），logistic 建模三层不确定性（抽样变异、参数估计、模型选择）；(3) 23.3 单元无应答 vs 条目无应答，「调查目标是总体量而非个体预测」，适当填补/随机化有效（Rubin 1987 pp.118–132）的三条要求；(4) 23.4 显式模型 vs 隐式模型，Efron (1994) 例子；(5) 23.5 显式贝叶斯填补两步（从 θ 后验抽、再从 Y_mis|θ 预测分布抽）与 MCMC，MAR 是相对假定（19 vs 90 个变量：Greenlees 1982 vs David 1986），部分可忽略（Harel–Schafer 2009）与其他路线；(6) 23.6 热卡——简单随机在 MCAR 之外有偏、调整格（Andridge–Little 两性质：X 与 Y1 强相关才减偏、X 与 M1 强相关才提精度）、组合爆炸/CPS 粗化、马氏/最大偏差/预测均值三种距离与四种供体选择、多元热卡不能分别掷硬币（OR=1 vs 真实≈8），单分区/n 分区/全信息公共供体；(7) 23.7 抽样权重（PPS 供体、权重协变量、Pfeffermann–LaVange 冗余、Little–Vartivarian 无一刀切）；(8) 23.8 MI（填补内/间变异、热卡+贝叶斯自助法 ABB、Kim 2002 小样本偏倚）；(9) 23.9 不相容性（Meng 1994）四种 2×2 情形、超效率与 Rubin 的 Neyman 论证、Mislevy 只纳入一半重要变量仍可忽略偏倚；(10) 23.10 方差三条路线——显式公式、Rao–Shao 刀切 v_J=(n−1)/n Σ(ŷ_HD^(−i)−ŷ_HD)^2、分数加权填补、Rubin 规则 T_M=W̄+(1+1/M)B_M；(11) 23.11 Little–Rubin 六条评述逐条读。教学补充 23.A（双系统估计算术 C=1000/P=1100/M=900→N̂=1222.2、漏计 0.182，M=800 时 N̂=1375、0.273）、23.B（2×2 热卡距离四供体例子）、23.C（Rubin 规则 Var(θ̄)≈(W+B)+B/M 的直观推导）。code/chapter-23.R 实跑（R 4.6.0，base R，exit 0；原书不附调查数据，无原始数值示例，全部为教学构造）：① MAR 模拟（Y=2+4X+N(0,1)，X~U(0,1)，n=300，应答概率 logit(−0.6+2.2X)，平均应答 0.611，有效重复 400，平均缺失 38.9%）：完整病例偏倚 0.264/RMSE 0.274、简单随机热卡 0.266/0.280、调整格热卡 0.016/0.064、最近邻热卡 −0.000/0.065——简单随机热卡与 CC 同样被应答机制拉偏，按 X 条件化后偏倚几乎消失；② 调整格 Poisson 稀疏表：协变量 2/4/6/8/10 → 格数 4/16/64/256/1024，每格期望应答 45.00/11.25/2.81/0.70/0.18，空格概率 0/0/0.060/0.495/0.839；③ Rubin 规则 T/W：b=0.10 → 1.133/1.122/1.117/1.111，b=0.30 → 1.514/1.471/1.450/1.429，b=0.50 → 2.200/2.100/2.050/2.000，M=5→10 的收益远大于 10→20；④ 手算 ybar_HD=(6×3.5+4×4.25)/10=3.800。3 张自绘交互图：23.1 四种填补策略的偏倚/RMSE 横向条形图（偏差/均方根误差两态与默认态均截图核对）；23.2 填补者×分析师四种组合的 2×2 面板（含 X–Y 无关/强相关切换与读数）；23.3 Rubin 规则 T/W 曲线（b 滑块 0.05–0.55，四个 M 序列，默认 b=0.30 与 b=0.50 两态截图，右端标签越界已改为 HTML 图例）。DOM QA：katex-error 0、字面 ** 0、viz 3、details 10、无重复 id；整页 20 个分带人工复核至页脚。原书问题记录 18 条（译本页眉用物理页、Pfefferman/Pfeffermann 拼写、Williams R.Lh vs R.L.、Hoewyk 应为 van Hoewyk、Fay 1991 与 1992/1993 两个方向、适当填补定义的简化、randomization valid 两写法、引文页码 1163–1164 的检验、1990 PES 数字无法本章复核、译本公式提取为空白需按 PDF 重排等）。15 个学习目标、10 道练习（23.1–23.10）、52 条术语、15 条易错点、28 条复习清单。"
+    },
+    {
+      "num": "24",
+      "title": "第 24 章　模型诊断",
+      "file": "24-model-diagnostics.html",
+      "src": "src/24-model-diagnostics.md",
+      "printed_start": 547,
+      "printed_end": 564,
+      "translation": "chapter38.html",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "第 24 章 Rizopoulos、Molenberghs、Verbeke「模型诊断」，印刷 547–564（正文 547–561，参考文献 562–563；PDF 物理页 572–589），译本 chapter38.html，已读全章（294 行、167 块、111/111 已译）并通读 PDF 印刷页 547–563。本章问的是「估计完了怎么检查假定」：完整数据的残差图在缺失数据下继承缺失机制，MAR 下样本矩有偏，所以观测残差图的趋势可能来自退出而不是失拟。讲义覆盖 24.1–24.5：(1) 24.1 两类文献的不对称（估计方法多、诊断工具少），两个数据集（AIDS 467 人、ddI vs ddC、退出 40.4%；PBC 312 人、D-青霉胺 158 vs 安慰剂 154、1,945 观测、169 人移植或死亡、退出 54.2%）；(2) 24.2 边际模型 (24.1)、混合模型 (24.2)、蕴含边际模型 (24.3)，完整数据下 V_i 误设只影响效率、缺失下可能影响无偏性，两个分析（表 24.1、24.2）；(3) 24.3 三类残差 (24.4)–(24.6)，AIDS/PBC 残差图的系统趋势，缺失指示 r_ij、退出指示 d_i、y_i^o/y_i^m，MCAR/MAR/NMAR 对残差分析的含义；(4) 24.4 多重填补残差——固定访视 (24.7) 与多元正态条件分布、S1–S3（S1 参数、S2 随机效应、S3 结局；边际模型只需 S1/S3a）、L=5–10、加权 loess 的 1/L、死亡后潜在结局的概念问题；随机访视的三个非信息性假定 (24.8)/(24.10)/(24.11)、Weibull + Gamma 脆弱性 (24.9) 与 S1–S3；(5) 24.5 讨论——「不是循环论证」的辩护：MI 残差只检验观测部分、不检验缺失部分、不替代敏感性分析。教学补充 24.A（条件正态与随机截距后验、原始残差相关）、24.B（nlme + survival::pbcseq 复现表 24.2）、24.C（1/L 权重的推导）、24.D（Gamma 脆弱性后验 A/B）。code/chapter-24.R 实跑（R 4.6.0，nlme + survival，exit 0）：① PBC 数据核对：1,945 观测、312 人、每人 6.23 (3.77) 次、158/154、169 人 54.2%；② 表 24.2 复现：固定效应最大绝对差 0.0003（b0 0.5129 vs 0.513、b1 0.1612 vs 0.161、b2 0.0013 vs 0.001、b3 0.0098 vs 0.010、b4 −0.0018 vs −0.002），残差 SD 0.3051、随机效应 SD 0.9988/0.3021/0.0249、相关 0.171/0.015/−0.883，LRT 0.234（书 0.234）、p 0.8894（书 0.8895）；③ 表 24.1 算术核对（AIDS 数据不在本机）：b2 z=0.364、p=0.7161（书 0.7173）；④ PBC 观测残差五分位均值 0.028/−0.170/−0.173/−0.615/−1.258（端点差 1.286），条件残差 −0.017/−0.017/−0.020/0.005/0.049（基本平坦）；⑤ 固定网格简化 MI 残差（L=5、29,255 个填补点，教学实现不是原书代码）：加权五分位均值 0.059/−0.055/0.186/0.220/0.051（端点差 0.008），不加权 0.167/0.201/0.438/0.487/0.140（端点差 0.027）；loess 端点差：观测 1.435、加权 0.006、不加权 0.223。3 张自绘交互图：24.1 退出强度 γ 滑块下的观测残差 vs 完整残差趋势（γ=0/1.5/3 三态截图）；24.2 PBC 观测/加权/不加权 MI 残差五分位曲线（三态截图）；24.3 模型设定 × 残差类型的 2×2 面板（四态可点，默认正确+观测与漏项+MI 两态截图）。DOM QA：katex-error 0、字面 ** 0、viz 3、details 10、无重复 id；整页 17 个分带人工复核至页脚。原书问题记录 18 条（译本页眉用物理页、译本公式丢失、p.552 Cholesky 的 H 应为 V、Pinheiro and Bate 应为 Bates、AIDS 40.4% 与 188/467=40.3% 不符、表 24.2 ρ_b0,b2 0.011 vs 0.015、σ_b0 1.000 vs 0.9988、LRT p 0.8895 vs 0.8894、p.581 parameters 应为随机效应、Malincho 应为 Malinchoc、Nobre–Singer 缺卷号、图 24.3/24.4 轴标签、standardized 的范围、表 24.1 σ 是标准差、unbiased 是简化说法、randomization valid 写法、σ/φ 无 p 值、AIDS 数据不可得）。14 个学习目标、10 道练习（24.1–24.10）、52 条术语、15 条易错点、26 条复习清单。全书 25 讲（00–24）到此完成。"
+    }
+  ],
+  "next_chapter_to_generate": null,
+  "generated_on": "2026-11-20",
+  "last_material_generated": "24",
+  "notes": "2026-11-19 建书：读 AGENTS.md、工作计划 §3.4、学习计划；用 PyMuPDF 核对 24 章起点与 6 个 Part 分隔页，偏移全部为 25。译本 39 个 HTML 已建立映射（24 章 + 6 Part + 8 前置 + 封底）。本书是编著型手册，24 章作者不同，符号不统一，讲义在第 00 讲建统一符号表。原书无随书数据。"
+}

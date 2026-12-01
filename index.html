@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床试验统计学书库 · 19 本教程统一入口</title>
+<meta name="description" content="19 本临床试验与生物统计教程的统一入口：方法学、生存分析、缺失数据、成组序贯、监管科学与案例。全部离线可读。">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("tutorial-portal-theme");
+    if (saved !== "dark" && saved !== "light") {
+      saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.dataset.theme = saved;
+  } catch (err) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<a class="skip-link" href="#library">跳到书库</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="书库首页">
+      <span class="brand-mark" aria-hidden="true">书</span>
+      <span class="brand-text">
+        <strong>临床试验统计学书库</strong>
+        <small>Clinical Biostatistics Library</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <a class="ghost-link" href="README.md">项目说明</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow"><span id="year-range">2006–2026</span> · Clinical Biostatistics Library</p>
+      <h1 id="hero-title"><span id="hero-count">十九</span>本书，<br>一条<em>统计学习</em>的路。</h1>
+      <p class="hero-lead">从临床试验方法学总纲，到生存分析、缺失数据、成组序贯与监管科学。每本都是独立的离线教程：逐讲正文、交互图、折叠练习与术语表。选一本，直接开始。</p>
+      <p class="hero-note"><strong>资料就绪</strong>只表示教程已经生成，不代表已经学过；掌握程度以你自己的练习与笔记为准。公开网页版只含教程讲义；原书 HTML 与 PDF 因版权原因不随站发布。</p>
+      <div class="stats" aria-label="书库总量">
+        <div class="stat"><strong id="total-books">19</strong><span>本教程</span></div>
+        <div class="stat"><strong id="total-lectures">360</strong><span>讲正文</span></div>
+        <div class="stat"><strong id="total-figures">1187</strong><span>张图表</span></div>
+        <div class="stat"><strong id="total-exercises">3756</strong><span>道练习</span></div>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="书库一览">
+      <div class="hero-card-head"><span>书库一览</span><span>书脊 = 图表量</span></div>
+      <div class="shelf" id="shelf" aria-hidden="true"></div>
+      <p>每一根书脊是一本教程，高度对应其中的图表数量。按主题筛选，或直接搜索书名、作者与关键词。</p>
+    </aside>
+  </section>
+
+  <section class="library" id="library" aria-labelledby="library-title">
+    <div class="library-head">
+      <div>
+        <h2 id="library-title">选择一本开始</h2>
+        <p>按主题筛选，或搜索书名、作者、版次与关键词。</p>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite">共 19 本 · 360 讲 · 1187 图 · 3756 练习</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="m15.5 15.5 4 4"></path>
+        </svg>
+        <label class="sr-only" for="q">搜索教程</label>
+        <input id="q" type="search" placeholder="搜索书名、作者、主题，例如「缺失」或 Senn" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="sort">
+        <label for="sort">排序</label>
+        <select id="sort">
+          <option value="recommended">推荐顺序</option>
+          <option value="lectures">讲次最多</option>
+          <option value="title">按书名</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="按主题筛选"></div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <strong>没有匹配的教程</strong>
+      <p>换一个关键词，或回到全部书目。</p>
+      <button class="reset-btn" id="reset" type="button">清除筛选</button>
+    </div>
+
+    <noscript>
+      <p class="noscript">这个入口用 JavaScript 渲染书目与筛选。请启用 JavaScript 后刷新；也可以直接打开各教程目录下的 <code>index.html</code>。</p>
+    </noscript>
+  </section>
+
+  <section class="future" aria-labelledby="future-title">
+    <div>
+      <p class="eyebrow">扩展入口</p>
+      <h2 id="future-title">下一本书，从这里加进来</h2>
+      <p>门户不写死卡片：所有书都在 <code>portal.js</code> 顶部的 <code>BOOKS</code> 数组里，数组顺序就是默认的推荐顺序。新增一本书 = 加一个对象，分类、计数、搜索、排序和书脊图都会自动更新。</p>
+      <p>教程还没就绪时写 <code>soon: true</code>（或先省略 <code>path</code>），会显示为「筹备中」卡片，不产生死链。字段与路径规则见 <a href="PORTAL.md">PORTAL.md</a>。</p>
+    </div>
+    <pre><code>{
+  id: "new-book",
+  title: "书名",
+  original: "English Title",
+  author: "作者",
+  edition: "1e",
+  year: 2027,
+  category: "design",
+  path: "tutorials/new-book/index.html",
+  lectures: 0,
+  figures: 0,
+  exercises: 0,
+  color: "#336699",
+  blurb: "一句话说明这本书解决什么问题。",
+  tags: ["关键词"],
+  // 尚未完成时：
+  soon: true
+}</code></pre>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">怎么用这个入口</h2>
+    <div class="how-grid">
+      <div class="how-item">
+        <span>1</span>
+        <h3>选书</h3>
+        <p>按主题筛选，或输入书名、作者、方法关键词。每张卡片都能看到讲次、图表与练习数量。</p>
+      </div>
+      <div class="how-item">
+        <span>2</span>
+        <h3>进入教程</h3>
+        <p>每本教程有自己的首页、章节路线图与逐讲正文。页面与公式全部离线加载，不需要联网。</p>
+      </div>
+      <div class="how-item">
+        <span>3</span>
+        <h3>自己掌握节奏</h3>
+        <p>练习答案默认折叠，复习清单可自检。书库只标记「资料就绪」，不替你标记「已掌握」。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <p><span id="foot-books">19</span> 本教程 · <span id="foot-lectures">360</span> 讲 · <span id="foot-figures">1187</span> 图 · <span id="foot-exercises">3756</span> 道练习 · 全部离线可读 · 整包可复制</p>
+  <p><a href="README.md">项目说明</a> · <a href="PORTAL.md">维护说明</a> · 资料就绪 ≠ 已学完</p>
+</footer>
+
+<script src="portal.js"></script>
+</body>
+</html>

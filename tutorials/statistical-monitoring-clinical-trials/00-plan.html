@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习规划与工作流 · 临床试验的统计监测</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/monitoring.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SM</span>
+    <span class="brand-text">临床试验的统计监测<small>Statistical Monitoring of Clinical Trials: A Unified Approach — Proschan · Lan · Wittes (2006)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">开始 · 第 00 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#这本书是什么">这本书是什么</a><a class="toc-l3" href="#全书地图">全书地图</a><a class="toc-l3" href="#这本书不是什么">这本书不是什么</a><a class="toc-l2" href="#一条主线-从求和到布朗运动">一条主线：从求和到布朗运动</a><a class="toc-l3" href="#求和-估计与信息">求和、估计与信息</a><a class="toc-l3" href="#信息分数与-b-值">信息分数与 B 值</a><a class="toc-l3" href="#布朗运动">布朗运动</a><a class="toc-l3" href="#三个问题-一条主线">三个问题，一条主线</a><a class="toc-l2" href="#三条学习路径">三条学习路径</a><a class="toc-l3" href="#路径-a-完整路径-推荐">路径 A：完整路径（推荐）</a><a class="toc-l3" href="#路径-b-实务最小路径-约三周">路径 B：实务最小路径（约三周）</a><a class="toc-l3" href="#路径-c-方法学深入">路径 C：方法学深入</a><a class="toc-l3" href="#按工作场景查阅">按工作场景查阅</a><a class="toc-l2" href="#每讲的结构">每讲的结构</a><a class="toc-l2" href="#交互图怎么用">交互图怎么用</a><a class="toc-l3" href="#图-0-1-反复查看会把错误率推到多高">图 0.1　反复查看会把错误率推到多高</a><a class="toc-l2" href="#关于公式与记号">关于公式与记号</a><a class="toc-l2" href="#关于代码">关于代码</a><a class="toc-l2" href="#学习产出与进度">学习产出与进度</a><a class="toc-l2" href="#建议的学习节奏">建议的学习节奏</a><a class="toc-l2" href="#这套教程是怎么做出来的">这套教程是怎么做出来的</a><a class="toc-l3" href="#页码偏移-全书-13">页码偏移：全书 +13</a><a class="toc-l3" href="#已核实的译本问题">已核实的译本问题</a><a class="toc-l3" href="#已知的原书问题">已知的原书问题</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#开工前自检">开工前自检</a><a class="toc-l2" href="#开始学习">开始学习</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">开始</div>
+      <h1>学习规划与工作流</h1>
+      <p class="subtitle">十二讲怎么排、三条学习路径、布朗运动这条主线、页码偏移与 R 环境</p>
+    </div>
+
+    <blockquote>
+<p>这一讲不讲具体边界，也不推导任何监测统计量。它回答四个问题：这本书在讲什么、十二讲怎么排、每一讲怎么用、以及这套教程里的数字与页码是怎么核对的。<strong>先读这一页，再决定从哪一章开始。</strong></p>
+<p>本书是三位作者的专著，不是编著。全书围绕一条论证线展开：<strong>大多数监测方法共享布朗运动这一数学框架；关键是知道什么时候能用、什么时候必须换。</strong> 教程顺着这条线讲，不把方法写成清单。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>用一句话说出全书的主线，并说明 12 章各自在这条主线上的位置；</li>
+<li>区分 S-过程、E-过程、Z 分数与 B 值，写出 $B(t)=\sqrt{t}\,Z(t)$；</li>
+<li>解释信息量 $I_n$ 与和的方差 $v_n$ 为什么不是同一个量；</li>
+<li>说明「反复查看会推高总 I 类错误」的机制，并读出图 0.1 的三条线；</li>
+<li>根据手头的工作场景，在完整路径、实务路径与方法学路径之间做选择；</li>
+<li>用全书恒定的 +13 偏移把印刷页换算成 PDF 物理页；</li>
+<li>说出本教程的三类数字（原书数据、教学构造、教学补充）与五档进度；</li>
+<li>判断一讲处于「资料就绪」还是「已掌握」，不把生成资料当成学习完成。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲是规划，不需要先修；但后面 12 章会用到下面这些概念。哪一项不熟，先补哪一项，不要硬读第 2 章。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>假设检验、p 值、I/II 类错误</td>
+  <td>基础统计；《Clinical Trials: A Methodologic Perspective》相关章</td>
+  <td>原假设为真时错误拒绝的概率控制在 $\alpha$；效能是备择假设为真时正确拒绝的概率</td>
+</tr>
+<tr>
+  <td>正态分布与 z 分数</td>
+  <td>基础统计</td>
+  <td>$z=(\text{估计}-\text{原假设值})/\text{标准误}$；双侧 5% 的临界值约为 1.96</td>
+</tr>
+<tr>
+  <td>临床试验的基本结构</td>
+  <td>《Clinical Trials: A Methodologic Perspective》</td>
+  <td>随机化保证组间可比，盲法减少实施与判定偏倚，对照提供反事实</td>
+</tr>
+<tr>
+  <td>生存分析基础</td>
+  <td>《Modelling Survival Data》《Handbook of Survival Analysis》</td>
+  <td>生存数据是事件时间加删失；风险集随随访变化；logrank 比较风险函数</td>
+</tr>
+<tr>
+  <td>R 基础</td>
+  <td>任意 R 入门</td>
+  <td>能写脚本、调用 <code>dnorm</code>/<code>pnorm</code>/<code>optim</code>，看懂 <code>data.frame</code> 即可</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="这本书是什么">这本书是什么</h2>
+<p>《Statistical Monitoring of Clinical Trials: A Unified Approach》由 Michael A. Proschan（NIAID 生物统计研究分部）、K.K. Gordon Lan（强生）与 Janet Turk Wittes（Statistics Collaborative）合写，Springer 2006 年出版，属 <em>Statistics for Biology and Health</em> 丛书，ISBN 978-0-387-30059-7。</p>
+<p>全书 271 个 PDF 页，正文 <strong>12 章</strong>，印刷页 1–220；书末还有两个编号附录（书自己的目录把它们编为第 13、14 章），印刷页 221–246；References 印刷页 247–254，Index 印刷页 255–258。</p>
+<p>前言把全书的立场说得很直白：</p>
+<blockquote>
+<p>“The methods appear to come from a variety of different underlying statistical frameworks. In this book we stress that a common mathematical unifying formulation—Brownian motion—underlies most of the basic methods. We aim to show when and how the statistician can use that framework and when the statistician must modify it to produce valid inference.”</p>
+<p>这些方法看似源自多种不同的底层统计框架。本书强调，一个共同的、起统一作用的数学表述——布朗运动——是多数基本方法的底层基础。我们要说明：统计学家何时能够以及如何使用这一框架，又何时必须对它加以修改才能得出有效的推断。（前言，印刷页 vii）</p>
+</blockquote>
+<p>这句话就是全书的路线图。第 2 章把连续、二分类、生存三类结局统一成「求和 → 估计 → Z 分数 → 布朗运动」；第 3–7 章在这个框架里做效能、边界、生存监测与停止后推断；第 8 章专门讲框架失效时的替代方案；第 9–11 章把监测推到安全性、贝叶斯与自适应样本量；第 12 章收束未涵盖的主题；两个附录补上生存检验的推导与软件。</p>
+<h3 id="全书地图">全书地图</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>章</th>
+  <th>印刷页</th>
+  <th>页数</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 引言</td>
+  <td>1–8</td>
+  <td>8</td>
+  <td>CAST、MUSTT、WHI 三个案例：为什么必须监测，以及获益与危害为什么不对称</td>
+</tr>
+<tr>
+  <td>2 通用框架</td>
+  <td>9–42</td>
+  <td>34</td>
+  <td>S-过程、E-过程、B 值与试验进度；三类结局如何统一成布朗运动；它何时不成立</td>
+</tr>
+<tr>
+  <td>3 检验效能：条件、无条件与预测</td>
+  <td>43–66</td>
+  <td>24</td>
+  <td>三种效能各回答什么问题；条件效能为什么对「未来趋势」极其敏感</td>
+</tr>
+<tr>
+  <td>4 历史监测边界</td>
+  <td>67–80</td>
+  <td>14</td>
+  <td>朴素多次检验错在哪；Pocock、Haybittle、O'Brien–Fleming</td>
+</tr>
+<tr>
+  <td>5 消耗函数</td>
+  <td>81–98</td>
+  <td>18</td>
+  <td>Lan–DeMets 的 α 消耗函数；时间尺度；数据驱动查看的陷阱</td>
+</tr>
+<tr>
+  <td>6 实用生存监测</td>
+  <td>99–112</td>
+  <td>14</td>
+  <td>交错入组、非线性趋势、信息分数；事件数不等于信息量</td>
+</tr>
+<tr>
+  <td>7 成组序贯试验后的推断</td>
+  <td>113–136</td>
+  <td>24</td>
+  <td>重复 p 值、阶段式排序、置信区间、中位数无偏估计</td>
+</tr>
+<tr>
+  <td>8 布朗运动不成立时的选择</td>
+  <td>137–154</td>
+  <td>18</td>
+  <td>小样本、置换检验、Bonferroni 三条路及各自的边界</td>
+</tr>
+<tr>
+  <td>9 安全性监测</td>
+  <td>155–174</td>
+  <td>20</td>
+  <td>从「样本量为 1 的推断」讲起；单个与多个不良事件</td>
+</tr>
+<tr>
+  <td>10 贝叶斯监测</td>
+  <td>175–184</td>
+  <td>10</td>
+  <td>B 值的贝叶斯解读；怀疑先验；与频率派边界的对照</td>
+</tr>
+<tr>
+  <td>11 自适应样本量方法</td>
+  <td>185–212</td>
+  <td>28</td>
+  <td>基于冗余参数与基于治疗效应的两类调整；I 类错误</td>
+</tr>
+<tr>
+  <td>12 未涵盖的主题</td>
+  <td>213–220</td>
+  <td>8</td>
+  <td>连续序贯、其他边界、反向随机缩短、多臂、等效/非劣效、重复置信区间</td>
+</tr>
+<tr>
+  <td>附录 I</td>
+  <td>221–238</td>
+  <td>18</td>
+  <td>对数秩与线性秩检验的完整推导</td>
+</tr>
+<tr>
+  <td>附录 II</td>
+  <td>239–246</td>
+  <td>8</td>
+  <td>成组序贯软件：试验前、中、后各算什么</td>
+</tr>
+</tbody>
+</table></div>
+<p>章节长短悬殊：最短的第 1、12 章各 8 页，最长的第 2 章 34 页。<strong>第 2 章是全书地基</strong>，教程会在同一讲内分学习单元，不拆成多个 HTML。</p>
+<h3 id="这本书不是什么">这本书不是什么</h3>
+<ul>
+<li><strong>不是方法目录。</strong> 它不追求把每种边界都列一遍，而是反复问：这个方法在布朗运动框架里处于什么位置？什么时候这个框架不成立？</li>
+<li><strong>不是软件手册。</strong> 附录 II 讲软件输出怎么读，但全书的重心是「为什么这样算」，不是「点哪个按钮」。</li>
+<li><strong>不是监管指南。</strong> 书里的立场（例如对 naive 监测、对停止后 naive 推断的批评）是作者观点，不是领域共识；教程会逐处标注。</li>
+<li><strong>不是无争议的教科书。</strong> 三位作者有明确偏好，例如更看重条件效能的实际解释、对「数据驱动地增加查看次数」保持警惕。读到这些地方，要能区分「作者主张」与「数学结论」。</li>
+</ul>
+<h2 id="一条主线-从求和到布朗运动">一条主线：从求和到布朗运动</h2>
+<p>这是全书唯一需要一开始就建立的地基。后面的边界、效能、推断，都是它的推论。</p>
+<h3 id="求和-估计与信息">求和、估计与信息</h3>
+<p>设第 $i$ 个受试者贡献一个增量 $D_i$，试验进行到第 $n$ 个受试者时，累计和与它的方差是</p>
+<div class="formula">$$S_n=\sum_{i=1}^{n}D_i,\qquad v_n=\operatorname{var}(S_n).$$</div>
+<p>治疗效应估计量记作 $\hat{\delta}_n$；在最简单的配对情形，$\hat{\delta}_n=S_n/n$。定义<strong>信息量</strong>（information）</p>
+<div class="formula">$$I_n=\frac{1}{\operatorname{var}(\hat{\delta}_n)}.$$</div>
+<p>它衡量估计的精度：$I_n$ 越大，$\hat{\delta}_n$ 越精确。最简单的连续结局、方差已知情形，$I_n=n/\sigma^2$；生存试验的 $I_n$ 由事件数与风险集决定，第 6 章会专门处理。</p>
+<p><strong>注意 $I_n$ 不是 $\operatorname{var}(S_n)$。</strong> 在简单情形 $v_n=n\sigma^2$，而 $I_n=n/\sigma^2$；前者是「和的方差」，后者是「估计的精度」。本书用 $I(\tau)$ 表示信息量，用 $v_n$ 表示和的方差，两个记号不能互换。</p>
+<h3 id="信息分数与-b-值">信息分数与 B 值</h3>
+<p>定义<strong>信息分数</strong>（information fraction；第 2 章也叫 trial fraction）</p>
+<div class="formula">$$t=\frac{I_n}{I_N},$$</div>
+<p>它衡量「已经积累了试验的多少信息」。在最简单的连续结局、方差已知情形，$t=n/N$；在生存试验里，$t$ 不等于入组比例，也不等于事件比例——第 6 章会专门处理。</p>
+<p>定义 <strong>B 值</strong>（B-value）</p>
+<div class="formula">$$B(t)=\frac{I_n\hat{\delta}_n}{\sqrt{I_N}}=\sqrt{t}\,Z(t),$$</div>
+<p>其中 $Z(t)=\hat{\delta}_n\sqrt{I_n}$ 是期中 z 分数。最简单的配对情形可写成 $B(t)=S_n/\sqrt{v_N}$；一般情形用 $I_n\hat{\delta}_n/\sqrt{I_N}$。B 值与 z 分数可以互相换算；本书的分工是：</p>
+<ul>
+<li><strong>用 z 分数设定边界</strong>（原假设下的计算）；</li>
+<li><strong>用 B 值判断趋势</strong>（备择假设下的计算，例如条件效能）。</li>
+</ul>
+<h3 id="布朗运动">布朗运动</h3>
+<p>在漂移参数 $\theta=\mathrm{E}\{Z(1)\}=\delta\sqrt{I_N}$ 下，$B(t)$ 近似为带漂移的布朗运动：</p>
+<div class="formula">$$B(t)\sim N(\theta t,\;t),$$</div>
+<p>并且<strong>增量独立</strong>：对 $0&lt;t_1&lt;\cdots&lt;t_K$，</p>
+<div class="formula">$$B(t_1),\;B(t_2)-B(t_1),\;\ldots,\;B(t_K)-B(t_{K-1})$$</div>
+<p>相互独立，第 $k$ 个增量的方差是 $t_k-t_{k-1}$。等价地，z 分数之间的相关结构是</p>
+<div class="formula">$$\operatorname{corr}\{Z(s),Z(t)\}=\sqrt{\frac{s}{t}},\qquad s&lt;t.$$</div>
+<p>这三行是全书最值钱的三行。它们说明：<strong>不管结局是连续、二分类还是生存，只要信息分数定义对了，反复计算的检验统计量就有同一个联合分布。</strong> 边界只需要在 $(t,Z)$ 平面上画；不需要为每种结局重新造一套理论。</p>
+<h3 id="三个问题-一条主线">三个问题，一条主线</h3>
+<p>任何一个监测方案，最终都要回答三个问题：</p>
+<ol>
+<li><strong>看几次、什么时候看？</strong> 也就是信息分数 $t_1&lt;\cdots&lt;t_K$ 怎么定。</li>
+<li><strong>边界画在哪里？</strong> 也就是给定总 I 类错误 $\alpha$，边界 $c_k$ 怎么选。第 4 章给历史边界，第 5 章给消耗函数。</li>
+<li><strong>停止之后怎么推断？</strong> 也就是越过边界后，p 值、置信区间与效应估计怎么算。第 7 章专讲。</li>
+</ol>
+<p>第 8 章再加一个问题：<strong>这套框架什么时候不成立？</strong> 小样本、置换检验、某些非线性趋势，都可能让布朗运动近似失效。</p>
+<p><strong>把这三个问题记住，十二讲就不会散。</strong> 每读一章，问自己：它回答的是哪一个问题？它依赖布朗运动的哪一条性质？它在什么条件下会失效？</p>
+<h2 id="三条学习路径">三条学习路径</h2>
+<h3 id="路径-a-完整路径-推荐">路径 A：完整路径（推荐）</h3>
+<p>按原书顺序：<strong>00 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 附录</strong>。</p>
+<p>这条路径的节奏是：先看三个真实案例（第 1 章），再建数学框架（第 2 章），然后用框架做效能（第 3 章）、边界（第 4–5 章）、生存监测（第 6 章）与停止后推断（第 7 章），最后处理例外（第 8–11 章）与收束（第 12 章、附录）。</p>
+<p><strong>第 2 章是枢纽。</strong> 34 页里有四条独立的逻辑链：原假设下的联合分布（2.1）→ 估计视角与信息（2.2）→ S/E/B/Z 的连接（2.3）→ 更复杂设定与失效情形（2.4–2.7）。教程会按这四条链拆学习单元，每单元单独验收。</p>
+<h3 id="路径-b-实务最小路径-约三周">路径 B：实务最小路径（约三周）</h3>
+<p>目标：能在方案讨论里写出一个站得住的监测方案，并解释它控制了什么、代价是什么。</p>
+<p><strong>00 → 1 → 2（2.1–2.3、2.7）→ 3（3.1–3.3）→ 4 → 5（5.1–5.2）→ 7（7.2–7.4）→ 附录 II</strong>。</p>
+<p>这条路径覆盖：监测的伦理与动机（1）、B 值与布朗运动（2.1–2.3）、框架失效的边界（2.7）、无条件与条件效能（3.1–3.3）、Pocock/OBF 与边界比较（4）、消耗函数（5.1–5.2）、重复 p 值与置信区间（7.2–7.4）、软件输出（附录 II）。<strong>这几块是方案与 DSMB 会议里最常出现的组合。</strong></p>
+<h3 id="路径-c-方法学深入">路径 C：方法学深入</h3>
+<p>目标：理解「为什么能控制错误率」，而不只是会套公式。</p>
+<p><strong>00 → 2 → 3 → 4 → 5 → 7 → 8 → 11 → 附录 I</strong>。</p>
+<p>先读透第 2 章的 S/E/B/Z 与布朗运动，再看边界如何在第 4–5 章被构造出来，然后读第 7 章的停止后推断（这是全书技术上最细的一章），最后读第 8 章（框架失效）与第 11 章（自适应样本量），附录 I 补生存检验的推导。第 6、9、10、12 章可以第二遍再读。</p>
+<h3 id="按工作场景查阅">按工作场景查阅</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>你手头的问题</th>
+  <th>先读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>方案要写期中分析计划：看几次、边界怎么定</td>
+  <td>第 2 章 2.1–2.3；第 4、5 章</td>
+</tr>
+<tr>
+  <td>DSMB 问「现在停不停」：无效性怎么算</td>
+  <td>第 3 章 3.2–3.4</td>
+</tr>
+<tr>
+  <td>试验被提前停了，p 值与置信区间怎么写</td>
+  <td>第 7 章 7.2–7.5</td>
+</tr>
+<tr>
+  <td>生存试验：事件数够了，信息分数怎么算</td>
+  <td>第 6 章 6.2–6.7</td>
+</tr>
+<tr>
+  <td>安全性信号：单个或少量不良事件</td>
+  <td>第 9 章 9.1–9.6</td>
+</tr>
+<tr>
+  <td>样本量估错了，能不能期中重估</td>
+  <td>第 11 章</td>
+</tr>
+<tr>
+  <td>小样本、置换检验、非正态</td>
+  <td>第 8 章</td>
+</tr>
+<tr>
+  <td>软件输出怎么读</td>
+  <td>附录 II</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="每讲的结构">每讲的结构</h2>
+<p>每一讲遵循同一骨架：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>内容</th>
+  <th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>学习目标</strong></td>
+  <td>学完能做什么，动词开头、可检验</td>
+  <td>先读，带着问题往下看</td>
+</tr>
+<tr>
+  <td><strong>先修检查</strong></td>
+  <td>需要的前置概念，注明在第几讲</td>
+  <td>有不懂的先补，不硬读</td>
+</tr>
+<tr>
+  <td><strong>按节讲解</strong></td>
+  <td>对应原书各节，讲清「为什么」</td>
+  <td>主体，配合原书阅读</td>
+</tr>
+<tr>
+  <td><strong>交互演示</strong></td>
+  <td>可操作的图，先预测再动手</td>
+  <td>建立不动手就得不到的直觉</td>
+</tr>
+<tr>
+  <td><strong>案例</strong></td>
+  <td>用原书示例或明确标注的教学构造走一遍</td>
+  <td>跟着算</td>
+</tr>
+<tr>
+  <td><strong>练习</strong></td>
+  <td>8–10 题，答案折叠</td>
+  <td>先独立作答，再展开</td>
+</tr>
+<tr>
+  <td><strong>英汉术语</strong></td>
+  <td>中英对照</td>
+  <td>读英文文献、写方案时查</td>
+</tr>
+<tr>
+  <td><strong>易错点</strong></td>
+  <td>每条说清错在哪、为什么错</td>
+  <td>复习时优先看</td>
+</tr>
+<tr>
+  <td><strong>原书问题记录</strong></td>
+  <td>发现的印刷错误、内部不一致</td>
+  <td>如实记录，不替原书修正</td>
+</tr>
+<tr>
+  <td><strong>复习清单</strong></td>
+  <td>20–25 条自检问题</td>
+  <td>能全部回答才算掌握</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="交互图怎么用">交互图怎么用</h2>
+<p>这套教程的交互图不是装饰，每一个都对应一个<strong>需要动手才能建立直觉</strong>的概念。用法固定三步：</p>
+<ol>
+<li><strong>先预测</strong>：看到图和控件，先想「如果我把这个参数调大，结果会往哪走」。</li>
+<li><strong>再操作</strong>：拖动滑块或切换选项，观察变化。</li>
+<li><strong>后解释</strong>：用文字说出为什么。说不出来，回去读对应的讲解。</li>
+</ol>
+<p>本书的图会反复出现在三个地方：</p>
+<ul>
+<li><strong>反复查看的代价</strong>（第 4、5 章）：看多少次，总 I 类错误涨多少；边界怎么把它压回 $\alpha$；</li>
+<li><strong>条件效能对趋势的敏感</strong>（第 3 章）：期中结果好或坏时，同一个「未来效应」假设会给出完全不同的效能；</li>
+<li><strong>停止后推断的偏差</strong>（第 7 章）：naive p 值与 naive 置信区间为什么系统性偏低或偏窄。</li>
+</ul>
+<p><strong>这些图要观察的不是曲线形状，是「监测决策改变了数据的分布」这件事。</strong></p>
+<h3 id="图-0-1-反复查看会把错误率推到多高">图 0.1　反复查看会把错误率推到多高</h3>
+<p><div class="viz" data-viz id="viz-00-peek">
+  <div class="viz-head">
+    <p class="viz-title">图 0.1　反复查看会把错误率推到多高</p>
+    <p class="viz-sub">K 次等距查看，每次都把 |Z| 与 $z_{1-\alpha/2}$ 比较（双侧）。红线是实际总 I 类错误，蓝线是 Bonferroni 校正后的实际错误率，虚线是目标 α。曲线由首次越界概率的递推积分实时计算；<strong>教学构造，非原书数据</strong>。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v0-k">查看次数 K <output id="v0-k-out">5</output></label>
+        <input type="range" id="v0-k" min="1" max="20" step="1" value="5">
+      </div>
+      <div class="ctl">
+        <label for="v0-alpha">目标 α <output id="v0-alpha-out">0.050</output></label>
+        <input type="range" id="v0-alpha" min="0.01" max="0.10" step="0.005" value="0.05">
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v0-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v0-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>不调整：每次都用 ±z₁₋α/₂</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Bonferroni：每次用 ±z₁₋α/(2K)</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>目标 α</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v0-fig");
+    if (!host || !window.Monitor) return;
+    var M = window.Monitor;
+    var kEl = document.getElementById("v0-k");
+    var aEl = document.getElementById("v0-alpha");
+    var kOut = document.getElementById("v0-k-out");
+    var aOut = document.getElementById("v0-alpha-out");
+    var read = document.getElementById("v0-readout");
+    var cache = { alpha: null, naive: null, bonf: null };
+
+    function curves(alpha) {
+      if (cache.alpha === alpha) return;
+      cache.alpha = alpha;
+      cache.naive = [];
+      cache.bonf = [];
+      for (var k = 1; k <= 20; k++) {
+        cache.naive.push([k, M.naiveError(k, alpha)]);
+        cache.bonf.push([k, M.bonferroniError(k, alpha)]);
+      }
+    }
+
+    function draw() {
+      var K = +kEl.value, alpha = +aEl.value;
+      kOut.textContent = K;
+      aOut.textContent = alpha.toFixed(3);
+      curves(alpha);
+
+      var ymax = Math.max(alpha * 2.5, cache.naive[19][1] * 1.12, 0.05);
+      var c = M.constBoundary(K, alpha);
+      var naive = cache.naive[K - 1][1];
+      var bonf = cache.bonf[K - 1][1];
+      var perLook = 2 * M.pnorm(-c);
+
+      var chart = new M.Chart(host, {
+        height: 360,
+        margin: { top: 16, right: 20, bottom: 58, left: 92 },
+        xLabel: "查看次数 K",
+        yLabel: "总 I 类错误",
+        xDomain: [1, 20],
+        yDomain: [0, ymax],
+        xTicks: 6,
+        yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      chart.setScales([1, 20], [0, ymax]).axes();
+      chart.hline(alpha, { color: "var(--line-strong)", dash: "5 4", label: "α = " + alpha.toFixed(3) });
+      chart.line(cache.bonf, { color: "var(--series-1)", width: 2.2 });
+      chart.line(cache.naive, { color: "var(--series-2)", width: 2.6 });
+      chart.vline(K, { color: "var(--ink-3)", dash: "3 3" });
+      chart.dots([[K, bonf]], { color: "var(--series-1)", r: 4 });
+      chart.dots([[K, naive]], { color: "var(--series-2)", r: 4.5 });
+
+      var msg = "K = <b>" + K + "</b>、α = <b>" + alpha.toFixed(3) + "</b>：";
+      msg += "每次都把 |Z| 与 <b>" + M.qnorm(1 - alpha / 2).toFixed(3) + "</b> 比较，实际总 I 类错误 = <b>" + naive.toFixed(4) + "</b>，是名义水平的 <b>" + (naive / alpha).toFixed(2) + " 倍</b>。";
+      msg += "<br>Bonferroni 每次用 <b>±" + M.qnorm(1 - alpha / (2 * K)).toFixed(3) + "</b>，实际错误率 = <b>" + bonf.toFixed(4) + "</b>，低于 α，但代价是每次都要更严。";
+      msg += "<br>若改用常数边界并把总错误率校准到 α，边界应为 <b>c = " + c.toFixed(3) + "</b>，单次名义水平只有 <b>" + perLook.toFixed(4) + "</b>。这正是第 4、5 章要解决的问题：边界不必是 1.96，也不必是 Bonferroni。";
+      read.innerHTML = msg;
+    }
+
+    kEl.addEventListener("input", draw);
+    aEl.addEventListener("input", draw);
+    document.getElementById("viz-00-peek").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>红线离开 α 的速度。</strong> 默认 $\alpha=0.05$ 时，$K=5$ 的实际错误率 $0.1417$，是名义 5% 的 2.83 倍；$K=10$ 时 $0.1934$；$K=20$ 时 $0.2479$。<strong>反复查看不是「稍微松一点」，而是把「至少一次假阳性」的概率推到四分之一。</strong></li>
+<li><strong>蓝线是保守的对照。</strong> Bonferroni 把每次的阈值改成 $z_{1-\alpha/(2K)}$，实际错误率被压到 α 以下：$K=5$ 时 $0.0327$，$K=20$ 时 $0.0186$。它控制了错误率，但每次都要更严，效能损失随 $K$ 增大。</li>
+<li><strong>常数边界可以精确命中 α。</strong> 对 $K=5$，把每次的阈值统一取 $c=2.413$，总错误率正好 $0.05$；单次名义水平只有 $0.0158$。$K=20$ 时 $c=2.672$，单次名义水平 $0.0075$。<strong>边界不必是 1.96，也不必是 Bonferroni——这正是第 4 章 Pocock 边界与第 5 章消耗函数的起点。</strong></li>
+</ol>
+<blockquote>
+<p><strong>注意</strong>：这张图只处理「双侧、等距查看、常数边界」。真实的监测方案还有不等距查看、非对称上下边界、生存试验的信息分数问题；第 4–6 章会逐一处理。</p>
+</blockquote>
+<h2 id="关于公式与记号">关于公式与记号</h2>
+<p>公式用 LaTeX 写在行内与行间的美元定界符里，由 KaTeX 在浏览器离线渲染。编号尽量沿用原书（如式 2.1、式 4.3），方便对照。</p>
+<p>本书的记号比一般成组序贯教材更集中，先把六个核心符号定下来：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>记号</th>
+  <th>名称</th>
+  <th>含义</th>
+  <th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$S_n$</td>
+  <td>求和过程（S-process）</td>
+  <td>前 $n$ 个受试者的累计增量</td>
+  <td>2.1</td>
+</tr>
+<tr>
+  <td>$v_n$</td>
+  <td>和的方差</td>
+  <td>$\operatorname{var}(S_n)$</td>
+  <td>2.1</td>
+</tr>
+<tr>
+  <td>$I_n$</td>
+  <td>信息量（information）</td>
+  <td>$1/\operatorname{var}(\hat{\delta}_n)$</td>
+  <td>2.2</td>
+</tr>
+<tr>
+  <td>$t=I_n/I_N$</td>
+  <td>信息分数 / 试验进度</td>
+  <td>已积累的信息比例</td>
+  <td>2.1</td>
+</tr>
+<tr>
+  <td>$Z(t)$</td>
+  <td>期中 z 分数</td>
+  <td>$\hat{\delta}_n\sqrt{I_n}$</td>
+  <td>2.1</td>
+</tr>
+<tr>
+  <td>$B(t)$</td>
+  <td>B 值（B-value）</td>
+  <td>$I_n\hat{\delta}_n/\sqrt{I_N}=\sqrt{t}Z(t)$</td>
+  <td>2.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一个容易混的地方</strong>：第 2 章 2.1 节把 $t$ 叫 trial fraction，2.2 节之后又用 information fraction 指同一个量；第 6 章处理生存数据时沿用后者。两者强调的重点不同：前者强调「试验走了多远」，后者强调「信息积累了多少」。教程在跨章引用时会重复定义。</p>
+<p>另一个容易混的地方：$I_n$ 与 $v_n$ 不是同一个量。$I_n=1/\operatorname{var}(\hat{\delta}_n)$ 是估计的精度，$v_n=\operatorname{var}(S_n)$ 是和的方差；在简单情形它们只差一个常数因子，但在生存试验或不平衡设计中不能互换。</p>
+<p>另一个容易混的地方：本书用 $Z$ 设边界、用 $B$ 看趋势。同一个观测，$B(t)=\sqrt{t}Z(t)$；在 $t&lt;1$ 时两者数值不同，但检验的拒绝域可以互相换算。<strong>不要把 $B$ 值当成 z 分数直接查正态表。</strong></p>
+<h2 id="关于代码">关于代码</h2>
+<p>原书没有配套的受试者级数据，也没有统一的软件包；附录 II 讨论的是商业软件（PEST、EaSt 等）的输出。教程的处理原则：</p>
+<ul>
+<li><strong>只用 R</strong>，不依赖商业软件；附录 II 只作输出对照，不要求安装。</li>
+<li><strong>每一讲配 R 复算脚本</strong>，放在 <code>code/chapter-NN.R</code>，用来把该讲的例子跑成数字。</li>
+<li><strong>交互图在浏览器内用 JavaScript 实时计算</strong>，计算库是 <code>assets/monitoring.js</code>；关键函数用 node 冒烟测试，并与 R 对照。</li>
+<li><strong>凡依赖未安装包的，要么装、要么手写实现并注明。</strong> 本机 R 4.6.0 的安装情况见 <code>README.md</code> 的「环境」一节。</li>
+<li><strong>绝不伪造输出。</strong> 讲义里写的每个数字，要么来自实际运行，要么明确标注为书中报告值。</li>
+<li>原书没有受试者级数据，<strong>所有模拟数据都标「教学构造」</strong>，并写清生成参数。</li>
+</ul>
+<p>与本书相关、当前<strong>没装</strong>的包：<code>gsDesign</code>（第 4、5、11 章）、<code>rpact</code>（第 5、11 章）、<code>ldbounds</code>（第 5 章）、<code>coin</code>（第 8 章）。已装 <code>mvtnorm</code>、<code>survival</code>、<code>ggplot2</code>、<code>dplyr</code>、<code>knitr</code>。<strong>装不上就手写</strong>：首次越界概率的递推、常数边界搜索、消耗函数边界、置换分布都不长，手写反而更容易看清每一步。</p>
+<h2 id="学习产出与进度">学习产出与进度</h2>
+<p>建议每讲学完后写一份简短笔记：</p>
+<ol>
+<li>这一讲解决的<strong>监测决策问题</strong>是什么（看几次？停不停？停了怎么推断？）；</li>
+<li>它依赖布朗运动的<strong>哪一条性质</strong>（独立增量、$B(t)\sim N(\theta t,t)$、相关结构）；</li>
+<li>它的<strong>代价与失效条件</strong>（效能损失、样本量、近似误差）；</li>
+<li>练习题中<strong>做错</strong>的题及原因。</li>
+</ol>
+<p>第 2、3 点是本书特有的——<strong>它是一本围绕一个框架展开的专著，读完后要能说出「这个方法在框架的哪个位置、什么时候框架本身不成立」</strong>。</p>
+<p>进度状态分五档：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>状态</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>not_started</code></td>
+  <td>未开始</td>
+</tr>
+<tr>
+  <td><code>material_ready</code></td>
+  <td>资料已就绪，尚未学习</td>
+</tr>
+<tr>
+  <td><code>in_progress</code></td>
+  <td>学习中</td>
+</tr>
+<tr>
+  <td><code>review_needed</code></td>
+  <td>需要复习</td>
+</tr>
+<tr>
+  <td><code>mastered</code></td>
+  <td>已掌握（有作答或应用证据）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>生成资料本身不代表掌握。</strong> 只有你实际作答、应用或讨论之后，状态才会从 <code>material_ready</code> 往上走。</p>
+<h2 id="建议的学习节奏">建议的学习节奏</h2>
+<p>全书 12 章正文加两个附录，按每讲 3–6 小时（含练习）估算，完整学习约需 <strong>45–65 小时</strong>。</p>
+<ul>
+<li><strong>每周 1 讲</strong>：约 3 个月，适合工作之余系统学习；</li>
+<li><strong>每周 2 讲</strong>：约 1.5 个月，适合有项目驱动时；</li>
+<li><strong>只读路径 B（八讲）</strong>：约 25–35 小时，三到四周可以读完。</li>
+</ul>
+<p>页数不等于难度。第 2 章 34 页是全书地基，建议分三次读；第 7 章 24 页技术上最细，建议配合 R 复算；第 9 章 20 页案例密集，适合与 DSMB 的实际经验对照；第 11 章 28 页方法分支多，建议先读 11.2 与 11.4 的主线，再回头看细节。</p>
+<h2 id="这套教程是怎么做出来的">这套教程是怎么做出来的</h2>
+<p>为了让内容可核查，说明制作流程：</p>
+<ol>
+<li><strong>章节映射</strong>：中文译本有 20 个 HTML 文件，但<strong>只有 12 章正文加 2 个编号附录</strong>。<code>chapter01</code>–<code>chapter04</code> 是封面、扉页、前言、目录（PDF 1–13）；<code>chapter05</code>–<code>chapter16</code> 是第 1–12 章；<code>chapter17</code>–<code>chapter18</code> 是附录 I–II；<code>chapter19</code> 是 References，<code>chapter20</code> 是 Index。<strong>HTML 文件编号不是章号：<code>chapter05.html</code> 才是第 1 章。</strong></li>
+<li><strong>页码核对</strong>：先用译本目录读出每章印刷起始页，再用 pypdf 逐页提取 PDF 文本，核对每章首页的章号与标题、每章末页的内容或「This page intentionally blank」。全书偏移恒定为 +13，32 个锚点全部满足。</li>
+<li><strong>中英对照</strong>：以中文译本为底本，遇歧义回查英文原文；公式、表格、图注回查 PDF。</li>
+<li><strong>数值核对</strong>：原书给出的例子逐位复算；原书没有数据的论证，构造教学数据并标注。</li>
+<li><strong>代码</strong>：R 脚本实际运行，输出原样贴；交互图在浏览器内用 JavaScript 实时计算，并用可手算的小例子与 R 对照。</li>
+</ol>
+<h3 id="页码偏移-全书-13">页码偏移：全书 +13</h3>
+<p><strong>PDF 物理页 = 印刷页 + 13。全书没有章界跳变。</strong> 逐章核对结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>章</th>
+  <th>印刷页</th>
+  <th>PDF 页</th>
+  <th>章</th>
+  <th>印刷页</th>
+  <th>PDF 页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>1–8</td>
+  <td>14–21</td>
+  <td>7</td>
+  <td>113–136</td>
+  <td>126–149</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>9–42</td>
+  <td>22–55</td>
+  <td>8</td>
+  <td>137–154</td>
+  <td>150–167</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>43–66</td>
+  <td>56–79</td>
+  <td>9</td>
+  <td>155–174</td>
+  <td>168–187</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>67–80</td>
+  <td>80–93</td>
+  <td>10</td>
+  <td>175–184</td>
+  <td>188–197</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>81–98</td>
+  <td>94–111</td>
+  <td>11</td>
+  <td>185–212</td>
+  <td>198–225</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>99–112</td>
+  <td>112–125</td>
+  <td>12</td>
+  <td>213–220</td>
+  <td>226–233</td>
+</tr>
+<tr>
+  <td>附录 I</td>
+  <td>221–238</td>
+  <td>234–251</td>
+  <td>附录 II</td>
+  <td>239–246</td>
+  <td>252–259</td>
+</tr>
+<tr>
+  <td>References</td>
+  <td>247–254</td>
+  <td>260–267</td>
+  <td>Index</td>
+  <td>255–258</td>
+  <td>268–271</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意</strong>：每章末页常为有意留白（例如印刷页 8、80、98、112、154、212、220、238），所以「章末页」的最后一页可能没有正文。查 PDF 时先定章，再直接加 13；不要用页首的章号数字当页码——章首页最上方的大号数字是章号，不是印刷页。</p>
+<h3 id="已核实的译本问题">已核实的译本问题</h3>
+<p>译本每个文件顶部标注的「原书第 A–B 页」以及标题后缀 <code>p.N</code> 都是 <strong>PDF 物理页，不是印刷页</strong>。例如 <code>chapter05.html</code> 标「原书第 14–21 页」，而第 1 章的印刷页是 1–8；<code>chapter18.html</code> 标「原书第 252–259 页」，而附录 II 的印刷页是 239–246。教程一律用印刷页；这条已记入 <code>README.md</code> 的「原书问题记录」。</p>
+<h3 id="已知的原书问题">已知的原书问题</h3>
+<p>封面（PDF 1）把作者名印作「K.K. Gordan Lan」，书名页（PDF 4）与正文都是「K.K. Gordon Lan」。<strong>以 Gordon 为准。</strong> 这条已记入 <code>README.md</code> 的「原书问题记录」；正文问题从第 1 讲开始逐条积累。</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>monitoring</td>
+  <td>监测</td>
+  <td>评估新出现数据的统计过程；不是巡查临床中心</td>
+</tr>
+<tr>
+  <td>interim analysis</td>
+  <td>期中分析</td>
+  <td>试验正式结束前的分析</td>
+</tr>
+<tr>
+  <td>group-sequential</td>
+  <td>成组序贯</td>
+  <td>按信息分数成组查看，而不是逐例查看</td>
+</tr>
+<tr>
+  <td>B-value</td>
+  <td>B 值</td>
+  <td>$B(t)=\sqrt{t}Z(t)$，均值随 $t$ 线性增长</td>
+</tr>
+<tr>
+  <td>information</td>
+  <td>信息量</td>
+  <td>$I_n=1/\operatorname{var}(\hat{\delta}_n)$，估计的精度</td>
+</tr>
+<tr>
+  <td>information fraction / trial fraction</td>
+  <td>信息分数 / 试验进度</td>
+  <td>$t=I_n/I_N$，已积累的信息比例</td>
+</tr>
+<tr>
+  <td>spending function</td>
+  <td>消耗函数</td>
+  <td>按信息分数分配总 $\alpha$ 的函数</td>
+</tr>
+<tr>
+  <td>conditional power</td>
+  <td>条件效能</td>
+  <td>给定期中数据、假定未来效应后算出的效能</td>
+</tr>
+<tr>
+  <td>predictive power</td>
+  <td>预测效能</td>
+  <td>对先验或未来效应积分后的效能</td>
+</tr>
+<tr>
+  <td>futility</td>
+  <td>无效性</td>
+  <td>继续试验也不太可能得到显著结果</td>
+</tr>
+<tr>
+  <td>DSMB</td>
+  <td>数据安全监测委员会</td>
+  <td>独立审阅期中数据，向申办方建议继续或停止</td>
+</tr>
+<tr>
+  <td>naive test / naive CI</td>
+  <td>朴素检验 / 朴素置信区间</td>
+  <td>忽略监测与停止规则、按固定样本量算的方法</td>
+</tr>
+<tr>
+  <td>Brownian motion</td>
+  <td>布朗运动</td>
+  <td>连续时间、独立增量、方差与时间成正比的随机过程</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 B 值当 z 分数查正态表。</strong> 在 $t&lt;1$ 时 $B(t)=\sqrt{t}Z(t)$，两者数值不同；B 值用于看趋势，z 分数用于设边界。</li>
+<li><strong>把信息量等同于样本量或事件数。</strong> 信息量是 $1/\operatorname{var}(\hat{\delta})$；生存试验里事件数只是信息的一部分，还要看风险集与随访。</li>
+<li><strong>把译本标注的页码当印刷页。</strong> 译本写的是 PDF 物理页；印刷页 = PDF 页 − 13。</li>
+<li><strong>把 Bonferroni 当成「最优」边界。</strong> 它控制得住 $\alpha$，但过于保守；Pocock/OBF/消耗函数是在同一 $\alpha$ 下更有效地花预算。</li>
+<li><strong>把布朗运动当成永远成立。</strong> 小样本、置换检验、某些非线性趋势都会让它失效；第 8 章专讲替代方案。</li>
+<li><strong>把「资料已生成」当成「已掌握」。</strong> <code>material_ready</code> 只表示资料可读可练；掌握要有作答或应用证据。</li>
+</ol>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用一句话说出本书的主线</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出 12 章标题与印刷页范围</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 S-过程、E-过程、Z 分数、B 值之间的转换</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 $I_n$ 与 $v_n$ 的区别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明信息分数 $t$ 的含义，以及它在生存试验里为什么不等于事件比例</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 $B(t)$ 的均值与方差</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 $Z(s)$ 与 $Z(t)$ 的相关结构</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释反复查看为什么推高总 I 类错误</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能读出图 0.1 的三条线，并说出 $K=5$ 时的三个数</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 Bonferroni 为什么保守</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出常数边界与 Pocock 边界的关系</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出任何监测方案要回答的三个问题</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出第 8 章的主题与三条替代路径</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能根据自己的工作场景选择一条学习路径</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用 +13 偏移把印刷页换算成 PDF 页</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出译本页码标记的问题</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分原书数据、教学构造与教学补充</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出五档进度的含义</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 R 缺包时的对策</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出下一讲的主题</li>
+</ul>
+<h2 id="开工前自检">开工前自检</h2>
+<div class="check">
+<div class="check-q"><span class="label">自检 1</span>这本书和一般的成组序贯教材有什么不同？为什么值得先读它？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>一般成组序贯教材按方法组织：Pocock 边界、OBF 边界、消耗函数、条件效能，各成一章。本书按<strong>一条数学主线</strong>组织：所有方法都是布朗运动框架里的不同选择。先读它，能知道每个方法在框架里的位置、依赖哪条性质、什么时候框架失效；再读其他教材，就不会把方法当成互不相干的公式。代价是第 2 章较长、较抽象，需要一点耐心。</p></div>
+</details></div>
+</div>
+
+<div class="check">
+<div class="check-q"><span class="label">自检 2</span>为什么第 2 章是全书枢纽，而不是第 4 章（边界）？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>因为边界只是布朗运动框架的一个推论。第 2 章说明：连续、二分类、生存三类结局的检验统计量，在适当定义的信息分数下，渐近地具有同一个联合分布。有了这个结论，第 4 章的 Pocock/OBF 边界才能用同一套数值积分算出来；第 3 章的条件效能才能写成「给定 $B(t)=b$，$B(1)$ 的条件分布」；第 7 章的停止后推断才能用同一套联合分布。没有第 2 章，后面每章都要重新造一套理论。</p></div>
+</details></div>
+</div>
+
+<div class="check">
+<div class="check-q"><span class="label">自检 3</span>图 0.1 里，Bonferroni 明明控制了错误率，为什么还要发明 Pocock/OBF/消耗函数？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>因为 Bonferroni 控制得太保守：$K=5$、$\alpha=0.05$ 时实际错误率只有 $0.0327$，而不是 $0.05$；$K=20$ 时只有 $0.0186$。保守意味着每次的阈值过高、效能损失过大。Pocock 边界把每次的阈值统一取 $c=2.413$（$K=5$），恰好用满 $0.05$；OBF 边界则在早期更严、后期更松，兼顾早期停止与最终效能。消耗函数进一步允许不等距查看与信息分数驱动的时间尺度。它们不是「更宽松」，而是「在控制 $\alpha$ 的前提下，把错误率预算花得更有效率」。</p></div>
+</details></div>
+</div>
+
+<h2 id="开始学习">开始学习</h2>
+<p>准备好了就从第 1 讲：引言开始（该讲生成后，页底的「下一讲」会直接连过去）。</p>
+<p>如果你只想先判断这本书合不合胃口，可以读第 1 章的三个案例（CAST、MUSTT、WHI）与第 2 章的 2.1–2.3 节（S-过程、E-过程、B 值与布朗运动），再跳到第 4 讲：历史监测边界——那是全书技术内容第一次落地的地方。</p>
+<blockquote>
+<p><strong>下一讲</strong>：第 1 章　引言（待生成）—— 三个真实试验如何把「该不该停」变成统计问题，以及为什么获益与危害的边界不对称。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>1 · 引言（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael A. Proschan、K.K. Gordon Lan、Janet Turk Wittes，
+      <em>Statistical Monitoring of Clinical Trials: A Unified Approach</em>（Springer，2006）编写。
+      中文讲解、交互图与练习为教学增补。原书是三位作者的专著，全书围绕一条论证线展开：
+      <strong>多数监测方法共享布朗运动这一数学框架</strong>；教程顺着这条线讲，并在原书立场之外明确标注教学补充。
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1708 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 16 章　二元终点 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第四部分　估计目标框架下的统计分析 · 第 16 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#16-1-二元终点简介">16.1 二元终点简介</a><a class="toc-l3" href="#两类来源-派生与直接收集">两类来源：派生与直接收集</a><a class="toc-l3" href="#常用检验与模型">常用检验与模型</a><a class="toc-l2" href="#16-2-应对伴发事件与缺失数据">16.2 应对伴发事件与缺失数据</a><a class="toc-l3" href="#16-2-1-治疗策略">16.2.1 治疗策略</a><a class="toc-l3" href="#16-2-2-假设策略">16.2.2 假设策略</a><a class="toc-l3" href="#16-2-3-复合变量策略">16.2.3 复合变量策略</a><a class="toc-l3" href="#16-2-4-治疗期间策略">16.2.4 治疗期间策略</a><a class="toc-l3" href="#五种策略的对照-教学补充">五种策略的对照（教学补充）</a><a class="toc-l2" href="#16-3-人群层面汇总">16.3 人群层面汇总</a><a class="toc-l3" href="#三个汇总量与因果解释">三个汇总量与因果解释</a><a class="toc-l3" href="#边际与条件">边际与条件</a><a class="toc-l3" href="#尊重逻辑性与可折叠性">尊重逻辑性与可折叠性</a><a class="toc-l3" href="#表-16-1-与表-16-2">表 16.1 与表 16.2</a><a class="toc-l3" href="#加权平均用的是哪一套权重">加权平均用的是哪一套权重</a><a class="toc-l3" href="#交互演示-图-16-a-亚组都有效-全人群的比值比却可能落在两个亚组之外">交互演示：图 16-A　亚组都有效，全人群的比值比却可能落在两个亚组之外</a><a class="toc-l2" href="#16-4-敏感性分析">16.4 敏感性分析</a><a class="toc-l3" href="#矩阵怎么构造">矩阵怎么构造</a><a class="toc-l3" href="#非单调性与固定顺序">非单调性与固定顺序</a><a class="toc-l3" href="#协变量与多重填补">协变量与多重填补</a><a class="toc-l3" href="#交互演示-图-16-b-转折点矩阵-哪些格子还显著-哪些格子翻了回来">交互演示：图 16-B　转折点矩阵：哪些格子还显著，哪些格子翻了回来</a><a class="toc-l2" href="#16-5-案例研究-premier">16.5 案例研究：PREMIER</a><a class="toc-l3" href="#16-5-1-背景">16.5.1 背景</a><a class="toc-l3" href="#16-5-2-原始分析与监管机构审评">16.5.2 原始分析与监管机构审评</a><a class="toc-l3" href="#16-5-3-估计目标框架下的分析">16.5.3 估计目标框架下的分析</a><a class="toc-l2" href="#16-6-结束语">16.6 结束语</a><a class="toc-l2" href="#跨节对照">跨节对照</a><a class="toc-l2" href="#本章可核实的问题">本章可核实的问题</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第四部分　估计目标框架下的统计分析</div>
+      <h1>第 16 章　二元终点</h1>
+      <p class="subtitle">风险差、相对危险度与比值比；转折点矩阵</p>
+    </div>
+
+    <blockquote>
+<p>原书第 16 章，印刷页 323–337。作者：Longshen Xie、Yongming Qu、Hongying Li。</p>
+<p>第 15 讲把连续变量压成二元只用了半节；这一讲从二元这一头重新看同一个动作。连续终点问「τ 取多少」，二元终点问「用哪个汇总量」——风险差、相对危险度、比值比。这三个数不是同一个量的三种写法：它们对个体因果效应的平均方式不同，对亚组的合并方式不同，对协变量校正的反应也不同。</p>
+<p>这一讲的骨架是两句话：<strong>策略决定哪些数据进分析；汇总量决定那个数是什么。</strong> 前半句在 16.2，后半句在 16.3。16.4 的转折点分析把「缺失值如果是这样，结论还成立吗」变成一个可以逐格检查的矩阵；16.5 的 PREMIER 案例则把五个要素、四种伴发事件和三种策略放进同一个真实试验。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出二元终点的两种来源，并说明为什么派生型二元终点应先填补底层连续变量、再二分化。</li>
+<li>复述五种伴发事件策略在二元终点上的具体形态，特别是复合变量策略为什么在二元终点上最常用。</li>
+<li>说明治疗期间策略在重复测量的二元终点上「通常不产生缺失」的确切含义，以及它在什么情况下仍会出问题。</li>
+<li>写出因果风险差与因果危险度比的个体层面表达式，并解释为什么前者是平均因果效应、后者不是。</li>
+<li>区分边际治疗效应与条件治疗效应，并说明在 logistic 模型下两者为什么不同。</li>
+<li>写出尊重逻辑性与可折叠性的定义，并说明两者都是人群层面、不依赖模型的定义。</li>
+<li>复述表 16.1 中哪些汇总量尊重逻辑性，并解释中位数之比为什么只在 Weibull 比例风险下满足。</li>
+<li>用表 16.2 手算 RR 与 OR，并解释为什么 OR 会落在两个亚组 OR 之外。</li>
+<li>说明 RD、RR、OR 各自的加权方式：患病率权重、风险权重，还是都不用。</li>
+<li>复述转折点分析的 $11\times8$ 矩阵构造，并解释为什么每一列只需找第一个不显著的 p 值。</li>
+<li>说明卡方／Fisher 的非单调性来自哪里、重新显著偏向哪一边，以及单侧检验为什么基本单调。</li>
+<li>复述 PREMIER 的主要估计目标五要素，并指出它混用了哪三种策略。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素</td>
+  <td>人群、变量、治疗条件、伴发事件、人群层面汇总</td>
+  <td>第 2 讲 2.4</td>
+</tr>
+<tr>
+  <td>五种策略</td>
+  <td>治疗、假设、复合变量、治疗期间、主要层</td>
+  <td>第 2 讲 2.5</td>
+</tr>
+<tr>
+  <td>估计目标／估计量／估计值</td>
+  <td>问什么、怎么算、算出什么</td>
+  <td>第 2 讲 2.2</td>
+</tr>
+<tr>
+  <td>潜在结局</td>
+  <td>$Y^t$、$Y^c$ 与一致性</td>
+  <td>第 5 讲 5.1</td>
+</tr>
+<tr>
+  <td>因果效应</td>
+  <td>个体效应与人群平均效应</td>
+  <td>第 5 讲 5.2</td>
+</tr>
+<tr>
+  <td>缺失机制</td>
+  <td>MCAR／MAR／MNAR</td>
+  <td>第 15 讲 15.1.3</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>填补 M 次，再用 Rubin 规则合并</td>
+  <td>第 15 讲 15.2</td>
+</tr>
+<tr>
+  <td>参照基准填补</td>
+  <td>CR／J2R／CIR 的分工</td>
+  <td>第 15 讲 15.2.2</td>
+</tr>
+<tr>
+  <td>复合变量策略</td>
+  <td>事件本身进入变量定义</td>
+  <td>第 15 讲 15.2.3</td>
+</tr>
+<tr>
+  <td>可折叠性</td>
+  <td>边际与条件汇总量在非线性模型下不相等</td>
+  <td>第 13 讲 13.4（图 13-A）</td>
+</tr>
+<tr>
+  <td>logistic 回归</td>
+  <td>logit 链接、系数与比值比的关系</td>
+  <td>回归分析基础</td>
+</tr>
+<tr>
+  <td>卡方／Fisher／CMH</td>
+  <td>$2\times2$ 表的三种检验与分层</td>
+  <td>分类数据分析</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>缺先修时</strong>　把 16.3 的三个汇总量先记成三句话：风险差是「两组应答率相减」，相对危险度是「两组应答率相除」，比值比是「两组几率相除」。三者都能描述同一张 $2\times2$ 表，但只有风险差在个体层面有直接对应——这就是 16.3 全部讨论的起点。</p>
+</blockquote>
+<hr />
+<h2 id="16-1-二元终点简介">16.1 二元终点简介</h2>
+<p>原书（印刷页 323）的定义很窄：只能取有限或可列无穷个值的变量叫离散变量；只有两个可能结局——「应答」（成功）与「无应答」（失败）——的离散变量叫<strong>二元变量</strong>。临床试验里它常做主要终点，因为「有效／无效」是监管决策最直接的语言。</p>
+<h3 id="两类来源-派生与直接收集">两类来源：派生与直接收集</h3>
+<p>原书把二元结局的来源分成两类（印刷页 324）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>来源</th>
+  <th>例子</th>
+  <th>变量形态</th>
+  <th>关键含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>由一个或多个连续型结局派生</td>
+  <td>ACR50、体重下降 $\geq 10\%$、HbA1c 达到 7.0%</td>
+  <td>连续量表上的阈值</td>
+  <td>阈值背后有一个连续量</td>
+</tr>
+<tr>
+  <td>直接收集为原始结局</td>
+  <td>死亡与否、应答与否</td>
+  <td>本身就是二值</td>
+  <td>没有可回的连续量</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个区分不是分类癖。<strong>派生型二元终点在缺失时，应该先填补底层的连续变量，再在填补后的数据上二分化</strong>；直接型没有这个选项，只能对二元结局本身填补。原书引 Ma 等（2022）：在连续结局服从正态分布时，先填补连续量优于直接填补二元结局，也优于用 GLMM 直接估计参数。</p>
+<blockquote>
+<p><strong>教学补充</strong>　为什么先填补连续量更好？因为二分化丢掉了「离阈值多远」的信息。一个 ACR50 未达到的患者，可能差一点，也可能差很远；直接填补二元结局把这两种情况压成同一个「0」，填补模型没有材料区分它们。先填补连续量，阈值两侧的距离被保留下来，二分化只是最后一步。这也解释了第 15 讲为什么反复强调 τ：<strong>二分化本身就是一次赋值，只不过赋的是阈值。</strong></p>
+</blockquote>
+<h3 id="常用检验与模型">常用检验与模型</h3>
+<p>原书列了五类工具（印刷页 324）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>工具</th>
+  <th>用途</th>
+  <th>关键假定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>卡方检验（Pearson, 1900）</td>
+  <td>两组应答率比较</td>
+  <td>大样本、期望频数足够</td>
+</tr>
+<tr>
+  <td>Fisher 精确检验（Fisher, 1922）</td>
+  <td>小样本或稀疏表</td>
+  <td>固定边际，超几何分布</td>
+</tr>
+<tr>
+  <td>Cochran–Mantel–Haenszel（CMH, 1959）</td>
+  <td>有分层因素时估计共同 OR</td>
+  <td>各层 OR 相同</td>
+</tr>
+<tr>
+  <td>logistic 回归（Hosmer 等, 2013）</td>
+  <td>校正基线协变量</td>
+  <td>logit 线性、无交互（除非显式建模）</td>
+</tr>
+<tr>
+  <td>广义线性混合模型（GLMM, Stroup, 2012）</td>
+  <td>重复测量的二元结局</td>
+  <td>随机效应分布、条件于随机效应</td>
+</tr>
+</tbody>
+</table></div>
+<p>这五类工具在 16.3 会被重新审视：<strong>检验方法的选择相对独立，汇总量的选择才决定「估计的是什么」。</strong> 同一张表，卡方检验给出一个 p 值，但风险差、相对危险度、比值比是三个不同的估计目标——它们可以都显著，也可以一个显著、另一个不显著。</p>
+<hr />
+<h2 id="16-2-应对伴发事件与缺失数据">16.2 应对伴发事件与缺失数据</h2>
+<p>原书开宗明义（印刷页 324）：二元终点的策略选择原则与第 15 章连续终点一致。差别在于<strong>复合变量策略在二元终点上有天然优势</strong>：发生伴发事件的患者可以直接记为「无应答」，变量定义与事件定义重合，不需要再选一个 τ。这也是它在实践中被频繁使用的原因。</p>
+<p>原书同时提醒：一个估计目标里可以混用多种策略（Darken 等, 2020；Qu &amp; Lipkovich, 2021；Qu 等, 2021）。它给的例子是：因不良事件或缺乏疗效导致的治疗中止用治疗策略，因与研究疗效和安全性无关的原因导致的中止用假设策略。<strong>「一个估计目标一种策略」是误解；正确说法是「一类伴发事件一种策略」。</strong></p>
+<p>在进入四种策略之前，先把填补的两条路线钉住：</p>
+<ul>
+<li><strong>派生型</strong>：先填补底层连续变量，再二分化（Ma 等, 2022）。</li>
+<li><strong>直接型</strong>：用完全条件设定（FCS，如 <code>mice</code> 包）对二元结局本身填补（Van Buuren, 2007；Van Buuren &amp; Groothuis-Oudshoorn, 2011）。</li>
+</ul>
+<p>无论走哪条，原书都要求<strong>填补与估计目标所定义的潜在结局一致</strong>（Lipkovich 等, 2020）。治疗策略下，退出后找回（RDO）数据可能是合适的填补来源（EMA, 2010）；RDO 的细节在第 15 讲 15.2.1，不重复。</p>
+<h3 id="16-2-1-治疗策略">16.2.1 治疗策略</h3>
+<p>治疗策略把伴发事件视为「所比较的治疗的一部分」。因此：</p>
+<ul>
+<li>伴发事件发生<strong>之后</strong>的数据要纳入分析，并尽可能收集；</li>
+<li>缺失仍不可避免；</li>
+<li>第 15 章针对连续终点的缺失处理方法——基于 RDO 的填补、基于参照组数据的填补（Carpenter 等, 2013）——同样适用于二元终点。</li>
+</ul>
+<p>在二元终点上，这意味着「事件后仍按原来的应答定义评估」。一个因不良事件停药、但在第 52 周仍达到 ACR50 的患者，算应答。<strong>治疗策略不改变变量，只改变「哪些数据算数」。</strong></p>
+<h3 id="16-2-2-假设策略">16.2.2 假设策略</h3>
+<p>假设策略回答的是「如果没有发生伴发事件，治疗效果是多少」。做法与连续终点相同：事件后的数据不用，改用填补预测特定假设情境下的数据。</p>
+<p>原书给的例子是：假设情境为「伴发事件不发生」，则患者的表现与未发生伴发事件的患者相似；据此可以用基于回归模型的多重填补，并假定缺失为随机缺失（MAR）（Little &amp; Rubin, 2019）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这里有一个容易滑过去的点：假设策略的「假设」不是「事件没发生」这一句话，而是<strong>事件没发生时患者会怎样</strong>。前者是情境，后者是模型。同一个情境可以配不同的填补模型，得到不同的估计量；SAP 里必须把两层都写出来。</p>
+</blockquote>
+<h3 id="16-2-3-复合变量策略">16.2.3 复合变量策略</h3>
+<p>原书引 ICH E9(R1)（2019）的定义：「伴发事件本身即被认为包含了关于患者结局的信息，因而被纳入变量的定义。」在二元终点上，应用方式最直接：<strong>发生伴发事件的患者直接标记为非应答者。</strong></p>
+<p>这带来两个后果：</p>
+<ol>
+<li><strong>不需要填补</strong>。事件已经成为变量的一部分，事件后的数据不再参与。</li>
+<li><strong>需要报告事件发生率</strong>。原书特别强调：汇总各治疗组中伴发事件的发生情况，对复合变量策略尤为有用——否则读者无法判断「非应答」里有多少是真正的无效、多少是事件导致的。</li>
+</ol>
+<p>原书还给了一个多类别有序终点的例子：把疗效结局分为缓解、维持、无改善；因毒性等伴发事件退出的患者归为「无改善」。这是复合变量策略在有序终点上的推广，逻辑与二元相同：<strong>事件被映射到量表的最差一档。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>　复合变量策略在二元终点上「自然」，只在事件确实意味着失败时成立。如果伴发事件是「使用补救药物后症状缓解」，把这位患者记为无应答，等于假定「不用补救药他也不会好」——这是一个需要论证的假定，不是定义上的必然。原书在 16.2 说它「自然地将发生伴发事件的患者定义为非应答者」，这句话在事件是死亡、毒性退出时成立，在事件是补救治疗时要把假定说出来。</p>
+</blockquote>
+<h3 id="16-2-4-治疗期间策略">16.2.4 治疗期间策略</h3>
+<p>治疗期间策略关注<strong>伴发事件发生之前</strong>的治疗效果。它与假设策略一样不使用事件后的数据，但差别在于：它不假定事件没发生，只使用事件发生前获得的数据。</p>
+<p>原书指出两点（印刷页 326）：</p>
+<ul>
+<li>因为关注的是事件前的应答，治疗期间策略<strong>通常不产生缺失数据问题</strong>；</li>
+<li>当二元终点被重复测量时，相关的不仅是预先设定时间点上的观测值，还包括直至事件发生时刻的所有取值；当各治疗组事件发生的时间或频次不同时，需要特别关注。</li>
+</ul>
+<p>因此，治疗期间策略下必须给出各组事件发生时间与频次的汇总。<strong>否则「治疗期间的效果」到底覆盖了多长的时间窗，读者无从判断。</strong></p>
+<h3 id="五种策略的对照-教学补充">五种策略的对照（教学补充）</h3>
+<p>原书只逐一介绍了四种策略，没有给对照表。把五种策略放在一起看，差别集中在三处：用不用事件后的数据、事件患者怎么算、缺失怎么处理。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>事件后的数据</th>
+  <th>发生事件的患者</th>
+  <th>典型缺失处理</th>
+  <th>二元终点上的关键报告</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>用</td>
+  <td>按事件后的实际结局算</td>
+  <td>RDO 或参照基准填补</td>
+  <td>事件后数据的可得性</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>不用</td>
+  <td>按假设情境填补</td>
+  <td>MAR 多重填补</td>
+  <td>假设情境与模型</td>
+</tr>
+<tr>
+  <td>复合变量</td>
+  <td>不用</td>
+  <td>直接记为无应答</td>
+  <td>通常不需要</td>
+  <td>各组事件发生率</td>
+</tr>
+<tr>
+  <td>治疗期间</td>
+  <td>不用</td>
+  <td>只用事件前的数据</td>
+  <td>通常无缺失</td>
+  <td>事件发生时间与频次</td>
+</tr>
+<tr>
+  <td>主要层</td>
+  <td>用（在层内）</td>
+  <td>人群按潜在事件状态定义</td>
+  <td>依层而定</td>
+  <td>层的识别与假定</td>
+</tr>
+</tbody>
+</table></div>
+<p>主要层策略原书在本章只留了一句「见第 19 章」，本讲不展开。</p>
+<hr />
+<h2 id="16-3-人群层面汇总">16.3 人群层面汇总</h2>
+<blockquote>
+<p>原书 16.3 与 16.4 不分小节；以下小标题是教学分段，不冒充原书编号。</p>
+</blockquote>
+<p>连续终点一般用均数差作为人群层面汇总；二元终点则要在风险差、相对危险度、比值比之间选。原书（印刷页 327）先给了一个因果解释上的区别，这个区别是整节的地基。</p>
+<h3 id="三个汇总量与因果解释">三个汇总量与因果解释</h3>
+<p>设 $Y^t$ 与 $Y^c$ 分别为同一患者在试验组与对照组下本可观测到的结局。<strong>因果风险差</strong>是</p>
+<div class="formula">$$E(Y^t)-E(Y^c)=E(Y^t-Y^c).$$</div>
+<p>右边是「个体因果效应 $Y^t-Y^c$ 的人群平均」。期望是线性的，所以差的期望等于期望的差：风险差<strong>就是</strong>平均个体因果效应。</p>
+<p><strong>因果危险度比</strong>（包括相对危险度与比值比）不是这样：</p>
+<div class="formula">$$\frac{E(Y^t)}{E(Y^c)}\neq E\!\left(\frac{Y^t}{Y^c}\right).$$</div>
+<p>期望不跟除法交换。对二元结局，这个不等式还有更硬的一面：当 $Y^c=0$ 时，个体比 $Y^t/Y^c$ 没有定义（分母为零）。所以「个体相对危险度的平均」在二元结局上根本不是一个可用的量；相对危险度只能是<strong>人群层面</strong>的因果度量。</p>
+<blockquote>
+<p><strong>作者观点</strong>　原书由此得出：风险差与相对危险度是人群层面的因果效应度量，但不表示个体因果效应的平均。这句话要分两半读：三个汇总量<strong>都</strong>可以是人群层面的因果量（只要识别假定成立）；但只有风险差同时是<strong>个体效应的平均</strong>。这不是「谁更因果」，而是「谁在个体层面有对应」。</p>
+</blockquote>
+<p>原书接着列了各自的适用场景（印刷页 327）：</p>
+<ul>
+<li><strong>风险差</strong>：获益–风险评估中更有用（Nie, 2021），有时更受监管机构青睐；</li>
+<li><strong>相对危险度</strong>：对数线性模型的典型汇总；</li>
+<li><strong>比值比</strong>：logistic 回归更常用。</li>
+</ul>
+<p>稳健估计可参见 FDA（2023）与 Ye 等（2023）。就解释而言，风险差与相对危险度比比值比直观；比值比对临床医生甚至统计工作者都可能难以理解。</p>
+<h3 id="边际与条件">边际与条件</h3>
+<p>二元终点的分析常用非线性模型做协变量校正。原书接受这种做法，但引 FDA 协变量校正指南（2023）提醒：用非线性模型之前要额外考虑几件事。第一件是<strong>明确你要估计的是边际还是条件治疗效应</strong>。</p>
+<ul>
+<li><strong>边际治疗效应</strong>：在整个协变量空间上取平均后，比较应答概率。</li>
+<li><strong>条件治疗效应</strong>：广义线性回归中，在特定协变量取值下的治疗参数（Xi &amp; Bretz, 2021a）。</li>
+</ul>
+<p>两者都可以按 ICH E9(R1) 作因果解释；选择应由「所得治疗效应的临床意义」决定（Xi &amp; Bretz, 2021a）。</p>
+<p>CMH 是条件 OR 的一个特例：它估计一个假定在各离散层内保持一致的条件比值比。GLM 把 CMH 推广到连续协变量（Dobson &amp; Barnett, 2018）。</p>
+<p>原书随后给出 FDA 指南的两条考量（印刷页 327–328）：</p>
+<ol>
+<li><strong>协变量怎么选。</strong> FDA 建议纳入预期与结局有显著关联的协变量；选择可基于文献或既往项目经验。但真实回归模型永远未知，<strong>条件治疗效应需要更强的假定</strong>——对不同协变量取条件，对应的估计目标可能不同。边际治疗效应对估计方法与所调整的协变量更稳健；即使协变量误设，边际效应仍可一致估计（Ye 等, 2023）。对 OR 还有一个反直觉的事实：条件 OR 的幅度一般大于边际 OR，但两者的检验效能渐近等价（Rosenblum &amp; Steingrimsson, 2016）。</li>
+<li><strong>条件与边际在 GLM 里不是同一个量。</strong> 线性模型里，校正协变量不改变治疗系数；GLM 里会改变。原书举的例子就是 OR 缺乏尊重逻辑性或可折叠性。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　把第 1 条与第 2 条连起来看，会得到一个实用的决策规则：<strong>如果你的目标量是边际的，协变量误设不会毁掉一致性，只会损失效率；如果你的目标量是条件的，协变量集本身就是估计目标的一部分，换一套协变量就是换一个问题。</strong> 所以「校正了哪些协变量」不能只写在统计方法里，要写进估计目标的（e）要素。</p>
+</blockquote>
+<h3 id="尊重逻辑性与可折叠性">尊重逻辑性与可折叠性</h3>
+<p>这两个概念由 Lin 等（2019）与 Liu 等（2022）引入，原书（印刷页 328）给的定义是人群层面的、不依赖模型的。</p>
+<p><strong>尊重逻辑性（logic-respecting）</strong>：若</p>
+<div class="formula">$$\theta_{\{c^-,c^+\}}\in\left[\theta_{c^-},\theta_{c^+}\right],$$</div>
+<p>则称汇总测量 $\theta$ 尊重逻辑性。其中 $\theta_{c^-}$、$\theta_{c^+}$ 是两个亚组的真实（未知）治疗效应，$\theta_{\{c^-,c^+\}}$ 是全人群的效应。直观说：<strong>全人群的效应不能跑到两个亚组效应的区间之外。</strong></p>
+<p><strong>可折叠性（collapsibility）</strong>：若存在权重 $w_c\geq 0$、$\sum_c w_c=1$，使</p>
+<div class="formula">$$\theta_{\{c^-,c^+\}}=\theta_{c^-}w_{c^-}+\theta_{c^+}w_{c^+},$$</div>
+<p>则称该汇总测量在协变量 $c$ 上可折叠。直观说：<strong>全人群的效应是两个亚组效应的加权平均。</strong></p>
+<p>原书强调三点：</p>
+<ol>
+<li>两者都是人群层面的定义，不依附于特定模型；</li>
+<li>它们不影响该统计量是否为因果量；</li>
+<li>它们影响亚组结果的解释（Xi &amp; Bretz, 2021b）。</li>
+</ol>
+<blockquote>
+<p><strong>术语说明</strong>　本章译本把 collapsibility 译作「可合并」（6 处），把 logic-respecting 译作「尊重逻辑性」，16.6 又出现「逻辑一致性」。本教程沿用前几讲已定的「可折叠性」，与第 05、08、13、15 讲一致；引用译本时请留意这组译名差异。</p>
+</blockquote>
+<h3 id="表-16-1-与表-16-2">表 16.1 与表 16.2</h3>
+<p>表 16.1（Liu 等, 2023）把各类终点的汇总量逐行列出来（印刷页 328）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>终点类型</th>
+  <th>汇总测量</th>
+  <th>尊重逻辑性？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>连续型</td>
+  <td>均数差</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>二元</td>
+  <td>风险差</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>二元</td>
+  <td>相对危险度</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>二元</td>
+  <td>比值比</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>风险比</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>中位数之差</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>中位数之比</td>
+  <td>是$^a$</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>RMST 之差</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>RMST 之比</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>里程碑概率之差</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>里程碑概率之比</td>
+  <td>是</td>
+</tr>
+</tbody>
+</table></div>
+<p>$^a$ 当 Weibull 模型下各亚组内均满足比例风险时。</p>
+<p>这张表最容易被误读的是最后几行：<strong>「是」不表示该汇总量在任何时候都好用，只表示它满足「全人群不越出亚组区间」这一条性质。</strong> 中位数之比只在 Weibull 比例风险下满足，换一个分布就可能不满足；风险比则在任何分布下都不满足。第 18 讲会展开事件发生时间终点，这里只需要记住结论与条件。</p>
+<p>表 16.2 是原书的数值例子（印刷页 329）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>亚组 $c^+$</th>
+  <th></th>
+  <th>亚组 $c^-$</th>
+  <th></th>
+  <th>全人群</th>
+  <th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td></td>
+  <td>R</td>
+  <td>NR</td>
+  <td>R</td>
+  <td>NR</td>
+  <td>R</td>
+  <td>NR</td>
+</tr>
+<tr>
+  <td>E</td>
+  <td>0.8/100</td>
+  <td>0.2/100</td>
+  <td>0.4/100</td>
+  <td>0.6/100</td>
+  <td>0.6/200</td>
+  <td>0.4/200</td>
+</tr>
+<tr>
+  <td>P</td>
+  <td>0.6/100</td>
+  <td>0.4/100</td>
+  <td>0.2/100</td>
+  <td>0.8/100</td>
+  <td>0.4/200</td>
+  <td>0.6/200</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中 E 与 P 分别是试验组与安慰剂组，R 与 NR 是应答者与非应答者，$X/Y$ 是「应答概率／患者人数」。所以「0.8/100」读作「应答概率 0.8，共 100 人」，不是「0.8 人」。</p>
+<p>按这张表手算：</p>
+<div class="formula">$$RR_{c^-}=\frac{0.4}{0.2}=\frac{12}{6}=2,\qquad RR_{c^+}=\frac{0.8}{0.6}=\frac{8}{6}=\frac43,\qquad RR=\frac{0.6}{0.4}=\frac96=1.5.$$</div>
+<p>$1.5\in[4/3,2]$，相对危险度落在两个亚组之间。</p>
+<div class="formula">$$OR_{c^-}=\frac{0.4/0.6}{0.2/0.8}=\frac{32}{12},\qquad OR_{c^+}=\frac{0.8/0.2}{0.6/0.4}=\frac{32}{12},\qquad OR=\frac{0.6/0.4}{0.4/0.6}=\frac{27}{12}.$$</div>
+<p>两个亚组的 OR 都等于 $32/12\approx2.667$，全人群 OR 是 $27/12=2.25$，落在区间 $[2.667,2.667]$ 之外——原书由此说明 OR 不尊重逻辑性。</p>
+<blockquote>
+<p><strong>本讲的核对</strong>　这个例子在算术上成立，但它是<strong>退化</strong>的：两个亚组的 OR 恰好相等，所谓「区间」是一个点，「全人群不在区间内」就退化成「全人群不等于亚组值」。这仍然说明 OR 不可折叠，但作为教学例子不够有力，因为读者会以为是「两个亚组 OR 相同」这个特殊设定造成的。下面给一个非退化的例子。</p>
+</blockquote>
+<p><strong>一个非退化的例子（教学构造）</strong>：设 $c^+$ 组试验组应答 0.40、对照组 0.10，$c^-$ 组试验组 0.90、对照组 0.65，两组各占一半。则</p>
+<div class="formula">$$OR_{c^+}=\frac{0.40/0.60}{0.10/0.90}=6.00,\qquad OR_{c^-}=\frac{0.90/0.10}{0.65/0.35}\approx4.846,$$</div>
+<p>全人群应答率是 $0.65$ 与 $0.375$，$OR=3.095$。全人群 OR 低于两个亚组 OR——<strong>两个亚组都显示更强的关联，合并后反而更弱</strong>。这不是悖论，是 OR 不可折叠的直接后果。</p>
+<h3 id="加权平均用的是哪一套权重">加权平均用的是哪一套权重</h3>
+<p>原书说风险差与相对危险度「可折叠」，但没有说权重是什么。这不是可以略过的细节：<strong>不同的汇总量用不同的权重，OR 两套都不用。</strong></p>
+<p>设 $c^+$、$c^-$ 各占一半，$P_0(Y=1\mid c^+)=0.6$、$P_0(Y=1\mid c^-)=0.2$，全人群 $P_0(Y=1)=0.4$。</p>
+<ul>
+<li><strong>患病率权重</strong> $w_c=P(c)$：$w_{c^+}=w_{c^-}=0.5$。</li>
+<li><strong>风险权重</strong> $w_c=P(c)P_0(Y=1\mid c)/P_0(Y=1)$：$w_{c^+}=0.5\times0.6/0.4=0.75$，$w_{c^-}=0.5\times0.2/0.4=0.25$。</li>
+</ul>
+<p>把表 16.2 的亚组值代进去（<code>code/chapter-16.R</code> 已实际运行）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>汇总量</th>
+  <th>用患病率权重</th>
+  <th>用风险权重</th>
+  <th>真实全人群值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RD</td>
+  <td>$0.5\times0.2+0.5\times0.2=0.200$</td>
+  <td>—</td>
+  <td>$0.200$</td>
+</tr>
+<tr>
+  <td>RR</td>
+  <td>$0.5\times1.333+0.5\times2=1.667$</td>
+  <td>$0.75\times1.333+0.25\times2=1.500$</td>
+  <td>$1.500$</td>
+</tr>
+<tr>
+  <td>OR</td>
+  <td>$0.5\times2.667+0.5\times2.667=2.667$</td>
+  <td>$0.75\times2.667+0.25\times2.667=2.667$</td>
+  <td>$2.250$</td>
+</tr>
+</tbody>
+</table></div>
+<p>三行读出三件事：</p>
+<ol>
+<li><strong>RD 用患病率权重</strong>，加权平均正好等于全人群 RD。</li>
+<li><strong>RR 用风险权重</strong>，不是患病率权重。用患病率权重会得到 1.667，比真实值 1.5 大。</li>
+<li><strong>OR 两套权重都不行</strong>，两种加权都停在 2.667，而真实值是 2.25。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　「可折叠」的准确含义是「存在一套权重使等式成立」，不是「用样本比例加权就成立」。RR 的权重依赖对照组各层的应答率，所以它是可折叠的，但不是「按人数加权」。这一点在写 SAP 时很实际：如果你报告「各亚组 RR 的加权平均」，必须写清权重，否则读者会默认你用的是患病率权重，而那是错的。</p>
+</blockquote>
+<h3 id="交互演示-图-16-a-亚组都有效-全人群的比值比却可能落在两个亚组之外">交互演示：图 16-A　亚组都有效，全人群的比值比却可能落在两个亚组之外</h3>
+<p>16.3 的三个结论——RD 与 RR 的全人群值守在亚组区间内、OR 不一定、三者的加权方式不同——放在一段文字里很容易记混。把四个应答概率与混合权重做成滑块，看三个汇总量的全人群点什么时候跑出灰带。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 16-A　亚组与全人群：哪个汇总量守在区间里</p>
+    <p class="viz-sub">教学构造：两个亚组各占权重 w 与 1−w，组内应答概率由滑块给定。不是原书数据；「表 16.2」预设复现原书表 16.2 的数值。三条横轴各自独立，灰带标出两个亚组取值的区间，红点表示全人群值落在区间之外。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="cp-p1p">c+ 试验组 <output id="cp-p1p-out">0.80</output></label><input type="range" id="cp-p1p" min="1" max="99" step="1" value="80"></div>
+      <div class="ctl"><label for="cp-p0p">c+ 对照组 <output id="cp-p0p-out">0.60</output></label><input type="range" id="cp-p0p" min="1" max="99" step="1" value="60"></div>
+      <div class="ctl"><label for="cp-p1m">c− 试验组 <output id="cp-p1m-out">0.40</output></label><input type="range" id="cp-p1m" min="1" max="99" step="1" value="40"></div>
+      <div class="ctl"><label for="cp-p0m">c− 对照组 <output id="cp-p0m-out">0.20</output></label><input type="range" id="cp-p0m" min="1" max="99" step="1" value="20"></div>
+      <div class="ctl"><label for="cp-w">c+ 的权重 w <output id="cp-w-out">0.50</output></label><input type="range" id="cp-w" min="5" max="95" step="1" value="50"></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn" id="cp-book">表 16.2</button>
+      <button class="btn" id="cp-orout">OR 出界</button>
+      <button class="btn" id="cp-null">无效应</button>
+    </div>
+    <div id="cp-f1"></div>
+    <div id="cp-f2"></div>
+    <div id="cp-f3"></div>
+    <div id="cp-table" style="margin:10px 0"></div>
+    <div class="viz-readout" id="cp-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>亚组 c+</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>亚组 c−</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>全人群（在区间内）</span>
+      <span class="item"><span class="swatch" style="background:#c0392b"></span>全人群（在区间外）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4);opacity:.45"></span>两个亚组取值的区间</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var PRESETS = {
+    book: [80, 60, 40, 20, 50],
+    orout: [40, 10, 90, 65, 50],
+    nul: [50, 50, 30, 30, 50]
+  };
+  function rd(a, b) { return a - b; }
+  function rr(a, b) { return a / b; }
+  function orf(a, b) { return (a / (1 - a)) / (b / (1 - b)); }
+  function fmt(v) { return (Math.round(v * 1000) / 1000).toFixed(3); }
+
+  function init() {
+    var ids = ["cp-p1p", "cp-p0p", "cp-p1m", "cp-p0m", "cp-w"];
+    var ins = {};
+    for (var k = 0; k < ids.length; k++) {
+      ins[ids[k]] = document.getElementById(ids[k]);
+      if (!ins[ids[k]]) return;
+    }
+    var hosts = [
+      document.getElementById("cp-f1"),
+      document.getElementById("cp-f2"),
+      document.getElementById("cp-f3")
+    ];
+    var tbl = document.getElementById("cp-table");
+    var out = document.getElementById("cp-out");
+    if (!hosts[0] || !hosts[1] || !hosts[2] || !tbl || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+
+    var specs = [
+      { name: "风险差 RD", f: rd, ref: 0 },
+      { name: "相对危险度 RR", f: rr, ref: 1 },
+      { name: "比值比 OR", f: orf, ref: 1 }
+    ];
+    var charts = [];
+
+    function read() {
+      return {
+        p1p: +ins["cp-p1p"].value / 100,
+        p0p: +ins["cp-p0p"].value / 100,
+        p1m: +ins["cp-p1m"].value / 100,
+        p0m: +ins["cp-p0m"].value / 100,
+        w: +ins["cp-w"].value / 100
+      };
+    }
+
+    function draw() {
+      var s = read();
+      document.getElementById("cp-p1p-out").textContent = s.p1p.toFixed(2);
+      document.getElementById("cp-p0p-out").textContent = s.p0p.toFixed(2);
+      document.getElementById("cp-p1m-out").textContent = s.p1m.toFixed(2);
+      document.getElementById("cp-p0m-out").textContent = s.p0m.toFixed(2);
+      document.getElementById("cp-w-out").textContent = s.w.toFixed(2);
+
+      var pe = s.w * s.p1p + (1 - s.w) * s.p1m;
+      var pp = s.w * s.p0p + (1 - s.w) * s.p0m;
+      var rows = [];
+      var i;
+      for (i = 0; i < specs.length; i++) {
+        var sp = specs[i];
+        var vp = sp.f(s.p1p, s.p0p);
+        var vm = sp.f(s.p1m, s.p0m);
+        var v = sp.f(pe, pp);
+        var lo = Math.min(vp, vm);
+        var hi = Math.max(vp, vm);
+        rows.push({
+          name: sp.name, vp: vp, vm: vm, v: v,
+          lo: lo, hi: hi, ref: sp.ref,
+          inside: v >= lo - 1e-9 && v <= hi + 1e-9
+        });
+      }
+
+      for (i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var vals = [r.vp, r.vm, r.v, r.ref];
+        var d0 = Math.min.apply(null, vals);
+        var d1 = Math.max.apply(null, vals);
+        var pad = Math.max(0.05, (d1 - d0) * 0.18);
+        var dom = [d0 - pad, d1 + pad];
+        var c = new Est.Chart(hosts[i], {
+          height: 104,
+          margin: { top: 10, right: 26, bottom: 30, left: 96 },
+          xDomain: dom, yDomain: [0, 1],
+          xTicks: 4, yTickValues: [],
+          xLabel: "", yLabel: "",
+          xFormat: function (v) { return fmt(v); }
+        });
+        c.setScales(dom, [0, 1]).axes();
+        c.vline(r.ref, { color: "var(--ink-3)", dash: "3 3" });
+        c.line([[r.lo, 0.5], [r.hi, 0.5]], { color: "var(--series-4)", width: 9, opacity: 0.35 });
+        c.dots([[r.vp, 0.5]], { color: "var(--series-1)", r: 5 });
+        c.dots([[r.vm, 0.5]], { color: "var(--series-2)", r: 5 });
+        c.dots([[r.v, 0.5]], { color: r.inside ? "var(--series-3)" : "#c0392b", r: 6.5 });
+        charts[i] = c;
+      }
+
+      var html = "<table><thead><tr><th>指标</th><th>c+</th><th>c−</th><th>全人群</th><th>亚组区间</th><th>在区间内？</th></tr></thead><tbody>";
+      for (i = 0; i < rows.length; i++) {
+        var q = rows[i];
+        html += "<tr><td>" + q.name + "</td><td>" + fmt(q.vp) + "</td><td>" + fmt(q.vm) +
+          "</td><td><strong>" + fmt(q.v) + "</strong></td><td>[" + fmt(q.lo) + ", " + fmt(q.hi) +
+          "]</td><td>" + (q.inside ? "是" : "<strong>否</strong>") + "</td></tr>";
+      }
+      html += "</tbody></table>";
+      tbl.innerHTML = html;
+
+      var bad = [];
+      for (i = 0; i < rows.length; i++) if (!rows[i].inside) bad.push(rows[i].name);
+      out.innerHTML = "全人群试验组应答 " + fmt(pe) + "，对照组 " + fmt(pp) + "。" +
+        (bad.length
+          ? ("<strong>" + bad.join("、") + "</strong> 的全人群值落在两个亚组之外。")
+          : "三个汇总量的全人群值都落在两个亚组之间。");
+    }
+
+    function applyPreset(key) {
+      var p = PRESETS[key];
+      ins["cp-p1p"].value = p[0];
+      ins["cp-p0p"].value = p[1];
+      ins["cp-p1m"].value = p[2];
+      ins["cp-p0m"].value = p[3];
+      ins["cp-w"].value = p[4];
+      draw();
+    }
+
+    for (var j = 0; j < ids.length; j++) ins[ids[j]].addEventListener("input", draw);
+    document.getElementById("cp-book").addEventListener("click", function () { applyPreset("book"); });
+    document.getElementById("cp-orout").addEventListener("click", function () { applyPreset("orout"); });
+    document.getElementById("cp-null").addEventListener("click", function () { applyPreset("nul"); });
+    draw();
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>三个预设对应三种情形：<strong>表 16.2</strong> 是原书的退化例子（两个亚组 OR 相等，全人群 OR 仍跑出区间）；<strong>OR 出界</strong> 是非退化例子（6.00 与 4.846，全人群 3.095）；<strong>无效应</strong> 是两组应答率相同，三个汇总量都等于 0 或 1，全人群点落在区间端点上。</p>
+<hr />
+<h2 id="16-4-敏感性分析">16.4 敏感性分析</h2>
+<p>原书（印刷页 329）把敏感性分析的目的说得很清楚：探索当假定偏离主要分析时，主估计量所得推断的稳健性。转折点分析（Liublinska &amp; Rubin, 2014）是二元终点在非随机缺失（MNAR）假定下最常用的敏感性分析方法。它引入一个或多个敏感性参数，找出「参数取什么值时治疗效应不再显著」，以此评估主要分析的稳健性。</p>
+<h3 id="矩阵怎么构造">矩阵怎么构造</h3>
+<p>原书用一个例子演示（印刷页 329–330）：对照组有 10 个缺失疗效结局，试验组有 7 个。第一步是把所有可能的填补组合列成矩阵，本例是 $11\times8$。矩阵元素 $P_{i,j}$ 是「按第 $(i,j)$ 种填补后做检验得到的 p 值」，$i=1,\dots,11$，$j=1,\dots,8$。原书举例：$P_{2,6}$ 表示对照组有 1 个应答、试验组有 5 个应答的填补情形——即 $i-1$ 与 $j-1$。</p>
+<p>全部组合共 $11\times8=88$ 个。<strong>显著 p 值的比例</strong>就是「对试验成功的信心」：比例越高，信心越大。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这 88 个格子不是 88 次重复实验，而是 88 个<strong>假设的完整数据集</strong>。每个格子回答的是「如果缺失值恰好是这样，结论是什么」。所以「显著比例 40.9%」不等于「试验有 40.9% 的概率成功」——它描述的是结论对缺失值假设的敏感程度，不是概率。这一点在向临床团队解释时尤其要说清。</p>
+</blockquote>
+<h3 id="非单调性与固定顺序">非单调性与固定顺序</h3>
+<p>原书指出（印刷页 330–331）：对卡方检验或 Fisher 精确检验，p 值可能不单调——先从显著变为不显著，之后又变回显著。原书说这不影响转折点方法的使用，因为「从不显著变为显著通常是由将对照组中的缺失结局填补为应答所引起的」。对单侧检验方法，例如 Fisher 随机化检验（Rubin, 1980），单调趋势可以清楚地观察到（图 16.1）。因此每一列只需计算第一个不显著的 p 值，它就是该列的转折点。</p>
+<p>原书还给了固定顺序的计算法（Yan 等, 2009）：先算第一行第一列的 $P_{1,1}$；若显著，继续算 $P_{2,1},P_{3,1},\dots$，直到遇到第一个不显著的 p；然后转到第一行第二列，算 $P_{1,2},P_{2,2},\dots$，不再计算第一列剩余的格子。依据是：在第一个不显著的 p 之后，继续增加对照组中被填补为应答的数目，后续 p 通常也不显著。</p>
+<blockquote>
+<p><strong>本讲的核对</strong>　原书这两句话都可以量化检验，<code>code/chapter-16.R</code> 已实际运行：</p>
+<ol>
+<li><strong>重新显著偏向哪一边？</strong> 在 3,144 组参数（试验组观察应答严格高于对照组）中，34 组出现重新显著，共 98 个重新显著的格子；其中<strong>试验组更优 0 个、对照组更优 98 个</strong>。这支持原书「由将对照组缺失填补为应答所引起」的说法，而且比原书更强：在这组扫描里，重新显著<strong>只</strong>发生在对照组反超的一侧。</li>
+<li><strong>单侧检验真的单调吗？</strong> 对单侧 Fisher 精确检验，2,821 组参数中 0 次单调性违反；对单侧 z 检验（合并方差），只有 1 次例外，出现在 $r_0=r_1=0$ 的退化角落（$i=0$ 时 p=1.000，$i=1$ 时 0.842，$i=2$ 时 0.922）。原因是两组都没有应答时合并方差为零，p 值被定义为 1；这不是方法本身的问题，但说明「单侧一定单调」是经验规律，不是定理。</li>
+</ol>
+<p>原书图 16.1 只注明「simulated data」，没有给两组的观察应答数与所用检验，正文也只给了缺失数 10 与 7。<strong>因此本讲不声称复现该图的具体数值</strong>；下面的交互图用同一套算法，在可手算的设定下演示矩阵的形状与转折点的读法。</p>
+</blockquote>
+<h3 id="协变量与多重填补">协变量与多重填补</h3>
+<p>原书接着指出这套枚举法的两个局限（印刷页 331）：</p>
+<ol>
+<li><strong>无法校正协变量。</strong> 所假设的应答率是人群层面的，不做个体层面的填补，所以除极端情形外无法调整协变量。最差—最好情形分析（Jakobsen 等, 2017）就是一个极端例子：试验组的缺失全记为无应答，对照组的缺失全记为应答。监管机构反馈说，这种做法没有考虑填补的不确定性（Sui 等, 2023）。</li>
+<li><strong>推荐多重填补。</strong> 因此原书推荐用多重填补做二元终点的转折点分析，具体可用 Sui 等（2023）提出的直接 Bernoulli 抽样方法。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　把 16.4 的两条路线放在一起：<strong>枚举法</strong>回答「缺失值取什么组合时结论翻转」，简单、透明、可手算，但不能校正协变量，也不带填补不确定性；<strong>多重填补法</strong>回答「在某个 MNAR 机制下结论是否稳健」，能校正协变量、能传播填补不确定性，但机制本身仍是一个假定。两者不是替代关系：枚举法适合在方案讨论阶段建立直觉，多重填补适合作为正式的敏感性分析。</p>
+</blockquote>
+<h3 id="交互演示-图-16-b-转折点矩阵-哪些格子还显著-哪些格子翻了回来">交互演示：图 16-B　转折点矩阵：哪些格子还显著，哪些格子翻了回来</h3>
+<p>把 11×8 的矩阵画出来，比读 88 个 p 值快得多。滑块改变两组的观察应答与缺失数；检验可在双侧卡方与单侧 z 之间切换。红框围住 p &lt; 0.05 的格子，颜色越深 p 越大。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 16-B　转折点矩阵与重新显著</p>
+    <p class="viz-sub">教学构造：每组 100 例，观察应答与缺失数由滑块给定；颜色越深 p 越大，红框围住 p &lt; 0.05 的格子。默认 40/54、缺失 10/7 是教学设定，不是原书图 16.1 的数据——原书只写了缺失数，没给观察应答数与检验。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="tp-r0">对照组观察应答 r₀ <output id="tp-r0-out">40</output></label><input type="range" id="tp-r0" min="0" max="100" step="1" value="40"></div>
+      <div class="ctl"><label for="tp-r1">试验组观察应答 r₁ <output id="tp-r1-out">54</output></label><input type="range" id="tp-r1" min="0" max="100" step="1" value="54"></div>
+      <div class="ctl"><label for="tp-m0">对照组缺失 m₀ <output id="tp-m0-out">10</output></label><input type="range" id="tp-m0" min="0" max="15" step="1" value="10"></div>
+      <div class="ctl"><label for="tp-m1">试验组缺失 m₁ <output id="tp-m1-out">7</output></label><input type="range" id="tp-m1" min="0" max="10" step="1" value="7"></div>
+      <div class="ctl"><label for="tp-test">检验</label><select id="tp-test"><option value="two">双侧卡方（无校正）</option><option value="one">单侧 z（合并方差）</option></select></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn" id="tp-book">书本形状</button>
+      <button class="btn" id="tp-rev">反超</button>
+      <button class="btn" id="tp-null">无效应</button>
+      <button class="btn" id="tp-strong">强效应</button>
+    </div>
+    <div id="tp-fig"></div>
+    <div class="viz-readout" id="tp-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:#ffffff;border:1px solid var(--line-strong)"></span>p 接近 0</span>
+      <span class="item"><span class="swatch" style="background:#8fbf90"></span>p 约 0.5</span>
+      <span class="item"><span class="swatch" style="background:#1b5e20"></span>p 接近 1</span>
+      <span class="item"><span class="swatch" style="background:#c0392b"></span>红框：p &lt; 0.05</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var N = 100;
+  function chiP(a, b, c, d) {
+    var n = a + b + c + d;
+    var den = (a + b) * (c + d) * (a + c) * (b + d);
+    if (!den || a < 0 || b < 0 || c < 0 || d < 0) return 1;
+    return window.Est.pchisqUpper(n * Math.pow(a * d - b * c, 2) / den, 1);
+  }
+  function zP(a, b, c, d) {
+    var n1 = a + b, n0 = c + d;
+    if (!n1 || !n0) return 1;
+    var p1 = a / n1, p0 = c / n0, pp = (a + c) / (n1 + n0);
+    var se = Math.sqrt(pp * (1 - pp) * (1 / n1 + 1 / n0));
+    if (!se) return 1;
+    return 1 - window.Est.pnorm((p1 - p0) / se);
+  }
+  function ramp(p) {
+    p = Math.max(0, Math.min(1, p));
+    var r = Math.round(255 - 228 * p);
+    var g = Math.round(255 - 161 * p);
+    var b = Math.round(255 - 223 * p);
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+  function seq(n) {
+    var a = [];
+    for (var i = 0; i <= n; i++) a.push(i);
+    return a;
+  }
+
+  function init() {
+    var r0In = document.getElementById("tp-r0");
+    var r1In = document.getElementById("tp-r1");
+    var m0In = document.getElementById("tp-m0");
+    var m1In = document.getElementById("tp-m1");
+    var testIn = document.getElementById("tp-test");
+    var host = document.getElementById("tp-fig");
+    var out = document.getElementById("tp-out");
+    if (!r0In || !r1In || !m0In || !m1In || !testIn || !host || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+
+    function draw() {
+      var m0 = +m0In.value, m1 = +m1In.value;
+      var r0 = Math.min(+r0In.value, N - m0);
+      var r1 = Math.min(+r1In.value, N - m1);
+      if (+r0In.value !== r0) r0In.value = r0;
+      if (+r1In.value !== r1) r1In.value = r1;
+      document.getElementById("tp-r0-out").textContent = r0;
+      document.getElementById("tp-r1-out").textContent = r1;
+      document.getElementById("tp-m0-out").textContent = m0;
+      document.getElementById("tp-m1-out").textContent = m1;
+
+      var one = testIn.value === "one";
+      var P = [], S = [];
+      var i, j;
+      for (i = 0; i <= m0; i++) {
+        P[i] = []; S[i] = [];
+        for (j = 0; j <= m1; j++) {
+          var a = r1 + j, b = N - a, c = r0 + i, d = N - c;
+          var p = one ? zP(a, b, c, d) : chiP(a, b, c, d);
+          P[i][j] = p;
+          S[i][j] = p < 0.05;
+        }
+      }
+
+      var xdom = [-0.5, m1 + 0.5];
+      var ydom = [-0.5, m0 + 0.5];
+      var c = new Est.Chart(host, {
+        height: 380,
+        margin: { top: 12, right: 22, bottom: 46, left: 74 },
+        xDomain: xdom, yDomain: ydom,
+        xTickValues: seq(m1), yTickValues: seq(m0),
+        xLabel: "试验组缺失结局中应答的数目 j",
+        yLabel: "对照组缺失结局中应答的数目 i",
+        xFormat: function (v) { return String(v); },
+        yFormat: function (v) { return String(v); }
+      });
+      c.setScales(xdom, ydom).axes();
+      for (i = 0; i <= m0; i++) {
+        for (j = 0; j <= m1; j++) {
+          c.rect(j - 0.5, i - 0.5, 1, 1, { color: ramp(P[i][j]), opacity: 1 });
+        }
+      }
+
+      var dpath = "";
+      function seg(x1, y1, x2, y2) {
+        dpath += "M " + c.x(x1) + " " + c.y(y1) + " L " + c.x(x2) + " " + c.y(y2) + " ";
+      }
+      for (i = 0; i <= m0; i++) {
+        for (j = 0; j <= m1; j++) {
+          if (!S[i][j]) continue;
+          if (j === 0 || !S[i][j - 1]) seg(j - 0.5, i - 0.5, j - 0.5, i + 0.5);
+          if (j === m1 || !S[i][j + 1]) seg(j + 0.5, i - 0.5, j + 0.5, i + 0.5);
+          if (i === 0 || !S[i - 1][j]) seg(j - 0.5, i - 0.5, j + 0.5, i - 0.5);
+          if (i === m0 || !S[i + 1][j]) seg(j - 0.5, i + 0.5, j + 0.5, i + 0.5);
+        }
+      }
+      if (dpath) c.path(dpath, { color: "#c0392b", width: 2 });
+
+      var total = (m0 + 1) * (m1 + 1);
+      var sig = 0, tips = [], revs = [];
+      for (i = 0; i <= m0; i++) for (j = 0; j <= m1; j++) if (S[i][j]) sig++;
+      for (j = 0; j <= m1; j++) {
+        tips[j] = null;
+        for (i = 0; i <= m0; i++) {
+          if (!S[i][j]) { tips[j] = i; break; }
+        }
+        if (tips[j] !== null) {
+          for (i = tips[j] + 1; i <= m0; i++) {
+            if (S[i][j]) revs.push([i, j, (r1 + j) > (r0 + i)]);
+          }
+        }
+      }
+      var favT = 0, favC = 0;
+      for (i = 0; i < revs.length; i++) {
+        if (revs[i][2]) favT++; else favC++;
+      }
+      var tipTxt = [];
+      for (j = 0; j <= m1; j++) {
+        tipTxt.push("j=" + j + "→" + (tips[j] === null ? "整列显著" : tips[j]));
+      }
+      var msg = "显著 " + sig + " / " + total + " = " + (100 * sig / total).toFixed(1) + "%。";
+      msg += "各列转折点（第一个 p ≥ 0.05 的 i）：" + tipTxt.join("，") + "。";
+      if (revs.length) {
+        msg += "<strong>非显著之后重新显著：" + revs.length + " 格，其中试验组更优 " + favT +
+          " 格、对照组更优 " + favC + " 格。</strong>";
+      } else {
+        msg += "非显著之后没有重新显著。";
+      }
+      out.innerHTML = msg;
+    }
+
+    function preset(a, b, c2, d) {
+      r0In.value = a; r1In.value = b; m0In.value = c2; m1In.value = d;
+      draw();
+    }
+
+    r0In.addEventListener("input", draw);
+    r1In.addEventListener("input", draw);
+    m0In.addEventListener("input", draw);
+    m1In.addEventListener("input", draw);
+    testIn.addEventListener("change", draw);
+    document.getElementById("tp-book").addEventListener("click", function () { preset(40, 54, 10, 7); });
+    document.getElementById("tp-rev").addEventListener("click", function () { preset(84, 89, 15, 4); });
+    document.getElementById("tp-null").addEventListener("click", function () { preset(50, 50, 10, 7); });
+    document.getElementById("tp-strong").addEventListener("click", function () { preset(20, 50, 10, 7); });
+    draw();
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>四个预设的读数（双侧卡方、无连续性校正）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>预设</th>
+  <th>r₀/r₁</th>
+  <th>m₀/m₁</th>
+  <th>显著格数</th>
+  <th>各列转折点</th>
+  <th>重新显著</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>书本形状</td>
+  <td>40/54</td>
+  <td>10/7</td>
+  <td>36/88 = 40.9%</td>
+  <td>1,2,3,4,5,6,7,8</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>反超</td>
+  <td>84/89</td>
+  <td>15/4</td>
+  <td>11/80 = 13.8%</td>
+  <td>0,0,0,0,1</td>
+  <td>10 格，全部对照组更优</td>
+</tr>
+<tr>
+  <td>无效应</td>
+  <td>50/50</td>
+  <td>10/7</td>
+  <td>0/88</td>
+  <td>0,0,0,0,0,0,0,0</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>强效应</td>
+  <td>20/50</td>
+  <td>10/7</td>
+  <td>88/88</td>
+  <td>整列显著</td>
+  <td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>把「书本形状」切到单侧 z，显著格数从 36/88 变为 52/88，转折点整体下移两格（3,4,5,6,7,8,9,10），重新显著仍为 0——这正是原书说「单侧检验单调趋势清楚」的意思。切到「反超」，双侧下 10 个重新显著全部落在对照组更优的一侧；切到单侧，重新显著降为 0。<strong>检验方向的选择改变了矩阵的形状，但改变不了「反超只能由对照组填补为应答造成」这一事实。</strong></p>
+<hr />
+<h2 id="16-5-案例研究-premier">16.5 案例研究：PREMIER</h2>
+<h3 id="16-5-1-背景">16.5.1 背景</h3>
+<p>PREMIER（ClinicalTrials.gov 登记号 NCT00195663）是一项Ⅲ期、平行组、多中心、随机对照试验，评估 adalimumab 联合 methotrexate（MTX）相对于 MTX 单药，在近期发病（病程不足 3 年）、既往未接受 MTX 治疗的类风湿关节炎患者中的有效性与安全性。试验另设一个 adalimumab 单药组，用于与联合组比较，共三个治疗组。</p>
+<p>试验分两阶段：2 年双盲治疗期，随后 8 年开放标签延长期，计划总时长 10 年。</p>
+<p>两个主要终点（印刷页 331）：</p>
+<ul>
+<li><strong>ACR50 应答</strong>：第 52 周达到美国风湿病学会 50% 应答标准的患者数——二元终点，衡量临床症状改善；</li>
+<li><strong>mTSS 变化</strong>：第 52 周改良 Total Sharp 评分相对基线的变化——连续终点，评估放射学改善。</li>
+</ul>
+<p>主要比较是联合治疗 vs MTX 单药。本章只讨论 ACR50。</p>
+<h3 id="16-5-2-原始分析与监管机构审评">16.5.2 原始分析与监管机构审评</h3>
+<p>申办方的主要分析（印刷页 332）：</p>
+<ul>
+<li>分析集：意向治疗（ITT）；</li>
+<li>第 52 周前提前退出或缺失第 52 周结果的患者，填补为<strong>无应答者</strong>；</li>
+<li>检验：卡方检验，比较联合治疗与 MTX 单药；</li>
+<li>敏感性分析：末次观测结转（LOCF）与不作填补。</li>
+</ul>
+<p>第 52 周观察到的 ACR50 应答显示，联合组 vs MTX、联合组 vs adalimumab 均具有统计学显著性。</p>
+<p>但试验退出率很高：799 例入组患者中 189 例（23.7%）在第 52 周前退出，主要原因是缺乏疗效或不良事件。三个组的退出率不同：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>退出数/总数</th>
+  <th>退出率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Adalimumab + MTX</td>
+  <td>48/268</td>
+  <td>17.9%</td>
+</tr>
+<tr>
+  <td>MTX</td>
+  <td>61/257</td>
+  <td>23.7%</td>
+</tr>
+<tr>
+  <td>Adalimumab</td>
+  <td>80/274</td>
+  <td>29.2%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>算术核对</strong>　$48/268=17.91\%$，$61/257=23.74\%$，$80/274=29.20\%$，$189/799=23.65\%$，与原书一致。三个组的退出率相差近一倍，这正是 FDA 要做部分填补的理由。</p>
+</blockquote>
+<p>FDA 审评人员用<strong>部分填补法</strong>评估不平衡退出的影响（Wei &amp; Shih, 2001）：对缺失数据填补，使三个组的随访时间样本分布变得可比。原书说明，部分填补适用于依赖性退出（Glidden &amp; Wei, 1999）或信息性删失（Wu &amp; Carroll, 1988），即退出过程依赖反应变量的情形。</p>
+<p>填补后第 52 周完成率：MTX 81.7%（210/257）、adalimumab 82.1%（225/274）、联合组 82.0%（220/268）。三组基本齐平。</p>
+<p>表 16.3 是 FDA 审评人员的分析结果（印刷页 333）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>第 52 周 ACR50 应答</th>
+  <th>MTX (1)</th>
+  <th>Adalimumab (2)</th>
+  <th>Adalimumab + MTX (3)</th>
+  <th>P 值 (2) vs (3)</th>
+  <th>P 值 (1) vs (3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>部分填补 应答数/n (%)</td>
+  <td>118/210 (56.2)</td>
+  <td>113/225 (50.2)</td>
+  <td>165/220 (75.0)</td>
+  <td>&lt;0.0001</td>
+  <td>&lt;0.0001</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>本讲的复算</strong>　<code>code/chapter-16.R</code> 用无连续性校正的卡方检验从单元格计数复算：联合组 vs MTX 的 $p=3.950\times10^{-5}$，联合组 vs adalimumab 的 $p=6.771\times10^{-8}$，都与表中的「&lt;0.0001」一致。三个百分比 $118/210=56.19\%$、$113/225=50.22\%$、$165/220=75.00\%$ 也与表中一致。</p>
+</blockquote>
+<p>FDA 最终认为申办方的分析结果稳健。原书对此的评价是：这个案例体现了 FDA 对缺失数据影响有效性评估的考量。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意表 16.3 的 p 值来自<strong>部分填补</strong>分析，而 16.5.2 正文说「第 52 周观察到的 ACR50 应答显示统计学显著性」。这两句话的主语不同：前者是填补后的分析，后者是「观察到的」。原书的表述容易让读者以为 p 值来自未填补数据。读表时要看清每一列用的是哪个分析集。</p>
+</blockquote>
+<h3 id="16-5-3-估计目标框架下的分析">16.5.3 估计目标框架下的分析</h3>
+<p>原书先说明动机（印刷页 333）：ICH E9(R1) 的目标之一，是在试验设计阶段就让评审员与申办方对临床问题达成共识。PREMIER 接受评审时指南尚未发布，但类似思路已经出现在 FDA 的评审报告中。</p>
+<p>按第 3 讲的估计目标思维流程，作者与医师及其他职能角色讨论了伴发事件的处理策略，并评估了补救治疗在临床实践中的可行性及其对疗效的潜在影响。结论是把补救治疗视为伴发事件之一是合理的。表 16.4 给出四类伴发事件与策略（印刷页 334）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>因疗效不佳使用补救治疗</td>
+  <td>假设</td>
+  <td>不关心补救后的效应</td>
+</tr>
+<tr>
+  <td>死亡，或因疗效不佳（未用补救）或不良事件提前中止治疗</td>
+  <td>复合变量</td>
+  <td>治疗失败，假定继续原治疗不会带来临床获益</td>
+</tr>
+<tr>
+  <td>因其他原因提前中止治疗（未用补救）</td>
+  <td>治疗策略</td>
+  <td>反映临床实践的不完美依从</td>
+</tr>
+<tr>
+  <td>因不良事件调整剂量</td>
+  <td>治疗策略</td>
+  <td>反映临床实践的不完美依从</td>
+</tr>
+</tbody>
+</table></div>
+<p>主要估计目标的临床问题（印刷页 333）：</p>
+<blockquote>
+<p>在未既往接受 MTX 治疗的近期发病（病程小于 3 年）类风湿关节炎患者中，将死亡或因疗效不佳（未使用补救治疗）或不良事件而提前中止治疗的患者视为非应答者，那么剔除补救治疗的效应后，以治疗 52 周时的 ACR50 应答评估的 Adalimumab + MTX 与 MTX 单药之间的治疗差异是什么？</p>
+</blockquote>
+<p>五要素：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(a) 人群</td>
+  <td>未既往接受 MTX 治疗的近期发病（病程小于 3 年）类风湿关节炎患者</td>
+</tr>
+<tr>
+  <td>(b) 变量</td>
+  <td>第 52 周满足 ACR50 应答标准、且未发生死亡或因疗效不佳或不良事件而提前中止治疗的患者人数</td>
+</tr>
+<tr>
+  <td>(c) 治疗</td>
+  <td>MTX ≤20 mg/周，或 Adalimumab 40 mg + MTX ≤20 mg/周，且不进行补救治疗；允许因不良事件调整剂量</td>
+</tr>
+<tr>
+  <td>(d) 伴发事件与策略</td>
+  <td>见表 16.4</td>
+</tr>
+<tr>
+  <td>(e) 人群层面汇总</td>
+  <td>Adalimumab + MTX 与 MTX 单药在第 52 周 ACR50 应答比例之差</td>
+</tr>
+</tbody>
+</table></div>
+<p>选择这一估计目标的理由（印刷页 334）：</p>
+<ol>
+<li>补救治疗的效应不是关注所在，所以用<strong>假设策略</strong>；</li>
+<li>死亡或因疗效不佳或不良事件提前中止治疗视为治疗失败，所以用<strong>复合变量策略</strong>；</li>
+<li>因其他原因提前中止治疗、因不良事件调整剂量，视为临床实践中的不完美依从，所以用<strong>治疗策略</strong>。</li>
+</ol>
+<p>统计分析（印刷页 334）：</p>
+<ul>
+<li><strong>主要分析</strong>：卡方检验做假设检验，GLMM 做估计；模型含治疗组、访视、治疗×访视交互。</li>
+<li><strong>缺失处理</strong>：因其他原因提前中止或剂量调整后的缺失，用基于 RDO 的多重填补；RDO 不足时用基于参照组数据的多重填补（跃至参照）。补救治疗后或其他间歇性缺失，用基于回归模型、MAR 假定的多重填补——即假定其疗效与同组未缺失患者相似。</li>
+<li><strong>方法选择理由</strong>：主要分析用多重填补而非部分填补，因为多重填补在此类情形中常用、假定已被充分理解，便于后续敏感性分析。</li>
+<li><strong>敏感性分析</strong>：转折点分析（Sui 等, 2023）与非应答者填补（所有缺失都记为无应答）。</li>
+<li><strong>补充分析</strong>：若把疗效不佳时使用补救治疗视为临床实践、且应把其效应纳入估计，可对这一事件改用治疗策略；或按补救治疗是否在第 52 周前 1 周内给予分别处理——窗内用复合变量策略（视为无改善），窗外用假设策略。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　把表 16.4 与统计分析连起来，可以得到一张更实用的对照表。它也是练习 16.10 的答案骨架。</p>
+<div class="table-wrap"><table><thead><tr><th>伴发事件</th><th>策略</th><th>用哪些数据</th><th>缺失怎么补</th></tr></thead><tbody><tr><td>补救治疗</td><td>假设</td><td>补救前</td><td>MAR 回归多重填补</td></tr><tr><td>死亡／疗效不佳或不良事件提前中止</td><td>复合变量</td><td>事件本身即结局</td><td>不需要</td></tr><tr><td>其他原因提前中止</td><td>治疗策略</td><td>中止后尽量收集</td><td>RDO；不足则跃至参照</td></tr><tr><td>不良事件调整剂量</td><td>治疗策略</td><td>调整后纳入</td><td>同其他缺失</td></tr></tbody></table></div>
+<p>这张表说明「一个估计目标混用三种策略」不是折中，而是<strong>按事件类型分别回答</strong>：补救治疗问「没有补救会怎样」，死亡与疗效失败问「算不算失败」，其他中止与剂量调整问「真实世界会怎样」。</p>
+</blockquote>
+<blockquote>
+<p><strong>本讲标出的两处问题</strong>　第一，（b）变量写作「患者人数」，是一个计数；而（e）是「应答比例之差」。变量的单位应当是「每位患者是否应答」的指示，不是「人数」。这不是吹毛求疵：计数依赖样本量，比例不依赖；把计数写进变量，读者会问「两组人数不同时怎么比」。第二，主要估计目标同时包含「补救治疗→假设」与「死亡／提前中止→复合」，但<strong>没有规定两者同时发生时的优先级</strong>：一位用了补救治疗、随后死亡的患者，是按假设策略剔除补救后的数据，还是按复合变量直接记为无应答？表 16.4 的四行是并列的，实际执行需要一个顺序。方案必须回答这个问题，本讲不替原书补写。</p>
+</blockquote>
+<hr />
+<h2 id="16-6-结束语">16.6 结束语</h2>
+<p>原书（印刷页 335）的收尾很克制：二元终点与连续终点在估计目标框架下有很多相似之处，所以本章着重讲差异——汇总量的尊重逻辑性与可折叠性，以及转折点方法在二元终点上的应用；最后用一个真实的类风湿关节炎试验走完整个分析流程，并展示「不考虑估计目标时，统计分析会有哪些差异与局限」。</p>
+<blockquote>
+<p><strong>作者观点</strong>　「不考虑估计目标的差异与局限」这句话，在 PREMIER 案例里最具体的表现是：申办方的原始分析把所有提前退出都填补为无应答，等于对「疗效不佳」「不良事件」「其他原因」三类事件用了同一种处理；而估计目标框架要求对三类事件分别选策略。<strong>同一份数据，两种问法，得到两个不同的估计目标</strong>——这不是谁对谁错，而是问题必须先说清。</p>
+</blockquote>
+<hr />
+<h2 id="跨节对照">跨节对照</h2>
+<p><strong>与第 15 讲（连续型终点）的接口。</strong> 第 15 讲的复合变量策略要在量表上选一个 τ；这一讲的复合变量策略直接把事件记为「无应答」，看起来更简单。但 16.2.3 的教学补充说明：这份「简单」只在事件确实意味着失败时成立。补救治疗后症状缓解的患者被记为无应答，等价于第 15 讲里把 τ 取到量表最差端——两者都是赋值，只是一个显式、一个隐式。</p>
+<p><strong>与第 13 讲（FDA 指南）的接口。</strong> 第 13 讲的图 13-A 已经演示过：logistic 模型下边际 OR 与条件 OR 不相等，即使模型完全正确、协变量与治疗独立。这一讲把这个现象放进估计目标框架：<strong>边际与条件是两个不同的（e）要素</strong>，选择应由临床意义决定（Xi &amp; Bretz, 2021a）。第 13 讲回答「指南怎么说」，这一讲回答「为什么两个数不一样」。</p>
+<p><strong>与第 08 讲（免疫与炎症）的接口。</strong> 第 08 讲提到原书作者对「用比值比作汇总」的自我修正：放到今天不会再这么选，理由是 OR 在结局常见时会被放大、且不可折叠。这一讲给出了量化的版本：表 16.2 的 OR 落在两个亚组之外；20,000 组随机参数中 OR 出界 6.3%，RR 出界 0%。</p>
+<p><strong>与第 19 讲（主要分层）的接口。</strong> 16.2 对主要层策略只留了一句「见第 19 章」。第 19 讲会讲清主要层的识别假定，以及它与亚组的根本区别：亚组按基线特征划分，主要层按伴发事件的潜在发生划分。</p>
+<p><strong>与第 18 讲（事件发生时间）的接口。</strong> 表 16.1 的后七行全是事件发生时间终点：风险比不尊重逻辑性，中位数之比只在 Weibull 比例风险下尊重，RMST 之差与之比都尊重。第 18 讲会解释这些结论的来源，以及删失为什么不是伴发事件。</p>
+<p><strong>与第 17 讲（复发事件）的接口。</strong> 复发事件的汇总量（率比、均值比）同样面临「边际与条件」「可折叠与不可折叠」的问题。第 17 讲会用负二项与 LWYY 两个模型说明：<strong>换一个模型，换的不只是算法，还有被估计的量。</strong></p>
+<p><strong>与第 20 讲（协变量校正）的接口。</strong> 16.3.2 只讲了边际与条件的区别，以及 FDA 指南的两条考量。第 20 讲会把「条件估计目标 vs 无条件估计目标」展开成一套完整的定义与估计方法，并讨论校正后效率增益与目标量改变之间的取舍。</p>
+<hr />
+<h2 id="本章可核实的问题">本章可核实的问题</h2>
+<p>下面每一条都能回到 PDF 对应印刷页核对。列出来不是挑错，是提醒：<strong>照抄公式与表格之前，先确认它自洽。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>问题</th>
+  <th>本讲的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>印刷页 327（译本）</td>
+  <td>因果风险差与危险度比的公式排印有误：$E(Y^t)$ 排成 $E(Y)$，$E(Y^t/Y^c)$ 排成 $E(Y/Y^c)$，分母漏了上标</td>
+  <td>按 PDF 校正为 $E(Y^t)-E(Y^c)=E(Y^t-Y^c)$ 与 $E(Y^t)/E(Y^c)\neq E(Y^t/Y^c)$</td>
+</tr>
+<tr>
+  <td>印刷页 328（译本）</td>
+  <td>尊重逻辑性公式多一层方括号，且 $\theta_{c^-}$ 后多一个逗号</td>
+  <td>按 PDF 校正为 $\theta_{\{c^-,c^+\}}\in[\theta_{c^-},\theta_{c^+}]$</td>
+</tr>
+<tr>
+  <td>印刷页 329</td>
+  <td>表 16.2 的 OR 例子退化：两个亚组 OR 都是 $32/12$，「区间」是一个点</td>
+  <td>本讲照录原表并指出退化，另给非退化例子（6.00 / 4.846 / 3.095）</td>
+</tr>
+<tr>
+  <td>印刷页 329</td>
+  <td>表 16.2 的 $X/Y$ 记号（0.8/100）容易被读成「0.8 人」</td>
+  <td>按原书脚注说明为「应答概率／患者人数」</td>
+</tr>
+<tr>
+  <td>印刷页 330</td>
+  <td>图 16.1 只注「simulated data」，未给两组观察应答数与所用检验；正文只给缺失数 10 与 7</td>
+  <td>本讲不声称复现该图；图 16-B 用同一算法在可手算设定下演示</td>
+</tr>
+<tr>
+  <td>印刷页 330–331</td>
+  <td>原书说卡方／Fisher 的非单调「不影响使用」，但未给重新显著的方向</td>
+  <td>本讲用 3,144 组参数扫描：34 组出现重新显著，98 个格子全部为对照组更优</td>
+</tr>
+<tr>
+  <td>印刷页 331</td>
+  <td>「单侧检验可清楚观察到单调趋势」——单侧 Fisher 成立；单侧 z 在 $r_0=r_1=0$ 的退化角落有一个例外</td>
+  <td>本讲注明该例外及其原因（合并方差为零时 p 定义为 1）</td>
+</tr>
+<tr>
+  <td>印刷页 333</td>
+  <td>（b）变量写作「患者人数」，是计数；而（e）是应答比例之差</td>
+  <td>本讲指出变量单位应为「每位患者的应答指示」，并说明计数与比例不可混用</td>
+</tr>
+<tr>
+  <td>印刷页 333–334</td>
+  <td>主要估计目标混用假设、复合变量、治疗三种策略，但未规定补救治疗与死亡／提前中止同时发生时的优先级</td>
+  <td>本讲标为方案必须回答的问题，不替原书补写</td>
+</tr>
+<tr>
+  <td>印刷页 332</td>
+  <td>「第 52 周观察到的 ACR50 应答显示统计学显著性」与表 16.3 的 p 值来自部分填补分析，主语不一致</td>
+  <td>本讲注明两者不是同一个分析</td>
+</tr>
+<tr>
+  <td>全章译本</td>
+  <td>intercurrent event 译作「伴随事件」36 处；collapsibility 译作「可合并」6 处；16.6 又出现「逻辑一致性」</td>
+  <td>本讲按项目约定统一用「伴发事件」「可折叠性」，术语表保留对照</td>
+</tr>
+<tr>
+  <td>表 16.3</td>
+  <td>p 值未给具体数值，只写 &lt;0.0001</td>
+  <td>本讲用卡方复算：$3.950\times10^{-5}$ 与 $6.771\times10^{-8}$，与表一致</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 16.1　先填补连续量，还是先二分化</div>
+<p>某试验的主要终点是「体重下降 ≥10%」，由第 52 周的体重相对基线变化派生。第 52 周体重缺失 12%。</p>
+<p>（1）有哪两种填补顺序？各自的变量是什么？</p>
+<p>（2）原书引 Ma 等（2022）的结论是什么？在什么条件下成立？</p>
+<p>（3）如果终点是「死亡与否」，上述结论还适用吗？为什么？</p>
+<p>（4）填补后的二分化阈值应该用原定阈值，还是用填补数据的分布重新选？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> ①<strong>先填补连续量</strong>：对第 52 周体重变化建模填补，再按「是否 ≥10%」二分化；②<strong>直接填补二元结局</strong>：把「是否 ≥10%」当作二值变量填补。</p>
+<p><strong>（2）</strong> 先填补底层连续结局优于直接填补二元结局，也优于用 GLMM 直接估计参数；尤其在连续结局服从正态分布时。理由是二分化丢掉了「离阈值多远」的信息，填补模型无法区分「差一点」与「差很远」。</p>
+<p><strong>（3）</strong> 不适用。死亡是直接收集的二元结局，没有可回的连续量；只能对二元结局本身用完全条件设定（如 <code>mice</code>）填补。</p>
+<p><strong>（4）</strong> 用<strong>原定阈值</strong>。阈值是变量定义的一部分，属于估计目标的（b）要素；用填补后的分布重新选阈值，等于在看到数据后改变问题。若确需改阈值，应作为补充分析并说明理由。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.2　五种策略在二元终点上的数据使用</div>
+<p>把下表补完（每一格用一句话）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>策略</th><th>事件后的数据</th><th>发生事件的患者怎么算</th><th>典型缺失处理</th></tr></thead>
+<tbody>
+<tr><td>治疗策略</td><td></td><td></td><td></td></tr>
+<tr><td>假设策略</td><td></td><td></td><td></td></tr>
+<tr><td>复合变量</td><td></td><td></td><td></td></tr>
+<tr><td>治疗期间</td><td></td><td></td><td></td></tr>
+<tr><td>主要层</td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div>
+<p>补完后回答：哪一种策略在二元终点上「通常不产生缺失数据问题」？为什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th>策略</th><th>事件后的数据</th><th>发生事件的患者怎么算</th><th>典型缺失处理</th></tr></thead>
+<tbody>
+<tr><td>治疗策略</td><td>用，并尽量收集</td><td>按事件后的实际结局算</td><td>RDO 或参照基准填补</td></tr>
+<tr><td>假设策略</td><td>不用</td><td>按假设情境填补</td><td>MAR 多重填补</td></tr>
+<tr><td>复合变量</td><td>不用</td><td>直接记为无应答</td><td>通常不需要</td></tr>
+<tr><td>治疗期间</td><td>不用</td><td>只用事件前的数据</td><td>通常无缺失</td></tr>
+<tr><td>主要层</td><td>在层内用</td><td>人群按潜在事件状态定义</td><td>依层而定</td></tr>
+</tbody>
+</table></div>
+<p><strong>治疗期间策略</strong>通常不产生缺失数据问题：它只使用事件发生前的数据，而事件发生前的应答是观测到的。但要注意两个前提：事件发生的时间必须被记录；各组的 event 时间／频次不同时要单独汇总，否则「治疗期间」覆盖的时间窗不可比。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.3　把补救治疗记为无应答，什么时候不合理</div>
+<p>某试验中，「因疗效不佳使用补救药物」被列为伴发事件。</p>
+<p>（1）若用复合变量策略，这位患者算无应答。这个处理隐含了什么假定？</p>
+<p>（2）若用假设策略，问的是哪个问题？</p>
+<p>（3）若用治疗策略，变量与数据使用有什么变化？</p>
+<p>（4）原书说复合变量策略在二元终点上「自然」，这个「自然」依赖什么条件？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 隐含假定：如果不用补救药物，这位患者也不会有应答。也就是说，补救治疗没有带来本来不会发生的获益。这个假定在补救药物确实有效时偏保守，会把有效患者记为失败。</p>
+<p><strong>（2）</strong> 问「如果没有补救治疗，这位患者的应答会是什么」。事件后的数据不用，用模型填补一个反事实结局。</p>
+<p><strong>（3）</strong> 变量不变（仍是原来的应答定义），但事件后的数据要纳入分析并尽量收集；缺失用 RDO 或参照基准填补。治疗策略不改变「应答」的定义，只改变「哪些数据算数」。</p>
+<p><strong>（4）</strong> 依赖「事件本身意味着失败」这个条件。死亡、毒性退出通常满足；补救治疗后症状缓解不满足。原书的「自然」是就前一类事件说的，不能无条件推广到所有伴发事件。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.4　风险差是平均个体效应，危险度比不是</div>
+<p>设 $Y^t,Y^c\in\{0,1\}$。</p>
+<p>（1）证明 $E(Y^t)-E(Y^c)=E(Y^t-Y^c)$。</p>
+<p>（2）对二元结局，个体比 $Y^t/Y^c$ 在什么情况下没有定义？这说明什么？</p>
+<p>（3）举一个两人例子：两人的 $Y^t,Y^c$ 分别为 $(1,0)$ 与 $(0,1)$。计算人群风险差与人群风险比，并说明「个体风险比的平均」为什么不是一个可用的量。</p>
+<p>（4）原书说三个汇总量「都是人群层面的因果效应度量，但不都表示个体因果效应的平均」。这句话是否意味着风险差「更因果」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 期望是线性算子：$E(Y^t-Y^c)=E(Y^t)-E(Y^c)$。右边正是「个体因果效应 $Y^t-Y^c$ 的人群平均」，所以风险差等于平均个体因果效应。</p>
+<p><strong>（2）</strong> 当 $Y^c=0$ 时没有定义（分母为零）。对二元结局，$Y^c=0$ 是常见事件，所以「个体风险比」在相当一部分患者身上根本不存在；把它的平均当作目标量没有意义。</p>
+<p><strong>（3）</strong> 人群 $E(Y^t)=0.5$、$E(Y^c)=0.5$，风险差 $=0$，风险比 $=1$。个体比：第一人 $1/0$（无定义），第二人 $0/1=0$；平均无定义。人群风险比 1 是「两个人合起来看没有差异」，不是「每个人的比的平均等于 1」。</p>
+<p><strong>（4）</strong> 不意味着。三个汇总量都可以是合法的因果量，只要识别假定成立；差别在于<strong>个体层面有没有对应</strong>。风险差有，比值类没有。说「更因果」会把「可解释性」与「因果性」混为一谈。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.5　表 16.2 手算</div>
+<p>用表 16.2 的数值（$c^+$：E 0.8/100、P 0.6/100；$c^-$：E 0.4/100、P 0.2/100；全人群 E 0.6/200、P 0.4/200）：</p>
+<p>（1）写出 $RR_{c^+}$、$RR_{c^-}$、$RR$ 的分数形式并算出小数。</p>
+<p>（2）写出 $OR_{c^+}$、$OR_{c^-}$、$OR$ 的分数形式并算出小数。</p>
+<p>（3）验证 $RR$ 在 $[RR_{c^-},RR_{c^+}]$ 内、$OR$ 不在 $[OR_{c^-},OR_{c^+}]$ 内。</p>
+<p>（4）这个 OR 例子有什么退化之处？构造一个非退化的例子，使全人群 OR 低于两个亚组 OR。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $RR_{c^+}=0.8/0.6=8/6=1.333$；$RR_{c^-}=0.4/0.2=12/6=2.000$；$RR=0.6/0.4=9/6=1.500$。</p>
+<p><strong>（2）</strong> $OR_{c^+}=(0.8/0.2)/(0.6/0.4)=4/1.5=32/12=2.667$；$OR_{c^-}=(0.4/0.6)/(0.2/0.8)=(2/3)/(1/4)=32/12=2.667$；$OR=(0.6/0.4)/(0.4/0.6)=1.5/(2/3)=27/12=2.250$。</p>
+<p><strong>（3）</strong> $1.5\in[1.333,2]$；$2.25\notin[2.667,2.667]$。后者成立，但区间是一个点。</p>
+<p><strong>（4）</strong> 退化之处：两个亚组 OR 恰好相等，所谓「区间」退化为单点，「全人群不在区间内」等价于「全人群不等于亚组值」。非退化例子：$c^+$ 组 E 0.40、P 0.10（OR 6.00），$c^-$ 组 E 0.90、P 0.65（OR 4.846），两组各半；全人群 E 0.65、P 0.375，OR 3.095，低于两个亚组 OR。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.6　可折叠性的权重</div>
+<p>仍用表 16.2 的设定，$c^+$、$c^-$ 各占一半，对照组应答率分别为 0.6 与 0.2，全人群 0.4。</p>
+<p>（1）写出患病率权重与风险权重的定义，并算出两套权重。</p>
+<p>（2）用患病率权重加权 RD、RR、OR，哪些等于全人群值？</p>
+<p>（3）用风险权重加权 RR，是否等于全人群 RR？</p>
+<p>（4）「RR 可折叠」是否意味着「按人数加权就成立」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 患病率权重 $w_c=P(c)$：$0.5,0.5$。风险权重 $w_c=P(c)P_0(Y=1\mid c)/P_0(Y=1)$：$0.5\times0.6/0.4=0.75$，$0.5\times0.2/0.4=0.25$。</p>
+<p><strong>（2）</strong> RD：$0.5\times0.2+0.5\times0.2=0.200$，等于全人群 RD。RR：$0.5\times1.333+0.5\times2=1.667$，不等于 1.500。OR：$0.5\times2.667+0.5\times2.667=2.667$，不等于 2.250。</p>
+<p><strong>（3）</strong> 是。$0.75\times1.333+0.25\times2=1.000+0.500=1.500$，等于全人群 RR。</p>
+<p><strong>（4）</strong> 不意味着。「可折叠」的准确含义是「存在一套权重使加权平均成立」；RR 的权重是风险权重，依赖对照组各层的应答率。按人数加权只有在各层基线风险相同时才碰巧成立。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.7　边际 OR 与条件 OR</div>
+<p>设 $X\sim\mathrm{Bernoulli}(0.5)$，与治疗 $T$ 独立；$\operatorname{logit}P(Y=1)=\alpha+\beta T+\gamma X$，$\alpha=-1.5$、$\beta=0.7$、$\gamma=1.5$。</p>
+<p>（1）算出四个格子 $(T,X)=(0,0),(0,1),(1,0),(1,1)$ 的应答概率。</p>
+<p>（2）对 $X$ 取平均，算出边际的 $P(Y=1\mid T=0)$ 与 $P(Y=1\mid T=1)$。</p>
+<p>（3）算出边际 OR 与条件 OR（$e^\beta$），并解释两者为什么不同。</p>
+<p>（4）若把 $X$ 从模型中去掉，估计出的治疗系数会偏向哪边？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $\operatorname{logit}^{-1}(-1.5)=0.1824$；$\operatorname{logit}^{-1}(0)=0.5000$；$\operatorname{logit}^{-1}(-0.8)=0.3100$；$\operatorname{logit}^{-1}(0.7)=0.6682$。</p>
+<p><strong>（2）</strong> $P(Y=1\mid T=0)=0.5\times0.1824+0.5\times0.5=0.3412$；$P(Y=1\mid T=1)=0.5\times0.31+0.5\times0.6682=0.4891$。风险差 $=0.1479$。</p>
+<p><strong>（3）</strong> 边际 OR $=\dfrac{0.4891/0.5109}{0.3412/0.6588}=1.848$；条件 OR $=e^{0.7}=2.014$。两者不同，因为 OR 不可折叠：对 $X$ 取平均后，组内 OR 被混合，边际 OR 被拉向 1。这里 $X$ 与 $T$ 独立，没有任何混杂，差别纯粹来自「问的是哪个量」。</p>
+<p><strong>（4）</strong> 去掉 $X$ 后，$X$ 的效应进入误差项；由于 $X$ 与 $T$ 独立，治疗系数不会产生通常意义上的混杂偏倚，但模型误设会使估计量向边际 OR（1.848）靠拢。<strong>这正是「条件估计目标需要更强假定」的具体含义：你以为在估 2.014，数据给出的却是 1.848。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.8　手算一个 3×3 转折点矩阵</div>
+<p>两组各 20 例。对照组观察应答 8 例、缺失 2 例；试验组观察应答 14 例、缺失 2 例。用双侧卡方（无连续性校正），$i,j\in\{0,1,2\}$。</p>
+<p>（1）写出 $3\times3$ 的 p 值矩阵。</p>
+<p>（2）显著格数是多少？显著比例是多少？</p>
+<p>（3）各列的转折点是什么？有没有重新显著？</p>
+<p>（4）如果把检验换成单侧，显著比例会变大还是变小？为什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 行 $i$（对照组填补的应答数）、列 $j$（试验组填补的应答数）：</p>
+<div class="table-wrap"><table>
+<thead><tr><th>i \ j</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0.0565</td><td>0.0252</td><td>0.0098</td></tr>
+<tr><td>1</td><td>0.1098</td><td>0.0528</td><td>0.0222</td></tr>
+<tr><td>2</td><td>0.1967</td><td>0.1025</td><td>0.0467</td></tr>
+</tbody>
+</table></div>
+<p><strong>（2）</strong> $p&lt;0.05$ 的格子是 $(0,1)$、$(0,2)$、$(1,2)$、$(2,2)$，共 4 个；$4/9=44.4\%$。</p>
+<p><strong>（3）</strong> 第 0 列第一个不显著是 $i=0$（0.0565）；第 1 列是 $i=1$（0.0528）；第 2 列全显著，没有转折点。三列都没有「先不显著、后显著」的格子，所以没有重新显著。</p>
+<p><strong>（4）</strong> 变大。单侧检验把「试验组更优」的方向预先固定，临界值从 1.96 降到 1.645，同样的差值更容易显著；代价是放弃了对「试验组更差」方向的检验。注意：这不是「单侧更宽松所以更好」，而是「单侧问的问题更窄」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.9　重新显著为什么偏向对照组</div>
+<p>两组各 100 例。对照组观察应答 90 例、缺失 10 例；试验组观察应答 93 例、缺失 7 例。固定 $j=0$（试验组不填补应答），只改变 $i$（对照组填补的应答数）。</p>
+<p>（1）写出 $i=0,\dots,10$ 的 p 值序列。</p>
+<p>（2）第一个不显著的 $i$ 是多少？之后有没有重新显著？在哪个 $i$？</p>
+<p>（3）重新显著的格子里，哪一组更优？为什么？</p>
+<p>（4）原书说这种非单调「不影响转折点方法的使用」。这句话在什么意义下成立？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $j=0$ 时试验组 93 例应答；对照组从 90 例开始，每增加一个填补应答，$i$ 增加 1。p 值序列（双侧卡方，无校正）：0.447、0.602、0.788、1.000、0.774、0.552、0.352、0.194、0.088、0.030、0.007。</p>
+<p><strong>（2）</strong> 第一个不显著是 $i=0$（0.447）。之后在 $i=9$（0.030）与 $i=10$（0.007）重新显著。</p>
+<p><strong>（3）</strong> 对照组更优。$i=9$ 时对照组 $90+9=99$ 例应答，试验组 93 例；$i=10$ 时对照组 100 例，试验组 93 例。也就是说，重新显著发生在「对照组被填补得比试验组更好」之后——这正是原书说的「由将对照组缺失结局填补为应答所引起」。</p>
+<p><strong>（4）</strong> 成立的意义是：转折点方法只关心「从显著变为不显著」的第一个点，不关心之后是否再变回来。因为再变回来需要把大量对照组缺失填补为应答，而那是一个越来越极端的假设。但这句话有一个前提：<strong>你必须确认重新显著的方向确实是对照组更优</strong>。如果某一天出现「试验组更优的重新显著」，那就不是「极端假设」能解释的，需要检查检验方法或数据。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 16.10　为 PREMIER 写一张执行表</div>
+<p>用表 16.4 与 16.5.3 的统计分析段落，完成：</p>
+<p>（1）画出「伴发事件 → 策略 → 用哪些数据 → 缺失怎么补」四列表。</p>
+<p>（2）指出（b）变量定义的措辞问题。</p>
+<p>（3）指出「补救治疗」与「死亡／提前中止」同时发生时的优先级缺口，并给出一个可执行的规则。</p>
+<p>（4）如果把补救治疗改为治疗策略，主要估计目标与补充分析的关系会怎么变？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>伴发事件</th><th>策略</th><th>用哪些数据</th><th>缺失怎么补</th></tr></thead>
+<tbody>
+<tr><td>补救治疗（疗效不佳）</td><td>假设</td><td>补救前</td><td>MAR 回归多重填补</td></tr>
+<tr><td>死亡／疗效不佳或不良事件提前中止</td><td>复合变量</td><td>事件本身即结局</td><td>不需要</td></tr>
+<tr><td>其他原因提前中止</td><td>治疗策略</td><td>中止后尽量收集</td><td>RDO；不足则跃至参照</td></tr>
+<tr><td>不良事件调整剂量</td><td>治疗策略</td><td>调整后纳入</td><td>同其他缺失</td></tr>
+</tbody>
+</table></div>
+<p><strong>（2）</strong> （b）写「患者人数」，是计数；而（e）是「应答比例之差」。变量的单位应是每位患者的应答指示（0/1），不是人数。否则两组人数不同时，「人数之差」与「比例之差」不是同一个量。</p>
+<p><strong>（3）</strong> 缺口：一位患者先用补救治疗、后死亡，表 16.4 没有规定先适用哪一行。可执行规则示例：<strong>先判复合变量事件</strong>（死亡或疗效失败→无应答），再判假设事件（补救→剔除补救后数据）。理由是复合变量事件一旦发生，结局已经被定义为失败，补救后的数据不再有解释价值；反之若先判假设，会把一位死亡患者当作「补救后无数据」处理，逻辑上说不通。</p>
+<p><strong>（4）</strong> 若补救治疗改为治疗策略，它就从主要估计目标的一部分变成「把补救效应纳入估计」的另一个估计目标；原书把它放在补充分析里，正是因为主要估计目标问的是「剔除补救效应」。两者不是同一个问题的稳健性版本，而是两个问题——所以是补充分析，不是敏感性分析。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>伴发事件</td>
+  <td>intercurrent event</td>
+  <td>本教程统一用「伴发事件」；本章译本用「伴随事件」（36 处）</td>
+</tr>
+<tr>
+  <td>二元终点</td>
+  <td>binary endpoint</td>
+  <td>本章主题</td>
+</tr>
+<tr>
+  <td>二元变量</td>
+  <td>binary variable</td>
+  <td>只有两个可能结局</td>
+</tr>
+<tr>
+  <td>离散变量</td>
+  <td>discrete variable</td>
+  <td>有限或可列无穷个取值</td>
+</tr>
+<tr>
+  <td>应答者／非应答者</td>
+  <td>responder / nonresponder</td>
+  <td>R / NR</td>
+</tr>
+<tr>
+  <td>风险差</td>
+  <td>risk difference (RD)</td>
+  <td>两组应答率之差</td>
+</tr>
+<tr>
+  <td>相对危险度</td>
+  <td>relative risk (RR)</td>
+  <td>两组应答率之比</td>
+</tr>
+<tr>
+  <td>比值比</td>
+  <td>odds ratio (OR)</td>
+  <td>两组几率之比</td>
+</tr>
+<tr>
+  <td>危险度比</td>
+  <td>risk ratio</td>
+  <td>相对危险度与比值比的统称</td>
+</tr>
+<tr>
+  <td>因果风险差</td>
+  <td>causal risk difference</td>
+  <td>$E(Y^t)-E(Y^c)$</td>
+</tr>
+<tr>
+  <td>边际治疗效应</td>
+  <td>marginal treatment effect</td>
+  <td>对协变量空间取平均</td>
+</tr>
+<tr>
+  <td>条件治疗效应</td>
+  <td>conditional treatment effect</td>
+  <td>给定协变量取值</td>
+</tr>
+<tr>
+  <td>尊重逻辑性</td>
+  <td>logic-respecting</td>
+  <td>全人群效应不越出亚组区间</td>
+</tr>
+<tr>
+  <td>可折叠性</td>
+  <td>collapsibility</td>
+  <td>全人群效应是亚组效应的加权平均；译本用「可合并」</td>
+</tr>
+<tr>
+  <td>不可折叠</td>
+  <td>non-collapsible</td>
+  <td>比值比的性质</td>
+</tr>
+<tr>
+  <td>患病率权重</td>
+  <td>prevalence weight</td>
+  <td>$P(c)$</td>
+</tr>
+<tr>
+  <td>风险权重</td>
+  <td>risk weight</td>
+  <td>$P(c)P_0(Y=1\mid c)/P_0(Y=1)$</td>
+</tr>
+<tr>
+  <td>分层</td>
+  <td>stratification</td>
+  <td>CMH 的层</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>analysis of covariance</td>
+  <td>连续终点的对照</td>
+</tr>
+<tr>
+  <td>广义线性模型</td>
+  <td>generalized linear model (GLM)</td>
+  <td>logistic 回归的框架</td>
+</tr>
+<tr>
+  <td>广义线性混合模型</td>
+  <td>generalized linear mixed model (GLMM)</td>
+  <td>重复测量二元结局</td>
+</tr>
+<tr>
+  <td>完全条件设定</td>
+  <td>fully conditional specification (FCS)</td>
+  <td><code>mice</code> 的框架</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>multiple imputation</td>
+  <td>填补 M 次再合并</td>
+</tr>
+<tr>
+  <td>退出后找回</td>
+  <td>retrieved dropout (RDO)</td>
+  <td>治疗策略下的填补来源</td>
+</tr>
+<tr>
+  <td>跃至参照</td>
+  <td>jump to reference (J2R)</td>
+  <td>RDO 不足时的替代</td>
+</tr>
+<tr>
+  <td>部分填补</td>
+  <td>partial imputation</td>
+  <td>FDA 审评用的方法</td>
+</tr>
+<tr>
+  <td>末次观测结转</td>
+  <td>last observation carried forward (LOCF)</td>
+  <td>申办方的敏感性分析</td>
+</tr>
+<tr>
+  <td>转折点分析</td>
+  <td>tipping point analysis</td>
+  <td>找结论翻转的缺失填补组合</td>
+</tr>
+<tr>
+  <td>敏感性参数</td>
+  <td>sensitivity parameter</td>
+  <td>转折点分析的自变量</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>missing not at random (MNAR)</td>
+  <td>转折点分析针对的偏离</td>
+</tr>
+<tr>
+  <td>最差—最好情形</td>
+  <td>worst-best case</td>
+  <td>试验组缺失记无应答、对照组记应答</td>
+</tr>
+<tr>
+  <td>非应答者填补</td>
+  <td>nonresponder imputation</td>
+  <td>所有缺失记为无应答</td>
+</tr>
+<tr>
+  <td>直接 Bernoulli 抽样</td>
+  <td>direct Bernoulli sampling</td>
+  <td>Sui 等（2023）的多重填补转折点法</td>
+</tr>
+<tr>
+  <td>主要层</td>
+  <td>principal stratum</td>
+  <td>按潜在事件状态定义的人群</td>
+</tr>
+<tr>
+  <td>意向治疗</td>
+  <td>intention-to-treat (ITT)</td>
+  <td>按随机分组分析</td>
+</tr>
+<tr>
+  <td>美国风湿病学会 50% 应答</td>
+  <td>ACR50 response</td>
+  <td>本章案例的主要终点</td>
+</tr>
+<tr>
+  <td>改良 Total Sharp 评分</td>
+  <td>modified Total Sharp Score (mTSS)</td>
+  <td>案例的连续终点</td>
+</tr>
+<tr>
+  <td>补救治疗</td>
+  <td>remedial treatment</td>
+  <td>疗效不佳时的后续治疗</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>以为二元终点只有「直接收集」一种来源。</strong> 错在：ACR50、体重下降 ≥10%、HbA1c ≤7.0% 都是从连续量派生的。正确做法：先问「阈值背后有没有连续量」，再决定填补顺序。</li>
+<li><strong>先填补二元结局，再回推连续量。</strong> 错在：二分化丢了距离信息，填补模型无法区分「差一点」与「差很远」。正确做法：派生型先填补连续量，再二分化（Ma 等, 2022）。</li>
+<li><strong>以为复合变量策略「自然」适用于所有伴发事件。</strong> 错在：它依赖「事件意味着失败」；补救治疗后缓解的患者被记为无应答，是一个需要论证的假定。正确做法：把假定写出来，或改用假设策略。</li>
+<li><strong>以为治疗期间策略「没有缺失」。</strong> 错在：它只在事件前数据完整时没有缺失；事件时间未记录、各组事件频次不同，都会让「治疗期间」的时间窗不可比。正确做法：同时报告事件发生时间与频次。</li>
+<li><strong>以为风险差、相对危险度、比值比只是「换个数」。</strong> 错在：三者对个体效应的平均方式不同，对亚组的合并方式不同，对协变量校正的反应也不同。正确做法：把汇总量写进（e）要素，并说明选择依据。</li>
+<li><strong>以为相对危险度是「个体风险比的平均」。</strong> 错在：$E(Y^t)/E(Y^c)\neq E(Y^t/Y^c)$，且个体比在 $Y^c=0$ 时没有定义。正确做法：把比值类汇总量理解为人群层面的量。</li>
+<li><strong>以为「可折叠」就是「按人数加权」。</strong> 错在：RR 用风险权重，RD 用患病率权重，OR 两套都不用。正确做法：报告加权平均时写清权重。</li>
+<li><strong>以为表 16.2 的 OR 例子证明了「OR 一定出界」。</strong> 错在：那个例子退化了，两个亚组 OR 相等；它只说明 OR 不可折叠，不说明出界是常态。正确做法：用非退化例子（6.00 / 4.846 / 3.095）理解方向，用扫描结果（6.3%）理解频率。</li>
+<li><strong>把条件 OR 当作边际 OR 报告。</strong> 错在：logistic 系数是条件量，两者即使无混杂也不相等（练习 16.7：1.848 vs 2.014）。正确做法：明确目标量，必要时用标准化或 IPW。</li>
+<li><strong>以为边际效应「不需要协变量」。</strong> 错在：边际效应是对协变量空间取平均，校正协变量仍能提高效率；只是它不依赖协变量集是否正确。正确做法：区分「目标量是边际的」与「模型里没有协变量」。</li>
+<li><strong>把转折点矩阵的「显著比例」当作试验成功的概率。</strong> 错在：88 个格子是 88 个假设的完整数据集，不是 88 次重复实验。正确做法：把它读作「结论对缺失值假设的敏感程度」。</li>
+<li><strong>以为卡方检验的 p 值随填补应答数单调变化。</strong> 错在：卡方与 Fisher 都可能先显著、后不显著、再显著。正确做法：逐列找第一个不显著的点，并检查之后是否重新显著。</li>
+<li><strong>以为「重新显著」哪个方向都可能。</strong> 错在：在本讲扫描的 3,144 组参数里，98 个重新显著格子全部是对照组更优。正确做法：看到试验组更优的重新显著，先怀疑检验方向或数据错误。</li>
+<li><strong>以为单侧检验「一定单调」。</strong> 错在：单侧 Fisher 在扫描中单调，但单侧 z 在两组都零应答的退化角落有一个例外。正确做法：知道这是经验规律，不是定理；退化角落单独处理。</li>
+<li><strong>以为转折点分析能校正协变量。</strong> 错在：它假设的是人群层面的应答率，不做个体填补，除极端情形外无法调整协变量。正确做法：需要校正时改用多重填补的转折点方法（Sui 等, 2023）。</li>
+<li><strong>把最差—最好情形当作「考虑了不确定性」。</strong> 错在：它把缺失全部推向一个极端，监管机构认为没有考虑填补的不确定性。正确做法：把它当作边界分析，正式的敏感性分析用多重填补。</li>
+<li><strong>把敏感性分析与补充分析混用。</strong> 错在：敏感性分析回答同一个问题、换假定；补充分析回答不同的问题。正确做法：按「问题是否相同」分类（PREMIER 的补救治疗改策略属于后者）。</li>
+<li><strong>以为（b）变量可以写「人数」。</strong> 错在：人数是计数，依赖样本量；（e）是比例之差。正确做法：变量写成每位患者的应答指示。</li>
+<li><strong>以为一个估计目标只能有一种策略。</strong> 错在：PREMIER 的主要估计目标同时用了假设、复合变量、治疗三种策略。正确做法：按伴发事件的类型分别选策略，并规定事件同时发生时的优先级。</li>
+<li><strong>把「观察到的分析」与「填补后的分析」混为一谈。</strong> 错在：PREMIER 表 16.3 的 p 值来自部分填补分析，正文却说「观察到的应答」。正确做法：引用 p 值时注明分析集与填补方法。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出二元终点的两种来源，并各举两个例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么派生型二元终点应先填补连续量再二分化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述五种策略在二元终点上的数据使用与事件处理。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明复合变量策略在什么条件下才「自然」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明治疗期间策略「通常无缺失」的前提。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $E(Y^t)-E(Y^c)=E(Y^t-Y^c)$，并解释它为什么是平均个体效应。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $E(Y^t)/E(Y^c)\neq E(Y^t/Y^c)$，并说明个体比在二元结局上的定义问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分边际与条件治疗效应，并写出各自的定义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 logistic 模型下边际 OR 与条件 OR 不相等。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出尊重逻辑性与可折叠性的定义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 16.1 中哪些汇总量尊重逻辑性，以及中位数之比的条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能手算表 16.2 的 RR 与 OR，并指出该例子的退化之处。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 RD、RR、OR 各自的权重（患病率、风险、都不用）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 RR 的加权平均不能用患病率权重。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能构造一个 $11\times8$ 转折点矩阵，并说明每个格子的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么每列只需找第一个不显著的 p 值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明卡方／Fisher 非单调性的来源与重新显著的方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释单侧检验为什么基本单调，以及那个退化例外。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明转折点分析为什么难以校正协变量，以及多重填补的替代。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 PREMIER 的主要估计目标五要素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出 PREMIER 混用了哪三种策略，并画出事件—策略—数据—填补对照表。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出（b）变量写「人数」的问题，以及事件优先级缺口。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分敏感性分析与补充分析，并用 PREMIER 的例子说明。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出本章至少三处可核实的问题，并说明处理动作。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="17-recurrent.html">第 17 章　复发事件</a> —— 二元终点把「一次事件」压成「是／否」；复发事件把「一次」放回「多次」。负二项与 LWYY 估计的不是同一个量，死亡作为伴发事件时又该用哪种策略，是下一讲的主线。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="15-continuous.html"><span>上一章</span>15 · 连续型终点</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="17-recurrent.html"><span>下一章</span>17 · 复发事件</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

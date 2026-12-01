@@ -1,0 +1,3 @@
+"method","lambda","selected_genes","conditional_TP","conditional_FP","conditional_FN","test_C","test_Brier3","max_fold_KKT","final_KKT"
+"Lasso",0.1,17,6,11,24,0.744419734969691,0.179733657433402,9.98533635377698e-06,8.94871572218459e-07
+"Ridge",0.8,240,30,210,0,0.733836795984708,0.187793404094335,9.9843280945977e-06,4.5652276401073e-07

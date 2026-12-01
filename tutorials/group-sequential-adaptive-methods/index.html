@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成组序贯与自适应方法 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">GS</span>
+    <span class="brand-text">成组序贯与自适应方法<small>Group Sequential and Adaptive Methods for Clinical Trials — Jennison · Turnbull (2026, 2e)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Jennison · Turnbull · Chapman &amp; Hall/CRC 2026 · 2e</div>
+    <h1>成组序贯与自适应方法<br>交互式学习教程</h1>
+    <p class="subtitle">试验进行到一半，数据在说话：现在停不停？样本量估错了能不能改？期中看了非主要终点，还能不能继续？这本书用一条地基把这些问题串起来——
+      <strong>Z 统计量与信息水平的典型联合分布</strong>。规划 32 讲覆盖 31 章正文，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">32<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">31 <span class="unit">章正文</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">122</div></div>
+    <div class="stat"><div class="label">已生成练习</div><div class="value" id="ex-count">418</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    第 1–15 讲建立经典成组序贯的框架与推断；第 16–21 讲把方法推到二元、生存与多重终点；第 22–30 讲是第二版的主干——自适应设计；第 31 讲回到数值计算，说明前面的表和图是怎么算出来的。</p>
+    <p style="margin-bottom:0">这本书的定位可以压成一句话：
+    <strong>它不是方法清单，是一条从联合分布出发的推理链</strong>。Pocock、O'Brien–Fleming、错误消耗、重复置信区间、组合检验，都是同一组 Z 统计量在不同边界与不同信息序列下的选择。
+    读懂这条链，就能判断一个方法在什么条件下成立、什么时候必须换。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem">00–31 讲已全部生成。每讲标为 <code>material_ready</code>：资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">32 讲速览、四条主线、典型联合分布（Z 与 I 的联合正态、相关结构、独立增量）、三条学习路径、每讲骨架、页码偏移 +25、译本三处缺口、R 环境，以及图 0.1「Pocock 与 O'Brien–Fleming 边界」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">基础框架（第 1–5 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">绪论</div>
+      <div class="road-desc">三类理由与反复查看的代价；SPRT 的开放式样本量与截断（精确动态规划）；三段历史；七类响应变量；四条主线与 31 章路线图；TRIAL-1 方案评审案例</div></div>
+    </a>
+    <a class="road-row" href="02-two-sided-introduction.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">双侧检验：引言</div>
+      <div class="road-desc">正态、方差已知、等组的两治疗比较；Pocock 常数边界与 O'Brien–Fleming 的 1/√t 边界；最大样本量为什么是固定样本的 1.1–1.2 倍；Wang–Tsiatis 与 Haybittle–Peto；四组设计的方案比较案例</div></div>
+    </a>
+    <a class="road-row" href="03-unified-formulation.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">统一的表述与一般性计算</div>
+      <div class="road-desc">典型联合分布的三条性质；Z、θ̂ 与得分统计量 S 的互换；平行、单样本、配对、交叉与正态线性模型；GLS 与随机斜率纵向终点；渐近典范分布；Armitage 迭代积分与次密度递推；纵向斜率案例</div></div>
+    </a>
+    <a class="road-row" href="04-two-sided-applications.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">双侧检验：一般性应用</div>
+      <div class="road-desc">五步设计法；配对与交叉试验；信息增量不等与表 4.1/4.2；一般参数模型；二元数据；成组序贯对数秩；未知方差 t 检验与功效近似；监查时点漂移案例</div></div>
+    </a>
+    <a class="road-row" href="05-one-sided-tests.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">单侧检验</div>
+      <div class="road-desc">效能上边界与无效下边界；binding 与 non-binding 的区别为什么会上调上边界；幂函数族（表 5.1–5.4）；三种无效策略的完整比较（表 5.11）；信息增量不等；单侧 t 检验与 Whitehead 三角检验（表 5.14–5.15）</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">停止与推断（第 6–11 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-early-stopping-null.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">原假设下可提前停止的双侧检验</div>
+      <div class="road-desc">内楔与停止规则 (6.1)；双侧幂函数族 (6.2) 与表 6.1–6.3；信息增量不等 (6.3) 与表 6.4；未知方差内楔 t 检验 (6.4)–(6.5)；双重三角检验 (6.6)–(6.8) 与充分统计量批评；四组内楔设计案例</div></div>
+    </a>
+    <a class="road-row" href="07-equivalence-non-inferiority.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">等效性与非劣效性检验</div>
+      <div class="road-desc">非劣效的 θ 变换与 bio-creep；优效+非劣效的交并检验；双侧等效模型 (7.1)–(7.3)、表 7.1 与 K=4 例子；信息适应规则 (7.4) 与表 7.2；t 检验 (7.5)–(7.6)；个体等效 (7.7) 与 75/75 规则；图 7.1 内楔</div></div>
+    </a>
+    <a class="road-row" href="08-error-spending.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">信息监查：错误消耗进路</div>
+      <div class="road-desc">不可预见信息与条件独立；Slud–Wei (8.1)；最大信息量试验 (8.2) 与 OBF/Pocock/Gamma/ρ 族 (8.3)–(8.6)；R_LD（表 8.1）；under/over-running 与图 8.2；最长时限与 BHAT；单侧 binding 无效边界（表 8.6）；无/非约束性无效；数据依赖时机；未知方差、二分类与生存的信息监查；子密度 (8.28)</div></div>
+    </a>
+    <a class="road-row" href="09-analysis-after-sequential.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">序贯检验后的分析</div>
+      <div class="road-desc">停止规则改变样本空间；朴素区间覆盖率失效；独立增量与子密度；MLE 偏倚与简单/迭代调整；UMVUE；四种 P 值排序；置信区间反演与一致性；中位无偏估计</div></div>
+    </a>
+    <a class="road-row" href="10-repeated-confidence-intervals.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">重复置信区间</div>
+      <div class="road-desc">联合覆盖率失效；RCI 定义与停止时间性质；由母检验反演；正态均值差的宽度比与样本量代价；双侧/单侧/等效性导出检验；保守性；重复 P 值</div></div>
+    </a>
+    <a class="road-row" href="11-stochastic-curtailment.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">随机截断</div>
+      <div class="road-desc">条件效能、预测效能与无参数进路；用未来结局的概率定义非约束性无效边界；生存数据案例</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">效率与分布理论（第 12–15 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="12-optimal-tests.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">最优成组序贯检验</div>
+      <div class="road-desc">固定信息序列上的动态规划；同时优化信息水平；数据依赖组规模；最优设计作为其他设计的效率基准</div></div>
+    </a>
+    <a class="road-row" href="13-bayesian-approaches.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">贝叶斯进路</div>
+      <div class="road-desc">共轭后验与收缩；先验类型；后验概率停止规则；让步先验与表 13.1；sampling to a foregone conclusion；Bayes 决策与校准 Bayes；DMC 三张后验表</div></div>
+    </a>
+    <a class="road-row" href="14-delayed-observations.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">延迟观测下的成组序贯检验</div>
+      <div class="road-desc">管线问题与 DRGST；典型联合分布与条件分布；误差消耗三方法；高胆固醇血症案例完整复算；短期终点的信息增益；DMC 决策案例</div></div>
+    </a>
+    <a class="road-row" href="15-distribution-theory.html">
+      <div class="road-num">15</div>
+      <div><div class="road-title">成组序贯分布的一般理论</div>
+      <div class="road-desc">三条构造路线；标准联合分布与独立增量；正态线性模型、GLS 与协方差等式（定理 15.1）；可估计性与广义逆；未知方差下 t 统计量的精确联合分布（定理 15.2）；精确 t 检验与重复置信区间；GLM 渐近理论（定理 15.3）与反例清单</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">响应类型与多重性（第 16–21 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="16-binary-data.html">
+      <div class="road-num">16</div>
+      <div><div class="road-title">二元数据</div>
+      <div class="road-desc">正态近似为何失效；$S$ 尺度精确边界与递推；精确 P 值与终止 CI；精确 RCI；两个 Bernoulli 概率与精确规模；比值比条件检验；分层 $2\times2$ 与 Mantel–Haenszel；配对 McNemar；logistic 回归；疫苗事件驱动设计</div></div>
+    </a>
+    <a class="road-row" href="17-survival-data.html">
+      <div class="road-num">17</div>
+      <div><div class="road-title">生存数据</div>
+      <div class="road-desc">对数秩与分层对数秩；Cox 模型与协变量调整；风险比 RCI；口咽癌试验完整复算；KM/Greenwood 与受约束方差；生存概率/分位数 RCI；延迟效应、治疗切换与 RPSFT</div></div>
+    </a>
+    <a class="road-row" href="18-nuisance-parameters.html">
+      <div class="road-num">18</div>
+      <div><div class="road-title">滋扰参数：内部预试验、样本量重新估计与信息监查</div>
+      <div class="road-desc">外部/内部预试验与三种样本量规则；二元 Herson–Wittes/Gould 与截断；正态非中心 t、Stein 与 Denne–Jennison；盲态合并方差与独立性；成组序贯情形 A/B、估计信息与信息下降；设计委员会重估案例</div></div>
+    </a>
+    <a class="road-row" href="19-multivariate-endpoints.html">
+      <div class="road-num">19</div>
+      <div><div class="road-title">多元终点</div>
+      <div class="road-desc">Bonferroni；成组序贯 Hotelling；O'Brien GLS 与负权重；其他全局统计量；共同主要终点与 L 形区域；相关性对功效的影响</div></div>
+    </a>
+    <a class="road-row" href="20-multiple-hypotheses.html">
+      <div class="road-num">20</div>
+      <div><div class="road-title">多重假设：主要终点与次要终点</div>
+      <div class="road-desc">FWER 强/弱控制；闭合检验定理 20.1；Bonferroni 与 Simes；Holm/Hochberg 与调整 P 值；门控、回退与图网络；FDR 与 BH；主要终点 GST 停止后检验次要终点的 Ⅰ 类错误膨胀；GST Holm；Simes CTP 的序贯 P 值</div></div>
+    </a>
+    <a class="road-row" href="21-multi-arm-multi-stage.html">
+      <div class="road-num">21</div>
+      <div><div class="road-title">多组多阶段试验</div>
+      <div class="road-desc">全局 χ² 与 F 检验；趋势检验；成对比较的监测；Dunnett 检验与带治疗选择的成组序贯 Dunnett</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">自适应设计（第 22–30 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="22-flexible-sample-size.html">
+      <div class="road-num">22</div>
+      <div><div class="road-title">从成组序贯设计到自适应设计：灵活的样本量重新评估</div>
+      <div class="road-desc">Cui–Hung–Wang 例子；组合检验统计量；按外部与内部信息调整样本量；条件Ⅰ类错误与条件功效；五次分析设计；讨论</div></div>
+    </a>
+    <a class="road-row" href="23-adaptive-combination-tests.html">
+      <div class="road-num">23</div>
+      <div><div class="road-title">自适应组合检验</div>
+      <div class="road-desc">Fisher/反正态/max-P 组合；条件不变性与 p-clud；方差未知的样本量修改；截断两阶段设计；条件 Ⅰ 类错误函数与 CRP；Lehmacher–Wassmer、方差消耗与递归组合；终止后 P 值、置信区间、点估计与 RCI</div></div>
+    </a>
+    <a class="road-row" href="24-sample-size-treatment-effect.html">
+      <div class="road-num">24</div>
+      <div><div class="road-title">基于治疗效应期中估计的样本量重新评估</div>
+      <div class="road-desc">Burman–Sonesson 批评；双重检验；Chen–DeMets–Lan 的 50% 规则；效率损失；Mehta–Pocock 的 promising zone 与 Jennison–Turnbull 收益规则</div></div>
+    </a>
+    <a class="road-row" href="25-adaptive-multiple-hypotheses.html">
+      <div class="road-num">25</div>
+      <div><div class="road-title">检验多重假设的自适应试验：含组合检验的闭合检验程序</div>
+      <div class="road-desc">两层多重性；闭合检验与 $H_T$ 证明；Simes/Bonferroni/Dunnett 交集检验；加权反正态组合；调整 P 值；舍弃假设的 Bretz 映射；反卡方与 Lehmacher–Wassmer 提前停止</div></div>
+    </a>
+    <a class="road-row" href="26-seamless-phase-2-3.html">
+      <div class="road-num">26</div>
+      <div><div class="road-title">治疗选择与检验：无缝 Ⅱ/Ⅲ 期试验</div>
+      <div class="road-desc">操作性/推断性无缝与 DMC 防火墙；CTP 与组合检验；Bonferroni/Simes/Dunnett 交集 P 值；TSE；效率；短期终点；点估计与相容置信区间；Go/No-Go 与 2-in-1</div></div>
+    </a>
+    <a class="road-row" href="27-adaptive-mams.html">
+      <div class="road-num">27</div>
+      <div><div class="road-title">自适应多组多阶段 Ⅲ 期试验</div>
+      <div class="road-desc">期中加臂与减臂；功效、样本量与有效设计；累积 MAMS；终止后的推断</div></div>
+    </a>
+    <a class="road-row" href="28-enrichment-designs.html">
+      <div class="road-num">28</div>
+      <div><div class="road-title">富集设计：将治疗针对选定的亚人群</div>
+      <div class="road-desc">用 CTP 与组合检验做富集；两阶段四人群例子；收益评估；中间终点触发；多个亚人群；贝叶斯分层；试验后推断；监管视角</div></div>
+    </a>
+    <a class="road-row" href="29-gatsby-case-study.html">
+      <div class="road-num">29</div>
+      <div><div class="road-title">自适应无缝设计：以中间与长期生存终点为例的个案研究</div>
+      <div class="road-desc">GATSBY 试验；PFS 选剂量与 OS 确证；按日历时间切分的偏倚；Jenkins–Stone–Jennison 队列划分；Simes/Dunnett/合并对数秩交集检验；组合权重与 (29.1)–(29.2)；表 29.1–29.3 的 100 万次模拟复算；IDMC 防火墙</div></div>
+    </a>
+    <a class="road-row" href="30-response-adaptive.html">
+      <div class="road-num">30</div>
+      <div><div class="road-title">应答自适应治疗分配</div>
+      <div class="road-desc">ITN 与 ASN 的权衡；损失函数与最优分配比；多阶段 RAR 规则；有效性条件与 $W_{k-1}$ 反例；时间趋势分层；未知方差；五次分析完整例子；Korn–Freidlin 批评与 MAMS</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">数值计算（第 31 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="31-numerical-computations.html">
+      <div class="road-num">31</div>
+      <div><div class="road-title">成组序贯检验与自适应检验的数值计算</div>
+      <div class="road-desc">典范分布与条件密度；次密度递推；非等距 Simpson 网格；错误消耗；停止后 P 值、CI 与 MLE 偏倚；最优检验动态规划；$t$ 检验、多元终点与 MAMS 的计算量</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书没有受试者级数据，也没有统一的配套软件；书中的表和图大多由作者自己的 R 程序生成，网址只在书中给出，教程不依赖联网。
+  教程的数字分三类：<strong>原书数据</strong>（逐格转录并复算）、<strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、<strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。PDF 物理页 = 印刷页 + 25，全书恒定、章界不跳变；31 个章首锚点已逐一核实，明细见 <code>progress.json</code>。
+  译本文件头标注的「原书第 A–B 页」是 PDF 物理页，不是印刷页；第 4、5、31 章的译本原稿不完整，三个缺口已分别在 04、05、31 讲回英文 PDF 补读闭合。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Christopher Jennison、Bruce W. Turnbull，
+    <em>Group Sequential and Adaptive Methods for Clinical Trials</em>（2nd ed., Chapman &amp; Hall/CRC，2026）编写。
+    中文讲解、交互图与练习为教学增补。原书是两位作者围绕成组序贯与自适应设计写成的专著：
+    <strong>先建立 Z 统计量与信息水平的典型联合分布，再在这个地基上讨论边界、推断与期中改设计</strong>。
+    教程顺着这条线讲，并把作者立场、领域共识与教学补充分开标注。案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("gs-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("gs-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

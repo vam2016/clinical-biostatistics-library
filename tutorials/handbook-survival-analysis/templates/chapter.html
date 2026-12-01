@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/chapters07-09.js"></script>
+<script defer src="assets/chapters10-12.js"></script>
+<script defer src="assets/chapters13-14.js"></script>
+<script defer src="assets/chapter15-data.js"></script>
+<script defer src="assets/chapters15-16.js"></script>
+<script defer src="assets/chapters17-19.js"></script>
+<script defer src="assets/chapter21-data.js"></script>
+<script defer src="assets/chapters20-22.js"></script>
+<script defer src="assets/chapter23-data.js"></script>
+<script defer src="assets/chapter24-data.js"></script>
+<script defer src="assets/chapters23-24.js"></script>
+<script defer src="assets/chapter25.js"></script>
+<script defer src="assets/chapter26.js"></script>
+<script defer src="assets/chapter27.js"></script>
+<script defer src="assets/chapter28.js"></script>
+<script defer src="assets/chapter29-data.js"></script>
+<script defer src="assets/chapter29.js"></script>
+<script defer src="assets/chapter30-data.js"></script>
+<script defer src="assets/chapter30.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">{{PART}} · 第 {{NUM}} 讲</div>
+    <nav class="toc">{{TOC}}</nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">{{PART}}</div>
+      <h1>{{TITLE}}</h1>
+      <p class="subtitle">{{SUBTITLE}}</p>
+    </div>
+
+    {{BODY}}
+
+    <nav class="pager">
+      {{PREV}}
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      {{NEXT}}
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

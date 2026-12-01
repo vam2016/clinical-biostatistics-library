@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　使试验规划、设计、实施、分析与解读保持一致 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　估计目标框架导论 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-为什么需要-估计目标">1.1 为什么需要「估计目标」</a><a class="toc-l3" href="#1-1-1-四个阶段-四类问题">1.1.1 四个阶段，四类问题</a><a class="toc-l3" href="#1-1-2-2019-年之前的状态">1.1.2 2019 年之前的状态</a><a class="toc-l2" href="#1-2-引例-达格列净-dapagliflozin">1.2 引例：达格列净（dapagliflozin）</a><a class="toc-l3" href="#1-2-1-事实经过">1.2.1 事实经过</a><a class="toc-l3" href="#1-2-2-分歧在哪里">1.2.2 分歧在哪里</a><a class="toc-l3" href="#1-2-3-关键判断-这不是方法之争">1.2.3 关键判断：这不是方法之争</a><a class="toc-l3" href="#1-2-4-一个必须自己算一遍的例子">1.2.4 一个必须自己算一遍的例子</a><a class="toc-l3" href="#交互演示-补救用药如何把两个问题拉开">交互演示：补救用药如何把两个问题拉开</a><a class="toc-l2" href="#1-3-走向-ich-e9-r1">1.3 走向 ICH E9(R1)</a><a class="toc-l3" href="#1-3-1-偏倚-盲法-随机化">1.3.1 偏倚、盲法、随机化</a><a class="toc-l3" href="#1-3-2-2010-年-nrc-报告-估计目标进入视野">1.3.2 2010 年 NRC 报告：估计目标进入视野</a><a class="toc-l3" href="#1-3-3-时间线">1.3.3 时间线</a><a class="toc-l3" href="#1-3-4-e9-r1-把治疗效应定义成什么">1.3.4 E9(R1) 把治疗效应定义成什么</a><a class="toc-l2" href="#1-4-结构化框架">1.4 结构化框架</a><a class="toc-l3" href="#1-4-1-五个方框">1.4.1 五个方框</a><a class="toc-l3" href="#交互演示-框架导航">交互演示：框架导航</a><a class="toc-l3" href="#1-4-2-框架的适用范围">1.4.2 框架的适用范围</a><a class="toc-l2" href="#1-5-重新审视引例">1.5 重新审视引例</a><a class="toc-l3" href="#1-5-1-如果当时有框架">1.5.1 如果当时有框架</a><a class="toc-l3" href="#1-5-2-一个反直觉的尾声">1.5.2 一个反直觉的尾声</a><a class="toc-l2" href="#1-6-结束语与本章的定位">1.6 结束语与本章的定位</a><a class="toc-l2" href="#案例-把达格列净案例拆成五要素">案例　把达格列净案例拆成五要素</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　估计目标框架导论</div>
+      <h1>第 1 章　使试验规划、设计、实施、分析与解读保持一致</h1>
+      <p class="subtitle">达格列净案例：同一个试验，两个不同的临床问题</p>
+    </div>
+
+    <blockquote>
+<p>原书第 1 章，印刷页 3–11。作者：Yankun Gong、James Bell、Jiayu Fu。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出临床试验四个阶段各自要回答的典型问题，并解释为什么「问题不清」在 Ⅲ 期试验里代价最大。</li>
+<li>复述达格列净案例中申办方与 FDA 各自想估计什么，并指出二者的差别<strong>不在方法，而在问题</strong>。</li>
+<li>解释为什么「用 LOCF 还是用全数据」本身不是估计目标问题，而是估计量问题。</li>
+<li>说明 ICH E9(R1) 为何要把「估计目标」从缺失数据的议题中独立出来。</li>
+<li>画出结构化框架（原书图 1.1）的五个方框及其箭头，并说清每条箭头的含义。</li>
+<li>区分试验目标（trial objective）、估计目标（estimand）、估计量（estimator）、估计值（estimate）四个层次。</li>
+<li>解释为什么 ICH E9(R1) 把治疗效应定义为<strong>因果</strong>量，以及这一定义排除了什么。</li>
+<li>说明敏感性分析与补充分析在框架中的位置，以及它们各自回答的是不是同一个问题。</li>
+<li>判断一个具体的分析争议属于「估计目标之争」还是「估计量之争」。</li>
+<li>说出「估计目标 = 缺失数据处理」这一常见误解的来源，并给出反例。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>本讲是全书第一章，不要求估计目标的前置知识。但需要以下背景；不熟悉的读者按下表补齐即可，不必另开一章。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>补充</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机对照试验（RCT）</td>
+  <td>随机分配、对照、盲法三项基本设计要素</td>
+  <td>见下文 1.1</td>
+</tr>
+<tr>
+  <td>意向治疗（ITT）原则</td>
+  <td>按<strong>分配</strong>而非<strong>实际接受</strong>的治疗来分析</td>
+  <td>见 1.3；原书引 ICH E9（1998）</td>
+</tr>
+<tr>
+  <td>缺失数据与填补</td>
+  <td>数据缺失时用某种规则补上一个值</td>
+  <td>LOCF = 末次观测结转；本讲会说明它为何受批评</td>
+</tr>
+<tr>
+  <td>偏倚</td>
+  <td>估计值对真值的系统性偏离</td>
+  <td>见 1.3</td>
+</tr>
+<tr>
+  <td>协方差分析（ANCOVA）</td>
+  <td>以基线值为协变量的线性模型，用于比较终点均值</td>
+  <td>只需知道它估计的是「校正基线后的组间差」</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果你对「伴发事件」这个词完全陌生，不要紧——它是第 2 章的主角，本章只在结尾点名。</p>
+<hr />
+<h2 id="1-1-为什么需要-估计目标">1.1 为什么需要「估计目标」</h2>
+<h3 id="1-1-1-四个阶段-四类问题">1.1.1 四个阶段，四类问题</h3>
+<p>原书开篇先做了一件看似基础的事：把临床试验按阶段摆开，看每个阶段到底在问什么（印刷页 3–4）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>典型受试者</th>
+  <th>典型问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ⅰ 期</td>
+  <td>常为健康志愿者</td>
+  <td>在控制剂量限制性毒性的前提下，最大耐受剂量是多少？药物在体内如何分布、分布到何处？</td>
+</tr>
+<tr>
+  <td>Ⅱ 期</td>
+  <td>目标患者</td>
+  <td>是否有证据表明药物有效？最优剂量是多少？</td>
+</tr>
+<tr>
+  <td>Ⅲ 期</td>
+  <td>目标患者，规模更大</td>
+  <td>临床疗效如何？安全性特征如何？早期结果能否在更大的人群中重现？</td>
+</tr>
+<tr>
+  <td>Ⅳ 期</td>
+  <td>获批后的广泛人群</td>
+  <td>长期使用、在多样人群中作用如何？</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表的作用不是让你背阶段定义，而是提示一件事：<strong>每个阶段的问题都已经是「估计目标」的雏形</strong>——它指定了人群、干预、结局，只是没有说清「遇到干扰怎么办」。</p>
+<p>Ⅲ 期的问题尤其要命。Ⅱ 期可以容忍模糊：样本小、决策是「继续／停止」，方向对了就行。Ⅲ 期要把结果拿去支持注册，任何一个「你说的效应和我理解的效应不是一回事」都会在审评阶段爆炸。</p>
+<h3 id="1-1-2-2019-年之前的状态">1.1.2 2019 年之前的状态</h3>
+<p>原书对 2019 年之前的状况有一段很克制的描述（印刷页 4）：方案里通常有试验目标、设计、程序和分析计划，但<strong>往往缺少对所关注临床问题的清楚描述</strong>。后果有三层：</p>
+<ol>
+<li>申办方与监管方可能对「这个试验到底估计了什么」产生误解；</li>
+<li>不清楚该收集哪些数据——某个访视点、某段治疗后的数据，到底与主要分析有关还是无关？</li>
+<li>分析结果能否回答临床问题、能否达成试验目标，变得无法判断。</li>
+</ol>
+<p>第 3 点最隐蔽。一个统计上显著的结果，可能回答的是一个<strong>没有人真正关心</strong>的问题。这时候「显著」不构成证据。</p>
+<blockquote>
+<p><strong>教学补充</strong>　可以把估计目标想成一份合同的「标的条款」。没有它，双方可以各自按自己的理解履行，直到验收时才发现做的不是同一件事。合同的其他条款（付款方式、交付时间）写得再细，标的错了也白搭。</p>
+</blockquote>
+<hr />
+<h2 id="1-2-引例-达格列净-dapagliflozin">1.2 引例：达格列净（dapagliflozin）</h2>
+<h3 id="1-2-1-事实经过">1.2.1 事实经过</h3>
+<p>2011 年，FDA 就抗糖尿病药达格列净召开公开咨询委员会会议（印刷页 4–6）。会议重点本是<strong>安全性</strong>，但 FDA 的一位统计审评人在审评中提出了一个<strong>疗效</strong>问题。</p>
+<p>审评针对六项设计相似的试验。原书取 MB102013（NCT00528372）说明：</p>
+<ul>
+<li>多中心、随机、双盲、安慰剂对照、平行组；</li>
+<li>24 周短期双盲治疗期 + 78 周长期治疗期（长期期内申办方开放，研究者与患者设盲）；</li>
+<li>总治疗期 102 周，但<strong>主要评价的是双盲 24 周后</strong>的效应；</li>
+<li>第 4 周后血糖控制不佳者可使用<strong>开放标签的补救用药</strong>（二甲双胍），按常规诊疗标准使用。</li>
+</ul>
+<p>补救用药的安排有双重理由：伦理上必须给高血糖患者治疗；实操上也有助于把患者留在试验里。这两条理由都成立，但它们都不解决一个统计问题——<strong>补救用药之后的数据算不算数</strong>。</p>
+<p>主要变量是 HbA1c 自基线至第 24 周的变化。申办方的主要分析：</p>
+<ol>
+<li>分析集：有基线值且至少有一次基线后 HbA1c 值的患者；</li>
+<li>用 ANCOVA 比较第 24 周相对基线的变化；</li>
+<li><strong>接受补救用药之后观测到的 HbA1c 值设为缺失</strong>；</li>
+<li>第 24 周缺失、或因第 24 周前使用补救用药而被剔除的数据，用 <strong>LOCF</strong> 填补。</li>
+</ol>
+<h3 id="1-2-2-分歧在哪里">1.2.2 分歧在哪里</h3>
+<p>FDA 统计审评人不认同这套主要分析。他的评论大意是：FDA 过去确实默认接受过糖尿病试验中的 LOCF，但统计学界对这种方法局限性的认识已经加深。他转而做了一项<strong>敏感性分析</strong>：使用主要 HbA1c 结局，<strong>不论患者是否使用补救用药</strong>，且不对补救用药做统计学校正。他认为这个做法同样不完美，但<strong>更接近意向治疗（ITT）分析</strong>。</p>
+<p>原书随后引了 ITT 原则：治疗策略的效应，最好按「治疗患者的意图」而非「实际给予的治疗」来评价；被分配到某组的患者，应作为该组成员随访、评估和分析，无论其是否依从计划疗程（ICH, 1998）。</p>
+<h3 id="1-2-3-关键判断-这不是方法之争">1.2.3 关键判断：这不是方法之争</h3>
+<p>原书在 1.5 节（印刷页 9）给出了全书最重要的一次归因：</p>
+<blockquote>
+<p>申办方希望估计的是<strong>患者未服用补救用药时</strong>达格列净的治疗效应；FDA 希望估计的是<strong>按需加用补救用药时</strong>达格列净的治疗效应。</p>
+</blockquote>
+<p>换句话说：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>申办方的问题</th>
+  <th>监管方的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>比较的是</td>
+  <td>达格列净 vs 安慰剂（<strong>不含</strong>补救用药的效应）</td>
+  <td>达格列净 + 按需补救 vs 安慰剂 + 按需补救</td>
+</tr>
+<tr>
+  <td>补救用药</td>
+  <td>视为干扰，尽量剔除其影响</td>
+  <td>视为治疗策略的一部分</td>
+</tr>
+<tr>
+  <td>这对应第 2 章的哪种策略</td>
+  <td>假设策略（hypothetical）</td>
+  <td>治疗策略（treatment policy）</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书明确指出：<strong>他们感兴趣的是不同的估计目标，只是当时没有估计目标框架，说不清这个差异</strong>。于是讨论被迫落在数据收集与分析方法上——LOCF 的 ANCOVA vs 包含补救后数据的 ANCOVA。方法之争是表象，问题之争是实质。</p>
+<blockquote>
+<p><strong>作者观点</strong>　原书反复强调这一点，并在 1.5 节末尾补了一句：2023 年 EMA 糖尿病指南发布后回看，申办方其实<strong>隐式地</strong>采用了 EMA 建议的变量与策略（针对补救用药），只是用了不同的分析方法。这句话有两层意思：第一，申办方的<strong>问题</strong>未必错；第二，即便问题对了，<strong>估计量</strong>仍可能选错。两者要分开评价。</p>
+</blockquote>
+<h3 id="1-2-4-一个必须自己算一遍的例子">1.2.4 一个必须自己算一遍的例子</h3>
+<p>原书没有给出达格列净的个体数据。为了让你亲手体会「同一个试验、两个问题、两个数」，下面用一组<strong>教学构造</strong>的小数据。它不是原书数据，也不是真实试验记录，只用来演示机制。</p>
+<p>设计：12 位受试者，A、B 两组各 6 人。结局是 HbA1c 自基线的变化（mmol/mol，负值表示改善）。部分受试者在第 12 或 16 周开始使用补救用药。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>受试者</th>
+  <th>组</th>
+  <th>未用补救时第 24 周变化</th>
+  <th>补救前最后一次观测</th>
+  <th>实际第 24 周变化（用了补救）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A1</td>
+  <td>A</td>
+  <td>−20</td>
+  <td>—</td>
+  <td>−20</td>
+</tr>
+<tr>
+  <td>A2</td>
+  <td>A</td>
+  <td>−18</td>
+  <td>—</td>
+  <td>−18</td>
+</tr>
+<tr>
+  <td>A3</td>
+  <td>A</td>
+  <td>−22</td>
+  <td>—</td>
+  <td>−22</td>
+</tr>
+<tr>
+  <td>A4</td>
+  <td>A</td>
+  <td>−19</td>
+  <td>—</td>
+  <td>−19</td>
+</tr>
+<tr>
+  <td>A5</td>
+  <td>A</td>
+  <td>−21</td>
+  <td>—</td>
+  <td>−21</td>
+</tr>
+<tr>
+  <td>A6</td>
+  <td>A</td>
+  <td>—</td>
+  <td>−12</td>
+  <td>见下方滑块</td>
+</tr>
+<tr>
+  <td>B1</td>
+  <td>B</td>
+  <td>—</td>
+  <td>−2</td>
+  <td>见下方滑块</td>
+</tr>
+<tr>
+  <td>B2</td>
+  <td>B</td>
+  <td>−8</td>
+  <td>—</td>
+  <td>−8</td>
+</tr>
+<tr>
+  <td>B3</td>
+  <td>B</td>
+  <td>—</td>
+  <td>−1</td>
+  <td>见下方滑块</td>
+</tr>
+<tr>
+  <td>B4</td>
+  <td>B</td>
+  <td>−7</td>
+  <td>—</td>
+  <td>−7</td>
+</tr>
+<tr>
+  <td>B5</td>
+  <td>B</td>
+  <td>—</td>
+  <td>−3</td>
+  <td>见下方滑块</td>
+</tr>
+<tr>
+  <td>B6</td>
+  <td>B</td>
+  <td>−6</td>
+  <td>—</td>
+  <td>−6</td>
+</tr>
+</tbody>
+</table></div>
+<p>规则：用了补救用药的受试者，第 24 周变化 = 补救前最后一次观测 − 补救带来的额外改善 $b$。</p>
+<ul>
+<li><strong>申办方式分析</strong>（剔除补救后数据 + LOCF）：用「补救前最后一次观测」；</li>
+<li><strong>FDA 式分析</strong>（纳入全部数据）：用「第 24 周实际变化」。</li>
+</ul>
+<h3 id="交互演示-补救用药如何把两个问题拉开">交互演示：补救用药如何把两个问题拉开</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1-A　同一份数据，两种分析口径</p>
+    <p class="viz-sub">拖动滑块改变补救用药的疗效 $b$。数据为<strong>教学构造</strong>，不是原书数据；每位受试者的数值见上表，可手算核对。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl" style="min-width:260px">
+        <label for="b">补救用药带来的额外改善 $b$（mmol/mol）<output id="b-out">12</output></label>
+        <input type="range" id="b" min="0" max="24" step="1" value="12">
+      </div>
+    </div>
+    <div id="fig-rescue"></div>
+    <div class="viz-readout" id="readout-rescue"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch dot" style="background:var(--series-1)"></span>A 组</span>
+      <span class="item"><span class="swatch dot" style="background:var(--series-2)"></span>B 组</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>申办方式（LOCF）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>FDA 式（全数据）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var BASE = [
+    { id: "A1", arm: "A", noRescue: -20 },
+    { id: "A2", arm: "A", noRescue: -18 },
+    { id: "A3", arm: "A", noRescue: -22 },
+    { id: "A4", arm: "A", noRescue: -19 },
+    { id: "A5", arm: "A", noRescue: -21 },
+    { id: "A6", arm: "A", pre: -12, rescuer: true },
+    { id: "B1", arm: "B", pre: -2, rescuer: true },
+    { id: "B2", arm: "B", noRescue: -8 },
+    { id: "B3", arm: "B", pre: -1, rescuer: true },
+    { id: "B4", arm: "B", noRescue: -7 },
+    { id: "B5", arm: "B", pre: -3, rescuer: true },
+    { id: "B6", arm: "B", noRescue: -6 }
+  ];
+
+  function values(b) {
+    return BASE.map(function (r) {
+      var locf = r.rescuer ? r.pre : r.noRescue;
+      var full = r.rescuer ? r.pre - b : r.noRescue;
+      return { id: r.id, arm: r.arm, locf: locf, full: full, rescuer: !!r.rescuer };
+    });
+  }
+
+  function mean(arr) {
+    return arr.reduce(function (s, v) { return s + v; }, 0) / arr.length;
+  }
+
+  function summarize(rows, key) {
+    var a = rows.filter(function (r) { return r.arm === "A"; }).map(function (r) { return r[key]; });
+    var b = rows.filter(function (r) { return r.arm === "B"; }).map(function (r) { return r[key]; });
+    return { meanA: mean(a), meanB: mean(b), diff: mean(a) - mean(b) };
+  }
+
+  function init() {
+    var host = document.getElementById("fig-rescue");
+    var out = document.getElementById("readout-rescue");
+    var slider = document.getElementById("b");
+    var bOut = document.getElementById("b-out");
+    if (!host || !window.Est) return;
+
+    function draw() {
+      var b = +slider.value;
+      bOut.textContent = b;
+      var rows = values(b);
+      var locf = summarize(rows, "locf");
+      var full = summarize(rows, "full");
+
+      host.innerHTML = "";
+      var W = 760, H = 380, m = { top: 22, right: 24, bottom: 108, left: 56 };
+      var NS = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.style.width = "100%";
+      svg.style.height = "auto";
+      host.appendChild(svg);
+
+      function el(tag, attrs) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) {
+          if (k === "text") e.textContent = attrs[k];
+          else e.setAttribute(k, attrs[k]);
+        }
+        svg.appendChild(e);
+        return e;
+      }
+
+      var x0 = -40, x1 = 2;
+      var x = function (v) { return m.left + (v - x0) / (x1 - x0) * (W - m.left - m.right); };
+      var plotBottom = H - m.bottom;
+      var rowH = (plotBottom - m.top) / 12;
+      var yOf = function (i) { return m.top + (i + 0.5) * rowH; };
+
+      // grid + axis
+      [-40, -30, -20, -10, 0].forEach(function (v) {
+        el("line", { x1: x(v), x2: x(v), y1: m.top, y2: plotBottom, stroke: "var(--line)", "stroke-width": 1 });
+        el("text", { x: x(v), y: plotBottom + 18, "text-anchor": "middle", text: v });
+      });
+      el("text", { x: (m.left + W - m.right) / 2, y: plotBottom + 36, "text-anchor": "middle", text: "HbA1c 自基线变化（mmol/mol）" });
+
+      rows.forEach(function (r, i) {
+        var y = yOf(i);
+        var color = r.arm === "A" ? "var(--series-1)" : "var(--series-2)";
+        el("text", { x: m.left - 8, y: y + 4, "text-anchor": "end", text: r.id });
+        el("line", {
+          x1: x(r.locf), x2: x(r.full), y1: y, y2: y,
+          stroke: "var(--line-strong)", "stroke-width": 1, "stroke-dasharray": "2 3"
+        });
+        el("circle", { cx: x(r.locf), cy: y, r: 4, fill: color });
+        el("circle", { cx: x(r.full), cy: y, r: 5.5, fill: "none", stroke: color, "stroke-width": 2 });
+      });
+
+      // summary rows in a dedicated band below the axis title
+      var yLocf = plotBottom + 58, yFull = plotBottom + 80;
+      el("text", { x: m.left - 8, y: yLocf + 4, "text-anchor": "end", text: "LOCF" });
+      el("line", { x1: m.left, x2: W - m.right, y1: yLocf, y2: yLocf, stroke: "var(--line)", "stroke-dasharray": "2 3" });
+      el("rect", { x: x(locf.diff) - 5, y: yLocf - 5, width: 10, height: 10, fill: "var(--series-4)" });
+      el("text", { x: x(locf.diff) + 11, y: yLocf + 4, text: locf.diff.toFixed(1) });
+
+      el("text", { x: m.left - 8, y: yFull + 4, "text-anchor": "end", text: "全数据" });
+      el("line", { x1: m.left, x2: W - m.right, y1: yFull, y2: yFull, stroke: "var(--line)", "stroke-dasharray": "2 3" });
+      el("rect", { x: x(full.diff) - 5, y: yFull - 5, width: 10, height: 10, fill: "var(--series-3)" });
+      el("text", { x: x(full.diff) + 11, y: yFull + 4, text: full.diff.toFixed(1) });
+
+      out.innerHTML =
+        '<span><span class="k">A 组均值（LOCF / 全数据）</span><b>' + locf.meanA.toFixed(1) + '</b> / <b>' + full.meanA.toFixed(1) + '</b></span>' +
+        '<span><span class="k">B 组均值（LOCF / 全数据）</span><b>' + locf.meanB.toFixed(1) + '</b> / <b>' + full.meanB.toFixed(1) + '</b></span>' +
+        '<span><span class="k">组间差（LOCF）</span><b>' + locf.diff.toFixed(1) + '</b></span>' +
+        '<span><span class="k">组间差（全数据）</span><b>' + full.diff.toFixed(1) + '</b></span>';
+    }
+
+    slider.addEventListener("input", draw);
+    draw();
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要你看什么</strong></p>
+<ol>
+<li>当 $b = 0$（补救用药毫无作用）时，两条虚线重合，两个分析的组间差都是 <strong>−14.2</strong>。此时「剔不剔除补救后数据」无所谓——因为补救没改变任何东西。</li>
+<li>把 $b$ 拉到 12：FDA 式估计变成 <strong>−10.2</strong>，申办方式的估计仍是 <strong>−14.2</strong>。<strong>同一份数据、同一个终点，差出 4 个单位</strong>。</li>
+<li>拉到 24：FDA 式估计进一步缩到 <strong>−6.2</strong>。补救用药越有效，治疗策略的效应越被稀释——因为对照组里有更多人靠补救用药改善了。</li>
+</ol>
+<p>这就是达格列净争议的数学骨架。<strong>两组人接受的干预不同，估计出的量自然不同。</strong> 争论「哪个分析方法对」永远不会有答案，因为两个方法各自忠实地回答了不同的问题。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这里有一个容易被忽略的细节：申办方用 LOCF 来近似「假如没用补救用药会怎样」，但 LOCF 并不是这个假设情形的无偏估计。它只是把补救前最后一次观测冻结住。真正的问题「若无补救，第 24 周会是多少」需要一个<strong>从未被观测到</strong>的反事实。这正是第 2 章说「假设策略更依赖缺失数据假定」的原因。</p>
+</blockquote>
+<hr />
+<h2 id="1-3-走向-ich-e9-r1">1.3 走向 ICH E9(R1)</h2>
+<h3 id="1-3-1-偏倚-盲法-随机化">1.3.1 偏倚、盲法、随机化</h3>
+<p>原书用一小节（印刷页 6–7）把 ICH E9（1998）的框架过了一遍。要点是：<strong>偏倚是估计值对真值的系统性偏离</strong>，它可以来自设计、实施、分析、解释的任一环节；由于偏倚可能使结论失效，事先识别并降低偏倚来源是试验设计的核心任务。</p>
+<p>ICH E9 认为最重要的两项设计技术是：</p>
+<ul>
+<li><strong>盲法</strong>：限制实施、结局判定和解释中的有意与无意偏倚。若患者、研究者或参与实施/分析的人知道分组，他们的行为或判断就可能引入偏倚。</li>
+<li><strong>随机化</strong>：避免患者选择与分配中因分组可预测而产生的偏倚。</li>
+</ul>
+<p>第三项是<strong>缺失数据</strong>。ICH E9 强调要事先规定减少缺失的策略，同时承认处理缺失数据没有普遍适用的解法，应做敏感性分析考察其影响。</p>
+<p>这里出现了后来一切讨论的种子：<strong>如果患者中途停止治疗、使用补救用药、退出试验，我们还能不能得到「所有患者的完整数据」？</strong></p>
+<h3 id="1-3-2-2010-年-nrc-报告-估计目标进入视野">1.3.2 2010 年 NRC 报告：估计目标进入视野</h3>
+<p>2010 年，美国国家研究委员会（NRC）发布《临床试验中缺失数据的预防与处理》。原书引了它对「估计目标」的引入方式（印刷页 7）：</p>
+<blockquote>
+<p>临床试验通常在一段确定的时间内测量结局，用以量化所研究干预的影响。推断关注的是这些度量对目标人群的汇总值（例如均值）。这类汇总量常被称为参数，或估计目标。</p>
+</blockquote>
+<p>报告还强调：<strong>估计目标的选择既涉及结局度量，也涉及所关注的人群</strong>；并且<strong>应先确定估计目标，再选择分析方法</strong>；缺失数据的处理也应在选定估计目标之后考虑。</p>
+<p>这段话在逻辑上已经完整。但原书紧接着指出了一个<strong>接受史问题</strong>（印刷页 7–8）：</p>
+<blockquote>
+<p>遗憾的是，该报告主要关注缺失数据的机制，以及在不同缺失机制假定下提供统计分析方法，这使一些读者误将估计目标这一主题等同于缺失数据的处理。</p>
+</blockquote>
+<p>这句话值得停一下。一个概念在传播中被简化，往往不是因为读者懒，而是因为<strong>承载它的文档的重心在哪里，读者就把它理解成什么</strong>。NRC 报告的重心是缺失机制与不同机制假定下的分析方法，于是「估计目标」被读成了「你打算怎么处理缺失」。</p>
+<p>这个误解的后果很实际：如果一个团队认为估计目标就是缺失数据处理，那么他们会在<strong>统计分析计划（SAP）<strong>阶段才开始讨论它——那时设计已定、数据收集已开始，能改的只有填补方法。而估计目标真正要影响的是</strong>设计</strong>：该收集哪些数据、随访到什么时候、允许不允许补救用药。</p>
+<h3 id="1-3-3-时间线">1.3.3 时间线</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>时间</th>
+  <th>事件</th>
+  <th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1998</td>
+  <td>ICH E9 发布</td>
+  <td>确立随机化、盲法、ITT、缺失数据敏感性分析的框架</td>
+</tr>
+<tr>
+  <td>2010</td>
+  <td>NRC 缺失数据报告</td>
+  <td>「估计目标」一词进入临床试验界；但重心在缺失机制</td>
+</tr>
+<tr>
+  <td>2014.10</td>
+  <td>ICH 认可 E9(R1) 概念文件</td>
+  <td>正式指出「缺乏主要估计目标指南」的问题</td>
+</tr>
+<tr>
+  <td>2017.08</td>
+  <td>E9(R1) 草案发布，公开咨询</td>
+  <td>框架成型</td>
+</tr>
+<tr>
+  <td>2019.11</td>
+  <td>E9(R1) 最终版发布</td>
+  <td>五个要素、五种策略成为协调一致的监管语言</td>
+</tr>
+<tr>
+  <td>2019 后</td>
+  <td>各 ICH 监管机构实施</td>
+  <td>原书称「基本上已被所有 ICH 监管机构成员实施」</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-3-4-e9-r1-把治疗效应定义成什么">1.3.4 E9(R1) 把治疗效应定义成什么</h3>
+<p>这是本章最容易被略过、但最重要的一句话。E9(R1)（A.3 节）把治疗效应定义为：</p>
+<blockquote>
+<p>治疗结局与<strong>同一受试者在另一种治疗下本会出现的结果</strong>相比如何——即，若其未接受该治疗，或接受了不同的治疗。</p>
+</blockquote>
+<p>原书随即解释：这类（因果）治疗效应<strong>明确由治疗本身引起</strong>，而非由潜在的混杂因素引起，例如观察期或患者特征上的差异。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这个定义为什么必须是因果的？因为「比较两组观察到的结局」本身不构成治疗效应。如果 A 组随访更久、B 组更多人退出，两组结局的差异里就混进了「观察时长」和「退出人群构成」的效应。E9(R1) 的定义要求把比较锚定在<strong>同一个人</strong>的两种潜在结果上，从定义上排除这些混杂。第 5 章会把这件事讲透（潜在结局、识别假定）。</p>
+</blockquote>
+<p>注意这个定义的一个直接推论：<strong>估计目标不是「数据里有什么」，而是「世界上什么为真」</strong>。数据只是用来推断它的工具。这一点在第 2 章区分估计目标与估计量时会反复用到。</p>
+<hr />
+<h2 id="1-4-结构化框架">1.4 结构化框架</h2>
+<h3 id="1-4-1-五个方框">1.4.1 五个方框</h3>
+<p>原书图 1.1（印刷页 9）是全书的地图。它画的是：</p>
+<pre><code>试验目标 (Trial Objective)
+      ↓
+估计目标 (Estimand)
+      ↓
+主要估计量 (Main Estimator)
+      ↓
+主要估计值 (Main Estimate)
+
+主要估计量 ──→ 敏感性估计量 1 ──→ 敏感性估计值 1
+           ──→ 敏感性估计量 2 ──→ 敏感性估计值 2
+           ──→ …
+           ──→ 敏感性估计量 X ──→ 敏感性估计值 X
+
+补充分析：主要分析与敏感性分析之外的一切分析
+</code></pre>
+<p>原书在图注里说明：此图改编自 ICH E9(R1)，<strong>修改之处是增加了右侧和下方的方框</strong>——也就是敏感性分析与补充分析这两块。这个改动本身就是一个论点：E9(R1) 原文的图只画到「主要估计量」，而实际工作中，一个估计目标往往对应多个估计量。</p>
+<h3 id="交互演示-框架导航">交互演示：框架导航</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1-B　结构化框架的每一格在说什么</p>
+    <p class="viz-sub">点击方框，看该层的定义与达格列净案例中的对应内容。内容据原书 1.4、1.5 节整理。</p>
+  </div>
+  <div class="viz-body">
+    <div id="framework-host"></div>
+    <div class="viz-readout" id="framework-readout" style="display:block"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var NODES = {
+    objective: {
+      title: "试验目标（Trial Objective）",
+      def: "试验要回答的临床问题的高层陈述，通常写成「评估 X 对比 Y 在 Z 人群中的疗效与安全性」。",
+      dapa: "评估达格列净单药治疗在饮食与运动控制不佳的 2 型糖尿病患者中的疗效与安全性。",
+      note: "原书指出：这个表述本身没错，但它没有说清补救用药怎么办——模糊性就藏在这里。"
+    },
+    estimand: {
+      title: "估计目标（Estimand）",
+      def: "对治疗效应的精确描述，由五要素构成：人群、变量、治疗条件、伴发事件、人群层面汇总。",
+      dapa: "申办方：患者未服用补救用药时的效应。FDA：按需加用补救用药时的效应。",
+      note: "两者都合法，但是两个不同的估计目标。第 2 章给出五要素的完整定义。"
+    },
+    estimator: {
+      title: "主要估计量（Main Estimator）",
+      def: "用试验数据计算估计目标估计值的方法；它依赖一组必须明说的假定。",
+      dapa: "申办方：ANCOVA + 剔除补救后数据 + LOCF。FDA：ANCOVA + 纳入全部数据。",
+      note: "同一估计目标可以有多个估计量；选哪个取决于假定是否成立、效率如何。"
+    },
+    estimate: {
+      title: "主要估计值（Main Estimate）",
+      def: "估计量算出的数值，以及置信区间。它是数据与假定的共同产物。",
+      dapa: "原书未印具体数值；本讲 1.2.4 的教学构造演示了同一数据下两个口径可差 4 个单位。",
+      note: "估计值不等于估计目标。估计目标是一个关于世界的陈述，估计值是对它的推断。"
+    },
+    sens: {
+      title: "敏感性估计量／估计值",
+      def: "针对<strong>同一个估计目标</strong>，改变一项统计假定后重新估计；用来检验主要估计值的稳健性。",
+      dapa: "FDA 审评人把「纳入全部数据」的分析作为敏感性分析——但严格说，它针对的是另一个估计目标。",
+      note: "原书 2.6 节强调：敏感性分析必须有可能改变主要分析的推断，否则不构成敏感性分析。"
+    },
+    supp: {
+      title: "补充分析（Supplementary Analysis）",
+      def: "主要与敏感性分析之外的分析，通常针对<strong>另一个</strong>相关的估计目标，为理解治疗效应提供背景。",
+      dapa: "例如同时报告「未用补救用药者」与「全体」两个口径的结果，让读者看到差异。",
+      note: "补充分析回答的是不同的问题，不能用来「支持」主要结论到混淆问题的程度。"
+    }
+  };
+
+  function init() {
+    var host = document.getElementById("framework-host");
+    var out = document.getElementById("framework-readout");
+    if (!host) return;
+
+    host.innerHTML =
+      '<div style="display:grid;gap:10px;max-width:640px;margin:0 auto">' +
+      '<button class="btn" data-k="objective" style="text-align:left">① 试验目标</button>' +
+      '<div style="text-align:center;color:var(--ink-3)">↓</div>' +
+      '<button class="btn" data-k="estimand" style="text-align:left">② 估计目标</button>' +
+      '<div style="text-align:center;color:var(--ink-3)">↓</div>' +
+      '<button class="btn" data-k="estimator" style="text-align:left">③ 主要估计量</button>' +
+      '<div style="text-align:center;color:var(--ink-3)">↓</div>' +
+      '<button class="btn" data-k="estimate" style="text-align:left">④ 主要估计值</button>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">' +
+      '<button class="btn" data-k="sens" style="text-align:left">⑤ 敏感性估计量／估计值</button>' +
+      '<button class="btn" data-k="supp" style="text-align:left">⑥ 补充分析</button>' +
+      '</div></div>';
+
+    function show(k) {
+      var n = NODES[k];
+      out.innerHTML =
+        '<div style="width:100%"><b style="font-size:1rem">' + n.title + '</b>' +
+        '<p style="margin:.5em 0"><span class="k">定义</span>' + n.def + '</p>' +
+        '<p style="margin:.5em 0"><span class="k">达格列净案例</span>' + n.dapa + '</p>' +
+        '<p style="margin:.5em 0;color:var(--ink-3)">' + n.note + '</p></div>';
+    }
+
+    host.querySelectorAll("button[data-k]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        host.querySelectorAll("button[data-k]").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        show(btn.getAttribute("data-k"));
+      });
+    });
+    host.querySelector('button[data-k="estimand"]').click();
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要你看什么</strong></p>
+<p>依次点六个方框，注意两件事：</p>
+<ol>
+<li><strong>箭头是单向的</strong>。试验目标决定估计目标，估计目标决定估计量。反过来不成立——你不能因为「LOCF 做起来方便」就倒推估计目标。这正是达格列净案例里发生的事。</li>
+<li><strong>⑤ 和 ⑥ 挂在 ③ 旁边，不在主链上</strong>。敏感性分析从主要估计量分叉出去，针对同一个估计目标；补充分析则另起一个问题。把它们画在同一层，是原书对 E9(R1) 原图的补充。</li>
+</ol>
+<h3 id="1-4-2-框架的适用范围">1.4.2 框架的适用范围</h3>
+<p>原书在 1.4 节末尾特意说明（印刷页 9）：这个框架<strong>凡涉及估计治疗效应或检验与治疗效应相关的假设时都适用，无论疗效还是安全性</strong>；虽然指南主要针对随机化临床试验，其原则<strong>同样适用于单组试验和观察性研究</strong>。</p>
+<p>这条容易被忽略。很多人以为估计目标是「确证性 RCT 的文书要求」。实际上，只要你报告一个效应量，你就隐含地声明了一个估计目标——哪怕你没写出来。单臂试验的「与历史阈值比较」、观察性研究的「真实世界效应」，都需要同样清晰的五要素。</p>
+<hr />
+<h2 id="1-5-重新审视引例">1.5 重新审视引例</h2>
+<h3 id="1-5-1-如果当时有框架">1.5.1 如果当时有框架</h3>
+<p>原书在 1.5 节做了一次反事实推演（印刷页 9–10）：若估计目标框架在试验规划时已存在，申办方本可以：</p>
+<ol>
+<li>在描述临床问题时<strong>早期识别补救用药的重要性</strong>；</li>
+<li>在内部及与监管方的讨论中，就「首选的估计目标」达成一致；</li>
+<li>为该估计目标选定恰当的估计量；</li>
+<li>同时确定补充估计目标及其分析；</li>
+<li>让试验设计与数据收集与这些选择保持一致。</li>
+</ol>
+<p>结果会是：所关注的临床效应、以及如何最佳地估计它们，被<strong>事先</strong>清楚描述并达成一致，而不是在审评阶段才发现分歧。</p>
+<h3 id="1-5-2-一个反直觉的尾声">1.5.2 一个反直觉的尾声</h3>
+<p>原书 1.5 节最后提到 EMA（2023）糖尿病指南（印刷页 10）：该指南针对随机化后事件（如服用补救用药）的处理以及缺失数据处理提出了不同策略。值得注意的是，<strong>达格列净案例中申办方隐式采用了 EMA（2023）为处理补救用药所建议的相同变量与策略，只是使用了不同的分析方法</strong>。</p>
+<p>这句话值得反复读。它说明：</p>
+<ul>
+<li>申办方的<strong>问题</strong>（未用补救用药时的效应）并不天然错误，后来甚至有监管指南认可类似的框架；</li>
+<li>但申办方的<strong>估计量</strong>（LOCF）是有问题的；</li>
+<li>而 FDA 的<strong>问题</strong>（治疗策略）也不是唯一正确答案。</li>
+</ul>
+<p>所以这个案例的正确教训不是「FDA 对了、申办方错了」，而是：<strong>问题层与估计层必须分开讨论，否则永远吵不出结果</strong>。</p>
+<hr />
+<h2 id="1-6-结束语与本章的定位">1.6 结束语与本章的定位</h2>
+<p>原书 1.6 节（印刷页 10–11）收束到三点：</p>
+<ol>
+<li>清楚描述所关注的治疗效应，对避免获益–风险的误解至关重要；</li>
+<li>E9(R1) 提供了<strong>结构化语言</strong>来描述要估计什么，并为各干系人提供讨论平台；</li>
+<li>实施这套框架是<strong>多学科协作</strong>，影响设计、数据收集、统计分析与结果解释。</li>
+</ol>
+<p>并在结尾预告了第 2 章的内容：估计目标由<strong>五个要素</strong>构成——治疗、人群、变量、伴发事件、人群层面汇总；伴发事件定义为「发生于治疗开始之后、影响与所关注临床问题相关联的测量之解释或其是否存在的事件」；处理伴发事件有<strong>五种</strong>策略。</p>
+<p>本章的功能是<strong>立题</strong>：让你相信「说不清要估计什么」是一个真实的、代价高昂的问题。第 2 章开始给工具。</p>
+<hr />
+<h2 id="案例-把达格列净案例拆成五要素">案例　把达格列净案例拆成五要素</h2>
+<p>原书第 1 章没有正式展开五要素（那是第 2 章的事）。下面这次拆解是<strong>教学补充</strong>，用第 2 章的定义回填第 1 章的案例，帮助你看到框架怎么落地。凡原书未明说的，标注为「推断」。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>申办方口径（推断）</th>
+  <th>FDA 口径（推断）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>人群</td>
+  <td>饮食与运动控制不佳的 2 型糖尿病患者</td>
+  <td>同左</td>
+</tr>
+<tr>
+  <td>变量</td>
+  <td>HbA1c 自基线至第 24 周的变化（mmol/mol）</td>
+  <td>同左</td>
+</tr>
+<tr>
+  <td>治疗条件</td>
+  <td>达格列净 vs 安慰剂，<strong>不含</strong>补救用药</td>
+  <td>达格列净 + 按需补救 vs 安慰剂 + 按需补救</td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>使用补救用药</td>
+  <td>使用补救用药</td>
+</tr>
+<tr>
+  <td>对该事件的策略</td>
+  <td>假设策略：设想患者无法获得补救用药</td>
+  <td>治疗策略：补救用药是治疗策略的一部分</td>
+</tr>
+<tr>
+  <td>人群层面汇总</td>
+  <td>两组均值差</td>
+  <td>两组均值差</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键观察</strong>：两个口径的差别<strong>只落在「治疗条件」这一格</strong>。人群、变量、汇总都一样。这就是为什么第 2 章 2.5.3 节说「治疗策略对应治疗条件要素」。</p>
+<p>这也解释了为什么争论会表现为「方法之争」：当唯一的差异藏在治疗条件里，而治疗条件又通过「用哪些数据」来体现时，讨论自然会被拉到数据操作层面（剔不剔除、填不填补）。框架的价值就是把这层窗户纸捅破。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 1.1　识别问题层</div>
+<p>某 Ⅲ 期试验中，申办方与监管方就「主要分析是否应剔除使用补救用药后的数据」产生分歧。请判断：这属于估计目标之争还是估计量之争？给出你的判断依据，并说明在什么情况下它会变成另一种。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>通常属于估计目标之争。</strong>「剔不剔除补救后数据」直接改变了治疗条件这一要素：剔除意味着问「不含补救用药效应的治疗效应」，保留意味着问「含补救用药的治疗策略效应」。两者是不同的临床问题。</p>
+<p><strong>什么情况下变成估计量之争：</strong>如果双方已经同意「治疗策略」这个估计目标（即都认为补救用药是治疗的一部分），那么「用 ANCOVA 还是 MMRM」「用 LOCF 还是多重填补」就是纯粹的估计量选择，属于方法层。此时争论应围绕假定是否成立、效率如何，而不是「你问的问题不对」。</p>
+<p><strong>判断口诀：</strong>改变的是「用哪些数据／如何定义治疗」，还是「用哪种模型／哪种填补」？前者是估计目标，后者是估计量。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.2　LOCF 错在哪</div>
+<p>申办方用 LOCF 填补「因使用补救用药而被剔除的第 24 周数据」。请说明：LOCF 在这里试图近似什么？它为什么不是这个假设情形的可靠估计？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>试图近似：</strong>「假如该患者没有使用补救用药，第 24 周的 HbA1c 会是多少」——即假设策略下的反事实值。</p>
+<p><strong>为什么不可靠：</strong>LOCF 把补救前最后一次观测原样冻结。这隐含假定「从最后一次观测到第 24 周，结局不再变化」。但在糖尿病试验中，血糖控制不佳正是使用补救用药的<strong>原因</strong>——这些患者若不用补救，最可能的轨迹是<strong>继续恶化</strong>，而不是停在原地。因此 LOCF 通常<strong>高估</strong>疗效（把恶化冻结成了不变）。</p>
+<p>更深一层：这是一个<strong>不可检验</strong>的假定。反事实从未被观测，任何填补都只能靠假定；正因如此，原书第 2 章说假设策略「更依赖缺失数据假定」，并要求敏感性分析。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.3　NRC 报告的接受史</div>
+<p>原书说 NRC（2010）报告使「估计目标」受到关注，但「使一些读者误将估计目标这一主题等同于缺失数据的处理」。请解释这个误解是怎么产生的，以及它会造成什么实际后果。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>产生原因：</strong>NRC 报告的<strong>重心</strong>是缺失数据机制与各机制下的分析方法，估计目标只是作为「先确定目标、再处理缺失」的前置步骤被提出。读者按篇幅分配注意力，自然把估计目标读成「缺失数据处理的上游环节」。</p>
+<p><strong>实际后果：</strong>团队会在 SAP 阶段才讨论估计目标——此时设计已定、数据收集已开始，能改的只剩填补方法。而估计目标真正要影响的是<strong>设计</strong>：是否允许补救用药、随访到何时、该收集哪些伴发事件后的数据。错过设计窗口，后面怎么填补都是补救。</p>
+<p><strong>正确理解：</strong>缺失数据是估计目标的<strong>下游</strong>问题之一，不是它的同义词。估计目标还管人群定义、变量定义、治疗条件定义，这些与缺失完全无关。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.4　因果定义排除了什么</div>
+<p>E9(R1) 把治疗效应定义为「治疗结局与同一受试者在另一种治疗下本会出现的结果相比」。请举出一个<strong>符合</strong>这个定义的分析，和一个<strong>看似比较两组、实则不符合</strong>的分析，并说明后者的问题。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>符合：</strong>随机化后按分配组比较第 24 周 HbA1c 变化。随机化保证两组在基线（含未观测因素）上期望可比，因此组间差可归因于治疗。</p>
+<p><strong>不符合的例子：</strong>按「患者实际是否完成了 24 周治疗」分组，比较完成者的结局。这看似在比较治疗，实际比较的是「能坚持完成治疗的人」与「不能坚持的人」——两组在依从性、疾病严重度、耐受性上系统不同。差异里混入了患者特征，不是治疗效应。</p>
+<p><strong>更隐蔽的例子：</strong>按「是否发生伴发事件」做亚组分析。伴发事件发生在随机化之后，受治疗影响；按它分组会破坏随机化建立的可比性。这正是第 2 章要区分「亚组」与「主要层」的原因。</p>
+<p><strong>要点：</strong>因果定义要求比较锚定在<strong>同一个人</strong>的潜在结果上；任何按随机化后变量分组、或按实际接受治疗分组的比较，都可能偏离这个锚。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.5　框架的边界</div>
+<p>原书说该框架「同样适用于单组试验和观察性研究」。请为单组试验举一个例子，说明它的估计目标五要素如何填写，并指出与 RCT 相比，哪一要素最难处理。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>例子：</strong>某罕见病单臂试验，主要终点是 12 个月无进展生存率，与历史对照的 30% 比较。</p>
+<ul>
+<li>人群：确诊该罕见病、无既往治疗史的患者；</li>
+<li>变量：12 个月内疾病进展或死亡（复合）；</li>
+<li>治疗条件：试验药 X 单药；</li>
+<li>伴发事件：提前停药、使用其他抗肿瘤治疗；</li>
+<li>人群层面汇总：12 个月无进展生存率。</li>
+</ul>
+<p><strong>最难处理的要素：治疗条件（以及由它带来的可比性）。</strong>RCT 中「比较」由随机化保证；单组试验没有同时对照，所谓「比较」依赖历史数据。历史人群与当前人群在支持治疗、诊断标准、预后分层上可能不同，这些差异会混进效应里。因此单组试验的估计目标虽然能写全五要素，但其<strong>因果解释</strong>更弱，通常需要更保守的表述。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.6　敏感性 vs 补充</div>
+<p>以下三项分析，分别属于主要分析、敏感性分析还是补充分析？说明理由。</p>
+<ol>
+<li>用 MMRM（MAR 假定）分析主要终点；</li>
+<li>用基于 delta 调整的多重填补，假定缺失者比 MAR 预测的更差；</li>
+<li>把连续型主要终点二值化为「应答／无应答」，比较应答率。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 主要分析。</strong>它是预先指定的、针对主要估计目标的主要估计量。</p>
+<p><strong>2. 敏感性分析。</strong>它针对<strong>同一个</strong>估计目标，只改变一项统计假定（缺失机制从 MAR 偏离到 MNAR）。它有可能改变主要分析的推断——这正是敏感性分析的要件。</p>
+<p><strong>3. 补充分析。</strong>二值化改变了变量定义，因此针对的是<strong>另一个</strong>估计目标（应答率差而非均值差）。它提供的是不同角度的背景信息，不能用来替代主要分析，也不能声称「支持」主要结论而不说明问题已变。</p>
+<p><strong>易错点：</strong>很多人把 3 叫作「敏感性分析」，因为它常被放在同一张表里。判断标准只有一个：<strong>估计目标变没变</strong>。变了就是补充。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.7　反例：框架救不了坏设计</div>
+<p>有人说：「只要在方案里写清五要素，试验就不会出问题。」请构造一个反例，说明即使估计目标写得完全清楚，试验仍可能失败。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>反例：</strong>某试验把估计目标写得无懈可击——人群、变量、治疗条件、伴发事件策略、汇总全部明确。但它允许患者在主要终点评估前使用一种会直接影响终点的补救用药，且<strong>不要求收集补救后的终点数据</strong>。</p>
+<p>结果：治疗策略的估计目标要求使用补救后的数据，可数据根本没收集。估计目标再清晰，也无法估计。</p>
+<p><strong>要点：</strong>估计目标框架保证的是「问题与设计、收集、分析的一致性」，它<strong>不保证</strong>：</p>
+<ul>
+<li>问题本身有临床价值；</li>
+<li>样本量足够；</li>
+<li>终点测量可靠；</li>
+<li>数据收集执行到位。</li>
+</ul>
+<p>框架是必要条件，不是充分条件。原书 1.4 节说它「促进一致性」，没说它「保证成功」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.8　回到原书图 1.1</div>
+<p>原书图 1.1 中，「敏感性估计量」的箭头从「主要估计量」出发，而不是从「估计目标」出发。这个画法有什么含义？如果箭头从「估计目标」出发，会误导什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>含义：</strong>敏感性分析针对的是<strong>同一个估计目标</strong>，它改变的是估计量所用的假定，不是问题本身。因此它在逻辑上「挂」在主要估计量之下，与主要估计量并列，共同指向同一个估计目标。</p>
+<p><strong>若从「估计目标」出发会误导：</strong>读者会以为敏感性分析可以换一个估计目标。那样它就不再是敏感性分析，而是补充分析了。原书 2.6 节明确：敏感性分析「本质上与主要估计量针对同一个估计目标」；补充分析才「总是基于不同但相关的估计目标」。</p>
+<p><strong>一个实用检验：</strong>问「这个分析如果结论相反，会不会改变我对主要结果的判断？」会，且问题没变 → 敏感性；问题变了 → 补充。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.9　边界情形</div>
+<p>某试验的主要终点是总生存期（OS），伴发事件是「疾病进展后接受后续抗肿瘤治疗」。请问：对「后续治疗」采用治疗策略是否可行？如果不可行，是概念上不可行还是操作上不可行？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>可行，且通常是默认做法。</strong>OS 是吸收型终点（死亡），后续治疗不改变「是否死亡」这一事实，只影响死亡时间。治疗策略在这里的含义是「不论是否接受后续治疗，按分配组分析 OS」——这正是标准 ITT 分析 OS 的做法。</p>
+<p><strong>需要注意的边界：</strong>如果后续治疗本身有显著生存获益，治疗策略估计的就不再是「试验药本身的效应」，而是「试验药 + 后续治疗策略」的效应。这不是错误，但必须在解释时说清。</p>
+<p><strong>对照：</strong>若终点是「无进展生存期（PFS）」，疾病进展后换药会使进展后的评估失去意义——此时对「后续治疗」用治疗策略在<strong>概念上</strong>仍然可行（PFS 事件已发生），但若终点是「治疗期间的无进展时间」，则属于治疗期间策略，变量定义要相应改变。</p>
+<p><strong>关键区分：</strong>吸收型事件（死亡）使结局「不复存在」，治疗策略不可用；非吸收型事件（换药、加药）不使结局消失，治疗策略可用，但解释会变。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估计目标</td>
+  <td>estimand</td>
+  <td>对治疗效应的精确描述，由五要素构成</td>
+</tr>
+<tr>
+  <td>估计量</td>
+  <td>estimator</td>
+  <td>用数据计算估计目标估计值的方法</td>
+</tr>
+<tr>
+  <td>估计值</td>
+  <td>estimate</td>
+  <td>估计量算出的数值（含区间）</td>
+</tr>
+<tr>
+  <td>试验目标</td>
+  <td>trial objective</td>
+  <td>试验要回答的临床问题的高层陈述</td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>intercurrent event</td>
+  <td>治疗开始后发生、影响结局存在或解释的事件</td>
+</tr>
+<tr>
+  <td>治疗策略</td>
+  <td>treatment policy strategy</td>
+  <td>把伴发事件纳入治疗条件</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>hypothetical strategy</td>
+  <td>设想伴发事件不发生（或以特定方式发生）</td>
+</tr>
+<tr>
+  <td>复合变量策略</td>
+  <td>composite variable strategy</td>
+  <td>把伴发事件纳入变量定义</td>
+</tr>
+<tr>
+  <td>治疗期间策略</td>
+  <td>while on treatment strategy</td>
+  <td>只用伴发事件之前的测量</td>
+</tr>
+<tr>
+  <td>主要层策略</td>
+  <td>principal stratum strategy</td>
+  <td>在「无论分配如何都不发生该事件」的层内估计</td>
+</tr>
+<tr>
+  <td>意向治疗</td>
+  <td>intention to treat (ITT)</td>
+  <td>按分配而非实际接受治疗分析</td>
+</tr>
+<tr>
+  <td>末次观测结转</td>
+  <td>last observation carried forward (LOCF)</td>
+  <td>用最后一次观测填补后续缺失</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>analysis of covariance (ANCOVA)</td>
+  <td>以基线为协变量的线性模型</td>
+</tr>
+<tr>
+  <td>缺失数据</td>
+  <td>missing data</td>
+  <td>本讲中作为估计目标的下游问题</td>
+</tr>
+<tr>
+  <td>偏倚</td>
+  <td>bias</td>
+  <td>估计值对真值的系统性偏离</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>sensitivity analysis</td>
+  <td>同一估计目标、改变假定</td>
+</tr>
+<tr>
+  <td>补充分析</td>
+  <td>supplementary analysis</td>
+  <td>不同但相关的估计目标</td>
+</tr>
+<tr>
+  <td>主要估计量</td>
+  <td>main estimator</td>
+  <td>预先指定的主要分析方法</td>
+</tr>
+<tr>
+  <td>人群层面汇总</td>
+  <td>population-level summary</td>
+  <td>组内如何汇总、组间如何比较</td>
+</tr>
+<tr>
+  <td>随机化后事件</td>
+  <td>post-randomization event</td>
+  <td>伴发事件的上位概念</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把「方法之争」当成「问题之争」的反面。</strong> 达格列净案例的教训不是「不要争方法」，而是「先确认争的是不是同一个问题」。若问题已一致，方法之争是正当且必要的。</li>
+<li><strong>以为估计目标就是缺失数据处理。</strong> 这是 NRC 报告接受史留下的误解。估计目标还管人群、变量、治疗条件；缺失只是它的一种下游后果。</li>
+<li><strong>以为「写清五要素」等于「试验会成功」。</strong> 框架保证一致性，不保证样本量、终点质量、执行质量。</li>
+<li><strong>把补充分析当敏感性分析。</strong> 判断标准是估计目标变没变，不是分析放在哪张表里。</li>
+<li><strong>以为 LOCF 是「保守」的。</strong> 在「病情恶化导致补救」的场景里，LOCF 冻结了恶化，通常<strong>高估</strong>疗效，不保守。</li>
+<li><strong>把「同一受试者的两种潜在结果」理解成「两组人的平均」。</strong> 因果定义锚定在个体，组间比较只是识别它的手段。</li>
+<li><strong>忽略吸收型事件的限制。</strong> 死亡之后结局不存在，治疗策略对死亡不可用；这是概念限制，不是操作困难。</li>
+<li><strong>认为框架只适用于确证性 RCT。</strong> 原书明确说单组试验与观察性研究同样适用；只要你报告效应量，你就隐含声明了一个估计目标。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出临床试验四个阶段各自要回答的典型问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述达格列净试验的设计要点（24 周双盲、102 周总治疗期、第 4 周后可用二甲双胍补救）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出申办方与 FDA 各自想估计的效应，并指出差别落在五要素的哪一格。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么这个分歧会表现为「LOCF vs 全数据」的方法之争。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 LOCF 试图近似什么，以及它为什么不可靠。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 NRC（2010）报告如何使「估计目标」被误读为「缺失数据处理」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能按时间顺序说出 1998、2010、2014、2017、2019 五个节点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能默写 E9(R1) 对治疗效应的因果定义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出原书图 1.1 的五个方框和箭头方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么敏感性估计量的箭头从主要估计量出发，而不是从估计目标出发。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分主要分析、敏感性分析、补充分析，并各举一例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明框架为什么也适用于单组试验和观察性研究。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能举出一个「估计目标写得很清楚但试验仍失败」的反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么吸收型事件（如死亡）不能使用治疗策略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能判断一个具体的分析争议属于估计目标层还是估计量层。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出达格列净案例中申办方隐式采用的策略，与 EMA（2023）建议的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么「统计显著」不等于「回答了有意义的问题」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释因果定义排除了哪些混杂（观察时长、患者特征）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出第 1 章在全书中承担的功能（立题），以及第 2 章将提供什么（工具）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用自己的话解释「估计目标是一份合同的标的条款」这个类比，并指出类比的局限。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="02-estimands.html">第 2 章　估计目标、估计量与估计值</a> —— 把本章反复提到的「五要素」「五种策略」正式定义清楚，并用图 2.1 的四位受试者逐一演示。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>规划与工作流</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-estimands.html"><span>下一章</span>2 · 估计目标与估计量</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

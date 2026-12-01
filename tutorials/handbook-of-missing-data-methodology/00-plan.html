@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习规划与工作流 · 缺失数据方法论手册</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/mdm.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">缺失数据方法论手册<small>Handbook of Missing Data Methodology — Molenberghs et al. (CRC, 2015)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">开始 · 第 00 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#这本书是什么">这本书是什么</a><a class="toc-l3" href="#一句话">一句话</a><a class="toc-l3" href="#六个-part">六个 Part</a><a class="toc-l3" href="#这本书不是什么">这本书不是什么</a><a class="toc-l2" href="#统一符号表">统一符号表</a><a class="toc-l2" href="#25-讲编排">25 讲编排</a><a class="toc-l3" href="#交互演示-24-章地图">交互演示：24 章地图</a><a class="toc-l2" href="#四条学习路径">四条学习路径</a><a class="toc-l3" href="#交互演示-选一条路径">交互演示：选一条路径</a><a class="toc-l2" href="#页码系统">页码系统</a><a class="toc-l3" href="#印刷页-pdf-物理页-25">印刷页 = PDF 物理页 − 25</a><a class="toc-l3" href="#译本页码标记">译本页码标记</a><a class="toc-l3" href="#39-个译本-html-24-章">39 个译本 HTML ≠ 24 章</a><a class="toc-l3" href="#交互演示-译本文件定位器">交互演示：译本文件定位器</a><a class="toc-l2" href="#每讲固定骨架">每讲固定骨架</a><a class="toc-l2" href="#数据-代码与图表政策">数据、代码与图表政策</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">开始</div>
+      <h1>学习规划与工作流</h1>
+      <p class="subtitle">25 讲怎么排、六个 Part 与 24 章地图、印刷页 = PDF 物理页 − 25、39 个译本 HTML ≠ 24 章、符号不统一的应对、R/SAS/Stata 的取材规则</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出这本书的定位：编著型方法手册，24 章、6 个 Part、章章不同作者，不是单一作者教材。</li>
+<li>画出全书结构图：每个 Part 包含哪些章、各章大致主题与相互位置。</li>
+<li>解释为什么同一缺失机制在不同章会用不同语言（选择模型、模式混合、权重、伪似然）表达。</li>
+<li>使用本教程的统一符号表，把一章的记号翻译成另一章的记号。</li>
+<li>记住页码系统：<strong>印刷页 = PDF 物理页 − 25</strong>；译本 <code>p.N</code> 是 PDF 物理页，不是纸书页码。</li>
+<li>区分 39 个译本 HTML 的真实内容：8 前置 + 6 个 Part 分隔页 + 24 章 + 1 封底。</li>
+<li>理解「已译 n/n」只统计已有块，不等于整章覆盖。</li>
+<li>选择一条学习路径（完整、MI 主线、似然/贝叶斯、应用），并知道每条路径跳过什么。</li>
+<li>说清教程的三类数字：原书数值、教学构造、教学补充。</li>
+<li>说清代码政策：R 优先、实际运行、未装包时手写并标注、无 Stata/SAS。</li>
+<li>按固定骨架使用每一讲：目标、先修、正文、演示、案例、R 复算、练习、术语、易错点、问题记录、清单。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这本手册假定读者具备：</p>
+<ul>
+<li><strong>回归与广义线性模型</strong>：线性回归、logistic 回归、泊松回归、Cox 模型的基本写法与解释。</li>
+<li><strong>概率与统计基础</strong>：条件分布、期望、方差、似然、score 与 Fisher 信息。</li>
+<li><strong>矩阵代数</strong>：分块矩阵、逆、二次型、多元正态。</li>
+<li><strong>基础渐近理论</strong>：相合性、渐近正态、delta 方法、影响函数（第 8–10 章会大量使用；不熟时先读第 7 章的路线图）。</li>
+</ul>
+<p>不要求先读过多重填补专著。第 11–14 章会从 MI 的直观流程讲到 Rubin 规则与 FCS；若你已读过 Carpenter et al. (2023)，可以直接从第 11 章进入，把本书当作「同一问题的另一种视角」。</p>
+<p><strong>说明</strong>：本教程是 25 讲（00 + 24 章）。Part 分隔页不单独成讲；第 3、7、11、15、21 章是各 Part 的短概述，仍各占一讲，因为它们的「路线图 + 术语约定」对后续章节很重要。</p>
+<hr />
+<h2 id="这本书是什么">这本书是什么</h2>
+<h3 id="一句话">一句话</h3>
+<p><strong>同一份不完全数据，可以被写成选择模型、模式混合模型、共享参数模型、IPW、双稳健、伪似然、多重填补或贝叶斯模型；这本手册把这些语言并置，让读者看见它们各自的假定、识别条件与相互关系。</strong></p>
+<h3 id="六个-part">六个 Part</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Part</th>
+  <th>章</th>
+  <th>主题</th>
+  <th>共同问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 预备知识</td>
+  <td>1–2</td>
+  <td>缺失机制、模式、方法史与 ad hoc 方法</td>
+  <td>缺了什么？为什么缺？哪些老办法在什么条件下有偏？</td>
+</tr>
+<tr>
+  <td>2 似然与贝叶斯</td>
+  <td>3–6</td>
+  <td>选择/模式混合/共享参数、贝叶斯、联合建模</td>
+  <td>完整数据模型如何扩展到缺失数据？识别靠什么？</td>
+</tr>
+<tr>
+  <td>3 半参数</td>
+  <td>7–10</td>
+  <td>IPW、增强 IPW、双稳健、伪似然</td>
+  <td>能否少依赖分布假定？效率与稳健如何权衡？</td>
+</tr>
+<tr>
+  <td>4 多重填补</td>
+  <td>11–14</td>
+  <td>MI 引言、Rubin 规则、FCS、多水平 MI</td>
+  <td>如何从后验预测分布抽签并合并？</td>
+</tr>
+<tr>
+  <td>5 敏感性分析</td>
+  <td>15–20</td>
+  <td>似然、半参数、贝叶斯、MI、专家意见</td>
+  <td>MAR 可能错时，如何把偏离显式化？</td>
+</tr>
+<tr>
+  <td>6 专题</td>
+  <td>21–24</td>
+  <td>临床试验、抽样调查、模型诊断</td>
+  <td>这些方法在真实设计与数据里怎样落地？</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="这本书不是什么">这本书不是什么</h3>
+<ul>
+<li>不是软件手册：各章软件示例不统一，有的用 R，有的用 SAS/Stata，有的只给公式。</li>
+<li>不是单一作者的连贯教材：24 章作者不同，符号、术语、甚至「缺失机制」的表述都可能不同。</li>
+<li>不是多重填补专著：MI 只占第 4 部分（4 章）与第 19 章；大量篇幅在似然、半参数与敏感性分析。</li>
+<li>不是数据档案：原书不附受试者级数据文件。</li>
+</ul>
+<hr />
+<h2 id="统一符号表">统一符号表</h2>
+<p>编著型手册最大的阅读障碍是记号不统一。本教程统一采用下表；若某章原文用不同记号，会在该讲开头注明「本章记号」。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>记号</th>
+  <th>含义</th>
+  <th>常见别名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>\(Y\)</td>
+  <td>完整数据矩阵（\(n\times p\)）</td>
+  <td>完整数据、理想数据</td>
+</tr>
+<tr>
+  <td>\(Y_{obs},Y_{mis}\)</td>
+  <td>观测部分、缺失部分</td>
+  <td>\(Y_o,Y_m\)；\(Y^{(0)},Y^{(1)}\)</td>
+</tr>
+<tr>
+  <td>\(R\)</td>
+  <td>缺失指示矩阵，\(R_{ij}=1\) 表示观测</td>
+  <td>\(M\)（missingness indicator）、\(\Delta\)</td>
+</tr>
+<tr>
+  <td>\(X\)</td>
+  <td>完整协变量；\(Z\) 常用于暴露/处理</td>
+  <td>不同章会用 \(X\) 表示所有变量</td>
+</tr>
+<tr>
+  <td>\(\theta\)</td>
+  <td>完整数据模型参数</td>
+  <td>\(\beta,\Sigma,\Omega\) 是其分量</td>
+</tr>
+<tr>
+  <td>\(\psi\)</td>
+  <td>缺失机制模型参数</td>
+  <td>选择模型中的 \(\psi\)</td>
+</tr>
+<tr>
+  <td>\(\phi\)</td>
+  <td>模式混合模型中的额外参数</td>
+  <td>敏感性参数</td>
+</tr>
+<tr>
+  <td>\(\delta\)</td>
+  <td>敏感性参数/平移量</td>
+  <td>模式混合、MNAR 中的 \(\delta\)</td>
+</tr>
+<tr>
+  <td>\(\pi\)</td>
+  <td>倾向评分/观测概率</td>
+  <td>\(e(X)=P(Z=1\mid X)\)；缺失模型中的 \(\pi_i=P(R_i=1)\)</td>
+</tr>
+<tr>
+  <td>\(\gamma\)</td>
+  <td>信息缺失比例（FMI）或模型系数</td>
+  <td>需看上下文；本教程 FMI 用 \(\gamma\)，系数用 \(\beta\)</td>
+</tr>
+<tr>
+  <td>\(\mathrm{SE}\)</td>
+  <td>标准误</td>
+  <td>\(\widehat{\mathrm{SE}}\)</td>
+</tr>
+<tr>
+  <td>\(K\) 或 \(M\)</td>
+  <td>填补次数</td>
+  <td>原书不同章用 \(M\) 或 \(K\)；本教程统一用 \(K\)，引用原文时保留 \(M\)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三条约定</strong>：</p>
+<ol>
+<li><strong>缺失机制</strong>统一写 \(P(R\mid Y_{obs},Y_{mis};\psi)\)。MCAR 时该概率不依赖 \(Y\)；MAR 时只依赖 \(Y_{obs}\)；MNAR 时依赖 \(Y_{mis}\)。</li>
+<li><strong>可忽略性</strong>统一指「MAR + 参数 distinctness（\(\theta\) 与 \(\psi\) 无交叉）」。不同章可能省略 distinctness，本教程会明确。</li>
+<li><strong>估计目标</strong>统一用 \(\theta\) 或 \(\beta\) 的某个分量；敏感性分析改变的是缺失假定，不是估计目标。</li>
+</ol>
+<hr />
+<h2 id="25-讲编排">25 讲编排</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>讲次</th>
+  <th>内容</th>
+  <th>原书</th>
+  <th>印刷页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>00</td>
+  <td>学习规划与工作流</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>01</td>
+  <td>缺失数据：导论与统计预备知识</td>
+  <td>第 1 章</td>
+  <td>3–22</td>
+</tr>
+<tr>
+  <td>02</td>
+  <td>方法史与 ad hoc 方法评析</td>
+  <td>第 2 章</td>
+  <td>23–46</td>
+</tr>
+<tr>
+  <td>03</td>
+  <td>似然与贝叶斯方法：导论与概述</td>
+  <td>第 3 章</td>
+  <td>49–52</td>
+</tr>
+<tr>
+  <td>04</td>
+  <td>选择模型、模式混合模型与共享参数模型</td>
+  <td>第 4 章</td>
+  <td>53–90</td>
+</tr>
+<tr>
+  <td>05</td>
+  <td>不完全数据的贝叶斯方法</td>
+  <td>第 5 章</td>
+  <td>91–116</td>
+</tr>
+<tr>
+  <td>06</td>
+  <td>纵向数据与事件发生时间数据的联合建模</td>
+  <td>第 6 章</td>
+  <td>117–136</td>
+</tr>
+<tr>
+  <td>07</td>
+  <td>半参数方法：导论与概述</td>
+  <td>第 7 章</td>
+  <td>139–148</td>
+</tr>
+<tr>
+  <td>08</td>
+  <td>缺失数据方法：半参数视角</td>
+  <td>第 8 章</td>
+  <td>149–184</td>
+</tr>
+<tr>
+  <td>09</td>
+  <td>双重稳健方法</td>
+  <td>第 9 章</td>
+  <td>185–212</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>不完全数据的伪似然方法</td>
+  <td>第 10 章</td>
+  <td>213–232</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>多重填补：引言</td>
+  <td>第 11 章</td>
+  <td>235–238</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>多重填补：视角与历史概述</td>
+  <td>第 12 章</td>
+  <td>239–266</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>完全条件设定</td>
+  <td>第 13 章</td>
+  <td>267–294</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td>多水平多重填补</td>
+  <td>第 14 章</td>
+  <td>295–316</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>敏感性分析：导论与概述</td>
+  <td>第 15 章</td>
+  <td>319–324</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>敏感性分析的似然视角</td>
+  <td>第 16 章</td>
+  <td>325–378</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td>敏感性分析：半参数视角</td>
+  <td>第 17 章</td>
+  <td>379–404</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td>贝叶斯视角：评估对未观测数据假定的敏感性</td>
+  <td>第 18 章</td>
+  <td>405–434</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td>结合多重填补的敏感性分析</td>
+  <td>第 19 章</td>
+  <td>435–470</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>敏感性分析：专家意见的提炼与使用</td>
+  <td>第 20 章</td>
+  <td>471–490</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td>专题：导论与概述</td>
+  <td>第 21 章</td>
+  <td>493–498</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td>临床试验中的缺失数据</td>
+  <td>第 22 章</td>
+  <td>499–524</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td>抽样调查中的缺失数据</td>
+  <td>第 23 章</td>
+  <td>525–546</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td>模型诊断</td>
+  <td>第 24 章</td>
+  <td>547–564</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="交互演示-24-章地图">交互演示：24 章地图</h3>
+<p><div class="viz" data-viz id="viz-00-map">
+  <div class="viz-head">
+    <p class="viz-title">图 0.1　24 章与六个 Part 的地图</p>
+    <p class="viz-sub">教学构造。每个方块是一章，数字为章号，颜色为 Part；横轴位置按印刷页起点。选择一个 Part 高亮其章节。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v00-part">Part</label>
+        <select id="v00-part">
+          <option value="all">全部</option>
+          <option value="prelim">1 预备知识</option>
+          <option value="likelihood">2 似然与贝叶斯</option>
+          <option value="semiparam">3 半参数</option>
+          <option value="mi">4 多重填补</option>
+          <option value="sensitivity">5 敏感性分析</option>
+          <option value="special">6 专题</option>
+        </select>
+      </div>
+    </div>
+    <div id="v00-map" style="display:flex;flex-direction:column;gap:8px;margin:10px 0"></div>
+    <div class="viz-readout prose" id="v00-map-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Part 1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>Part 2</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>Part 3</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>Part 4</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>Part 5</span>
+      <span class="item"><span class="swatch" style="background:var(--series-6)"></span>Part 6</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v00-map");
+    if (!host) return;
+    var sel = document.getElementById("v00-part");
+    var read = document.getElementById("v00-map-readout");
+    var parts = {
+      prelim: { label: "第 1 部分 预备知识", color: "var(--series-1)", from: 1, to: 2 },
+      likelihood: { label: "第 2 部分 似然与贝叶斯", color: "var(--series-2)", from: 3, to: 6 },
+      semiparam: { label: "第 3 部分 半参数", color: "var(--series-3)", from: 7, to: 10 },
+      mi: { label: "第 4 部分 多重填补", color: "var(--series-4)", from: 11, to: 14 },
+      sensitivity: { label: "第 5 部分 敏感性分析", color: "var(--series-5)", from: 15, to: 20 },
+      special: { label: "第 6 部分 专题", color: "var(--series-6)", from: 21, to: 24 },
+    };
+    var ch = [
+      [1,"导论与预备",3],[2,"方法史与 ad hoc",23],[3,"似然/贝叶斯概述",49],[4,"三大模型族",53],
+      [5,"贝叶斯方法",91],[6,"联合建模",117],[7,"半参数概述",139],[8,"半参数视角",149],
+      [9,"双重稳健",185],[10,"伪似然",213],[11,"MI 引言",235],[12,"MI 视角与历史",239],
+      [13,"FCS",267],[14,"多水平 MI",295],[15,"敏感性概述",319],[16,"似然敏感性",325],
+      [17,"半参数敏感性",379],[18,"贝叶斯敏感性",405],[19,"MI 敏感性",435],[20,"专家意见",471],
+      [21,"专题概述",493],[22,"临床试验",499],[23,"抽样调查",525],[24,"模型诊断",547]
+    ];
+    function partOf(n) {
+      for (var k in parts) if (n >= parts[k].from && n <= parts[k].to) return k;
+      return "prelim";
+    }
+    function draw() {
+      var pick = sel.value;
+      host.innerHTML = "";
+      for (var k in parts) {
+        if (pick !== "all" && pick !== k) continue;
+        var p = parts[k];
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap";
+        var lab = document.createElement("div");
+        lab.style.cssText = "width:190px;font-size:.78rem;color:var(--ink-2)";
+        lab.textContent = p.label;
+        row.appendChild(lab);
+        for (var n = p.from; n <= p.to; n++) {
+          var item = ch[n-1];
+          var b = document.createElement("div");
+          b.style.cssText = "flex:1 1 86px;min-width:86px;border:1px solid var(--line);border-left:4px solid "+p.color+
+            ";border-radius:7px;padding:6px 7px;background:var(--surface-1)";
+          b.innerHTML = "<div style='font-weight:700;font-size:.8rem'>第 "+item[0]+" 章</div>"+
+            "<div style='font-size:.72rem;color:var(--ink-2);line-height:1.25'>"+item[1]+"</div>"+
+            "<div style='font-size:.68rem;color:var(--ink-3);margin-top:2px'>印刷 "+item[2]+"</div>";
+          row.appendChild(b);
+        }
+        host.appendChild(row);
+      }
+      if (pick === "all") {
+        read.innerHTML = "全书 24 章、印刷 3–564 页。第 1–2 章建立缺失机制与老方法的边界；第 3–6 章用似然/贝叶斯语言统一处理；第 7–10 章转向半参数与权重；第 11–14 章是多重填补；第 15–20 章把不可检验的假定显式化；第 21–24 章落到临床试验、调查与诊断。";
+      } else {
+        var p = parts[pick];
+        read.innerHTML = "<b>" + p.label + "</b>：第 " + p.from + "–" + p.to + " 章。读这一部分时先抓住它的“共同问题”，再看各章怎样用不同工具回答；不要一开始就纠缠记号差异。";
+      }
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li>六个 Part 的篇幅并不均衡：第 2 部分（4 章、约 84 页）与第 5 部分（6 章、约 172 页）最重；第 3、7、11、15、21 章是短概述。</li>
+<li>章号连续，但印刷页不是等距的：第 16 章（54 页）与第 3 章（4 页）体量差十倍。</li>
+<li>读的时候先定位「这一章属于哪个 Part、回答哪个共同问题」，再进入细节。</li>
+</ol>
+<hr />
+<h2 id="四条学习路径">四条学习路径</h2>
+<h3 id="交互演示-选一条路径">交互演示：选一条路径</h3>
+<p><div class="viz" data-viz id="viz-00-paths">
+  <div class="viz-head">
+    <p class="viz-title">图 0.2　四条学习路径</p>
+    <p class="viz-sub">教学构造。选择一条路径，看它包含哪些讲次、跳过哪些讲次。00 是所有路径的入口。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v00-path">路径</label>
+        <select id="v00-path">
+          <option value="full">完整路径（00–24）</option>
+          <option value="mi">MI 主线</option>
+          <option value="likelihood">似然/贝叶斯路径</option>
+          <option value="applied">应用路径</option>
+        </select>
+      </div>
+    </div>
+    <div id="v00-path-map" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div>
+    <div class="viz-readout prose" id="v00-path-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v00-path-map");
+    if (!host) return;
+    var sel = document.getElementById("v00-path");
+    var read = document.getElementById("v00-path-readout");
+    var paths = {
+      full: { label: "完整路径", list: Array.from({length:25}, function(_,i){return i;}), why: "按原书六个 Part 顺序读完全部 24 章。" },
+      mi: { label: "MI 主线", list: [0,1,2,11,12,13,14,19,24], why: "只读与多重填补直接相关的部分：缺失机制、方法史、MI 引言与 Rubin 规则、FCS、多水平 MI、MI 下的敏感性分析，最后以模型诊断收口。" },
+      likelihood: { label: "似然/贝叶斯路径", list: [0,1,2,3,4,5,6,15,16,18,24], why: "从缺失机制出发，走似然与贝叶斯路线：三大模型族、贝叶斯方法、联合建模、似然与贝叶斯敏感性分析。" },
+      applied: { label: "应用路径", list: [0,1,2,12,13,14,22,23,24], why: "面向应用：缺失机制与方法史、MI 的 Rubin 规则与 FCS、多水平 MI，再读临床试验、抽样调查与模型诊断三个专题。" },
+    };
+    function draw() {
+      var p = paths[sel.value];
+      host.innerHTML = "";
+      for (var i = 0; i < 25; i++) {
+        var on = p.list.indexOf(i) >= 0;
+        var b = document.createElement("div");
+        b.textContent = (i < 10 ? "0" : "") + i;
+        b.style.cssText = "padding:6px 9px;border-radius:7px;font-size:.8rem;border:1px solid var(--line);" +
+          (on ? "background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700" :
+                "background:var(--surface-2);color:var(--ink-3);opacity:.55");
+        host.appendChild(b);
+      }
+      var skipped = [];
+      for (var j = 0; j < 25; j++) if (p.list.indexOf(j) < 0) skipped.push((j<10?"0":"")+j);
+      read.innerHTML = "<b>" + p.label + "</b>（" + p.list.length + " 讲）：" + p.why +
+        (skipped.length ? " 跳过的讲次：" + skipped.join("、") + "。" : " 不跳过任何讲次。") +
+        " 路径只是建议；若某一讲正好是你需要的工具，直接插读即可。";
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<hr />
+<h2 id="页码系统">页码系统</h2>
+<h3 id="印刷页-pdf-物理页-25">印刷页 = PDF 物理页 − 25</h3>
+<p>已核对：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>锚点</th>
+  <th>印刷页</th>
+  <th>PDF 物理页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第 1 章首页</td>
+  <td>3</td>
+  <td>28</td>
+</tr>
+<tr>
+  <td>第 2 章首页</td>
+  <td>23</td>
+  <td>48</td>
+</tr>
+<tr>
+  <td>第 3 章首页</td>
+  <td>49</td>
+  <td>74</td>
+</tr>
+<tr>
+  <td>第 15 章首页</td>
+  <td>319</td>
+  <td>344</td>
+</tr>
+<tr>
+  <td>第 21 章首页</td>
+  <td>493</td>
+  <td>518</td>
+</tr>
+<tr>
+  <td>第 24 章首页</td>
+  <td>547</td>
+  <td>572</td>
+</tr>
+<tr>
+  <td>Part 1 分隔页</td>
+  <td>1</td>
+  <td>26</td>
+</tr>
+<tr>
+  <td>Part 6 分隔页</td>
+  <td>491</td>
+  <td>516</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="译本页码标记">译本页码标记</h3>
+<p>译本每个内容块带 <code>p.N</code> 锚点，<strong>N 是 PDF 物理页</strong>。译本元信息写的「原书第 350–403 页」也是物理页，对应第 16 章印刷 325–378。Part 分隔页的元信息给的是整个 Part 的物理页范围（如 Part 1 = 26–71），不是分隔页本身的页码。</p>
+<h3 id="39-个译本-html-24-章">39 个译本 HTML ≠ 24 章</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类别</th>
+  <th>数量</th>
+  <th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>前置</td>
+  <td>8</td>
+  <td>chapter01–08（封面、丛书页、出版书目、献词、目录、前言、编者、撰稿人）</td>
+</tr>
+<tr>
+  <td>Part 分隔页</td>
+  <td>6</td>
+  <td>chapter09/12/17/22/27/34</td>
+</tr>
+<tr>
+  <td>正文</td>
+  <td>24</td>
+  <td>chapter10、11、13–16、18–21、23–26、28–33、35–38</td>
+</tr>
+<tr>
+  <td>封底</td>
+  <td>1</td>
+  <td>chapter39</td>
+</tr>
+</tbody>
+</table></div>
+<p>「已译 n/n」只统计<strong>已有块</strong>，不等于整章覆盖。编著型手册的章节常有大段公式、表格或软件代码以图片形式存在；讲义仍逐节对照 PDF，缺页、缺公式、缺表记入 <code>progress.json</code>。</p>
+<h3 id="交互演示-译本文件定位器">交互演示：译本文件定位器</h3>
+<p><div class="viz" data-viz id="viz-00-locator">
+  <div class="viz-head">
+    <p class="viz-title">图 0.3　39 个译本文件定位器</p>
+    <p class="viz-sub">教学构造。拖动滑块或点击格子，查看每个译本 HTML 的真实内容；颜色区分前置、Part 分隔页、正文与封底。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v00-file">译本文件序号 <output id="v00-file-out">10</output></label>
+        <input type="range" id="v00-file" min="1" max="39" step="1" value="10">
+      </div>
+    </div>
+    <div id="v00-loc-grid" style="display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:10px 0"></div>
+    <div class="viz-readout prose" id="v00-loc-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>前置/封底</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>Part 分隔页</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>正文</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var grid = document.getElementById("v00-loc-grid");
+    if (!grid) return;
+    var slider = document.getElementById("v00-file");
+    var out = document.getElementById("v00-file-out");
+    var read = document.getElementById("v00-loc-readout");
+    var files = [
+      [1,"封面","front","—","—"],[2,"丛书页","front","—","—"],[3,"出版书目","front","—","—"],
+      [4,"献词","front","—","—"],[5,"目录","front","—","—"],[6,"前言","front","—","—"],
+      [7,"编者","front","—","—"],[8,"撰稿人","front","—","—"],
+      [9,"Part 1 分隔页","part","1","—"],[10,"第 1 章 导论与预备","chapter","3","01"],
+      [11,"第 2 章 方法史与 ad hoc","chapter","23","02"],[12,"Part 2 分隔页","part","47","—"],
+      [13,"第 3 章 似然/贝叶斯概述","chapter","49","03"],[14,"第 4 章 三大模型族","chapter","53","04"],
+      [15,"第 5 章 贝叶斯方法","chapter","91","05"],[16,"第 6 章 联合建模","chapter","117","06"],
+      [17,"Part 3 分隔页","part","137","—"],[18,"第 7 章 半参数概述","chapter","139","07"],
+      [19,"第 8 章 半参数视角","chapter","149","08"],[20,"第 9 章 双稳健","chapter","185","09"],
+      [21,"第 10 章 伪似然","chapter","213","10"],[22,"Part 4 分隔页","part","233","—"],
+      [23,"第 11 章 MI 引言","chapter","235","11"],[24,"第 12 章 MI 视角与历史","chapter","239","12"],
+      [25,"第 13 章 FCS","chapter","267","13"],[26,"第 14 章 多水平 MI","chapter","295","14"],
+      [27,"Part 5 分隔页","part","317","—"],[28,"第 15 章 敏感性概述","chapter","319","15"],
+      [29,"第 16 章 似然敏感性","chapter","325","16"],[30,"第 17 章 半参数敏感性","chapter","379","17"],
+      [31,"第 18 章 贝叶斯敏感性","chapter","405","18"],[32,"第 19 章 MI 敏感性","chapter","435","19"],
+      [33,"第 20 章 专家意见","chapter","471","20"],[34,"Part 6 分隔页","part","491","—"],
+      [35,"第 21 章 专题概述","chapter","493","21"],[36,"第 22 章 临床试验","chapter","499","22"],
+      [37,"第 23 章 抽样调查","chapter","525","23"],[38,"第 24 章 模型诊断","chapter","547","24"],
+      [39,"封底","front","—","—"]
+    ];
+    var color = { front: "var(--ink-3)", part: "var(--series-4)", chapter: "var(--series-1)" };
+    function draw() {
+      var idx = +slider.value;
+      out.textContent = idx;
+      grid.innerHTML = "";
+      for (var i = 0; i < files.length; i++) {
+        var f = files[i];
+        var b = document.createElement("div");
+        b.textContent = f[0];
+        b.title = f[1];
+        b.style.cssText = "text-align:center;padding:5px 0;border-radius:5px;font-size:.7rem;cursor:pointer;border:1px solid var(--line);" +
+          "background:" + (color[f[2]] || "var(--ink-3)") + ";color:#fff;opacity:" + (f[0] === idx ? "1" : ".42") +
+          (f[0] === idx ? ";outline:2px solid var(--ink);outline-offset:1px" : "");
+        (function (n) { b.addEventListener("click", function () { slider.value = n; draw(); }); })(f[0]);
+        grid.appendChild(b);
+      }
+      var f = files[idx - 1];
+      var kind = f[2] === "chapter" ? "正文" : (f[2] === "part" ? "Part 分隔页" : "前置/封底");
+      read.innerHTML = "<b>chapter" + (idx < 10 ? "0" : "") + idx + ".html</b>：" + f[1] +
+        "；类型 " + kind + "；印刷页 " + f[3] +
+        (f[4] !== "—" ? "；对应第 " + f[4] + " 讲。" : "；不单独成讲。") +
+        " 记住：文件编号不是章号，正文只有 24 章。";
+    }
+    slider.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<hr />
+<h2 id="每讲固定骨架">每讲固定骨架</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>板块</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>学习目标</td>
+  <td>8–12 条，动词开头，可检验</td>
+</tr>
+<tr>
+  <td>先修检查</td>
+  <td>前置概念 + 在第几讲；缺先修时给简短补充</td>
+</tr>
+<tr>
+  <td>按节讲解</td>
+  <td>按原书小节；公式给来源、符号、条件、失效情形</td>
+</tr>
+<tr>
+  <td>教学补充</td>
+  <td>原书没有的解释、跨章对照、统一符号</td>
+</tr>
+<tr>
+  <td>交互演示</td>
+  <td>2–3 张；每张对应一个「不动手就建立不了直觉」的概念</td>
+</tr>
+<tr>
+  <td>案例</td>
+  <td>用本章方法走一遍完整数据；教学构造要标注</td>
+</tr>
+<tr>
+  <td>R 复算</td>
+  <td>实际运行输出原样贴入；未装包/未执行要说明</td>
+</tr>
+<tr>
+  <td>练习</td>
+  <td>10 道，答案折叠；至少一题问边界或反例</td>
+</tr>
+<tr>
+  <td>英汉术语</td>
+  <td>中文、English、说明</td>
+</tr>
+<tr>
+  <td>易错点</td>
+  <td>每条说清「错在哪、为什么、正确做法」</td>
+</tr>
+<tr>
+  <td>原书问题记录</td>
+  <td>译本缺页、公式乱码、数字可疑、前后不一致</td>
+</tr>
+<tr>
+  <td>复习清单</td>
+  <td>20–25 项可自检问题</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么读编著型手册</strong>：每讲开头先看「本章作者与视角」（若有），再看「本章在 Part 中的位置」，最后进入公式。遇到与前一讲不同的记号，先在本讲开头找「记号对照」，不要硬套前一讲的符号。</p>
+<hr />
+<h2 id="数据-代码与图表政策">数据、代码与图表政策</h2>
+<ul>
+<li><strong>数据</strong>：原书不附受试者级数据。教程模拟数据一律标「教学构造，非原书数据」；引用原书数字时注明印刷页。</li>
+<li><strong>代码</strong>：能实跑的 R 代码放 <code>code/chapter-NN.R</code>，输出原样贴入。没有安装的包（<code>sandwich</code>、<code>survey</code>、<code>geepack</code>）用 base R 手写并标注。没有 Stata/SAS，相关命令只转录、不假装执行。</li>
+<li><strong>图表</strong>：不复制原书图。每讲自绘 2–3 张交互图，标「原书图 X.Y 的重新绘制」或「教学构造」。图标题与副标题用纯文本（KaTeX 只在读数栏渲染），避免公式在 SVG 里排版错位。</li>
+<li><strong>进度</strong>：只生成资料时 <code>status = material_ready</code>；<code>studied_on</code>、<code>mastery_evidence</code> 等用户实际作答后再填。</li>
+</ul>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 0.1　书的结构</div>
+<p>不看笔记，写出六个 Part 的名称与各自包含的章号。哪两个 Part 篇幅最重？</p>
+<details><summary>展开答案</summary>
+<div><p>1 预备知识（1–2）；2 似然与贝叶斯（3–6）；3 半参数（7–10）；4 多重填补（11–14）；5 敏感性分析（15–20）；6 专题（21–24）。第 2 部分约 84 页、第 5 部分约 172 页，是最重的两个；第 4 部分虽只有 4 章，但第 12–14 章都是长章。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.2　页码换算</div>
+<p>译本某块标 <code>p.344</code>，对应哪一印刷页？哪一章？若某章从印刷 435 开始，PDF 物理页是多少？</p>
+<details><summary>展开答案</summary>
+<div><p><code>p.344</code> 是 PDF 物理页，印刷页 = 344 − 25 = 319，是第 15 章首页。印刷 435 对应 PDF 435 + 25 = 460，是第 19 章首页。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.3　39 个文件</div>
+<p>chapter17.html、chapter30.html、chapter39.html 各是什么？为什么不能按文件编号推章号？</p>
+<details><summary>展开答案</summary>
+<div><p>chapter17 是第 3 部分分隔页；chapter30 是第 17 章（敏感性分析的半参数视角）；chapter39 是封底。文件编号包含 8 个前置、6 个 Part 分隔页与 1 个封底，正文只占 24 个文件，且中间夹着分隔页，所以编号与章号不对应。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.4　三种数字</div>
+<p>教程里的数字分哪三类？各举一个本讲出现的例子。</p>
+<details><summary>展开答案</summary>
+<div><p>原书数值（如第 16 章印刷 325–378 的页码范围，按 PDF 复核）；教学构造（图 0.1–0.3 的地图与路径，不是原书图）；教学补充（统一符号表、四条学习路径，原书没有）。模拟数据不可引用为证据。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.5　符号翻译</div>
+<p>某章用 \(M\) 表示缺失指示，另一章用 \(R\)；某章用 \(Y_m\)，另一章用 \(Y_{mis}\)。本教程统一成什么？若原文公式写 \(P(M\mid Y_o,Y_m)\)，译成统一记号是什么？</p>
+<details><summary>展开答案</summary>
+<div><p>统一为 \(R\)（缺失指示）与 \(Y_{mis}\)（缺失部分）；观测部分 \(Y_{obs}\)。原文 \(P(M\mid Y_o,Y_m)\) 译成 \(P(R\mid Y_{obs},Y_{mis})\)。引用原文时保留原记号，但在本讲开头给出对照。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.6　路径选择</div>
+<p>你主要做临床试验的缺失结局分析，已熟悉回归与生存分析，但没系统学过半参数理论。选哪条路径？还需要补读哪些讲？</p>
+<details><summary>展开答案</summary>
+<div><p>应用路径（00、01、02、12、13、14、22、23、24）最贴近；但临床试验章节（22）会用到敏感性分析与估计目标，建议补读 15、19；若遇到 IPW/双稳健，再补 8–9。不要因为「路径」跳过第 1–2 章的机制与方法史，它们是后面所有章的公共语言。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.7　为什么符号不统一</div>
+<p>编著型手册为什么容易出现符号不统一？这对读者有什么实际影响？给出两条应对策略。</p>
+<details><summary>展开答案</summary>
+<div><p>各章作者不同、写作年代不同、所属子领域不同（似然、因果推断、调查抽样），同一概念会有不同记号与术语。实际影响是公式无法直接对比、跨章引用易误解。应对：① 用本讲统一符号表做翻译；② 每讲开头先读「本章记号与视角」，再进入公式；③ 把同一估计量在不同章的实现并列成表（教程的教学补充会做）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.8　原书数值与教学构造</div>
+<p>为什么教程要严格区分「原书数值」与「教学构造」？如果一张图标了「教学构造」，能不能用它支持「某方法在真实数据上有效」的结论？</p>
+<details><summary>展开答案</summary>
+<div><p>原书数值是作者根据真实研究或模拟报告的结果，教学构造是教程为了建立直觉而设定的数据/参数，二者证据等级不同。教学构造的图只能说明方法的逻辑或数量级，不能作为真实数据上有效性的证据；引用时必须回到原书页码或原始论文。这也是学术诚实的一部分。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.9　未装包怎么办</div>
+<p>本讲说 `sandwich`、`survey`、`geepack` 未安装。若某章需要三明治方差，正确做法是什么？</p>
+<details><summary>展开答案</summary>
+<div><p>用 base R 手写三明治方差 \(A^{-1}B A^{-1}\)（或按该章公式实现），在代码与讲义中标注「教学实现，不是原书代码」；不要伪造 `sandwich` 的输出，也不要声称运行了未安装的包。若手写实现与书上的数值有差异，如实报告差异与可能原因。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 0.10　读一章的顺序</div>
+<p>拿到第 16 章（54 页），你会按什么顺序读？为什么不能从第一个公式开始？</p>
+<details><summary>展开答案</summary>
+<div><p>先读章首摘要/引言，定位它属于第 5 部分、回答「似然视角下的敏感性分析」；再读小节标题与路线图，建立结构；然后读定义、主定理与例子；最后回看公式推导与软件细节。直接从第一个公式开始会失去「为什么需要这个公式」的线索，也容易把敏感性参数与估计目标混淆。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺失机制</td>
+  <td>missingness mechanism</td>
+  <td>\(P(R\mid Y_{obs},Y_{mis})\)</td>
+</tr>
+<tr>
+  <td>完全随机缺失</td>
+  <td>missing completely at random (MCAR)</td>
+  <td>缺失不依赖任何 \(Y\)</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>missing at random (MAR)</td>
+  <td>缺失只依赖 \(Y_{obs}\)</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>missing not at random (MNAR)</td>
+  <td>缺失依赖 \(Y_{mis}\)</td>
+</tr>
+<tr>
+  <td>可忽略性</td>
+  <td>ignorability</td>
+  <td>MAR + 参数 distinctness</td>
+</tr>
+<tr>
+  <td>缺失模式</td>
+  <td>missingness pattern</td>
+  <td>哪些变量在哪些行缺失</td>
+</tr>
+<tr>
+  <td>选择模型</td>
+  <td>selection model</td>
+  <td>联合分解为 \(f(Y)f(R\mid Y)\)</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model</td>
+  <td>按缺失模式分层建模</td>
+</tr>
+<tr>
+  <td>共享参数模型</td>
+  <td>shared-parameter model</td>
+  <td>用随机效应连接数据与缺失</td>
+</tr>
+<tr>
+  <td>完全记录分析</td>
+  <td>complete-case analysis</td>
+  <td>只分析完整行</td>
+</tr>
+<tr>
+  <td>可用记录分析</td>
+  <td>available-case analysis</td>
+  <td>每个变量用其可得值</td>
+</tr>
+<tr>
+  <td>逆概率加权</td>
+  <td>inverse probability weighting (IPW)</td>
+  <td>用 \(1/\pi_i\) 加权</td>
+</tr>
+<tr>
+  <td>双稳健</td>
+  <td>doubly robust</td>
+  <td>两个模型之一正确即相合</td>
+</tr>
+<tr>
+  <td>伪似然</td>
+  <td>pseudo-likelihood</td>
+  <td>用成对/低维似然替代全似然</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>multiple imputation (MI)</td>
+  <td>抽 \(K\) 组缺失值并合并</td>
+</tr>
+<tr>
+  <td>完全条件设定</td>
+  <td>fully conditional specification (FCS)</td>
+  <td>逐变量条件模型</td>
+</tr>
+<tr>
+  <td>Rubin 规则</td>
+  <td>Rubin's rules</td>
+  <td>合并点估计与方差</td>
+</tr>
+<tr>
+  <td>信息缺失比例</td>
+  <td>fraction of missing information (FMI)</td>
+  <td>缺失信息占比</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>sensitivity analysis</td>
+  <td>改变缺失假定看结论</td>
+</tr>
+<tr>
+  <td>专家意见提炼</td>
+  <td>expert elicitation</td>
+  <td>把专家判断转成先验/参数</td>
+</tr>
+<tr>
+  <td>临床试验</td>
+  <td>clinical trial</td>
+  <td>第 22 章专题</td>
+</tr>
+<tr>
+  <td>抽样调查</td>
+  <td>sample survey</td>
+  <td>第 23 章专题</td>
+</tr>
+<tr>
+  <td>模型诊断</td>
+  <td>model diagnostics</td>
+  <td>第 24 章专题</td>
+</tr>
+<tr>
+  <td>估计目标</td>
+  <td>estimand</td>
+  <td>要估计的量</td>
+</tr>
+<tr>
+  <td>相合性</td>
+  <td>consistency</td>
+  <td>大样本收敛到真值</td>
+</tr>
+<tr>
+  <td>影响函数</td>
+  <td>influence function</td>
+  <td>渐近方差的工具</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把文件编号当章号</strong>：chapter17 是 Part 分隔页，不是第 17 章；正文只有 24 章。</li>
+<li><strong>把译本「已译 n/n」当整章覆盖</strong>：它只统计已有块；公式、表格、代码可能缺失。</li>
+<li><strong>把译本「原书第 X–Y 页」当印刷页</strong>：它是 PDF 物理页，要减 25。</li>
+<li><strong>把 Part 分隔页的页码范围当分隔页本身</strong>：它给的是整个 Part 的范围。</li>
+<li><strong>假设全书符号统一</strong>：编著型手册各章记号不同，必须逐讲对照。</li>
+<li><strong>把「可忽略性」等同于 MAR</strong>：还需要参数 distinctness；不同章可能省略，读时要看清。</li>
+<li><strong>把教学构造当原书证据</strong>：教学图只能建立直觉，不能支撑真实数据结论。</li>
+<li><strong>没装包却写「运行结果」</strong>：必须手写并标注，或明确写「未执行」。</li>
+<li><strong>跳过第 1–2 章直接读 MI</strong>：缺失机制与方法史是后面所有章的公共语言。</li>
+<li><strong>把敏感性分析当作「换一个模型再跑」</strong>：它改变的是缺失假定，估计目标应保持不变。</li>
+</ul>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>译本 chapter30（第 17 章）标题未译</strong>，仍作英文 “Chapter 17 Sensitivity Analysis: A Semi-Parametric Perspective”；本教程按 PDF 补译为「敏感性分析：半参数视角」。</li>
+<li><strong>译本第 11 章标题只作「引言」</strong>，未标明是「多重填补」的引言；本教程按 Part 4 与 PDF 补全为「多重填补：引言」。</li>
+<li><strong>译本元信息把 PDF 物理页写成「原书第 X–Y 页」</strong>，与纸书印刷页相差 25；本教程统一换算。</li>
+<li><strong>Part 分隔页的元信息给的是整个 Part 的物理页范围</strong>（如 Part 1 = 26–71），不是分隔页本身的页码；直接引用会误以为 Part 1 有 46 页。</li>
+<li><strong>39 个 HTML 中有 8 个前置、6 个 Part 分隔页、1 个封底</strong>，正文只占 24 个；按文件数推章数会多出 15。</li>
+<li><strong>原书不附受试者级数据</strong>；各章示例多引用已发表研究，教程无法逐例复现原始数据，只能复算公式或做教学模拟。</li>
+<li><strong>各章软件不统一</strong>：有的章给 R，有的给 SAS/Stata，有的只给公式；本机无 Stata/SAS，相关命令不假装执行。</li>
+<li><strong>各章符号不统一</strong>：\(R\) 与 \(M\)、\(Y_m\) 与 \(Y_{mis}\)、\(K\) 与 \(M\) 混用；本教程在第 00 讲统一，并在各讲开头注明本章记号。</li>
+</ol>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出这本书的定位：编著型手册、24 章、6 个 Part。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出六个 Part 的名称与章号范围。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出哪两个 Part 篇幅最重、哪几章是短概述。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么同一缺失机制在不同章用不同语言表达。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能默写统一符号表的核心记号（\(Y_{obs},Y_{mis},R,\theta,\psi,\delta,\pi\)）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分 MCAR、MAR、MNAR 与可忽略性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能换算印刷页与 PDF 物理页（−25）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 39 个译本 HTML 的构成。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释「已译 n/n」的边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出四条学习路径及各自跳过的讲次。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出教程三类数字的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出代码政策（R 优先、实跑、未装包手写、无 Stata/SAS）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出每讲固定骨架的板块顺序。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么不能从第一个公式开始读长章。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明编著型手册符号不统一的原因与应对。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出第 1–2 章在全书中的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出第 11–14 章与第 15–20 章的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出第 21–24 章三个专题的主题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释教学构造为什么不能作为真实数据证据。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出三明治方差未装包时的正确做法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 <code>chapter17.html</code>、<code>chapter30.html</code>、<code>chapter39.html</code> 各是什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 Part 分隔页元信息为什么容易误读。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能为自己的研究选一条路径并说明补读计划。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="01-missing-data-introduction.html">缺失数据：导论与统计预备知识</a> —— 从缺失机制的定义、缺失模式与可忽略性开始，建立全书共同的语言。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="01-missing-data-introduction.html"><span>下一章</span>1 · 导论与预备</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Geert Molenberghs、Garrett Fitzmaurice、Michael G. Kenward、
+      Anastasios Tsiatis、Geert Verbeke 编，
+      <em>Handbook of Missing Data Methodology</em>
+      （Chapman &amp; Hall/CRC，Handbooks of Modern Statistical Methods，2015；
+      ISBN-13 978-1-4398-5462-4）编写。中文讲解、交互图与练习为教学增补。
+      原书是编著型方法手册：24 章、6 个 Part，各章作者不同，符号与术语不完全统一；
+      教程把<strong>作者观点、推导条件与教学补充</strong>分开标注。
+      原书各章示例多来自已发表研究，不带受试者级数据；模拟数据除注明外均为教学构造，
+      不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

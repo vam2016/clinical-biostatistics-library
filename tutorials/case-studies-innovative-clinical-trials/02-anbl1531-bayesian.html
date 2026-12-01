@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章　ANBL1531：COG 运用贝叶斯方法的经验 · 创新临床试验案例</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cases.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CS</span>
+    <span class="brand-text">创新临床试验案例<small>Case Studies in Innovative Clinical Trials — Broglio · Yu (eds., 2024)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">总览与贝叶斯自适应 · 第 02 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#2-1-背景-一个试验-五个组-三个问题">2.1　背景：一个试验，五个组，三个问题</a><a class="toc-l2" href="#2-2-设计概览-延迟随机化与-efs">2.2　设计概览：延迟随机化与 EFS</a><a class="toc-l3" href="#2-2-1-延迟随机化">2.2.1　延迟随机化</a><a class="toc-l3" href="#2-2-2-终点-比较与样本量">2.2.2　终点、比较与样本量</a><a class="toc-l2" href="#2-3-gamma-指数模型与预测概率">2.3　Gamma-指数模型与预测概率</a><a class="toc-l3" href="#2-3-1-为什么用分段指数">2.3.1　为什么用分段指数</a><a class="toc-l3" href="#2-3-2-先验参数与一个必须说清的参数化问题">2.3.2　先验参数与一个必须说清的参数化问题</a><a class="toc-l3" href="#2-3-3-由-efs-锚点反推风险率">2.3.3　由 EFS 锚点反推风险率</a><a class="toc-l2" href="#2-4-原始设计-三个自适应要素">2.4　原始设计：三个自适应要素</a><a class="toc-l3" href="#2-4-1-初始分配与自适应比例">2.4.1　初始分配与自适应比例</a><a class="toc-l3" href="#2-4-2-期中决策规则-原始版">2.4.2　期中决策规则（原始版）</a><a class="toc-l3" href="#2-4-3-最终分析仍是频率学派">2.4.3　最终分析仍是频率学派</a><a class="toc-l2" href="#2-5-审评与修订-删掉自适应随机化">2.5　审评与修订：删掉自适应随机化</a><a class="toc-l3" href="#2-5-1-为什么删">2.5.1　为什么删</a><a class="toc-l3" href="#2-5-2-事件门槛-40-50-30">2.5.2　事件门槛：40% → 50% → 30%</a><a class="toc-l3" href="#2-5-3-c-组-从-比较-到-估计">2.5.3　C 组：从「比较」到「估计」</a><a class="toc-l3" href="#2-5-4-dsmc-与运行特性">2.5.4　DSMC 与运行特性</a><a class="toc-l2" href="#2-6-table-2-1-怎么读">2.6　Table 2.1 怎么读</a><a class="toc-l3" href="#2-6-1-原假设-hr-1-0">2.6.1　原假设（HR=1.0）</a><a class="toc-l3" href="#2-6-2-hr-0-6">2.6.2　HR=0.6</a><a class="toc-l3" href="#2-6-3-样本量分布">2.6.3　样本量分布</a><a class="toc-l3" href="#2-6-4-成功概率的含义">2.6.4　成功概率的含义</a><a class="toc-l2" href="#2-7-讨论-三条教训">2.7　讨论：三条教训</a><a class="toc-l3" href="#2-7-1-罕见病需要创新-但监管经验是瓶颈">2.7.1　罕见病需要创新，但监管经验是瓶颈</a><a class="toc-l3" href="#2-7-2-许多修订来自成组序贯的惯例">2.7.2　许多修订来自成组序贯的惯例</a><a class="toc-l3" href="#2-7-3-预测概率-vs-条件效能">2.7.3　预测概率 vs 条件效能</a><a class="toc-l3" href="#2-7-4-模拟与敏感性分析是-证据">2.7.4　模拟与敏感性分析是「证据」</a><a class="toc-l3" href="#2-7-5-审评冲突与协调">2.7.5　审评冲突与协调</a><a class="toc-l2" href="#教学补充-预测概率的直观算法">教学补充：预测概率的直观算法</a><a class="toc-l3" href="#图-2-1-anbl0532-的-efs-锚点与-hr-情景">图 2.1　ANBL0532 的 EFS 锚点与 HR 情景</a><a class="toc-l3" href="#图-2-2-预测概率与-5-90-阈值">图 2.2　预测概率与 5%/90% 阈值</a><a class="toc-l2" href="#案例复盘-anbl1531-的设计时间线">案例复盘：ANBL1531 的设计时间线</a><a class="toc-l2" href="#教学补充-为什么-贝叶斯期中-频率学派终检-能控制-i-类错误">教学补充：为什么「贝叶斯期中 + 频率学派终检」能控制 I 类错误</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">总览与贝叶斯自适应</div>
+      <h1>第 2 章　ANBL1531：COG 运用贝叶斯方法的经验</h1>
+      <p class="subtitle">ANBL1531 五臂伞式 Ⅲ 期：贝叶斯预测概率做期中监测与删臂；先验选择、模拟校准与 COG 的实施教训</p>
+    </div>
+
+    <blockquote>
+<p>这是全书第一个完整案例，也是一个<strong>设计被监管审评反复修改</strong>的案例。ANBL1531 一开始想做自适应随机化、组剔除与提前停止；最后保留下来的是固定随机化、事件数门槛和贝叶斯期中监测。读懂「删掉了什么、为什么删、删掉之后代价是什么」，比记住 Gamma 先验的两个数字更重要。</p>
+<p>作者：Arlene Naranjo、Rochelle Bagatell、Emily G. Greengard、Steven G. DuBois（印刷 19–27）。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>说出 ANBL1531 的五个治疗组、两组非随机分配与三组随机分配的对象；</li>
+<li>说出主要终点 EFS 的定义、主要比较 B vs A 与次要比较 C vs B 的目标；</li>
+<li>解释延迟随机化与中心判定 MIBG/ALK 状态的作用；</li>
+<li>说出 Gamma-指数模型的分段方式、先验参数与 2/4/6 年 EFS 锚点；</li>
+<li>解释贝叶斯预测概率与条件检验效能的关键区别；</li>
+<li>说出原始设计的三个自适应要素与期中分析时点；</li>
+<li>说出 5%/90% 两个决策阈值分别触发什么动作；</li>
+<li>说出审评后为何删掉自适应随机化，以及改用固定 1:1:½ 的代价；</li>
+<li>说出 30%/40%/50% 三个事件门槛分别对应哪条组剔除规则；</li>
+<li>解释 C 组目标从「比较」改为「估计」的原因与监管含义；</li>
+<li>能读 Table 2.1：原假设下的无效停止概率、HR=0.6 的成功概率、样本量分布；</li>
+<li>说出「贝叶斯期中监测 + 频率学派最终分析」这种混合结构的有效性来源与解释难点；</li>
+<li>说出本案例关于监管沟通、模拟证据与罕见病试验设计的三条教训。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>一句话回顾</th>
+  <th>本讲用在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>风险比 HR</td>
+  <td>治疗组相对对照组的瞬时风险比；HR&lt;1 表示治疗获益</td>
+  <td>B vs A 的优效性、C vs B 的非劣效/估计</td>
+</tr>
+<tr>
+  <td>EFS</td>
+  <td>从随机化到复发、进展、第二恶性肿瘤或死亡的时间</td>
+  <td>主要终点</td>
+</tr>
+<tr>
+  <td>分段指数模型</td>
+  <td>在不同时间段假定恒定风险率，段与段之间独立</td>
+  <td>Gamma-指数模型</td>
+</tr>
+<tr>
+  <td>Gamma 分布</td>
+  <td>正的连续分布，常用于风险率或精度的先验</td>
+  <td>两个分段风险率的先验</td>
+</tr>
+<tr>
+  <td>预测概率</td>
+  <td>给定当前数据与先验，预测未来试验达到成功标准的概率</td>
+  <td>期中监测的核心量</td>
+</tr>
+<tr>
+  <td>条件检验效能</td>
+  <td>固定当前效应估计，只对未来数据积分</td>
+  <td>与预测概率对比</td>
+</tr>
+<tr>
+  <td>组剔除</td>
+  <td>期中把表现不佳的试验组去掉，后续不再随机分配</td>
+  <td>原始设计与最终设计</td>
+</tr>
+<tr>
+  <td>自适应随机化</td>
+  <td>按期中结果改变各组分配比例</td>
+  <td>原始设计，后被删除</td>
+</tr>
+<tr>
+  <td>操作偏倚</td>
+  <td>期中信息影响执行行为而引入的偏倚</td>
+  <td>数据保密与 DSMC</td>
+</tr>
+<tr>
+  <td>I 类错误</td>
+  <td>原假设为真时错误拒绝的概率</td>
+  <td>最终 log-rank 检验的单侧 alpha</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-1-背景-一个试验-五个组-三个问题">2.1　背景：一个试验，五个组，三个问题</h2>
+<p>ANBL1531 是 COG 开展的多臂<strong>伞式</strong> Ⅲ 期试验，对象是新诊断的高危神经母细胞瘤患儿（印刷 19）。它要在同一个试验里同时回答三个问题：</p>
+<ol>
+<li>在诱导阶段加 <strong>MIBG</strong>（$^{131}$I-metaiodobenzylguanidine）能否改善结局？</li>
+<li>加 <strong>ALK 通路抑制剂</strong>能否改善结局？</li>
+<li>在巩固阶段用 <strong>Bu/Mel 单次移植</strong>替代序贯（tandem）移植，结局如何？</li>
+</ol>
+<p>五个治疗组的分工是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>对象</th>
+  <th>分配方式</th>
+  <th>治疗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>A</strong></td>
+  <td>MIBG 亲和、ALK 野生型</td>
+  <td>随机</td>
+  <td>现行 COG 高危方案（含序贯移植）——对照</td>
+</tr>
+<tr>
+  <td><strong>B</strong></td>
+  <td>MIBG 亲和、ALK 野生型</td>
+  <td>随机</td>
+  <td>现行 COG 方案 + 第 3 个诱导周期后一个 MIBG 疗程</td>
+</tr>
+<tr>
+  <td><strong>C</strong></td>
+  <td>MIBG 亲和、ALK 野生型</td>
+  <td>随机</td>
+  <td>同 B，但巩固阶段用 Bu/Mel 单次移植替代序贯移植</td>
+</tr>
+<tr>
+  <td><strong>D</strong></td>
+  <td>MIBG 非亲和、ALK 野生型</td>
+  <td>非随机</td>
+  <td>标准 COG 高危治疗</td>
+</tr>
+<tr>
+  <td><strong>E</strong></td>
+  <td>ALK 异常</td>
+  <td>非随机</td>
+  <td>标准 COG 高危治疗 + ALK 抑制剂</td>
+</tr>
+</tbody>
+</table></div>
+<p>本章只聚焦 A、B、C 三个随机组。D、E 两组的非随机分配是「按生物学状态直接给相应治疗」，不参与本章的贝叶斯比较。</p>
+<p><strong>为什么用贝叶斯？</strong> 作者给了两个动机：儿童肿瘤试验的患者少；希望在一个试验里尽可能高效地回答多个问题（印刷 19）。这两个动机听起来很合理，但后面会看到，<strong>「高效」与「监管可解释」并不自动一致</strong>。</p>
+<h2 id="2-2-设计概览-延迟随机化与-efs">2.2　设计概览：延迟随机化与 EFS</h2>
+<h3 id="2-2-1-延迟随机化">2.2.1　延迟随机化</h3>
+<p>入组后，患者先接受<strong>一个周期</strong>的诱导化疗，同时等待中心实验室统一判定 MIBG 亲和性与 ALK 状态（印刷 20）。判定完成后：</p>
+<ul>
+<li>MIBG 非亲和、ALK 野生型 → D 组（非随机）；</li>
+<li>ALK 异常 → E 组（非随机）；</li>
+<li>MIBG 亲和、ALK 野生型 → A/B/C 随机。</li>
+</ul>
+<p>这个「延迟」不是拖延，而是<strong>用生物学状态做分层</strong>：如果一入组就随机，等 MIBG/ALK 结果回来再调整，会造成分配与状态不匹配；延迟一个周期可以把状态判定放在随机之前，同时不耽误诱导治疗。</p>
+<h3 id="2-2-2-终点-比较与样本量">2.2.2　终点、比较与样本量</h3>
+<p>主要终点是 <strong>EFS</strong>：从随机化到首次疾病复发、进展、第二恶性肿瘤或死亡（印刷 20）。两个比较：</p>
+<ul>
+<li><strong>主要目的</strong>：B（MIBG + 序贯移植）vs A（单纯序贯移植），检验在诱导阶段加 MIBG 的<strong>优效性</strong>；</li>
+<li><strong>次要目的</strong>：C（MIBG + Bu/Mel）vs B（MIBG + 序贯移植），检验改良巩固方案的<strong>非劣效性</strong>（后来改为「估计」）。</li>
+</ul>
+<p>目标随机化 <strong>500 例</strong>，预计招募约 <strong>13 例/月</strong>；最终分析计划在招募完成后再随访 <strong>3 年</strong>（印刷 20）。这两个数字决定了期中分析的节奏：按患者数触发，而不是按日历时间。</p>
+<h2 id="2-3-gamma-指数模型与预测概率">2.3　Gamma-指数模型与预测概率</h2>
+<h3 id="2-3-1-为什么用分段指数">2.3.1　为什么用分段指数</h3>
+<p>EFS 的基线分布来自 COG 此前的 ANBL0532 试验：该试验比较单次 vs 序贯移植，序贯移植显示优效；序贯移植组 <strong>176 例</strong>患者的初始数据被用作 ANBL1531 中 A 组的预期生存分布（印刷 21）。在 ANBL0532 中，以诱导结束时的随机化为起点，EFS 在 <strong>2 年 68%、4 年 60%、6 年 49%</strong>。</p>
+<p>作者把 EFS 建模为<strong>分段指数</strong>：0–2 年一段，2 年以上一段；每段假定独立的风险率，所有组使用相同的非信息性 Gamma 先验，先验以序贯移植组的预期生存为中心（印刷 21）。分段指数比单一指数灵活：它允许早期风险与后期风险不同，又比 Cox 模型更容易做贝叶斯更新。</p>
+<h3 id="2-3-2-先验参数与一个必须说清的参数化问题">2.3.2　先验参数与一个必须说清的参数化问题</h3>
+<p>原书给出：</p>
+<ul>
+<li>前 2 年月风险率的先验：Gamma(shape = 0.117, <strong>scale parameter = 0.1</strong>)，中位数 0.016；</li>
+<li>2 年后月风险率的先验：Gamma(0.102, 0.1)，中位数 0.0077。</li>
+</ul>
+<p><strong>这里有一个参数化陷阱。</strong> 若把 0.1 当作 R 的 <code>scale</code>（<code>qgamma(0.5, shape=0.117, scale=0.1)</code>），中位数只有约 <strong>0.0002</strong>，与原文 0.016 差两个数量级；只有把 0.1 当作 <strong>rate</strong>（等价 scale = 10）时，中位数才是 <strong>0.0165</strong>。第二段同理：rate=0.1 时中位数 <strong>0.0068</strong>，与原文 0.0077 接近。<code>code/chapter-02.R</code> 实跑验证了这一点。</p>
+<p>本讲按 <strong>rate = 0.1</strong> 计算，并在「原书问题记录」中保留这条参数标签不一致。读到这里要记住：<strong>先验的数值不能只看文字标签，要用中位数/均值与生存锚点交叉核对。</strong></p>
+<h3 id="2-3-3-由-efs-锚点反推风险率">2.3.3　由 EFS 锚点反推风险率</h3>
+<p>若 2 年 EFS = 68%，第一段月风险率</p>
+<div class="formula">$$
+\lambda_1=-\frac{\log(0.68)}{24}=0.0161.
+$$</div>
+<p>若 6 年 EFS = 49%，且第二段从 2 年走到 6 年共 48 个月，则</p>
+<div class="formula">$$
+\lambda_2=\frac{-\log(0.49)-24\lambda_1}{48}=0.0068.
+$$</div>
+<p>这两个值与先验中位数（0.0165、0.0068）几乎一致，说明先验确实以 ANBL0532 的生存曲线为中心。4 年模型值约为 <strong>57.7%</strong>，而 ANBL0532 观测是 <strong>60%</strong>：两段指数是近似，不是逐点拟合；教程图 2.1 会标出这一点。</p>
+<h2 id="2-4-原始设计-三个自适应要素">2.4　原始设计：三个自适应要素</h2>
+<p>第一版设计包含（印刷 22）：</p>
+<ol>
+<li><strong>自适应随机化</strong>；</li>
+<li><strong>组剔除</strong>（arm dropping）；</li>
+<li><strong>提前停止</strong>（early stopping）。</li>
+</ol>
+<p>期中分析按已随机化患者数触发：从 <strong>250 例</strong>开始，此后每增加 <strong>50 例</strong>一次。每次期中都基于两个比较的<strong>贝叶斯成功预测概率</strong>做决策。这样安排的理由是：在有限样本下，尽早把患者从「已经回答得差不多」的比较转移到「仍不确定」的问题上（印刷 22）。</p>
+<h3 id="2-4-1-初始分配与自适应比例">2.4.1　初始分配与自适应比例</h3>
+<p>初始随机化比例是 <strong>1:1:½</strong>：A : B : C。自适应方案会把 C 组的分配比例，按<strong>主要比较（B vs A）成功概率</strong>成比例地更新：主要比较越有希望，所需样本越少，就能把更多患者分配给次要比较；C 的比例被缩放到 <strong>½ 与 1 之间</strong>，因此各组之间至多均衡分配（印刷 22）。</p>
+<p>举个算术例子：若初始 A:B:C = 1:1:0.5，总样本 500，则 A=200、B=200、C=100。这个「200:200:100」正是最终固定设计的近似样本量分布——后文 Table 2.1 会回到这个数。</p>
+<h3 id="2-4-2-期中决策规则-原始版">2.4.2　期中决策规则（原始版）</h3>
+<ul>
+<li>主要比较（B vs A）同时监测<strong>无效</strong>与<strong>成功</strong>：<ul>
+<li>若最终分析的成功预测概率 <strong>&lt;5%</strong> → 整个随机化部分因无效提前停止；</li>
+<li>若当前患者的成功预测概率 <strong>&gt;90%</strong> → 可提前停止 A 组（序贯移植组）的入组；随访继续到最终分析，其余待随机患者在两个含 MIBG 组之间等比例分配（印刷 23）。</li>
+</ul>
+</li>
+<li>次要比较（C vs B）只监测无效：若观察到有利 HR 的预测概率低，可因预测 C 劣于 B 而剔除 C 组；之后试验继续，患者在仍开放的主要比较组之间等比例随机（印刷 23）。</li>
+</ul>
+<h3 id="2-4-3-最终分析仍是频率学派">2.4.3　最终分析仍是频率学派</h3>
+<p>一个关键细节：<strong>期中用贝叶斯量，最终分析用频率学派方法</strong>。若未因无效停止，主要比较的最终有效性分析是 ITT 对数秩检验；多次期中分析下，模拟评估的整体单侧 I 类错误率 <strong>&lt;0.025</strong>（印刷 23）。若 C 组未被剔除，C vs B 的 Cox HR 的 <strong>90% 置信区间上限 &lt;1.3</strong> 时，认为 C 值得进一步考虑（印刷 23）。</p>
+<p>这是「贝叶斯监测 + 频率学派终检」的混合结构：贝叶斯量用于<strong>决策</strong>，频率学派检验用于<strong>注册结论</strong>。它的好处是监管熟悉终检；难点是两条逻辑必须在设计阶段用模拟对齐，否则 I 类错误与解释会脱节。</p>
+<h2 id="2-5-审评与修订-删掉自适应随机化">2.5　审评与修订：删掉自适应随机化</h2>
+<h3 id="2-5-1-为什么删">2.5.1　为什么删</h3>
+<p>审评机构对贝叶斯设计有顾虑：有机构怀疑贝叶斯概率做期中分析未必对试验有正面贡献，并认为会使最终结果解释复杂化（印刷 23）。具体到自适应随机化，审评意见是（印刷 24）：</p>
+<ul>
+<li>它会把患者从<strong>主要比较</strong>中抽走，降低 B vs A 的检验效能；</li>
+<li>若入组患者预后随时间变化，时间上的不均衡可能给治疗比较引入偏倚。</li>
+</ul>
+<p>因此，除组剔除情形外，采用固定 <strong>1:1:½</strong> 随机化。作者后来评价：自适应随机化对运行特性影响甚微；它在组剔除规则之外，并没有为「在不同问题之间重新分配患者」增加多少实质作用；删掉它回应了审评顾虑、降低了复杂度，同时保留研究目标（印刷 25）。</p>
+<h3 id="2-5-2-事件门槛-40-50-30">2.5.2　事件门槛：40% → 50% → 30%</h3>
+<p>审评对期中分析时机提出了不同要求（印刷 24）：</p>
+<ul>
+<li>第一轮审评：至少随机化 250 例，且观察到预期事件总数的至少 <strong>40%</strong> 才能开始期中；</li>
+<li>后续会议：至少 <strong>50%</strong> 预期事件才允许组剔除；</li>
+<li>第三个机构：若已有疗效不足的早期证据，C 组应在 <strong>40%</strong> 信息之前就停止。</li>
+</ul>
+<p>最终规则变成三条（印刷 24）：</p>
+<ol>
+<li><strong>≥50%</strong> 预期事件 + B vs A 成功预测概率 <strong>≥90%</strong> → 可提前停止 A 组入组（预测 B 优效）；</li>
+<li><strong>≥40%</strong> 预期事件 + 最终分析成功预测概率 <strong>&lt;5%</strong> → 随机化部分因无效停止；</li>
+<li><strong>≥30%</strong> 预期事件 + C vs B 的 Cox HR 点估计 &lt;1.1 的预测概率 <strong>&lt;10%</strong> → 可因预测 C 劣于 B 而剔除 C 组。</li>
+</ol>
+<p>这三条规则把「信息门槛」和「决策阈值」分开：<strong>先够信息，再看概率</strong>。这是对传统成组序贯「期中时点」惯例的妥协，也是本案例最重要的设计变化之一。</p>
+<h3 id="2-5-3-c-组-从-比较-到-估计">2.5.3　C 组：从「比较」到「估计」</h3>
+<p>审评者认为 C 组不能就 Bu/Mel 给出明确答案，还会占用本可提高主要问题效能的患者，建议直接删掉 C 组（印刷 24–25）。COG 神经母细胞瘤委员会坚持保留，理由有两条：</p>
+<ul>
+<li>Bu/Mel 在世界其他地区是移植预处理方案，问题有实际意义；</li>
+<li>单次 Bu/Mel 移植可能比两次自体移植毒性更低。</li>
+</ul>
+<p>最终妥协：把 C 组的目标从「<strong>比较</strong> C 与 B 的 EFS」改为「<strong>估计</strong> C 组患者的 EFS」（印刷 25）。这是一个典型的监管协商结果：<strong>保留组，但降低推断目标</strong>。它意味着 C 组不再是正式的非劣效比较，而是描述性/估计性目标；原来「90% CI 上限 &lt;1.3」的非劣效判断也随之失去原来的地位。</p>
+<h3 id="2-5-4-dsmc-与运行特性">2.5.4　DSMC 与运行特性</h3>
+<p>虽然组剔除规则基于贝叶斯预测概率，DSMC 仍要求计算传统统计量、各组 HR 及双侧 95% 置信区间，以帮助判断停止/继续（印刷 25）。DSMC 的决定无法量化；若 DSMC 推翻预设规则，运行特性会进一步改变（印刷 26）。</p>
+<p>作者承认：事件门槛提高使组剔除发生在招募较晚时点，设计把患者重新分配的能力受限，<strong>期望样本量更接近固定样本量</strong>（印刷 25）。这是「监管可接受性」换「自适应效率」的直接代价。</p>
+<h2 id="2-6-table-2-1-怎么读">2.6　Table 2.1 怎么读</h2>
+<p>Table 2.1（印刷 26）给出主要比较在三种设计下的运行特性：每个 HR 有三行，分别是<strong>自适应随机化</strong>（上）、<strong>固定随机化</strong>（中）、<strong>最终设计</strong>（下）。列是：总平均样本量、A/B/C 平均样本量、因预测成功剔除 A 组的概率、因无效提前停止的概率、成功概率。</p>
+<h3 id="2-6-1-原假设-hr-1-0">2.6.1　原假设（HR=1.0）</h3>
+<ul>
+<li>自适应设计：总样本 <strong>393</strong>，A/B/C = 155/155/82；因无效停止 <strong>74.2%</strong>，成功 <strong>2.2%</strong>；</li>
+<li>固定设计：392，159/159/75；无效停止 74.3%，成功 2.1%；</li>
+<li>最终设计：<strong>435</strong>，176/176/83；无效停止 <strong>64.2%</strong>，成功 <strong>2.2%</strong>。</li>
+</ul>
+<p>原书文字说原假设下原始设计平均节省约 <strong>110 例</strong>；按 500 最大样本算，500−393=<strong>107</strong>，四舍五入到约 110。最终设计只节省 500−435=<strong>65</strong> 例。<strong>事件门槛把无效停止的概率从 74.2% 降到 64.2%，代价是平均多入组 42 例。</strong></p>
+<h3 id="2-6-2-hr-0-6">2.6.2　HR=0.6</h3>
+<ul>
+<li>自适应：总样本 470，A/B/C=168/186/117；剔除 A 组 36.5%；无效停止 10.9%；成功 <strong>77.4%</strong>；</li>
+<li>最终：总样本 <strong>495</strong>，197/200/98；剔除 A 组 <strong>17.1%</strong>；无效停止 <strong>4.2%</strong>；成功 <strong>86.8%</strong>。</li>
+</ul>
+<p>HR 越小，无效停止越少、成功概率越高；同时 A 组样本减少、B/C 组样本增加。最终设计在 HR=0.6 的成功概率更高（86.8% vs 77.4%），但总样本更大（495 vs 470）。<strong>这不是「最终设计更差」，而是它把更多资源投入到「不错过真正有效」上。</strong></p>
+<h3 id="2-6-3-样本量分布">2.6.3　样本量分布</h3>
+<p>最终设计在各 HR 下的平均样本量都接近 <strong>200:200:100</strong>（例如 HR=0.6 时 197/200/98），这正是无期中分析的固定试验样本量。作者指出：由于 A 组较不可能因成功提前停止，C 组样本量减少，两个 MIGB 组之间那份额外问题的信息被削弱（结果未展示，印刷 25–26）。<strong>主要问题的效率提高，次要问题的信息减少——这是同一个设计里的零和。</strong></p>
+<h3 id="2-6-4-成功概率的含义">2.6.4　成功概率的含义</h3>
+<p>HR=1.0 时最终设计的成功概率 <strong>2.2%</strong>，接近单侧 alpha <strong>0.0222</strong>；这说明「成功概率」在原假设下就是 I 类错误率。HR=0.63 时设计有 <strong>81%</strong> 效能；Table 2.1 中 HR=0.6 的成功概率 86.8%，与 81% 不完全相同，因为 0.6 比 0.63 更有利。读表时不要把「Pr(success)」当成「power」的同义词：它是对特定真实 HR 与设计规则模拟出的成功概率，包含提前停止与组剔除。</p>
+<h2 id="2-7-讨论-三条教训">2.7　讨论：三条教训</h2>
+<h3 id="2-7-1-罕见病需要创新-但监管经验是瓶颈">2.7.1　罕见病需要创新，但监管经验是瓶颈</h3>
+<p>作者指出：频率学派方法是历史首选，但在神经母细胞瘤这类罕见病中未必最有效；COG 承担美国大多数儿童癌症试验，拥有丰富历史数据；ANBL1531 设计时，监管机构在儿童肿瘤贝叶斯试验方面的经验极少，设计阶段需要额外时间获得所有审评机构批准（印刷 26–27）。</p>
+<h3 id="2-7-2-许多修订来自成组序贯的惯例">2.7.2　许多修订来自成组序贯的惯例</h3>
+<p>作者直言：许多被要求的设计修订，源自传统成组序贯试验关于期中分析时点的惯例（印刷 27）。这解释了 30/40/50% 事件门槛的来源：监管不是反对贝叶斯，而是用熟悉的成组序贯语言要求「信息量足够再决策」。</p>
+<h3 id="2-7-3-预测概率-vs-条件效能">2.7.3　预测概率 vs 条件效能</h3>
+<p>作者的解释很关键：早期稀疏数据的期中分析可能因偶然结果误判，但<strong>贝叶斯预测概率同时考虑当前数据的不确定性与尚未获得数据的不确定性</strong>；条件检验效能则假定单一固定点估计，只考虑未来数据的不确定性（印刷 27，引 Saville et al. 2014）。这是本讲图 2.2 的核心。</p>
+<h3 id="2-7-4-模拟与敏感性分析是-证据">2.7.4　模拟与敏感性分析是「证据」</h3>
+<p>作者强调：贝叶斯设计高度依赖模拟与敏感性分析；这类方法能否被接受为确定设计特征的充分证据，对其推广至关重要（印刷 27）。换句话说，<strong>贝叶斯设计的监管说服力，不只来自后验，还来自运行特性模拟的完整性与可复现性</strong>。</p>
+<h3 id="2-7-5-审评冲突与协调">2.7.5　审评冲突与协调</h3>
+<p>审批过程中，各审评机构要求相互冲突，必须逐一协商；每次为满足一个机构而改动，又要提交给已批准的机构重新审查，显著延缓批准与启动（印刷 27）。作者建议：增加预备会议；更高效的是组建一个代表各监管机构的委员会，做一次全面综合审查。这条建议是作者观点，不是监管流程的现行规定。</p>
+<h2 id="教学补充-预测概率的直观算法">教学补充：预测概率的直观算法</h2>
+<p>原书的预测概率由 Gamma-指数后验 + 未来数据模拟计算。下面给一个<strong>正态近似</strong>，用于理解阈值，不冒充原书结果。</p>
+<p>设最终分析所需事件数为 $D$，单侧显著性水平 $\alpha$，当前信息分数 $f$（当前事件数占最终事件数的比例），当前观察到的风险比为 $\HR_{\text{obs}}$。令 $\theta=-\log \HR_{\text{obs}}$。在 1:1 比较下，最终检验统计量的预测分布近似为</p>
+<div class="formula">$$
+Z_{\text{pred}}\sim N\!\left(\theta\frac{\sqrt D}{2},\ \frac{1-f}{f}\right).
+$$</div>
+<p>预测概率</p>
+<div class="formula">$$
+\mathrm{PP}=\Phi\!\left(\frac{\theta\sqrt D/2-z_{1-\alpha}}{\sqrt{(1-f)/f}}\right),
+$$</div>
+<p>其中 $\Phi$ 是标准正态分布函数。这个式子说明三件事：</p>
+<ol>
+<li><strong>当前效应越大</strong>（$\theta$ 越大），PP 越高；</li>
+<li><strong>信息越少</strong>（$f$ 越小），分母 $\sqrt{(1-f)/f}$ 越大，PP 越被压低；</li>
+<li><strong>最终事件数越多</strong>（$D$ 越大），$\theta\sqrt D/2$ 越大，PP 越高。</li>
+</ol>
+<p>用 $D=156$（由 HR=0.63、alpha=0.0222、power=81% 反推）代入，50% 信息处：HR=1.0 → PP≈2.2%；HR=0.8 → 26.9%；HR=0.7 → 58.6%；HR=0.6 → 88.1%；HR=0.5 → 99.0%。这与 Table 2.1 最终设计的成功概率（2.2/30.0/59.7/86.8/98.0）相当接近，说明正态近似抓住了主要结构；差异来自原书的 Gamma-指数模型、组剔除规则与模拟细节。<strong>这是教学近似，不是精确复现。</strong></p>
+<h3 id="图-2-1-anbl0532-的-efs-锚点与-hr-情景">图 2.1　ANBL0532 的 EFS 锚点与 HR 情景</h3>
+<p><div class="viz" data-viz id="viz-02-efs">
+  <div class="viz-head">
+    <p class="viz-title">图 2.1　分段指数 EFS：A 组锚点与 B 组 HR 情景</p>
+    <p class="viz-sub">A 组曲线用 2 年 EFS 68% 与 6 年 EFS 49% 两个锚点拟合两段指数（0–2 年、2 年以上）；B 组按比例风险假设把两段风险率乘以 HR。原书图 2.2/2.3 的教学重绘，非原书图片。4 年模型值约 57.7%，原书 ANBL0532 观测为 60%，说明两段模型是近似。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v2-hr">B 组相对 A 组的 HR</label>
+        <input id="v2-hr" type="range" min="0.50" max="1.00" step="0.01" value="0.63">
+        <span class="ctl-val" id="v2-hr-val">0.63</span>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v2-efs" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v2-efs-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>A 组：序贯移植</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>B 组：MIBG + 序贯移植</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v2-efs");
+    if (!host || !window.Cases) return;
+    var C = window.Cases;
+    var slider = document.getElementById("v2-hr");
+    var val = document.getElementById("v2-hr-val");
+    var read = document.getElementById("v2-efs-readout");
+
+    var lam1 = -Math.log(0.68) / 24;          // 0–2 年
+    var lam2 = (-Math.log(0.49) - 24 * lam1) / 48; // 2 年以上
+
+    function efs(t, hr) {
+      var h1 = lam1 * hr, h2 = lam2 * hr;
+      if (t <= 24) return Math.exp(-h1 * t);
+      return Math.exp(-h1 * 24 - h2 * (t - 24));
+    }
+
+    function draw() {
+      var hr = +slider.value;
+      val.textContent = hr.toFixed(2);
+      var chart = new C.Chart(host, {
+        height: 350,
+        margin: { top: 24, right: 24, bottom: 54, left: 66 },
+        xDomain: [0, 72], yDomain: [0, 1],
+        xTickValues: [0, 12, 24, 36, 48, 60, 72],
+        yTicks: 5, xLabel: "自随机化起的月数", yLabel: "EFS 概率",
+        yFormat: function (v) { return (v * 100).toFixed(0) + "%"; },
+        xFormat: function (v) { return v; }
+      });
+      chart.setScales().axes();
+
+      var aPts = [], bPts = [];
+      for (var t = 0; t <= 72; t += 1) {
+        aPts.push([t, efs(t, 1)]);
+        bPts.push([t, efs(t, hr)]);
+      }
+      chart.line(aPts, { color: "var(--series-1)", width: 2.2 });
+      chart.line(bPts, { color: "var(--series-2)", width: 2.2, dash: "5 4" });
+      chart.dots([[24, efs(24, 1)], [48, efs(48, 1)], [72, efs(72, 1)]], { color: "var(--series-1)", r: 4 });
+      chart.dots([[24, efs(24, hr)], [48, efs(48, hr)], [72, efs(72, hr)]], { color: "var(--series-2)", r: 4 });
+
+      var a2 = efs(24, 1), a4 = efs(48, 1), a6 = efs(72, 1);
+      var b2 = efs(24, hr), b4 = efs(48, hr), b6 = efs(72, hr);
+      read.innerHTML =
+        "A 组：2 年 <b>" + (a2 * 100).toFixed(1) + "%</b>，4 年 <b>" + (a4 * 100).toFixed(1) +
+        "%</b>，6 年 <b>" + (a6 * 100).toFixed(1) + "%</b>。<br>" +
+        "B 组（HR=" + hr.toFixed(2) + "）：2 年 <b>" + (b2 * 100).toFixed(1) +
+        "%</b>，4 年 <b>" + (b4 * 100).toFixed(1) + "%</b>，6 年 <b>" + (b6 * 100).toFixed(1) +
+        "%</b>；6 年绝对差 <b>" + ((b6 - a6) * 100).toFixed(1) + "</b> 个百分点。<br>" +
+        "模型锚定 2 年 68% 与 6 年 49%；4 年模型值 " + (a4 * 100).toFixed(1) +
+        "%，原书观测 60%，差异说明两段指数不是逐点拟合。原书先验写作 scale=0.1，但按中位数应为 rate=0.1。";
+    }
+
+    slider.addEventListener("input", draw);
+    document.getElementById("viz-02-efs").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="图-2-2-预测概率与-5-90-阈值">图 2.2　预测概率与 5%/90% 阈值</h3>
+<p><div class="viz" data-viz id="viz-02-pp">
+  <div class="viz-head">
+    <p class="viz-title">图 2.2　预测概率如何随观察 HR 与信息分数变化</p>
+    <p class="viz-sub">教学近似：正态模型，最终事件数 D=156（由 HR=0.63、单侧 alpha=0.0222、power=81% 反推）；当前信息分数 f 由滑块设定。曲线给出不同观察 HR 下的预测概率；虚线是 5% 无效阈值与 90% 成功阈值。不是原书 Gamma-指数模型的精确复现。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v2-obs-hr">期中观察 HR</label>
+        <input id="v2-obs-hr" type="range" min="0.50" max="1.20" step="0.01" value="0.63">
+        <span class="ctl-val" id="v2-obs-hr-val">0.63</span>
+      </div>
+      <div class="ctl">
+        <label for="v2-info">信息分数 f</label>
+        <input id="v2-info" type="range" min="0.30" max="0.70" step="0.05" value="0.50">
+        <span class="ctl-val" id="v2-info-val">50%</span>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v2-pp" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v2-pp-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v2-pp");
+    if (!host || !window.Cases) return;
+    var C = window.Cases;
+    var hrIn = document.getElementById("v2-obs-hr");
+    var fIn = document.getElementById("v2-info");
+    var hrVal = document.getElementById("v2-obs-hr-val");
+    var fVal = document.getElementById("v2-info-val");
+    var read = document.getElementById("v2-pp-readout");
+
+    var D = 156, ALPHA = 0.0222;
+
+    function normCdf(z) {
+      // Abramowitz-Stegun 26.2.17，误差 < 1.5e-7
+      var t = 1 / (1 + 0.2316419 * Math.abs(z));
+      var d = 0.3989423 * Math.exp(-z * z / 2);
+      var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    }
+
+    function pp(hr, f) {
+      if (hr <= 0.001) return 1;
+      var theta = -Math.log(hr);
+      var mean = theta * Math.sqrt(D) / 2;
+      var sd = Math.sqrt((1 - f) / f);
+      var z = (mean - 2.010) / sd;
+      return normCdf(z);
+    }
+
+    function draw() {
+      var hr = +hrIn.value, f = +fIn.value;
+      hrVal.textContent = hr.toFixed(2);
+      fVal.textContent = (f * 100).toFixed(0) + "%";
+      var chart = new C.Chart(host, {
+        height: 340,
+        margin: { top: 24, right: 24, bottom: 54, left: 66 },
+        xDomain: [0.50, 1.20], yDomain: [0, 1],
+        xTickValues: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2],
+        yTicks: 5, xLabel: "期中观察到的 HR（B vs A）", yLabel: "预测概率",
+        yFormat: function (v) { return (v * 100).toFixed(0) + "%"; },
+        xFormat: function (v) { return v.toFixed(1); }
+      });
+      chart.setScales().axes();
+
+      var pts = [];
+      for (var x = 0.50; x <= 1.2001; x += 0.005) pts.push([x, pp(x, f)]);
+      chart.line(pts, { color: "var(--series-1)", width: 2.2 });
+      chart.hline(0.05, { color: "var(--series-4)", dash: "5 4", label: "5% 无效阈值" });
+      chart.hline(0.90, { color: "var(--series-3)", dash: "5 4", label: "90% 成功阈值" });
+      chart.vline(hr, { color: "var(--accent)", dash: "3 3" });
+      chart.dots([[hr, pp(hr, f)]], { color: "var(--accent)", r: 5.5 });
+
+      var p = pp(hr, f);
+      var action;
+      if (p < 0.05 && f >= 0.40) action = "满足 40% 信息门槛且 PP<5%：可因无效停止随机化部分。";
+      else if (p >= 0.90 && f >= 0.50) action = "满足 50% 信息门槛且 PP≥90%：可提前停止 A 组入组。";
+      else action = "未触发预设阈值；继续入组并按规则复评。注意：30% 门槛只用于 C 组剔除，不用于上述两条。";
+      read.innerHTML =
+        "当前观察 HR=<b>" + hr.toFixed(2) + "</b>，信息分数 <b>" + (f * 100).toFixed(0) +
+        "%</b>，PP≈<b>" + (p * 100).toFixed(1) + "%</b>。<br>" + action +
+        "<br>教学近似：正态模型 + D=156；原书用 Gamma-指数后验与模拟，数值不完全相同。信息越少，同样的观察 HR 给出越低的 PP。";
+    }
+
+    hrIn.addEventListener("input", draw);
+    fIn.addEventListener("input", draw);
+    document.getElementById("viz-02-pp").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h2 id="案例复盘-anbl1531-的设计时间线">案例复盘：ANBL1531 的设计时间线</h2>
+<p>把审评过程按「改了什么 → 为什么改 → 代价」排成一条线：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>设计</th>
+  <th>改动理由</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原始</td>
+  <td>自适应随机化 + 组剔除 + 提前停止；250 例起每 50 例期中</td>
+  <td>在有限样本下把患者转向不确定的问题</td>
+  <td>复杂度高；审评担心主要比较效能与时间偏倚</td>
+</tr>
+<tr>
+  <td>第一轮审评</td>
+  <td>固定 1:1:½；至少 250 例 + 40% 事件才能期中</td>
+  <td>回应自适应随机化与过早期中</td>
+  <td>重新分配患者的能力下降</td>
+</tr>
+<tr>
+  <td>后续审评</td>
+  <td>50% 事件才能组剔除；C 组可在 40% 前因疗效不足停止</td>
+  <td>不同机构对信息量的要求不同</td>
+  <td>期中更晚，期望样本量接近固定设计</td>
+</tr>
+<tr>
+  <td>最终</td>
+  <td>固定 1:1:½；30/40/50% 三条规则；C 目标改为估计；power 81% at HR=0.63；alpha=0.0222</td>
+  <td>兼顾主要比较效能、C 组保留与监管可解释性</td>
+  <td>C vs B 的信息减少；设计更接近固定试验</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读这张表时问三个问题</strong>：</p>
+<ol>
+<li>每次改动是<strong>统计问题</strong>还是<strong>监管沟通问题</strong>？多数是后者。</li>
+<li>改动保住了什么？主要比较的效能与可解释性。</li>
+<li>牺牲了什么？自适应随机化的效率、C 组问题的信息、部分无效停止的概率。</li>
+</ol>
+<h2 id="教学补充-为什么-贝叶斯期中-频率学派终检-能控制-i-类错误">教学补充：为什么「贝叶斯期中 + 频率学派终检」能控制 I 类错误</h2>
+<p>混合结构的关键不是「贝叶斯一定有效」，而是<strong>设计阶段用模拟把决策规则与最终检验一起校准</strong>。具体做法：</p>
+<ol>
+<li>固定最终检验（ITT log-rank，单侧 alpha）；</li>
+<li>固定期中决策规则（事件门槛、PP 阈值、组剔除规则）；</li>
+<li>在多个真实 HR、多个先验、多个入组场景下模拟；</li>
+<li>检查原假设下的整体 I 类错误、各备择下的效能、期望样本量与提前停止概率；</li>
+<li>若 I 类错误超标，调整 alpha、阈值或信息门槛。</li>
+</ol>
+<p>ANBL1531 最终用 alpha=0.0222，而不是 0.025，就是为了给多次期中与提前成功留出空间（印刷 23）。<strong>这个 alpha 不是拍脑袋，是模拟校准的结果。</strong> 读任何「贝叶斯期中 + 频率学派终检」的方案，都要问：模拟是否覆盖了原假设、先验敏感性与入组漂移？DSMC 是否有权推翻规则？推翻后运行特性如何？</p>
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 2.1　五个组</div>
+<p>不看表格，写出 ANBL1531 的 A–E 五个组各自的对象、分配方式和治疗。为什么 D、E 两组不做随机？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>A：MIBG 亲和、ALK 野生型，随机，现行 COG 高危方案（序贯移植）——对照。B：同对象，随机，现行方案 + 第 3 个诱导周期后 MIBG。C：同对象，随机，同 B 但巩固期用 Bu/Mel 单次移植。D：MIBG 非亲和、ALK 野生型，非随机，标准 COG 高危治疗。E：ALK 异常，非随机，标准方案 + ALK 抑制剂。D、E 不随机是因为治疗按生物学状态直接决定：MIBG 非亲和用 MIBG 没有意义；ALK 异常用 ALK 抑制剂是靶向治疗，随机到不含抑制剂的组不符合临床逻辑。它们不参与本章的贝叶斯比较。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.2　终点与比较</div>
+<p>主要终点 EFS 从什么时间点开始？包含哪些事件？主要比较与次要比较分别是什么？C 组的目标在审评后发生了什么变化？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>EFS 从<b>随机化</b>开始（不是入组），到首次疾病复发、进展、第二恶性肿瘤或死亡。主要比较：B（MIBG+序贯移植）vs A（单纯序贯移植），优效性。次要比较：C（MIBG+Bu/Mel）vs B（MIBG+序贯移植），原为非劣效性。审评后 C 组目标从「比较 C 与 B 的 EFS」改为「估计 C 组患者的 EFS」，保留 C 组但降低推断目标。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.3　Gamma 先验</div>
+<p>原书写 Gamma(shape=0.117, scale=0.1)，中位数 0.016。用 R 的 <code>qgamma(0.5, 0.117, scale=0.1)</code> 会得到什么？为什么？正确的参数化应是什么？第二段 Gamma(0.102, 0.1) 的中位数是多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><code>qgamma(0.5, 0.117, scale=0.1)</code> 得到约 <b>0.0002</b>，与原文 0.016 相差两个数量级。原因是 0.1 若作为 scale，分布过度集中在小值；只有把 0.1 作为 <b>rate</b>（等价 scale=10），中位数才是 0.0165。<code>qgamma(0.5, 0.102, rate=0.1)</code> 得 0.0068，与原文 0.0077 接近。先验数值必须用中位数/均值与生存锚点交叉核对，不能只看文字标签。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.4　分段指数</div>
+<p>已知 2 年 EFS=68%、6 年 EFS=49%，两段指数在 2 年分段。求第一段与第二段的月风险率。4 年 EFS 的模型值是多少？为什么原书观测是 60% 而模型约 57.7%？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$\lambda_1=-\log(0.68)/24=0.0161$；$\lambda_2=(-\log(0.49)-24\lambda_1)/48=0.0068$。4 年模型值 $\exp(-24\lambda_1-24\lambda_2)=0.577$，约 57.7%。原书观测 60% 是 Kaplan-Meier 估计，两段指数只锚定 2 年与 6 年两个点，不保证通过 4 年；这是模型近似，不是数据错误。教学中应明确「模型值 vs 观测值」的区别。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.5　预测概率的阈值</div>
+<p>在 50% 信息处，观察 HR=0.63 时 PP 约 81%；观察 HR=1.0 时 PP 约 2.2%。按最终规则，这两种情况分别触发什么？如果信息分数只有 30% 呢？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>HR=0.63、50% 信息、PP≈81%：未达到 90% 成功阈值，继续入组。HR=1.0、50% 信息、PP≈2.2%：满足 ≥40% 信息且 PP&lt;5%，可因无效停止随机化部分。若信息分数只有 30%：HR=0.63 时 PP≈71.7%，未触发；HR=1.0 时 PP≈2.2%，但 30% 只用于 C 组剔除规则，未达到 40% 的无效停止门槛，不能因无效停止整个随机化部分。<strong>门槛是「与」关系：信息够 + 概率够。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.6　自适应随机化为什么被删</div>
+<p>审评者反对自适应随机化的两个理由是什么？作者事后如何评价它对运行特性的影响？删掉它换来了什么、失去了什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>理由：（1）它把患者从主要比较中抽走，降低 B vs A 的检验效能；（2）若入组患者预后随时间变化，时间上的不均衡可能引入偏倚。作者事后评价：对运行特性影响甚微；除组剔除规则外，它没有为在不同问题之间重新分配患者增加多少实质作用。换来的是回应审评顾虑、降低复杂度、保留研究目标；失去的是在招募期把患者从已回答问题转向不确定问题的能力（虽然原本收益也有限）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.7　三条期中规则</div>
+<p>把 30%、40%、50% 三个事件门槛与对应的决策、阈值、动作配对。为什么不能把三条规则都写成「达到 40% 就决策」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>50%：主要比较 B vs A，成功预测概率 ≥90% → 提前停止 A 组入组。40%：主要比较最终成功预测概率 &lt;5% → 随机化部分因无效停止。30%：C vs B，Cox HR 点估计 &lt;1.1 的预测概率 &lt;10% → 剔除 C 组。三条规则的比较对象、阈值方向与动作都不同；40% 是无效停止的门槛，50% 是成功停止的门槛，30% 是 C 组剔除的门槛。统一写成 40% 会混淆「无效」与「成功」的方向，也会错误地把 C 组规则套到主要比较上。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.8　Table 2.1</div>
+<p>读表：HR=1.0 时，原始自适应设计、固定设计、最终设计的平均总样本量与无效停止概率分别是多少？HR=0.6 时最终设计的成功概率是多少？为什么最终设计的样本量更接近 200:200:100？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>HR=1.0：自适应 393、74.2%；固定 392、74.3%；最终 435、64.2%。HR=0.6：最终总样本 495，成功概率 86.8%。因为事件门槛要求至少 40–50% 信息才能组剔除，期中决策发生在招募较晚时点，设计重新分配患者的能力受限，期望样本量更接近无期中分析的固定设计（约 200:200:100）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.9　C 组的目标</div>
+<p>审评者为什么建议删掉 C 组？COG 为什么坚持保留？最后的妥协是什么？这个妥协对「非劣效」结论意味着什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>审评者认为设计不能就 Bu/Mel 给出明确答案，且 C 组占用了本可提高主要问题效能的患者。COG 坚持因为 Bu/Mel 在世界其他地区是移植预处理方案，且单次移植可能毒性更低。妥协：把 C 组目标从「比较 C 与 B 的 EFS」改为「估计 C 组患者的 EFS」。这意味着 C 组不再是正式的非劣效比较；原来「90% CI 上限 &lt;1.3」的非劣效判断失去原来的地位，C 的结果更多是描述性/估计性。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.10　混合结构的有效性</div>
+<p>为什么「贝叶斯期中监测 + 频率学派最终 log-rank」可以控制 I 类错误？alpha 为什么是 0.0222 而不是 0.025？如果 DSMC 推翻预设规则，会发生什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>因为最终检验仍是预设的频率学派检验，期中规则与最终检验一起在设计阶段用模拟校准；原假设下多次期中与提前成功的机会被 alpha 的分配吸收。alpha=0.0222 比 0.025 更严，是为了给多次期中分析与提前成功停止留出空间；这是模拟校准的结果，不是随意取值。若 DSMC 推翻预设规则，实际运行特性会偏离模拟假设，I 类错误、效能与样本量都可能改变；作者明确指出 DSMC 决定无法量化，推翻规则会进一步影响运行特性。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>high-risk neuroblastoma</td>
+  <td>高危神经母细胞瘤</td>
+  <td>儿童交感神经系统肿瘤，高危组预后差</td>
+</tr>
+<tr>
+  <td>MIBG</td>
+  <td>间碘苄胍</td>
+  <td>用于神经母细胞瘤显像与治疗的放射性药物</td>
+</tr>
+<tr>
+  <td>ALK</td>
+  <td>间变性淋巴瘤激酶</td>
+  <td>神经母细胞瘤中的可靶向驱动基因</td>
+</tr>
+<tr>
+  <td>umbrella trial</td>
+  <td>伞式试验</td>
+  <td>一个疾病、多个亚组，各配治疗</td>
+</tr>
+<tr>
+  <td>delayed randomization</td>
+  <td>延迟随机化</td>
+  <td>先做一周期诱导、等状态判定后再随机</td>
+</tr>
+<tr>
+  <td>event-free survival (EFS)</td>
+  <td>无事件生存</td>
+  <td>从随机化到复发/进展/第二肿瘤/死亡</td>
+</tr>
+<tr>
+  <td>tandem transplant</td>
+  <td>序贯移植</td>
+  <td>两次自体干细胞移植</td>
+</tr>
+<tr>
+  <td>Bu/Mel</td>
+  <td>白消安/美法仑</td>
+  <td>一种移植预处理方案</td>
+</tr>
+<tr>
+  <td>piecewise exponential</td>
+  <td>分段指数</td>
+  <td>不同时间段分别假定恒定风险率</td>
+</tr>
+<tr>
+  <td>gamma prior</td>
+  <td>Gamma 先验</td>
+  <td>风险率的共轭先验</td>
+</tr>
+<tr>
+  <td>predictive probability</td>
+  <td>预测概率</td>
+  <td>当前数据+先验下预测未来成功的概率</td>
+</tr>
+<tr>
+  <td>conditional power</td>
+  <td>条件检验效能</td>
+  <td>固定当前估计、只对未来数据积分的效能</td>
+</tr>
+<tr>
+  <td>adaptive randomization</td>
+  <td>自适应随机化</td>
+  <td>按期中结果改变分配比例</td>
+</tr>
+<tr>
+  <td>arm dropping</td>
+  <td>组剔除</td>
+  <td>期中删去表现不佳的试验组</td>
+</tr>
+<tr>
+  <td>early stopping</td>
+  <td>提前停止</td>
+  <td>因无效或成功提前结束</td>
+</tr>
+<tr>
+  <td>futility</td>
+  <td>无效</td>
+  <td>继续试验也不太可能成功</td>
+</tr>
+<tr>
+  <td>information fraction</td>
+  <td>信息分数</td>
+  <td>当前事件数/最终事件数</td>
+</tr>
+<tr>
+  <td>type I error</td>
+  <td>I 类错误</td>
+  <td>原假设为真时错误拒绝</td>
+</tr>
+<tr>
+  <td>ITT</td>
+  <td>意向治疗</td>
+  <td>按随机分配分析，不按实际接受治疗</td>
+</tr>
+<tr>
+  <td>log-rank test</td>
+  <td>对数秩检验</td>
+  <td>比较两组生存曲线的非参数检验</td>
+</tr>
+<tr>
+  <td>Cox proportional hazards</td>
+  <td>Cox 比例风险</td>
+  <td>估计 HR 的半参数模型</td>
+</tr>
+<tr>
+  <td>noninferiority</td>
+  <td>非劣效</td>
+  <td>试验组不差于对照超过预设界值</td>
+</tr>
+<tr>
+  <td>DSMC</td>
+  <td>数据安全监查委员会</td>
+  <td>独立审阅安全与运行数据的委员会</td>
+</tr>
+<tr>
+  <td>operating characteristics</td>
+  <td>运行特性</td>
+  <td>设计在不同真实效应下的 I 类错误、效能、样本量等</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 EFS 的起点写成入组</strong>。ANBL1531 的 EFS 从<strong>随机化</strong>开始，不是从入组或治疗开始；延迟随机化让两者相差一个诱导周期。</li>
+<li><strong>把 D、E 组算进随机比较</strong>。D、E 是非随机分配，本章的贝叶斯比较只涉及 A/B/C。</li>
+<li><strong>把 Gamma 的 0.1 当 scale</strong>。按字面 scale=0.1 中位数是 0.0002；按中位数与 EFS 锚点，0.1 应是 rate。读先验要交叉核对。</li>
+<li><strong>把 4 年模型值当成原书观测</strong>。两段指数在 4 年给出约 57.7%，原书 ANBL0532 观测是 60%；模型是近似。</li>
+<li><strong>把预测概率等同于条件检验效能</strong>。PP 同时考虑当前数据与未来数据的不确定性；条件效能固定当前点估计，只对未来积分。</li>
+<li><strong>把 5% 和 90% 当成同一条规则的两个方向</strong>。5% 是无效停止阈值（且需 ≥40% 信息）；90% 是提前成功阈值（且需 ≥50% 信息）。</li>
+<li><strong>把 30% 门槛用于主要比较</strong>。30% 只用于 C 组剔除；主要比较的无效/成功门槛是 40%/50%。</li>
+<li><strong>以为最终分析也是贝叶斯</strong>。期中用贝叶斯量，最终主要分析是频率学派 ITT log-rank；这是混合结构。</li>
+<li><strong>以为 alpha=0.0222 是笔误</strong>。它比 0.025 更严，是为多次期中与提前成功留出空间，由模拟校准。</li>
+<li><strong>以为 C 组仍是正式非劣效比较</strong>。审评后目标改为「估计」，原来的 90% CI &lt;1.3 非劣效判断失去原地位。</li>
+<li><strong>把自适应随机化的删除当成「统计上更优」</strong>。作者说它对运行特性影响甚微；删除主要是回应监管顾虑、降低复杂度。</li>
+<li><strong>忽略 DSMC 推翻规则的影响</strong>。DSMC 决定无法量化；推翻预设规则会改变运行特性。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>Gamma 参数标签不一致</strong>（印刷 21）：原文写 Gamma(shape=0.117, <strong>scale parameter=0.1</strong>)，中位数 0.016；但按 scale=0.1 计算中位数约 0.0002，只有把 0.1 当 <strong>rate</strong> 才得到 0.0165。第二段同理（rate=0.1 得 0.0068，接近原文 0.0077）。本讲按 rate=0.1 计算，并在正文标明。这是原书参数标签与数值的矛盾，不是译本错误。</li>
+<li><strong>译本拼写不一致</strong>（印刷 23–24）：译本两处写成 <strong>MIBG+Bul/Mel</strong>，英文原文为 <strong>Bu/Mel</strong>。本讲统一用 Bu/Mel。</li>
+<li><strong>译本页码元信息</strong>：本章文件头标「原书第 30–38 页」，是 PDF 物理页；印刷页是 <strong>19–27</strong>（减 11）。</li>
+<li><strong>Table 2.1 的三行结构</strong>：原表每个 HR 下有三行（自适应/固定/最终），但 PDF 文本抽取会把列顺序打乱；本讲按译本表格与 PDF 逐格核对后重建，行标签按原书文字「top/middle/bottom」对应。</li>
+<li><strong>Figure 2.1–2.3</strong>：原书有三张图（研究 schema、ANBL0532 结果、假设改善）；本讲只重绘 EFS 曲线，未复制原图。图 2.1 的 4 年模型值与观测值的差异已在正文说明。</li>
+</ol>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 ANBL1531 的疾病、五组、两组非随机与三组随机</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 A/B/C 三组的治疗差异</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释延迟随机化的目的</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 EFS 的起点与包含事件</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出主要比较与次要比较</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出目标样本量、招募速率、随访时长</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 Gamma-指数模型的两段与先验参数</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用 2 年/6 年 EFS 反推两段风险率</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 Gamma 的 scale/rate 参数化矛盾</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出原始设计的三个自适应要素</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出期中分析的触发时点（250 例起每 50 例）</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 1:1:½ 与自适应比例的范围</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 5%/90% 阈值对应的动作</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出最终分析仍是频率学派 log-rank</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出审评后删掉自适应随机化的两个理由</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 30%/40%/50% 三条规则</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 C 组目标从比较改为估计的原因</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能读 Table 2.1 的原假设与 HR=0.6 行</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出最终设计样本量接近 200:200:100 的原因</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 alpha=0.0222 与 power=81% 的来源</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 PP 与条件效能的区别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 DSMC 要求传统统计量的原因</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出三条监管沟通教训</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>第 3 章 <strong>让慢性病管理的行为干预试验做到 SMART</strong>（印刷 28–44）。ANBL1531 是在<strong>同一个时间点</strong>把患者分到多个治疗组；SMART 则是在<strong>不同时间点</strong>做两次随机化，回答「先给什么、不响应再换什么」。两者都用自适应思想，但前者的决策对象是治疗组，后者的决策对象是<strong>序贯决策规则</strong>。下一讲会把「用试验回答动态治疗策略」这件事讲清楚。</p>
+<blockquote>
+<p><strong>读法建议</strong>：先把本讲图 2.2 的信息分数拉到 30%，观察 PP 如何被压低；再读 2.5.2 的 30/40/50% 规则。你会看到监管为什么坚持「先够信息，再看概率」——这不是统计教条，而是对稀疏数据误判的防御。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="01-review-complex-innovative-trials.html"><span>上一章</span>1 · 创新试验综述</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="03-smart-behavioral.html"><span>下一章</span>3 · SMART</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Kristine Broglio、Binbing Yu 主编，
+      <em>Case Studies in Innovative Clinical Trials</em>（Chapman &amp; Hall/CRC Biostatistics Series，2024）编写。
+      中文讲解、交互图与练习为教学增补。原书是两位主编组织的案例集：每一章用一个真实试验或真实开发问题，
+      说明方法在监管、运营与伦理约束下怎样落地。教程把<strong>作者观点、领域共识与监管要求</strong>分开标注；
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

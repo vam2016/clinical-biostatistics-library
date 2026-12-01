@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Ⅰ–Ⅱ 期试验的贝叶斯设计</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/phase12.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Ⅰ–Ⅱ</span>
+    <span class="brand-text">Ⅰ–Ⅱ 期试验的贝叶斯设计<small>Bayesian Designs for Phase I–II Clinical Trials — Yuan · Nguyen · Thall (2016)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">{{PART}} · 第 {{NUM}} 讲</div>
+    <nav class="toc">{{TOC}}</nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">{{PART}}</div>
+      <h1>{{TITLE}}</h1>
+      <p class="subtitle">{{SUBTITLE}}</p>
+    </div>
+
+    {{BODY}}
+
+    <nav class="pager">
+      {{PREV}}
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      {{NEXT}}
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Ying Yuan、Hoang Q. Nguyen、Peter F. Thall，
+      <em>Bayesian Designs for Phase I–II Clinical Trials</em>（Chapman &amp; Hall/CRC Biostatistics Series，2016）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是实验性治疗方案首次用于人体时的贝叶斯 Ⅰ–Ⅱ 期设计：
+      在小型、相继入组的队列中，同时利用疗效与毒性做序贯自适应决策。教程把<strong>作者的建模与决策逻辑、
+      教学补充推导、以及未安装 R 包的自写实现</strong>分开标注；模拟数据除注明外均为教学构造，
+      不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

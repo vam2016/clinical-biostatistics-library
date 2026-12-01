@@ -1,0 +1,11 @@
+group,week,mean_per_week,sd_per_week
+progabide,0,3.96,3.5
+progabide,2,4.29,9.1
+progabide,4,4.21,5.9
+progabide,6,4.06,7
+progabide,8,3.37,5.6
+placebo,0,3.85,3.3
+placebo,2,4.68,5.1
+placebo,4,4.14,4.1
+placebo,6,4.39,7.3
+placebo,8,4,3.8

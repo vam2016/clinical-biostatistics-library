@@ -1,0 +1,1991 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章　肿瘤与血液疾病案例 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　估计目标框架下的案例研究 · 第 07 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#7-1-引言-为什么肿瘤是估计目标的压力测试">7.1 引言：为什么肿瘤是估计目标的压力测试</a><a class="toc-l2" href="#7-2-肾细胞癌-同一个-dfs-两种策略">7.2 肾细胞癌：同一个 DFS，两种策略</a><a class="toc-l3" href="#7-2-1-背景">7.2.1 背景</a><a class="toc-l3" href="#7-2-2-试验目的与设计">7.2.2 试验目的与设计</a><a class="toc-l3" href="#7-2-3-估计目标考量">7.2.3 估计目标考量</a><a class="toc-l3" href="#交互演示-s-trac-的伴发事件与删失规则">交互演示：S-TRAC 的伴发事件与删失规则</a><a class="toc-l3" href="#7-2-4-统计分析">7.2.4 统计分析</a><a class="toc-l3" href="#7-2-5-小结与讨论">7.2.5 小结与讨论</a><a class="toc-l2" href="#7-3-肿瘤试验中的患者报告结局">7.3 肿瘤试验中的患者报告结局</a><a class="toc-l3" href="#7-3-1-背景">7.3.1 背景</a><a class="toc-l3" href="#7-3-2-试验目的与设计">7.3.2 试验目的与设计</a><a class="toc-l3" href="#7-3-3-估计目标考量">7.3.3 估计目标考量</a><a class="toc-l3" href="#7-3-4-统计分析">7.3.4 统计分析</a><a class="toc-l3" href="#交互演示-mar-与跃至参照组编码了什么">交互演示：MAR 与跃至参照组编码了什么</a><a class="toc-l3" href="#7-3-5-小结与讨论">7.3.5 小结与讨论</a><a class="toc-l2" href="#7-4-car-t-当-治疗-是一个方案而不是一个药">7.4 CAR-T：当「治疗」是一个方案而不是一个药</a><a class="toc-l3" href="#7-4-1-背景">7.4.1 背景</a><a class="toc-l3" href="#7-4-2-试验目的与设计">7.4.2 试验目的与设计</a><a class="toc-l3" href="#7-4-3-估计目标考量">7.4.3 估计目标考量</a><a class="toc-l3" href="#7-4-4-统计分析">7.4.4 统计分析</a><a class="toc-l3" href="#7-4-5-小结与讨论">7.4.5 小结与讨论</a><a class="toc-l2" href="#7-5-非霍奇金淋巴瘤-gallium-与-polarix">7.5 非霍奇金淋巴瘤：GALLIUM 与 POLARIX</a><a class="toc-l3" href="#7-5-1-背景">7.5.1 背景</a><a class="toc-l3" href="#7-5-2-试验目的与设计">7.5.2 试验目的与设计</a><a class="toc-l3" href="#7-5-3-估计目标考量-主要">7.5.3 估计目标考量（主要）</a><a class="toc-l3" href="#7-5-4-统计分析-主要">7.5.4 统计分析（主要）</a><a class="toc-l3" href="#交互演示-同一份-pfs-数据-四种策略">交互演示：同一份 PFS 数据，四种策略</a><a class="toc-l3" href="#7-5-5-估计目标考量-次要">7.5.5 估计目标考量（次要）</a><a class="toc-l3" href="#7-5-6-统计分析-次要">7.5.6 统计分析（次要）</a><a class="toc-l3" href="#7-5-7-小结与讨论">7.5.7 小结与讨论</a><a class="toc-l2" href="#7-6-结束语">7.6 结束语</a><a class="toc-l2" href="#跨案例对照-四个案例放在一起看">跨案例对照：四个案例放在一起看</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　估计目标框架下的案例研究</div>
+      <h1>第 7 章　肿瘤与血液疾病案例</h1>
+      <p class="subtitle">肾细胞癌、患者报告结局、CAR-T 与 GALLIUM／POLARIX</p>
+    </div>
+
+    <blockquote>
+<p>原书第 7 章，印刷页 115–146。作者：Xue Yang、Steven Sun、Jiawei Wei、Evgeny Degtyarev、Zhiyue Huang、Dongmei Lu。</p>
+<p>前六讲讲的是框架本身。从这一讲起进入第二部分：<strong>四个真实（或半真实）的试验，把五要素逐条落到具体疾病上。</strong> 肿瘤是这套框架压力最大的领域——终点复杂、治疗路径长、伴发事件密集、监管关注度高。这一讲要看的不是「框架长什么样」，而是「在具体试验里，每一个选择要付什么代价」。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出本章四个案例各自对应的疾病、试验、终点，以及每个案例要教的那一个难点。</li>
+<li>复述 S-TRAC 的五个估计目标要素，并解释为什么「剂量调整」和「中止研究治疗」都用治疗策略。</li>
+<li>说明同一个「第二原发癌」，为什么 S-TRAC 用复合策略、PROTECT 用治疗策略，以及这个差别背后的临床判断。</li>
+<li>区分「伴发事件的处理策略」与「缺失数据的删失规则」——这是本章最容易混的一处。</li>
+<li>把 S-TRAC 的三项敏感性分析与一项补充分析正确归类，并说清分类依据。</li>
+<li>解释患者报告结局（PRO）试验里「死亡」为什么用存活期间（while alive）策略，以及它为什么不在 ICH 的五种策略之列。</li>
+<li>说明随机缺失（MAR）与参照基准填补（如跃至参照组）各自编码了什么假定，以及为什么不能说其中一个「更对」。</li>
+<li>解释 CAR-T 试验里「治疗」这一要素为什么最难写：治疗是一个方案，不是一种药。</li>
+<li>说明 CAR-T 的 EFS 为什么把第 6 周评估排除在事件判定之外，以及 12 周规则的作用。</li>
+<li>复述 GALLIUM 的四项敏感性分析与三项补充分析，并说清 PPS 为什么被 ICH E9(R1) 不鼓励。</li>
+<li>说出 RPSFT、IPCW 与两阶段方法各自的关键假定，以及它们为什么都只能算「换一个估计目标」。</li>
+<li>指出本章至少三处内部不一致，并说明发现之后该怎么处理。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素</td>
+  <td>人群、变量、治疗、伴发事件、人群层面汇总</td>
+  <td>第 2 讲 2.4</td>
+</tr>
+<tr>
+  <td>五种策略</td>
+  <td>治疗、假设、复合、治疗期间、主要层</td>
+  <td>第 2 讲 2.5</td>
+</tr>
+<tr>
+  <td>主分析／敏感性／补充</td>
+  <td>敏感性针对同一估计目标换假定；补充换的是估计目标</td>
+  <td>第 2 讲 2.6；第 4 讲 4.3</td>
+</tr>
+<tr>
+  <td>删失</td>
+  <td>随访在事件发生前结束，只知道「至少活到/无事件到此时刻」</td>
+  <td>常识；第 18 讲讲细节</td>
+</tr>
+<tr>
+  <td>风险比与比例风险</td>
+  <td>风险比假定两组的风险之比不随时间变化</td>
+  <td>本讲 7.4.3（e）展开</td>
+</tr>
+<tr>
+  <td>缺失机制</td>
+  <td>随机缺失（MAR）与非随机缺失（MNAR）</td>
+  <td>本讲 7.3.4.3 给最小版本</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>填补 $m$ 次、分别分析、按 Rubin 规则合并</td>
+  <td>本讲 7.3.4.3 给最小版本</td>
+</tr>
+<tr>
+  <td>MMRM</td>
+  <td>重复测量混合效应模型，直接用观测到的所有访视</td>
+  <td>本讲 7.3.4.4 给最小版本</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果「条件风险比」这个词让你卡住：本章的用法是「按分层因素条件化之后的风险比」，与「边际风险比」相对。第 20 讲会专门处理条件与边际的区别；本讲只需要记住它们是两个不同的汇总口径。</p>
+<hr />
+<h2 id="7-1-引言-为什么肿瘤是估计目标的压力测试">7.1 引言：为什么肿瘤是估计目标的压力测试</h2>
+<p>原书开篇（印刷页 116）列了肿瘤与血液疾病让估计目标变难的四个来源：</p>
+<ul>
+<li>癌症与血液病的生物学机制复杂；</li>
+<li>患者常合并多种疾病；</li>
+<li>很多情形下治愈困难甚至不可能；</li>
+<li>可选治疗手段极多——药物、治疗方式、治疗方案都在变。</li>
+</ul>
+<p>原书由此得出一个判断：<strong>这些因素使「明确界定试验目标、建立可靠估计目标」变得困难，因为治疗结局可能受大量变量影响。</strong> 再加上治疗选择多样导致的人群异质性，估计治疗效果、从研究中得出有意义的结论都更难。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这段话听起来像套话，但它其实点出了肿瘤领域的结构性特征：<strong>治疗路径是分叉的</strong>。在降糖药试验里，患者大致是「吃药—随访—测 HbA1c」；在肿瘤试验里，患者可能先做诱导、再看应答、再决定移植、失败后换线、进展后交叉。每一条分叉都是一次伴发事件，每一次换线都可能改变后面所有测量。所以本章的四个案例，本质上是在四种不同的分叉结构里做选择。</p>
+</blockquote>
+<p><strong>四个案例与它们各自要教的东西。</strong> 原书 7.1 节本身没有小节；下面这张表是本讲为方便对照整理的。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>节</th>
+  <th>疾病</th>
+  <th>试验</th>
+  <th>主要终点</th>
+  <th>这个案例要教的难点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>7.2</td>
+  <td>肾细胞癌</td>
+  <td>S-TRAC（NCT00375674）</td>
+  <td>无病生存（DFS，BICR 评估）</td>
+  <td>同一个终点名可以装不同策略；删失规则不是伴发事件策略</td>
+</tr>
+<tr>
+  <td>7.3</td>
+  <td>转移性乳腺癌（<strong>假想试验</strong>）</td>
+  <td>Fiero et al. (2020) 的设定</td>
+  <td>第 28 周躯体功能评分相对基线的变化</td>
+  <td>连续型 PRO 终点；死亡用存活期间策略；MAR 与 MNAR 的对照</td>
+</tr>
+<tr>
+  <td>7.4</td>
+  <td>复发／难治侵袭性 B 细胞非霍奇金淋巴瘤</td>
+  <td>CAR-T 对比 ASCT 的 Ⅲ 期试验</td>
+  <td>无事件生存（EFS）</td>
+  <td>「治疗」是一个方案而不是一种药；非比例风险下风险比失灵</td>
+</tr>
+<tr>
+  <td>7.5</td>
+  <td>滤泡性淋巴瘤</td>
+  <td>GALLIUM（NCT01332968）；POLARIX 的 ODAC 审议</td>
+  <td>PFS、总生存</td>
+  <td>主要与次要估计目标；治疗转换；同一份数据在四种策略下的差别</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书特别交代了一句时间线（印刷页 116–117）：<strong>7.2、7.3 与 7.5 节的案例研究是在 ICH E9(R1) 指南发布之前开展的，因此「回顾性地实施估计目标框架」仅供示范说明之用。</strong> 7.4 节不在这个名单里。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这句话很重要，但容易被读漏。它的意思是：这些试验当年并没有按五要素写方案，是本章作者<strong>事后</strong>用框架去重新描述它们。所以你在这些案例里看到的「估计目标」，有一部分是<strong>重构出来的</strong>，不是原始方案里的原文。读的时候要区分两件事：试验当年<strong>实际做了什么</strong>，与作者<strong>现在怎么解释它</strong>。前者是事实，后者是一种有说服力的重述。</p>
+</blockquote>
+<hr />
+<h2 id="7-2-肾细胞癌-同一个-dfs-两种策略">7.2 肾细胞癌：同一个 DFS，两种策略</h2>
+<h3 id="7-2-1-背景">7.2.1 背景</h3>
+<p>原书给的流行病学数字（印刷页 117）：肾细胞癌（RCC）是成人最常见的肾癌类型，全球每年新诊断近 30 万例；约 16% 为局限性疾病，标准治疗是肾切除术加监测；透明细胞癌占全部肾癌的 85%；局限区域性（Ⅲ 期）疾病五年生存率 53%，转移性疾病 8%；局限性疾病患者中多达 40% 在肾切除术后出现伴转移的复发。</p>
+<p>这些数字指向同一个结论：<strong>术后辅助治疗是防止复发、改善生存的关键环节。</strong></p>
+<h3 id="7-2-2-试验目的与设计">7.2.2 试验目的与设计</h3>
+<p>S-TRAC 是一项随机、双盲、Ⅲ 期试验，比较舒尼替尼（sunitinib）与安慰剂在局限性高危透明细胞 RCC 患者中的辅助治疗效果（Ravaud et al., 2016）。原书把试验要回答的临床问题写得很完整（印刷页 118）：</p>
+<blockquote>
+<p>与安慰剂相比，<strong>在患者无法获得进一步抗癌治疗的情况下</strong>，并且<strong>不论因不耐受而进行的剂量调整与研究治疗中止</strong>，术后使用舒尼替尼能否延长 RCC 患者的无病生存期（DFS）？</p>
+</blockquote>
+<p>这句话里加粗的两处，就是后面五要素中「治疗」与「伴发事件」两个要素的雏形。</p>
+<p><strong>设计要点</strong>（印刷页 118，图 7.1）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机化</td>
+  <td>1:1，分层因素为 UISS 高危组、ECOG 评分（&lt;2 与 2）、居住国家</td>
+</tr>
+<tr>
+  <td>给药</td>
+  <td>口服舒尼替尼 50 mg/日，或安慰剂；用药 4 周、停药 2 周，连续一年</td>
+</tr>
+<tr>
+  <td>剂量调整</td>
+  <td>允许因不耐受中断或减至 37.5 mg/日</td>
+</tr>
+<tr>
+  <td>中止治疗</td>
+  <td>复发、死亡、第二原发癌、不可接受的毒性、撤回知情同意</td>
+</tr>
+<tr>
+  <td>肿瘤评估</td>
+  <td>CT（层厚 ≤5 mm）或 MRI，筛查时、前三年每 12 周、此后每 6 个月，直至复发或转移</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>图 7.1（印刷页 118）</strong> 的流程是：肾切除术 → 入组标准（透明细胞 RCC；分期 ≥T3 和/或 N+；ECOG PS ≤2；BICR 确认无残留病灶）→ 1:1 随机 → 舒尼替尼 50 mg 口服每日一次、4/2 方案、用一年／安慰剂 → 随访 DFS 与 OS。</p>
+<h3 id="7-2-3-估计目标考量">7.2.3 估计目标考量</h3>
+<p>原书先给出一句总纲（印刷页 118）：主要目的是就 <strong>DFS 的风险比</strong>证明舒尼替尼优于安慰剂；首要关注的治疗效果是「不论剂量调整或治疗中止、并且进一步抗癌治疗不可得」时的情形。然后逐条给出五要素。</p>
+<h4 id="a-人群-局限性-rcc">（a）人群：局限性 RCC</h4>
+<p>经改良 UISS 标准诊断、确诊为局限性肾细胞癌（Ⅲ 期或更高期的肿瘤、区域淋巴结转移，或两者兼有）的患者（印刷页 119）。</p>
+<h4 id="b-变量-dfs">（b）变量：DFS</h4>
+<p>DFS，定义为从随机化到复发、死亡或第二原发癌诊断（以最先发生者为准）的时间。</p>
+<p>这一段是整章最值得细读的地方之一。原书说（印刷页 119）：<strong>DFS 的确切定义在不同研究之间不同，因为临床试验目的不同；这反映了不同研究（隐含地）为处理伴发事件而采用的不同策略。</strong></p>
+<p>两个对照：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>试验</th>
+  <th>第二原发癌的处理</th>
+  <th>DFS 是否把它算作事件</th>
+  <th>隐含的临床判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>S-TRAC</td>
+  <td>复合策略</td>
+  <td>算</td>
+  <td>第二原发癌的发生反映治疗失败</td>
+</tr>
+<tr>
+  <td>PROTECT（NCT01235962）</td>
+  <td>治疗策略</td>
+  <td>不算，不复合进定义</td>
+  <td>第二原发癌不直接反映治疗失败，但可能影响进展或死亡的时间</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　这个对照是本章的「题眼」。<strong>同一个终点名字（DFS），在两项试验里其实不是同一个估计目标。</strong> 如果你只读终点名就跨试验比较，等于把两个不同的问题当成一个。这也解释了为什么第 4 讲要求把变量写成一个完整定义，而不是写一个缩写。</p>
+</blockquote>
+<h4 id="c-治疗条件-舒尼替尼或安慰剂">（c）治疗条件：舒尼替尼或安慰剂</h4>
+<p>按 4 周用药、2 周停药的时间表，连续一年口服舒尼替尼（50 mg/日）或安慰剂，<strong>不论因不耐受所致的剂量调整与研究治疗中止</strong>，并<strong>假定患者无法获得进一步的抗癌治疗</strong>。允许中断或减至 37.5 mg/日，取决于毒性类型与严重程度。</p>
+<p>注意这句话里同时装了两件事：<strong>剂量调整与停药按治疗策略保留</strong>（不论），<strong>进一步抗癌治疗按假设策略排除</strong>（假定不可得）。一个「治疗」要素里可以同时包含多种策略的痕迹——这正是五要素写法比「一句话估计目标」更精确的地方。</p>
+<h4 id="d-伴发事件-剂量-停药与新治疗">（d）伴发事件：剂量、停药与新治疗</h4>
+<p>原书列了三类（印刷页 119–120）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>因不耐受的剂量调整</td>
+  <td>治疗策略</td>
+  <td>反映临床实践；人群层面疗效包含剂量调整的影响</td>
+</tr>
+<tr>
+  <td>提早中止研究治疗</td>
+  <td>治疗策略</td>
+  <td>当时辅助治疗没有其他选择，停药后的未治疗结局反映临床现实，与试验目的一致</td>
+</tr>
+<tr>
+  <td>BICR 确认复发前开始新的抗肿瘤治疗</td>
+  <td>假设策略</td>
+  <td>新的抗肿瘤治疗不在试验目的内</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书还补了一条时间顺序（印刷页 119–120）：患者可能<strong>依次</strong>经历这些事件——先剂量调整，再停药，再在 BICR 之前被研究者判断为进展并开始新治疗。每一环都要单独决定策略。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意第三类伴发事件的措辞：「<strong>BICR 确认复发之前</strong>开始新的抗肿瘤治疗」。为什么要有这个限定？因为如果 BICR 已经确认了复发，那复发本身就是终点事件，后面再开始什么治疗都不影响 DFS 的计时。只有当新治疗抢在终点确认之前发生时，它才构成一个需要处理的伴发事件。<strong>伴发事件的定义往往要带时间窗，这是肿瘤试验里非常常见的写法。</strong></p>
+</blockquote>
+<h4 id="e-人群层面汇总-条件风险比">（e）人群层面汇总：条件风险比</h4>
+<p>用于量化治疗对 DFS 影响的汇总度量是<strong>条件风险比，并对所有分层因素加以校正</strong>（印刷页 120）。</p>
+<h3 id="交互演示-s-trac-的伴发事件与删失规则">交互演示：S-TRAC 的伴发事件与删失规则</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 7-A　一件事该按伴发事件处理，还是按缺失数据规则处理</p>
+    <p class="viz-sub">教学构造：条目据原书 7.2.3–7.2.4 整理，点击左侧看该事件在 S-TRAC 里怎么处理、为什么。最后两条专门用来区分「伴发事件策略」与「删失规则」。</p>
+  </div>
+  <div class="viz-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px;align-items:start">
+      <div id="strac-list" style="display:flex;flex-direction:column;gap:5px"></div>
+      <div id="strac-detail" style="border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--surface-2);min-height:250px"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var ITEMS = [
+    {
+      ev: "因不耐受调整剂量（中断或减至 37.5 mg/日）",
+      strat: "治疗策略",
+      dfs: "不构成事件；继续随访",
+      why: "剂量调整是肿瘤试验的常规医疗实践。用治疗策略，意味着人群层面的疗效要把「有人因为毒性减了量」这件事算进去，而不是把它抹掉。",
+      caveat: "注意：这不是「治疗期间」策略。治疗期间策略会在伴发事件发生时停止计算，而这里患者仍在治疗中，只是剂量变了。"
+    },
+    {
+      ev: "提早中止研究治疗（任何原因）",
+      strat: "治疗策略",
+      dfs: "不构成事件；按方案继续随访至终点事件",
+      why: "当时辅助治疗没有别的选择，停药之后「不接受治疗」的结局就是临床现实。若把停药后的时间删掉，等于假设这些人不会复发。",
+      caveat: "这条策略成立的前提是「继续随访」。如果停药后患者退出、不再做肿瘤评估，治疗策略就退化成了一句空话——这正是后面敏感性分析要处理的问题。"
+    },
+    {
+      ev: "诊断第二原发癌",
+      strat: "复合策略",
+      dfs: "构成事件，计入 DFS",
+      why: "S-TRAC 的立场是：第二原发癌的发生反映治疗失败。于是它被写进变量定义，成为复合终点的一部分。",
+      caveat: "PROTECT 对同一件事用治疗策略，不把它算作事件。两个选择都说得通，取决于你认为第二原发癌是不是「治疗失败」。"
+    },
+    {
+      ev: "BICR 确认复发前开始新的抗肿瘤治疗",
+      strat: "假设策略",
+      dfs: "在新治疗开始时删失",
+      why: "新的抗肿瘤治疗不在试验目的之内。假设策略问的是「假如这种治疗不可得，效应如何」。",
+      caveat: "删失时点取「新治疗开始」，不是「最后一次评估」。两者在 S-TRAC 的方案里是分开写的，不要混。"
+    },
+    {
+      ev: "经 BICR 确认的复发",
+      strat: "不是伴发事件",
+      dfs: "构成事件（终点本身）",
+      why: "复发就是 DFS 要测量的事件。它不需要「策略」——策略是给那些打断测量、但不是终点的中间事件用的。",
+      caveat: "把终点事件误列为伴发事件，是初学者最常见的错误之一。判断标准：这件事发生之后，你还要不要继续测量同一个变量？"
+    },
+    {
+      ev: "死亡（任何原因）",
+      strat: "不是伴发事件",
+      dfs: "构成事件（终点本身）",
+      why: "DFS 的定义里已经包含死亡。死亡不需要策略，它就是终点。",
+      caveat: "在别的终点里（例如 PRO 评分），死亡就可能是伴发事件——第 7.3 节正是这种情形。同一件事在不同变量下身份不同。"
+    },
+    {
+      ev: "两次及以上连续肿瘤评估缺失后才发生 DFS 事件",
+      strat: "不是伴发事件——这是缺失数据规则",
+      dfs: "在事件发生前最后一次未缺失的评估处删失",
+      why: "原书明确说：这一删失规则与伴发事件策略无关，因为肿瘤评估缺失不是伴发事件。它反映的是「事件可能发生在缺失期间」这一考量，并假定缺失与事件风险无关。",
+      caveat: "这是本章最容易混的一处。伴发事件是「发生了某件临床事件」，缺失是「没测到」。前者要选策略，后者要选假定。"
+    }
+  ];
+
+  function init() {
+    var list = document.getElementById("strac-list");
+    var detail = document.getElementById("strac-detail");
+    if (!list || !detail) return;
+    var buttons = [];
+
+    function render(i) {
+      var d = ITEMS[i];
+      detail.innerHTML =
+        '<p style="margin:0 0 10px;font-weight:650">' + d.ev + '</p>' +
+        '<p style="margin:0 0 8px"><span class="muted">处理方式：</span><strong>' + d.strat + '</strong></p>' +
+        '<p style="margin:0 0 8px"><span class="muted">对 DFS 的影响：</span>' + d.dfs + '</p>' +
+        '<p style="margin:0 0 8px"><span class="muted">为什么：</span>' + d.why + '</p>' +
+        '<p style="margin:0;padding-top:8px;border-top:1px dashed var(--line);font-size:.9em"><span class="muted">注意：</span>' + d.caveat + '</p>';
+      buttons.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+    }
+
+    ITEMS.forEach(function (d, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = (i + 1) + "　" + d.ev;
+      b.style.textAlign = "left";
+      b.style.whiteSpace = "normal";
+      b.style.fontSize = ".78rem";
+      b.style.lineHeight = "1.45";
+      b.addEventListener("click", function () { render(i); });
+      list.appendChild(b);
+      buttons.push(b);
+    });
+    render(0);
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="7-2-4-统计分析">7.2.4 统计分析</h3>
+<h4 id="7-2-4-1-分析集与数据收集">7.2.4.1 分析集与数据收集</h4>
+<p>分析集包含<strong>所有已随机化的患者</strong>。为估计主要估计目标，每位患者的数据从随机化日期收集到下列时点中最早发生者（印刷页 120）：</p>
+<ul>
+<li>复发；</li>
+<li>死亡；</li>
+<li>第二原发癌诊断；</li>
+<li>经 BICR 裁定确认复发之前开始新的抗肿瘤治疗；</li>
+<li>数据截止日期。</li>
+</ul>
+<p>注意最后两项的时间关系：收集到「新治疗开始」为止，正好对应假设策略下的删失时点。<strong>数据收集规则和伴发事件策略必须对齐</strong>——这是第 4 讲反复强调的那条线，在这里落到了具体日期上。</p>
+<h4 id="7-2-4-2-统计模型-假设与分析方法">7.2.4.2 统计模型、假设与分析方法</h4>
+<ul>
+<li>用按 UISS 高危组分层的 Cox 比例风险回归模型估计舒尼替尼与安慰剂之间的风险比；</li>
+<li>用按 UISS 高危组分层的对数秩检验（显著性水平 0.05）检验疗效差异；</li>
+<li>用 Kaplan–Meier 法估计生存函数、由生存函数导出的中位 DFS，以及其 Brookmeyer–Crowley 95% 置信区间。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　这里有一处值得停下来对照：7.2.3（e）说汇总度量「对所有分层因素加以校正」，而 7.2.4.2 的模型只按 <strong>UISS 高危组</strong>分层。原书没有解释这个差别。可能是「分层因素」在估计目标层面指全部三个、在分析层面只用了其中一个；也可能是行文简省。<strong>读到这里应当记下这处不一致，而不是替它圆场</strong>——本讲练习 7.10 会再提。</p>
+</blockquote>
+<h4 id="7-2-4-3-缺失数据的处理">7.2.4.3 缺失数据的处理</h4>
+<p>这一小节是本章的概念核心，值得逐句读。</p>
+<p>原书先说（印刷页 120–121）：若患者在中央盲态独立评估之前开始后续抗肿瘤治疗，DFS 在<strong>后续治疗开始时</strong>删失，前提是这类患者与未开始后续治疗的患者相似。</p>
+<p>然后说（印刷页 121）：若患者的 DFS 事件发生在<strong>至少两次肿瘤评估缺失之后</strong>，DFS 在事件发生前<strong>最后一次未缺失的肿瘤评估处</strong>删失。原书紧接着加了一句：</p>
+<blockquote>
+<p>这一删失规则<strong>与伴发事件策略无关</strong>，因为肿瘤评估缺失<strong>并非伴发事件</strong>；它反映的是「DFS 事件可能发生在评估缺失期间」这一考量，并假定评估缺失与 DFS 事件发生的风险无关。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　把这两句话放在一起看，就得到本章最重要的一个区分：</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>伴发事件</th><th>缺失数据</th></tr></thead><tbody><tr><td>发生了什么</td><td>临床上确实发生了某件事（换药、停药、诊断新癌）</td><td>该测的时候没测到</td></tr><tr><td>要决定什么</td><td>用哪种<strong>策略</strong>（五种之一）</td><td>用哪条<strong>删失规则</strong>、哪个<strong>缺失假定</strong></td></tr><tr><td>影响哪个要素</td><td>通常影响变量或治疗要素</td><td>影响估计量与标准误，不改变估计目标的定义</td></tr><tr><td>写在哪里</td><td>估计目标与方案正文</td><td>SAP 的缺失数据处理小节</td></tr></tbody></table></div>
+<p>第 4 讲表 4.3 把「假设情景的假定」与「缺失数据的假定」分开列，正是为了防止这两件事被混成一句「我们假定数据随机缺失」。本章的 S-TRAC 案例给出了这句话的具体版本。</p>
+</blockquote>
+<h4 id="7-2-4-4-敏感性分析">7.2.4.4 敏感性分析</h4>
+<p>原书列了三项（印刷页 121），每一项针对一个不同的假定：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>做法</th>
+  <th>针对的假定</th>
+  <th>改变了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>用研究者评估的 DFS 代替 BICR 评估</td>
+  <td>中央评审是更可靠的测量</td>
+  <td>改变变量要素的<strong>测量方式</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>参照基准填补（Lu et al., 2015）：停药患者的风险介于继续治疗者与参照对照组之间</td>
+  <td>独立删失</td>
+  <td>改变缺失数据假定</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>两次评估缺失后的事件<strong>不删失</strong>，照常计入</td>
+  <td>缺失评估与事件风险独立</td>
+  <td>改变删失规则</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二项值得多说一句。原书说（印刷页 121）：由于采用治疗策略，停药后发生的任何事件都要进入时间到事件分析；但患者一旦停药，就更可能因不依从而退出或漏做评估，所以主要分析的<strong>独立删失假定可能并不现实</strong>。参照基准填补设定的情形是：停药患者风险位于「继续治疗者」与「参照对照组」之间。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这是「治疗策略 + 独立删失」这一组合的软肋。治疗策略要求你把停药后的数据算进来，但恰恰是停药的人最容易失访。<strong>策略选得越「贴近现实」，缺失数据问题往往越重</strong>——两者不是独立的两个决定。</p>
+</blockquote>
+<h4 id="7-2-4-5-补充分析">7.2.4.5 补充分析</h4>
+<p>原书给了一个不同的临床问题（印刷页 121）：</p>
+<blockquote>
+<p>与安慰剂相比，术后使用舒尼替尼能否延长 RCC 患者的 DFS，<strong>且不论是否进一步使用抗癌治疗</strong>、是否因不耐受而调整剂量、是否中止研究治疗？</p>
+</blockquote>
+<p>在这个补充分析里，其余要素不变，<strong>只有「开始后续抗癌治疗」这一伴发事件的策略从假设策略改为治疗策略</strong>。</p>
+<p>于是 S-TRAC 一共给出了两个估计目标：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>主要估计目标</th>
+  <th>补充估计目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>后续抗癌治疗</td>
+  <td>假设策略（假定不可得）</td>
+  <td>治疗策略（不论是否使用）</td>
+</tr>
+<tr>
+  <td>其余要素</td>
+  <td>相同</td>
+  <td>相同</td>
+</tr>
+<tr>
+  <td>回答的问题</td>
+  <td>「如果没有后续治疗，辅助治疗本身效果如何」</td>
+  <td>「在真实世界里，包括后续治疗在内，整体效果如何」</td>
+</tr>
+</tbody>
+</table></div>
+<p>这正是第 4 讲图 4.1 那种「同一终点、多个估计目标」的结构在肿瘤里的实例。</p>
+<h3 id="7-2-5-小结与讨论">7.2.5 小结与讨论</h3>
+<p>原书的小结（印刷页 122）强调了两点：不同的临床问题导致不同的策略选择；敏感性分析则针对不同的临床假定。</p>
+<p>它还举了第二原发癌的对照：<strong>S-TRAC 用复合变量策略，PROTECT 用治疗策略。</strong> 以及 S-TRAC 内部主要估计目标与补充估计目标的策略差别。</p>
+<blockquote>
+<p><strong>原书问题（印刷页 122）</strong>　小结这句在英文原文里把两个策略说反了：原文写「the treatment policy strategy in the primary estimand and the hypothetical strategy in the supplementary estimand in S-TRAC」，但按 7.2.3（d）与 7.2.4.5，<strong>主要估计目标对后续抗癌治疗用的是假设策略，补充估计目标才改成治疗策略</strong>。本讲按正文改正，并保留这处记录；不替原书改正文。</p>
+</blockquote>
+<hr />
+<h2 id="7-3-肿瘤试验中的患者报告结局">7.3 肿瘤试验中的患者报告结局</h2>
+<h3 id="7-3-1-背景">7.3.1 背景</h3>
+<p>原书先说明 PRO 为什么重要（印刷页 122–123）：PRO 能反映患者感受、身体部位功能状态、疾病相关症状改善与生活质量；可用于支持获益–风险总体评价；监管机构审批抗癌药时会考虑 PRO；数据收集良好的话可写入说明书；保险机构等干系人也关注 PRO。</p>
+<p>然后是监管背景：</p>
+<ul>
+<li><strong>FDA（2023a）</strong> 起草了关于把临床结局评估纳入监管决策终点的指南，其中指出 PRO 数据的难点之一是缺失数据处理，而处理方式应与所关注的估计目标一致。</li>
+<li><strong>NMPA（2022）</strong> 起草了药物临床试验中应用 PRO 的指南，指出当 PRO 作为主要终点或关键次要终点时，应当明确定义 PRO 的估计目标。</li>
+</ul>
+<p>原书还给了乳腺癌的流行病学与生活质量证据（印刷页 123）：2020 年全球癌症统计显示乳腺癌是女性最常见、死亡率最高的癌症；一项 1513 例患者的研究显示转移性乳腺癌患者生活质量更低、症状负担最重；50 岁以下及早期／局部晚期患者的生活质量也较低，症状负担包括疲劳、抑郁、易激惹；接受化疗或选择性雌激素受体调节剂治疗者症状负担更重。</p>
+<h3 id="7-3-2-试验目的与设计">7.3.2 试验目的与设计</h3>
+<p><strong>这是一个假想试验</strong>（原书明说 &quot;This hypothetical trial is&quot;）。设计如下（印刷页 123）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>人群</td>
+  <td>激素受体阳性或孕激素受体阳性、HER2 阴性的转移性乳腺癌，一线治疗后进展</td>
+</tr>
+<tr>
+  <td>功能状态</td>
+  <td>ECOG 0 或 1</td>
+</tr>
+<tr>
+  <td>设计</td>
+  <td>双盲、随机、安慰剂对照，1:1</td>
+</tr>
+<tr>
+  <td>分层因素</td>
+  <td>地理区域（美洲 vs 欧洲 vs 其他）、既往化疗线数（1 vs 2）、ECOG（0 vs 1）</td>
+</tr>
+<tr>
+  <td>试验组</td>
+  <td>口服试验药物 + 标准激素治疗</td>
+</tr>
+<tr>
+  <td>对照组</td>
+  <td>安慰剂 + 标准激素治疗</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>译文问题</strong>　中文译本把分层因素「地理区域（美洲 vs 欧洲 vs 其他）」译成了「地理区域（欧洲与其他）」，漏掉了美洲。本讲以英文原文为准。这类漏译不会让句子读起来不通，但会悄悄改变试验设计的事实，属于最难发现的一类翻译缺陷。</p>
+</blockquote>
+<p>原书说明本节聚焦 PRO，尽管肿瘤试验的主要疗效终点通常是 PFS 或 OS。PRO 测量在每次治疗访视时收集，直至死亡或试验结束。临床试验中通常考察三种分析方式（印刷页 123）：</p>
+<ol>
+<li><strong>连续型变量</strong>：比较某时间点两组基线变化值的均值是否有差异；</li>
+<li><strong>分类变量</strong>：比较两组达到临床改善的比例；</li>
+<li><strong>达到临床改善的时间</strong>：考察能否用风险比检验组间差异。</li>
+</ol>
+<p>本案例走的是第一条。</p>
+<h3 id="7-3-3-估计目标考量">7.3.3 估计目标考量</h3>
+<p>主要目的：证明试验组优于对照组。首要关注的治疗效果（印刷页 124）是：</p>
+<blockquote>
+<p>随机化后第 28 周、或死亡前末次评估（以先发生者为准）时，躯体功能评分相对基线的平均变化；<strong>不论是否发生疾病进展、研究治疗中止或开始后续抗肿瘤治疗</strong>。</p>
+</blockquote>
+<p>五要素：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（a）人群</td>
+  <td>HR+/PR+、HER2 阴性、一线治疗后进展的转移性乳腺癌患者</td>
+</tr>
+<tr>
+  <td>（b）变量</td>
+  <td>第 28 周或死亡前末次评估（以先发生者为准）时，躯体功能评分相对基线的变化</td>
+</tr>
+<tr>
+  <td>（c）治疗条件</td>
+  <td>在标准激素治疗基础上，试验药物每日口服或安慰剂；不论疾病进展、研究治疗中止或开始后续抗肿瘤治疗</td>
+</tr>
+<tr>
+  <td>（d）伴发事件</td>
+  <td>见表 7.1</td>
+</tr>
+<tr>
+  <td>（e）汇总</td>
+  <td>第 28 周时两组躯体功能评分相对基线变化值均值之差</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表 7.1　建议采用的估计目标策略</strong>（印刷页 124，逐格转录）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>研究治疗中止、后续抗肿瘤治疗与疾病进展</td>
+  <td>治疗策略</td>
+  <td>反映感兴趣的临床问题：研究治疗中止、后续抗肿瘤治疗或疾病进展的效应被视为总体治疗策略的一部分；见治疗条件要素</td>
+</tr>
+<tr>
+  <td>死亡</td>
+  <td>存活期间（while alive）</td>
+  <td>该策略聚焦于存活期间的治疗差异；见人群要素。由于这一特定癌症情境中预计患者生存时间较长，预计死亡事件较少</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书对死亡的讨论值得完整看（印刷页 124）：由于该情境下患者预期生存较长，死亡事件预计较少；有作者认为可以采用不同策略，例如对死亡这一伴发事件采用<strong>存活期间策略</strong>或<strong>假设策略</strong>（Lawrance et al., 2020）。用存活期间策略意味着：我们关注的是<strong>死亡前</strong>对 PRO 的效应；若患者在关注时点（本例第 28 周）之前死亡，可用死亡前的最后一次观测进行分析。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「存活期间」不在 ICH E9(R1) 的五种策略里。五种策略是治疗、假设、复合、治疗期间、主要层。文献里为了处理 PRO 终点上的死亡，另立了「while alive」这个标签，含义接近「治疗期间」但分界事件是死亡而不是停药。</p>
+<p>为什么不能直接用「治疗期间」？因为在这个试验里，治疗中止本身已经用治疗策略处理了（表 7.1 第一行）。如果再拿「治疗期间」去处理死亡，就会把两个完全不同的事件绑在同一个策略名下：一个是停药，一个是死亡。<strong>给死亡单独一个名字，是为了让方案读起来能分清这两件事。</strong></p>
+<p>这也解释了为什么表 7.1 的备注写「见人群要素」：存活期间策略实际上是在说「我们只看第 28 周还活着的人，死掉的人用死前最后一次观测代替」——这已经动到了人群层面的含义，而不只是变量定义。</p>
+</blockquote>
+<h3 id="7-3-4-统计分析">7.3.4 统计分析</h3>
+<h4 id="7-3-4-1-分析集与数据收集">7.3.4.1 分析集与数据收集</h4>
+<p>分析集是<strong>满足入选标准并完成随机化的所有患者</strong>。原书特别说明（印刷页 125）：</p>
+<ul>
+<li>对疾病进展后中止研究治疗、或开始后续抗肿瘤治疗的患者，以及第 28 周前进展的患者，<strong>在这些伴发事件发生后仍继续收集数据</strong>，按治疗策略使用第 28 周可获得的数据；</li>
+<li>对第 28 周前死亡的患者，<strong>主要分析使用死亡前最后一次有效的躯体功能评分</strong>。</li>
+</ul>
+<h4 id="7-3-4-2-统计模型-假设与分析方法">7.3.4.2 统计模型、假设与分析方法</h4>
+<p>用协方差分析（ANCOVA）比较两组，估计第 28 周变化值之差的均值及 95% 置信区间。协变量为地理区域、既往化疗线数、ECOG 评分。</p>
+<p>模型假定：方差齐性；观测值相互独立且服从正态分布。</p>
+<h4 id="7-3-4-3-缺失数据的处理">7.3.4.3 缺失数据的处理</h4>
+<p>第 28 周<strong>因死亡以外原因</strong>缺失的数据，用多重填补（Rubin, 1987）。填补模型协变量：年龄、基线躯体功能评分、地理区域、既往化疗线数、ECOG。假定缺失机制为<strong>随机缺失（MAR）</strong>。</p>
+<p>注意这里的切分：死亡不进入填补模型——死亡用存活期间策略处理，用的是死前最后一次观测；剩下那些「人还活着但没测到」的缺失，才交给多重填补。<strong>两类缺失走两条完全不同的路径</strong>，这是本案例在方法上最干净的一处设计。</p>
+<h4 id="7-3-4-4-敏感性分析">7.3.4.4 敏感性分析</h4>
+<p>原书给了两项（印刷页 125–126）：</p>
+<p><strong>第一项：MMRM。</strong> 用重复测量混合效应模型比较两组变化值之差的均值。缺失数据不需要预处理。因变量是相对基线的变化值；自变量是基线值、时间（计划访视时点）、治疗组、时间×治疗组。假定同一患者的重复测量服从多元正态分布，方差结构反映患者之间的相关性；本分析选择<strong>非结构化方差</strong>。给出各组的第 28 周最小二乘均值与标准差，以及两组最小二乘均值之差与 95% 置信区间。</p>
+<p><strong>第二项：参照基准多重填补。</strong> 在主要分析采用 MAR 假定的基础上，提供一个 MNAR 假定下的参照基准填补作为敏感性分析。可选方法包括跃至参照组（jump to reference）、复制参照（copy reference）、复制参照组增量（copy increments in reference）、末次均值结转（last mean carried forward），详见 Carpenter et al. (2013)。本案例只具体说明<strong>跃至参照组</strong>：停药后数据缺失的患者，其表现与对照组患者相似。填补模型协变量为地理区域、既往化疗线数、ECOG、基线躯体功能评分、时间；分析模型与主要分析相同。做 100 次填补，按 Rubin 规则合并。</p>
+<h4 id="7-3-4-5-补充分析">7.3.4.5 补充分析</h4>
+<p>若第 28 周有较大比例（<strong>超过 30%</strong>）的躯体功能评分数据因采集质量不佳而无法收集，可更改分析集定义，改为「已随机化且在第 28 周具有可评价躯体功能评分的患者」。分析方法与主要分析相同。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意这是一个<strong>补充分析</strong>，不是敏感性分析——因为它改变了人群要素（从「所有随机化患者」变成「第 28 周有可评价数据的患者」），也就是换了一个估计目标。原书把它放在 7.3.4.5 而不是 7.3.4.4，正是按这个标准分的。第 2 讲给过这条判据：<strong>换假定是敏感性，换估计目标是补充。</strong></p>
+</blockquote>
+<h3 id="交互演示-mar-与跃至参照组编码了什么">交互演示：MAR 与跃至参照组编码了什么</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 7-B　停药比例、停药后漂移与两种填补假定</p>
+    <p class="viz-sub">教学构造的模拟数据，不来自原书。两臂各 2000 例，试验组真实均值 +2.0、对照组 −1.0（单位为躯体功能评分变化分，越高越好），标准差 4.0。只有试验组会停用研究治疗；停药后结局按「漂移比例」向对照组靠拢。观察三种读数如何随两个滑杆变化。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="disc">试验组停药比例 <output id="disc-out">40%</output></label>
+        <input type="range" id="disc" min="0" max="60" step="5" value="40">
+      </div>
+      <div class="ctl">
+        <label for="drift">停药后向对照组漂移的比例 <output id="drift-out">1.00</output></label>
+        <input type="range" id="drift" min="0" max="1" step="0.05" value="1">
+      </div>
+    </div>
+    <div id="fig7b"></div>
+    <div class="viz-readout" id="readout7b"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig7b");
+    var readout = document.getElementById("readout7b");
+    var sDisc = document.getElementById("disc");
+    var sDrift = document.getElementById("drift");
+    var oDisc = document.getElementById("disc-out");
+    var oDrift = document.getElementById("drift-out");
+    if (!host || !sDisc || !sDrift) return;
+
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function randn(rng) {
+      var u = 1 - rng(), v = rng();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    var N = 2000, MU_E = 2.0, MU_C = -1.0, SD = 4.0;
+
+    function simulate(disc, drift) {
+      var rng = mulberry32(20261019);
+      var yStay = [], yDisc = [], isDisc = [], ctrl = [];
+      for (var i = 0; i < N; i++) {
+        var ys = MU_E + SD * randn(rng);
+        yStay.push(ys);
+        yDisc.push(ys + drift * (MU_C - MU_E));
+        isDisc.push(rng() < disc);
+      }
+      for (var j = 0; j < N; j++) ctrl.push(MU_C + SD * randn(rng));
+
+      var sumObs = 0, nObs = 0, sumTruth = 0, nDisc = 0;
+      for (var k = 0; k < N; k++) {
+        if (isDisc[k]) { nDisc++; sumTruth += yDisc[k]; }
+        else { nObs++; sumObs += yStay[k]; sumTruth += yStay[k]; }
+      }
+      var meanEObs = nObs ? sumObs / nObs : NaN;
+      var meanC = ctrl.reduce(function (a, b) { return a + b; }, 0) / N;
+      var meanTruthE = sumTruth / N;
+
+      var mar = meanEObs - meanC;                       // 按组内观测分布填补
+      var j2r = (nObs / N) * (meanEObs - meanC);        // 缺失者按对照组分布填补
+      var truth = meanTruthE - meanC;                   // 教学设定的真实治疗策略效应
+
+      return {
+        mar: mar, j2r: j2r, truth: truth,
+        dObs: nObs / N, meanEObs: meanEObs, meanC: meanC
+      };
+    }
+
+    function render() {
+      var disc = +sDisc.value / 100;
+      var drift = +sDrift.value;
+      oDisc.textContent = Math.round(disc * 100) + "%";
+      oDrift.textContent = drift.toFixed(2);
+      var d = simulate(disc, drift);
+
+      var vals = [d.mar, d.j2r, d.truth];
+      var lo = Math.min(0, Math.min.apply(null, vals)) - 0.4;
+      var hi = Math.max.apply(null, vals) + 0.6;
+      if (hi - lo < 1) hi = lo + 1;
+      var W = 620, H = 190, L = 120, R = 40, T = 22, B = 40;
+      var x = function (v) { return L + (v - lo) / (hi - lo) * (W - L - R); };
+      var rows = [
+        ["MAR 多重填补", d.mar, "var(--series-1)"],
+        ["跃至参照组", d.j2r, "var(--series-2)"],
+        ["真实（教学设定）", d.truth, "var(--series-3)"]
+      ];
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:620px">';
+      svg += '<line x1="' + x(0) + '" y1="' + (T - 8) + '" x2="' + x(0) + '" y2="' + (H - B + 4) +
+             '" stroke="var(--line)" stroke-dasharray="3 3"></line>';
+      svg += '<text x="' + x(0) + '" y="' + (H - B + 18) + '" font-size="10" text-anchor="middle" fill="var(--ink-3)">0</text>';
+      rows.forEach(function (r, i) {
+        var y = T + i * 44;
+        svg += '<text x="' + (L - 8) + '" y="' + (y + 15) + '" font-size="12" text-anchor="end" fill="var(--ink-2)">' + r[0] + '</text>';
+        svg += '<rect x="' + Math.min(x(0), x(r[1])) + '" y="' + y + '" width="' + Math.abs(x(r[1]) - x(0)) +
+               '" height="22" rx="3" fill="' + r[2] + '" opacity="0.88"></rect>';
+        svg += '<text x="' + (x(r[1]) + (r[1] < 0 ? -6 : 6)) + '" y="' + (y + 16) +
+               '" font-size="12" font-weight="600" text-anchor="' + (r[1] < 0 ? "end" : "start") +
+               '" fill="' + r[2] + '">' + r[1].toFixed(2) + '</text>';
+      });
+      svg += '</svg>';
+      host.innerHTML = svg;
+
+      var gap = d.mar - d.j2r;
+      readout.innerHTML =
+        "试验组完成第 28 周评估的比例 <strong>" + (d.dObs * 100).toFixed(0) + "%</strong>。" +
+        "MAR 填补读数 <strong>" + d.mar.toFixed(2) + "</strong>，跃至参照组 <strong>" + d.j2r.toFixed(2) + "</strong>，" +
+        "真实治疗策略效应 <strong>" + d.truth.toFixed(2) + "</strong>。" +
+        (d.dObs > 0.995
+          ? " 没有人停药时，两种填补退化为同一件事——都只是用观测均值比较两组。把停药比例拉起来，才能看出假定的作用。"
+          : (drift < 0.05
+            ? " 漂移为 0 时，停药不影响结局，MAR 与真值几乎重合（残差来自抽样噪声）。"
+            : (drift > 0.95
+              ? " 漂移为 1 时，停药者完全表现得像对照组，跃至参照组与真值几乎重合（残差同样来自抽样噪声）。"
+              : " 漂移在 0 与 1 之间时，真相落在两条读数之间：MAR 偏乐观，跃至参照组偏保守。两个都不是「真值」，各自编码了一个极端假定。")));
+      if (gap > 0.01) {
+        readout.innerHTML += " 两者相差 <strong>" + gap.toFixed(2) + "</strong> 分。";
+      }
+    }
+
+    sDisc.addEventListener("input", render);
+    sDrift.addEventListener("input", render);
+    render();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>这张图想说三件事：</p>
+<ol>
+<li><strong>MAR 不是「客观事实」，它是一个假定。</strong> 在本设定下，MAR 填补等价于「停药者的结局与继续治疗者一样」，也就是漂移为 0。</li>
+<li><strong>跃至参照组也不是「正确答案」。</strong> 它等价于「停药者完全变成对照组」，也就是漂移为 1。</li>
+<li><strong>真实效应在两者之间移动。</strong> 所以原书把 J2R 放在敏感性分析的位置是对的：它不是用来替换主要分析的，而是用来告诉你「如果假定走到另一个极端，结论会变成什么样」。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　MMRM 在本图里没有单独画。原因是：MMRM 在 MAR 假定下使用全部观测访视，其目标与 MAR 填补相同；在本演示这种只有两个时点、无协变量的简化设定里，两者指向同一个假定。真实试验里两者的数值不会完全相等（MMRM 借用了中间访视的信息），但<strong>它们属于同一个假定阵营</strong>，与 J2R 分属两侧。</p>
+</blockquote>
+<h3 id="7-3-5-小结与讨论">7.3.5 小结与讨论</h3>
+<p>原书的小结（印刷页 126）说：估计目标框架为 PRO 的定义与处理提供了清晰、结构化的方法；FDA（2023a）与 NMPA（2022）的指南都强调三件事——明确定义 PRO 估计目标、使缺失数据处理与估计目标一致、把临床结局评估恰当纳入监管决策。</p>
+<p>原书还点出一个现实困难：PRO 在临床试验中的一大挑战是缺失比例高；除估计目标框架下的缺失数据处理之外，使用电子设备可提高采集效率与便利性、改善依从性，从而得到更稳健的估计。</p>
+<hr />
+<h2 id="7-4-car-t-当-治疗-是一个方案而不是一个药">7.4 CAR-T：当「治疗」是一个方案而不是一个药</h2>
+<h3 id="7-4-1-背景">7.4.1 背景</h3>
+<p>非霍奇金淋巴瘤（NHL）是一类异质性恶性肿瘤。原书给的关键事实（印刷页 127）：</p>
+<ul>
+<li>弥漫大 B 细胞淋巴瘤（DLBCL）是 NHL 中最常见的类型，在欧美占成人 NHL 的 30–40%，在中国约占 35–50%；</li>
+<li>约三分之一患者有 B 症状，超过半数乳酸脱氢酶升高，约 50% 确诊时已 Ⅲ 或 Ⅳ 期；</li>
+<li>一线标准是 R-CHOP；但约 35–50% 患者仍复发或难治；</li>
+<li>难治性患者对二线治疗有应答者不足 50%，三年总生存率仅约 30%。</li>
+</ul>
+<p>这些数字解释了为什么 CAR-T 会被放到二线来研究。</p>
+<h3 id="7-4-2-试验目的与设计">7.4.2 试验目的与设计</h3>
+<p>这是一项全球 Ⅲ 期、多中心、随机、开放标签试验，比较 CAR-T 与标准治疗（自体干细胞移植，ASCT）在复发或难治性侵袭性 B 细胞 NHL 二线治疗中的效果（印刷页 128）。</p>
+<p><strong>图 7.2（印刷页 128）</strong> 把两条患者历程画在一起，这是理解本案的关键：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>CAR-T 组</th>
+  <th>标准治疗组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>入组前</td>
+  <td>筛查、白细胞单采</td>
+  <td>筛查、入组</td>
+</tr>
+<tr>
+  <td>随机后</td>
+  <td>制备（约 4–6 周），期间可给桥接化疗与清淋化疗</td>
+  <td>第一轮补救化疗，最多 6 周</td>
+</tr>
+<tr>
+  <td>关键节点</td>
+  <td>约第 6 周输注 CAR-T</td>
+  <td>第一轮后评估：CR/PR → 大剂量化疗 + ASCT；SD/PD（BIRC）→ 第二轮补救，最多 6 周</td>
+</tr>
+<tr>
+  <td>评估</td>
+  <td>第 6 周 CT；第 12 周（+1 周）PET/CT</td>
+  <td>第二轮后第 12 周确认无应答</td>
+</tr>
+<tr>
+  <td>后续</td>
+  <td>随访</td>
+  <td>第 12 周确认无应答者可交叉接受 CAR-T；随访</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书用四段话解释了这件事为什么难（印刷页 128–129）：</p>
+<ol>
+<li><strong>比较的是两个治疗方案，不是两种药。</strong> 两个方案都涉及多种干预与决策节点，患者可能并未接受方案的全部组成部分。</li>
+<li><strong>桥接治疗后的肿瘤状态与是否输注 CAR-T 无关。</strong> 这与 ASCT 不同——ASCT 以化疗有应答为前提。所以桥接后的评估不反映 CAR-T 策略的结局：即使桥接后观察到进展，只要随后输注了 CAR-T，患者仍可能获益。</li>
+<li><strong>两条路径在起始阶段预期相似。</strong> 桥接治疗与标准方案里的补救治疗相似，所以 CAR-T 的疗效不会在等待期显现。</li>
+<li><strong>标准治疗失败后可以给 CAR-T。</strong> 标准治疗组较晚观察到的结局，可能同时反映标准方案与交叉治疗的效应。</li>
+</ol>
+<h3 id="7-4-3-估计目标考量">7.4.3 估计目标考量</h3>
+<p>原书先给总纲（印刷页 130）：主要目的是证明两组在 <strong>EFS 风险比</strong>上的优效性；首要关注的治疗效果是「<strong>不考虑</strong> CAR-T 组制备失败、<strong>不考虑</strong> SOC 组未能接受 ASCT、也<strong>不考虑</strong>第 6 周的疾病稳定或进展，<strong>且假定</strong>在观察到 EFS 事件之前没有可用的新抗肿瘤疗法」。</p>
+<h4 id="a-人群-有资格接受两种方案者">（a）人群：有资格接受两种方案者</h4>
+<p>有资格接受 CAR-T 或标准治疗方案的患者：≥18 岁；组织学确诊侵袭性 B 细胞淋巴瘤；在末次给药后 12 个月内对一线抗 CD20 抗体及含蒽环类方案难治（未达 CR）或复发；研究者评估适合自体造血干细胞移植；ECOG 0 或 1；器官功能良好（印刷页 130）。</p>
+<h4 id="b-变量-efs">（b）变量：EFS</h4>
+<p>EFS：从随机化到治疗失效的时间。失效定义为<strong>任何时间首次记录的疾病进展、疾病稳定或任何原因死亡</strong>。但有两个时间规则（印刷页 130–131）：</p>
+<ul>
+<li><strong>进展或稳定只有在第 12 周评估时点或之后被观察到，才判定为治疗失效</strong>；第 12 周是将进展／稳定视作 EFS 终点的时间界值。</li>
+<li><strong>第 6 周评估只用于治疗决策，不计入 EFS 计算。</strong></li>
+<li><strong>死亡无论何时发生，都作为复合 EFS 终点的一个事件。</strong></li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　为什么要有 12 周规则？因为第 6 周时患者可能还在桥接化疗或第一轮补救化疗中，此时看到的「稳定」或「进展」不反映治疗方案本身的结局——标准治疗组此时还没走到 ASCT，CAR-T 组此时还没输注。把它算作事件，等于用「治疗早期的过渡状态」去评判整个方案。<strong>这正是 7.4.2 第 2 点（桥接后评估不反映 CAR-T 结局）在变量定义上的落地。</strong></p>
+<p>但死亡不同。死亡是不可逆的、信息量最大的结局，且不依赖「治疗是否走完」。所以它不设时间窗，随时算事件。</p>
+</blockquote>
+<h4 id="c-治疗条件-完整方案">（c）治疗条件：完整方案</h4>
+<p>原书的写法值得逐字读（印刷页 131）：</p>
+<blockquote>
+<p>评估 CAR-T 与 ASCT 方案的疗效，<strong>包括每种治疗方案中所有可能的干预措施</strong>——假定在观察到 EFS 事件之前并不存在新的癌症疗法。</p>
+</blockquote>
+<p>原书解释了为什么要把「全部内容」写进治疗要素：因反应不足而被排除的患者仍可能从 CAR-T 获益，这一点无法在估计目标中体现；因此比较两种方案的<strong>全部内容</strong>（包括患者历程中所有可能的路径）更有意义，也更符合临床实践——并非所有患者都会接受方案的所有环节。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这是全章对「治疗」要素最好的示范。多数试验里，治疗要素就是「药名 + 剂量 + 给药方式」；在 CAR-T 里，它必须写成「一个包含制备、桥接、清淋、输注、以及失败后处置的完整策略」。判断标准很简单：<strong>如果两个患者被随机到同一组、却走了不同的路径，这两条路径是不是都属于「这个治疗」？</strong> 如果答案是「是」，那它们就该被写进治疗要素，而不是当成伴发事件。</p>
+</blockquote>
+<h4 id="d-伴发事件-制备失败与第-6-周">（d）伴发事件：制备失败与第 6 周</h4>
+<p><strong>表 7.2　建议采用的估计目标策略</strong>（印刷页 131，逐格转录）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CAR-T 组制备失败，或 SOC 组未能接受 ASCT</td>
+  <td>治疗策略</td>
+  <td>内在于治疗策略；这些事件反映治疗策略的临床现实</td>
+</tr>
+<tr>
+  <td>观察到 EFS 事件之前采用新的癌症疗法</td>
+  <td>假设策略</td>
+  <td>不属于治疗策略的一部分，且会影响后续评估的观察与解读</td>
+</tr>
+<tr>
+  <td>第 6 周时疾病稳定或进展</td>
+  <td>治疗策略</td>
+  <td>不反映治疗策略的结局；仅用于 SOC 组的治疗决策；CAR-T 组不采用</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意第一行和第三行的备注都在说同一件事：<strong>这些事件不是「意外」，而是方案本身的一部分。</strong> 制备失败是 CAR-T 这种疗法的固有风险；第 6 周的稳定／进展是标准治疗路径上的一个决策点。把它们按治疗策略处理，等于说「我们评价的就是这个包含失败可能的方案」。</p>
+<h4 id="e-人群层面汇总-风险比及其问题">（e）人群层面汇总：风险比及其问题</h4>
+<p>原书在这里给了一个罕见的、直白的警告（印刷页 131）：</p>
+<blockquote>
+<p>风险比通常用于量化 EFS 的相对效应，前提是治疗效应不随时间变化（比例风险假定）。但本试验中，桥接／补救治疗相似阶段的组间差异可能有限甚至不存在；此外 CAR-T 与 ASCT 都可能治愈，部分患者治愈后结局相似。<strong>这些情形违反比例风险假定，风险比可能不是恰当的人群层面汇总。</strong> 非比例风险下的其他汇总指标仍在研究中。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　这段话的分量比它看起来重。它等于承认：<strong>这个试验的主要汇总度量可能选错了。</strong> 但它没有换，因为非比例风险下的替代汇总（如 RMST、受限平均生存时间、里程碑生存率）当时还没有形成监管共识。第 18 讲会展开这些替代指标。读到这里应当记住的是：<strong>「五要素都写清楚」不等于「汇总度量一定合适」</strong>——框架能逼你说清楚，但不能替你选对。</p>
+</blockquote>
+<h3 id="7-4-4-统计分析">7.4.4 统计分析</h3>
+<h4 id="7-4-4-1-分析集与数据收集">7.4.4.1 分析集与数据收集</h4>
+<p>分析集包含<strong>所有随机分组患者</strong>，无论是否接受了随机治疗的全部或部分、无论剂量多少。CAR-T 组制备失败之后、SOC 组未能接受 ASCT 之后、以及第 6 周稳定或进展之后的全部数据都收集并用于分析（印刷页 132）。</p>
+<h4 id="7-4-4-2-统计模型-假设与分析方法">7.4.4.2 统计模型、假设与分析方法</h4>
+<ul>
+<li>EFS 最终分析基于分析集中截至数据截止日期、达到所需 EFS 事件数时的观测数据；</li>
+<li>分层对数秩检验（按随机分层因素），<strong>单侧 p ≤ 0.025</strong> 判定试验阳性；</li>
+<li>Kaplan–Meier 估计 EFS 分布，按治疗组报告中位 EFS 及 95% 置信区间；</li>
+<li>分层 Cox 回归估计风险比及 95% 置信区间；</li>
+<li><strong>新的抗癌治疗按假设策略处理，EFS 在新疗法开始前最后一次疾病评估处删失。</strong></li>
+</ul>
+<p>注意最后一条的删失时点：<strong>最后一次疾病评估</strong>，不是新治疗开始当天。这与 S-TRAC 不同（S-TRAC 删失在新治疗开始）。两个方案各自写死了自己的规则，没有对错，但<strong>不能混用</strong>——这正是第 4 讲要求把删失规则写进 SAP 的原因。</p>
+<h4 id="7-4-4-3-缺失数据的处理">7.4.4.3 缺失数据的处理</h4>
+<p>若在最早的删失事件之前未观察到 EFS 事件，EFS 在最近一次可获得的疾病评估处删失。删失事件包括失访、撤回知情同意、数据截止日期（印刷页 132）。</p>
+<h4 id="7-4-4-4-敏感性分析">7.4.4.4 敏感性分析</h4>
+<p>原书给的思路是（印刷页 132）：观察到事件之前那段被延长的无评估期可能引入偏倚。举例：如果患者在最近一次可评估之后两年死亡，把事件日期定为死亡当天可能<strong>高估</strong>真实 EFS，因为患者可能在缺失的两年里已经进展。一种常用做法是<strong>对发生在两次或两次以上评估缺失之后的事件予以删失</strong>。</p>
+<h4 id="7-4-4-5-补充分析">7.4.4.5 补充分析</h4>
+<p>原书给了两个方向（印刷页 133），都围绕「新的抗癌治疗」这一个伴发事件：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>补充分析</th>
+  <th>策略</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一</td>
+  <td>治疗策略</td>
+  <td>即使 EFS 事件发生在新抗癌治疗开始之后也照常计入；隐含考虑了随机方案对后续治疗选择与疗效的影响</td>
+</tr>
+<tr>
+  <td>二</td>
+  <td>复合策略</td>
+  <td>新的抗癌治疗本身（即使没有记录到进展）也算一次 EFS 事件；比较的是「进展、死亡与新治疗启动」三者合起来的延迟</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　把 7.4.4.5 与表 7.2 放在一起看，就得到同一个伴发事件的<strong>三种处理</strong>：假设（主要）、治疗（补充一）、复合（补充二）。这三个分析回答三个不同的问题，都不是「更正确的版本」。<strong>一个伴发事件能有几种策略，取决于你能把临床问题问出几种版本</strong>——这是本章反复演示的方法。</p>
+</blockquote>
+<h3 id="7-4-5-小结与讨论">7.4.5 小结与讨论</h3>
+<p>原书的小结（印刷页 133）：肿瘤患者在试验中的历程各不相同，研究者确定感兴趣的治疗效应时必须考虑这种多样性；估计目标框架提供了一套结构化方法，用来透明地讨论与解释不同的患者历程；在比较涉及多项干预与多个决策点的复杂方案时，<strong>「治疗」这一要素的运用尤为重要</strong>。</p>
+<hr />
+<h2 id="7-5-非霍奇金淋巴瘤-gallium-与-polarix">7.5 非霍奇金淋巴瘤：GALLIUM 与 POLARIX</h2>
+<h3 id="7-5-1-背景">7.5.1 背景</h3>
+<p>滤泡性淋巴瘤（FL）是全球第二常见的 NHL 亚型，占全部 NHL 的 20–33%；发病率男女相近；呈惰性病程，以复发与缓解交替为特征；16–60% 的病例转化为侵袭性淋巴瘤，最常见的是 DLBCL（印刷页 133）。</p>
+<p>原书还交代了两条背景文献：</p>
+<ul>
+<li><strong>Sun et al. (2021)</strong> 讨论估计目标框架在血液肿瘤试验中的应用，给出实用建议与策略，并建议了方案与 SAP 中描述估计目标的模板语言。</li>
+<li><strong>FDA 2023 年 3 月的 ODAC 会议</strong>讨论 POLARIX 试验与 polatuzumab 联合 R-CHP 用于既往未治疗的大 B 细胞淋巴瘤（印刷页 133）。</li>
+</ul>
+<p>本节的主线是 GALLIUM，末尾用 POLARIX 作对照。</p>
+<h3 id="7-5-2-试验目的与设计">7.5.2 试验目的与设计</h3>
+<p>GALLIUM 是一项开放标签、国际性、多中心、随机 Ⅲ 期试验（NCT01332968），人群为既往未治疗的晚期惰性 NHL（印刷页 134）：</p>
+<ul>
+<li>计划招募约 1200 例 FL 与 200 例边缘区淋巴瘤，1:1 随机；</li>
+<li>试验组：G-chemo（奥妥珠单抗 + 化疗）→ 应答者接受 G 维持治疗；</li>
+<li>对照组：R-chemo（利妥昔单抗 + 化疗）→ 应答者接受 R 维持治疗，最长 2 年；</li>
+<li><strong>检验效能只按 FL 患者设定</strong>，因此本案的估计目标只针对 FL。</li>
+</ul>
+<p>给药细节（印刷页 135）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>对照组（R）</th>
+  <th>试验组（G）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>诱导期剂量</td>
+  <td>375 mg/m²，6–8 剂，静脉输注</td>
+  <td>固定剂量 1000 mg，8–10 剂（含第 1 周期第 8、15 天两剂）</td>
+</tr>
+<tr>
+  <td>维持期</td>
+  <td>375 mg/m²，每 2 个月一次，最长 2 年</td>
+  <td>固定 1000 mg，每 2 个月一次，最长 2 年</td>
+</tr>
+<tr>
+  <td>诱导结束时 SD</td>
+  <td>进入观察期，随访至多 2 年</td>
+  <td>同左</td>
+</tr>
+<tr>
+  <td>因毒性或其他原因中止诱导</td>
+  <td>退出研究治疗，进入随访</td>
+  <td>同左</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>图 7.3（印刷页 135）</strong>：既往未治疗 FL（n = 1202；≥18 岁；FL 1–3a 级；Ⅲ/Ⅳ 期或 Ⅱ 期巨块病变 ≥7 cm 需治疗；ECOG ≤2）→ 1:1 随机（图注写「按 CT、FLIPI 与地理区域分层」）→ G-chemo／R-chemo → 诱导结束（EOI）时 CR 或 PR 进入维持，SD 进入观察，PD 停药。</p>
+<blockquote>
+<p><strong>原书问题（图 7.3 与正文）</strong>　图注的分层因素写「CT、FLIPI 与地理区域」，而 7.5.4.2 正文写的分层因素是<strong>化疗方案（CHOP／CVP／bendamustine）与 FLIPI 风险组</strong>，没有地理区域。图中的「CT」应指 chemotherapy（化疗）。图与正文在「地理区域是否为分层因素」上不一致。原书未解释，本讲不替它判定；引用分层因素时以正文为准，并注明图注写法。</p>
+</blockquote>
+<p>主要试验目的（印刷页 135）：以<strong>研究者评估的 PFS</strong> 衡量 G-chemo 后接 G 维持相比 R-chemo 后接 R 维持的疗效，<strong>且不论患者在 PFS 事件之前是否接受新的抗淋巴瘤治疗</strong>。</p>
+<h3 id="7-5-3-估计目标考量-主要">7.5.3 估计目标考量（主要）</h3>
+<p>五要素（印刷页 135–136）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（a）人群</td>
+  <td>既往未经治疗的晚期 FL 患者</td>
+</tr>
+<tr>
+  <td>（b）变量</td>
+  <td>PFS：从随机分组至进展或死亡（以先发生者为准）的时间</td>
+</tr>
+<tr>
+  <td>（c）治疗条件</td>
+  <td>6 或 8 周期诱导化疗免疫治疗（G 或 R 联合化疗），并可能在 PFS 事件之前按需中止研究治疗或开始新的抗癌治疗；应答者接受最长 2 年单药维持</td>
+</tr>
+<tr>
+  <td>（d）伴发事件</td>
+  <td>见表 7.3，两类均用治疗策略</td>
+</tr>
+<tr>
+  <td>（e）汇总</td>
+  <td>试验组与对照组之间的条件风险比，校正所有分层因素</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表 7.3　建议采用的估计目标策略</strong>（印刷页 136，逐格转录）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PFS 事件前开始新的抗癌治疗</td>
+  <td>治疗策略</td>
+  <td>反映临床实践。伴发事件之后的数据将被使用</td>
+</tr>
+<tr>
+  <td>中止研究治疗</td>
+  <td>治疗策略</td>
+  <td>反映临床实践。伴发事件之后的数据将被使用</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书给的理由很短：<strong>临床实践中，在 PFS 事件发生之前启动新的抗癌治疗或中止研究治疗都很常见。</strong></p>
+<h3 id="7-5-4-统计分析-主要">7.5.4 统计分析（主要）</h3>
+<h4 id="7-5-4-1-分析集与数据收集">7.5.4.1 分析集与数据收集</h4>
+<p>分析集为<strong>所有随机分组的既往未经治疗患者</strong>。主要估计目标的数据从随机分组之日起收集至下列最早时点（印刷页 136）：首次进展、复发或任何原因死亡；疾病进展之前开始新的抗癌治疗；数据截止日期。</p>
+<h4 id="7-5-4-2-统计模型-假设与分析方法">7.5.4.2 统计模型、假设与分析方法</h4>
+<p>用按随机分层因素分层的 Cox 比例风险回归模型，<strong>治疗作为唯一解释变量</strong>。分层因素为化疗方案（CHOP／CVP／bendamustine）与 FLIPI 风险组（低、中、高）。</p>
+<p>模型假定（印刷页 136–137）：各类删失相互独立；各层基线风险不同；每层内的风险函数随时间保持比例。</p>
+<h4 id="7-5-4-3-缺失数据的处理">7.5.4.3 缺失数据的处理</h4>
+<p>未发生进展、复发或死亡的患者，PFS 在最后一次肿瘤评估时删失；若基线访视之后未做任何肿瘤评估，则在随机分组当日删失（印刷页 137）。</p>
+<h4 id="7-5-4-4-敏感性分析">7.5.4.4 敏感性分析</h4>
+<p>原书给了四项（印刷页 137–138），每一项针对一个具体假定：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>做法</th>
+  <th>针对的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>用 <strong>IRC 评估</strong>的 PFS 代替研究者评估</td>
+  <td>开放标签研究中研究者评估可能有偏；但 IRC 也可能有偏——尤其研究者先于 IRC 判定进展时，会造成非随机删失</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>未分层 Cox</strong></td>
+  <td>分层模型的假定可能不成立</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>对非独立删失患者做<strong>填补</strong>（如参照基准填补，处理因不良事件退出等非随机退出）</td>
+  <td>独立删失假定可能不成立</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>连续两次以上评估缺失后的事件，<strong>删失于缺失前最后一次评估</strong></td>
+  <td>主要分析默认「缺失期间未发生进展」</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>原书问题（印刷页 137）</strong>　第二项敏感性分析那句话自相矛盾：原文说主要分析的假定是「各层基线风险不同、每层内风险函数成比例」，接着说这个假定「可能不成立，<strong>因为它隐含各层基线风险相同</strong>且每层内风险函数成比例」。前半句说「不同」，后半句说「相同」，无法同时成立。最可能的原意是：<strong>未分层模型</strong>才隐含各层基线风险相同；敏感性分析正是要检验这一点。本讲按这个理解转述，并保留这处记录。</p>
+</blockquote>
+<h4 id="7-5-4-5-补充分析">7.5.4.5 补充分析</h4>
+<p>原书给了三项（印刷页 138）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>做法</th>
+  <th>为什么是「补充」而不是「敏感性」</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td><strong>按方案集（PPS）</strong>分析</td>
+  <td>人群要素变了：目标是「患者完全遵循方案」这一理想情境下的效应。原书明确说 ICH E9(R1) <strong>不鼓励</strong>此类分析，因为可解释性存疑</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>对「PFS 事件前开始新抗癌治疗」改用<strong>假设策略</strong></td>
+  <td>对应一个不同的估计目标：假定新抗癌治疗不可得。可通过在新治疗开始前最后一次评估处删失来估计，<strong>仅当后续治疗时间与进展时间相互独立时才无偏</strong></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>用<strong>含预后基线协变量</strong>的 Cox 模型</td>
+  <td>目标从边际效应变成「协变量取均值时的条件效应」（Hougaard, 2012）</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一项值得展开。原书说（印刷页 138）：PPS 的人群定义通常<strong>取决于治疗结局</strong>，例如「完成至少 6 个周期治疗」。这种分析过去常作为补充／敏感性分析，但 ICH E9(R1) 不鼓励——因为用治疗后变量定义人群，会引入选择偏倚，估出来的东西很难说清是什么。</p>
+<blockquote>
+<p><strong>教学补充</strong>　把 PPS 放在这里，是本章一个很讲究的安排。它表面上只是「又一个补充分析」，实际上是在示范<strong>如何识别一个伪装成敏感性分析的错误做法</strong>。判据还是那两条：人群是不是由治疗后信息定义的？换完之后估计目标还是原来那个吗？PPS 两条都踩了。</p>
+</blockquote>
+<h3 id="交互演示-同一份-pfs-数据-四种策略">交互演示：同一份 PFS 数据，四种策略</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 7-C　八位患者、四种伴发事件策略</p>
+    <p class="viz-sub">教学构造的示意数据，不来自原书，也不对应任何真实试验。时间单位为月。观察同一位患者在不同策略下如何从「事件」变成「删失」，以及事件总数如何变化。</p>
+  </div>
+  <div class="viz-body">
+    <div id="fig7c"></div>
+    <div class="viz-readout" id="readout7c"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--accent)"></span>事件</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>删失</span>
+      <span class="item">PD：疾病进展；NALT：新的抗肿瘤治疗；disc：中止研究治疗</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  // 教学构造数据：时间单位月；null 表示未发生
+  var PTS = [
+    { id: "P1", arm: "试验组", pd: 6,    death: null, nalt: null, disc: null, last: 12 },
+    { id: "P2", arm: "试验组", pd: 10,   death: null, nalt: 7,    disc: null, last: 6.5 },
+    { id: "P3", arm: "对照组", pd: null, death: 9,    nalt: 5,    disc: 3,    last: 4.5 },
+    { id: "P4", arm: "试验组", pd: 14,   death: null, nalt: null, disc: 8,    last: 14 },
+    { id: "P5", arm: "对照组", pd: null, death: null, nalt: 10,   disc: null, last: 11 },
+    { id: "P6", arm: "试验组", pd: 15,   death: null, nalt: 9,    disc: 9,    last: 8.5 },
+    { id: "P7", arm: "对照组", pd: null, death: 2,    nalt: null, disc: null, last: 2 },
+    { id: "P8", arm: "对照组", pd: null, death: 16,   nalt: 8,    disc: null, last: 15.5 }
+  ];
+
+  function lastBefore(t) {
+    // 最后一个严格早于 t 的评估时点；没有则返回 null
+    var best = null;
+    PTS.forEach(function (p) {
+      if (p.last < t && (best === null || p.last > best)) best = p.last;
+    });
+    return best;
+  }
+
+  function evalStrategy(p, strat) {
+    var eventT = null, censT = null;
+    if (strat === "policy") {
+      var cand = [];
+      if (p.pd !== null) cand.push(p.pd);
+      if (p.death !== null) cand.push(p.death);
+      eventT = cand.length ? Math.min.apply(null, cand) : null;
+      censT = p.last;
+    } else if (strat === "hyp") {
+      if (p.nalt !== null) {
+        // 新治疗前最后一次评估处删失；若事件早于新治疗，则事件仍成立
+        var ev = [];
+        if (p.pd !== null) ev.push(p.pd);
+        if (p.death !== null) ev.push(p.death);
+        var firstEv = ev.length ? Math.min.apply(null, ev) : null;
+        if (firstEv !== null && firstEv <= p.nalt) { eventT = firstEv; }
+        else { censT = p.last < p.nalt ? p.last : p.nalt; }
+      } else {
+        var ev2 = [];
+        if (p.pd !== null) ev2.push(p.pd);
+        if (p.death !== null) ev2.push(p.death);
+        eventT = ev2.length ? Math.min.apply(null, ev2) : null;
+        censT = p.last;
+      }
+    } else if (strat === "comp") {
+      var cand2 = [];
+      if (p.pd !== null) cand2.push(p.pd);
+      if (p.death !== null) cand2.push(p.death);
+      if (p.nalt !== null) cand2.push(p.nalt);
+      eventT = cand2.length ? Math.min.apply(null, cand2) : null;
+      censT = p.last;
+    } else if (strat === "wot") {
+      var ev3 = [];
+      if (p.pd !== null) ev3.push(p.pd);
+      if (p.death !== null) ev3.push(p.death);
+      var firstEv3 = ev3.length ? Math.min.apply(null, ev3) : null;
+      if (p.disc !== null && (firstEv3 === null || p.disc < firstEv3)) {
+        censT = p.disc;
+      } else {
+        eventT = firstEv3;
+        censT = p.last;
+      }
+    }
+    if (eventT !== null) return { type: "event", t: eventT };
+    return { type: "censor", t: censT };
+  }
+
+  var STRATS = [
+    ["policy", "治疗策略"],
+    ["hyp", "假设策略"],
+    ["comp", "复合策略"],
+    ["wot", "治疗期间策略"]
+  ];
+
+  function init() {
+    var host = document.getElementById("fig7c");
+    var readout = document.getElementById("readout7c");
+    if (!host) return;
+
+    var counts = {};
+    STRATS.forEach(function (s) { counts[s[0]] = 0; });
+
+    var html = '<div class="table-wrap"><table style="font-size:.85rem"><thead><tr><th>患者</th><th>组别</th><th>原始历程</th>';
+    STRATS.forEach(function (s) { html += '<th>' + s[1] + '</th>'; });
+    html += '</tr></thead><tbody>';
+
+    PTS.forEach(function (p) {
+      var raw = [];
+      if (p.pd !== null) raw.push("PD " + p.pd);
+      if (p.death !== null) raw.push("死亡 " + p.death);
+      if (p.nalt !== null) raw.push("NALT " + p.nalt);
+      if (p.disc !== null) raw.push("停药 " + p.disc);
+      raw.push("末次评估 " + p.last);
+      html += '<tr><td><strong>' + p.id + '</strong></td><td>' + p.arm + '</td><td class="muted">' + raw.join("；") + '</td>';
+      STRATS.forEach(function (s) {
+        var r = evalStrategy(p, s[0]);
+        if (r.type === "event") {
+          counts[s[0]]++;
+          html += '<td><span style="color:var(--accent);font-weight:600">事件 ' + r.t.toFixed(1) + '</span></td>';
+        } else {
+          html += '<td><span class="muted">删失 ' + r.t.toFixed(1) + '</span></td>';
+        }
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    host.innerHTML = html;
+
+    var summary = STRATS.map(function (s) {
+      return s[1] + " <strong>" + counts[s[0]] + "</strong>";
+    }).join("　·　");
+
+    readout.innerHTML =
+      "八位患者中，各策略下的事件数：" + summary + "。" +
+      "事件数不同，不是因为数据变了，而是因为问的问题变了。" +
+      "治疗策略问「包括后续治疗在内，方案的整体效果」；假设策略问「如果没有后续治疗」；" +
+      "复合策略把「开始新治疗」本身当成坏结局；治疗期间策略只算「还在治疗期间」发生的事。";
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>教学补充</strong>　图 7-C 里最容易看错的是 P2 与 P5。P2 在治疗策略下是事件（第 10 个月进展），在假设策略下变成删失（第 6.5 个月）——因为新治疗在第 7 个月开始。P5 反过来：治疗策略下它到数据截止都没有事件，是删失；复合策略下它因为第 10 个月开始新治疗而成了事件。<strong>同一个人，可以因为策略不同而既是「事件」又是「删失」。</strong> 这句话说清了伴发事件策略到底在改什么。</p>
+</blockquote>
+<h3 id="7-5-5-估计目标考量-次要">7.5.5 估计目标考量（次要）</h3>
+<p>原书把总生存作为次要估计目标的示范（印刷页 139）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（a）人群</td>
+  <td>既往未经治疗的晚期 FL 患者</td>
+</tr>
+<tr>
+  <td>（b）变量</td>
+  <td>总生存：从随机化至任何原因死亡的时间</td>
+</tr>
+<tr>
+  <td>（c）治疗条件</td>
+  <td>6 或 8 周期诱导化疗免疫治疗；可能在死亡前中止研究治疗或开始新的抗癌治疗；应答者接受最长 2 年单药维持</td>
+</tr>
+<tr>
+  <td>（d）伴发事件</td>
+  <td>见表 7.4</td>
+</tr>
+<tr>
+  <td>（e）汇总</td>
+  <td>试验组与对照组之间的条件风险比，校正所有分层因素</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表 7.4　建议采用的估计目标策略</strong>（印刷页 139，逐格转录）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>死亡前开始新的抗癌治疗</td>
+  <td>治疗策略</td>
+  <td>反映临床实践。无论是否发生伴发事件，均使用总生存时间</td>
+</tr>
+<tr>
+  <td>中止研究治疗</td>
+  <td>治疗策略</td>
+  <td>反映临床实践。伴发事件发生后的数据仍被使用</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　把表 7.3 与表 7.4 并排看，会发现一个反直觉的事实：<strong>同一个「开始新抗癌治疗」，在 PFS 的主要估计目标里用治疗策略，在 OS 的估计目标里也用治疗策略——但两者含义完全不同。</strong> 对 PFS，治疗策略意味着「新治疗之后的事件还算 PFS 事件」；对 OS，它几乎不改变任何东西，因为 OS 本来就只数死亡，后续治疗不影响死亡日期的计数方式。<strong>策略的名字一样，落到具体终点上的操作可能完全不同。</strong></p>
+</blockquote>
+<h3 id="7-5-6-统计分析-次要">7.5.6 统计分析（次要）</h3>
+<h4 id="7-5-6-1-分析集与数据收集">7.5.6.1 分析集与数据收集</h4>
+<p>所有随机分组的既往未经治疗患者；收集从随机化至任何原因死亡的全部数据（印刷页 139）。</p>
+<h4 id="7-5-6-2-统计模型-假设与分析方法">7.5.6.2 统计模型、假设与分析方法</h4>
+<p>分层 Cox 比例风险回归，治疗为唯一解释变量；隐含假定为各类删失独立、各层基线风险不同、每层内风险函数随时间成比例（印刷页 139–140）。</p>
+<h4 id="7-5-6-3-缺失数据的处理">7.5.6.3 缺失数据的处理</h4>
+<p>未记录死亡的患者，观测值在<strong>已知存活的最后日期</strong>删失（印刷页 140）。</p>
+<h4 id="7-5-6-4-敏感性分析">7.5.6.4 敏感性分析</h4>
+<p>失访会导致缺失数据；若失访原因与治疗组不独立，可能影响治疗效应的评估。原书给的做法是（印刷页 140）：分析前对缺失数据做填补（Zhao et al., 2014），例如在每个组内对有随访数据的患者重抽样；用<strong>转折点分析</strong>评估缺失数据的影响。</p>
+<h4 id="7-5-6-5-补充分析">7.5.6.5 补充分析</h4>
+<p>原书给了两项（印刷页 140），第二项带出三种方法：</p>
+<p><strong>第一项：对「死亡前开始新的抗癌治疗」改用假设策略。</strong> 目标变成「不存在新抗癌治疗时的治疗效应」，可通过把总生存删失于后续治疗开始处来估计。原书说明这针对不同的临床问题与不同的估计目标。</p>
+<p><strong>第二项：对「治疗转换」采用假设策略。</strong> 背景是：若有充分证据证明试验组优于对照组（例如 PFS 结果有利），伦理上常允许对照组进展后转用试验组治疗。于是可能关心另一个问题——<strong>如果对照组进展后不允许接受试验治疗，效应如何？</strong> 这对应一个不同的估计目标，对治疗转换这一伴发事件采用假设策略。</p>
+<p>处理治疗转换的常用方法有三种：RPSFT、IPCW、两阶段方法。原书逐一介绍，下面按它的顺序复述。</p>
+<h4 id="7-5-6-5-1-rpsft-方法">7.5.6.5.1 RPSFT 方法</h4>
+<p><strong>关键假定</strong>（印刷页 141）：存在共同的治疗效应，无论治疗何时施用；换言之，观测到的失效时间与反事实失效时间可比——对同一患者，无论实际接受何种治疗，治疗效应都相同。模型还假定治疗效应不随时间变化，且不与患者的时依状态（是否已发生事件、是否仍在风险中）交互。</p>
+<p><strong>做法</strong>：把患者的观测事件时间与反事实事件时间关联起来；反事实事件时间是「假如未发生转换时本应出现的时间」。模型把潜在反事实结局视为<strong>基线特征</strong>，它在随机化各组之间是均衡的，因此估计治疗效应就是<strong>寻找一个能使潜在反事实结局达到均衡的效应值</strong>。</p>
+<h4 id="7-5-6-5-2-ipcw-方法">7.5.6.5.2 IPCW 方法</h4>
+<p><strong>关键假定</strong>（印刷页 141）：不存在未测量的混杂因素——所有同时影响治疗分配与转换决策的变量都被充分测量并纳入分析。另有可交换性假定：在给定观测协变量的条件下，转换者与未转换者的潜在结局分布相似。</p>
+<p><strong>做法</strong>：把患者在转换时刻人为视为<strong>相依删失</strong>；赋予「未转换概率的倒数」作为权重，构建一个<strong>伪人群</strong>——假如未发生转换时本应观测到的人群。</p>
+<h4 id="7-5-6-5-3-两阶段方法">7.5.6.5.3 两阶段方法</h4>
+<p><strong>关键假定</strong>（印刷页 141–142）：</p>
+<ul>
+<li>在<strong>次级基线</strong>处不存在未测量的混杂因素。次级基线定义为患者处于相似疾病阶段、且在此之前不会发生转换的时间点；</li>
+<li><strong>无携带效应</strong>：第一种治疗的疗效不会延续到转换后的时期；</li>
+<li><strong>治疗效应同质</strong>：效应在患者之间、转换前后都相同。</li>
+</ul>
+<p><strong>两步</strong>（印刷页 142）：</p>
+<ol>
+<li>对「进展后转换到试验组」的对照组患者拟合加速失效时间（AFT）模型（如 Weibull），协变量包括次级基线处测量的变量与指示转换的时依变量；</li>
+<li>用第一步估计的效应得到反事实生存时间，据此比较治疗选项、估计整体效应。</li>
+</ol>
+<p>原书最后说（印刷页 142）：方法的选择取决于试验设计、可获得的数据与情境下合理的假定；假定被违背会影响估计的准确性与信度，通常要做敏感性分析与稳健性检验。</p>
+<p>原书还给了一个监管态度的判断（印刷页 142）：<strong>监管机构通常倾向于治疗策略</strong>，因为它与通常反映临床实践的后续治疗一致；但如果治疗转换或后续治疗是当前试验特有的、不符合标准临床实践，<strong>假设策略可能是可行选择</strong>。更全面的讨论见 Manitz et al. (2022)。原书还提醒：次要估计目标隐含地对治疗转换采用治疗策略；如果预期这类事件可能发生，建议用估计目标框架把它反映出来。</p>
+<blockquote>
+<p><strong>教学补充</strong>　把三种方法的关键假定并排看，会发现它们其实在回答同一个问题的三个版本：<strong>「转换后的时间，要怎么还原成『如果没转换』的时间？」</strong></p>
+<ul>
+<li>RPSFT 说：找一个效应量，让还原后的反事实时间在两组间均衡。它假定效应本身是共同且恒定的。</li>
+<li>IPCW 说：给不转换的人更大的权重，造一个「没人转换」的伪人群。它假定没有未测量混杂。</li>
+<li>两阶段说：先在转换者身上估出效应，再把转换后的时间「倒推」回去。它假定没有携带效应、效应同质。</li>
+</ul>
+<p>三者都<strong>不是</strong>在原来的估计目标上换一个算法——它们都在换估计目标（换成「假如不转换」），只是换法不同。所以原书把它们放在补充分析，而不是敏感性分析。</p>
+</blockquote>
+<h3 id="7-5-7-小结与讨论">7.5.7 小结与讨论</h3>
+<p>原书的小结（印刷页 142–143）讲了三层：</p>
+<ol>
+<li>GALLIUM 展示了 PFS 与 OS 这两个常用终点如何在估计目标框架下落地；框架在处理治疗复杂性、伴发事件与人群多样性方面特别有价值。</li>
+<li><strong>治疗学知识与药物机制对确定估计目标与试验设计至关重要</strong>；框架提供了透明地规定每个目标的方式，确保与所选估计量／分析方法一致。</li>
+<li>不同策略导致不同的科学问题，凸显了<strong>申办方与监管机构就估计目标描述达成共识</strong>的必要性。</li>
+</ol>
+<blockquote>
+<p><strong>原书问题（印刷页 143）</strong>　紧接着的一句写「这些分析（敏感性和补充分析）针对的是<strong>同一个估计目标</strong>」。这与原书自己的定义冲突：7.5.4.4 第一项明确说敏感性分析「与主要分析对应同一个估计目标」，而 7.5.4.5 明确说补充分析「对应一个不同的估计目标」。按原书定义，<strong>补充分析不针对同一个估计目标</strong>。本讲按定义转述，并保留这处记录。</p>
+</blockquote>
+<h4 id="polarix-与-fda-的-odac-审议">POLARIX 与 FDA 的 ODAC 审议</h4>
+<p>原书用 POLARIX 作全章的收尾案例（印刷页 143）。</p>
+<p><strong>背景</strong>：2023 年 3 月，FDA 召开 ODAC 会议，讨论 polatuzumab vedotin-piiq（POLIVY）的补充生物制品许可申请，评估 POLIVY 联合 R-CHOP 在特定 LBCL 人群（含非特指型 DLBCL）中的获益–风险。</p>
+<p><strong>申请人的结果</strong>：POLARIX 显示，与 R-CHOP 相比，POLIVY + R-CHOP 使疾病进展、复发或死亡的风险降低 <strong>27%</strong>（风险比 <strong>0.73</strong>，95% 置信区间 <strong>[0.57, 0.95]</strong>，p = <strong>0.0177</strong>）。</p>
+<p><strong>FDA 的关切</strong>：获益幅度，以及观察到的治疗效应异质性。为在估计目标框架内评估 PFS 结果的稳健性，FDA 做了多种敏感性与补充分析。</p>
+<p><strong>FDA 提出的两个估计目标</strong>（针对「开始新的抗淋巴瘤治疗（NALT）」这一伴发事件）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>估计目标一</th>
+  <th>估计目标二</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>策略</td>
+  <td>治疗策略</td>
+  <td>假设策略</td>
+</tr>
+<tr>
+  <td>对 NALT 的处理</td>
+  <td>忽略是否给予 NALT；<strong>不因 NALT 或连续两次以上评估缺失而删失</strong></td>
+  <td>假定未给予 NALT；<strong>对 NALT 删失</strong></td>
+</tr>
+<tr>
+  <td>回答的问题</td>
+  <td>不论后续治疗如何，试验治疗的效应</td>
+  <td>假如未给予 NALT 时的治疗效应</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书对这件事的评价是：这个案例凸显了<strong>同时考虑两个估计目标</strong>的重要性——它们回答不同的临床问题、导致不同的分析假定，分析临床试验数据时两者都要考虑。</p>
+<blockquote>
+<p><strong>教学补充</strong>　POLARIX 这段是全章的收束。前面四个案例都在演示「怎么选一个估计目标」，这里演示的是<strong>监管方如何要求你同时给出两个</strong>。这不是优柔寡断，而是一种更成熟的做法：单一数字容易被误读成「这个药的效果」，而两个估计目标并排摆出来，读者才能看清「这个数字在什么假定下成立」。</p>
+<p>注意第二个估计目标里那句「不因 NALT 或连续两次以上评估缺失而删失」——它把伴发事件处理和缺失数据规则写在了一起，正是 7.2.4.3 那个区分的又一次应用：<strong>两者可以在同一句话里出现，但不能被当成同一件事。</strong></p>
+</blockquote>
+<hr />
+<h2 id="7-6-结束语">7.6 结束语</h2>
+<p>原书结束语（印刷页 144）重申了四条：</p>
+<ol>
+<li>本章展示了估计目标在肿瘤与血液疾病实际应用中的复杂性与挑战；多样化案例说明，定义明确的试验目标与可靠的估计目标是准确评估与解读治疗结局的前提。</li>
+<li>案例凸显了实施框架时的独特考量与思维过程；对结果的全面小结与讨论强调，需要稳健的统计分析与敏感性分析来保证结果的可靠性与适用性。</li>
+<li><strong>治疗学知识、药物机制与患者疾病轨迹</strong>在确定估计目标与试验设计中很重要；临床问题与分析方法要对齐（ICH E9(R1)）；申办方与监管机构要就估计目标描述达成共识。</li>
+<li>建议读者继续读第四部分：连续型终点（第 15 章）、二元终点（第 16 章）、复发事件终点（第 17 章）、事件发生时间终点（第 18 章）。</li>
+</ol>
+<hr />
+<h2 id="跨案例对照-四个案例放在一起看">跨案例对照：四个案例放在一起看</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>S-TRAC</th>
+  <th>PRO 试验（假想）</th>
+  <th>CAR-T</th>
+  <th>GALLIUM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>变量类型</td>
+  <td>TTE（DFS）</td>
+  <td>连续型（PRO 评分变化）</td>
+  <td>TTE（EFS）</td>
+  <td>TTE（PFS、OS）</td>
+</tr>
+<tr>
+  <td>最难的要素</td>
+  <td>变量（第二原发癌是否复合）</td>
+  <td>伴发事件（死亡怎么处理）</td>
+  <td>治疗（方案而非药物）</td>
+  <td>治疗转换（三种方法各有假定）</td>
+</tr>
+<tr>
+  <td>主要策略</td>
+  <td>复合 + 治疗 + 假设</td>
+  <td>治疗 + 存活期间</td>
+  <td>治疗 + 假设</td>
+  <td>治疗</td>
+</tr>
+<tr>
+  <td>敏感性分析针对</td>
+  <td>测量方式、缺失假定、删失规则</td>
+  <td>缺失假定（MAR vs MNAR）</td>
+  <td>缺失评估间隔</td>
+  <td>评估者、分层、删失、缺失</td>
+</tr>
+<tr>
+  <td>补充分析换的是什么</td>
+  <td>后续治疗的策略</td>
+  <td>人群（有可评价数据者）</td>
+  <td>后续治疗的策略</td>
+  <td>人群（PPS）、策略、汇总口径</td>
+</tr>
+</tbody>
+</table></div>
+<p>三条贯穿全章的线索：</p>
+<ol>
+<li><strong>同一个终点名不等于同一个估计目标。</strong> DFS 在 S-TRAC 与 PROTECT 里不同；PFS 在 GALLIUM 主要分析与补充分析里也不同。</li>
+<li><strong>伴发事件策略与缺失数据规则必须分开写。</strong> S-TRAC 的 7.2.4.3、POLARIX 的两个估计目标，都在演示这条边界。</li>
+<li><strong>敏感性分析换假定，补充分析换估计目标。</strong> 这条判据在本章被用了至少四次：S-TRAC、PRO、CAR-T、GALLIUM。每次都能用它把一堆分析分成两堆。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 7.1　复述 S-TRAC 的五要素</div>
+<p>不看讲义，写出 S-TRAC 主要估计目标的五个要素。然后回答：为什么「因不耐受调整剂量」用治疗策略，而「BICR 确认前开始新抗肿瘤治疗」用假设策略？两者都是「患者做了方案之外的事」，为什么待遇不同？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>五要素</strong>：（a）经改良 UISS 诊断的局限性 RCC（Ⅲ 期或更高、区域淋巴结转移或两者兼有）；（b）DFS，从随机化到复发、死亡或第二原发癌诊断（以先发生者为准）；（c）口服舒尼替尼 50 mg/日或安慰剂，4 周用药 2 周停药共一年，不论剂量调整与治疗中止，假定进一步抗癌治疗不可得；（d）剂量调整与治疗中止用治疗策略，第二原发癌用复合策略，BICR 确认前的新抗肿瘤治疗用假设策略；（e）条件风险比，校正所有分层因素。</p>
+<p><strong>为什么待遇不同</strong>：判断标准不是「患者有没有偏离方案」，而是<strong>这件事在不在我们要评价的治疗策略之内</strong>。剂量调整是舒尼替尼这个方案的固有部分——说明书允许减量，临床也这么做，所以它属于「治疗」。新的抗肿瘤治疗则是一个<strong>不同的治疗</strong>，不在试验目的之内，所以只能假定它不可得。</p>
+<p><strong>一句话判据</strong>：这件事是「这个方案允许的变体」，还是「换了一个方案」？前者用治疗策略，后者用假设策略（或复合、或主要层）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.2　第二原发癌：两种策略的临床判断</div>
+<p>S-TRAC 把第二原发癌复合进 DFS，PROTECT 不复合。请分别写出这两个选择背后的临床判断，并说明如果你是一项新 RCC 辅助试验的统计师，你会怎么决定。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>S-TRAC 的判断</strong>：第二原发癌的发生反映治疗失败。潜台词是：如果一个辅助治疗没能阻止患者长出第二种癌，那它在「让患者保持无癌」这个目标上就是失败的。</p>
+<p><strong>PROTECT 的判断</strong>：第二原发癌不直接反映治疗失败，尽管它可能影响进展或死亡的发生时间。潜台词是：第二原发癌是另一条疾病路径，把它算成辅助治疗失败会高估药物的负面影响。</p>
+<p><strong>怎么决定</strong>：先问临床问题——「我们要评价的是『这个药防止原发癌复发的能力』，还是『这个药让患者保持无任何新癌的能力』？」前者不复合，后者复合。然后再问监管沟通：主要终点定义要不要与既往试验可比？如果同领域已有惯例，偏离要有理由。</p>
+<p><strong>不要做的事</strong>：不要因为「复合了事件数更多、更容易做出统计学显著」就选复合。事件数增加会改变样本量假设与检验效能，也会改变结果的临床含义——这是方法选择，不是统计技巧。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.3　删失规则不是伴发事件策略</div>
+<p>原书 7.2.4.3 说：「这一删失规则与伴发事件策略无关，因为肿瘤评估缺失并非伴发事件。」请解释这句话，并各举一个例子说明「伴发事件」与「缺失数据」的区别。然后回答：为什么这个区分在实操上很重要？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>区别</strong>：伴发事件是<strong>临床上确实发生了某件事</strong>——患者停药、换药、诊断新癌、死亡。缺失数据是<strong>该测的时候没测到</strong>——患者没来做评估、设备故障、访视超窗。</p>
+<p><strong>例子</strong>：患者因毒性停药 → 伴发事件，要选策略（S-TRAC 用治疗策略）。患者因为搬家错过了第 36 周 CT，但仍在随访 → 缺失数据，要用删失规则或填补假定。</p>
+<p><strong>为什么重要</strong>：两者的处理写在不同的文件里，由不同的人负责，回答的是不同的问题。伴发事件策略改变<strong>估计目标的定义</strong>（我们要估计什么）；缺失数据假定改变<strong>估计量与它的不确定性</strong>（在给定定义下怎么估、估得多准）。如果把两者混成一句「我们假定数据随机缺失」，就会出现两种后果：一是估计目标的定义被悄悄改掉而没人发现；二是审阅者无法判断你到底做了哪个假定。</p>
+<p><strong>对照</strong>：第 4 讲表 4.3 把「假设情景的假定」与「缺失数据的假定」分两栏列，就是为了防止这种混写。S-TRAC 的 7.2.4.3 是这条原则的一个完整实例。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.4　把六项分析分成两堆</div>
+<p>下面六项分析分别来自本章的不同案例。请把每一项标为「敏感性分析」或「补充分析」，并说明依据。</p>
+<ol>
+<li>S-TRAC：用研究者评估的 DFS 代替 BICR 评估。</li>
+<li>S-TRAC：把「开始后续抗癌治疗」的策略从假设改为治疗。</li>
+<li>PRO 试验：用 MMRM 代替 ANCOVA + 多重填补。</li>
+<li>PRO 试验：把分析集改为「第 28 周有可评价数据的患者」。</li>
+<li>GALLIUM：用未分层 Cox 代替分层 Cox。</li>
+<li>GALLIUM：按方案集（PPS）分析。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>敏感性</strong>：1、3、5。<strong>补充</strong>：2、4、6。</p>
+<p><strong>逐项依据</strong>：</p>
+<ul>
+<li>1：估计目标不变（同一个 DFS 定义），只换测量方式 → 敏感性。原书说这「改变的是变量要素的测量方式」，仍属同一目标下的稳健性检验。</li>
+<li>2：换的是伴发事件策略，也就是换了一个估计目标 → 补充。</li>
+<li>3：估计目标不变，换的是缺失数据假定与估计方法（MAR 下的 MMRM）→ 敏感性。</li>
+<li>4：人群要素变了 → 补充。</li>
+<li>5：估计目标不变，换的是分层假定 → 敏感性。注意原书自己说这项「可能有争议」，因为未分层估计是边际效应、分层估计是条件效应，从那个角度看它像补充分析。这说明分类有时取决于你把「估计目标」理解得多细。</li>
+<li>6：人群由治疗后的完成情况定义，换了一个理想世界的问题 → 补充，而且是被 ICH E9(R1) 明确不鼓励的那一类。</li>
+</ul>
+<p><strong>通用判据</strong>：问一句「如果这项分析的结果与主要分析不同，我该改的是结论，还是改的是问题？」改结论 → 敏感性；改问题 → 补充。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.5　PRO 试验里的死亡</div>
+<p>表 7.1 把死亡标为「存活期间」策略。请回答三个问题：（1）这个策略对第 28 周前死亡的患者做了什么？（2）它为什么不在 ICH 的五种策略里？（3）如果改用假设策略，会问出什么不同的问题？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）做了什么</strong>：用死亡前最后一次有效的躯体功能评分代替第 28 周的缺失值。也就是把「死亡」当成随访的终点，而不是把死亡后的评分当作 0 或当作缺失。</p>
+<p><strong>（2）为什么不在五种策略里</strong>：ICH E9(R1) 的五种是治疗、假设、复合、治疗期间、主要层。「存活期间」是文献（如 Lawrance et al., 2020）为 PRO 类终点提出的补充标签，分界事件是死亡。它之所以需要单独一个名字，是因为在这个试验里「治疗中止」已经用治疗策略处理了；若再用「治疗期间」去管死亡，两个完全不同的事件会被绑在同一个策略名下。</p>
+<p><strong>（3）改用假设策略</strong>：问的是「假如患者没有死亡，他的躯体功能会怎样」。这需要为死者构造一个反事实评分——通常无法从数据中识别，只能靠强假定或外部信息。所以原书说死亡事件少时才适合讨论这种策略；事件多的时候，这个反事实问题会主导整个分析。</p>
+<p><strong>延伸</strong>：这也解释了为什么本案例把「死亡」和「其他原因缺失」分成两条路径：死亡走存活期间，其他缺失走 MAR 多重填补。两条路径对应两个不同的假定，不能合并。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.6　读图 7-B：MAR 与跃至参照组</div>
+<p>打开图 7-B，把「停药比例」设为 40%，然后把「漂移比例」从 0 慢慢拉到 1。记录三个读数（MAR 填补、跃至参照组、真实）的变化，并回答：为什么说这两个填补方法「各自编码了一个极端假定」，而不是「一个对、一个错」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>读数变化</strong>（近似值，具体数字随随机种子固定而稳定）：漂移 0 时，MAR 与真实几乎重合（残差在 0.1 分以内，来自抽样噪声），跃至参照组明显偏低；漂移 1 时，跃至参照组与真实几乎重合（残差同样在 0.2 分以内），MAR 明显偏高；漂移 0.5 时，真实落在两者之间。停药比例越大，两条读数的差距越大。</p>
+<p><strong>为什么是极端假定</strong>：MAR 填补在本设定下等价于「停药者的结局与继续治疗者一样」，即漂移 = 0；跃至参照组等价于「停药者完全变成对照组」，即漂移 = 1。两者都是把未知的漂移固定在一个端点上。真实世界里的漂移几乎总在两者之间，但<strong>数据本身无法告诉你它在哪里</strong>——这正是 MNAR 问题的定义。</p>
+<p><strong>所以该怎么用</strong>：主要分析用一个假定（通常是 MAR），敏感性分析用另一个极端（如 J2R），两者的差距就是「假定不确定性」的度量。如果两个极端下结论一致，说明结论稳健；如果不一致，就要在申报资料里如实报告，并说明为什么选择主要分析的那个假定。这正是第 4 讲说的「把假定摆到桌面上」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.7　CAR-T 的「治疗」要素</div>
+<p>CAR-T 试验的治疗要素写的不是「CAR-T 单次输注」，而是「包括所有可能干预措施的完整方案」。请列出这个方案至少包含哪五个环节，并解释：如果只写「单次输注」，会漏掉哪些患者、导致什么偏倚？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>五个环节</strong>：（1）白细胞单采；（2）制备（约 4–6 周）；（3）制备期间的桥接化疗；（4）输注前的清淋化疗；（5）单次 CAR-T 输注。若把失败后的处置也算进来，还有第 6 项：制备失败或未能输注后的后续治疗。</p>
+<p><strong>只写「单次输注」会漏掉谁</strong>：制备失败的患者、在等待期死亡或病情恶化到无法输注的患者、桥接化疗后进展但随后仍接受输注的患者。前两类根本没接受「治疗」，第三类接受了但路径与「直接输注」不同。</p>
+<p><strong>导致什么偏倚</strong>：如果只分析「实际输注了 CAR-T 的人」，等于把最差的那部分患者排除掉——这是用治疗后的信息定义人群，与 PPS 的问题同源。结果会系统性高估 CAR-T 的疗效。写成「完整方案」并配治疗策略，才能把所有随机到 CAR-T 组的患者都算进来。</p>
+<p><strong>对照</strong>：这也是表 7.2 第一行「制备失败 → 治疗策略」的原因：制备失败不是意外，是这种疗法的固有风险，必须算在方案里。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.8　EFS 的两个时间规则</div>
+<p>CAR-T 的 EFS 规定：（i）进展或稳定只有在第 12 周评估时点或之后被观察到才算治疗失效；（ii）第 6 周评估不计入 EFS；（iii）死亡无论何时发生都算事件。请分别解释这三条的理由，并说明如果去掉第（i）条会出什么问题。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（i）12 周规则</strong>：第 12 周是「把进展或稳定视作 EFS 终点」的时间界值。在此之前，患者可能还在桥接化疗或第一轮补救化疗中，此时的进展／稳定反映的是过渡阶段的疾病状态，不是治疗方案的最终结局。</p>
+<p><strong>（ii）第 6 周只做决策</strong>：第 6 周评估的作用是决定标准治疗组是否进入第二轮补救、CAR-T 组是否继续。它是路径上的一个岔路口，不是结局。把它算进 EFS，等于用「走到哪个岔路」来评判整个方案。</p>
+<p><strong>（iii）死亡随时算</strong>：死亡不可逆、信息量最大，且不依赖治疗是否走完。给它设时间窗反而会掩盖最严重的结局。</p>
+<p><strong>去掉（i）会怎样</strong>：标准治疗组在第 6 周被判定 SD/PD 的患者会立刻成为「治疗失败」，但他们本来还有第二轮补救甚至交叉到 CAR-T 的机会。这会把「方案还没走完」误判成「方案失败」，系统性低估标准治疗——而 CAR-T 组在第 6 周前通常还在制备期，受影响较小，于是两组比较会被人为拉大。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.9　治疗转换的三种方法</div>
+<p>RPSFT、IPCW 与两阶段方法都用来处理治疗转换。请列一张表，写出每种方法的关键假定、核心做法，以及「如果假定被违背，估计会往哪个方向偏」。然后回答：为什么它们都被归入补充分析而不是敏感性分析？</p>
+<details><summary>展开答案</summary>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>关键假定</th><th>核心做法</th><th>违背时的偏倚方向</th></tr></thead>
+<tbody>
+<tr><td>RPSFT</td><td>共同治疗效应，不随给药时间变化；效应恒定；不与时依状态交互</td><td>寻找使反事实事件时间在两组间均衡的效应量</td><td>若效应随时间变化（如耐药），会高估或低估，方向取决于变化模式</td></tr>
+<tr><td>IPCW</td><td>无未测量混杂；给定协变量下转换者与未转换者可交换</td><td>按「未转换概率的倒数」加权，构建伪人群</td><td>若存在未测量混杂，权重无法校正，估计有偏，方向取决于混杂结构</td></tr>
+<tr><td>两阶段</td><td>次级基线无未测量混杂；无携带效应；效应同质</td><td>第一步 AFT 模型估效应，第二步构造反事实生存时间</td><td>若有携带效应（第一疗程的效应延续），会高估转换的获益</td></tr>
+</tbody>
+</table></div>
+<p><strong>为什么是补充分析</strong>：三者都在估计「假如没有转换」的效应——这是一个<strong>不同的估计目标</strong>，不是原估计目标下的另一个假定。原书把它们放在 7.5.6.5（补充分析），而不是 7.5.6.4（敏感性分析），正是按这条判据。</p>
+<p><strong>监管态度</strong>：原书说监管机构通常倾向治疗策略（贴近临床实践）；只有当转换是试验特有、不符合标准实践时，假设策略才可能是可行选择（Manitz et al., 2022）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 7.10　找出本章的内部不一致</div>
+<p>本章至少有六处内部不一致（前四处较明显，后两处较隐蔽）。请指出它们（给出小节或页码），说明每一处「按什么读才对」，以及发现之后应该怎么处理——改掉、保留，还是别的做法？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>第一处（印刷页 122，7.2.5）</strong>：小结说 S-TRAC「主要估计目标用治疗策略、补充估计目标用假设策略」，与 7.2.3（d）、7.2.4.5 正好相反。按正文读：主要用假设策略，补充改为治疗策略。</p>
+<p><strong>第二处（印刷页 137，7.5.4.4）</strong>：「该假定可能不成立，因为它隐含各层基线风险相同」——前半句说「各层基线风险不同」，后半句说「相同」，自相矛盾。最可能的原意是「未分层模型隐含各层基线风险相同」。</p>
+<p><strong>第三处（印刷页 143，7.5.7）</strong>：说敏感性与补充分析「针对同一个估计目标」。按原书自己的定义，补充分析对应不同的估计目标（7.5.4.5 明说）。</p>
+<p><strong>第四处（印刷页 137 与 138，7.5.4.4 与 7.5.4.5）</strong>：「条件／边际」的用法前后不一致。7.5.4.4 说未分层是边际、分层是条件；7.5.4.5 又说以治疗为唯一协变量的 Cox（即分层的主要分析）是边际、加预后协变量才是条件。同一个主要分析，在两处被贴了相反的标签。</p>
+<p><strong>第五处（可选，印刷页 120 与 119）</strong>：7.2.3（e）说汇总度量「校正所有分层因素」，7.2.4.2 的模型只按 UISS 高危组分层。原书未解释。</p>
+<p><strong>第六处（图 7.3 与 7.5.4.2）</strong>：图注说分层因素含地理区域，正文说只有化疗方案与 FLIPI。</p>
+<p><strong>怎么处理</strong>：保留并注明。理由有三：（1）读者手上的可能是任何一次印刷，替他改正文会让他对不上页码；（2）这些不一致本身是很好的学习材料——它们展示了真实书稿也会出错，而「发现不一致」正是估计目标工作的一项核心技能；（3）唯一不能做的是<strong>默默改掉而不说</strong>，那会让读者以为书上是这么写的。</p>
+<p><strong>延伸到实务</strong>：在方案与 SAP 里，这类不一致的代价比在书里高得多。一个「主要分析用 A、补充分析用 B」写反了的句子，可能让整个申报资料的分析逻辑对不上。所以第 4 讲才要求把估计目标、分析方法与结果三者逐条对齐。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>无病生存期</td>
+  <td>disease-free survival (DFS)</td>
+  <td>本讲 S-TRAC 的主要终点</td>
+</tr>
+<tr>
+  <td>无事件生存期</td>
+  <td>event-free survival (EFS)</td>
+  <td>CAR-T 试验的主要终点</td>
+</tr>
+<tr>
+  <td>无进展生存期</td>
+  <td>progression-free survival (PFS)</td>
+  <td>GALLIUM 的主要终点</td>
+</tr>
+<tr>
+  <td>总生存期</td>
+  <td>overall survival (OS)</td>
+  <td>GALLIUM 的次要终点</td>
+</tr>
+<tr>
+  <td>肾细胞癌</td>
+  <td>renal cell carcinoma (RCC)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>透明细胞癌</td>
+  <td>clear cell carcinoma</td>
+  <td>占肾癌 85%</td>
+</tr>
+<tr>
+  <td>肾切除术</td>
+  <td>nephrectomy</td>
+  <td></td>
+</tr>
+<tr>
+  <td>盲态独立中央评审</td>
+  <td>blinded independent central review (BICR)</td>
+  <td>S-TRAC 的评估方式</td>
+</tr>
+<tr>
+  <td>独立评审委员会</td>
+  <td>independent review committee (IRC)</td>
+  <td>GALLIUM 敏感性分析用</td>
+</tr>
+<tr>
+  <td>盲态独立评审委员会</td>
+  <td>blinded independent review committee (BIRC)</td>
+  <td>CAR-T 图注用；与 BICR／IRC 同义</td>
+</tr>
+<tr>
+  <td>弥漫大 B 细胞淋巴瘤</td>
+  <td>diffuse large B-cell lymphoma (DLBCL)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>滤泡性淋巴瘤</td>
+  <td>follicular lymphoma (FL)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>边缘区淋巴瘤</td>
+  <td>marginal zone lymphoma (MZL)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>非霍奇金淋巴瘤</td>
+  <td>non-Hodgkin lymphoma (NHL)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>嵌合抗原受体 T 细胞</td>
+  <td>chimeric antigen receptor T-cell (CAR-T)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>自体干细胞移植</td>
+  <td>autologous stem cell transplantation (ASCT)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>造血干细胞移植</td>
+  <td>hematopoietic stem cell transplantation (HSCT)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>桥接化疗</td>
+  <td>bridging chemotherapy</td>
+  <td>CAR-T 制备期间的过渡治疗</td>
+</tr>
+<tr>
+  <td>清淋化疗</td>
+  <td>lymphodepleting chemotherapy</td>
+  <td>输注前预处理</td>
+</tr>
+<tr>
+  <td>白细胞单采</td>
+  <td>leukapheresis</td>
+  <td></td>
+</tr>
+<tr>
+  <td>补救治疗</td>
+  <td>salvage therapy</td>
+  <td></td>
+</tr>
+<tr>
+  <td>完全缓解／部分缓解</td>
+  <td>complete response (CR) / partial response (PR)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>疾病稳定／疾病进展</td>
+  <td>stable disease (SD) / progressive disease (PD)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>新的抗肿瘤治疗</td>
+  <td>new antineoplastic therapy</td>
+  <td>S-TRAC 用语</td>
+</tr>
+<tr>
+  <td>新的抗癌治疗</td>
+  <td>new anticancer therapy</td>
+  <td>CAR-T、GALLIUM 用语</td>
+</tr>
+<tr>
+  <td>新的抗淋巴瘤治疗</td>
+  <td>new anti-lymphoma treatment (NALT)</td>
+  <td>POLARIX 用语</td>
+</tr>
+<tr>
+  <td>治疗转换</td>
+  <td>treatment switching</td>
+  <td></td>
+</tr>
+<tr>
+  <td>患者报告结局</td>
+  <td>patient-reported outcome (PRO)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>存活期间策略</td>
+  <td>while alive strategy</td>
+  <td>不在 ICH 五策略内，PRO 终点处理死亡时用</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>missing at random (MAR)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>missing not at random (MNAR)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>multiple imputation (MI)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>跃至参照组</td>
+  <td>jump to reference (J2R)</td>
+  <td>参照基准填补的一种</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>copy reference</td>
+  <td></td>
+</tr>
+<tr>
+  <td>复制参照组增量</td>
+  <td>copy increments in reference</td>
+  <td></td>
+</tr>
+<tr>
+  <td>末次均值结转</td>
+  <td>last mean carried forward</td>
+  <td></td>
+</tr>
+<tr>
+  <td>重复测量混合效应模型</td>
+  <td>mixed-effect model for repeated measures (MMRM)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>analysis of covariance (ANCOVA)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>最小二乘均值</td>
+  <td>least squares mean (LS mean)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>非结构化方差</td>
+  <td>unstructured variance</td>
+  <td></td>
+</tr>
+<tr>
+  <td>条件风险比</td>
+  <td>conditional hazard ratio</td>
+  <td>按分层因素条件化</td>
+</tr>
+<tr>
+  <td>边际效应／条件效应</td>
+  <td>marginal / conditional effect</td>
+  <td>注意原书两处用法不一致</td>
+</tr>
+<tr>
+  <td>比例风险假定</td>
+  <td>proportional hazards assumption</td>
+  <td></td>
+</tr>
+<tr>
+  <td>加速失效时间模型</td>
+  <td>accelerated failure time (AFT) model</td>
+  <td></td>
+</tr>
+<tr>
+  <td>保序结构失效时间</td>
+  <td>rank preserving structural failure time (RPSFT)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>逆概率删失加权</td>
+  <td>inverse probability of censoring weighting (IPCW)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>转折点分析</td>
+  <td>tipping point analysis</td>
+  <td></td>
+</tr>
+<tr>
+  <td>按方案集</td>
+  <td>per-protocol set (PPS)</td>
+  <td>ICH E9(R1) 不鼓励</td>
+</tr>
+<tr>
+  <td>肿瘤药物咨询委员会</td>
+  <td>Oncologic Drugs Advisory Committee (ODAC)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>滤泡性淋巴瘤国际预后指数</td>
+  <td>Follicular Lymphoma International Prognostic Index (FLIPI)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>加州大学洛杉矶分校整合分期系统</td>
+  <td>University of California Los Angeles Integrated Staging System (UISS)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>东部肿瘤协作组</td>
+  <td>Eastern Cooperative Oncology Group (ECOG)</td>
+  <td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把「伴发事件策略」和「缺失数据删失规则」混成一句。</strong> 原书在 7.2.4.3 专门拆开：评估缺失不是伴发事件。前者改估计目标的定义，后者改估计量与标准误。写方案时两者要分段落、分负责人。</li>
+<li><strong>以为同一个终点名就是同一个估计目标。</strong> DFS 在 S-TRAC 与 PROTECT 里不同；PFS 在 GALLIUM 的主要分析与补充分析里也不同。跨试验比较前先读完整定义。</li>
+<li><strong>把终点事件误列为伴发事件。</strong> 复发、死亡是 DFS 的事件，不是需要「策略」的伴发事件。判据：这件事发生之后，你还要不要继续测同一个变量？</li>
+<li><strong>以为治疗策略 = 不删失 = 数据都留着。</strong> 治疗策略要求继续随访；如果患者停药后退出，治疗策略就名存实亡。S-TRAC 的参照基准填补正是为这种情形准备的。</li>
+<li><strong>把 PPS 当成敏感性分析。</strong> 它改变人群定义，换的是估计目标；ICH E9(R1) 明确不鼓励，因为人群由治疗后的信息定义，可解释性存疑。</li>
+<li><strong>以为敏感性分析越多越好。</strong> 每一项敏感性分析都应针对一个明确的假定。原书列出的每一项都写了「它针对什么」；没有针对性的敏感性分析只是堆砌。</li>
+<li><strong>把 MMRM 当成「处理 MNAR 的方法」。</strong> MMRM 在 MAR 下工作；它和 MAR 填补属于同一个假定阵营，与 J2R 分属两侧。</li>
+<li><strong>以为 J2R 是「更保守所以更可信」。</strong> J2R 只是把漂移假定为 1；它不是真值，是另一个极端。原书把它放在敏感性分析，不是替代主要分析。</li>
+<li><strong>把「存活期间」当成 ICH 第五种策略之外的第六种官方策略。</strong> 它是文献为 PRO 终点提出的补充标签，原书用它是为了把死亡与治疗中止分开处理。</li>
+<li><strong>在非比例风险下照用风险比。</strong> CAR-T 案例里原书自己承认风险比可能不是恰当汇总。读肿瘤试验时先看 KM 曲线是否交叉、是否有治愈平台。</li>
+<li><strong>以为治疗转换的三种方法只是「算法不同」。</strong> 它们各自依赖不同的关键假定（共同效应／无未测量混杂／无携带效应），而且都在换估计目标。方法选错，结论的方向都可能反。</li>
+<li><strong>把「次要估计目标」当成「次要分析」。</strong> GALLIUM 的 OS 是一个完整的估计目标（有自己的五要素与策略表），不是 PFS 分析的附属品。</li>
+<li><strong>忽略图与正文的差异。</strong> 图 7.3 的分层因素与 7.5.4.2 不一致。读试验设计时以正文为准，并把图注当作需要核对的对象。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出本章四个案例的疾病、试验、终点与各自要教的难点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 7.2、7.3、7.5 的「估计目标」是回顾性重构的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 S-TRAC 的五要素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 S-TRAC 三类伴发事件各自的策略与理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明第二原发癌在 S-TRAC 与 PROTECT 里的不同处理及其临床判断。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说清「伴发事件」与「缺失数据」的四点区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把 S-TRAC 的三项敏感性分析与一项补充分析正确归类。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 S-TRAC 第二项敏感性分析（参照基准填补）针对的是什么问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 PRO 试验的变量、治疗条件与汇总度量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 7.1 的两行，并解释「存活期间」策略对死亡做了什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「存活期间」为什么不在 ICH 五策略里。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 MAR 与 J2R 各自编码了什么极端假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 PRO 试验为什么把死亡与其他缺失分成两条路径。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 CAR-T 试验「治疗」要素包含的至少五个环节。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 CAR-T 的 EFS 三条时间规则及其理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 7.2 的三行，并说明「制备失败」为什么用治疗策略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释非比例风险为什么会让风险比失灵。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 GALLIUM 的四项敏感性分析与三项补充分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 PPS 为什么被 ICH E9(R1) 不鼓励。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 GALLIUM 的分层因素，并指出图 7.3 与正文的差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 7.3 与表 7.4，并解释「同一策略在不同终点上含义不同」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 RPSFT、IPCW、两阶段方法各自的关键假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明这三种方法为什么属于补充分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 POLARIX 的两个估计目标及其对 NALT 的处理。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出本章至少三处内部不一致，并说明为什么保留而不改。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="08-immunology.html">第 8 章　免疫与炎症疾病案例</a> —— 从肿瘤的高事件密度转到慢性、复发性、以症状控制为目标的疾病：泛发性脓疱型银屑病、类风湿关节炎、特应性皮炎与中轴型脊柱关节炎。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="06-initiatives.html"><span>上一章</span>6 · 全球进展</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="08-immunology.html"><span>下一章</span>8 · 免疫与炎症</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

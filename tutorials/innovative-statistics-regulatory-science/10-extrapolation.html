@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 10 章　外推 · 监管科学中的创新统计学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/regstats.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">IS</span>
+    <span class="brand-text">监管科学中的创新统计学<small>Innovative Statistics in Regulatory Science — Shein-Chung Chow (2020)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">证据质量 · 第 10 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#10-1-引言-外推的三种场景与两条路线">10.1 引言：外推的三种场景与两条路线</a><a class="toc-l3" href="#10-1-1-ich-e5-一致性-再现性与敏感度指数">10.1.1 ICH E5、一致性、再现性与敏感度指数</a><a class="toc-l3" href="#10-1-2-两条路线-协变量调整-vs-敏感度指数">10.1.2 两条路线：协变量调整 vs 敏感度指数</a><a class="toc-l2" href="#10-2-目标患者总体迁移与敏感度指数">10.2 目标患者总体迁移与敏感度指数</a><a class="toc-l3" href="#10-2-1-等效判据-80-120">10.2.1 等效判据：80%–120%</a><a class="toc-l3" href="#10-2-2-掩蔽效应-均值变了-delta-还可以是-1">10.2.2 掩蔽效应：均值变了，$\Delta$ 还可以是 1</a><a class="toc-l3" href="#10-2-3-图-10-1-把掩蔽效应画出来">10.2.3 图 10.1：把掩蔽效应画出来</a><a class="toc-l2" href="#10-3-敏感度指数的评估-三种随机性假设">10.3 敏感度指数的评估：三种随机性假设</a><a class="toc-l3" href="#10-3-1-情形-1-varepsilon-随机-c-固定-混合正态">10.3.1 情形 1：$\varepsilon$ 随机、$C$ 固定（混合正态）</a><a class="toc-l3" href="#10-3-2-情形-2-varepsilon-固定-c-随机-逆-gamma-边际-t">10.3.2 情形 2：$\varepsilon$ 固定、$C$ 随机（逆 Gamma 边际 t）</a><a class="toc-l3" href="#10-3-3-情形-3-varepsilon-与-c-都随机-正态-逆-gamma-混合">10.3.3 情形 3：$\varepsilon$ 与 $C$ 都随机（正态-逆 Gamma 混合）</a><a class="toc-l3" href="#10-3-4-图-10-2-三种边际分布的尾巴">10.3.4 图 10.2：三种边际分布的尾巴</a><a class="toc-l2" href="#10-4-统计推断-把-点估计在界内-变成-区间在界内">10.4 统计推断：把「点估计在界内」变成「区间在界内」</a><a class="toc-l3" href="#10-4-1-假设-10-18-10-19">10.4.1 假设 (10.18)–(10.19)</a><a class="toc-l3" href="#10-4-2-三种情形下的-log-hat-delta-与渐近方差">10.4.2 三种情形下的 $\log\hat\Delta$ 与渐近方差</a><a class="toc-l3" href="#10-4-3-书里的检验规则与它的问题">10.4.3 书里的检验规则与它的问题</a><a class="toc-l3" href="#10-4-4-图-10-3-区间准则-vs-与-1-无显著差异">10.4.4 图 10.3：区间准则 vs「与 1 无显著差异」</a><a class="toc-l2" href="#10-5-实例-哮喘试验的三种外推情景">10.5 实例：哮喘试验的三种外推情景</a><a class="toc-l3" href="#10-5-1-表-10-2-与数据生成设定">10.5.1 表 10.2 与数据生成设定</a><a class="toc-l3" href="#10-5-2-三种情形的生成参数与估计结果">10.5.2 三种情形的生成参数与估计结果</a><a class="toc-l3" href="#10-5-3-图-10-2-与本节的关系">10.5.3 图 10.2 与本节的关系</a><a class="toc-l2" href="#10-6-结语-监管含义与未解问题">10.6 结语：监管含义与未解问题</a><a class="toc-l3" href="#10-6-1-与第-9-章-第-11-章的接口">10.6.1 与第 9 章、第 11 章的接口</a><a class="toc-l2" href="#appendix-信息矩阵与-louis-方法">Appendix：信息矩阵与 Louis 方法</a><a class="toc-l3" href="#a10-1-louis-公式">A10.1 Louis 公式</a><a class="toc-l3" href="#a10-2-情形-1-的梯度与曲率">A10.2 情形 1 的梯度与曲率</a><a class="toc-l3" href="#a10-3-情形-3-的梯度与曲率">A10.3 情形 3 的梯度与曲率</a><a class="toc-l2" href="#案例-把-likely-generalizable-拆成可审查的清单">案例：把「likely generalizable」拆成可审查的清单</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l3" href="#练习-1-敏感度指数与掩蔽">练习 1　敏感度指数与掩蔽</a><a class="toc-l3" href="#练习-2-表-10-1-的复算">练习 2　表 10.1 的复算</a><a class="toc-l3" href="#练习-3-混合正态的边际">练习 3　混合正态的边际</a><a class="toc-l3" href="#练习-4-定理-10-2-的识别">练习 4　定理 10.2 的识别</a><a class="toc-l3" href="#练习-5-定理-10-3-的方差">练习 5　定理 10.3 的方差</a><a class="toc-l3" href="#练习-6-假设的方向">练习 6　假设的方向</a><a class="toc-l3" href="#练习-7-书里的-z-规则">练习 7　书里的 z 规则</a><a class="toc-l3" href="#练习-8-case-2-的不自洽">练习 8　Case 2 的不自洽</a><a class="toc-l3" href="#练习-9-区间与样本量">练习 9　区间与样本量</a><a class="toc-l3" href="#练习-10-审查一段外推结论">练习 10　审查一段外推结论</a><a class="toc-l3" href="#自检-1">自检 1</a><a class="toc-l3" href="#自检-2">自检 2</a><a class="toc-l3" href="#自检-3">自检 3</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录-第-119-136-条">原书问题记录（第 119–136 条）</a><a class="toc-l2" href="#复习验收清单-25-项">复习验收清单（25 项）</a><a class="toc-l2" href="#下一讲">下一讲</a><a class="toc-l2" href="#r-复算输出">R 复算输出</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">证据质量</div>
+      <h1>第 10 章　外推</h1>
+      <p class="subtitle">目标患者总体迁移；敏感度指数（sensitivity index）的定义与评估；统计推断与实例；随章 Appendix（印刷 260–262）</p>
+    </div>
+
+    <blockquote>
+<p>第 9 章问「同一个总体里，这次显著下一次还会显著吗」；第 10 章问「换一个相似但不同的总体，原来显著的效应还剩下多少」。前者是<strong>重复</strong>问题，后者是<strong>迁移</strong>问题。监管审评里，后者往往更贵：不是再做一次同样的试验，而是要在成人→儿童、欧美→亚洲、富集人群→全人群之间，判断同一份证据还能不能支撑一个新的目标人群。</p>
+<p>本章印刷 241–262 / PDF 264–285，译本 <code>chapter17.html</code>。原书本章<strong>没有编号图</strong>，有 <strong>Table 10.1–10.2</strong>；印刷 260–262 为随章 Appendix。本讲另做 3 幅教学图（图 10.1–10.3），都标为「教学构造」，不是原书图片的复制。原书没有随书程序；<code>code/chapter-10.R</code> 是教学实现，不是原书代码/SAS 输出。</p>
+<p>一句话主线：把目标人群的迁移写成<strong>位置漂移 $\varepsilon$ + 尺度变化 $C$</strong>，再把两者合成为一个<strong>敏感度指数 $\Delta=(1+\varepsilon/\mu_0)/C$</strong>。$\Delta$ 衡量的是标准化效应还剩多少，不是均值或标准差单独变了多少；而「点估计落在 80%–120%」不等于「两个总体等效」，后者必须用区间估计来回答。</p>
+</blockquote>
+<p><strong>建议分三遍读</strong>：第一遍读 10.1–10.2（三种外推场景、敏感度指数与掩蔽效应）；第二遍读 10.3（三种随机性假设、三个定理与 EM）；第三遍读 10.4–10.6（假设检验、哮喘实例、监管含义与 Appendix）。10.3 的 EM 细节不必一次背完；先抓住「位置随机 → 混合正态；尺度随机 → 逆 Gamma 边际 t；两者都随机 → 正态-逆 Gamma 边际 t」这条线。</p>
+<p><strong>公式编号说明</strong>：本章公式编号 (10.1)–(10.22)、(A10.1)–(A10.7) 按原书；本讲对书中未编号的推导式使用「教学式」标签，均不是原书编号。表 10.1–10.2 逐格对照 PDF 后转录；表 10.1 的列名在原书里有歧义，本讲按数值反推出实际列含义（见问题 119）。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>区分<strong>外推（extrapolation）</strong>、<strong>可推广性（generalizability）</strong>、<strong>桥接（bridging）</strong> 与<strong>一致性（consistency）</strong> 四个词在监管语境中的不同用法；</li>
+<li>写出目标患者总体迁移模型 $\mu_{new}=\mu_0+\varepsilon$、$\sigma_{new}=C\sigma_0$，并推出效应量关系 $E_1=|\Delta|E_0$；</li>
+<li>写出敏感度指数 $\Delta=(1+\varepsilon/\mu_0)/C$，解释为什么 $\Delta=1$ 可能对应「均值变了、标准差也变了」的<strong>掩蔽效应</strong>；</li>
+<li>复算表 10.1 的 14 个 $\Delta$ 值，并说明「膨胀/收缩」两列实际对应 $C=1.2$ 与 $C=0.8$；</li>
+<li>写出混合正态模型（定理 10.1）的均值与方差，并说明为什么位置随机不会改变分布族，只把方差相加；</li>
+<li>写出逆 Gamma 尺度混合（定理 10.2）的边际密度，识别它是<strong>中心 t</strong>、自由度 $2\alpha$、位置 $\mu$、尺度 $\sqrt{\beta/\alpha}$，而不是非中心 t；</li>
+<li>写出正态-逆 Gamma 混合（定理 10.3）的边际密度与正确方差 $\beta(\nu+1)/[\nu(\alpha-1)]$，并指出书里少了一个 $(\alpha-1)$；</li>
+<li>复述三种情形下 EM 的 E 步与 M 步：位置随机用后验均值收缩，尺度随机用 $V_{1j},V_{2j}$，两者随机用 $W_{1j},W_{2j},W_{3j}$；</li>
+<li>写出外推假设 (10.18)–(10.19)，把 $\log\hat\Delta$ 的渐近正态与 delta 方法讲清楚；</li>
+<li>识别书里 $|z|&lt;z_{\alpha/2}$ 的判定规则<strong>不是</strong>等效性检验，能改用置信区间包含或 TOST 重做；</li>
+<li>复算 10.5 的三个哮喘例子，指出 Case 2 的 $\hat\Delta$ 与报告估计值不自洽，并说明为什么 Case 1/2 的「likely generalizable」证据不足；</li>
+<li>对一份外推/桥接论证做审查：人群定义、终点、$\delta$ 预设、模型假设、区间估计、样本量与民族/生物学异质性是否自洽。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>效应量与标准化</td>
+  <td>第 01、03 讲</td>
+  <td>效应量常写成「均值差/标准差」；标准化后才能跨人群比较</td>
+</tr>
+<tr>
+  <td>正态混合</td>
+  <td>基础概率</td>
+  <td>条件正态 + 正态先验 → 边际仍是正态，方差相加</td>
+</tr>
+<tr>
+  <td>逆 Gamma 分布</td>
+  <td>第 09 讲</td>
+  <td>$\sigma^2\sim IG(\alpha,\beta)$ 的均值是 $\beta/(\alpha-1)$（$\alpha&gt;1$）</td>
+</tr>
+<tr>
+  <td>t 分布</td>
+  <td>第 03、04 讲</td>
+  <td>中心 t 的尾部比正态厚；自由度越小越厚</td>
+</tr>
+<tr>
+  <td>最大似然与 EM</td>
+  <td>第 06 讲</td>
+  <td>含潜变量时，E 步求条件期望，M 步最大化完整数据似然</td>
+</tr>
+<tr>
+  <td>delta 方法</td>
+  <td>第 03、08 讲</td>
+  <td>平滑变换后方差近似为 $g'(\theta)^2\mathrm{Var}(\hat\theta)$</td>
+</tr>
+<tr>
+  <td>等效性检验</td>
+  <td>第 03、05 讲</td>
+  <td>用区间包含或 TOST；不拒绝「无差异」不等于等效</td>
+</tr>
+<tr>
+  <td>桥接研究</td>
+  <td>第 02、09 讲</td>
+  <td>不同地区/人群间用桥接证据支持外推；ICH E5 是框架</td>
+</tr>
+<tr>
+  <td>设计效应</td>
+  <td>第 08 讲</td>
+  <td>整群/分段抽样时方差乘以 $1+(n-1)\rho$</td>
+</tr>
+<tr>
+  <td>人群可推广概率</td>
+  <td>第 09 讲</td>
+  <td>$\Delta$ 也出现在再现概率的人群偏移分析中</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>术语约定</strong>：本讲用 $\mu_0,\sigma_0$ 表示原目标患者总体，$\mu_{new},\sigma_{new}$ 表示相似但不同的新总体；$\varepsilon=\mu_{new}-\mu_0$ 是<strong>位置漂移</strong>，$C=\sigma_{new}/\sigma_0$ 是<strong>尺度比</strong>；$\Delta$ 是<strong>敏感度指数</strong>。显著性水平本讲用 $\alpha$，以免和位置漂移 $\varepsilon$ 混淆；原书在 10.4 节把显著性水平也写成 $\varepsilon$，这是本章的一个符号坑（见问题 131）。</p>
+<p><strong>一个提醒</strong>：本章有三种「三」。10.1 节的三种外推场景是<strong>人群场景</strong>（成人→儿童、地区→地区、中心→中心）；10.3 节的三种情形是<strong>模型假设</strong>（$\varepsilon$ 随机/$C$ 固定、$\varepsilon$ 固定/$C$ 随机、两者都随机）。两组「三」不要混为一谈。</p>
+<h2 id="10-1-引言-外推的三种场景与两条路线">10.1 引言：外推的三种场景与两条路线</h2>
+<p>（印刷 241–242 / PDF 264–265）</p>
+<p>FDA 要求新药上市至少有两项充分且良好对照的临床试验，目的不仅是重复验证，还包括提供<strong>可推广性</strong>的信息。书里把 generalizability 分成三种情况：</p>
+<ol>
+<li><strong>同一药物、不同人群</strong>：原目标人群是成人，结果能否推广到儿科或老年？</li>
+<li><strong>同一药物、不同地区</strong>：在欧美批准的产品，能否在亚太地区批准？民族因素会不会改变安全性/有效性？</li>
+<li><strong>同一模型、不同中心</strong>：在一个医学中心建立的观察性预测模型，能否用于另一个中心？</li>
+</ol>
+<p>本章聚焦第一种，但方法可平移到后两种。这里要注意：<strong>「相似但不同」不是「相同」</strong>。监管要的不是「两个人群完全一样」——那既不可能也不必要——而是「差异大到什么程度，原来的效应量仍然站得住」。</p>
+<h3 id="10-1-1-ich-e5-一致性-再现性与敏感度指数">10.1.1 ICH E5、一致性、再现性与敏感度指数</h3>
+<p>ICH E5 建立了接受国外临床数据的框架，但它没有明确定义原地区与新地区在剂量反应、安全性和有效性上的「相似性」。文献里有几条路线：</p>
+<ul>
+<li><strong>Shih（2001b）</strong>：把新地区当作多中心试验中的一个新中心，用<strong>中心间一致性</strong>来定义相似性；</li>
+<li><strong>Shao 与 Chow（2002）</strong>：提出<strong>再现概率</strong>与<strong>可推广概率</strong>，把桥接研究写成一个概率陈述；</li>
+<li><strong>Chow 等（2002）</strong>：提出<strong>敏感度指数</strong>，用一个比值度量原地区与新地区之间的总体偏移；</li>
+<li><strong>Chow（2010）</strong>：通过协变量连接两个总体的均值，评估阳性结果的可推广概率；</li>
+<li><strong>Chow 与 Chang（2006）</strong>：用混合分布建模，把位置或尺度参数当作随机变量。</li>
+</ul>
+<p>书里选择敏感度指数路线，理由很实际：<strong>协变量往往不存在，或存在但不可观测</strong>。如果所有相关的基线特征都能测到，回归调整是更自然的；但在跨地区、跨人群的审评里，常常只有汇总统计量，甚至只有文献数据。这时，用均值和标准差的偏移来刻画「还剩多少效应」，是一个最低限度可操作的方案。</p>
+<h3 id="10-1-2-两条路线-协变量调整-vs-敏感度指数">10.1.2 两条路线：协变量调整 vs 敏感度指数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>路线</th>
+  <th>需要什么</th>
+  <th>回答什么</th>
+  <th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协变量调整</td>
+  <td>个体层协变量、效应-协变量模型</td>
+  <td>给定协变量后，新人群的预测效应</td>
+  <td>协变量缺失/不可测时失效；模型外推风险</td>
+</tr>
+<tr>
+  <td>敏感度指数</td>
+  <td>两个人人群的均值、标准差（或分段数据）</td>
+  <td>标准化效应量的比值</td>
+  <td>只汇总位置/尺度，丢失分布形状与生物学信息</td>
+</tr>
+<tr>
+  <td>桥接试验</td>
+  <td>新人群的小样本</td>
+  <td>直接验证新人群的效应</td>
+  <td>成本高、样本量可能不足</td>
+</tr>
+<tr>
+  <td>一致性检验</td>
+  <td>多区域试验的分区域数据</td>
+  <td>区域间效应是否一致</td>
+  <td>低效能；区域样本量小</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教学评注</strong>：这四条不是互斥的。监管实践里，敏感度指数更像是<strong>筛选工具</strong>：先用它判断「差异是否大到值得做桥接试验」，再用桥接试验或区域数据做正式验证。把敏感度指数当成批准与否的唯一依据，会高估一个汇总比值的证据强度。</p>
+<h2 id="10-2-目标患者总体迁移与敏感度指数">10.2 目标患者总体迁移与敏感度指数</h2>
+<p>（印刷 242–243 / PDF 265–266）</p>
+<p>设原目标患者总体为 $(\mu_0,\sigma_0)$，新总体为 $(\mu_{new},\sigma_{new})$。因为两个总体「相似但不同」，书里假设</p>
+<div class="formula">$$
+\mu_{new}=\mu_0+\varepsilon,\qquad \sigma_{new}=C\sigma_0,\qquad C&gt;0.
+$$</div>
+<p>$\varepsilon$ 是位置参数的漂移（总体均值差），$C$ 是尺度参数的膨胀因子（总体标准差比）。标准化效应量（effect size）为</p>
+<div class="formula">$$
+E_1=\left|\frac{\mu_{new}}{\sigma_{new}}\right|
+=\left|\frac{\mu_0+\varepsilon}{C\sigma_0}\right|
+=\left|\Delta\right|\left|\frac{\mu_0}{\sigma_0}\right|
+=\left|\Delta\right|E_0, \tag{10.1}
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+\Delta=\frac{1+\varepsilon/\mu_0}{C}.
+$$</div>
+<p>$\Delta$ 就是<strong>敏感度指数</strong>（sensitivity index），度量新总体相对于原总体的标准化效应还剩多少。若 $\varepsilon=0$、$C=1$，则 $\Delta=1$、$E_1=E_0$，两个人人群的效应量相同。</p>
+<p><strong>注意 (10.1) 的绝对值</strong>：书里写 $E_1=|\Delta|E_0$。如果 $\mu_0&gt;0$、$\mu_{new}&gt;0$，$\Delta&gt;0$，绝对值可以去掉；但如果均值跨零或效应方向相反，$\Delta$ 可能为负，这时「效应量」的方向已经变了，不能只看 $|\Delta|$ 接近 1 就宣布可外推。本章的例子都是正值，读公式时不要把这个便利条件当成一般情形。</p>
+<h3 id="10-2-1-等效判据-80-120">10.2.1 等效判据：80%–120%</h3>
+<p>借用生物等效性评估的概念，书里说：如果 $|\Delta|$ 的置信区间落在 $E_0$ 的 $(80\%,120\%)$ 之内，就可以认为两个人群的效应量等效。因为 $E_0$ 是固定的，这等价于 $\Delta$ 的置信区间落在 $(0.8,1.2)$ 内（在 $\Delta&gt;0$ 的前提下）。</p>
+<p>这里有两个容易误读的地方：</p>
+<ol>
+<li><strong>是置信区间，不是点估计</strong>。$\hat\Delta=1.08$ 落在 $(0.8,1.2)$ 内，只能说明点估计在界内；如果区间很宽，跨出 1.2，仍然不能宣称等效。10.5 的三个例子正好暴露了这个问题。</li>
+<li><strong>80%–120% 是预设的监管/临床界</strong>，不是统计上推出来的。$\delta=20\%$ 是惯例，换成 10% 或 30%，结论会变；报告时必须写明 $\delta$ 的来源和预先设定。</li>
+</ol>
+<h3 id="10-2-2-掩蔽效应-均值变了-delta-还可以是-1">10.2.2 掩蔽效应：均值变了，$\Delta$ 还可以是 1</h3>
+<p>书里特别提醒：位置漂移 $\varepsilon$ 与尺度变化 $C$ 之间存在<strong>掩蔽效应（masking effect）</strong>。位置偏移可能被变异度的膨胀或收缩抵消，结果是目标人群已经变了，敏感度指数却仍为 1。</p>
+<p>看两个极端例子：</p>
+<ul>
+<li>$\varepsilon/\mu_0=+20\%$，$C=1.2$：新人群均值高 20%，但标准差也大 20%，$\Delta=1.2/1.2=1$；</li>
+<li>$\varepsilon/\mu_0=-20\%$，$C=0.8$：新人群均值低 20%，标准差也小 20%，$\Delta=0.8/0.8=1$。</li>
+</ul>
+<p>这不是数学游戏，而是提醒：<strong>「$\Delta=1$」不等于「两个总体相同」</strong>。它只说明标准化效应相同；均值和标准差可以同时变化。反过来，均值相同但标准差变大，$\Delta&lt;1$，效应量也会下降。监管审评如果只问「均值差多少」，会漏掉尺度变化；只问「$\Delta$ 是否接近 1」，又会漏掉分布形状和生物学差异。</p>
+<p>表 10.1 是书里的敏感性汇总。原表列名写作「Inflation of Variability $\Delta$」和「Deflation of Variability $\Delta$」，但按数值反推，两列实际是 $C=1.2$（变异膨胀 20%）和 $C=0.8$（变异收缩 20%），不是 $\Delta$ 本身。下表逐格转录，并在列名里补上实际 $C$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$\varepsilon/\mu_0$</th>
+  <th style="text-align:right">$C=1.2$（膨胀 20%）</th>
+  <th style="text-align:right">$C=0.8$（收缩 20%）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">−20%</td>
+  <td style="text-align:right">0.667</td>
+  <td style="text-align:right">1.000</td>
+</tr>
+<tr>
+  <td style="text-align:right">−10%</td>
+  <td style="text-align:right">0.750</td>
+  <td style="text-align:right">1.125</td>
+</tr>
+<tr>
+  <td style="text-align:right">−5%</td>
+  <td style="text-align:right">0.792</td>
+  <td style="text-align:right">1.188</td>
+</tr>
+<tr>
+  <td style="text-align:right">0%</td>
+  <td style="text-align:right">0.833</td>
+  <td style="text-align:right">1.250</td>
+</tr>
+<tr>
+  <td style="text-align:right">5%</td>
+  <td style="text-align:right">0.875</td>
+  <td style="text-align:right">1.312</td>
+</tr>
+<tr>
+  <td style="text-align:right">10%</td>
+  <td style="text-align:right">0.917</td>
+  <td style="text-align:right">1.375</td>
+</tr>
+<tr>
+  <td style="text-align:right">20%</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">1.500</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复算</strong>：$C=1.2$ 列用 $(1+\varepsilon/\mu_0)/1.2$，$C=0.8$ 列用 $(1+\varepsilon/\mu_0)/0.8$。例如 $\varepsilon/\mu_0=-5\%$：$.95/1.2=.7917\to.792$，$.95/.8=1.1875\to1.188$；$\varepsilon/\mu_0=5\%$：$1.05/1.2=.875$，$1.05/.8=1.3125\to1.312$（书里取 1.312，若按四舍五入应为 1.313，属于末位舍入）。<code>code/chapter-10.R</code> 的复算与表中 14 个值一致。</p>
+<h3 id="10-2-3-图-10-1-把掩蔽效应画出来">10.2.3 图 10.1：把掩蔽效应画出来</h3>
+<p>图 10.1 把 $\Delta$ 画成 $(\varepsilon/\mu_0,C)$ 平面上的热图：颜色越蓝 $\Delta$ 越小，越橙 $\Delta$ 越大；三条等高线分别是 $\Delta=0.8,1.0,1.2$。拖动滑块可以看同一个 $\Delta$ 如何对应不同的「均值+尺度」组合。</p>
+<p><div class="viz" data-viz id="viz-10-shift">
+  <div class="viz-head">
+    <p class="viz-title">图 10.1　敏感度指数 Δ 的掩蔽效应（教学构造）</p>
+    <p class="viz-sub">Δ=(1+ε/μ0)/C。横轴为均值相对漂移 ε/μ0，纵轴为尺度比 C=σnew/σ0。颜色越蓝 Δ 越小，越橙 Δ 越大；三条线为 Δ=0.8、1.0、1.2。默认「均值 +10%、SD +10%」正好落在 Δ=1 上。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v10a-preset">情景</label>
+        <select id="v10a-preset">
+          <option value="mask">均值 +10%，SD +10%（Δ=1）</option>
+          <option value="mean">仅均值 +10%（Δ=1.1）</option>
+          <option value="scale">仅 SD +10%（Δ=0.909）</option>
+          <option value="negmask">均值 −10%，SD −10%（Δ=1）</option>
+          <option value="outside">均值 +20%，SD −10%（Δ=1.333）</option>
+          <option value="custom">自定义</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="v10a-e">均值漂移 ε/μ0</label>
+        <input type="range" id="v10a-e" min="-30" max="30" step="1" value="10">
+        <span class="ctl-val" id="v10a-e-val">+10%</span>
+      </div>
+      <div class="ctl">
+        <label for="v10a-c">尺度比 C</label>
+        <input type="range" id="v10a-c" min="0.70" max="1.50" step="0.01" value="1.10">
+        <span class="ctl-val" id="v10a-c-val">1.10×</span>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Δ &lt; 1：效应缩小</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>Δ ≈ 1：不变/掩蔽</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>Δ &gt; 1：效应放大</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v10a-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v10a-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v10a-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var eIn = document.getElementById("v10a-e");
+    var cIn = document.getElementById("v10a-c");
+    var eVal = document.getElementById("v10a-e-val");
+    var cVal = document.getElementById("v10a-c-val");
+    var preset = document.getElementById("v10a-preset");
+    var read = document.getElementById("v10a-readout");
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+    function hex2rgb(h) {
+      h = h.replace("#", "");
+      if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+      var n = parseInt(h, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function mix(a, b, t) {
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+      ];
+    }
+    var blue = hex2rgb(cssVar("--series-1") || "#2a78d6");
+    var orange = hex2rgb(cssVar("--series-2") || "#eb6834");
+    var surface = hex2rgb(cssVar("--surface-1") || "#fdfefe");
+    function heatColor(D) {
+      var v = Math.max(-1, Math.min(1, (D - 1) / 0.4));
+      var base = v < 0 ? blue : orange;
+      // 先把颜色与背景混合成不透明色，避免半透明方块叠加产生条纹
+      var c = mix(surface, base, 0.10 + 0.52 * Math.abs(v));
+      return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+    }
+
+    function draw() {
+      var e = (+eIn.value) / 100;
+      var C = +cIn.value;
+      eVal.textContent = (e >= 0 ? "+" : "") + Math.round(e * 100) + "%";
+      cVal.textContent = C.toFixed(2) + "×";
+
+      var chart = new P.Chart(host, {
+        height: 380,
+        margin: { top: 24, right: 26, bottom: 56, left: 66 },
+        xDomain: [-0.3, 0.3], yDomain: [0.7, 1.5],
+        xTicks: 7, yTicks: 9,
+        xTickValues: [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3],
+        yTickValues: [0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5],
+        xFormat: function (v) { return (v * 100).toFixed(0) + "%"; },
+        yFormat: function (v) { return v.toFixed(2) + "×"; },
+        xLabel: "均值相对漂移 ε/μ0",
+        yLabel: "尺度比 C = σnew/σ0"
+      });
+      chart.setScales().axes();
+
+      var nx = 36, ny = 36;
+      var dx = 0.6 / nx, dy = 0.8 / ny;
+      for (var i = 0; i < nx; i++) {
+        for (var j = 0; j < ny; j++) {
+          var ee = -0.3 + (i + 0.5) * dx;
+          var cc = 0.7 + (j + 0.5) * dy;
+          var DD = (1 + ee) / cc;
+          chart.rect(-0.3 + i * dx, 0.7 + j * dy, dx * 1.02, dy * 1.02, {
+            color: heatColor(DD)
+          });
+        }
+      }
+
+      [[0.8, "Δ=0.8"], [1.0, "Δ=1.0"], [1.2, "Δ=1.2"]].forEach(function (pair) {
+        var D = pair[0], pts = [];
+        for (var k = 0; k <= 120; k++) {
+          var ee = -0.3 + 0.6 * k / 120;
+          var cc = (1 + ee) / D;
+          if (cc >= 0.7 && cc <= 1.5) pts.push([ee, cc]);
+        }
+        chart.line(pts, {
+          color: "var(--ink-2)",
+          width: 1.5,
+          dash: D === 1 ? "6 4" : "3 4",
+          opacity: 0.9
+        });
+      });
+
+      chart.text(chart.x(0.15), chart.y(1.4375) - 10, "Δ=0.8", { color: "var(--ink-2)", size: 11, weight: 600 });
+      chart.text(chart.x(0.13), chart.y(1.14) - 10, "Δ=1.0", { color: "var(--ink-2)", size: 11, weight: 600 });
+      chart.text(chart.x(0.02), chart.y(0.85) - 10, "Δ=1.2", { color: "var(--ink-2)", size: 11, weight: 600 });
+
+      chart.vline(e, { color: "var(--ink-3)", dash: "3 4" });
+      chart.hline(C, { color: "var(--ink-3)", dash: "3 4" });
+      chart.dots([[e, C]], { color: "var(--ink)", r: 5.5, ring: true });
+
+      var D = (1 + e) / C;
+      var inBand = D >= 0.8 && D <= 1.2;
+      var mask = Math.abs(D - 1) < 0.001;
+      read.innerHTML =
+        "<span class='k'>ε/μ0=" + ((e >= 0 ? "+" : "") + Math.round(e * 100)) + "%，C=" + C.toFixed(2) + "×</span>：" +
+        "<b>Δ=" + D.toFixed(3) + "</b>，即 E1/E0=" + D.toFixed(3) + "。" +
+        "<br>点估计" + (inBand ? "落在" : "不在") + " 80%–120% 内；这只说明<strong>点估计</strong>的位置，不是区间估计。" +
+        (mask ? "<br><b>恰好掩蔽：</b>均值与尺度同向变化，Δ=1；不能据此说两个总体相同。" : "") +
+        "<br><span class='k'>读法</span>：等高线越密的地方，同样的 Δ 对应越多组合；监管结论要同时报告 ε、C 和 Δ，不能只报一个 Δ。";
+    }
+
+    preset.addEventListener("change", function () {
+      var v = preset.value;
+      if (v === "custom") return;
+      var map = {
+        mask: [10, 1.10],
+        mean: [10, 1.00],
+        scale: [0, 1.10],
+        negmask: [-10, 0.90],
+        outside: [20, 0.90]
+      };
+      var p = map[v];
+      if (!p) return;
+      eIn.value = p[0];
+      cIn.value = p[1];
+      draw();
+    });
+    [eIn, cIn].forEach(function (el) {
+      el.addEventListener("input", function () {
+        preset.value = "custom";
+        draw();
+      });
+    });
+    document.getElementById("viz-10-shift").__redraw = draw;
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<p><strong>图 10.1 读法</strong>：</p>
+<ul>
+<li>三条等高线都是直线：固定 $\Delta$ 时，$C=(1+\varepsilon/\mu_0)/\Delta$，所以 $C$ 与 $\varepsilon/\mu_0$ 是线性关系。线的斜率越大，说明同样的效应比例需要更大的尺度变化来抵消。</li>
+<li>默认点 $(+10\%,1.10)$ 正好在 $\Delta=1$ 的虚线上：均值高 10%、标准差也大 10%，标准化效应完全不变。这是<strong>掩蔽</strong>，不是「两个总体相同」。</li>
+<li>把 $C$ 从 1.10 拉到 1.20，$\Delta$ 从 1.00 降到 0.917；把 $\varepsilon/\mu_0$ 从 +10% 拉到 +20%、$C$ 保持 1.10，$\Delta$ 升到 1.091。$\Delta$ 对两个方向的敏感度不同，取决于当前所在的位置。</li>
+<li>在 $\Delta=1$ 线上，均值可以高 20%、标准差也可以大 20%（右上角），或均值低 20%、标准差也小 20%（左下角）。<strong>同一条线代表完全不同的两个总体</strong>。</li>
+</ul>
+<blockquote>
+<p><strong>教学构造说明</strong>：图 10.1 是按 $\Delta$ 的定义计算的示意图，不是原书图。原书只有 Table 10.1，没有编号图；本讲不复制原书图片。颜色刻度以 $\Delta=1$ 为中心，蓝/橙分别表示效应缩小/放大；这是教学配色，不是监管阈值。</p>
+</blockquote>
+<h2 id="10-3-敏感度指数的评估-三种随机性假设">10.3 敏感度指数的评估：三种随机性假设</h2>
+<p>（印刷 244–252 / PDF 267–275）</p>
+<p>10.2 把 $\varepsilon$ 和 $C$ 当成固定的未知参数，用样本均值与样本标准差估计。现实中，位置漂移和尺度变化本身可能就是<strong>随机变量</strong>：新人群里各中心的均值不同，各分段的方差也不同。书里分成三种情形：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>假设</th>
+  <th>边际分布</th>
+  <th>定理</th>
+  <th>预测对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>$\varepsilon$ 随机，$C$ 固定</td>
+  <td>混合正态</td>
+  <td>10.1</td>
+  <td>均值随机、方差固定</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>$\varepsilon$ 固定，$C$ 随机</td>
+  <td>逆 Gamma 混合（<strong>中心 t</strong>）</td>
+  <td>10.2</td>
+  <td>均值固定、方差随机</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>两者都随机</td>
+  <td>正态-逆 Gamma 混合（中心 t）</td>
+  <td>10.3</td>
+  <td>均值与方差都随机</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键观察</strong>：三种情形的边际分布都不是非中心 t，而是<strong>中心 t</strong>（情形 1 是正态）。这一点与第 9 章的非中心 t 完全不同，读定理时不要混淆。位置随机只改变位置/尺度参数的方差，不产生非中心性；非中心性来自「备择均值偏离零」这个固定偏移，而本章的随机性是把偏移本身当成随机变量。</p>
+<h3 id="10-3-1-情形-1-varepsilon-随机-c-固定-混合正态">10.3.1 情形 1：$\varepsilon$ 随机、$C$ 固定（混合正态）</h3>
+<p>（印刷 244–246 / PDF 267–269）</p>
+<p>设 $x\mid\mu\sim N(\mu,\sigma^2)$，$\mu\sim N(\mu_\mu,\sigma_\mu^2)$。原总体数据 $\{x_{0i},i=1,\ldots,n_0\}$ 的 MLE 是</p>
+<div class="formula">$$
+\hat\mu_0=\frac1{n_0}\sum_{i=1}^{n_0}x_{0i},\qquad
+\hat\sigma_0^2=\frac1{n_0-1}\sum_{i=1}^{n_0}(x_{0i}-\hat\mu_0)^2. \tag{10.2}
+$$</div>
+<p>新总体的数据被分成 $m$ 段，每段 $n$ 个观测：$\{x_{ji},j=1,\ldots,m;i=1,\ldots,n\}$，$N_1=mn$。若段均值 $\mu_j$ 未知，把 $\mu_j$ 当作潜在变量，完整数据是 $(\boldsymbol x,\boldsymbol\mu)$。</p>
+<p><strong>定理 10.1</strong>：若 $X\mid\mu\sim N(\mu,\sigma^2)$、$\mu\sim N(\mu_\mu,\sigma_\mu^2)$，则</p>
+<div class="formula">$$
+X\sim N\!\left(\mu_\mu,\ \sigma^2+\sigma_\mu^2\right). \tag{10.3}
+$$</div>
+<p><strong>证明要点</strong>：正态分布的特征函数是 $\phi_0(w)=\exp(iw\mu-\tfrac12\sigma^2w^2)$。对 $\mu$ 积分（交换积分顺序）得到</p>
+<div class="formula">$$
+\phi(w)=\int_{-\infty}^{\infty}e^{iw\mu-\frac12\sigma^2w^2}N(\mu;\mu_\mu,\sigma_\mu^2)\,d\mu
+=\exp\!\left(iw\mu_\mu-\tfrac12(\sigma^2+\sigma_\mu^2)w^2\right),
+$$</div>
+<p>这正是 $N(\mu_\mu,\sigma^2+\sigma_\mu^2)$ 的特征函数。由特征函数唯一性，定理成立。</p>
+<p><strong>教学评注</strong>：这个证明用的是<strong>特征函数</strong>，不是密度卷积。书里把两步写在一起，读者容易以为「正态 + 正态 = 正态」是显然的；实际上关键是正态的特征函数在积分下保持同族。对非正态的 $\mu$ 分布，边际通常不再是正态。</p>
+<p>由定理 10.1，完整数据的对数似然是</p>
+<div class="formula">$$
+\ell(\mu_\mu,\sigma^2,\sigma_\mu^2)
+=-\frac n2\ln(2\pi\sigma^2)-\frac m2\ln(2\pi\sigma_\mu^2)
+-\frac1{2\sigma^2}\sum_{j=1}^m\sum_{i=1}^{n}(x_{ji}-\mu_j)^2
+-\frac1{2\sigma_\mu^2}\sum_{j=1}^m n(\mu_j-\mu_\mu)^2.
+$$</div>
+<p>（书里把第一项的 $n$ 写成 $n$、第二项的 $m$ 写成 $m$；若每段样本量为 $n_j$，则应改为 $\sum n_j$。本讲按等样本量 $n$ 表述，与书一致。）</p>
+<p>若 $\mu_j$ 可观测（或直接用段均值），MLE 是</p>
+<div class="formula">$$
+\hat\mu_\mu=\frac1m\sum_{j=1}^m\hat\mu_j, \tag{10.4}
+$$</div>
+<div class="formula">$$
+\hat\sigma_\mu^2=\frac1m\sum_{j=1}^m(\hat\mu_j-\hat\mu_\mu)^2, \tag{10.5}
+$$</div>
+<div class="formula">$$
+\hat\sigma^2=\frac1{n_0}\sum_{j=1}^m\sum_{i=1}^{n}(x_{ji}-\hat\mu_j)^2, \tag{10.6}
+$$</div>
+<p>其中 $\hat\mu_j=\frac1n\sum_{i=1}^n x_{ji}$。<strong>注意 (10.6) 的分母是 $n_0$</strong>：书里用 $n_0$ 作为总样本量的记号，但前面 $n_0$ 是原总体的样本量，$N_1=mn$ 是新总体的样本量。这是一个记号冲突（见问题 123）。若按段内残差平方和除以总观测数，应为 $N_1$；书里写成 $n_0$，读者要按上下文判断。</p>
+<p>于是 $\varepsilon$ 与 $C$ 的估计为</p>
+<div class="formula">$$
+\hat\varepsilon=\hat\mu_\mu-\hat\mu_0,\qquad
+\hat C=\frac{\sqrt{\hat\sigma_\mu^2+\hat\sigma^2}}{\hat\sigma_0},
+$$</div>
+<p>其中 $\hat\sigma^2$ 是新总体段内方差的估计（即前面 $\hat\sigma_1^2$ 的位置）。$\hat\Delta$ 由 $\hat\varepsilon,\hat\mu_0,\hat C$ 代入定义得到。</p>
+<p><strong>教学评注</strong>：$\hat C$ 的分子是 $\sqrt{\hat\sigma_\mu^2+\hat\sigma^2}$，正好是定理 10.1 的边际标准差。这很自然：新总体的边际标准差包含「段间均值变异」和「段内残差」两部分，$C$ 是总标准差比，不是段内标准差比。<strong>书里在 (10.6) 之后把 $\hat C$ 写成 $(\hat\sigma_\mu^2+\hat\sigma_1^2)/\hat\sigma_0^2$，是方差比；若直接代入 $\Delta$ 的定义会把 $C$ 平方。</strong> 本讲按 10.2 的 $C=\sigma_{new}/\sigma_0$ 表述并开方，见问题 122。</p>
+<h4 id="em-算法-段均值未知时">EM 算法：段均值未知时</h4>
+<p>若段均值 $\mu_j$ 未知，用 EM。E 步计算后验</p>
+<div class="formula">$$
+E[\mu_j\mid x,\hat\theta]=\frac{n\hat\sigma_\mu^2\bar x_j+\hat\sigma^2\hat\mu_\mu}{n\hat\sigma_\mu^2+\hat\sigma^2},
+\qquad
+\mathrm{Var}[\mu_j\mid x,\hat\theta]=\frac{\hat\sigma^2\hat\sigma_\mu^2}{n\hat\sigma_\mu^2+\hat\sigma^2}.
+$$</div>
+<p>M 步更新</p>
+<div class="formula">$$
+\hat\mu_\mu=\frac1m\sum_j E[\mu_j\mid x],\qquad
+\hat\sigma_\mu^2=\frac1m\sum_j\left(E[\mu_j\mid x]-\hat\mu_\mu\right)^2+\frac1m\sum_j\mathrm{Var}[\mu_j\mid x],
+$$</div>
+<div class="formula">$$
+\hat\sigma^2=\frac1{mn}\left\{\sum_{j,i}(x_{ji}-E[\mu_j\mid x])^2+\sum_j n\,\mathrm{Var}[\mu_j\mid x]\right\}.
+$$</div>
+<p><strong>收缩效应</strong>：后验均值是段均值 $\bar x_j$ 与总体均值 $\hat\mu_\mu$ 的加权平均，权重由 $n\hat\sigma_\mu^2$（段间信号）与 $\hat\sigma^2$（段内噪声）决定。段内样本量越小、段间变异越小，后验均值越向总体均值收缩。这是混合模型与「分别估计每段均值」的关键差别。</p>
+<p><code>code/chapter-10.R</code> 用一个教学构造的 5 段数据演示了这个收缩：真实段均值 $(0.40,0.35,0.31,0.31,0.35)$ 被收缩到 $(0.333,0.330,0.302,0.308,0.297)$ 附近，段间差异被部分抹平。这是<strong>教学构造数据</strong>，不是原书数据。</p>
+<h3 id="10-3-2-情形-2-varepsilon-固定-c-随机-逆-gamma-边际-t">10.3.2 情形 2：$\varepsilon$ 固定、$C$ 随机（逆 Gamma 边际 t）</h3>
+<p>（印刷 247–249 / PDF 270–272）</p>
+<p>设 $x\mid\sigma\sim N(\mu,\sigma^2)$，$\sigma^2\sim IG(\alpha,\beta)$（逆 Gamma 分布，密度 $\propto(\sigma^2)^{-\alpha-1}e^{-\beta/\sigma^2}$）。书里假设观测方差服从逆 Gamma，理由是「样本方差通常服从 Gamma 分布，其倒数服从逆 Gamma」。这个理由在贝叶斯语境下成立（逆 Gamma 是正态方差共轭先验），在频率语境下则是近似。</p>
+<p><strong>定理 10.2</strong>：若 $x\mid\sigma\sim N(\mu,\sigma^2)$、$\sigma^2\sim IG(\alpha,\beta)$，则</p>
+<div class="formula">$$
+f(x)=\frac{\Gamma\!\left(\alpha+\tfrac12\right)}{\Gamma(\alpha)\sqrt{2\pi\beta}}
+\left[1+\frac{(x-\mu)^2}{2\beta}\right]^{-\left(\alpha+\frac12\right)}. \tag{10.7}
+$$</div>
+<p><strong>识别</strong>：这是<strong>中心 t 分布</strong>，位置 $\mu$、尺度 $\sqrt{\beta/\alpha}$、自由度 $2\alpha$。书里写「where $\mu\in R$ is location parameter, $\sqrt{\beta/\alpha}$ is scale parameter and $2\alpha$ is the degree of freedom」——正确。但定理陈述下方有一句「That is, $x$ is a non-central $t$-distribution」，这是<strong>错的</strong>：没有非中心参数，分布关于 $\mu$ 对称，是中心 t（见问题 124）。</p>
+<p><strong>证明要点</strong>：把 $f(x\mid\sigma^2)f(\sigma^2)$ 对 $\sigma^2$ 积分，换元 $t=1/\sigma^2$，化为 Gamma 积分，得到 (10.12)。$x$ 的均值与方差是</p>
+<div class="formula">$$
+E(x)=\mu,\qquad \mathrm{Var}(x)=\frac{\beta}{\alpha-1}\quad(\alpha&gt;1).
+$$</div>
+<h4 id="em-与-newton-raphson">EM 与 Newton-Raphson</h4>
+<p>完整数据 $z=(x,\sigma^2_{new})$，参数 $\theta_1=(\mu,\alpha,\beta)$。对数似然为</p>
+<div class="formula">$$
+\log f(z\mid\theta_1)=\sum_{j=1}^m\left(\frac{n_j}{2}+\alpha+1\right)\log\frac1{\sigma_j^2}
++m\alpha\log\beta-m\log\Gamma(\alpha)
+-\sum_{j=1}^m\frac{2\beta+\sum_{i=1}^{n_j}(x_{ji}-\mu)^2}{2\sigma_j^2}. \tag{10.8}
+$$</div>
+<p>E 步：</p>
+<div class="formula">$$
+E\!\left[\frac1{\sigma_j^2}\Big|x,\hat\theta_1^{(t)}\right]
+=\frac{\hat\alpha^{(t)}+n_j/2}{\hat\beta^{(t)}+\sum_i(x_{ji}-\hat\mu^{(t)})^2/2}
+\equiv \hat V_{1j}^{(t)},
+$$</div>
+<div class="formula">$$
+E\!\left[\log\frac1{\sigma_j^2}\Big|x,\hat\theta_1^{(t)}\right]
+=\psi\!\left(\hat\alpha^{(t)}+n_j/2\right)
+-\log\!\left(\hat\beta^{(t)}+\sum_i(x_{ji}-\hat\mu^{(t)})^2/2\right)
+\equiv \hat V_{2j}^{(t)},
+$$</div>
+<p>其中 $\psi(\cdot)$ 是 digamma 函数（书里用 $\phi(*)$ 表示，但 $\phi$ 通常指正态密度，容易混淆；见问题 125）。M 步用 Newton-Raphson 迭代：</p>
+<div class="formula">$$
+\hat\mu^{(t+1)}=\frac{\sum_{j,i}x_{ji}\hat V_{1j}^{(t)}}{\sum_j n_j\hat V_{1j}^{(t)}}, \tag{10.9}
+$$</div>
+<div class="formula">$$
+\hat\alpha^{(t+1)}=\hat\alpha^{(t)}
++\frac{\sum_j\hat V_{2j}^{(t)}-m\psi(\hat\alpha^{(t)})+m\log\hat\beta^{(t)}}
+{m\psi'(\hat\alpha^{(t)})}, \tag{10.10}
+$$</div>
+<div class="formula">$$
+\hat\beta^{(t+1)}=m\hat\alpha^{(t+1)}\Big/\sum_j\hat V_{1j}^{(t)}. \tag{10.11}
+$$</div>
+<p>收敛后，敏感度指数为</p>
+<div class="formula">$$
+\hat\Delta=\hat\sigma_0^2\left[1+(\hat\mu_{new}-\hat\mu_0)/\hat\mu_0\right]\Big/\hat\sigma_{new}^2, \tag{10.12}
+$$</div>
+<p>其中 $\hat\mu_{new}=\hat\mu$、$\hat\sigma_{new}^2=\hat\beta/(\hat\alpha-1)$。</p>
+<p><strong>教学评注</strong>：按 10.2 的定义 $C=\sigma_{new}/\sigma_0$，正确的估计应是</p>
+<div class="formula">$$
+\hat\Delta=\frac{\hat\sigma_0}{\hat\sigma_{new}}
+\left[1+\frac{\hat\mu_{new}-\hat\mu_0}{\hat\mu_0}\right],
+\qquad \hat\sigma_{new}^2=\frac{\hat\beta}{\hat\alpha-1}.
+$$</div>
+<p>书里 (10.12) 把比值写成 $\hat\sigma_0^2/\hat\sigma_{new}^2$，等于 $(\hat\sigma_0/\hat\sigma_{new})^2$，会把 $\Delta$ 平方；若按书里的方差比口径复现，必须开方。这是本章最直接的公式错误（见问题 126）。</p>
+<h3 id="10-3-3-情形-3-varepsilon-与-c-都随机-正态-逆-gamma-混合">10.3.3 情形 3：$\varepsilon$ 与 $C$ 都随机（正态-逆 Gamma 混合）</h3>
+<p>（印刷 250–252 / PDF 273–275）</p>
+<p>设 $(\mu,\sigma^2)\sim N\text{-}\Gamma^{-1}(\mu_\mu,\nu,\alpha,\beta)$，即 $\sigma^2\sim IG(\alpha,\beta)$、$\mu\mid\sigma^2\sim N(\mu_\mu,\sigma^2/\nu)$。这里 $\nu$ 是「先验样本量」性质的精度参数：$\nu$ 越大，$\mu$ 越集中在 $\mu_\mu$ 附近。</p>
+<p><strong>定理 10.3</strong>：若 $x\mid\mu,\sigma^2\sim N(\mu,\sigma^2)$、$(\mu,\sigma^2)\sim N\text{-}\Gamma^{-1}(\mu_\mu,\nu,\alpha,\beta)$，则</p>
+<div class="formula">$$
+f(x)=\frac{\Gamma\!\left(\alpha+\tfrac12\right)}{\Gamma(\alpha)\sqrt{2\pi\beta(\nu+1)/\nu}}
+\left[1+\frac{\nu(x-\mu_\mu)^2}{2\beta(\nu+1)}\right]^{-\left(\alpha+\frac12\right)}.
+$$</div>
+<p>识别：这是<strong>中心 t</strong>，位置 $\mu_\mu$、尺度 $\sqrt{\beta(\nu+1)/\nu}$、自由度 $2\alpha$。书里写「$x$ is a non-central $t$-distribution with a location parameter $\mu_{new}$, scale parameter $\beta(\nu+1)/\nu$ and the degree of freedom $2\alpha$」——同样把「中心」写成「非中心」；而且尺度写成 $\beta(\nu+1)/\nu$，少了平方根（见问题 124、127）。</p>
+<p>书里给的方差是</p>
+<div class="formula">$$
+\mathrm{Var}(x)=\frac{\beta(\nu+1)}{\alpha\nu}.
+$$</div>
+<p><strong>复算</strong>：按 t 分布的性质，若 $T\sim t_{2\alpha}$、$X=\mu_\mu+sT$，则 $\mathrm{Var}(X)=s^2\cdot\frac{2\alpha}{2\alpha-2}=s^2\frac{\alpha}{\alpha-1}$。代入 $s^2=\beta(\nu+1)/[\nu\alpha]$：</p>
+<div class="formula">$$
+\mathrm{Var}(X)=\frac{\beta(\nu+1)}{\nu\alpha}\cdot\frac{\alpha}{\alpha-1}
+=\frac{\beta(\nu+1)}{\nu(\alpha-1)}.
+$$</div>
+<p>书里的方差公式少了 $(\alpha-1)$ 这个因子，把方差写小了。<code>code/chapter-10.R</code> 的数值模拟（$\alpha=8,\beta=1,\nu=5$）给出模拟方差 0.1719，正确值 0.1714，书里公式给 0.1500；模拟支持正确值。这是本章一个可验证的公式错误（见问题 128）。</p>
+<h4 id="em-完整数据与-e-步">EM：完整数据与 E 步</h4>
+<p>完整数据 $Z=(x,\mu_1,\sigma_1^2)$，参数 $\theta_2=(\mu_\mu,\nu,\alpha,\beta)$。对数似然为</p>
+<div class="formula">$$
+\log f(z\mid\theta_2)
+=\sum_{j=1}^m\left(\frac{n_j+3}{2}+\alpha\right)\log\frac1{\sigma_j^2}
+-\sum_{j=1}^m\frac{2\beta+\nu(\mu_j-\mu_\mu)^2}{2\sigma_j^2}
+-\sum_{j=1}^m\sum_{i=1}^{n_j}\frac{(x_{ji}-\mu_j)^2}{2\sigma_j^2}
+-m\log\Gamma(\alpha)+\frac m2\log\nu+m\alpha\log\beta.
+$$</div>
+<p>E 步需要三个期望：</p>
+<div class="formula">$$
+E\!\left[\frac1{\sigma_j^2}\Big|x,\hat\theta_2^{(t)}\right]
+=\frac{\Gamma\!\left(\frac{n_j}{2}+\alpha^{(t)}+1\right)}
+{\left[\hat\beta^{(t)}+\frac12\sum_i(x_{ji}-\bar x_j)^2
++\frac{\hat\nu^{(t)}n_j}{2(n_j+\hat\nu^{(t)})}(\bar x_j-\hat\mu_\mu^{(t)})^2\right]
+\Gamma\!\left(\frac{n_j}{2}+\hat\alpha^{(t)}\right)}
+\equiv\hat W_{1j}^{(t)},
+$$</div>
+<div class="formula">$$
+E\!\left[\log\frac1{\sigma_j^2}\Big|x,\hat\theta_2^{(t)}\right]
+=\psi\!\left(\frac{n_j}{2}+\hat\alpha^{(t)}\right)
+-\log\!\left[\hat\beta^{(t)}+\frac12\sum_i(x_{ji}-\bar x_j)^2
++\frac{\hat\nu^{(t)}n_j}{2(n_j+\hat\nu^{(t)})}(\bar x_j-\hat\mu_\mu^{(t)})^2\right]
+\equiv\hat W_{2j}^{(t)},
+$$</div>
+<div class="formula">$$
+E\!\left[\frac{(\mu_j-c)^2}{\sigma_j^2}\Big|x,\hat\theta_2^{(t)}\right]
+=\frac1{n_j+\hat\nu^{(t)}}+\left(\frac{\sum_i x_{ji}+\hat\nu^{(t)}\hat\mu_\mu^{(t)}}{n_j+\hat\nu^{(t)}}-c\right)^2\hat W_{1j}^{(t)}
+\equiv\hat W_{3j}^{(t)}.
+$$</div>
+<p>M 步：</p>
+<div class="formula">$$
+\hat\mu_\mu^{(t+1)}=\sum_{j=1}^m\frac{\sum_i x_{ji}+\hat\nu^{(t)}\hat\mu_\mu^{(t)}}{n_j+\hat\nu^{(t)}}
+\Big/\sum_{j=1}^m\hat W_{1j}^{(t)}, \tag{10.13}
+$$</div>
+<div class="formula">$$
+\hat\nu^{(t+1)}=m\Big/\sum_{j=1}^m\hat W_{3j}^{(t)}, \tag{10.14}
+$$</div>
+<div class="formula">$$
+\hat\alpha^{(t+1)}=\hat\alpha^{(t)}
++\frac{\sum_j\hat W_{2j}^{(t)}-m\psi(\hat\alpha^{(t)})+m\log\hat\beta^{(t)}}
+{m\psi'(\hat\alpha^{(t)})}, \tag{10.15}
+$$</div>
+<div class="formula">$$
+\hat\beta^{(t+1)}=m\hat\alpha^{(t+1)}\Big/\sum_{j=1}^m\hat W_{1j}^{(t)}. \tag{10.16}
+$$</div>
+<p>$\varepsilon$ 与 $C$ 的估计为</p>
+<div class="formula">$$
+\hat\varepsilon=\hat\mu_{new}-\hat\mu_0=\hat\mu_\mu^{(t+1)}-\hat\mu_0,\qquad
+\hat C=\hat\sigma_{new}^2/\hat\sigma_0^2
+=\hat\beta(\hat\nu+1)\big/(\hat\alpha\hat\nu\hat\sigma_0^2). \tag{10.17}
+$$</div>
+<p><strong>教学评注</strong>：按 10.2 的 $C=\sigma_{new}/\sigma_0$，正确估计是</p>
+<div class="formula">$$
+\hat C=\frac{1}{\hat\sigma_0}
+\sqrt{\frac{\hat\beta(\hat\nu+1)}{\hat\nu(\hat\alpha-1)}}.
+$$</div>
+<p>书里 (10.17) 把 $\hat C$ 写成方差比 $\hat\sigma_{new}^2/\hat\sigma_0^2=\hat\beta(\hat\nu+1)/(\hat\alpha\hat\nu\hat\sigma_0^2)$，既没有开方，又用了书里少了 $(\alpha-1)$ 的方差。两处误差会顺着链条传播到 $\Delta$ 的估计；复现书里数字时要注意这一点（见问题 126、128）。</p>
+<h3 id="10-3-4-图-10-2-三种边际分布的尾巴">10.3.4 图 10.2：三种边际分布的尾巴</h3>
+<p>图 10.2 把三种情形的边际密度画在一起：情形 1 是正态（最薄的尾），情形 2、3 是不同尺度的中心 t（尾巴更厚）。三种分布都设位置 $\mu=0.34$、名义标准差约 0.15，便于比较形状。</p>
+<p><div class="viz" data-viz id="viz-10-mixture">
+  <div class="viz-head">
+    <p class="viz-title">图 10.2　三种情形的边际分布：正态 vs 中心 t（教学构造）</p>
+    <p class="viz-sub">位置 μ=0.34、名义 SD≈0.15。情形 1（位置随机、尺度固定）边际为正态；情形 2、3（尺度随机）边际为中心 t，尾部更厚。拖动滑块看不同分位点上的密度差。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v10b-x">观察位置 x</label>
+        <input type="range" id="v10b-x" min="0.00" max="0.80" step="0.01" value="0.75">
+        <span class="ctl-val" id="v10b-x-val">0.75</span>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>情形 1：正态</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>情形 2：中心 t（df=8）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>情形 3：中心 t（尺度更大）</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v10b-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v10b-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var XS = [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.20, 0.21, 0.22, 0.23, 0.24, 0.25, 0.26, 0.27, 0.28, 0.29, 0.30, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.40, 0.41, 0.42, 0.43, 0.44, 0.45, 0.46, 0.47, 0.48, 0.49, 0.50, 0.51, 0.52, 0.53, 0.54, 0.55, 0.56, 0.57, 0.58, 0.59, 0.60, 0.61, 0.62, 0.63, 0.64, 0.65, 0.66, 0.67, 0.68, 0.69, 0.70, 0.71, 0.72, 0.73, 0.74, 0.75, 0.76, 0.77, 0.78, 0.79, 0.80];
+  var NORM = [0.2499, 0.2858, 0.3255, 0.3692, 0.4171, 0.4693, 0.5260, 0.5871, 0.6528, 0.7229, 0.7973, 0.8759, 0.9584, 1.0445, 1.1337, 1.2257, 1.3198, 1.4155, 1.5121, 1.6088, 1.7049, 1.7995, 1.8917, 1.9808, 2.0658, 2.1458, 2.2200, 2.2876, 2.3479, 2.4001, 2.4437, 2.4781, 2.5030, 2.5181, 2.5231, 2.5181, 2.5030, 2.4781, 2.4437, 2.4001, 2.3479, 2.2876, 2.2200, 2.1458, 2.0658, 1.9808, 1.8917, 1.7995, 1.7049, 1.6088, 1.5121, 1.4155, 1.3198, 1.2257, 1.1337, 1.0445, 0.9584, 0.8759, 0.7973, 0.7229, 0.6528, 0.5871, 0.5260, 0.4693, 0.4171, 0.3692, 0.3255, 0.2858, 0.2499, 0.2177, 0.1889, 0.1632, 0.1405, 0.1205, 0.1028, 0.0875, 0.0741, 0.0625, 0.0525, 0.0440, 0.0366];
+  var T2 = [0.2766, 0.3067, 0.3397, 0.3760, 0.4158, 0.4593, 0.5066, 0.5581, 0.6139, 0.6742, 0.7391, 0.8086, 0.8828, 0.9617, 1.0450, 1.1326, 1.2241, 1.3191, 1.4171, 1.5174, 1.6191, 1.7215, 1.8234, 1.9237, 2.0212, 2.1147, 2.2029, 2.2845, 2.3582, 2.4228, 2.4773, 2.5208, 2.5524, 2.5716, 2.5780, 2.5716, 2.5524, 2.5208, 2.4773, 2.4228, 2.3582, 2.2845, 2.2029, 2.1147, 2.0212, 1.9237, 1.8234, 1.7215, 1.6191, 1.5174, 1.4171, 1.3191, 1.2241, 1.1326, 1.0450, 0.9617, 0.8828, 0.8086, 0.7391, 0.6742, 0.6139, 0.5581, 0.5066, 0.4593, 0.4158, 0.3760, 0.3397, 0.3067, 0.2766, 0.2493, 0.2246, 0.2022, 0.1820, 0.1638, 0.1474, 0.1325, 0.1192, 0.1072, 0.0964, 0.0867, 0.0780];
+  var T3 = [0.3420, 0.3749, 0.4105, 0.4492, 0.4909, 0.5358, 0.5841, 0.6359, 0.6911, 0.7499, 0.8123, 0.8782, 0.9475, 1.0200, 1.0956, 1.1740, 1.2547, 1.3375, 1.4217, 1.5067, 1.5920, 1.6768, 1.7602, 1.8415, 1.9198, 1.9941, 2.0636, 2.1274, 2.1847, 2.2346, 2.2765, 2.3098, 2.3339, 2.3485, 2.3534, 2.3485, 2.3339, 2.3098, 2.2765, 2.2346, 2.1847, 2.1274, 2.0636, 1.9941, 1.9198, 1.8415, 1.7602, 1.6768, 1.5920, 1.5067, 1.4217, 1.3375, 1.2547, 1.1740, 1.0956, 1.0200, 0.9475, 0.8782, 0.8123, 0.7499, 0.6911, 0.6359, 0.5841, 0.5358, 0.4909, 0.4492, 0.4105, 0.3749, 0.3420, 0.3117, 0.2839, 0.2584, 0.2351, 0.2137, 0.1943, 0.1765, 0.1603, 0.1456, 0.1322, 0.1200, 0.1089];
+  function init() {
+    var host = document.getElementById("v10b-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var xIn = document.getElementById("v10b-x");
+    var xVal = document.getElementById("v10b-x-val");
+    var read = document.getElementById("v10b-readout");
+    function draw() {
+      var x = +xIn.value;
+      xVal.textContent = x.toFixed(2);
+      var chart = new P.Chart(host, {
+        height: 340,
+        margin: { top: 24, right: 28, bottom: 54, left: 62 },
+        xDomain: [0, 0.8], yDomain: [0, 3.0],
+        xTicks: 6, yTicks: 4,
+        xTickValues: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        yTickValues: [0, 1, 2, 3],
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(0); },
+        xLabel: "FEV1 变化（L）",
+        yLabel: "密度（L⁻¹）"
+      });
+      chart.setScales().axes();
+      function pts(arr) { return XS.map(function (xx, i) { return [xx, arr[i]]; }); }
+      chart.line(pts(T3), { color: "var(--series-3)", width: 2.4 });
+      chart.line(pts(T2), { color: "var(--series-2)", width: 2.4 });
+      chart.line(pts(NORM), { color: "var(--series-1)", width: 2.4 });
+      var i = Math.round(x * 100);
+      i = Math.max(0, Math.min(NORM.length - 1, i));
+      chart.vline(x, { color: "var(--ink-3)", dash: "3 4" });
+      chart.dots([[x, NORM[i]]], { color: "var(--series-1)", r: 4.2, ring: true });
+      chart.dots([[x, T2[i]]], { color: "var(--series-2)", r: 4.2, ring: true });
+      chart.dots([[x, T3[i]]], { color: "var(--series-3)", r: 4.2, ring: true });
+      read.innerHTML =
+        "<span class='k'>x=" + x.toFixed(2) + " L 处</span>：正态 " + NORM[i].toFixed(3) +
+        "；情形 2 的中心 t " + T2[i].toFixed(3) + "；情形 3 的中心 t " + T3[i].toFixed(3) + "。" +
+        "<br>把滑块拖到 0.75：正态已降到约 0.09，两种 t 分布仍有 0.13–0.18；拖到 0.34（峰值附近）：三条曲线相差不大。" +
+        "这就是「尺度随机」的代价：尾更厚，极端个体更多，用正态区间会低估风险。" +
+        "<br><span class='k'>注意</span>：三条曲线的参数是为教学对齐过的（位置 0.34、名义 SD≈0.15），" +
+        "不是书中的估计值；原书没有给出这种并列图。";
+    }
+    xIn.addEventListener("input", draw);
+    document.getElementById("viz-10-mixture").__redraw = draw;
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<p><strong>图 10.2 读法</strong>：</p>
+<ul>
+<li>三种分布在峰值附近几乎重合，差别主要在尾部。位置 0.75 L 处，情形 3 的密度约为情形 1 的两倍；位置 0.10 L 处，情形 3 也更高。<strong>只看均值/中位数，会漏掉尾部差异</strong>。</li>
+<li>情形 2 与情形 3 都是中心 t，但尺度不同：情形 3 的尺度 $\sqrt{\beta(\nu+1)/\nu}$ 比情形 2 的 $\sqrt{\beta/\alpha}$ 大（在相同 $\alpha,\beta$ 下），因为 $\mu$ 的随机性额外增加了方差。</li>
+<li>自由度 $2\alpha$ 越小，t 尾越厚；$\alpha\to\infty$ 时中心 t 退化为正态。这解释了为什么书里在「样本量足够大」时可以用正态近似。</li>
+</ul>
+<blockquote>
+<p><strong>教学构造说明</strong>：图 10.2 的三条曲线是按定理 10.1–10.3 的密度公式用 R 计算、再逐点嵌入的，不是原书图。参数为教学对齐设置，不代表哮喘试验的实际分布。</p>
+</blockquote>
+<h2 id="10-4-统计推断-把-点估计在界内-变成-区间在界内">10.4 统计推断：把「点估计在界内」变成「区间在界内」</h2>
+<p>（印刷 253–258 / PDF 276–281）</p>
+<p>10.2 只说了「如果 $|\Delta|$ 的置信区间落在 80%–120% 内，就认为等效」。10.4 把这句话写成假设、统计量与渐近分布。</p>
+<h3 id="10-4-1-假设-10-18-10-19">10.4.1 假设 (10.18)–(10.19)</h3>
+<p>外推的原假设是「差异大到不可接受」：</p>
+<div class="formula">$$
+H_0:\Delta\le 1-\delta\ \text{ 或 }\ \Delta\ge 1+\delta
+\quad\text{vs.}\quad
+H_a:1-\delta&lt;\Delta&lt;1+\delta, \tag{10.18}
+$$</div>
+<p>其中 $\delta$ 是<strong>可推广性界（generalizability margin）</strong>。按生物等效性的惯例，书里取 $\delta=20\%$，即 $(1-\delta,1+\delta)=(0.8,1.2)$。</p>
+<p><strong>注意假设置换的方向</strong>：原假设是「不可推广」，备择是「可推广」。拒绝 $H_0$ 才有资格说「两个人群的效应量等效」。这与常见的优效性检验（原假设「无差异」）相反，和等效性检验（第 05 讲）一致。<strong>不拒绝 $H_0$ 不等于证明不可推广</strong>，只说明没有足够证据支持可推广。</p>
+<p>对 $\Delta$ 取对数，假设变为</p>
+<div class="formula">$$
+H_{01}:\log\Delta\le\log(1-\delta)\ \text{ 或 }\ \log\Delta\ge\log(1+\delta)
+\quad\text{vs.}\quad
+H_{a1}:\log(1-\delta)&lt;\log\Delta&lt;\log(1+\delta). \tag{10.19}
+$$</div>
+<p>$\log$ 变换的好处是：$\Delta$ 的抽样分布偏斜，取对数后更接近正态；而且 $(0.8,1.2)$ 在 log 尺度上近似对称（$\log0.8=-0.223$，$\log1.2=0.182$，不完全对称，但比原尺度好）。</p>
+<h3 id="10-4-2-三种情形下的-log-hat-delta-与渐近方差">10.4.2 三种情形下的 $\log\hat\Delta$ 与渐近方差</h3>
+<p>书里对三种情形分别给出：</p>
+<ul>
+<li><strong>情形 1</strong>（$\varepsilon$ 随机、$C$ 固定）：$\log\hat\Delta=\log\hat\mu_\mu-\frac12\log(\hat\sigma_\mu^2+\hat\sigma^2)-\log\hat\mu_0+\log\hat\sigma_0^2$；</li>
+<li><strong>情形 2</strong>（$\varepsilon$ 固定、$C$ 随机）：$\log\hat\Delta=\log\hat\mu-\frac12\log\hat\beta+\frac12\log(\hat\alpha-1)-\log\hat\mu_0+\frac12\log\hat\sigma_0^2$；</li>
+<li><strong>情形 3</strong>（两者都随机）：$\log\hat\Delta=\log\hat\mu_\mu-\frac12\log\hat\beta-\frac12\log(\hat\nu+1)+\frac12\log\hat\alpha+\frac12\log\hat\nu-\log\hat\mu_0+\frac12\log\hat\sigma_0^2$。</li>
+</ul>
+<p>这些展开式本身按 10.3 的模型推导；注意情形 2 的 $\frac12\log(\hat\alpha-1)$ 符号：由 $\hat\sigma_{new}^2=\hat\beta/(\hat\alpha-1)$ 得 $-\frac12\log\hat\sigma_{new}^2=-\frac12\log\hat\beta+\frac12\log(\hat\alpha-1)$，符号正确。</p>
+<p><strong>渐近正态</strong>：书里假设 $\frac{n_0}{\sum n_j}\to\gamma$、$N_0,N_1\to\infty$，并给出</p>
+<div class="formula">$$
+\sqrt N\left(\log\hat\Delta-\log\Delta\right)\xrightarrow{d}N(0,\sigma^2),\qquad
+\sigma^2=B\,\Sigma\,B^T, \tag{10.20}
+$$</div>
+<p>（(10.20) 是三种情形的通式写法；原书按情形分别给出 (10.20)–(10.22)，协方差矩阵 $\Sigma$ 与梯度 $B$ 不同。）</p>
+<p>其中 $B$ 是 $\log\Delta$ 对参数的梯度，$\Sigma$ 是参数估计的协方差矩阵。三种情形的 $B$ 与 $\Sigma$ 不同：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>参数向量</th>
+  <th>$B$ 的分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>$(\mu_\mu,\sigma,\sigma_\mu,\mu_0,\sigma_0)$</td>
+  <td>$(1/\mu_\mu,\ \sigma_\mu/(\sigma_\mu^2+\sigma^2),\ \sigma/(\sigma_\mu^2+\sigma^2),\ 1/\mu_0,\ 1/\sigma_0)$</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>$(\mu_1,\beta,\alpha,\mu_0,\sigma_0)$</td>
+  <td>$(1/\mu_1,\ 1/(2\beta),\ 1/(2(\alpha-1)),\ 1/\mu_0,\ 1/\sigma_0)$</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>$(\mu_\mu,\nu,\alpha,\beta,\mu_0,\sigma_0)$</td>
+  <td>$(1/\mu_\mu,\ 1/(2\nu)-1/(2(\nu+1)),\ 1/(2\alpha),\ -1/(2\beta),\ 1/\mu_0,\ 1/\sigma_0)$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>检查情形 1 的 $B$</strong>：$\log\Delta=\log\mu_\mu-\frac12\log(\sigma_\mu^2+\sigma^2)-\log\mu_0+\log\sigma_0^2$。对 $\sigma_\mu$ 求导：$-\frac12\cdot\frac{2\sigma_\mu}{\sigma_\mu^2+\sigma^2}=-\frac{\sigma_\mu}{\sigma_\mu^2+\sigma^2}$；书里 $B_\varepsilon$ 的第二分量写的是<strong>正号</strong> $\sigma_\mu/(\sigma_\mu^2+\sigma^2)$。对 $\sigma$ 求导同理应为 $-\sigma/(\sigma_\mu^2+\sigma^2)$，书里也是正号。<strong>符号与 $\log\sigma_0^2$ 项一致（正），但与 $-\frac12\log(\cdot)$ 项不一致</strong>；这是书里的一个符号问题（见问题 129）。若 $\log\Delta$ 里用的是 $+\frac12\log(\hat\sigma_\mu^2+\hat\sigma^2)$（即 $\Delta$ 的分子是标准差而非方差），符号才对。这再次说明作者在 $C$ 的定义上混用了方差比与标准差比。</p>
+<h3 id="10-4-3-书里的检验规则与它的问题">10.4.3 书里的检验规则与它的问题</h3>
+<p>书里给出检验统计量</p>
+<div class="formula">$$
+z=\frac{\sqrt N(\log\hat\Delta-\log\Delta_0)}{\sigma},
+$$</div>
+<p>并说「若 $-z_{\alpha/2}&lt;z&lt;z_{\alpha/2}$，拒绝 $H_{01}$，结论是可推广」。<strong>这个规则不是等效性检验</strong>。理由：</p>
+<ol>
+<li>它只检验 $\log\hat\Delta$ 是否<strong>接近 $\log\Delta_0$</strong>（通常 $\Delta_0=1$），即「点估计与 1 无显著差异」；不检验 $\Delta$ 是否落在 $(0.8,1.2)$ 内。</li>
+<li>「不拒绝 $\Delta=1$」在统计上<strong>不能推出</strong>「$\Delta$ 在 $(0.8,1.2)$ 内」。一个宽区间可以同时覆盖 1 和 1.5；点估计与 1 无显著差异，完全可能对应一个很宽的区间。</li>
+<li>正确的做法是<strong>等效性检验</strong>：把 $(0.8,1.2)$ 当作等效界，做 TOST，或直接构造 $\log\Delta$ 的 $100(1-2\alpha)\%$ 置信区间，检查它是否完全落在 $(\log0.8,\log1.2)$ 内。</li>
+</ol>
+<p>书里在 10.2 节明确说「置信区间落在 $(80\%,120\%)$ 内」，但 10.4 节的检验规则却回到「与 1 无显著差异」。两处不一致（见问题 130）。本讲建议按 10.2 的区间准则执行；<code>code/chapter-10.R</code> 的复算也按区间准则。</p>
+<p><strong>正确的 TOST 形式</strong>（教学补充，不是书里的公式）：对 $\delta=20\%$、显著性水平 $\alpha$，在 $\log$ 尺度上做两个单侧检验：</p>
+<div class="formula">$$
+H_{0L}:\log\Delta\le\log0.8\quad\text{vs.}\quad H_{aL}:\log\Delta&gt;\log0.8,
+$$</div>
+<div class="formula">$$
+H_{0U}:\log\Delta\ge\log1.2\quad\text{vs.}\quad H_{aU}:\log\Delta&lt;\log1.2.
+$$</div>
+<p>两个单侧检验都在水平 $\alpha$ 下显著时，拒绝「不可推广」，结论是可推广（在预设界下）。等价地，$\log\Delta$ 的 $100(1-2\alpha)\%$ 置信区间完全落在 $(\log0.8,\log1.2)$ 内。</p>
+<h3 id="10-4-4-图-10-3-区间准则-vs-与-1-无显著差异">10.4.4 图 10.3：区间准则 vs「与 1 无显著差异」</h3>
+<p>图 10.3 用近似计算把两种判定规则的差别画出来：横轴是真实 $\Delta$，纵轴是「判定为可推广」的概率。蓝线是按 10.2 的区间准则（90% CI 完全落在 $(0.8,1.2)$ 内）；橙线是书里 10.4.3 的 $z$ 检验（$|z|&lt;z_{\alpha/2}$）。两条线的形状完全不同：区间准则在 $\Delta=1$ 处最高、向两侧下降；「与 1 无差异」只在 $\Delta$ 接近 1 时高，但在边界 $\Delta=0.8$ 或 $1.2$ 处仍可能给出很高的「可推广」概率——它根本没有「界」的概念。</p>
+<p><div class="viz" data-viz id="viz-10-rule">
+  <div class="viz-head">
+    <p class="viz-title">图 10.3　区间准则 vs「与 1 无显著差异」（教学构造）</p>
+    <p class="viz-sub">横轴为真实 Δ，纵轴为判定「可推广」的概率。蓝线：90% CI 完全落在 (0.8,1.2) 内；橙线：书里 |z|&lt;zα/2 的规则。两组各 n 人，位置项主导。橙线以 Δ=1 为中心，不把 0.8/1.2 当边界；n=150 时，真实 Δ=0.8 仍有 39.5% 概率被判可推广。它在 Δ=1 时不管区间多宽都接近 95%，这正是「与 1 无显著差异」不能替代等效性检验的原因。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v10c-n">每组样本量 n</label>
+        <input type="range" id="v10c-n" min="40" max="1000" step="10" value="150">
+        <span class="ctl-val" id="v10c-n-val">150</span>
+      </div>
+    </div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>90% CI 落入 (0.8,1.2)</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>|z|&lt;zα/2（与 1 无显著差异）</span>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v10c-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v10c-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var DS = [0.60, 0.62, 0.64, 0.66, 0.68, 0.70, 0.72, 0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90, 0.92, 0.94, 0.96, 0.98, 1.00, 1.02, 1.04, 1.06, 1.08, 1.10, 1.12, 1.14, 1.16, 1.18, 1.20, 1.22, 1.24, 1.26, 1.28, 1.30, 1.32, 1.34, 1.36, 1.38, 1.40];
+  function init() {
+    var host = document.getElementById("v10c-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var nIn = document.getElementById("v10c-n");
+    var nVal = document.getElementById("v10c-n-val");
+    var read = document.getElementById("v10c-readout");
+    // approximate scaling: z-power depends on sqrt(n); at other n, transform D via se ratio
+    function seLogD(D, n) {
+      var mu0 = 0.34, sd0 = 0.15;
+      return Math.sqrt(sd0 * sd0 / (n * mu0 * mu0) +
+                       sd0 * sd0 / (n * Math.pow(mu0 * D, 2)) +
+                       1 / (n - 1));
+    }
+    function pnorm(z) {
+      // Abramowitz-Stegun 7.1.26 erf approximation
+      var t = 1 / (1 + 0.2316419 * Math.abs(z));
+      var d = 0.3989423 * Math.exp(-z * z / 2);
+      var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    }
+    function curves(n) {
+      var ci = [], z = [];
+      for (var i = 0; i < DS.length; i++) {
+        var D = DS[i];
+        var se = seLogD(D, n);
+        ci.push(Math.max(0, Math.min(1, pnorm((Math.log(1.2) - Math.log(D)) / se - 1.645) -
+                pnorm((Math.log(0.8) - Math.log(D)) / se + 1.645))));
+        var zz = Math.log(D) / se;
+        z.push(pnorm(1.96 - zz) - pnorm(-1.96 - zz));
+      }
+      return { ci: ci, z: z };
+    }
+    function draw() {
+      var n = +nIn.value;
+      nVal.textContent = n;
+      var c = curves(n);
+      var chart = new P.Chart(host, {
+        height: 340,
+        margin: { top: 24, right: 28, bottom: 54, left: 62 },
+        xDomain: [0.6, 1.4], yDomain: [0, 1],
+        xTicks: 5, yTicks: 4,
+        xTickValues: [0.6, 0.8, 1.0, 1.2, 1.4],
+        yTickValues: [0, 0.25, 0.5, 0.75, 1],
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return (v * 100).toFixed(0) + "%"; },
+        xLabel: "真实 Δ",
+        yLabel: "判定可推广的概率"
+      });
+      chart.setScales().axes();
+      chart.vline(0.8, { color: "var(--ink-3)", dash: "2 4" });
+      chart.vline(1.2, { color: "var(--ink-3)", dash: "2 4" });
+      chart.text(chart.x(0.8) + 4, chart.m.top + 12, "Δ=0.8", { color: "var(--ink-3)", size: 10.5 });
+      chart.text(chart.x(1.2) + 4, chart.m.top + 12, "Δ=1.2", { color: "var(--ink-3)", size: 10.5 });
+      var ciPts = DS.map(function (d, i) { return [d, c.ci[i]]; });
+      var zPts = DS.map(function (d, i) { return [d, c.z[i]]; });
+      chart.line(zPts, { color: "var(--series-2)", width: 2.6 });
+      chart.line(ciPts, { color: "var(--series-1)", width: 2.6 });
+      var im = 20; // D=1.0
+      read.innerHTML =
+        "<span class='k'>n=" + n + "，Δ=1.0</span>：区间准则 " + (c.ci[im] * 100).toFixed(1) +
+        "%，z 规则 " + (c.z[im] * 100).toFixed(1) + "% 。" +
+        "<br><span class='k'>Δ=0.8</span>：区间准则 " + (c.ci[10] * 100).toFixed(1) +
+        "%，z 规则 " + (c.z[10] * 100).toFixed(1) + "%。" +
+        "<br>z 规则在 Δ=1 时接近 95%，而且样本量越小越「稳定」——因为它只问「与 1 是否显著不同」，不问区间多宽；" +
+        "区间准则在 Δ=1 时随 n 增大而上升，因为它要求整个区间都在 (0.8,1.2) 内。" +
+        "<br><span class='k'>注意</span>：这只是近似（位置项主导、log 尺度正态、两个标准误近似独立），" +
+        "不是精确的 TOST 效能；曲线形状用于对比两种判定逻辑，不是监管阈值。";
+    }
+    nIn.addEventListener("input", draw);
+    document.getElementById("viz-10-rule").__redraw = draw;
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<p><strong>图 10.3 读法</strong>：</p>
+<ul>
+<li>橙线（$z$ 规则）在 $\Delta=1$ 附近约 95%，但它对「界」不敏感：$n=150$ 时，真实 $\Delta=0.8$ 仍有约 39.5% 的概率判定「可推广」，真实 $\Delta=1.2$ 约 51.1%。<strong>在等效性检验的边界上，正确检验的 I 类错误应不超过 5%；39.5% 和 51.1% 说明 $z$ 规则不控制这个错误。</strong> $n=40$ 时更糟：$\Delta=0.8$ 的「可推广」概率约 79.2%。</li>
+<li>蓝线（区间准则）在 $\Delta=1$ 处最高，但 $n=150$ 时只有约 34.5%；$n=500$ 时才升到约 96%。这说明<strong>区间准则很贵</strong>：样本量不够时，它不会给你「可推广」的结论，哪怕真实 $\Delta=1$。这是诚实的保守，不是缺陷。</li>
+<li>在边界 $\Delta=0.8$ 或 $1.2$ 处，蓝线约为 4%–5%（$n\ge150$），符合 5% 的 I 类错误控制；橙线则随 $n$ 变化，$n=40$ 时高达 79%–83%，$n=500$ 时才降到 5% 左右。<strong>橙线的「95%」只是 $\Delta=1$ 处的点概率，不是整个原假设上的 size 控制。</strong></li>
+<li>把 $n$ 从 500 降到 150 再降到 40：蓝线从约 96% 掉到 34.5% 再掉到 0（90% CI 根本不可能装进 0.8–1.2）；橙线在 $\Delta=1$ 始终保持约 95%。<strong>样本量越小，z 规则越显得「有把握」，这正是它危险的地方。</strong></li>
+</ul>
+<blockquote>
+<p><strong>教学构造说明</strong>：图 10.3 的曲线是按 log 尺度正态近似与 delta 方法计算的<strong>教学近似</strong>，不是精确的 TOST 效能，也不是原书图。原书没有给出这个对比；本讲做这个图，是为了让「区间准则 vs 与 1 无差异」的差别可见。</p>
+</blockquote>
+<h2 id="10-5-实例-哮喘试验的三种外推情景">10.5 实例：哮喘试验的三种外推情景</h2>
+<p>（印刷 258–259 / PDF 281–282）</p>
+<p>书里用 Chow 与 Chang（2006）的哮喘试验做例子。原试验是安慰剂对照，主要终点是 FEV1 相对基线的变化。原始数据不可得，书里按表 10.2 的汇总统计量<strong>模拟</strong>了数据；每种情形生成 10,000 个随机样本。<strong>这不是原始数据，是模拟数据</strong>；本讲的复算也只使用书中报告的估计值，不重建个体数据。</p>
+<h3 id="10-5-1-表-10-2-与数据生成设定">10.5.1 表 10.2 与数据生成设定</h3>
+<p>表 10.2 逐格转录如下（书注明来源：Chow 与 Chang 2006 表 2.3）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>基线 FEV1 范围</th>
+  <th style="text-align:right">受试者数</th>
+  <th style="text-align:right">基线 FEV1 均值</th>
+  <th style="text-align:right">FEV1 变化均值</th>
+  <th style="text-align:right">FEV1 变化 SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>试验药</td>
+  <td>1.5–2.0</td>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">1.86</td>
+  <td style="text-align:right">0.31</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+<tr>
+  <td>试验药</td>
+  <td>1.5–2.5</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">2.30</td>
+  <td style="text-align:right">0.42</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+<tr>
+  <td>试验药</td>
+  <td>1.5–3.0</td>
+  <td style="text-align:right">16</td>
+  <td style="text-align:right">2.79</td>
+  <td style="text-align:right">0.54</td>
+  <td style="text-align:right">0.16</td>
+</tr>
+<tr>
+  <td>安慰剂</td>
+  <td>1.5–2.0</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">1.82</td>
+  <td style="text-align:right">0.16</td>
+  <td style="text-align:right">0.15</td>
+</tr>
+<tr>
+  <td>安慰剂</td>
+  <td>1.5–2.5</td>
+  <td style="text-align:right">16</td>
+  <td style="text-align:right">2.29</td>
+  <td style="text-align:right">0.19</td>
+  <td style="text-align:right">0.13</td>
+</tr>
+<tr>
+  <td>安慰剂</td>
+  <td>1.5–3.0</td>
+  <td style="text-align:right">16</td>
+  <td style="text-align:right">2.84</td>
+  <td style="text-align:right">0.20</td>
+  <td style="text-align:right">0.14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>观察</strong>：基线均值随入组范围扩大而升高（1.86→2.30→2.79），说明「范围」不是随机分组，而是按基线分层；FEV1 变化均值也随之升高（0.31→0.42→0.54），提示基线越高的亚组效应越大。<strong>用汇总表做外推时，这种分层结构会被忽略</strong>；书里的模拟只用总均值与总 SD，不保留分层，这是一个重要的简化。</p>
+<h3 id="10-5-2-三种情形的生成参数与估计结果">10.5.2 三种情形的生成参数与估计结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>原总体</th>
+  <th>新总体的生成方式</th>
+  <th>段均值/段 SD</th>
+  <th>书中 $\hat\mu_{new}$</th>
+  <th>书中 $\hat\sigma_{new}$</th>
+  <th>书中 $\hat\mu_0$</th>
+  <th>书中 $\hat\sigma_0$</th>
+  <th>书中 $\hat\Delta$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1：$\varepsilon$ 随机、$C$ 固定</td>
+  <td>$N(0.34,0.15^2)$，$n_0=40$</td>
+  <td>$N(\mu_j,0.143)$，$\mu_j\sim N(0.32,0.04)$，$j=1..5$，每段 8 人</td>
+  <td>$\mu_j=0.3996,0.3526,0.3125,0.3102,0.3488$</td>
+  <td>0.3107</td>
+  <td>0.1370</td>
+  <td>0.3471</td>
+  <td>0.1652</td>
+  <td>1.0791</td>
+</tr>
+<tr>
+  <td>2：$\varepsilon$ 固定、$C$ 随机</td>
+  <td>$N(0.34,0.15^2)$，$n_0=40$</td>
+  <td>$N(0.32,\sigma_j^2)$，$\sigma_j^2\sim IG(8,1)$，$j=1..5$，每段 8 人</td>
+  <td>$\sigma_j=0.1490,0.1005,0.1655,0.1234,0.0890$</td>
+  <td>0.3136</td>
+  <td>0.1546</td>
+  <td>0.3280</td>
+  <td>0.1546</td>
+  <td>1.0566</td>
+</tr>
+<tr>
+  <td>3：两者都随机</td>
+  <td>$N(0.34,0.15^2)$，$n_0=40$</td>
+  <td>$N(\mu_j,\sigma_j^2)$，$\sigma_j^2\sim IG(8,1)$、$\mu_j$ 与 $\sigma_j$ 对应</td>
+  <td>$\sigma_j=0.1057,0.1590,0.0900,0.1085,0.1036$；$\mu_j=0.3417,-0.2132,0.5486,0.3410,0.1179$</td>
+  <td>0.3173</td>
+  <td>0.3024</td>
+  <td>0.3533</td>
+  <td>0.1591</td>
+  <td>0.4726</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复算 $\hat\Delta$（用表中报告的估计值）</strong>：</p>
+<ul>
+<li>Case 1：$\hat\Delta=(\hat\mu_{new}/\hat\mu_0)/(\hat\sigma_{new}/\hat\sigma_0)=(0.3107/0.3471)/(0.1370/0.1652)=0.8951/0.8293=1.0794$；书里 1.0791，差 0.0003（舍入）。</li>
+<li>Case 2：$(0.3136/0.3280)/(0.1546/0.1546)=0.9561/1.000=0.9561$；<strong>书里 1.0566，差 0.10</strong>。反推：若要 $\hat\Delta=1.0566$ 且 $\hat\mu_0=0.3280$，$\hat\mu_{new}$ 需为 $0.3466$；或若 $\hat\mu_{new}=0.3136$，$\hat\mu_0$ 需为 $0.2968$。两组报告值都不支持 1.0566。若改用方差比公式 $\hat\Delta=(\hat\mu_{new}/\hat\mu_0)\cdot(\hat\sigma_0^2/\hat\sigma_{new}^2)$ 会更离谱（因为两 SD 相等，结果仍是 0.9561）。<strong>Case 2 的 $\hat\Delta$ 与报告估计值不自洽</strong>（见问题 133）。</li>
+<li>Case 3：$(0.3173/0.3533)/(0.3024/0.1591)=0.8981/1.9007=0.4725$；书里 0.4726，一致。</li>
+</ul>
+<p><strong>结论的措辞</strong>：书里对 Case 1、2 说「likely generalizable」，对 Case 3 说 «possibly not generalizable»。按点估计：</p>
+<ul>
+<li>Case 1 的 $\hat\Delta=1.079$ 落在 $(0.8,1.2)$ 内；</li>
+<li>Case 2 的 $\hat\Delta=0.956$ 也落在 $(0.8,1.2)$ 内（若接受书里 1.0566，也在内）；</li>
+<li>Case 3 的 $\hat\Delta=0.473$ 远低于 0.8，不在内。</li>
+</ul>
+<p>但<strong>点估计在界内不等于区间在界内</strong>。<code>code/chapter-10.R</code> 用 delta 方法做了粗略的 90% 区间（教学近似，不是书里的信息矩阵）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th style="text-align:right">$\hat\Delta$</th>
+  <th style="text-align:right">SE$(\log\hat\Delta)$</th>
+  <th>近似 90% CI</th>
+  <th>是否完全在 $(0.8,1.2)$ 内</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">1.079</td>
+  <td style="text-align:right">0.198</td>
+  <td>(0.780, 1.494)</td>
+  <td>否（下界低于 0.8，上界高于 1.2）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">0.956</td>
+  <td style="text-align:right">0.193</td>
+  <td>(0.696, 1.313)</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">0.473</td>
+  <td style="text-align:right">0.283</td>
+  <td>(0.297, 0.752)</td>
+  <td>否（上界低于 0.8，方向相反）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：在这个样本量（原 40 人、新 40 人）下，<strong>三种情形都没有足够精度宣称「区间完全落在 80%–120% 内」</strong>。Case 1、2 的点估计接近 1，但区间宽到跨出两侧；Case 3 的点估计已经远低于 0.8，区间也整个在 0.8 以下。书里只按点估计下结论，是本章最需要警惕的地方。</p>
+<p><strong>样本量估算</strong>：若要把 Case 1 的 90% CI 上端压到 1.2 以内，所需 SE 约 0.065；按方差 $\propto1/n$ 粗估，样本量要放大约 9.4 倍，每组约 375 人（<code>code/chapter-10.R</code> 第 6 节）。这解释了一个现实：<strong>外推的区间估计往往比点估计更贵</strong>；监管要求「区间在界内」时，样本量可能远大于原来的试验。</p>
+<h3 id="10-5-3-图-10-2-与本节的关系">10.5.3 图 10.2 与本节的关系</h3>
+<p>图 10.2 的三种边际分布对应本节三种情形的<strong>模型假设</strong>，不是三个例子的估计结果。Case 1 的边际是正态（位置随机、尺度固定），Case 2、3 的边际是中心 t（尺度随机）。书里没有画出这三个边际分布；本讲用图 10.2 补齐，是为了让「为什么 Case 3 的 $\hat\sigma_{new}$ 大得多」有一个直观解释：尺度随机 + 位置随机会让边际方差更大，$\hat\sigma_{new}=0.3024$ 几乎是原总体 0.1591 的两倍。</p>
+<h2 id="10-6-结语-监管含义与未解问题">10.6 结语：监管含义与未解问题</h2>
+<p>（印刷 259–260 / PDF 282–283）</p>
+<p>书里的结语有三层：</p>
+<ol>
+<li><strong>方法层</strong>：本章只处理了三种情形（$\varepsilon$ 随机/$C$ 固定、$\varepsilon$ 固定/$C$ 随机、两者都随机）。还有其他情形没有解决，例如「相似与不同患者总体的随机划分」（用于评估位置漂移与尺度变化）、「分段数是随机变量」。</li>
+<li><strong>数据层</strong>：原目标总体与相似但不同总体之间的人口学/患者特征不平衡，可能对可推广性有正反两面影响。协变量调整需要协变量可观测；不可观测时，敏感度指数只是近似。</li>
+<li><strong>监管层</strong>：以 EGFR 酪氨酸激酶抑制剂吉非替尼（Iressa）为例。吉非替尼在日本和美国获批用于非小细胞肺癌（NSCLC）；EGFR 在肺癌组织中比邻近正常肺组织表达更高，但临床试验显示日本患者与以欧洲裔为主的人群反应率差异很大（27.5% vs 10.4%，Fukuoka 等 2003 的多中心 II 期试验）；Paez 等（2004）报告 EGFR 体细胞突变在日本 58 例未选择肿瘤中 15 例、美国 61 例中 1 例。<strong>这种差异不是「均值漂移 + 尺度变化」能解释的</strong>：它涉及突变频率、分子病理、民族/地理因素，敏感度指数只能提示「有差异」，不能解释「为什么」。</li>
+</ol>
+<p><strong>教学评注</strong>：EGFR 例子是本章最重要的限制。敏感度指数是一个<strong>汇总统计量</strong>，它把两个人人群压缩成两个均值和两个标准差；如果差异主要来自分布形状、亚组构成或生物学机制，$\Delta$ 可能接近 1，而实际疗效完全不同。监管审评里，$\Delta$ 应该和临床/生物学证据一起看，不能单独作为批准依据。</p>
+<h3 id="10-6-1-与第-9-章-第-11-章的接口">10.6.1 与第 9 章、第 11 章的接口</h3>
+<ul>
+<li><strong>与第 9 章</strong>：第 9 章的 $\Delta$ 是「人群偏移后的再现概率」的自变量；本章把 $\Delta$ 本身当作估计对象。第 9 章问「$\Delta=0.9$ 时再现概率多少」，本章问「$\Delta$ 是多少、区间多宽」。</li>
+<li><strong>与第 11 章</strong>：第 11 章的一致性评价处理多区域试验的区域间差异；本章的敏感度指数是「两个总体」的汇总比较，第 11 章是「多个区域」的同时比较。两者都面对「相似但不同」的问题，但数据结构与假设不同。</li>
+</ul>
+<h2 id="appendix-信息矩阵与-louis-方法">Appendix：信息矩阵与 Louis 方法</h2>
+<p>（印刷 260–262 / PDF 283–285）</p>
+<p>Appendix 给出三种情形下参数估计的协方差矩阵，用于 10.4 的 delta 方法。核心是 <strong>Louis（1982）方法</strong>：含缺失/潜变量时，观测信息矩阵等于完全信息矩阵减去缺失信息的期望。</p>
+<h3 id="a10-1-louis-公式">A10.1 Louis 公式</h3>
+<div class="formula">$$
+I_x(\theta_1)=E_{\theta_1}\{B(z,\theta_1)\mid z\in R\}
+-E_{\theta_1}\{S(z,\theta_1)S^T(z,\theta_1)\mid z\in R\}
++S^*(x,\theta_1)S^{*T}(x,\theta_1), \tag{A10.1}
+$$</div>
+<p>其中 $S(z,\theta_1)$ 是完全数据对数似然的梯度，$B(z,\theta_1)$ 是负的二阶导数矩阵，$S^*(x,\theta_1)=E\{S(z,\theta_1)\mid z\in R\}$。在 EM 的最后一次迭代上计算即可；收敛时 $S^*(x,\theta_1)=0$，第三项消失。</p>
+<p><strong>教学评注</strong>：Louis 公式的实用价值在于：不需要对观测似然求二阶导，只需要完全数据的梯度/曲率与条件期望。对本章的混合模型，完全数据似然是正态 + 逆 Gamma 的乘积，梯度好写；观测似然是高维积分，直接求导很困难。这是 EM 类方法的标准配套。</p>
+<h3 id="a10-2-情形-1-的梯度与曲率">A10.2 情形 1 的梯度与曲率</h3>
+<div class="formula">$$
+S^T(z,\theta_1)=\left(\sum_{j=1}^m\sum_{i=1}^{n_j}(x_{ji}-\mu)/\sigma_j^2,\ 
+\sum_{j=1}^m\log\frac1{\sigma_j^2}+m\log\beta-m\psi(\alpha),\ 
+\frac{m\alpha}{\beta}-\sum_{j=1}^m\frac1{\sigma_j^2}\right), \tag{A10.2}
+$$</div>
+<div class="formula">$$
+B(z,\theta_1)=
+\begin{pmatrix}
+\sum_{j=1}^m\frac{n}{\sigma_j^2} &amp; 0 &amp; 0\\
+0 &amp; m\psi'(\alpha) &amp; -\frac{m}{\beta}\\
+0 &amp; -\frac{m}{\beta} &amp; \frac{m\alpha}{\beta^2}
+\end{pmatrix}. \tag{A10.3}
+$$</div>
+<p><strong>注意</strong>：(A10.2) 的第一分量对 $\mu$ 求导，这里的 $\mu$ 是情形 2 的<strong>公共均值</strong>（不是 $\mu_\mu$）；情形 2 没有段间随机效应，所以这个形式是正确的。书里 (A10.3) 左上角写 $\sum_j n/\sigma_j^2$；若各段样本量 $n_j$ 不同，应写 $n_j$，这是附录里的一个下标省略（见问题 135）。</p>
+<div class="formula">$$
+S^{*T}(z,\theta_1)=\left(\sum_{j=1}^m\sum_{i=1}^{n_j}\hat V_{1j}^{(t)}(x_{ji}-\mu),\ 
+\sum_{j=1}^m\hat V_{2j}^{(t)}+m\log\beta-m\psi(\alpha),\ 
+\frac{m\alpha}{\beta}-\sum_{j=1}^m\hat V_{1j}^{(t)}\right). \tag{A10.4}
+$$</div>
+<p>把 (A10.2)–(A10.4) 代入 (A10.1)，得到 $I_x(\theta_1)$；求逆得 $\mathrm{Cov}(\hat\theta_1)=I_x^{-1}(\hat\theta_1)$。</p>
+<h3 id="a10-3-情形-3-的梯度与曲率">A10.3 情形 3 的梯度与曲率</h3>
+<div class="formula">$$
+S^T(z,\theta_2)=\left(\sum_{j=1}^m\frac{\nu(\mu_j-\mu_\mu)}{\sigma_j^2},\ 
+-\sum_{j=1}^m\frac{(\mu_j-\mu_\mu)^2}{\sigma_j^2}+\frac{m}{2\nu}\sum_{j=1}^m\log\frac1{\sigma_j^2}
+-m\psi(\alpha)+m\log\beta,\ 
+-\sum_{j=1}^m\frac1{\sigma_j^2}+\frac{m\alpha}{\beta}\right), \tag{A10.5}
+$$</div>
+<div class="formula">$$
+B(z,\theta_2)=
+\begin{pmatrix}
+\sum_{j=1}^m\frac{\nu}{\sigma_j^2} &amp; -\sum_{j=1}^m\frac{\mu_j-\mu_\mu}{\sigma_j^2} &amp; 0 &amp; 0\\
+-\sum_{j=1}^m\frac{\mu_j-\mu_\mu}{\sigma_j^2} &amp; \frac{m}{2\nu^2} &amp; 0 &amp; 0\\
+0 &amp; 0 &amp; m\psi'(\alpha) &amp; -\frac{m}{\beta}\\
+0 &amp; 0 &amp; -\frac{m}{\beta} &amp; \frac{m\alpha}{\beta^2}
+\end{pmatrix}, \tag{A10.6}
+$$</div>
+<div class="formula">$$
+S^{*T}(x,\theta_2)=\left(\sum_{j=1}^m\left(\frac{\sum_i x_{ji}+\nu^{(t)}\mu^{(t)}}{n_j+\nu^{(t)}}-\mu_{new}\right)\nu\hat W_{1j}^{(t)},\ 
+-\sum_{j=1}^m\frac{\hat W_{3j}^{(t)}}{2}+\frac{m}{2\nu},\ 
+\sum_{j=1}^m\hat W_{2j}^{(t)}-m\psi(\alpha)+m\log\beta,\ 
+-\sum_{j=1}^m\hat W_{1j}^{(t)}+\frac{m\alpha}{\beta}\right). \tag{A10.7}
+$$</div>
+<p>代入 (A10.1)，再对 $\theta_2=(\mu_{new},\nu,\alpha,\beta)$ 求逆，得到协方差矩阵。</p>
+<p><strong>教学评注</strong>：Appendix 的公式在书里是「黑箱式」给出的：读者可以照抄，但很难验证。本讲只指出两处可核对的问题：其一，(A10.3) 左上角的 $n$ 应为 $n_j$；其二，(A10.5) 的第二分量把 $\nu$ 的导数与 $\alpha$ 的导数混在一起——按完全数据似然，$\nu$ 的导数应是 $m/(2\nu)-\frac12\sum_j(\mu_j-\mu_\mu)^2/\sigma_j^2$，不应出现 $\sum_j\log(1/\sigma_j^2)$ 这一项。完整验证需要从完全数据似然重新求导，超出本章范围；<code>code/chapter-10.R</code> 没有实现 Appendix 的矩阵求逆，只做了 10.4–10.5 的数值复算。</p>
+<h2 id="案例-把-likely-generalizable-拆成可审查的清单">案例：把「likely generalizable」拆成可审查的清单</h2>
+<p><strong>情景（教学构造，数字取书 10.5 的 Case 1）</strong>：某药在成人中完成一项试验，原总体 $\hat\mu_0=0.3471$、$\hat\sigma_0=0.1652$（$n_0=40$）；准备外推到青少年。青少年数据分 5 个中心，每中心 8 人，$\hat\mu_{new}=0.3107$、$\hat\sigma_{new}=0.1370$。监管申报材料写：「敏感度指数 $\hat\Delta=1.079$，点估计落在 80%–120% 内，结论为可外推。」</p>
+<p><strong>审查步骤</strong>：</p>
+<ol>
+<li><strong>人群定义</strong>：青少年与原成人的年龄、体重、基线 FEV1 分布是否可比？如果青少年基线更低，均值差可能反映基线构成，不是药物反应差异。</li>
+<li><strong>终点一致性</strong>：两边的 FEV1 变化是否用同一测量规程、同一时间窗、同一基线定义？终点定义变了，$\mu$ 与 $\sigma$ 不可比。</li>
+<li><strong>$\delta$ 预设</strong>：20% 是谁定的？是否有临床/监管依据？如果临床可接受界是 15%，$\hat\Delta=1.079$ 的区间更不可能通过。</li>
+<li><strong>模型假设</strong>：$\varepsilon$ 随机还是 $C$ 随机？分段数 $m=5$、每段 $n=8$ 是预设的还是事后的？如果分段是事后按中心分的，段间变异可能被低估。</li>
+<li><strong>区间估计</strong>：$\hat\Delta$ 的 90% CI 是多少？按本讲近似是 $(0.78,1.49)$，跨出两侧；在这个精度下不能宣称「区间在 80%–120% 内」。</li>
+<li><strong>估计方法</strong>：用的是 (10.2) 的简单替换，还是 10.3 的混合模型/MLE？两种方法的 $\hat\Delta$ 不同，方差更不同。</li>
+<li><strong>敏感性分析</strong>：换 $\delta$、换模型（情形 1/2/3）、换分段方式，结论是否稳定？书里三种情形的 $\hat\Delta$ 分别是 1.079/1.057/0.473；Case 3 直接翻盘。<strong>结论对模型假设非常敏感</strong>，不能只报 Case 1。</li>
+<li><strong>生物学/临床证据</strong>：是否有 PK/PD、受体表达、突变频率等机制证据支持外推？EGFR 例子说明，汇总比值可能完全错过机制差异。</li>
+<li><strong>监管结论的措辞</strong>：「likely generalizable」是概率/倾向陈述，不是「已证明等效」。报告里应写「点估计在界内、区间跨界、需补充证据」，而不是「可外推」.</li>
+<li><strong>样本量</strong>：若监管要求区间在界内，需要多大样本？本讲估算每组约 375 人；原试验 40+40 人远不够。</li>
+</ol>
+<p><strong>结论</strong>：书里的 Case 1 只能支持「点估计在界内，值得进一步评估」，不能支持「已证明可外推」。把「likely」当成「已证明」，是外推论证中最常见的越界。</p>
+<blockquote>
+<p><strong>数据说明</strong>：本案例的数字来自书 10.5.1（原书模拟数据），但审查清单、区间近似与样本量估算是本讲的教学补充。原书没有给出置信区间与 TOST；本讲的区间是 delta 方法的教学近似，不是原书结果。</p>
+</blockquote>
+<h2 id="练习">练习</h2>
+<blockquote>
+<p>先自己写，再展开答案。计算题允许用 R；答案里的数字来自 <code>code/chapter-10.R</code> 的复算（教学实现，不是原书代码/SAS 输出）。</p>
+</blockquote>
+<h3 id="练习-1-敏感度指数与掩蔽">练习 1　敏感度指数与掩蔽</h3>
+<p>设原总体 $\mu_0=0.35$、$\sigma_0=0.16$。新总体 $\mu_{new}=0.385$、$\sigma_{new}=0.192$。</p>
+<ol>
+<li>求 $\varepsilon$、$C$、$\Delta$。</li>
+<li>这个 $\Delta$ 说明两个总体「等效」吗？请用一句话解释掩蔽效应。</li>
+<li>若 $\sigma_{new}$ 改为 $0.16$，$\Delta$ 是多少？</li>
+</ol>
+<details><summary>答案</summary>
+
+<ol>
+<li>$\varepsilon=0.385-0.35=0.035$，$\varepsilon/\mu_0=0.10$；$C=0.192/0.16=1.2$；$\Delta=(1+0.10)/1.2=0.9167$。</li>
+<li>不能。$\Delta=0.917$ 说明标准化效应比原总体小约 8.3%，但<strong>标准化效应不变</strong>并不等于两个总体相同；若 $\sigma_{new}$ 也按同比例增大（$C=1.1$），$\Delta$ 会是 1，均值 +10% 被尺度 +10% 抵消，这就是掩蔽效应。</li>
+<li>$\Delta=1.10/1.00=1.10$，即均值升高 10% 使效应量放大 10%。</li>
+</ol>
+</details>
+
+<h3 id="练习-2-表-10-1-的复算">练习 2　表 10.1 的复算</h3>
+<p>用 $\Delta=(1+\varepsilon/\mu_0)/C$ 复算表 10.1 中 $\varepsilon/\mu_0=-10\%$ 与 $+10\%$ 两行（$C=1.2$ 与 $C=0.8$），并说明为什么「膨胀」列的值都小于 1、「收缩」列的值都大于 1（除 $+20\%$ 行外）。</p>
+<details><summary>答案</summary>
+
+<p>$-10\%$：$0.9/1.2=0.750$，$0.9/0.8=1.125$；$+10\%$：$1.1/1.2=0.917$，$1.1/0.8=1.375$。与表中 0.750/1.125、0.917/1.375 一致。膨胀列 $C=1.2&gt;1$，分母放大，若分子不超过 1.2（$\varepsilon/\mu_0\le20\%$），$\Delta\le1$；收缩列 $C=0.8&lt;1$，分母缩小，若分子不低于 0.8（$\varepsilon/\mu_0\ge-20\%$），$\Delta\ge1$。$+20\%$ 行膨胀列 $1.2/1.2=1$ 是两条线的交点。</p>
+</details>
+
+<h3 id="练习-3-混合正态的边际">练习 3　混合正态的边际</h3>
+<p>设 $x\mid\mu\sim N(\mu,0.14^2)$、$\mu\sim N(0.32,0.04^2)$。</p>
+<ol>
+<li>写出 $x$ 的边际分布。</li>
+<li>计算边际标准差。</li>
+<li>若把 $\sigma_\mu$ 从 0.04 增到 0.08，边际标准差变成多少？说明什么？</li>
+</ol>
+<details><summary>答案</summary>
+
+<ol>
+<li>$x\sim N(0.32,\ 0.14^2+0.04^2)$。</li>
+<li>$\sqrt{0.0196+0.0016}=\sqrt{0.0212}=0.1456$。</li>
+<li>$\sqrt{0.0196+0.0064}=\sqrt{0.0260}=0.1612$。段间均值变异增大，边际方差变大；即使段内方差不变，$C$ 也会变大，$\Delta$ 下降。</li>
+</ol>
+</details>
+
+<h3 id="练习-4-定理-10-2-的识别">练习 4　定理 10.2 的识别</h3>
+<p>写出定理 10.2 的密度，指出它的位置、尺度、自由度，并说明为什么它不是非中心 t。若 $\alpha=8$、$\beta=1$、$\mu=0.32$，求均值与方差。</p>
+<details><summary>答案</summary>
+
+<p>密度为 $f(x)=\frac{\Gamma(\alpha+1/2)}{\Gamma(\alpha)\sqrt{2\pi\beta}}[1+(x-\mu)^2/(2\beta)]^{-(\alpha+1/2)}$。位置 $\mu$，尺度 $\sqrt{\beta/\alpha}$，自由度 $2\alpha=16$。它关于 $\mu$ 对称，没有非中心参数；非中心 t 的密度不对称，且依赖非中心参数 $\delta$。均值 $\mu=0.32$，方差 $\beta/(\alpha-1)=1/7=0.1429$。</p>
+</details>
+
+<h3 id="练习-5-定理-10-3-的方差">练习 5　定理 10.3 的方差</h3>
+<p>用 $\alpha=8$、$\beta=1$、$\nu=5$ 计算定理 10.3 的边际方差：先按书里的公式，再按正确的 t 分布推导，并说明哪个与模拟一致。</p>
+<details><summary>答案</summary>
+
+<p>书里公式：$\beta(\nu+1)/(\alpha\nu)=6/40=0.1500$。正确值：$\beta(\nu+1)/[\nu(\alpha-1)]=6/35=0.1714$。<code>code/chapter-10.R</code> 的 40 万次模拟给出 0.1719，支持正确值；书里公式少了 $(\alpha-1)$。</p>
+</details>
+
+<h3 id="练习-6-假设的方向">练习 6　假设的方向</h3>
+<p>写出 (10.18) 的原假设与备择假设，说明「拒绝 $H_0$」与「不拒绝 $H_0$」各意味着什么。为什么不能把「不拒绝 $H_0$」写成「证明不可推广」？</p>
+<details><summary>答案</summary>
+
+<p>$H_0:\Delta\le0.8$ 或 $\Delta\ge1.2$；$H_a:0.8&lt;\Delta&lt;1.2$。拒绝 $H_0$ 意味着数据支持「$\Delta$ 在界内」，可以宣称可推广；不拒绝只意味着「没有足够证据说它在界内」，可能是因为效应真的在界外，也可能是因为样本量不足、区间太宽。后者不能推出「不可推广」，正如优效性检验不拒绝 $H_0$ 不能证明「无效」。</p>
+</details>
+
+<h3 id="练习-7-书里的-z-规则">练习 7　书里的 z 规则</h3>
+<p>书里 10.4 用 $z=\sqrt N(\log\hat\Delta-\log\Delta_0)/\sigma$，并说 $|z|&lt;z_{\alpha/2}$ 时拒绝 $H_{01}$。请构造一个反例：$\hat\Delta=1$、$\sigma$ 很大，使 $|z|&lt;1.96$，但 90% CI 远超出 $(0.8,1.2)$。</p>
+<details><summary>答案</summary>
+
+<p>取 $\hat\Delta=1$、$\sqrt N\sigma=0.5$（即 $\log\hat\Delta$ 的 SE 为 0.5）。$z=0$，$|z|&lt;1.96$，按书里的规则「拒绝 $H_{01}$、可推广」。但 90% CI 是 $\exp(\pm1.645\times0.5)=(0.439,2.278)$，远远超出 $(0.8,1.2)$。这说明「与 1 无显著差异」不能替代「区间在界内」；书里的规则在宽区间时给出错误的「可推广」结论。</p>
+</details>
+
+<h3 id="练习-8-case-2-的不自洽">练习 8　Case 2 的不自洽</h3>
+<p>书里 Case 2 报告 $\hat\mu_{new}=0.3136$、$\hat\sigma_{new}=0.1546$、$\hat\mu_0=0.3280$、$\hat\sigma_0=0.1546$、$\hat\Delta=1.0566$。按定义复算 $\hat\Delta$，指出矛盾，并给出两种可能的解释。</p>
+<details><summary>答案</summary>
+
+<p>$\hat\Delta=(0.3136/0.3280)/(0.1546/0.1546)=0.9561$，不是 1.0566。可能的解释：（a）书中某个估计值印错（例如 $\hat\mu_{new}$ 应为 0.3466，或 $\hat\mu_0$ 应为 0.2968）；（b）书中 $\hat\Delta$ 用了不同的公式或不同的中间量（例如把 $C$ 写成方差比再取倒数），但两 SD 相等时方差比也是 1，仍得 0.9561。无论哪种，读者无法用报告值复现 1.0566，必须回到原始模拟或作者代码。</p>
+</details>
+
+<h3 id="练习-9-区间与样本量">练习 9　区间与样本量</h3>
+<p>用 Case 1 的 $\hat\Delta=1.079$、SE$(\log\hat\Delta)=0.198$，求 90% CI；若要把上端压到 1.2 以内，SE 需降到多少？样本量约需放大几倍？</p>
+<details><summary>答案</summary>
+
+<p>90% CI：$\exp(0.076\pm1.645\times0.198)=(0.780,1.494)$。上端 $\le1.2$ 需 $\log1.2-\log1.079=0.106$ 对应 $1.645\times\text{SE}$，即 SE $\le0.0645$。方差按 $1/n$ 缩放：$(0.198/0.0645)^2\approx9.4$，每组约 375 人（原 40 人）。</p>
+</details>
+
+<h3 id="练习-10-审查一段外推结论">练习 10　审查一段外推结论</h3>
+<p>某申报材料写：「$\hat\Delta=0.95$，落在 80%–120% 内，且与 1 无显著差异（$p&gt;0.05$），故两总体等效。」请列出至少三条问题。</p>
+<details><summary>答案</summary>
+
+<p>（1）「落在界内」说的是点估计，不是区间；需要报告 $\hat\Delta$ 的置信区间并检查是否完全在 $(0.8,1.2)$ 内。（2）「与 1 无显著差异」是优效性/差异性检验的逻辑，不能推出等效；不拒绝 $H_0$ 可能只是样本量不足。（3）缺少 $\delta$ 的预设依据、模型假设（$\varepsilon$/$C$ 哪个随机）、人群定义与终点一致性。（4）若用的是书里 10.4 的 $z$ 规则，需说明它不是 TOST；应改用区间准则或 TOST 重做。</p>
+</details>
+
+<h3 id="自检-1">自检 1</h3>
+<p>用自己的话解释：为什么 $\Delta=1$ 不能推出「两个总体相同」？举一个书里的例子。</p>
+<details><summary>参考答案</summary>
+
+<p>$\Delta$ 只比较标准化效应 $(1+\varepsilon/\mu_0)/C$，不比较原始均值与标准差。若均值 +20%、标准差也 +20%，$\Delta=1$，但两个总体的位置和尺度都变了。书里 10.2 的掩蔽效应就是例子：$\varepsilon/\mu_0=+20\%$、$C=1.2$ 给 $\Delta=1$。所以 $\Delta=1$ 是「标准化效应相同」，不是「分布相同」。</p>
+</details>
+
+<h3 id="自检-2">自检 2</h3>
+<p>三种情形（10.3.1–10.3.3）的边际分布分别是什么？为什么都不是非中心 t？</p>
+<details><summary>参考答案</summary>
+
+<p>情形 1：正态 $N(\mu_\mu,\sigma^2+\sigma_\mu^2)$；情形 2：中心 t（自由度 $2\alpha$，位置 $\mu$，尺度 $\sqrt{\beta/\alpha}$）；情形 3：中心 t（自由度 $2\alpha$，位置 $\mu_\mu$，尺度 $\sqrt{\beta(\nu+1)/\nu}$）。非中心 t 需要一个固定的非中心参数（备择均值/标准差），而本章的随机性是把位置/尺度本身当成随机变量；积分掉随机效应后，分布关于位置参数对称，所以是中心 t。</p>
+</details>
+
+<h3 id="自检-3">自检 3</h3>
+<p>书里 Case 3 的 $\hat\Delta=0.473$，结论是「possibly not generalizable」。如果你要把这个结论写进申报材料，还需要补充什么？</p>
+<details><summary>参考答案</summary>
+
+<p>至少补充：（1）$\hat\Delta$ 的置信区间（点估计 0.473 已远低于 0.8，但仍需区间）；（2）三种情形的对比与选择依据（Case 1/2 的 $\hat\Delta$ 接近 1，为什么选 Case 3？）；（3）人群差异的临床/生物学解释（是均值漂移、尺度变化，还是分布形状/亚组构成？）；（4）敏感性分析（换 $\delta$、换分段、换先验）；（5）是否需要桥接试验或额外数据。单凭一个 $\hat\Delta$ 不能下「不可推广」的结论。</p>
+</details>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>extrapolation</td>
+  <td>外推</td>
+  <td>把原总体的结论推广到新总体</td>
+</tr>
+<tr>
+  <td>generalizability</td>
+  <td>可推广性</td>
+  <td>结论适用于新人群/地区/中心的程度</td>
+</tr>
+<tr>
+  <td>bridging study</td>
+  <td>桥接研究</td>
+  <td>在新人群中验证外推的试验</td>
+</tr>
+<tr>
+  <td>consistency</td>
+  <td>一致性</td>
+  <td>多区域/多中心间效应一致</td>
+</tr>
+<tr>
+  <td>target patient population</td>
+  <td>目标患者总体</td>
+  <td>监管关注的目标人群</td>
+</tr>
+<tr>
+  <td>location shift</td>
+  <td>位置漂移</td>
+  <td>$\varepsilon=\mu_{new}-\mu_0$</td>
+</tr>
+<tr>
+  <td>scale change / inflation factor</td>
+  <td>尺度变化/膨胀因子</td>
+  <td>$C=\sigma_{new}/\sigma_0$</td>
+</tr>
+<tr>
+  <td>sensitivity index</td>
+  <td>敏感度指数</td>
+  <td>$\Delta=(1+\varepsilon/\mu_0)/C$</td>
+</tr>
+<tr>
+  <td>effect size</td>
+  <td>效应量</td>
+  <td>标准化均值（此处为 $\mu/\sigma$）</td>
+</tr>
+<tr>
+  <td>masking effect</td>
+  <td>掩蔽效应</td>
+  <td>位置与尺度同向变化互相抵消</td>
+</tr>
+<tr>
+  <td>equivalence margin</td>
+  <td>等效界</td>
+  <td>此处 $(1-\delta,1+\delta)$，$\delta=20\%$</td>
+</tr>
+<tr>
+  <td>generalizability margin</td>
+  <td>可推广性界</td>
+  <td>$\delta$</td>
+</tr>
+<tr>
+  <td>mixed normal distribution</td>
+  <td>混合正态分布</td>
+  <td>定理 10.1</td>
+</tr>
+<tr>
+  <td>inverse gamma distribution</td>
+  <td>逆 Gamma 分布</td>
+  <td>方差随机时的先验/分布</td>
+</tr>
+<tr>
+  <td>normal-scaled inverse gamma</td>
+  <td>正态-逆 Gamma</td>
+  <td>定理 10.3 的联合分布</td>
+</tr>
+<tr>
+  <td>non-central t</td>
+  <td>非中心 t</td>
+  <td>书里误称；实际是中心 t</td>
+</tr>
+<tr>
+  <td>central t</td>
+  <td>中心 t</td>
+  <td>关于位置对称的 t 分布</td>
+</tr>
+<tr>
+  <td>EM algorithm</td>
+  <td>EM 算法</td>
+  <td>E 步条件期望、M 步最大化</td>
+</tr>
+<tr>
+  <td>E-step / M-step</td>
+  <td>E 步/M 步</td>
+  <td>EM 的两步</td>
+</tr>
+<tr>
+  <td>Newton-Raphson</td>
+  <td>牛顿-拉夫逊</td>
+  <td>求 $\alpha$ 的数值迭代</td>
+</tr>
+<tr>
+  <td>Louis method</td>
+  <td>Louis 方法</td>
+  <td>含缺失数据的信息矩阵</td>
+</tr>
+<tr>
+  <td>observed information</td>
+  <td>观测信息</td>
+  <td>$I_x(\theta)$</td>
+</tr>
+<tr>
+  <td>complete-data likelihood</td>
+  <td>完全数据似然</td>
+  <td>含潜变量的似然</td>
+</tr>
+<tr>
+  <td>delta method</td>
+  <td>delta 方法</td>
+  <td>变换后方差近似</td>
+</tr>
+<tr>
+  <td>TOST</td>
+  <td>双单侧检验</td>
+  <td>等效性检验的标准做法</td>
+</tr>
+<tr>
+  <td>confidence interval inclusion</td>
+  <td>置信区间包含</td>
+  <td>区间完全落在界内</td>
+</tr>
+<tr>
+  <td>type I error</td>
+  <td>I 类错误</td>
+  <td>错误宣称可推广</td>
+</tr>
+<tr>
+  <td>power</td>
+  <td>效能</td>
+  <td>正确宣称可推广的概率</td>
+</tr>
+<tr>
+  <td>design effect</td>
+  <td>设计效应</td>
+  <td>分段/整群抽样的方差膨胀</td>
+</tr>
+<tr>
+  <td>shrinkage</td>
+  <td>收缩</td>
+  <td>后验均值向总体均值靠拢</td>
+</tr>
+<tr>
+  <td>digamma function</td>
+  <td>digamma 函数</td>
+  <td>$\psi(x)=d\log\Gamma(x)/dx$</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 $\Delta=1$ 当「两个总体相同」</strong>：$\Delta$ 只比较标准化效应；位置和尺度可以同时变化（掩蔽）。</li>
+<li><strong>只报点估计，不报区间</strong>：「点估计在 80%–120% 内」不等于「区间在界内」；10.5 的三个例子区间都跨出。</li>
+<li><strong>把书里 10.4 的 $z$ 规则当等效性检验</strong>：它只检验「与 1 无显著差异」，不保护 80%–120% 的界。</li>
+<li><strong>把中心 t 写成非中心 t</strong>：定理 10.2、10.3 的边际分布关于位置对称，没有非中心参数。</li>
+<li><strong>忽略 $C$ 的方差比/标准差比混用</strong>：书里 (10.12)、(10.17) 用方差比，定义用标准差比，直接代入会把 $\Delta$ 平方。</li>
+<li><strong>照抄定理 10.3 的方差</strong>：书里少了 $(\alpha-1)$，模拟支持修正值。</li>
+<li><strong>Case 2 的 $\hat\Delta$ 直接引用</strong>：报告估计值复算得 0.956，不是 1.0566；引用前要复算。</li>
+<li><strong>把三种情形当成「三种例子」</strong>：三种情形是模型假设；10.5 的三个 Case 是按三种假设生成的模拟数据。</li>
+<li><strong>忽略分段/分层结构</strong>：表 10.2 按基线范围分层，书里模拟只用总均值与总 SD，分层信息被抹掉。</li>
+<li><strong>把 $\delta=20\%$ 当固定标准</strong>：$\delta$ 应由临床/监管预设；换 $\delta$ 结论可能变。</li>
+<li><strong>把 $\hat\sigma_{new}$ 当段内 SD</strong>：情形 1 的边际 SD 包含段间变异；$C$ 是总标准差比。</li>
+<li><strong>EM 只跑几步就停</strong>：E 步/M 步需要收敛；书里说「(t+1) 次迭代收敛」是假设，不是保证。</li>
+<li><strong>$n_0$ 与 $N_1$ 混用</strong>：(10.6) 的分母写 $n_0$，但求和覆盖新总体的 $N_1=mn$ 个观测；这是记号冲突。</li>
+<li><strong>把 Appendix 当可复现的推导</strong>：Appendix 是黑箱式公式，未给完整求导；两处可核对的问题见问题 135–136。</li>
+<li><strong>显著性水平写成 $\varepsilon$</strong>：书里 10.4 用 $\varepsilon$ 表示显著性水平，与位置漂移 $\varepsilon$ 冲突；本讲用 $\alpha$。</li>
+<li><strong>$|z|&lt;z_{\alpha/2}$ 的方向</strong>：这是「不拒绝」，不是「等效」；等效性检验要两个单侧都显著。</li>
+<li><strong>忽略生物学/机制证据</strong>：EGFR 例子说明汇总比值可能完全错过机制差异。</li>
+<li><strong>把「likely generalizable」当「已证明」</strong>：这是倾向陈述，不是监管结论。</li>
+<li><strong>样本量按点估计算</strong>：区间准则需要的样本量可能远大于点估计准则；Case 1 约需 9 倍。</li>
+<li><strong>用方差比估计 $\Delta$ 后忘记开方</strong>：书里 (10.12) 的公式若不修正，$\hat\Delta$ 会系统性偏大或偏小。</li>
+</ol>
+<h2 id="原书问题记录-第-119-136-条">原书问题记录（第 119–136 条）</h2>
+<p>以下问题均对照英文 PDF（印刷 241–262 / PDF 264–285）；条号接第 9 章的 118。</p>
+<ol start="119">
+<li><strong>表 10.1 列名与内容不符</strong>：PDF 266 表头写「Inflation of Variability $\Delta$」与「Deflation of Variability $\Delta$」，但两列数值实际是 $C=1.2$ 与 $C=0.8$ 时的 $\Delta$，不是「$\Delta$ 的膨胀/收缩」。列名应改为「$\Delta$ when $C=1.2$」与「$\Delta$ when $C=0.8$」。</li>
+<li><strong>表 10.1 的 $+5\%$ 行末位舍入</strong>：$1.05/0.8=1.3125$，表里写 1.312，四舍五入应为 1.313。不影响结论。</li>
+<li><strong>式 (10.1) 的绝对值</strong>：$E_1=|\Delta|E_0$ 在 $\mu_0,\mu_{new}&gt;0$ 时可去掉绝对值；书里未说明符号条件，读者可能把 $|\Delta|$ 与 $\Delta$ 混用。</li>
+<li><strong>$C$ 的定义在正文与公式间不一致</strong>：10.2 定义 $C=\sigma_{new}/\sigma_0$（标准差比），但 10.3.1 的 $\hat C=(\hat\sigma_\mu^2+\hat\sigma_1^2)/\hat\sigma_0^2$ 是方差比；两处相差一个平方，代入 $\Delta$ 会把结果平方。</li>
+<li><strong>式 (10.6) 的分母 $n_0$</strong>：求和覆盖新总体的 $N_1=mn$ 个观测，分母却写 $n_0$（原总体样本量）；若 $n_0\ne N_1$，$\hat\sigma^2$ 不是无偏/一致的 MLE。应为 $N_1$。</li>
+<li><strong>定理 10.2、10.3 的边际分布被称作「非中心 t」</strong>：PDF 270、273 都说 non-central $t$，但密度关于位置对称、无非中心参数，实际是中心 t。定理 10.3 下方还写「location parameter $\mu_{new}$」，应为 $\mu_\mu$（或 $\mu$）。</li>
+<li><strong>用 $\phi(*)$ 表示 digamma</strong>：PDF 271 写 $\phi(*)=d\log\Gamma(*)/d*$，但 $\phi$ 通常指正态密度；用 $\psi$ 更清楚。同一符号在 10.2 还表示密度，冲突。</li>
+<li><strong>式 (10.12) 的 $\hat\Delta$ 用方差比</strong>：$\hat\Delta=\hat\sigma_0^2[1+\cdots]/\hat\sigma_{new}^2$ 是 $( \hat\sigma_0/\hat\sigma_{new})^2$ 乘位置项，与定义 $\Delta=(1+\varepsilon/\mu_0)/C$ 相差一个平方；应开方，或用标准差比。</li>
+<li><strong>定理 10.3 的尺度参数漏平方根</strong>：PDF 273 写「scale parameter $\beta(\nu+1)/\nu$」，按密度 (10.21) 尺度应为 $\sqrt{\beta(\nu+1)/\nu}$。</li>
+<li><strong>定理 10.3 的方差少 $(\alpha-1)$</strong>：PDF 273 写 $\mathrm{Var}(x)=\beta(\nu+1)/(\alpha\nu)$；按 t 分布推导应为 $\beta(\nu+1)/[\nu(\alpha-1)]$。数值模拟（$\alpha=8,\beta=1,\nu=5$）支持后者（0.1719 vs 0.1500）。</li>
+<li><strong>情形 1 的 $B_\varepsilon$ 符号</strong>：PDF 278 给 $B_\varepsilon=(\frac1{\mu_\mu},\frac{\sigma_\mu}{\sigma_\mu^2+\sigma^2},\frac{\sigma}{\sigma_\mu^2+\sigma^2},\frac1{\mu_0},\frac1{\sigma_0})$。若 $\log\Delta$ 含 $-\frac12\log(\sigma_\mu^2+\sigma^2)$，对 $\sigma_\mu,\sigma$ 的导数应为负；书里写正号。可能与 $\log\sigma_0^2$ 项合并后相消，但单看 $B$ 的符号不自洽。</li>
+<li><strong>10.4 的检验规则与 10.2 的区间准则冲突</strong>：10.2 说「$|\Delta|$ 的置信区间在 $(80\%,120\%)$ 内」才算等效；10.4 却用 $|z|&lt;z_{\varepsilon/2}$ 判定「与 1 无显著差异」，这不是等效性检验，也不保证区间在界内。两处逻辑不一致。</li>
+<li><strong>显著性水平用 $\varepsilon$</strong>：PDF 278–281 用 $\varepsilon$ 表示显著性水平（如「$\varepsilon$ is the significant level」），与位置漂移 $\varepsilon$ 同符号；同一章两个含义，读者极易混淆。</li>
+<li><strong>10.4.2、10.4.3 开头句错误</strong>：PDF 278 的 10.4.2 标题是「$\varepsilon$ Is Fixed and $C$ Is Random」，正文却写「When $\varepsilon$ is random variable and $C$ is fixed」；10.4.3 同样写「When $\varepsilon$ is random and $C$ is fixed」，应为「both are random」。两处都是从 10.4.1 复制后未改。</li>
+<li><strong>Case 2 的 $\hat\Delta$ 与报告估计值不自洽</strong>：PDF 282 报告 $\hat\mu_{new}=0.3136$、$\hat\sigma_{new}=0.1546$、$\hat\mu_0=0.3280$、$\hat\sigma_0=0.1546$、$\hat\Delta=1.0566$；按定义复算为 0.9561。相差约 0.10，无法用舍入解释。</li>
+<li><strong>Case 3 的段均值出现负值</strong>：PDF 282 的 $\mu_j=0.3417,-0.2132,0.5486,0.3410,0.1179$。FEV1 变化均值出现 −0.21 L 在生物学上可能（部分患者恶化），但书里同时说新总体 $N(\mu_j,\sigma_j^2)$、$\mu_j$ 是「总体均值」，一个段均值为负会使该段「效应方向」反转；书中未讨论这个段的临床含义。这是数据生成设定问题，不是公式错误。</li>
+<li><strong>式 (A10.3) 左上角的 $n$</strong>：PDF 284 写 $\sum_{j=1}^m n/\sigma_j^2$；若各段样本量 $n_j$ 不同，应写 $n_j$。附录默认等样本量，但正文 10.3.2 用的是 $n_j$，两处不一致。</li>
+<li><strong>式 (A10.5) 第二分量混入 $\log(1/\sigma_j^2)$</strong>：按完全数据似然，$\nu$ 的导数应是 $m/(2\nu)-\frac12\sum_j(\mu_j-\mu_\mu)^2/\sigma_j^2$；书里写成了 $-\sum_j(\mu_j-\mu_\mu)^2/\sigma_j^2+\frac{m}{2\nu}\sum_j\log(1/\sigma_j^2)-\cdots$，多出的 $\log$ 项来自 $\alpha$ 的导数，被错误地并入 $\nu$ 的分量。读者照抄会得到错误的梯度。</li>
+</ol>
+<h2 id="复习验收清单-25-项">复习验收清单（25 项）</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>1. 能区分外推、可推广性、桥接与一致性四个词。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>2. 能写出 $\mu_{new}=\mu_0+\varepsilon$、$\sigma_{new}=C\sigma_0$ 与 $E_1=|\Delta|E_0$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>3. 能写出 $\Delta=(1+\varepsilon/\mu_0)/C$ 并解释每个符号。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>4. 能举出掩蔽效应的两个数值例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>5. 能复算表 10.1 的全部 14 个值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>6. 能说明表 10.1 列名的歧义与正确含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>7. 能写出定理 10.1 的边际分布与方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>8. 能写出定理 10.2 的密度并识别为中心 t。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>9. 能写出定理 10.3 的密度与正确方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>10. 能说明三种情形的边际分布为什么都不是非中心 t。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>11. 能写出情形 1 的 EM：E 步与 M 步。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>12. 能写出情形 2 的 $V_{1j},V_{2j}$ 与 Newton-Raphson 更新。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>13. 能写出情形 3 的 $W_{1j},W_{2j},W_{3j}$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>14. 能说明 $C$ 的方差比/标准差比混用会导致什么错误。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>15. 能写出假设 (10.18)–(10.19) 并说明方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>16. 能写出 $\log\hat\Delta$ 的渐近正态与 delta 方法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>17. 能说明书里 10.4 的 $z$ 规则为什么不是等效性检验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>18. 能构造「$\hat\Delta=1$、区间很宽」的反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>19. 能复算 10.5 三个 Case 的 $\hat\Delta$，指出 Case 2 的矛盾。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>20. 能用 delta 方法近似 Case 1 的 90% CI 并判断是否在界内。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>21. 能估算「区间在界内」所需的样本量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>22. 能说明表 10.2 的分层结构与书里模拟的简化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>23. 能用 EGFR 例子说明敏感度指数的局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>24. 能写出 Louis 公式并说明三项的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>25. 能审查一份外推申报：人群、终点、$\delta$、模型、区间、敏感性、机制证据。</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>第 11 章《一致性评价》把「两个总体」扩展为「多个区域」：多区域临床试验里，各区域样本量、效应量、监管要求都不同，怎样判断「区域间一致」？本章的 $\Delta$ 是两总体汇总比较，第 11 章要处理多区域同时比较、区域×治疗交互、样本量分配与一致性准则。先记住本章的三句话：<strong>$\Delta$ 是标准化效应比，不是分布相同</strong>；<strong>点估计在界内不等于区间在界内</strong>；<strong>「与 1 无显著差异」不是等效性检验</strong>。</p>
+<h2 id="r-复算输出">R 复算输出</h2>
+<p>以下输出由 <code>Rscript code/chapter-10.R</code> 实际运行（R 4.6.0，base R）；是教学实现，不是原书代码/SAS 输出。</p>
+<pre><code class="language-text">R version: R version 4.6.0 (2026-04-24) 
+
+== 1. 表 10.1 复算：Delta = (1 + eps/mu0) / C ==
+ eps/mu0      C=1.2      C=0.8
+     -20%      0.667      1.000
+     -10%      0.750      1.125
+      -5%      0.792      1.187
+       0%      0.833      1.250
+       5%      0.875      1.312
+      10%      0.917      1.375
+      20%      1.000      1.500
+
+掩蔽效应：
+  eps/mu0=+20%, C=1.2 -&gt; Delta=1.000（均值+20% 被 SD+20% 抵消）
+  eps/mu0=-20%, C=0.8 -&gt; Delta=1.000（均值-20% 被 SD-20% 抵消）
+  Delta=1.20, C=0.8 -&gt; eps/mu0=-0.040（即使均值低 4%，C=0.8 仍把 Delta 拉回 1.2）
+
+== 2. 定理 10.1：mu ~ N(mu_mu, sigma_mu^2)，x|mu ~ N(mu, sigma^2) ==
+均值：模拟 0.3200，理论 0.3200
+方差：模拟 0.02205，理论 0.02205
+偏度 0.0053（理论 0）；峰度 3.0016（理论 3）
+
+== 3. 定理 10.2：sigma^2 ~ IG(alpha,beta)，x|sigma^2 ~ N(mu,sigma^2) ==
+均值：模拟 0.3202，理论 0.3200
+方差：模拟 0.1432，理论 beta/(alpha-1)=0.1429
+等价于自由度 2*alpha=16、位置 0.32、尺度 sqrt(beta/alpha)=0.3536 的 t 分布
+
+== 4. 定理 10.3：sigma^2 ~ IG(alpha,beta)，mu|sigma^2 ~ N(mu_mu,sigma^2/nu) ==
+均值：模拟 0.3183，理论 0.3200
+方差：模拟 0.1719
+书 p.250 公式 beta*(nu+1)/(alpha*nu) = 0.1500
+按 t 分布推导的正确值 beta*(nu+1)/(nu*(alpha-1)) = 0.1714
+模拟支持正确值；书公式少除了 (alpha-1)，见问题条。
+
+== 5. 书 10.5 三个例子的 Delta 复算（用书中报告的估计值）==
+Case 1: 直接比 (mu_new/mu0)/(sd_new/sd0)=1.0794；书 1.0791
+Case 2: 直接比 (mu_new/mu0)/(sd_new/sd0)=0.9561；书 1.0566
+Case 3: 直接比 (mu_new/mu0)/(sd_new/sd0)=0.4725；书 0.4726
+Case 2 反推：若 mu0=0.3280，则 mu_new 需为 0.3466 才得 1.0566；
+或若 mu_new=0.3136，则 mu0 需为 0.2968。二者均与书中报告值不符。
+
+== 6. 点估计不够：log(Delta) 的粗略 90% 区间（教学近似）==
+假设：两组独立、n0=N1=40；用 delta 方法；情形 1 对分段聚类做设计效应修正。
+这不是书中信息矩阵的精确方差；真实 CI 以原书模型/软件为准。
+Case 1: Delta=1.079，SE(log Delta)=0.198，90% CI=(0.780, 1.494) -&gt; 未完全落在界内
+Case 2: Delta=0.956，SE(log Delta)=0.193，90% CI=(0.696, 1.313) -&gt; 未完全落在界内
+Case 3: Delta=0.473，SE(log Delta)=0.283，90% CI=(0.297, 0.752) -&gt; 未完全落在界内
+
+若要 Case 1 的 90% CI 上端不超过 1.2，所需样本量约为：
+  所需 SE &lt;= 0.065；现有 0.198；n 需约放大 9.4 倍 -&gt; 每组约 375 人
+
+== 7. EM 演示：混合正态（教学构造，不是书中数据）==
+EM 迭代 190 次：mu_mu=0.3151，sigma_mu^2=0.00062，sigma^2=0.01655
+段均值（原值/后验）：0.400/0.333, 0.350/0.330, 0.310/0.302, 0.310/0.308, 0.350/0.297
+EM 的价值：段均值被向总体均值收缩；收缩量由段内样本量与 sigma_mu^2/sigma^2 决定。
+
+== 8. 图 10.1 的等高线（Delta=0.8,1.0,1.2）==
+Delta=0.8: eps/mu0 = 0.8*C - 1；例如 C=0.8 -&gt; -36%，C=1.2 -&gt; -4%
+Delta=1.0: eps/mu0 = 1.0*C - 1；例如 C=0.8 -&gt; -20%，C=1.2 -&gt; 20%
+Delta=1.2: eps/mu0 = 1.2*C - 1；例如 C=0.8 -&gt; -4%，C=1.2 -&gt; 44%
+</code></pre>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="09-reproducible-research.html"><span>上一章</span>9 · 可重复性</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="11-consistency-evaluation.html"><span>下一章</span>11 · 一致性评价</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Shein-Chung Chow，
+      <em>Innovative Statistics in Regulatory Science</em>（Chapman &amp; Hall/CRC Biostatistics Series，2020）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是监管审评与批准过程中使用的统计方法、证据标准与监管政策：
+      什么样的证据能被接受，假设检验与置信区间怎样对应，终点与界值怎么选，缺失/多重性/样本量怎样影响结论，
+      特殊产品（中医药、仿制药/生物类似药、精准医学、大数据、罕见病）走什么监管路径。
+      教程把<strong>作者观点、领域共识、监管要求与教学补充</strong>分开标注；原书没有受试者级数据，
+      模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

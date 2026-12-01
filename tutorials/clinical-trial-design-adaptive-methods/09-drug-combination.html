@@ -1,0 +1,1922 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章　药物联合试验 · 临床试验设计：贝叶斯与频率学派自适应方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/clinical.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CT</span>
+    <span class="brand-text">临床试验设计<small>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods — Guosheng Yin (Wiley, 2012)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">专题与进阶 · 第 09 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#9-1-为什么要联合用药">9.1 为什么要联合用药？</a><a class="toc-l3" href="#9-1-1-联合治疗的三个目标">9.1.1 联合治疗的三个目标</a><a class="toc-l3" href="#9-1-2-两药交互的度量">9.1.2 两药交互的度量</a><a class="toc-l3" href="#9-1-3-二维剂量探索的三类应用">9.1.3 二维剂量探索的三类应用</a><a class="toc-l2" href="#9-2-新挑战">9.2 新挑战</a><a class="toc-l3" href="#9-2-1-偏序-而不是全序">9.2.1 偏序，而不是全序</a><a class="toc-l3" href="#9-2-2-搜索空间与多个-mtd">9.2.2 搜索空间与多个 MTD</a><a class="toc-l3" href="#9-2-3-三条降维-建模路线">9.2.3 三条降维/建模路线</a><a class="toc-l2" href="#9-3-序贯剂量探索方案">9.3 序贯剂量探索方案</a><a class="toc-l3" href="#9-3-1-子试验与分组">9.3.1 子试验与分组</a><a class="toc-l3" href="#9-3-2-用已得-mtd-收缩搜索空间">9.3.2 用已得 MTD 收缩搜索空间</a><a class="toc-l3" href="#9-3-3-与单药方法衔接">9.3.3 与单药方法衔接</a><a class="toc-l3" href="#交互演示-序贯设计的搜索空间收缩">交互演示：序贯设计的搜索空间收缩</a><a class="toc-l2" href="#9-4-基于-copula-型回归的剂量探索">9.4 基于 Copula 型回归的剂量探索</a><a class="toc-l3" href="#9-4-1-clayton-型模型">9.4.1 Clayton 型模型</a><a class="toc-l3" href="#交互演示-clayton-型毒性曲面与-mtd-等值线">交互演示：Clayton 型毒性曲面与 MTD 等值线</a><a class="toc-l3" href="#9-4-2-似然与后验">9.4.2 似然与后验</a><a class="toc-l3" href="#9-4-3-多药联合">9.4.3 多药联合</a><a class="toc-l3" href="#9-4-4-剂量探索算法">9.4.4 剂量探索算法</a><a class="toc-l3" href="#9-4-5-模拟研究">9.4.5 模拟研究</a><a class="toc-l2" href="#9-5-潜在列联表途径">9.5 潜在列联表途径</a><a class="toc-l3" href="#9-5-1-双变量二元结局">9.5.1 双变量二元结局</a><a class="toc-l3" href="#9-5-2-潜在列联表与二项似然">9.5.2 潜在列联表与二项似然</a><a class="toc-l3" href="#交互演示-潜在-2-times2-表与合并">交互演示：潜在 $2\times2$ 表与合并</a><a class="toc-l3" href="#9-5-3-模拟研究">9.5.3 模拟研究</a><a class="toc-l3" href="#9-5-4-与-copula-型设计的比较">9.5.4 与 Copula 型设计的比较</a><a class="toc-l2" href="#9-6-ⅰ-ⅱ-期药物联合试验">9.6 Ⅰ/Ⅱ 期药物联合试验</a><a class="toc-l3" href="#9-6-1-动机与示例">9.6.1 动机与示例</a><a class="toc-l3" href="#9-6-2-无缝设计">9.6.2 无缝设计</a><a class="toc-l3" href="#9-6-3-模拟研究">9.6.3 模拟研究</a><a class="toc-l3" href="#9-6-4-设计要点">9.6.4 设计要点</a><a class="toc-l2" href="#9-7-小结">9.7 小结</a><a class="toc-l2" href="#案例-6-3-序贯设计的一次完整推演">案例：6×3 序贯设计的一次完整推演</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复现记录">复现记录</a><a class="toc-l3" href="#环境与方法">环境与方法</a><a class="toc-l3" href="#复现结果">复现结果</a><a class="toc-l3" href="#原始输出摘录">原始输出摘录</a><a class="toc-l3" href="#未复现与差异">未复现与差异</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">专题与进阶</div>
+      <h1>第 9 章　药物联合试验</h1>
+      <p class="subtitle">序贯剂量探索、Copula 型回归、潜在 2×2 列联表与 Ⅰ/Ⅱ 期无缝联合试验</p>
+    </div>
+
+    <blockquote>
+<p>原书第 9 章，印刷页 271–295（PDF 物理页 283–307，偏移 +12）。译本文件为 <code>chapter16.html</code>；本讲引用一律用印刷页。译本页眉的“原书第 283–307 页”是 PDF 物理页，不是印刷页。</p>
+</blockquote>
+<p>单药 Ⅰ 期试验只有一条剂量轴：剂量越高，毒性越大，搜索方向明确。两药联合则变成一个二维平面：固定一种药时毒性仍随另一种药单调，但沿对角线方向，毒性高低可能完全未知。本章的四条路线——序贯子试验、Copula 型回归、潜在 $2\times2$ 列联表、Ⅰ/Ⅱ 期无缝设计——都是在回答同一个问题：<strong>在只有偏序、且可能存在多个 MTD 组合的二维空间里，如何安全而高效地找到（或找到全部）MTD 组合。</strong></p>
+<hr />
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说明联合治疗的三个主要动机，以及联合试验与单药试验的本质差别。</li>
+<li>写出 Loewe 交互指数，判断协同、相加与拮抗；写出 Plackett–Hewlett 模型并解释 $\alpha$。</li>
+<li>区分简单序与偏序，说明为什么二维剂量空间里“当前组合可耐受”不足以决定下一步。</li>
+<li>描述序贯剂量探索方案的子试验分组、执行顺序与搜索空间收缩规则。</li>
+<li>写出 Clayton 型联合毒性模型 (9.3)，验证它的三条直观条件，并说明它为什么不是真正的 Copula。</li>
+<li>写出联合试验的二项似然与联合后验，说明 $\alpha,\beta$ 与 $\gamma$ 的先验为什么不同。</li>
+<li>复述贝叶斯 Copula 型剂量探索算法：预阶段、起点、邻域、禁止对角移动、递增/递减截点。</li>
+<li>读懂表 9.1 与表 9.2 的“真实毒性 / 选中率”矩阵，解释合计与最大单元格。</li>
+<li>构造潜在 $2\times2$ 表，写出 Gumbel 型联合概率 (9.5)，并把三个不可区分格子合并成二项似然。</li>
+<li>描述 Ⅰ/Ⅱ 期无缝药物组合设计的容许集、安全性停止与无效性停止。</li>
+<li>比较四条路线的假设、信息利用与代价，为具体试验选择设计。</li>
+<li>指出本章模型与模拟中容易被忽略的边界：多个 MTD、局部搜索、先验敏感性、重叠毒性的不可归因性。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>先修概念</th>
+  <th>用途</th>
+  <th>在哪里讲过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>3+3 设计、CRM、MTD/DLT</td>
+  <td>序贯方案的子试验、Copula 设计的对照</td>
+  <td>第 4 讲</td>
+</tr>
+<tr>
+  <td>贝叶斯后验、Gibbs 抽样、可信区间</td>
+  <td>Copula 与潜在表设计的参数估计</td>
+  <td>第 3 讲</td>
+</tr>
+<tr>
+  <td>移动参考自适应随机化</td>
+  <td>Ⅰ/Ⅱ 期无缝设计的Ⅱ期部分</td>
+  <td>第 7 讲</td>
+</tr>
+<tr>
+  <td>Ⅱ 期试验、贝叶斯分层模型</td>
+  <td>应答率 $\theta_i$ 的借用信息</td>
+  <td>第 5 讲</td>
+</tr>
+<tr>
+  <td>假设检验、样本量、运行特性</td>
+  <td>读懂模拟表中的选中率与患者数</td>
+  <td>第 6 讲</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关于 Copula 的补充</strong>：本讲不需要 Copula 理论的完整背景。只需要知道：Copula 是把边际分布“粘”成联合分布的函数；本章借用 Clayton 与 Gumbel 的结构来构造联合毒性概率，但由于联合试验只观察一个 DLT 结局，式 (9.3) 并不是真正的 Copula。读到 9.4.1 时会具体说明。</p>
+<hr />
+<h2 id="9-1-为什么要联合用药">9.1 为什么要联合用药？</h2>
+<h3 id="9-1-1-联合治疗的三个目标">9.1.1 联合治疗的三个目标</h3>
+<p><strong>作者观点</strong>：原书开篇给出三个动机——(1) 产生协同效应；(2) 靶向药物敏感性不同的肿瘤细胞；(3) 在毒性互不重叠时达到更高的剂量强度。三者对应不同的统计问题：</p>
+<ul>
+<li><strong>协同</strong>：联合效应大于“各自单独效应”的某种组合；需要交互模型来定义“大于”。</li>
+<li><strong>异质性</strong>：不同细胞克隆对两种药敏感度不同；联合覆盖更广，但剂量探索的目标仍是毒性。</li>
+<li><strong>毒性不重叠</strong>：两药的 DLT 谱不同，合用时可以各自接近单药 MTD；这时联合毒性可能低于“毒性相加”的预期。</li>
+</ul>
+<p><strong>示例 9.1（原书）</strong>：硼替佐米 + 吉西他滨/多柔比星治疗转移性尿路上皮癌。吉西他滨与多柔比星同时给药，剂量探索时视为一种药；每种药 8 个剂量，形成 $8\times8=64$ 个剂量对；目标是 30% 毒性率下的 MTD 组合。这个例子说明：联合试验的搜索空间不是“8+8”，而是“8×8”。</p>
+<h3 id="9-1-2-两药交互的度量">9.1.2 两药交互的度量</h3>
+<p>设 $D_A$、$D_B$ 分别为两药单独给药时产生相同毒性（或疗效）效应的剂量；$d_A$、$d_B$ 为联合给药时的剂量。Loewe (1953) 加法性模型定义交互指数</p>
+<div class="formula">\[
+\tau=\frac{d_A}{D_A}+\frac{d_B}{D_B}. \tag{9.1}
+\]</div>
+<p>令 $\rho=D_A/D_B$ 为药物 B 相对药物 A 的相对效价，则式 (9.1) 可改写为</p>
+<div class="formula">\[
+d_A+\rho d_B=\tau D_A.
+\]</div>
+<ul>
+<li>$\tau=1$：联合剂量等于“单独 A 的等效剂量”，<strong>相加</strong>；</li>
+<li>$\tau&lt;1$：达到同样效应所需的总量少于单独 A，<strong>协同</strong>；</li>
+<li>$\tau&gt;1$：所需总量多于单独 A，<strong>拮抗</strong>。</li>
+</ul>
+<p><strong>数值例子</strong>（R 复算，$D_A=100$，$D_B=50$，$\rho=2$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$d_A$</th>
+  <th style="text-align:right">$d_B$</th>
+  <th style="text-align:right">$\tau$</th>
+  <th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">40</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">0.6</td>
+  <td>协同</td>
+</tr>
+<tr>
+  <td style="text-align:right">60</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">1.0</td>
+  <td>相加</td>
+</tr>
+<tr>
+  <td style="text-align:right">80</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">1.1</td>
+  <td>拮抗</td>
+</tr>
+</tbody>
+</table></div>
+<p>另一种常见形式是 Plackett–Hewlett (1967)：</p>
+<div class="formula">\[
+\left(\frac{d_A}{D_A}\right)^\alpha+
+\left(\frac{d_B}{D_B}\right)^\alpha=1.
+\]</div>
+<p>$0&lt;\alpha&lt;1$ 协同，$\alpha=1$ 相加，$\alpha&gt;1$ 拮抗。Bliss (1939) 独立性模型则假设两药各自独立作用，联合效应由 $1-(1-p_A)(1-p_B)$ 给出。</p>
+<p><strong>注意</strong>：这些指数最初用于“效应”相加，本章把它们借到“毒性”上。毒性的“协同”意味着联合毒性高于相加预期，通常是不利的；疗效的“协同”则是有利的。同一个词在两个终点上的伦理含义相反，读文献时要看清 endpoint。</p>
+<h3 id="9-1-3-二维剂量探索的三类应用">9.1.3 二维剂量探索的三类应用</h3>
+<p>原书指出，两药联合只是二维剂量探索的一种；另外两类同样可以套用本章方法：</p>
+<ol>
+<li><strong>剂量水平 × 给药方案</strong>：同一剂量下，更密集或更频繁的给药可能提高应答；一个维度是剂量，另一个是频率/持续时间。</li>
+<li><strong>有序分组</strong>：患者按预后分为“好/差”两组，分别找各自 MTD；一个维度是剂量，另一个是组别。</li>
+<li><strong>两药联合</strong>：两个维度是两种药的剂量。</li>
+</ol>
+<p>这三类问题的共同结构是：<strong>一个维度内单调，跨维度的顺序未知</strong>。本章的算法大多只依赖这个结构，因此可以迁移。</p>
+<hr />
+<h2 id="9-2-新挑战">9.2 新挑战</h2>
+<h3 id="9-2-1-偏序-而不是全序">9.2.1 偏序，而不是全序</h3>
+<p>设药物 A 有 $J$ 个剂量 $A_1&lt;\cdots&lt;A_J$，药物 B 有 $K$ 个剂量 $B_1&lt;\cdots&lt;B_K$。组合记为 $(A_j,B_k)$。</p>
+<p>在单药试验中，毒性随剂量单调，剂量序就是毒性序。联合试验只有<strong>偏序</strong>：</p>
+<ul>
+<li>固定 $B_k$，$(A_1,B_k)&lt;\cdots&lt;(A_J,B_k)$：同一行内单调；</li>
+<li>固定 $A_j$，$(A_j,B_1)&lt;\cdots&lt;(A_j,B_K)$：同一列内单调；</li>
+<li>但对角方向，$(A_2,B_3)$ 与 $(A_3,B_2)$ 谁更毒，<strong>未知</strong>。</li>
+</ul>
+<p>原书的例子：$(A_2,B_3)$ 比 $(A_2,B_2)$ 毒，因为 B 的剂量升高；但 $(A_2,B_3)$ 与 $(A_3,B_2)$ 无法仅凭单调性排序。于是，当前组合“可耐受”时，下一步该升 A、升 B，还是两者都升，并没有唯一答案。</p>
+<h3 id="9-2-2-搜索空间与多个-mtd">9.2.2 搜索空间与多个 MTD</h3>
+<p>两药各 8 个剂量就是 64 个组合；三药各 8 个剂量就是 512 个。Ⅰ 期样本量通常只有几十人，不可能每个组合都试。</p>
+<p>更麻烦的是 <strong>MTD 等值线</strong>：在二维平面上，满足 $\pi_{jk}=\phi_T$ 的点通常是一条曲线，而不是一个点。因此可能有多个 MTD 组合；如果算法陷入局部区域，就可能只找到其中一个，甚至把“局部平台”误当成全局 MTD。</p>
+<h3 id="9-2-3-三条降维-建模路线">9.2.3 三条降维/建模路线</h3>
+<p>原书在 9.2 节先 review 了三条路线，为后面的方法做铺垫：</p>
+<p><strong>(1) 独立平行子试验</strong>（图 9.2）。固定 B 的每个剂量 $B_k$，沿 A 的剂量做一次单药探索，得到 $K$ 个 MTD。每个子试验内部单调，可以直接用 3+3 或 CRM。但它完全忽略子试验之间的偏序：每个子试验都从 $A_1$ 开始，几乎每个组合都要访问；样本量大，且很多患者被分配到明显无效或明显过毒的剂量。</p>
+<p><strong>(2) 单调子集/一维路径</strong>（图 9.3）。只纳入毒性序已知的剂量对，把二维空间压成一条一维搜索线。它保证了序，但可能错过不在路径上的 MTD 组合；路径选择本身带主观性。</p>
+<p><strong>(3) 直接对联合毒性建模</strong>。不降维，而是为每个 $(A_j,B_k)$ 建一个模型，用数据更新，再在邻域内移动。常见形式：</p>
+<ul>
+<li>标准化剂量的 logistic 回归：</li>
+</ul>
+<div class="formula">\[
+\pi_{jk}=\frac{\exp(\beta_0+\beta_1Z_{A_j}+\beta_2Z_{B_k}+\beta_3Z_{A_j}Z_{B_k})}
+{1+\exp(\beta_0+\beta_1Z_{A_j}+\beta_2Z_{B_k}+\beta_3Z_{A_j}Z_{B_k})},
+\]</div>
+<p>其中 $\beta_3Z_{A_j}Z_{B_k}$ 是交互项。</p>
+<ul>
+<li>Thall et al. (2003) 的六参数模型：形式灵活，但原书认为不够简约，小样本下参数估计不稳。</li>
+<li>Wang–Ivanova (2005) 的幂模型：</li>
+</ul>
+<div class="formula">\[
+\pi_{jk}=1-(1-p_j)^\alpha(1-q_k)^{\beta+\gamma\log(1-p_j)}, \tag{9.2}
+\]</div>
+<p>等价地</p>
+<div class="formula">\[
+\log(1-\pi_{jk})=\alpha\log(1-p_j)+\beta\log(1-q_k)
++\gamma\log(1-p_j)\log(1-q_k).
+\]</div>
+<p>这里 $p_j$、$q_k$ 是单药试验给出的“预设毒性概率”，不是实际剂量。$\gamma=0$ 时退化为独立作用：$\pi_{jk}=1-(1-p_j)^\alpha(1-q_k)^\beta$。</p>
+<p><strong>教学补充</strong>：式 (9.2) 的交互项只乘在 $\log(1-p_j)$ 上，因此模型对 A、B 并不对称；交换两药会得到不同的 $\pi_{jk}$。原书没有讨论这一点。实际使用时应明确“哪个药放在 $p$ 的位置”，或改用对称的交互结构；否则解释 $\gamma$ 的方向时要小心。</p>
+<hr />
+<h2 id="9-3-序贯剂量探索方案">9.3 序贯剂量探索方案</h2>
+<h3 id="9-3-1-子试验与分组">9.3.1 子试验与分组</h3>
+<p>序贯方案（Yuan and Yin, 2008）把二维试验拆成若干一维子试验。记 $A_{(s\to t)}B_k$ 为固定 B 在 $k$、A 从 $s$ 增到 $t$ 的子试验。</p>
+<p>按 B 的剂量把子试验分组，每组 3 个：</p>
+<ul>
+<li>第一组：$\{A_{(1\to J)}B_1,\ A_{(1\to J)}B_2,\ A_{(1\to J)}B_3\}$；</li>
+<li>第二组：$\{A_{(1\to J)}B_4,\ A_{(1\to J)}B_5,\ A_{(1\to J)}B_6\}$；</li>
+<li>依此类推；最后一组可能只有 1–2 个。</li>
+</ul>
+<p>组内称 B 较低者为<strong>低剂量子试验</strong>，居中者为<strong>中剂量子试验</strong>，较高者为<strong>高剂量子试验</strong>。执行顺序是：先做中剂量，得到 MTD 后，用它作为截断边界，同时做低剂量与高剂量子试验。</p>
+<h3 id="9-3-2-用已得-mtd-收缩搜索空间">9.3.2 用已得 MTD 收缩搜索空间</h3>
+<p>原书例子：A 有 6 个剂量，B 有 3 个。先做中剂量子试验 $A_{(1\to6)}B_2$，假设 MTD 是 $(A_3,B_2)$。</p>
+<p>由单调性：</p>
+<ul>
+<li>固定 B 在 $B_1$：A 的 MTD 不会低于 $A_3$，所以低剂量子试验只需搜索 $A_{(3\to6)}B_1$；</li>
+<li>固定 B 在 $B_3$：A 的 MTD 不会高于 $A_3$，所以高剂量子试验只需搜索 $A_{(1\to3)}B_3$。</li>
+</ul>
+<p>这样，原本 6+6+6=18 个组合，变成 6+4+3=13 个；若每个组合用一个 3 人队列，上限从 54 人降到 39 人。实际中 3+3 或 CRM 还会提前停止，真实样本量更小。</p>
+<p>一般算法（第一组）：</p>
+<ol>
+<li>做中剂量子试验 $A_{(1\to J)}B_2$，记 MTD 为 $A_{j_2^*}B_2$。</li>
+<li>在收缩后的空间同时做低剂量与高剂量子试验：$A_{(j_2^*\to J)}B_1$ 与 $A_{(1\to j_2^*)}B_3$。</li>
+<li>若中剂量子试验中所有剂量都过毒、没有 MTD，则只做低剂量子试验 $A_{(1\to J)}B_1$。</li>
+</ol>
+<p>若第一组高剂量子试验的 MTD 为 $A_{j_3^*}B_3$，第二组以类似方式继续，但 A 的剂量范围要适当截断。</p>
+<h3 id="9-3-3-与单药方法衔接">9.3.3 与单药方法衔接</h3>
+<p>序贯方案最大的优点是“即插即用”：每个子试验都是一维的，可以直接用 3+3、CRM 或任何单药设计。已完成的子试验提供截断边界，未做的子试验据此缩短。</p>
+<p>代价与假设：</p>
+<ul>
+<li>仍然假设<strong>行/列内单调</strong>；若联合毒性在某一行内不单调（例如低剂量 B 与高剂量 A 产生拮抗），截断可能切掉真正的 MTD。</li>
+<li>只利用偏序，不利用“剂量-毒性曲线”的形状；每个子试验独立估计，信息不跨子试验共享。</li>
+<li>若目标是<strong>一个</strong> MTD 组合，最后从 $K$ 个子试验的 MTD 中选毒性概率最接近 $\phi_T$ 的那个；若目标是全部 MTD，则保留 $K$ 个。</li>
+<li>子试验数量随 B 的剂量数线性增长；B 有 8 个剂量就要做 8 个一维试验，仍然可能很贵。</li>
+</ul>
+<h3 id="交互演示-序贯设计的搜索空间收缩">交互演示：序贯设计的搜索空间收缩</h3>
+<p>下图把 $6\times3$ 的剂量网格画出来。拖动“中剂量子试验的 MTD 位置”，看低剂量与高剂量子试验如何被截断；灰色格子是后续不再访问的组合。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9.1　序贯设计的搜索空间收缩（$J=6$，$K=3$）</p>
+    <p class="viz-sub">数据为教学构造：假设中剂量子试验 $B_2$ 已找到 MTD，按单调性截断低/高剂量子试验。不是原书模拟结果。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="s9-jmid">中剂量子试验的 MTD：$A_jB_2$ 中的 $j$ <output id="s9-jmid-out">3</output></label>
+        <input type="range" id="s9-jmid" min="1" max="6" step="1" value="3">
+      </div>
+    </div>
+    <div id="fig91"></div>
+    <div class="viz-readout" id="readout91"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>保留搜索</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3);opacity:.35"></span>被截断</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>已得 MTD</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig91");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var jEl = document.getElementById("s9-jmid");
+    var jOut = document.getElementById("s9-jmid-out");
+
+    function draw() {
+      var jm = +jEl.value;
+      jOut.textContent = jm;
+      host.innerHTML = "";
+      var chart = new C.Chart(host, {
+        height: 320,
+        xLabel: "药物 A 的剂量",
+        yLabel: "药物 B 的剂量",
+        xDomain: [0.4, 6.6],
+        yDomain: [0.4, 3.6],
+        xTickValues: [1, 2, 3, 4, 5, 6],
+        yTickValues: [1, 2, 3],
+        xFormat: function (v) { return "A" + Math.round(v); },
+        yFormat: function (v) { return "B" + Math.round(v); }
+      });
+      chart.setScales([0.4, 6.6], [0.4, 3.6]).axes();
+
+      for (var k = 1; k <= 3; k++) {
+        for (var j = 1; j <= 6; j++) {
+          var keep = (k === 2) || (k === 1 && j >= jm) || (k === 3 && j <= jm);
+          var isMtd = (k === 2 && j === jm);
+          var color = isMtd ? "var(--series-2)"
+            : keep ? "rgba(60, 130, 170, 0.55)" : "rgba(120, 120, 120, 0.16)";
+          chart.rect(j - 0.4, k - 0.34, 0.8, 0.68, { color: color, radius: 3 });
+          chart.label(j, k, isMtd ? "MTD" : (keep ? "试" : "—"), {
+            anchor: "middle", color: isMtd ? "#fff" : (keep ? "var(--ink)" : "var(--muted)")
+          });
+        }
+      }
+
+      var s = C.sequentialSizes(6, 3, jm);
+      document.getElementById("readout91").textContent =
+        "低剂量 B1 保留 A" + jm + "–A6（" + s.low + " 个）；高剂量 B3 保留 A1–A" + jm +
+        "（" + s.high + " 个）；加上中剂量 B2 的 6 个，共 " + s.total +
+        " 个组合，比完整 18 个少 " + s.saved + " 个（" +
+        (100 * s.saved / s.full).toFixed(1) + "%）。若每组合一个 3 人队列，上限 " +
+        (3 * s.full) + " → " + (3 * s.total) + " 人。";
+    }
+
+    jEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读图要点</strong>：</p>
+<ul>
+<li>无论 MTD 落在 A 的哪一档，序贯方案都只访问 13 个组合：中剂量 6 个，低剂量 $7-j$ 个，高剂量 $j$ 个。节省的 5 个组合正好是“低剂量里 A 太低”与“高剂量里 A 太高”的部分。</li>
+<li>这个 27.8% 的节省是<strong>上限</strong>：它假设每个组合都要一个完整队列，且没有提前停止。实际 3+3/CRM 会在子试验内停止，节省可能更多，也可能因方案设计不同而变。</li>
+<li>截断依赖“行内单调”。如果 B1 这一行的毒性不随 A 单调，截断可能把真正的 MTD 切掉；这是序贯方案最需要事先验证的假设。</li>
+<li>图中“试”只是“在搜索范围内”，不代表一定会入组；真正的剂量分配仍由子试验内的 3+3/CRM 决定。</li>
+</ul>
+<hr />
+<h2 id="9-4-基于-copula-型回归的剂量探索">9.4 基于 Copula 型回归的剂量探索</h2>
+<h3 id="9-4-1-clayton-型模型">9.4.1 Clayton 型模型</h3>
+<p>联合试验之前，两种药都已做过单药试验；这提供了 $p_1&lt;\cdots&lt;p_J$ 与 $q_1&lt;\cdots&lt;q_K$ 的预设毒性概率。通常联合试验的最高剂量不超过各自单药 MTD，因此 $p_J$、$q_K$ 有自然上界，预设值可从 $(0,p_J)$、$(0,q_K)$ 中选，而不是在 $(0,1)$ 里任意铺。</p>
+<p>为容纳预设值的不确定性，引入幂参数 $\alpha&gt;0$、$\beta&gt;0$，把边际毒性概率写成 $p_j^\alpha$、$q_k^\beta$。借用 Clayton (1978) 的结构，联合毒性概率为</p>
+<div class="formula">\[
+\pi_{jk}=1-\left\{
+(1-p_j^\alpha)^{-\gamma}+(1-q_k^\beta)^{-\gamma}-1
+\right\}^{-1/\gamma}, \tag{9.3}
+\]</div>
+<p>其中 $\gamma&gt;0$ 刻画药物间交互。</p>
+<p><strong>它不是 Copula。</strong> 真正的 Copula 描述一个双变量分布，其边际是 $p_j^\alpha$ 与 $q_k^\beta$。联合试验只观察一个 DLT 结局 $Y\in\{0,1\}$，没有“药物 A 的毒性”和“药物 B 的毒性”两个变量；式 (9.3) 只是借用了 Clayton 生存 Copula 的公式来构造一个联合概率。原书明确提醒了这一点（Yin and Yuan, 2010b）。</p>
+<p><strong>三条直观条件</strong>（可逐条验证）：</p>
+<ol>
+<li>$p_j^\alpha=0$ 且 $q_k^\beta=0$：$\pi_{jk}=1-\{1+1-1\}^{-1/\gamma}=0$。</li>
+<li>$p_j^\alpha=0$：$\pi_{jk}=1-\{(1-q_k^\beta)^{-\gamma}\}^{-1/\gamma}=q_k^\beta$；对称地，$q_k^\beta=0$ 时 $\pi_{jk}=p_j^\alpha$。</li>
+<li>$p_j^\alpha\to1$ 或 $q_k^\beta\to1$：括号内趋于 $0$ 或 $1$，$\pi_{jk}\to1$。</li>
+</ol>
+<p>这三条保证模型在“无药”“单药”“满毒”三个边界上退化合理。</p>
+<p><strong>曲面与等值线</strong>：取 $\alpha=\beta=2$、$\gamma=1.5$，在 $(p,q)\in(0,1)^2$ 上画 $\pi_{jk}$，会得到一个光滑曲面；用水平面 $\pi=\phi_T$ 去切，交线就是 MTD 等值线。等值线通常是一条曲线，因此<strong>多个剂量组合可能同时是 MTD</strong>。原书图 9.5 用的就是这组参数与 $\phi_T=40\%$。</p>
+<p><strong>DLT 的定义</strong>：抗癌药常引起乏力、恶心、呕吐、腹泻等多种毒性；只要任一项超过 DLT 阈值，$Y=1$；全部未超过才 $Y=0$。即使某些毒性在两药合用时互相抵消，也不太可能所有毒性都拮抗。</p>
+<h3 id="交互演示-clayton-型毒性曲面与-mtd-等值线">交互演示：Clayton 型毒性曲面与 MTD 等值线</h3>
+<p>下图在概率空间 $(p,q)$ 上画 $\pi_{jk}$ 的热图；白色菱形标出接近目标 $\phi_T$ 的格子。拖动 $\alpha,\beta,\gamma$ 与 $\phi_T$，观察等值线的位置与形状。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9.2　Clayton 型联合毒性曲面与 MTD 等值线</p>
+    <p class="viz-sub">模型 (9.3)；横轴为药物 A 的预设毒性 $p$，纵轴为药物 B 的 $q$。颜色越深毒性越高；菱形为 $|\pi-\phi_T|<0.03$ 的格子。数据为教学计算，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="s9-alpha">$\alpha$ <output id="s9-alpha-out">2.0</output></label>
+        <input type="range" id="s9-alpha" min="0.5" max="3" step="0.1" value="2">
+      </div>
+      <div class="ctl">
+        <label for="s9-beta">$\beta$ <output id="s9-beta-out">2.0</output></label>
+        <input type="range" id="s9-beta" min="0.5" max="3" step="0.1" value="2">
+      </div>
+      <div class="ctl">
+        <label for="s9-gamma">$\gamma$ <output id="s9-gamma-out">1.5</output></label>
+        <input type="range" id="s9-gamma" min="0" max="3" step="0.1" value="1.5">
+      </div>
+      <div class="ctl">
+        <label for="s9-phi">$\phi_T$ <output id="s9-phi-out">0.40</output></label>
+        <input type="range" id="s9-phi" min="0.2" max="0.6" step="0.05" value="0.4">
+      </div>
+    </div>
+    <div id="fig92"></div>
+    <div class="viz-readout" id="readout92"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:rgba(190,80,55,.75)"></span>高毒性</span>
+      <span class="item"><span class="swatch" style="background:rgba(190,80,55,.15)"></span>低毒性</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>接近 $\phi_T$</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig92");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var aEl = document.getElementById("s9-alpha"), aOut = document.getElementById("s9-alpha-out");
+    var bEl = document.getElementById("s9-beta"), bOut = document.getElementById("s9-beta-out");
+    var gEl = document.getElementById("s9-gamma"), gOut = document.getElementById("s9-gamma-out");
+    var pEl = document.getElementById("s9-phi"), pOut = document.getElementById("s9-phi-out");
+
+    function color(pi) {
+      var t = Math.max(0, Math.min(1, pi));
+      return "rgba(190, 80, 55, " + (0.08 + 0.82 * t).toFixed(3) + ")";
+    }
+
+    function draw() {
+      var al = +aEl.value, be = +bEl.value, ga = +gEl.value, phi = +pEl.value;
+      aOut.textContent = al.toFixed(1);
+      bOut.textContent = be.toFixed(1);
+      gOut.textContent = ga.toFixed(1);
+      pOut.textContent = phi.toFixed(2);
+      host.innerHTML = "";
+      var chart = new C.Chart(host, {
+        height: 380,
+        xLabel: "药物 A 的预设毒性 p",
+        yLabel: "药物 B 的预设毒性 q",
+        xDomain: [0.05, 0.95],
+        yDomain: [0.05, 0.95],
+        xTicks: 5,
+        yTicks: 5
+      });
+      chart.setScales([0.05, 0.95], [0.05, 0.95]).axes();
+
+      var grid = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+      var near = 0;
+      for (var i = 0; i < grid.length; i++) {
+        for (var j = 0; j < grid.length; j++) {
+          var p = grid[i], q = grid[j];
+          var pi = C.claytonJoint(p, q, al, be, ga);
+          var close = Math.abs(pi - phi) < 0.03;
+          if (close) near++;
+          chart.rect(p - 0.05, q - 0.05, 0.1, 0.1, { color: color(pi) });
+          if (close) chart.label(p, q, "◆", { anchor: "middle", color: "var(--series-2)" });
+        }
+      }
+
+      var probes = [[0.3, 0.4], [0.5, 0.5], [0.7, 0.7]];
+      document.getElementById("readout92").textContent =
+        probes.map(function (pq) {
+          return "p=" + pq[0].toFixed(1) + ", q=" + pq[1].toFixed(1) +
+            " → π=" + C.claytonJoint(pq[0], pq[1], al, be, ga).toFixed(3);
+        }).join("；") +
+        "。接近 φ_T 的格子数：" + near + "。等值线是一条曲线，不是单点；改变 γ 会改变曲面的弯曲程度。";
+    }
+
+    [aEl, bEl, gEl, pEl].forEach(function (el) {
+      el.addEventListener("input", draw);
+    });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读图要点</strong>：</p>
+<ul>
+<li>默认参数（$\alpha=\beta=2,\gamma=1.5$）下，$\phi_T=0.40$ 的等值线大致从左上走到右下；线上的格子都“接近目标”，这就是多个 MTD 组合的来源。</li>
+<li>$\gamma$ 越大，曲面在低 $p,q$ 区域被压得越低（正相关/拮抗），达到同样毒性需要更高的 $p$ 或 $q$；$\gamma=0$ 时退化为独立作用，曲面是 $1-(1-p^\alpha)(1-q^\beta)$。</li>
+<li>$\alpha$、$\beta$ 控制单药曲线的陡峭程度；它们越大，同样的 $p$ 对应的边际毒性越低。$\alpha$ 与 $\beta$ 不等时，等值线不对称。</li>
+<li>热图是<strong>概率空间</strong>，不是剂量空间。实际试验中 $p_j,q_k$ 是离散的预设值，等值线只能落在若干格子上；“多个 MTD”在离散网格上表现为“多个格子都接近 $\phi_T$”。</li>
+</ul>
+<h3 id="9-4-2-似然与后验">9.4.2 似然与后验</h3>
+<p>设在 $(A_j,B_k)$ 治疗的 $n_{jk}$ 人中有 $y_{jk}$ 人出现 DLT。二项似然：</p>
+<div class="formula">\[
+L(D\mid\alpha,\beta,\gamma)\propto
+\prod_{j=1}^{J}\prod_{k=1}^{K}
+\pi_{jk}^{y_{jk}}(1-\pi_{jk})^{n_{jk}-y_{jk}}.
+\]</div>
+<p>给定先验 $f(\alpha,\beta,\gamma)$，联合后验</p>
+<div class="formula">\[
+f(\alpha,\beta,\gamma\mid D)\propto
+L(D\mid\alpha,\beta,\gamma)f(\alpha,\beta,\gamma).
+\]</div>
+<p>原书的先验建议：$\alpha,\beta\sim\mathrm{Ga}(2,2)$，$\gamma\sim\mathrm{Ga}(0.1,0.1)$，三者独立。理由：</p>
+<ul>
+<li>单药试验已经提供了较多信息，$p_j,q_k$ 相对准确，因此 $\alpha,\beta$ 可以用<strong>相对有信息</strong>的先验；</li>
+<li>交互 $\gamma$ 的信息少，应该用<strong>更 vague</strong> 的先验，让数据说话。</li>
+</ul>
+<p><strong>教学补充</strong>：$\mathrm{Ga}(0.1,0.1)$ 的均值是 1，但方差是 10，且在 0 附近密度很高；它不是“无信息”的均匀先验，而是一个把大量质量放在 0 附近、尾部很厚的先验。若真实交互很强，这个先验可能把 $\gamma$ 拉向 0；实际应用应做先验敏感性分析，或改用半正态/对数正态等更透明的参数化。</p>
+<p>全条件分布容易导出，可用 Gibbs 抽样。每来一个新队列，就用累积数据更新 $\pi_{jk}$ 的后验，再决定下一个剂量组合。</p>
+<h3 id="9-4-3-多药联合">9.4.3 多药联合</h3>
+<p>三药联合时，设药物 C 的第 $l$ 个剂量毒性概率为 $v_l$，联合毒性</p>
+<div class="formula">\[
+\pi_{jkl}=1-\left\{
+(1-p_j^\alpha)^{-\gamma}+(1-q_k^\beta)^{-\gamma}
++(1-v_l^\eta)^{-\gamma}-2
+\right\}^{-1/\gamma},
+\]</div>
+<p>其中 $\alpha,\beta,\eta,\gamma&gt;0$。搜索空间变成 $J\times K\times L$ 的三维立方体；组合数成倍增长，但公式结构不变。原书没有给出三药模拟；这一扩展主要是概念性的。</p>
+<h3 id="9-4-4-剂量探索算法">9.4.4 剂量探索算法</h3>
+<p><strong>预阶段</strong>：试验早期数据太少，后验不可靠。先沿垂直方向，固定 A 在 $A_1$，递增 B 直到第一例 DLT；再沿水平方向，固定 B 在 $B_1$，递增 A 直到另一例 DLT。用这两条路径的数据估计所有组合的毒性，再把“最接近 $\phi_T$”的组合作为正式起点。</p>
+<p><strong>正式算法</strong>：设当前组合为 $(A_j,B_k)$，毒性概率 $\pi_{jk}$。为安全，下一步只在它的邻域内（原书图 9.6），且<strong>禁止沿对角线同时升/降两药</strong>。设 $c_e,c_d$ 为递增/递减截点，$c_e+c_d&gt;1$。</p>
+<ol>
+<li>若 $\Pr(\pi_{jk}&lt;\phi_T\mid D)&gt;c_e$，递增到“毒性高于 $\pi_{jk}$ 且最接近 $\phi_T$”的相邻组合；若已在 $(A_J,B_K)$，保持。</li>
+<li>若 $\Pr(\pi_{jk}&gt;\phi_T\mid D)&gt;c_d$，递减到“毒性低于 $\pi_{jk}$ 且最接近 $\phi_T$”的相邻组合；若已在 $(A_1,B_1)$，终止。</li>
+<li>否则，下一队列留在原组合。</li>
+<li>用尽最大样本量后，选后验毒性概率最接近 $\phi_T$ 的组合为 MTD。</li>
+</ol>
+<p><strong>为什么 $c_e+c_d&gt;1$</strong>：$\Pr(\pi&lt;\phi_T)$ 与 $\Pr(\pi&gt;\phi_T)$ 近似互补（忽略相等）。若两个截点之和大于 1，两个条件不可能同时成立，避免“又升又降”的矛盾。若两个条件都不满足，就留在原地——这是“证据不足时不乱动”的保守规则。</p>
+<p><strong>邻域与禁止对角移动</strong>：从 $(A_j,B_k)$ 出发，只允许 $(A_{j\pm1},B_k)$ 或 $(A_j,B_{k\pm1})$，不允许 $(A_{j+1},B_{k+1})$。这既限制了一步的毒性跳变，也避免了“两药同时加量”带来的复合风险。代价是：如果真正的 MTD 在对角线方向，算法需要多步才能到达。</p>
+<h3 id="9-4-5-模拟研究">9.4.5 模拟研究</h3>
+<p>原书表 9.1 的设置：</p>
+<ul>
+<li>A 有 5 个剂量，B 有 4 个；$\phi_T=40\%$；最大样本量 60，每队列 3 人；</li>
+<li>单药 MTD 的毒性：A 为 0.4，B 为 0.3；</li>
+<li>$p=(0.08,0.16,0.24,0.32,0.40)$，$q=(0.075,0.15,0.225,0.30)$；</li>
+<li>$c_e=0.8$，$c_d=0.45$；MCMC 预热 100，保留 2,000 个后验样本；每种情形 2,000 次试验。</li>
+</ul>
+<p>表 9.1 的读法：每个情形是一个 $4\times5$ 矩阵，列是 A 的剂量，行是 B 的剂量（从上到下 B4→B1，即 B 剂量由高到低）；每格写“真实毒性概率 / MTD 选中率（%）”。粗体是真实的 MTD 组合；最右列是全部 MTD 组合的选中率之和。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th style="text-align:right">B 剂</th>
+  <th style="text-align:right">A1</th>
+  <th style="text-align:right">A2</th>
+  <th style="text-align:right">A3</th>
+  <th style="text-align:right">A4</th>
+  <th style="text-align:right">A5</th>
+  <th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B4</td>
+  <td style="text-align:right">0.54 / 0.9</td>
+  <td style="text-align:right">0.67 / 0.1</td>
+  <td style="text-align:right">0.75 / 0.0</td>
+  <td style="text-align:right">0.81 / 0.0</td>
+  <td style="text-align:right">0.86 / 0.0</td>
+  <td style="text-align:right">44.0</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B3</td>
+  <td style="text-align:right">0.48 / 10.2</td>
+  <td style="text-align:right">0.59 / 1.7</td>
+  <td style="text-align:right">0.68 / 0.1</td>
+  <td style="text-align:right">0.75 / 0.0</td>
+  <td style="text-align:right">0.81 / 0.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B2</td>
+  <td style="text-align:right"><strong>0.40 / 24.9</strong></td>
+  <td style="text-align:right">0.45 / 11.6</td>
+  <td style="text-align:right">0.59 / 1.7</td>
+  <td style="text-align:right">0.67 / 0.0</td>
+  <td style="text-align:right">0.74 / 0.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B1</td>
+  <td style="text-align:right">0.24 / 3.1</td>
+  <td style="text-align:right"><strong>0.40 / 19.1</strong></td>
+  <td style="text-align:right">0.47 / 6.2</td>
+  <td style="text-align:right">0.56 / 0.3</td>
+  <td style="text-align:right">0.64 / 0.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B4</td>
+  <td style="text-align:right">0.49 / 5.0</td>
+  <td style="text-align:right">0.58 / 1.5</td>
+  <td style="text-align:right">0.68 / 0.0</td>
+  <td style="text-align:right">0.75 / 0.0</td>
+  <td style="text-align:right">0.81 / 0.0</td>
+  <td style="text-align:right">48.0</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B3</td>
+  <td style="text-align:right"><strong>0.40 / 17.6</strong></td>
+  <td style="text-align:right">0.49 / 11.6</td>
+  <td style="text-align:right">0.59 / 1.4</td>
+  <td style="text-align:right">0.68 / 0.1</td>
+  <td style="text-align:right">0.75 / 0.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B2</td>
+  <td style="text-align:right">0.27 / 7.3</td>
+  <td style="text-align:right"><strong>0.40 / 19.2</strong></td>
+  <td style="text-align:right">0.45 / 9.3</td>
+  <td style="text-align:right">0.59 / 1.7</td>
+  <td style="text-align:right">0.67 / 0.1</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B1</td>
+  <td style="text-align:right">0.18 / 0.1</td>
+  <td style="text-align:right">0.29 / 5.1</td>
+  <td style="text-align:right"><strong>0.40 / 11.2</strong></td>
+  <td style="text-align:right">0.47 / 5.0</td>
+  <td style="text-align:right">0.56 / 0.3</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B4</td>
+  <td style="text-align:right">0.31 / 3.8</td>
+  <td style="text-align:right"><strong>0.40 / 11.7</strong></td>
+  <td style="text-align:right">0.50 / 8.5</td>
+  <td style="text-align:right">0.61 / 1.3</td>
+  <td style="text-align:right">0.75 / 0.1</td>
+  <td style="text-align:right">52.2</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B3</td>
+  <td style="text-align:right">0.23 / 0.7</td>
+  <td style="text-align:right">0.34 / 5.9</td>
+  <td style="text-align:right"><strong>0.40 / 12.7</strong></td>
+  <td style="text-align:right">0.53 / 8.0</td>
+  <td style="text-align:right">0.67 / 1.2</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B2</td>
+  <td style="text-align:right">0.16 / 0.0</td>
+  <td style="text-align:right">0.25 / 0.7</td>
+  <td style="text-align:right">0.34 / 3.5</td>
+  <td style="text-align:right"><strong>0.40 / 12.0</strong></td>
+  <td style="text-align:right">0.52 / 10.3</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B1</td>
+  <td style="text-align:right">0.09 / 0.0</td>
+  <td style="text-align:right">0.16 / 0.0</td>
+  <td style="text-align:right">0.18 / 0.3</td>
+  <td style="text-align:right">0.22 / 3.5</td>
+  <td style="text-align:right"><strong>0.40 / 15.8</strong></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B4</td>
+  <td style="text-align:right"><strong>0.40 / 10.2</strong></td>
+  <td style="text-align:right">0.52 / 8.7</td>
+  <td style="text-align:right">0.72 / 0.9</td>
+  <td style="text-align:right">0.75 / 0.0</td>
+  <td style="text-align:right">0.84 / 0.0</td>
+  <td style="text-align:right">52.5</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B3</td>
+  <td style="text-align:right">0.29 / 5.3</td>
+  <td style="text-align:right"><strong>0.40 / 16.7</strong></td>
+  <td style="text-align:right">0.51 / 5.9</td>
+  <td style="text-align:right">0.60 / 0.5</td>
+  <td style="text-align:right">0.68 / 0.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B2</td>
+  <td style="text-align:right">0.20 / 0.4</td>
+  <td style="text-align:right">0.31 / 4.7</td>
+  <td style="text-align:right"><strong>0.40 / 14.1</strong></td>
+  <td style="text-align:right">0.50 / 8.3</td>
+  <td style="text-align:right">0.59 / 1.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B1</td>
+  <td style="text-align:right">0.12 / 0.1</td>
+  <td style="text-align:right">0.21 / 0.2</td>
+  <td style="text-align:right">0.30 / 5.8</td>
+  <td style="text-align:right"><strong>0.40 / 11.5</strong></td>
+  <td style="text-align:right">0.47 / 5.3</td>
+  <td style="text-align:right"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结果要点</strong>（作者观点）：</p>
+<ul>
+<li>在四种情形中，MTD 组合的选中率都是所有组合中最高的；总计 44.0%–52.5%，即“约 50% 的机会识别出一个真实 MTD 组合”。</li>
+<li>大多数患者被分配到 MTD 或邻近组合；这说明算法没有把患者长期困在低剂量或高剂量。</li>
+<li>情形 1 有两个 MTD，分别选中 24.9% 与 19.1%；情形 3 有四个 MTD，选中率分散在 11.7%–15.8%。<strong>多个 MTD 时，“合计 52.2%”不等于“某一个组合 52.2%”</strong>。</li>
+<li>原书还强调：若只试验一种药，式 (9.3) 退化为单药 CRM；这是 Copula 型设计相对于“专用联合模型”的一个优点。</li>
+</ul>
+<p><strong>教学补充</strong>：表中“真实毒性概率”是模拟设定的真值，不是估计值；选中率是 2,000 次试验的频率。合计列是各情形粗体格子之和，可用 R 逐格相加复算（见复现记录）。不要把“合计 44%”误读为“某个 MTD 44%”。</p>
+<hr />
+<h2 id="9-5-潜在列联表途径">9.5 潜在列联表途径</h2>
+<h3 id="9-5-1-双变量二元结局">9.5.1 双变量二元结局</h3>
+<p>如果两药的 DLT 可以明确区分，就能为每个组合构造一个 $2\times2$ 表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th style="text-align:right">$Y=0$</th>
+  <th style="text-align:right">$Y=1$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$X=0$</td>
+  <td style="text-align:right">$\pi_{jk(00)}$</td>
+  <td style="text-align:right">$\pi_{jk(01)}$</td>
+</tr>
+<tr>
+  <td>$X=1$</td>
+  <td style="text-align:right">$\pi_{jk(10)}$</td>
+  <td style="text-align:right">$\pi_{jk(11)}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 $X=1$ 表示“观察到由药物 A 引起的 DLT”，$Y=1$ 表示“由药物 B 引起的 DLT”。边际为</p>
+<div class="formula">\[
+\Pr(X=1)=p_j^\alpha,\qquad \Pr(Y=1)=q_k^\beta.
+\]</div>
+<p>Gumbel 型联合概率（Murtaugh and Fisher, 1990）：</p>
+<div class="formula">\[
+\begin{aligned}
+\pi_{jk(xy)}
+={}&amp;p_j^{\alpha x}(1-p_j^\alpha)^{1-x}
+q_k^{\beta y}(1-q_k^\beta)^{1-y} \\
+&amp;+(-1)^{x+y}p_j^\alpha(1-p_j^\alpha)q_k^\beta(1-q_k^\beta)
+\frac{e^\gamma-1}{e^\gamma+1},
+\end{aligned} \tag{9.5}
+\]</div>
+<p>$x,y\in\{0,1\}$。$\gamma=0$ 时交互项消失，退化为独立：$\pi_{jk(xy)}=\Pr(X=x)\Pr(Y=y)$。</p>
+<p>若四种结局都可区分，似然为多项分布：</p>
+<div class="formula">\[
+L(D\mid\alpha,\beta,\gamma)\propto
+\prod_{j=1}^{J}\prod_{k=1}^{K}\prod_{x=0}^{1}\prod_{y=0}^{1}
+\{\pi_{jk(xy)}\}^{n_{jk(xy)}}.
+\]</div>
+<p>但这是<strong>假想情形</strong>：现实中两药引起的 DLT 常常无法区分。</p>
+<h3 id="9-5-2-潜在列联表与二项似然">9.5.2 潜在列联表与二项似然</h3>
+<p>现实中的毒性谱常常重叠：高血压只由 A 引起，血脂升高只由 B 引起，恶心/乏力/呕吐则两药都有。观察到一项重叠 DLT 时，无法判断它来自 A、B 还是两者，也无法拆分比例。</p>
+<p>策略：仍然为每个组合引入潜在 $2\times2$ 表，但把三个不可区分的格子 $\pi_{jk(11)},\pi_{jk(10)},\pi_{jk(01)}$ <strong>合并</strong>成一个“任何毒性”格子：</p>
+<div class="formula">\[
+\Pr(\text{任何毒性})=1-\pi_{jk(00)}.
+\]</div>
+<p>只保留“无毒性”格子的概率 $\pi_{jk(00)}$，观测数据就退化为二项：</p>
+<div class="formula">\[
+L(D\mid\alpha,\beta,\gamma)\propto
+\prod_{j=1}^{J}\prod_{k=1}^{K}
+\{1-\pi_{jk(00)}\}^{n_{jk}-n_{jk(00)}}
+\{\pi_{jk(00)}\}^{n_{jk(00)}}. \tag{9.6}
+\]</div>
+<p>其中 $n_{jk(00)}$ 是 $(A_j,B_k)$ 下未出现任何毒性的人数。直观：患者一旦出现毒性，无论来自谁，都落进合并格；只有完全无毒性的人才落进 $\pi_{jk(00)}$。</p>
+<p>后验仍为</p>
+<div class="formula">\[
+f(\alpha,\beta,\gamma\mid D)\propto L(D\mid\alpha,\beta,\gamma)f(\alpha,\beta,\gamma),
+\]</div>
+<p>用 Gibbs 抽样估计 $1-\pi_{jk(00)}$。剂量探索算法与 9.4.4 相同，只是把 $\pi_{jk}$ 换成 $1-\pi_{jk(00)}$。</p>
+<p><strong>信息损失</strong>：合并后，我们只知道“有没有毒性”，不知道“是谁的毒性”。因此无法估计两药各自的边际贡献，也无法检验“协同毒性”的具体来源；$\gamma$ 只能通过联合概率间接识别。这是为了可观测性付出的代价。</p>
+<h3 id="交互演示-潜在-2-times2-表与合并">交互演示：潜在 $2\times2$ 表与合并</h3>
+<p>下图给定 $p,q,\alpha,\beta,\gamma$，画出四个潜在格子的概率；拖动滑块看“任何毒性”如何随参数变化。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9.3　潜在 $2\times2$ 表与“任何毒性”的合并</p>
+    <p class="viz-sub">模型 (9.5)；$X$ 表示药物 A 引起的 DLT，$Y$ 表示药物 B 引起的 DLT。深色格概率大；读数栏给出 $1-\pi_{00}$。数据为教学计算，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="s9-p">$p$ <output id="s9-p-out">0.30</output></label>
+        <input type="range" id="s9-p" min="0.05" max="0.8" step="0.05" value="0.3">
+      </div>
+      <div class="ctl">
+        <label for="s9-q">$q$ <output id="s9-q-out">0.40</output></label>
+        <input type="range" id="s9-q" min="0.05" max="0.8" step="0.05" value="0.4">
+      </div>
+      <div class="ctl">
+        <label for="s9-g2">$\gamma$ <output id="s9-g2-out">1.0</output></label>
+        <input type="range" id="s9-g2" min="0" max="3" step="0.1" value="1">
+      </div>
+    </div>
+    <div id="fig93"></div>
+    <div class="viz-readout" id="readout93"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:rgba(70,110,170,.75)"></span>联合概率</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig93");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical;
+    var pEl = document.getElementById("s9-p"), pOut = document.getElementById("s9-p-out");
+    var qEl = document.getElementById("s9-q"), qOut = document.getElementById("s9-q-out");
+    var gEl = document.getElementById("s9-g2"), gOut = document.getElementById("s9-g2-out");
+
+    function draw() {
+      var p = +pEl.value, q = +qEl.value, ga = +gEl.value;
+      pOut.textContent = p.toFixed(2);
+      qOut.textContent = q.toFixed(2);
+      gOut.textContent = ga.toFixed(1);
+      var cells = C.gumbelBivariate(p, q, 1, 1, ga);
+      host.innerHTML = "";
+      var chart = new C.Chart(host, {
+        height: 320,
+        xLabel: "X（药物 A 的 DLT）",
+        yLabel: "Y（药物 B 的 DLT）",
+        xDomain: [0, 2],
+        yDomain: [0, 2],
+        xTickValues: [0.5, 1.5],
+        yTickValues: [0.5, 1.5],
+        xFormat: function (v) { return v < 1 ? "X=0" : "X=1"; },
+        yFormat: function (v) { return v < 1 ? "Y=0" : "Y=1"; }
+      });
+      chart.setScales([0, 2], [0, 2]).axes();
+
+      var items = [
+        { x: 0, y: 1, v: cells.p01, lab: "π01" },
+        { x: 1, y: 1, v: cells.p11, lab: "π11" },
+        { x: 0, y: 0, v: cells.p00, lab: "π00" },
+        { x: 1, y: 0, v: cells.p10, lab: "π10" }
+      ];
+      items.forEach(function (it) {
+        chart.rect(it.x, it.y, 1, 1, {
+          color: "rgba(70, 110, 170, " + (0.12 + 0.75 * it.v).toFixed(3) + ")"
+        });
+        chart.label(it.x + 0.5, it.y + 0.62, it.lab, {
+          anchor: "middle", color: it.v > 0.25 ? "#fff" : "var(--ink)"
+        });
+        chart.label(it.x + 0.5, it.y + 0.38, it.v.toFixed(3), {
+          anchor: "middle", color: it.v > 0.25 ? "#fff" : "var(--ink)"
+        });
+      });
+
+      document.getElementById("readout93").textContent =
+        "π00=" + cells.p00.toFixed(3) + "，任何毒性 1−π00=" + cells.any.toFixed(3) +
+        "；π11=" + cells.p11.toFixed(3) + "，π10=" + cells.p10.toFixed(3) +
+        "，π01=" + cells.p01.toFixed(3) + "。γ=" + ga.toFixed(1) +
+        (ga < 0.05 ? "（独立）" : "（相关）") +
+        "。合并三个有毒性格子后，只保留“有无毒性”的信息。";
+    }
+
+    [pEl, qEl, gEl].forEach(function (el) { el.addEventListener("input", draw); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读图要点</strong>：</p>
+<ul>
+<li>$\pi_{00}$ 是“两药都没有引起 DLT”的概率，也是二项似然里唯一保留的格子；$1-\pi_{00}$ 是“至少一种药引起 DLT”。</li>
+<li>$\gamma=0$ 时四格等于边际乘积：$\pi_{00}=(1-p)(1-q)$，任何毒性 $=p+q-pq$；$\gamma&gt;0$ 时，正相关把概率推向“同有/同无”，$\pi_{00}$ 与 $\pi_{11}$ 变大，$\pi_{10}$、$\pi_{01}$ 变小。</li>
+<li>合并后，$\pi_{10}$ 与 $\pi_{01}$ 的差别消失了；这正是“无法归因”的数学表达。若两药的毒性谱完全不同（不重叠），合并会浪费信息；若高度重叠，合并是唯一可观测的选择。</li>
+<li>图中的 $p,q$ 是边际毒性，不是剂量；实际试验要把 $p_j^\alpha$、$q_k^\beta$ 代进去。</li>
+</ul>
+<h3 id="9-5-3-模拟研究">9.5.3 模拟研究</h3>
+<p>原书表 9.2 的设置：两药各 4 个剂量；$\phi_T=30\%$；总样本量 60，每队列 3 人；$p=q=(0.075,0.15,0.225,0.30)$；每种情形 2,000 次试验。</p>
+<p>表 9.2 同样按“真实毒性 / 选中率”排列，列是 A、行是 B（从上到下 B4→B1）；粗体为 MTD 组合：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th style="text-align:right">B 剂</th>
+  <th style="text-align:right">A1</th>
+  <th style="text-align:right">A2</th>
+  <th style="text-align:right">A3</th>
+  <th style="text-align:right">A4</th>
+  <th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B0</td>
+  <td style="text-align:right"><strong>0.30 / 19.9</strong></td>
+  <td style="text-align:right">0.50 / 8.8</td>
+  <td style="text-align:right">0.60 / 0.1</td>
+  <td style="text-align:right">0.70 / 0.0</td>
+  <td style="text-align:right">65.0</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B-1</td>
+  <td style="text-align:right">0.15 / 5.6</td>
+  <td style="text-align:right"><strong>0.30 / 21.5</strong></td>
+  <td style="text-align:right">0.52 / 4.6</td>
+  <td style="text-align:right">0.60 / 0.2</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B-2</td>
+  <td style="text-align:right">0.10 / 0.3</td>
+  <td style="text-align:right">0.20 / 5.3</td>
+  <td style="text-align:right"><strong>0.30 / 13.3</strong></td>
+  <td style="text-align:right">0.55 / 3.7</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">B-3</td>
+  <td style="text-align:right">0.08 / 0.0</td>
+  <td style="text-align:right">0.14 / 0.3</td>
+  <td style="text-align:right">0.19 / 5.7</td>
+  <td style="text-align:right"><strong>0.30 / 10.3</strong></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B0</td>
+  <td style="text-align:right"><strong>0.30 / 20.0</strong></td>
+  <td style="text-align:right">0.50 / 9.4</td>
+  <td style="text-align:right">0.55 / 0.8</td>
+  <td style="text-align:right">0.60 / 0.1</td>
+  <td style="text-align:right">53.0</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B-1</td>
+  <td style="text-align:right">0.12 / 3.9</td>
+  <td style="text-align:right"><strong>0.30 / 19.9</strong></td>
+  <td style="text-align:right">0.50 / 6.2</td>
+  <td style="text-align:right">0.55 / 1.2</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B-2</td>
+  <td style="text-align:right">0.10 / 0.1</td>
+  <td style="text-align:right">0.15 / 3.8</td>
+  <td style="text-align:right"><strong>0.30 / 13.1</strong></td>
+  <td style="text-align:right">0.45 / 9.9</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">B-3</td>
+  <td style="text-align:right">0.08 / 0.0</td>
+  <td style="text-align:right">0.12 / 0.0</td>
+  <td style="text-align:right">0.16 / 2.6</td>
+  <td style="text-align:right">0.18 / 8.6</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B0</td>
+  <td style="text-align:right">0.50 / 2.5</td>
+  <td style="text-align:right">0.55 / 0.3</td>
+  <td style="text-align:right">0.60 / 0.0</td>
+  <td style="text-align:right">0.70 / 0.0</td>
+  <td style="text-align:right">67.7</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B-1</td>
+  <td style="text-align:right"><strong>0.30 / 27.3</strong></td>
+  <td style="text-align:right">0.50 / 7.3</td>
+  <td style="text-align:right">0.55 / 0.2</td>
+  <td style="text-align:right">0.60 / 0.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B-2</td>
+  <td style="text-align:right">0.12 / 5.5</td>
+  <td style="text-align:right"><strong>0.30 / 22.9</strong></td>
+  <td style="text-align:right">0.50 / 6.8</td>
+  <td style="text-align:right">0.55 / 0.2</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">B-3</td>
+  <td style="text-align:right">0.10 / 0.0</td>
+  <td style="text-align:right">0.15 / 5.6</td>
+  <td style="text-align:right"><strong>0.30 / 17.5</strong></td>
+  <td style="text-align:right">0.45 / 2.6</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B0</td>
+  <td style="text-align:right">0.48 / 0.5</td>
+  <td style="text-align:right">0.52 / 0.1</td>
+  <td style="text-align:right">0.55 / 0.0</td>
+  <td style="text-align:right">0.58 / 0.0</td>
+  <td style="text-align:right">49.8</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B-1</td>
+  <td style="text-align:right">0.42 / 7.9</td>
+  <td style="text-align:right">0.45 / 1.0</td>
+  <td style="text-align:right">0.50 / 0.2</td>
+  <td style="text-align:right">0.52 / 0.0</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B-2</td>
+  <td style="text-align:right"><strong>0.30 / 27.1</strong></td>
+  <td style="text-align:right">0.40 / 8.1</td>
+  <td style="text-align:right">0.48 / 1.2</td>
+  <td style="text-align:right">0.50 / 0.1</td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">B-3</td>
+  <td style="text-align:right">0.15 / 4.7</td>
+  <td style="text-align:right"><strong>0.30 / 22.7</strong></td>
+  <td style="text-align:right">0.40 / 7.3</td>
+  <td style="text-align:right">0.45 / 0.6</td>
+  <td style="text-align:right"></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结果要点</strong>：</p>
+<ul>
+<li>情形 1 有四个 MTD，选中率 19.9%、21.5%、13.3%、10.3%，合计 65.0%；情形 3 有三个 MTD，合计 67.7%；情形 2、4 分别 53.0%、49.8%。</li>
+<li>在所有情形中，MTD 组合的选中率都高于非 MTD 组合；这说明“合并格子 + 二项似然”虽然丢了归因信息，仍足以把剂量推向正确区域。</li>
+<li>情形 4 的 MTD 在 B2/B1 两行，算法仍能分别识别（27.1% 与 22.7%），说明它没有被高剂量 B 的毒性吓退，仍能下探到低 B 的 MTD。</li>
+</ul>
+<h3 id="9-5-4-与-copula-型设计的比较">9.5.4 与 Copula 型设计的比较</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>Copula 型 (9.3)</th>
+  <th>潜在 $2\times2$ 表 (9.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>观察结局</td>
+  <td>单个 DLT（有/无）</td>
+  <td>单个 DLT（有/无）</td>
+</tr>
+<tr>
+  <td>潜变量</td>
+  <td>无；直接对 $\pi_{jk}$ 建模</td>
+  <td>有；$(X,Y)$ 双变量，但不可完全观测</td>
+</tr>
+<tr>
+  <td>交互参数</td>
+  <td>$\gamma$ 直接进入联合概率</td>
+  <td>$\gamma$ 通过 $2\times2$ 表关联</td>
+</tr>
+<tr>
+  <td>似然</td>
+  <td>二项</td>
+  <td>合并后也是二项</td>
+</tr>
+<tr>
+  <td>信息</td>
+  <td>单药边际 + 交互</td>
+  <td>单药边际 + 相关结构 + 合并</td>
+</tr>
+<tr>
+  <td>优点</td>
+  <td>简洁，退化为 CRM</td>
+  <td>显式建模相关，能容纳重叠毒性</td>
+</tr>
+<tr>
+  <td>局限</td>
+  <td>不是真 Copula；$\gamma$ 解释依赖参数化</td>
+  <td>无法归因；$\pi_{10}/\pi_{01}$ 不可识别</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-6-ⅰ-ⅱ-期药物联合试验">9.6 Ⅰ/Ⅱ 期药物联合试验</h2>
+<h3 id="9-6-1-动机与示例">9.6.1 动机与示例</h3>
+<p>联合试验的 Ⅰ 期常会找到多个毒性相近的 MTD（等值线）。如果只把其中一个推进 Ⅱ 期，可能错过更有效的组合；如果分别做 Ⅰ 期和 Ⅱ 期，又要重复招募、延长周期。无缝设计把两个阶段接起来：Ⅰ 期找“容许剂量集”，Ⅱ 期在容许集内比较疗效。</p>
+<p><strong>示例 9.2（原书）</strong>：地西他滨 + 聚乙二醇干扰素 Alfa-2b 治疗恶性黑色素瘤。两药单药 MTD 已知；本试验在各自 MTD 以下选地西他滨 2 个剂量、干扰素 3 个剂量，共 6 个组合；治疗 3 个周期共 12 周，应答包括疾病稳定、部分缓解、完全缓解。目标是找到“最有效且安全”的剂量组合。</p>
+<h3 id="9-6-2-无缝设计">9.6.2 无缝设计</h3>
+<p><strong>Ⅰ 期</strong>：用 9.4 节的 Copula 型设计。设 $\phi_T$ 为毒性上限，$c_e,c_d$ 为递增/递减截点，$c_a$ 为容许性截点。</p>
+<ol>
+<li>第一队列从最低组合 $(A_1,B_1)$ 开始。</li>
+<li>当前组合 $(A_j,B_k)$，累积数据 $D$：<ul>
+<li>若 $\Pr(\pi_{jk}&lt;\phi_T\mid D)&gt;c_e$，递增到相邻的、毒性高于当前且最接近 $\phi_T$ 的组合；</li>
+<li>若 $\Pr(\pi_{jk}&lt;\phi_T\mid D)&lt;c_d$，递减到相邻的、毒性低于当前且最接近 $\phi_T$ 的组合；</li>
+<li>否则留在原组合。</li>
+</ul>
+</li>
+<li>达到 Ⅰ 期样本量 $n_1$ 后，所有满足 $\Pr(\pi_{jk}&lt;\phi_T\mid D)&gt;c_a$ 的组合进入<strong>容许集</strong>，并行转入 Ⅱ 期。</li>
+</ol>
+<p>注意 Ⅰ 期的递增/递减用的是 $\Pr(\pi&lt;\phi_T)$ 而不是 $\Pr(\pi&gt;\phi_T)$：概率高说明“低于上限”的证据强，可以升；概率低说明可能已接近/超过上限，应该降。</p>
+<p><strong>Ⅱ 期</strong>：设 $m$ 个容许组合，应答率 $\theta_i$。贝叶斯分层模型：</p>
+<div class="formula">\[
+y_i\mid\theta_i\sim\mathrm{Bin}(n_i,\theta_i),\qquad
+\theta_i\mid\alpha,\beta\sim\mathrm{Beta}(\alpha,\beta),\qquad
+\alpha,\beta\sim\mathrm{Ga}(\xi,\xi),
+\]</div>
+<p>其中 $\xi$ 取小值（如 0.01）以得到近似非信息先验。用移动参考自适应随机化（第 7 讲）在 $m$ 个组之间分配患者，持续更新 $\theta_i$ 的后验。</p>
+<p><strong>停止规则</strong>（对每个组 $i$）：</p>
+<ul>
+<li>安全性停止：$\Pr(\pi_i&lt;\phi_T\mid D)&lt;c_a$；</li>
+<li>无效性停止：$\Pr(\theta_i&gt;\phi_E\mid D)&lt;c_f$。</li>
+</ul>
+<p>任一满足即终止该组。达到 Ⅱ 期样本量 $n_2$ 后，选应答率最高的组合为最佳剂量。</p>
+<h3 id="9-6-3-模拟研究">9.6.3 模拟研究</h3>
+<p>原书设置：最大样本量 80，$n_1=20$，$n_2=60$；$\phi_T=0.33$，$\phi_E=0.2$；$c_e=0.8$，$c_d=0.45$，$c_a=0.45$，$c_f=0.1$；每观察一名患者就更新决策；1,000 次试验，MCMC 预热 100、保留 2,000 个样本。</p>
+<p>表 9.3 的四种情形（A 有 3 剂，B 有 2 剂）中，目标组合是“容许且疗效率最高”的组合。下表只摘目标组合的选中率与患者份额（完整 6 个组合的毒性/疗效见原书表 9.3）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>目标组合</th>
+  <th style="text-align:right">选中率</th>
+  <th style="text-align:right">目标组合患者数</th>
+  <th style="text-align:right">患者份额（n=80）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>A2 + B2</td>
+  <td style="text-align:right">44.5%</td>
+  <td style="text-align:right">21.2</td>
+  <td style="text-align:right">26.5%</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>A3 + B2</td>
+  <td style="text-align:right">67.1%</td>
+  <td style="text-align:right">31.3</td>
+  <td style="text-align:right">39.1%</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>A2 + B1</td>
+  <td style="text-align:right">46.2%</td>
+  <td style="text-align:right">22.3</td>
+  <td style="text-align:right">27.9%</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>A2+B2 与 A3+B1</td>
+  <td style="text-align:right">41.8% + 29.8% = 71.6%</td>
+  <td style="text-align:right">20.3 + 15.0 = 35.3</td>
+  <td style="text-align:right">44.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结果要点</strong>：</p>
+<ul>
+<li>情形 2 的目标组合是两药最高剂量，选中率接近 70%，几乎一半患者在该组合治疗；说明 Ⅰ 期没有因为“最高剂量”而过度保守。</li>
+<li>情形 1、3 的目标组合选中率 44.5%、46.2%，患者份额约 27%；其余患者分布在邻近组合，符合“等值线附近多个组合都合理”的预期。</li>
+<li>情形 4 有两个目标组合，合计 71.6%，说明设计能把多个有效组合都保留下来，而不是强行选一个。</li>
+<li>表 9.4 报告：多数情形下，容许剂量的选中比例高于 90%，Ⅰ 期结束时容许剂量的平均数量 $\bar m$ 为 4.9、5.9、4.2、5.3（四种情形），接近真实容许数。$\bar m$ 略高于真值，说明 Ⅰ 期的容许集偏“宽”，这是为了避免漏掉有效组合而付出的代价。</li>
+</ul>
+<h3 id="9-6-4-设计要点">9.6.4 设计要点</h3>
+<ul>
+<li><strong>容许性不是 MTD</strong>：容许集是“毒性低于上限”的组合集合，可能包含多个剂量；Ⅱ 期再按疗效区分。</li>
+<li><strong>两层停止规则</strong>：安全性看毒性后验，无效性看疗效后验；两者可以先后触发，也可以同时触发。</li>
+<li><strong>样本量分配</strong>：Ⅰ 期 20 人、Ⅱ 期 60 人只是原书模拟的设置；实际试验要根据组合数、预期效应与伦理约束调整。</li>
+<li><strong>无缝的代价</strong>：Ⅱ 期的自适应随机化依赖 Ⅰ 期的后验；若 Ⅰ 期模型错，误差会带入 Ⅱ 期。设计时要预设模型诊断与敏感性分析。</li>
+<li><strong>监管沟通</strong>：无缝设计容易引入操作偏倚（研究者知道中期结果），需要独立统计团队、预设分析计划与盲态保持措施。</li>
+</ul>
+<hr />
+<h2 id="9-7-小结">9.7 小结</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>核心思想</th>
+  <th>利用的信息</th>
+  <th>优点</th>
+  <th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>序贯子试验</td>
+  <td>先中剂量，再用 MTD 截断低/高剂量</td>
+  <td>行/列单调 + 子试验间偏序</td>
+  <td>简单，可接任何单药方法</td>
+  <td>仍做 $K$ 个子试验；依赖行内单调</td>
+</tr>
+<tr>
+  <td>Copula 型</td>
+  <td>用 (9.3) 直接建模联合毒性</td>
+  <td>单药边际 + 交互</td>
+  <td>简洁，退化为 CRM；可全空间分配</td>
+  <td>不是真 Copula；对先验/骨架敏感</td>
+</tr>
+<tr>
+  <td>潜在 $2\times2$ 表</td>
+  <td>双变量潜表，合并不可区分格</td>
+  <td>单药边际 + 相关</td>
+  <td>显式容纳重叠毒性</td>
+  <td>无法归因；二项似然信息有限</td>
+</tr>
+<tr>
+  <td>Ⅰ/Ⅱ 无缝</td>
+  <td>Ⅰ 期找容许集，Ⅱ 期比疗效</td>
+  <td>毒性 + 疗效</td>
+  <td>避免重复招募；保留多个候选</td>
+  <td>复杂；模型误差跨阶段传播</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>作者观点</strong>：原书认为，若目标是找“一个” MTD 组合，序贯方案最直接；若要在整个组合空间自由分配、并利用单药信息，Copula 型更合适；若毒性重叠严重、需要显式建模相关，潜在表更自然；若同时关心疗效，Ⅰ/Ⅱ 无缝设计更符合临床问题。</p>
+<p><strong>教学补充</strong>：四条路线不是互斥的。实际试验可以先用序贯方案缩小空间，再用 Copula 型在候选区域内精细搜索；也可以在 Ⅰ 期用潜在表，Ⅱ 期用无缝设计。选择的关键不是“哪个方法最新”，而是“哪个假设最符合当前数据与临床约束”。</p>
+<hr />
+<h2 id="案例-6-3-序贯设计的一次完整推演">案例：6×3 序贯设计的一次完整推演</h2>
+<p>这个案例把 9.3 节的截断规则走一遍。数据是<strong>教学构造，非原书数据</strong>；设定来自原书图 9.4 的 $J=6$、$K=3$ 例子。</p>
+<p><strong>设定</strong>：药物 A 有 6 个剂量，B 有 3 个；目标 $\phi_T=0.30$；每个组合计划 1 个 3 人队列；子试验内用 3+3。</p>
+<p><strong>第一步：中剂量子试验</strong> $A_{(1\to6)}B_2$。假设 3+3 在 $(A_3,B_2)$ 停止并判定它为 MTD。记录 $j_2^*=3$。</p>
+<p><strong>第二步：截断</strong>：</p>
+<ul>
+<li>低剂量子试验 $B_1$：由单调性，A 的 MTD 不会低于 $A_3$，所以只需搜索 $A_3,A_4,A_5,A_6$（4 个组合）。</li>
+<li>高剂量子试验 $B_3$：A 的 MTD 不会高于 $A_3$，所以只需搜索 $A_1,A_2,A_3$（3 个组合）。</li>
+</ul>
+<p><strong>第三步：并行执行</strong>低剂量与高剂量子试验。假设低剂量在 $(A_4,B_1)$ 找到 MTD，高剂量在 $(A_2,B_3)$ 找到 MTD。三个 MTD 为 $(A_4,B_1)$、$(A_3,B_2)$、$(A_2,B_3)$。</p>
+<p><strong>第四步：选一个</strong>（若目标是一个组合）：比较三者的估计毒性概率，选最接近 0.30 的那个。若目标是全部 MTD，则三个都保留。</p>
+<p><strong>搜索空间与样本量</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>子试验</th>
+  <th>A 的范围</th>
+  <th style="text-align:right">组合数</th>
+  <th style="text-align:right">3 人队列上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>中</td>
+  <td>$B_2$</td>
+  <td>A1–A6</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">18</td>
+</tr>
+<tr>
+  <td>低</td>
+  <td>$B_1$</td>
+  <td>A3–A6</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">12</td>
+</tr>
+<tr>
+  <td>高</td>
+  <td>$B_3$</td>
+  <td>A1–A3</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">9</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td></td>
+  <td></td>
+  <td style="text-align:right"><strong>13</strong></td>
+  <td style="text-align:right"><strong>39</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>对照“独立平行”做法：三个子试验都从 A1 到 A6，共 18 个组合、54 人。序贯方案节省 5 个组合、15 人（上限）；若 3+3 在子试验内提前停止，实际节省更多。</p>
+<p><strong>这个案例的启示</strong>：</p>
+<ul>
+<li>截断的方向由“中剂量 MTD 的位置”决定：MTD 偏左，高剂量子试验被砍得多；MTD 偏右，低剂量子试验被砍得多。总组合数始终是 $6+4+3=13$，与 $j_2^*$ 无关（只要 $1\le j_2^*\le6$）。</li>
+<li>截断只用了“行内单调”，没有用“行间”信息；如果 B1 行的毒性不随 A 单调，$A_3$ 以下的组合可能仍有 MTD，截断就会漏掉。</li>
+<li>3+3 在子试验内的停止规则会进一步影响样本量；表中的 39 人是“每个组合都试满一个队列”的上限，不是期望值。</li>
+<li>若中剂量子试验没有 MTD（全部过毒），只做低剂量子试验；这时高剂量子试验被完全跳过，因为“中剂量都过毒”意味着更高 B 剂量更不可能安全。</li>
+</ul>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 9.1　Loewe 交互指数</div>
+<p>设 $D_A=120$，$D_B=40$，联合剂量 $(d_A,d_B)=(60,10)$。计算 $\tau$ 与 $\rho$，判断协同/相加/拮抗；再对 $(d_A,d_B)=(80,15)$ 重复一次。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$\rho=D_A/D_B=3$。</p>
+<p>(60,10)：$\tau=60/120+10/40=0.5+0.25=0.75&lt;1$，协同。</p>
+<p>(80,15)：$\tau=80/120+15/40=0.6667+0.375=1.0417&gt;1$，拮抗。</p>
+<p>注意 $\tau$ 不是“联合剂量/单药剂量”的简单比值，而是按相对效价加权的和；$\rho$ 把 B 的剂量换算成 A 的等效剂量。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.2　偏序能推出什么</div>
+<p>已知 $(A_2,B_3)$ 比 $(A_2,B_2)$ 毒，$(A_3,B_2)$ 比 $(A_2,B_2)$ 毒。能否判断 $(A_2,B_3)$ 与 $(A_3,B_2)$ 谁更毒？还需要什么信息？</p>
+<details><summary>展开答案</summary>
+<p>不能。两条单调性都只与 $(A_2,B_2)$ 比较，没有给出对角方向的关系。要判断 $(A_2,B_3)$ 与 $(A_3,B_2)$，需要额外的模型假设（如可加性、交互项符号）或直接试验数据。</p>
+<p>这正是联合试验的核心困难：偏序只给出“同一行/列”的比较，跨行跨列的顺序未知。任何“看到当前组合可耐受就同时升两药”的规则，都在偷偷假设对角方向也单调。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.3　序贯设计的截断</div>
+<p>$J=6$，$K=3$，中剂量子试验 $B_2$ 的 MTD 为 $A_4B_2$。写出低剂量与高剂量子试验的搜索范围，计算总组合数与相对完整网格的节省。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>低剂量 $B_1$：A 的 MTD 不低于 $A_4$，搜索 $A_4$–$A_6$，共 3 个。</p>
+<p>高剂量 $B_3$：A 的 MTD 不高于 $A_4$，搜索 $A_1$–$A_4$，共 4 个。</p>
+<p>加中剂量 6 个，总 $6+3+4=13$ 个；完整网格 18 个，节省 5 个（27.8%）。若每组合 3 人，上限 54→39 人。</p>
+<p>与 $j_2^*=3$ 的例子相比，低剂量少了 1 个、高剂量多了 1 个，总数仍是 13：因为 $ (7-j)+j=7$ 恒为 7。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.4　验证 Clayton 模型的三条条件</div>
+<p>对式 (9.3)，分别证明 $p_j^\alpha=0$、$q_k^\beta=0$、$p_j^\alpha\to1$ 三种边界。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(1) $p_j^\alpha=q_k^\beta=0$：$(1-0)^{-\gamma}=1$，括号内 $1+1-1=1$，$\pi=1-1^{-1/\gamma}=0$。</p>
+<p>(2) $p_j^\alpha=0$：括号内 $1+(1-q_k^\beta)^{-\gamma}-1=(1-q_k^\beta)^{-\gamma}$，取 $-1/\gamma$ 次方得 $1-q_k^\beta$，所以 $\pi=q_k^\beta$。对称地，$q_k^\beta=0$ 时 $\pi=p_j^\alpha$。</p>
+<p>(3) $p_j^\alpha\to1$：$(1-p_j^\alpha)^{-\gamma}\to\infty$，括号内趋于 $\infty$，$\pi\to1$。$q_k^\beta\to1$ 同理。</p>
+<p>这三条保证模型在“无药、单药、满毒”边界上合理；它们不保证中间区域一定单调，也不保证 $\gamma$ 的方向与临床“协同”一致。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.5　算一个联合毒性</div>
+<p>取 $p=0.2$，$q=0.3$，$\alpha=2$，$\beta=1$，$\gamma=1$。用式 (9.3) 计算 $\pi_{jk}$；再算 $\gamma=0$ 的独立情形，比较两者。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$p^\alpha=0.04$，$q^\beta=0.3$。$\gamma=1$ 时：</p>
+
+<div class="formula">\[
+\pi=1-\{(1-0.04)^{-1}+(1-0.3)^{-1}-1\}^{-1}
+=1-\{1.0417+1.4286-1\}^{-1}
+=1-1.4702^{-1}=0.3198.
+\]</div>
+<p>$\gamma=0$ 时：$\pi=1-(1-0.04)(1-0.3)=1-0.672=0.328$。</p>
+<p>$\gamma=1$ 的联合毒性略低（0.3198 vs 0.328），说明在这个参数下正相关把毒性概率略微压低；差异不大，因为 $p,q$ 都较小。若 $p,q$ 较大，$\gamma$ 的影响会更明显。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.6　为什么 (9.3) 不是 Copula</div>
+<p>真正的 Copula 需要什么？联合试验缺少哪个要素？如果强行把 (9.3) 当 Copula，会误导什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>Copula 是一个定义在 $[0,1]^2$ 上的联合分布函数，给定两个边际分布后，用 Copula 把它们“粘”起来。联合试验只观察一个 DLT 结局 $Y$，没有“药物 A 的毒性”和“药物 B 的毒性”两个可观测变量，因此不存在需要联结的两个边际。</p>
+<p>式 (9.3) 只是借用了 Clayton 生存 Copula 的公式，把 $1-p_j^\alpha$ 与 $1-q_k^\beta$ 当作“生存概率”组合起来；它给出的是一个标量 $\pi_{jk}$，不是双变量分布。强行当 Copula 会误导：(1) 以为可以从中提取两药各自的毒性边际；(2) 以为 $\gamma$ 有 Copula 相依参数的通常解释；(3) 以为可以计算联合/条件概率。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.7　写似然与后验</div>
+<p>设 $J=2$，$K=2$，观测为 $y_{11}=1,n_{11}=3$；$y_{12}=0,n_{12}=3$；$y_{21}=2,n_{21}=3$；$y_{22}=1,n_{22}=3$。写出似然与对数后验（忽略常数）。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>似然：</p>
+
+<div class="formula">\[
+L\propto \pi_{11}^1(1-\pi_{11})^2
+\pi_{12}^0(1-\pi_{12})^3
+\pi_{21}^2(1-\pi_{21})^1
+\pi_{22}^1(1-\pi_{22})^2.
+\]</div>
+<p>对数后验：</p>
+
+<div class="formula">\[
+\log f(\alpha,\beta,\gamma\mid D)
+=\log L+\log f(\alpha,\beta,\gamma)+\text{const}.
+\]</div>
+<p>其中 $\pi_{jk}$ 由 (9.3) 给出，$f$ 取 $\mathrm{Ga}(2,2)$、$\mathrm{Ga}(2,2)$、$\mathrm{Ga}(0.1,0.1)$ 的乘积。注意 $y_{12}=0$ 的项是 $(1-\pi_{12})^3$，不能漏掉。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.8　先验为什么不同</div>
+<p>原书取 $\alpha,\beta\sim\mathrm{Ga}(2,2)$，$\gamma\sim\mathrm{Ga}(0.1,0.1)$。这两个先验的均值、方差各是多少？为什么对 $\gamma$ 用更 vague 的先验？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>$\mathrm{Ga}(2,2)$：均值 $2/2=1$，方差 $2/2^2=0.5$。</p>
+<p>$\mathrm{Ga}(0.1,0.1)$：均值 $0.1/0.1=1$，方差 $0.1/0.1^2=10$。方差大得多，且在 0 附近密度很高、尾部很厚。</p>
+<p>单药试验已经提供了 $p_j,q_k$ 的信息，$\alpha,\beta$ 的“单药曲线陡峭度”相对可估，所以用信息性先验；交互 $\gamma$ 的信息少，应该让数据主导，避免强先验把结论拉向某个方向。但 $\mathrm{Ga}(0.1,0.1)$ 并不是“无信息”：它强烈倾向于 0 附近，若真实交互很强，后验可能被拉低。实际应用应做先验敏感性分析。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.9　剂量决策</div>
+<p>当前组合的后验满足 $\Pr(\pi_{jk}&lt;\phi_T\mid D)=0.20$，$\Pr(\pi_{jk}&gt;\phi_T\mid D)=0.75$。取 $c_e=0.8$，$c_d=0.45$。应该递增、递减还是留在原地？若两个概率改为 $0.60$ 与 $0.40$ 呢？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>第一组：$0.20&lt;0.8$，不满足递增；$0.75&gt;0.45$，满足递减 → <strong>递减</strong>。</p>
+<p>第二组：$0.60&lt;0.8$，不递增；$0.40&lt;0.45$，不递减 → <strong>留在原地</strong>。</p>
+<p>这就是“证据不足时不乱动”的规则。注意两个概率近似互补：$0.20+0.75=0.95$，剩下的 0.05 是 $\pi=\phi_T$ 或数值误差；$0.60+0.40=1$。若两个条件同时满足（在 $c_e+c_d&gt;1$ 时不会发生），算法需要额外的优先级规则。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.10　潜在 2×2 表</div>
+<p>取 $p=0.3$，$q=0.4$，$\alpha=\beta=1$，$\gamma=0$。写出四个格子的概率、任何毒性概率，并与 $\gamma=1$ 的结果比较。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>独立时：$\pi_{11}=0.3\times0.4=0.12$，$\pi_{10}=0.3\times0.6=0.18$，$\pi_{01}=0.7\times0.4=0.28$，$\pi_{00}=0.7\times0.6=0.42$；任何毒性 $=1-0.42=0.58$。</p>
+<p>$\gamma=1$ 时（Gumbel 型）：$\delta=(e-1)/(e+1)=0.4621$；交互项 $=0.3\times0.7\times0.4\times0.6\times0.4621=0.0233$。于是 $\pi_{11}=0.1433$，$\pi_{10}=0.1567$，$\pi_{01}=0.2567$，$\pi_{00}=0.4433$；任何毒性 $=0.5567$。正相关把概率推向“同有/同无”，任何毒性略降。</p>
+<p>合并后，二项似然只用到 $\pi_{00}$；$\pi_{10}$ 与 $\pi_{01}$ 的差别消失，这正是“无法归因”的代价。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.11　重叠毒性能不能拆</div>
+<p>两药都会引起恶心，联合试验中观察到 3/10 例恶心。能否判断其中多少例由 A 引起、多少例由 B 引起？潜在表方法如何处理？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>不能。一次恶心事件可能由 A、B 或两者共同引起，没有额外的生物学标记就无法归因；3/10 只是“任何毒性”的边际。</p>
+<p>潜在表方法把这三种不可区分的情况合并成一个格子，只估计 $\pi_{00}$（无毒性）与 $1-\pi_{00}$（任何毒性），用二项似然。它保留了“相关结构”的参数 $\gamma$，但不试图恢复 $\pi_{10}$ 与 $\pi_{01}$ 的可识别性。若确实需要归因，必须设计额外的标记或单药对照，不能靠统计模型“猜”。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.12　Ⅰ/Ⅱ 期停止规则</div>
+<p>某容许组合的毒性后验满足 $\Pr(\pi_i&lt;0.33\mid D)=0.50$，疗效后验满足 $\Pr(\theta_i&gt;0.20\mid D)=0.05$。取 $c_a=0.45$，$c_f=0.10$。该组是否继续？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>安全性：$0.50&gt;0.45$，不触发安全性停止（注意安全性停止是“小于 $c_a$”）。</p>
+<p>无效性：$0.05&lt;0.10$，触发无效性停止 → <strong>终止该组</strong>。</p>
+<p>这说明两类停止规则独立判断：毒性上仍可接受，但疗效证据太弱，继续入组不符合伦理。若两个条件都不触发，则继续随机化。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>药物联合试验</td>
+  <td>drug-combination trial</td>
+  <td>同时评价两种或更多药物</td>
+</tr>
+<tr>
+  <td>联合治疗</td>
+  <td>combination therapy</td>
+  <td>多药/多干预同时使用</td>
+</tr>
+<tr>
+  <td>协同</td>
+  <td>synergy</td>
+  <td>联合效应大于相加预期</td>
+</tr>
+<tr>
+  <td>拮抗</td>
+  <td>antagonism</td>
+  <td>联合效应小于相加预期</td>
+</tr>
+<tr>
+  <td>相加</td>
+  <td>additivity</td>
+  <td>联合效应等于相加预期</td>
+</tr>
+<tr>
+  <td>交互指数</td>
+  <td>interaction index</td>
+  <td>Loewe 的 $\tau$</td>
+</tr>
+<tr>
+  <td>相对效价</td>
+  <td>relative potency</td>
+  <td>$\rho=D_A/D_B$</td>
+</tr>
+<tr>
+  <td>剂量组合</td>
+  <td>dose combination / dose pair</td>
+  <td>$(A_j,B_k)$</td>
+</tr>
+<tr>
+  <td>简单序</td>
+  <td>simple order</td>
+  <td>同一行/列内的单调顺序</td>
+</tr>
+<tr>
+  <td>偏序</td>
+  <td>partial order</td>
+  <td>只在部分方向上已知的顺序</td>
+</tr>
+<tr>
+  <td>MTD 等值线</td>
+  <td>MTD equivalence contour</td>
+  <td>满足 $\pi=\phi_T$ 的曲线</td>
+</tr>
+<tr>
+  <td>容许剂量</td>
+  <td>admissible dose</td>
+  <td>毒性低于上限、可进入下一阶段</td>
+</tr>
+<tr>
+  <td>序贯设计</td>
+  <td>sequential design</td>
+  <td>先中剂量、再截断低/高剂量</td>
+</tr>
+<tr>
+  <td>子试验</td>
+  <td>subtrial</td>
+  <td>固定一种药、沿另一种药搜索</td>
+</tr>
+<tr>
+  <td>截断边界</td>
+  <td>truncation boundary</td>
+  <td>用已得 MTD 收缩搜索范围</td>
+</tr>
+<tr>
+  <td>Copula 型模型</td>
+  <td>copula-type model</td>
+  <td>借用 Copula 结构的联合毒性模型</td>
+</tr>
+<tr>
+  <td>Clayton 模型</td>
+  <td>Clayton model</td>
+  <td>一种生存 Copula</td>
+</tr>
+<tr>
+  <td>Gumbel 模型</td>
+  <td>Gumbel model</td>
+  <td>另一种 Copula/双变量模型</td>
+</tr>
+<tr>
+  <td>幂参数</td>
+  <td>power parameter</td>
+  <td>$\alpha,\beta$</td>
+</tr>
+<tr>
+  <td>联合毒性概率</td>
+  <td>joint toxicity probability</td>
+  <td>$\pi_{jk}$</td>
+</tr>
+<tr>
+  <td>潜在列联表</td>
+  <td>latent contingency table</td>
+  <td>不可完全观测的 $2\times2$ 表</td>
+</tr>
+<tr>
+  <td>双变量二元结局</td>
+  <td>bivariate binary outcome</td>
+  <td>$(X,Y)$</td>
+</tr>
+<tr>
+  <td>合并格子</td>
+  <td>collapsed cell</td>
+  <td>把三个有毒性格子并成一个</td>
+</tr>
+<tr>
+  <td>二项似然</td>
+  <td>binomial likelihood</td>
+  <td>只用“有无毒性”</td>
+</tr>
+<tr>
+  <td>多项似然</td>
+  <td>multinomial likelihood</td>
+  <td>四格可区分时使用</td>
+</tr>
+<tr>
+  <td>归因</td>
+  <td>attribution</td>
+  <td>判断毒性来自哪种药</td>
+</tr>
+<tr>
+  <td>Ⅰ/Ⅱ 期无缝设计</td>
+  <td>seamless phase I/II design</td>
+  <td>两阶段连续进行</td>
+</tr>
+<tr>
+  <td>移动参考自适应随机化</td>
+  <td>moving-reference adaptive randomization</td>
+  <td>Ⅱ 期的分配方法</td>
+</tr>
+<tr>
+  <td>安全性停止</td>
+  <td>safety stopping</td>
+  <td>毒性后验触发</td>
+</tr>
+<tr>
+  <td>无效性停止</td>
+  <td>futility stopping</td>
+  <td>疗效后验触发</td>
+</tr>
+<tr>
+  <td>治疗窗</td>
+  <td>therapeutic window</td>
+  <td>$[\phi_E,\phi_T]$</td>
+</tr>
+<tr>
+  <td>运行特性</td>
+  <td>operating characteristics</td>
+  <td>选中率、患者分配等</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把偏序当全序。</strong> 看到 $(A_2,B_2)$ 可耐受就同时升两药，等于假设对角方向也单调；实际上 $(A_2,B_3)$ 与 $(A_3,B_2)$ 的顺序未知。</li>
+<li><strong>把“合计选中率”当成“某个 MTD 的选中率”。</strong> 多个 MTD 时合计是粗体格子之和；情形 3 的 52.2% 分散在四个组合上。</li>
+<li><strong>把表 9.1/9.2 的行列读反。</strong> 表中行是 B 的剂量、列是 A 的剂量；原书表头没有明写，读错会得到完全不同的曲面。</li>
+<li><strong>把式 (9.3) 当真正的 Copula。</strong> 它只借用了 Clayton 结构，联合试验没有双变量结局；不能从中提取两药各自的边际。</li>
+<li><strong>忽略式 (9.2) 的不对称。</strong> 交互项只乘在 $\log(1-p_j)$ 上，交换 A/B 会改变结果；报告 $\gamma$ 时要说明参数化。</li>
+<li><strong>把 $\mathrm{Ga}(0.1,0.1)$ 当无信息先验。</strong> 它均值 1、方差 10，且在 0 附近密度很高；强交互时可能被拉向 0。</li>
+<li><strong>序贯截断时忘记“行内单调”假设。</strong> 若某一行毒性不随 A 单调，截断会切掉真正的 MTD。</li>
+<li><strong>以为序贯方案一定省样本。</strong> 它省的是“组合数上限”；子试验内的 3+3/CRM 可能提前停止，也可能因为设计保守而多招人。</li>
+<li><strong>把“容许”当“MTD”。</strong> Ⅰ/Ⅱ 无缝设计的容许集是“毒性低于上限”的集合，可能有多个；Ⅱ 期再按疗效选。</li>
+<li><strong>安全性停止方向记反。</strong> 安全性停止是 $\Pr(\pi_i&lt;\phi_T)&lt;c_a$（低于上限的概率太小），不是“大于”。</li>
+<li><strong>无效性停止与安全性停止混为一谈。</strong> 前者看疗效后验，后者看毒性后验；可以一个触发、另一个不触发。</li>
+<li><strong>潜在表合并后还想估计 $\pi_{10},\pi_{01}$。</strong> 合并后它们不可识别；只能估 $\pi_{00}$ 与任何毒性。</li>
+<li><strong>把 Gumbel 模型的 $\gamma$ 当成“协同”的因果参数。</strong> 它只是关联参数；方向与临床“协同/拮抗”的对应依赖参数化与终点。</li>
+<li><strong>模拟表中“约 50%”当成“保证 50%”。</strong> 选中率是频率，且随情形、骨架、先验、样本量变化；不能外推到所有试验。</li>
+<li><strong>忽略多个 MTD 的临床选择。</strong> 统计上“选中一个”不等于临床上“应该选一个”；等值线上的组合可能需要 Ⅱ 期比较。</li>
+<li><strong>把 Ⅰ/Ⅱ 无缝设计的 80 例当成通用样本量。</strong> 它是原书模拟设置；实际样本量要按组合数、效应量与伦理约束计算。</li>
+</ul>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>问题</th>
+  <th>本讲处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>译本页眉，全章</td>
+  <td>“原书第 283–307 页”是 PDF 物理页，不是印刷页；本章偏移 +12。</td>
+  <td>引用一律用印刷页（271–295），开头说明换算。</td>
+</tr>
+<tr>
+  <td>式 (9.2)，印刷页 276</td>
+  <td>交互项只乘在 $\log(1-p_j)$ 上，模型对 A/B 不对称；原书未讨论交换两药的影响。</td>
+  <td>在 9.2.3 明确标注“不对称”，提醒报告 $\gamma$ 时说明参数化。</td>
+</tr>
+<tr>
+  <td>表 9.1/9.2，印刷页 285/289</td>
+  <td>表头只写 $\Pr\{\text{toxicity at }(A_j,B_k)\}$，没有标明行是 B、列是 A；读者容易读反。</td>
+  <td>在表前明确“行是 B 的剂量、列是 A 的剂量”，并在图 9.1/9.2 中用轴标签固定方向。</td>
+</tr>
+<tr>
+  <td>表 9.1，印刷页 285</td>
+  <td>正文说“约 50% 的机会识别出一个真实 MTD 组合”，但四种情形的合计是 44.0–52.5；“一个”与“某一个”在多个 MTD 时含义不同。</td>
+  <td>在 9.4.5 区分“合计”与“单个组合”，不把 44% 当某个 MTD 的概率。</td>
+</tr>
+<tr>
+  <td>表 9.4，印刷页 294</td>
+  <td>按表 9.3 的数值，情形 3 的 $(A_2,B_1)$ 真实毒性为 0.40，高于 $\phi_T=0.33$，按理不属于真实容许集；表 9.4 的阴影似乎覆盖了该格。行列顺序或“真实容许”的定义未说明。</td>
+  <td>只引用表 9.4 的文字结论与 $\bar m$（4.9/5.9/4.2/5.3），不逐格转录阴影；建议读者回原书核对。</td>
+</tr>
+<tr>
+  <td>§9.4.4，印刷页 295</td>
+  <td>算法用 $c_e+c_d&gt;1$ 保证两个条件不同时成立，但原书没有解释这个不等式；读者可能误以为两个条件可以同时触发。</td>
+  <td>在 9.4.4 用“近似互补”解释，并说明“都不满足则留在原地”。</td>
+</tr>
+<tr>
+  <td>§9.6.2，印刷页 302</td>
+  <td>Ⅰ 期用 $\Pr(\pi&lt;\phi_T)&gt;c_e$ 递增、$\Pr(\pi&lt;\phi_T)&lt;c_d$ 递减；Ⅱ 期安全性停止又用 $\Pr(\pi_i&lt;\phi_T)&lt;c_a$。三个截点的方向容易混。</td>
+  <td>在 9.6.2 逐一标注方向，并在练习 9.12 用具体数字区分。</td>
+</tr>
+<tr>
+  <td>图 9.5/9.6，印刷页 291/292</td>
+  <td>图形为位图，曲面与邻域的具体坐标无法逐格读取；正文只给参数与定性描述。</td>
+  <td>用式 (9.3) 重画热图（图 9.2），不冒充原图；邻域规则按正文文字复述。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="复现记录">复现记录</h2>
+<h3 id="环境与方法">环境与方法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>日期</td>
+  <td>2026-11-06</td>
+</tr>
+<tr>
+  <td>R 版本</td>
+  <td>R version 4.6.0 (2026-04-24)</td>
+</tr>
+<tr>
+  <td>平台</td>
+  <td>macOS（darwin 27.0.0），zsh</td>
+</tr>
+<tr>
+  <td>脚本</td>
+  <td><code>code/chapter-09.R</code></td>
+</tr>
+<tr>
+  <td>依赖</td>
+  <td>仅 base R；未使用 <code>copula</code>、<code>dfcrm</code>、<code>BOIN</code> 等包</td>
+</tr>
+<tr>
+  <td>运行命令</td>
+  <td><code>Rscript code/chapter-09.R</code></td>
+</tr>
+<tr>
+  <td>运行时长</td>
+  <td><strong>0.027 s</strong>（脚本自报）</td>
+</tr>
+<tr>
+  <td>随机种子</td>
+  <td><code>set.seed(20260901)</code>（本脚本无随机模拟，固定种子仅为可复现）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="复现结果">复现结果</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>原书</th>
+  <th>本次运行</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Loewe 指数三例</td>
+  <td>未给数值</td>
+  <td>0.6 协同；1.0 相加；1.1 拮抗</td>
+  <td>与定义一致</td>
+</tr>
+<tr>
+  <td>Clayton 模型三条件</td>
+  <td>定性</td>
+  <td>$p=0,q=0.3\to0.09$；$p=0.3,q=0\to0.09$；$p=1\to1$</td>
+  <td>与式 (9.3) 一致</td>
+</tr>
+<tr>
+  <td>$\alpha=\beta=2,\gamma=1.5$ 的 5×4 曲面</td>
+  <td>图 9.5（位图）</td>
+  <td>0.012–0.220</td>
+  <td>只复算，不逐像素比对</td>
+</tr>
+<tr>
+  <td>$\phi_T=0.40$ 等值线</td>
+  <td>图 9.5</td>
+  <td>0.01 网格上 99 个点满足 $\lvert\pi-0.4\rvert&lt;0.005$</td>
+  <td>等值线是一条带，不是单点</td>
+</tr>
+<tr>
+  <td>表 9.1 合计</td>
+  <td>44.0/48.0/52.2/52.5</td>
+  <td>44.0/48.0/52.2/52.5</td>
+  <td>逐格相加一致</td>
+</tr>
+<tr>
+  <td>表 9.2 合计</td>
+  <td>65.0/53.0/67.7/49.8</td>
+  <td>65.0/53.0/67.7/49.8</td>
+  <td>逐格相加一致</td>
+</tr>
+<tr>
+  <td>表 9.3 目标组合选中率</td>
+  <td>44.5/67.1/46.2/41.8+29.8</td>
+  <td>同左；患者份额 26.5/39.1/27.9/44.1%</td>
+  <td>由表中患者数除以 80 复算</td>
+</tr>
+<tr>
+  <td>表 9.4 $\bar m$</td>
+  <td>4.9/5.9/4.2/5.3</td>
+  <td>平均 5.075</td>
+  <td>仅转录，未重跑模拟</td>
+</tr>
+<tr>
+  <td>潜在 2×2 例</td>
+  <td>未给数值</td>
+  <td>$\pi_{11}=0.1433$，$\pi_{10}=0.1567$，$\pi_{01}=0.2567$，$\pi_{00}=0.4433$；任何毒性 0.5567</td>
+  <td>与式 (9.5) 一致</td>
+</tr>
+<tr>
+  <td>序贯 6×3 收缩</td>
+  <td>图 9.4 定性</td>
+  <td>18→13 个组合；3 人队列上限 54→39</td>
+  <td>与正文一致</td>
+</tr>
+<tr>
+  <td>表 9.1/9.2 的 2,000 次模拟</td>
+  <td>有</td>
+  <td>未重跑；逐格转录</td>
+  <td>仅转录，未独立复现</td>
+</tr>
+<tr>
+  <td>图 9.5/9.6</td>
+  <td>有（位图）</td>
+  <td>未逐像素转录</td>
+  <td>用公式重画，不冒充原图</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="原始输出摘录">原始输出摘录</h3>
+<pre><code>R version: R version 4.6.0 (2026-04-24)
+Start: 2026-11-06 11:09:35
+
+== 9.1 Loewe 交互指数：DA=100, DB=50 ==
+ dA dB tau      class
+ 40 10 0.6    synergy
+ 60 20 1.0 additivity
+ 80 15 1.1 antagonism
+relative potency rho = DA/DB = 2
+
+== 9.4 Clayton 型模型：p_j 与 q_k 的联合毒性 ==
+alpha = 2 , beta = 2 , gamma = 1.5
+      B1    B2    B3    B4
+A1 0.012 0.029 0.056 0.095
+A2 0.031 0.047 0.073 0.110
+A3 0.062 0.077 0.101 0.136
+A4 0.107 0.120 0.141 0.172
+A5 0.164 0.175 0.193 0.220
+
+三条模型条件：
+p=0, q=0.3 -&gt; 0.09 (应等于 q^beta = 0.09 )
+p=0.3, q=0 -&gt; 0.09 (应等于 p^alpha = 0.09 )
+p=1, q=0.3 -&gt; 1
+
+== 表 9.1：四种情形的 MTD 选中率合计 ==
+情形 1：MTD 合计 = 44.0%；最大单元格 = (B2,A1) 24.9%
+情形 2：MTD 合计 = 48.0%；最大单元格 = (B2,A2) 19.2%
+情形 3：MTD 合计 = 52.2%；最大单元格 = (B1,A5) 15.8%
+情形 4：MTD 合计 = 52.5%；最大单元格 = (B3,A2) 16.7%
+
+== 表 9.2：四种情形的 MTD 选中率合计 ==
+情形 1：MTD 合计 = 65.0%
+情形 2：MTD 合计 = 53.0%
+情形 3：MTD 合计 = 67.7%
+情形 4：MTD 合计 = 49.8%
+
+== 表 9.3：目标剂量组合的选中率与患者份额（n=80） ==
+ scenario   sel  pat pat_share
+        1 44.5% 21.2     26.5%
+        2 67.1% 31.3     39.1%
+        3 46.2% 22.3     27.9%
+        4 71.6% 35.3     44.1%
+
+== 9.5 潜在 2×2 表 ==
+   p11    p10    p01    p00
+0.1433 0.1567 0.2567 0.4433
+合计 = 1 ；任何毒性 = 1 - pi00 = 0.5567
+
+== 9.3 序贯设计 ==
+完整网格 = 18 个组合
+序贯方案访问 = 13 个组合；节省 = 5 （ 27.8 %）
+若每个组合用 1 个 3 人队列：完整 = 54 人；序贯 = 39 人（上限，不含提前停止）
+
+Runtime: 0.027 s
+</code></pre>
+<h3 id="未复现与差异">未复现与差异</h3>
+<ul>
+<li><strong>表 9.1/9.2 的 2,000 次模拟</strong>：本讲没有重跑 Copula 型与潜在表的完整剂量探索模拟；表中的选中率、合计均为逐格转录。复现它需要实现 MCMC、剂量邻域规则与 2,000 次重复，工作量大；本讲的 R 脚本只复算参数、矩阵与合计。</li>
+<li><strong>表 9.4</strong>：只转录 $\bar m$ 与文字结论，没有逐格复现阴影；原因见“原书问题记录”。</li>
+<li><strong>图 9.5/9.6</strong>：原书为位图，曲面与邻域的具体坐标无法逐格读取；本讲用式 (9.3) 重画热图，并在图注中说明是教学重画，不是原图复制。</li>
+<li><strong>式 (9.2)</strong>：只验证了 $\gamma=0$ 的退化形式，没有复现 Wang–Ivanova 的原始模拟；模型的不对称性在正文中标注，未做“交换 A/B”的数值比较。</li>
+<li><strong>Ⅰ/Ⅱ 期无缝设计</strong>：只转录表 9.3 的目标选中率与患者份额，没有重跑 1,000 次模拟；移动参考自适应随机化的实现细节见第 7 讲。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出联合治疗的三个动机，并区分“疗效协同”与“毒性协同”的伦理含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Loewe 交互指数，并用 $D_A,D_B,d_A,d_B$ 判断协同/相加/拮抗。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Plackett–Hewlett 模型，并解释 $\alpha$ 的方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释简单序与偏序的区别，并举例说明对角方向为什么未知。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 $8\times8$ 联合试验为什么有 64 个组合，以及多个 MTD 的来源。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能描述独立平行、单调子集、直接建模三条路线的优缺点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出序贯方案的子试验记号 $A_{(s\to t)}B_k$，并说明分组与执行顺序。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用中剂量 MTD 截断低/高剂量子试验，并计算组合数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Clayton 型模型 (9.3)，并验证三条边界条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 (9.3) 为什么不是真正的 Copula。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出联合试验的二项似然与后验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 $\alpha,\beta$ 与 $\gamma$ 先验为什么不同，以及 $\mathrm{Ga}(0.1,0.1)$ 的风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Copula 型剂量探索算法的预阶段、起点、邻域与截点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $c_e+c_d&gt;1$ 的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能读懂表 9.1/9.2 的“真实毒性 / 选中率”矩阵与合计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能构造潜在 $2\times2$ 表，写出 Gumbel 型联合概率 (9.5)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把三个不可区分格子合并，写出二项似然 (9.6)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明合并后失去了什么信息，以及为什么这是必要的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能描述 Ⅰ/Ⅱ 期无缝设计的容许集、安全性停止与无效性停止。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能比较四条路线的假设、信息利用与代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出本章的边界：多个 MTD、局部搜索、先验敏感性、重叠毒性不可归因。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为一个具体的联合试验选择设计，并说明理由与敏感性分析。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="10-targeted-therapy.html">第 10 章　靶向治疗设计</a> —— 从“找剂量”转向“找人群”：生物标志物、marker-by-treatment 交互、随机停药、自适应签名与自适应阈值设计。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="08-late-onset-toxicity.html"><span>上一章</span>8 · 迟发性毒性</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>10 · 靶向治疗（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Guosheng Yin，
+      <em>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods</em>（Wiley，2012，Wiley Series in Probability and Statistics；ISBN 978-0-470-58171-1）编写。
+      中文讲解、交互图、模拟与练习为教学增补。原书采取务实的双视角：早期试验多用贝叶斯自适应设计，确证性试验仍以频率学派的错误率控制为主；
+      <strong>教程把两条路线并列讲，逐处标明作者立场、领域共识与教学补充</strong>。
+      书中的案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

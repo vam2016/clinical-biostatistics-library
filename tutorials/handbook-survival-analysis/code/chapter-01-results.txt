@@ -1,0 +1,85 @@
+R 4.6.0 ; survival 3.8.6 
+
+TEACHING: tiny KM
+  time risk events   survival         se        lower      upper
+1    2    8      1 0.87500000 0.11692679 0.3870000140 0.98139297
+2    4    6      1 0.72916667 0.16497624 0.2763902203 0.92535318
+3    5    5      1 0.58333333 0.18556096 0.1801888910 0.84406869
+4    7    3      1 0.38888889 0.20126912 0.0630028115 0.72422276
+5    8    2      1 0.19444444 0.17038672 0.0093354318 0.56339778
+
+TEACHING: tiny Cox
+        coef exp(coef)   se(coef)          z   Pr(>|z|)
+x 0.47302648 1.6048439 0.92691493 0.51032351 0.60982483
+  exp(coef) exp(-coef)  lower .95 upper .95
+x 1.6048439 0.62311357 0.26088035 9.8724334
+  time denominator      deltaH          H0       S_x0       S_x1
+1    2  10.4193755 0.095975041 0.095975041 0.90848669 0.85725063
+2    4   7.8145317 0.127966722 0.223941763 0.79936169 0.69810094
+3    5   6.8145317 0.146745228 0.370686991 0.69025997 0.55162062
+4    7   3.6048439 0.277404523 0.648091515 0.52304304 0.35342439
+5    8   2.6048439 0.383900166 1.031991680 0.35629662 0.19086564
+score: 9.6905817e-13 sum martingale: -6.6613381e-16 
+
+BOOK: HR from rounded Table 1.1 coefficients, not raw-data refit
+$age10_HR_CI
+[1] 0.55989837 0.37832563 0.82861471
+
+$surgery_HR_CI
+[1] 1.20321844 0.77414197 1.87011514
+
+$estrogen_HR_crossing_time
+[1] 10.023176
+
+$PI_coefficient_at10
+[1] 0.5435154
+
+
+TEACHING: complete analysis
+n = 320 events = 193 
+              coef exp(coef)    se(coef)          z      Pr(>|z|)
+age10   0.39682329 1.4870931 0.098393461  4.0330251 5.5063404e-05
+marker -0.54661051 0.5789087 0.075856931 -7.2058083 5.7700540e-13
+groupB  0.46029365 1.5845392 0.146898969  3.1334029 1.7279210e-03
+       exp(coef) exp(-coef)  lower .95  upper .95
+age10  1.4870931 0.67245284 1.22626830 1.80339488
+marker 0.5789087 1.72738811 0.49893106 0.67170659
+groupB 1.5845392 0.63109830 1.18812563 2.11321469
+LR: 70.830987 df: 3 
+             chisq df          p
+age10  0.037323022  1 0.84680886
+marker 0.655411079  1 0.41818470
+group  0.413011739  1 0.52044481
+GLOBAL 1.039813183  3 0.79161958
+Five-year predictions, marker -1 then +1
+    survival     lower      upper
+1 0.45373939 0.3577358 0.54472101
+2 0.76733277 0.6941796 0.82518770
+Time interaction LR: 0.37366897 p: 0.54101113 
+Splitting invariant: 7.2164497e-16 
+max abs dfbeta by coefficient:
+[1] 0.024291981 0.017668372 0.030372773
+
+SESSION
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] survival_3.8-6
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0 Matrix_1.7-5   tools_4.6.0    splines_4.6.0  grid_4.6.0     lattice_0.22-9

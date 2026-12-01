@@ -1,0 +1,2089 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章　单侧与双侧检验，及显著性与 P 值的其他议题 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 12 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#12-1-背景">12.1 背景</a><a class="toc-l3" href="#12-1-1-更极端-需要定义">12.1.1 「更极端」需要定义</a><a class="toc-l3" href="#12-1-2-药物开发中的惯例">12.1.2 药物开发中的惯例</a><a class="toc-l3" href="#12-1-3-本章的三个额外议题">12.1.3 本章的三个额外议题</a><a class="toc-l2" href="#12-2-议题">12.2 议题</a><a class="toc-l3" href="#12-2-1-无法排除安慰剂优效-必须用双侧">12.2.1 「无法排除安慰剂优效，必须用双侧」</a><a class="toc-l3" href="#12-2-2-决不会注册劣于安慰剂的药-尽可用单侧">12.2.2 「决不会注册劣于安慰剂的药，尽可用单侧」</a><a class="toc-l3" href="#12-2-3-标签不变性要求双侧">12.2.3 「标签不变性要求双侧」</a><a class="toc-l3" href="#12-2-4-不用单侧-就永远无权宣称优效">12.2.4 「不用单侧，就永远无权宣称优效」</a><a class="toc-l3" href="#12-2-5-过去一直用双侧-必须继续">12.2.5 「过去一直用双侧，必须继续」</a><a class="toc-l3" href="#12-2-6-整场争论都无关宏旨">12.2.6 「整场争论都无关宏旨」</a><a class="toc-l3" href="#12-2-7-双侧-p-值是否总应是单侧值的两倍">12.2.7 双侧 P 值是否总应是单侧值的两倍？</a><a class="toc-l3" href="#交互演示-三种-双侧-定义在同一张表上">交互演示：三种「双侧」定义在同一张表上</a><a class="toc-l3" href="#12-2-8-两试验规则">12.2.8 两试验规则</a><a class="toc-l3" href="#交互演示-两试验规则与合并试验规则">交互演示：两试验规则与合并试验规则</a><a class="toc-l3" href="#12-2-9-复现概率与-p-值">12.2.9 复现概率与 P 值</a><a class="toc-l3" href="#12-2-10-fisher-精确检验的改进">12.2.10 Fisher 精确检验的改进</a><a class="toc-l3" href="#12-2-11-科学中的可重复性危机">12.2.11 科学中的可重复性危机</a><a class="toc-l3" href="#12-2-12-无效倒置及其应对">12.2.12 无效倒置及其应对</a><a class="toc-l3" href="#交互演示-同一个-p-值-后验随先验而变">交互演示：同一个 P 值，后验随先验而变</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补充-12-1-单侧还是双侧-一张决策表">补充 12.1　单侧还是双侧：一张决策表</a><a class="toc-l3" href="#补充-12-2-三种-双侧-定义-什么时候会打架">补充 12.2　三种「双侧」定义，什么时候会打架</a><a class="toc-l3" href="#补充-12-3-两试验规则的两种辩护-以及它们互相拆台">补充 12.3　两试验规则的两种辩护，以及它们互相拆台</a><a class="toc-l3" href="#补充-12-4-复现概率的-1-2-一个可以手算的版本">补充 12.4　复现概率的 1/2：一个可以手算的版本</a><a class="toc-l3" href="#补充-12-5-fisher-与-barnard-条件化到底损失了什么">补充 12.5　Fisher 与 Barnard：条件化到底损失了什么</a><a class="toc-l3" href="#补充-12-6-本章与第-10-章-第-13-章的联系">补充 12.6　本章与第 10 章、第 13 章的联系</a><a class="toc-l2" href="#案例-12-1-tgn1412-一个-p-值什么都说明不了的试验">案例 12.1　TGN1412：一个 P 值什么都说明不了的试验</a><a class="toc-l3" href="#事件">事件</a><a class="toc-l3" href="#数据">数据</a><a class="toc-l3" href="#四种算法">四种算法</a><a class="toc-l3" href="#这些数字放在一起说什么">这些数字放在一起说什么</a><a class="toc-l3" href="#为什么-p-值在这里失效">为什么 P 值在这里失效</a><a class="toc-l3" href="#一个反事实-如果安慰剂组也出事">一个反事实：如果安慰剂组也出事</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 12 章　单侧与双侧检验，及显著性与 P 值的其他议题</h1>
+      <p class="subtitle">为什么药监用单侧、学术期刊用双侧；两倍关系的失效条件；复现概率、可重复性危机与无效倒置</p>
+    </div>
+
+    <blockquote>
+<p>原书印刷页 225–239（PDF 物理页 239–253），偏移 +14。15 页，含 1 张表、1 张图。</p>
+<p>第 11 章讲的是「分析谁」。这一章回到更基础的一层：<strong>P 值到底在算什么</strong>。Senn 用「差值 12 mmHg」这个朴素例子开头，一路走到两试验规则、复现概率、Fisher 精确检验的改良、可重复性危机，最后落在「无效倒置」这个哲学错误上。</p>
+<p>全章的骨架可以压成一句话：<strong>单侧与双侧之争表面上是「尾巴要不要两边都算」，实际上是「你的备择假设是什么形状」；而这个形状问题，频率学派用检验的规模来回答，贝叶斯用先验与后果来回答，两者都只能回答一半。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>用「12 mmHg」的例子说明「更极端」为什么需要定义，并写出双侧 P 值是单侧两倍的条件；</li>
+<li>复述支持双侧检验的四条论证（12.2.1、12.2.3、12.2.5，以及 12.2.4 的反面），并说明每条的弱点；</li>
+<li>复述支持单侧检验的两条论证（12.2.2、12.2.4），并说明 Hauschke &amp; Steinijans 的两点反驳；</li>
+<li>说明「标签不变性」是什么意思，以及它为什么既是优点也可能是弱点；</li>
+<li>说明「5% 双侧 = 2.5% 单侧」这个等价关系，以及 12.2.5 由此推出的结论；</li>
+<li>说明贝叶斯为什么认为整场争论无关宏旨，以及它要求的三样东西；</li>
+<li>复算表 12.1 的 Fisher 精确检验：单侧 0.0615、加倍 0.1231、按绝对偏差 0.0948，并说明书上的 0.0123 是印错的；</li>
+<li>说明「加倍法」与「绝对偏差法」的区别，以及 Fisher 本人为什么偏好加倍法；</li>
+<li>写出两试验规则与合并试验规则的临界值，并复算两者的 Ⅰ 类错误都是 1/1600；</li>
+<li>说明合并试验规则为什么效能更高（80% 效能所需效应量 3.21 vs 2.88，样本量省约 20%）；</li>
+<li>复述 Senn 给出的两条「为什么仍用两试验规则」的理由，以及他对「两个试验太像」的批评；</li>
+<li>复述 Goodman 的复现概率结论：在两种情形下 $P(\alpha_2&lt;\alpha_1)=1/2$；</li>
+<li>说明为什么这个结论<strong>不是</strong>不信任 P 值的理由（鞅性质）；</li>
+<li>说明 Fisher 精确检验的两个问题（条件化边际、离散性），以及 TGN1412 的例子；</li>
+<li>说明 Senn 对「把显著性标准改成 0.005 或 0.001」的批评；</li>
+<li>写出无效倒置的公式，说明它为什么是「关于边际类别的错误」，并类比到回归斜率；</li>
+<li>说明 Senn 对 P 值的最终立场（有用但被滥用），以及他对贝叶斯因子的保留。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P 值的定义</td>
+  <td>第 4 讲 4.6 节</td>
+  <td>原假设下「至少这么极端」的概率。</td>
+</tr>
+<tr>
+  <td>Ⅰ 类错误与显著性水平</td>
+  <td>第 4 讲 4.6 节</td>
+  <td>$\alpha$ 是原假设为真时拒绝它的概率。</td>
+</tr>
+<tr>
+  <td>检验效能</td>
+  <td>第 4 讲 4.7.6 节</td>
+  <td>备择为真时拒绝的概率。</td>
+</tr>
+<tr>
+  <td>备择假设</td>
+  <td>第 4 讲 4.6 节</td>
+  <td>原假设为假时可能成立的各种情形。</td>
+</tr>
+<tr>
+  <td>条件概率与贝叶斯定理</td>
+  <td>第 4 讲 4.3 节</td>
+  <td>$P(A\mid B)\ne P(B\mid A)$。</td>
+</tr>
+<tr>
+  <td>Fisher 精确检验</td>
+  <td>第 4 讲 4.7 节</td>
+  <td>以边际合计为条件，超几何分布。</td>
+</tr>
+<tr>
+  <td>先验与后验</td>
+  <td>第 4 讲 4.3 节</td>
+  <td>后验 ∝ 先验 × 似然。</td>
+</tr>
+<tr>
+  <td>两试验要求</td>
+  <td>第 11 讲（提及）</td>
+  <td>FDA 通常要求两个良好对照试验。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本章需要的数学</strong>：正态分布、超几何分布、条件概率、简单的积分与回归。全部可以在纸面上推完。</p>
+<p><strong>本章需要的软件</strong>：<code>code/chapter-12.R</code> 只用 base R，运行环境 R 4.6.0。</p>
+<hr />
+<h2 id="12-1-背景">12.1 背景</h2>
+<h3 id="12-1-1-更极端-需要定义">12.1.1 「更极端」需要定义</h3>
+<p>Senn 的开场是一个具体的数字：</p>
+<blockquote>
+<p>考虑一项在高血压中比较 ACE 抑制剂与安慰剂的两组临床试验，以某个合适时点测得的收缩压为结局。设差值（安慰剂 − 活性药）为 <strong>12 mmHg</strong>。</p>
+</blockquote>
+<p>（注意方向：正数表示安慰剂更高，即<strong>活性药降压更多</strong>。）</p>
+<p><strong>问题</strong>：13、14 显然更极端。可是 $-13$、$-14$ 呢？它们也算更极端吗？</p>
+<p>两种回答：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>看法</th>
+  <th>算式</th>
+  <th>对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>只看同一方向</td>
+  <td>$P(t\ge 12)$</td>
+  <td><strong>单侧</strong></td>
+</tr>
+<tr>
+  <td>两个方向都算</td>
+  <td>$P(t\le-12\ \text{或}\ t\ge12)=2P(t\ge12)$</td>
+  <td><strong>双侧</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Senn 的结论很干脆：<strong>双侧 P 值恰好是单侧的两倍。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>：这个「恰好两倍」只在<strong>对称的零分布</strong>下成立。t 分布、正态分布是对称的；$\chi^2$、$F$、超几何分布不是。第 12.2.7 节讲的 Fisher 精确检验就是这个例外的重灾区——书上的 0.0123 就是在这个地方出的错。</p>
+</blockquote>
+<h3 id="12-1-2-药物开发中的惯例">12.1.2 药物开发中的惯例</h3>
+<blockquote>
+<p>在药物开发中，无论对照物是什么，通常做的都是<strong>双侧检验</strong>。（例外是<strong>等效性检验</strong>，那里通常做<strong>两个单侧检验</strong>。这种令人困惑的局面将在第 15 章和第 22 章讨论。）</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这个括号值得停下来看。「双侧检验」与「两个单侧检验」看起来是同一件事，实际上在等效性语境下是<strong>不同的</strong>：等效性检验要同时排除「太差」与「太好」，两个单侧检验各管一边，合起来控制 Ⅰ 类错误。所以「双侧」在优效性里是一个检验，在等效性里是两个检验。同一个词，两种结构。</p>
+</blockquote>
+<h3 id="12-1-3-本章的三个额外议题">12.1.3 本章的三个额外议题</h3>
+<p>Senn 说，除了单双侧之争，还要讨论三件事：</p>
+<ol>
+<li><strong>一项主张需要多少个显著试验</strong>（12.2.8 两试验规则）；</li>
+<li><strong>复现概率与 P 值</strong>（12.2.9）；</li>
+<li><strong>对 Fisher 精确检验的所谓改进</strong>（12.2.10）。</li>
+</ol>
+<p>理由是：它们虽与单双侧之争没有直接关系，却<strong>同属「证据标准」这个更大的议题</strong>。</p>
+<p><strong>争议的极化程度</strong>——Senn 用两篇结论相反的文献来展示：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>文献</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Lombardi &amp; Hurlbert (2009, p. 454)</td>
+  <td>「单侧检验<strong>通常是不恰当的</strong>」</td>
+</tr>
+<tr>
+  <td>Georgiev (2018)</td>
+  <td>科学家关心方向性论断，<strong>就应当用单侧检验</strong>及其 P 值与置信区间</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-2-议题">12.2 议题</h2>
+<h3 id="12-2-1-无法排除安慰剂优效-必须用双侧">12.2.1 「无法排除安慰剂优效，必须用双侧」</h3>
+<p><strong>Neyman–Pearson 的逻辑</strong>：备择假设的性质<strong>帮助定义检验本身</strong>。设 $\tau$ 为活性药与安慰剂的真实差值。</p>
+<div class="formula">$$
+H_0:\tau=0,\qquad H_1:\tau&gt;0
+\tag{12.1}
+$$</div>
+<p>→ <strong>单侧检验</strong>。</p>
+<div class="formula">$$
+H_0:\tau=0,\qquad H_1:\tau\ne0
+\tag{12.2}
+$$</div>
+<p>→ <strong>双侧检验</strong>。</p>
+<p><strong>支持双侧的论证</strong>：不管我们觉得这种可能性多渺茫，<strong>总无法排除活性治疗劣于安慰剂</strong>。所以我们无力断言 (12.1) 那个备择假设的形式，必须用 (12.2)。</p>
+<blockquote>
+<p><strong>作者观点</strong>：这条论证的力量来自一个诚实的承认——<strong>你不知道 $\tau$ 的符号</strong>。Senn 没有说这条论证错，他在 12.2.6 说它「对先验信念作了某种部分的承认」。这是一种「半贝叶斯」的姿态：承认不确定性，但不量化它。</p>
+</blockquote>
+<h3 id="12-2-2-决不会注册劣于安慰剂的药-尽可用单侧">12.2.2 「决不会注册劣于安慰剂的药，尽可用单侧」</h3>
+<p><strong>备择假设换成</strong>：</p>
+<div class="formula">$$
+H_0:\tau\le0,\qquad H_1:\tau&gt;0
+\tag{12.3}
+$$</div>
+<p>Senn 指出这与 <strong>Schwartz &amp; Lellouch (1967)</strong> 的解释性/实用性区分有关：这里面对的是<strong>实用性任务</strong>——在「药物无用甚或有害」与「药物带来某种益处」之间选择。</p>
+<p><strong>论证</strong>：决策的全部意义只在于<strong>是否注册</strong>，而为此我们<strong>不区分无用与有害</strong>：两者都导致注册失败。</p>
+<p><strong>监管方风险表</strong>（书上原表）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>实际情况</th>
+  <th>注册该药的概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>药物有害</td>
+  <td>$&lt;0.05$</td>
+</tr>
+<tr>
+  <td>药物无用</td>
+  <td>$0.05$</td>
+</tr>
+<tr>
+  <td>药物带来某种益处</td>
+  <td>$&gt;0.05$</td>
+</tr>
+</tbody>
+</table></div>
+<p>于是论证是：即便真出现药物有害这种小概率情形，<strong>监管方的风险原本也低于 0.05</strong>，所以没必要用双侧。</p>
+<p><strong>Senn 的反驳</strong>（这是全章最有力的一段之一）：</p>
+<blockquote>
+<p>它<strong>为了实际（实用性）目的而牺牲了科学（解释性）目的</strong>。显著性检验是科学家普遍用来决定接受哪些假设、拒绝哪些假设的一种装置。就这一般的推断目的而言，<strong>实务背景并无相干</strong>。</p>
+</blockquote>
+<p>然后是一个关键的思想实验：</p>
+<blockquote>
+<p>一款显著劣于安慰剂的药不会获准注册，这很可能是实有的情形。然而，<strong>一位试验者若发现存在反向的显著差异（有利于安慰剂），实践中他会相信活性治疗有害</strong>。因此，除非他做双侧检验，否则在<strong>本无差异</strong>的那些情形中，他将有<strong>多于二十分之一</strong>的次数最终相信两种治疗之间存在某种差异。这样一来，他的显著性检验便是<strong>无效的</strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这个反驳的精妙之处在于它<strong>接受了对方的实用性前提，却推出了相反的结论</strong>。对方说「反正有害的药不会注册，所以不用管有害那一侧」；Senn 说「但试验者<strong>会</strong>相信有害，而这个信念是错的」。问题不在于监管决策，而在于<strong>科学结论的可靠性</strong>。一个人如果只做单侧检验，他在原假设为真时<strong>有 5% 的机会</strong>得出「有差异」的错误结论，而且方向是随机的——这正好破坏了「5%」这个承诺。</p>
+</blockquote>
+<h3 id="12-2-3-标签不变性要求双侧">12.2.3 「标签不变性要求双侧」</h3>
+<p><strong>定义</strong>：双侧检验是<strong>标签不变</strong>（label invariant）的——把两种治疗的标签对调，结论不变。</p>
+<p>（Senn 补了一句：治疗差异的<strong>估计</strong>在某种意义上也是标签不变的，只需变号。）</p>
+<p><strong>单侧检验不是标签不变的</strong>，除非——Senn 的调侃——「我们认为 $P=0.95$ 给出的信息与 $P=0.05$ 相同，而这似乎又把我们带回双侧检验」。</p>
+<p><strong>好处</strong>：标签不变的程序<strong>不反映对所比较治疗的任何差别假定</strong>。</p>
+<p><strong>弱点</strong>（Senn 自己补的）：「当然，这也可以被看作一种弱点。」</p>
+<blockquote>
+<p><strong>教学补充</strong>：什么情况下「无差别假定」是弱点？当两种治疗<strong>本来就不对称</strong>时。比如「阳性对照 vs 安慰剂」——你从一开始就不认为安慰剂可能更有效。此时强制标签不变，等于假装一个你不相信的对称性。这也解释了为什么<strong>非劣效性试验</strong>必须用单侧：那里本来就有一个方向性的判断。</p>
+</blockquote>
+<h3 id="12-2-4-不用单侧-就永远无权宣称优效">12.2.4 「不用单侧，就永远无权宣称优效」</h3>
+<p><strong>论证</strong>：除非检验 $H_1:\tau&gt;0$ 而非仅仅 $H_0:\tau=0$，否则拒绝 $H_0$ 时无权接受「治疗优于安慰剂」。所以必须用单侧。</p>
+<p><strong>Hauschke &amp; Steinijans (1996) 的两点反驳</strong>：</p>
+<p><strong>第一点</strong>：能够断言备择假设的特定形式，<strong>并不足以让我们武断地宣布其他形式皆可不予考虑</strong>。若没有理由认为 $H_1:\tau\le0$ 不可能，那么 $H_1:\tau&gt;0$ 就不能被视为唯一备择。</p>
+<p><strong>第二点</strong>（这是一个漂亮的构造性证明）：</p>
+<p>在规模 $\alpha/2$ 下检验 $H_{1A}:\tau&gt;0$，又在规模 $\alpha/2$ 下检验 $H_{1B}:\tau&lt;0$。由于<strong>两个假设不可能同时被拒绝</strong>，在 $H_0$ 为真时拒绝其一或其二的概率是</p>
+<div class="formula">$$
+\frac{\alpha}{2}+\frac{\alpha}{2}=\alpha
+$$</div>
+<p>所以这个程序把 Ⅰ 类错误保持在 $\alpha$。而且：</p>
+<blockquote>
+<p>凡常规双侧检验拒绝原假设之处我们<strong>必定</strong>拒绝，且<strong>只在</strong>它拒绝之处才拒绝。因此这两个单侧检验<strong>与双侧检验等价</strong>。</p>
+</blockquote>
+<p><strong>结论</strong>：施行双侧检验，再用结果判定优效性、等效性或差异未获证明，是<strong>完全可接受的程序</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个论证的价值在于它把「单侧 vs 双侧」的争论<strong>降维</strong>了。你不需要在两种哲学之间选边：做双侧检验，然后<strong>看方向</strong>，在数学上等价于做两个方向相反的单侧检验。所以「双侧检验不许你宣称优效」这个说法是错的——它允许，只是要求你先通过一个更严的门槛（$\alpha/2$ 而不是 $\alpha$）。</p>
+</blockquote>
+<h3 id="12-2-5-过去一直用双侧-必须继续">12.2.5 「过去一直用双侧，必须继续」</h3>
+<p><strong>论证的核心</strong>：检验该单侧还是双侧<strong>其实无关紧要</strong>。</p>
+<p>所有认为真实设定是 (12.3) 的人，都会认为药物开发中<strong>多年来其实一直在做单侧检验</strong>，只是标称水平不是 1/20 而是 <strong>1/40</strong>。</p>
+<p><strong>推论</strong>：若 (i) 采用「永远用单侧」的做法，同时 (ii) 与过去保持实务一致，那就应当<strong>开始在 1/40 水平上用单侧检验</strong>。就实际操作而言，它们与 1/20 水平的双侧检验<strong>无从区分</strong>。</p>
+<p><strong>Senn 的收尾</strong>（一句很好的相对主义）：</p>
+<blockquote>
+<p>毕竟，5% 与 2.5% 同样是<strong>任意的</strong>标准。要紧的是这一标准<strong>已经变成了什么</strong>，而它——视各人的观点而定——要么是 5% 双侧，要么是 2.5% 单侧。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这段话把一个看起来是「原则」的问题还原成了「惯例」问题。这在方法论上很重要：<strong>当两个标准在数学上等价时，争论「哪个对」是没有意义的</strong>；有意义的只是「我们约定用哪个，以及为什么这个约定值得维持」。Senn 显然认为维持现状（5% 双侧）是合理的，理由不是它更「正确」，而是它已经成了共同语言。</p>
+</blockquote>
+<h3 id="12-2-6-整场争论都无关宏旨">12.2.6 「整场争论都无关宏旨」</h3>
+<p><strong>这是贝叶斯观点。</strong> 与正确决策相关的有三样东西：</p>
+<ol>
+<li><strong>对相关假设的先验信念</strong></li>
+<li><strong>数据</strong></li>
+<li><strong>决策的后果</strong></li>
+</ol>
+<p>Senn 对两派各打五十大板：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>派别</th>
+  <th>承认了什么</th>
+  <th>忽略/未规定什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>12.2.1 派（双侧）</td>
+  <td><strong>部分</strong>先验信念（承认不能排除有害）</td>
+  <td><strong>后果</strong></td>
+</tr>
+<tr>
+  <td>12.2.2 派（单侧）</td>
+  <td><strong>部分</strong>后果（注册与否）</td>
+  <td><strong>先验信念</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的中间立场</strong>：</p>
+<blockquote>
+<p>在实践中，选择<strong>并不是</strong>在「治疗效应可取任何值」与「治疗效应只能为正」之间的非此即彼。<strong>也许负值比正值更不可能，但并非不可能。</strong></p>
+</blockquote>
+<blockquote>
+<p>一套完全的贝叶斯分析会<strong>同时</strong>纳入先验信念与后果，会<strong>因情况而异</strong>，而不会把自己局限于这类极端的备选策略。</p>
+</blockquote>
+<p><strong>那句俏皮话</strong>：</p>
+<blockquote>
+<p>频率学派者认为<strong>算数的是心意本身</strong>，贝叶斯主义者则<strong>真的去逐个数心意</strong>。</p>
+</blockquote>
+<p>（Frequentists think that it is the thought that counts whereas Bayesians count the thoughts.）</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个双关很难译。「the thought that counts」是英语习语（「心意到了就好」），Senn 把它拆成「thought = 先验信念」与「count = 数（计算）」。中译「算数的是心意本身 / 真的去逐个数心意」抓住了双关，但失去了原句的简洁。读英文原文更能体会。</p>
+</blockquote>
+<h3 id="12-2-7-双侧-p-值是否总应是单侧值的两倍">12.2.7 双侧 P 值是否总应是单侧值的两倍？</h3>
+<p>这是本章技术含量最高的一节，也是唯一给出可复算数字的地方。</p>
+<p><strong>背景</strong>：Yates (1984) 向皇家统计学会宣读的论文，围绕 $2\times2$ 表的分析有过大量辩论。</p>
+<p><strong>表 12.1</strong>（基于 Yates 1984 的假想表）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th></th>
+  <th></th>
+  <th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$a$</td>
+  <td>$19-a$</td>
+  <td></td>
+  <td>19</td>
+</tr>
+<tr>
+  <td>$7-a$</td>
+  <td>$14+a$</td>
+  <td></td>
+  <td>21</td>
+</tr>
+<tr>
+  <td><strong>7</strong></td>
+  <td><strong>33</strong></td>
+  <td></td>
+  <td><strong>40</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>（行合计 19、21；列合计 7、33；总数 40。）</p>
+<p><strong>问题</strong>：给定 $a$，用 Fisher 精确检验算 P 值——以行、列合计为条件，计算「与观测划分同样极端或更极端」的划分的概率。但<strong>什么算更极端</strong>？</p>
+<p><strong>情形一：单侧</strong>。设 $a=1$。显然 $a=0$ 是更极端的值。于是</p>
+<div class="formula">$$
+P(a\le1)=P(a=0)+P(a=1)=0.00624+0.0553=0.0615
+$$</div>
+<p><strong>若加倍</strong>：$P=0.1231$。</p>
+<p><strong>情形二：按绝对偏差</strong>。独立性下该格的期望频数是</p>
+<div class="formula">$$
+\frac{7\times19}{40}=3.325
+$$</div>
+<p>所以观测值 1 的偏离是 $|1-3.325|=2.325$。取值 6 或 7 的偏离分别是 $2.675$ 与 $3.675$——都<strong>大于</strong> 2.325。于是另一种双侧 P 值是</p>
+<div class="formula">$$
+P(a\in\{0,1,6,7\})=0.00624+0.0553+0.03056+0.0027=0.0948
+$$</div>
+<p><strong>复算</strong>（<code>code/chapter-12.R</code>，实跑）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$a$</th>
+  <th>$P(a)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>0.006237</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>0.055302</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.186642</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>0.311071</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>0.276507</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>0.130977</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>0.030561</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>0.002703</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>值</th>
+  <th>书上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单侧 $P(a\le1)$</td>
+  <td><strong>0.0615</strong></td>
+  <td>0.0615 ✓</td>
+</tr>
+<tr>
+  <td>加倍</td>
+  <td><strong>0.1231</strong></td>
+  <td><strong>0.0123</strong> ✗</td>
+</tr>
+<tr>
+  <td>按绝对偏差</td>
+  <td><strong>0.0948</strong></td>
+  <td>0.0948 ✓</td>
+</tr>
+<tr>
+  <td>期望频数</td>
+  <td>3.325</td>
+  <td>3.325 ✓</td>
+</tr>
+<tr>
+  <td>偏离（$a=1,6,7$）</td>
+  <td>2.325 / 2.675 / 3.675</td>
+  <td>同 ✓</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>原书问题 #53</strong>：书上的「若将其加倍，P 值即为 <strong>0.0123</strong>」是错的。$2\times0.0615=0.1231$，不是 0.0123——<strong>小数点位置错了一位</strong>。而且从上下文看，0.0123 与它要对比的 0.0948 差了一个量级，读者若照抄会得出「加倍法比绝对偏差法严格得多」的错误结论；实际上<strong>加倍法更宽松</strong>（0.1231 &gt; 0.0948）。</p>
+</blockquote>
+<p><strong>Fisher 本人的偏好</strong>（Senn 引 Yates 1984 转述的一封信）：</p>
+<blockquote>
+<p>我相信我能为<strong>把总概率加倍</strong>这个简单解法辩护……因为它与<strong>把事先假定选定的概率减半、再同实际观测到的那一个相比较</strong>，是相吻合的。</p>
+</blockquote>
+<p>（信见 Bennett 1990, p. 89。）</p>
+<blockquote>
+<p><strong>教学补充</strong>：Fisher 这句话值得展开。「把事先选定的概率减半」指的是：如果你原本打算在 5% 水平上做双侧检验，那么<strong>每一个方向</strong>分到 2.5%。而「把观测到的单侧 P 值加倍」，正是把「这一个方向占了多少」换算成「两个方向合起来占多少」。两者在<strong>对称零分布</strong>下一致。所以 Fisher 的辩护不是数学定理，而是<strong>操作上的一致性</strong>：加倍法与「事先把 $\alpha$ 平分」这个习惯吻合。</p>
+</blockquote>
+<p><strong>Senn 的立场</strong>：他偏爱加倍法，并指出这与「监管方要求的 Ⅰ 类错误实为 1/40」一致（12.2.5）。</p>
+<p><strong>相反观点</strong>：Cox &amp; Hinkley (1974)；更多讨论见 Pawitan (2001)。</p>
+<blockquote>
+<p><strong>教学补充</strong>：两种方法在<strong>非对称</strong>或<strong>离散</strong>分布下会给出不同的答案，而且<strong>都不满足「双侧 = 2×单侧」</strong>。表 12.1 就是一个例子：单侧 0.0615，加倍 0.1231，绝对偏差 0.0948——三个数互不相同。这不是谁算错了，是「更极端」有三种定义。</p>
+</blockquote>
+<h3 id="交互演示-三种-双侧-定义在同一张表上">交互演示：三种「双侧」定义在同一张表上</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 12.1　表 12.1 的三种 P 值定义</p>
+    <p class="viz-sub">拖动滑块改变观测格 a，看单侧 P、加倍法、按绝对偏差法各给出什么。表来自 Yates (1984)，边际固定为 7/33 与 19/21。按书中表格重算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="t12-a">观测格 a <output id="t12-a-out">1</output></label>
+        <input type="range" id="t12-a" min="0" max="7" step="1" value="1">
+      </div>
+    </div>
+    <div id="fig-t121"></div>
+    <div class="viz-readout prose" id="read-t121"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>单侧 P(a ≤ a₀)</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>加倍法 2×单侧</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>绝对偏差法</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>期望频数 3.325</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-t121");
+    var read = document.getElementById("read-t121");
+    var aEl = document.getElementById("t12-a");
+    var aOut = document.getElementById("t12-a-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var sweep = S.table121Sweep();
+
+    function draw() {
+      var a = +aEl.value;
+      aOut.textContent = a;
+
+      var c = new S.Chart(host, {
+        height: 290, xLabel: "观测格 a", yLabel: "P 值",
+        xDomain: [-0.4, 7.4], yDomain: [0, 1], xTicks: 8, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      c.setScales([-0.4, 7.4], [0, 1]).axes();
+      c.line(sweep.map(function (r) { return [r.a, r.one]; }), { color: "var(--series-1)", width: 2.5 });
+      c.line(sweep.map(function (r) { return [r.a, r.doubled]; }), { color: "var(--series-2)", width: 2, dash: "6 3" });
+      c.line(sweep.map(function (r) { return [r.a, r.absdev]; }), { color: "var(--series-3)", width: 2, dash: "2 3" });
+      c.vline(a, { color: "var(--line-strong)", dash: "3 3" });
+      c.dots([[a, sweep[a].one]], { color: "var(--series-1)", r: 5 });
+      c.dots([[a, sweep[a].doubled]], { color: "var(--series-2)", r: 5 });
+      c.dots([[a, sweep[a].absdev]], { color: "var(--series-3)", r: 5 });
+
+      var r = sweep[a];
+      var msg = "a = <b>" + a + "</b> 时：单侧 <b>" + r.one.toFixed(4) +
+        "</b>，加倍 <b>" + r.doubled.toFixed(4) +
+        "</b>，绝对偏差 <b>" + r.absdev.toFixed(4) + "</b>。";
+      var dbl = r.doubled, ab = r.absdev, one = r.one;
+      if (Math.abs(dbl - ab) < 0.005) {
+        msg += "<br>加倍法与绝对偏差法在这个点上都是 " + dbl.toFixed(4) +
+          "，但单侧只有 " + one.toFixed(4) + "——两个「双侧」版本一致，单侧仍然不同。";
+      } else if (dbl > ab) {
+        msg += "<br>加倍法<b>更宽松</b>（" + dbl.toFixed(4) + " > " + ab.toFixed(4) + "）——离期望值越远，差距越大。";
+      } else {
+        msg += "<br>加倍法<b>更严格</b>（" + dbl.toFixed(4) + " < " + ab.toFixed(4) + "）。";
+      }
+      if (a === 1) msg += "<br>这正是书上的例子：0.0615 / 0.1231 / 0.0948。书上印的 0.0123 是小数点错位。";
+      read.innerHTML = msg;
+    }
+
+    aEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>三条曲线在 $a=0$ 附近靠得很近，中间分开</strong>。离期望频数 3.325 越远，「加倍」与「绝对偏差」的分歧越大。</li>
+<li><strong>加倍法在 $a\ge3$ 时饱和到 1</strong>——因为单侧 P 已经超过 0.5，加倍就超过 1 了。这是一个<strong>病态</strong>：观测值落在期望值附近时，加倍法给出的「双侧 P」是 1。</li>
+<li><strong>绝对偏差法不会饱和</strong>：它在 $a=3$ 处也是 1（因为 $|3-3.325|=0.325$，所有格子的偏差都 $\ge$ 它），但随后<strong>下降</strong>——$a=5$ 时只有 0.226。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：第 3 点揭示了两种方法的<strong>哲学差异</strong>。加倍法问的是「比这个方向更极端的另一边有多少」，绝对偏差法问的是「比这个结果更不可能的结果有多少」。前者在观测值靠近中心时失效（因为「更极端」的一侧几乎包含了全部概率），后者不会。这也解释了为什么<strong>离散分布</strong>下没有人真正喜欢加倍法——它只是在对称连续分布下才表现良好。</p>
+</blockquote>
+<h3 id="12-2-8-两试验规则">12.2.8 两试验规则</h3>
+<p><strong>背景</strong>：美国要求结果「既能被证实又能被重复」，于是 FDA 要求<strong>两个良好对照试验</strong>证明疗效。</p>
+<p><strong>例外</strong>（Ruberg &amp; Cairns 1998）：疾病危及生命、治疗持续时间很长、疾病或结局罕见。但「这类情形毕竟是例外」。</p>
+<p><strong>一个重要的澄清</strong>（Senn 特意先说）：</p>
+<blockquote>
+<p>倘若以为 FDA 是<strong>自动地、绝对地</strong>施行这条规则，即要求两个试验<strong>各自都在 5% 水平上双侧显著</strong>，那是个<strong>误解</strong>。例如，一个显著结果加上另一个有提示意义的结果，再辅以荟萃分析中的整体显著性，或许也是可以接受的。</p>
+</blockquote>
+<p><strong>为什么仍要讨论最极端版本</strong>（三条理由）：</p>
+<ol>
+<li>作为该要求施行方式的<strong>一阶近似</strong>，它已经够用；</li>
+<li>考察把要求定得<strong>最极端</strong>会带来什么含义，可能有所助益；</li>
+<li>较为不那么刻板的做法<strong>其表现难以讨论</strong>。</li>
+</ol>
+<p><strong>两试验规则的 Ⅰ 类错误</strong>：</p>
+<p>假设恰好两个 III 期试验，每个都必须在 5% 水平双侧显著。按操作性观点，5% 双侧 = 2.5% 单侧。既然<strong>每个试验都必须给出有利于注册的阳性结果</strong>：</p>
+<div class="formula">$$
+\text{Ⅰ 类错误}=\frac{1}{40}\times\frac{1}{40}=\frac{1}{1600}
+$$</div>
+<p>用 z 统计量说：<strong>每个都必须大于 1.96</strong>。</p>
+<p><strong>合并试验规则</strong>（更高效的替代）：</p>
+<p>若这条规则的理由仅仅是「想要 1/1600 的 Ⅰ 类错误」，那么可以换一条更有效率的规则——<strong>要求两个 z 统计量的均值大于 2.28</strong>（等价地，两者之和大于 4.56）。</p>
+<p><strong>为什么是 2.28</strong>：均值的方差为 $1/2$，标准误 $1/\sqrt2$。于是</p>
+<div class="formula">$$
+\frac{2.28}{1/\sqrt2}=2.28\times\sqrt2=3.23
+$$</div>
+<p>对应正态尾面积 $1/1600$。</p>
+<p><strong>复算</strong>（<code>code/chapter-12.R</code>）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>两试验规则的实际 Ⅰ 类错误 $(1-\Phi(1.96))^2$</td>
+  <td><strong>0.000625</strong></td>
+</tr>
+<tr>
+  <td>$1/1600$</td>
+  <td>0.000625</td>
+</tr>
+<tr>
+  <td>合并规则：$2.28\sqrt2$</td>
+  <td>3.2244</td>
+</tr>
+<tr>
+  <td>对应尾面积</td>
+  <td><strong>0.000631</strong></td>
+</tr>
+<tr>
+  <td>精确临界值（使尾面积恰为 1/1600）</td>
+  <td>$z=3.2272$，均值临界 $=2.2820$</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>：注意 0.000631 与 0.000625 的微小差异。书上用 2.28 这个<strong>两位小数</strong>的近似值，所以尾面积不是精确的 1/1600。用精确值 2.2820 才是。这个差异在实践上无关紧要，但说明「2.28」是一个方便记的近似。</p>
+</blockquote>
+<p><strong>图 12.1 的几何</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>规则</th>
+  <th>显著区域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>两试验规则</td>
+  <td>竖直虚线（$z_1=1.96$）之<strong>右</strong>，且水平虚线（$z_2=1.96$）之<strong>上</strong></td>
+</tr>
+<tr>
+  <td>合并试验规则</td>
+  <td>实线斜线（$z_1+z_2=4.56$）的<strong>东北</strong>侧</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键差别</strong>：合并规则允许<strong>一个试验的高 z 弥补另一个的低 z</strong>；两试验规则不允许。</p>
+<p><strong>效能对比</strong>（<code>code/chapter-12.R</code>，实跑）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>真实效应（每试验 z 的均值）</th>
+  <th>两试验规则效能</th>
+  <th>合并规则效能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1.0</td>
+  <td>0.0284</td>
+  <td>0.0349</td>
+</tr>
+<tr>
+  <td>2.0</td>
+  <td>0.2662</td>
+  <td>0.3450</td>
+</tr>
+<tr>
+  <td>2.5</td>
+  <td>0.4976</td>
+  <td>0.6211</td>
+</tr>
+<tr>
+  <td>3.0</td>
+  <td>0.7239</td>
+  <td>0.8450</td>
+</tr>
+<tr>
+  <td>3.5</td>
+  <td>0.8803</td>
+  <td>0.9575</td>
+</tr>
+<tr>
+  <td>4.0</td>
+  <td>0.9591</td>
+  <td>0.9924</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>达到 80% 效能所需的效应量</strong>：两试验规则 <strong>3.210</strong>，合并规则 <strong>2.877</strong>。样本量之比 $=(3.210/2.877)^2=\mathbf{1.245}$——<strong>合并规则省约 20% 的样本量</strong>。</p>
+<h3 id="交互演示-两试验规则与合并试验规则">交互演示：两试验规则与合并试验规则</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 12.2　图 12.1 的重新绘制：两种规则的显著区域与效能</p>
+    <p class="viz-sub">左图是两个试验的 z 统计量平面：蓝色右上角是两试验规则，橙色斜线的东北侧是合并规则。右图是两条规则的效能曲线。按书中公式重算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="tr-mu">真实效应（每试验 z 的均值） <output id="tr-mu-out">2.50</output></label>
+        <input type="range" id="tr-mu" min="0" max="4.5" step="0.05" value="2.50">
+      </div>
+    </div>
+    <div id="fig-trials"></div>
+    <div id="fig-tpower"></div>
+    <div class="viz-readout prose" id="read-trials"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>两试验规则 z₁, z₂ &gt; 1.96（蓝区）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>合并规则 z₁+z₂ &gt; 4.56（橙区）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>两试验规则效能</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>合并规则效能</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var hostA = document.getElementById("fig-trials");
+    var hostB = document.getElementById("fig-tpower");
+    var read = document.getElementById("read-trials");
+    var mEl = document.getElementById("tr-mu");
+    var mOut = document.getElementById("tr-mu-out");
+    if (!hostA || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var mu = +mEl.value;
+      mOut.textContent = mu.toFixed(2);
+
+      var ca = new S.Chart(hostA, {
+        height: 300, xLabel: "试验 1 的 z", yLabel: "试验 2 的 z",
+        xDomain: [-1, 6], yDomain: [-1, 6], xTicks: 7, yTicks: 7,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(0); },
+      });
+      ca.setScales([-1, 6], [-1, 6]).axes();
+      // 合并规则的显著区域：z1+z2 > 4.56（斜线东北侧，填到顶边）
+      var diagPts = [];
+      for (var i = 0; i <= 40; i++) {
+        var z1v = -1 + 7 * i / 40;
+        diagPts.push([z1v, 4.56 - z1v]);
+      }
+      ca.area(diagPts, { color: "var(--series-2)", opacity: 0.10, baseline: 6 });
+      // 两试验规则的显著区域：右上角
+      ca.rect(1.96, 1.96, 4.04, 4.04, { color: "var(--series-1)", opacity: 0.14 });
+      ca.path("M " + ca.x(1.96) + " " + ca.y(6) + " L " + ca.x(6) + " " + ca.y(6) +
+              " L " + ca.x(6) + " " + ca.y(1.96) + " L " + ca.x(1.96) + " " + ca.y(1.96) + " Z",
+              { color: "var(--ink-2)", width: 1.2, dash: "5 4" });
+      ca.line([[-1, 5.56], [5.56, -1]], { color: "var(--accent)", width: 2.5 });
+      ca.vline(1.96, { color: "var(--ink-3)", dash: "5 4" });
+      ca.hline(1.96, { color: "var(--ink-3)", dash: "5 4" });
+      // 画三个示意点：mu 处的典型结果
+      ca.dots([[mu, mu]], { color: "var(--series-1)", r: 5 });
+      ca.label(mu + 0.12, mu + 0.12, "均值 (" + mu.toFixed(1) + ", " + mu.toFixed(1) + ")",
+               { color: "var(--ink-2)", dx: 0, dy: 0 });
+
+      var curve = S.trialsRuleCurves(4.5, 60);
+      var cb = new S.Chart(hostB, {
+        height: 300, xLabel: "真实效应（每试验 z 的均值）", yLabel: "效能",
+        xDomain: [0, 4.5], yDomain: [0, 1], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); },
+      });
+      cb.setScales([0, 4.5], [0, 1]).axes();
+      cb.hline(0.8, { color: "var(--ink-3)", dash: "4 4", label: "80%" });
+      cb.line(curve.map(function (p) { return [p.mu, p.two]; }), { color: "var(--series-1)", width: 2.5 });
+      cb.line(curve.map(function (p) { return [p.mu, p.pooled]; }), { color: "var(--series-2)", width: 2.5, dash: "6 3" });
+      cb.vline(mu, { color: "var(--line-strong)", dash: "3 3" });
+      var p2 = S.twoTrialsPower(mu), pp = S.pooledTrialsPower(mu);
+      cb.dots([[mu, p2]], { color: "var(--series-1)", r: 5 });
+      cb.dots([[mu, pp]], { color: "var(--series-2)", r: 5 });
+
+      var m2 = S.muForPower(0.8, "two"), mp = S.muForPower(0.8, "pooled");
+      var msg = "mu = <b>" + mu.toFixed(2) + "</b> 时：两试验规则效能 <b>" + p2.toFixed(4) +
+        "</b>，合并规则 <b>" + pp.toFixed(4) + "</b>。";
+      msg += "<br>80% 效能所需 mu：两试验 <b>" + m2.toFixed(3) + "</b>，合并 <b>" + mp.toFixed(3) +
+        "</b>——样本量之比 <b>" + Math.pow(m2 / mp, 2).toFixed(3) + "</b>。";
+      if (mu < 1.0) {
+        msg += "<br>效应这么小时，两条规则的效能都接近 0——差别可以忽略。真正要比的区间是 mu 在 2 到 4 之间。";
+      } else if (mu < 1.96) {
+        msg += "<br>mu 低于 1.96 时，两试验规则要求两个试验<em>同时</em>越过各自的临界值，效能被平方压得很低；" +
+          "合并规则允许一个试验补另一个，所以略好——但两者都还远达不到可用水平。";
+      } else {
+        msg += "<br>两条曲线的差距来自<b>「能否互补」</b>：合并规则让一个试验的高 z 弥补另一个的低 z。";
+      }
+      read.innerHTML = msg;
+    }
+
+    mEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>左图的两块区域面积相同</strong>（都是 1/1600），但形状完全不同。灰线围出的是一个<strong>右上角</strong>，红斜线切出的是一个<strong>半平面</strong>。</li>
+<li><strong>红斜线允许互补</strong>：$(4, 0.6)$ 这个点在红线上方（$4+0.6=4.6&gt;4.56$），但在灰线右侧之外（$0.6&lt;1.96$）。所以合并规则会拒绝，两试验规则不会。</li>
+<li><strong>右图两条曲线在低效应处差距最大</strong>（$\mu=1$ 时 0.028 vs 0.035），在高效应处收敛（$\mu=4$ 时 0.959 vs 0.992）——因为效应很大时两个试验都会显著，规则的区别消失。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：样本量之比 1.245 意味着<strong>合并规则省 20% 的人</strong>。这个数在药物开发里很大——一个 III 期试验动辄上千人。Senn 的批评因此不是学院派的吹毛求疵：<strong>如果两个试验本来就很像，坚持两试验规则就是在浪费 20% 的样本量，换取一个并不存在的保护</strong>。</p>
+</blockquote>
+<p><strong>Senn 的问题</strong>：既然合并规则更高效，为什么还要用两试验规则？</p>
+<p><strong>可能的答案只有两个</strong>（Senn 说它们「其实相互关联」）：</p>
+<p><strong>答案一：结果「不可合并」。</strong> 两个试验回答的是<strong>不同的东西</strong>，不存在一个能同时由两者回答的公共问题，至少在所提出的那种粗糙意义上没有。</p>
+<p>类比（很妙）：某些<strong>联合荣誉学位</strong>要求学生在<strong>每门学科</strong>都通过，不允许拿一门的成绩抵另一门。要成为经济学与统计学的毕业生，你必须<strong>分别</strong>证明自己够得上经济学家和统计学家的水准。</p>
+<p><strong>答案二：担心「随机捣蛋鬼」（random gremlin）。</strong> 它偶尔造成<strong>低得惊人却无法重复</strong>的 P 值，反映的不是治疗效应，而是试验「出了毛病」。</p>
+<blockquote>
+<p>只要这种捣蛋鬼<strong>没有在一个试验作祟之后又倾向于在另一个试验作祟的苗头</strong>，而它的发生又<strong>颇为罕见</strong>，那么就能得到相当程度的防护。</p>
+</blockquote>
+<p><strong>关键限定</strong>：「这样的<strong>共模失效</strong>（common mode failure）会让这种防护的价值落空。」</p>
+<p><strong>推论</strong>：这条规则<strong>唯有当两个试验颇有差异时</strong>才讲得通——方案不一样、中心类型不一样、监查员不一样。</p>
+<p><strong>Senn 对现实的批评</strong>（这段话有情绪）：</p>
+<blockquote>
+<p>然而<strong>申办方往往反其道而行之</strong>，这似乎是常有之事。他们做出的两个试验彼此<strong>太过相似</strong>，以致方案、监查程序等等都<strong>实际上一模一样</strong>，某个试验里的中心完全同样可以被选作另一个试验的中心。</p>
+</blockquote>
+<p><strong>他的结论</strong>：</p>
+<blockquote>
+<p>若情况果真如此，在我看来，就<strong>没有任何理由反对使用合并试验规则</strong>；而且，也丝毫没有理由反对干脆<strong>做一个更大的试验</strong>，并要求结果在单侧 1/1600 的水平上显著。<strong>在这种情形下两试验规则背后究竟打的什么主意，只有天知道。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>作者观点</strong>：这一段是本章最尖锐的批评。Senn 的意思是：两试验规则的<strong>唯一正当理由</strong>是「防止共模失效」，而申办方为了效率把两个试验做得一模一样，<strong>恰好摧毁了这个理由</strong>。于是规则退化成纯粹的官僚要求，还白白损失 20% 的样本量。</p>
+</blockquote>
+<h3 id="12-2-9-复现概率与-p-值">12.2.9 复现概率与 P 值</h3>
+<p><strong>问题设定</strong>：观察到某个单侧 $P=\alpha_1$。在一个精密度相近的第二试验中，$P=\alpha_2$ 比第一个更低的概率是多少？即 $P(\alpha_2&lt;\alpha_1)=?$</p>
+<p><strong>Goodman (1992) 的结论</strong>：在下面两种情形中的<strong>任一种</strong>下，答案都是 $1/2$：</p>
+<ol>
+<li>做第一个试验之前，对治疗效应持有<strong>非信息性先验</strong>；</li>
+<li><strong>真实治疗效应就等于第一个试验观察到的治疗效应</strong>。</li>
+</ol>
+<p><strong>情形 1 的启发式论证</strong>：</p>
+<p>若两个试验完全相同，则 $P(\alpha_1&lt;\alpha_2)=P(\alpha_2&lt;\alpha_1)$。P 值连续，$P(\alpha_1=\alpha_2)$ 可忽略，于是<strong>平均而言</strong> $P(\alpha_2&lt;\alpha_1)=1/2$。</p>
+<p><strong>Senn 的谨慎补充</strong>（这段很重要，很多转述会漏掉）：</p>
+<blockquote>
+<p>这与「给定 $\alpha_1$ 的取值时便有理由说 $P(\alpha_2&lt;\alpha_1)=1/2$」<strong>并不完全是一回事</strong>，因为比如说，我们或许能认出 $\alpha_1$ <strong>异常地低</strong>，那样就有理由认为 $P(\alpha_2&lt;\alpha_1)&lt;1/2$。然而，要认出这种情形确已发生，<strong>只能依靠先验知识</strong>，而这里的表述恰恰把先验知识排除在外。</p>
+</blockquote>
+<p><strong>情形 2 的论证</strong>：平均而言，未来任何检验统计量都会取到它在试验 1 中的值。若统计量<strong>对称且连续</strong>，则在原始尺度上一半低于、一半高于；因为精密度相同，这对标准化统计量也成立。</p>
+<p><strong>Goodman 论文的价值</strong>（Senn 的评语）：</p>
+<blockquote>
+<p>提醒试验者<strong>不要「小鸡还没出壳就先数起来」</strong>。若某个研究计划中已完成的那个试验<strong>只是勉强显著</strong>，这一点就尤为重要。这时应当明白（在没有任何其他信息的情况下），下一个试验不显著<strong>并非不可能之事</strong>。</p>
+</blockquote>
+<p><strong>但 Senn 立刻划清界限</strong>：</p>
+<blockquote>
+<p>然而，由此认定这就是<strong>不信任 P 值的理由</strong>，那就<strong>大错特错</strong>了（Senn 2002）。P 值可以招来许多批评，但这<strong>并不在其中</strong>。</p>
+</blockquote>
+<p><strong>为什么不是缺陷——鞅性质</strong>：</p>
+<blockquote>
+<p>贝叶斯的概率陈述必须服从一条<strong>极为相似的「鞅」（Martingale）性质</strong>，即<strong>我们所看到的，正是我们对未来的预期</strong>。</p>
+</blockquote>
+<p><strong>反证</strong>：倘若我们能以很高的把握知道「一个显著的 P 值之后必将跟着一个更显著的 P 值」，那我们就会以很高的把握相信「进一步试验平均下来会使我们比现在更确定原假设为伪」。</p>
+<blockquote>
+<p>这对<strong>任何</strong>推断体系都是<strong>灾难性的性质</strong>，因为它会<strong>把实际证据与预期证据混为一谈</strong>，从而<strong>削弱未来证据的价值</strong>。</p>
+</blockquote>
+<p><strong>结论</strong>：P 值的这一性质「其实<strong>极为可取</strong>」，而且「<strong>事实上并不使它们与贝叶斯陈述有所区别</strong>」。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这一段是本章最容易读错的地方。Goodman 的 1/2 听起来像「P 值不可靠」，但 Senn 指出：<strong>任何诚实的推断体系都必须有这个性质</strong>。如果数据能告诉你「下一次一定更显著」，那说明数据已经包含了未来的信息——这在逻辑上不可能（除非有先验知识）。所以「勉强显著的结果，下一个可能不显著」不是 P 值的缺陷，是<strong>世界的性质</strong>。</p>
+</blockquote>
+<h3 id="12-2-10-fisher-精确检验的改进">12.2.10 Fisher 精确检验的改进</h3>
+<p><strong>指控</strong>：Fisher 精确检验<strong>保守</strong>（无论是经典 $2\times2$ 形式还是趋势检验）。Yates (1984) 的论文有一部分就是为它辩护。</p>
+<p><strong>问题一：以边际合计为条件</strong></p>
+<p>Senn 的态度很微妙：</p>
+<blockquote>
+<p>该检验以表的边际合计为条件，因而<strong>假定从中提取不出信息</strong>。要说边际里毫无信息，<strong>我并未全然信服</strong>，但也不走到 Richardson 的立场（他认为应当由<strong>实际的随机化过程本身</strong>来决定分析方法）。</p>
+</blockquote>
+<p><strong>实际上</strong>：「在多数情形下这类信息<strong>小得无关紧要</strong>。」</p>
+<p><strong>例外</strong>：<strong>所有结果都落在表的对角线上。</strong></p>
+<p><strong>TGN1412 的例子</strong>（这是本节的核心案例）：</p>
+<blockquote>
+<p>2006 年 3 月 13 日，在<strong>八名</strong>接受治疗的志愿者中，被给予活性治疗的<strong>六人</strong>出现了以<strong>细胞因子风暴</strong>为表现的严重副作用。</p>
+</blockquote>
+<p><strong>两种检验的结果</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>检验</th>
+  <th>单侧 P</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Fisher 精确</td>
+  <td><strong>0.0357</strong></td>
+  <td>在标准单侧 2.5% 水平上<strong>不显著</strong></td>
+</tr>
+<tr>
+  <td>Barnard</td>
+  <td><strong>0.0111</strong></td>
+  <td>不条件化边际，取关于未知不良反应概率的<strong>最大</strong> P 值</td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-12.R</code> 复算：Fisher $=6!\,2!/8!=1/28=0.0357$；Barnard 在 $\pi=0.75$ 处取最大，$=0.75^6\times0.25^2=0.0111$。）</p>
+<p><strong>Senn 的评论</strong>（这段话是全章最沉重的）：</p>
+<blockquote>
+<p>然而，严重反应的拆分是 <strong>6–2</strong>，与<strong>治疗的拆分恰好相同</strong>，这件事本身就<strong>很有提示性</strong>。</p>
+</blockquote>
+<blockquote>
+<p>当然，TGN1412 这个例子恰恰表明 <strong>P 值有时能多么不相干</strong>。无论 Fisher 精确检验还是 Barnard 检验，都<strong>远远未能表现出这些结果有多么惊人</strong>。原因是它们<strong>忽略了另一项高度相关的信息</strong>，即<strong>细胞因子风暴极为罕见</strong>，而且<strong>症状的发作紧紧跟在给药之后</strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这个例子的教训不是「Fisher 检验不好」，而是「<strong>P 值只回答它被设计来回答的那个问题</strong>」。$6/6$ 对 $0/2$ 这个拆分，在「不良反应概率未知」的模型下并不极端（如果概率是 0.75，这个结果很平常）。但<strong>细胞因子风暴在人群中极为罕见</strong>——这个先验信息完全在检验之外。Senn 的意思是：<strong>当先验信息极强时，频率学派的 P 值会系统性地低估证据的强度</strong>。</p>
+</blockquote>
+<p><strong>问题二：离散性</strong></p>
+<p>Fisher 精确检验「往往比某些替代方法<strong>更为离散</strong>」——样本空间中导致<strong>互不相同的 P 值</strong>的点更少。这意味着某些替代方法可以达到<strong>更高的效能</strong>。</p>
+<p><strong>Ivanova &amp; Berger (2001) 的建议</strong>：$2\times3$ 趋势检验中，把常规评分 $0,1,2$（等价 $0,1/2,1$）换成 $0,0.49,1$ 或 $0,0.51,1$。因为 $0$ 与 $1$ 的平均值是 $0.5$ 而非 $0.49$ 或 $0.51$，这样检验统计量就能取到<strong>更多的值</strong>。</p>
+<p><strong>Senn 的反驳</strong>（很精彩）：</p>
+<blockquote>
+<p>正如 Tocher (1950) 多年以前所证明的，使用<strong>辅助随机化工具</strong>就能把 Fisher 精确检验在效能上的劣势弥补回来。当然，许多人觉得使用随机化工具<strong>令人生厌</strong>，我也一样；只不过<strong>我的厌感还延伸到把样本空间本身当作辅助随机化工具来用</strong>，而这<strong>实质上正是这类改进所提议的做法</strong>。</p>
+</blockquote>
+<p><strong>结论</strong>：Senn 认为 Fisher 精确检验<strong>不应</strong>由这类做法取代（Senn 2007a）。</p>
+<p><strong>另一个支持精确检验的理由</strong>（Streitberg &amp; Röhmel 1991）：临床试验中<strong>患者并非随机抽样而来</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：「把样本空间本身当作辅助随机化工具」这句话需要解释。Tocher 的方法是在边界点上<strong>抛硬币</strong>决定拒绝与否，从而让检验的规模恰好等于 $\alpha$。Ivanova-Berger 的方法不抛硬币，而是<strong>微调评分</strong>让样本空间更细——效果上等价于「用评分的选择来随机化」。Senn 说这两者在<strong>哲学上</strong>是同一件事，而他不喜欢后者甚于前者，因为后者<strong>把随机化藏起来了</strong>。</p>
+</blockquote>
+<h3 id="12-2-11-科学中的可重复性危机">12.2.11 科学中的可重复性危机</h3>
+<p><strong>Many Labs Project</strong>（Nosek 主持）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>重复对象</td>
+  <td>实验社会心理学的 <strong>13 项</strong>关键发现</td>
+</tr>
+<tr>
+  <td>参与实验室</td>
+  <td><strong>12 个国家、36 家</strong></td>
+</tr>
+<tr>
+  <td>志愿者</td>
+  <td><strong>6344 名</strong></td>
+</tr>
+<tr>
+  <td>每次测试时长</td>
+  <td>$\le 15$ 分钟</td>
+</tr>
+<tr>
+  <td>到 2018 年 11 月被引</td>
+  <td>$&gt;450$ 次</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>后续</strong>（2015 年 8 月）：重复 <strong>100 项</strong>实验与相关研究，阳性结果的重复比例<strong>还要更高</strong>，到同一日期被引 $&gt;2500$ 次。</p>
+<p><strong>由此产生的忧虑</strong>：科学界存在一场<strong>可重复性危机</strong>。各方把矛头指向 <strong>P 值</strong>与<strong>对显著性的崇拜</strong>。</p>
+<p><strong>两个解决方案</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>提议者</th>
+  <th>建议</th>
+  <th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Colquhoun (2014)</td>
+  <td>$P\le0.001$</td>
+  <td>半贝叶斯论证</td>
+</tr>
+<tr>
+  <td>Benjamin et al. (2018)</td>
+  <td>$P\le0.005$</td>
+  <td>主要基于<strong>贝叶斯因子</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的批评</strong>（四条）：</p>
+<p><strong>第一，这些提议对提高再现性毫无助益。</strong></p>
+<blockquote>
+<p>倘若再现性要由「一个<strong>规模相同</strong>的后续研究是否得出<strong>至少同样小</strong>的 P 值」来判定，那么这一提议对提高再现性<strong>毫无助益</strong>。</p>
+</blockquote>
+<p><strong>第二，若把再现性的标准放低，程序就颠倒了。</strong></p>
+<blockquote>
+<p>要做两项研究。若第一项给出 $P\le0.005$，那么当第二项给出 $P\le0.05$ 时就算判定成功。这是否胜于<strong>相反的研究次序</strong>——先做一个规模不大的研究，随后再做一个更大的——<strong>远不是明摆着的</strong>。</p>
+</blockquote>
+<p><strong>第三，没有触及假阴性。</strong></p>
+<blockquote>
+<p>但若<strong>假阴性根本不算问题</strong>，那么任何这类方案都可以靠把「显著性」的标准定得<strong>更苛刻</strong>来加以「改进」。<strong>为何不用 $P\le0.0001$ 或 $P\le0.00001$？</strong></p>
+</blockquote>
+<p><strong>第四，「P 值格外脆弱」这个说法是错的。</strong></p>
+<blockquote>
+<p>说 P 值与显著性在<strong>结果操纵</strong>面前格外脆弱，这种说法<strong>显然是错的</strong>，Deborah Mayo 已就此作过有力的辩驳（Mayo 1996, 2018）。</p>
+</blockquote>
+<p><strong>Senn 赞同的改革</strong>（不是改阈值，而是改流程）：</p>
+<blockquote>
+<p>出于对再现性的关切而兴起的种种改革——包括<strong>研究与分析的事先注册、代码与数据的共享</strong>——都<strong>极为受欢迎</strong>，无论它们最终被用于何种形式的统计分析。</p>
+</blockquote>
+<p><strong>药物开发走在前面</strong>：</p>
+<blockquote>
+<p>在这一点上，药物开发与监管领域完全可以说<strong>远远走在一般科学文献之前</strong>（Senn 2000），ICH E9 指南也把<strong>预先规定</strong>对于产出可信结果的重要性讲得清清楚楚。</p>
+</blockquote>
+<p><strong>那句俏皮话</strong>（针对「样本量是试验规划的全部」）：</p>
+<blockquote>
+<p>有些统计学家以为样本量确定是试验规划的<strong>始与终</strong>，但事实上它<strong>只不过是个 $\beta$ 罢了</strong>。</p>
+</blockquote>
+<p>（原文：it is merely a beta. 双关：$\beta$ 既是「第二类错误」的符号，也是「次要的、测试版」的意思。）</p>
+<h3 id="12-2-12-无效倒置及其应对">12.2.12 无效倒置及其应对</h3>
+<p><strong>两种常见抱怨</strong>：频率学派显著性检验 (a) 没能给科学家所要的东西，(b) 常常遭到误读。</p>
+<p><strong>最常见的误读</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>误解</th>
+  <th>真相</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P 值 = <strong>数据给定下原假设为真的概率</strong></td>
+  <td>P 值 = <strong>原假设给定下数据的概率</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>严格说：它是<strong>原假设为真时得到同样极端乃至更极端结果的概率</strong>。</p>
+<p><strong>Greenland 的重要补充</strong>（Senn 特意指出）：P 值不只以原假设为真为条件，还以<strong>许多其他附加假设</strong>为条件，而这些假设关涉统计检验的<strong>效度</strong>。</p>
+<p><strong>这个错误的名称</strong>：哲学上叫<strong>条件倒置</strong>（transposed conditional）。例：因为所有法国人都是欧洲人，就断定所有欧洲人都是法国人。</p>
+<p>Senn 惯用的说法：<strong>无效倒置</strong>（invalid inversion）。</p>
+<p><strong>乳腺癌的例子</strong>（他给医学生上课时用的）：</p>
+<blockquote>
+<p>谢天谢地，<strong>大多数女性没有乳腺癌</strong>，但这并不等于说<strong>乳腺癌患者中大多数不是女性</strong>。</p>
+</blockquote>
+<p><strong>公式</strong>：</p>
+<div class="formula">$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B\mid A)=\frac{P(A\cap B)}{P(A)}
+$$</div>
+<blockquote>
+<p>等号左边的两个表达式<strong>不可能彼此相等，除非 $P(A)=P(B)$</strong>。</p>
+</blockquote>
+<p><strong>为什么这是「关于边际类别的错误」</strong>（Senn 的频数解释）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要算的量</th>
+  <th>分子</th>
+  <th>分母</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>女性中患乳腺癌的比例</td>
+  <td>女性乳腺癌患者数</td>
+  <td><strong>女性总人数</strong>（大）</td>
+</tr>
+<tr>
+  <td>乳腺癌患者中女性的比例</td>
+  <td><strong>同一个数</strong></td>
+  <td><strong>乳腺癌患者数</strong>（小）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>由于涉及的是<strong>同一个分子</strong>，错误出在<strong>分母</strong>，而分母又是由相应的<strong>边际类别</strong>给出的。因此，无效倒置是一种<strong>关于边际类别的错误</strong>。</p>
+</blockquote>
+<p><strong>回归的类比</strong>（这是 Senn 的独创）：</p>
+<div class="formula">$$
+\beta_{Y\mid X}=\frac{\sigma_{XY}}{\sigma_X^2},\qquad \beta_{X\mid Y}=\frac{\sigma_{XY}}{\sigma_Y^2}
+\tag{12.5}
+$$</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>回归量</th>
+  <th>类比于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协方差 $\sigma_{XY}$</td>
+  <td>联合概率 $P(A\cap B)$</td>
+</tr>
+<tr>
+  <td>方差 $\sigma_X^2,\sigma_Y^2$</td>
+  <td>边际概率 $P(A),P(B)$</td>
+</tr>
+<tr>
+  <td>斜率 $\beta_{Y\mid X},\beta_{X\mid Y}$</td>
+  <td>条件概率 $P(B\mid A),P(A\mid B)$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键</strong>：分子相同（都是协方差），<strong>分母必然不同</strong>——因为「把一个 X 变量乘以一个斜率得到 Y 变量」时，必须<strong>除以 X 的单位、乘以 Y 的单位</strong>。</p>
+<p><strong>教训</strong>：</p>
+<blockquote>
+<p>在统计学中，<strong>搞清楚是以什么为条件至关重要</strong>。</p>
+</blockquote>
+<p><strong>两种应对建议</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>派别</th>
+  <th>建议</th>
+  <th>Senn 的评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>频率学派</td>
+  <td>强调 P 值的<strong>正确解释</strong></td>
+  <td><strong>赞同</strong></td>
+</tr>
+<tr>
+  <td>贝叶斯</td>
+  <td>用「原假设为真的后验概率」<strong>取代</strong> P 值</td>
+  <td>部分保留</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>频率学派的类比</strong>（Senn 用来支持第一派）：</p>
+<blockquote>
+<p>五分位（quintile）常被理解成 fifth（第五），于是一个分布被认为含有<strong>五个</strong>五分位；而统计学家认为它指的是把分布分成五等份的那<strong>四个分割点</strong>。这<strong>并不是</strong>统计学家去改变五分位的定义、另推一种用法并加以鼓吹的理由，因为这个概念是<strong>有用的</strong>。</p>
+</blockquote>
+<p><strong>贝叶斯建议的具体形式</strong>：Jeffreys (1961, 第一版 1939) 的<strong>贝叶斯显著性检验</strong>——在<strong>原假设上放一块概率</strong>，把剩余概率<strong>毫无信息量地</strong>涂抹在备择假设覆盖的区域上。</p>
+<p>（Etz &amp; Wagenmakers 2017 指出 Haldane 1932 曾独立提出类似建议，但也指出 Jeffreys 自 1919 年与 Dorothy Wrinch 合作的论文起就在研究这个问题。）</p>
+<p><strong>这种做法的后果</strong>：</p>
+<blockquote>
+<p>用贝叶斯的方式解读时，这就有可能与对 P 值那种<strong>错误而幼稚的解释</strong>产生<strong>强烈的分歧</strong>。</p>
+</blockquote>
+<p><strong>Casella &amp; Berger (1987) 的结论</strong>：在 $P=0.05$ 下，贝叶斯对原假设的支持程度<strong>强烈依赖于所假定的先验分布</strong>。</p>
+<p><strong>复算</strong>（<code>code/chapter-12.R</code>，教学构造）：设观测效应 $d=1.96$（标准误 1，对应 $P=0.05$ 双侧），先验 $N(0,\tau^2)$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>先验 SD $\tau$</th>
+  <th>后验 $P(\tau\le0\mid\text{data})$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.5</td>
+  <td><strong>0.190</strong></td>
+</tr>
+<tr>
+  <td>1.0</td>
+  <td><strong>0.083</strong></td>
+</tr>
+<tr>
+  <td>2.0</td>
+  <td><strong>0.040</strong></td>
+</tr>
+<tr>
+  <td>5.0</td>
+  <td><strong>0.027</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>：这张表就是 Casella &amp; Berger 论点的数值版。同样一个 $P=0.05$，在先验很紧（$\tau=0.5$）时后验有 19% 的概率原假设为真；在先验很宽（$\tau=5$）时只有 2.7%。<strong>「$P=0.05$ 对应多大的后验概率」这个问题没有唯一答案</strong>——它取决于你没说出口的先验。</p>
+</blockquote>
+<h3 id="交互演示-同一个-p-值-后验随先验而变">交互演示：同一个 P 值，后验随先验而变</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 12.3　无效倒置的数值版：$P=0.05$ 的后验概率不是常数</p>
+    <p class="viz-sub">观测效应固定为 d = 1.96（标准误 1，双侧 P = 0.05）。拖动滑块改变先验标准差 τ，看后验概率 P(τ ≤ 0 | 数据) 怎么变。正态先验、正态似然的教学构造，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ps-tau">先验标准差 τ <output id="ps-tau-out">1.00</output></label>
+        <input type="range" id="ps-tau" min="0.25" max="6" step="0.05" value="1.00">
+      </div>
+    </div>
+    <div id="fig-posterior"></div>
+    <div class="viz-readout prose" id="read-posterior"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>后验 P(τ ≤ 0 | data)</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>P 值 0.05</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-posterior");
+    var read = document.getElementById("read-posterior");
+    var tEl = document.getElementById("ps-tau");
+    var tOut = document.getElementById("ps-tau-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var sweep = S.posteriorSweep(0.25, 6, 60);
+    var d = S.qnorm(0.975);
+
+    function draw() {
+      var tau = +tEl.value;
+      tOut.textContent = tau.toFixed(2);
+      var post = S.posteriorNullProb(d, tau);
+
+      var c = new S.Chart(host, {
+        height: 290, xLabel: "先验标准差 τ", yLabel: "后验概率",
+        xDomain: [0, 6], yDomain: [0, 0.45], xTicks: 7, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      c.setScales([0, 6], [0, 0.45]).axes();
+      c.line(sweep.map(function (p) { return [p.priorSD, p.post]; }),
+             { color: "var(--series-1)", width: 2.5 });
+      c.hline(0.05, { color: "var(--ink-3)", dash: "4 4", label: "0.05" });
+      c.vline(tau, { color: "var(--line-strong)", dash: "3 3" });
+      c.dots([[tau, post]], { color: "var(--series-1)", r: 5 });
+
+      var msg = "先验 SD = <b>" + tau.toFixed(2) + "</b> 时，后验 P(τ ≤ 0 | 数据) = <b>" +
+        post.toFixed(4) + "</b>，即 <b>" + (post * 100).toFixed(1) + "%</b>。";
+      if (post > 0.05) {
+        msg += "<br>后验<b>大于</b> P 值：在这个先验下，P = 0.05 的结果反而让你更相信原假设。" +
+          "这就是 Lindley 悖论的方向。";
+      } else if (post < 0.03) {
+        msg += "<br>后验<b>明显小于</b> P 值：宽先验把大量概率放在远离 0 处，数据把后验推了过去。" +
+          "曲线在 τ → ∞ 时趋于 0.025，也就是 1 − Φ(1.96)。";
+      } else {
+        msg += "<br>后验与 P 值接近。两条线在 τ ≈ 1.54 处相交——这是「后验 = P 值」的唯一先验宽度，" +
+          "再没有别的理由选它。";
+      }
+      read.innerHTML = msg;
+    }
+
+    tEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>曲线是单调下降的</strong>：先验越宽（越「不抱成见」），后验越倾向备择——因为宽先验把大量概率质量放在了远离 0 的地方，而数据 $d=1.96$ 恰好在那个方向。</li>
+<li><strong>曲线在 $\tau\to\infty$ 时趋于 0.025，不是 0</strong>：即使先验无限宽，后验仍有约 2.5% 的概率原假设为真。这个下界就是 $1-\Phi(1.96)=0.025$——「平坦先验版」的后验恰好等于单侧 P 值。</li>
+<li><strong>曲线与 0.05 的水平线只交一次</strong>（$\tau\approx1.54$）：<strong>先验比这个更紧，后验大于 P 值；更宽，后验小于 P 值。</strong> 「P 值保守还是激进」这句话没有答案，除非你说清先验。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：这条曲线正是 Senn 说「我通常不喜欢贝叶斯因子」的原因。贝叶斯因子与后验概率都<strong>依赖先验</strong>，而药物开发里<strong>没有一个大家公认的先验</strong>——不同公司、不同治疗领域、不同开发阶段，先验差得很远。所以一个「客观贝叶斯因子」在药物开发语境下是自相矛盾的：它要么偷偷选了一个先验（通常是无信息先验，而那恰好是 $\tau\to\infty$ 的极端），要么就得把先验摆到台面上来被审查。Senn 宁可要一个<strong>不依赖先验但会被误读</strong>的 P 值，也不想要一个<strong>依赖先验但看起来客观</strong>的贝叶斯因子。</p>
+</blockquote>
+<p><strong>Senn 的最终立场</strong>（这一段值得逐字读）：</p>
+<blockquote>
+<p>我的看法是，<strong>P 值有用，却被滥用</strong>。因此，我<strong>赞同</strong>上文那种标准的频率学派辩护。然而，我也认为<strong>贝叶斯计算有时是有用的</strong>，只是对那些<strong>依赖于在原假设上放置一块概率</strong>的贝叶斯计算，我<strong>多少有些警惕</strong>。出于这一原因以及其他原因，我<strong>通常不喜欢贝叶斯因子</strong>。</p>
+</blockquote>
+<p><strong>但他承认贝叶斯在有好先验时的价值</strong>：</p>
+<blockquote>
+<p>然而，这并不意味着在<strong>有良好的「先验信息」可用</strong>时，贝叶斯方法就没有用处。</p>
+</blockquote>
+<p><strong>具体应用</strong>（式 12.5 的一个用法）：设 $X$ 是某类治疗中给定治疗的<strong>真实</strong>效应，$Y$ 是给定试验的<strong>观测</strong>效应。由于试验结果受随机变异影响，$Y$ 的方差<strong>大于</strong> $X$ 的方差。</p>
+<p><strong>推论</strong>：</p>
+<div class="formula">$$
+\beta_{Y\mid X}&lt;\beta_{X\mid Y}
+$$</div>
+<p>即<strong>真实值对观测值的回归小于观测值对真实值的回归</strong>。</p>
+<p><strong>合理假定</strong>：观测对真实的回归为 1（试验估计无偏）：</p>
+<div class="formula">$$
+\beta_{Y\mid X}=1,\qquad \beta_{X\mid Y}=\frac{\sigma_X^2}{\sigma_Y^2}&lt;1
+\tag{12.6}
+$$</div>
+<p><strong>实践含义</strong>：</p>
+<blockquote>
+<p>如果我们能以某种方式不仅估计出某类药物各自的<strong>平均效应</strong>，而且估计出它们的<strong>变异程度</strong>，那么借助于把观测均值<strong>向组平均收缩</strong>，我们就能做得更好。</p>
+</blockquote>
+<p><strong>为什么通常做不到</strong>：「在药物开发中通常不会提供这样的机会」——因为一家公司只知道自己家的药。</p>
+<p><strong>可能的改变</strong>：「<strong>跨公司数据获取渠道的增加</strong>或许能使之成为可能。」</p>
+<p><strong>例子</strong>：Senn et al. (2019) 在随机效应网络荟萃分析框架下，对<strong>44 种防晒霜</strong>做了这件事。更大规模的工作见 van Zwet &amp; Cator (2020)（用 Cochrane 数据库）。</p>
+<blockquote>
+<p><strong>作者观点</strong>：这一节是全章的落点。Senn 花了整章论证「单双侧之争其实是备择假设形状之争」，最后说：<strong>真正的改进不在于改 $\alpha$，而在于拿到更好的先验</strong>。而更好的先验来自<strong>跨试验、跨公司的数据共享</strong>。这是一个制度建议，不是统计建议——和他第 11 章提「让医生告诉患者数据怎么被用」是同一类思路。</p>
+</blockquote>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补充-12-1-单侧还是双侧-一张决策表">补充 12.1　单侧还是双侧：一张决策表</h3>
+<p>书里给了六条论证，散在各节。把它们放进一张表，能看清每条论证<strong>在争什么</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>论证</th>
+  <th>它在争的是</th>
+  <th>成立条件</th>
+  <th>失效情形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>12.2.1 无法排除安慰剂优效</td>
+  <td><strong>备择假设的形状</strong></td>
+  <td>你真的不知道 $\tau$ 的符号</td>
+  <td>阳性对照、非劣效</td>
+</tr>
+<tr>
+  <td>12.2.2 反正不会注册有害药</td>
+  <td><strong>决策后果</strong></td>
+  <td>分析只为监管决策服务</td>
+  <td>分析要用于科学结论</td>
+</tr>
+<tr>
+  <td>12.2.3 标签不变性</td>
+  <td><strong>程序的对称性</strong></td>
+  <td>两种治疗确实对称</td>
+  <td>阳性对照 vs 安慰剂</td>
+</tr>
+<tr>
+  <td>12.2.4 无权宣称优效</td>
+  <td><strong>推断的许可</strong></td>
+  <td>拒绝 $H_0$ 就想接受 $H_1$</td>
+  <td>Hauschke–Steinijans 的构造</td>
+</tr>
+<tr>
+  <td>12.2.5 惯例</td>
+  <td><strong>标准的连续性</strong></td>
+  <td>标准本身是任意的</td>
+  <td>需要与旧证据合并时</td>
+</tr>
+<tr>
+  <td>12.2.6 无关宏旨</td>
+  <td><strong>整个框架</strong></td>
+  <td>你有可用的先验</td>
+  <td>你没有先验</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：这张表里<strong>没有一条论证是无条件的</strong>。Senn 的结论不是「双侧永远对」，而是「<strong>在药物开发的常规情形下，双侧是更稳妥的默认值</strong>」——因为常规情形恰好满足 12.2.1 与 12.2.3 的条件。</p>
+<p><strong>什么时候单侧是对的</strong>：</p>
+<ul>
+<li><strong>非劣效性试验</strong>：备择假设本来就是 $H_1:\tau&gt;-\Delta$，方向由设计定死。</li>
+<li><strong>等效性试验</strong>：用两个单侧检验（TOST），每个在 $\alpha$ 水平。</li>
+<li><strong>阳性对照的优效性试验</strong>：如果监管方接受「不可能比阳性对照差很多」这个前提。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>：注意最后一条要慎用。Senn 在 12.2.3 的脚注里承认「标签不变也可以是弱点」，但他没有因此推荐单侧。他的立场是：<strong>承认不对称，不等于可以把这个不对称写进检验</strong>——因为一旦写进去，你就在用数据之外的信息替数据说话。</p>
+</blockquote>
+<h3 id="补充-12-2-三种-双侧-定义-什么时候会打架">补充 12.2　三种「双侧」定义，什么时候会打架</h3>
+<p>表 12.1 的三种定义不是三个公式，是<strong>三个关于「更极端」的模型</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>定义</th>
+  <th>「更极端」的含义</th>
+  <th>数学形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单侧</td>
+  <td>同一个方向的更大偏离</td>
+  <td>$P(A\le a_0)$</td>
+</tr>
+<tr>
+  <td>加倍</td>
+  <td>两个方向的偏离，各按本方向算</td>
+  <td>$2P(A\le a_0)$</td>
+</tr>
+<tr>
+  <td>绝对偏差</td>
+  <td>离期望值更远的任何方向</td>
+  <td>$P(\lvert A-E\rvert\ge\lvert a_0-E\rvert)$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三者何时一致</strong>：零分布<strong>关于期望值对称</strong>且<strong>离散程度足够细</strong>。正态、$t$、$\chi^2$（对称化后）都满足。超几何、二项不满足。</p>
+<p><strong>三者何时打架最厉害</strong>：观测值落在<strong>分布的远尾</strong>。这时：</p>
+<ul>
+<li>单侧 P 接近 1（因为你在错误的方向上）</li>
+<li>加倍法饱和到 1（$2\times$ 接近 1 的数，截断在 1）</li>
+<li>绝对偏差法<strong>仍然很小</strong>（因为那个点离期望值确实很远）</li>
+</ul>
+<p><code>code/chapter-12.R</code> 第 1 节的全表说明了这一点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$a$</th>
+  <th>单侧</th>
+  <th>加倍</th>
+  <th>绝对偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>0.0062</td>
+  <td>0.0125</td>
+  <td>0.0089</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>0.0615</td>
+  <td>0.1231</td>
+  <td>0.0948</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.2482</td>
+  <td>0.4964</td>
+  <td>0.4124</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>0.5593</td>
+  <td>1.0000</td>
+  <td>1.0000</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>0.8358</td>
+  <td>1.0000</td>
+  <td>0.6889</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>0.9667</td>
+  <td>1.0000</td>
+  <td>0.2258</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>0.9973</td>
+  <td>1.0000</td>
+  <td><strong>0.0395</strong></td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>1.0000</td>
+  <td>1.0000</td>
+  <td><strong>0.0027</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>$a=6$ 这一行是最有说服力的</strong>：单侧说「完全不显著」（0.9973），加倍说「完全不显著」（1.0000），绝对偏差说「显著」（0.0395）——<strong>方向相反</strong>。</p>
+<p><strong>为什么会这样</strong>：绝对偏差法把「$a=6$ 离 3.325 有 2.675」和「$a=0$ 离 3.325 有 3.325」都算作「至少这么极端」。它在问「<strong>这个表的关联有多强</strong>」，而不是「<strong>这个表是否偏向某一侧</strong>」。这是两个不同的问题。</p>
+<blockquote>
+<p><strong>教学补充</strong>：Senn 偏爱加倍法（12.2.7 引 Fisher 给 Finney 的信），理由不是它在数学上更优，而是它<strong>对应一个可以在试验前说清的程序</strong>：「我把单侧 $\alpha/2$ 的检验做了两遍」。绝对偏差法的事后味道更重——你得先看到数据才知道「至少这么极端」是哪些格子。</p>
+</blockquote>
+<h3 id="补充-12-3-两试验规则的两种辩护-以及它们互相拆台">补充 12.3　两试验规则的两种辩护，以及它们互相拆台</h3>
+<p>Senn 说两试验规则只有两个可能的理由，而且<strong>这两个理由是相关的</strong>：</p>
+<p><strong>理由一：结果不可合并。</strong> 两个试验回答的是<strong>不同的问题</strong>，没有共同的问题能由两者共同回答。他用了一个学位类比：联合荣誉学位要求你<strong>每一门都及格</strong>，不许用一门补另一门。</p>
+<p><strong>理由二：害怕「随机小精灵」。</strong> 有个东西偶尔让某个试验的 P 值<strong>惊人地低但不可重复</strong>——那不是治疗效应，是试验「出了岔子」。</p>
+<p><strong>关键</strong>：理由二<strong>只在两个试验不同的时候才成立</strong>。如果小精灵在两个试验里同时发作（<strong>共模失效</strong>），两试验规则提供的保护就归零了。</p>
+<p><strong>于是 Senn 的杀招</strong>：</p>
+<blockquote>
+<p>但申办方常常反着来。他们做的两个试验<strong>如此相似</strong>，以至于方案、监查程序等等实际上完全一样，一个试验里的中心完全可以被选进另一个试验。<strong>在这种情况下，我看不出有任何理由反对使用合并试验规则。</strong></p>
+</blockquote>
+<p><strong>论证结构</strong>（值得单独画出来）：</p>
+<pre><code>前提 A：两试验规则的价值来自「两个试验不同」
+前提 B：现实中申办方把两个试验做得几乎一样
+────────────────────────────────────────
+结论：两试验规则在现实中失去了它唯一的辩护
+</code></pre>
+<p><strong>这不是「合并规则更好」的证明</strong>。它是一个<strong>归谬</strong>：如果你接受两试验规则的理由是「防共模失效」，而你又把试验做得几乎相同，那你就自相矛盾了。</p>
+<blockquote>
+<p><strong>教学补充</strong>：注意 Senn 在结论里加了一句「<strong>也看不出有任何理由反对直接做一个更大的试验，要求它在 1/1600 单侧水平上显著</strong>」。这提醒我们：合并规则不是唯一的高效替代。<strong>一个更大的单试验</strong>同样达到 1/1600 的 Ⅰ 类错误，而且省掉了「两个试验结论不一致怎么办」的全部麻烦。Senn 没有说哪种最好，他说的是「两试验规则<strong>没有</strong>理由」。</p>
+</blockquote>
+<h3 id="补充-12-4-复现概率的-1-2-一个可以手算的版本">补充 12.4　复现概率的 1/2：一个可以手算的版本</h3>
+<p>Goodman 的结论听起来抽象。这里给一个<strong>能在一张纸上算完</strong>的版本。</p>
+<p>设第一个试验的 z 统计量 $z_1$ 已经观测到，真实效应恰好使 $z$ 的均值为 $z_1$。第二个试验同精度，所以 $z_2\sim N(z_1,1)$。</p>
+<div class="formula">$$
+P(z_2&gt;z_1)=P(z_2-z_1&gt;0)=P(N(0,2)&gt;0)=\frac12
+$$</div>
+<p><strong>注意方差的来源</strong>：$z_2-z_1$ 的方差是 $1+1=2$（两个试验独立），均值是 $z_1-z_1=0$。所以这个 1/2 <strong>不依赖 $z_1$ 的大小</strong>。</p>
+<p><code>code/chapter-12.R</code> 第 3 节的模拟（$B=200000$）确认了这一点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>第一个试验 $P_1$</th>
+  <th>$z_1$</th>
+  <th>模拟的 $P(z_2&gt;z_1)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.050</td>
+  <td>1.6449</td>
+  <td>0.5007</td>
+</tr>
+<tr>
+  <td>0.025</td>
+  <td>1.9600</td>
+  <td>0.4997</td>
+</tr>
+<tr>
+  <td>0.010</td>
+  <td>2.3263</td>
+  <td>0.5000</td>
+</tr>
+<tr>
+  <td>0.005</td>
+  <td>2.5758</td>
+  <td>0.5000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>但同一个表还有第四列</strong>（左为 $B=200000$ 的模拟值，右为精确值 $1-\Phi(1.645-z_1)$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$P_1$</th>
+  <th>模拟</th>
+  <th>精确</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.050</td>
+  <td>0.5007</td>
+  <td>0.5000</td>
+</tr>
+<tr>
+  <td>0.025</td>
+  <td>0.6235</td>
+  <td>0.6237</td>
+</tr>
+<tr>
+  <td>0.010</td>
+  <td>0.7512</td>
+  <td>0.7522</td>
+</tr>
+<tr>
+  <td>0.005</td>
+  <td>0.8234</td>
+  <td>0.8241</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这两个概率回答的是不同的问题</strong>：</p>
+<ul>
+<li>第三列：<strong>第二个试验比第一个更显著</strong>的概率——永远是 1/2。</li>
+<li>第四列：<strong>第二个试验仍然显著（$P&lt;0.05$）</strong>的概率——随第一个试验的显著程度上升。</li>
+</ul>
+<p><strong>「复现」这个词的歧义就在这里</strong>。如果你把「复现」定义成「再次显著」，那么第一个试验越强，复现率越高（0.50 → 0.82）。如果你定义成「更显著」，那永远是 1/2。<strong>两个定义都对，但它们不是同一件事。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>：Senn 引 Goodman 是为了提醒「不要小鸡还没出壳就先数起来」。但他紧接着说「由此认定这就是不信任 P 值的理由，那就大错特错了」。这两句话合起来的意思是：<strong>1/2 是概率论的事实，不是 P 值的罪证</strong>。任何诚实的推断体系——包括贝叶斯——都必须有类似的性质（鞅性质）。如果你能从今天的数据推出「明天一定更显著」，那今天的证据里就已经包含了明天的信息，这在逻辑上不可能。</p>
+</blockquote>
+<h3 id="补充-12-5-fisher-与-barnard-条件化到底损失了什么">补充 12.5　Fisher 与 Barnard：条件化到底损失了什么</h3>
+<p>两个检验的差别只有一句话：<strong>Fisher 以边际合计为条件，Barnard 不以</strong>。</p>
+<p><strong>Fisher 的零分布</strong>：固定行合计与列合计，左上格 $a$ 服从超几何分布。TGN1412 里 $a\in\{4,5,6\}$，$P(a=6)=1/28$。</p>
+<p><strong>Barnard 的零分布</strong>：不固定边际，只假定「不良反应概率」为 $\pi$，两个组独立。于是</p>
+<div class="formula">$$
+P(\text{6/6 有反应，0/2 有反应}\mid\pi)=\pi^6(1-\pi)^2
+$$</div>
+<p>对 $\pi$ 取最大（最不利于拒绝 $H_0$ 的那个 $\pi$）：</p>
+<div class="formula">$$
+\max_\pi \pi^6(1-\pi)^2=\left(\frac34\right)^6\left(\frac14\right)^2=0.0111
+$$</div>
+<p>在 $\pi=0.75$ 处取到。</p>
+<p><strong>为什么 Barnard 更小</strong>：因为它<strong>不假定边际固定</strong>。在 $\pi=0.75$ 这个「最不利」的模型下，边际（6 个有反应、2 个没有）本身就是随机的结果，而 Fisher 把它当成了已知。<strong>条件化丢掉了边际里的信息</strong>——在 TGN1412 里，这个信息恰好是「6 个有反应的人全在活性组」，极其关键。</p>
+<p><strong>Senn 的立场很微妙</strong>：他不认为边际「毫无信息」（12.2.10 说「我并未全然信服」），但也不接受 Barnard。理由是<strong>条件化是随机化的直接推论</strong>——Fisher 的精确检验之所以有效，正是因为它在<strong>给定随机化结果</strong>的条件下计算。Barnard 放弃条件化，就放弃了这个基础。</p>
+<p><strong>TGN1412 的教训</strong>（Senn 说得最重的一句）：</p>
+<blockquote>
+<p>无论 Fisher 精确检验还是 Barnard 检验，都<strong>远远未能表现出这些结果有多么惊人</strong>。</p>
+</blockquote>
+<p>因为两个检验都<strong>没有用到</strong>「细胞因子风暴在人群中极为罕见」和「症状紧跟给药发作」这两条信息。<strong>这两条信息不在检验的模型里</strong>，无论怎么改进检验都拿不进来。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这是本章最深的一课。P 值不是「证据强度」的度量，它是「<strong>在某个特定模型下，这个结果有多不寻常</strong>」的度量。模型里没有的东西，P 值看不见。TGN1412 的 P 值（0.036 或 0.011）看起来「不够显著」，但任何一位医生看到 6 个健康志愿者在给药后几小时内全部发生细胞因子风暴，都会立刻知道出事了。<strong>医生的判断比 P 值准确，因为医生的模型里有「这病极罕见」这个先验。</strong></p>
+</blockquote>
+<h3 id="补充-12-6-本章与第-10-章-第-13-章的联系">补充 12.6　本章与第 10 章、第 13 章的联系</h3>
+<p><strong>与第 10 章（多重性）</strong>：第 10 章反复问「你要控制哪一类错误率」。本章的 12.2.8 是同一个问题的另一种形式：<strong>两试验规则控制的是「两个试验都显著」这个联合事件的错误率，合并规则控制的是「合并统计量显著」的错误率</strong>。两者都是 1/1600，但<strong>控制的家族不同</strong>。</p>
+<p><strong>与第 13 章（样本量）</strong>：本章的「两试验规则省 20% 样本量」直接连到第 13 章。第 13 章会讲：样本量由 $\alpha$、$\beta$、效应量三者决定。<strong>如果你改了规则，$\alpha$ 的定义就变了，样本量也随之变</strong>。这不是巧合，是同一个公式的两种用法。</p>
+<p><strong>与第 15、22 章（等效性/非劣效性）</strong>：本章 12.1 提到「等效性试验用两个单侧检验」是双侧惯例的<strong>唯一例外</strong>。第 15 章会展开：为什么等效性必须用单侧，以及 TOST 为什么不是「两次单侧检验」的简单叠加。</p>
+<p><strong>一条贯穿全书的线</strong>：Senn 反复说「写进方案」。第 10 章说检验要预先指定，第 11 章说缺失数据的处理要预先指定，本章说<strong>单双侧也要预先指定</strong>。三处说的是同一件事：<strong>事后选择规则，等于给自己发了一张空白支票</strong>。</p>
+<hr />
+<h2 id="案例-12-1-tgn1412-一个-p-值什么都说明不了的试验">案例 12.1　TGN1412：一个 P 值什么都说明不了的试验</h2>
+<blockquote>
+<p><strong>数据来源</strong>：这是<strong>原书讨论的真实事件</strong>（Senn 2006；Senn 2021, 12.2.10）。下表是从书中的叙述重建的 $2\times2$ 表，所有 P 值由 <code>code/chapter-12.R</code> 第 4 节实跑复算。</p>
+</blockquote>
+<h3 id="事件">事件</h3>
+<p>2006 年 3 月 13 日，伦敦 Northwick Park 医院。TGN1412 是一种 CD28 超激动剂抗体，正在做<strong>首次人体试验</strong>。八名健康志愿者接受给药：<strong>六人</strong>接受活性药，<strong>两人</strong>接受安慰剂。</p>
+<p>结果：<strong>六名接受活性药的志愿者全部</strong>出现以<strong>细胞因子风暴</strong>为表现的严重不良反应，多人多器官衰竭，在重症监护室住了数周。两名安慰剂受试者无严重反应。</p>
+<h3 id="数据">数据</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>严重反应</th>
+  <th>无严重反应</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>活性药</strong></td>
+  <td>6</td>
+  <td>0</td>
+  <td>6</td>
+</tr>
+<tr>
+  <td><strong>安慰剂</strong></td>
+  <td>0</td>
+  <td>2</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td><strong>合计</strong></td>
+  <td>6</td>
+  <td>2</td>
+  <td>8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="四种算法">四种算法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>计算</th>
+  <th>P 值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Fisher 单侧</td>
+  <td>$P(a=6)=\binom{6}{6}\binom{2}{0}/\binom{8}{6}=1/28$</td>
+  <td><strong>0.0357</strong></td>
+</tr>
+<tr>
+  <td>Fisher 双侧（加倍）</td>
+  <td>$2\times1/28$</td>
+  <td><strong>0.0714</strong></td>
+</tr>
+<tr>
+  <td>Fisher 双侧（绝对偏差）</td>
+  <td>期望 $=6\times6/8=4.5$；只有 $a=6$ 满足 $\lvert a-4.5\rvert\ge1.5$</td>
+  <td><strong>0.0357</strong></td>
+</tr>
+<tr>
+  <td>Barnard 单侧</td>
+  <td>$\max_\pi \pi^6(1-\pi)^2=0.75^6\times0.25^2$</td>
+  <td><strong>0.0111</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意第三行</strong>：绝对偏差法给出的双侧 P <strong>等于</strong>单侧 P，不是它的两倍。原因是这个表只有三个可能的 $a$ 值（4、5、6），而 $a=4$ 与 $a=5$ 离期望值都<strong>比 $a=6$ 更近</strong>。所以「至少这么极端」的集合就是 $\{6\}$ 本身。</p>
+<p><strong>这是「双侧 = 2×单侧」最干净的破产</strong>：在一个 $2\times2$ 表里，它可能差两倍，也可能<strong>一倍都不差</strong>。</p>
+<h3 id="这些数字放在一起说什么">这些数字放在一起说什么</h3>
+<p><strong>如果只看 P 值</strong>：</p>
+<ul>
+<li>Fisher 单侧 0.0357 &gt; 0.025，<strong>在标准单侧 2.5% 水平上不显著</strong>。</li>
+<li>按监管惯例的双侧 5%，0.0714 &gt; 0.05，<strong>不显著</strong>。</li>
+<li>只有 Barnard 的 0.0111 勉强显著。</li>
+</ul>
+<p><strong>如果看事实</strong>：</p>
+<ul>
+<li>六个健康人，给药后<strong>几小时内</strong>全部发生细胞因子风暴。</li>
+<li>细胞因子风暴在健康人群中<strong>极为罕见</strong>。</li>
+<li>两个人没吃药，<strong>一个都没事</strong>。</li>
+</ul>
+<p><strong>Senn 的结论</strong>：</p>
+<blockquote>
+<p>TGN1412 这个例子恰恰表明 <strong>P 值有时能多么不相干</strong>。</p>
+</blockquote>
+<h3 id="为什么-p-值在这里失效">为什么 P 值在这里失效</h3>
+<p>不是算错了，是<strong>模型里缺东西</strong>。两个检验的零假设都是「不良反应概率与分组无关」，但它们<strong>都不知道</strong>：</p>
+<ol>
+<li><strong>基线风险极低</strong>。$\pi=0.75$ 这个「最不利」的取值，在现实中荒谬——健康志愿者发生细胞因子风暴的概率大约是百万分之一量级。真实 $\pi$ 接近 0，而在 $\pi\approx0$ 下，6/6 这个结果<strong>几乎不可能</strong>。</li>
+<li><strong>时间关系</strong>。症状紧跟给药，这个时间上的紧密耦合是极强的因果证据，但<strong>不在 $2\times2$ 表里</strong>。</li>
+</ol>
+<p><strong>这就是 12.2.12 说的「P 值不只以原假设为真为条件，还以许多其他附加假设为条件」</strong>。这里被违反的附加假设是：<strong>「两个组的基线风险相同且等于总体风险」</strong>。在首次人体试验里，这个假设根本不成立——活性组和安慰剂组的风险差异，正是你要检测的东西，但你也<strong>没有任何外部信息</strong>能把它定下来。</p>
+<h3 id="一个反事实-如果安慰剂组也出事">一个反事实：如果安慰剂组也出事</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>严重反应</th>
+  <th>无严重反应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>活性药</td>
+  <td>6</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>安慰剂</td>
+  <td>2</td>
+  <td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fisher 单侧 $P=1$。<strong>完全相同的事件数（8 人全部出事），P 值从 0.036 跳到 1。</strong></p>
+<p><strong>这说明什么</strong>：Fisher 检验问的是「<strong>分组与结局是否相关</strong>」，不是「<strong>结局本身是否可怕</strong>」。当两组都出事时，它正确地告诉你「没有证据说药更危险」——但它对「这个试验出大事了」这件事<strong>一言不发</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这正是为什么首次人体试验的终止规则<strong>不能只靠 P 值</strong>。它必须靠<strong>临床判断 + 历史对照 + 时间关系</strong>。Senn 在 12.2.10 说「严重反应的拆分是 6–2，与治疗的拆分恰好相同，这件事本身就很有提示性」——他是在说：<strong>看表的结构，不要只看 P 值</strong>。完全对角线的表（所有事件在一侧，所有非事件在另一侧）是一个信号，Fisher 检验捕捉不到它，人的眼睛可以。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 12.1　12 mmHg 的两种算法</div>
+<p>某 ACE 抑制剂降压试验，主要终点是收缩压。观测到（安慰剂 − 活性药）$=12$ mmHg，标准误 $=5$ mmHg。</p>
+<p>（1）单侧检验的 P 值是多少？</p>
+<p>（2）双侧检验的 P 值是多少？</p>
+<p>（3）如果真实情况是活性药<strong>升高</strong>血压 12 mmHg（即 $\tau=-12$），单侧 P 值是多少？这个数说明什么？</p>
+<p>（4）Senn 在 12.1 说「决定什么是更极端，对 P 值的计算有很大影响」。用上面的数字具体说明。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$z=12/5=2.4$，单侧 $P=1-\Phi(2.4)=\mathbf{0.0082}$。</p>
+<p>（2）双侧 $P=2\times0.0082=\mathbf{0.0164}$。</p>
+<p>（3）$z=-2.4$，单侧（$H_1:\tau&gt;0$）$P=1-\Phi(-2.4)=\Phi(2.4)=\mathbf{0.9918}$。这个数说明：<strong>单侧检验对反方向的极端结果完全不敏感</strong>。一个把血压升高 12 mmHg 的药，单侧检验给出 0.99，看起来「毫无证据」——但事实上证据极强，只是方向相反。</p>
+<p>（4）同一个数据，单侧 0.0082、双侧 0.0164，差一倍。而如果方向相反，单侧变成 0.9918、双侧仍是 0.0164。<strong>双侧检验对两个方向一视同仁，单侧检验不是。</strong>这个差别在 $z=2.4$ 这种「中等显著」的位置最要命：0.0082 与 0.0164 分居 0.01 两侧，可能改变结论。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.2　监管方的风险表</div>
+<p>书上的表说：药物有害时注册概率 $&lt;0.05$，无用 $=0.05$，有益 $&gt;0.05$。</p>
+<p>（1）为什么「有害」那一格是 $&lt;0.05$ 而不是 $=0.05$？</p>
+<p>（2）如果改用单侧 5% 检验，这三格会变成什么？</p>
+<p>（3）Senn 说这个论证「为了实际目的牺牲了科学目的」。用你自己的话说明这个「牺牲」具体是什么。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）因为「注册」需要试验显示<strong>有益</strong>（$Z&gt;1.96$）。如果药物真实有害（$\tau&lt;0$），$Z$ 的分布整体左移，$P(Z&gt;1.96)$ 就小于 0.05。药物越有害，这个概率越小。<strong>0.05 是「无用」时的值，有害时必然更小。</strong></p>
+<p>（2）单侧 5% 的拒绝域是 $Z&gt;1.645$。<strong>无用</strong>时 $P(Z&gt;1.645)=0.05$——这一格不变。<strong>有害</strong>时 $P(Z&gt;1.645)$ 比双侧时更大（门槛低了），但仍 $&lt;0.05$。<strong>有益</strong>时 $P(Z&gt;1.645)&gt;P(Z&gt;1.96)$，仍然 $&gt;0.05$。<strong>三格的定性结构完全一样，只是数值变了。</strong></p>
+<p>（3）「牺牲」的是：<strong>试验者对「药物有害」这个结论的信心</strong>。监管方不在乎有害还是无用（两者都不注册），但试验者<strong>在乎</strong>——他要知道这个药是不是有害。单侧检验把「有害」这一侧的全部证据扔掉了，于是当药物真的有害时，试验者会错误地认为「没有显著差异」。Senn 的原话：这样一来，他的显著性检验便是<strong>无效的</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.3　Hauschke–Steinijans 的构造</div>
+<p>设 $\alpha=0.05$。在 $\alpha/2$ 水平上检验 $H_{1A}:\tau&gt;0$，同时在 $\alpha/2$ 水平上检验 $H_{1B}:\tau&lt;0$。</p>
+<p>（1）证明这个程序的 Ⅰ 类错误是 $\alpha$。</p>
+<p>（2）证明它与常规双侧检验等价（拒绝域完全相同）。</p>
+<p>（3）如果两个单侧检验都用 $\alpha$ 而不是 $\alpha/2$，会发生什么？</p>
+<p>（4）这个构造对「双侧检验不许你宣称优效」这个说法给出了什么回答？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）设 $R_A$ 是拒绝 $H_{1A}$ 的事件（即 $Z&gt;z_{1-\alpha/2}$），$R_B$ 是拒绝 $H_{1B}$ 的事件（即 $Z&lt;z_{\alpha/2}$）。<strong>$R_A$ 与 $R_B$ 互斥</strong>——$Z$ 不可能同时大于 $z_{1-\alpha/2}$ 和小于 $z_{\alpha/2}$（因为 $z_{\alpha/2}&lt;z_{1-\alpha/2}$）。所以</p>
+<p>
+
+<div class="formula">$$P(R_A\cup R_B\mid H_0)=P(R_A\mid H_0)+P(R_B\mid H_0)=\frac{\alpha}{2}+\frac{\alpha}{2}=\alpha$$</div>
+</p>
+<p>（2）$R_A\cup R_B=\{Z&gt;z_{1-\alpha/2}\}\cup\{Z&lt;z_{\alpha/2}\}=\{\lvert Z\rvert&gt;z_{1-\alpha/2}\}$——这正是双侧检验的拒绝域。</p>
+<p>（3）<strong>Ⅰ 类错误变成 $2\alpha$</strong>。两个 $\alpha$ 相加，$P=\alpha+\alpha=2\alpha$。所以不能这么做。这正是「单侧 5% 不等于双侧 5%」的算术根源。</p>
+<p>（4）它说明：<strong>双侧检验本身就是两个方向相反的单侧检验的组合</strong>。所以做双侧检验之后，如果 $Z&gt;z_{1-\alpha/2}$，你<strong>有权</strong>宣称优效——你实际上已经通过了那个方向的单侧检验（在 $\alpha/2$ 水平上）。双侧检验不是「禁止宣称优效」，是「把宣称优效的门槛提高到 $\alpha/2$」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.4　表 12.1 的三种定义（含书上的印刷错误）</div>
+<p>用表 12.1 的边际（行 7/33，列 19/21，总数 40），观测格 $a=2$。</p>
+<p>（1）单侧 $P(a\le2)$ 是多少？</p>
+<p>（2）加倍法是多少？</p>
+<p>（3）绝对偏差法是多少？</p>
+<p>（4）换成 $a=6$，三种方法各是多少？哪一个结果最让你意外？</p>
+<p>（5）书上说 $a=1$ 时「若将其加倍，P 值即为 0.0123」。这个数对不对？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>先算超几何概率（$N=40$，$K=7$，$n=19$）：</p>
+<p>$P(0)=0.006237$，$P(1)=0.055301$，$P(2)=0.186642$，$P(3)=0.311071$，$P(4)=0.276507$，$P(5)=0.130977$，$P(6)=0.030561$，$P(7)=0.002703$。</p>
+<p>（1）$P(a\le2)=0.006237+0.055301+0.186642=\mathbf{0.2482}$。</p>
+<p>（2）$2\times0.2482=\mathbf{0.4964}$。</p>
+<p>（3）期望 $=7\times19/40=3.325$。$\lvert2-3.325\rvert=1.325$。满足 $\lvert a-3.325\rvert\ge1.325$ 的 $a$：$a=2$（1.325）、$a=5$（1.675）、$a=6$（2.675）、$a=7$（3.675），还有 $a=0$（3.325）、$a=1$（2.325）。所以 $a\in\{0,1,2,5,6,7\}$。$P=0.006237+0.055301+0.186642+0.130977+0.030561+0.002703=\mathbf{0.4124}$。</p>
+<p>（4）$a=6$：单侧 $P(a\le6)=1-P(7)=1-0.002703=\mathbf{0.9973}$；加倍 $=\mathbf{1.0000}$；绝对偏差 $=\mathbf{0.0395}$（$\lvert a-3.325\rvert\ge2.675$ 的只有 $a\in\{0,6,7\}$——注意 $a=1$ 的偏差 2.325 <strong>不够大</strong>，被排除在外）。<strong>最意外的是绝对偏差法</strong>：单侧说「完全不显著」（0.9973），绝对偏差说「显著」（0.0395）——<strong>方向完全相反</strong>。因为绝对偏差问的是「关联有多强」，不是「偏向哪一侧」。</p>
+<p>（5）<strong>不对</strong>。$2\times0.0615=\mathbf{0.1231}$，不是 0.0123。书上小数点错位（原书问题 #53）。这个错误有后果：0.0123 会让人以为加倍法比绝对偏差法（0.0948）<strong>更严格</strong>，而实际上 0.1231 说明它<strong>更宽松</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.5　两试验规则的 Ⅰ 类错误与效能</div>
+<p>设两个 III 期试验各自在双侧 5% 水平上要求显著。</p>
+<p>（1）注册一个无用药的 Ⅰ 类错误是多少？</p>
+<p>（2）如果改用合并规则（两 z 的均值 $&gt;2.28$），Ⅰ 类错误是多少？</p>
+<p>（3）两试验规则在 $\mu=2.5$（每试验 z 的均值）时的效能是多少？合并规则呢？</p>
+<p>（4）达到 80% 效能，两条规则各需要多大的 $\mu$？样本量之比是多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）每个试验双侧 5% $=$ 单侧 2.5%，所以单试验的「假阳性」概率是 $0.025$。两个独立试验都显著：$0.025^2=0.000625=\mathbf{1/1600}$。</p>
+<p>（2）均值 $\bar z$ 的方差是 $1/2$，标准误 $1/\sqrt2$。临界值 2.28 标准化后是 $2.28\times\sqrt2=3.2244$，尾面积 $1-\Phi(3.2244)=\mathbf{0.000631}$。用精确的 $1/1600$ 反解，临界值是 $3.2272$，对应均值 $3.2272/\sqrt2=\mathbf{2.2820}$。<strong>两条规则的 Ⅰ 类错误相同。</strong></p>
+<p>（3）两试验：$[1-\Phi(1.96-2.5)]^2=[\Phi(0.54)]^2=0.7054^2=\mathbf{0.4976}$。合并：$\bar z\sim N(2.5,1/2)$，$P(\bar z&gt;2.282)=1-\Phi((2.282-2.5)\times\sqrt2)=1-\Phi(-0.308)=\mathbf{0.6211}$。</p>
+<p>（4）两试验 $\mu=\mathbf{3.2104}$，合并 $\mu=\mathbf{2.8771}$。样本量之比 $=(3.2104/2.8771)^2=\mathbf{1.245}$。<strong>合并规则省约 20% 的样本。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.6　复现概率的两个定义</div>
+<p>第一个试验给出 $P_1=0.01$（单侧），$z_1=2.3263$。设真实效应恰好等于 $z_1$。</p>
+<p>（1）第二个试验比第一个更显著的概率是多少？</p>
+<p>（2）第二个试验仍然显著（$P&lt;0.05$）的概率是多少？</p>
+<p>（3）为什么这两个数差这么多？</p>
+<p>（4）如果真实效应是 0（药物无效），第二个试验显著的概率是多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$z_2\sim N(2.3263,1)$，$P(z_2&gt;2.3263)=P(N(0,1)&gt;0)=\mathbf{0.5}$。<strong>与 $P_1$ 无关。</strong></p>
+<p>（2）$P(z_2&gt;1.645)=1-\Phi(1.645-2.3263)=1-\Phi(-0.6813)=\Phi(0.6813)=\mathbf{0.7522}$。</p>
+<p>（3）因为门槛不同。（1）的门槛是<strong>第一个试验自己的 z 值</strong>（2.3263），（2）的门槛是<strong>固定的显著性水平</strong>（1.645）。（1）问「更极端」，（2）问「还显著」。（1）永远 1/2，（2）随 $P_1$ 上升。</p>
+<p>（4）$\mathbf{0.05}$。这正是 Ⅰ 类错误的定义——如果药物无效，第二个试验显著的概率就是 $\alpha$。Goodman 的 1/2 与这个 0.05 不矛盾：前者以「真实效应 = 观测效应」为条件，后者以「真实效应 = 0」为条件。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.7　TGN1412 的反事实</div>
+<p>回到案例 12.1 的表（6/6 对 0/2）。</p>
+<p>（1）Fisher 单侧 P 是多少？用组合数算，不要查表。</p>
+<p>（2）Barnard 的 P 是多少？在哪个 $\pi$ 处取到？</p>
+<p>（3）如果安慰剂组的 2 人也出现了严重反应（6/6 对 2/2），Fisher 单侧 P 是多少？这个结果说明什么？</p>
+<p>（4）Senn 说两个检验「都远远未能表现出这些结果有多么惊人」。他指的是哪两条被忽略的信息？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）超几何：$N=8$，$K=6$（活性组），$n=6$（有反应者）。$a$ 是「有反应者中来自活性组的人数」。$P(a=6)=\binom{6}{6}\binom{2}{0}/\binom{8}{6}=1/28=\mathbf{0.0357}$。</p>
+<p>（2）$\max_\pi\pi^6(1-\pi)^2$。求导：$6\pi^5(1-\pi)^2-2\pi^6(1-\pi)=0$，即 $6(1-\pi)=2\pi$，$\pi=6/8=\mathbf{0.75}$。代回：$0.75^6\times0.25^2=0.17798\times0.0625=\mathbf{0.0111}$。</p>
+<p>（3）表变成 6/6 对 2/2，所有 8 人都有反应。Fisher 单侧 $P=1$。<strong>说明 Fisher 检验问的是「分组与结局是否相关」，不是「结局本身有多糟」。</strong>当两组结局完全一样时，它正确地报告「没有证据说药更危险」——但它对「这个试验出大事了」一言不发。</p>
+<p>（4）<strong>（a）细胞因子风暴在健康人群中极为罕见</strong>（真实基线风险接近 0，而不是 Barnard 假定的「最不利」的 0.75）；<strong>（b）症状紧跟给药发作</strong>（时间上的紧密耦合是极强的因果证据，但不在 $2\times2$ 表里）。这两条都在检验的模型之外，无论怎么改检验都拿不进来。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.8　无效倒置的数值</div>
+<p>设观测效应 $d=1.96$（标准误 1，双侧 $P=0.05$），先验 $\tau\sim N(0,s^2)$。</p>
+<p>（1）$s=1$ 时，后验 $P(\tau\le0\mid\text{data})$ 是多少？</p>
+<p>（2）$s=0.25$ 时呢？</p>
+<p>（3）$s\to\infty$ 时，后验趋于多少？为什么是这个数？</p>
+<p>（4）多大的 $s$ 使后验恰好等于 0.05？这个 $s$ 有什么特别意义吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>共轭正态：后验方差 $v=1/(1/s^2+1)$，后验均值 $m=vd$。</p>
+<p>（1）$s=1$：$v=1/2$，$m=0.98$，$P(\tau\le0)=\Phi(-0.98/0.7071)=\Phi(-1.386)=\mathbf{0.0829}$。</p>
+<p>（2）$s=0.25$：$v=1/17$，$m=1.96/17=0.1153$，$P=\Phi(-0.1153/0.2425)=\Phi(-0.4755)=\mathbf{0.3173}$。<strong>先验越紧，后验越相信原假设</strong>——这就是 Lindley 悖论。</p>
+<p>（3）$s\to\infty$ 时 $v\to1$，$m\to d=1.96$，$P\to\Phi(-1.96)=\mathbf{0.025}$。这个数就是<strong>单侧 P 值</strong>。平坦先验下，后验概率恰好等于单侧 P 值——这是「P 值在无信息先验下是后验概率」这句话的精确含义。</p>
+<p>（4）$s\approx\mathbf{1.54}$。它<strong>没有任何特别意义</strong>——只是一个让两个数碰巧相等的先验宽度。选它作先验没有任何理由，正如选任何别的 $s$ 也没有理由。<strong>这正是 Senn 对「贝叶斯因子客观性」的怀疑所在。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.9　回归类比 (12.5)</div>
+<p>式 (12.5) 给出 $\beta_{Y\mid X}=\sigma_{XY}/\sigma_X^2$ 与 $\beta_{X\mid Y}=\sigma_{XY}/\sigma_Y^2$。</p>
+<p>（1）什么条件下这两个斜率相等？</p>
+<p>（2）设 $X$ 是真实效应、$Y$ 是观测效应，且 $\beta_{Y\mid X}=1$。求 $\beta_{X\mid Y}$。</p>
+<p>（3）如果观测方差是真实方差的 4 倍，$\beta_{X\mid Y}$ 是多少？它意味着什么？</p>
+<p>（4）Senn 说这个类比说明无效倒置是「关于边际类别的错误」。这个「边际」在回归里对应什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$\sigma_X^2=\sigma_Y^2$，即两个变量<strong>方差相等</strong>。这也正是概率版本里 $P(A)=P(B)$ 的条件——两个类比完全对应。</p>
+<p>（2）由 $\beta_{Y\mid X}=\sigma_{XY}/\sigma_X^2=1$ 得 $\sigma_{XY}=\sigma_X^2$。于是 $\beta_{X\mid Y}=\sigma_X^2/\sigma_Y^2$。</p>
+<p>（3）$\sigma_Y^2=4\sigma_X^2$，所以 $\beta_{X\mid Y}=1/4=\mathbf{0.25}$。<strong>含义</strong>：观测值每高出 1 个单位，真实效应的期望只高出 0.25 个单位——这就是<strong>向均值回归</strong>。观测到的极端值，平均而言对应着不那么极端的真实值。这正是「赢家诅咒」的回归版本。</p>
+<p>（4）对应<strong>方差</strong> $\sigma_X^2$ 与 $\sigma_Y^2$——它们是各自变量的<strong>边际分布</strong>的特征，而不是联合分布的特征。分子 $\sigma_{XY}$ 是联合的，分母是边际的。换分母，就是换边际类别——这正是「无效倒置」的结构。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.10　反例：什么时候「双侧 = 2×单侧」不成立</div>
+<p>这是本章要求你构造反例的一题。</p>
+<p>（1）写出「双侧 P = 2×单侧 P」成立的两个条件。</p>
+<p>（2）构造一个<strong>离散</strong>反例（提示：表 12.1 的 $a=6$）。</p>
+<p>（3）构造一个<strong>非对称</strong>反例：二项 $n=10$、$p_0=0.3$、观测 6 次成功。单侧、加倍、精确双侧各是多少？</p>
+<p>（4）在第（3）问里，加倍法是<strong>保守</strong>还是<strong>激进</strong>？与表 12.1 的情形比较，方向一致吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）<strong>（a）零分布关于检验统计量的「中心」对称</strong>；<strong>（b）统计量连续</strong>（或至少格点足够细，使得「加倍」不会撞上 1 的上限）。</p>
+<p>（2）表 12.1，$a=6$：单侧 $P(a\le6)=0.9973$，加倍 $=1.0000$，绝对偏差 $=0.0395$。<strong>三者的差距不是「两倍」，是「一个说毫无证据、一个说显著」。</strong>离散性使得单侧 P 在 $a\ge3$ 时迅速逼近 1，加倍法撞上 1 的上限，而绝对偏差法走的是完全不同的路径。</p>
+<p>（3）$P(X\ge6)=1-\text{pbinom}(5,10,0.3)=\mathbf{0.0473}$。加倍 $=\mathbf{0.0947}$。精确双侧（把概率不超过 $P(X=6)=0.0368$ 的所有点加起来，即 $X=0,6,7,8,9,10$——$X=1$ 的概率 0.1211 和 $X=2$ 的 0.2335 都<strong>大于</strong> 0.0368，不进来）$=\mathbf{0.0756}$。</p>
+<p>（4）加倍法 0.0947 <strong>大于</strong>精确双侧 0.0756，所以加倍法更<strong>保守</strong>（P 值更大，更难拒绝）。而表 12.1 的 $a=1$ 处，加倍法 0.1231 也大于绝对偏差法 0.0948——<strong>也是保守的</strong>。方向一致。</p>
+<p><strong>但注意</strong>：表 12.1 的 $a=6$ 处，加倍法 1.0000 远大于绝对偏差 0.0395——仍然保守，只是差距大得离谱。<strong>所以「加倍法总是保守」这个说法在这两个例子里都成立</strong>，但它不成立的一般情形是：当零分布<strong>偏斜方向与观测方向相反</strong>时，加倍法可能把另一侧的大量概率质量算进来，反而变得激进。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单侧检验</td>
+  <td>one-sided test</td>
+  <td>备择假设只指定一个方向</td>
+</tr>
+<tr>
+  <td>双侧检验</td>
+  <td>two-sided test</td>
+  <td>备择假设是两个方向</td>
+</tr>
+<tr>
+  <td>尾概率</td>
+  <td>tail probability</td>
+  <td>分布尾部面积</td>
+</tr>
+<tr>
+  <td>标签不变性</td>
+  <td>label invariance</td>
+  <td>交换两个治疗的标签，结论不变</td>
+</tr>
+<tr>
+  <td>条件倒置</td>
+  <td>transposed conditional</td>
+  <td>把 $P(A\mid B)$ 与 $P(B\mid A)$ 混为一谈</td>
+</tr>
+<tr>
+  <td>无效倒置</td>
+  <td>invalid inversion</td>
+  <td>Senn 对上述错误的称呼</td>
+</tr>
+<tr>
+  <td>两试验规则</td>
+  <td>two-trials rule</td>
+  <td>两个试验都必须显著</td>
+</tr>
+<tr>
+  <td>合并试验规则</td>
+  <td>pooled-trials rule</td>
+  <td>两个 z 的均值超过临界值</td>
+</tr>
+<tr>
+  <td>共模失效</td>
+  <td>common mode failure</td>
+  <td>同一个错误同时影响两个试验</td>
+</tr>
+<tr>
+  <td>复现概率</td>
+  <td>replication probability</td>
+  <td>第二个试验给出更极端结果的机会</td>
+</tr>
+<tr>
+  <td>鞅性质</td>
+  <td>martingale property</td>
+  <td>当前观测是未来观测的无偏预测</td>
+</tr>
+<tr>
+  <td>精确检验</td>
+  <td>exact test</td>
+  <td>不依赖大样本近似的检验</td>
+</tr>
+<tr>
+  <td>条件化</td>
+  <td>conditioning</td>
+  <td>在给定某些量的条件下计算概率</td>
+</tr>
+<tr>
+  <td>辅助随机化</td>
+  <td>auxiliary randomization</td>
+  <td>用随机化装置让检验规模恰好等于 $\alpha$</td>
+</tr>
+<tr>
+  <td>离散性</td>
+  <td>discreteness</td>
+  <td>统计量只取有限个值</td>
+</tr>
+<tr>
+  <td>保守检验</td>
+  <td>conservative test</td>
+  <td>实际 Ⅰ 类错误低于标称水平</td>
+</tr>
+<tr>
+  <td>效能</td>
+  <td>power</td>
+  <td>正确拒绝错误原假设的概率</td>
+</tr>
+<tr>
+  <td>先验</td>
+  <td>prior</td>
+  <td>观测数据前对参数的信念</td>
+</tr>
+<tr>
+  <td>后验</td>
+  <td>posterior</td>
+  <td>观测数据后对参数的信念</td>
+</tr>
+<tr>
+  <td>贝叶斯因子</td>
+  <td>Bayes factor</td>
+  <td>两个模型下数据概率之比</td>
+</tr>
+<tr>
+  <td>收缩</td>
+  <td>shrinkage</td>
+  <td>估计向组均值靠拢</td>
+</tr>
+<tr>
+  <td>可重复性危机</td>
+  <td>replication crisis</td>
+  <td>大量已发表发现无法重复</td>
+</tr>
+<tr>
+  <td>预注册</td>
+  <td>pre-registration</td>
+  <td>在收集数据前公开研究方案</td>
+</tr>
+<tr>
+  <td>非信息性先验</td>
+  <td>non-informative prior</td>
+  <td>尽量少引入外部信息的先验</td>
+</tr>
+<tr>
+  <td>平坦先验</td>
+  <td>flat prior</td>
+  <td>常数密度先验，通常对应「无信息」</td>
+</tr>
+<tr>
+  <td>共轭</td>
+  <td>conjugate</td>
+  <td>后验与先验同属一个分布族</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><p><strong>把「双侧 = 2×单侧」当成定理。</strong> 它只在零分布对称且连续时成立。离散分布（超几何、二项）和非对称分布（$\chi^2$）都会破坏它。表 12.1 的 $a=6$ 处，单侧 0.9973、绝对偏差 0.0395——不是两倍，是方向相反。</p>
+</li>
+<li><p><strong>把书上的 0.0123 抄进笔记。</strong> 那是 0.1231 的小数点错位（原书问题 #53）。照抄会让你以为加倍法比绝对偏差法（0.0948）更严格，实际相反。</p>
+</li>
+<li><p><strong>以为单侧检验「更宽松所以更容易显著」。</strong> 单侧 5% 的门槛是 $z&gt;1.645$，双侧 5% 是 $\lvert z\rvert&gt;1.96$。单侧确实更容易在<strong>正方向</strong>显著，但在<strong>负方向</strong>完全不敏感。一个把血压升高 12 mmHg 的药，单侧 P 是 0.99。</p>
+</li>
+<li><p><strong>以为「双侧检验不许宣称优效」。</strong> Hauschke–Steinijans 的构造说明：双侧检验等于两个方向相反的单侧检验各在 $\alpha/2$ 水平。通过了双侧，就在 $\alpha/2$ 水平上通过了那个方向的单侧——你<strong>有权</strong>宣称优效，只是门槛更高。</p>
+</li>
+<li><p><strong>把 12.2.2 的「监管方风险」论证当成 Senn 支持的立场。</strong> 他明确反对。他的反驳是：<strong>试验者会相信「药物有害」，而这个信念可能是错的</strong>。监管决策与科学结论是两个不同的用途。</p>
+</li>
+<li><p><strong>以为 Goodman 的 1/2 说明 P 值不可靠。</strong> Senn 说这「大错特错」。任何诚实的推断体系都必须有这个性质（鞅性质）。如果数据能告诉你「明天一定更显著」，今天的证据里就包含了明天的信息——逻辑上不可能。</p>
+</li>
+<li><p><strong>把「复现」定义成「再次显著」。</strong> 那是另一个问题，答案随第一个试验的强度上升（$P_1=0.05$ 时 0.50，$P_1=0.005$ 时 0.82）。Goodman 的 1/2 说的是「<strong>更</strong>显著」，与 $P_1$ 无关。</p>
+</li>
+<li><p><strong>以为两试验规则「更保险」。</strong> 它与合并规则的 Ⅰ 类错误<strong>完全相同</strong>（1/1600）。它不更保险，只是把错误率分配到了不同的区域。合并规则还多 20% 的效能。</p>
+</li>
+<li><p><strong>以为两试验规则的价值在于「两次独立验证」。</strong> 如果两个试验做得几乎一样（同一方案、同一监查、中心可以互换），共模失效就会让这个价值归零。Senn 的杀招正在这里。</p>
+</li>
+<li><p><strong>以为 Barnard 检验「更好」因为 P 更小。</strong> P 更小不等于更正确。Barnard 放弃了条件化，也就放弃了 Fisher 检验与随机化之间的直接联系。Senn 两边都不完全接受。</p>
+</li>
+<li><p><strong>把 P 值当成「证据强度」的度量。</strong> TGN1412 的 P 值是 0.036 或 0.011，都「不够显著」。但任何医生看到 6 个健康人在给药后几小时全部发生细胞因子风暴，都会立刻知道出事了。<strong>模型里没有的东西，P 值看不见。</strong></p>
+</li>
+<li><p><strong>以为「$P=0.05$ 对应某个固定的后验概率」。</strong> 它从 0.32（先验 SD 0.25）到 0.025（先验无限宽）不等。没有唯一答案，除非你说清先验。</p>
+</li>
+<li><p><strong>以为无效倒置只是「说错话」。</strong> 它是一个<strong>结构性的</strong>错误：分子相同、分母不同，而分母由边际类别给出。Senn 用回归类比说明：$\beta_{Y\mid X}$ 与 $\beta_{X\mid Y}$ 的分子都是协方差，分母是各自的方差。</p>
+</li>
+<li><p><strong>以为提高显著性门槛（0.005、0.001）能解决可重复性危机。</strong> Senn 的四条批评：不改善复现、标准放低就颠倒、不管假阴性、P 值并不格外脆弱。真正有效的是<strong>预注册、数据与代码共享</strong>。</p>
+</li>
+<li><p><strong>把「样本量确定是试验规划的全部」当成常识。</strong> Senn 的俏皮话：它「只不过是个 $\beta$ 罢了」。$\beta$ 既是第二类错误，也是「次要的」。</p>
+</li>
+</ul>
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>本章新增 1 条（编号接第 11 章）：</p>
+<ul>
+<li><p><strong>#53</strong>（p. 229，12.2.7 节）「若将其加倍，P 值即为 <strong>0.0123</strong>」应为 <strong>0.1231</strong>。表 12.1 的单侧 $P(a\le1)=0.0615$，加倍为 $2\times0.0615=0.1231$。书上小数点错位。<code>code/chapter-12.R</code> 第 1 节复算确认。</p>
+<p><strong>后果不只是「数字错了」</strong>：同段接着说绝对偏差法是 0.0948。如果加倍是 0.0123，读者会以为加倍法<strong>比绝对偏差法严格得多</strong>（0.0123 &lt; 0.0948）；实际上 0.1231 &gt; 0.0948，加倍法<strong>更宽松</strong>。这直接影响对「Fisher 偏爱哪种方法」的理解——Fisher 偏爱的那个方法，在这个例子里恰恰是更宽松的那个。</p>
+</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $P$ 值的严格定义，并说明「更极端」为什么需要额外约定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 12 mmHg 的例子说明单侧与双侧的差别，并算出两种 P 值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 12.2.1 的双侧论证，并说明它「承认了多少先验信念」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 12.2.2 的单侧论证，以及 Senn 的反驳为什么更狠。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「标签不变性」是什么，以及它为什么既是优点也是弱点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Hauschke–Steinijans 的 $\alpha/2+\alpha/2=\alpha$ 构造，并说明它证明了什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「5% 双侧 = 2.5% 单侧」，以及 Senn 为什么说这两个标准「同样是任意的」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 12.2.6 的贝叶斯立场：先验 + 数据 + 后果，三者缺一不可。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 12.1 的三种定义（0.0615 / 0.1231 / 0.0948），并指出书上的 0.0123 是错位。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么在 $a=6$ 处单侧 0.9973 而绝对偏差 0.0395——方向相反。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明两试验规则的 Ⅰ 类错误是 1/1600，并复算合并规则的 2.28。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算两条规则在 $\mu=2.5$ 处的效能（0.4976 vs 0.6211）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 80% 效能所需 $\mu$ 的 3.2104 vs 2.8771，以及样本量之比 1.245。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Senn 对两试验规则的两个理由，以及「共模失效」如何拆掉第二个。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明 Goodman 的 1/2（$z_2-z_1\sim N(0,2)$），并说明它不依赖 $z_1$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分「再次显著」与「更显著」两个复现定义，并各给一个数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释鞅性质，以及为什么「下一个一定更显著」在逻辑上不可能。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 TGN1412 的 Fisher（1/28 = 0.0357）与 Barnard（0.0111，$\pi=0.75$）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么 TGN1412 的两个 P 值「都远远未能表现出结果有多么惊人」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Fisher 检验条件化的代价，以及 Senn 为什么两边都不完全接受。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Senn 对「$P\le0.005$」的四条批评。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释无效倒置的结构（分子同、分母不同），并给出乳腺癌的例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出 $P=0.05$、先验 SD = 1 时的后验概率 0.0829，以及 $s\to\infty$ 时的 0.025。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出式 (12.5) 的回归类比，并说明 $\beta_{Y\mid X}$ 与 $\beta_{X\mid Y}$ 何时相等。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释式 (12.6) 的收缩含义，以及 Senn 为什么说这需要跨公司数据共享。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="13-sample-size.html">第 13 章　样本量的确定</a> —— 本章反复出现一个数：1/1600。它既是两试验规则的 Ⅰ 类错误，也是「直接做一个 1/1600 单侧的大试验」的标准。这个数怎么来的？下一讲从 $\alpha$、$\beta$、效应量三者的关系出发，推导样本量公式，并讨论一个 Senn 反复强调的问题：<strong>你凭什么知道效应量是多少？</strong> 如果不知道，样本量计算就是在用一个假数决定真金白银。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="11-itt-missing.html"><span>上一章</span>11 · ITT 与缺失数据</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="13-sample-size.html"><span>下一章</span>13 · 样本量</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

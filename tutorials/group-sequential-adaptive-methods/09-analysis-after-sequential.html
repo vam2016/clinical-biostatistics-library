@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章　序贯检验后的分析 · 成组序贯与自适应方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/sequential.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">GS</span>
+    <span class="brand-text">成组序贯与自适应方法<small>Group Sequential and Adaptive Methods for Clinical Trials — Jennison · Turnbull (2026, 2e)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">停止与推断 · 第 09 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#9-1-为什么不能直接用固定样本公式">9.1 为什么不能直接用固定样本公式</a><a class="toc-l2" href="#9-2-分布理论">9.2 分布理论</a><a class="toc-l3" href="#9-2-1-独立增量表示">9.2.1 独立增量表示</a><a class="toc-l3" href="#9-2-2-联合密度与充分统计量">9.2.2 联合密度与充分统计量</a><a class="toc-l3" href="#9-2-3-子密度">9.2.3 子密度</a><a class="toc-l3" href="#9-2-4-armitage-递推">9.2.4 Armitage 递推</a><a class="toc-l3" href="#9-2-5-四阶段-wang-tsiatis-例子">9.2.5 四阶段 Wang–Tsiatis 例子</a><a class="toc-l3" href="#交互演示-图-9-1-9-2-wt-检验的子密度">交互演示：图 9.1/9.2　WT 检验的子密度</a><a class="toc-l2" href="#9-3-点估计">9.3 点估计</a><a class="toc-l3" href="#9-3-1-mle-的抽样密度与偏倚">9.3.1 MLE 的抽样密度与偏倚</a><a class="toc-l3" href="#9-3-2-偏倚校正的-mle">9.3.2 偏倚校正的 MLE</a><a class="toc-l3" href="#交互演示-图-9-5-mle-与调整估计的偏差">交互演示：图 9.5　MLE 与调整估计的偏差</a><a class="toc-l3" href="#9-3-3-最小方差无偏估计">9.3.3 最小方差无偏估计</a><a class="toc-l3" href="#9-3-4-次要终点的偏倚校正">9.3.4 次要终点的偏倚校正</a><a class="toc-l2" href="#9-4-p-值">9.4 P 值</a><a class="toc-l3" href="#9-4-1-样本空间与排序">9.4.1 样本空间与排序</a><a class="toc-l3" href="#9-4-2-四种排序">9.4.2 四种排序</a><a class="toc-l3" href="#9-4-3-单侧与双侧-p-值">9.4.3 单侧与双侧 P 值</a><a class="toc-l3" href="#9-4-4-为什么偏好分阶段排序">9.4.4 为什么偏好分阶段排序</a><a class="toc-l2" href="#9-5-置信区间">9.5 置信区间</a><a class="toc-l3" href="#9-5-1-由检验反演">9.5.1 由检验反演</a><a class="toc-l3" href="#9-5-2-单调性的耦合证明-分阶段排序">9.5.2 单调性的耦合证明（分阶段排序）</a><a class="toc-l3" href="#9-5-3-一致性条件">9.5.3 一致性条件</a><a class="toc-l3" href="#9-5-4-各性质的比较">9.5.4 各性质的比较</a><a class="toc-l3" href="#9-5-5-非约束性无效边界与终止后的推断">9.5.5 非约束性无效边界与终止后的推断</a><a class="toc-l2" href="#9-6-中位无偏估计">9.6 中位无偏估计</a><a class="toc-l2" href="#案例-wt-试验停止后的完整报告-教学构造">案例：WT 试验停止后的完整报告（教学构造）</a><a class="toc-l3" href="#问题与解答">问题与解答</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">停止与推断</div>
+      <h1>第 9 章　序贯检验后的分析</h1>
+      <p class="subtitle">停止规则改变了样本空间；MLE 偏倚、偏差校正、P 值排序、置信区间与中位数无偏估计</p>
+    </div>
+
+    <blockquote>
+<p>“检验告诉你‘是否越过边界’，但不告诉你‘效应有多大’。停止规则改变了样本空间；若还按固定样本的公式报告置信区间，覆盖率就不再是名义水平。”——对原书第 9 章论证的转述</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>解释为什么在成组序贯试验终止时直接套用固定样本置信区间会失效，并复述 Pocock 五阶段例子的覆盖率范围。</li>
+<li>写出 $Y_k=Z_k\sqrt{\mathcal I_k}-Z_{k-1}\sqrt{\mathcal I_{k-1}}$ 的独立正态表示，以及联合密度 (9.1) 中的充分统计量 $(T,Z_T)$。</li>
+<li>写出子密度 $p(k,z;\theta)$ 的定义与似然比恒等式 (9.3)，并用 (9.4)–(9.6) 的 Armitage 递推计算它。</li>
+<li>说明 $\hat\theta=Z_T/\sqrt{\mathcal I_T}$ 为什么是 MLE，以及它的抽样密度为什么是多峰的。</li>
+<li>写出 MLE 的期望 (9.8)，解释为什么无内楔的双侧检验会高估效应绝对值。</li>
+<li>推导两阶段等组设计的偏差解析式，并说明偏差何时为零。</li>
+<li>写出 Whitehead 的迭代调整估计 $\tilde\theta$ 与简单调整估计 $\bar\theta$，并说明它们为什么仍不是完全无偏。</li>
+<li>说明 UMVUE 的存在性限制、Rao–Blackwell 构造 (9.9)，以及它为什么方差较大。</li>
+<li>写出次要终点 MLE 的偏差 $b_2(\theta)=(\sigma_2/\sigma_1)\rho\,b_1(\theta)$。</li>
+<li>区分 P 值的四种排序 (A)–(D)，写出各自的比较规则，并说明为什么原书偏好分阶段排序。</li>
+<li>由检验反演写出置信区间 (9.10)–(9.14)，说明单调性条件、耦合证明与一致性条件 (9.15)。</li>
+<li>说明中位无偏估计 (9.16) 的构造，以及非约束性无效边界下报告 P 值与置信区间的处理建议。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>第 2–3 章</strong>：典范联合分布、$B$ 尺度、Armitage 递推、充分统计量。</li>
+<li><strong>第 4–8 章</strong>：双侧/单侧边界、内楔、错误消耗、信息分数。</li>
+<li><strong>第 5 章</strong>：单侧检验的 $(a_k,b_k)$ 与 binding / non-binding。</li>
+<li><strong>基础</strong>：多元正态、条件密度、Rao–Blackwell 定理、置信区间反演、数值积分。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充：本章的主线是“样本空间变了”。</strong> 固定样本分析中，样本空间是 $\mathbb R^n$；成组序贯分析中，样本空间是所有可能的停止点 $(T,Z_T)$。停止规则把“继续域”从样本空间里挖掉，于是 MLE、P 值、置信区间都要重新定义。抓住这一点，后面的四种排序与反演就都是自然推论。</p>
+</blockquote>
+<hr />
+<h2 id="9-1-为什么不能直接用固定样本公式">9.1 为什么不能直接用固定样本公式</h2>
+<p>设试验在成组序贯设计中停止，得到 $(T,Z_T)$。最朴素的做法是把最终数据当成固定样本，报告</p>
+<div class="formula">\[
+\hat\theta \pm z_{\alpha/2}/\sqrt{\mathcal I_T}.
+\]</div>
+<p>这个区间的问题不是“中心偏了”，而是<strong>覆盖率不再等于 $1-\alpha$</strong>。Tsiatis, Rosner &amp; Mehta (1984) 研究了一个五阶段 Pocock 检验（$\alpha=0.05$）终止时的朴素 90% 置信区间，发现覆盖率在 <strong>0.846 到 0.929</strong> 之间，随真实 $\theta$ 变化。</p>
+<p>原因：停止规则倾向于在 $\hat\theta$ 的极端值处停止。早期看起来很大的效应会触发停止，而同样大小但方向不利的波动会继续被后续数据稀释。于是终止时的 $\hat\theta$ 分布不再以 $\theta$ 为中心，朴素区间的覆盖率被系统性破坏。</p>
+<p>本章讨论<strong>终止时</strong>的推断；期中反复报告的区间是第 10 章“重复置信区间”的主题。本章只讨论频率学派性质；贝叶斯可信区间见第 13 章。</p>
+<hr />
+<h2 id="9-2-分布理论">9.2 分布理论</h2>
+<h3 id="9-2-1-独立增量表示">9.2.1 独立增量表示</h3>
+<p>在典范联合分布 (3.1) 下，定义</p>
+<div class="formula">\[
+Y_1=Z_1\sqrt{\mathcal I_1},\qquad \Delta_1=\mathcal I_1,
+\]</div>
+<p>以及</p>
+<div class="formula">\[
+Y_k=Z_k\sqrt{\mathcal I_k}-Z_{k-1}\sqrt{\mathcal I_{k-1}},
+\qquad
+\Delta_k=\mathcal I_k-\mathcal I_{k-1},
+\quad k=2,\ldots,K.
+\]</div>
+<p>则 $Y_1,\ldots,Y_K$ 相互独立，且</p>
+<div class="formula">\[
+Y_k\sim N(\Delta_k\theta,\Delta_k).
+\]</div>
+<p>单样本、$\sigma^2=1$ 时，$\Delta_k$ 是第 $k$ 组观测数，$Y_k$ 是这组观测之和。一般地，</p>
+<div class="formula">\[
+\begin{pmatrix}Z_1\\ Z_2\\ \vdots\\ Z_K\end{pmatrix}
+=
+\begin{pmatrix}
+1/\sqrt{\mathcal I_1}&amp;0&amp;\cdots&amp;0\\
+1/\sqrt{\mathcal I_2}&amp;1/\sqrt{\mathcal I_2}&amp;\cdots&amp;0\\
+\vdots&amp;\vdots&amp;&amp;\vdots\\
+1/\sqrt{\mathcal I_K}&amp;1/\sqrt{\mathcal I_K}&amp;\cdots&amp;1/\sqrt{\mathcal I_K}
+\end{pmatrix}
+\begin{pmatrix}Y_1\\ Y_2\\ \vdots\\ Y_K\end{pmatrix}.
+\]</div>
+<h3 id="9-2-2-联合密度与充分统计量">9.2.2 联合密度与充分统计量</h3>
+<p>令 $\mathbf Z_k=(Z_1,\ldots,Z_k)$。停止时间为</p>
+<div class="formula">\[
+T=\min\{k:Z_k\notin\mathcal C_k\},
+\]</div>
+<p>其中 $\mathcal C_k$ 是继续域，$\mathcal C_K=\varnothing$。定义恰在第 $k$ 次分析停止的路径集合</p>
+<div class="formula">\[
+\mathcal A_k=\{\mathbf z_k:z_i\in\mathcal C_i,\ i=1,\ldots,k-1,\ z_k\notin\mathcal C_k\}.
+\]</div>
+<p>在 $\mathcal A_k$ 上，$(Z_1,\ldots,Z_k)$ 的联合密度为</p>
+<div class="formula">\[
+p_{T,\mathbf Z_T}(k,\mathbf z_k;\theta)
+=h(k,\mathbf z_k,\mathcal I_1,\ldots,\mathcal I_k)
+\exp\{\theta z_k\sqrt{\mathcal I_k}-\theta^2\mathcal I_k/2\},
+\tag{9.1}
+\]</div>
+<p>其中</p>
+<div class="formula">\[
+h(k,\mathbf z_k,\mathcal I_1,\ldots,\mathcal I_k)
+=\prod_{i=1}^k\frac{\sqrt{\mathcal I_i}\exp\{-y_i^2/(2\Delta_i)\}}{\sqrt{2\pi\Delta_i}},
+\qquad
+y_i=z_i\sqrt{\mathcal I_i}-z_{i-1}\sqrt{\mathcal I_{i-1}}.
+\]</div>
+<p>(9.1) 说明 $(T,Z_T)$ 是 $\theta$ 的<strong>充分统计量</strong>（$T$ 决定 $\mathcal I_T$），因此 MLE 是</p>
+<div class="formula">\[
+\hat\theta=\frac{Z_T}{\sqrt{\mathcal I_T}}.
+\]</div>
+<p>在单样本问题中它就是 $\bar X_T-\mu_0$；在两样本问题中就是 $\bar X_{AT}-\bar X_{BT}$。原书因此也称它为“样本均值”估计。</p>
+<h3 id="9-2-3-子密度">9.2.3 子密度</h3>
+<p>记在第 $k$ 次分析停止时终端统计量 $Z_k$ 的子密度为 $p(k,z;\theta)$。它在 $z\notin\mathcal C_k$ 时非零：</p>
+<div class="formula">\[
+p(k,z;\theta)
+=\int\cdots\int_{\mathcal B_k(z)}
+h(k,(z_1,\ldots,z_{k-1},z),\mathcal I_1,\ldots,\mathcal I_k)
+\exp\{\theta z\sqrt{\mathcal I_k}-\theta^2\mathcal I_k/2\}
+\,dz_1\cdots dz_{k-1},
+\tag{9.2}
+\]</div>
+<p>其中 $\mathcal B_k(z)$ 是使路径落在 $\mathcal A_k$ 且 $z_k=z$ 的向量集合。由 (9.2) 立即得到<strong>似然比恒等式</strong></p>
+<div class="formula">\[
+p(k,z;\theta)=p(k,z;0)\exp\{\theta z\sqrt{\mathcal I_k}-\theta^2\mathcal I_k/2\}.
+\tag{9.3}
+\]</div>
+<p>这意味着只要在一个 $\theta$ 值下算出子密度，就能免费得到其他 $\theta$ 下的子密度；模拟研究也可用单次模拟推断多个 $\theta$。</p>
+<h3 id="9-2-4-armitage-递推">9.2.4 Armitage 递推</h3>
+<p>子密度可以用一维递推计算。定义 $g_k(z;\theta)$ 为“到第 $k$ 次分析仍未停止、且 $Z_k=z$”的密度，则</p>
+<div class="formula">\[
+p(k,z;\theta)=
+\begin{cases}
+g_k(z;\theta), &amp; z\notin\mathcal C_k,\\
+0, &amp; z\in\mathcal C_k,
+\end{cases}
+\tag{9.4}
+\]</div>
+<p>初值</p>
+<div class="formula">\[
+g_1(z;\theta)=\phi(z-\theta\sqrt{\mathcal I_1}),
+\tag{9.5}
+\]</div>
+<p>递推</p>
+<div class="formula">\[
+g_k(z;\theta)
+=\int_{\mathcal C_{k-1}}g_{k-1}(u;\theta)
+\frac{\sqrt{\mathcal I_k}}{\sqrt{\Delta_k}}
+\phi\!\left(
+\frac{z\sqrt{\mathcal I_k}-u\sqrt{\mathcal I_{k-1}}-\Delta_k\theta}
+{\sqrt{\Delta_k}}
+\right)du,
+\tag{9.6}
+\]</div>
+<p>$k=2,\ldots,K$。于是只需 $K-1$ 次一维积分。第 31 章会详细讨论数值方法。</p>
+<h3 id="9-2-5-四阶段-wang-tsiatis-例子">9.2.5 四阶段 Wang–Tsiatis 例子</h3>
+<p>取双侧 WT 检验，$\Delta=0.25$，$K=4$，$\alpha=0.05$。由表 2.9 取</p>
+<div class="formula">\[
+C_{WT}(4,0.05,0.25)=2.113,
+\]</div>
+<p>边界为 $c_k=C_{WT}(k/4)^{-1/4}$：</p>
+<div class="formula">\[
+c_1=2.988,\quad c_2=2.513,\quad c_3=2.271,\quad c_4=2.113.
+\]</div>
+<p>继续域为 $\mathcal C_k=(-c_k,c_k)$（$k=1,2,3$），$\mathcal C_4=\varnothing$。</p>
+<p>若设计在 $\theta=\pm\delta$ 处功效 0.8，由表 2.10 取 $R_{WT}(4,0.05,0.2,0.25)=1.065$：</p>
+<div class="formula">\[
+\mathcal I_4=1.065\times\frac{(1.960+0.842)^2}{\delta^2}
+=\frac{8.36}{\delta^2},
+\]</div>
+<p>故 $\mathcal I_k=2.09k/\delta^2$。</p>
+<p>在 $\theta=0$ 下，四次分析的停止概率为</p>
+<div class="formula">\[
+(0.0028,\ 0.0109,\ 0.0167,\ 0.9696).
+\]</div>
+<p>在 $\theta=\delta$ 下，按本讲递推为</p>
+<div class="formula">\[
+(0.0615,\ 0.2646,\ 0.2829,\ 0.3897),
+\]</div>
+<p>期望分析次数 $E(T)=2.998$，期望最终信息 $E(\mathcal I_T)=6.265/\delta^2$。</p>
+<blockquote>
+<p><strong>原书问题记录</strong>：原书 §9.2 对 $\theta=\pm\delta$ 报告 $(0.0934,0.3520,0.2995,0.2551)$，并给出 $E(T)=3.003$、$E(\mathcal I_T)=6.27/\delta^2$。这组停止概率与 $E(T)=3.003$ 不自洽（按其计算 $E(T)=2.716$）；本讲以递推值与 $E(T)=2.998$ 为准，并在章末记录差异。</p>
+</blockquote>
+<p>期望分析次数与期望最终信息分别为</p>
+<div class="formula">\[
+E(T)=\sum_{k=1}^K k\Pr_\theta\{T=k\},
+\qquad
+E(\mathcal I_T)=\sum_{k=1}^K \mathcal I_k\Pr_\theta\{T=k\}.
+\tag{9.7}
+\]</div>
+<h3 id="交互演示-图-9-1-9-2-wt-检验的子密度">交互演示：图 9.1/9.2　WT 检验的子密度</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9.1/9.2　四阶段 WT 检验的子密度（Δ=0.25，K=4，α=0.05）</p>
+    <p class="viz-sub">横轴为终止时的 Z 值，纵轴为子密度。θ=0 时（图 9.1）为便于观察，k=1,2,3 的曲线分别乘以 6、3、2；θ=1 时（图 9.2）不缩放。数据由本章 R 递推生成。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v91-theta">真实效应 θ</label>
+        <select id="v91-theta">
+          <option value="0" selected>θ = 0（图 9.1，缩放显示）</option>
+          <option value="1">θ = 1（图 9.2，不缩放）</option>
+        </select>
+      </div>
+    </div>
+    <div id="v91-chart"></div>
+    <div class="viz-readout" id="v91-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>k=1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>k=2</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>k=3</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>k=4</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v91-chart");
+    if (!host || !window.Sequential) return;
+    var S = window.Sequential;
+    var z = [-4.5,-4.45,-4.4,-4.35,-4.3,-4.25,-4.2,-4.15,-4.1,-4.05,-4.0,-3.95,-3.9,-3.85,-3.8,-3.75,-3.7,-3.65,-3.6,-3.55,-3.5,-3.45,-3.4,-3.35,-3.3,-3.25,-3.2,-3.15,-3.1,-3.05,-3.0,-2.95,-2.9,-2.85,-2.8,-2.75,-2.7,-2.65,-2.6,-2.55,-2.5,-2.45,-2.4,-2.35,-2.3,-2.25,-2.2,-2.15,-2.1,-2.05,-2.0,-1.95,-1.9,-1.85,-1.8,-1.75,-1.7,-1.65,-1.6,-1.55,-1.5,-1.45,-1.4,-1.35,-1.3,-1.25,-1.2,-1.15,-1.1,-1.05,-1.0,-0.95,-0.9,-0.85,-0.8,-0.75,-0.7,-0.65,-0.6,-0.55,-0.5,-0.45,-0.4,-0.35,-0.3,-0.25,-0.2,-0.15,-0.1,-0.05,0.0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95,1.0,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.95,3.0,3.05,3.1,3.15,3.2,3.25,3.3,3.35,3.4,3.45,3.5,3.55,3.6,3.65,3.7,3.75,3.8,3.85,3.9,3.95,4.0,4.05,4.1,4.15,4.2,4.25,4.3,4.35,4.4,4.45,4.5];
+    var P = {
+      "0": [[0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0002,0.0003,0.0004,0.0004,0.0005,0.0006,0.0007,0.0009,0.001,0.0012,0.0015,0.0017,0.002,0.0024,0.0028,0.0033,0.0038,0.0044,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0044,0.0038,0.0033,0.0028,0.0024,0.002,0.0017,0.0015,0.0012,0.001,0.0009,0.0007,0.0006,0.0005,0.0004,0.0004,0.0003,0.0002,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0], [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0002,0.0003,0.0004,0.0004,0.0005,0.0007,0.0008,0.001,0.0012,0.0014,0.0017,0.002,0.0024,0.0028,0.0033,0.0039,0.0046,0.0053,0.0062,0.0072,0.0084,0.0097,0.0111,0.0128,0.0146,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0146,0.0128,0.0111,0.0097,0.0084,0.0072,0.0062,0.0053,0.0046,0.0039,0.0033,0.0028,0.0024,0.002,0.0017,0.0014,0.0012,0.001,0.0008,0.0007,0.0005,0.0004,0.0004,0.0003,0.0002,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0], [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0003,0.0004,0.0005,0.0006,0.0008,0.001,0.0012,0.0015,0.0019,0.0023,0.0028,0.0034,0.0042,0.005,0.006,0.0071,0.0084,0.0099,0.0116,0.0136,0.0158,0.0182,0.021,0.024,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.024,0.021,0.0182,0.0158,0.0136,0.0116,0.0099,0.0084,0.0071,0.006,0.005,0.0042,0.0034,0.0028,0.0023,0.0019,0.0015,0.0012,0.001,0.0008,0.0006,0.0005,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0], [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0002,0.0002,0.0003,0.0004,0.0006,0.0008,0.001,0.0013,0.0017,0.0021,0.0027,0.0034,0.0042,0.0052,0.0063,0.0077,0.0094,0.0112,0.0134,0.0159,0.0187,0.0219,0.0255,0.0295,0.0339,0.0388,0.0441,0.0499,0.0562,0.0629,0.0701,0.0779,0.0861,0.0947,0.1038,0.1134,0.1234,0.1337,0.1445,0.1556,0.167,0.1787,0.1906,0.2027,0.2149,0.2272,0.2396,0.2519,0.2642,0.2763,0.2881,0.2998,0.311,0.3219,0.3322,0.3421,0.3513,0.3598,0.3676,0.3746,0.3808,0.3862,0.3906,0.394,0.3965,0.398,0.3985,0.398,0.3965,0.394,0.3906,0.3862,0.3808,0.3746,0.3676,0.3598,0.3513,0.3421,0.3322,0.3219,0.311,0.2998,0.2881,0.2763,0.2642,0.2519,0.2396,0.2272,0.2149,0.2027,0.1906,0.1787,0.167,0.1556,0.1445,0.1337,0.1234,0.1134,0.1038,0.0947,0.0861,0.0779,0.0701,0.0629,0.0562,0.0499,0.0441,0.0388,0.0339,0.0295,0.0255,0.0219,0.0187,0.0159,0.0134,0.0112,0.0094,0.0077,0.0063,0.0052,0.0042,0.0034,0.0027,0.0021,0.0017,0.0013,0.001,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],
+      "1": [[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1192,0.1102,0.1015,0.0934,0.0856,0.0783,0.0715,0.0651,0.0591,0.0535,0.0484,0.0436,0.0392,0.0351,0.0314,0.028,0.025,0.0222,0.0196,0.0173,0.0153,0.0134,0.0118,0.0103,0.009,0.0078,0.0068,0.0059,0.0051,0.0044,0.0038], [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3327,0.3221,0.3108,0.2991,0.2869,0.2744,0.2615,0.2485,0.2354,0.2222,0.2091,0.1961,0.1833,0.1707,0.1585,0.1466,0.1352,0.1241,0.1136,0.1036,0.0941,0.0852,0.0769,0.0691,0.0618,0.0551,0.049,0.0433,0.0382,0.0335,0.0293,0.0255,0.0221,0.0191,0.0164,0.0141,0.012,0.0102,0.0086,0.0073], [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3315,0.3279,0.323,0.3167,0.3091,0.3003,0.2903,0.2794,0.2675,0.2548,0.2415,0.2277,0.2136,0.1992,0.1848,0.1705,0.1564,0.1426,0.1293,0.1166,0.1045,0.0931,0.0824,0.0725,0.0634,0.0551,0.0476,0.0409,0.0349,0.0295,0.0249,0.0208,0.0173,0.0143,0.0117,0.0095,0.0077,0.0062,0.0049,0.0039,0.0031,0.0024,0.0019,0.0014,0.0011], [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0001,0.0001,0.0001,0.0001,0.0002,0.0002,0.0002,0.0003,0.0004,0.0004,0.0005,0.0006,0.0008,0.0009,0.0011,0.0013,0.0015,0.0018,0.0021,0.0024,0.0029,0.0034,0.0039,0.0045,0.0053,0.0061,0.007,0.0081,0.0093,0.0107,0.0122,0.0139,0.0158,0.0179,0.0202,0.0228,0.0257,0.0288,0.0322,0.036,0.0401,0.0445,0.0494,0.0545,0.0601,0.066,0.0724,0.0791,0.0862,0.0937,0.1015,0.1096,0.118,0.1266,0.1354,0.1444,0.1533,0.1622,0.171,0.1795,0.1877,0.1954,0.2025,0.2089,0.2144,0.219,0.2225,0.2249,0.226,0.2258,0.2243,0.2214,0.2172,0.2117,0.205,0.1972,0.1883,0.1786,0.1682,0.1572,0.1458,0.1342,0.1226,0.1111,0.0999,0.0891,0.0789,0.0692,0.0602,0.052,0.0445,0.0377,0.0317,0.0264,0.0219,0.0179,0.0145,0.0117,0.0093,0.0074,0.0058,0.0045,0.0034,0.0026,0.002,0.0015,0.0011,0.0008,0.0006,0.0004,0.0003,0.0002,0.0002,0.0001,0.0001,0.0]]
+    };
+    var colors = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)"];
+    var sel = document.getElementById("v91-theta");
+    var read = document.getElementById("v91-readout");
+
+    function draw() {
+      host.innerHTML = "";
+      var th = sel.value;
+      var scale = th === "0" ? [6, 3, 2, 1] : [1, 1, 1, 1];
+      var chart = new S.Chart(host, {
+        height: 340,
+        margin: { top: 18, right: 26, bottom: 48, left: 76 },
+        xLabel: "终止时的 Z 值 z",
+        yLabel: "子密度 p(k,z;θ)",
+        xDomain: [-4.5, 4.5], yDomain: [0, 0.45],
+        xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      chart.setScales([-4.5, 4.5], [0, 0.45]).axes();
+      for (var k = 0; k < 4; k++) {
+        var pts = [];
+        for (var i = 0; i < z.length; i++) pts.push([z[i], scale[k] * P[th][k][i]]);
+        chart.line(pts, { color: colors[k], width: 2.2 });
+      }
+      var pr = th === "0"
+        ? [0.0028, 0.0109, 0.0167, 0.9696]
+        : [0.0615, 0.2646, 0.2829, 0.3897];
+      var et = th === "0" ? 3.953 : 2.998;
+      var ei = th === "0" ? 8.261 : 6.265;
+      var mult = th === "0" ? "曲线已分别乘以 6、3、2、1。" : "曲线未缩放。";
+      read.innerHTML = "<p><b>θ=" + th + "：</b>停止概率依次为 " +
+        pr.map(function (v) { return v.toFixed(4); }).join(" / ") +
+        "；E(T)=" + et.toFixed(3) + "，E(I_T)=" + ei.toFixed(3) + "/δ²。" + mult + "</p>" +
+        (th === "1" ? "<p>原书对 θ=δ 印的是 0.0934/0.3520/0.2995/0.2551，与本讲递推不同且与其 E(T)=3.003 不自洽；见「原书问题记录」。</p>" : "");
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>读图提示</strong>：θ=0 时，曲线几乎全部集中在最后一次分析（0.9696），前三次只有很小的尾部；θ=1 时，早期停止的概率显著上升，但仍以第 2、3 次分析为主。子密度的“多峰”本质上来自四个不同的停止阶段。</p>
+</blockquote>
+<hr />
+<h2 id="9-3-点估计">9.3 点估计</h2>
+<h3 id="9-3-1-mle-的抽样密度与偏倚">9.3.1 MLE 的抽样密度与偏倚</h3>
+<p>$\hat\theta=Z_T/\sqrt{\mathcal I_T}$ 的抽样密度为</p>
+<div class="formula">\[
+f(\hat\theta;\theta)=\sum_{k=1}^K p(k,\hat\theta\sqrt{\mathcal I_k};\theta)\sqrt{\mathcal I_k}.
+\]</div>
+<p>它是<strong>多峰</strong>的：每个 $T=k$ 对应一个峰。图 9.3/9.4 分别给出 $\theta=0$ 与 $\theta=1$ 的密度。这种密度与固定样本的 $N(\theta,\mathcal I^{-1})$ 完全不同，因此 $\hat\theta$ 有偏并不奇怪。</p>
+<p>其期望为</p>
+<div class="formula">\[
+E_\theta(\hat\theta)
+=\sum_{k=1}^K\int_{z\notin\mathcal C_k}
+\frac{z}{\sqrt{\mathcal I_k}}p(k,z;\theta)\,dz.
+\tag{9.8}
+\]</div>
+<p>这是<strong>无条件</strong>期望，不以“停在哪个阶段”或“是否拒绝 $H_0$”为条件。后者对 $\theta$ 高度信息，不是辅助统计量。</p>
+<h4 id="为什么会高估效应绝对值">为什么会高估效应绝对值</h4>
+<p>以 $\theta&gt;0$、无内楔的双侧检验为例：</p>
+<ul>
+<li>若早期 $\hat\theta_k=Z_k/\sqrt{\mathcal I_k}$ 比 $\theta$ <strong>大很多</strong>，检验停止，最终估计就是 $\hat\theta_k$；</li>
+<li>若 $\hat\theta_k$ 比 $\theta$ <strong>小同样多</strong>，检验继续，后续数据可以把早期结果“稀释”回 $\theta$ 附近。</li>
+</ul>
+<p>于是“大”的早期波动被保留，“小”的早期波动被修正，MLE 对 $\theta&gt;0$ 正偏，对 $\theta&lt;0$ 负偏。Pinheiro &amp; DeMets (1997) 给出解析解释；Whitehead (1986a) 列表给出三角检验的偏差。</p>
+<h4 id="两阶段解析式">两阶段解析式</h4>
+<p>设第一阶段继续域为 $\mathcal C_1=(a,b)$，第二阶段无继续域。由 (9.6) 与 (9.8) 可得</p>
+<div class="formula">\[
+E_\theta(\hat\theta)-\theta
+=\frac{\Delta_2}{\mathcal I_2\sqrt{\mathcal I_1}}
+\{\phi(b-\theta\sqrt{\mathcal I_1})-\phi(a-\theta\sqrt{\mathcal I_1})\}.
+\]</div>
+<p>等组时 $\mathcal I_2=2\mathcal I_1$、$\Delta_2=\mathcal I_1$，于是</p>
+<div class="formula">\[
+E_\theta(\hat\theta)-\theta
+=\frac{\exp\{-(b-\theta\sqrt{\mathcal I_1})^2/2\}
+-\exp\{-(a-\theta\sqrt{\mathcal I_1})^2/2\}}
+{2\sqrt{2\pi\mathcal I_1}}.
+\]</div>
+<p>偏差只在</p>
+<div class="formula">\[
+\theta=\frac{a+b}{2\sqrt{\mathcal I_1}}
+\]</div>
+<p>时为零。也就是说，只有在“边界中点”对应的效应值上，MLE 才无偏；偏离中点越远，偏差越大。</p>
+<h3 id="9-3-2-偏倚校正的-mle">9.3.2 偏倚校正的 MLE</h3>
+<p>记 MLE 的偏差函数</p>
+<div class="formula">\[
+b(\theta)=E_\theta(\hat\theta)-\theta.
+\]</div>
+<p>理想情况下应减去 $b(\theta)$，但 $\theta$ 未知。Whitehead (1986a) 提出解方程</p>
+<div class="formula">\[
+\tilde\theta=\hat\theta-b(\tilde\theta),
+\]</div>
+<p>即在<strong>调整后的估计值</strong>处减去偏差。迭代：</p>
+<div class="formula">\[
+\hat\theta_{[1]}=\hat\theta,\qquad
+\hat\theta_{[i]}=\hat\theta-b(\hat\theta_{[i-1]}),
+\quad i=2,3,\ldots
+\]</div>
+<p>通常几步收敛。由于调整量依赖估计值，$\tilde\theta$ 仍不是完全无偏。</p>
+<p>更简单的一步版本：</p>
+<div class="formula">\[
+\bar\theta=\hat\theta-b(\hat\theta).
+\]</div>
+<p>原书称 $\tilde\theta$ 为“迭代调整 MLE”，$\bar\theta$ 为“简单调整 MLE”。</p>
+<p>原书用 Pampallona–Tsiatis 单侧检验（$\Delta=0$、四次分析、约束性无效边界、$\alpha=0.025$、在 $\theta=1$ 处功效 0.8）说明：MLE 的偏差范围为 <strong>−0.17 到 0.14</strong>；两种调整估计的偏差范围约为 <strong>−0.04 到 0.03</strong>，在实际意义上可忽略。</p>
+<h3 id="交互演示-图-9-5-mle-与调整估计的偏差">交互演示：图 9.5　MLE 与调整估计的偏差</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9.5　MLE、简单调整与迭代调整估计的偏差（教学复算）</p>
+    <p class="viz-sub">设计为四阶段双侧 WT 检验（Δ=0.25，K=4，α=0.05，在 θ=±1 处功效 0.8），不是原书图 9.5 的 PT 单侧设计。曲线由本章 R 脚本的数值积分生成；数据为教学复算，不是原书图的数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v95-th">真实效应 θ = <output id="v95-th-out">1.0</output></label>
+        <input type="range" id="v95-th" min="-2" max="2" step="0.05" value="1">
+      </div>
+    </div>
+    <div id="v95-chart"></div>
+    <div class="viz-readout" id="v95-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>MLE 的偏差 b(θ)</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>简单调整</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>迭代调整</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v95-chart");
+    if (!host || !window.Sequential) return;
+    var S = window.Sequential;
+    var ths = [-2.0,-1.9,-1.8,-1.7,-1.6,-1.5,-1.4,-1.3,-1.2,-1.1,-1.0,-0.9,-0.8,-0.7,-0.6,-0.5,-0.4,-0.3,-0.2,-0.1,0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0];
+    var b = [-0.1547,-0.1586,-0.1614,-0.1632,-0.1641,-0.164,-0.1627,-0.1597,-0.1546,-0.1469,-0.1363,-0.123,-0.1073,-0.0902,-0.0728,-0.0562,-0.0412,-0.0282,-0.0174,-0.0083,0.0,0.0083,0.0174,0.0282,0.0412,0.0562,0.0728,0.0902,0.1073,0.123,0.1363,0.1469,0.1546,0.1597,0.1627,0.164,0.1641,0.1632,0.1614,0.1586,0.1547];
+    var bs = [0.0022,-0.0015,-0.0042,-0.0063,-0.0079,-0.0093,-0.0103,-0.0109,-0.0108,-0.0097,-0.0076,-0.0045,-0.0006,0.0034,0.0069,0.0094,0.0104,0.0097,0.0074,0.004,0.0,-0.004,-0.0074,-0.0097,-0.0104,-0.0094,-0.0069,-0.0034,0.0006,0.0045,0.0076,0.0097,0.0108,0.0109,0.0103,0.0093,0.0079,0.0063,0.0042,0.0015,-0.0022];
+    var bi = [0.0019,-0.0022,-0.0055,-0.0084,-0.011,-0.0134,-0.0156,-0.0175,-0.0185,-0.0185,-0.017,-0.0142,-0.0103,-0.0058,-0.0014,0.0022,0.0046,0.0053,0.0045,0.0026,0.0,-0.0026,-0.0045,-0.0053,-0.0046,-0.0022,0.0014,0.0058,0.0103,0.0142,0.017,0.0185,0.0185,0.0175,0.0156,0.0134,0.011,0.0084,0.0055,0.0022,-0.0019];
+    var slider = document.getElementById("v95-th");
+    var out = document.getElementById("v95-th-out");
+    var read = document.getElementById("v95-readout");
+
+    function interp(xs, ys, x) {
+      if (x <= xs[0]) return ys[0];
+      if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+      for (var i = 1; i < xs.length; i++) {
+        if (x <= xs[i]) {
+          var t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+          return ys[i - 1] + t * (ys[i] - ys[i - 1]);
+        }
+      }
+      return ys[ys.length - 1];
+    }
+
+    function draw() {
+      host.innerHTML = "";
+      var chart = new S.Chart(host, {
+        height: 330,
+        margin: { top: 18, right: 28, bottom: 48, left: 78 },
+        xLabel: "真实效应 θ",
+        yLabel: "偏差",
+        xDomain: [-2, 2], yDomain: [-0.18, 0.18],
+        xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      chart.setScales([-2, 2], [-0.18, 0.18]).axes();
+      chart.hline(0, { color: "var(--muted)", dash: "5 4" });
+      function line(ys, color) {
+        var pts = ths.map(function (x, i) { return [x, ys[i]]; });
+        chart.line(pts, { color: color, width: 2.2 });
+      }
+      line(b, "var(--series-1)");
+      line(bs, "var(--series-2)");
+      line(bi, "var(--series-3)");
+      var th = +slider.value;
+      out.textContent = th.toFixed(2);
+      var vb = interp(ths, b, th), vs = interp(ths, bs, th), vi = interp(ths, bi, th);
+      chart.vline(th, { color: "var(--muted)", dash: "4 4" });
+      chart.dots([[th, vb]], { color: "var(--series-1)", r: 4 });
+      chart.dots([[th, vs]], { color: "var(--series-2)", r: 4 });
+      chart.dots([[th, vi]], { color: "var(--series-3)", r: 4 });
+      read.innerHTML = "<p>θ=" + th.toFixed(2) + " 时：MLE 偏差 " + vb.toFixed(3) +
+        "，简单调整后 " + vs.toFixed(3) + "，迭代调整后 " + vi.toFixed(3) + "。</p>" +
+        "<p>MLE 在 θ>0 时正偏、θ<0 时负偏，即高估效应绝对值；两种调整都把偏差压到约 ±0.02 以内。迭代版在这个 WT 例子里并不总优于简单版。</p>";
+    }
+    slider.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>读图提示</strong>：先看蓝线——在 θ=0 附近偏差为 0，向两侧增大到约 ±0.16；这正是“大波动被保留、小波动被稀释”的结果。橙线与绿线几乎贴在 0 附近。注意：调整估计降低的是<strong>偏差</strong>，不是方差；均方误差要另算。</p>
+</blockquote>
+<h3 id="9-3-3-最小方差无偏估计">9.3.3 最小方差无偏估计</h3>
+<p>自然要问：能否找到 $\theta$ 的一致最小方差无偏估计（UMVUE）？</p>
+<p>Liu &amp; Hall (1999) 证明 $(T,Z_T)$ <strong>不完备</strong>，因此通常意义上的 UMVUE 不存在。但在“不需要知道若研究继续到 $T$ 之后还会有多少次分析及其信息量”的估计类中，存在 UMVUE。</p>
+<p>Emerson &amp; Fleming (1990) 用 Rao–Blackwell 方法构造：从第一阶段的无偏估计 $\hat\theta_1=Z_1/\sqrt{\mathcal I_1}$ 出发，</p>
+<div class="formula">\[
+\hat\theta_{UMVUE}=E\{\hat\theta_1\mid (T,Z_T)\}.
+\]</div>
+<p>给定 $(T,Z_T)=(k,z)$ 时 $Z_1$ 的条件密度为</p>
+<div class="formula">\[
+p(z_1\mid (T,Z_T)=(k,z);\theta)
+=\frac{p(1,z_1;\theta)\,p(k,z\mid z_1;\theta)}{p(k,z;\theta)}.
+\tag{9.9}
+\]</div>
+<p>因为条件化在充分统计量上，(9.9) 不依赖 $\theta$，可以取 $\theta=0$ 计算。条件子密度 $p(k,z\mid z_1;\theta)$ 等于一个“移位”成组序贯检验在第 $k-1$ 次分析的子密度：信息量为 $\mathcal I_2-\mathcal I_1,\ldots,\mathcal I_K-\mathcal I_1$，继续域为</p>
+<div class="formula">\[
+\frac{\mathcal C_j\sqrt{\mathcal I_j}-z_1\sqrt{\mathcal I_1}}{\sqrt{\mathcal I_j-\mathcal I_1}},
+\qquad j=2,\ldots,K.
+\]</div>
+<p>因此仍可用 (9.4)–(9.6) 计算。</p>
+<p>Emerson &amp; Fleming 的比较显示：UMVUE 确实无偏，但方差相对较高；Whitehead 的调整估计 $\tilde\theta$ 均方误差明显更低。<strong>“最小方差无偏”不等于“实用最优”。</strong></p>
+<h3 id="9-3-4-次要终点的偏倚校正">9.3.4 次要终点的偏倚校正</h3>
+<p>设主要终点由成组序贯检验监查，试验终止时也用当前数据估计次要终点。若两个终点的个体响应相关，次要终点的 MLE 会有偏。</p>
+<p>设个体主要/次要响应为二元正态，相关系数 $\rho$；两治疗组的主要、次要均值分别为 $(\mu_{A1},\mu_{A2})$、$(\mu_{B1},\mu_{B2})$，效应为 $\theta_1=\mu_{A1}-\mu_{B1}$、$\theta_2=\mu_{A2}-\mu_{B2}$。若主要终点 MLE 的偏差为</p>
+<div class="formula">\[
+b_1(\theta)=E_\theta(\hat\theta_1)-\theta_1,
+\]</div>
+<p>Whitehead (1986b) 证明次要终点 MLE 的偏差为</p>
+<div class="formula">\[
+b_2(\theta)=E_\theta(\hat\theta_2)-\theta_2
+=\frac{\sigma_2}{\sigma_1}\rho\,b_1(\theta).
+\]</div>
+<p>有趣的是，$b_2$ 依赖 $\theta_1$ 而不依赖 $\theta_2$。简单调整估计为</p>
+<div class="formula">\[
+\bar\theta_2=\hat\theta_2-\frac{\sigma_2}{\sigma_1}\rho\,b_1(\hat\theta).
+\]</div>
+<p>调整后，$\hat\theta_2$ 的偏差基本消除；把纵轴按比例缩放后，其偏差曲线与主要终点的曲线形状完全相同。</p>
+<hr />
+<h2 id="9-4-p-值">9.4 P 值</h2>
+<h3 id="9-4-1-样本空间与排序">9.4.1 样本空间与排序</h3>
+<p>成组序贯设计的样本空间为</p>
+<div class="formula">\[
+\Omega=\{(k,z): z\notin\mathcal C_k,\ k=1,\ldots,K\}.
+\]</div>
+<p>观测结果为 $(T,Z)=(t^*,z^*)$。P 值是“在 $\Omega$ 上、按某种排序，结果至少与观测值一样极端”的概率：</p>
+<div class="formula">\[
+P\text{-value}=\Pr_{\theta=0}\{(T,Z)\succeq(t^*,z^*)\}.
+\]</div>
+<p>问题在于：不同结果的观测次数不同，<strong>单调似然比性质在 $\Omega$ 上不成立</strong>，因此没有唯一的自然排序。原书讨论四种。</p>
+<h3 id="9-4-2-四种排序">9.4.2 四种排序</h3>
+<p><strong>A 分阶段排序（stage-wise）</strong>。适用于继续域为区间的设计（不适用于第 6 章内楔）。按逆时针绕继续域排序，优先级为：越过的边界、停止的分析次数、终止时的 $Z$ 值。$(t',z')\succ(t,z)$ 当且仅当</p>
+<div class="formula">\[
+\text{(i) } t'=t,\ z'\ge z;\quad
+\text{(ii) } t'&lt;t,\ z'\ge b_{t'};\quad
+\text{(iii) } t'&gt;t,\ z\le a_t.
+\]</div>
+<p><strong>B MLE 排序</strong>。按 $\hat\theta=Z_T/\sqrt{\mathcal I_T}$ 排序：</p>
+<div class="formula">\[
+(t',z')\succ(t,z)
+\iff
+\frac{z'}{\sqrt{\mathcal I_{t'}}}
+&gt;
+\frac{z}{\sqrt{\mathcal I_t}}.
+\]</div>
+<p><strong>C 似然比排序</strong>。按终止时的 $Z$ 值排序：</p>
+<div class="formula">\[
+(t',z')\succ(t,z)\iff z'&gt;z.
+\]</div>
+<p><strong>D 得分检验排序</strong>。按得分统计量排序：</p>
+<div class="formula">\[
+(t',z')\succ(t,z)\iff z'\sqrt{\mathcal I_{t'}}&gt;z\sqrt{\mathcal I_t}.
+\]</div>
+<h3 id="9-4-3-单侧与双侧-p-值">9.4.3 单侧与双侧 P 值</h3>
+<p>给定排序，单侧上 P 值为</p>
+<div class="formula">\[
+\Pr_{\theta=0}\{(T,Z)\succeq(t^*,z^*)\},
+\]</div>
+<p>单侧下 P 值为</p>
+<div class="formula">\[
+\Pr_{\theta=0}\{(T,Z)\preceq(t^*,z^*)\}.
+\]</div>
+<p>双侧 P 值是两者中较小者的两倍。</p>
+<p>以分阶段排序、从上边界退出或到达最终分析为例，单侧上 P 值为</p>
+<div class="formula">\[
+\int_{b_1}^{\infty}p(1,z;0)\,dz+\cdots+
+\int_{b_{t^*-1}}^{\infty}p(t^*-1,z;0)\,dz+
+\int_{z^*}^{\infty}p(t^*,z;0)\,dz.
+\]</div>
+<h3 id="9-4-4-为什么偏好分阶段排序">9.4.4 为什么偏好分阶段排序</h3>
+<p>原书偏好 (A)，因为：</p>
+<ol>
+<li><strong>与检验一致</strong>：P 值小于 $\alpha$ 当且仅当检验拒绝 $H_0$。</li>
+<li><strong>不依赖停止阶段之后的信息量</strong>：只需知道观测到的 $(T,Z)$，不需要知道未来会有多少次分析、信息量是多少。</li>
+</ol>
+<p>第二点在信息不可预见时是决定性的：其他三种排序需要 $\mathcal I_{T+1},\ldots,\mathcal I_K$ 或最终信息量，而这些在错误消耗设计中根本未知。分阶段排序与第 8 章天然契合。</p>
+<p>不同排序的 P 值通常很接近；差异最大出现在“越过边界很多”（大 overshoot）时，但这种结果的概率通常很小。</p>
+<hr />
+<h2 id="9-5-置信区间">9.5 置信区间</h2>
+<h3 id="9-5-1-由检验反演">9.5.1 由检验反演</h3>
+<p>对给定 $\theta_0$，找到 $(t_u(\theta_0),z_u(\theta_0))$ 与 $(t_\ell(\theta_0),z_\ell(\theta_0))$ 使得</p>
+<div class="formula">\[
+\Pr_{\theta=\theta_0}\{(T,Z)\succeq(t_u(\theta_0),z_u(\theta_0))\}=\alpha/2,
+\tag{9.10}
+\]</div>
+<div class="formula">\[
+\Pr_{\theta=\theta_0}\{(T,Z)\preceq(t_\ell(\theta_0),z_\ell(\theta_0))\}=\alpha/2.
+\tag{9.11}
+\]</div>
+<p>接受域</p>
+<div class="formula">\[
+A(\theta_0)=\{(t,z):(t_\ell(\theta_0),z_\ell(\theta_0))\prec(t,z)\prec(t_u(\theta_0),z_u(\theta_0))\}
+\tag{9.12}
+\]</div>
+<p>定义 $\theta=\theta_0$ 的双侧水平 $\alpha$ 检验。反演得到置信集</p>
+<div class="formula">\[
+\{\theta_0:(T,Z)\in A(\theta_0)\}.
+\tag{9.13}
+\]</div>
+<p>若对每个 $(t,z)$，$\Pr_\theta\{(T,Z)\succeq(t,z)\}$ 都是 $\theta$ 的增函数（<strong>单调性条件</strong>），则 (9.13) 是区间 $(\theta_L,\theta_U)$，其中</p>
+<div class="formula">\[
+\Pr_{\theta_L}\{(T,Z)\succeq(t^*,z^*)\}
+=\Pr_{\theta_U}\{(T,Z)\preceq(t^*,z^*)\}
+=\alpha/2.
+\tag{9.14}
+\]</div>
+<h3 id="9-5-2-单调性的耦合证明-分阶段排序">9.5.2 单调性的耦合证明（分阶段排序）</h3>
+<p>设 $\theta'=\theta+\delta$，$\delta&gt;0$。在 $\theta$ 下，</p>
+<div class="formula">\[
+Z_k=\frac{Y_1+\cdots+Y_k}{\sqrt{\mathcal I_k}},
+\qquad Y_k\sim N(\Delta_k\theta,\Delta_k).
+\]</div>
+<p>令 $Y_k'=Y_k+\Delta_k\delta$，则 $Z_k'=Z_k+\delta\sqrt{\mathcal I_k}&gt;Z_k$，且 $\{Z_k'\}$ 在 $\theta'$ 下具有正确联合分布。逐路径有 $Z_k'&gt;Z_k$，故 $(T',Z')\succ(T,Z)$（分阶段排序）。于是 $\Pr_\theta\{(T,Z)\succeq(t,z)\}$ 随 $\theta$ 增大，单调性成立。</p>
+<p>这个证明是 Bather (1988) 指数族结果的特例。MLE 排序不能用同一耦合证明，但 Emerson (1988) 另行证明了单调性。</p>
+<h3 id="9-5-3-一致性条件">9.5.3 一致性条件</h3>
+<p>对 MLE 排序，要使置信区间与检验一致，需要：单侧检验中，被拒绝结果的 $\hat\theta$ 都大于被接受结果；双侧检验中，支持 $\theta&gt;\theta_0$ 的拒绝结果 $\hat\theta$ 最大，支持 $\theta&lt;\theta_0$ 的拒绝结果 $\hat\theta$ 最小。</p>
+<p>对区间继续域 $\mathcal C_k=(a_k,b_k)$，这等价于</p>
+<div class="formula">\[
+\frac{b_k}{\sqrt{\mathcal I_k}}
+\ge
+\frac{b_K}{\sqrt{\mathcal I_K}}
+\ge
+\frac{a_K}{\sqrt{\mathcal I_K}}
+\ge
+\frac{a_k}{\sqrt{\mathcal I_k}},
+\qquad k=1,\ldots,K-1.
+\tag{9.15}
+\]</div>
+<p>在 $(S_k,\mathcal I_k)$ 尺度上，这就是“恒定 $\hat\theta$ 的射线不能同时穿过拒绝边界与接受区间”。标准成组序贯设计都满足 (9.15)。</p>
+<p>似然比排序不保证一致性。Emerson &amp; Fleming (1990, 表 1) 给出一个例子：$H_0:\theta=-0.85$ 对 $H_1:\theta=0.85$，四次分析，$\alpha=0.05$。若最终 $(T,Z)=(4,\epsilon)$（$\epsilon&gt;0$ 很小），检验拒绝 $H_0$，但 LR 排序下的 90% 区间约为 $(-0.89,0.89)$，包含被拒绝的 $-0.85$。</p>
+<h3 id="9-5-4-各性质的比较">9.5.4 各性质的比较</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>性质</th>
+  <th>分阶段 (A)</th>
+  <th>MLE (B)</th>
+  <th>LR (C)</th>
+  <th>得分 (D)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>区间性</td>
+  <td>单调性成立时为区间</td>
+  <td>单调性成立</td>
+  <td>偶尔非区间</td>
+  <td>偶尔非区间</td>
+</tr>
+<tr>
+  <td>与检验一致</td>
+  <td>是</td>
+  <td>满足 (9.15) 时是</td>
+  <td>不一定</td>
+  <td>偶尔不一致</td>
+</tr>
+<tr>
+  <td>包含 MLE</td>
+  <td>不一定</td>
+  <td>是</td>
+  <td>是</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>平均长度</td>
+  <td>略长</td>
+  <td>略短（约 1–2%）</td>
+  <td>略短</td>
+  <td>中等</td>
+</tr>
+<tr>
+  <td>信息不可预见时可用</td>
+  <td><strong>是</strong></td>
+  <td>否</td>
+  <td>否</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>内楔设计</td>
+  <td>不适用</td>
+  <td>适用</td>
+  <td>适用</td>
+  <td>适用</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书结论：对区间继续域的设计，<strong>分阶段排序是首选</strong>；对非区间继续域（如内楔），推荐 MLE 排序。Armitage (1957) 还提出混合排序：边界外按分阶段，内楔内按 MLE；其性质尚无研究。</p>
+<p>分阶段区间的一个显著性质：若在第一次分析停止，它化为朴素区间</p>
+<div class="formula">\[
+\left(\hat\theta_1-\frac{z_{\alpha/2}}{\sqrt{\mathcal I_1}},
+\hat\theta_1+\frac{z_{\alpha/2}}{\sqrt{\mathcal I_1}}\right).
+\]</div>
+<p>若 $T\ge2$，区间不关于 MLE 对称，而是向零偏移，极端时甚至不含 MLE。Hughes &amp; Pocock (1988)、Pocock &amp; Hughes (1989) 认为这种偏移可能对偏倚有好处，或相当于纳入先验信息。</p>
+<h3 id="9-5-5-非约束性无效边界与终止后的推断">9.5.5 非约束性无效边界与终止后的推断</h3>
+<p>原书 §9.7 给出一个实用建议：若设计有严格实施的有效性边界和非约束性无效边界，且试验越过上边界拒绝 $H_0$：</p>
+<ul>
+<li>计算 P 值与置信区间<strong>下端</strong>时，忽略无效边界，以保证与检验结论一致；</li>
+<li>计算置信区间<strong>上端</strong>时，假定无效边界被严格执行，以保证覆盖率并偏保守；</li>
+<li>计算 MLE 的偏差函数、进而计算调整 MLE 时，也假定无效边界被严格执行，避免调整估计显得被人为抬高。</li>
+</ul>
+<hr />
+<h2 id="9-6-中位无偏估计">9.6 中位无偏估计</h2>
+<p>若 $(\theta_L,\theta_U)$ 是等尾 $1-\alpha$ 置信区间，则</p>
+<div class="formula">\[
+\Pr\{\theta_L\ge\theta\}=\Pr\{\theta_U\le\theta\}=\alpha/2.
+\tag{9.16}
+\]</div>
+<p>取 $\alpha/2=0.5$，区间收缩为一点 $\theta_L=\theta_U$。定义</p>
+<div class="formula">\[
+\hat\theta_{Med}=\theta_L=\theta_U,
+\]</div>
+<p>则</p>
+<div class="formula">\[
+\Pr\{\hat\theta_{Med}\le\theta\}
+=\Pr\{\hat\theta_{Med}\ge\theta\}=0.5,
+\]</div>
+<p>即 $\hat\theta_{Med}$ 是 $\theta$ 的中位无偏估计。任何能构造置信区间的方法都可用来构造中位无偏估计。</p>
+<hr />
+<h2 id="案例-wt-试验停止后的完整报告-教学构造">案例：WT 试验停止后的完整报告（教学构造）</h2>
+<blockquote>
+<p>本案例的数值由本章 R 脚本复算，情景为教学构造；设计参数取自原书 §9.2 的 WT 例子。</p>
+</blockquote>
+<p>四阶段双侧 WT 检验，$\Delta=0.25$，$K=4$，$\alpha=0.05$，在 $\theta=\pm1$ 处功效 0.8，$\mathcal I_k=2.09k$。假设第二次分析时 $Z_2=2.600$，越过上边界 $b_2=2.513$，试验停止。</p>
+<h3 id="问题与解答">问题与解答</h3>
+<p><strong>问题 1：MLE 是多少？</strong></p>
+<div class="formula">\[
+\hat\theta=\frac{2.600}{\sqrt{4.18}}=1.272.
+\]</div>
+<p><strong>问题 2：分阶段排序下的单侧上 P 值是多少？</strong></p>
+<div class="formula">\[
+\Pr_{\theta=0}\{(T,Z)\succeq(2,2.600)\}
+=\Pr_0\{Z_1\ge2.988\}
++\Pr_0\{-2.988&lt;Z_1&lt;2.988,\ Z_2\ge2.600\}.
+\]</div>
+<p>数值为 <strong>0.00558</strong>；双侧 P 值约 <strong>0.0112</strong>。因为 $Z_2=2.600&gt;2.513$，检验拒绝 $H_0$，P 值小于 0.05，二者一致。</p>
+<p><strong>问题 3：等尾 95% 置信区间是多少？</strong></p>
+<p>由 (9.14) 数值求解：</p>
+<div class="formula">\[
+(\theta_L,\theta_U)=(0.291,\ 2.224).
+\]</div>
+<p>朴素区间为 $(0.313,2.230)$。分阶段区间略向零偏移，下端更低、上端略低，且不对称。</p>
+<p><strong>问题 4：MLE 的偏差与调整估计？</strong></p>
+<p>在本设计下 $b(1.272)\approx0.158$。简单调整：</p>
+<div class="formula">\[
+\bar\theta=1.272-0.158=1.113.
+\]</div>
+<p>迭代解 $\tilde\theta=1.272-b(\tilde\theta)$ 得 $\tilde\theta\approx1.123$。</p>
+<p><strong>问题 5：为什么不能报告 $1.272\pm1.96/\sqrt{4.18}$？</strong></p>
+<p>因为 $T=2$ 的停止规则改变了 $\hat\theta$ 的抽样分布；朴素区间的覆盖率不是 95%。此外，MLE 本身有约 0.16 的正偏，直接报告会高估效应。</p>
+<p><strong>问题 6：如果无效边界是非约束性的，而试验越过了上边界？</strong></p>
+<p>按 §9.5.5：P 值与区间下端忽略无效边界；区间上端与偏差函数假定无效边界严格执行。这样既保持与检验一致，又保证覆盖率偏保守。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 9.1　朴素区间的覆盖率</div>
+<p>为什么成组序贯试验终止时的朴素 95% 置信区间覆盖率通常低于 95%？请用“停止规则倾向于在极端估计处停止”解释。</p>
+<details><summary>展开答案</summary>
+<div><p>停止规则使得 $|\hat\theta_k|$ 大的路径更早停止，而 $|\hat\theta_k|$ 小的路径继续并被后续数据拉回。终止时 $\hat\theta$ 的分布比固定样本更分散、尾部更重，且以 $\theta$ 为中心的程度被破坏。朴素区间按固定样本的正态分布计算，宽度不足以覆盖这种更分散的分布，因此覆盖率下降。原书引用的 Pocock 五阶段例子覆盖率在 0.846–0.929。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.2　独立增量</div>
+<p>验证 $Y_2=Z_2\sqrt{\mathcal I_2}-Z_1\sqrt{\mathcal I_1}$ 的均值与方差，并说明 $Y_1,Y_2$ 为什么独立。</p>
+<details><summary>展开答案</summary>
+<div><p>$Z_2\sqrt{\mathcal I_2}=Y_1+Y_2$，$Z_1\sqrt{\mathcal I_1}=Y_1$，故 $Y_2$ 是第二阶段新增的得分。由典范分布，$Y_2\sim N(\Delta_2\theta,\Delta_2)$。$Y_1$ 与 $Y_2$ 分别是两阶段的新增量，典范联合分布的正态性与独立性（或等价地，$Z_1$ 与 $Z_2\sqrt{\mathcal I_2}-Z_1\sqrt{\mathcal I_1}$ 不相关）给出独立。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.3　充分统计量</div>
+<p>为什么 $(T,Z_T)$ 是 $\theta$ 的充分统计量？为什么不是 $(T,Z_1,\ldots,Z_T)$？</p>
+<details><summary>展开答案</summary>
+<div><p>(9.1) 的联合密度可写成 $h\cdot\exp(\theta Z_T\sqrt{\mathcal I_T}-\theta^2\mathcal I_T/2)$，其中 $h$ 不含 $\theta$，且 $T$ 决定 $\mathcal I_T$，所以 $h$ 与指数部分都只通过 $(T,Z_T)$ 依赖数据。由因子分解定理，$(T,Z_T)$ 充分。整个路径 $(Z_1,\ldots,Z_T)$ 当然也充分，但包含冗余信息；$(T,Z_T)$ 是更低维的充分统计量。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.4　似然比恒等式</div>
+<p>用 (9.3) 说明：若已知 $\theta=0$ 下的子密度 $p(k,z;0)$，如何得到 $\theta=1$ 下的子密度？</p>
+<details><summary>展开答案</summary>
+<div><p>直接乘上因子 $\exp\{z\sqrt{\mathcal I_k}-\mathcal I_k/2\}$：$p(k,z;1)=p(k,z;0)\exp(z\sqrt{\mathcal I_k}-\mathcal I_k/2)$。这正是指数族密度的 tilting；无需重新做多维积分。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.5　两阶段偏差</div>
+<p>等组两阶段设计，$\mathcal I_1=1$、$a=-2$、$b=2$。求偏差为零的 $\theta$。</p>
+<details><summary>展开答案</summary>
+<div><p>$\theta=(a+b)/(2\sqrt{\mathcal I_1})=0$。即在 $\theta=0$ 处 MLE 无偏；偏离 0 越远，偏差越大。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.6　简单调整</div>
+<p>若 $\hat\theta=1.5$、$b(1.5)=0.12$，求简单调整估计。它能保证完全无偏吗？</p>
+<details><summary>展开答案</summary>
+<div><p>$\bar\theta=1.5-0.12=1.38$。不能保证完全无偏：调整量 $b(\hat\theta)$ 是在估计值处计算的，而理想调整应减去 $b(\theta)$；$\hat\theta$ 本身有随机性，因此 $\bar\theta$ 仍有残余偏差。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.7　UMVUE 的代价</div>
+<p>为什么 UMVUE 在均方误差意义上不一定优于 Whitehead 的调整估计？</p>
+<details><summary>展开答案</summary>
+<div><p>UMVUE 只保证“无偏”和“在所有无偏估计中方差最小”，但无偏估计类的方差可能整体较大。调整估计允许少量偏差，换取更小的方差，因此均方误差（偏差²+方差）可能更低。Emerson & Fleming 的数值比较正是这个结论。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.8　次要终点偏差</div>
+<p>$\sigma_2/\sigma_1=1.5$、$\rho=0.6$、$b_1(\hat\theta)=0.2$。求次要终点 MLE 的近似偏差。</p>
+<details><summary>展开答案</summary>
+<div><p>$b_2=1.5\times0.6\times0.2=0.18$。调整估计为 $\bar\theta_2=\hat\theta_2-0.18$。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.9　分阶段排序</div>
+<p>观测到 $T=2$、$Z_2=2.6$。按分阶段排序，哪些结果比它更极端（单侧上）？</p>
+<details><summary>展开答案</summary>
+<div><p>两类：(i) 第 1 次分析就越过下边界？不，单侧上是上边界 $b_1$：$T=1,Z_1\ge b_1$；(ii) 第 1 次继续、第 2 次 $Z_2\ge2.6$。注意第 1 次在下边界停止的结果不算“更极端”，它们在排序中低于观测值。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.10　置信区间反演</div>
+<p>为什么分阶段排序的 95% 区间在 $T=1$ 时退化为朴素区间？</p>
+<details><summary>展开答案</summary>
+<div><p>$T=1$ 时没有前面的继续域需要校正；排序只按 $Z_1$ 的大小，反演 (9.14) 就是 $Z_1$ 的双侧正态检验，解出 $\hat\theta_1\pm1.96/\sqrt{\mathcal I_1}$。只有 $T\ge2$ 时，前面“未停止”的事件才改变条件分布，区间才偏离朴素形式。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.11　中位无偏</div>
+<p>为什么取 $\alpha/2=0.5$ 时，等尾置信区间会收缩为一点？</p>
+<details><summary>展开答案</summary>
+<div><p>等尾区间满足 $\Pr\{\theta_L\ge\theta\}=\Pr\{\theta_U\le\theta\}=\alpha/2$。当 $\alpha/2=0.5$ 时，两端各留下 50% 的概率，区间必须收缩到中位数一点；否则两端概率之和会超过 1。该点使 $\Pr\{\hat\theta_{Med}\le\theta\}=\Pr\{\hat\theta_{Med}\ge\theta\}=0.5$。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>序贯检验后的分析</td>
+  <td>analysis following a sequential test</td>
+  <td>终止后的估计、P 值、区间</td>
+</tr>
+<tr>
+  <td>子密度</td>
+  <td>sub-density</td>
+  <td>$p(k,z;\theta)$</td>
+</tr>
+<tr>
+  <td>似然比恒等式</td>
+  <td>likelihood ratio identity</td>
+  <td>(9.3)</td>
+</tr>
+<tr>
+  <td>充分统计量</td>
+  <td>sufficient statistic</td>
+  <td>$(T,Z_T)$</td>
+</tr>
+<tr>
+  <td>极大似然估计</td>
+  <td>maximum likelihood estimator (MLE)</td>
+  <td>$Z_T/\sqrt{\mathcal I_T}$</td>
+</tr>
+<tr>
+  <td>偏倚函数</td>
+  <td>bias function</td>
+  <td>$b(\theta)=E_\theta(\hat\theta)-\theta$</td>
+</tr>
+<tr>
+  <td>简单调整 MLE</td>
+  <td>simple adjusted MLE</td>
+  <td>$\bar\theta=\hat\theta-b(\hat\theta)$</td>
+</tr>
+<tr>
+  <td>迭代调整 MLE</td>
+  <td>iteratively adjusted MLE</td>
+  <td>$\tilde\theta=\hat\theta-b(\tilde\theta)$</td>
+</tr>
+<tr>
+  <td>一致最小方差无偏估计</td>
+  <td>UMVUE</td>
+  <td>本章需限制估计类</td>
+</tr>
+<tr>
+  <td>Rao–Blackwell 定理</td>
+  <td>Rao–Blackwell theorem</td>
+  <td>条件期望降方差</td>
+</tr>
+<tr>
+  <td>次要终点</td>
+  <td>secondary endpoint</td>
+  <td>相关时 MLE 有偏</td>
+</tr>
+<tr>
+  <td>样本空间</td>
+  <td>sample space</td>
+  <td>$\Omega$</td>
+</tr>
+<tr>
+  <td>分阶段排序</td>
+  <td>stage-wise ordering</td>
+  <td>原书首选</td>
+</tr>
+<tr>
+  <td>MLE 排序</td>
+  <td>MLE ordering</td>
+  <td>按 $\hat\theta$</td>
+</tr>
+<tr>
+  <td>似然比排序</td>
+  <td>likelihood ratio ordering</td>
+  <td>按 $Z$</td>
+</tr>
+<tr>
+  <td>得分检验排序</td>
+  <td>score test ordering</td>
+  <td>按 $Z\sqrt{\mathcal I}$</td>
+</tr>
+<tr>
+  <td>超额</td>
+  <td>overshoot</td>
+  <td>越过边界的幅度</td>
+</tr>
+<tr>
+  <td>置信区间反演</td>
+  <td>inversion of tests</td>
+  <td>由接受域构造区间</td>
+</tr>
+<tr>
+  <td>单调性条件</td>
+  <td>monotonicity condition</td>
+  <td>分布随机有序</td>
+</tr>
+<tr>
+  <td>等尾置信区间</td>
+  <td>equal tailed confidence interval</td>
+  <td>两端各 $\alpha/2$</td>
+</tr>
+<tr>
+  <td>中位无偏估计</td>
+  <td>median unbiased estimate</td>
+  <td>中位数等于真值</td>
+</tr>
+<tr>
+  <td>重复置信区间</td>
+  <td>repeated confidence interval</td>
+  <td>第 10 章</td>
+</tr>
+<tr>
+  <td>非约束性无效边界</td>
+  <td>non-binding futility boundary</td>
+  <td>终止后推断的处理</td>
+</tr>
+<tr>
+  <td>自适应设计</td>
+  <td>adaptive design</td>
+  <td>后续章节的推断挑战</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 $\hat\theta=Z_T/\sqrt{\mathcal I_T}$ 当成固定样本 MLE 直接套正态区间。</strong> 停止规则改变抽样分布，覆盖率会偏。</li>
+<li><strong>以为偏差只影响均值、不影响覆盖率。</strong> 偏差与方差不匹配都会破坏区间覆盖。</li>
+<li><strong>把 $(T,Z_T)$ 与整个路径混淆。</strong> $(T,Z_T)$ 充分；路径包含冗余信息。</li>
+<li><strong>忘记子密度只在 $z\notin\mathcal C_k$ 非零。</strong> 继续域内的 $g_k$ 不是子密度。</li>
+<li><strong>在 $\theta\ne0$ 下重做全部积分。</strong> 可用 (9.3) 从 $\theta=0$ 免费 tilt。</li>
+<li><strong>把 $E(T)=\sum k\Pr\{T=k\}$ 与“设计时的 $K$”混淆。</strong> 前者是随机变量 $T$ 的期望。</li>
+<li><strong>以为 MLE 在多阶段设计中仍渐近无偏。</strong> 停止规则使偏差在中等 $K$ 下不可忽略。</li>
+<li><strong>以为调整估计完全无偏。</strong> 简单调整与迭代调整都只减小偏差。</li>
+<li><strong>把 UMVUE 当成均方误差最优。</strong> 它只在无偏类中方差最小。</li>
+<li><strong>忽略次要终点的相关偏差。</strong> $b_2=(\sigma_2/\sigma_1)\rho b_1$，相关越强偏差越大。</li>
+<li><strong>把 P 值排序当成唯一自然的选择。</strong> $\Omega$ 上不存在单调似然比，必须选排序。</li>
+<li><strong>在信息不可预见时使用 MLE/LR/得分排序。</strong> 它们需要未来信息量；分阶段排序不需要。</li>
+<li><strong>以为分阶段区间总包含 MLE。</strong> $T\ge2$ 且大 overshoot 时可能不包含。</li>
+<li><strong>把 LR 排序的区间与检验结论当成必然一致。</strong> 原书给出反例。</li>
+<li><strong>在内楔设计上使用分阶段排序。</strong> 继续域不是区间，排序未定义；应改用 MLE 排序。</li>
+<li><strong>非约束性无效边界下直接忽略它计算上端。</strong> 上端应假定无效边界严格执行以保覆盖。</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>位置</th>
+  <th>问题</th>
+  <th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>原书 §9.2（印刷页 193，PDF 218）</td>
+  <td>对 $\theta=\pm\delta$ 报告停止概率 $(0.0934,0.3520,0.2995,0.2551)$，并给出 $E(T)=3.003$；但这四个概率代入 (9.7) 得 $E(T)=2.716$，与 3.003 矛盾</td>
+  <td>本讲用 R 递推给出 $(0.0615,0.2646,0.2829,0.3897)$、$E(T)=2.998$；$\theta=0$ 的四个概率与 $E(T)=3.953$、$E(\mathcal I_T)=8.261/\delta^2$ 与书一致。差异已记录，不替原书改数</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>原书 §9.2（印刷页 193，PDF 218）</td>
+  <td>正文写 $E(\mathcal I_T)=6.27/5\delta^2$，分母中的“5”是排版/OCR 噪声；按 $\mathcal I_k=2.09k/\delta^2$ 与 $E(T)=3.003$ 应为 $6.27/\delta^2$</td>
+  <td>本讲写 $6.27/\delta^2$（复算 6.265）</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>中文译本 §9.3.3（印刷页 199）</td>
+  <td>译本把 UMVUE 写成 “UMCUE”，英文原文为 UMVUE</td>
+  <td>本讲统一用 UMVUE</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>原书 §9.3.2（印刷页 198）</td>
+  <td>原书说两种调整估计偏差范围约 −0.04 到 0.03（PT 设计）；本讲的 WT 教学复算得到简单调整约 ±0.011、迭代调整约 ±0.019，量级更小</td>
+  <td>图 9.5 明确标注为 WT 教学复算，不冒充原书图 9.5 的 PT 数值</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释朴素区间覆盖率为什么下降。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $Y_k$ 的独立正态表示。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出联合密度 (9.1) 并指出充分统计量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出子密度定义与似然比恒等式 (9.3)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Armitage 递推 (9.4)–(9.6)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复原 WT 例子的边界与 $\mathcal I_k$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 $\theta=0$ 的四个停止概率与 $E(T)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 MLE 抽样密度为什么多峰。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $E_\theta(\hat\theta)$ (9.8)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 MLE 为什么高估效应绝对值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导两阶段偏差公式并求零点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出简单调整与迭代调整的定义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明调整估计为什么仍不完全无偏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 UMVUE 的存在性限制与 Rao–Blackwell 构造。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出次要终点偏差公式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出四种 P 值排序及比较规则。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明分阶段排序的两个优点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能由检验反演写出 (9.10)–(9.14)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述单调性的耦合证明。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出一致性条件 (9.15)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 LR 排序不一致的反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释中位无偏估计 (9.16)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出非约束性无效边界下报告区间的三条建议。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="10-repeated-confidence-intervals.html">第 10 章　重复置信区间</a> —— 若不想等到试验结束，而是在每次期中分析都报告区间，就需要一列同时覆盖的区间。第 10 章从联合覆盖率 (10.1) 出发，构造 RCI、重复 P 值与相应的检验。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="08-error-spending.html"><span>上一章</span>8 · 错误消耗</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>10 · 重复置信区间（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Christopher Jennison、Bruce W. Turnbull，
+      <em>Group Sequential and Adaptive Methods for Clinical Trials</em>（2nd ed., Chapman &amp; Hall/CRC，2026）编写。
+      中文讲解、交互图与练习为教学增补。原书是两位作者围绕成组序贯与自适应设计写成的专著：
+      <strong>先建立 Z 统计量与信息水平的典型联合分布，再在这个地基上讨论边界、推断与期中改设计</strong>。
+      教程顺着这条线讲，并把作者立场、领域共识与教学补充分开标注。案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

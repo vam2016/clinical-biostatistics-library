@@ -1,0 +1,3150 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章　基于疗效–毒性权衡的设计 · Ⅰ–Ⅱ 期试验的贝叶斯设计</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/phase12.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Ⅰ–Ⅱ</span>
+    <span class="brand-text">Ⅰ–Ⅱ 期试验的贝叶斯设计<small>Bayesian Designs for Phase I–II Clinical Trials — Yuan · Nguyen · Thall (2016)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">疗效–毒性权衡的核心 · 第 04 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#4-0-本章地图-一个模型-两道门-一族等值线">4.0 本章地图：一个模型、两道门、一族等值线</a><a class="toc-l3" href="#4-0-1-符号表">4.0.1 符号表</a><a class="toc-l2" href="#4-1-一般结构">4.1 一般结构</a><a class="toc-l2" href="#4-2-概率模型">4.2 概率模型</a><a class="toc-l3" href="#4-2-1-四种结局-四种体验">4.2.1 四种结局，四种体验</a><a class="toc-l3" href="#4-2-2-标准化剂量与线性项">4.2.2 标准化剂量与线性项</a><a class="toc-l3" href="#4-2-3-fgm-copula-把边际拼成联合">4.2.3 FGM copula：把边际拼成联合</a><a class="toc-l3" href="#4-2-4-似然与后验">4.2.4 似然与后验</a><a class="toc-l3" href="#交互演示-图-4-1-fgm-copula-的四格概率">交互演示：图 4.1　FGM copula 的四格概率</a><a class="toc-l2" href="#4-3-剂量可接受性标准">4.3 剂量可接受性标准</a><a class="toc-l3" href="#4-3-1-两条门控">4.3.1 两条门控</a><a class="toc-l3" href="#4-3-2-等价改写-把-小概率-说成人话">4.3.2 等价改写：把“小概率”说成人话</a><a class="toc-l3" href="#4-3-3-门控是动态的">4.3.3 门控是动态的</a><a class="toc-l3" href="#4-3-4-门控只决定-候选池-不决定-排序">4.3.4 门控只决定“候选池”，不决定“排序”</a><a class="toc-l2" href="#4-4-权衡等值线">4.4 权衡等值线</a><a class="toc-l3" href="#4-4-1-目标等值线由三个-同等可取-的点确定">4.4.1 目标等值线由三个“同等可取”的点确定</a><a class="toc-l3" href="#4-4-2-可取度函数-4-1">4.4.2 可取度函数 (4.1)</a><a class="toc-l3" href="#4-4-3-用后验均值给剂量打分">4.4.3 用后验均值给剂量打分</a><a class="toc-l3" href="#4-4-4-替代构造-欧氏距离比">4.4.4 替代构造：欧氏距离比</a><a class="toc-l3" href="#交互演示-图-4-2-权衡等值线与可取度">交互演示：图 4.2　权衡等值线与可取度</a><a class="toc-l2" href="#4-5-建立先验">4.5 建立先验</a><a class="toc-l3" href="#4-5-1-哪些参数固定-哪些要校准">4.5.1 哪些参数固定，哪些要校准</a><a class="toc-l3" href="#4-5-2-超均值由专家取值确定">4.5.2 超均值由专家取值确定</a><a class="toc-l3" href="#4-5-3-超标准差由-ess-校准">4.5.3 超标准差由 ESS 校准</a><a class="toc-l3" href="#4-5-4-ess-目标取多少">4.5.4 ESS 目标取多少</a><a class="toc-l3" href="#交互演示-图-4-3-用-ess-校准先验强度">交互演示：图 4.3　用 ESS 校准先验强度</a><a class="toc-l2" href="#4-6-构造设计的步骤">4.6 构造设计的步骤</a><a class="toc-l3" href="#步骤-1-定义临床问题">步骤 1：定义临床问题</a><a class="toc-l3" href="#步骤-2-定样本量-队列规模-入组速率">步骤 2：定样本量、队列规模、入组速率</a><a class="toc-l3" href="#步骤-3-提炼先验均值与初始目标等值线">步骤 3：提炼先验均值与初始目标等值线</a><a class="toc-l3" href="#步骤-4-定-ess-目标并导出先验超参数">步骤 4：定 ESS 目标并导出先验超参数</a><a class="toc-l3" href="#步骤-5-指定模拟情景">步骤 5：指定模拟情景</a><a class="toc-l3" href="#步骤-6-初步模拟校准设计参数">步骤 6：初步模拟校准设计参数</a><a class="toc-l3" href="#步骤-7-迭代">步骤 7：迭代</a><a class="toc-l3" href="#步骤-8-最终模拟">步骤 8：最终模拟</a><a class="toc-l3" href="#4-6-1-figure-4-1-的软件界面">4.6.1 Figure 4.1 的软件界面</a><a class="toc-l2" href="#4-7-示例-丙戊酸-伊达比星治疗-aml-mds">4.7 示例：丙戊酸 + 伊达比星治疗 AML/MDS</a><a class="toc-l3" href="#4-7-1-设计设定">4.7.1 设计设定</a><a class="toc-l3" href="#4-7-2-table-4-1-四个情景的运行特性">4.7.2 Table 4.1：四个情景的运行特性</a><a class="toc-l3" href="#4-7-3-table-4-2-样本量的影响">4.7.3 Table 4.2：样本量的影响</a><a class="toc-l3" href="#4-7-4-为什么-trade-off-分数不能逐点复算">4.7.4 为什么 trade-off 分数不能逐点复算</a><a class="toc-l2" href="#4-8-对目标等值线的敏感性">4.8 对目标等值线的敏感性</a><a class="toc-l3" href="#4-8-1-四族等值线">4.8.1 四族等值线</a><a class="toc-l3" href="#4-8-2-table-4-3-最高剂量选中率从-53-掉到-9">4.8.2 Table 4.3：最高剂量选中率从 53% 掉到 9%</a><a class="toc-l3" href="#4-8-3-为什么-陡-很重要">4.8.3 为什么“陡”很重要</a><a class="toc-l3" href="#4-8-4-校准方法">4.8.4 校准方法</a><a class="toc-l2" href="#4-9-对先验-ess-的敏感性">4.9 对先验 ESS 的敏感性</a><a class="toc-l3" href="#4-9-1-table-4-4-三种-ess-的选中率">4.9.1 Table 4.4：三种 ESS 的选中率</a><a class="toc-l3" href="#4-9-2-widetilde-sigma-的数值范围">4.9.2 $\widetilde\sigma$ 的数值范围</a><a class="toc-l3" href="#4-9-3-三只小熊-准则">4.9.3 “三只小熊”准则</a><a class="toc-l2" href="#4-10-三分结局">4.10 三分结局</a><a class="toc-l3" href="#4-10-1-什么时候用三分结局">4.10.1 什么时候用三分结局</a><a class="toc-l3" href="#4-10-2-四参数续比-cr-模型">4.10.2 四参数续比（CR）模型</a><a class="toc-l3" href="#4-10-3-三参数比例优势-po-模型">4.10.3 三参数比例优势（PO）模型</a><a class="toc-l3" href="#4-10-4-thall-russell-设计-没有权衡的三分设计">4.10.4 Thall–Russell 设计：没有权衡的三分设计</a><a class="toc-l3" href="#4-10-5-三分-efftox-的先验与软件">4.10.5 三分 EffTox 的先验与软件</a><a class="toc-l3" href="#4-10-6-msc-治疗-ards-的案例">4.10.6 MSC 治疗 ARDS 的案例</a><a class="toc-l3" href="#4-10-7-table-4-5-msc-ards-的运行特性">4.10.7 Table 4.5：MSC/ARDS 的运行特性</a><a class="toc-l2" href="#4-11-事件时间结局">4.11 事件时间结局</a><a class="toc-l3" href="#4-11-1-为什么二元结局不够">4.11.1 为什么二元结局不够</a><a class="toc-l3" href="#4-11-2-毒性-weibull-比例风险">4.11.2 毒性：Weibull 比例风险</a><a class="toc-l3" href="#4-11-3-疗效-混合治愈率模型">4.11.3 疗效：混合治愈率模型</a><a class="toc-l3" href="#4-11-4-clayton-copula-与似然">4.11.4 Clayton copula 与似然</a><a class="toc-l3" href="#4-11-5-ausc-比值-同时看-发生率-和-快慢">4.11.5 AUSC 比值：同时看“发生率”和“快慢”</a><a class="toc-l3" href="#4-11-6-figure-4-4-与-figure-4-5-为什么-ausc-能区分-概率相同但快慢不同">4.11.6 Figure 4.4 与 Figure 4.5：为什么 AUSC 能区分“概率相同但快慢不同”</a><a class="toc-l3" href="#交互演示-图-4-4-ausc-比值与-同终点-不同快慢">交互演示：图 4.4　AUSC 比值与“同终点、不同快慢”</a><a class="toc-l3" href="#4-11-7-tte-设计的启动规则">4.11.7 TTE 设计的启动规则</a><a class="toc-l3" href="#4-11-8-ausc-主算法">4.11.8 AUSC 主算法</a><a class="toc-l3" href="#4-11-9-前列腺癌案例">4.11.9 前列腺癌案例</a><a class="toc-l3" href="#4-11-10-table-4-6-三种疗效风险形状下的运行特性">4.11.10 Table 4.6：三种疗效风险形状下的运行特性</a><a class="toc-l3" href="#4-11-11-figure-4-6-一次试验的剂量分配">4.11.11 Figure 4.6：一次试验的剂量分配</a><a class="toc-l2" href="#4-12-把本章压成一条决策链">4.12 把本章压成一条决策链</a><a class="toc-l2" href="#案例">案例</a><a class="toc-l3" href="#案例-a-aml-mds-设计审查-按原书设定-不伪造个体数据">案例 A：AML/MDS 设计审查（按原书设定，不伪造个体数据）</a><a class="toc-l3" href="#案例-b-msc-ards-三分设计的三处核对">案例 B：MSC/ARDS 三分设计的三处核对</a><a class="toc-l3" href="#案例-c-前列腺癌-tte-试验的读图">案例 C：前列腺癌 TTE 试验的读图</a><a class="toc-l2" href="#r-复算">R 复算</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">疗效–毒性权衡的核心</div>
+      <h1>第 4 章　基于疗效–毒性权衡的设计</h1>
+      <p class="subtitle">EffTox：疗效–毒性概率模型、剂量可接受性标准、权衡等值线、先验校准、设计构造步骤、对目标等值线与 ESS 的敏感性、三分与事件时间结局；AML/MDS 的丙戊酸+伊达比星示例、事件时间的前列腺癌示例；章末印刷 88 为空白页</p>
+    </div>
+
+    <blockquote>
+<p>“人生是一连串的权衡。”</p>
+<p>—— Jennifer Kunst（原书第 4 章题记）</p>
+<p>第 3 章解决了“先验怎么定”。现在把先验放进一个真正的 Ⅰ–Ⅱ 期设计：同一名患者同时记录<strong>疗效</strong>与<strong>毒性</strong>，用双变量概率模型描述两者的联合分布，用两条后验概率规则筛掉“太毒”或“太无效”的剂量，再用一族<strong>疗效–毒性权衡等值线</strong>把剩下的剂量排出优劣。这个设计叫 <strong>EffTox</strong>（Efficacy–Toxicity trade-off design），由 Thall 与 Cook（2004）提出，本章采用 Thall 等（2014a）的先验校准与目标等值线校准。</p>
+<p>本讲依据原书第 4 章（印刷 59–87，PDF 74–102，译本 <code>chapter07.html</code>；印刷 88 是章末空白页）。原书这一章有 6 张表（Table 4.1–4.6）与 6 张正文图（Figure 4.1–4.6，Figure 4.2 为四面板）。译本里的 17 个 <code>&lt;img&gt;</code> 是这些表和图的多面板/图片版，不是 17 张不同图。教程把 6 张表全部重画为 HTML 表；Figure 4.2、4.4、4.5、4.6 重画为教学交互图，Figure 4.1 的软件界面改画为字段示意，Figure 4.3 只做定性示意并标注原图与正文数值不一致。<strong>不拷贝原书图片。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出 EffTox 的三个基本构件：双变量概率模型、两条剂量可接受性规则、一族权衡等值线；</li>
+<li>写出标准化剂量、疗效与毒性的线性项、logit 边际概率，以及 FGM copula 的四格联合概率；</li>
+<li>解释为什么可接受性规则写成“后验概率大于一个小界值”，并能把它等价地改写成“很可能无效或很可能过毒”；</li>
+<li>由三个同等可取的概率对构造目标权衡等值线，写出可取度函数 (4.1)，并用二分法解出 $r$；</li>
+<li>说明为什么目标等值线必须“足够陡”，以及等值线过缓时设计会卡在中间剂量；</li>
+<li>复述 EffTox 先验校准的四个超均值、四个超标准差、目标函数 (4.2) 与 Nelder–Mead 算法；</li>
+<li>解释 ESS 目标为什么取 .3–1.5、为什么推荐 .9，并能读懂“三只小熊”准则；</li>
+<li>按 4.6 节的八步构造一个 EffTox 设计，并说明每一步需要医生提供什么；</li>
+<li>读懂 Table 4.1–4.4，能区分“真值概率”“trade-off 分数”“选中率”“治疗例数”四类数字；</li>
+<li>说明三分结局的 CR 与 PO 模型、三角可行域、Thall–Russell 的六条实施规则，以及 MSC/ARDS 案例；</li>
+<li>说明 TTE EffTox 为什么用 Weibull + 混合治愈率 + Clayton copula，以及 AUSC 比值怎样同时刻画“发生率”和“发生快慢”；</li>
+<li>复述 TTE 设计的启动规则与 AUSC 主算法，读懂 Table 4.6 与 Figure 4.6 的剂量分配；</li>
+<li>识别本章若干公式/表格/记号的不一致，并说明教程如何处理。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲把第 2、3 章的工具放进一个具体设计。下面这些概念会反复出现；不熟的先回看对应讲次。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>一句话回顾</th>
+  <th>本讲哪里用到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>后验分布</td>
+  <td>$p(\theta\mid\mathcal D_n)\propto \mathcal L(\mathcal D_n\mid\theta)p(\theta)$</td>
+  <td>4.2、4.3、4.4</td>
+</tr>
+<tr>
+  <td>logit / logistic</td>
+  <td>$\operatorname{logit}(p)=\log\{p/(1-p)\}$，$\operatorname{logit}^{-1}(\eta)=e^\eta/(1+e^\eta)$</td>
+  <td>4.2、4.5、4.10、4.11</td>
+</tr>
+<tr>
+  <td>双变量二元结局</td>
+  <td>两个 0/1 结局的四种组合</td>
+  <td>4.2 的 FGM copula</td>
+</tr>
+<tr>
+  <td>边际概率与联合概率</td>
+  <td>边际决定各自发生率，联合还要决定相关性</td>
+  <td>4.2、4.3</td>
+</tr>
+<tr>
+  <td>后验概率门控</td>
+  <td>$\Pr\{\text{参数满足条件}\mid\mathcal D_n\}&gt;p$</td>
+  <td>4.3 的两条规则</td>
+</tr>
+<tr>
+  <td>ESS</td>
+  <td>先验相当于多少个伪观测</td>
+  <td>4.5、4.9</td>
+</tr>
+<tr>
+  <td>矩匹配</td>
+  <td>用均值/方差反推 beta 的 ESS</td>
+  <td>4.5、第 3 章</td>
+</tr>
+<tr>
+  <td>数值优化</td>
+  <td>Nelder–Mead、二分法、网格搜索</td>
+  <td>4.4、4.5</td>
+</tr>
+<tr>
+  <td>运行特性（OC）</td>
+  <td>正确选择率、平均样本量、停止率、毒性/疗效暴露</td>
+  <td>4.7–4.9、4.11</td>
+</tr>
+<tr>
+  <td>生存曲线与风险</td>
+  <td>$S(t)=\exp\{-H(t)\}$，风险函数决定下降快慢</td>
+  <td>4.11</td>
+</tr>
+<tr>
+  <td>删失与混合治愈</td>
+  <td>未观察到事件按删失；一部分人永远不响应</td>
+  <td>4.11</td>
+</tr>
+<tr>
+  <td>R 基础</td>
+  <td><code>integrate</code>、<code>qlogis</code>、<code>plogis</code>、矩阵求解、<code>optim</code></td>
+  <td><code>code/chapter-04.R</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>补丁（三到五行）</strong>：若记不清 logit，记住 $\operatorname{logit}(.25)=-1.0986$、$\operatorname{logit}(.75)=1.0986$。若记不清双变量二元结局，记住四种组合 $(Y_E,Y_T)=(1,1),(1,0),(0,1),(0,0)$；边际只告诉你“各列/各行合计”，联合还要告诉你“四格怎么分”。若记不清生存曲线，记住 $S(t)$ 是“到 $t$ 还没发生事件”的概率；曲线下降越快，事件发生越早。</p>
+<hr />
+<h2 id="4-0-本章地图-一个模型-两道门-一族等值线">4.0 本章地图：一个模型、两道门、一族等值线</h2>
+<p>第 4 章 30 页，可以分成两个单元：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>单元</th>
+  <th>小节</th>
+  <th>印刷页</th>
+  <th>主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第一单元：双变量二元结局的 EffTox</td>
+  <td>4.1–4.9</td>
+  <td>59–75</td>
+  <td>模型、可接受性、权衡等值线、先验、构造步骤、AML/MDS 示例、两类敏感性</td>
+</tr>
+<tr>
+  <td>第二单元：结局推广</td>
+  <td>4.10–4.11</td>
+  <td>76–87</td>
+  <td>三分结局（MSC/ARDS）；事件时间结局（前列腺癌）</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一单元的逻辑可以压成一句话：</p>
+<div class="formula">$$
+\text{双变量模型} \;\longrightarrow\; \text{两条可接受性门控} \;\longrightarrow\; \text{等值线排序} \;\longrightarrow\; \text{下一队列选最可取的可接受剂量}.
+$$</div>
+<p>三个构件各自回答一个问题：</p>
+<ol>
+<li><strong>概率模型</strong>：给定剂量 $x_j$，$(Y_E,Y_T)$ 的四个联合概率是多少？边际 $\pi_E,\pi_T$ 与关联参数 $\psi$ 一起决定。</li>
+<li><strong>可接受性</strong>：这个剂量“不太可能无效、也不太可能过毒”吗？用两个后验概率不等式做门控。</li>
+<li><strong>权衡等值线</strong>：在可接受的剂量里，哪一个最好？把 $(\pi_E,\pi_T)$ 映射到一个可取度分数 $\phi(\pi)$，分数最高者胜出。</li>
+</ol>
+<div class="box key">
+<div class="box-title">先记住这三句话</div>
+<p><strong>模型负责“看见什么”，门控负责“允许什么”，等值线负责“更喜欢什么”。</strong>三者不能混：模型再准，门控太松会选过毒剂量；门控太严会全部停止；等值线太缓会把高效剂量误判为“不值得递增”。本章后半的敏感性分析，主要就是在调门控与等值线。</p>
+</div>
+
+<h3 id="4-0-1-符号表">4.0.1 符号表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>符号</th>
+  <th>含义</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$d_1&lt;\cdots&lt;d_J$</td>
+  <td>原始剂量</td>
+  <td>本章 AML 例为 20/30/40/50 mg/m²</td>
+</tr>
+<tr>
+  <td>$x_j$</td>
+  <td>标准化剂量</td>
+  <td>$x_j=\log d_j-J^{-1}\sum_r\log d_r$</td>
+</tr>
+<tr>
+  <td>$Y_E,Y_T$</td>
+  <td>疗效、毒性指示变量</td>
+  <td>1 = 发生，0 = 未发生</td>
+</tr>
+<tr>
+  <td>$\pi_{E,j},\pi_{T,j}$</td>
+  <td>剂量 $j$ 的疗效/毒性边际概率</td>
+  <td>$\pi_{k,j}=\operatorname{logit}^{-1}(\eta_{k,j})$</td>
+</tr>
+<tr>
+  <td>$\theta_E=(\mu_E,\beta_{E,1},\beta_{E,2})$</td>
+  <td>疗效子向量</td>
+  <td>$\beta_{E,2}$ 允许非单调</td>
+</tr>
+<tr>
+  <td>$\theta_T=(\mu_T,\beta_{T,1})$</td>
+  <td>毒性子向量</td>
+  <td>要求 $\beta_{T,1}&gt;0$</td>
+</tr>
+<tr>
+  <td>$\psi$</td>
+  <td>FGM 关联参数</td>
+  <td>实值；$\psi=0$ 为独立</td>
+</tr>
+<tr>
+  <td>$\underline{\pi}_E,\overline{\pi}_T$</td>
+  <td>疗效下界、毒性上界</td>
+  <td>由医生给定</td>
+</tr>
+<tr>
+  <td>$p_E,p_T$</td>
+  <td>可接受性概率界值</td>
+  <td>常取 .05–.20</td>
+</tr>
+<tr>
+  <td>$\mathcal C,\mathcal C_\delta$</td>
+  <td>目标等值线、等值线族</td>
+  <td>$\phi(\pi)=0$ 为目标</td>
+</tr>
+<tr>
+  <td>$\phi(\pi)$</td>
+  <td>可取度函数</td>
+  <td>越大越可取</td>
+</tr>
+<tr>
+  <td>$\widetilde\mu,\widetilde\sigma$</td>
+  <td>先验超均值、超标准差</td>
+  <td>4.5 节校准</td>
+</tr>
+<tr>
+  <td>$\mathrm{ESS}$</td>
+  <td>先验有效样本量</td>
+  <td>目标常 .3–1.5</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-1-一般结构">4.1 一般结构</h2>
+<p>EffTox 的第一个构件是<strong>双变量概率模型</strong>：疗效与毒性各自是剂量的显式函数，但两者并非独立，联合分布还要一个关联参数。第二个构件是<strong>两条后验概率标准</strong>：一条以疗效下界 $\underline{\pi}_E$ 为基准，一条以毒性上界 $\overline{\pi}_T$ 为基准。第三个构件是<strong>权衡等值线族</strong>：把单位正方形 $[0,1]^2$ 里的每个 $(\pi_E,\pi_T)$ 对分配一个可取度，等值线上的点同等可取。</p>
+<p>为什么需要等值线？因为“可接受”只是门槛，门槛内仍有很多剂量：一个毒性 .40、疗效 .45 的剂量与一个毒性 .10、疗效 .42 的剂量都可接受，但医生对它们的偏好显然不同。等值线把这种偏好显式写出来，而不是藏在“先递增到最高剂量”之类的隐含规则里。</p>
+<p>原书强调，等值线反映<strong>主观的风险–获益权衡</strong>：在疗效带来的希望与毒性引发的恐惧之间权衡。这不是统计模型能自动学出来的东西，必须由医生参与设定；但一旦设定，它就能在每一队列的决策中一致地执行。</p>
+<p>Thall 等（2008）加入患者协变量，Jin 等（2014）适配迟发性结局；这两项扩展分别在第 7 章与第 5 章。Thall 等（2014a）给出先验与目标等值线的数值校准指南，是本章 4.5、4.8、4.9 的主线。</p>
+<hr />
+<h2 id="4-2-概率模型">4.2 概率模型</h2>
+<h3 id="4-2-1-四种结局-四种体验">4.2.1 四种结局，四种体验</h3>
+<p>双变量二元结局 $Y=(Y_E,Y_T)$ 有四个可能值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$(Y_E,Y_T)$</th>
+  <th>患者体验</th>
+  <th>治疗评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$(1,0)$</td>
+  <td>有疗效、无毒性</td>
+  <td>最好的“双赢”</td>
+</tr>
+<tr>
+  <td>$(0,0)$</td>
+  <td>无疗效、无毒性</td>
+  <td>可能是不治疗，也可能是极低剂量</td>
+</tr>
+<tr>
+  <td>$(1,1)$</td>
+  <td>有疗效、有毒性</td>
+  <td>既好又坏：成功但有代价</td>
+</tr>
+<tr>
+  <td>$(0,1)$</td>
+  <td>无疗效、有毒性</td>
+  <td>最坏的“双输”</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意 $(1,1)$ 的特殊性：它既不是简单的“成功”，也不是简单的“失败”。如果医生把疗效看得极重，$(1,1)$ 可能仍值得；如果毒性是不可逆的器官损伤，$(1,1)$ 可能比 $(0,0)$ 更糟。EffTox 不替医生做这个价值判断，而是把判断放进等值线。</p>
+<h3 id="4-2-2-标准化剂量与线性项">4.2.2 标准化剂量与线性项</h3>
+<p>给定 $d_1&lt;d_2&lt;\cdots&lt;d_J$，为稳定数值计算，使用中心化对数剂量</p>
+<div class="formula">$$
+x_j=\log(d_j)-J^{-1}\sum_{r=1}^{J}\log(d_r),\qquad j=1,\dots,J. \tag{4.0}
+$$</div>
+<p>原书 p.49（第 3 章）曾把求和下标印成 $d_j$，本章沿用同一中心化思想；对 AML 例 $d=(20,30,40,50)$，</p>
+<div class="formula">$$
+x=(-.5037,\,-.0983,\,.1894,\,.4126),
+$$</div>
+<p>且 $\sum_j x_j=0$。</p>
+<p>疗效与毒性的线性项分别为</p>
+<div class="formula">$$
+\eta_{E,j}(\theta_E)=\mu_E+\beta_{E,1}x_j+\beta_{E,2}\,2x_j^2, \tag{4.1a}
+$$</div>
+<div class="formula">$$
+\eta_{T,j}(\theta_T)=\mu_T+\beta_{T,1}x_j. \tag{4.1b}
+$$</div>
+<p>疗效的二次项让剂量–疗效关系可以非单调：低剂量可能疗效不足，中间剂量最佳，更高剂量因毒性或耐受性反而下降。毒性只含线性项，并要求 $\beta_{T,1}&gt;0$，保证毒性随剂量递增——这是细胞毒性药物的典型情形。</p>
+<p>采用 logit 链接：</p>
+<div class="formula">$$
+\pi_{k,j}(\theta_k)=\operatorname{logit}^{-1}\{\eta_{k,j}(\theta_k)\}
+=\frac{e^{\eta_{k,j}}}{1+e^{\eta_{k,j}}},\qquad k=E,T. \tag{4.1c}
+$$</div>
+<p>若要让 $\pi_E$ 单调递增，令 $\beta_{E,2}=0$ 并要求 $\beta_{E,1}&gt;0$。若认为疗效概率有一个小于 1 的未知上界，可把 $\pi_{k,j}$ 乘以 $0&lt;\alpha_k&lt;1$；本章主模型不这么做，保持边际在 $(0,1)$ 内。Bretz 等（2005）给出其他函数形式。</p>
+<h3 id="4-2-3-fgm-copula-把边际拼成联合">4.2.3 FGM copula：把边际拼成联合</h3>
+<p>给定边际 $\pi_E,\pi_T$，联合概率记为</p>
+<div class="formula">$$
+\pi(a,b\mid x_j,\theta)=\Pr(Y_E=a,Y_T=b\mid x_j,\theta),\qquad (a,b)\in\{0,1\}^2.
+$$</div>
+<p>Fairlie–Gumbel–Morgenstern（FGM）copula 的联合概率为</p>
+<div class="formula">$$
+\pi(a,b)=\pi_E^{a}(1-\pi_E)^{1-a}\pi_T^{b}(1-\pi_T)^{1-b}
++(-1)^{a+b}\left(\frac{e^{\psi}-1}{e^{\psi}+1}\right)
+\pi_E(1-\pi_E)\pi_T(1-\pi_T). \tag{4.2a}
+$$</div>
+<p>记</p>
+<div class="formula">$$
+\kappa=\frac{e^{\psi}-1}{e^{\psi}+1}\in(-1,1).
+$$</div>
+<p>则四格概率为</p>
+<div class="formula">$$
+\begin{aligned}
+\pi(1,1)&amp;=\pi_E\pi_T+\kappa\,\pi_E(1-\pi_E)\pi_T(1-\pi_T),\\
+\pi(1,0)&amp;=\pi_E(1-\pi_T)-\kappa\,\pi_E(1-\pi_E)\pi_T(1-\pi_T),\\
+\pi(0,1)&amp;=(1-\pi_E)\pi_T-\kappa\,\pi_E(1-\pi_E)\pi_T(1-\pi_T),\\
+\pi(0,0)&amp;=(1-\pi_E)(1-\pi_T)+\kappa\,\pi_E(1-\pi_E)\pi_T(1-\pi_T).
+\end{aligned} \tag{4.2b}
+$$</div>
+<p>$\kappa=0$（$\psi=0$）对应独立；$\kappa&gt;0$ 让 $(1,1)$ 与 $(0,0)$ 变大、两个“不一致格”变小，即疗效与毒性正相关；$\kappa&lt;0$ 反之。四种概率之和恒为 1，边际也自动保持：</p>
+<div class="formula">$$
+\pi(1,1)+\pi(1,0)=\pi_E,\qquad
+\pi(1,1)+\pi(0,1)=\pi_T.
+$$</div>
+<p>FGM 的优点是解析简单：给定边际与一个标量 $\psi$，四格概率立刻算出来。缺点是它只能表达有限范围的相关性；对极端关联（接近完全同生同灭）不够灵活。本章用它作主模型；第 8 章的联合试验会用更灵活的有序结局模型。</p>
+<h3 id="4-2-4-似然与后验">4.2.4 似然与后验</h3>
+<p>记 $Y_i=(Y_{i,E},Y_{i,T})$，第 $i$ 名患者的数据为 $(Y_i,x_{[i]})$，其中 $x_{[i]}$ 是其接受剂量。观测数据</p>
+<div class="formula">$$
+\mathcal D_n=\{(Y_i,x_{[i]}),i=1,\dots,n\}.
+$$</div>
+<p>似然为</p>
+<div class="formula">$$
+\mathcal L(\mathcal D_n\mid\theta)=\prod_{i=1}^{n}\pi(Y_i\mid x_{[i]},\theta), \tag{4.2c}
+$$</div>
+<p>后验为</p>
+<div class="formula">$$
+p(\theta\mid\mathcal D_n,\widetilde\theta)\propto
+\mathcal L(\mathcal D_n\mid\theta)\,p(\theta\mid\widetilde\theta). \tag{4.2d}
+$$</div>
+<p>总体参数向量 $\theta=(\theta_T,\theta_E,\psi)$ 共 6 个分量：$\mu_T,\beta_{T,1},\mu_E,\beta_{E,1},\beta_{E,2},\psi$。其中 $\beta_{E,2}$ 与 $\psi$ 的先验在 4.5 节固定，其余四个由专家取值校准。</p>
+<h3 id="交互演示-图-4-1-fgm-copula-的四格概率">交互演示：图 4.1　FGM copula 的四格概率</h3>
+<div class="viz" data-viz id="viz-04-copula">
+  <div class="viz-head">
+    <p class="viz-title">图 4.1（教程图）　FGM copula：边际不变，联合随关联参数改变</p>
+    <p class="viz-sub">拖动疗效边际 $\pi_E$、毒性边际 $\pi_T$ 与关联参数 $\psi$，观察四格概率怎样重新分配。数据是教学构造的模型输出，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="pe-04">疗效边际 $\pi_E$：<output id="pe-04-out">0.60</output></label>
+        <input type="range" id="pe-04" min="0.05" max="0.95" step="0.01" value="0.60">
+      </div>
+      <div class="ctl">
+        <label for="pt-04">毒性边际 $\pi_T$：<output id="pt-04-out">0.30</output></label>
+        <input type="range" id="pt-04" min="0.05" max="0.95" step="0.01" value="0.30">
+      </div>
+      <div class="ctl">
+        <label for="psi-04">关联参数 $\psi$：<output id="psi-04-out">1.10</output></label>
+        <input type="range" id="psi-04" min="-3" max="3" step="0.05" value="1.10">
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="fig-04-copula" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="ro-04-copula"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>(1,1) 有疗效有毒性</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>(1,0) 有疗效无毒性</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>(0,1) 无疗效有毒性</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>(0,0) 两者皆无</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-04-copula");
+    if (!host || !window.Phase12) return;
+    var Chart = window.Phase12.Chart;
+    var pe = document.getElementById("pe-04");
+    var pt = document.getElementById("pt-04");
+    var ps = document.getElementById("psi-04");
+    var out = document.getElementById("ro-04-copula");
+    var chart = new Chart(host, {
+      height: 330,
+      xDomain: [0, 4],
+      yDomain: [0, 1],
+      xTickValues: [0.5, 1.5, 2.5, 3.5],
+      xFormat: function (v) {
+        var names = ["(1,1)", "(1,0)", "(0,1)", "(0,0)"];
+        var i = Math.round(v - 0.5);
+        return names[i] || "";
+      },
+      xLabel: "四种联合结局",
+      yLabel: "联合概率",
+      yFormat: function (v) { return v.toFixed(2); }
+    }).setScales([0, 4], [0, 1]).axes();
+
+    function fgm(e, t, psi) {
+      var k = (Math.exp(psi) - 1) / (Math.exp(psi) + 1);
+      var base = e * (1 - e) * t * (1 - t);
+      return [
+        e * t + k * base,
+        e * (1 - t) - k * base,
+        (1 - e) * t - k * base,
+        (1 - e) * (1 - t) + k * base
+      ];
+    }
+
+    function draw() {
+      var e = +pe.value, t = +pt.value, psi = +ps.value;
+      document.getElementById("pe-04-out").textContent = e.toFixed(2);
+      document.getElementById("pt-04-out").textContent = t.toFixed(2);
+      document.getElementById("psi-04-out").textContent = psi.toFixed(2);
+      chart = new Chart(host, {
+        height: 330,
+        xDomain: [0, 4],
+        yDomain: [0, 1],
+        xTickValues: [0.5, 1.5, 2.5, 3.5],
+        xFormat: function (v) {
+          var names = ["(1,1)", "(1,0)", "(0,1)", "(0,0)"];
+          var i = Math.round(v - 0.5);
+          return names[i] || "";
+        },
+        xLabel: "四种联合结局",
+        yLabel: "联合概率",
+        yFormat: function (v) { return v.toFixed(2); }
+      }).setScales([0, 4], [0, 1]).axes();
+      var p = fgm(e, t, psi);
+      var colors = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)"];
+      for (var i = 0; i < 4; i++) {
+        chart.rect(i + 0.14, 0, 0.72, p[i], { color: colors[i], radius: 3, opacity: 0.88 });
+        chart.text(chart.x(i + 0.5), chart.y(p[i]) - 8, p[i].toFixed(3), { anchor: "middle", size: 12, weight: 600 });
+      }
+      var k = (Math.exp(psi) - 1) / (Math.exp(psi) + 1);
+      out.innerHTML =
+        "<strong>κ = (e<sup>ψ</sup>−1)/(e<sup>ψ</sup>+1) = " + k.toFixed(3) + "</strong>；" +
+        "P(1,1)=" + p[0].toFixed(3) + "，P(1,0)=" + p[1].toFixed(3) +
+        "，P(0,1)=" + p[2].toFixed(3) + "，P(0,0)=" + p[3].toFixed(3) + "。<br>" +
+        "边际检查：P(E=1)=" + (p[0] + p[1]).toFixed(3) +
+        "，P(T=1)=" + (p[0] + p[2]).toFixed(3) + "。" +
+        "κ>0 时 (1,1) 与 (0,0) 变大，表示疗效与毒性正相关；κ<0 时相反。";
+    }
+    [pe, pt, ps].forEach(function (x) { x.addEventListener("input", draw); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+
+<p><strong>怎么读这张图</strong>：先把 $\psi$ 拖到 0，四格乘积就是独立情形；再把 $\psi$ 拖到 3，观察 $(1,1)$ 与 $(0,0)$ 同时变大、$(1,0)$ 与 $(0,1)$ 同时变小。无论怎么拖，四格之和都是 1，边际 $\pi_E,\pi_T$ 都不变。<strong>关联参数改变的是“联合怎么分”，不是“各自多少”。</strong> 这一点是后面理解可接受性规则的关键：两条门控只看边际，等值线也只看边际的后验均值；copula 的 $\psi$ 影响似然与后验，却不直接进入可取度分数。</p>
+<hr />
+<h2 id="4-3-剂量可接受性标准">4.3 剂量可接受性标准</h2>
+<h3 id="4-3-1-两条门控">4.3.1 两条门控</h3>
+<p>设 $\underline{\pi}_E$ 是疗效概率的固定下界，$\overline{\pi}_T$ 是毒性概率的固定上界。两者都要向医生获取，取决于疾病、入选标准、标准治疗的疗效/毒性与试验治疗可能达到的效果。</p>
+<p>设 $p_E,p_T$ 是固定的概率界值，通常取 .05–.20。给定当前数据，剂量 $x_j$ 满足</p>
+<div class="formula">$$
+\Pr\{\pi_{E,j}(\theta_E)&gt;\underline{\pi}_E\mid\mathcal D_n,\widehat\theta\}&gt;p_E \tag{4.3a}
+$$</div>
+<p>则称其<strong>疗效可接受</strong>；满足</p>
+<div class="formula">$$
+\Pr\{\pi_{T,j}(\theta_T)&lt;\overline{\pi}_T\mid\mathcal D_n,\widehat\theta\}&gt;p_T \tag{4.3b}
+$$</div>
+<p>则称其<strong>毒性可接受</strong>。同时满足两条的剂量才是<strong>可接受剂量</strong>。</p>
+<p>这里的 $\widehat\theta$ 表示后验（原书用 $\widehat\theta$ 或 $\tilde\theta$，本章统一理解为“给定当前数据与先验”）。</p>
+<h3 id="4-3-2-等价改写-把-小概率-说成人话">4.3.2 等价改写：把“小概率”说成人话</h3>
+<p>初看之下，$p_E=p_T=.10$ 很小，似乎“只要后验概率超过 10% 就接受”太宽松。原书把它改写成等价的不接受规则，直觉就清楚了。取 $p_E=p_T=.10$，剂量 $x_j$ 不可接受，当且仅当</p>
+<div class="formula">$$
+\Pr\{\pi_{E,j}(\theta_E)&lt;\underline{\pi}_E\mid\mathcal D_n,\tilde\theta\}&gt;1-p_E=.90 \tag{4.3c}
+$$</div>
+<p>或</p>
+<div class="formula">$$
+\Pr\{\pi_{T,j}(\theta_T)&gt;\overline{\pi}_T\mid\mathcal D_n,\tilde\theta\}&gt;1-p_T=.90. \tag{4.3d}
+$$</div>
+<p>也就是说：<strong>如果当前数据已经让你有 90% 的把握说“这个剂量很可能无效”或“这个剂量很可能过毒”，就把它踢出候选池。</strong> 反过来，只有当你至少有 10% 的把握它可能达标时，才保留它。这个“10%”不是对疗效/毒性的要求，而是对“不要把可能有效的剂量过早扔掉”的容忍度。</p>
+<div class="box">
+<div class="box-title">教学补充：为什么不能用 .90 作为接受界值</div>
+<p>如果把 (4.3a) 写成 $\Pr\{\pi_E&gt;\underline{\pi}_E\}&gt;0.90$，等价于要求“有 90% 把握达标才接受”。在试验早期，样本量只有 3–9 例，几乎没有任何剂量能达到这个门槛；设计会在第一、二队列就把所有剂量判为不可接受，试验提前停止。原书因此强调：<strong>接受规则用一个小界值（.05–.20），拒绝规则用一个大界值（.80–.95）</strong>；两者是同一件事的两种说法。</p>
+</div>
+
+<h3 id="4-3-3-门控是动态的">4.3.3 门控是动态的</h3>
+<p>后验概率是统计量，会随数据积累而变化。一个剂量在某个时刻被判为不可接受，后来可能因新数据被判为可接受；反之亦然。这不是设计缺陷，而是贝叶斯序贯决策的正常现象。重要的是：<strong>每一次决策都只用当时已经观察到的数据</strong>，不能偷看未来。</p>
+<p>原书给出两个数值直觉：</p>
+<ul>
+<li>$\overline{\pi}_T=.10$ 大致是可得到合理设计的最小毒性上限；若取 .01，观察到一例毒性就很可能停止，等于宣称“任何毒性都不可接受”。</li>
+<li>$\underline{\pi}_E=.90$ 或 .95 实质上要求几乎每位患者都应答才能继续；在大多数肿瘤试验中不可行。</li>
+</ul>
+<h3 id="4-3-4-门控只决定-候选池-不决定-排序">4.3.4 门控只决定“候选池”，不决定“排序”</h3>
+<p>两条规则把剂量分成“可接受/不可接受”，但不告诉你可接受剂量里哪个最好。一个毒性 .44、疗效 .41 的剂量与一个毒性 .12、疗效 .40 的剂量都可能通过门控（若 $\overline{\pi}_T=.45$、$\underline{\pi}_E=.40$），但医生显然更偏好后者。排序交给 4.4 节的等值线。</p>
+<hr />
+<h2 id="4-4-权衡等值线">4.4 权衡等值线</h2>
+<h3 id="4-4-1-目标等值线由三个-同等可取-的点确定">4.4.1 目标等值线由三个“同等可取”的点确定</h3>
+<p>EffTox 的目标等值线 $\mathcal C$ 由三个用户指定的、同等可取的概率对确定：</p>
+<div class="formula">$$
+\pi_1^*=(\pi_{1,E}^*,0),\qquad
+\pi_2^*=(1,\pi_{2,T}^*),\qquad
+\pi_3^*=(\pi_{3,E}^*,\pi_{3,T}^*),
+$$</div>
+<p>并受约束</p>
+<div class="formula">$$
+\pi_{1,E}^*&lt;\pi_{3,E}^*,\qquad \pi_{3,T}^*&lt;\pi_{2,T}^*.
+$$</div>
+<p>三个点的含义：</p>
+<ul>
+<li>$\pi_1^*$：在<strong>无毒性</strong>时，医生认为“最低可接受”的疗效概率；再低就不值得治。</li>
+<li>$\pi_2^*$：在<strong>疗效 100%</strong> 时，医生愿意付出的最高毒性概率；再高就不值得。</li>
+<li>$\pi_3^*$：两者之间的一个折中点，用来把曲线弯成想要的形状。</li>
+</ul>
+<p>只用两个端点会得到一条直线；第三个点让曲线可以凸向理想点 $(1,0)$，从而表达“疗效与毒性的边际交换率不是常数”。</p>
+<h3 id="4-4-2-可取度函数-4-1">4.4.2 可取度函数 (4.1)</h3>
+<p>给定 $\mathcal C$，对任意 $\pi=(\pi_E,\pi_T)\in[0,1]^2$，定义可取度</p>
+<div class="formula">$$
+\begin{aligned}
+\phi(\pi)&amp;=1-\|\pi-(1,0)\|_r\\
+&amp;=1-\left\{\left(\frac{\pi_E-1}{\pi_{1,E}^*-1}\right)^r
++\left(\frac{\pi_T-0}{\pi_{2,T}^*-0}\right)^r\right\}^{1/r},
+\end{aligned} \tag{4.1}
+$$</div>
+<p>其中 $r&gt;0$。这个定义把 $\pi$ 到理想点 $(1,0)$ 的“加权距离”做成了一个分数：理想点处 $\phi=1$；目标等值线 $\mathcal C$ 上 $\phi=0$；越靠近理想点，$\phi$ 越大。</p>
+<p>$r$ 由目标等值线经过第三个点确定：</p>
+<div class="formula">$$
+\phi(\pi_{3,E}^*,\pi_{3,T}^*)=0.
+$$</div>
+<p>EffTox 用二分法解这个关于 $r$ 的方程。$r$ 一旦确定，整族等值线就由</p>
+<div class="formula">$$
+\mathcal C_\delta=\{\pi\in[0,1]^2:\phi(\pi)=\delta\} \tag{4.4a}
+$$</div>
+<p>生成。$\delta=0$ 是目标等值线；$\delta&gt;0$ 的等值线更靠近 $(1,0)$，$\delta&lt;0$ 的更远离。</p>
+<p>$r$ 的几何意义：$r=1$ 时等值线是直线；$r&gt;1$ 时等值线向理想点凸；$r$ 越大，曲线越“陡”，对“提高疗效”的相对回报越大。<strong>目标等值线是否足够陡，直接决定设计会不会卡在中间剂量</strong>——这是 4.8 节的主题。</p>
+<h3 id="4-4-3-用后验均值给剂量打分">4.4.3 用后验均值给剂量打分</h3>
+<p>试验中每次要选剂量时，计算每个剂量的后验均值边际概率</p>
+<div class="formula">$$
+\mu_{E,j,n}=E\{\pi_{E,j}(\theta_E)\mid\mathcal D_n\},\qquad
+\mu_{T,j,n}=E\{\pi_{T,j}(\theta_T)\mid\mathcal D_n\}. \tag{4.4b}
+$$</div>
+<p>剂量 $x_j$ 的可取度定义为</p>
+<div class="formula">$$
+\phi_j=\phi(\mu_{E,j,n},\mu_{T,j,n}). \tag{4.4c}
+$$</div>
+<p>在可接受剂量集合中，取 $\phi_j$ 最大者治疗下一队列。若所有剂量都不可接受，停止试验且不选剂量。</p>
+<p>注意：这里用的是<strong>后验均值</strong>，不是后验分布的全貌。两个剂量可能有相同的后验均值但不同的后验方差；EffTox 的排序只看均值，方差通过可接受性门控间接体现（方差大时，$\Pr\{\pi_E&gt;\underline{\pi}_E\}$ 与 $\Pr\{\pi_T&lt;\overline{\pi}_T\}$ 更难同时过线）。这是设计的一个简化，也是它运行特性的来源之一。</p>
+<h3 id="4-4-4-替代构造-欧氏距离比">4.4.4 替代构造：欧氏距离比</h3>
+<p>原书还给出一种更简单的等值线构造。对给定 $\pi$，记 $\pi_{\mathcal C}$ 为从 $\pi$ 到 $(1,0)$ 的直线与目标等值线 $\mathcal C$ 的交点，则可取度定义为</p>
+<div class="formula">$$
+\phi(\pi)=\frac{\|\pi_{\mathcal C}-(1,0)\|_2}{\|\pi-(1,0)\|_2}. \tag{4.4d}
+$$</div>
+<p>它的意思是：把“当前点到理想点的距离”与“目标等值线到理想点的距离”相比。目标等值线上比值为 1；越靠近理想点比值越大。为避免无穷，可用 $1-e^{-\phi(\pi)}$ 或任何单调变换；单调变换不改变排序。</p>
+<p>本章交互图与 R 复算使用 (4.1)，因为它的参数 $r$ 可以由三个目标点直接解出；欧氏距离比只作为理解“等值线是等可取线”的辅助。</p>
+<h3 id="交互演示-图-4-2-权衡等值线与可取度">交互演示：图 4.2　权衡等值线与可取度</h3>
+<div class="viz" data-viz id="viz-04-contour">
+  <div class="viz-head">
+    <p class="viz-title">图 4.2（教程重画原书 Figure 4.2）　目标等值线与可取度：C1–C4 为什么越变越缓</p>
+    <p class="viz-sub">切换 Table 4.3 的四组目标等值线，拖动候选概率点，观察 $r$、$\phi$ 与“可接受/不可接受”。曲线由 (4.1) 实时重算；原书 Table 4.3 的 trade-off 分数是 EffTox 程序的内部尺度，不能逐点复现。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl" style="min-width:260px">
+        <label>目标等值线预设</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button type="button" class="btn" data-preset="C1">C1（AML 校准）</button>
+          <button type="button" class="btn" data-preset="C2">C2</button>
+          <button type="button" class="btn" data-preset="C3">C3</button>
+          <button type="button" class="btn" data-preset="C4">C4</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="ce-04">候选 $\pi_E$：<output id="ce-04-out">0.65</output></label>
+        <input type="range" id="ce-04" min="0" max="1" step="0.01" value="0.65">
+      </div>
+      <div class="ctl">
+        <label for="ct-04">候选 $\pi_T$：<output id="ct-04-out">0.25</output></label>
+        <input type="range" id="ct-04" min="0" max="1" step="0.01" value="0.25">
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="fig-04-contour" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="ro-04-contour"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>目标等值线 $\mathcal C$</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>其他 $\delta$ 等值线</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>候选剂量</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1);opacity:.18"></span>可接受区域（示例界值）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-04-contour");
+    if (!host || !window.Phase12) return;
+    var Chart = window.Phase12.Chart;
+    var pe = document.getElementById("ce-04");
+    var pt = document.getElementById("ct-04");
+    var out = document.getElementById("ro-04-contour");
+    var presets = {
+      C1: { p1E: 0.40, p2T: 0.75, p3E: 0.60, p3T: 0.30, label: "C1" },
+      C2: { p1E: 0.35, p2T: 0.60, p3E: 0.60, p3T: 0.30, label: "C2" },
+      C3: { p1E: 0.30, p2T: 0.50, p3E: 0.60, p3T: 0.40, label: "C3" },
+      C4: { p1E: 0.20, p2T: 0.45, p3E: 0.45, p3T: 0.35, label: "C4" }
+    };
+    var cur = presets.C1;
+
+    function solveR(p) {
+      var f = function (r) {
+        return Math.pow((p.p3E - 1) / (p.p1E - 1), r) +
+               Math.pow(p.p3T / p.p2T, r) - 1;
+      };
+      var lo = 1e-6, hi = 60;
+      for (var i = 0; i < 200; i++) {
+        var mid = (lo + hi) / 2;
+        if (f(mid) > 0) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+    function phi(e, t, p, r) {
+      var n = Math.pow(
+        Math.pow((e - 1) / (p.p1E - 1), r) + Math.pow(t / p.p2T, r), 1 / r);
+      return 1 - n;
+    }
+
+    function draw() {
+      var r = solveR(cur);
+      var e = +pe.value, t = +pt.value;
+      document.getElementById("ce-04-out").textContent = e.toFixed(2);
+      document.getElementById("ct-04-out").textContent = t.toFixed(2);
+      var chart = new Chart(host, {
+        height: 360,
+        xDomain: [0, 1], yDomain: [0, 1],
+        xTicks: 6, yTicks: 6,
+        xLabel: "疗效概率 πE", yLabel: "毒性概率 πT",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); }
+      }).setScales([0, 1], [0, 1]).axes();
+
+      // 可接受区域（原书 AML 例：πE ≥ .40，πT ≤ .45）
+      chart.rect(0.40, 0, 0.60, 0.45, { color: "var(--series-1)", opacity: 0.12 });
+      chart.vline(0.40, { color: "var(--line-strong)", dash: "3 3", label: "πE 下限 .40" });
+      chart.hline(0.45, { color: "var(--line-strong)", dash: "3 3", label: "πT 上限 .45" });
+
+      // 等值线：δ = -0.4, -0.2, 0, 0.2, 0.4, 0.6
+      var levels = [-0.4, -0.2, 0, 0.2, 0.4, 0.6];
+      levels.forEach(function (d) {
+        var pts = [];
+        for (var i = 0; i <= 120; i++) {
+          var ee = i / 120;
+          var N = 1 - d;
+          if (N <= 0) continue;
+          var A = (ee - 1) / (cur.p1E - 1);
+          var ar = Math.pow(Math.abs(A), r);
+          if (Math.pow(N, r) - ar < 0) continue;
+          var B = Math.pow(Math.pow(N, r) - ar, 1 / r);
+          var tt = cur.p2T * B;
+          if (tt >= 0 && tt <= 1) pts.push([ee, tt]);
+        }
+        if (pts.length > 1) {
+          chart.line(pts, {
+            color: d === 0 ? "var(--series-1)" : "var(--series-3)",
+            width: d === 0 ? 2.6 : 1.3,
+            opacity: d === 0 ? 1 : 0.55,
+            dash: d === 0 ? "none" : "5 4"
+          });
+        }
+      });
+
+      // 三个目标点
+      chart.dots([[cur.p1E, 0], [1, cur.p2T], [cur.p3E, cur.p3T]],
+                 { color: "var(--series-1)", r: 4 });
+      chart.text(chart.x(cur.p3E) - 8, chart.y(cur.p3T) + 14,
+                 "π3=(" + cur.p3E.toFixed(2) + "," + cur.p3T.toFixed(2) + ")",
+                 { size: 11, anchor: "end" });
+      // 候选点
+      chart.dots([[e, t]], { color: "var(--series-2)", r: 6 });
+      chart.text(chart.x(e) + 9, chart.y(t) + 24,
+                 "候选 (" + e.toFixed(2) + "," + t.toFixed(2) + ")",
+                 { size: 11, weight: 600 });
+      var ph = phi(e, t, cur, r);
+      var acceptable = e >= 0.40 && t <= 0.45;
+      out.innerHTML =
+        "<strong>" + cur.label + "：r = " + r.toFixed(3) + "</strong>；" +
+        "目标点 π1=(" + cur.p1E.toFixed(2) + ",0)，π2=(1," + cur.p2T.toFixed(2) +
+        ")，π3=(" + cur.p3E.toFixed(2) + "," + cur.p3T.toFixed(2) + ")。<br>" +
+        "候选点 φ = " + ph.toFixed(3) + "；" +
+        (ph > 0 ? "在目标等值线内侧（比目标更可取）" : ph < 0 ? "在目标等值线外侧（不如目标可取）" : "恰在目标等值线上") +
+        "。" + (acceptable ? "按示例界值（πE≥.40 且 πT≤.45）属于可接受区域。" : "按示例界值不属于可接受区域。") +
+        "<br><span class='muted'>预设 C1–C4 的 target pairs 来自 Table 4.3；原书把 π2 与 π3 的数值顺序写反，本图按 (4.1) 的定义重排。</span>";
+    }
+
+    var buttons = host.parentNode.querySelectorAll("[data-preset]");
+    Array.prototype.forEach.call(buttons, function (b) {
+      b.addEventListener("click", function () {
+        cur = presets[b.getAttribute("data-preset")];
+        draw();
+      });
+    });
+    [pe, pt].forEach(function (x) { x.addEventListener("input", draw); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+
+<p><strong>怎么读这张图</strong>：先点 C1，目标等值线穿过 $(.40,0)$、$(1,.75)$ 与 $(.60,.30)$。把候选点拖到 $(.65,.25)$：它在目标线内侧，$\phi\approx+.14$，且落在可接受区域。再点 C2–C4，目标点逐步向“低疗效、低毒性”移动，曲线变缓；同一个候选点的 $\phi$ 会变小，甚至变成负值。C3、C4 的问题不是“模型算错”，而是<strong>它们给递增到高剂量的回报太小</strong>：从 $(.50,.30)$ 升到 $(.60,.30)$ 的 $\phi$ 增量不足以抵消不确定性，算法就停在中间剂量。</p>
+<hr />
+<h2 id="4-5-建立先验">4.5 建立先验</h2>
+<h3 id="4-5-1-哪些参数固定-哪些要校准">4.5.1 哪些参数固定，哪些要校准</h3>
+<p>EffTox 先验采用</p>
+<div class="formula">$$
+\psi\sim N(0,1),\qquad \beta_{E,2}\sim N(0,.20). \tag{4.5a}
+$$</div>
+<p>$\psi$ 的 $N(0,1)$ 对应 $\kappa$ 大致在 $(-.46,.46)$ 之间，表达“允许中等正/负相关，但不极端”。$\beta_{E,2}\sim N(0,.20)$ 让二次项通常很小，疗效曲线“接近单调但允许轻微弯曲”。这两个先验在一般情形下效果良好，不再校准。</p>
+<p>其余四个参数采用独立正态先验：</p>
+<div class="formula">$$
+\mu_k\sim N(\widetilde\mu_{k,\mu},\widetilde\sigma_{k,\mu}^2),\qquad
+\beta_{k,1}\sim N(\widetilde\mu_{k,\beta},\widetilde\sigma_{k,\beta}^2),\qquad k=E,T. \tag{4.5b}
+$$</div>
+<p>于是要确定八个超参数：</p>
+<div class="formula">$$
+\widetilde\mu=(\widetilde\mu_{E,\mu},\widetilde\mu_{T,\mu},\widetilde\mu_{E,\beta},\widetilde\mu_{T,\beta}),
+$$</div>
+<div class="formula">$$
+\widetilde\sigma=(\widetilde\sigma_{E,\mu},\widetilde\sigma_{E,\beta},\widetilde\sigma_{T,\mu},\widetilde\sigma_{T,\beta}).
+$$</div>
+<p>按结局重排，每个结局一组：</p>
+<div class="formula">$$
+\widetilde\theta_k=(\widetilde\mu_{k,\mu},\widetilde\mu_{k,\beta},\widetilde\sigma_{k,\mu},\widetilde\sigma_{k,\beta}),\qquad k=E,T. \tag{4.5c}
+$$</div>
+<h3 id="4-5-2-超均值由专家取值确定">4.5.2 超均值由专家取值确定</h3>
+<p>对每个剂量 $j$，专家给出疗效与毒性的先验均值概率：</p>
+<div class="formula">$$
+(\mu_{E,1}^{(e)},\mu_{T,1}^{(e)}),\dots,(\mu_{E,J}^{(e)},\mu_{T,J}^{(e)}).
+$$</div>
+<p>模型诱导的先验均值概率为</p>
+<div class="formula">$$
+\mu_{k,j}(\widetilde\theta_k)=E\{\pi_{k,j}(\theta_k)\mid\widetilde\theta_k\}
+=\int_{\theta_k}\pi_{k,j}(\theta_k)\,p(\theta_k\mid\widetilde\theta_k)\,d\theta_k. \tag{4.5d}
+$$</div>
+<p>注意 $\mu_{k,j}(\widetilde\theta_k)$ 不是 $\operatorname{logit}^{-1}(\widetilde\mu_{k,\mu}+\widetilde\mu_{k,\beta}x_j)$：由于 $\mu$ 与 $\beta$ 都有方差，logistic 是非线性变换，$E[\pi(\theta)]\neq\pi(E[\theta])$。原书用数值积分/蒙特卡洛近似 (4.5d)；本章的 R 复算用 delta 近似演示方向，不冒充 EffTox 的完整积分。</p>
+<p>一个技术要点：即使 $J=3$，也有 $2J=6$ 个专家均值，而 $\dim(\widetilde\mu)=4$，所以方程超定。简单做法是只取 4 个值；但这样会丢掉信息。原书改用<strong>最小二乘</strong>：让模型诱导的均值尽量接近全部 $2J$ 个专家值。</p>
+<h3 id="4-5-3-超标准差由-ess-校准">4.5.3 超标准差由 ESS 校准</h3>
+<p>给定 $\widetilde\mu$，$\widetilde\sigma$ 决定先验的信息强度。但 $\widetilde\sigma=.65$、$2.8$ 或 $6.5$ 本身没有直观含义；<strong>必须先定 ESS 目标，再反解 $\widetilde\sigma$</strong>。</p>
+<p>对每个结局 $k$ 与剂量 $j$，把先验 $\pi_{k,j}(\theta_k\mid\widetilde\theta_k)$ 用 beta 分布近似，得到近似 ESS：</p>
+<div class="formula">$$
+\mathrm{ESS}_{k,j}(\widetilde\theta_k)
+=\frac{\widetilde\mu_{k,j}(1-\widetilde\mu_{k,j})}{\widetilde\sigma_{k,j}^2}-1, \tag{4.5e}
+$$</div>
+<p>其中 $\widetilde\mu_{k,j}$ 与 $\widetilde\sigma_{k,j}$ 分别是 $\pi_{k,j}$ 的先验均值与先验标准差。对 $J$ 个剂量取平均：</p>
+<div class="formula">$$
+\overline{\mathrm{ESS}}_k(\widetilde\theta_k)
+=J^{-1}\sum_{j=1}^{J}\mathrm{ESS}_{k,j}(\widetilde\theta_k). \tag{4.5f}
+$$</div>
+<p>目标函数为</p>
+<div class="formula">$$
+\begin{aligned}
+\phi_k(\widetilde\theta_k)
+={}&amp;\sum_{j=1}^{J}\{\mu_{k,j}^{(e)}-\mu_{k,j}(\widetilde\theta_k)\}^2\\
+&amp;+0.1\{\overline{\mathrm{ESS}}_k(\widetilde\theta_k)-\mathrm{ESS}_{\text{target},k}\}^2
++0.02(\widetilde\sigma_{k,\mu}-\widetilde\sigma_{k,\beta})^2.
+\end{aligned} \tag{4.2}
+$$</div>
+<p>三项各管一件事：</p>
+<ol>
+<li><strong>拟合专家均值</strong>：让模型诱导的 $\mu_{k,j}$ 接近 $\mu_{k,j}^{(e)}$；</li>
+<li><strong>校准信息强度</strong>：让平均 ESS 接近目标；</li>
+<li><strong>稳定数值优化</strong>：防止 $\widetilde\sigma_{k,\mu}$ 与 $\widetilde\sigma_{k,\beta}$ 相差几个数量级，导致 Nelder–Mead 失稳。</li>
+</ol>
+<p>使 (4.2) 最小的 $\widetilde\theta_k$ 用 Nelder–Mead 算法求。初值由两步给出：先用最低与最高剂量的 logit 方程解 $\widetilde\mu$，</p>
+<div class="formula">$$
+\operatorname{logit}\{\mu_{k,j}^{(e)}\}=\widetilde\mu_{k,\mu}+\widetilde\mu_{k,\beta}x_j,\qquad j=1,J, \tag{4.5g}
+$$</div>
+<p>再用一阶泰勒展开近似方差，解 $\widetilde\sigma$：</p>
+<div class="formula">$$
+\operatorname{var}\{\pi_{k,j}(\theta_k\mid\widetilde\theta_k)\}
+\doteq[\{\operatorname{logit}^{-1}\}'(\widetilde\mu_{k,\mu}+\widetilde\mu_{k,\beta}x_j)]^2
+(\widetilde\sigma_{k,\mu}^2+\widetilde\sigma_{k,\beta}^2x_j^2). \tag{4.5h}
+$$</div>
+<p>右端用 beta 近似</p>
+<div class="formula">$$
+\operatorname{var}\{\pi_{k,j}\}\doteq
+\frac{\mu_{k,j}^{(e)}(1-\mu_{k,j}^{(e)})}{\mathrm{ESS}_{\text{target},k}+1}. \tag{4.5i}
+$$</div>
+<p>在 $x_1$ 与 $x_J$ 处分别求值，左端取几何平均、右端取算术平均，令二者相等解 $\widetilde\sigma$。这只是初值；Nelder–Mead 会用完整目标函数 (4.2) 修正。</p>
+<div class="box">
+<div class="box-title">重要更正：$\widetilde\sigma$ 越大不是“越有信息”</div>
+<p>原书 p.65 有一句“较大的 $\widetilde\sigma_{k,\mu}$ 与 $\widetilde\sigma_{k,\beta}$ 给出关于 $\mu$ 与 $\beta$ 信息性更强的先验”。这在方向上写反了：<strong>标准差越大，先验越弥散，信息越弱；标准差越小，先验越集中，信息越强。</strong>原书自己在 p.74 的数值也证明了这一点：$\mathrm{ESS}_{\text{target}}=10$ 对应 $\widetilde\sigma\approx.65$–.70（强先验），$\mathrm{ESS}=.9$ 对应 $2.8$–2.9，$\mathrm{ESS}=.3$ 对应 $6.5$–6.9（弱先验）。本讲按“$\widetilde\sigma$ 小 = 强先验”讲解，并在问题记录中标注原文方向错误。不要因为追求“大 $\widetilde\sigma$”而把先验做得过弱；过弱的先验同样会产生病态设计。</p>
+</div>
+
+<h3 id="4-5-4-ess-目标取多少">4.5.4 ESS 目标取多少</h3>
+<p>原书建议 $\mathrm{ESS}_{\text{target}}$ 取 .3–1.5，通常令 $\mathrm{ESS}_{\text{target},E}=\mathrm{ESS}_{\text{target},T}$。实践中 .9 左右效果良好。为什么不是越大越好？</p>
+<ul>
+<li><strong>ESS 太大</strong>（如 10）：先验相当于 10 名患者，早期数据难以纠正错误信念；若医生对毒性过于乐观，设计会在过毒剂量上停留太久。Table 4.4 的 ESS=10 行为就是例子。</li>
+<li><strong>ESS 太小</strong>（如 .3）：先验几乎不提供信息，早期决策噪声大；设计容易在剂量间来回跳，甚至选中次优剂量。</li>
+<li><strong>ESS≈.9</strong> 满足“三只小熊”准则：不像 10 那样过大，也不像 .3 那样过小，“恰到好处”。</li>
+</ul>
+<h3 id="交互演示-图-4-3-用-ess-校准先验强度">交互演示：图 4.3　用 ESS 校准先验强度</h3>
+<div class="viz" data-viz id="viz-04-ess">
+  <div class="viz-head">
+    <p class="viz-title">图 4.3（教程图）　$\widetilde\sigma$ 与近似 ESS：先验越集中，ESS 越大</p>
+    <p class="viz-sub">用 AML/MDS 例的四个专家均值（Table 4.1 情景 1）演示 delta 近似。拖动 $\widetilde\sigma$ 或目标 ESS，观察毒性/疗效的平均 ESS 与四个剂量的 95% 先验区间。教学简化：$\beta_{E,2}=0$，且用 delta 方法而非 EffTox 的完整数值积分。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="sig-04">先验超标准差 $\widetilde\sigma$：<output id="sig-04-out">1.50</output></label>
+        <input type="range" id="sig-04" min="0.30" max="4.00" step="0.05" value="1.50">
+      </div>
+      <div class="ctl">
+        <label for="ess-04">目标 ESS：<output id="ess-04-out">0.90</output></label>
+        <input type="range" id="ess-04" min="0.30" max="5.00" step="0.10" value="0.90">
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="fig-04-ess" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="ro-04-ess"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>毒性平均 ESS</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>疗效平均 ESS</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>目标 ESS</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-04-ess");
+    if (!host || !window.Phase12) return;
+    var Chart = window.Phase12.Chart;
+    var sig = document.getElementById("sig-04");
+    var target = document.getElementById("ess-04");
+    var out = document.getElementById("ro-04-ess");
+    var doses = [20, 30, 40, 50];
+    var logs = doses.map(function (d) { return Math.log(d); });
+    var meanLog = logs.reduce(function (a, b) { return a + b; }, 0) / logs.length;
+    var x = logs.map(function (v) { return v - meanLog; });
+    var muT = [0.20, 0.25, 0.35, 0.60];
+    var muE = [0.25, 0.35, 0.55, 0.60];
+    var logit = function (p) { return Math.log(p / (1 - p)); };
+    var expit = function (v) { return 1 / (1 + Math.exp(-v)); };
+    function endpointFit(eta) {
+      var n = eta.length;
+      var b = (eta[n - 1] - eta[0]) / (x[n - 1] - x[0]);
+      var a = eta[0] - b * x[0];
+      return [a, b];
+    }
+    var fitT = endpointFit(muT.map(logit));
+    var fitE = endpointFit(muE.map(logit));
+
+    function essAt(mu, beta, s, xj) {
+      var p = expit(mu + beta * xj);
+      var d = p * (1 - p);
+      var v = d * d * (s * s + s * s * xj * xj);
+      var e = p * (1 - p) / v - 1;
+      return isFinite(e) ? Math.max(0, e) : 0;
+    }
+    function avgEss(mu, beta, s) {
+      var z = 0;
+      for (var i = 0; i < x.length; i++) z += essAt(mu, beta, s, x[i]);
+      return z / x.length;
+    }
+    function solveSigma(mu, beta, targetEss) {
+      var f = function (s) { return avgEss(mu, beta, s) - targetEss; };
+      var lo = 0.05, hi = 8;
+      for (var i = 0; i < 200; i++) {
+        var mid = (lo + hi) / 2;
+        if (f(mid) > 0) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    function draw() {
+      var s = +sig.value;
+      var te = +target.value;
+      document.getElementById("sig-04-out").textContent = s.toFixed(2);
+      document.getElementById("ess-04-out").textContent = te.toFixed(2);
+      var sT = solveSigma(fitT[0], fitT[1], te);
+      var sE = solveSigma(fitE[0], fitE[1], te);
+      var chart = new Chart(host, {
+        height: 330,
+        xDomain: [0.3, 4], yDomain: [0, 16],
+        xTicks: 6, yTicks: 6,
+        xLabel: "先验超标准差 σ̃", yLabel: "平均近似 ESS",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(0); }
+      }).setScales([0.3, 4], [0, 16]).axes();
+      var tPts = [], ePts = [];
+      for (var i = 0; i <= 120; i++) {
+        var ss = 0.3 + (4 - 0.3) * i / 120;
+        tPts.push([ss, Math.min(16, avgEss(fitT[0], fitT[1], ss))]);
+        ePts.push([ss, Math.min(16, avgEss(fitE[0], fitE[1], ss))]);
+      }
+      chart.line(tPts, { color: "var(--series-1)", width: 2 });
+      chart.line(ePts, { color: "var(--series-2)", width: 2, dash: "6 4" });
+      chart.hline(te, { color: "var(--line-strong)", dash: "4 4", label: "目标 " + te.toFixed(2) });
+      chart.vline(s, { color: "var(--series-3)", dash: "3 3" });
+      chart.dots([[s, Math.min(16, avgEss(fitT[0], fitT[1], s))]], { color: "var(--series-1)", r: 4.5 });
+      chart.dots([[s, Math.min(16, avgEss(fitE[0], fitE[1], s))]], { color: "var(--series-2)", r: 4.5 });
+      chart.text(chart.x(s) + 6, chart.m.top + 18,
+                 "当前 σ̃=" + s.toFixed(2), { size: 11 });
+
+      var rows = "";
+      for (var j = 0; j < 4; j++) {
+        var pT = expit(fitT[0] + fitT[1] * x[j]);
+        var pE = expit(fitE[0] + fitE[1] * x[j]);
+        var etaT = fitT[0] + fitT[1] * x[j];
+        var etaE = fitE[0] + fitE[1] * x[j];
+        var dEta = Math.sqrt(s * s + s * s * x[j] * x[j]);
+        rows += "<tr><td>d" + (j + 1) + " = " + doses[j] + "</td>" +
+                "<td>" + muT[j].toFixed(2) + "</td>" +
+                "<td>" + pT.toFixed(2) + "</td>" +
+                "<td>[" + expit(etaT - 1.96 * dEta).toFixed(2) + ", " + expit(etaT + 1.96 * dEta).toFixed(2) + "]</td>" +
+                "<td>" + muE[j].toFixed(2) + "</td>" +
+                "<td>" + pE.toFixed(2) + "</td>" +
+                "<td>[" + expit(etaE - 1.96 * dEta).toFixed(2) + ", " + expit(etaE + 1.96 * dEta).toFixed(2) + "]</td></tr>";
+      }
+      out.innerHTML =
+        "<strong>当前 σ̃=" + s.toFixed(2) + "：毒性平均 ESS≈" + avgEss(fitT[0], fitT[1], s).toFixed(2) +
+        "，疗效平均 ESS≈" + avgEss(fitE[0], fitE[1], s).toFixed(2) + "。</strong> " +
+        "要把平均 ESS 校准到 " + te.toFixed(2) + "，delta 近似给出毒性 σ̃≈" + sT.toFixed(2) +
+        "、疗效 σ̃≈" + sE.toFixed(2) + "。<br>" +
+        "<table class='mini'><thead><tr><th>剂量</th><th>πT 专家</th><th>πT 拟合</th><th>πT 95% 先验</th>" +
+        "<th>πE 专家</th><th>πE 拟合</th><th>πE 95% 先验</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+        "<span class='muted'>95% 区间是 delta 近似（正态→logistic 的一阶传播），两端截断到 [0,1]；" +
+        "原书 EffTox 用完整数值积分，数值会不同。关键是方向：σ̃ 越小，ESS 越大，区间越窄。</span>";
+    }
+    [sig, target].forEach(function (z) { z.addEventListener("input", draw); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+
+<p><strong>怎么读这张图</strong>：把 $\widetilde\sigma$ 从 0.5 拖到 3，平均 ESS 从约 15 掉到接近 0；四个剂量的 95% 先验区间同步变宽。再把目标 ESS 从 .9 拖到 2，标出的“校准 $\widetilde\sigma$”会变小。<strong>先验强度不是靠拍脑袋定一个 $\widetilde\sigma$，而是先定 ESS 目标，再让 $\widetilde\sigma$ 去满足它。</strong> 图中 delta 近似给出 ESS=.9 时 $\widetilde\sigma\approx1.48$，而原书完整算法给出约 2.8–2.9；两者的数值差别正说明“ESS 依赖近似口径”，方向与单调性则一致。</p>
+<hr />
+<h2 id="4-6-构造设计的步骤">4.6 构造设计的步骤</h2>
+<p>原书给出八步。把它当成一张“和医生开设计会”的清单，而不是统计软件的操作手册。</p>
+<h3 id="步骤-1-定义临床问题">步骤 1：定义临床问题</h3>
+<p>确定疾病、入选标准、治疗、待研究剂量、疗效与毒性的定义，以及可接受性规则使用的 $\overline{\pi}_T$ 与 $\underline{\pi}_E$。</p>
+<p>这一步最容易被统计学家草率对待。原书用 AML 与实体瘤的对比说明为什么不能套模板：</p>
+<ul>
+<li>AML 起源于骨髓。化疗对癌细胞的毒性只略高于正常细胞，要让 AML 有效，必须用更激进的剂量，因此骨髓毒性（如白细胞降低导致的感染）在 AML 患者中可能被视为“可接受”。</li>
+<li>实体瘤患者的同样骨髓毒性可能不可接受；恶心呕吐也更可能限制实体瘤化疗的递增。</li>
+<li>AML 的“应答”常定义为治疗开始 42 天内完全缓解（白细胞/血小板恢复到指定水平、原始细胞 &lt;5%）；实体瘤的“应答”常定义为 MRI/PET 上肿瘤缩小 ≥50%。</li>
+</ul>
+<p>因此，AML 试验可能取 $\overline{\pi}_T=.45$，乳腺癌试验可能取 .20；$\underline{\pi}_E$ 也会完全不同。<strong>界值是临床判断，不是统计常数。</strong></p>
+<h3 id="步骤-2-定样本量-队列规模-入组速率">步骤 2：定样本量、队列规模、入组速率</h3>
+<p>$N$ = 最大样本量，$c$ = 队列规模（1、2 或 3），以及预期入组速率。$J$ 个剂量需要足够多的队列 $N/c$ 才能可靠探索。原书经验：</p>
+<ul>
+<li>$N=18$–24 大致是 EffTox 能可行运行的最小试验，且只适合 $J=3$ 或 4；</li>
+<li>$J=3$、$N=18$ 可行，但整体可靠性非常有限；</li>
+<li>EffTox 同时完成 Ⅰ 期与 Ⅱ 期，所以不能按传统 Ⅰ 期的 18–24 例“够用”来理解；它还要给出疗效证据。</li>
+</ul>
+<h3 id="步骤-3-提炼先验均值与初始目标等值线">步骤 3：提炼先验均值与初始目标等值线</h3>
+<p>请医生给出每个剂量的疗效/毒性先验均值，以及确定目标等值线的三对概率。要提醒医生：<strong>初始等值线通常需要根据模拟调整得更陡</strong>，否则设计可能卡在中间剂量。这一点必须事先说明，避免医生觉得“我给的曲线被偷偷改了”。</p>
+<h3 id="步骤-4-定-ess-目标并导出先验超参数">步骤 4：定 ESS 目标并导出先验超参数</h3>
+<p>ESS 目标通常 .4–1.5，推荐 .9 左右；用 4.5 节算法导出 $\widetilde\mu,\widetilde\sigma$。</p>
+<h3 id="步骤-5-指定模拟情景">步骤 5：指定模拟情景</h3>
+<p>用假定真值 $(\pi_{E,j},\pi_{T,j})$，$j=1,\dots,J$ 描述一组情景。情景要覆盖：</p>
+<ul>
+<li>最可取剂量在低、中、高位置；</li>
+<li>剂量–疗效曲线陡/平；</li>
+<li>毒性随剂量升/平；</li>
+<li>没有可用剂量（应高概率停止）。</li>
+</ul>
+<h3 id="步骤-6-初步模拟校准设计参数">步骤 6：初步模拟校准设计参数</h3>
+<p>每个情景 100–400 次重复即可，先重点调 $\mathcal C$。原书的校准目标是：<strong>在所有 $\pi_{T,j}$ 都低、$\pi_{E,j}$ 随 $j$ 大幅增大的情景中，设计仍能可靠递增到高剂量。</strong> 如果等值线太缓，设计会停在中间剂量，正确选择率高不了。</p>
+<h3 id="步骤-7-迭代">步骤 7：迭代</h3>
+<p>必要时重复步骤 1–6，直到运行特性可接受。这里没有“一次算对”的公式；设计是校准出来的。</p>
+<h3 id="步骤-8-最终模拟">步骤 8：最终模拟</h3>
+<p>每情景 1000–4000 次重复，确定最终运行特性，写进试验方案。情景数通常 4–12 个。</p>
+<h3 id="4-6-1-figure-4-1-的软件界面">4.6.1 Figure 4.1 的软件界面</h3>
+<p>原书 Figure 4.1 是 EffTox 程序的图形界面截图。教程不复制截图，只把界面上需要填的字段重画成下表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>界面区域</th>
+  <th>字段</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Doses</td>
+  <td>Number=5；Units=mcl/kg；Values=1,2,4,6.6,10；Starting value=1</td>
+  <td>剂量个数、单位、具体剂量、起始剂量</td>
+</tr>
+<tr>
+  <td>Dose “x” is acceptable if</td>
+  <td>Toxicity: $\Pr\{\pi_T(x,\theta)&lt;\pi_T^*\mid\text{data}\}\ge p_{T,L}$；$\pi_T^*=.30000$，$p_{T,L}=.10000$</td>
+  <td>毒性可接受性门控</td>
+</tr>
+<tr>
+  <td>同上</td>
+  <td>Efficacy: $\Pr\{\pi_E(x,\theta)&gt;\pi_E^*\mid\text{data}\}\ge p_{E,L}$；$\pi_E^*=.50000$，$p_{E,L}=.10000$</td>
+  <td>疗效可接受性门控</td>
+</tr>
+<tr>
+  <td>Trade-off Function Parameters</td>
+  <td>Calculator…；小图显示等值线族</td>
+  <td>由三对目标概率生成 $\mathcal C$ 与 $r$</td>
+</tr>
+<tr>
+  <td>Prior Hyperparameters</td>
+  <td>Calculator…；每个剂量的 elicited mean P(T)、P(E)</td>
+  <td>由专家均值 + ESS 反解 $\widetilde\mu,\widetilde\sigma$</td>
+</tr>
+<tr>
+  <td>Patients in Trial</td>
+  <td>Max sample size=39；Cohort size=3</td>
+  <td>样本量与队列规模</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表说明：<strong>EffTox 程序不是“黑箱自动设计”，而是把本章所有参数显式摆在一个界面上</strong>。医生/统计师要填剂量、界值、目标点、专家均值、ESS、样本量；程序负责计算等值线、后验与分配。</p>
+<hr />
+<h2 id="4-7-示例-丙戊酸-伊达比星治疗-aml-mds">4.7 示例：丙戊酸 + 伊达比星治疗 AML/MDS</h2>
+<h3 id="4-7-1-设计设定">4.7.1 设计设定</h3>
+<p>原书用一项 Ⅰ–Ⅱ 期试验说明 EffTox：</p>
+<ul>
+<li>患者：预后不良的 AML 或骨髓增生异常综合征（MDS）。</li>
+<li>治疗：伊达比星固定 12 mg/m²，每日静脉推注，连用 3 天；丙戊酸（VA）口服，每日一次，连用 21 天。</li>
+<li>VA 剂量：20、30、40、50 mg/m²（$J=4$）。</li>
+<li>毒性：治疗开始 42 天内死亡或严重感染。</li>
+<li>疗效：第 42 天达到完全缓解（CR）。</li>
+<li>先验均值：Table 4.1 情景 1 的真值概率（原书把这个情景同时用作先验均值）。</li>
+<li>先验信息强度：$\mathrm{ESS}_{\text{target}}=.90$。</li>
+<li>疗效下界 $\underline{\pi}_E=.40$；毒性上界 $\overline{\pi}_T=.45$。</li>
+<li>可接受性概率界值：$p_E=p_T=.10$（原书印成 $p_{L,T}=p_{L,T}$，疑为排版重复）。</li>
+<li>目标等值线：三对同等可取概率 $(.40,0)$、$(.60,.30)$、$(1,.75)$。</li>
+<li>最大样本量 $N=60$，队列规模 3，首队列在最低剂量 20 mg/m²。</li>
+</ul>
+<p>按 (4.1) 的定义，三对点应重排为</p>
+<div class="formula">$$
+\pi_1^*=(.40,0),\qquad \pi_2^*=(1,.75),\qquad \pi_3^*=(.60,.30).
+$$</div>
+<p>原书把 $\pi_2^*$ 与 $\pi_3^*$ 的数值顺序写反；若按字面顺序代入，$\pi_2^*=(.60,.30)$ 不满足“疗效=1”的定义，且 $\pi_3^*=(1,.75)$ 不满足 $\pi_{3,T}^*&lt;\pi_{2,T}^*$。本讲按定义重排，并在问题记录中标注。</p>
+<h3 id="4-7-2-table-4-1-四个情景的运行特性">4.7.2 Table 4.1：四个情景的运行特性</h3>
+<p>把原表逐格重画如下。列是剂量（含“None”=停止且不选剂量）；每个情景四行：真值 $(\pi_T,\pi_E)$、trade-off 分数、选中率（%）、治疗例数。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>剂量 (mg/m²)</th>
+  <th style="text-align:right">20</th>
+  <th style="text-align:right">30</th>
+  <th style="text-align:right">40</th>
+  <th style="text-align:right">50</th>
+  <th style="text-align:right">None</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>情景 1</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.20, .25)</td>
+  <td style="text-align:right">(.25, .35)</td>
+  <td style="text-align:right">(.35, .55)</td>
+  <td style="text-align:right">(.60, .60)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">63</td>
+  <td style="text-align:right">71</td>
+  <td style="text-align:right">87</td>
+  <td style="text-align:right">69</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right"><strong>50</strong></td>
+  <td style="text-align:right">14</td>
+  <td style="text-align:right">13</td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">7</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">21</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td><strong>情景 2</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.10, .30)</td>
+  <td style="text-align:right">(.15, .45)</td>
+  <td style="text-align:right">(.20, .60)</td>
+  <td style="text-align:right">(.25, .80)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">77</td>
+  <td style="text-align:right">93</td>
+  <td style="text-align:right">113</td>
+  <td style="text-align:right">146</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">21</td>
+  <td style="text-align:right"><strong>53</strong></td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">16</td>
+  <td style="text-align:right">14</td>
+  <td style="text-align:right">24</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td><strong>情景 3</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.30, .60)</td>
+  <td style="text-align:right">(.55, .65)</td>
+  <td style="text-align:right">(.70, .70)</td>
+  <td style="text-align:right">(.80, .75)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">100</td>
+  <td style="text-align:right">78</td>
+  <td style="text-align:right">68</td>
+  <td style="text-align:right">64</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right"><strong>83</strong></td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">9</td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">46</td>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td><strong>情景 4</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.65, .50)</td>
+  <td style="text-align:right">(.70, .60)</td>
+  <td style="text-align:right">(.75, .65)</td>
+  <td style="text-align:right">(.80, .70)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">55</td>
+  <td style="text-align:right">59</td>
+  <td style="text-align:right">59</td>
+  <td style="text-align:right">60</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right"><strong>95</strong></td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">13</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么读</strong>：</p>
+<ul>
+<li>情景 1：目标剂量 $d_3=40$，选中率 50%；$d_4=50$ 的 trade-off 分数 69 低于 $d_3$ 的 87，因为它毒性 .60 太高，尽管疗效 .60 也高。选中率 14% 仍存在，说明后验波动会让部分试验选到 $d_4$。</li>
+<li>情景 2：目标剂量 $d_4=50$，选中率 53%，治疗 24 例；这是一个“高剂量疗效明显更好、毒性还可接受”的情景。</li>
+<li>情景 3：目标剂量 $d_1=20$，选中率 83%，治疗 46 例；所有更高剂量的毒性都太高，设计很快退回最低剂量。</li>
+<li>情景 4：没有任何剂量同时满足疗效与毒性；95% 的试验停止且不选剂量。这是设计<strong>必须</strong>具备的能力：不是每个试验都能选出一个“最佳剂量”。</li>
+</ul>
+<p><strong>行和检查</strong>：四个情景的选中率行和都是 100；治疗例数分别为 54、60、56、15。情景 1、3、4 因提前停止而少于 60；情景 2 用满 60。教程的 <code>chapter-04.R</code> 复算了这些加总。</p>
+<h3 id="4-7-3-table-4-2-样本量的影响">4.7.3 Table 4.2：样本量的影响</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>决策</th>
+  <th style="text-align:right">$N=24$</th>
+  <th style="text-align:right">36</th>
+  <th style="text-align:right">48</th>
+  <th style="text-align:right">60</th>
+  <th style="text-align:right">72</th>
+  <th style="text-align:right">84</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>情景 1 选 $d_3$</td>
+  <td style="text-align:right">35</td>
+  <td style="text-align:right">38</td>
+  <td style="text-align:right">47</td>
+  <td style="text-align:right">50</td>
+  <td style="text-align:right">52</td>
+  <td style="text-align:right">56</td>
+</tr>
+<tr>
+  <td>情景 2 选 $d_4$</td>
+  <td style="text-align:right">45</td>
+  <td style="text-align:right">47</td>
+  <td style="text-align:right">47</td>
+  <td style="text-align:right">50</td>
+  <td style="text-align:right">52</td>
+  <td style="text-align:right">53</td>
+</tr>
+<tr>
+  <td>情景 3 选 $d_1$</td>
+  <td style="text-align:right">78</td>
+  <td style="text-align:right">80</td>
+  <td style="text-align:right">81</td>
+  <td style="text-align:right">83</td>
+  <td style="text-align:right">86</td>
+  <td style="text-align:right">86</td>
+</tr>
+<tr>
+  <td>情景 4 提前停止</td>
+  <td style="text-align:right">78</td>
+  <td style="text-align:right">88</td>
+  <td style="text-align:right">92</td>
+  <td style="text-align:right">95</td>
+  <td style="text-align:right">95</td>
+  <td style="text-align:right">96</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中数字是“作出最佳可能决策”的概率（%）。原书结论：对这个试验，$N\ge48$ 表现相当好；随 $N$ 减小可靠性稳步下降；$N=36$ 或 24 时可靠性、安全性或两者大幅下降。注意情景 4 的停止率对 $N$ 最敏感：$N=24$ 时只有 78%，意味着 22% 的试验会在证据不足时选一个剂量；$N=60$ 时升到 95%。</p>
+<h3 id="4-7-4-为什么-trade-off-分数不能逐点复算">4.7.4 为什么 trade-off 分数不能逐点复算</h3>
+<p>原表情景 1 的 trade-off 分数是 63、71、87、69；按 (4.1) 与 C1 的目标点复算，四个真值点的 $\phi$ 是 −.589、−.623、−.701、−.371，排序为 $d_3&lt;d_2&lt;d_1&lt;d_4$。这与原表的排序 $d_1&lt;d_4&lt;d_2&lt;d_3$ 不同。可能的原因：</p>
+<ol>
+<li>EffTox 程序内部用的不是 (4.1) 的原始 $\phi$，而是另一种 0–100 尺度（例如把可取度映射到百分制、或换用欧氏距离比）；</li>
+<li>目标点/参数在模拟时与正文列出的略有不同；</li>
+<li>表格的 trade-off 列是“设计内部排序分”，不是 (4.1) 的数值。</li>
+</ol>
+<p>教程不能从原表反推出程序内部的精确公式，因此<strong>只使用 trade-off 列的定性排序与选中率</strong>，不把 63/71/87/69 当作 (4.1) 的输出。<code>chapter-04.R</code> 明确打印了这一差异。</p>
+<hr />
+<h2 id="4-8-对目标等值线的敏感性">4.8 对目标等值线的敏感性</h2>
+<h3 id="4-8-1-四族等值线">4.8.1 四族等值线</h3>
+<p>Table 4.3 给出四个目标等值线在情景 2 下的行为。按 (4.1) 的定义重排三对点后：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>等值线</th>
+  <th>$\pi_1^*$</th>
+  <th>$\pi_2^*$</th>
+  <th>$\pi_3^*$</th>
+  <th>形状</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\mathcal C_1$</td>
+  <td>(.40, 0)</td>
+  <td>(1, .75)</td>
+  <td>(.60, .30)</td>
+  <td>最陡（校准后）</td>
+</tr>
+<tr>
+  <td>$\mathcal C_2$</td>
+  <td>(.35, 0)</td>
+  <td>(1, .60)</td>
+  <td>(.60, .30)</td>
+  <td>较缓</td>
+</tr>
+<tr>
+  <td>$\mathcal C_3$</td>
+  <td>(.30, 0)</td>
+  <td>(1, .50)</td>
+  <td>(.60, .40)</td>
+  <td>更缓</td>
+</tr>
+<tr>
+  <td>$\mathcal C_4$</td>
+  <td>(.20, 0)</td>
+  <td>(1, .45)</td>
+  <td>(.45, .35)</td>
+  <td>最缓</td>
+</tr>
+</tbody>
+</table></div>
+<p>用二分法解 (4.1) 得到</p>
+<div class="formula">$$
+r_1=1.1087,\quad r_2=1.1891,\quad r_3=1.8993,\quad r_4=2.2450.
+$$</div>
+<p>$r$ 越大，曲线在目标点附近越“弯”，但对“从中间剂量往高剂量走”的回报越小——这正是“变缓”的数学表现。</p>
+<h3 id="4-8-2-table-4-3-最高剂量选中率从-53-掉到-9">4.8.2 Table 4.3：最高剂量选中率从 53% 掉到 9%</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>等值线</th>
+  <th style="text-align:right">20</th>
+  <th style="text-align:right">30</th>
+  <th style="text-align:right">40</th>
+  <th style="text-align:right">50</th>
+  <th style="text-align:right">None</th>
+  <th style="text-align:right">行和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\mathcal C_1$</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">21</td>
+  <td style="text-align:right"><strong>53</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>$\mathcal C_2$</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">34</td>
+  <td style="text-align:right">28</td>
+  <td style="text-align:right"><strong>33</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>$\mathcal C_3$</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">36</td>
+  <td style="text-align:right"><strong>39</strong></td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">99</td>
+</tr>
+<tr>
+  <td>$\mathcal C_4$</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right"><strong>47</strong></td>
+  <td style="text-align:right">38</td>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">99</td>
+</tr>
+</tbody>
+</table></div>
+<p>（$\mathcal C_3$ 行和 99 是四舍五入；原表如此。）</p>
+<p>原书结论：$\mathcal C_2$ 已经不够陡，把最高剂量选中率从 .53 降到 .33；$\mathcal C_3$、$\mathcal C_4$ 可视为病态，因为设计性质很差。问题不是“模型不会算”，而是这些等值线对递增到 $d_3$ 或 $d_4$ 没有提供足够大的回报，算法停在 $d_2$ 或 $d_3$。</p>
+<h3 id="4-8-3-为什么-陡-很重要">4.8.3 为什么“陡”很重要</h3>
+<p>设想两个剂量：$d_2=(\pi_E=.45,\pi_T=.15)$，$d_3=(\pi_E=.55,\pi_T=.18)$。疗效提高 .10，毒性只增加 .03。医生多半愿意换。若等值线很缓，$\phi(d_3)-\phi(d_2)$ 可能很小，后验噪声足以让算法在两者间摇摆；若等值线足够陡，$d_3$ 的分数明显更高，算法会稳定递增。<strong>等值线的陡度就是“用多少毒性换多少疗效”的汇率。</strong> 汇率定得太低，高效剂量永远“不划算”。</p>
+<h3 id="4-8-4-校准方法">4.8.4 校准方法</h3>
+<p>原书步骤 6 说：先在所有 $\pi_T$ 低、$\pi_E$ 随剂量大幅增加的情景中模拟；逐步调高三对目标点中的 $\pi_{1,E}^*$ 或降低 $\pi_{2,T}^*$，让曲线变陡；直到设计能可靠递增到高剂量。这不是“优化一个统计量”，而是<strong>用运行特性反推临床汇率</strong>。医生最初给的点只作为起点。</p>
+<hr />
+<h2 id="4-9-对先验-ess-的敏感性">4.9 对先验 ESS 的敏感性</h2>
+<h3 id="4-9-1-table-4-4-三种-ess-的选中率">4.9.1 Table 4.4：三种 ESS 的选中率</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情景</th>
+  <th>ESS</th>
+  <th style="text-align:right">20</th>
+  <th style="text-align:right">40</th>
+  <th style="text-align:right">60</th>
+  <th style="text-align:right">80</th>
+  <th style="text-align:right">None</th>
+  <th style="text-align:right">行和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>10</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right"><strong>69</strong></td>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">101</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>.9</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right"><strong>50</strong></td>
+  <td style="text-align:right">14</td>
+  <td style="text-align:right">13</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>.3</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right"><strong>37</strong></td>
+  <td style="text-align:right"><strong>37</strong></td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">19</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>10</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right"><strong>46</strong></td>
+  <td style="text-align:right">50</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>.9</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">21</td>
+  <td style="text-align:right"><strong>53</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>.3</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right"><strong>43</strong></td>
+  <td style="text-align:right">32</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">101</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>10</td>
+  <td style="text-align:right"><strong>99</strong></td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>.9</td>
+  <td style="text-align:right"><strong>83</strong></td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>.3</td>
+  <td style="text-align:right"><strong>88</strong></td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>10</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right"><strong>84</strong></td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>.9</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right"><strong>95</strong></td>
+  <td style="text-align:right">100</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>.3</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right"><strong>94</strong></td>
+  <td style="text-align:right">100</td>
+</tr>
+</tbody>
+</table></div>
+<p>（行和 101 是四舍五入；原表如此。）</p>
+<p>读法：</p>
+<ul>
+<li><strong>ESS=10（先验太强）</strong>：情景 1 有 69% 选次优 $d_2=40$（正确是 $d_3=60$）；情景 2 在 $d_2$ 与 $d_3$ 之间过度停留，正确 $d_4$ 只有 4%；情景 4 停止率只有 84%，不如 ESS=.9 的 95%，安全性受损。</li>
+<li><strong>ESS=.3（先验太弱）</strong>：情景 1 在 $d_2$ 与 $d_3$ 各 37%，正确率没比 ESS=.9 高；情景 2 正确 $d_4$ 只有 15%，大量跑到 $d_2$；情景 4 停止率 94%，略低于 .9 的 95%。弱先验让早期决策噪声大。</li>
+<li><strong>ESS=.9（推荐）</strong>：在四个情景中取得较平衡的正确率与停止率。</li>
+</ul>
+<h3 id="4-9-2-widetilde-sigma-的数值范围">4.9.2 $\widetilde\sigma$ 的数值范围</h3>
+<p>原书报告：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$\mathrm{ESS}_{\text{target}}$</th>
+  <th style="text-align:right">$\widetilde\sigma$ 范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>10</td>
+  <td style="text-align:right">.65–.70</td>
+</tr>
+<tr>
+  <td>.90</td>
+  <td style="text-align:right">2.8–2.9</td>
+</tr>
+<tr>
+  <td>.30</td>
+  <td style="text-align:right">6.5–6.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些数值本身没有直观含义；它们只在“相互比较”时有意义，而且换一组先验均值就会变。原书用这组数说明一个反直觉点：<strong>不能随意取一个很大的 $\widetilde\sigma$（如 10）</strong>，因为那会比 $\widetilde\sigma=6$ 或 7 的设计更差。为什么？过弱的先验让后验在早期被数据噪声主导，剂量选择在相邻剂量间剧烈摇摆；这不是“更客观”，而是“更不稳定”。</p>
+<h3 id="4-9-3-三只小熊-准则">4.9.3 “三只小熊”准则</h3>
+<p>原书把 ESS=.9 的先验称为“三只小熊”先验：</p>
+<ul>
+<li>不像 ESS=10 那样<strong>太大</strong>（先验压过数据，错误信念难以纠正）；</li>
+<li>不像 ESS=.3 那样<strong>太小</strong>（先验几乎不提供结构，早期决策噪声大）；</li>
+<li>“刚刚好”。</li>
+</ul>
+<p>这不是说 .9 是普遍最优；它是<strong>在 EffTox 的典型样本量（N=40–60）与典型剂量数（J=3–5）下</strong>的经验推荐。换样本量、换剂量数、换临床情景，最优 ESS 可能不同；但“接近 1”的起点比“10”或“.3”都更稳。</p>
+<hr />
+<h2 id="4-10-三分结局">4.10 三分结局</h2>
+<h3 id="4-10-1-什么时候用三分结局">4.10.1 什么时候用三分结局</h3>
+<p>双变量二元结局允许 $(1,1)$（有疗效也有毒性）。但有些临床情景中，疗效与毒性<strong>互斥</strong>：患者要么在第 42 天存活且完全缓解（E），要么在第 42 天内死亡（T），要么存活但未缓解（N = neither）。典型例子是复发/难治急性白血病的补救化疗：疾病进展迅速，死亡与缓解在 42 天内基本穷尽。</p>
+<p>此时</p>
+<div class="formula">$$
+Y=(Y_E,Y_T)\in\{(1,0),(0,0),(0,1)\},
+$$</div>
+<p>分别对应 E、N、T。可能概率对构成三角区域</p>
+<div class="formula">$$
+\{(\pi_E,\pi_T):\pi_E+\pi_T\le1\},\qquad \pi_N=1-\pi_E-\pi_T.
+$$</div>
+<p>注意：三角区域意味着 $\pi_E$ 与 $\pi_T$ 不能同时接近 1；这是与双变量二元模型的重要区别。若用双变量模型强行拟合三分数据，会把 $(1,1)$ 的概率浪费掉，模型与数据不匹配。</p>
+<h3 id="4-10-2-四参数续比-cr-模型">4.10.2 四参数续比（CR）模型</h3>
+<p>把三个事件按 $N&lt;E&lt;T$ 排序（剂量越高，结局在有序尺度上越高）。线性项</p>
+<div class="formula">$$
+\eta_k(x,\theta)=\beta_{k,0}+\beta_{k,1}x,\qquad k=E,T, \tag{4.10a}
+$$</div>
+<p>约束 $\beta_{T,1}&gt;0$、$\beta_{E,1}&gt;0$。三个结局概率为</p>
+<div class="formula">$$
+\begin{aligned}
+\pi_T(x,\theta)&amp;=\frac{e^{\eta_T(x,\theta)}}{1+e^{\eta_T(x,\theta)}},\\
+\pi_E(x,\theta)&amp;=\frac{e^{\eta_E(x,\theta)}}{(1+e^{\eta_T(x,\theta)})(1+e^{\eta_E(x,\theta)})},\\
+\pi_N(x,\theta)&amp;=\frac{1}{\{1+e^{\eta_T(x,\theta)}\}\{1+e^{\eta_E(x,\theta)}\}}.
+\end{aligned} \tag{4.4}
+$$</div>
+<p>这里 $\eta_E$ 解释为“在未发生毒性的患者中，达到缓解的 log-odds”：</p>
+<div class="formula">$$
+\eta_E(x,\theta)=\operatorname{logit}\left\{
+P(Y_E=1\mid Y_E=1\text{ or }Y_N=1,x,\theta)
+\right\}. \tag{4.10b}
+$$</div>
+<p>原书 (4.3) 把 $\eta_T$ 写成 $\operatorname{logit}^{-1}\{\pi_T\}$、把 $\eta_E$ 写成 $\operatorname{logit}^{-1}\{P(\cdots)\}$，方向写反了：$\eta$ 是线性预测子，应该是 $\operatorname{logit}\{\pi\}$，不是 $\operatorname{logit}^{-1}\{\pi\}$。本讲按 (4.10b) 的正确方向讲解；否则 (4.4) 的 $e^{\eta_T}$ 无法与 $\beta_{T,0}+\beta_{T,1}x$ 连起来。</p>
+<p>要求 $\beta_{T,1}&gt;0$ 保证 $\pi_T$ 随剂量上升；$\pi_E$ 一般不必单调（因为条件概率与 $1-\pi_T$ 的乘积可能非单调）。</p>
+<h3 id="4-10-3-三参数比例优势-po-模型">4.10.3 三参数比例优势（PO）模型</h3>
+<p>PO 模型对 $\pi_T$ 的形式与 CR 相同，但</p>
+<div class="formula">$$
+\operatorname{logit}^{-1}\{\pi_E(x,\theta)+\pi_T(x,\theta)\}
+=\beta_{T,0}+\beta_E+\beta_{T,1}x, \tag{4.10c}
+$$</div>
+<p>并加约束 $\beta_E&gt;0$ 以保证 $\pi_E&gt;0$。参数向量为 $\theta=(\beta_{T,0},\beta_{T,1},\beta_E)$。</p>
+<p>原书引用 Mandrekar 等（2007）说三参数 PO 不够、四参数 CR 更好；但 Thall 与 Cook（2004）的模拟情景 3 给出了反例：PO 反而优于 CR，因为 PO 更接近真实剂量–应答函数，CR 过参数化。<strong>模型好坏取决于它是否接近真实生成机制，不是参数越多越好。</strong></p>
+<h3 id="4-10-4-thall-russell-设计-没有权衡的三分设计">4.10.4 Thall–Russell 设计：没有权衡的三分设计</h3>
+<p>Thall 与 Russell（1998）先提出一个不含疗效–毒性权衡的三分设计。最佳可接受剂量定义为使</p>
+<div class="formula">$$
+\Pr\{\pi_E(x,\theta)\ge\overline{\pi}_E\mid\mathcal D_n\}
+$$</div>
+<p>最大的剂量。六条实施规则：</p>
+<ol>
+<li>首个队列在最低剂量治疗。</li>
+<li>递增时不得跳过未经试用的剂量。</li>
+<li>疗效或毒性任一不可接受的剂量上，绝不治疗队列。</li>
+<li>若所有剂量都不可接受，停止试验且不选剂量。</li>
+<li>在当前可接受剂量中，下一队列在最佳可接受剂量治疗。</li>
+<li>试验结束时，选择最佳可接受剂量。</li>
+</ol>
+<p>这套规则与 EffTox 的门控、递增、停止一致，但没有等值线排序；它只按“疗效达标后验概率”排序。Thall 与 Cook（2004）随后把权衡等值线引入三分结局，形成“三分 EffTox”。</p>
+<h3 id="4-10-5-三分-efftox-的先验与软件">4.10.5 三分 EffTox 的先验与软件</h3>
+<p>对 CR 模型，先验</p>
+<div class="formula">$$
+\beta_{k,r}\sim N(\widetilde\mu_{k,r},\widetilde\sigma_{k,r}^2),\qquad k=E,T,\ r=0,1,
+$$</div>
+<p>并令 $\widetilde\sigma_{k,0}=\widetilde\sigma_{k,1}=\widetilde\sigma_k$。超参数向量</p>
+<div class="formula">$$
+\widetilde\theta=(\widetilde\mu_{E,0},\widetilde\mu_{E,1},\widetilde\mu_{T,0},\widetilde\mu_{T,1},\widetilde\sigma_E,\widetilde\sigma_T)
+$$</div>
+<p>共 6 个，可用与双变量模型相同的算法计算。原书提到命令行程序 <code>EffToxTrinaryPriorSolver.txt</code> 与 EffTox v2.1 的“Trinary”结局类型；两个程序都可从 MD Anderson 网站免费下载。本机没有这些程序，教程不冒充其输出。</p>
+<p>使用 CR 模型软件时有一个<strong>必须检查</strong>的约束：</p>
+<div class="formula">$$
+P(Y_E=1\mid Y_E=1\text{ or }Y_N=1,x,\theta)=\frac{\pi_E(x,\theta)}{1-\pi_T(x,\theta)} \tag{4.10d}
+$$</div>
+<p>应随剂量增大。设定模拟情景时，若指定的 $(\pi_E^{true},\pi_T^{true})$ 不满足这个约束，模拟可能显示“病态行为”。原书说得很直接：如果你不相信这个条件概率随剂量增加，就不该用这个 CR 模型/软件，应换模型。</p>
+<p><code>chapter-04.R</code> 对 Table 4.5 的四个情景反解 $\eta_T,\eta_E$，确认条件概率都随剂量增大（情景 4 的第 3 剂量达到 1.0 边界，$\eta_E=+\infty$；实际建模时应避免把真值设在边界）。</p>
+<h3 id="4-10-6-msc-治疗-ards-的案例">4.10.6 MSC 治疗 ARDS 的案例</h3>
+<p>原书用同种异体人骨髓间充质干细胞（MSC）治疗急性呼吸窘迫综合征（ARDS）的试验说明三分 EffTox：</p>
+<ul>
+<li>MSC 剂量：$10^6$、$5\times10^6$、$10^7$ 个细胞/kg，每周静脉输注一次，共四周；标准化 $x=1,2,3$。</li>
+<li>疗效 E：首次输注后 30 天存活，且无 3/4 级（重度）输注毒性。</li>
+<li>毒性 T：首次输注后 30 天内死亡，或重度输注毒性。</li>
+<li>N：首次输注后 30 天存活，但伴重度输注毒性。</li>
+<li>ARDS 进展迅速，标准治疗（主要靠类固醇）历史 30 天死亡率 64%。</li>
+<li>$\overline{\pi}_T=.50$，$\underline{\pi}_E=.25$。</li>
+<li>专家均值：$\mu_T=(.10,.15,.20)$，$\mu_E=(.20,.25,.30)$；先验 ESS=1。</li>
+<li>目标等值线三对点：$(.50,0),(.53,.25),(.39,.61)$（原书值；见下面的问题）。</li>
+<li>最大 60 例，队列 3，从最低剂量开始。</li>
+</ul>
+<p><strong>定义上的重叠问题</strong>：按原文，T 包括“死亡或重度输注毒性”，N 又是“存活但伴重度输注毒性”。这样 N 是 T 的子集，E、N、T 不互斥，违反三分结局的前提。要让三分模型成立，必须把 T 解释为“死亡”（N 为“存活但伴重度毒性”），或把 N 定义为“存活且无重度毒性但未达疗效标准”（但本案例 E 已经是“存活且无重度毒性”，N 就只剩“存活但伴重度毒性”，仍与 T 重叠）。本讲在讲解模型时按<strong>E、N、T 互斥</strong>的数学前提；对原文定义照录并标注矛盾（问题记录）。实际设计时必须先和医生把三个结局改成真正互斥。</p>
+<p><strong>目标点的问题</strong>：三对 $(.50,0),(.53,.25),(.39,.61)$ 无法直接代入 (4.1)：按定义需要 $\pi_2^*=(1,\pi_{2,T}^*)$，但没有一对的 $\pi_E=1$；第三对 $\pi_E+\pi_T=1.00$，落在三角边界（N=0）；且原书 Figure 4.3 上标记的三个点约为 $(.25,0)$、$(.35,.20)$、$(.54,.45)$，与正文数值也不一致。教程因此<strong>不声称精确复现 Figure 4.3</strong>，只把它当“三分结局的等值线在三角可行域内弯曲”的定性示意。实际使用时应按 (4.1) 的定义重新提炼 $\pi_1^*,\pi_2^*,\pi_3^*$ 并检查三角约束。</p>
+<h3 id="4-10-7-table-4-5-msc-ards-的运行特性">4.10.7 Table 4.5：MSC/ARDS 的运行特性</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>剂量 (cells/kg/week)</th>
+  <th style="text-align:right">$10^6$</th>
+  <th style="text-align:right">$5\times10^6$</th>
+  <th style="text-align:right">$10^7$</th>
+  <th style="text-align:right">None</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>情景 1</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.30, .40)</td>
+  <td style="text-align:right">(.50, .30)</td>
+  <td style="text-align:right">(.70, .20)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">.70</td>
+  <td style="text-align:right">.54</td>
+  <td style="text-align:right">.38</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right"><strong>88</strong></td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">47.2</td>
+  <td style="text-align:right">6.3</td>
+  <td style="text-align:right">1.4</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td><strong>情景 2</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.10, .20)</td>
+  <td style="text-align:right">(.15, .50)</td>
+  <td style="text-align:right">(.40, .40)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">.66</td>
+  <td style="text-align:right"><strong>1.04</strong></td>
+  <td style="text-align:right">.70</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right"><strong>76</strong></td>
+  <td style="text-align:right">21</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">4.2</td>
+  <td style="text-align:right">34.1</td>
+  <td style="text-align:right">20.2</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td><strong>情景 3</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.10, .10)</td>
+  <td style="text-align:right">(.15, .45)</td>
+  <td style="text-align:right">(.20, .75)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">.56</td>
+  <td style="text-align:right">.96</td>
+  <td style="text-align:right"><strong>1.50</strong></td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">18</td>
+  <td style="text-align:right"><strong>81</strong></td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">3.0</td>
+  <td style="text-align:right">10.0</td>
+  <td style="text-align:right">46.5</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td><strong>情景 4</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>真值 $(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.70, .10)</td>
+  <td style="text-align:right">(.75, .15)</td>
+  <td style="text-align:right">(.80, .20)</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>Trade-off</td>
+  <td style="text-align:right">.33</td>
+  <td style="text-align:right">.34</td>
+  <td style="text-align:right">.35</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>选中率 %</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right"><strong>97</strong></td>
+</tr>
+<tr>
+  <td>治疗例数</td>
+  <td style="text-align:right">11.4</td>
+  <td style="text-align:right">3.4</td>
+  <td style="text-align:right">0.5</td>
+  <td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>情景 1：目标 $d_1$，选中 88%，治疗 47.2 例；剂量越高毒性越大、疗效反而下降，设计迅速退回最低剂量。</li>
+<li>情景 2：目标 $d_2$，选中 76%；$d_3$ 的 trade-off .70 低于 $d_2$ 的 1.04，因为毒性 .40 已太高。</li>
+<li>情景 3：目标 $d_3$，选中 81%；这是一个“高剂量疗效显著、毒性仍可接受”的情景。</li>
+<li>情景 4：所有剂量毒性都很高（.70–.80），97% 停止且不选剂量；设计的安全门控有效。</li>
+</ul>
+<p><strong>Table 4.5 的行和问题</strong>：情景 1 的选中率印为 $88+2+0+1=91$，缺 9 个百分点；其余情景行和为 100。原表如此，教程照录并标疑点（问题记录）。不要为了“凑 100”擅自改数。</p>
+<hr />
+<h2 id="4-11-事件时间结局">4.11 事件时间结局</h2>
+<h3 id="4-11-1-为什么二元结局不够">4.11.1 为什么二元结局不够</h3>
+<p>EffTox 把疗效与毒性当作双变量二元结局，实施简单，但有两个局限：</p>
+<ol>
+<li><strong>丢掉时间信息</strong>：同样是有毒性，第 1 天发生与第 40 天发生，对患者生活质量与后续治疗的含义完全不同；同样是有疗效，第 10 天缓解与第 42 天缓解也不同。</li>
+<li><strong>迟发结局的操作困难</strong>：二元设计要求前一队列的结局“完全观察到”才能给下一队列做决策。若入组快、评价窗口长，试验要么暂停入组等待，要么只统计已完全评估的患者（浪费信息）。这就是第 5 章的“迟发性结局”问题。</li>
+</ol>
+<p>TTE EffTox（Yuan 与 Yin，2009）把毒性时间与疗效时间建模为事件时间。已治疗但事件尚未观察到的患者，其时间在当前决策时刻按右删失处理。</p>
+<h3 id="4-11-2-毒性-weibull-比例风险">4.11.2 毒性：Weibull 比例风险</h3>
+<p>设 $x$ 是标准化后均值 0、方差 1 的剂量。毒性时间风险</p>
+<div class="formula">$$
+h_T(t_T\mid x,\beta_T)=h_{0T}(t_T)\exp(\beta_T x). \tag{4.11a}
+$$</div>
+<p>基线风险取 Weibull，生存函数</p>
+<div class="formula">$$
+S_T(t_T\mid x,\theta_T)=\exp\{-\lambda_T t_T^{\alpha_T}\exp(\beta_T x)\}, \tag{4.5}
+$$</div>
+<p>其中 $\lambda_T$ 是尺度参数，$\alpha_T$ 是形状参数，$\theta_T=(\beta_T,\lambda_T,\alpha_T)$。$\alpha_T&lt;1$ 表示风险随时间下降（早期事件多、后期平缓）；$\alpha_T&gt;1$ 表示风险随时间上升；$\alpha_T=1$ 是指数分布（恒定风险）。</p>
+<h3 id="4-11-3-疗效-混合治愈率模型">4.11.3 疗效：混合治愈率模型</h3>
+<p>疗效与毒性不同：一部分患者可能永远不会响应。把目标人群分成两个亚群：</p>
+<ul>
+<li><strong>易感</strong>（susceptible）：可能响应，比例为 $\omega$；</li>
+<li><strong>非易感</strong>（non-susceptible）：永远不会响应，比例为 $1-\omega$。</li>
+</ul>
+<p>易感者的疗效时间生存函数取 Weibull：</p>
+<div class="formula">$$
+S_E(t_E\mid x,\theta_E)=\exp\{-\lambda_E t_E^{\alpha_E}\exp(\beta_E x)\}. \tag{4.7}
+$$</div>
+<p>总体（非正常）生存函数为</p>
+<div class="formula">$$
+S_E^*(t_E\mid x,\theta_E)=1-\omega+\omega S_E(t_E\mid x,\theta_E). \tag{4.6}
+$$</div>
+<p>因为</p>
+<div class="formula">$$
+\lim_{t_E\to\infty}S_E^*(t_E\mid x,\theta_E)=1-\omega&gt;0,
+$$</div>
+<p>它不是正常的生存分布：概率质量 $\omega$ 分布在正实数轴上（易感者），质量 $1-\omega$ 落在 $+\infty$（非易感者）。这正是“治愈率模型”的名字来源。</p>
+<h3 id="4-11-4-clayton-copula-与似然">4.11.4 Clayton copula 与似然</h3>
+<p>给定边际 $S_T$ 与 $S_E$，用 Clayton copula 描述 $(t_T,t_E)$ 的联合生存：</p>
+<div class="formula">$$
+S(t_T,t_E\mid x,\theta)=
+\left\{S_T(t_T\mid x,\theta_T)^{-1/\phi}
++S_E(t_E\mid x,\theta_E)^{-1/\phi}-1\right\}^{-\phi}. \tag{4.8}
+$$</div>
+<p>$\phi&gt;0$ 刻画关联；Kendall 的 $\tau=1/(2\phi+1)$。$\phi\to0$ 时相关趋近 1，$\phi\to\infty$ 时趋近 0；$\phi$ 小 = 相关高。</p>
+<p>参数向量</p>
+<div class="formula">$$
+\theta=(\beta_T,\alpha_T,\lambda_T,\beta_E,\alpha_E,\lambda_E,\omega,\phi).
+$$</div>
+<p>原书在参数向量里把易感概率写成 $\pi$，正文又用 $\omega$；本讲统一用 $\omega$，避免与疗效概率 $\pi_E$ 混淆。</p>
+<p>第 $i$ 名患者的数据为</p>
+<div class="formula">$$
+\mathcal D_{[i]}=(Y_{i,T},Y_{i,E},\epsilon_{i,T},\epsilon_{i,E},x_{[i]}),
+$$</div>
+<p>其中 $Y_k$ 是观测到的事件时间或右删失时间，$\epsilon_k$ 是“事件未被右删失”的示性变量。似然为</p>
+<div class="formula">$$
+\mathcal L_{[i]}(\mathcal D_{[i]}\mid\theta)
+=L_1^{\epsilon_T\epsilon_E}
+L_2^{\epsilon_T(1-\epsilon_E)}
+L_3^{(1-\epsilon_T)\epsilon_E}
+L_4^{(1-\epsilon_T)(1-\epsilon_E)}, \tag{4.11b}
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+\begin{aligned}
+L_1&amp;=\omega\frac{\partial^2 S(Y_T,Y_E\mid x)}{\partial Y_T\partial Y_E},\\
+L_2&amp;=-(1-\omega)\frac{\partial S_T(Y_T\mid x)}{\partial Y_T}
+-\omega\frac{\partial S(Y_T,Y_E\mid x)}{\partial Y_T},\\
+L_3&amp;=-\omega\frac{\partial S(Y_T,Y_E\mid x)}{\partial Y_E},\\
+L_4&amp;=(1-\omega)S_T(Y_T\mid x)+\omega S(Y_T,Y_E\mid x).
+\end{aligned} \tag{4.11c}
+$$</div>
+<p>四种情形对应：</p>
+<ol>
+<li>毒性与疗效都观察到：$L_1$；</li>
+<li>毒性观察到、疗效删失：$L_2$；</li>
+<li>毒性删失、疗效观察到：$L_3$；</li>
+<li>两者都删失：$L_4$。</li>
+</ol>
+<p>疗效删失有两种可能：患者非易感（永远不响应），或易感但事件尚未发生。因此 $L_2$ 与 $L_4$ 各由两部分组成：非易感部分 + 易感但删失部分。这是混合治愈率模型似然的核心。</p>
+<p>先验：$\lambda_k,\alpha_k,\beta_k$ 独立 gamma 先验；$\phi$ 与 $\omega$ 用均匀先验。后验全条件没有闭式，原书用 Gibbs 抽样 + 自适应拒绝 Metropolis 抽样（ARMS；Gilks、Best、Tan，1995）。本机没有 <code>rjags</code>/<code>rstan</code>，教程不实现完整 MCMC，只用数值积分演示 AUSC。</p>
+<h3 id="4-11-5-ausc-比值-同时看-发生率-和-快慢">4.11.5 AUSC 比值：同时看“发生率”和“快慢”</h3>
+<p>二元 EffTox 的权衡在 TTE 情形不适用，因为 $Y_T,Y_E$ 现在是时间。理想剂量应是：</p>
+<ul>
+<li>疗效出现得快（至疗效生存曲线急剧下降）；</li>
+<li>毒性出现得慢（至毒性生存曲线缓慢衰减）；</li>
+<li>随访期末的疗效概率高、毒性概率低。</li>
+</ul>
+<p>原书用<strong>生存曲线下面积（AUSC）之比</strong>概括这些目标。设 $A_T$ 与 $A_E$ 分别是毒性、疗效在随访期 $[0,\tau]$ 内的 AUSC：</p>
+<div class="formula">$$
+A_T=\int_0^\tau S_T(t\mid x,\theta_T)\,dt,\qquad
+A_E=\int_0^\tau S_E^*(t\mid x,\theta_E)\,dt.
+$$</div>
+<p>比值为</p>
+<div class="formula">$$
+\frac{A_T}{A_E}=
+\frac{
+\alpha_T^{-1}\{\lambda_T e^{\beta_T x}\}^{-1/\alpha_T}
+\Gamma(\alpha_T^{-1},\lambda_T e^{\beta_T x}\tau^{\alpha_T})
+}{
+(1-\omega)\tau+\omega\alpha_E^{-1}\{\lambda_E e^{\beta_E x}\}^{-1/\alpha_E}
+\Gamma(\alpha_E^{-1},\lambda_E e^{\beta_E x}\tau^{\alpha_E})
+}. \tag{4.9}
+$$</div>
+<p>其中 $\Gamma(a,b)=\int_0^b e^{-z}z^{a-1}dz$。注意：这是<strong>下不完全 gamma 函数</strong>；标准记号常用 $\gamma(a,b)$ 表示下不完全、$\Gamma(a,b)$ 表示上不完全。原书用 $\Gamma$ 但定义成下不完全积分；按它的定义，(4.9) 是对的。引用时要说清口径。</p>
+<p>为什么比值越高越可取？</p>
+<ul>
+<li>毒性发生越慢 → $S_T$ 越大 → $A_T$ 越大 → 比值越大；</li>
+<li>疗效发生越快 → $S_E^*$ 越小 → $A_E$ 越小 → 比值越大。</li>
+</ul>
+<p>所以“毒性晚、疗效快”给出高比值。若 $\omega=1$ 且 $\tau\to\infty$，$A_T/A_E$ 可解释为毒性与疗效的平均生存时间之比；原书这里印“$\pi=1$”，应是 $\omega=1$。</p>
+<h3 id="4-11-6-figure-4-4-与-figure-4-5-为什么-ausc-能区分-概率相同但快慢不同">4.11.6 Figure 4.4 与 Figure 4.5：为什么 AUSC 能区分“概率相同但快慢不同”</h3>
+<p>Figure 4.4 画出两条生存曲线：上面的曲线是至毒性时间，下面的曲线是至疗效时间；$A_T$ 是毒性曲线下的面积，$A_E$ 是疗效曲线下的面积。两条曲线都从 1 开始，分别在随访期末降到某个值。</p>
+<p>Figure 4.5 用三个面板说明 AUSC 的独特价值：</p>
+<ul>
+<li><strong>(a)</strong> 高剂量毒性概率更高、发生更早：高剂量生存曲线始终在低剂量之下。无论看 $\pi_T(\tau)$ 还是 $A_T$，都会选低剂量。</li>
+<li><strong>(b)</strong> 两个剂量在 $\tau$ 处的毒性概率相同，但高剂量下降更快（更早发生毒性）。只看 $\pi_T(\tau)$ 会认为两者相同；$A_T$ 能区分：高剂量面积更小，因此 $A_T/A_E$ 更低，低剂量更可取。</li>
+<li><strong>(c)</strong> 两条曲线相交：高剂量更早发生毒性，但总体概率反而更低。这在实践中少见；AUSC 仍能给出综合排序。</li>
+</ul>
+<p>同样的逻辑适用于疗效：两个剂量在随访期末应答率相同，AUSC 会偏向“更早应答”的剂量。脐血移植中，植入概率与平均植入时间都重要（Thall、Wooten、Shpall，2006），就是一个例子。</p>
+<h3 id="交互演示-图-4-4-ausc-比值与-同终点-不同快慢">交互演示：图 4.4　AUSC 比值与“同终点、不同快慢”</h3>
+<div class="viz" data-viz id="viz-04-ausc">
+  <div class="viz-head">
+    <p class="viz-title">图 4.4（教程重画原书 Figure 4.4–4.5）　AUSC：毒性曲线越高越好，疗效曲线越低越好</p>
+    <p class="viz-sub">实线为毒性生存曲线（低/高剂量），虚线为疗效生存曲线。拖动形状参数、风险比或随访期，观察 $\pi_T(\tau)$、$A_T$、$A_T/A_E$。曲线与积分由浏览器实时计算；这是教学示例，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="tau-04">随访期 $\tau$：<output id="tau-04-out">3.0</output></label>
+        <input type="range" id="tau-04" min="1.5" max="6" step="0.1" value="3">
+      </div>
+      <div class="ctl">
+        <label for="ah-04">高剂量毒性形状 $\alpha_{T,high}$：<output id="ah-04-out">0.70</output></label>
+        <input type="range" id="ah-04" min="0.4" max="2.5" step="0.05" value="0.7">
+      </div>
+      <div class="ctl">
+        <label for="hr-04">高/低剂量风险比：<output id="hr-04-out">2.50</output></label>
+        <input type="range" id="hr-04" min="0.5" max="4" step="0.1" value="2.5">
+      </div>
+      <div class="ctl" style="min-width:220px">
+        <label><input type="checkbox" id="match-04" checked> 在 $\tau$ 处令两剂量毒性概率相同</label>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="fig-04-ausc" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="ro-04-ausc"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>毒性：低剂量</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>毒性：高剂量</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>疗效（两剂量相同，虚线）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-04-ausc");
+    if (!host || !window.Phase12) return;
+    var Chart = window.Phase12.Chart;
+    var tau = document.getElementById("tau-04");
+    var ah = document.getElementById("ah-04");
+    var hr = document.getElementById("hr-04");
+    var match = document.getElementById("match-04");
+    var out = document.getElementById("ro-04-ausc");
+
+    function weib(t, lambda, alpha) { return Math.exp(-lambda * Math.pow(t, alpha)); }
+    function integrate(fn, a, b, n) {
+      n = n || 240;
+      var h = (b - a) / n, s = fn(a) + fn(b);
+      for (var i = 1; i < n; i++) s += fn(a + i * h) * (i % 2 ? 4 : 2);
+      return s * h / 3;
+    }
+
+    function draw() {
+      var T = +tau.value, aHigh = +ah.value, ratio = +hr.value;
+      document.getElementById("tau-04-out").textContent = T.toFixed(1);
+      document.getElementById("ah-04-out").textContent = aHigh.toFixed(2);
+      document.getElementById("hr-04-out").textContent = ratio.toFixed(1);
+
+      var aLow = 1.5;
+      var target = 0.60;   // S(tau)=.60，故 pi_T(tau)=.40
+      var lambdaLow = -Math.log(target) / Math.pow(T, aLow);
+      var lambdaHigh = match.checked
+        ? -Math.log(target) / Math.pow(T, aHigh)
+        : lambdaLow * ratio;
+
+      // 疗效：易感者 Weibull + 治愈比例
+      var omega = 0.60;
+      var aE = 1.2;
+      var lambdaE = -Math.log(0.55) / Math.pow(T, aE);
+      var betaE = 0.0;   // 为聚焦毒性，令两剂量疗效相同
+      function SE(t, high) {
+        var doseFactor = high ? Math.exp(betaE) : 1;
+        return 1 - omega + omega * Math.exp(-lambdaE * doseFactor * Math.pow(t, aE));
+      }
+
+      var chart = new Chart(host, {
+        height: 330,
+        xDomain: [0, T], yDomain: [0, 1],
+        xTicks: 6, yTicks: 5,
+        xLabel: "时间（月）", yLabel: "生存概率",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); }
+      }).setScales([0, T], [0, 1]).axes();
+
+      var ptsTL = [], ptsTH = [], ptsEL = [], ptsEH = [];
+      for (var i = 0; i <= 120; i++) {
+        var t = T * i / 120;
+        ptsTL.push([t, weib(t, lambdaLow, aLow)]);
+        ptsTH.push([t, weib(t, lambdaHigh, aHigh)]);
+        ptsEL.push([t, SE(t, false)]);
+        ptsEH.push([t, SE(t, true)]);
+      }
+      chart.line(ptsTL, { color: "var(--series-1)", width: 2.3 });
+      chart.line(ptsTH, { color: "var(--series-2)", width: 2.3 });
+      chart.line(ptsEL, { color: "var(--series-3)", width: 2, dash: "7 5" });
+      // 两剂量疗效相同时，虚线重合，只画一条
+      // chart.line(ptsEH, { color: "var(--series-4)", width: 2, dash: "7 5" });
+      chart.vline(T, { color: "var(--line-strong)", dash: "4 4" });
+      chart.text(chart.x(T) - 6, chart.m.top + 14, "τ", { anchor: "end", size: 12, weight: 600 });
+
+      var ATlow = integrate(function (t) { return weib(t, lambdaLow, aLow); }, 0, T);
+      var AThigh = integrate(function (t) { return weib(t, lambdaHigh, aHigh); }, 0, T);
+      var AElow = integrate(function (t) { return SE(t, false); }, 0, T);
+      var AEhigh = integrate(function (t) { return SE(t, true); }, 0, T);
+      var piTlow = 1 - weib(T, lambdaLow, aLow);
+      var piThigh = 1 - weib(T, lambdaHigh, aHigh);
+      var rLow = ATlow / AElow, rHigh = AThigh / AEhigh;
+      var better = rLow > rHigh ? "低剂量" : rHigh > rLow ? "高剂量" : "两者相同";
+      out.innerHTML =
+        "<strong>τ=" + T.toFixed(1) + "：</strong>" +
+        "低剂量 πT(τ)=" + piTlow.toFixed(3) + "，AT=" + ATlow.toFixed(3) + "，AT/AE=" + rLow.toFixed(3) + "；" +
+        "高剂量 πT(τ)=" + piThigh.toFixed(3) + "，AT=" + AThigh.toFixed(3) + "，AT/AE=" + rHigh.toFixed(3) + "。<br>" +
+        "按 AUSC 比值，更可取的是<strong>" + better + "</strong>。" +
+        (Math.abs(piTlow - piThigh) < 0.01
+          ? " 注意：两个剂量的 πT(τ) 几乎相同，但 AT 不同——这正是二元结局看不见、AUSC 能看见的“快慢”信息。"
+          : "") +
+        "<br><span class='muted'>AT 是毒性生存曲线下面积；AE 是疗效（含非易感者平台）生存曲线下面积。比值越高 = 毒性越晚/疗效越快。</span>";
+    }
+    [tau, ah, hr, match].forEach(function (z) { z.addEventListener("input", draw); });
+    draw();
+  }
+  (function () { (window.__viz = window.__viz || []).push(init); })();
+})();
+</script>
+
+<p><strong>怎么读这张图</strong>：勾选“在 τ 处令两剂量毒性概率相同”时，两条实线在 $t=\tau$ 处交于同一点；把 $\alpha_{T,\text{high}}$ 从 1.5 拖到 0.7，高剂量曲线在早期下降更快、后期更平，$A_T$ 变小，$A_T/A_E$ 也变小——虽然 $\pi_T(\tau)$ 没变。取消勾选、把风险比调到 2.5，高剂量曲线整体更低，$A_T$ 更小，结论仍是低剂量更可取。把风险比调到 0.8、形状调到 2.5，可出现两条曲线相交（Figure 4.5(c) 的情形）；此时只看终点概率会误判，AUSC 给出综合排序。</p>
+<h3 id="4-11-7-tte-设计的启动规则">4.11.7 TTE 设计的启动规则</h3>
+<p>研究开始时信息极少，不能一上来就用 AUSC 模型做决策。TTE EffTox 先按 3 人队列进行启动阶段，当前患者完全评估前不分配新患者；首队列在最低剂量 $x_1$。给定当前剂量 $j$：</p>
+<ol>
+<li>若有 2 例毒性：切换到 AUSC 剂量探索，从 $j-1$ 开始；若 $j$ 已是最低剂量，终止试验。</li>
+<li>若有 1 例毒性：切换到 AUSC，从 $j$ 开始。</li>
+<li>若无毒性：下一队列递增到 $j+1$；若 $j$ 已是最高剂量，从 $j$ 开始切换到 AUSC。</li>
+</ol>
+<p>启动阶段会延长试验时间，但它避免在毒性过大的剂量上治疗患者。随着数据积累，AUSC 算法无缝接管。</p>
+<h3 id="4-11-8-ausc-主算法">4.11.8 AUSC 主算法</h3>
+<p>设 $x_h$ 是迄今试过的最高剂量，已治疗 $n$ 例。设 $p_T^\dagger$ 是递增概率界值（如 .85 或 .90）。</p>
+<ol>
+<li>若</li>
+</ol>
+<div class="formula">$$
+\Pr\{\pi_T(x_h)&lt;\overline{\pi}_T\mid\mathcal D_n,\theta\}&gt;p_T^\dagger \tag{4.10}
+$$</div>
+<p>则递增到 $h+1$；若 $h=J$，下一队列仍在 $x_J$。</p>
+<ol start="2">
+<li>若不满足 (4.10)，确定满足两条传统可接受性规则的剂量集合</li>
+</ol>
+<div class="formula">$$
+\mathcal A_n=\{x_j:\Pr\{\pi_T(x_j)&lt;\overline{\pi}_T\mid\mathcal D_n\}&gt;p_T,\
+\Pr\{\pi_E(x_j)&gt;\underline{\pi}_E\mid\mathcal D_n\}&gt;p_E\}. \tag{4.11}
+$$</div>
+<p>(i) 若 $\mathcal A_n$ 为空，终止试验，不选剂量。
+(ii) 否则，在 $\mathcal A_n$ 中选使 $A_T/A_E$ 最大的剂量治疗下一队列。</p>
+<ol start="3">
+<li>达到最大样本量后，推荐 $\mathcal D_N$ 中使 $A_T/A_E$ 最大的剂量。</li>
+</ol>
+<p>$p_T^\dagger,p_T,p_E$ 由初步模拟确定，使设计有良好运行特性。</p>
+<h3 id="4-11-9-前列腺癌案例">4.11.9 前列腺癌案例</h3>
+<p>原书用一项新型有丝分裂抑制剂治疗前列腺癌的 Ⅰ–Ⅱ 期试验说明 TTE EffTox：</p>
+<ul>
+<li>五个剂量：0.1、0.3、0.5、0.7、0.9 g/m²。</li>
+<li>最大 48 例，队列 3。</li>
+<li>$\overline{\pi}_T=.30$，$\underline{\pi}_E=.40$。</li>
+<li>可接受性界值 $p_T=.30$，$p_E=.25$；递增界值 $p_T^\dagger=.80$。</li>
+<li>每例随访 3 个月；入组速度每月 3 例。</li>
+</ul>
+<h3 id="4-11-10-table-4-6-三种疗效风险形状下的运行特性">4.11.10 Table 4.6：三种疗效风险形状下的运行特性</h3>
+<p>原表纵轴按情景分组，每组五行：真值 $(\pi_T,\pi_E)$（在 $\tau$ 处）、$A_T/A_E$，然后疗效真实风险<strong>递减 / 恒定 / 递增</strong>三种形状下的“选中率（治疗例数）”。目标剂量列加粗。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>剂量 (g/m²)</th>
+  <th style="text-align:right">0.1</th>
+  <th style="text-align:right">0.3</th>
+  <th style="text-align:right">0.5</th>
+  <th style="text-align:right">0.7</th>
+  <th style="text-align:right">0.9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>情景 1</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>$(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.05, .22)</td>
+  <td style="text-align:right">(.11, .41)</td>
+  <td style="text-align:right">(.23, .65)</td>
+  <td style="text-align:right">(.44, .82)</td>
+  <td style="text-align:right">(.72, .85)</td>
+</tr>
+<tr>
+  <td>$A_T/A_E$</td>
+  <td style="text-align:right">1.11</td>
+  <td style="text-align:right">1.24</td>
+  <td style="text-align:right">1.54</td>
+  <td style="text-align:right">2.06</td>
+  <td style="text-align:right">2.44</td>
+</tr>
+<tr>
+  <td>$\downarrow\lambda_E$</td>
+  <td style="text-align:right">0.4 (3.7)</td>
+  <td style="text-align:right">13.0 (9.2)</td>
+  <td style="text-align:right"><strong>74.4 (22.4)</strong></td>
+  <td style="text-align:right">4.2 (9.8)</td>
+  <td style="text-align:right">0.0 (1.0)</td>
+</tr>
+<tr>
+  <td>恒定 $\lambda_E$</td>
+  <td style="text-align:right">0.0 (3.7)</td>
+  <td style="text-align:right">8.8 (8.9)</td>
+  <td style="text-align:right"><strong>67.6 (22.4)</strong></td>
+  <td style="text-align:right">16.0 (9.8)</td>
+  <td style="text-align:right">1.2 (0.9)</td>
+</tr>
+<tr>
+  <td>$\uparrow\lambda_E$</td>
+  <td style="text-align:right">0.0 (3.8)</td>
+  <td style="text-align:right">7.2 (9.0)</td>
+  <td style="text-align:right"><strong>67.0 (21.5)</strong></td>
+  <td style="text-align:right">17.6 (10.0)</td>
+  <td style="text-align:right">0.8 (1.0)</td>
+</tr>
+<tr>
+  <td><strong>情景 2</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>$(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.11, .41)</td>
+  <td style="text-align:right">(.24, .53)</td>
+  <td style="text-align:right">(.45, .65)</td>
+  <td style="text-align:right">(.74, .75)</td>
+  <td style="text-align:right">(.95, .82)</td>
+</tr>
+<tr>
+  <td>$A_T/A_E$</td>
+  <td style="text-align:right">1.24</td>
+  <td style="text-align:right">1.31</td>
+  <td style="text-align:right">1.34</td>
+  <td style="text-align:right">1.26</td>
+  <td style="text-align:right">1.02</td>
+</tr>
+<tr>
+  <td>$\downarrow\lambda_E$</td>
+  <td style="text-align:right">10.4 (9.4)</td>
+  <td style="text-align:right"><strong>70.6 (25.1)</strong></td>
+  <td style="text-align:right">10.6 (9.9)</td>
+  <td style="text-align:right">0.2 (0.7)</td>
+  <td style="text-align:right">0.0 (0.0)</td>
+</tr>
+<tr>
+  <td>恒定 $\lambda_E$</td>
+  <td style="text-align:right">11.6 (9.6)</td>
+  <td style="text-align:right"><strong>71.6 (25.3)</strong></td>
+  <td style="text-align:right">8.2 (9.6)</td>
+  <td style="text-align:right">0.0 (0.7)</td>
+  <td style="text-align:right">0.0 (0.0)</td>
+</tr>
+<tr>
+  <td>$\uparrow\lambda_E$</td>
+  <td style="text-align:right">9.8 (9.1)</td>
+  <td style="text-align:right"><strong>68.4 (25.0)</strong></td>
+  <td style="text-align:right">10.4 (9.5)</td>
+  <td style="text-align:right">0.2 (0.6)</td>
+  <td style="text-align:right">0.0 (0.0)</td>
+</tr>
+<tr>
+  <td><strong>情景 3</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>$(\pi_T,\pi_E)$</td>
+  <td style="text-align:right">(.07, .15)</td>
+  <td style="text-align:right">(.08, .35)</td>
+  <td style="text-align:right">(.10, .65)</td>
+  <td style="text-align:right">(.12, .83)</td>
+  <td style="text-align:right">(.15, .85)</td>
+</tr>
+<tr>
+  <td>$A_T/A_E$</td>
+  <td style="text-align:right">1.06</td>
+  <td style="text-align:right">1.20</td>
+  <td style="text-align:right">1.64</td>
+  <td style="text-align:right">2.78</td>
+  <td style="text-align:right">4.36</td>
+</tr>
+<tr>
+  <td>$\downarrow\lambda_E$</td>
+  <td style="text-align:right">0.0 (3.6)</td>
+  <td style="text-align:right">0.2 (4.9)</td>
+  <td style="text-align:right">0.4 (6.9)</td>
+  <td style="text-align:right">2.6 (7.1)</td>
+  <td style="text-align:right"><strong>92.2 (23.8)</strong></td>
+</tr>
+<tr>
+  <td>恒定 $\lambda_E$</td>
+  <td style="text-align:right">0.0 (3.7)</td>
+  <td style="text-align:right">0.2 (5.0)</td>
+  <td style="text-align:right">0.4 (7.1)</td>
+  <td style="text-align:right">2.6 (6.9)</td>
+  <td style="text-align:right"><strong>88.8 (22.3)</strong></td>
+</tr>
+<tr>
+  <td>$\uparrow\lambda_E$</td>
+  <td style="text-align:right">0.0 (3.6)</td>
+  <td style="text-align:right">0.2 (4.9)</td>
+  <td style="text-align:right">0.4 (6.9)</td>
+  <td style="text-align:right">2.4 (7.1)</td>
+  <td style="text-align:right"><strong>89.0 (22.6)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>情景 1：目标 $d_3=0.5$，选中率约 67–74%，治疗约 22 例；原始 $A_T/A_E$ 最大是 $d_5=2.44$，但它的毒性 .72 超过 .30，被门控排除。<strong>AUSC 排序必须在可接受集 $\mathcal A_n$ 内做</strong>，不是全局取最大。</li>
+<li>情景 2：目标 $d_2=0.3$，选中率约 68–72%，治疗约 25 例；$d_3$ 的 $A_T/A_E=1.34$ 略高于 $d_2$ 的 1.31，但 $d_3$ 毒性 .45 超过 .30，也被排除。这是“原始比值最大 ≠ 目标剂量”的另一个例子。</li>
+<li>情景 3：目标 $d_5=0.9$，选中率约 89–92%，治疗约 23 例；$A_T/A_E$ 随剂量单调上升，$d_5$ 最高，门控也通过。</li>
+<li>三种疗效风险形状（$\lambda_E$ 递减/恒定/递增）下，选中率相差不大（最多几个百分点），说明 TTE 设计对疗效风险的形状较稳健。</li>
+</ul>
+<p><strong>行和</strong>：Table 4.6 没有 None 列；各行选中率之和为 92、91.8、95.4、92 等，未列出的百分比为提前停止/未选剂量。原书用“选中率（治疗例数）”表达，不是完整的决策分布。</p>
+<h3 id="4-11-11-figure-4-6-一次试验的剂量分配">4.11.11 Figure 4.6：一次试验的剂量分配</h3>
+<p>原书 Figure 4.6 画了 16 个队列的剂量分配时间线。教程不复制图，重画为下面的可逐步查看的示意图。数据是<strong>按正文叙述重构的教学示意</strong>；事件时点为近似，不是原书受试者级数据（原书没有公开受试者级数据）。</p>
+<div class="viz" data-viz id="viz-04-timeline">
+  <div class="viz-head">
+    <p class="viz-title">图 4.5（教程重画原书 Figure 4.6）　TTE EffTox 试验的剂量分配</p>
+    <p class="viz-sub">数字是 3 人队列的入组顺序；横线是 3 个月随访；圆圈=疗效，叉号=毒性。逐步查看启动阶段、AUSC 切换、剂量 4 的过度毒性与最终回到剂量 3。事件时点为按正文重构的近似值，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl" style="min-width:240px">
+        <label>显示到第 <output id="step-04-out">16</output> 个队列</label>
+        <input type="range" id="step-04" min="1" max="16" step="1" value="16">
+      </div>
+      <div class="ctl" style="min-width:200px">
+        <button type="button" class="btn" id="play-04">重放</button>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="fig-04-timeline" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="ro-04-timeline"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>3 个月随访线</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2);border-radius:50%"></span>疗效</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>毒性（×）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-04-timeline");
+    if (!host || !window.Phase12) return;
+    var Chart = window.Phase12.Chart;
+    var step = document.getElementById("step-04");
+    var play = document.getElementById("play-04");
+    var out = document.getElementById("ro-04-timeline");
+    // 按正文重构：dose, start month, tox times, eff times
+    var cohorts = [
+      { n: 1,  dose: 1, start: 0.0,  tox: [],          eff: [] },
+      { n: 2,  dose: 2, start: 3.0,  tox: [],          eff: [] },
+      { n: 3,  dose: 3, start: 6.0,  tox: [0.6, 1.4],  eff: [0.5, 2.4] },
+      { n: 4,  dose: 2, start: 9.0,  tox: [],          eff: [0.8] },
+      { n: 5,  dose: 2, start: 10.5, tox: [],          eff: [0.7] },
+      { n: 6,  dose: 3, start: 11.5, tox: [0.4],       eff: [0.9, 2.2] },
+      { n: 7,  dose: 3, start: 13.0, tox: [1.1],       eff: [0.5, 2.0] },
+      { n: 8,  dose: 3, start: 14.0, tox: [0.8],       eff: [0.6] },
+      { n: 9,  dose: 3, start: 15.0, tox: [1.6],       eff: [0.4, 1.8] },
+      { n: 10, dose: 3, start: 16.0, tox: [0.5],       eff: [0.9] },
+      { n: 11, dose: 4, start: 17.5, tox: [0.4, 1.0],  eff: [0.7] },
+      { n: 12, dose: 4, start: 18.0, tox: [0.5, 1.2],  eff: [0.8] },
+      { n: 13, dose: 3, start: 19.5, tox: [0.9],       eff: [0.7, 1.9] },
+      { n: 14, dose: 3, start: 20.5, tox: [1.2],       eff: [0.6] },
+      { n: 15, dose: 3, start: 21.5, tox: [0.8],       eff: [0.5, 1.7] },
+      { n: 16, dose: 3, start: 22.5, tox: [],          eff: [0.9, 2.1] }
+    ];
+    var narrative = {
+      1: "启动阶段：队列 1 在剂量 1，完成 3 个月随访。",
+      2: "队列 2 在剂量 2，未见事件，准备继续递增。",
+      3: "队列 3 在剂量 3；出现 2 例毒性与 2 例疗效，触发切换到 AUSC 算法，并退回剂量 2。",
+      4: "AUSC 阶段：队列 4 在剂量 2。",
+      5: "队列 5 在剂量 2；观察到疗效后准备递增。",
+      6: "队列 6 升到剂量 3，此后大部分患者在剂量 3 治疗。",
+      7: "队列 7 在剂量 3。",
+      8: "队列 8 在剂量 3。",
+      9: "队列 9 在剂量 3。",
+      10: "队列 10 在剂量 3。",
+      11: "队列 11 在剂量 4；出现多例毒性，提示剂量 4 过毒。",
+      12: "队列 12 在剂量 4；仍见毒性。",
+      13: "设计退回剂量 3，队列 13 在剂量 3。",
+      14: "队列 14 在剂量 3。",
+      15: "队列 15 在剂量 3。",
+      16: "队列 16 在剂量 3；试验结束，结论为剂量 3 最理想。"
+    };
+
+    function draw() {
+      var k = +step.value;
+      document.getElementById("step-04-out").textContent = k;
+      var chart = new Chart(host, {
+        height: 360,
+        xDomain: [-1, 26], yDomain: [0.5, 5.5],
+        xTicks: 7, yTicks: 4,
+        xLabel: "时间（月）", yLabel: "剂量水平",
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(0); }
+      }).setScales([0, 26], [1, 5]).axes();
+      // 启动/AUSC 分隔线
+      chart.vline(9, { color: "var(--line-strong)", dash: "5 4", label: "启动阶段 | AUSC" });
+      var lastLabelX = {};
+      for (var i = 0; i < k; i++) {
+        var c = cohorts[i];
+        chart.line([[c.start, c.dose], [c.start + 3, c.dose]],
+                   { color: "var(--series-1)", width: 2.2 });
+        var lx = c.start + 0.42;
+        if (lastLabelX[c.dose] !== undefined && lx - lastLabelX[c.dose] < 1.0) {
+          lx = lastLabelX[c.dose] + 1.0;
+        }
+        lastLabelX[c.dose] = lx;
+        chart.text(chart.x(lx), chart.y(c.dose) + 16,
+                   String(c.n), { size: 11, weight: 600, color: "var(--ink)" });
+        c.eff.forEach(function (t) {
+          chart.dots([[c.start + t, c.dose]], { color: "var(--series-2)", r: 3.2 });
+        });
+        c.tox.forEach(function (t) {
+          chart.text(chart.x(c.start + t), chart.y(c.dose) - 10, "×",
+                     { anchor: "middle", size: 15, weight: 700, color: "var(--series-3)" });
+        });
+      }
+      out.innerHTML = "<strong>队列 " + k + "：</strong>" + (narrative[k] || "") +
+        "<br><span class='muted'>横线长度固定为 3 个月随访；纵轴是剂量水平 1–5。数字与事件位置为教学重构，非原书受试者级数据。</span>";
+    }
+    step.addEventListener("input", draw);
+    play.addEventListener("click", function () {
+      step.value = 1; draw();
+      var timer = setInterval(function () {
+        step.value = Math.min(16, +step.value + 1);
+        draw();
+        if (+step.value >= 16) clearInterval(timer);
+      }, 700);
+    });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+
+<p><strong>怎么读这张图</strong>：把滑块拖到 3，看到启动阶段：队列 1、2 在低剂量无事件，队列 3 升到剂量 3 后出现两例毒性与两例疗效，触发切换并退回剂量 2。拖到 11–12，看到剂量 4 的毒性过多；拖到 13–16，设计回到剂量 3 并稳定。<strong>TTE 设计的“剂量分配”不是一条单调递增线，而是“启动规则 + AUSC 排序 + 门控”三者交互的结果。</strong></p>
+<hr />
+<h2 id="4-12-把本章压成一条决策链">4.12 把本章压成一条决策链</h2>
+<div class="formula">$$
+\boxed{
+\begin{aligned}
+&amp;\text{专家定结局、界值、目标点}\\
+&amp;\to \text{ESS 校准先验}\\
+&amp;\to \text{每个队列：算后验}\\
+&amp;\to \text{两条门控筛出 }\mathcal A_n\\
+&amp;\to \text{在 }\mathcal A_n\text{ 内用等值线/AUSC 排序}\\
+&amp;\to \text{选最优剂量或停止}
+\end{aligned}}
+$$</div>
+<p>这条链在双变量二元、三分、TTE 三种结局下都成立，只是“模型”和“排序分数”不同：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>结局类型</th>
+  <th>模型</th>
+  <th>排序分数</th>
+  <th>案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>双变量二元</td>
+  <td>logit 边际 + FGM copula</td>
+  <td>$\phi(\pi_E,\pi_T)$（4.1）</td>
+  <td>AML/MDS（4.7）</td>
+</tr>
+<tr>
+  <td>三分</td>
+  <td>CR 或 PO</td>
+  <td>三角域内的权衡等值线</td>
+  <td>MSC/ARDS（4.10）</td>
+</tr>
+<tr>
+  <td>事件时间</td>
+  <td>Weibull + 混合治愈率 + Clayton</td>
+  <td>$A_T/A_E$（4.9）</td>
+  <td>前列腺癌（4.11）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="案例">案例</h2>
+<h3 id="案例-a-aml-mds-设计审查-按原书设定-不伪造个体数据">案例 A：AML/MDS 设计审查（按原书设定，不伪造个体数据）</h3>
+<p>把 4.7 节的设定逐项核对一遍。这个案例没有受试者级数据，原书报告的是模拟运行特性；我们只做“设计参数是否自洽”的审查，不声称复现某一次试验。</p>
+<p><strong>第一步：标准化剂量。</strong> $d=(20,30,40,50)$，$\log d=(2.9957,3.4012,3.6889,3.9120)$，均值 $3.4995$，所以</p>
+<div class="formula">$$
+x=(-.5038,-.0983,.1894,.4125).
+$$</div>
+<p>R 复算给出 $(-.5037,-.0983,.1894,.4126)$，差异来自四舍五入；$\sum x_j=0$。</p>
+<p><strong>第二步：目标等值线。</strong> 三对点按 (4.1) 的定义重排为 $(.40,0)$、$(1,.75)$、$(.60,.30)$。解</p>
+<div class="formula">$$
+\left(\frac{.60-1}{.40-1}\right)^r+\left(\frac{.30}{.75}\right)^r=1
+\quad\Longrightarrow\quad
+(.6667)^r+(.4)^r=1.
+$$</div>
+<p>数值解 $r=1.1087$。代回 $\pi_3$：$.6667^{1.1087}+.4^{1.1087}=.639+.362=1.001$，误差来自 $r$ 的舍入。于是整族等值线由 $\phi(\pi)=\delta$ 生成。</p>
+<p><strong>第三步：候选剂量打分。</strong> 若某剂量的后验均值是 $(\pi_E,\pi_T)=(.65,.25)$，</p>
+<div class="formula">$$
+\begin{aligned}
+\phi&amp;=1-\left\{\left(\frac{.65-1}{.40-1}\right)^{1.1087}
++\left(\frac{.25}{.75}\right)^{1.1087}\right\}^{1/1.1087}\\
+&amp;=1-\left\{(.5833)^{1.1087}+(.3333)^{1.1087}\right\}^{1/1.1087}\\
+&amp;\approx1-\{.551+.296\}^{.902}
+=1-.847^{.902}\\
+&amp;\approx1-.861=.139.
+\end{aligned}
+$$</div>
+<p>$\phi\approx+.139$，与图 4.2 的读数一致。第一步必须用 $\pi_{1,E}^*-1=.40-1=-.60$ 作分母，而不是把分子写成 $-.65$ 后再找分母；手算等值线时要逐步核对分子、分母与指数。</p>
+<p><strong>第四步：门控。</strong> $\underline{\pi}_E=.40$、$\overline{\pi}_T=.45$、$p_E=p_T=.10$。若当前数据对某剂量的后验是 $\Pr\{\pi_E&gt;.40\}=.55$、$\Pr\{\pi_T&lt;.45\}=.35$，则它通过门控（两个都大于 .10）。若后验是 $\Pr\{\pi_E&gt;.40\}=.08$、$\Pr\{\pi_T&lt;.45\}=.90$，则因疗效门控失败而不可接受；此时不论等值线分数多高，都不能选它。</p>
+<p><strong>第五步：读 Table 4.1。</strong> 情景 1 的目标 $d_3=40$ 选中 50%，但 $d_4=50$ 也有 14%。这不是“设计错了”，而是后验波动：有些试验的早期数据会让 $d_4$ 看起来可取。运行特性报告的是这种波动的分布，不是单次试验的确定性结论。</p>
+<h3 id="案例-b-msc-ards-三分设计的三处核对">案例 B：MSC/ARDS 三分设计的三处核对</h3>
+<ol>
+<li><strong>结局互斥</strong>：原文的 T 包含“重度输注毒性”，N 又是“存活但伴重度输注毒性”，导致 $N\subset T$。三分模型要求 E、N、T 互斥；实际设计必须先把 T 改成“死亡”或把 N 改成“存活且无重度毒性但未达 E 标准”，否则三角域上的概率解释不成立。</li>
+<li><strong>条件概率单调</strong>：用 Table 4.5 的真值反解 $\pi_E/(1-\pi_T)$：情景 1 为 .571、.600、.667；情景 2 为 .222、.588、.667；情景 3 为 .111、.529、.938；情景 4 为 .333、.600、1.000。四组都随剂量上升，满足 CR 模型的可识别约束；情景 4 的第 3 个剂量到达 1.0 边界，实际建模应避免把真值设在边界。</li>
+<li><strong>目标点</strong>：正文三对 $(.50,0),(.53,.25),(.39,.61)$ 缺少 $\pi_E=1$ 的点，且第三对在三角边界上；Figure 4.3 的标记点又与正文不一致。这个案例的等值线只能作定性示意，不能声称“按正文参数精确复现”。</li>
+</ol>
+<h3 id="案例-c-前列腺癌-tte-试验的读图">案例 C：前列腺癌 TTE 试验的读图</h3>
+<p>按 Figure 4.6 的叙述（教学重画，非受试者级数据）：</p>
+<ul>
+<li>启动阶段队列 1–3 各随访 3 个月；前两队列无事件，队列 3 在剂量 3 出现 2 例毒性、2 例疗效，触发 AUSC 并退回剂量 2。</li>
+<li>队列 4–5 在剂量 2；观察到疗效后升到剂量 3。</li>
+<li>队列 6–10 主要在剂量 3；队列 11–12 在剂量 4，但毒性过多。</li>
+<li>队列 13–16 回到剂量 3；试验结束结论为剂量 3。</li>
+</ul>
+<p>这段叙述的要点不是“事件时点精确”，而是<strong>启动规则与 AUSC 算法如何交替接管</strong>：前 3 个队列靠固定规则保护患者，之后靠后验 + AUSC 排序；剂量 4 的过度毒性由门控与后验共同识别，设计退回剂量 3。</p>
+<hr />
+<h2 id="r-复算">R 复算</h2>
+<p><code>code/chapter-04.R</code> 只使用 base R（R 4.6.0），实际运行 exit 0。它复算标准化剂量、四个目标等值线的 $r$、FGM 四格概率、delta 近似的 ESS、Table 4.1–4.6 的加总与一致性、三分 CR 模型的条件概率、以及“同终点概率、不同风险形状”的 AUSC 示例。输出原样如下：</p>
+<pre><code class="language-text">============================================================
+chapter-04.R  《Bayesian Designs for Phase I-II Clinical Trials》
+R 4.6.0；base R；无第三方包
+============================================================
+
+== 1. AML/MDS 试验的标准化剂量 ==
+d = 20, 30, 40, 50 mg/m2
+x = -0.5037, -0.0983, 0.1894, 0.4126 
+sum(x) = 0.0e+00（中心化后应为 0）
+
+== 2. 权衡等值线 r 与取值 ==
+C1: pi1=(0.40,0), pi2=(1,0.75), pi3=(0.60,0.30), r=1.1087
+C2: pi1=(0.35,0), pi2=(1,0.60), pi3=(0.60,0.30), r=1.1891
+C3: pi1=(0.30,0), pi2=(1,0.50), pi3=(0.60,0.40), r=1.8993
+C4: pi1=(0.20,0), pi2=(1,0.45), pi3=(0.45,0.35), r=2.2450
+
+Table 4.1 情形 1 的真值概率与 C1 的 phi：
+  dose (piT,piE)        phi table trade-off
+    20 (0.20,0.25)     -0.589           63
+    30 (0.25,0.35)     -0.623           71
+    40 (0.35,0.55)     -0.701           87
+    50 (0.60,0.60)     -0.371           69
+phi 的排序： 40 &lt; 30 &lt; 20 &lt; 50 
+原表 trade-off 的排序： 20 &lt; 50 &lt; 30 &lt; 40 
+两者不是同一个数值尺度；原表分数由 EffTox 程序内部实现给出，
+不能由 (4.1) 的三对目标概率直接复现。教程只采用其定性排序。
+
+Table 4.3 情形 2：四个目标等值线下最高剂量的选中率 ==
+C1-&gt;C4 最高剂量(50 mg/m2)选中率： C1=53%, C2=33%, C3=20%, C4=9% 
+C2 相对 C1 下降：20 个百分点（原书正文说 .53 -&gt; .33）
+
+目标点约束检查（重排后）：
+C1: p1E &lt; p3E? TRUE；p3T &lt; p2T? TRUE
+C2: p1E &lt; p3E? TRUE；p3T &lt; p2T? TRUE
+C3: p1E &lt; p3E? TRUE；p3T &lt; p2T? TRUE
+C4: p1E &lt; p3E? TRUE；p3T &lt; p2T? TRUE
+
+== 3. FGM copula 的四格概率 ==
+psi=-2.0000 kappa=-0.7616  P11=0.1416 P10=0.4584 P01=0.1584 P00=0.2416  和=1.0000
+psi= 0.0000 kappa=+0.0000  P11=0.1800 P10=0.4200 P01=0.1200 P00=0.2800  和=1.0000
+psi= 1.0986 kappa=+0.5000  P11=0.2052 P10=0.3948 P01=0.0948 P00=0.3052  和=1.0000
+psi= 3.0000 kappa=+0.9051  P11=0.2256 P10=0.3744 P01=0.0744 P00=0.3256  和=1.0000
+边际检查 psi=1.0986：P(E=1)= 0.6000 ，P(T=1)= 0.3000 
+kappa 与 psi 一一对应：kappa=(e^psi-1)/(e^psi+1)，psi=0 即独立。
+
+== 4. 先验 ESS 的 delta 近似（教学简化：betaE2=0） ==
+毒性端点拟合：muT=-0.4013, betaT=+1.9554
+疗效端点拟合：muE=-0.2718, betaE1=+1.6415
+四个剂量的专家均值与端点拟合值：
+  dose        x piT elicit    piT fit piE elicit    piE fit
+    20   -0.504      0.200      0.200      0.250      0.250
+    30   -0.098      0.250      0.356      0.350      0.393
+    40    0.189      0.350      0.492      0.550      0.510
+    50    0.413      0.600      0.600      0.600      0.600
+
+sigma 与平均近似 ESS（毒性 / 疗效）：
+   sigma    avg ESS T    avg ESS E
+     0.5       15.729       14.828
+     0.7        7.535        7.075
+     1.0        3.182        2.957
+     1.5        0.859        0.759
+     2.0        0.046       -0.011
+     2.8       -0.467       -0.495
+     4.0       -0.739       -0.753
+     6.5       -0.901       -0.906
+    10.0       -0.958       -0.960
+delta 近似下 ESS_target=.90 的 sigma：毒性 1.484，疗效 1.443
+原书 p.74 报告 ESS=.90 时 sigma 约 2.8–2.9；
+本讲 delta 近似是简化口径，数值不同，只用于演示“sigma 越小先验越强”的方向。
+
+== 5. Table 4.1–4.4 检查 ==
+Table 4.1 选中率行和： 100, 100, 100, 100 
+Table 4.1 治疗例数行和（不含 None）： 54, 60, 56, 15 
+注：情景 1、3、4 提前停止，故治疗例数少于 N=60；情景 2 用满 60 例。
+Table 4.2 每行随 N 单调不减： TRUE, TRUE, TRUE, TRUE 
+N=48 与 N=60 的差： -3, -3, -2, -3 
+N=24 -&gt; N=84 的增量： 21, 8, 8, 18 
+Table 4.3 选中率行和： 100, 100, 99, 100 
+Table 4.3 最高剂量选中率： 53, 33, 20, 9 （C1 到 C4 依次下降）
+Table 4.4 各情景、各 ESS 的选中率行和：
+S1 : 101, 100, 100 
+S2 : 100, 100, 101 
+S3 : 100, 100, 100 
+S4 : 100, 100, 100 
+
+== 6. 三分结局的 CR 模型与 Table 4.5 ==
+每个情景的 etaT、etaE 与 P(E|E or N)：
+S1 :
+  dose 1: etaT=-0.847 etaE= +0.288  P(E|E or N)=0.571
+  dose 2: etaT=+0.000 etaE= +0.405  P(E|E or N)=0.600
+  dose 3: etaT=+0.847 etaE= +0.693  P(E|E or N)=0.667
+S2 :
+  dose 1: etaT=-2.197 etaE= -1.253  P(E|E or N)=0.222
+  dose 2: etaT=-1.735 etaE= +0.357  P(E|E or N)=0.588
+  dose 3: etaT=-0.405 etaE= +0.693  P(E|E or N)=0.667
+S3 :
+  dose 1: etaT=-2.197 etaE= -2.079  P(E|E or N)=0.111
+  dose 2: etaT=-1.735 etaE= +0.118  P(E|E or N)=0.529
+  dose 3: etaT=-1.386 etaE= +2.708  P(E|E or N)=0.938
+S4 :
+  dose 1: etaT=+0.847 etaE= -0.693  P(E|E or N)=0.333
+  dose 2: etaT=+1.099 etaE= +0.405  P(E|E or N)=0.600
+  dose 3: etaT=+1.386 etaE=   +Inf  P(E|E or N)=1.000
+四个情景中条件概率均随剂量增大，满足 CR 模型的可识别约束。
+若条件概率不随剂量增大，按 p.77 的说明不应使用该 CR 模型。
+Table 4.5 选中率行和： 91, 100, 100, 100 
+注意：情景 1 印为 88+2+0+1=91，缺 9 个百分点；原表如此，教程照录并标疑点。
+Table 4.5 各情景治疗例数（三剂量之和）： 54.9, 58.5, 59.5, 15.3 
+
+== 7. AUSC：毒性概率相同但发生更早 ==
+低剂量形状 alpha=1.5, lambda=0.0983
+高剂量形状 alpha=0.7, lambda=0.2367
+两条曲线在 tau=3.0 处的 S：0.6000 / 0.6000（相同）
+A_T（低剂量）=2.4739；A_T（高剂量）=2.2422；高/低=0.9064
+若只看 pi_T(tau)，两剂量完全相同（均为 .40，因为 S(tau)=.60）；
+AUSC 能区分：高剂量毒性发生更早，A_T 更小，因而 A_T/A_E 更小、更不理想。
+这正是 Figure 4.5(b) 的机制。
+
+疗效混合治愈率模型示例（omega=.60）：
+A_E=2.5931（包含 40% 非易感者的平台面积）
+A_T/A_E=0.9540
+
+== 8. Table 4.6 检查 ==
+Table 4.6 选中率行和： 92, 91.8, 95.4, 92 
+表中没有 None 列；未列出的百分比为提前停止/未选剂量。
+Table 4.6 各情景 A_T/A_E：
+S1 : 1.11  1.24  1.54  2.06  2.44 
+S2 : 1.24  1.31  1.34  1.26  1.02 
+S3 : 1.06  1.20  1.64  2.78  4.36 
+情景 1、2、3 的 AUSC 最大剂量分别是 5, 3, 5；目标剂量分别为 3, 2, 5。
+情景 1 的最高原始比值在剂量 5（2.44），但其毒性概率 .72 已超过 .30，
+故目标剂量是按可接受性约束后的剂量 3；这正是 AUSC 与门控规则的分工。
+
+完成：所有输出均由本次 Rscript 运行产生。
+</code></pre>
+<p>说明：脚本中的 <code>phi</code> 排序与 Table 4.1 的 trade-off 列不一致，是原表使用 EffTox 程序内部尺度所致；脚本没有篡改原表，也没有把复算值冒充原表值。Table 4.5 情景 1 的选中率和为 91，是原表印刷值；脚本照录并标注。Table 4.6 没有 None 列，行和小于 100 的部分是提前停止/未选剂量。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 4.1　标准化剂量与线性项</div>
+<p>对 $d=(20,30,40,50)$ mg/m²，计算 $x_j=\log d_j-\frac14\sum_r\log d_r$。若 $\mu_T=-.4013$、$\beta_{T,1}=1.9554$，求四个剂量的 $\eta_{T,j}$ 与 $\pi_{T,j}$。$\beta_{T,1}&gt;0$ 保证了什么？</p>
+<details><summary>展开答案</summary>
+<div><p>$x\approx(-.5037,-.0983,.1894,.4126)$。$\eta_T$ 分别约为 $-1.386,-.594,-.031,.405$，$\pi_T=\operatorname{logit}^{-1}(\eta_T)$ 约为 $.200,.356,.492,.600$。$\beta_{T,1}&gt;0$ 保证毒性概率随剂量递增；这是细胞毒性药物的典型假设。注意这四个 $\pi_T$ 是端点线性拟合值，不是 Table 4.1 的专家均值（专家均值在后两个剂量是 .35、.60，拟合值 .492、.600；中间剂量有偏差，说明两端拟合不能自动匹配全部专家值，需要 4.5 节的最小二乘）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.2　FGM copula 的四格概率</div>
+<p>取 $\pi_E=.60$、$\pi_T=.30$、$\psi=0$，写出四格概率并验证边际。再取 $\psi=1.0986$（$\kappa=.5$），重算四格；解释 $(1,1)$ 与 $(0,0)$ 为什么同时变大。</p>
+<details><summary>展开答案</summary>
+<div><p>$\psi=0$ 时 $\kappa=0$，四格为 $.18,.42,.12,.28$；边际 $P(E)=.18+.42=.60$，$P(T)=.18+.12=.30$。$\psi=1.0986$ 时 $\kappa=.5$，基准项 $\pi_E(1-\pi_E)\pi_T(1-\pi_T)=.6\times.4\times.3\times.7=.0504$，所以 $(1,1)=.18+.0252=.2052$，$(0,0)=.28+.0252=.3052$，$(1,0)=.42-.0252=.3948$，$(0,1)=.12-.0252=.0948$。$\kappa&gt;0$ 把质量从两个“不一致格”搬到两个“一致格”，所以 $(1,1)$ 与 $(0,0)$ 同时变大；边际不变。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.3　可接受性规则的两种说法</div>
+<p>设 $\underline{\pi}_E=.40$、$\overline{\pi}_T=.45$、$p_E=p_T=.10$。写出“疗效可接受”和“毒性可接受”的原始不等式，并改写成“不可接受”的等价形式。为什么不能把接受界值改成 .90？</p>
+<details><summary>展开答案</summary>
+<div><p>原始：$\Pr\{\pi_E&gt;.40\mid\mathcal D_n\}&gt;.10$ 与 $\Pr\{\pi_T&lt;.45\mid\mathcal D_n\}&gt;.10$。不可接受等价形式：$\Pr\{\pi_E&lt;.40\mid\mathcal D_n\}&gt;.90$ 或 $\Pr\{\pi_T&gt;.45\mid\mathcal D_n\}&gt;.90$。若把接受界值改成 .90，等于要求“有 90% 把握达标才保留”；早期只有 3–9 例时，几乎没有剂量能达到，设计会在前几队列停止。小界值的作用是“不要把可能达标的剂量过早扔掉”，不是“降低达标标准”。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.4　解目标等值线的 $r$</div>
+<p>对 $\pi_1^*=(.40,0)$、$\pi_2^*=(1,.75)$、$\pi_3^*=(.60,.30)$，解方程 $(.6667)^r+(.4)^r=1$。用二分法或试算给出 $r$ 到三位小数，并计算 $(\pi_E,\pi_T)=(.65,.25)$ 的 $\phi$。</p>
+<details><summary>展开答案</summary>
+<div><p>$r\approx1.109$（试算：$r=1.1$ 时 $.6667^{1.1}+.4^{1.1}=.640+.364=1.004$；$r=1.12$ 时 $.635+.358=.993$，故 $r\approx1.109$）。$(.65,.25)$：$(.35/.60)=.5833$，$.5833^{1.109}=.550$；$(.25/.75)=.3333$，$.3333^{1.109}=.296$；和 $.846$，$1/.846^{1.109}=.846^{.902}=.860$，$\phi=.140$。$\phi&gt;0$ 表示比目标等值线更可取；但仍需通过两条门控才能成为候选剂量。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.5　等值线过缓的后果</div>
+<p>Table 4.3 中 $\mathcal C_1$ 到 $\mathcal C_4$ 的最高剂量选中率从 53% 降到 9%。用“汇率”解释这一现象，并说明为什么 $\mathcal C_3$、$\mathcal C_4$ 被称为病态。</p>
+<details><summary>展开答案</summary>
+<div><p>等值线的陡度是“用多少毒性换多少疗效”的汇率。曲线越缓，从中间剂量升到高剂量的 $\phi$ 增量越小；后验噪声足以让算法在相邻剂量间摇摆，于是停在 $d_2$ 或 $d_3$，最高剂量选中率下降。$\mathcal C_3$、$\mathcal C_4$ 的汇率低到“高效剂量永远不划算”，设计性质很差，故称病态。解决办法不是换模型，而是校准目标点，把曲线调陡（步骤 6）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.6　$\widetilde\sigma$ 与 ESS 的方向</div>
+<p>原书 p.65 说“较大的 $\widetilde\sigma$ 给出信息性更强的先验”。这句话对吗？用 Table 4.4 的 $\widetilde\sigma$ 数值（ESS=10 时 .65–.70；ESS=.9 时 2.8–2.9；ESS=.3 时 6.5–6.9）说明正确方向。</p>
+<details><summary>展开答案</summary>
+<div><p>不对。$\widetilde\sigma$ 是超标准差；标准差越大，先验越弥散，信息越弱。ESS=10（强先验）对应 $\widetilde\sigma\approx.65$–.70；ESS=.9 对应 2.8–2.9；ESS=.3（弱先验）对应 6.5–6.9。方向是“$\widetilde\sigma$ 小 = ESS 大 = 先验强”。原书这句话应改为“较小的 $\widetilde\sigma$ 给出信息性更强的先验”。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.7　读 Table 4.1 的四类数字</div>
+<p>Table 4.1 情景 1 中，$d_3=40$ 的 trade-off 是 87、选中率 50%、治疗 21 例；$d_4=50$ 的 trade-off 是 69、选中率 14%、治疗 11 例。解释这三类数字各是什么，并说明为什么选中率不等于 trade-off 的归一化。</p>
+<details><summary>展开答案</summary>
+<div><p>trade-off 是设计内部给剂量打的可取度分数（0–100 尺度，原表如此）；选中率是该情景 1000+ 次模拟中最终选该剂量的试验比例；治疗例数是该情景下平均有多少患者在该剂量接受治疗。三者不是同一件事：trade-off 是“真值概率下的排序分”，选中率是“带后验噪声的决策频率”，治疗例数是“实际分配”。选中率也不等于 trade-off 的归一化，因为不同剂量的可接受性、后验波动、提前停止都会改变分母。情景 1 的选中率 3+20+50+14+13=100，治疗例数 7+15+21+11=54（另 6 例因提前停止未治疗）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.8　样本量选择</div>
+<p>Table 4.2 中，情景 4 的提前停止率从 $N=24$ 的 78% 升到 $N=60$ 的 95%。如果试验的主要伦理目标是“没有可用剂量时不要选错”，你会选 $N=24$ 还是 60？还需要考虑什么？</p>
+<details><summary>展开答案</summary>
+<div><p>仅从情景 4 的停止率看，$N=60$ 明显更安全（95% vs 78%）。但样本量还要考虑：情景 1–3 的正确选择率提升（35→50、45→50、78→83）、总样本量/时间/成本、入组速度、毒性暴露。原书结论是 $N\ge48$ 表现相当好；$N=36$ 或 24 时可靠性、安全性或两者大幅下降。因此不能只看一个情景；若资源允许，60 是合理选择，48 是可接受的下限。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.9　三分结局的互斥性</div>
+<p>MSC/ARDS 案例中，原文定义 E=[30 天存活且无重度输注毒性]，T=[30 天内死亡或重度输注毒性]，N=[30 天存活且伴重度输注毒性]。这三者互斥吗？若不互斥，给出一种修正方案，并说明对模型的影响。</p>
+<details><summary>展开答案</summary>
+<div><p>不互斥。N 是“存活且伴重度毒性”，而 T 包含“重度毒性”，所以 N 是 T 的子集；E、N、T 没有划分整个样本空间。修正方案之一：把 T 定义为“30 天内死亡”，N 定义为“30 天存活且伴重度毒性”；这样 E、N、T 互斥且完备。另一种：把 T 定义为“死亡或重度毒性”，N 定义为“存活、无重度毒性但未达 E 标准”（但本案例 E 已经是“存活且无重度毒性”，N 就为空）。选择哪种取决于临床想把“重度毒性但存活”算作毒性还是算作中间结局；无论哪种，都必须先让三个结局互斥，再套 CR/PO 模型。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.10　AUSC 与“同终点、不同快慢”</div>
+<p>两个剂量在 $\tau=3$ 处的毒性概率都是 .40，但高剂量用 Weibull 形状 $\alpha=0.7$、低剂量 $\alpha=1.5$。用 $S(t)=\exp\{-\lambda t^\alpha\}$、$\lambda=-\log(.6)/3^\alpha$ 计算 $A_T$，说明哪个剂量更可取。若只看 $\pi_T(3)$，会得到什么错误结论？</p>
+<details><summary>展开答案</summary>
+<div><p>低剂量 $\lambda=.0983$，$A_T=\int_0^3 S\,dt\approx2.474$；高剂量 $\lambda=.2367$，$A_T\approx2.242$。高剂量的 $A_T$ 更小，说明毒性发生更早（曲线早期下降更快），因此 $A_T/A_E$ 更小、更不可取。只看 $\pi_T(3)$ 会认为两个剂量毒性相同，从而忽略“高剂量让患者更早受苦”的差别；AUSC 能区分这一点。注意：$\alpha&lt;1$ 表示早期风险高、后期平缓；$\alpha&gt;1$ 表示早期风险低、后期升高。这里的数值来自 `chapter-04.R` 的实跑输出。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>疗效–毒性权衡设计</td>
+  <td>efficacy–toxicity trade-off design (EffTox)</td>
+  <td>本章主设计</td>
+</tr>
+<tr>
+  <td>疗效 / 应答</td>
+  <td>efficacy / response</td>
+  <td>$\pi_E$</td>
+</tr>
+<tr>
+  <td>毒性</td>
+  <td>toxicity</td>
+  <td>$\pi_T$</td>
+</tr>
+<tr>
+  <td>双变量二元结局</td>
+  <td>bivariate binary outcome</td>
+  <td>$(Y_E,Y_T)$ 四格</td>
+</tr>
+<tr>
+  <td>边际概率</td>
+  <td>marginal probability</td>
+  <td>$\pi_E,\pi_T$</td>
+</tr>
+<tr>
+  <td>联合概率</td>
+  <td>joint probability</td>
+  <td>四格概率</td>
+</tr>
+<tr>
+  <td>copula</td>
+  <td>copula</td>
+  <td>把边际拼成联合</td>
+</tr>
+<tr>
+  <td>FGM copula</td>
+  <td>Fairlie–Gumbel–Morgenstern copula</td>
+  <td>本章解析 copula</td>
+</tr>
+<tr>
+  <td>关联参数</td>
+  <td>association parameter</td>
+  <td>$\psi$ 或 $\kappa$</td>
+</tr>
+<tr>
+  <td>标准化剂量</td>
+  <td>standardized dose</td>
+  <td>中心化对数剂量</td>
+</tr>
+<tr>
+  <td>线性预测子</td>
+  <td>linear predictor</td>
+  <td>$\eta_{k,j}$</td>
+</tr>
+<tr>
+  <td>logit 链接</td>
+  <td>logit link</td>
+  <td>$\operatorname{logit}(p)=\log\{p/(1-p)\}$</td>
+</tr>
+<tr>
+  <td>可接受性</td>
+  <td>admissibility / acceptability</td>
+  <td>两条门控</td>
+</tr>
+<tr>
+  <td>可接受剂量</td>
+  <td>acceptable dose</td>
+  <td>同时通过疗效与毒性门控</td>
+</tr>
+<tr>
+  <td>疗效下界</td>
+  <td>efficacy lower limit</td>
+  <td>$\underline{\pi}_E$</td>
+</tr>
+<tr>
+  <td>毒性上界</td>
+  <td>toxicity upper limit</td>
+  <td>$\overline{\pi}_T$</td>
+</tr>
+<tr>
+  <td>概率界值</td>
+  <td>probability cutoff</td>
+  <td>$p_E,p_T$</td>
+</tr>
+<tr>
+  <td>门控</td>
+  <td>gatekeeper</td>
+  <td>可接受性规则的形象说法</td>
+</tr>
+<tr>
+  <td>权衡等值线</td>
+  <td>trade-off contour</td>
+  <td>同等可取的概率对</td>
+</tr>
+<tr>
+  <td>目标等值线</td>
+  <td>target contour</td>
+  <td>$\phi(\pi)=0$</td>
+</tr>
+<tr>
+  <td>可取度</td>
+  <td>desirability</td>
+  <td>$\phi(\pi)$</td>
+</tr>
+<tr>
+  <td>等值线族</td>
+  <td>family of contours</td>
+  <td>$\mathcal C_\delta$</td>
+</tr>
+<tr>
+  <td>理想点</td>
+  <td>ideal point</td>
+  <td>$(1,0)$</td>
+</tr>
+<tr>
+  <td>后验均值</td>
+  <td>posterior mean</td>
+  <td>$\mu_{E,j,n},\mu_{T,j,n}$</td>
+</tr>
+<tr>
+  <td>后验概率</td>
+  <td>posterior probability</td>
+  <td>门控用的 $\Pr\{\cdot\mid\mathcal D_n\}$</td>
+</tr>
+<tr>
+  <td>先验均值</td>
+  <td>prior mean</td>
+  <td>专家取值 $\mu_{k,j}^{(e)}$</td>
+</tr>
+<tr>
+  <td>超参数</td>
+  <td>hyperparameter</td>
+  <td>$\widetilde\mu,\widetilde\sigma$</td>
+</tr>
+<tr>
+  <td>超均值</td>
+  <td>hyper-mean</td>
+  <td>$\widetilde\mu_{k,\mu},\widetilde\mu_{k,\beta}$</td>
+</tr>
+<tr>
+  <td>超标准差</td>
+  <td>hyper-standard deviation</td>
+  <td>$\widetilde\sigma_{k,\mu},\widetilde\sigma_{k,\beta}$</td>
+</tr>
+<tr>
+  <td>有效样本量</td>
+  <td>effective sample size (ESS)</td>
+  <td>先验信息强度</td>
+</tr>
+<tr>
+  <td>三只小熊准则</td>
+  <td>Three Bears criterion</td>
+  <td>ESS≈.9 的折中</td>
+</tr>
+<tr>
+  <td>Nelder–Mead</td>
+  <td>Nelder–Mead algorithm</td>
+  <td>无导数优化</td>
+</tr>
+<tr>
+  <td>惩罚项</td>
+  <td>penalty term</td>
+  <td>(4.2) 后两项</td>
+</tr>
+<tr>
+  <td>运行特性</td>
+  <td>operating characteristics (OC)</td>
+  <td>正确率、样本量、停止率等</td>
+</tr>
+<tr>
+  <td>选中率</td>
+  <td>selection percentage</td>
+  <td>最终选某剂量的试验比例</td>
+</tr>
+<tr>
+  <td>提前停止</td>
+  <td>early stopping</td>
+  <td>没有可接受剂量时停止</td>
+</tr>
+<tr>
+  <td>模拟情景</td>
+  <td>simulation scenario</td>
+  <td>假定真值组合</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>sensitivity analysis</td>
+  <td>换等值线/ESS 看结果</td>
+</tr>
+<tr>
+  <td>三分结局</td>
+  <td>trinary outcome</td>
+  <td>E/N/T</td>
+</tr>
+<tr>
+  <td>续比模型</td>
+  <td>continuation ratio (CR) model</td>
+  <td>四参数</td>
+</tr>
+<tr>
+  <td>比例优势模型</td>
+  <td>proportional odds (PO) model</td>
+  <td>三参数</td>
+</tr>
+<tr>
+  <td>互斥</td>
+  <td>disjoint</td>
+  <td>E、N、T 不重叠</td>
+</tr>
+<tr>
+  <td>三角可行域</td>
+  <td>triangular region</td>
+  <td>$\pi_E+\pi_T\le1$</td>
+</tr>
+<tr>
+  <td>混合治愈率模型</td>
+  <td>mixture cure rate model</td>
+  <td>易感/非易感</td>
+</tr>
+<tr>
+  <td>易感</td>
+  <td>susceptible</td>
+  <td>可能响应</td>
+</tr>
+<tr>
+  <td>非易感</td>
+  <td>non-susceptible</td>
+  <td>永不响应</td>
+</tr>
+<tr>
+  <td>非正常生存分布</td>
+  <td>improper survival distribution</td>
+  <td>极限 $1-\omega&gt;0$</td>
+</tr>
+<tr>
+  <td>Weibull 分布</td>
+  <td>Weibull distribution</td>
+  <td>尺度 $\lambda$、形状 $\alpha$</td>
+</tr>
+<tr>
+  <td>比例风险</td>
+  <td>proportional hazards</td>
+  <td>$e^{\beta x}$</td>
+</tr>
+<tr>
+  <td>Clayton copula</td>
+  <td>Clayton copula</td>
+  <td>事件时间联合</td>
+</tr>
+<tr>
+  <td>Kendall $\tau$</td>
+  <td>Kendall's tau</td>
+  <td>与 $\phi$ 关联</td>
+</tr>
+<tr>
+  <td>事件时间结局</td>
+  <td>time-to-event (TTE) outcome</td>
+  <td>本章第二单元</td>
+</tr>
+<tr>
+  <td>右删失</td>
+  <td>right censoring</td>
+  <td>事件尚未观察</td>
+</tr>
+<tr>
+  <td>随访期</td>
+  <td>follow-up time</td>
+  <td>$\tau$</td>
+</tr>
+<tr>
+  <td>生存曲线下面积</td>
+  <td>area under the survival curve (AUSC)</td>
+  <td>$A_T,A_E$</td>
+</tr>
+<tr>
+  <td>启动阶段</td>
+  <td>start-up phase</td>
+  <td>前几个队列固定规则</td>
+</tr>
+<tr>
+  <td>递增界值</td>
+  <td>escalation cutoff</td>
+  <td>$p_T^\dagger$</td>
+</tr>
+<tr>
+  <td>剂量分配</td>
+  <td>dose allocation</td>
+  <td>每队列接受的剂量</td>
+</tr>
+<tr>
+  <td>吉布斯抽样</td>
+  <td>Gibbs sampler</td>
+  <td>后验计算</td>
+</tr>
+<tr>
+  <td>自适应拒绝 Metropolis 抽样</td>
+  <td>adaptive rejection Metropolis sampling (ARMS)</td>
+  <td>原书 MCMC 组件</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 trade-off 分数当成概率。</strong> Table 4.1 的 63、71、87 是程序内部可取度分数，不是疗效/毒性概率，也不是选中率。</li>
+<li><strong>只看 $\phi$ 排序，不看门控。</strong> 一个 $\phi$ 很高的剂量可能毒性 .70，早已被 $\overline{\pi}_T$ 踢出；必须在可接受集内排序。</li>
+<li><strong>用真值概率代替后验均值。</strong> 试验中决策用的是 $\mu_{E,j,n},\mu_{T,j,n}$，不是未知真值；Table 4.1 的“真值”只用于模拟生成数据。</li>
+<li><strong>把接受界值设成 .90。</strong> 这会让早期试验几乎必然停止；接受规则用 .05–.20，拒绝规则才用 .80–.95。</li>
+<li><strong>把 $\pi_E$ 与 $\pi_T$ 的轴画反。</strong> 等值线图的横轴是疗效、纵轴是毒性；理想点在右下 $(1,0)$，不是右上。</li>
+<li><strong>把目标等值线三对点的顺序乱套。</strong> 按 (4.1)，$\pi_1=(\pi_{1E},0)$、$\pi_2=(1,\pi_{2T})$、$\pi_3$ 是内部点；原书/Table 4.3 的数值列表把 $\pi_2,\pi_3$ 顺序写反，必须先重排。</li>
+<li><strong>认为 $\widetilde\sigma$ 越大越有信息。</strong> 方向相反：$\widetilde\sigma$ 小 = 先验强；Table 4.4 的数值是证据。</li>
+<li><strong>把 ESS 当可加量。</strong> 边际 ESS 不能相加；联合先验的 ESS 不是各边际 ESS 之和。</li>
+<li><strong>直接让专家给 $\widetilde\sigma$。</strong> 方差没有临床直观含义；应先定 ESS 目标，再校准 $\widetilde\sigma$。</li>
+<li><strong>把目标等值线画得太缓。</strong> 设计会卡在中间剂量，正确选择率低；必须在“低毒性、疗效随剂量大幅增加”的情景中校准陡度。</li>
+<li><strong>忽略样本量。</strong> $N=18$–24 只适合 $J=3$–4，且可靠性有限；$N$ 太小会让情景 4 的停止率大幅下降。</li>
+<li><strong>在三分结局里让 E/N/T 重叠。</strong> MSC 案例原文的 T 与 N 就重叠；套 CR 模型前必须先修定义。</li>
+<li><strong>在条件概率不随剂量增加时硬用 CR 模型。</strong> 原书明确说这种情况应换模型，否则模拟会出现病态行为。</li>
+<li><strong>把 AUSC 比值当成概率。</strong> 它是面积之比，可以大于 1；只用于排序，不是 $\pi$。</li>
+<li><strong>在 TTE 设计里全局取 $A_T/A_E$ 最大。</strong> 必须先过可接受性门控；情景 1、2 的原始最大剂量都因毒性过高被排除。</li>
+<li><strong>忽略非易感者。</strong> 疗效 AUSC 的分母含 $(1-\omega)\tau$ 平台；把所有人都当易感会低估 $A_E$、高估疗效。</li>
+<li><strong>把删失当缺失。</strong> 右删失提供“到当前时刻仍未发生”的信息，不是“没有信息”；似然 $L_2$–$L_4$ 正是在处理这种信息。</li>
+<li><strong>强行让表格行和等于 100。</strong> Table 4.3、4.4 的四舍五入可给 99/101；Table 4.5 情景 1 原表只有 91；Table 4.6 无 None 列，行和小于 100。照录并标疑点，不要改数。</li>
+<li><strong>把 Table 4.1 的 trade-off 列当作 (4.1) 的输出。</strong> 两者排序不一致；教程只采用定性排序，不冒充精确复现。</li>
+<li><strong>把 Figure 4.6 的事件时点当成受试者级数据。</strong> 原书没有公开受试者级数据；教程重画的是教学示意。</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>p.65 的超标准差方向写反。</strong> 原文说“较大的 $\widetilde\sigma_{k,\mu}$ 与 $\widetilde\sigma_{k,\beta}$ 给出信息性更强的先验”；正确应为“较小的 $\widetilde\sigma$ 给出更强的先验”。p.74 的数值（ESS=10→$\widetilde\sigma=.65$–.70；ESS=.9→2.8–2.9；ESS=.3→6.5–6.9）与此一致。本讲按正确方向讲解，并在图 4.3、练习 4.6 验证。</li>
+<li><strong>p.69 与 Table 4.3 的三对目标点顺序与定义不符。</strong> 正文写 $\pi_1^*=(.40,0)$、$\pi_2^*=(.60,.30)$、$\pi_3^*=(1,.75)$，但 (4.1) 的定义要求 $\pi_2^*=(1,\pi_{2,T}^*)$、$\pi_3^*$ 为内部点。按定义应重排为 $(.40,0)$、$(1,.75)$、$(.60,.30)$；C2–C4 同理。本讲全部按重排后的顺序计算。</li>
+<li><strong>p.69 的 $p_{L,T}=p_{L,T}$ 重复。</strong> 原文“with acceptability cut-offs probability $p_{L,T}=p_{L,T}=.10$”应为 $p_E=p_T=.10$（或 $p_{L,E}=p_{L,T}$）。本讲按 $p_E=p_T=.10$ 讲解。</li>
+<li><strong>式 (4.2) 的下标与 (4.5h)/(4.5i) 的记号不一致。</strong> (4.2) 印 $\mathrm{ESS}_{\text{target},j}$，应为 $\mathrm{ESS}_{\text{target},k}$；(4.5h) 印 $x_k^2$，应为 $x_j^2$；步骤 2 用 $K$ 表示剂量数，正文其余处用 $J$。本讲统一为 $J$ 与 $k$ 的结局下标。</li>
+<li><strong>式 (4.3) 的 logit 方向写反。</strong> 原书印 $\eta_T=\operatorname{logit}^{-1}\{\pi_T\}$、$\eta_E=\operatorname{logit}^{-1}\{P(\cdots)\}$；但 (4.4) 用 $e^{\eta_T}$ 表示 odds，说明 $\eta$ 应是 $\operatorname{logit}\{\pi\}$，不是 $\operatorname{logit}^{-1}\{\pi\}$。本讲按 $\eta=\operatorname{logit}\{\pi\}$ 讲解。</li>
+<li><strong>p.77–78 的 MSC/ARDS 三分结局不互斥。</strong> T 包含“重度输注毒性”，N 又是“存活但伴重度输注毒性”，故 $N\subset T$，不满足 E/N/T 划分。本讲照录定义并标注；实际设计必须先改定义（见练习 4.9）。</li>
+<li><strong>p.78 的三对目标点无法代入 (4.1)。</strong> $(.50,0),(.53,.25),(.39,.61)$ 中没有 $\pi_E=1$ 的点，第三对 $\pi_E+\pi_T=1.00$ 落在三角边界；Figure 4.3 的标记点约为 $(.25,0),(.35,.20),(.54,.45)$，与正文数值不一致。本讲不声称精确复现 Figure 4.3，只作定性示意。</li>
+<li><strong>p.82 的易感概率记号混用。</strong> 参数向量写 $\theta=(\beta_T,\alpha_T,\lambda_T,\beta_E,\alpha_E,\lambda_E,\pi,\phi)$，正文与 (4.9) 又用 $\omega$；p.83 的“When $\pi=1$ and $\tau\to\infty$”应为 $\omega=1$。本讲统一用 $\omega$。</li>
+<li><strong>p.82 的 $\Gamma(a,b)$ 是下不完全 gamma。</strong> 原书定义 $\Gamma(a,b)=\int_0^b e^{-z}z^{a-1}dz$，这是下不完全 gamma 的积分；标准记号常用 $\gamma(a,b)$ 表示下不完全、$\Gamma(a,b)$ 表示上不完全。按原书定义，(4.9) 正确；引用时需说明口径。</li>
+<li><strong>Table 4.5 情景 1 的选中率和为 91。</strong> 原表印 88、2、0、1（None），合计 91，缺 9 个百分点；其余情景行和为 100。教程照录并标疑点，不擅自把 None 改成 10 或把 $d_1$ 改成 97。</li>
+<li><strong>Table 4.1 的 trade-off 分数不能由 (4.1) 逐点复现。</strong> 按 C1 目标点与四个真值概率复算，$\phi$ 的排序与表中 63、71、87、69 的排序不同；原表分数很可能是 EffTox 程序内部 0–100 尺度，而非 (4.1) 的原始输出。本讲只使用其定性排序与选中率，<code>chapter-04.R</code> 打印了差异。</li>
+<li><strong>p.61 的四格取值排版小错。</strong> 原文“$(1,1),(1,0),(0,1),(0,0.)$”多一个小数点；不影响含义。p.68/67 的 $K/J$ 混用同第 4 条。</li>
+</ol>
+<blockquote>
+<p>说明：以上问题不影响本章主线（模型 → 门控 → 等值线 → 序贯决策）。不能精确复现的是个别表格分数、目标点与三分案例的定义；教程保留原书数值时，均标注“原书报告”或“不可按文中参数精确复现”。</p>
+</blockquote>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 EffTox 的三个基本构件，并各用一句话解释</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出标准化剂量 $x_j$、$\eta_{E,j}$、$\eta_{T,j}$ 与 $\pi_{k,j}$ 的公式</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 FGM copula 的四格概率，并验证边际与总和</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 $\psi$ 与 $\kappa$ 的对应关系，以及 $\kappa&gt;0$ 时四格怎样变化</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出两条可接受性规则及其等价“不可接受”形式</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么接受界值取 .05–.20，而不是 .90</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能由三对目标点写出 $\phi(\pi)$，并用二分法解 $r$</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 $\phi&gt;0$、$\phi=0$、$\phi&lt;0$ 各表示什么</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释目标等值线太缓时设计为什么卡在中间剂量</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 4.5 节的先验校准：哪些参数固定、哪些由专家均值/ESS 校准</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出目标函数 (4.2) 的三项，并说明每一惩罚项的作用</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 $\widetilde\sigma$ 与 ESS 的正确方向（$\widetilde\sigma$ 小 = 先验强）</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 ESS 目标为什么取 .3–1.5、为什么推荐 .9</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能按 4.6 节八步说出构造 EffTox 设计的流程</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能读懂 Table 4.1 的四类数字（真值、trade-off、选中率、治疗例数）</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 Table 4.2 中 $N$ 对正确决策概率的影响</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 Table 4.3 的 $\mathcal C_1$–$\mathcal C_4$ 为什么越来越病态</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能读懂 Table 4.4 的 ESS=10/.9/.3 的行为差异</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出三分结局的 CR 模型 (4.4)，并说明 $\eta_E$ 的条件概率解释</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 Thall–Russell 的六条实施规则</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 MSC/ARDS 案例的三处问题（互斥、目标点、条件概率边界）</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 TTE 的 Weibull 毒性生存、混合治愈率疗效生存与 Clayton copula</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 $L_1$–$L_4$ 各对应哪种观察/删失组合</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 AUSC 比值 (4.9)，并解释“毒性晚、疗效快 → 比值高”</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 TTE 启动规则与 AUSC 主算法的三步</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能读懂 Table 4.6 的三行风险形状与目标剂量</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 Figure 4.6 的剂量分配为什么不是单调递增</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出本章至少五条“不可精确复现”的数值/定义，并说明原因</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用自己的话把本章压成“模型 → 门控 → 等值线 → 决策”四步</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="05-late-onset-outcomes.html">第 5 章　含迟发性结局的设计</a> —— 本章把结局当作“已完全观察”的二元/三分/事件时间；下一讲处理更现实的情况：毒性或疗效要等到几周甚至几个月后才出现，而患者已经入组。第 5 章会把本章的 TTE 思路推广为一般的“迟发结局 → 缺失数据 → 填补 → 决策”框架。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="03-establishing-priors.html"><span>上一章</span>3 · 设定先验</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>5 · 迟发结局（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Ying Yuan、Hoang Q. Nguyen、Peter F. Thall，
+      <em>Bayesian Designs for Phase I–II Clinical Trials</em>（Chapman &amp; Hall/CRC Biostatistics Series，2016）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是实验性治疗方案首次用于人体时的贝叶斯 Ⅰ–Ⅱ 期设计：
+      在小型、相继入组的队列中，同时利用疗效与毒性做序贯自适应决策。教程把<strong>作者的建模与决策逻辑、
+      教学补充推导、以及未安装 R 包的自写实现</strong>分开标注；模拟数据除注明外均为教学构造，
+      不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+R 4.6.0 survival 3.8.6 quantreg 6.1 
+Aalen: self-written event-wise least squares; timereg is not used
+  time           dB0         dBx         B0           Bx      SE_Bx
+1    2 0.0000000e+00  0.25000000 0.00000000  0.250000000 0.25000000
+2    4 3.3333333e-01 -0.33333333 0.33333333 -0.083333333 0.41666667
+3    5 1.1102230e-17  0.33333333 0.33333333  0.250000000 0.53359369
+4    7 5.0000000e-01 -0.50000000 0.83333333 -0.250000000 0.73124703
+5    8 0.0000000e+00  1.00000000 0.83333333  0.750000000 1.23883906
+GI change point: late slope -8e-04 cumulative zero 1004.0625 days
+Simulation: n= 360 events= 232 censoring= 0.35555556 
+Weibull AFT coefficients (plus convention):
+(Intercept)           x           z 
+ 1.40740220  0.52425871 -0.31121588 
+scale= 0.73471594 shape= 1.3610702 
+Time ratios:
+         x          z 
+1.68920619 0.73255571 
+Equivalent Weibull PH coefficients:
+          x           z 
+-0.71355292  0.42358667 
+Peng-Huang censored quantile coefficients: tau=.25,.5
+              tau= 0.25   tau= 0.50
+(Intercept)  0.60328221  1.08661282
+x            0.36267366  0.65763667
+z           -0.22109525 -0.28148294
+Original published dialysis transformations (not a refit):
+ Gehan_FISH Gehan_AGE10    avg_FISH 
+ 1.49481133  0.73344696  1.38680148 

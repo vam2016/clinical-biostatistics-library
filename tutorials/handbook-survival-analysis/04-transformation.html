@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章　变换模型 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">I · 右删失数据的回归模型 · 第 04 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#4-1-引言-把模型放到同一条线上">4.1 引言：把模型放到同一条线上</a><a class="toc-l2" href="#4-2-数据-模型与似然">4.2 数据、模型与似然</a><a class="toc-l3" href="#4-2-1-计数过程的变换模型">4.2.1 计数过程的变换模型</a><a class="toc-l3" href="#4-2-2-相依失效时间的随机效应模型">4.2.2 相依失效时间的随机效应模型</a><a class="toc-l3" href="#4-2-3-纵向测量与失效时间的联合模型">4.2.3 纵向测量与失效时间的联合模型</a><a class="toc-l2" href="#4-3-估计-未知函数变成事件时点的跳跃">4.3 估计：未知函数变成事件时点的跳跃</a><a class="toc-l3" href="#npmle-的有限表示">NPMLE 的有限表示</a><a class="toc-l3" href="#直接优化与-em">直接优化与 EM</a><a class="toc-l3" href="#laplace-表示-何时能引入一个额外脆弱性">Laplace 表示：何时能引入一个额外脆弱性</a><a class="toc-l2" href="#4-4-渐近性质与不确定性">4.4 渐近性质与不确定性</a><a class="toc-l3" href="#一致性-过程极限和效率">一致性、过程极限和效率</a><a class="toc-l3" href="#整体信息矩阵-schur-补与预测方差">整体信息矩阵、Schur 补与预测方差</a><a class="toc-l3" href="#轮廓似然-每次固定目标参数都重新估计基线">轮廓似然：每次固定目标参数都重新估计基线</a><a class="toc-l2" href="#4-5-原书三个案例">4.5 原书三个案例</a><a class="toc-l3" href="#4-5-1-肺癌-选择变换后再解释效应">4.5.1 肺癌：选择变换后再解释效应</a><a class="toc-l3" href="#4-5-2-结肠癌-联合终点与事件史条件预测">4.5.2 结肠癌：联合终点与事件史条件预测</a><a class="toc-l3" href="#4-5-3-hiv-纵向改善与下降速度不是同一参数">4.5.3 HIV：纵向改善与下降速度不是同一参数</a><a class="toc-l2" href="#4-6-讨论与适用边界">4.6 讨论与适用边界</a><a class="toc-l2" href="#案例-八人数据上检查-ph-特例与-po-拟合">案例：八人数据上检查 PH 特例与 PO 拟合</a><a class="toc-l2" href="#练习与答案">练习与答案</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#对照阅读与依据">对照阅读与依据</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">I · 右删失数据的回归模型</div>
+      <h1>第 4 章　变换模型</h1>
+      <p class="subtitle">从累计风险变换到共享随机效应、联合似然与动态预测。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>本章遵循原书 4.1–4.6，从单事件模型到相关事件及纵向联合模型。读完应能：</p>
+<ol>
+<li>由线性变换表示推导 PH 与比例优势模型。</li>
+<li>分清 $\Lambda$、变换后的累计风险 $G(\Lambda e^\eta)$ 与瞬时风险。</li>
+<li>推导对数、Box–Cox 两类变换的生存函数和效应尺度。</li>
+<li>为单事件、重复事件及成簇数据写出风险过程与似然。</li>
+<li>解释共享随机效应为何连接多个终点或纵向测量与退出。</li>
+<li>用非负基线跳跃构造 NPMLE，并说明与 Cox/Breslow 的联系。</li>
+<li>说明直接优化、EM、Laplace 表示与递推的不同作用。</li>
+<li>区分固定基线和估计基线时的方差，正确使用轮廓似然。</li>
+<li>解读肺癌、结肠癌与 HIV 历史案例，识别原书表达中的推断边界。</li>
+<li>根据事件史更新动态预测，并说明联合模型依赖的不可验证假设。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>需掌握 <a href="01-cox.html">第 1 章</a> 的 Cox、Breslow、计数过程似然；<a href="03-alternatives.html">第 3 章</a> 的 AFT、条件/边际效应及脆弱性。$\eta=z^\top\beta$，$U=\min(T,C)$、$\delta=I(T\le C)$。</p>
+<p><strong>短补充</strong>：若 $H_T(t)=-\log S(t)$，连续风险为 $h(t)=H_T'(t)$。单调可微函数 $G$ 的链式求导是 $dG(A(t))/dt=G'(A(t))A'(t)$。随机效应似然先对同一个人/簇的条件贡献相乘，再对共享效应积分；「先各自积分再相乘」会丢掉相关性。</p>
+<p>本讲用 $H_T$ 记真正的累计风险，以免与原书同用 $\Lambda$ 的不同对象混淆。原书病例为结果转述，模拟、图表与代数说明均明确标为教学补充。</p>
+<hr />
+<h2 id="4-1-引言-把模型放到同一条线上">4.1 引言：把模型放到同一条线上</h2>
+<p>原书式 (4.1) 的线性变换模型是：</p>
+<div class="formula">$$
+H(T)=-z^\top\beta+\epsilon,\tag{4.1}
+$$</div>
+<p>$H$ 未知且严格递增，误差分布已知。于是 $P(T&gt;t\mid z)=P\{\epsilon&gt;H(t)+\eta\}$。若误差生存为 $\exp(-e^u)$，令 $\Lambda(t)=e^{H(t)}$，得到 $S(t\mid z)=\exp\{-\Lambda(t)e^\eta\}$，即 PH。若误差为标准 logistic，则：</p>
+<div class="formula">$$
+S(t\mid z)=\frac1{1+\Lambda(t)e^\eta},\qquad
+\frac{1-S(t\mid z)}{S(t\mid z)}=\Lambda(t)e^\eta.
+$$</div>
+<p>后式是<strong>累计失效优势比</strong>恒定的比例优势（PO）模型。这里的 odds 为 $F/S$；若用生存优势 $S/F$，比值则是 $e^{-\eta}$。不先说方向就报「OR」容易颠倒。</p>
+<p>$H$ 的位置与截距不能任意同时识别，因此半参数回归通常不再另给与基线完全混淆的自由截距。AFT 对 $\log T$ 的线性位置结构比「某个未知单调 $H(T)$ 线性」更具体。经典线性变换表示主要适合单事件和固定协变量；本章采用强度过程推广，才能处理时变协变量与重复事件。</p>
+<h2 id="4-2-数据-模型与似然">4.2 数据、模型与似然</h2>
+<h3 id="4-2-1-计数过程的变换模型">4.2.1 计数过程的变换模型</h3>
+<h4 id="累计输入与变换后的累计强度">累计输入与变换后的累计强度</h4>
+<p>定义潜在计数过程 $N_i^*(t)$、事件风险示性 $R_i^*(t)$，模型为：</p>
+<div class="formula">$$
+A_i^*(t)=\int_0^tR_i^*(s)e^{\beta^\top Z_i(s)}d\Lambda(s),\qquad
+\mathcal H_i^*(t)=G\{A_i^*(t)\}.\tag{4.2}
+$$</div>
+<p>$G$ 为指定的增函数、$G(0)=0$，$\Lambda$ 为未知递增输入函数。单次事件时 $R_i^*=I(T_i\ge t)$，重复事件可取 1；死亡终止重复事件时不能仍无条件取 1。时变协变量应采用时点前已知、可预测的信息，不能把未来检测值回填到过去。</p>
+<p>无随机效应、固定协变量的单事件模型尤其清楚：</p>
+<div class="formula">$$
+H_T(t\mid z)=G\{\Lambda(t)e^\eta\},\quad
+S(t\mid z)=e^{-G\{\Lambda(t)e^\eta\}},\quad
+h(t\mid z)=\lambda(t)e^\eta G'\{\Lambda(t)e^\eta\}.
+$$</div>
+<p>其中 $\lambda=\Lambda'$。<strong>只有 $G(x)=x$ 时，$\Lambda$ 就等于 $z=0$ 的累计风险</strong>。其他情况下基线累计风险是 $G\{\Lambda(t)\}$，输入 $\Lambda$ 不宜直接称 Cox 式基线风险而不加说明。</p>
+<p>时变协变量时先对 $e^{\eta(s)}d\Lambda(s)$ 积分再变换；一般不等于 $G\{e^{\eta(t)}\Lambda(t)\}$。$G'$ 因子是累计尺度到瞬时尺度的桥梁，漏掉后就会把模型误写回 PH。</p>
+<h4 id="两类变换以及参数极限">两类变换以及参数极限</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>变换族</th>
+  <th>$G(x)$</th>
+  <th>$G'(x)$</th>
+  <th>特例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Box–Cox</td>
+  <td>$\{(1+x)^\rho-1\}/\rho$</td>
+  <td>$(1+x)^{\rho-1}$</td>
+  <td>$\rho=1$ 为 PH；$\rho\to0$ 为 PO</td>
+</tr>
+<tr>
+  <td>对数</td>
+  <td>$\log(1+rx)/r$</td>
+  <td>$1/(1+rx)$</td>
+  <td>$r\to0$ 为 PH；$r=1$ 为 PO</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书考虑非负 $\rho,r$，零处用连续极限，计算时用 <code>log1p</code>、<code>expm1</code> 避免消减误差。对数族：</p>
+<div class="formula">$$
+S(t\mid z)=\{1+r\Lambda(t)e^\eta\}^{-1/r},
+\quad HR(t;z,0)=e^\eta\frac{1+r\Lambda(t)}{1+r\Lambda(t)e^\eta}.
+$$</div>
+<p>对 $e^\eta&gt;1$，起初 HR 接近 $e^\eta$，当 $r&gt;0$ 且 $\Lambda(t)\to\infty$ 时趋于 1；若随访短或累计输入有界，不应说观察期末必然等于 1。$r=1$ 时比例的是失效 odds，不是瞬时风险。Box–Cox 族则有：</p>
+<div class="formula">$$
+HR(t)=e^\eta\left\{\frac{1+\Lambda(t)e^\eta}{1+\Lambda(t)}\right\}^{\rho-1}.
+$$</div>
+<p>当输入趋于无穷时，HR 趋于 $e^{\rho\eta}$。因此 $\rho&gt;1$ 可放大、$0\le\rho&lt;1$ 可削弱起初的风险对比。</p>
+<p>原书图 4.1 画的是 <strong>累计强度比</strong> $G(\Lambda e^\eta)/G(\Lambda)$，不是 HR。例如 PO、$e^\eta=2$、$\Lambda=1$：累计风险比 $\log3/\log2=1.58496$，HR=$4/3$，失效 OR=2，三者不同。</p>
+<p><div class="viz" id="c4-family" data-viz><div class="viz-head"><p class="viz-title">交互 4.1 · 同一个模型，累计比、HR 与 OR 不相同</p><p class="viz-sub">对数变换族的教学计算，固定 e^η=2。蓝实线为 HR，橙虚线为累计风险比；横轴是累计输入 Λ，不是实际时间。r=0 为 PH，r=1 为 PO。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c4-r">变换参数 r <output id="c4-r-out">1.00</output></label><input id="c4-r" type="range" min="0" max="2" step="0.05" value="1"></div></div><div id="c4-family-plot"></div><div class="viz-readout" id="c4-family-readout" aria-live="polite"></div></div></div>
+</p>
+<h4 id="删失-进入风险集与完整似然">删失、进入风险集与完整似然</h4>
+<p>令 $R_i=I(C_i\ge t)R_i^*(t)$、$N_i=N_i^*(t\wedge C_i)$。观测强度在相应模型历史下为 $\mu_i(t)=R_i(t)e^{\eta_i(t)}\lambda(t)G'\{A_i(t)\}$，其中 $A_i$ 按该人的观察/风险过程积分。原书式 (4.3) 可写：</p>
+<div class="formula">$$
+L\propto\prod_i\left[\prod_t\mu_i(t)^{dN_i(t)}\right]
+\exp\left\{-\int_0^\tau\mu_i(t)dt\right\}.
+$$</div>
+<p>无截断单事件时简化为：</p>
+<div class="formula">$$
+L_i=\{e^{\eta_i}\lambda(U_i)G'(A_i(U_i))\}^{\delta_i}
+\exp\{-G(A_i(U_i))\}.
+$$</div>
+<p>事件贡献「密度」，右删失贡献「生存」；独立删失并且删失机制的参数可忽略时，才可舍去删失分布的因子。左截断时仅在进入后的区间风险中，传统单事件分布似然还需以活到进入时刻为条件。必须说清模型是从日历/疾病起点定义，还是在观察进入条件下定义；非线性 $G$ 下直接把累计输入时钟清零，会改变模型。</p>
+<h3 id="4-2-2-相依失效时间的随机效应模型">4.2.2 相依失效时间的随机效应模型</h3>
+<p>用 $i$ 标人或簇、$k$ 标事件类型、$l$ 标簇内成员，令：</p>
+<div class="formula">$$
+A_{ikl}(t;b_i)=\int_0^tR_{ikl}^*(s)
+\exp\{\beta_k^\top Z_{ikl}(s)+b_i^\top\widetilde Z_{ikl}(s)\}d\Lambda_k(s),
+\quad\mathcal H_{ikl}(t;b_i)=G_k\{A_{ikl}(t;b_i)\}.\tag{4.4}
+$$</div>
+<p>原书通式以统一向量记回归参数；这里允许将其中对应事件类型的分量记为 $\beta_k$，便于读结肠癌例子。$K=1$ 且每人一个过程可表重复事件；多个 $k$ 表不同类型；簇有多个 $l$ 表成员间相依。</p>
+<p>共享随机截距或斜率让同一人的多个过程相关。作者倾向使用多元正态随机效应，便于灵活协方差与数值计算，这是<strong>作者的建模选择</strong>，不是说 Gamma 脆弱性无效或正态假设可免诊断。$b$ 可正可负，但放在指数内的 $e^b$ 始终正。</p>
+<p>给定 $b_i$ 的各过程贡献为 $L_{ikl}(b_i)$，观测似然为：</p>
+<div class="formula">$$
+L=\prod_i\int\left\{\prod_{k,l}L_{ikl}(b)\right\}f(b;\gamma)db.\tag{4.5}
+$$</div>
+<p>条件强度含 $G_k'(A_{ikl})$。无论原式排版是否醒目，链式求导都要求该导数项。积分不能分别对每个终点做，否则共同 $b_i$ 被拆成相互独立的新效应。</p>
+<p>条件于 $b$ 的 $e^{\beta_k}$，在 $G_k=x$ 时是条件 HR；非 PH 变换下仍需 $G_k'$ 才得到 HR。把 $b$ 积掉后，边际效应通常再度变化；随机效应为零时的预测也不是总体平均预测。</p>
+<h3 id="4-2-3-纵向测量与失效时间的联合模型">4.2.3 纵向测量与失效时间的联合模型</h3>
+<p>纵向部分给定 $b_i$ 后采用 GLMM：</p>
+<div class="formula">$$
+g\{E(Y_{ij}\mid X_{ij},b_i)\}=\alpha^\top X_{ij}+b_i^\top\widetilde X_{ij}.\tag{4.6}
+$$</div>
+<p>事件过程的线性预测含同一随机效应的关联参数：$\beta^\top Z_i(s)+(\psi\circ b_i)^\top\widetilde Z_i(s)$，再进入累计输入和 $G$。$\psi$ 把某个纵向潜在倾向和事件风险联系起来。</p>
+<p>在给定协变量与共享随机效应后，纵向测量与事件条件独立，似然为：</p>
+<div class="formula">$$
+L=\prod_i\int L_{event,i}(b)
+\prod_jf_Y(y_{ij}\mid X_{ij},b)f(b;\gamma)db.\tag{4.7}
+$$</div>
+<p>纵向子模型、事件子模型及共享分布缺一不可。将估计的随机截距当成无误差协变量直接放进第二步 Cox，会忽略其估计误差及联合选择机制，不是上述联合似然。</p>
+<p>如果较差的潜在指标使人更容易退出，剩下的观测人群会改变，单独分析已观察到的纵向记录可能偏倚。联合模型通过共享结构补充依赖，但信息性退出并非被无条件「解决」：关联形式、随机效应分布、退出与测量机制仍依赖假设。测量时间若由健康状况驱动，也可能需要额外建模。死亡后纵向指标可能没有定义，不能自动当成可随意补出的缺失测量。</p>
+<h2 id="4-3-估计-未知函数变成事件时点的跳跃">4.3 估计：未知函数变成事件时点的跳跃</h2>
+<h3 id="npmle-的有限表示">NPMLE 的有限表示</h3>
+<p>将未知 $\Lambda_k$ 取为事件时点右连续的阶梯函数，跳跃 $a_{kj}\ge0$，以跳跃替代连续密度的基线因子。优化对象包括有限维参数 $\theta$ 和所有跳跃；不先指定 Weibull 或其他有限维基线，所以称非参数极大似然，而回归部分仍是参数化的。</p>
+<p><strong>教学式</strong>：固定协变量、无并列单事件、对数族时，$A_i=e^{\eta_i}\sum_{t_j\le U_i}a_j$，事件 $i$ 在 $t_{j(i)}$，对数似然为：</p>
+<div class="formula">$$
+\ell=\sum_i\delta_i\{\log a_{j(i)}+\eta_i-\log(1+rA_i)\}
+-\sum_iG_r(A_i).
+$$</div>
+<p>这里遵循原书连续时间似然的基线跳跃替换约定，并非把每个跳跃当有限区间的事件概率。真为分组/区间删失数据时，贡献应是生存概率差，不能照搬该目标。</p>
+<p>当 $r=0$，给定 $\beta$，$\widehat a_j=d_j/\sum_{i\in R(t_j)}e^{\eta_i}$；将其代回恰得到 Cox 部分似然中关于 $\beta$ 的部分，加上不依赖 $\beta$ 的常数。这解释了本框架与最大部分似然、Breslow 的一致性。一般 $G$ 下，跳跃通过 $A_i$ 相互耦合，不能继续套同一个 Breslow 更新。</p>
+<h3 id="直接优化与-em">直接优化与 EM</h3>
+<p>正跳跃可写 $a_j=e^{q_j}$，协方差矩阵用 Cholesky 参数化。直接优化适合中小型问题；作者介绍 Newton、拟 Newton、信赖域等方法。实际需检查目标、梯度、多个初值、一阶条件及 Hessian，而不只是看程序返回一个数字。正值指数参数化也可能使接近零的跳跃导致数值平坦。</p>
+<p>EM 把随机效应视为未观察量：E 步求 $b_i\mid O_i$ 下完整对数似然的期望，M 步更新回归、基线与方差参数。积分可用求积或 Monte Carlo 等方式，近似精度本身也需检查。对于 PH 加随机效应，M 步有加权 Cox/Breslow 式的便利结构；一般变换不应假设完全相同的闭式更新。</p>
+<h3 id="laplace-表示-何时能引入一个额外脆弱性">Laplace 表示：何时能引入一个额外脆弱性</h3>
+<p>若存在非负 $\xi$ 使：</p>
+<div class="formula">$$
+e^{-G(a)}=E(e^{-a\xi}),
+$$</div>
+<p>则边际变换生存可表示为条件 PH 模型的混合。对数族 $r&gt;0$ 对应 $\xi\sim Ga(1/r,1/r)$，均值 1、方差 $r$；这既连接第 2 章的 Gamma 积分，也解释边际 HR 趋于 1 的选择效应。为计算而引入的潜变量不一定对应真实生物脆弱性，不能自动作机制解释。</p>
+<p><strong>条件补充</strong>：上述表示要求 $e^{-G(a)}$ 是非负分布的 Laplace 变换，即适当的完全单调性，不能为任意增函数都断言存在这样的 $\xi$。例如 $\rho&gt;1$ 的 Box–Cox 变换未必具有该表示。因此「直接优化适用」与「可用此混合 EM」不是同一适用范围。</p>
+<p>作者还介绍前向/后向递推，将全部基线跳跃的方程缩减为有限参数加一个跳跃的方程。其优势在于利用方程结构，降低维数；本讲案例实现直接优化作为可检查的教学版，未声称复写原作者全部高效递推程序。</p>
+<h2 id="4-4-渐近性质与不确定性">4.4 渐近性质与不确定性</h2>
+<h3 id="一致性-过程极限和效率">一致性、过程极限和效率</h3>
+<p>在正确模型、可识别性、足够风险集信息、适当独立删失及其他正则性条件下，原书给出 $\widehat\theta$ 强相合、$\widehat\Lambda$ 一致收敛，并有：</p>
+<div class="formula">$$
+\sqrt n\{\widehat\theta-\theta_0,\widehat\Lambda-\Lambda_0\}
+\Rightarrow\text{零均值高斯随机元}.
+$$</div>
+<p>有限维参数达到相应半参数效率界。这里的 $n$ 是独立人/簇的数量；同一簇内增加很多记录不能直接当成增加同样多的独立样本。半参数效率是在模型成立及同一模型类中比较，不是对任意模型错误仍最优。</p>
+<p>随机效应方差为零、变换参数位于边界、协变量不可识别或风险集消失时，常规正态/卡方结论可能失效。尤其不能对方差分量零假设机械使用对称 Wald 区间。</p>
+<h3 id="整体信息矩阵-schur-补与预测方差">整体信息矩阵、Schur 补与预测方差</h3>
+<p>把基线跳跃记为 $a$，观测信息按块写：</p>
+<div class="formula">$$
+I=\begin{pmatrix}I_{\theta\theta}&amp;I_{\theta a}\\I_{a\theta}&amp;I_{aa}\end{pmatrix},\qquad
+\widehat{Var}(\widehat\theta)=
+\{I_{\theta\theta}-I_{\theta a}I_{aa}^{-1}I_{a\theta}\}^{-1}.
+$$</div>
+<p>将基线当已知而只取 $I_{\theta\theta}^{-1}$，通常会低估不确定性。预测生存的 delta 方法需对 $\theta$ 与跳跃一起求梯度，使用联合协方差及其交叉项。参数很多时，整体矩阵求逆耗费较大，这正是轮廓似然有用的原因。</p>
+<p><div class="viz" id="c4-info" data-viz><div class="viz-head"><p class="viz-title">交互 4.2 · 估计基线需要付出多少不确定性？</p><p class="viz-sub">教学二参数二次似然：Iββ=Iaa=20，改变交叉信息 k。蓝线为把基线固定后的 SE，橙线为联合估计的 SE；不是实际病例的方差曲线。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c4-k">交叉信息 k <output id="c4-k-out">10</output></label><input id="c4-k" type="range" min="0" max="19" step="1" value="10"></div></div><div id="c4-info-plot"></div><div class="viz-readout" id="c4-info-readout" aria-live="polite"></div></div></div>
+</p>
+<h3 id="轮廓似然-每次固定目标参数都重新估计基线">轮廓似然：每次固定目标参数都重新估计基线</h3>
+<p>$pl(\theta)=\max_a\ell(\theta,a)$，不是把 $a$ 永远固定在全模型估计值。曲率 $-\partial^2pl/\partial\theta\partial\theta^\top$ 给有效信息。一个标准中心差分的混合导数为：</p>
+<div class="formula">$$
+\partial_{st}^2pl(\widehat\theta)\approx
+\frac{pl(\widehat\theta+he_s+he_t)-pl(\widehat\theta+he_s-he_t)
+-pl(\widehat\theta-he_s+he_t)+pl(\widehat\theta-he_s-he_t)}{4h^2}.
+$$</div>
+<p>对角元也可用 $[pl(\widehat\theta+he_s)-2pl(\widehat\theta)+pl(\widehat\theta-he_s)]/h^2$。原书印刷第 83 页所列差分点与系数存在不对称，不能当标准二阶差分直接照编；这里给出可用二次函数验证的标准表达。步长太小会放大内层优化误差，太大则有截断误差，须检查稳定性。原书给出渐近阶建议不代表任意数值步长都可靠。</p>
+<h2 id="4-5-原书三个案例">4.5 原书三个案例</h2>
+<h3 id="4-5-1-肺癌-选择变换后再解释效应">4.5.1 肺癌：选择变换后再解释效应</h3>
+<p><strong>原书结果</strong>：VA 肺癌试验中 97 名未接受既往治疗者，用体能状态和肿瘤类型建模。对数族的 $r=0,1,1.5,2$ 得：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>协变量</th>
+  <th>$r=0$（PH）</th>
+  <th>$r=1$（PO）</th>
+  <th>$r=1.5$</th>
+  <th>$r=2$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>体能状态</td>
+  <td>-0.024（0.006）</td>
+  <td>-0.053（0.010）</td>
+  <td>-0.063（0.012）</td>
+  <td>-0.072（0.014）</td>
+</tr>
+<tr>
+  <td>腺癌 vs 大细胞</td>
+  <td>0.851（0.348）</td>
+  <td>1.314（0.554）</td>
+  <td>1.497（0.636）</td>
+  <td>1.679（0.712）</td>
+</tr>
+<tr>
+  <td>小细胞 vs 大细胞</td>
+  <td>0.547（0.321）</td>
+  <td>1.383（0.524）</td>
+  <td>1.605（0.596）</td>
+  <td>1.814（0.661）</td>
+</tr>
+<tr>
+  <td>鳞癌 vs 大细胞</td>
+  <td>-0.215（0.347）</td>
+  <td>-0.181（0.588）</td>
+  <td>-0.075（0.675）</td>
+  <td>0.045（0.749）</td>
+</tr>
+</tbody>
+</table></div>
+<p>括号为原书 SE。这里的 small/large 指肿瘤细胞类型，不能简单译成肿瘤体积小/大。小细胞比较在 PH 中未显著，在另几个变换下显著；这说明模型结构影响推断，不是选择最小 $p$ 值的理由。</p>
+<p>原书对数族最大似然在 $r=0.83$ 附近，$r=1$ 的似然仅稍低，因此作者为解释方便采用 PO。需要在同一数据、同一完整似然口径下比较；不能把 Cox 的部分似然数值与 PO 的完整似然数值直接相减。估计或选择变换参数后的不确定性，也不应完全忽略。</p>
+<p>PO 下体能状态每增加 10 单位，失效 odds 比为 $e^{-0.53}\approx0.589$；并非每时刻 HR=0.589。预测需把系数与估计的 $\Lambda(t)$ 一起代回 $S=(1+\Lambda e^\eta)^{-1}$。原书图 4.3 比较不同体能状态及细胞类型的预测，并给逐点置信限，不能将那些曲线直接当总体生存曲线。</p>
+<h3 id="4-5-2-结肠癌-联合终点与事件史条件预测">4.5.2 结肠癌：联合终点与事件史条件预测</h3>
+<p>原试验三组人数为观察 315、左旋咪唑 310、Lev+5-FU 304；复发数分别 155、144、103，死亡数 114、109、78。作者重点比较观察与 Lev+5-FU，令复发和死亡为两个过程，共享正态随机效应。</p>
+<p>协变量编码是治疗（Lev+5-FU=1）、手术距随机化超过 20 天=1、侵入浆膜=1、淋巴结累及超过 4 个=1。所选变换为复发 $G_1(x)=2\{\sqrt{1+x}-1\}$，死亡 $G_2(x)=\log(1+1.45x)/1.45$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>原书结果</th>
+  <th>PH</th>
+  <th>PO</th>
+  <th>所选变换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗：复发系数（SE）</td>
+  <td>-1.480（0.236）</td>
+  <td>-1.998（0.352）</td>
+  <td>-2.265（0.357）</td>
+</tr>
+<tr>
+  <td>治疗：死亡系数（SE）</td>
+  <td>-0.721（0.282）</td>
+  <td>-0.922（0.379）</td>
+  <td>-1.186（0.422）</td>
+</tr>
+<tr>
+  <td>随机效应方差（SE）</td>
+  <td>11.62（1.22）</td>
+  <td>24.35（2.46）</td>
+  <td>28.61（3.06）</td>
+</tr>
+<tr>
+  <td>对数似然</td>
+  <td>-2895.1</td>
+  <td>-2895.0</td>
+  <td>-2885.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>作者结论是组合治疗对两个终点均有利；这些是历史试验结果，不能由此直接形成当前临床用药建议。变换尺度不同，系数或方差大小不能跨模型直接当效应大小排名。</p>
+<p><strong>教学辨析</strong>：复发后仍可死亡，死亡前可能未观察到复发，属于有终末事件的相依结构。作者用共享模型处理相关及信息性终止；若目标是原因特异风险、累积发生概率或状态转移概率，应分别定义，联合潜在时间模型依赖的假设不因拟合成功而自动可验证。</p>
+<p>原书通过施加「两个终点共同治疗系数」限制来作总体分析，共同系数为 PH -1.295（0.256）、PO -1.523（0.333）、所选 -1.843（0.318）。这是<strong>共同作用子模型</strong>下的一维问题；不施加相同效应时，$\beta_{trt,1}=\beta_{trt,2}=0$ 是联合两参数假设，不能一律用同一个一维检验替代。</p>
+<h4 id="为什么发生过复发会改变未来死亡预测">为什么发生过复发会改变未来死亡预测</h4>
+<p>若给定 $b$ 两个潜在时间条件独立，已知 $T_1=t_0$ 且 $T_2&gt;t_0$，则未来生存为：</p>
+<div class="formula">$$
+P(T_2&gt;t\mid T_1=t_0,T_2&gt;t_0,z)=
+\frac{\int S_2(t\mid z,b)f_1(t_0\mid z,b)f_b(b)db}
+{\int S_2(t_0\mid z,b)f_1(t_0\mid z,b)f_b(b)db},\quad t\ge t_0.
+$$</div>
+<p>事件史重新加权 $b$ 的分布；同一个人不是从总体中重新随机抽取。连续时间下 $T_1=t_0$ 通过事件密度理解。其密度 $f_1=\lambda_1(t_0)e^{\eta_1+b}G_1'(A_1)e^{-G_1(A_1)}$，积分内依赖 $b$ 的 $e^b$ <strong>不能当常数约掉</strong>。原书印刷第 85 页预测表达未显式保留这一因子，本讲采用完整条件密度推导，未据简写式声称复现原图。</p>
+<p><div class="viz" id="c4-dynamic" data-viz><div class="viz-head"><p class="viz-title">交互 4.3 · 事件史如何更新未来生存？</p><p class="viz-sub">教学共享正态脆弱性：复发风险 0.12eᵇ、死亡风险 0.08eᵇ，b~N(0,σ²)。条件都包括活到 t₀=2；蓝线还知道尚未复发，橙线知道在 2 时复发。不是原书结肠癌预测。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c4-sigma">异质性 σ <output id="c4-sigma-out">0.90</output></label><input id="c4-sigma" type="range" min="0" max="1.5" step="0.05" value="0.9"></div></div><div id="c4-dynamic-plot"></div><div class="viz-readout" id="c4-dynamic-readout" aria-live="polite"></div></div></div>
+</p>
+<p>$\sigma=0$ 时既无共享异质性，也无直接复发影响，给定此教学模型两条预测一致。$\sigma&gt;0$ 时，较早复发提示更高潜在脆弱性，预测死亡更早；这并不证明复发本身造成死亡。若复发直接改变死亡强度，还需另加状态依赖结构。</p>
+<h3 id="4-5-3-hiv-纵向改善与下降速度不是同一参数">4.5.3 HIV：纵向改善与下降速度不是同一参数</h3>
+<p><strong>原书历史研究</strong>：耐受 AZT 至少 16 周的患者随机继续 AZT（304 人）或改用 ddI（298 人），比较 8、16、24 周 CD4；分别有 174、147 人退出。纵向模型为：</p>
+<div class="formula">$$
+E\{\log Y_{ij}\mid X_i,t_{ij},b_i\}=\alpha_0+\alpha_1X_i+\alpha_2t_{ij}+b_i,\tag{4.9}
+$$</div>
+<p>退出模型为含 $X_i$ 与关联项 $\psi b_i$ 的 PH。原书表 4.3：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th>估计</th>
+  <th>SE</th>
+  <th>按模型解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ddI 对 log CD4</td>
+  <td>0.506</td>
+  <td>0.215</td>
+  <td>同时间、同潜在截距下水平更高</td>
+</tr>
+<tr>
+  <td>时间</td>
+  <td>-0.041</td>
+  <td>0.005</td>
+  <td>两组共同的每周 log 下降斜率</td>
+</tr>
+<tr>
+  <td>ddI 对退出</td>
+  <td>-0.316</td>
+  <td>0.116</td>
+  <td>条件退出 HR 约 0.729</td>
+</tr>
+<tr>
+  <td>$\sigma_b^2$</td>
+  <td>7.421</td>
+  <td>0.575</td>
+  <td>个体潜在水平有异质性</td>
+</tr>
+<tr>
+  <td>$\psi$</td>
+  <td>-0.132</td>
+  <td>0.021</td>
+  <td>较高潜在 CD4 倾向对应较低退出风险</td>
+</tr>
+</tbody>
+</table></div>
+<p>$e^{0.506}=1.659$ 是该条件 log 位置差对应的几何尺度比，不应无条件称原始均值的比。$e^{-0.041}=0.960$ 为共同每周倍数。</p>
+<p><strong>对照辨析</strong>：作者文字说 ddI 减缓 CD4 下降，但式 (4.9) 没有治疗×时间交互，因此该式直接支持「水平较高」，不支持估计出两组不同下降斜率。要比较下降速度，应加交互并估计其不确定性。同样，显著的随机效应方差只说明异质性；信息性退出的关联更应结合 $\psi$、退出子模型和敏感性分析，不能单凭方差显著就得出完整机制结论。</p>
+<h2 id="4-6-讨论与适用边界">4.6 讨论与适用边界</h2>
+<p>作者提出把连续重复测量本身也作未知单调变换：$\widetilde H(Y_{ij})=\alpha^\top X_{ij}+b_i^\top\widetilde X_{ij}+\epsilon_{ij}$，以减少固定正态或任意参数变换的依赖。仍需规定误差、位置尺度识别约束与随机效应结构；未知变换并不免除全部分布假设。</p>
+<p>重复事件若被死亡等终末事件终止，应联合建模两个过程。死亡后已经不存在同样的重复事件风险，不能将其当作普通无信息删失，更不能继续延长该人的风险时间。共享效应模型与多状态/其他边际目标各有解释，先定义问题再选结构。</p>
+<p>病例队列、嵌套病例对照是有设计的抽样，需采用对应权重或抽样似然；直接把入样者当完整队列会改变估计目标。区间删失贡献是 $S(L)-S(R)$，现况数据是 $T$ 位于一次检查前/后的信息，不能填中点或当一般右删失。相应基线收敛率和极限理论也不能无条件沿用本章右删失的 $\sqrt n$ 结果。</p>
+<p>原书对 MATLAB、Stata 实现与「正在研究」方向的描述属于出版时背景，本讲不将这些历史软件状态当成当前功能清单。当前教学代码的实际可运行范围见下节。</p>
+<h2 id="案例-八人数据上检查-ph-特例与-po-拟合">案例：八人数据上检查 PH 特例与 PO 拟合</h2>
+<p>复用 <a href="data/tiny-cohort.csv">八人教学数据</a>。按 4.3 的连续时间跳跃目标，分别固定 $r=0$、$r=1$，估计一个回归系数及五个正基线跳跃。三组不同起点得到相同目标值（差异小于 $10^{-6}$）。本次实际运行：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>$\widehat\beta$</th>
+  <th>联合信息 SE</th>
+  <th>负对数似然</th>
+  <th>$S(5\mid0)$</th>
+  <th>$S(5\mid1)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PH（r=0）</td>
+  <td>0.47303</td>
+  <td>0.92691</td>
+  <td>12.13928</td>
+  <td>0.69026</td>
+  <td>0.55162</td>
+</tr>
+<tr>
+  <td>PO（r=1）</td>
+  <td>0.53577</td>
+  <td>1.30894</td>
+  <td>12.78786</td>
+  <td>0.70286</td>
+  <td>0.58059</td>
+</tr>
+</tbody>
+</table></div>
+<p>PH 回归系数与 <code>coxph</code> 相差约 $2.52\times10^{-8}$，验证了这个无并列教学样本中的特例联系。样本太小，不能由表中似然差就确认总体应选 PH；这里固定两个变换，未估计连续 $r$ 的置信区间，也未拟合随机效应。</p>
+<pre><code class="language-r"># 完整函数和多初值检查见配套脚本；核心目标为：
+A &lt;- exp(beta*x) * drop(risk_time_matrix %*% exp(log_jump))
+logL &lt;- sum(event * (event_log_jump + beta*x - log1p(r*A))) -
+        sum(if (r==0) A else log1p(r*A)/r)
+</code></pre>
+<p>这是说明目标形式的片段，实际执行的完整程序会只对事件者索引相应跳跃，避免删失者的未定义事件索引。读者复算请运行 <a href="code/chapter-04.R">完整 R 脚本</a>，参照 <a href="code/chapter-04-results.txt">本次输出</a> 与 <a href="data/ch04-npmle.csv">结果 CSV</a>。环境 R 4.6.0、survival 3.8.6。直接优化与共享正态脆弱性的一维数值积分均已实际运行；没有声称复现三个原书病例的患者级拟合。</p>
+<p>教学动态预测 $t_0=2$、$\sigma=0.9$ 时，8 单位时刻的条件生存为：2 时发生复发 0.51064，2 时仍未复发 0.66371，无异质性 0.61878。前两个数来自按事件史更新后的不同潜在分布；不只是把 $b$ 代成零。</p>
+<h2 id="练习与答案">练习与答案</h2>
+<p><div class="exercise"><div class="ex-num">练习 4.1 · PO 的三个比</div><p>r=1，Λ(t)=1，β=log2，比较 x=1 与 x=0：生存概率、HR、累计风险比及失效 OR 是多少？</p><details><summary>展开答案</summary><div><p>S0=1/2、S1=1/3；HR=2(1+1)/(1+2)=4/3；累计风险比 log3/log2≈1.585；失效 odds 比为 2。四个量各有定义，不能混报成同一个 HR。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4.2 · 输入基线还是累计风险</div><p>在 PO 中，能把 Λ(t) 直接当 x=0 的累计风险吗？若 Λ=2，真正累计风险是多少？</p><details><summary>展开答案</summary><div><p>不能。真正基线累计风险为 G(Λ)=log(1+Λ)=log3。Λ 是未知单调累计输入。只有 G(x)=x 时二者相同；S0=exp(-log3)=1/3。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4.3 · 时变协变量</div><p>一个人在 t=5 时更换处理，能否以新处理值计算整个 0–5 的 Λ(t)exp(βZ(5))？</p><details><summary>展开答案</summary><div><p>不能。应按各时段实际已知的 Z(s) 积分 exp(βZ(s))dΛ(s)，再作 G 变换。用最终值回填过去会改变累计输入，且可能引入未来信息。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4.4 · 为什么不能分别积分</div><p>同一人有两个相关终点，为什么 ∫L1(b)L2(b)f(b)db 一般不等于 [∫L1(b)f(b)db][∫L2(b)f(b)db]？</p><details><summary>展开答案</summary><div><p>两者分别是 E[L1L2] 和 E[L1]E[L2]，相差共享随机效应引起的协方差。后者相当于每个终点各抽独立 b，丢失了原联合模型的相关结构。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4.5 · 未知基线的代价</div><p>信息矩阵 [[20,18],[18,20]]，第一参数为 β。固定第二参数与联合估计的 SE 分别多少？</p><details><summary>展开答案</summary><div><p>固定时为 1/√20≈0.22361；联合时为 √[20/(400−324)]≈0.51299。忽略基线估计会把 SE 大幅压低。两个参数信息相关越强，Schur 补越小，联合不确定性越大。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4.6 · 轮廓不等于固定</div><p>为计算 pl(β̂+h)，有人只把 β 加 h，基线跳跃沿用全模型估计。错在哪里？</p><details><summary>展开答案</summary><div><p>轮廓要求在该固定 β 下重新最大化基线和其他 nuisance 参数。沿用原值只得到一个切面，不是轮廓；其曲率不能一般代表有效信息。差分还需平衡内层优化误差与步长。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4.7 · 联合模型的可解释范围</div><p>HIV 模型仅含治疗主效应、共同时间斜率和随机截距。能否说治疗改变下降速度？随机截距方差显著是否单独证明信息性退出？</p><details><summary>展开答案</summary><div><p>该式直接估计不同水平，没有治疗×时间交互，不能估计不同下降速度。随机截距方差显著表示个体异质性；退出与纵向值的关联须结合 ψ、事件模型和其他假设，不能仅看方差分量。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4.8 · 一个事件后的更新</div><p>共享 PH 脆弱性模型中，已知发生复发，为什么预测时不只保留复发生存 S1(t0|b)，还要乘复发密度中的 exp(b)？</p><details><summary>展开答案</summary><div><p>发生事件是比活到 t0 更具体的信息，连续时间贡献为 f1=h1S1。h1 含 exp(b)，它随积分变量变化，不可从积分比中约掉。去掉该项会把确已发生事件误当成仅未发生事件的部分信息，得到错误的脆弱性权重与动态预测。</p></div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>关键含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>线性变换模型</td>
+  <td>linear transformation model</td>
+  <td>未知单调时间变换后线性</td>
+</tr>
+<tr>
+  <td>比例优势模型</td>
+  <td>proportional odds model</td>
+  <td>指定失效/生存 odds 方向</td>
+</tr>
+<tr>
+  <td>累计输入函数</td>
+  <td>cumulative input function</td>
+  <td>$\Lambda$，通常不直接等于累计风险</td>
+</tr>
+<tr>
+  <td>累计强度</td>
+  <td>cumulative intensity</td>
+  <td>计数过程补偿项</td>
+</tr>
+<tr>
+  <td>Box–Cox 变换</td>
+  <td>Box–Cox transformation</td>
+  <td>本章对累计输入变换</td>
+</tr>
+<tr>
+  <td>共享随机效应</td>
+  <td>shared random effects</td>
+  <td>连接多个条件子模型</td>
+</tr>
+<tr>
+  <td>关联参数</td>
+  <td>association parameter</td>
+  <td>如 $\psi$，连接潜在纵向水平与事件</td>
+</tr>
+<tr>
+  <td>联合模型</td>
+  <td>joint model</td>
+  <td>同时指定纵向/多终点的联合分布</td>
+</tr>
+<tr>
+  <td>信息性退出</td>
+  <td>informative dropout</td>
+  <td>退出依赖未完整观察的结果过程</td>
+</tr>
+<tr>
+  <td>非参数极大似然</td>
+  <td>nonparametric maximum likelihood</td>
+  <td>基线用未知跳跃表示</td>
+</tr>
+<tr>
+  <td>基线跳跃</td>
+  <td>baseline jump size</td>
+  <td>需非负，数目随事件时点增多</td>
+</tr>
+<tr>
+  <td>期望最大化</td>
+  <td>expectation–maximization</td>
+  <td>对潜变量迭代积分与优化</td>
+</tr>
+<tr>
+  <td>Laplace 变换</td>
+  <td>Laplace transform</td>
+  <td>非负混合的期望指数形式</td>
+</tr>
+<tr>
+  <td>轮廓似然</td>
+  <td>profile likelihood</td>
+  <td>固定目标后优化其余参数</td>
+</tr>
+<tr>
+  <td>Schur 补</td>
+  <td>Schur complement</td>
+  <td>消除 nuisance 后的有效信息</td>
+</tr>
+<tr>
+  <td>半参数效率界</td>
+  <td>semiparametric efficiency bound</td>
+  <td>模型内正则估计的效率基准</td>
+</tr>
+<tr>
+  <td>动态预测</td>
+  <td>dynamic prediction</td>
+  <td>条件于已知事件与测量历史</td>
+</tr>
+<tr>
+  <td>终末事件</td>
+  <td>terminal event</td>
+  <td>使重复事件过程不再可能继续</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>漏掉 $G'$</strong>：累计结构求瞬时风险必须链式求导，否则系数尺度解释错。</li>
+<li><strong>把原书图 4.1 当 HR 图</strong>：它画累计比；可用 PO 数值反例自查。</li>
+<li><strong>把条件系数当总体平均效应</strong>：随机效应积分通常改变结构和效应。</li>
+<li><strong>把随机效应均值零当成可直接设零预测</strong>：非线性函数的平均一般不等于均值处的值。</li>
+<li><strong>每个终点分别积分共享效应</strong>：破坏相依，丢掉联合历史更新。</li>
+<li><strong>只估参数不估基线不确定性</strong>：预测和回归 SE 都需要适当联合信息。</li>
+<li><strong>无限套用效率与正态结论</strong>：边界、错误模型和不可识别会破坏条件。</li>
+<li><strong>看见主效应就宣称斜率不同</strong>：有无交互由模型式决定，文字不能替代参数。</li>
+<li><strong>将书中历史软件/研究状态当当前事实</strong>：工具能力与现行方法另查一手资料。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能由误差分布推导 PH 与 PO。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 PO 中失效 odds 和生存 odds 的相反方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分累计输入、累计风险与瞬时风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出两类 $G$、$G'$ 与零参数极限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能手算 PO 的 HR、累计比与 OR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能处理时变协变量的积分顺序。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出右删失的事件/生存贡献。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明左截断不能简单清零原始时钟的原因。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出共享效应的「乘积在积分内」似然。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释纵向与事件的条件独立假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能推导 PH 特例的 Breslow 跳跃。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为何一般变换的跳跃相互耦合。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能比较直接优化、EM 与递推。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能指出 Laplace 混合表示的条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能由 Schur 补解释基线估计的代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能正确计算轮廓似然与差分曲率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分共同治疗系数与无约束双终点总体检验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出事件史条件下的动态预测积分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能审阅 HIV 主效应与时间交互的解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能重跑八人 NPMLE 并理解其小样本限制。</li>
+</ul>
+<h2 id="对照阅读与依据">对照阅读与依据</h2>
+<p>原书真实第 4 章，作者 Danyu Lin，印刷页 77–91，对应 PDF 物理页 91–105、译本 <code>chapter12.html</code>。已完整阅读中英正文与参考文献，并回查 PDF 的模型、似然、差分式及表 4.1–4.3。原书公式与文字有疑义时，以上给出从定义出发的教学推导及明确边界。原书三项研究的患者级联合分析未重拟合；八人 NPMLE 与教学积分已实际执行。</p>
+<blockquote>
+<p><strong>下一章</strong>：<a href="05-high-dimensional.html">第 5 章「高维回归模型」</a> —— 进一步讨论大量协变量下的估计、正则化与预测验证。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="03-alternatives.html"><span>上一章</span>03 · Cox 模型的替代模型</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="05-high-dimensional.html"><span>下一章</span>05 · 高维回归模型</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

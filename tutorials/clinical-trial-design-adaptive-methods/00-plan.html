@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习规划与工作流 · 临床试验设计：贝叶斯与频率学派自适应方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/clinical.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CT</span>
+    <span class="brand-text">临床试验设计<small>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods — Guosheng Yin (Wiley, 2012)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">开始 · 第 00 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#这本书是什么">这本书是什么</a><a class="toc-l3" href="#十章地图">十章地图</a><a class="toc-l3" href="#这本书不是什么">这本书不是什么</a><a class="toc-l2" href="#两条先修路径">两条先修路径</a><a class="toc-l3" href="#路径-b1-贝叶斯工具箱">路径 B1：贝叶斯工具箱</a><a class="toc-l3" href="#路径-b2-频率学派对照">路径 B2：频率学派对照</a><a class="toc-l3" href="#两条路径的对照">两条路径的对照</a><a class="toc-l2" href="#交互演示-同一组数据-两种视角">交互演示：同一组数据，两种视角</a><a class="toc-l2" href="#三条学习路径">三条学习路径</a><a class="toc-l2" href="#每一讲的固定结构">每一讲的固定结构</a><a class="toc-l2" href="#交互图怎么用">交互图怎么用</a><a class="toc-l2" href="#关于公式">关于公式</a><a class="toc-l2" href="#关于代码">关于代码</a><a class="toc-l2" href="#学习产出与进度">学习产出与进度</a><a class="toc-l2" href="#建议的学习节奏">建议的学习节奏</a><a class="toc-l2" href="#这套教程是怎么做出来的">这套教程是怎么做出来的</a><a class="toc-l2" href="#开始学习">开始学习</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">开始</div>
+      <h1>学习规划与工作流</h1>
+      <p class="subtitle">11 讲怎么排、三条学习路径、贝叶斯工具箱与频率学派对照、页码偏移 +15 至 +11 与 R 环境</p>
+    </div>
+
+    <blockquote>
+<p>这一讲不推导剂量探索算法，也不计算样本量。它回答四个问题：这本书在讲什么、11 讲怎么排、每一讲怎么用、页码/公式/代码按什么规矩处理。<strong>先读这一页，再决定从哪一章开始。</strong></p>
+<p>原书采取务实的双视角：早期试验多用贝叶斯自适应设计，确证性试验仍以频率学派的错误率控制为主。教程让两者在同一个设计问题里对照出现。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>用一句话说出本书的定位，并解释“贝叶斯与频率学派”为何不是二选一；</li>
+<li>说出十章各自解决的设计问题，指出第 3、4–5、6 章是主干；</li>
+<li>按顺序复述贝叶斯工具箱：先验 → 似然 → 后验 → 后验预测 → 决策；</li>
+<li>写出 Beta-Binomial 的共轭更新，并解释后验均值为何是先验均值与样本比例的加权；</li>
+<li>写出频率学派对照的四个量：估计、标准误、置信区间、p 值/错误率；</li>
+<li>说清可信区间与置信区间的差别，在三条学习路径之间做出选择，并区分 <code>material_ready</code> 与 <code>mastered</code>；</li>
+<li>说出每讲固定十个板块的作用，用偏移表把印刷页换算成 PDF 物理页，并指出译本 <code>p.N</code> 标记的陷阱。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲是规划，不需要先修。后面会反复用到下面这些概念；第 3 章会系统补，但完全没接触过会读得很吃力。缺哪一项就补哪一项，不要跳过第 3 章直接读第 6 章。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪补</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>概率、随机变量、常见分布</td>
+  <td>3.1；本讲图 0.1</td>
+  <td>二项分布描述 n 次独立试验的成功次数；Beta 分布定义在 (0,1) 上</td>
+</tr>
+<tr>
+  <td>似然、假设检验、Ⅰ/Ⅱ 类错误、p 值</td>
+  <td>3.2.1、3.2.5；6.1</td>
+  <td>似然把观测数据的概率看成参数的函数；检验把原假设下错误拒绝的概率控制在 α</td>
+</tr>
+<tr>
+  <td>置信区间的频率解释</td>
+  <td>3.2.4</td>
+  <td>重复抽样下约 95% 的区间覆盖真值；单个区间没有“95% 概率覆盖”之说</td>
+</tr>
+<tr>
+  <td>生存分析与删失</td>
+  <td>3.3</td>
+  <td>事件时间常被删失；Kaplan–Meier 估计生存函数，log-rank 比较组间</td>
+</tr>
+<tr>
+  <td>R 基础</td>
+  <td>任意 R 入门</td>
+  <td>能写脚本、用 <code>dbeta</code>/<code>pbeta</code>/<code>rbinom</code>，看懂 <code>data.frame</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="这本书是什么">这本书是什么</h2>
+<p>《Clinical Trial Design: Bayesian and Frequentist Adaptive Methods》由 Guosheng Yin 独著，Wiley 2012 年出版，属 <em>Wiley Series in Probability and Statistics</em>，ISBN 978-0-470-58171-1。书中多数例子来自 M. D. Anderson 癌症中心的肿瘤临床试验。作者在前言里把取向说得很直白（作者观点）：本书侧重实用，覆盖各期试验常用设计，并从两种视角讨论，<strong>不偏向任何一方</strong>。早期试验样本小、需要灵活借用信息，贝叶斯方法用得多；Ⅲ 期要在假设检验框架内显式控制 Ⅰ/Ⅱ 类错误，频率学派仍占主导。</p>
+<h3 id="十章地图">十章地图</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>章</th>
+  <th>印刷页</th>
+  <th>页数</th>
+  <th>解决的问题</th>
+  <th>讲次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 引言</td>
+  <td>1–11</td>
+  <td>11</td>
+  <td>临床试验是什么；自适应设计为何出现；BATTLE、I-SPY 2、IPASS 三个案例</td>
+  <td>01</td>
+</tr>
+<tr>
+  <td>2 临床试验基础</td>
+  <td>13–28</td>
+  <td>16</td>
+  <td>方案、目标、入组、效能、盲法、随机化；PK/PD；Ⅰ–Ⅳ 期分工</td>
+  <td>02</td>
+</tr>
+<tr>
+  <td>3 频率学派与贝叶斯统计学</td>
+  <td>29–76</td>
+  <td>48</td>
+  <td>两套估计与推断工具箱；生存分析；MCMC</td>
+  <td>03</td>
+</tr>
+<tr>
+  <td>4 Ⅰ 期试验设计</td>
+  <td>77–114</td>
+  <td>38</td>
+  <td>MTD/DLT；3+3、CRM、BMA-CRM、EWOC、贝叶斯混合设计</td>
+  <td>04</td>
+</tr>
+<tr>
+  <td>5 Ⅱ 期试验设计</td>
+  <td>115–157</td>
+  <td>43</td>
+  <td>Gehan/Simon 两阶段；后验与预测概率；自适应随机化；Ⅰ/Ⅱ 期无缝</td>
+  <td>05</td>
+</tr>
+<tr>
+  <td>6 Ⅲ 期试验设计</td>
+  <td>159–221</td>
+  <td>63</td>
+  <td>连续/二分类/生存终点的效能与样本量；成组序贯；自适应设计；非依从</td>
+  <td>06</td>
+</tr>
+<tr>
+  <td>7 自适应随机化</td>
+  <td>223–252</td>
+  <td>30</td>
+  <td>区组、分层、最小化；偏币与 play-the-winner；最优分配；贝叶斯自适应随机化</td>
+  <td>07</td>
+</tr>
+<tr>
+  <td>8 迟发性毒性</td>
+  <td>253–270</td>
+  <td>18</td>
+  <td>延迟结局下的剂量探索：分数化 3+3、fCRM、TITE-CRM、EM-CRM</td>
+  <td>08</td>
+</tr>
+<tr>
+  <td>9 药物联合试验</td>
+  <td>271–295</td>
+  <td>25</td>
+  <td>两药/多药组合的剂量探索；Copula 回归；潜在列联表；Ⅰ/Ⅱ 期无缝</td>
+  <td>09</td>
+</tr>
+<tr>
+  <td>10 靶向治疗设计</td>
+  <td>297–309</td>
+  <td>13</td>
+  <td>预后/预测生物标志物；marker-by-treatment；随机停药；自适应签名与阈值</td>
+  <td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三章主干</strong>：第 3 章给两套语言，第 4–5 章展示贝叶斯自适应在早期试验中的用法，第 6 章把频率学派的效能、样本量与成组序贯讲透。第 7–10 章是专题深化；可先跳到手头最相关的一章，但第 4、6 章的方法会反复被引用。</p>
+<h3 id="这本书不是什么">这本书不是什么</h3>
+<ul>
+<li><strong>不是纯贝叶斯书</strong>：第 4、5、8、9、10 章贝叶斯色彩重，第 6 章仍是频率学派的主场。</li>
+<li><strong>不是软件手册，也不是监管指南</strong>：作者给算法与模拟结果，不教点按钮；对自适应设计的适用条件有明确立场，教程标注“作者观点”，不写成法规口吻。</li>
+</ul>
+<h2 id="两条先修路径">两条先修路径</h2>
+<p>第 3 章有 48 页，不能平均用力。按下面两条线各取所需；两条都走一遍，后面的章节会顺很多。</p>
+<h3 id="路径-b1-贝叶斯工具箱">路径 B1：贝叶斯工具箱</h3>
+<p>顺序固定：<strong>先验 → 似然 → 后验 → 后验预测 → 决策</strong>，对应第 3.4–3.5 节。</p>
+<ol>
+<li>Bayes 定理：$p(\theta\mid y)\propto p(y\mid\theta)p(\theta)$；分母是归一化常数，通常不用算。先验可来自弱信息、历史数据或专家意见，且要能被敏感性分析检验。</li>
+<li>共轭更新：先验 $\mathrm{Beta}(a,b)$ 加二项数据 $x/n$，后验为 $\mathrm{Beta}(a+x,b+n-x)$；后验均值 $\frac{a+x}{a+b+n}$ 是先验均值与样本比例的加权。</li>
+<li>可信区间：从后验分位数直接读；解释是“给定数据与先验，参数落在该区间的后验概率为 95%”。</li>
+<li>后验预测：新受试者的结局用 Beta-Binomial 积分掉 $p$，不是把后验均值当成真值代入二项分布。</li>
+<li>决策与 MCMC：把后验概率与效用/损失放在一起，第 4、5 章的停止规则本质上是“后验概率超过阈值就停”；没有共轭时用 Gibbs/Metropolis–Hastings 或数值积分。</li>
+</ol>
+<p><strong>过关标准</strong>：给一组 $x,n$ 和 Beta 先验，能手算后验参数、均值与 95% 可信区间，并解释先验变强时区间怎么变。</p>
+<h3 id="路径-b2-频率学派对照">路径 B2：频率学派对照</h3>
+<p>顺序：<strong>估计 → 标准误 → 置信区间 → 假设检验 → 效能/样本量 → 成组序贯</strong>，对应第 3.2–3.3 节与第 6 章。</p>
+<ol>
+<li>MLE 与渐近正态：$\hat\theta\sim\mathrm{N}(\theta,\mathrm{se}^2)$；Wald 区间 $\hat\theta\pm z_{1-\alpha/2}\mathrm{se}$。</li>
+<li>假设检验：$Z=(\hat\theta-\theta_0)/\mathrm{se}$；p 值是“原假设下观测到至少这么极端结果的概率”，不是“原假设为真的概率”。</li>
+<li>Ⅰ/Ⅱ 类错误与功效：$\alpha$、$\beta$、$1-\beta$；样本量由效应量、方差、$\alpha$、功效共同决定。</li>
+<li>Ⅲ 期三类终点：连续（均值差）、二分类（比例差/比值比）、生存（log-rank/风险比）。</li>
+<li>成组序贯与自适应：多次查看膨胀总 Ⅰ 类错误，Pocock、O'Brien–Fleming、α 消耗函数把总错误率压回 $\alpha$；样本量重估、条件功效、组合检验都须在试验前规定，且不破坏错误率控制。</li>
+</ol>
+<p><strong>过关标准</strong>：给效应量、方差、$\alpha$ 与功效，能写出样本量公式并解释每个量；给两次期中分析的时点，能说清为什么不能每次都用 1.96。</p>
+<h3 id="两条路径的对照">两条路径的对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>贝叶斯回答</th>
+  <th>频率学派回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>参数是什么</td>
+  <td>随机变量，有先验分布</td>
+  <td>固定但未知的常数</td>
+</tr>
+<tr>
+  <td>不确定性</td>
+  <td>后验分布/可信区间</td>
+  <td>抽样分布/置信区间</td>
+</tr>
+<tr>
+  <td>证据怎么量化</td>
+  <td>后验概率、Bayes 因子</td>
+  <td>p 值、似然比、错误率</td>
+</tr>
+<tr>
+  <td>决策怎么定</td>
+  <td>后验概率 + 效用/损失</td>
+  <td>控制 Ⅰ/Ⅱ 类错误后看检验结果</td>
+</tr>
+<tr>
+  <td>期中查看</td>
+  <td>后验随数据更新，天然序贯</td>
+  <td>需成组序贯/α 消耗保错误率</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="交互演示-同一组数据-两种视角">交互演示：同一组数据，两种视角</h2>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 0.1　Beta 先验、归一化似然与后验</p>
+    <p class="viz-sub">固定 30 例中 12 例应答，拖动先验的 $a,b$，看后验如何被先验拉走、又被数据拉回。实线为后验、虚线为先验；$a=b=1$ 时后验与归一化似然重合。教学构造，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v-a">先验 $a$ <output id="v-a-out">1</output></label>
+        <input type="range" id="v-a" min="0.5" max="20" step="0.5" value="1"></div>
+      <div class="ctl"><label for="v-b">先验 $b$ <output id="v-b-out">1</output></label>
+        <input type="range" id="v-b" min="0.5" max="20" step="0.5" value="1"></div>
+    </div>
+    <div id="fig0"></div>
+    <div class="viz-readout" id="readout0"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig0");
+    if (!host || !window.Clinical) return;
+    var C = window.Clinical, x = 12, n = 30, mle = x / n;
+    var se = Math.sqrt(mle * (1 - mle) / n);
+    var aIn = document.getElementById("v-a"), bIn = document.getElementById("v-b");
+    var aOut = document.getElementById("v-a-out"), bOut = document.getElementById("v-b-out");
+    var out = document.getElementById("readout0");
+    function draw() {
+      var a = +aIn.value, b = +bIn.value, post = C.betaPosterior(x, n, a, b);
+      aOut.textContent = a.toFixed(1); bOut.textContent = b.toFixed(1);
+      var A = x + 1, B = n - x + 1, prior = [], lik = [], postD = [], ymax = 0;
+      for (var i = 0; i <= 200; i++) {
+        var p = i / 200;
+        var dp = C.dbeta(p, a, b), dl = C.dbeta(p, A, B), dq = C.dbeta(p, post.a, post.b);
+        prior.push([p, dp]); lik.push([p, dl]); postD.push([p, dq]);
+        ymax = Math.max(ymax, dp, dl, dq);
+      }
+      var chart = new C.Chart(host, {
+        height: 310, xLabel: "应答概率 p", yLabel: "密度",
+        xDomain: [0, 1], yDomain: [0, ymax * 1.08]
+      });
+      chart.setScales([0, 1], [0, ymax]).axes();
+      chart.line(prior, { color: "var(--series-3)", width: 2, dash: "6 4" });
+      chart.line(lik, { color: "var(--series-4)", width: 2, dash: "2 4" });
+      chart.area(postD, { color: "var(--series-1)", opacity: 0.12 });
+      chart.line(postD, { color: "var(--series-1)", width: 2.6 });
+      chart.vline(mle, { color: "var(--ink-3)", dash: "3 4" });
+      out.innerHTML = "后验 $\\mathrm{Beta}(" + post.a + "," + post.b + ")$：均值 " +
+        C.fmt(post.mean, 3) + "，95% 可信区间 [" + C.fmt(post.cri[0], 3) + ", " +
+        C.fmt(post.cri[1], 3) + "]。<br>同一组数据的 MLE = " + C.fmt(mle, 3) +
+        "，Wald 95% 置信区间 [" + C.fmt(mle - 1.96 * se, 3) + ", " +
+        C.fmt(mle + 1.96 * se, 3) + "]。";
+    }
+    aIn.oninput = bIn.oninput = draw; draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>怎么读</strong>：先把先验拉到 $\mathrm{Beta}(20,20)$（相当于 38 例先验信息），再拉到 $\mathrm{Beta}(1,1)$。前一种后验被先验明显拉向 0.5；后一种几乎只听数据。可信区间与 Wald 区间会接近，但解释不同：前者是后验分位数，后者依赖正态近似与重复抽样。图只演示连续参数的最简单共轭情形；第 3、4 章会把它推广到剂量探索的停止规则。</p>
+<h2 id="三条学习路径">三条学习路径</h2>
+<p><strong>A. 标准路径</strong>：<code>00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10</code>。第一次系统读这本书的人。第 3 章不要跳：第 4 章 CRM 用后验与 MCMC，第 6 章样本量用检验与生存分析。预计 14–16 周，长章各留两周。</p>
+<p><strong>B. 最小可用路径</strong>：<code>00 → 01 → 02 → 04 → 05 → 06 → 07</code>。手上有具体设计问题、需要尽快判断方法是否适用的人。第 3 章只读 3.4 与 3.2.5，遇到公式再回查；第 8–10 章按需插入。预计 6–8 周。代价是对 MCMC、Copula、BMA 的理解会停在“会用”。</p>
+<p><strong>C. 方法学深入路径</strong>：<code>00 → 03（全部，配 R） → 04 → 05 → 08 → 09 → 10 → 07 → 06</code>。要复现论文、自己写模拟或做方法学扩展的人。先在 <code>code/</code> 实现 Beta-Binomial、CRM、TITE-CRM，再回头读第 6、7 章。预计 20 周以上。第 6 章放最后不是不重要，而是最适合在有了模拟能力之后回头精读。</p>
+<h2 id="每一讲的固定结构">每一讲的固定结构</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>板块</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>学习目标</td>
+  <td>8–12 条可检验的动词句，读完能自查</td>
+</tr>
+<tr>
+  <td>先修检查</td>
+  <td>列出前置概念与所在讲次；缺什么补什么</td>
+</tr>
+<tr>
+  <td>按节讲解</td>
+  <td>跟着原书节号走；公式给条件、符号与失效情形</td>
+</tr>
+<tr>
+  <td>交互演示</td>
+  <td>每讲 1–3 张，先预测再操作</td>
+</tr>
+<tr>
+  <td>案例</td>
+  <td>用当章方法走一遍完整数据；原书案例与教学构造分开标</td>
+</tr>
+<tr>
+  <td>练习</td>
+  <td>5–15 题，答案默认折叠；至少一题问边界或反例</td>
+</tr>
+<tr>
+  <td>英汉术语</td>
+  <td>关键术语的中英对照与一句解释</td>
+</tr>
+<tr>
+  <td>易错点</td>
+  <td>错在哪、为什么会错、正确做法</td>
+</tr>
+<tr>
+  <td>原书问题记录</td>
+  <td>笔误、前后不一致、译本歧义；核实后记录，不替作者圆场</td>
+</tr>
+<tr>
+  <td>复现记录</td>
+  <td>代码是否运行、R 版本、耗时、真实输出；没跑就说没跑</td>
+</tr>
+<tr>
+  <td>复习清单</td>
+  <td>15–25 条可自检问题，勾选状态按页面记忆</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="交互图怎么用">交互图怎么用</h2>
+<p>按三步用：<strong>先预测 → 再操作 → 最后解释</strong>。先看标题与坐标轴，猜曲线往哪走；拖滑块或换参数，看读数是否与预测一致；最后用自己的话解释为什么。图里的数据一律标注来源：原书表 X、原书图 X，或“教学构造，非原书数据”。图不能替代推导，只负责把“不动手就建立不了”的直觉压缩成一次操作。</p>
+<h2 id="关于公式">关于公式</h2>
+<ul>
+<li>行内公式用单个美元符号包裹，独立公式用两个美元符号；离线 KaTeX 渲染。</li>
+<li>原书有编号的公式沿用原编号，如 (3.4)、(6.12)；教程补充的公式标“(补 N.x)”，不冒充原书。</li>
+<li>贝叶斯记号固定：先验 $p(\theta)$，似然 $p(y\mid\theta)$，后验 $p(\theta\mid y)$，后验预测 $p(\tilde y\mid y)$。频率学派记号固定：$\hat\theta$、$\mathrm{se}(\hat\theta)$、$Z$、p 值、$\alpha$、$1-\beta$。近似要写清条件：正态近似、大样本、独立增量、无信息删失；条件不成立时宁可给反例，不给“通常成立”。</li>
+</ul>
+<h2 id="关于代码">关于代码</h2>
+<ul>
+<li>数学与模拟优先 R；脚本放 <code>code/chapter-NN.R</code>，数据放 <code>data/*.csv</code>。</li>
+<li>每个脚本头部写清：R 版本、依赖包、随机种子、运行日期。讲义里的输出必须是<strong>实际运行</strong>的结果。</li>
+<li>包没装：能装就装；不能装就手写实现，并注明“本机未安装 X，此处为自写实现”。模拟结果要报重复次数与 Monte Carlo 误差；与原文不一致时，如实写差多少、试过哪些口径。</li>
+<li>教学构造的数据必须在图题、表题与代码注释里同时标注。</li>
+</ul>
+<h2 id="学习产出与进度">学习产出与进度</h2>
+<p><code>not_started</code> 尚未生成资料；<code>material_ready</code> 讲义、图、练习已生成，可读可练但<strong>不代表学过</strong>；<code>in_progress</code> 已开始但未提交作答证据；<code>review_needed</code> 有作答证据但存在明确薄弱点；<code>mastered</code> 能独立复述与应用，教程不替你判定。</p>
+<p><code>progress.json</code> 只记录事实：生成日期、是否运行代码、你的作答与薄弱点。没有你的作答证据，状态停在 <code>material_ready</code>；教程不会替你答题，也不会声称你已掌握。</p>
+<h2 id="建议的学习节奏">建议的学习节奏</h2>
+<p>每周一讲是可持续的节奏；第 03、06 讲各留两周。每讲先读“学习目标”和“先修检查”，再读正文；读完后合上书做练习，最后看答案。交互图至少玩三次：默认参数、极端参数、你认为会失效的参数。每讲结束在复习清单里勾出“还答不上来”的条目，下一讲开始前用 10 分钟回看。</p>
+<h2 id="这套教程是怎么做出来的">这套教程是怎么做出来的</h2>
+<p>先从译本目录建立 HTML → 原书章号的映射（<strong>不用文件编号当章号</strong>），再用 PDF 章首页与页脚核对 10 个章首锚点、建立分段偏移表；逐章读完整中英内容，公式、表格、图缺失或歧义时回 PDF 印刷页；每讲数值用 R 实际运行并报告版本、耗时与真实输出，模拟数据标注“教学构造”；最后用 <code>build.py</code> 生成 HTML，检查 KaTeX、锚点、折叠答案与交互图。</p>
+<h2 id="开始学习">开始学习</h2>
+<p>下一讲从第 1 章开始：临床试验的定义、内部/外部效度、自适应设计的历史动机，以及 BATTLE、I-SPY 2、IPASS 三个把“自适应”落到实处的案例。读之前先问自己：<strong>如果期中数据已经很有说服力，继续按原计划入组安慰剂，伦理上说得过去吗？统计上又要付出什么代价？</strong></p>
+<blockquote>
+<p><strong>下一讲</strong>：第 1 章　引言（下一讲生成） —— 从 Lind 的坏血病试验到现代平台试验，看清“自适应”到底在适应什么。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>1 · 引言（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Guosheng Yin，
+      <em>Clinical Trial Design: Bayesian and Frequentist Adaptive Methods</em>（Wiley，2012，Wiley Series in Probability and Statistics；ISBN 978-0-470-58171-1）编写。
+      中文讲解、交互图、模拟与练习为教学增补。原书采取务实的双视角：早期试验多用贝叶斯自适应设计，确证性试验仍以频率学派的错误率控制为主；
+      <strong>教程把两条路线并列讲，逐处标明作者立场、领域共识与教学补充</strong>。
+      书中的案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

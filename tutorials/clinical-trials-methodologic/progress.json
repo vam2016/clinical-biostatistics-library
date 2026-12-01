@@ -1,0 +1,453 @@
+{
+  "book": "Clinical Trials A Methodologic Perspective",
+  "edition": "Fourth edition",
+  "last_material_generated": 30,
+  "next_chapter_to_generate": null,
+  "chapters": [
+    {
+      "chapter": 1,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 2,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 3,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 4,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 5,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 6,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 7,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 8,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 9,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 10,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 11,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 12,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 13,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 14,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 15,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 16,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 17,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 18,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 19,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 20,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 21,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 22,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 23,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 24,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 25,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 26,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 27,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 28,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 29,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "chapter": 30,
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    }
+  ],
+  "last_material_review": {
+    "chapter": 1,
+    "reviewed_on": "2026-10-17",
+    "record": "maintenance/核验记录.html",
+    "scope": [
+      "完整第一章中英对照",
+      "第一章 PDF 文字及选页图像",
+      "目录与30章映射"
+    ],
+    "note": "仅资料核验，非学习记录；未生成第二章"
+  },
+  "material_preparations": [
+    {
+      "chapters": [
+        2,
+        3,
+        4
+      ],
+      "prepared_on": "2026-10-17",
+      "status": "material_ready",
+      "record": "maintenance/核验记录-02-04.html",
+      "scope": [
+        "完整读取各章中英内容",
+        "关键 PDF 文字及图像选页",
+        "公式数值复核与官方一手资料校正"
+      ],
+      "note": "依用户明确要求生成第2–4章；未新增学习、作答或掌握记录"
+    },
+    {
+      "chapters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "prepared_on": "2026-10-17",
+      "status": "material_ready",
+      "record": "maintenance/核验记录-05-08.html",
+      "scope": [
+        "完整读取各章中英内容",
+        "关键 PDF 选页图像及部分文字",
+        "重要公式与译文校正、官方一手资料核对",
+        "四份 base R 教学程序实际运行、HTML 静态检查"
+      ],
+      "note": "依用户明确要求继续生成第5–8章；未新增学习、作答或掌握记录；未完成浏览器视觉预览"
+    },
+    {
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "prepared_on": "2026-10-18",
+      "kind": "course_rebuild",
+      "version": 2,
+      "status": "material_ready",
+      "record": "maintenance/sources.html",
+      "scope": [
+        "完整中文重读与重点英文核对",
+        "原书图表与PDF上下文选页核验",
+        "原生HTML逐步讲解、交互教学模型、案例、自测与笔记"
+      ],
+      "note": "旧版讲义保留；用户学习日期、答案及掌握证据未改动"
+    },
+    {
+      "chapters": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "prepared_on": "2026-10-18",
+      "kind": "native_course_extension",
+      "version": 2,
+      "status": "material_ready",
+      "record": "maintenance/sources-05-09.html",
+      "scope": [
+        "完整中文逐章重读与重点英文核对",
+        "PDF关键图表和公式选页目视核对",
+        "原生HTML讲解、原图带读、交互与反馈练习",
+        "R实际运行与浏览器实测"
+      ],
+      "note": "仅生成资料，不记学习日期、作答、薄弱点或掌握；第10–15章不继续"
+    },
+    {
+      "chapters": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "revised_on": "2026-10-18",
+      "version": 2,
+      "format": "native_html_course",
+      "record": "maintenance/sources-10-15.html",
+      "note": "依用户明确授权逐章制作第10–15章；保留旧稿与用户笔记；未继续16章",
+      "prepared_on": "2026-10-18",
+      "kind": "native_course_extension",
+      "status": "material_ready",
+      "scope": [
+        "完整中文阅读与重点英文核对",
+        "28个PDF选页目视核对",
+        "原图带读、公式推理、案例及反馈练习",
+        "6份R实际运行；浏览器核验范围另记"
+      ]
+    },
+    {
+      "chapters": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-16-20.html",
+      "scope": [
+        "完整章节主题讲解与关键英文/PDF核对",
+        "减少练习、提高教学正文比例",
+        "5份R算例实际运行；浏览器核验详见来源记录"
+      ],
+      "note": "用户明确授权16–20章；未更新任何学习日期、个人答案、薄弱点或掌握证据；未继续21章"
+    },
+    {
+      "chapters": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-21-25.html",
+      "scope": [
+        "完整逐节中文讲解、重点英文和PDF选页核对",
+        "正文优先，每章3项轻量复习",
+        "5份R实际运行；离线浏览器实测范围另记"
+      ],
+      "note": "用户明确授权接下来的5章即21–25章；未继续26章；未填写学习日期、答案、薄弱点或掌握证据"
+    },
+    {
+      "chapters": [
+        26
+      ],
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-26.html",
+      "scope": [
+        "完整中英通读；原书公式图表PDF选页核验",
+        "正文优先，3项轻量复习，原表逐行R复算",
+        "离线交互与排版实测另见来源记录"
+      ],
+      "note": "本次继续一个真实章节；仅资料生成，无学习日期、作答或掌握证据"
+    },
+    {
+      "chapters": [
+        27
+      ],
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-27.html",
+      "scope": [
+        "完整中英章节阅读及7个PDF选页目视核对",
+        "原书框架与现行规范区别、完整讲解与3项轻量复习",
+        "R虚构例复算，离线浏览器核验另记"
+      ],
+      "note": "本次仅续接第27章；未填学习日期、作答或掌握证据"
+    },
+    {
+      "chapters": [
+        28,
+        29,
+        30
+      ],
+      "prepared_on": "2026-10-18",
+      "status": "material_ready",
+      "record": "maintenance/sources-28-30.html",
+      "scope": [
+        "完整中英阅读、原书公式图表PDF选页核对",
+        "详细正文、6项交互、每章3项轻量复习",
+        "R实际运行；离线浏览器和全书复核范围见记录"
+      ],
+      "note": "依用户剩余全部内容授权完成；学习日期、个人答案和掌握证据未填写"
+    }
+  ],
+  "active_learning_entry": "course/index.html",
+  "last_material_revision": {
+    "chapters": [
+      28,
+      29,
+      30
+    ],
+    "prepared_on": "2026-10-18",
+    "status": "material_ready",
+    "record": "maintenance/sources-28-30.html",
+    "scope": [
+      "完整中英阅读、原书公式图表PDF选页核对",
+      "详细正文、6项交互、每章3项轻量复习",
+      "R实际运行；离线浏览器和全书复核范围见记录"
+    ],
+    "note": "依用户剩余全部内容授权完成；学习日期、个人答案和掌握证据未填写"
+  },
+  "historical_paused_material_drafts": [
+    {
+      "chapters": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paused_on": "2026-10-18",
+      "publication_status": "not_published",
+      "available": "第10–14章有Markdown草稿，第10–15章有R算例；未发布该批课程",
+      "note": "第9章已依新授权发布原生课程，旧草稿保留；第10–15章仍暂停",
+      "superseded_on": "2026-10-18",
+      "superseded_by": "用户明确授权第10–15章；旧草稿保留，新课程独立发布"
+    }
+  ],
+  "all_chapter_materials_ready": true,
+  "course_completion": {
+    "status": "material_ready",
+    "chapters": 30,
+    "review_entry": "course/review.html",
+    "glossary_entry": "course/glossary.html",
+    "verification": "maintenance/verification-final.html",
+    "note": "课程制作与资源核验完成，不是用户学习完成；附录和参考文献作为原书资源入口"
+  }
+}

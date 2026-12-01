@@ -1,0 +1,31 @@
+R 4.6.0 ; base R only; constructed 12-person right-censored data.
+     d  Y
+[1,] 4 18
+[2,] 2 26
+Gamma shape=1, rate=5, prior model probability M1=.5.
+   model log_marginal       Dbar D_at_posterior_mean          pD        DIC        LPML
+d      0  -19.0540530 36.7998601          35.9223504 0.877509767 37.6773699 -18.8451366
+d1     1  -18.8893559 35.9381689          34.4082951 1.529873766 37.4680426 -18.8012361
+BF10= 1.17903594  P(M1|D)= 0.541081457 
+   prior_rate        BF10     post_M1       S5_x1
+Y         0.5 0.285629170 0.222170729 0.501399909
+Y1        1.0 0.511136671 0.338246487 0.519691705
+Y2        5.0 1.179035941 0.541081457 0.577955712
+Y3       20.0 0.760338666 0.431927492 0.652458827
+Y4       50.0 0.338679087 0.252994979 0.728699818
+Y5      100.0 0.187035702 0.157565355 0.803594699
+Exact LOO CPO agrees with marginal-ratio identity <1e-12; normalized-prior quadrature verified.
+4 genuine RJ chains; 80000 iterations each, discard 10000. Exact conjugate within-model refresh.
+  chain     post_M1   ESS          MCSE birth_accept death_accept
+1     1 0.541242857 70000 0.00188339577  0.627017888  0.530673006
+2     2 0.540871429 70000 0.00188351144  0.621913328  0.526829831
+3     3 0.541557143 70000 0.00188329707  0.628240817  0.530905485
+4     4 0.539642857 70000 0.00188388653  0.618818868  0.528363535
+Classical split Rhat for model indicator= 0.999989119 
+Conditional SSVS probabilities, not a complete SSVS fit:
+  beta         prob
+1  0.0 0.0243902439
+2  0.2 0.1533091122
+3  0.4 0.9856721775
+4  0.6 0.9999992707
+No Stan, JAGS, Cox gamma-process original method, or original clinical case refit. No censored L-measure computed.

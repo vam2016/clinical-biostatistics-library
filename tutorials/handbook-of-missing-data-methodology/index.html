@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>缺失数据方法论手册 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">缺失数据方法论手册<small>Handbook of Missing Data Methodology — Molenberghs et al. (CRC, 2015)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Geert Molenberghs · Garrett Fitzmaurice · Michael G. Kenward · Anastasios Tsiatis · Geert Verbeke（编） · Chapman &amp; Hall/CRC · 2015</div>
+    <h1>缺失数据方法论手册<br>交互式学习教程</h1>
+    <p class="subtitle">同一份不完全数据，可以选择模型、模式混合模型、共享参数模型、IPW、双稳健、伪似然、多重填补与敏感性分析等多种语言来描述。它们各自假定了什么、识别了什么、在什么条件下等价？
+      这本编著型手册用 <strong>24 章、6 个 Part</strong>把缺失数据的方法谱系并置在一起。教程共 25 讲，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">25<span class="unit"> 讲</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">24 <span class="unit">章 · 6 个 Part</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">74</div></div>
+    <div class="stat"><div class="label">已生成练习/自检</div><div class="value" id="ex-count">250</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 教学补充 → 交互演示 → 案例 → R 复算 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    全书可以压成五个问题：
+    <strong>缺失机制是什么、识别靠什么假定？同一假定在不同章怎样换语言？估计量在什么条件下相合、有效、双稳健？敏感性分析如何把不可检验的假定显式化？这些方法在临床试验、调查与诊断中怎样落地？</strong></p>
+    <p style="margin-bottom:0">这本书是<strong>编著型手册</strong>，不是单一作者教材：24 章作者不同，符号与术语不完全统一。教程在第 00 讲建立统一符号表，并在每讲开头交代该章作者与视角；读的时候要主动把一章的记号翻译成另一章的记号，而不是假设前后一致。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem"><strong>当前进度（2026-11-20）：</strong>00–24 共 25 讲全部生成（<code>material_ready</code>，<code>next_chapter_to_generate: null</code>），以 <code>progress.json</code> 为准。每讲标为 <code>material_ready</code> 只表示资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">25 讲速览、六个 Part 与 24 章地图、印刷页 = PDF 物理页 − 25、39 个译本 HTML ≠ 24 章、统一符号表、四条学习路径、R/SAS/Stata 的取材规则；图 0.1 章起点地图、图 0.2 译本定位器、图 0.3 四条路径</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第 1 部分 · 预备知识（第 1–2 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-missing-data-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">缺失数据：导论与统计预备知识</div>
+      <div class="road-desc">缺失机制（MCAR / MAR / MNAR）、缺失模式、可忽略性、统计预备与记号、缺失对回归的后果、完整记录分析何时有效</div></div>
+    </a>
+    <a class="road-row" href="02-ad-hoc-methods-history.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">方法史与 ad hoc 方法评析</div>
+      <div class="road-desc">部分观测数据分析方法的历史；完整记录、可用记录、LOCF、均值填补等 ad hoc 方法的偏倚与适用边界；为何需要基于模型的方法</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第 2 部分 · 似然与贝叶斯方法（第 3–6 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="03-likelihood-bayesian-overview.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">似然与贝叶斯方法：导论与概述</div>
+      <div class="road-desc">基于似然的缺失数据处理、直接似然与 EM、贝叶斯后验、数据增广、与 MI 的关系；本 Part 的路线图</div></div>
+    </a>
+    <a class="road-row" href="04-selection-pattern-mixture-shared-parameter.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">选择模型、模式混合模型与共享参数模型</div>
+      <div class="road-desc">三大模型族的分解与识别；历史脉络；MAR / MNAR 在三个框架中的表达；敏感性参数的位置</div></div>
+    </a>
+    <a class="road-row" href="05-bayesian-methods.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">不完全数据的贝叶斯方法</div>
+      <div class="road-desc">先验与后验、可忽略性与先验、MCMC 与数据增广、收敛诊断、贝叶斯模型比较、对缺失值分布假定的敏感性</div></div>
+    </a>
+    <a class="road-row" href="06-joint-models-longitudinal-survival.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">纵向数据与事件发生时间数据的联合建模</div>
+      <div class="road-desc">纵向数据的随机效应/协方差模型；生存数据的联合模型；共享随机效应与时间依赖；缺失协变量与删失的联合处理</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第 3 部分 · 半参数方法（第 7–10 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="07-semi-parametric-overview.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">半参数方法：导论与概述</div>
+      <div class="road-desc">半参数模型的定义与动机；IPW、增强 IPW、双稳健、伪似然在本 Part 的位置；与似然方法的比较</div></div>
+    </a>
+    <a class="road-row" href="08-semi-parametric-perspective.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">缺失数据方法：半参数视角</div>
+      <div class="road-desc">逆概率加权（IPW）与增强 IPW；MAR 下的识别；倾向评分与缺失机制；双稳健估计；有效影响函数与半参数效率界</div></div>
+    </a>
+    <a class="road-row" href="09-doubly-robust.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">双重稳健方法</div>
+      <div class="road-desc">双稳健估计的构造与理论；两个模型只需一个正确；与 MI 的关系；有限样本性质与模型误设</div></div>
+    </a>
+    <a class="road-row" href="10-pseudo-likelihood.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">不完全数据的伪似然方法</div>
+      <div class="road-desc">伪似然与复合似然；成对似然；不可忽略缺失下的伪似然；估计方程与三明治方差；计算与渐近性质</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第 4 部分 · 多重填补（第 11–14 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="11-multiple-imputation-introduction.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">多重填补：引言</div>
+      <div class="road-desc">MI 的三步流程；为什么要多重；Rubin 规则的直观；与单一填补、似然方法的关系；本 Part 路线图</div></div>
+    </a>
+    <a class="road-row" href="12-multiple-imputation-perspective-history.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">多重填补：视角与历史概述</div>
+      <div class="road-desc">Rubin 规则与自由度；proper MI 与 congeniality；贝叶斯与频率学理据；历史发展；方差分解与相对效率</div></div>
+    </a>
+    <a class="road-row" href="13-fully-conditional-specification.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">完全条件设定</div>
+      <div class="road-desc">FCS 的算法与条件模型；与联合模型的关系；收敛与迭代；变量选择与相容性；软件实现</div></div>
+    </a>
+    <a class="road-row" href="14-multilevel-mi.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">多水平多重填补</div>
+      <div class="road-desc">多水平/层次数据的 MI；随机效应与簇内相关；单水平填补的偏倚；多水平 FCS 与联合模型；聚类数据的方差</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第 5 部分 · 敏感性分析（第 15–20 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="15-sensitivity-analysis-overview.html">
+      <div class="road-num">15</div>
+      <div><div class="road-title">敏感性分析：导论与概述</div>
+      <div class="road-desc">为何缺失机制不可检验；敏感性分析的目标与语言；选择模型/模式混合/贝叶斯三条路线；报告与解释</div></div>
+    </a>
+    <a class="road-row" href="16-sensitivity-likelihood.html">
+      <div class="road-num">16</div>
+      <div><div class="road-title">敏感性分析的似然视角</div>
+      <div class="road-desc">选择模型与模式混合的似然敏感性分析；敏感性参数；局部敏感性；剖面似然；MNAR 下的识别</div></div>
+    </a>
+    <a class="road-row" href="17-sensitivity-semi-parametric.html">
+      <div class="road-num">17</div>
+      <div><div class="road-title">敏感性分析：半参数视角</div>
+      <div class="road-desc">半参数敏感性分析；加权与倾斜；MAR 的局部偏离；影响函数与敏感性界；与 IPW 的联系</div></div>
+    </a>
+    <a class="road-row" href="18-sensitivity-bayesian.html">
+      <div class="road-num">18</div>
+      <div><div class="road-title">贝叶斯视角：评估对未观测数据假定的敏感性</div>
+      <div class="road-desc">贝叶斯敏感性分析；先验与识别；后验对未观测数据假定的依赖；Bayes 因子与模型比较；计算</div></div>
+    </a>
+    <a class="road-row" href="19-sensitivity-with-mi.html">
+      <div class="road-num">19</div>
+      <div><div class="road-title">结合多重填补的敏感性分析</div>
+      <div class="road-desc">MI 框架下的敏感性分析；δ 调整、模式混合、NAR FCS；参照臂与信息锚定；多重填补的诊断与报告</div></div>
+    </a>
+    <a class="road-row" href="20-sensitivity-expert-opinion.html">
+      <div class="road-num">20</div>
+      <div><div class="road-title">敏感性分析：专家意见的提炼与使用</div>
+      <div class="road-desc">模式混合参数与双变量正态先验；同行评审试验的单个 δ 与 DYD 试验的电子表格提炼；锚定、反馈与合并</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第 6 部分 · 专题（第 21–24 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="21-special-topics-overview.html">
+      <div class="road-num">21</div>
+      <div><div class="road-title">专题：导论与概述</div>
+      <div class="road-desc">第六部分总纲：Part II–V 工具如何进入三个专题；赫尔辛基退出权与估计目标；设计权重 vs 应答权重；缺失下诊断的循环论证</div></div>
+    </a>
+    <a class="road-row" href="22-clinical-trials.html">
+      <div class="road-num">22</div>
+      <div><div class="road-title">临床试验中的缺失数据</div>
+      <div class="road-desc">估计目标五要素与六个示例；NRC 三支柱；MMRM + KR 主分析；选择/模式混合/参照基准填补；δ 转折点</div></div>
+    </a>
+    <a class="road-row" href="23-sample-surveys.html">
+      <div class="road-num">23</div>
+      <div><div class="road-title">抽样调查中的缺失数据</div>
+      <div class="road-desc">设计 vs 模型两条路线；1990 PES 与 Fay–Rubin 之争；单元/条目无应答；热卡与调整格；不相容性；Rao–Shao 与 Rubin 规则</div></div>
+    </a>
+    <a class="road-row" href="24-model-diagnostics.html">
+      <div class="road-num">24</div>
+      <div><div class="road-title">模型诊断</div>
+      <div class="road-desc">退出让观测残差继承选择；边际/条件/混合三类残差；MI 残差 S1–S3；加权 loess 的 1/L；随机访视的 frailty 模型</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书各章示例多来自已发表研究或公开数据，但手册本身不附受试者级数据文件。
+  教程的数字分三类：<strong>原书数值</strong>（按 PDF 英文正文转录并复算，注明印刷页）、
+  <strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、
+  <strong>教学补充</strong>（原书没有的推导或跨章对照）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律写<strong>印刷页</strong>：全书固定<strong>印刷页 = PDF 物理页 − 25</strong>（第 1 章 3 = PDF 28；第 15 章 319 = PDF 344；第 24 章 547 = PDF 572）。
+  译本每个块的 <code>p.N</code> 是 <strong>PDF 物理页</strong>；译本元信息写的「原书第 350–403 页」也是物理页，对应第 16 章印刷 325–378。
+  39 个译本 HTML 的构成是 8 前置 + 6 个 Part 分隔页 + 24 章 + 1 封底；「已译 n/n」只统计已有块，不等于整章覆盖，每讲仍逐节对照 PDF。</p>
+  <p class="muted" style="font-size:.86rem">原书各章软件不统一；本机有 R 4.6.0（mice、mitml、jomo、lme4、nlme、MASS、survival 等），没有 Stata/SAS，也没有 <code>sandwich</code>/<code>survey</code>/<code>geepack</code>。能实跑的用 R 实跑；三明治方差、复杂抽样与 GEE 用 base R 手写实现并标注。所有脚本标「教学实现，不是原书代码」。原书插图不复制，每讲自绘 2–3 张交互图并标注「原书图 X.Y 的重新绘制」或「教学构造」。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Geert Molenberghs、Garrett Fitzmaurice、Michael G. Kenward、Anastasios Tsiatis、Geert Verbeke 编，
+    <em>Handbook of Missing Data Methodology</em>
+    （Chapman &amp; Hall/CRC，Handbooks of Modern Statistical Methods，2015；ISBN-13 978-1-4398-5462-4）编写。
+    中文讲解、交互图与练习为教学增补。原书是编著型方法手册，各章作者不同，符号与术语不完全统一；
+    教程把<strong>作者观点、定理条件与教学补充</strong>分开标注，模拟数据除注明外均为教学构造，不构成临床、统计或软件建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("hmdm-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("hmdm-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

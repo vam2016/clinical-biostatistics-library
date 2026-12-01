@@ -1,0 +1,2441 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 22 章　生物等效性研究 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 22 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#22-1-背景">22.1 背景</a><a class="toc-l3" href="#22-1-1-二十四名医学生">22.1.1 二十四名医学生</a><a class="toc-l3" href="#22-1-2-sheiner-的因果链">22.1.2 Sheiner 的因果链</a><a class="toc-l3" href="#22-1-3-一次试验长什么样">22.1.3 一次试验长什么样</a><a class="toc-l2" href="#22-2-议题">22.2 议题</a><a class="toc-l3" href="#22-2-1-治疗版本问题">22.2.1 治疗版本问题</a><a class="toc-l3" href="#22-2-2-等效性界限">22.2.2 等效性界限</a><a class="toc-l3" href="#22-2-3-检验效能进路">22.2.3 检验效能进路</a><a class="toc-l3" href="#22-2-4-90-还是-95">22.2.4 90% 还是 95%？</a><a class="toc-l3" href="#22-2-5-c_-max-t_-max-与替代选择">22.2.5 $C_{\max}$、$T_{\max}$ 与替代选择</a><a class="toc-l3" href="#交互演示-auc-相同-曲线不同">交互演示：AUC 相同、曲线不同</a><a class="toc-l3" href="#22-2-6-对数变换与-fieller-定理">22.2.6 对数变换与 Fieller 定理</a><a class="toc-l3" href="#22-2-7-均值-中位数与加法性">22.2.7 均值、中位数与加法性</a><a class="toc-l3" href="#22-2-8-方差齐性">22.2.8 方差齐性</a><a class="toc-l3" href="#22-2-9-制剂的变异性与-可处方性">22.2.9 制剂的变异性与「可处方性」</a><a class="toc-l3" href="#22-2-10-个体生物等效性与可互换性">22.2.10 个体生物等效性与可互换性</a><a class="toc-l3" href="#交互演示-可处方与可互换的差别">交互演示：可处方与可互换的差别</a><a class="toc-l3" href="#22-2-11-置信界限的选择">22.2.11 置信界限的选择</a><a class="toc-l3" href="#交互演示-图-22-4-的重新绘制">交互演示：图 22.4 的重新绘制</a><a class="toc-l3" href="#22-2-12-常规置信区间">22.2.12 常规置信区间</a><a class="toc-l3" href="#22-2-13-其他频率学派进路">22.2.13 其他频率学派进路</a><a class="toc-l3" href="#22-2-14-贝叶斯进路">22.2.14 贝叶斯进路</a><a class="toc-l3" href="#22-2-15-75-75-规则">22.2.15 75/75 规则</a><a class="toc-l3" href="#交互演示-加样本量为什么让-75-75-更难通过">交互演示：加样本量为什么让 75/75 更难通过</a><a class="toc-l3" href="#22-2-16-盲法与生物等效性">22.2.16 盲法与生物等效性</a><a class="toc-l3" href="#22-2-17-对携带效应的调整">22.2.17 对携带效应的调整</a><a class="toc-l3" href="#22-2-18-溶出度的等效性">22.2.18 溶出度的等效性</a><a class="toc-l3" href="#22-2-19-生物类似药">22.2.19 生物类似药</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补充-22-1-标签不变性的完整代数">补充 22.1　标签不变性的完整代数</a><a class="toc-l3" href="#补充-22-2-tost-的-ⅰ-类错误公式">补充 22.2　TOST 的 Ⅰ 类错误公式</a><a class="toc-l3" href="#补充-22-3-westlake-区间无解的完整条件">补充 22.3　Westlake 区间无解的完整条件</a><a class="toc-l3" href="#补充-22-4-f_2-的抽样分布-近似">补充 22.4　$f_2$ 的抽样分布（近似）</a><a class="toc-l3" href="#补充-22-5-批间变异的-ⅰ-类错误公式">补充 22.5　批间变异的 Ⅰ 类错误公式</a><a class="toc-l2" href="#案例-一个-2-2-交叉生物等效性试验的四种算法-教学构造">案例：一个 2×2 交叉生物等效性试验的四种算法（教学构造）</a><a class="toc-l3" href="#数据">数据</a><a class="toc-l3" href="#标准分析">标准分析</a><a class="toc-l3" href="#四种算法">四种算法</a><a class="toc-l3" href="#几个值得注意的细节">几个值得注意的细节</a><a class="toc-l3" href="#一个反事实">一个反事实</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 22 章　生物等效性研究</h1>
+      <p class="subtitle">0.8–1.2 的对数中点 −0.020 与标签不变性、TOST 的 Ⅰ 类错误随 SE 下降、Westlake 在 SE>0.11386 时无解、75/75 加样本量反而更难通过、f2 只是均方根差的单调变换，以及批间变异把 Ⅰ 类错误抬到 25%</p>
+    </div>
+
+    <blockquote>
+<p><strong>对应原书</strong>：第 22 章（印刷页 447–471；PDF 物理页 454–478，偏移 +7）。
+<strong>本章的复算</strong>：<code>code/chapter-22.R</code>（R 4.6.0，10 节，实跑 exit 0，299 行输出，两次运行字节相同；全部 base R，无外部包）。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说清生物等效性试验用血液浓度代替临床结局的理由，以及这个替换在什么条件下失效。</li>
+<li>复述「治疗版本问题」的三种表现形式，并解释为什么它让「一种药就是一种药」这个假定变得可疑。</li>
+<li>说明 0.8–1.2 的界限为什么破坏<strong>标签不变性</strong>，并算出它在对数尺度上的中点。</li>
+<li>说明「检验效能进路」错在哪，以及它为什么在逻辑上根本行不通。</li>
+<li>解释 90% 置信区间与两个 5% 单侧检验的等价性，并说明为什么不是 95%。</li>
+<li>说明 $C_{\max}$、$T_{\max}$ 与 AUC 各自的缺陷，以及 Senn 提出的「前半与后半 AUC 之差」。</li>
+<li>写出 Fieller 定理要解决的问题，并说明对数变换为什么成了标准做法。</li>
+<li>反驳「取对数后估的是中位数之比」这个说法，并复述 Senn 的「均值之比 vs 比值的均值」。</li>
+<li>说明等效性检验里方差齐性为什么不是问题。</li>
+<li>区分<strong>可处方性</strong>与<strong>可互换性</strong>，并说明为什么前者不蕴含后者。</li>
+<li>复算 Westlake 对称区间，并说明它在什么 SE 下无解。</li>
+<li>说明 75/75 规则为什么连「自己与自己比」都通不过，以及加样本量为什么救不了。</li>
+<li>写出 $f_2$ 的公式，算出它的取值范围，并说明「两个相同制剂也可能判不等效」的概率。</li>
+<li>说明批间变异如何把 Ⅰ 类错误从 5% 抬到 25%。</li>
+<li>说明生物类似药为什么把本章的所有困难都放大了一遍。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>前置概念</th>
+  <th>在哪里讲过</th>
+  <th>本章怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>等效性检验与 TOST</td>
+  <td>第 15 章</td>
+  <td>22.2.4、22.2.12 整节</td>
+</tr>
+<tr>
+  <td>交叉试验的方差分解</td>
+  <td>第 17 章</td>
+  <td>22.2.8、22.2.17、案例</td>
+</tr>
+<tr>
+  <td>携带效应不该「检出才调整」</td>
+  <td>第 17 章</td>
+  <td>22.2.17</td>
+</tr>
+<tr>
+  <td>变化分值 vs 协方差分析</td>
+  <td>第 7 章</td>
+  <td>22.2.1 的制剂桥接</td>
+</tr>
+<tr>
+  <td>逐患者达标率的陷阱</td>
+  <td>第 8 章</td>
+  <td>22.2.15 的 75/75</td>
+</tr>
+<tr>
+  <td>似然比与 P 值的对应</td>
+  <td>第 13 章</td>
+  <td>22.2.13 的「改良检验只有理论意义」</td>
+</tr>
+<tr>
+  <td>收缩与随机效应</td>
+  <td>第 18 章</td>
+  <td>22.2.10 的个体×制剂交互</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>缺先修的话</strong>：本章只需要三样东西——「TOST 等价于 90% 置信区间落在界限内」、「交叉试验里每个受试者提供两个周期的一个差值」、以及「对数尺度上的差 = 原始尺度上的比」。前两样第 15、17 章有；第三样是一行代数：$\log T-\log R=\log(T/R)$。</p>
+<hr />
+<h2 id="22-1-背景">22.1 背景</h2>
+<h3 id="22-1-1-二十四名医学生">22.1.1 二十四名医学生</h3>
+<p>Senn 用一句话开场：</p>
+<blockquote>
+<p>二十四名健康的年轻医学生花上一天时间，让人在他们身上扎针。然后他们离去，下一周再来，再被扎一次。</p>
+</blockquote>
+<p>这是<strong>生物等效性试验</strong>：受试制剂（test）与参比制剂（reference）比较，通常按双盲 AB/BA 交叉设计。参比一般是已注册的品牌药；受试制剂或是同一厂家的新处方，或是另一厂家的仿制药。</p>
+<p><strong>目的</strong>：证明两者等效，从而<strong>免除新产品的完整临床开发</strong>。</p>
+<p><strong>手段</strong>：不测临床结局，测<strong>血药浓度的时间进程</strong>。理由是一句听起来无懈可击的话：</p>
+<blockquote>
+<p>只要这些曲线实际上相同，产品必然在治疗上等效。</p>
+</blockquote>
+<p>这一讲要做的，就是把这句话拆开，看它在哪些地方成立、在哪些地方只是<strong>看起来</strong>成立。</p>
+<h3 id="22-1-2-sheiner-的因果链">22.1.2 Sheiner 的因果链</h3>
+<p>图 22.1（据 Sheiner 1992）把整个论证画成一条链：</p>
+<div class="formula">$$D \;\xrightarrow{\;I\;}\; A \;\xrightarrow{\;PK_s\;}\; C \;\xrightarrow{\;PK_e\;}\; C_e \;\xrightarrow{\;PD\;}\; R.$$</div>
+<p>$D$ 是剂量，$I$ 是吸收过程，$A$ 是被吸收的药量，$C$ 是血药浓度，$C_e$ 是效应部位浓度，$R$ 是应答。</p>
+<p><strong>核心假定</strong>（Senn 称之为「给定真值时的马尔可夫性」）：</p>
+<blockquote>
+<p>在已知图中任一特定变量<strong>真值</strong>的条件下，对任何先行变量（图中左侧）的了解，与预测任何后继变量（图中右侧）无关。</p>
+</blockquote>
+<p>用一句话说：<strong>血液是一道门，药物必须穿过它；在门口等效，后面就等效。</strong></p>
+<p><strong>Senn 自己加的脚注值得单独标出</strong>：</p>
+<blockquote>
+<p>不过实际上，若容许测量误差，就测量变量而言未必能作出等价的陈述。</p>
+</blockquote>
+<p>这句话是本章后面所有困难的种子。真值意义上的 $C$ 等效，不等于<strong>测得的</strong> $C$ 等效；而试验只能拿到测得的 $C$。</p>
+<p><strong>作者观点</strong>：Senn 说「$A$ 通常不能直接测量，而 $C$ 可以，因此生物等效性被用来证明一般等效性，<strong>就这一目的而言它已经足够</strong>」。注意这个措辞——他说的是「就这一目的而言足够」，不是「等价」。这个区别在本章末尾会变得很重要。</p>
+<p><strong>教学补充</strong>：这条链有一个隐含的结构假设——<strong>制剂差异只体现在 $I$ 上</strong>。如果新制剂改变了吸收<strong>速率</strong>而不改<strong>程度</strong>，链条仍然走得通（$A$ 的总量不变）。但如果制剂差异影响了分布、代谢或效应部位转运（生物类似药就是这种情况），链条的「只在 $I$ 处分岔」这个前提就没了。这就是 22.2.19 说生物类似药「浓度等效未必保证效应等效」的根据。</p>
+<h3 id="22-1-3-一次试验长什么样">22.1.3 一次试验长什么样</h3>
+<p>标准流程：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>环节</th>
+  <th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计</td>
+  <td>双盲 AB/BA 交叉，通常 24 人左右</td>
+</tr>
+<tr>
+  <td>洗脱期</td>
+  <td>至少 5 个半衰期</td>
+</tr>
+<tr>
+  <td>采样</td>
+  <td>直至至少 3 个半衰期，或浓度降到检测限以下</td>
+</tr>
+<tr>
+  <td>生物分析</td>
+  <td><strong>揭盲之前</strong>完成</td>
+</tr>
+<tr>
+  <td>汇总量</td>
+  <td>AUC、$C_{\max}$、$T_{\max}$</td>
+</tr>
+<tr>
+  <td>判定</td>
+  <td>置信界限落在等效界限内</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「揭盲之前完成分析」这一条值得停一下</strong>。它把「测定」与「判定」分开，防止测定者知道自己测的是哪个制剂。这是本章唯一一处<strong>盲法真正起作用</strong>的地方——22.2.16 会说，盲法在生物等效性里保护的其实不是我们想断言的那个结论。</p>
+<hr />
+<h2 id="22-2-议题">22.2 议题</h2>
+<h3 id="22-2-1-治疗版本问题">22.2.1 治疗版本问题</h3>
+<p>Rubin (1980) 提出，许多实验分析都有一个关键假定：<strong>治疗不存在不同的版本</strong>（no versions of the treatment）。临床试验里，这个假定被压缩成一句话：「一种药就是一种药」。</p>
+<p>Senn 先把它推到极端：</p>
+<blockquote>
+<p>假使我们研究的某种药具有一种可怕的性质：它实际上可能随时间改变自身的效应。我的意思不是说患者服药期间它的效应可能随时间变化，而是说它（比如说）2025 年对新患者的效应，可能与它 2015 年对极为相似的患者不同。</p>
+</blockquote>
+<p>这不是空想。他举的例子是<strong>链霉素</strong>：1948 年 Bradford Hill 的试验证明它高度有效，而由于耐药性的出现，如今已不再如此。<strong>有史以来最著名的临床试验，其结论已经被时间改写了。</strong></p>
+<h4 id="三个-无关紧要的变更造成巨大后果-的例子">三个「无关紧要的变更造成巨大后果」的例子</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>变更</th>
+  <th>预期</th>
+  <th>实际</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>合成工艺改进、简化</td>
+  <td>质量只会更高</td>
+  <td>副作用增加</td>
+</tr>
+<tr>
+  <td>收紧吸入干粉的粒径标准</td>
+  <td>更均匀、更好</td>
+  <td>颗粒集中于平均粒径，<strong>可吸入部分增加</strong>，部分患者过量</td>
+</tr>
+<tr>
+  <td>生产放大（Ⅰ 期 → 上市）</td>
+  <td>同一产品</td>
+  <td>需要桥接研究</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三个不是意外，而是<strong>常规</strong>：从 Ⅰ 期到批准，产品几乎总要经历某种药学开发，从「能供应临床试验物料」放大到「能满足市场需求」。</p>
+<p><strong>Senn 的判断</strong>（值得原样记住）：</p>
+<blockquote>
+<p>凭借事后之明（这是一切科学中最精确的一门），解释通常总能找到。可是，如果药物监管的宗旨是在效应发生之前预测效应，而不是在效应发生之后解释它们，那么这类解释总是为时已晚。</p>
+</blockquote>
+<h4 id="仿制药的哲学困境">仿制药的哲学困境</h4>
+<p>假设专利到期，仿制药公司要生产自己的版本。要求它做完整开发合理吗？要求它做生物等效性试验合理吗？能不能像对待原研那样，假定「没有版本」？</p>
+<p>Senn 把这个追问推成一个循环：</p>
+<blockquote>
+<p>如果仿制治疗与原研治疗的<strong>效应不同</strong>，我们几乎不会把二者视为同一治疗；而若它们的<strong>效应完全相同</strong>，那么显而易见它们就是同一个。</p>
+</blockquote>
+<p>于是「证明它们是同一的」这件事，要么不必要（效应已相同），要么不可能（效应不同就不是同一的）。<strong>生物等效性试验夹在这个循环中间</strong>。</p>
+<p>再看一个更尖锐的思想实验：某申办方把品牌产品卖给第三家仿制药公司。在什么情形下应当要求新东家证明等效性？</p>
+<ul>
+<li>只买了「专有技术」？</li>
+<li>连生产厂房一起买？</li>
+<li>连品牌名称也买？</li>
+</ul>
+<p><strong>三个答案都不令人满意</strong>，因为「什么使一种药成为仿制药」这个问题本身没有干净的定义。</p>
+<p><strong>作者观点</strong>：Senn 说他把这个问题看作「既困难又重要」，并给了两个亲身经历：</p>
+<ol>
+<li>他关于交叉试验的书里的例 7.1，<strong>似乎</strong>显示同一药物的两种制剂等效；后来的研究表明并非如此。</li>
+<li>一项试验（Senn et al. 1997）<strong>令人信服地</strong>表明另外两种制剂不等效，尽管当时满有把握地预期它们会等效。</li>
+</ol>
+<p><strong>两个方向都错过</strong>——这比单向的错更有说服力。它说明问题不在「试验做得不够仔细」，而在「等效性这个判断本身有多难」。</p>
+<p><strong>教学补充</strong>：这一节在全书的地位比较特殊。它不是技术节，但它是后面所有技术节的<strong>动机</strong>。如果制剂变更永远无害，生物等效性研究就只是走流程；正因为变更可能有害而事后解释总是太晚，才需要一套事前判定的规则。而规则一旦写死（0.8–1.25），就必然在某些情形下过严、在另一些情形下过松——这就是 22.2.2 要处理的事。</p>
+<h3 id="22-2-2-等效性界限">22.2.2 等效性界限</h3>
+<h4 id="0-8-1-2-的三处毛病">0.8–1.2 的三处毛病</h4>
+<p>FDA 从 1977 年起要求 AUC 之比的界限为 0.8–1.2。Senn 指出三个问题：</p>
+<p><strong>（一）不互为倒数。</strong> $1/0.8=1.25\ne1.2$。</p>
+<p><strong>（二）对数尺度上不对称。</strong></p>
+<div class="formula">$$\ln 0.8=-0.2231,\qquad \ln 1.2=+0.1823,\qquad \text{中点}=-0.0204\ne 0.$$</div>
+<p>而 $\ln 1=0$ 才是「完全相等」的点。所以这个区间在<strong>真正该居中的地方</strong>偏了 0.02。</p>
+<p><strong>（三）破坏标签不变性。</strong> 由于（二），「受试/参比」与「参比/受试」会给出不同结论。</p>
+<p>本讲算了一个具体反例：</p>
+<pre><code>观测到的受试/参比 AUC 比 = 1.21
+  按「受试/参比」：1.2100 &gt; 1.20  → 不通过
+  按「参比/受试」：0.8264 &gt; 0.80  → 通过
+</code></pre>
+<p><strong>同一个数据，换个标签，结论就反了。</strong> 这不是数值巧合，而是 $\ln 1.2\ne-\ln 0.8$ 的直接后果。</p>
+<p>再看整条验收概率曲线（SE = 0.05，90% 置信区间口径）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>真实 $\theta=\ln(T/R)$</th>
+  <th>标签 A：受试/参比</th>
+  <th>标签 B：参比/受试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>−0.25</td>
+  <td>0.0146</td>
+  <td>0.0014</td>
+</tr>
+<tr>
+  <td>−0.20</td>
+  <td>0.1186</td>
+  <td>0.0228</td>
+</tr>
+<tr>
+  <td>−0.10</td>
+  <td>0.7933</td>
+  <td>0.5006</td>
+</tr>
+<tr>
+  <td>0</td>
+  <td>0.9749</td>
+  <td>0.9749</td>
+</tr>
+<tr>
+  <td>+0.10</td>
+  <td>0.5006</td>
+  <td>0.7933</td>
+</tr>
+<tr>
+  <td>+0.20</td>
+  <td>0.0228</td>
+  <td>0.1186</td>
+</tr>
+<tr>
+  <td>+0.25</td>
+  <td>0.0014</td>
+  <td>0.0146</td>
+</tr>
+</tbody>
+</table></div>
+<p>两条曲线<strong>只在 0 处相交</strong>，其余处处不等。差别最大处：真实比值偏离 10% 时，一种标签给 79% 的通过率，另一种只给 50%。</p>
+<p>（<code>code/chapter-22.R</code> 第 1 节。）</p>
+<h4 id="现在的共识-0-8-1-25">现在的共识：0.8–1.25</h4>
+<p>Kirkwood (1981) 在致 <em>Biometrics</em> 的信里指出了这个不对称，并提到生物检定领域早就在用对数尺度上对称的界限。现在各监管机构一致同意 AUC 用 <strong>0.8–1.25</strong>。</p>
+<p>Senn 补了一句：<strong>这不是唯一的选择</strong>。也可以是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>界限</th>
+  <th>对数中点</th>
+  <th>乘积</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.80–1.20（原 FDA）</td>
+  <td>−0.0204</td>
+  <td>0.9600</td>
+</tr>
+<tr>
+  <td><strong>0.80–1.25（现行）</strong></td>
+  <td><strong>0.0000</strong></td>
+  <td><strong>1.0000</strong></td>
+</tr>
+<tr>
+  <td>0.83–1.20</td>
+  <td>−0.0020</td>
+  <td>0.9960</td>
+</tr>
+<tr>
+  <td>0.82–1.22（折中）</td>
+  <td>+0.0002</td>
+  <td>1.0004</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>只有乘积等于 1 的界限组，对数中点才是 0。</strong> 0.83–1.20 看起来「也是互为倒数」（0.83 是 1.2 的两位小数倒数），但 0.83×1.20=0.996，仍然差一点。</p>
+<h4 id="界限该有多宽">界限该有多宽</h4>
+<p>Senn 提出两个相关因素：</p>
+<ul>
+<li><strong>治疗窗</strong>。普鲁卡因胺极窄，普萘洛尔宽得多。</li>
+<li><strong>批间变异</strong>。经皮贴剂、定量吸入器、极低浓度活性药物，批间乃至样本间变异可能相当可观。</li>
+</ul>
+<p>Rhodes (1994) 的论证很硬：</p>
+<blockquote>
+<p>如果原研药连<strong>与自身</strong>都不等效，那么要求仿制药与原研药等效似乎是不合理的。</p>
+</blockquote>
+<p>由此推出：<strong>宽治疗窗 + 高批间变异 → 界限可以宽得多；窄治疗窗 + 低变异参比 → 界限应当更严。</strong> 一套固定的 0.8–1.25 无法同时照顾这两端。</p>
+<h4 id="批间变异有多严重-advair-的例子">批间变异有多严重：Advair 的例子</h4>
+<p>Burmeister Getz et al. (2016) 做了一个设计：同一制剂（Advair Diskus 100/50，干粉吸入剂）的<strong>三个批次</strong>，四周期交叉，其中一个批次被任意分成两份做复制（A 与 B），另外两个批次标为 C 与 D，用 Williams 方安排顺序。</p>
+<p>结果：</p>
+<blockquote>
+<p>不同批次之间的<strong>所有</strong>两两比较都未通过 PK 生物等效性检验……相比之下，就那个被复制的批次而言，其间复制的生物等效性则得到证明。</p>
+</blockquote>
+<p><strong>同一批产品，复制品之间等效；不同批次之间不等效。</strong> 后续论文（2017）估算：这会使生物等效性的 Ⅰ 类错误从 5% 膨胀到 25%。</p>
+<p>本讲用一个简化模型说明机制（<code>code/chapter-22.R</code> 第 8 节；<strong>不是复现他们的试验</strong>）：</p>
+<ul>
+<li>受试制剂真的不等效（真比值 1.30）</li>
+<li>参比批次的真实水平有偏移 $\varepsilon\sim N(0,\tau^2)$</li>
+<li>$n=24$，个体内 SD 0.20</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>批间 SD $\tau$</th>
+  <th>P(判等效)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.00</td>
+  <td>0.011</td>
+</tr>
+<tr>
+  <td>0.05</td>
+  <td>0.038</td>
+</tr>
+<tr>
+  <td>0.10</td>
+  <td>0.130</td>
+</tr>
+<tr>
+  <td>0.15</td>
+  <td>0.200</td>
+</tr>
+<tr>
+  <td>0.20</td>
+  <td>0.224</td>
+</tr>
+<tr>
+  <td>0.25</td>
+  <td>0.235</td>
+</tr>
+<tr>
+  <td>0.30</td>
+  <td>0.239</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>真比值 1.30 的产品，在 $\tau=0.10$ 时已有 13% 的机会被判等效，$\tau\ge0.20$ 后稳定在 22%–24%。</strong> 机制很简单：抽到一个「偏高」的参比批次，就把不等效的受试制剂衬托成了等效。</p>
+<p><strong>为什么会有平台</strong>：$\tau$ 很大时，观测差几乎完全由 $\varepsilon$ 决定，$P(|\delta_T-\varepsilon|&lt;\delta)$ 趋于一个常数。</p>
+<p><strong>Senn 的两句话</strong>（都该记住）：</p>
+<blockquote>
+<p>就此断言这是一切生物等效性研究都会碰到的问题固然不对，但假定这是一个非常罕见的问题同样不对。</p>
+</blockquote>
+<p><strong>教学补充</strong>：这个例子的方法论意义超过它的数字。常规生物等效性试验把「参比」当成一个<strong>固定的标准</strong>，而实际上它是一批<strong>抽样</strong>。这与第 14 章多中心试验里「中心是随机效应还是固定效应」是同一个问题——把抽样当成常数，标准误就会偏小，判定就会偏松。</p>
+<h3 id="22-2-3-检验效能进路">22.2.3 检验效能进路</h3>
+<p><strong>曾经流行的做法</strong>：用传统的「两治疗相等」原假设，要求检验有「足够」的效能（比如 80%）。</p>
+<p><strong>错在哪</strong>：Senn 说得干脆：</p>
+<blockquote>
+<p>Ⅰ 类错误是「治疗实际上相等却拒绝相等原假设」的错误。这一进路并不控制「治疗实际上不同却断定两者等效」的错误；然而可以想见，我们想要控制的恰恰是这个错误。</p>
+</blockquote>
+<p>Schuirmann (1987) 的细致分析表明这个进路<strong>实在很不充分</strong>，四条：</p>
+<ol>
+<li>Ⅱ 类错误率高达 20%。</li>
+<li>样本量在<strong>规划阶段</strong>定死，取决于假定的 SD，而不是<strong>观测到的</strong>精密度。</li>
+<li>两药可能略有不同但效果上等效——这时用「相等」作原假设本身就问错了问题。</li>
+<li><strong>最要命的一条</strong>：若样本 SD 远小于预期，检验几乎肯定拒绝原假设。</li>
+</ol>
+<p>第 4 条值得展开。设想两药真的略有不同（比如比值 1.02）。样本量按 SD = 0.20 规划，实际 SD 只有 0.08。这时「相等」这个原假设会被<strong>强烈拒绝</strong>——而两药明明在临床上是等效的。<strong>效能越高，越容易把一个无关紧要的差异判成「显著不等效」。</strong></p>
+<p><strong>根本问题</strong>：无论效能高低，它始终是考察「完全相等」这个假设的手段。按假设检验的逻辑，它足以<strong>拒绝</strong>这个假设，却不足以<strong>肯定</strong>它，更不足以肯定「近似等效」。</p>
+<blockquote>
+<p>这一进路如今已被放弃。</p>
+</blockquote>
+<p><strong>教学补充</strong>：这一节与第 15 章是同一个论证，但语境不同。第 15 章讲的是「阳性对照试验里，不显著 ≠ 等效」；这里讲的是「生物等效性里，显著 ≠ 不等效」。两者是同一个逻辑错误的两个方向——<strong>把「没能拒绝」当成「接受」，把「能拒绝」当成「不等效」</strong>。</p>
+<h3 id="22-2-4-90-还是-95">22.2.4 90% 还是 95%？</h3>
+<p><strong>现行做法</strong>：算 90% 置信界限，看是否落在等效界限内。这等价于两个 5% 单侧检验（第 15 章）。</p>
+<p><strong>一个表面上的不一致</strong>：对「活性药 vs 安慰剂」，FDA 通常要求双侧 5%。按第 12 章的分析，「监管方风险」其实是 2.5%——因为若药显著劣于安慰剂，它不会被批准。那么为了一致，生物等效性是不是也该用 95%？</p>
+<h4 id="支持-95-的一个更漂亮的论证">支持 95% 的一个更漂亮的论证</h4>
+<p>Senn 给了一个不依赖决策语境的版本：</p>
+<ol>
+<li>断言真实比值等于某个 $\gamma$。</li>
+<li>按常规在 5% 双侧水平检验这个断言。</li>
+<li>改变 $\gamma$，把所有被接受的值收集起来——它们构成一个 <strong>95% 置信区间</strong>。</li>
+<li>按置信区间与假设检验的对偶性，<strong>区间外的任何值都必须被拒绝</strong>。</li>
+<li>若区间落在等效区域内，则<strong>一切不等效的值都在区间外</strong>，因而都会被拒绝。</li>
+<li>于是「存在不等效」这个主张站不住，<strong>判等效是合理的</strong>。</li>
+</ol>
+<p><strong>这个论证的力量在于</strong>：它没有说「等效的概率是 95%」，而是说「所有不等效的假设都被数据拒绝了」。这是频率学派能给出的最强表述。</p>
+<p><strong>但 Senn 的结论是</strong>：</p>
+<blockquote>
+<p>一切显著性与置信的标准终归是任意的；若不具体援引各项决策所涉的损失，任意性便无从消除。此处提出这个问题，只是要指出一种表面上的不一致。</p>
+</blockquote>
+<p><strong>作者观点</strong>：他<strong>没有</strong>主张改成 95%。他只是指出「90% 与 2.5% 监管风险」这个组合在逻辑上不整齐，而这个不整齐无法靠统计学本身消除。</p>
+<h3 id="22-2-5-c_-max-t_-max-与替代选择">22.2.5 $C_{\max}$、$T_{\max}$ 与替代选择</h3>
+<h4 id="auc-好在哪">AUC 好在哪</h4>
+<p>四条理由，都值得记：</p>
+<ol>
+<li>度量<strong>吸收的程度</strong>。</li>
+<li>在剂量比例性考察中居核心地位（第 21 章）。</li>
+<li>对全部测量作了<strong>相当有效的利用</strong>（它与均值密切相关）。</li>
+<li>期望值<strong>大体不依赖测量频数</strong>。</li>
+</ol>
+<p>第 4 条是 AUC 相对 $C_{\max}$ 的关键优势。</p>
+<h4 id="但-auc-相同不等于曲线相同">但 AUC 相同不等于曲线相同</h4>
+<p>图 22.2 的情形：一个<strong>极尖峰、时程短</strong>，另一个<strong>峰较低、下降平缓</strong>，两者 AUC 完全相等。治疗表现迥然不同。</p>
+<p>所以需要一个补充度量。$C_{\max}$ 是最自然的选择——图上两种药的 $C_{\max}$ 差异很大。<strong>但 Senn 说这并不意味着它是最合适的。</strong></p>
+<h4 id="三个候选的缺陷">三个候选的缺陷</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>度量</th>
+  <th>缺陷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$C_{\max}$</td>
+  <td>期望值随<strong>测量频数</strong>上升；与 AUC <strong>高度相关</strong></td>
+</tr>
+<tr>
+  <td>$T_{\max}$</td>
+  <td><strong>离散</strong>度量，依赖采样间隔</td>
+</tr>
+<tr>
+  <td>前半/后半 AUC 之差</td>
+  <td>方差比 $C_{\max}$ 低，但比值也更小（更不敏感）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 自己的提议</strong>：用<strong>曲线前半部分的 AUC 与后半部分之差</strong>。对图 22.2 那两种药，这个度量的比值小于 $C_{\max}$ 的比值，<strong>但它的方差也更低</strong>。</p>
+<p><strong>教学补充</strong>：这是一个典型的「偏差–方差权衡」。$C_{\max}$ 对形状差异更敏感（偏差小），但测量噪声大（方差大）；前后半 AUC 之差对形状差异不那么敏感（偏差大），但更稳（方差小）。哪个更好取决于<strong>形状差异有多大</strong>与<strong>测量噪声有多大</strong>的比值——没有普适答案。</p>
+<h4 id="c_-max-与-auc-高度相关-是缺点吗">$C_{\max}$ 与 AUC 高度相关，是缺点吗</h4>
+<p>Senn 说：「从表面上看，这似乎是个缺点，但这一点或许值得研究。」</p>
+<p><strong>为什么可能不是缺点</strong>：如果两个度量高度相关，那么用 $C_{\max}$ 做补充检验，几乎不会提供 AUC 之外的新信息——这看起来是浪费。但换个角度：<strong>高度相关意味着两个检验的结论通常一致</strong>，于是多重性负担小；而一旦两者不一致，那正是形状出了问题的信号。所以相关性可以是<strong>诊断工具</strong>，不是冗余。</p>
+<h4 id="更一般的曲线比较">更一般的曲线比较</h4>
+<p>Polli 与 McLean (2001) 提出直接用曲线比较，例如对每位受试者构造相对生物利用度的加权和：</p>
+<div class="formula">$$\text{Ratio}_i=\frac{\max(R_i,T_i)}{\min(R_i,T_i)}.$$</div>
+<p>注意这个定义的巧妙处：<strong>每个时点都把较大者放分母</strong>，于是 Ratio 恒 $\ge1$，且<strong>与标签无关</strong>——交换 $R$ 与 $T$ 不改变数值。这是 22.2.2 那个「标签不变性」要求在<strong>度量层面</strong>的实现。</p>
+<h4 id="kullback-leibler-的思路">Kullback–Leibler 的思路</h4>
+<p>Senn 顺着这个思路提出一个更彻底的想法。浓度与概率都取正值；浓度之和不等于 1，但<strong>除以总和就变成 1</strong>，而总和与 AUC 极其接近。于是：</p>
+<ol>
+<li><strong>第一步</strong>：比 AUC（常规做法）。</li>
+<li><strong>第二步</strong>：把每个浓度替换为「浓度 / AUC」，得到归一化曲线，再比这两条曲线。</li>
+</ol>
+<p>归一化曲线就是<strong>概率分布</strong>，于是可以用 KL 散度。设归一化浓度为 $r_i,t_i$，定义在参比分布上的 KL 型度量是 $\sum r_i\log(r_i/t_i)$，定义在受试分布上的是 $\sum t_i\log(t_i/r_i)$，<strong>标签不变的版本</strong>是两者之和：</p>
+<div class="formula">$$\mathrm{KL}_{\text{sym}}=\sum_i (r_i-t_i)\log\frac{r_i}{t_i}\ \ge 0.$$</div>
+<p><strong>这个分解很漂亮</strong>：AUC 管「总量」，归一化曲线管「形状」，两者正交。而且 KL 对称化后天然满足标签不变性。</p>
+<p><strong>现状</strong>（Senn 的判断）：</p>
+<blockquote>
+<p>大多数统计学家满足于用 AUC 作为生物等效性的度量，但许多人对进一步度量的选择和使用感到不安。</p>
+</blockquote>
+<h3 id="交互演示-auc-相同-曲线不同">交互演示：AUC 相同、曲线不同</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 22.1　AUC 相同，形状可以差很远</p>
+    <p class="viz-sub">两条浓度-时间曲线被缩放到<strong>完全相同的 AUC</strong>，但吸收速率常数 $k_a$ 不同（消除速率 $k_e$ 固定）。拖动滑块改变 $k_a$，观察 $C_{\max}$ 与「前半/后半 AUC 之差」如何变化。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch22-ka">吸收速率常数 $k_a$（/h） <output id="ch22-ka-out">1.50</output></label>
+        <input type="range" id="ch22-ka" min="0.10" max="8" step="0.05" value="1.5">
+      </div>
+    </div>
+    <div id="fig-ch22-shape"></div>
+    <div class="viz-readout prose" id="read-ch22-shape"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>参比（$k_a$ = 1.5）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>受试（当前 $k_a$）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch22-shape");
+    var read = document.getElementById("read-ch22-shape");
+    var kEl = document.getElementById("ch22-ka");
+    var kOut = document.getElementById("ch22-ka-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var KE = 0.15, TEND = 48, KREF = 1.5;
+
+    // 一室口服，归一化到单位 AUC：C(t) = (e^{-ke t} - e^{-ka t}) * ka/(ka-ke) 之类
+    // 直接用 S.concOral（未归一），再按各自 AUC 缩放
+    function aucOf(ka) { return 1 / KE - 1 / ka; }   // ∫(e^-ke t - e^-ka t) dt
+
+    function curve(ka) {
+      var a = aucOf(ka), pts = [];
+      for (var k = 0; k <= 600; k++) {
+        var t = (k / 600) * TEND;
+        pts.push([t, S.concOral(t, ka, KE) / a]);
+      }
+      return pts;
+    }
+    function cmaxOf(ka) {
+      var a = aucOf(ka);
+      var k = Math.abs(ka - KE) < 1e-6 ? ka * (1 + 1e-4) : ka;   // 避开 ka = ke 的奇点
+      return S.cmaxOral(k, KE) / a;
+    }
+    // 前半 / 后半 AUC（各自占总 AUC 的一半时间点处切）
+    function halfSplit(ka) {
+      // 数值积分找 t_half 使 AUC(0,t_half) = 0.5
+      var a = aucOf(ka), lo = 0, hi = TEND;
+      if (Math.abs(ka - KE) < 1e-6) ka = ka * (1 + 1e-4);
+      for (var i = 0; i < 60; i++) {
+        var m = (lo + hi) / 2, s = 0, dt = m / 400;
+        for (var k = 0; k < 400; k++) {
+          s += (S.concOral((k + 0.5) * dt, ka, KE) / a) * dt;
+        }
+        if (s < 0.5) lo = m; else hi = m;
+      }
+      return (lo + hi) / 2;
+    }
+
+    function draw() {
+      var ka = +kEl.value;
+      kOut.textContent = ka.toFixed(2);
+
+      var cmRef = cmaxOf(KREF), cmNow = cmaxOf(ka);
+      var ymax = Math.max(cmRef, cmNow) * 1.35;
+      var c = new S.Chart(host, {
+        height: 320, xLabel: "时间（小时）", yLabel: "归一化浓度（单位 AUC）",
+        xDomain: [0, TEND], yDomain: [0, ymax], xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return String(Math.round(v)); },
+        yFormat: function (v) { return v.toFixed(3); }
+      });
+      c.setScales([0, TEND], [0, ymax]).axes();
+
+      c.line(curve(KREF), { color: "var(--series-1)", width: 2.0, dash: "5 4" });
+      c.line(curve(ka), { color: "var(--series-2)", width: 2.4 });
+      c.hline(0.5, { color: "var(--line-strong)", dash: "2 3", opacity: 0.6 });
+
+      var t1 = halfSplit(KREF), t2 = halfSplit(ka);
+      c.dots([[t1, 0]], { color: "var(--series-1)", r: 4 });
+      c.dots([[t2, 0]], { color: "var(--series-2)", r: 4 });
+
+      var ratioCmax = cmNow / cmRef;
+      var msg = "两条曲线的 AUC <b>完全相等</b>（都归一化为 1）。";
+      msg += "<br>$C_{\\max}$ 之比 = <b>" + ratioCmax.toFixed(3) + "</b>（受试 " +
+        cmNow.toFixed(3) + " 对参比 " + cmRef.toFixed(3) + "）。";
+      msg += "<br>半量时间点：参比 " + t1.toFixed(2) + " h，受试 " + t2.toFixed(2) + " h。";
+      if (Math.abs(ratioCmax - 1) < 0.02) {
+        msg += "<br><b>此时 $C_{\\max}$ 几乎测不出差别</b>——$k_a$ 接近参比，两种药在治疗上应当视为相同。";
+      } else if (ratioCmax > 1.12) {
+        msg += "<br><b>受试制剂峰更高、更尖</b>：AUC 一样，但短时间内的暴露高得多。对治疗窗窄的药，这正是毒性那一端。";
+      } else if (ratioCmax < 0.85) {
+        msg += "<br><b>受试制剂峰更低、更平</b>：AUC 一样，但峰时可能达不到有效浓度。";
+      }
+      read.innerHTML = msg;
+    }
+
+    kEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：把 $k_a$ 从 1.5 拉到 0.10，峰掉到参比的 <strong>38%</strong>，但两条曲线的<strong>面积始终相等</strong>——因为归一化是按各自 AUC 缩放的。这正是 AUC 单独使用时看不出问题的那种情形。</p>
+<p>把 $k_a$ 拉到 8，峰升到参比的 <strong>1.20 倍</strong>，曲线变得又尖又窄。<strong>同一份 AUC，峰浓度差三倍多。</strong></p>
+<p>（范围上限受 $k_a/k_e$ 的比值限制：$k_e=0.15$ 时，$k_a$ 再大也只是让吸收变成「瞬时」，$C_{\max}$ 趋于一个上确界 0.141。所以峰的这一侧拉不开，谷的那一侧能拉开。）</p>
+<p><strong>教学补充</strong>：这张图说明的其实是「AUC 是一个<strong>积分</strong>，积分对形状不敏感」。任何积分型度量都有这个性质——它把函数压成一个数，而压的方式丢掉了时间信息。这与第 21 章谷峰比讨论的「把多个维度压成一个数」是同一个问题。</p>
+<h3 id="22-2-6-对数变换与-fieller-定理">22.2.6 对数变换与 Fieller 定理</h3>
+<h4 id="fieller-定理要解决什么">Fieller 定理要解决什么</h4>
+<p><strong>问题</strong>：两个均值之比 $\mu_T/\mu_R$ 的置信区间。</p>
+<p><strong>为什么不能直接算</strong>：比的抽样分布不是对称的，也不服从 $t$ 分布。$\bar X_T/\bar X_R$ 的方差没有闭式解（分母是随机的）。</p>
+<p><strong>Fieller (1940, 1944) 的做法</strong>：不去直接构造比的区间，而是<strong>反解</strong>。要找所有使「$\mu_T-\rho\mu_R=0$」这个假设<strong>不被拒绝</strong>的 $\rho$。</p>
+<p>设 $d_i=Y_i-\rho X_i$，检验 $E[d_i]=0$ 的 $t$ 统计量是</p>
+<div class="formula">$$t(\rho)=\frac{\bar d}{s_d/\sqrt n}.$$</div>
+<p>令 $|t(\rho)|\le t_{0.95,n-1}$，两边平方，得到 $\rho$ 的<strong>二次方程</strong>：</p>
+<div class="formula">$$(\bar Y-\rho\bar X)^2=t^2\frac{s_Y^2-2\rho s_{XY}+\rho^2s_X^2}{n}.$$</div>
+<p>整理成 $A\rho^2+B\rho+C=0$，两根就是区间的上下限。</p>
+<p><strong>一个常被忽略的细节</strong>：$A=\bar X^2-t^2s_X^2/n$。若 $A\le0$，二次方程退化为一次或开口向下，<strong>区间无界</strong>（可能是整个实数轴，也可能是两条射线）。这时「比值」根本估不出来。Fieller 方法因此有一个其他方法没有的性质：<strong>它会告诉你数据不够</strong>。</p>
+<p><strong>历史注</strong>：Edgar C. Fieller（1907–1960）是制药业统计学家的早期例子——20 世纪 30 年代末和 40 年代在 Boots 公司工作。</p>
+<h4 id="现在为什么用对数">现在为什么用对数</h4>
+<blockquote>
+<p>如今人们普遍赞同：应将每位受试者在各治疗周期的个体 AUC 作对数变换，并在这些变换后的值上执行全部分析。</p>
+</blockquote>
+<p>三个理由：</p>
+<ol>
+<li><strong>AUC 被约束为正</strong>。严格说它不能服从正态分布，但它的对数可以。</li>
+<li><strong>最终推断是比值</strong>，所以「更愿意用原始单位」这个常见借口在这里不成立。</li>
+<li><strong>一旦完成对数变换，交叉试验的标准理论就能直接用</strong>——受试者效应、周期效应、治疗效应，都是线性模型里的项。</li>
+</ol>
+<p><strong>操作</strong>：算平均 log-AUC 的 90% 置信界限，再取反对数。甚至不必反变换——把 0.8–1.25 也取对数，得 $-0.2231$ 与 $+0.2231$，直接在 log 尺度上比。</p>
+<h4 id="非参数分析救不了">非参数分析救不了</h4>
+<p>Senn 专门堵了这个口子：</p>
+<blockquote>
+<p>是否作对数变换这一问题，并不能靠使用非参数分析来巧妙回避。</p>
+</blockquote>
+<p><strong>理由</strong>：<strong>AUC 差值的排序与比的排序未必相同</strong>。设三对观测的差值都是 $+1$，但基准分别是 $(1,2)$、$(10,11)$、$(100,101)$——差值相同，比值却是 2、1.1、1.01。符号检验只看符号，秩检验只看秩，<strong>都抓不住比值</strong>。</p>
+<p>而且：</p>
+<blockquote>
+<p>即使最简化的非参数检验（如符号检验），也不会导出不变的置信区间。</p>
+</blockquote>
+<p><strong>教学补充</strong>：这个论证的一般形式是：<strong>变换会改变「什么算大、什么算小」</strong>。中位数在单调变换下不变（所以中位数之比是「变换不变」的），但均值不是。所以「用非参数就免去变换选择」这个想法，只在关心<strong>分位数</strong>时成立；一旦关心均值或比值，变换就绕不开。</p>
+<h3 id="22-2-7-均值-中位数与加法性">22.2.7 均值、中位数与加法性</h3>
+<p>这一节是本章最值得细读的论证之一，因为它反驳的是一个<strong>流传很广</strong>的说法。</p>
+<h4 id="那个说法">那个说法</h4>
+<p>「取对数后，我们实际考虑的是<strong>中位数之比</strong>，不是<strong>均值之比</strong>。」</p>
+<p>论证：若 $\log\mathrm{AUC}\sim N(\mu,\sigma^2)$，则 AUC 服从对数正态，其<strong>均值</strong>是 $e^{\mu+\sigma^2/2}$，<strong>中位数</strong>是 $e^\mu$。所以关于 $\mu$ 的推断是关于<strong>中位数</strong>的，不是关于均值的。</p>
+<p>Liu 与 Weng (1992) 据此认为标准估计量有偏，并提出校正。</p>
+<h4 id="senn-的反驳">Senn 的反驳</h4>
+<p><strong>第一步：指出这个论证问错了层面。</strong></p>
+<blockquote>
+<p>治疗在<strong>个体</strong>层面起作用，而不是在群体层面。……所研究的志愿者不过是「人的试管」。该药最终将用于全然不同的人群。</p>
+</blockquote>
+<p><strong>第二步：指出对数分析根本不需要「log-AUC 服从正态」这个假定。</strong></p>
+<blockquote>
+<p>在 log-AUC 的分析中，对 log-AUC 本身的分布无须作任何假定。……我们尽可以刻意安排一个双峰分布。例如，某试验中一半受试者是赛马骑师，另一半是篮球运动员。</p>
+</blockquote>
+<p>这个例子很好，因为它把「分布假定」与「推断目标」彻底分开。分析只用<strong>差值</strong>，而差值只需要近似正态。</p>
+<p><strong>第三步：把「比值的均值」与「均值之比」这两个量分开。</strong></p>
+<p>设治疗效应在 log 尺度上<strong>可加</strong>：$Y_i=\mu+\tau_i+\varepsilon_i$，其中 $\tau_i$ 是受试者 $i$ 的治疗效应（log 尺度）。那么：</p>
+<ul>
+<li><strong>均值之比</strong>：$\exp(\mu_T)/\exp(\mu_R)$，依赖<strong>总体</strong>的 $\mu$。</li>
+<li><strong>比值的均值</strong>（原始尺度上 $T_i/R_i$ 的平均）：依赖 $\mathrm{Var}(\tau)$。</li>
+</ul>
+<p>Senn 的关键一击：</p>
+<blockquote>
+<p>如果这（比值的均值依赖受试者）成立，就意味着均值之比的期望值将<strong>取决于所招募的受试者</strong>。这是一个极不合意的性质，它说明这样的比其实毫无意义。</p>
+</blockquote>
+<p><strong>第四步：给出正确表述。</strong></p>
+<blockquote>
+<p>总之，我们感兴趣的不是对<strong>均值之比</strong>或<strong>中位数之比</strong>作推断，而是对<strong>比值的均值</strong>（和中位数）作推断。</p>
+</blockquote>
+<p><strong>这句话是全章最精炼的一句</strong>，值得反复读。「比值的均值」听起来正是被批评的那个量，但 Senn 的意思是：在 log 可加的尺度上，「每个个体的比值」的<strong>几何均值</strong>才是我们要估的东西，而它恰好等于 $e^{\mu_T-\mu_R}$。</p>
+<p><strong>教学补充</strong>：这里有一个容易被误读的地方。Senn 说「不是均值之比」，但他并没有说「是中位数之比」。他的立场是：<strong>在可加尺度上定义的效应，才是与「招募了哪些受试者」无关的量</strong>。而 log 尺度上的差正是这样一个量。所以问题不在于「均值 vs 中位数」，而在于<strong>尺度是否可加</strong>。</p>
+<p>用一句话概括：<strong>「中位数之比」这个标签并不错，但它不是重点；重点是 log 尺度上的效应具有可加性，而原始尺度上的比值没有。</strong></p>
+<h3 id="22-2-8-方差齐性">22.2.8 方差齐性</h3>
+<h4 id="fisher-的区分">Fisher 的区分</h4>
+<p>Fisher (1925, p.124) 指出：<strong>在实验场景中</strong>检验两处理均值是否相等时，<strong>方差的相等也属于被检验的假设</strong>。理由：实验材料是<strong>随机分</strong>到两组的，在原假设下、在全部随机化情形中，两组必须有相同的分布。</p>
+<p>这与「从两个总体各抽一个样本，比均值」<strong>大不相同</strong>——后者推断的是总体，方差不必相等。</p>
+<p><strong>Senn 的评论</strong>：</p>
+<blockquote>
+<p>统计学的标准数学进路几乎不谈这两种极为不同的情形，学生被告知「方差齐性」这一假设的重要性，却几乎不讨论它可能在什么条件下成立、不成立时后果有多严重。</p>
+</blockquote>
+<h4 id="等效性检验里的特殊结构">等效性检验里的特殊结构</h4>
+<p>在等效性研究里，<strong>「原假设」是治疗有差异</strong>。而在这个原假设下，<strong>方差本来就可以不同</strong>。所以：</p>
+<blockquote>
+<p>任何假定方差相等的检验都在作出更强的假定。</p>
+</blockquote>
+<p><strong>但 Senn 认为这在实际中不严重</strong>，理由很具体：</p>
+<ol>
+<li>计算基于<strong>每位受试者两周期之差</strong>。</li>
+<li>这些差值在<strong>两个顺序组</strong>之间比较。</li>
+<li>与比较相关的是<strong>这两组差值的方差</strong>。</li>
+<li>每组差值都同时反映两种治疗和两个周期。</li>
+<li>两组之间几乎唯一能影响方差的系统差别是<strong>给药顺序</strong>。</li>
+</ol>
+<p>而第 5 条：</p>
+<blockquote>
+<p>若给药顺序能影响方差，它想必也能影响<strong>均值</strong>，那就会更严重地违反交叉试验分析所必需的假定。</p>
+</blockquote>
+<p><strong>结论</strong>（Senn 的措辞很硬）：</p>
+<blockquote>
+<p>尽管已有论文发表、描述生物等效性研究中方差假定不成立时该怎么做，我认为这一课题<strong>毫无实际影响</strong>。</p>
+</blockquote>
+<p><strong>教学补充</strong>：这个论证的结构值得学——<strong>它没有说「方差一定相等」，而是说「如果方差不等，那一定是因为某个也影响均值的原因，而那个原因会更早暴露」</strong>。这是「归谬式」的稳健性论证：把违反假定的后果推到一个更明显的地方去。</p>
+<h3 id="22-2-9-制剂的变异性与-可处方性">22.2.9 制剂的变异性与「可处方性」</h3>
+<h4 id="均值相同-方差不同">均值相同、方差不同</h4>
+<p>常规生物等效性检验只看<strong>均值</strong>。而一个仿制药厂家可能：</p>
+<ul>
+<li>生产工艺较差，<strong>批间与批内变异都大得多</strong>；</li>
+<li>但<strong>总均值</strong>与参比接近。</li>
+</ul>
+<p>Sheiner 还指出：只要对制剂有足够了解，原则上可以<strong>把平均生物利用度调到参比标准</strong>。但：</p>
+<blockquote>
+<p>这本身并不能使该制剂的质量达到合格。</p>
+</blockquote>
+<h4 id="可处方性">可处方性</h4>
+<p>Anderson 与 Hauck (1990) 把「新制剂在<strong>均值与方差两方面</strong>都能与参比匹配」的能力称为<strong>可处方性</strong>（prescribability）。</p>
+<p>思想很直白：方差更高的制剂，有时生物利用度过高（<strong>更多副作用</strong>），有时不够（<strong>疗效不佳</strong>）。这样的制剂不如参比那样可处方。</p>
+<h4 id="不同给药途径">不同给药途径</h4>
+<p>若比较的是不同途径（例如栓剂 → 口服），问题更明显。口服剂要经过长得多的路程才到吸收部位。<strong>可以调整剂量使平均入血量相同，但患者之间的变异很可能大得多。</strong></p>
+<h4 id="senn-的怀疑">Senn 的怀疑</h4>
+<blockquote>
+<p>我对这一切的实际价值持怀疑态度，理由很简单：如果这果真是个问题，那么远比设计检验方差的办法更重要的是考虑<strong>如何为检验挑选批次、批内样本或受试者</strong>。</p>
+</blockquote>
+<p>而且：</p>
+<blockquote>
+<p>倘若认为人体生理是变异来源的一部分，那么以方差比较制剂就需要在<strong>患者</strong>而非健康志愿者中检验。</p>
+</blockquote>
+<p><strong>最后一句讽刺</strong>（Senn 式的）：</p>
+<blockquote>
+<p>世上并不缺这样的智者：他们对葡萄酒之间的差异孜孜讲求，却假定同一款药的所有制剂必然完全相同。</p>
+</blockquote>
+<h3 id="22-2-10-个体生物等效性与可互换性">22.2.10 个体生物等效性与可互换性</h3>
+<h4 id="两个概念">两个概念</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>问的问题</th>
+  <th>需要的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>可处方性</strong></td>
+  <td>给一位<strong>新</strong>患者，选哪个都行吗？</td>
+  <td>均值相同、方差相同</td>
+</tr>
+<tr>
+  <td><strong>可互换性</strong></td>
+  <td>一位<strong>已在用</strong> A 的患者，能换到 B 吗？</td>
+  <td>个体层面的差要小</td>
+</tr>
+</tbody>
+</table></div>
+<p>Anderson 与 Hauck 的关键观察：</p>
+<blockquote>
+<p>由此并不能推出：对一位已用其中一种药物治疗得当的患者，医生可以认为能把他换用另一种药。</p>
+</blockquote>
+<h4 id="为什么均值相同还不够">为什么均值相同还不够</h4>
+<p>保留<strong>加法性</strong>假定（log 尺度上差异恒定）时，问题不出现。但可以设想：</p>
+<blockquote>
+<p>对某组特定受试者，两种制剂的平均效应可能相同，而对不同受试者的效应却大相径庭：参比在有些受试者中生物利用度高得多，在另一些中却比受试制剂低得多。</p>
+</blockquote>
+<p><strong>「对某组特定受试者」这个限定很重要</strong>：</p>
+<blockquote>
+<p>倘若我们的研究恰好只纳入那些参比制剂生物利用度高得多的受试者，那么参比制剂的平均 log-AUC 就会高得多。</p>
+</blockquote>
+<p>本讲把这个算成了数（<code>code/chapter-22.R</code> 第 7 节）。设个体×制剂交互作用的 SD 为 $\omega$（log 尺度），平均 log 比为 0：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$\omega$</th>
+  <th>P(个体比值超出 0.8–1.25)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.05</td>
+  <td>0.0000</td>
+</tr>
+<tr>
+  <td>0.10</td>
+  <td>0.0257</td>
+</tr>
+<tr>
+  <td>0.15</td>
+  <td>0.1369</td>
+</tr>
+<tr>
+  <td>0.20</td>
+  <td>0.2645</td>
+</tr>
+<tr>
+  <td>0.30</td>
+  <td>0.4570</td>
+</tr>
+<tr>
+  <td>0.40</td>
+  <td>0.5769</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>平均完全相等（$\omega$ 再大也一样），但 $\omega=0.30$ 时 46% 的患者个体比值超出界限。</strong> 这就是「可处方但不可互换」的算术形态。</p>
+<p>反向的偏倚也算了一遍：$\omega=0.20$ 时，若只纳入「参比更高」的那一半受试者（占总体一半），其平均 log 比是 $-\omega\sqrt{2/\pi}=-0.1596$，比值 0.853。<strong>同一批产品，换个招募策略，均值就能差 15%。</strong></p>
+<h4 id="该用什么设计">该用什么设计</h4>
+<p><strong>Senn 的判断</strong>：</p>
+<blockquote>
+<p>我认为，试图用传统的 AB/BA 交叉试验来回答这个问题<strong>没有任何价值</strong>。</p>
+</blockquote>
+<p>合适的设计是<strong>四周期交叉，每位受试者接受每种治疗两次</strong>，这样才能分解：</p>
+<ul>
+<li>纯个体间变异</li>
+<li><strong>个体×制剂交互作用</strong></li>
+<li>个体内随机变异</li>
+</ul>
+<p>（三周期方案——参比两次、受试一次——更省时间，但<strong>不具标签不变性</strong>。）</p>
+<h4 id="但-可互换-可能根本不该是门槛">但「可互换」可能根本不该是门槛</h4>
+<p>Senn 的论证分三步：</p>
+<p><strong>第一步</strong>：生物等效性是<strong>手段</strong>，不是目的本身。</p>
+<p><strong>第二步</strong>：设想一个仿制药在均值与方差上都等效，却未能证明可互换。除了资金障碍，没有什么能阻止它<strong>凭独立申报资料</strong>开发——不援引原研的上市许可，只照搬那套成功的试验计划。</p>
+<p><strong>第三步</strong>：</p>
+<blockquote>
+<p>倘若药物监管还有些意义可言，人们就必须认定这家仿制药制造商成功的机会很大，因而会拿到许可。但这样做监管方一无所得，仿制药制造商与社会双方却要损失许多。何况仿制药一旦获得注册，<strong>互换用药反正照样会发生</strong>。</p>
+</blockquote>
+<h4 id="福莫特罗的例子">福莫特罗的例子</h4>
+<p>这不是理论假设：</p>
+<ul>
+<li>Yamanouchi 1972 年取得专利，后许可给 CIBA-Geigy（Novartis 前身），以 <strong>Foradil®</strong> 销售。</li>
+<li>1990 年代末专利到期前，Astra 就独立开发，1999 年前后以 <strong>Oxis®</strong> 上市。</li>
+<li><strong>据 Senn 所知，甚至无人知道这两种制剂在均值意义上是否等效。</strong></li>
+<li>2002 年一项研究未发现 6 μg Oxis 与 12 μg Foradil 有差别（提示 Oxis 效价可能更高），但样本量只有 <strong>16 名患者</strong>，「未发现差别并不是等效性的证明」。</li>
+<li>然而在两种药都获许可的市场，医生<strong>完全可以</strong>让患者互换。</li>
+</ul>
+<p><strong>所以</strong>：如果监管因为「可互换性未获证明」而拒绝一个与 Foradil 同样可处方的仿制制剂，「那是荒唐的」。</p>
+<p><strong>作者观点</strong>：Senn 说等效性研究最严重的问题「一般并不属于统计技术的性质，而是<strong>哲学</strong>性质的」，可互换性正是其中之一。他引用 Sheiner：<strong>若不把监管要应对的临床背景与各类决定的后果交代清楚，这里很难有进展。</strong></p>
+<h3 id="交互演示-可处方与可互换的差别">交互演示：可处方与可互换的差别</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 22.2　平均等效，个体未必可换</p>
+    <p class="viz-sub">上图画 40 位受试者的个体 log 比值（受试/参比）；下图画这些比值的分布与 0.8–1.25 的界限。平均 log 比恒为 0，拖动滑块只改个体×制剂交互作用的 SD $\omega$。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch22-om">个体×制剂交互 SD $\omega$ <output id="ch22-om-out">0.20</output></label>
+        <input type="range" id="ch22-om" min="0" max="0.5" step="0.01" value="0.2">
+      </div>
+    </div>
+    <div id="fig-ch22-switch"></div>
+    <div class="viz-readout prose" id="read-ch22-switch"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>个体比值落在 0.8–1.25 内</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>超出界限</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>平均（= 1）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch22-switch");
+    var read = document.getElementById("read-ch22-switch");
+    var oEl = document.getElementById("ch22-om");
+    var oOut = document.getElementById("ch22-om-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var N = 40;
+    var rng = S.mulberry32(2204);
+    var base = [];
+    for (var i = 0; i < N; i++) base.push(S.rnorm(rng));
+
+    function draw() {
+      var om = +oEl.value;
+      oOut.textContent = om.toFixed(2);
+
+      var pts = [], inN = 0;
+      for (var i = 0; i < N; i++) {
+        var v = om * base[i];
+        pts.push([i + 1, v]);
+        if (v > Math.log(0.8) && v < Math.log(1.25)) inN++;
+      }
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "受试者", yLabel: "个体 log(受试/参比)",
+        xDomain: [0, N + 1], yDomain: [-1.1, 1.1], xTicks: 6, yTicks: 5,
+        yTickValues: [-1, -0.5, 0, 0.5, 1],
+        xFormat: function (v) { return String(Math.round(v)); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      c.setScales([0, N + 1], [-1.1, 1.1]).axes();
+
+      c.hline(0, { color: "var(--line-strong)", dash: "4 3" });
+      c.hline(Math.log(1.25), { color: "var(--series-2)", dash: "3 3", opacity: 0.7 });
+      c.hline(Math.log(0.8), { color: "var(--series-2)", dash: "3 3", opacity: 0.7 });
+
+      for (var j = 0; j < N; j++) {
+        var y = pts[j][1];
+        var ok = y > Math.log(0.8) && y < Math.log(1.25);
+        c.dots([[j + 1, y]], { color: ok ? "var(--series-3)" : "var(--series-2)", r: 3.4 });
+      }
+
+      var pFail = S.switchFailProb(om, 0.8, 1.25);
+      var msg = "$\\omega$ = <b>" + om.toFixed(2) + "</b>：平均 log 比恒为 0（<b>平均完全等效</b>），" +
+        "但个体比值超出 0.8–1.25 的理论概率是 <b>" + (100 * pFail).toFixed(1) + "%</b>。";
+      msg += "<br>这 40 位里，落在界限外的有 <b>" + (N - inN) + "</b> 位。";
+      if (pFail > 0.15) {
+        msg += "<br><b>可处方不等于可互换</b>：一位已经在用参比且控制良好的患者，换过来后有 " +
+          (100 * pFail).toFixed(0) + "% 的机会暴露量变化超过 25%。";
+      }
+      msg += "<br>注意：<b>改变 $\\omega$ 不改变均值</b>。常规生物等效性只看均值，对这条轴完全无感。";
+      read.innerHTML = msg;
+    }
+
+    oEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：$\omega=0$ 时 40 个点全压在零线上——两种制剂对每个人都一样。$\omega$ 增大，点向上下散开，<strong>均值仍然是 0</strong>，但红点（超出界限）越来越多。</p>
+<p>$\omega=0.30$ 时约 46% 的点变红。<strong>而常规生物等效性试验对此毫无察觉</strong>，因为它的原假设、检验统计量、判定规则全都只关于均值。</p>
+<h3 id="22-2-11-置信界限的选择">22.2.11 置信界限的选择</h3>
+<p>这一节的技术内容很干净，值得完整走一遍。</p>
+<h4 id="置信区间不唯一">置信区间不唯一</h4>
+<p>即使置信水平给定，<strong>界限也不唯一</strong>。通常算关于点估计对称的：</p>
+<div class="formula">$$(\bar X_1-\bar X_2)\pm1.96\,\mathrm{SE}.$$</div>
+<p>但<strong>任何</strong>包含 95% 概率的区间都是合法的 95% 区间。例如正态分布也落在</p>
+<div class="formula">$$-1.76\ \text{到}\ 2.3\ \mathrm{SE},\qquad -1.85\ \text{到}\ 2.1\ \mathrm{SE}$$</div>
+<p>之间各 95%。</p>
+<h4 id="westlake-的对称区间">Westlake 的对称区间</h4>
+<p>Westlake (1976) 提出：算关于<strong>等效点</strong>对称的界限，而不是关于<strong>观测差值</strong>对称。</p>
+<p>因为等效点上比值是 1，$\log1=0$，所以他要的是<strong>关于 0 对称</strong>的区间。</p>
+<h4 id="一个算例">一个算例</h4>
+<p>设观测 log 差 $-0.02$，SE $0.10$，用正态（大样本）。</p>
+<p><strong>常规 95%</strong>：</p>
+<div class="formula">$$-0.02\pm1.96\times0.10=[-0.216,\ +0.176].$$</div>
+<p>关于 $-0.02$ 对称，<strong>不关于 0</strong>。</p>
+<p><strong>Westlake</strong>：要找 $z_1&lt;z_2$ 使</p>
+<div class="formula">$$\Phi(z_2)-\Phi(z_1)=0.95,\qquad z_1\times0.10-0.02=-(z_2\times0.10-0.02).$$</div>
+<p>第二式化简为 $z_1+z_2=0.4$。解得 $z_1=-1.8$，$z_2=2.2$，于是区间是</p>
+<div class="formula">$$[-0.20,\ +0.20]\quad\Longleftrightarrow\quad[0.819,\ 1.221].$$</div>
+<p><strong>注意它比常规区间窄</strong>（半宽 0.20 对 0.196，看起来差不多，但因为居中于 0 而不是 $-0.02$，它的<strong>上界更低</strong>：0.221 对 1.221 的对比要在原始尺度看）。</p>
+<p><strong>教学补充</strong>：书里给的 $-1.8$ 与 $2.2$ 是四舍五入。本讲用数值解核对：</p>
+<pre><code>est = -0.02，se = 0.10
+解 z1 + z2 = 0.4 且 Phi(z2)-Phi(z1)=0.95
+</code></pre>
+<p><code>code/chapter-22.R</code> 第 3 节用 <code>uniroot</code> 精确求解，并把它做成一条关于 SE 的曲线（图 22.4 的重算）。</p>
+<h4 id="图-22-4-三条临界边界">图 22.4：三条临界边界</h4>
+<p>本讲重算了三种方法的「点估计最大可以是多少还能判等效」：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>SE</th>
+  <th>Kirkwood（95%）</th>
+  <th>TOST（90%）</th>
+  <th>Westlake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>0.2231</td>
+  <td>0.2231</td>
+  <td>0.2231</td>
+</tr>
+<tr>
+  <td>0.02</td>
+  <td>0.1839</td>
+  <td>0.1902</td>
+  <td>0.1902</td>
+</tr>
+<tr>
+  <td>0.04</td>
+  <td>0.1447</td>
+  <td>0.1573</td>
+  <td>0.1573</td>
+</tr>
+<tr>
+  <td>0.06</td>
+  <td>0.1055</td>
+  <td>0.1245</td>
+  <td>0.1245</td>
+</tr>
+<tr>
+  <td>0.08</td>
+  <td>0.0663</td>
+  <td>0.0916</td>
+  <td>0.0915</td>
+</tr>
+<tr>
+  <td>0.10</td>
+  <td>0.0271</td>
+  <td>0.0587</td>
+  <td>0.0561</td>
+</tr>
+<tr>
+  <td>0.11</td>
+  <td>0.0075</td>
+  <td>0.0422</td>
+  <td>0.0295</td>
+</tr>
+<tr>
+  <td>0.1138</td>
+  <td>0.0001</td>
+  <td>0.0360</td>
+  <td>0.0034</td>
+</tr>
+<tr>
+  <td>0.11386</td>
+  <td>0.0000</td>
+  <td>0.0359</td>
+  <td><strong>无解</strong></td>
+</tr>
+<tr>
+  <td>0.12</td>
+  <td>0.0000</td>
+  <td>0.0258</td>
+  <td>无解</td>
+</tr>
+<tr>
+  <td>0.1356</td>
+  <td>0.0000</td>
+  <td>0.0001</td>
+  <td>无解</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：</p>
+<ul>
+<li>SE = 0 时三者都是 $\delta=\ln1.25$——点估计必须正好等于 1。</li>
+<li>SE 增大，<strong>Kirkwood 掉得最快（最严），TOST 掉得最慢（最松）</strong>。</li>
+<li><strong>Westlake 夹在中间</strong>：SE 小时与 TOST 几乎重合，SE 大时向 Kirkwood 靠。</li>
+</ul>
+<h3 id="交互演示-图-22-4-的重新绘制">交互演示：图 22.4 的重新绘制</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 22.3　图 22.4 的重新绘制：三种方法的临界边界</p>
+    <p class="viz-sub">纵轴是「点估计最大可以是多少还能判等效」（对数尺度），横轴是标准误。三条线是 Kirkwood（95%）、TOST（90%）与 Westlake（关于 0 对称、含 95%）。拖动滑块读某一 SE 下的三个临界值。本讲按定义重算，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch22-se">标准误 SE <output id="ch22-se-out">0.060</output></label>
+        <input type="range" id="ch22-se" min="0" max="0.14" step="0.001" value="0.06">
+      </div>
+    </div>
+    <div id="fig-ch22-bound"></div>
+    <div class="viz-readout prose" id="read-ch22-bound"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Kirkwood（95%）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>TOST（90%）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>Westlake</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch22-bound");
+    var read = document.getElementById("read-ch22-bound");
+    var sEl = document.getElementById("ch22-se");
+    var sOut = document.getElementById("ch22-se-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var SMAX = 0.14;
+
+    function draw() {
+      var se = +sEl.value;
+      sOut.textContent = se.toFixed(3);
+
+      var c = new S.Chart(host, {
+        height: 310, xLabel: "标准误 SE", yLabel: "临界值（log 尺度）",
+        xDomain: [0, SMAX], yDomain: [0, 0.24], xTicks: 7, yTicks: 5,
+        yTickValues: [0, 0.05, 0.1, 0.15, 0.2],
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c.setScales([0, SMAX], [0, 0.24]).axes();
+
+      var kPts = [], tPts = [], wPts = [];
+      for (var k = 0; k <= 280; k++) {
+        var s = (k / 280) * SMAX;
+        kPts.push([s, S.kirkwoodC(s)]);
+        tPts.push([s, S.tostC(s)]);
+        var w = S.westlakeC(s);
+        if (w !== null) wPts.push([s, w]);
+      }
+      c.line(kPts, { color: "var(--series-1)", width: 2.0, dash: "5 4" });
+      c.line(tPts, { color: "var(--series-2)", width: 2.2 });
+      c.line(wPts, { color: "var(--series-3)", width: 2.2 });
+
+      var ck = S.kirkwoodC(se), ct = S.tostC(se), cw = S.westlakeC(se);
+      c.vline(se, { color: "var(--ink-3)", dash: "3 3" });
+      c.dots([[se, ck]], { color: "var(--series-1)", r: 4.5 });
+      c.dots([[se, ct]], { color: "var(--series-2)", r: 4.5 });
+      if (cw !== null) c.dots([[se, cw]], { color: "var(--series-3)", r: 4.5 });
+
+      var msg = "SE = <b>" + se.toFixed(3) + "</b> 时，临界值：Kirkwood <b>" +
+        ck.toFixed(4) + "</b>，TOST <b>" + ct.toFixed(4) + "</b>，Westlake <b>" +
+        (cw === null ? "无解" : cw.toFixed(4)) + "</b>。";
+      if (cw === null) {
+        msg += "<br><b>Westlake 在这里没有解</b>：要求区间关于 0 对称、宽度固定为 $2\\delta$、又含 95%，三件事在 SE > 0.11386 时无法同时满足。";
+      } else if (Math.abs(cw - ct) < 1e-3) {
+        msg += "<br>Westlake 与 TOST 几乎重合——SE 小时区间很窄，可以整体平移去贴 0。";
+      }
+      msg += "<br>TOST 要到 SE = 0.1357 才归零，比另外两条晚，因为它的区间宽度 $2\\times1.645\\,\\mathrm{SE}$ 随 SE 增长，不是固定的 $2\\delta$。";
+      read.innerHTML = msg;
+    }
+
+    sEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：把 SE 从 0 拉大，橙线（TOST）掉得最慢，蓝虚线（Kirkwood）掉得最快，绿线（Westlake）先贴着橙线、后来向蓝线靠，<strong>在 0.1139 处戛然而止</strong>。</p>
+<p>把滑块停在 0.114 附近，可以看到绿线消失的瞬间——这是原书图 22.4 里看不到的（那张图的横轴只到 0.12，绿线在那里已经贴底，看不出是「归零」还是「无解」）。</p>
+<h4 id="一个书里没写的细节">一个书里没写的细节</h4>
+<p>书里说 Westlake「SE 小时贴近 TOST，SE 大时贴近 Kirkwood」。本讲发现更精确的说法：</p>
+<p><strong>Westlake 在 SE 超过 $0.11386$ 后不是「临界值降到 0」，而是「无解」。</strong></p>
+<p>推导：要求区间关于 0 对称且含 95%。对称区间固定为 $[-\delta,\delta]$ 时，要让它以 95% 概率覆盖 $N(\text{est},\mathrm{SE}^2)$，等价于解</p>
+<div class="formula">$$\Phi(z_2)-\Phi(z_2-a)=0.95,\qquad a=\frac{2\delta}{\mathrm{SE}}.$$</div>
+<p>左边最大值是 $2\Phi(a/2)-1$，所以要有解必须</p>
+<div class="formula">$$a\ge2\Phi^{-1}(0.975)=3.9199\quad\Longleftrightarrow\quad \mathrm{SE}\le\frac{\delta}{1.95996}=0.11386.$$</div>
+<p><strong>这与 Kirkwood 归零的 SE 是同一个数</strong>，不是巧合：两者都要求一个<strong>宽度为 $2\delta$</strong> 的区间能以 95% 概率覆盖，只是一个居中于 est、一个居中于 0。</p>
+<p>而 TOST 归零的 SE 是 $\delta/1.645=0.1357$，比它们晚——因为 TOST 的区间宽度是 $2\times1.645\,\mathrm{SE}$，随 SE 增长，不是固定的 $2\delta$。</p>
+<p><strong>教学补充</strong>：这个「无解」不是数值故障，而是方法本身的边界。它说明<strong>对称区间法在数据很弱时会彻底失效</strong>，而不是「保守地判不等效」。这也许是 Westlake 本人后来放弃它的原因之一（他 1981 年转而推荐常规 90% 界限）。</p>
+<h3 id="22-2-12-常规置信区间">22.2.12 常规置信区间</h3>
+<h4 id="三个提案的时间线">三个提案的时间线</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>年份</th>
+  <th>作者</th>
+  <th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1976</td>
+  <td>Westlake</td>
+  <td>关于 0 对称、含 95% 的区间</td>
+</tr>
+<tr>
+  <td>1981</td>
+  <td>Kirkwood</td>
+  <td>常规 95% 置信界限落在等效界限内</td>
+</tr>
+<tr>
+  <td>1987</td>
+  <td>Schuirmann</td>
+  <td>两个 5% 单侧检验（TOST）= 90% 区间落在界限内</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三者的严格度</strong>：Kirkwood 最严，Schuirmann 最松，Westlake 居中。</p>
+<p><strong>Senn 的解释</strong>（这段很精炼）：</p>
+<blockquote>
+<p>当 SE 足够小时，Westlake 的进路可以<strong>拿一条边界去对冲另一条</strong>。这意味着它几乎能把全部 5% 都用在最要紧的那个界限上；而 Schuirmann 给每个界限分配 5%。然而 SE 很大时便没有回旋余地，每个界限只得分 2.5%，而 Kirkwood 正是这种情况。</p>
+</blockquote>
+<h4 id="对对称区间的一个批评">对对称区间的一个批评</h4>
+<blockquote>
+<p>我们也许希望把两类错误<strong>分别</strong>加以控制。</p>
+</blockquote>
+<p>具体说：新药<strong>低于</strong>标准时，我们希望 Ⅰ 类错误不超过某个水平；<strong>高于</strong>标准时，希望有同样的控制。而对称区间法<strong>把一类错误与另一类相互抵换</strong>——低 SE 时它把大部分预算花在一侧，另一侧就松了。</p>
+<p><strong>这个批评与 22.2.2 的「标签不变性」是同一个问题的两面</strong>：对称区间在 log 尺度上关于 0 对称，看似「公平」，但<strong>它把两类错误的预算绑在一起</strong>，不允许你分别设定。</p>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>无论对错，如今几乎所有评论者似乎都同意：应当采用关于点估计对称的常规置信界限。</p>
+</blockquote>
+<p>90% 的理由见 22.2.4。Senn 把这件事称为「药物开发中一个（至少就目前而言）已经得到解决的『议题』」。</p>
+<h3 id="22-2-13-其他频率学派进路">22.2.13 其他频率学派进路</h3>
+<h4 id="tost-的-ⅰ-类错误不是恰好-5">TOST 的 Ⅰ 类错误不是恰好 5%</h4>
+<p>这一点第 15 章讲过，这里给一个更直观的版本。</p>
+<p><strong>极端情形</strong>：SE 远大于等效区域。先检验「新治疗 AUC ≥ 1.25 倍标准」。由于 SE 大，观测均值的临界值会<strong>小于 1</strong>——于是只有当观测比值<strong>小于 1</strong> 时才能拒绝这个假设。再检验「比值 &lt; 0.8」时，临界值又<strong>大于 1</strong>。于是：</p>
+<blockquote>
+<p>若拒绝了第一个不相等的原假设，就必定要接受第二个，反之亦然。</p>
+</blockquote>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>尽管两个检验各自的 Ⅰ 类错误率都是 5%，宣告等效时的 Ⅰ 类错误率却是 <strong>0</strong>。</p>
+</blockquote>
+<p>本讲算出了这条曲线（<code>code/chapter-22.R</code> 第 2 节）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>SE</th>
+  <th>TOST 的实际 Ⅰ 类错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.01</td>
+  <td>0.05000</td>
+</tr>
+<tr>
+  <td>0.04</td>
+  <td>0.05000</td>
+</tr>
+<tr>
+  <td>0.08</td>
+  <td>0.04996</td>
+</tr>
+<tr>
+  <td>0.10</td>
+  <td>0.04758</td>
+</tr>
+<tr>
+  <td>0.12</td>
+  <td>0.03097</td>
+</tr>
+<tr>
+  <td>0.1356</td>
+  <td>0.00015</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SE 越大，TOST 越保守</strong>，到 $0.1357$ 时归零。</p>
+<h4 id="改良检验为什么只有理论意义">改良检验为什么只有理论意义</h4>
+<p>Hauck 与 Anderson (1984) 之后有不少人提出「规模正确」的改良检验。但 Senn 的判断是：</p>
+<blockquote>
+<p>这些改良只有理论上的意义；从其他角度看，它们远非理想。真正需要它们的场合，只能是必须依据<strong>极其有限的资料</strong>作出决定，同时又得把得出等效结论的可能性留着。实践中并非如此。</p>
+</blockquote>
+<p><strong>为什么</strong>：凡是置信区间法保守到可观程度的地方，那都只说明<strong>证据分量不足</strong>。</p>
+<p><strong>似然比的论证</strong>：比较「最佳支持的备择」与「最佳支持的原假设」。</p>
+<ul>
+<li>常规显著性试验，双侧 $P=0.05$ 时，这个比值约 <strong>6</strong>（第 13 章）。</li>
+<li>改良检验带来可观差别的地方（即 SE 大），这个比值<strong>接近 1</strong>。</li>
+</ul>
+<p>本讲把这条算成了曲线。TOST 边界处的似然比是<strong>常数</strong>：</p>
+<div class="formula">$$\mathrm{LR}=\exp\left(\frac{(1.645\,\mathrm{SE})^2}{2\,\mathrm{SE}^2}\right)=\exp(1.353)=3.868.$$</div>
+<p><strong>与 SE 无关</strong>——因为边界随 SE 移动，两者同步缩放。</p>
+<p>但如果改良检验把边界推到 0 附近（最激进的「改进」），似然比就变成</p>
+<div class="formula">$$\mathrm{LR}=\exp\left(\frac{\delta^2}{2\,\mathrm{SE}^2}\right),$$</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>SE</th>
+  <th>边界在 0 时的 LR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.02</td>
+  <td>$1.1\times10^{27}$</td>
+</tr>
+<tr>
+  <td>0.06</td>
+  <td>1008</td>
+</tr>
+<tr>
+  <td>0.10</td>
+  <td>12.06</td>
+</tr>
+<tr>
+  <td>0.14</td>
+  <td>3.56</td>
+</tr>
+<tr>
+  <td>0.20</td>
+  <td>1.86</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SE 越大，LR 越接近 1。</strong> 所以改良检验只在<strong>证据本来就弱</strong>的地方与 TOST 有差别——而那里正是你不该急着下结论的地方。</p>
+<h3 id="22-2-14-贝叶斯进路">22.2.14 贝叶斯进路</h3>
+<h4 id="两个层面">两个层面</h4>
+<p>任何彻底的贝叶斯方法都有两部分：</p>
+<ol>
+<li><strong>机制</strong>：为生物利用度比值产生后验分布。</li>
+<li><strong>决策规则</strong>：把后验分布与「判等效 / 判不等效」联系起来。</li>
+</ol>
+<p><strong>要真正彻底</strong>，第二步必须把效用设为<strong>真实比值的函数</strong>，然后选期望效用最大的判定。</p>
+<p><strong>为什么做不到</strong>：</p>
+<blockquote>
+<p>实践中，由于确立效用本身有困难，这第二步一般并不迈出。（大概人们应当请 FDA、HPB、MCA、EMEA 或别的什么机构来陈明它们的效用。）</p>
+</blockquote>
+<h4 id="lindley-的发现">Lindley 的发现</h4>
+<p>Lindley (1998) 考察了理论层面，得到一个有意思的结果：<strong>加入损失函数会显著改变高变异情形下的贝叶斯解</strong>，使接受生物等效性<strong>更频繁</strong>。</p>
+<p>图 22.5 比较三条边界：Lindley、TOST、Neyman–Pearson（NP）。</p>
+<p><strong>书里的关键读数</strong>（本讲核对了两条，见下）：</p>
+<blockquote>
+<p>除标准误为零的情形外，Lindley 的程序<strong>从不接近</strong> TOST，而总是更为宽松。</p>
+</blockquote>
+<h4 id="三个阈值">三个阈值</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>能判等效的最大 SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TOST</td>
+  <td>$\delta/\Phi^{-1}(0.95)=\ln(1.25)/1.645=\mathbf{0.136}$</td>
+</tr>
+<tr>
+  <td>Lindley</td>
+  <td>$\mathbf{0.229}$</td>
+</tr>
+<tr>
+  <td>NP</td>
+  <td>无上限（任何 SE 下判等效概率至少 5%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本讲核对了 TOST 的 0.136</strong>：$\ln1.25/1.6449=0.13566$，与书上一致。</p>
+<p><strong>Lindley 的 0.229 无法核对</strong>——书里没给损失函数的具体形式。<strong>本讲如实记录：这一条没有复现。</strong></p>
+<h4 id="为什么-lindley-这么宽松">为什么 Lindley 这么宽松</h4>
+<p>Senn 的解释很精彩：</p>
+<blockquote>
+<p>它所对应的是<strong>二值</strong>决策问题：接受，还是<strong>永远拒绝</strong>。然而第二个选项并不是实践中适用的情形——申办方通常可以带着新证据再回来。</p>
+</blockquote>
+<p>所以真正的选择是三值的：</p>
+<div class="formula">$$\text{接受}\quad/\quad\text{要求新证据}\quad/\quad\text{永远拒绝}.$$</div>
+<p>在监管环节，有关的决定是「接受」与「后两个」之间。而<strong>这会使得「不被接受」的情形更常见</strong>——尤其在变异高、更多信息有价值的时候。</p>
+<p><strong>教学补充</strong>：这是一个「决策问题的结构决定统计程序」的典型例子。Lindley 的宽松不是因为他用了贝叶斯，而是因为他的<strong>行动空间</strong>只有两个点。把「要求更多数据」加进去，结论就会向保守方向移动。这与第 19 章序贯试验里「中途可以停」改变推断性质是同一类现象。</p>
+<h4 id="实践中用什么">实践中用什么</h4>
+<blockquote>
+<p>实践中，无论 Lindley 的进路还是其他任何贝叶斯建议都没有被采用。</p>
+</blockquote>
+<p>但 Senn 指出一个有趣的对应关系：某些频率学派方法可以给出<strong>信任（fiducial）解释</strong>，与「无信息先验的贝叶斯」很接近：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要求</th>
+  <th>近似等价于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>真实比值落在界限内的概率 ≥ 95%</td>
+  <td>Westlake 的对称区间</td>
+</tr>
+<tr>
+  <td>偏低的概率 &lt; 5% <strong>且</strong> 偏高的概率 &lt; 5%</td>
+  <td>常规 90% 区间落在界限内</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这个对照表把三种方法的关系说清了</strong>：它们不是三种哲学，而是<strong>同一批数据上的三种「概率预算分配方式」</strong>。</p>
+<h3 id="22-2-15-75-75-规则">22.2.15 75/75 规则</h3>
+<h4 id="规则">规则</h4>
+<p>曾有人提议：除平均生物等效外，还应证明<strong>在 75% 的受试者身上</strong>，受试药的生物利用度落在参比的 <strong>75%</strong> 以内。</p>
+<p><strong>意图</strong>：大概是想处理个体生物利用度问题。</p>
+<p><strong>Senn 的评价</strong>：</p>
+<blockquote>
+<p>这是又一桩历史上的奇事。……这类要求所受的困难，与第 8 章中 15% FEV₁ 支气管扩张那条要求所牵涉的困难是相同的。</p>
+</blockquote>
+<h4 id="致命缺陷">致命缺陷</h4>
+<blockquote>
+<p>即使两种制剂<strong>完全相同</strong>，满足这一要求的概率也未必能只靠<strong>增大样本量</strong>就提高到 100%。</p>
+</blockquote>
+<p>而且：</p>
+<blockquote>
+<p>由于存在固有的逐次变异，某些药物即使<strong>与自身比较</strong>也无法满足这一要求。</p>
+</blockquote>
+<h4 id="fluehler-的数据">Fluehler 的数据</h4>
+<p>Fluehler et al. (1981) 调查 19 种药，<strong>纯变异系数</strong>（个体内残差 SD 占参比均值的百分比）从<strong>异烟肼的 3.6%</strong> 到<strong>肼屈嗪的 34.5%</strong>。肼屈嗪基于四项研究，<strong>最低的一项为 27%</strong>。</p>
+<h4 id="复算">复算</h4>
+<p>取 CV = 27%，按书里的近似（比值对称处理、均值 1）：</p>
+<ul>
+<li>单次测量 SD = 0.27</li>
+<li>两次测量之差的 SD = $0.27\sqrt2=0.3818$</li>
+<li>达标概率 $=2\Phi(0.25/0.3818)-1=\mathbf{0.4874}$</li>
+</ul>
+<p><strong>「约 50%」——与书里一致。</strong></p>
+<p>扫一遍不同的 CV：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>CV</th>
+  <th>差值 SD</th>
+  <th>P(落在 25% 内)</th>
+  <th>够 75% 吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.036</td>
+  <td>0.0509</td>
+  <td>1.0000</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>0.10</td>
+  <td>0.1414</td>
+  <td>0.9229</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>0.15</td>
+  <td>0.2121</td>
+  <td>0.7614</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>0.20</td>
+  <td>0.2828</td>
+  <td>0.6232</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>0.27</td>
+  <td>0.3818</td>
+  <td>0.4874</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>0.345</td>
+  <td>0.4879</td>
+  <td>0.3916</td>
+  <td>否</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>临界点</strong>：要 $P=0.75$，需要差值 SD $=0.25/\Phi^{-1}(0.875)=0.2173$，对应 CV $=0.1537$，即 <strong>15.4%</strong>。CV 超过这个数，药就通不过。</p>
+<h4 id="加样本量为什么救不了">加样本量为什么救不了</h4>
+<p>这是最关键的一步。设每位受试者的真实达标概率 $p=0.487$，$n$ 人里达标人数 $\sim\mathrm{Bin}(n,p)$。研究要「≥75% 的受试者达标」才算通过：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$n$</th>
+  <th>需要的达标人数</th>
+  <th>P(研究通过)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>12</td>
+  <td>9</td>
+  <td>0.0615</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td>18</td>
+  <td>0.0081</td>
+</tr>
+<tr>
+  <td>48</td>
+  <td>36</td>
+  <td>0.0002</td>
+</tr>
+<tr>
+  <td>96</td>
+  <td>72</td>
+  <td>$&lt;10^{-6}$</td>
+</tr>
+<tr>
+  <td>1000</td>
+  <td>750</td>
+  <td>$&lt;10^{-6}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>样本量越大，通过的概率越趋近 0。</strong></p>
+<blockquote>
+<p>一项纳入大量受试者的研究几乎肯定无法「证明」生物等效性，而一项小样本研究反倒可能（凭运气）做到。</p>
+</blockquote>
+<h3 id="交互演示-加样本量为什么让-75-75-更难通过">交互演示：加样本量为什么让 75/75 更难通过</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 22.4　75/75 规则的通过率随样本量下降</p>
+    <p class="viz-sub">纵轴是研究「通过」的概率（至少 75% 的受试者达标），横轴是受试者人数（对数）。四条线对应个体内 CV 为 10%、15%、20%、27%。虚线是「每人测 4 次」的肼屈嗪情形。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch22-cv">个体内 CV <output id="ch22-cv-out">0.27</output></label>
+        <input type="range" id="ch22-cv" min="0.05" max="0.35" step="0.01" value="0.27">
+      </div>
+      <div class="ctl">
+        <label for="ch22-m">每人测量次数 <output id="ch22-m-out">1</output></label>
+        <input type="range" id="ch22-m" min="1" max="6" step="1" value="1">
+      </div>
+    </div>
+    <div id="fig-ch22-7575"></div>
+    <div class="viz-readout prose" id="read-ch22-7575"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>CV = 0.10</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>CV = 0.15</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>CV = 0.20</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>CV = 0.27</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>当前设定</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch22-7575");
+    var read = document.getElementById("read-ch22-7575");
+    var cEl = document.getElementById("ch22-cv");
+    var mEl = document.getElementById("ch22-m");
+    var cOut = document.getElementById("ch22-cv-out");
+    var mOut = document.getElementById("ch22-m-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function passProb(n, cv, m) {
+      var p = S.p75ok(cv / Math.sqrt(m));
+      var k = Math.ceil(0.75 * n);
+      if (k > n) return 0;
+      return S.binomTail(n, k, p);
+    }
+
+    function draw() {
+      var cv = +cEl.value, m = +mEl.value;
+      cOut.textContent = cv.toFixed(2);
+      mOut.textContent = String(m);
+
+      var c = new S.Chart(host, {
+        height: 310, xLabel: "受试者人数（对数刻度）", yLabel: "P(研究通过)",
+        xDomain: [0, 1], yDomain: [0, 1], xTicks: 5, yTicks: 5,
+        xTickValues: [0, 0.25, 0.5, 0.75, 1],
+        yTickValues: [0, 0.25, 0.5, 0.75, 1],
+        xFormat: function (v) { return String(Math.round(Math.pow(10, 1 + 2 * v))); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c.setScales([0, 1], [0, 1]).axes();
+
+      var series = [["0.10", "var(--series-1)"], ["0.15", "var(--series-2)"],
+                    ["0.20", "var(--series-4)"], ["0.27", "var(--series-5)"]];
+      for (var i = 0; i < series.length; i++) {
+        var cvv = parseFloat(series[i][0]), pts = [];
+        for (var k = 0; k <= 120; k++) {
+          var n = Math.round(Math.pow(10, 1 + 2 * (k / 120)));
+          pts.push([k / 120, passProb(n, cvv, 1)]);
+        }
+        c.line(pts, { color: series[i][1], width: 2.0 });
+      }
+
+      var now = [];
+      for (var k2 = 0; k2 <= 120; k2++) {
+        var n2 = Math.round(Math.pow(10, 1 + 2 * (k2 / 120)));
+        now.push([k2 / 120, passProb(n2, cv, m)]);
+      }
+      c.line(now, { color: "var(--ink-3)", width: 2.6, dash: "5 3" });
+
+      var p1 = S.p75ok(cv / Math.sqrt(m));
+      var n12 = passProb(12, cv, m), n24 = passProb(24, cv, m), n96 = passProb(96, cv, m);
+      var msg = "CV = <b>" + cv.toFixed(2) + "</b>、每人测 <b>" + m +
+        "</b> 次：单个受试者的达标概率 <b>" + p1.toFixed(3) + "</b>。";
+      msg += "<br>研究通过的概率：$n=12$ 时 <b>" + n12.toFixed(3) +
+        "</b>，$n=24$ 时 <b>" + n24.toFixed(3) + "</b>，$n=96$ 时 <b>" + n96.toFixed(4) + "</b>。";
+      if (p1 < 0.75) {
+        msg += "<br><b>只要单人达标概率低于 0.75，加人就只会让失败更确定</b>——曲线一路下滑。";
+        var mneed = Math.ceil(2 * Math.pow(0.25 / (cv * S.qnorm(0.875)), 2));
+        msg += "<br>要让单人达标概率达到 0.75，每人至少要测 <b>" + mneed + "</b> 次。";
+      } else {
+        msg += "<br>单人达标概率已超过 0.75，加大样本量会把通过率推向 1。";
+      }
+      read.innerHTML = msg;
+    }
+
+    cEl.addEventListener("input", draw);
+    mEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：把 CV 拉到 0.27（肼屈嗪），虚线一路下滑——$n=12$ 时还有 6%，$n=24$ 时不到 1%，$n=96$ 时基本为 0。<strong>这正是书里那句「大样本几乎肯定失败，小样本反倒可能凭运气通过」。</strong></p>
+<p>把「每人测量次数」从 1 加到 4，虚线整体上移。CV = 0.27 时，$m=4$ 让单人达标率从 0.487 升到 0.810，曲线<strong>变成上升的</strong>。<strong>加人没用，加测量次数才有用。</strong></p>
+<p><strong>教学补充</strong>：这张图把「组均值型指标」与「逐个体达标率型指标」的差别画成了两种曲线形状。前者的检出力随 $n$ 单调上升；后者在单人达标率低于阈值时<strong>单调下降</strong>。任何监管门槛如果用了后者，就等于把「证据越多越难通过」写进了规则。</p>
+<h4 id="正确做法">正确做法</h4>
+<blockquote>
+<p>要做的反倒是增加<strong>对某一给定个体测定的次数</strong>，并把受试制剂下各次测定的均值与参比制剂下各次测定的均值作比较。</p>
+</blockquote>
+<p>本讲算了：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>每人测量次数 $m$</th>
+  <th>差值 SD</th>
+  <th>P(达标)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>0.3818</td>
+  <td>0.4874</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.2700</td>
+  <td>0.6455</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>0.2205</td>
+  <td>0.7432</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>0.1909</td>
+  <td>0.8096</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>肼屈嗪要每人测 4 次才够 75%。</strong> 加人没用，加测量次数才有用。</p>
+<p><strong>教学补充</strong>：这是第 8 章「15% 支气管扩张」的同一个陷阱，也是第 21 章谷峰比的同一个陷阱。三者共享同一个结构：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>指标</th>
+  <th>受什么控制</th>
+  <th>不受什么控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>15% 支气管扩张达标率</td>
+  <td>每人测量次数</td>
+  <td>患者总数</td>
+</tr>
+<tr>
+  <td>谷峰比达标率</td>
+  <td>每人测量次数</td>
+  <td>患者总数</td>
+</tr>
+<tr>
+  <td>75/75 达标率</td>
+  <td>每人测量次数</td>
+  <td>受试者总数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一般规律</strong>：任何「逐个体达标率」型指标，其抽样误差由<strong>每个个体的测量精度</strong>决定，而不是由<strong>个体数量</strong>决定。所以它<strong>不会随样本量收敛</strong>——这正是它作为监管门槛的致命缺陷。</p>
+<h3 id="22-2-16-盲法与生物等效性">22.2.16 盲法与生物等效性</h3>
+<h4 id="一个惊人的论证">一个惊人的论证</h4>
+<blockquote>
+<p>任何无所不为的科学家都尽可以简单地取某一受试者在某一时间点服用参比制剂时的血样，把它与服用受试制剂时的相应血样<strong>混在一起</strong>，然后任意地把混合后的样品分成两份。只要有足够大的样本量，生物等效性就得到了保证，而且<strong>无须窥探治疗编码</strong>。</p>
+</blockquote>
+<p>（Senn 注明，这个说法最早来自 Joachim Röhmel。）</p>
+<p><strong>为什么这招有效</strong>：混合后再分装，两份样品在<strong>期望上完全相同</strong>——它们的均值相等、方差相等、每一个时点的分布都相同。于是任何等效性检验都会通过。</p>
+<h4 id="这意味着什么">这意味着什么</h4>
+<p>盲法在生物等效性里<strong>保护的结论方向反了</strong>：</p>
+<ul>
+<li>在优效性试验里，盲法保护的是「不偏向有效」。</li>
+<li>在等效性试验里，<strong>造假的方向就是「等效」</strong>——而等效正是我们要断言的结论。</li>
+</ul>
+<p>Senn 的补充：</p>
+<blockquote>
+<p>任何称职的统计学家，例如，都可以<strong>模拟数据</strong>来「证明」等效，而不必知道随机化编码。要是目标改为证明与安慰剂存在<strong>差异</strong>，同样的事就办不到了。</p>
+</blockquote>
+<p><strong>为什么反过来就办不到</strong>：因为「差异」需要一个具体的、有方向、有量级的效应，而「等效」只需要「没有可检出的差异」。<strong>零假设的对称性被打破了</strong>——这正是第 15 章「等效性是另一回事」的核心。</p>
+<h4 id="但盲法仍然有价值">但盲法仍然有价值</h4>
+<p>Senn 特意澄清：</p>
+<blockquote>
+<p>我并不是说这种事会发生，更不是认为它应当发生！盲法在生物等效性研究中是<strong>有价值的</strong>，因为当我们<strong>发现差异</strong>时，便能将偏见排除为一种可能的解释。</p>
+</blockquote>
+<p><strong>这个区分很精细</strong>：盲法保护的不是「判等效」这个结论，而是「判不等效」这个结论。因为一旦发现差异，你就能说「这不是偏见造成的」。而在一个<strong>默认等效</strong>的检验框架里，这个保护方向恰好是反的。</p>
+<h3 id="22-2-17-对携带效应的调整">22.2.17 对携带效应的调整</h3>
+<p>这一节短，但结论很硬。</p>
+<p><strong>背景</strong>：第 17 章详细论证过，试图对交叉试验的携带效应作调整总体不可取。</p>
+<p><strong>用在生物等效性上更顺理成章</strong>：</p>
+<blockquote>
+<p>在这类研究中，本可以通过采集<strong>基线测量</strong>来核查并未发生携带效应（至少就检测限而言如此）。</p>
+</blockquote>
+<p><strong>为什么调整会损失效率</strong>：</p>
+<blockquote>
+<p>一般而言，对携带效应进行调整会造成<strong>相当可观</strong>的效率损失，而「先检验携带效应、只在检出时才调整」的策略是<strong>不合逻辑</strong>的。</p>
+</blockquote>
+<p><strong>「不合逻辑」在哪</strong>：这个两步策略的抽样性质无法计算——因为「是否调整」本身是随机的，依赖于数据。于是最终估计量的偏差与方差都无法用标准理论描述。这是第 17 章讲过的「预检验」问题。</p>
+<h4 id="经验证据">经验证据</h4>
+<p>D'Angelo et al. (2001) 研究了 400 多项交叉试验，发现：</p>
+<ul>
+<li>显著的携带效应出现频数与<strong>机遇预期</strong>差不多；</li>
+<li><strong>$P$ 值的分布是均匀的</strong>。</li>
+</ul>
+<p><strong>「$P$ 值均匀」这个证据比「出现频数符合预期」强得多</strong>。因为均匀分布是「原假设处处成立」的完整刻画，而不只是「显著率 = 5%」。它排除了「有携带效应但检验效能不足」这个辩解。</p>
+<h3 id="22-2-18-溶出度的等效性">22.2.18 溶出度的等效性</h3>
+<h4 id="场景">场景</h4>
+<p>批准后的某些变更，监管要求比较<strong>溶出曲线</strong>（dissolution profiles）。这是体外试验，比体内试验便宜得多。</p>
+<h4 id="f_2-度量">$f_2$ 度量</h4>
+<p>Moore 与 Flanner (1996) 的定义：</p>
+<div class="formula">$$f_2=50\log_{10}\left[\frac{100}{\sqrt{1+\frac{1}{n}\sum_{i=1}^{n}(R_i-T_i)^2}}\right].$$</div>
+<p><strong>取值</strong>：</p>
+<ul>
+<li>完全相等：方括号内是 100，$\log_{10}100=2$，$f_2=\mathbf{100}$（最大值）。</li>
+<li>均方差取最大 $100^2$：$f_2=\mathbf{-0.0011}$（书里给的值，本讲核对为 $-0.001086$）。</li>
+</ul>
+<p><strong>监管门槛</strong>：一般接受 $f_2\ge50$，对应<strong>均方根差 9.95</strong>（本讲核对为 9.9499）。</p>
+<h4 id="批评">批评</h4>
+<p>Hoffelder (2019) 的话最狠：</p>
+<blockquote>
+<p>$f_2$ 不过是<strong>欧氏距离的一连串单调（因而是无用的）变换</strong>。</p>
+</blockquote>
+<p><strong>「单调变换」为什么等于「无用」</strong>：如果 $f_2$ 只是均方根差的单调函数，那么「$f_2\ge50$」与「均方根差 ≤ 9.95」是<strong>同一个判据</strong>——换个名字没有增加任何信息。本讲把这条曲线算了出来：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>均方根差</th>
+  <th>$f_2$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>100.00</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>82.53</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>64.63</td>
+</tr>
+<tr>
+  <td>9.95</td>
+  <td>50.00</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>41.15</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td>30.09</td>
+</tr>
+<tr>
+  <td>40</td>
+  <td>19.89</td>
+</tr>
+<tr>
+  <td>60</td>
+  <td>11.09</td>
+</tr>
+<tr>
+  <td>100</td>
+  <td>−0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完全一一对应。</strong></p>
+<h4 id="真正缺的是什么">真正缺的是什么</h4>
+<p>Senn 引 Hoffelder 的第二点：</p>
+<blockquote>
+<p>为监管目的所需要的<strong>远不止一个统计量</strong>。两种制剂之间的一致性可能建立得<strong>极不精确</strong>。我们真正需要的，是关于差异的某种<strong>置信区间</strong>。</p>
+</blockquote>
+<h4 id="一个令人不安的复算">一个令人不安的复算</h4>
+<p>本讲模拟了「两个制剂<strong>完全相同</strong>」的情形（<code>code/chapter-22.R</code> 第 6 节）：6 个时点、每个制剂 12 个容器、CV = 5%。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$f_2$ 中位数</td>
+  <td>67.74</td>
+</tr>
+<tr>
+  <td>5% 分位</td>
+  <td>56.89</td>
+</tr>
+<tr>
+  <td>95% 分位</td>
+  <td>81.01</td>
+</tr>
+<tr>
+  <td>$P(f_2&lt;50)$</td>
+  <td><strong>0.16%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两个完全相同的制剂，仍有 0.16% 的机会被判不等效。</strong></p>
+<p><strong>但要注意这个数字的解读</strong>：0.16% 看着不大，可它是<strong>在没有真实差异时</strong>的误判率。而且这个误判率<strong>不由 $f_2$ 的阈值控制</strong>——它是 CV、时点数、容器数的函数，监管方并不知道它是多少。<strong>这才是「没有置信区间」的实际代价</strong>：你无法说出「这个判据的错误率是多少」。</p>
+<h4 id="其他度量">其他度量</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>度量</th>
+  <th>出处</th>
+  <th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>马氏距离</td>
+  <td>Tsong et al. (1996)</td>
+  <td>协方差大时数值小，<strong>糟糕的实验反被奖赏</strong></td>
+</tr>
+<tr>
+  <td>KL 距离</td>
+  <td>Lansky &amp; Weiss (2003)</td>
+  <td>溶出曲线像累积分布函数，KL 在此很自然</td>
+</tr>
+<tr>
+  <td>最大偏差</td>
+  <td>Moellenhoff et al. (2018)</td>
+  <td>类似 Kolmogorov–Smirnov 距离</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>马氏距离的缺陷值得单独说</strong>：它把协方差矩阵的逆放进去，于是<strong>测量越相关、距离越小</strong>。而相关性高通常意味着测量做得好（时点密集、噪声小），结果却是「做得越好，越容易通过」。这与第 21 章平滑度指数「做得更仔细就更平滑」是同一类问题——<strong>指标的数值受实验质量影响，而不只受产品差异影响</strong>。</p>
+<p><strong>补救</strong>：让等效界值也反映协方差矩阵（Collignon et al. 2019；Hoffelder 2019）。</p>
+<h3 id="22-2-19-生物类似药">22.2.19 生物类似药</h3>
+<h4 id="定义与困难">定义与困难</h4>
+<p>生物类似药是复杂分子药物获批准后的后续制剂。它们<strong>不与原药完全相同</strong>（分子结构可能有差异），但<strong>可被事先假定</strong>有相似效果。</p>
+<p><strong>为什么困难更大</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方面</th>
+  <th>常规生物等效性</th>
+  <th>生物类似药</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>分子量</td>
+  <td>小分子</td>
+  <td>复杂蛋白质，高得多</td>
+</tr>
+<tr>
+  <td>生产方式</td>
+  <td>化学合成</td>
+  <td><strong>生物过程</strong>，产物不精确相同</td>
+</tr>
+<tr>
+  <td>治疗版本问题</td>
+  <td>存在</td>
+  <td><strong>潜在地更严重</strong></td>
+</tr>
+<tr>
+  <td>浓度等效 → 效应等效</td>
+  <td>大致成立</td>
+  <td><strong>未必</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Senn 的原话：</p>
+<blockquote>
+<p>仿制产品与原研产品之间的差异使得<strong>血液中的浓度等效未必能保证效应的等效</strong>。</p>
+</blockquote>
+<p>这句话直接击中了 22.1.2 那条因果链的前提——「制剂差异只体现在吸收过程 $I$ 上」。</p>
+<h4 id="统计上的具体后果">统计上的具体后果</h4>
+<p><strong>（一）长半衰期使交叉设计不可行。</strong> 许多复杂分子半衰期很长，洗脱期要等很久，交叉试验 impractical。于是只能用<strong>平行组</strong>，所需受试者人数<strong>远高于</strong>常规生物等效性研究。</p>
+<p><strong>（二）可能要求临床结局的非劣效性证明。</strong> 这就回到了第 15 章的所有问题。</p>
+<p><strong>（三）还可能要求安全性数据。</strong></p>
+<h4 id="senn-的判断">Senn 的判断</h4>
+<blockquote>
+<p>我颇为怀疑：一旦接受了<strong>略有差异的分子可能有不同效应</strong>这种可能性，任何低于<strong>完整药物开发</strong>的作法还能被接受吗。以少于完整开发所必需的患者数来证明等效，在我看来就是<strong>试图化圆为方</strong>。</p>
+</blockquote>
+<p><strong>「化圆为方」这个比喻的分量</strong>：它不是「很难」，而是「在逻辑上不可能」。Senn 的意思是：如果分子不同，那么「等效」就不是一个可以由少量数据建立的性质——你需要的正是完整开发所能提供的那些证据。</p>
+<p><strong>教学补充</strong>：这个立场与本章开头 22.2.1 的哲学困境首尾呼应。那里问「什么使一种药成为仿制药」，这里给出一个可能的回答：<strong>如果分子不同，那么「同一」这个前提本身就不成立，于是「证明同一」这个任务也就无从谈起</strong>。生物类似药的监管框架本质上是在这个不可能性上做工程折中——用「高度相似 + 非劣效」代替「相同」。Senn 对此持怀疑，但他没有说这个折中不该做，只说它「试图化圆为方」。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补充-22-1-标签不变性的完整代数">补充 22.1　标签不变性的完整代数</h3>
+<p>设界限为 $[a,b]$。标签不变性要求：$\theta$ 落在 $[a,b]$ 内 $\iff$ $-\theta$ 落在 $[a,b]$ 内。</p>
+<p>取 $\theta=\ln b$（恰在上界），则 $-\theta=-\ln b$ 必须落在 $[a,b]$ 内，即</p>
+<div class="formula">$$a\le-\ln b\quad\Longleftrightarrow\quad \ln a\le-\ln b\quad\Longleftrightarrow\quad ab\ge1.$$</div>
+<p>反过来取 $\theta=\ln a$，得 $ab\le1$。所以<strong>充要条件是 $ab=1$</strong>。</p>
+<p><strong>这就把「互为倒数」从「一个合理的选择」升级为「唯一满足标签不变性的选择」</strong>。Senn 说「也可以是 0.83–1.20」时，严格说那只是「接近满足」——0.83×1.20=0.996，仍有 $10^{-3}$ 量级的不对称。</p>
+<p><strong>教学补充</strong>：这个论证是本章最干净的一处。它说明<strong>「对称」不是一个美学偏好，而是一个可检验的性质</strong>，而且检验的方法就是把标签交换一次。</p>
+<h3 id="补充-22-2-tost-的-ⅰ-类错误公式">补充 22.2　TOST 的 Ⅰ 类错误公式</h3>
+<p>拒绝域是</p>
+<div class="formula">$$\hat\theta\in(\ln0.8+1.645\,\mathrm{SE},\ \ln1.25-1.645\,\mathrm{SE}).$$</div>
+<p>记 $\delta=\ln1.25$（于是 $\ln0.8=-\delta$），拒绝域是 $(-\delta+c,\ \delta-c)$，其中 $c=1.645\,\mathrm{SE}$。</p>
+<p><strong>要求</strong>：对一切 $|\theta|\ge\delta$，$P(\text{拒绝})\le0.05$。</p>
+<p>由对称性只需看 $\theta\ge\delta$。此时</p>
+<div class="formula">$$P(\text{拒绝})=P(\hat\theta&lt;\delta-c)=P\left(Z&lt;\frac{\delta-c-\theta}{\mathrm{SE}}\right)=\Phi\left(\frac{\delta-c-\theta}{\mathrm{SE}}\right).$$</div>
+<p>在 $\theta=\delta$ 处最大：</p>
+<div class="formula">$$\Phi\left(\frac{-c}{\mathrm{SE}}\right)=\Phi(-1.645)=0.05.$$</div>
+<p><strong>但等等</strong>——这里得到的是恰好 0.05，为什么表里 SE = 0.10 时是 0.0476？</p>
+<p>因为<strong>拒绝域的上端也在起作用</strong>。完整的拒绝概率是</p>
+<div class="formula">$$P(-\delta+c&lt;\hat\theta&lt;\delta-c)=\Phi\left(\frac{\delta-c-\theta}{\mathrm{SE}}\right)-\Phi\left(\frac{-\delta+c-\theta}{\mathrm{SE}}\right).$$</div>
+<p>在 $\theta=\delta$ 处：</p>
+<div class="formula">$$\Phi\left(\frac{-c}{\mathrm{SE}}\right)-\Phi\left(\frac{-2\delta+c}{\mathrm{SE}}\right)=\Phi(-1.645)-\Phi\left(-1.645-\frac{2\delta}{\mathrm{SE}}\right)=0.05-\Phi\left(-1.645-\frac{2\delta}{\mathrm{SE}}\right).$$</div>
+<p><strong>这就是 <code>code/chapter-22.R</code> 用的公式。</strong> 当 $\mathrm{SE}$ 大时，第二项不可忽略，Ⅰ 类错误降到 5% 以下；当 $2\delta/\mathrm{SE}$ 大到使 $1.645+2\delta/\mathrm{SE}&gt;8$ 时，第二项是 0，Ⅰ 类错误回到 0.05。</p>
+<p><strong>归零点</strong>：拒绝域为空要求 $\delta-c\le-\delta+c$，即 $c\ge\delta$，即</p>
+<div class="formula">$$\mathrm{SE}\ge\frac{\delta}{1.645}=0.1357.$$</div>
+<h3 id="补充-22-3-westlake-区间无解的完整条件">补充 22.3　Westlake 区间无解的完整条件</h3>
+<p>Westlake 要求区间 $[L,U]$ 满足：</p>
+<ol>
+<li>$U=-L$（关于 0 对称）；</li>
+<li>$P(L&lt;\hat\theta&lt;U)=0.95$，其中 $\hat\theta\sim N(\theta,\mathrm{SE}^2)$，$\theta$ 取观测值 est；</li>
+<li>为了「临界」情形，还要 $U=\delta$（区间恰好触到等效上界）。</li>
+</ol>
+<p>设 $L=\text{est}+z_1\mathrm{SE}$、$U=\text{est}+z_2\mathrm{SE}$。条件 1 给 $z_1+z_2=-2\text{est}/\mathrm{SE}$；条件 2 给 $\Phi(z_2)-\Phi(z_1)=0.95$。</p>
+<p>令 $a=z_2-z_1$（区间宽度以 SE 计）。则 $\Phi(z_2)-\Phi(z_1)$ 在固定 $a$ 时关于中点 $m=(z_1+z_2)/2$ 对称，且在 $m=0$ 时最大，最大值为</p>
+<div class="formula">$$2\Phi(a/2)-1.$$</div>
+<p>所以要有解，必须 $2\Phi(a/2)-1\ge0.95$，即 $a\ge2\Phi^{-1}(0.975)=3.9199$。</p>
+<p>而 $a=z_2-z_1=(z_2+z_1)-2z_1$，在临界情形 $U=\delta$ 时 $z_2=(\delta-\text{est})/\mathrm{SE}$。代入可解出临界 SE。</p>
+<p><strong>本讲用的判据更简单</strong>：临界情形下 est 恰好使区间触界，此时区间是 $[-\delta,\delta]$，宽度 $a=2\delta/\mathrm{SE}$。所以</p>
+<div class="formula">$$\frac{2\delta}{\mathrm{SE}}\ge3.9199\quad\Longleftrightarrow\quad\mathrm{SE}\le0.11386.$$</div>
+<h3 id="补充-22-4-f_2-的抽样分布-近似">补充 22.4　$f_2$ 的抽样分布（近似）</h3>
+<p>设每个时点的观测是 $R_i=\mu_i(1+\epsilon^R_i)$、$T_i=\mu_i(1+\epsilon^T_i)$，$\epsilon\sim N(0,c^2)$ 独立。则</p>
+<div class="formula">$$R_i-T_i=\mu_i(\epsilon^R_i-\epsilon^T_i),\qquad \mathrm{Var}(R_i-T_i)=2c^2\mu_i^2.$$</div>
+<p>于是</p>
+<div class="formula">$$E\left[\frac1n\sum(R_i-T_i)^2\right]=\frac{2c^2}{n}\sum\mu_i^2.$$</div>
+<p>$f_2$ 是这个量的单调递减函数，所以 $f_2$ 的分布由 $\sum\mu_i^2$ 与 $c$ 决定。<strong>它没有闭式分布</strong>，但可以用 delta 方法近似。</p>
+<p><strong>本讲的模拟值</strong>（$\mu=(20,40,60,75,85,90)$，$c=0.05$，$n=6$）：</p>
+<div class="formula">$$E\left[\tfrac1n\textstyle\sum(R_i-T_i)^2\right]=\frac{2(0.05)^2}{6}(400+1600+3600+5625+7225+8100)=22.13.$$</div>
+<p>对应的 $f_2$ 是 $50\log_{10}(100/\sqrt{23.13})=65.90$——与模拟中位数 67.74 接近。<strong>中位数略高，因为 $f_2$ 是凹函数（Jensen 不等式）。</strong></p>
+<h3 id="补充-22-5-批间变异的-ⅰ-类错误公式">补充 22.5　批间变异的 Ⅰ 类错误公式</h3>
+<p>设真比值 $\delta_T$、参比批次偏移 $\varepsilon\sim N(0,\tau^2)$、观测噪声 $e\sim N(0,\sigma^2_{\text{obs}})$。判等效条件：</p>
+<div class="formula">$$|\delta_T-\varepsilon+e|+1.645\,\mathrm{SE}&lt;\delta.$$</div>
+<p>令 $V=\delta_T-\varepsilon+e$，则 $V\sim N(\delta_T,\tau^2+\sigma^2_{\text{obs}})$。于是</p>
+<div class="formula">$$P(\text{判等效})=\Phi\left(\frac{\delta-1.645\,\mathrm{SE}-\delta_T}{\sqrt{\tau^2+\sigma^2_{\text{obs}}}}\right)-\Phi\left(\frac{-\delta+1.645\,\mathrm{SE}-\delta_T}{\sqrt{\tau^2+\sigma^2_{\text{obs}}}}\right).$$</div>
+<p><strong>平台</strong>：$\tau\to\infty$ 时，两个 $\Phi$ 的自变量都趋于 0，于是</p>
+<div class="formula">$$P\to\Phi(0)-\Phi(0)=0.$$</div>
+<p><strong>等等</strong>——这与模拟的「趋于 24%」矛盾。问题出在<strong>模拟里的 SE 也随 $\tau$ 变了吗</strong>？不，SE 是固定的。让我重算：$\tau\to\infty$ 时，上式确实趋于 0。</p>
+<p><strong>所以模拟里的平台不是 $\tau\to\infty$ 的极限，而是中间区域。</strong> 检查模拟代码：<code>se &lt;- sw * sqrt(2/n)</code> 固定。$\tau=0.30$ 时 $\sqrt{\tau^2+\sigma^2_{\text{obs}}}=\sqrt{0.09+0.0033}=0.305$，上式给</p>
+<div class="formula">$$\Phi\left(\frac{0.223-0.095-0.262}{0.305}\right)-\Phi\left(\frac{-0.223+0.095-0.262}{0.305}\right)=\Phi(-0.44)-\Phi(-1.28)=0.330-0.100=0.230.$$</div>
+<p><strong>与模拟的 0.239 吻合</strong>（模拟有蒙特卡洛误差）。所以「平台」只是这条曲线在 0.20–0.30 区间比较平，真正的极限仍是 0，只是要在 $\tau$ 远大于 $\delta_T$ 之后才显现。</p>
+<p><strong>教学补充</strong>：这个公式比模拟更有用，因为它能直接算出「给定批间变异，误判率是多少」。而且它揭示了关键量是<strong>比值</strong> $(\delta-1.645\mathrm{SE}-\delta_T)/\sqrt{\tau^2+\sigma^2}$——批间变异与观测噪声在这个式子里是<strong>同等地</strong>进入分母的。</p>
+<hr />
+<h2 id="案例-一个-2-2-交叉生物等效性试验的四种算法-教学构造">案例：一个 2×2 交叉生物等效性试验的四种算法（教学构造）</h2>
+<h3 id="数据">数据</h3>
+<p>24 名受试者，2×2 交叉，真值 GMR = 1.05，个体内 SD = 0.20，个体间 SD = 0.30，种子 2203。</p>
+<p><strong>这是教学构造，不是原书数据。</strong></p>
+<h3 id="标准分析">标准分析</h3>
+<p>用「受试者 + 周期 + 治疗」的线性模型：</p>
+<div class="formula">$$\log\mathrm{AUC}_{ij}=\mu+\alpha_i+\pi_j+\tau_{t(i,j)}+\varepsilon_{ij}.$$</div>
+<p>结果：</p>
+<pre><code>log GMR = -0.02110，SE = 0.04807，df = 22
+GMR = 0.9791
+</code></pre>
+<p><strong>注意</strong>：真值是 1.05，估出来是 0.979。这是<strong>抽样误差</strong>——24 人的交叉试验，log 尺度的 SE 约 0.048，一个 SE 就是 4.8%，两个 SE 就能把 1.05 拉到 0.98。<strong>这不是方法错了，是样本量不够。</strong></p>
+<h3 id="四种算法">四种算法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>区间（原始尺度）</th>
+  <th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TOST（90%）</td>
+  <td>[0.9015, 1.0634]</td>
+  <td>等效</td>
+</tr>
+<tr>
+  <td>Kirkwood（95%）</td>
+  <td>[0.8862, 1.0818]</td>
+  <td>等效</td>
+</tr>
+<tr>
+  <td>Westlake（关于 0 对称，95%）</td>
+  <td>[0.9025, 1.1081]</td>
+  <td>等效</td>
+</tr>
+<tr>
+  <td>Fieller（原始尺度，90%）</td>
+  <td>[0.9009, 1.0574]</td>
+  <td>等效</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>四者结论一致</strong>，因为数据「远离边界」——真比值 1.05，区间上界都在 1.06–1.11 之间，离 1.25 很远。</p>
+<h3 id="几个值得注意的细节">几个值得注意的细节</h3>
+<p><strong>（一）区间宽度的次序</strong>：Kirkwood（95% 关于 est）&gt; Westlake（95% 关于 0）&gt; TOST（90% 关于 est）。</p>
+<p>所以同样的数据，<strong>Kirkwood 最容易判不等效，TOST 最容易判等效</strong>。本例中这个差别没体现出来，但把真值改成 1.15、样本量减半，三者就会分歧。</p>
+<p><strong>（二）Westlake 的对称性</strong>：</p>
+<pre><code>z1 = -1.6957，z2 = 2.5737（和 = 0.8780，应为 0.8780）
+区间 = [-0.10262, +0.10262]
+</code></pre>
+<p>区间确实关于 0 对称，而且 $z_1+z_2=0.878=-2\text{est}/\mathrm{SE}$ 精确成立。</p>
+<p><strong>（三）Fieller 与对数法的差别</strong>：</p>
+<pre><code>算术均值比 = 0.9757；几何均值比 = 0.9791
+</code></pre>
+<p><strong>两个「比值」不是同一个量</strong>：Fieller 估的是<strong>均值之比</strong>，对数法估的是<strong>中位数（几何均值）之比</strong>。</p>
+<p>这与 22.2.7 的讨论直接相关。Senn 的立场是：在 log 可加的尺度上，「比值的几何均值」才是与招募对象无关的量，所以对数法估的才是<strong>该估的东西</strong>；Fieller 估的均值之比依赖 AUC 的方差（$\sigma^2$），换个受试者群体就变。</p>
+<p><strong>（四）Fieller 的判别式</strong>：</p>
+<pre><code>A = 0.8913，B = -1.7455，C = 0.8491，判别式 = 0.0195
+</code></pre>
+<p>$A&gt;0$ 且判别式 $&gt;0$，所以区间有界。若 $A\le0$，Fieller 会给出一条无界区间——这是它的「数据不够」信号，其他三种方法都没有这个性质。</p>
+<h3 id="一个反事实">一个反事实</h3>
+<p>把真值改成 <strong>GMR = 1.20</strong>（仍在 0.8–1.25 内，但很靠近上界），其他不变，四种方法的判定就会分化。本讲没有重跑这个情形，因为<strong>它会依赖具体的随机种子</strong>——换一个种子结论可能反过来。这本身说明一件事：<strong>靠近边界时，任何方法的判定都不可靠，而这不是方法的错，是数据的错。</strong></p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 22.1　对数中点与标签不变性</div>
+<p>(a) 求 0.8–1.2 在对数尺度上的中点，并说明为什么它不是 0。(b) 若观测比值是 1.19，按「受试/参比」与「参比/受试」两种标签分别判定（用 0.8–1.2），结论是否一致？(c) 证明：界限 $[a,b]$ 具有标签不变性的充要条件是 $ab=1$。</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $\ln0.8=-0.22314$，$\ln1.2=+0.18232$，中点 $=(-0.22314+0.18232)/2=\mathbf{-0.02041}$。它不是 0，因为 $0.8\times1.2=0.96\ne1$——「完全相等」对应的是 $\ln1=0$，而这个区间的几何中心是 $\sqrt{0.96}=0.9798$，不是 1。</p>
+<p>(b) 受试/参比：$1.19&lt;1.20$，<b>通过</b>。参比/受试：$1/1.19=0.8403&gt;0.80$，<b>通过</b>。本例两边都过。<b>但换成 1.21 就不一样</b>：受试/参比 $1.21&gt;1.20$ 不通过；参比/受试 $0.8264&gt;0.80$ 通过。所以结论一致性依赖于具体数值，不是普遍成立的。</p>
+<p>(c) <b>充分性</b>：若 $ab=1$，则 $\ln a=-\ln b$，区间 $[\ln a,\ln b]$ 关于 0 对称。于是 $\theta$ 在区间内 $\iff$ $-\theta$ 在区间内，标签不变。</p>
+<p><b>必要性</b>：取 $\theta=\ln b$（恰在上界），则 $-\theta=-\ln b$ 也必须在区间内，即 $\ln a\le-\ln b$，即 $ab\ge1$。取 $\theta=\ln a$ 同理得 $ab\le1$。故 $ab=1$。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.2　TOST 与 90% 区间</div>
+<p>某生物等效性试验，$n=24$，观测 log 比值 $\hat\theta=0.06$，SE $=0.07$，$df=22$。(a) 算 90% 置信区间（用 $t$ 临界值）。(b) 判等效吗？(c) 若 SE 涨到 0.10，还能判等效吗？(d) 理论上 SE 超过多少就永远判不了等效？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $t_{0.95,22}=1.7171$。区间 $=0.06\pm1.7171\times0.07=0.06\pm0.1202=[-0.0602,\ +0.1802]$。反变换 $[e^{-0.0602},e^{0.1802}]=[\mathbf{0.9416,\ 1.1975}]$。</p>
+<p>(b) 上界 $0.1802&lt;\ln1.25=0.2231$，下界 $-0.0602&gt;\ln0.8=-0.2231$。<b>判等效。</b></p>
+<p>(c) SE $=0.10$：区间 $=0.06\pm0.1717=[-0.1117,\ +0.2317]$。上界 $0.2317&gt;0.2231$，<b>不判等效</b>。</p>
+<p>(d) 需要 $\hat\theta+1.645\,\mathrm{SE}&lt;\delta$ <b>且</b> $\hat\theta-1.645\,\mathrm{SE}&gt;-\delta$。即使 $\hat\theta=0$（最有利），也需要 $1.645\,\mathrm{SE}&lt;\delta$，即 $\mathrm{SE}&lt;\ln1.25/1.645=\mathbf{0.1357}$。</p>
+<p><b>注意</b>：这里用 1.645（正态）而不是 $t$ 临界值，因为 (d) 问的是理论极限，通常按大样本表述。用小样本的 $t$ 会得到略小的阈值。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.3　三种区间的严格度</div>
+<p>设 $\hat\theta=0.10$，SE $=0.06$。(a) 分别用 TOST、Kirkwood、Westlake 判定，结论是否一致？(b) 若 $\hat\theta=0.14$，SE 不变呢？(c) 解释为什么 Westlake 的严格度随 SE 变化。</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $\delta=0.2231$。<b>TOST</b>：临界值 $0.2231-1.645\times0.06=0.1244$，$\hat\theta=0.10&lt;0.1244$，<b>等效</b>。<b>Kirkwood</b>：$0.2231-1.96\times0.06=0.1055$，$0.10&lt;0.1055$，<b>等效</b>（勉强）。<b>Westlake</b>：临界值约 $0.1245$（SE 小时与 TOST 重合），<b>等效</b>。三者一致。</p>
+<p>(b) $\hat\theta=0.14$：TOST 临界 0.1244，$0.14&gt;0.1244$，<b>不等效</b>。Kirkwood 临界 0.1055，<b>不等效</b>。Westlake 临界 0.1245，<b>不等效</b>。仍然一致——但这个位置三者都判不等效，差别在更靠近边界处才显现。</p>
+<p>(c) Westlake 要求区间<b>关于 0 对称</b>。SE 小时，区间很窄，可以整体平移去贴合 0，于是「一条边界对冲另一条」的余地大，临界值接近 TOST。SE 大时，区间宽，平移余地小，被迫两侧各分 2.5%，于是向 Kirkwood 靠。<b>SE 超过 0.11386 后彻底无解</b>。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.4　均值之比与比值的均值</div>
+<p>设 $\log\mathrm{AUC}\sim N(\mu,\sigma^2)$，受试与参比的 $\mu$ 相差 0.05，$\sigma=0.4$。(a) 均值之比是多少？(b) 中位数之比是多少？(c) 若「比值的均值」指 $E[T/R]$，它是多少？(d) 三者中哪一个依赖 $\sigma$？这说明了什么？</p>
+<details><summary>展开答案</summary>
+<div><p>设 $T=e^{X}$，$R=e^{Y}$，$X\sim N(\mu_T,0.16)$，$Y\sim N(\mu_R,0.16)$，$\mu_T-\mu_R=0.05$，独立。</p>
+<p>(a) 均值之比 $=e^{\mu_T+0.08}/e^{\mu_R+0.08}=e^{0.05}=\mathbf{1.0513}$。<b>与 $\sigma$ 无关</b>（$\sigma^2/2$ 抵消）。</p>
+<p>(b) 中位数之比 $=e^{\mu_T}/e^{\mu_R}=e^{0.05}=\mathbf{1.0513}$。与 (a) 相同。</p>
+<p>(c) $E[T/R]=E[e^{X-Y}]$。$X-Y\sim N(0.05,\ 0.32)$，所以 $E=e^{0.05+0.16}=\mathbf{1.2337}$。</p>
+<p>(d) <b>只有 (c) 依赖 $\sigma$</b>。$\sigma$ 从 0.4 增到 0.8，(c) 变成 $e^{0.05+0.64}=1.994$，而 (a)(b) 不变。</p>
+<p><b>这说明</b>：「比值的均值」这个量在原始尺度上被个体间变异放大，换一个 $\sigma$ 不同的群体就变。<b>所以它不是可移植的效应度量</b>。而 log 尺度上的差 $0.05$ 是——这正是 Senn 说「在可加尺度上度量」的意思。</p>
+<p><b>注意</b>：Senn 说「我们感兴趣的是比值的均值」，这句话容易被误读。结合上下文，他的意思是：我们要估的是<b>个体层面比值的几何均值</b>（= $e^{\mu_T-\mu_R}$），而不是原始尺度上的算术平均 $E[T/R]$。前者可移植，后者不可。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.5　$C_{\max}$ 与测量频数</div>
+<p>为什么 $C_{\max}$ 的期望值随测量频数上升，而 AUC 不会？这对生物等效性试验的设计意味着什么？</p>
+<details><summary>展开答案</summary>
+<div><p><b>$C_{\max}$ 是最大值</b>。设真实曲线在 $t^*$ 处达到峰值 $C^*$，采样点是 $t_1,\dots,t_n$。观测到的 $C_{\max}=\max_i C(t_i)$。<b>采样越密，越有可能采到接近 $t^*$ 的点</b>，于是 $\max_i C(t_i)$ 越接近 $C^*$。所以 $E[C_{\max}]$ 随 $n$ 单调上升，趋近 $C^*$。</p>
+<p><b>AUC 是积分</b>（用梯形法近似）。增加采样点会让梯形近似更精确，但<b>不改变积分的期望值</b>——积分是曲线下的面积，与怎么分割无关（只要分割够细）。所以 $E[\mathrm{AUC}]$ 大体不随 $n$ 变。</p>
+<p><b>对设计的意义</b>：(1) 两个制剂若用<b>相同的</b>采样方案，$C_{\max}$ 的比较不会有系统偏倚（因为两边都被同样地低估）；(2) 但若两个试验用了<b>不同的</b>采样密度（例如参比用了历史数据），$C_{\max}$ 的比较就会有偏；(3) 更麻烦的是，$C_{\max}$ 的<b>方差</b>也随采样密度变——采样越稀，$C_{\max}$ 越不稳定。</p>
+<p><b>所以</b>：AUC 是「设计无关」的度量，$C_{\max}$ 是「设计相关」的。这就是 Senn 说 AUC「期望值大体不依赖测量频数」的分量所在。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.6　Fieller 的无界区间</div>
+<p>Fieller 方法在 $A=\bar X^2-t^2s_X^2/n\le0$ 时给出无界区间。(a) 用一句话解释这个条件的含义。(b) 若 $\bar X=1$，$s_X=0.5$，$n=10$，$t=1.833$，$A$ 是多少？(c) 这说明什么？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $A\le0$ 意味着<b>分母（参比均值）的相对精度太低</b>——$\bar X$ 的标准误 $s_X/\sqrt n$ 与 $\bar X$ 本身相比太大，以至于「分母是不是 0」都无法排除。分母可能是 0 时，比值可以是任何数。</p>
+<p>(b) $A=1^2-1.833^2\times0.25/10=1-3.3597\times0.025=1-0.08399=\mathbf{0.9160}&gt;0$。有界。</p>
+<p>(c) 本例 $A$ 还不算小。要 $A\le0$ 需要 $s_X/\sqrt n\ge\bar X/t$，即 $s_X\ge\bar X\sqrt n/t$——$s_X$ 要相当大。取 $n=10$、$t=1.833$、$\bar X=1$，需要 $s_X\ge1.726$。这在生物等效性里不常见（AUC 的 CV 通常 20%–40%），但<b>在样本量很小或数据质量很差时会出现</b>。</p>
+<p><b>意义</b>：Fieller 是四种方法里<b>唯一会明确说「数据不够」</b>的。其他三种在同样情形下仍会给出一个区间，只是那个区间宽得没有意义。这是一个被低估的优点。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.7　75/75 的算术</div>
+<p>某药个体内 CV = 20%。(a) 按 75/75 规则，单个受试者达标的概率是多少？(b) 24 人的研究通过的概率是多少？(c) 每人要测几次才能让单次达标概率达到 75%？(d) 为什么「增加受试者」对这个规则无效？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) 差值 SD $=0.20\sqrt2=0.2828$。$P=2\Phi(0.25/0.2828)-1=2\Phi(0.884)-1=2(0.8117)-1=\mathbf{0.6232}$。</p>
+<p>(b) 24 人中至少 18 人达标：$P=\sum_{k=18}^{24}\binom{24}{k}0.6232^k(1-0.6232)^{24-k}$。用 R 算：<code>1-pbinom(17,24,0.6232)</code> $=\mathbf{0.1413}$。<b>只有 14%。</b></p>
+<p>(c) 需要 $2\Phi(0.25/(0.20\sqrt{2/m}))-1=0.75$，即 $0.25/(0.20\sqrt{2/m})=\Phi^{-1}(0.875)=1.1503$。解得 $\sqrt{2/m}=0.25/(0.20\times1.1503)=1.0867$，$m=2/1.0867^2=\mathbf{1.69}$，即每人测 <b>2 次</b>。</p>
+<p>(d) 因为<b>达标率是「每人一个 0/1」的平均</b>，它的期望是 $p$（与 $n$ 无关），而研究要求这个平均 ≥ 0.75。$p&lt;0.75$ 时，$n$ 越大，样本平均越集中在 $p$ 附近，于是「≥0.75」的概率越趋近 0。<b>大样本不是提高通过率，而是让失败变得确定。</b></p>
+<p>这与「组均值」的情形正好相反：组均值的精度随 $n$ 提高，所以加人能提高检出力；而达标率的目标值是<b>固定的阈值</b>，加人只会让你更确定地达不到它。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.8　$f_2$ 的反解与抽样</div>
+<p>(a) 由 $f_2=50$ 反解均方根差。(b) 若两个制剂在每个时点的差异都是 $+8$ 个百分点（共 6 个时点），$f_2$ 是多少？(c) 若差异是 $+8,+8,+8,-8,-8,-8$，$f_2$ 是多少？(d) 这两条曲线在临床上一样吗？这说明 $f_2$ 的什么问题？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $50=50\log_{10}(100/\sqrt{1+\mathrm{RMS}^2})$，即 $\log_{10}(100/\sqrt{1+\mathrm{RMS}^2})=1$，$100/\sqrt{1+\mathrm{RMS}^2}=10$，$\sqrt{1+\mathrm{RMS}^2}=10$，$\mathrm{RMS}^2=99$，$\mathrm{RMS}=\mathbf{9.9499}$。</p>
+<p>(b) 均方差 $=64$，$f_2=50\log_{10}(100/\sqrt{65})=50\log_{10}(12.403)=50\times1.0935=\mathbf{54.68}$。通过。</p>
+<p>(c) 平方后符号消失，均方差仍是 64，$f_2=\mathbf{54.68}$。<b>完全相同。</b></p>
+<p>(d) <b>临床上完全不同</b>。(b) 是受试制剂在每个时点都高 8 个百分点——系统性偏高。(c) 是前三个时点高、后三个时点低——可能是释放过快、后劲不足。后者在临床上可能意味着<b>峰时毒性 + 谷时无效</b>，而前者只是整体偏高（可以调剂量）。</p>
+<p><b>这说明</b>：$f_2$ 只用<b>平方和</b>，丢掉了<b>差异的方向与时间结构</b>。这与 22.2.5 说 AUC「对形状不敏感」是同一个问题的更极端版本——$f_2$ 连「哪边高」都不知道。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.9　批间变异的代价</div>
+<p>某生物等效性试验 $n=24$，个体内 SD $=0.18$，真比值 1.25（恰在边界上）。参比批间 SD $\tau=0.15$。(a) 用补充 22.5 的公式算误判为等效的概率。(b) 若 $\tau=0$，概率是多少？(c) 若把 $n$ 增到 96，$\tau=0.15$ 时的概率变成多少？这说明什么？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $\mathrm{SE}=0.18\sqrt{2/24}=0.05196$。$\delta-1.645\mathrm{SE}=0.2231-0.0855=0.1376$。$\delta_T=\ln1.25=0.2231$。</p>
+<p>分母 $\sqrt{0.15^2+0.05196^2}=\sqrt{0.0225+0.0027}=0.1587$。</p>
+<p>$P=\Phi((0.1376-0.2231)/0.1587)-\Phi((-0.2231+0.0855-0.2231)/0.1587)$
+$=\Phi(-0.539)-\Phi(-2.275)=0.295-0.011=\mathbf{0.284}$。</p>
+<p>(b) $\tau=0$：分母 $=0.05196$。$P=\Phi((0.1376-0.2231)/0.05196)-\Phi((-0.3607)/0.05196)=\Phi(-1.645)-\Phi(-6.94)=0.05-0=\mathbf{0.05}$。</p>
+<p>（这正是 TOST 在边界处的 Ⅰ 类错误——应该如此。）</p>
+<p>(c) $n=96$：$\mathrm{SE}=0.18\sqrt{2/96}=0.02598$。$\delta-1.645\mathrm{SE}=0.2231-0.0427=0.1804$。分母 $\sqrt{0.0225+0.000675}=0.1523$。</p>
+<p>$P=\Phi((0.1804-0.2231)/0.1523)-\Phi((-0.2231+0.0427-0.2231)/0.1523)=\Phi(-0.280)-\Phi(-2.650)=0.390-0.004=\mathbf{0.386}$。</p>
+<p><b>样本量翻四倍，误判率从 28% 涨到 39%</b>——因为 SE 变小后，「$1.645\,\mathrm{SE}$ 的缓冲」也变小了，而批间变异 $\tau$ 不变。所以<b>加样本量不但救不了批间变异，反而放大了它的相对影响</b>。</p>
+<p><b>这说明</b>：批间变异是<b>设计层面</b>的问题（抽哪个批次），不是<b>样本量层面</b>的问题。正确做法是 Rhodes 建议的「两批受试 vs 两批参比」，或者干脆把参比批次也当成随机效应建模。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.10　生物类似药的样本量</div>
+<p>某生物类似药半衰期 21 天，洗脱期需要 5 个半衰期（105 天）。常规生物等效性用 24 人交叉试验。(a) 为什么交叉设计在这里不可行？(b) 改用平行组，个体间 SD $=0.35$、个体内 SD $=0.20$，要达到同样的精度需要多少人？(c) 这说明了 Senn 的什么判断？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) 交叉设计要求同一受试者在两个周期分别接受两种制剂，中间要有足够长的洗脱期。<b>105 天的洗脱期</b>意味着整个试验至少 4–5 个月，受试者脱落率会很高；而且长半衰期药物往往需要长期给药，健康志愿者长期暴露的伦理问题更大。所以实践中不可行。</p>
+<p>(b) 交叉设计的 log 比值 SE 是 $\sigma_w\sqrt{2/n}$（$\sigma_w$ 是个体内 SD）。平行组的 SE 是 $\sigma_b\sqrt{2/n}$（$\sigma_b$ 是个体间 SD）。</p>
+<p>要达到同样 SE：$\sigma_w\sqrt{2/n_c}=\sigma_b\sqrt{2/n_p}$，即 $n_p=n_c(\sigma_b/\sigma_w)^2=24\times(0.35/0.20)^2=24\times3.0625=\mathbf{73.5}$，即 <b>74 人</b>。</p>
+<p><b>三倍。</b>而且这还是乐观估计——生物类似药的个体间变异通常更大。</p>
+<p>(c) Senn 说「以少于完整开发所必需的患者数来证明等效，就是试图化圆为方」。这个计算给出了具体形态：<b>交叉设计的效率优势（消掉个体间变异）在长半衰期药物上消失了</b>，于是样本量必须回到平行组的水平。而平行组恰恰是常规临床试验的设计——所以生物类似药的「简化路径」在实践中并不比完整开发省多少。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>生物等效性</td>
+  <td>bioequivalence</td>
+  <td>本章主题</td>
+</tr>
+<tr>
+  <td>受试制剂</td>
+  <td>test product</td>
+  <td>待批准的产品</td>
+</tr>
+<tr>
+  <td>参比制剂</td>
+  <td>reference product</td>
+  <td>已注册的对照</td>
+</tr>
+<tr>
+  <td>原研产品</td>
+  <td>innovator product</td>
+  <td>生物类似药语境</td>
+</tr>
+<tr>
+  <td>仿制产品</td>
+  <td>imitator</td>
+  <td>生物类似药语境</td>
+</tr>
+<tr>
+  <td>生物利用度</td>
+  <td>bioavailability</td>
+  <td>AUC 的实质</td>
+</tr>
+<tr>
+  <td>相对生物利用度</td>
+  <td>relative bioavailability</td>
+  <td>两制剂的比</td>
+</tr>
+<tr>
+  <td>治疗版本</td>
+  <td>versions of treatment</td>
+  <td>Rubin 的术语</td>
+</tr>
+<tr>
+  <td>等效性界限</td>
+  <td>limits of equivalence</td>
+  <td>0.8–1.25</td>
+</tr>
+<tr>
+  <td>标签不变性</td>
+  <td>label invariance</td>
+  <td>交换标签结论不变</td>
+</tr>
+<tr>
+  <td>检验效能进路</td>
+  <td>power approach</td>
+  <td>已废弃</td>
+</tr>
+<tr>
+  <td>两单侧检验</td>
+  <td>two one-sided tests (TOST)</td>
+  <td>现行标准</td>
+</tr>
+<tr>
+  <td>置信界限</td>
+  <td>confidence limits</td>
+  <td></td>
+</tr>
+<tr>
+  <td>对称区间</td>
+  <td>symmetric interval</td>
+  <td>Westlake 的方法</td>
+</tr>
+<tr>
+  <td>信任推断</td>
+  <td>fiducial inference</td>
+  <td>与贝叶斯近似对应</td>
+</tr>
+<tr>
+  <td>几何均值比</td>
+  <td>geometric mean ratio (GMR)</td>
+  <td>对数法的估计目标</td>
+</tr>
+<tr>
+  <td>Fieller 定理</td>
+  <td>Fieller's theorem</td>
+  <td>比的置信区间</td>
+</tr>
+<tr>
+  <td>对数正态</td>
+  <td>log-normal</td>
+  <td>AUC 的分布</td>
+</tr>
+<tr>
+  <td>方差齐性</td>
+  <td>homoscedasticity</td>
+  <td>22.2.8</td>
+</tr>
+<tr>
+  <td>可处方性</td>
+  <td>prescribability</td>
+  <td>均值 + 方差都匹配</td>
+</tr>
+<tr>
+  <td>可互换性</td>
+  <td>switchability</td>
+  <td>个体层面可换</td>
+</tr>
+<tr>
+  <td>个体生物等效性</td>
+  <td>individual bioequivalence</td>
+  <td></td>
+</tr>
+<tr>
+  <td>群体生物等效性</td>
+  <td>population bioequivalence</td>
+  <td></td>
+</tr>
+<tr>
+  <td>个体×制剂交互</td>
+  <td>subject-by-formulation interaction</td>
+  <td></td>
+</tr>
+<tr>
+  <td>批间变异</td>
+  <td>batch-to-batch variability</td>
+  <td></td>
+</tr>
+<tr>
+  <td>批内变异</td>
+  <td>within-batch variability</td>
+  <td></td>
+</tr>
+<tr>
+  <td>威廉斯方</td>
+  <td>Williams square</td>
+  <td>四周期设计</td>
+</tr>
+<tr>
+  <td>携带效应</td>
+  <td>carry-over effect</td>
+  <td>第 17 章</td>
+</tr>
+<tr>
+  <td>洗脱期</td>
+  <td>wash-out period</td>
+  <td></td>
+</tr>
+<tr>
+  <td>溶出曲线</td>
+  <td>dissolution profile</td>
+  <td>22.2.18</td>
+</tr>
+<tr>
+  <td>相似因子</td>
+  <td>similarity factor ($f_2$)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>均方根差</td>
+  <td>root mean square difference</td>
+  <td></td>
+</tr>
+<tr>
+  <td>马氏距离</td>
+  <td>Mahalanobis distance</td>
+  <td></td>
+</tr>
+<tr>
+  <td>KL 散度</td>
+  <td>Kullback–Leibler divergence</td>
+  <td></td>
+</tr>
+<tr>
+  <td>生物类似药</td>
+  <td>biosimilar</td>
+  <td>22.2.19</td>
+</tr>
+<tr>
+  <td>非劣效性</td>
+  <td>non-inferiority</td>
+  <td>第 15 章</td>
+</tr>
+<tr>
+  <td>独立申报资料</td>
+  <td>free-standing dossier</td>
+  <td>不援引原研许可</td>
+</tr>
+<tr>
+  <td>双模拟</td>
+  <td>double dummy</td>
+  <td>第 21 章</td>
+</tr>
+<tr>
+  <td>阳性对照等效性研究</td>
+  <td>active control equivalence study (ACES)</td>
+  <td>第 15 章</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><p><strong>以为 0.8–1.2 是「对称」的。</strong> 错在：它只在<strong>原始尺度</strong>上看起来对称。对数尺度上中点是 $-0.0204$，不是 0。检验方法：把界限相乘，乘积不等于 1 就不对称。</p>
+</li>
+<li><p><strong>以为「对数中点偏了 0.02」是小事。</strong> 错在：它直接导致标签不变性被破坏。本讲算过，观测比值 1.21 时，换个标签结论就反了。<strong>0.02 的偏移在边界附近就是「通过」与「不通过」的差别。</strong></p>
+</li>
+<li><p><strong>以为「检验效能 80%」能控制判错等效的风险。</strong> 错在：效能控制的是 Ⅱ 类错误（漏掉真实差异），而生物等效性要控制的是「把不等效判成等效」。<strong>方向完全反了。</strong></p>
+</li>
+<li><p><strong>以为「样本 SD 比预期小」是好事。</strong> 错在：在效能进路下，SD 小会让「相等」这个原假设被强烈拒绝——<strong>即使两药在临床上等效</strong>。这是效能进路最荒谬的地方。</p>
+</li>
+<li><p><strong>把「不显著」当成「等效」。</strong> 错在：这是第 15 章的老问题。不显著只说明「没能拒绝相等」，而相等本来就不是我们要证明的东西。<strong>必须用 TOST 或置信区间。</strong></p>
+</li>
+<li><p><strong>以为 90% 区间比 95% 区间「不严格」。</strong> 错在：90% 区间对应两个 5% 单侧检验，<strong>每一侧的控制水平就是 5%</strong>。而 95% 双侧区间对应的是每侧 2.5%，那是 Kirkwood 的做法，比现行标准更严。<strong>「90%」这个数字小，不代表检验松。</strong></p>
+</li>
+<li><p><strong>以为取对数后估的是「中位数之比」，所以错了。</strong> 错在：这个说法本身不算错（$e^\mu$ 确实是中位数），但<strong>它问错了问题</strong>。Senn 的论点是：log 尺度上的效应具有<strong>可加性</strong>，而可加性才是「与招募对象无关」的性质。原始尺度上的「比值的均值」依赖 $\sigma$，那才是不可移植的量。</p>
+</li>
+<li><p><strong>以为非参数检验能绕开对数变换的选择。</strong> 错在：<strong>差值的排序与比的排序不同</strong>。符号检验只看符号，秩检验只看秩，都抓不住比值。而且非参数检验给不出标签不变的置信区间。</p>
+</li>
+<li><p><strong>以为等效性检验里方差齐性很重要。</strong> 错在：Senn 的论证是——两组差值的方差若不同，唯一可能的原因是给药顺序，而顺序若影响方差就必然也影响均值，那会是更早暴露的问题。<strong>所以这个假定在实践中不构成威胁。</strong></p>
+</li>
+<li><p><strong>把「可处方」与「可互换」混为一谈。</strong> 错在：前者只看均值与方差（对<strong>新</strong>患者），后者要求个体层面的差也小（对<strong>已在用药</strong>的患者）。本讲算过，$\omega=0.30$ 时平均完全相等，但 46% 的患者个体比值超出界限。</p>
+</li>
+<li><p><strong>以为常规 AB/BA 交叉能回答「可互换」问题。</strong> 错在：两周期设计<strong>无法分解</strong>个体×制剂交互作用。需要四周期、每种治疗两次。</p>
+</li>
+<li><p><strong>以为 Westlake 区间在 SE 大时「退化为判不等效」。</strong> 错在：它<strong>无解</strong>。要求一个宽度固定的区间同时满足「关于 0 对称」与「含 95%」，在 $\mathrm{SE}&gt;0.11386$ 时不可能。这不是保守，是方法失效。</p>
+</li>
+<li><p><strong>以为 75/75 规则只是「太严」。</strong> 错在：它<strong>结构性地</strong>无法通过。CV=27% 时单次达标率只有 0.487，加样本量只会让失败更确定。<strong>这不是阈值定高了，是指标本身不随样本量收敛。</strong></p>
+</li>
+<li><p><strong>以为「加患者」总能提高研究通过率。</strong> 错在：对<strong>组均值</strong>型指标成立，对<strong>逐个体达标率</strong>型指标不成立。后者的抽样误差由每人的测量精度决定。</p>
+</li>
+<li><p><strong>以为 $f_2$ 提供了「相似性」的额外信息。</strong> 错在：它是均方根差的<strong>单调变换</strong>，一一对应。$f_2\ge50$ 与 RMS $\le9.95$ 是同一个判据。</p>
+</li>
+<li><p><strong>以为 $f_2$ 的阈值 50 对应某个错误率。</strong> 错在：$f_2$ 没有置信区间，50 是个<strong>行政约定</strong>，不对应任何 Ⅰ 类错误。本讲模拟过：两个完全相同的制剂仍有 0.16% 的机会被判不等效（CV 5%、6 时点、12 容器）——而这个 0.16% 随实验条件变，监管方并不知道它是多少。</p>
+</li>
+<li><p><strong>以为 $f_2$ 能区分「整体偏高」与「先高后低」。</strong> 错在：它只用平方和，符号消失。$+8,+8,+8,-8,-8,-8$ 与 $+8$ 全给的 $f_2$ 完全相同，但临床含义天差地别。</p>
+</li>
+<li><p><strong>以为盲法在生物等效性里保护「判等效」。</strong> 错在：<strong>方向反了</strong>。造假的方向就是「等效」——把两份血样混合再分装，就能凭空造出等效。盲法保护的是「判不等效」这个结论（发现差异时可以排除偏见）。</p>
+</li>
+<li><p><strong>以为批间变异可以靠加样本量解决。</strong> 错在：本讲算过，$n$ 从 24 增到 96，批间 SD 0.15 时的误判率反而从 28% 升到 39%——因为 SE 变小后缓冲也变小。<strong>批间变异是设计问题（抽哪个批次），不是样本量问题。</strong></p>
+</li>
+<li><p><strong>以为「参比」是一个固定标准。</strong> 错在：它是一批<strong>抽样</strong>。Advair 的例子显示，同一产品的不同批次之间都可能不等效。这与第 14 章「中心是随机效应还是固定效应」是同一个结构。</p>
+</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p><strong>#72　22.2.11 的 $z_1,z_2$ 是四舍五入值，不能精确复现 0.819–1.221</strong></p>
+<p>原文：「可以求得 $z_1$ 与 $z_2$ 分别为 $-1.8$ 和 $2.2$。因此对称界限（在对数尺度上）就是 $-0.20$ 与 $0.20$。换回原来的尺度，这些界限为 0.819–1.221。」</p>
+<p>核对：条件 $z_1+z_2=0.4$ 与 $\Phi(z_2)-\Phi(z_1)=0.95$ 的精确解是 $z_1=-1.7964$、$z_2=2.1964$（$e^{-0.20}=0.8187$、$e^{0.20}=1.2214$）。书里的 $-1.8$ 与 $2.2$ 是四舍五入，代入后 $\Phi(2.2)-\Phi(-1.8)=0.9861-0.0359=0.9502$，不是恰好 0.95。<strong>这不算错</strong>，但读者若用 $-1.8,2.2$ 精确反推会差一点。本讲 <code>code/chapter-22.R</code> 第 3 节用 <code>uniroot</code> 精确求解。</p>
+<p><strong>#73　22.2.14 的图 22.5 无法复现：Lindley 的损失函数与 NP 边界的定义都没有给出</strong></p>
+<p>原文给出三条曲线的图，并说「除标准误为零的情形外，Lindley 的程序从不接近 TOST，而总是更为宽松」，以及「等效的判定对 Lindley 的程序来说是可能的，只要标准误小于 0.229」。</p>
+<p>核对：TOST 的阈值 $0.136$ 可以复现（$\ln1.25/1.6449=0.13566$）。但 <strong>Lindley 的 0.229 无法核对</strong>——书里没给损失函数的具体形式；<strong>NP 边界也无法复现</strong>——书里没说清「Neyman–Pearson 最优」是在什么约束下最优的。本讲只核对了 TOST 的阈值，并在讲义里如实说明另外两条没有复现。</p>
+<p><strong>#74　22.2.18 的 $f_2$ 最小值写作 $-0.0011$，本讲算得 $-0.001086$</strong></p>
+<p>原文：「理论上的最小值在均方差取其最大值 $100^2=10000$ 时取得。在这种情况下，该指数取一个颇为古怪的值 $-0.0011$。」</p>
+<p>核对：$50\log_{10}(100/\sqrt{10001})=50\log_{10}(0.99995)=50\times(-2.171\times10^{-5})=-0.001086$。<strong>四舍五入到四位小数是 $-0.0011$，与书上一致</strong>，此处记录只是为了让读者知道精确值。</p>
+<p><strong>#75　22.2.5 的 Polli–McLean 度量定义有一处文字与公式不符</strong></p>
+<p>原文（中译）：「其中 Ratio = $\max(R_i,T_i)/\min(R_i,T_i)$ 是按如下方式计算的相对生物利用度：在每个时间点，取 $R_i,T_i$ 中<strong>较大者作为分母</strong>。」</p>
+<p>核对：按公式 $\max/\min$，<strong>较大者在分子</strong>，较小者在分母。中译的「较大者作为分母」与公式矛盾。英文原文是「the larger of $R_i,T_i$ is made the denominator」——<strong>英文原文本身就写反了</strong>。按上下文（这个度量要恒 $\ge1$ 且标签不变），只能是 $\max/\min$，即较大者在<strong>分子</strong>。这是一个原书与译本共有的笔误。</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能画出 Sheiner 的因果链 $D\to A\to C\to C_e\to R$，并说出「血液是一道门」这个比喻的成立条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出「治疗版本问题」的三个例子，并解释链霉素的例子为什么特别有说服力。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出 0.8–1.2 的对数中点，并说明它为什么不是 0。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用「观测比值 1.21」这个例子演示标签不变性被破坏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明界限 $[a,b]$ 满足标签不变性的充要条件是 $ab=1$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出检验效能进路的四条缺陷，特别是「样本 SD 小反而更糟」这一条。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 90% 区间为什么对应两个 5% 单侧检验，而不是 95%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述支持 95% 的那个「所有不等效的值都被拒绝」的论证。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 AUC 相对 $C_{\max}$ 的优势（期望值不依赖测量频数）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $T_{\max}$ 为什么是「离散度量」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Senn 提议的「前半/后半 AUC 之差」的偏差–方差权衡。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Polli–McLean 的 $\max/\min$ 度量，并说明它为什么标签不变。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 KL 对称化度量，并说明它如何把「总量」与「形状」分开。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Fieller 定理的基本思路（反解而非直接构造）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Fieller 在 $A\le0$ 时给无界区间，并解释这意味着什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述「取对数后估的是中位数之比」这个说法，以及 Senn 的反驳。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「均值之比」与「比值的均值」的区别，并说明哪个依赖 $\sigma$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明等效性检验里方差齐性为什么不构成威胁。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分可处方性与可互换性，并算出 $\omega=0.30$ 时的超界比例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明四周期设计为什么是研究可互换性的最低要求。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 Westlake 区间的 $z_1,z_2$，并说明它在 SE $&gt;0.11386$ 时无解。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 Westlake 与 Kirkwood 为什么在同一个 SE 处触底。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出 TOST 在 SE = 0.10 时的实际 Ⅰ 类错误（0.0476），并说明为什么不是 0.05。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出 CV = 27% 时 75/75 规则的单次达标率（0.487）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么加样本量会让 75/75 规则更难通过。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「混合血样」为什么能在不窥探编码的情况下造出等效。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释盲法在生物等效性里保护的是哪个方向的结论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $f_2$ 的公式，并反解 $f_2=50$ 对应的均方根差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 $f_2$ 为什么对「整体偏高」与「先高后低」给出相同的值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出批间变异如何把 Ⅰ 类错误从 5% 抬到 25%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明生物类似药为什么使交叉设计不可行，以及样本量要涨多少。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="23-safety.html">第 23 章　安全性数据、危害、药物监测与药物流行病学</a> —— 本章反复出现一个主题：「我们测的是替代终点，而真正关心的是结局」。下一讲把这个主题推到极端：当结局是<strong>罕见的危害</strong>时，试验根本测不出来。要讲的内容包括：为什么 Ⅲ 期试验对安全性几乎没有信息量、危害函数的形状、处方事件监测（PEM）与队列/病例对照的取舍、为什么「信号」与「证明」在药物警戒里是两件事，以及 Senn 对「安全性数据不能用 P 值说话」的论证。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="21-pk-pd.html"><span>上一章</span>21 · PK 与 PD</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="23-safety.html"><span>下一章</span>23 · 安全性</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1660 @@
+{
+  "verified_on": "2026-10-18",
+  "status": "passed",
+  "scope": [
+    "30章×1440/390/320宽度的离线默认运行、导航、字体等待、公式与图片检查",
+    "新三章全部交互控件边界/选项/复位、键盘与笔记导出/打印",
+    "30章章节结构及跨章术语与概念的连接审阅，非本轮逐段重写旧章节",
+    "旧1–27章仅新增导航与27章下章链接；正文可恢复至本轮前哈希",
+    "未重新逐页核验全书PDF；原章节各批来源记录保留"
+  ],
+  "whole_book_browser": {
+    "pages": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 1
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 4,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 2
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 0,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 3
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 3,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 4
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 20,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 5
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 31,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 6
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 22,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 7
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 8
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 15,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 9
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 10
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 11
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 10,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 12
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 13
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 14
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 15
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 16,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 16
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 4,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 17
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 18
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 19
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 14,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 20
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 1,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 21
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 22
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 23
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 24
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 3,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 25
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 26
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 27
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 0,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 1,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 28
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 29
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 30
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 1
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 4,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 2
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 0,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 3
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 3,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 4
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 20,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 5
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 31,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 6
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 22,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 7
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 8
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 15,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 9
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 10
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 11
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 10,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 12
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 13
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 14
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 15
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 16,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 16
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 4,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 17
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 18
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 19
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 14,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 20
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 1,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 21
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 22
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 23
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 24
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 3,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 25
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 26
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 27
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 0,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 1,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 28
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 29
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 30
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 1
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 4,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 2
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 0,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 3
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 3,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 4
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 20,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 5
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 31,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 6
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 22,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 7
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 8
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 15,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 9
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 10
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 11
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 10,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 12
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 13
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 14
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 5,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 15
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 16,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 16
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 4,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 17
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 18
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 19
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 14,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 20
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 1,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 21
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 22
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 5,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 23
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 24
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 3,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 4,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 25
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 6,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 26
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 2,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 27
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 0,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 1,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 28
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 7,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 3,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 29
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "math": 1,
+        "mathErrors": 0,
+        "badImages": 0,
+        "unrendered": 0,
+        "labs": 2,
+        "failedLabs": 0,
+        "notes": 1,
+        "chapter": 30
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "passed": true
+  },
+  "chapter_structure": [
+    {
+      "chapter": 1,
+      "title": "先学会看见证据是怎样产生的",
+      "units": 8,
+      "main_characters": 8487,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 2,
+      "title": "从临床经验，走到可以检验的研究问题",
+      "units": 9,
+      "main_characters": 11428,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 3,
+      "title": "有用的知识，为什么必须以恰当的方式获得",
+      "units": 9,
+      "main_characters": 10951,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 4,
+      "title": "换一种临床情境，哪些设计问题会改变？",
+      "units": 11,
+      "main_characters": 13409,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 5,
+      "title": "先定义“改善”，再决定怎样观察",
+      "units": 11,
+      "main_characters": 12400,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 6,
+      "title": "不稳定与稳定地偏，怎样分别处理",
+      "units": 10,
+      "main_characters": 10061,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 7,
+      "title": "同一份8/20数据，三种条件问题",
+      "units": 10,
+      "main_characters": 8915,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 8,
+      "title": "把一个好问题，变成能执行的公平比较",
+      "units": 13,
+      "main_characters": 10850,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 9,
+      "title": "谁进得来，谁留下来，结论又要走向谁",
+      "units": 10,
+      "main_characters": 9899,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 10,
+      "title": "一项试验之外：怎样设计整条开发路",
+      "units": 8,
+      "main_characters": 7681,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 11,
+      "title": "先问机制，再谈获益：把实验室的桥接到人体",
+      "units": 9,
+      "main_characters": 8122,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 12,
+      "title": "最佳剂量不是“最后一个还能忍的剂量”",
+      "units": 11,
+      "main_characters": 10238,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 13,
+      "title": "先淘汰、再选择：怎样让“继续开发”有证据",
+      "units": 9,
+      "main_characters": 8006,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 14,
+      "title": "比较什么、对谁比较：把随机化放在正确的位置",
+      "units": 9,
+      "main_characters": 8147,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 15,
+      "title": "让试验会学习，也让每次改变仍可解释",
+      "units": 10,
+      "main_characters": 8735,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 16,
+      "title": "需要多少人，先问需要什么信息",
+      "units": 19,
+      "main_characters": 18923,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 17,
+      "title": "让比较公平，远不止掷一枚硬币",
+      "units": 14,
+      "main_characters": 12724,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 18,
+      "title": "资料还没收齐，怎样负责任地决定继续",
+      "units": 15,
+      "main_characters": 15005,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 19,
+      "title": "谁留在分母里，谁决定了治疗效果",
+      "units": 11,
+      "main_characters": 10161,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 20,
+      "title": "把临床资料变成有意义的效应估计",
+      "units": 21,
+      "main_characters": 20111,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 21,
+      "title": "结果离开试验以后，还能说明什么？",
+      "units": 8,
+      "main_characters": 8188,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 22,
+      "title": "从一张系数表，走到可信的风险解释",
+      "units": 11,
+      "main_characters": 13002,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 23,
+      "title": "一项试验问两个问题，节省的是什么？",
+      "units": 8,
+      "main_characters": 7973,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 24,
+      "title": "同一个人接受两种治疗，何时真的更好？",
+      "units": 8,
+      "main_characters": 7957,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 25,
+      "title": "设计好不好，要看它在许多可能世界里怎样表现",
+      "units": 9,
+      "main_characters": 10132,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 26,
+      "title": "把分散试验连成证据，怎样避免精密地答错？",
+      "units": 12,
+      "main_characters": 13213,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 27,
+      "title": "让研究被正确理解，也让功劳和责任找得到人",
+      "units": 16,
+      "main_characters": 17525,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 28,
+      "title": "当研究记录不再真实，我们还可以相信什么？",
+      "units": 9,
+      "main_characters": 10587,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 29,
+      "title": "在时间压力下，怎样尽快得到可信的答案？",
+      "units": 11,
+      "main_characters": 13266,
+      "terms": [],
+      "flags": []
+    },
+    {
+      "chapter": 30,
+      "title": "当日常病历成为研究数据，设计还在哪里？",
+      "units": 9,
+      "main_characters": 8350,
+      "terms": [],
+      "flags": []
+    }
+  ],
+  "protected_files": 42611,
+  "protected_changes": [],
+  "previous_courses_preserved": [
+    [
+      16,
+      true
+    ],
+    [
+      20,
+      true
+    ],
+    [
+      21,
+      true
+    ],
+    [
+      1,
+      true
+    ],
+    [
+      17,
+      true
+    ],
+    [
+      26,
+      true
+    ],
+    [
+      10,
+      true
+    ],
+    [
+      6,
+      true
+    ],
+    [
+      7,
+      true
+    ],
+    [
+      11,
+      true
+    ],
+    [
+      27,
+      true
+    ],
+    [
+      24,
+      true
+    ],
+    [
+      8,
+      true
+    ],
+    [
+      4,
+      true
+    ],
+    [
+      12,
+      true
+    ],
+    [
+      13,
+      true
+    ],
+    [
+      5,
+      true
+    ],
+    [
+      9,
+      true
+    ],
+    [
+      25,
+      true
+    ],
+    [
+      2,
+      true
+    ],
+    [
+      14,
+      true
+    ],
+    [
+      22,
+      true
+    ],
+    [
+      18,
+      true
+    ],
+    [
+      19,
+      true
+    ],
+    [
+      23,
+      true
+    ],
+    [
+      15,
+      true
+    ],
+    [
+      3,
+      true
+    ]
+  ],
+  "glossary_entries": 226,
+  "learner_status": "material_ready only; dates, answers and mastery evidence unchanged",
+  "limits": [
+    "未重新测试旧1–27章每个交互的全部参数组合，已有各批记录保留",
+    "未逐条重新复算全书所有公式或逐篇阅读全部参考文献",
+    "外部规范为本轮所查官方材料时点，后续使用仍需核查适用版本"
+  ],
+  "final_entries": {
+    "passed": true,
+    "checks": [
+      {
+        "width": 1440,
+        "file": "course/verification-final.html",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "file": "README.html",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "file": "course/review.html",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "file": "course/glossary.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "course/verification-final.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "README.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "course/review.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "course/glossary.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "course/verification-final.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "README.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "course/review.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "course/glossary.html",
+        "passed": true
+      }
+    ]
+  },
+  "shared_style_revision": "手机章节导航改为有限高度可滚动区域，最终90页回归检查已通过",
+  "learning_interface_revision": {
+    "date": "2026-10-18",
+    "changes": [
+      "首页按真实章序排列",
+      "移除制作批次与状态公告",
+      "制作及核验资料单独存放maintenance",
+      "删除未发布草稿、重复数据和运行日志"
+    ],
+    "checks": {
+      "directory_order": 30,
+      "offline_chapter_checks": 90,
+      "entry_widths": [
+        1440,
+        390,
+        320
+      ],
+      "links_checked": true,
+      "learner_records_unchanged": true
+    },
+    "cleanup": {
+      "obsolete_files_deleted": [
+        "tutorial/clinical-trials-methodologic/README-旧版路线-20261017.html",
+        "tutorial/clinical-trials-methodologic/README-旧版路线-20261017.md",
+        "tutorial/clinical-trials-methodologic/chapter-09.md",
+        "tutorial/clinical-trials-methodologic/chapter-10.md",
+        "tutorial/clinical-trials-methodologic/chapter-11.md",
+        "tutorial/clinical-trials-methodologic/chapter-12.md",
+        "tutorial/clinical-trials-methodologic/chapter-13.md",
+        "tutorial/clinical-trials-methodologic/chapter-14.md",
+        "tutorial/clinical-trials-methodologic/code/chapter-09.R",
+        "tutorial/clinical-trials-methodologic/code/chapter-10.R",
+        "tutorial/clinical-trials-methodologic/code/chapter-11.R",
+        "tutorial/clinical-trials-methodologic/code/chapter-12.R",
+        "tutorial/clinical-trials-methodologic/code/chapter-13.R",
+        "tutorial/clinical-trials-methodologic/code/chapter-14.R",
+        "tutorial/clinical-trials-methodologic/code/chapter-15.R",
+        "tutorial/clinical-trials-methodologic/course/code/run-16-20.txt",
+        "tutorial/clinical-trials-methodologic/course/code/run-21-25.txt",
+        "tutorial/clinical-trials-methodologic/course/code/run-26.txt",
+        "tutorial/clinical-trials-methodologic/course/code/run-27.txt",
+        "tutorial/clinical-trials-methodologic/course/glossary-data.json"
+      ],
+      "temporary_build_directories_removed": 8
+    }
+  }
+}

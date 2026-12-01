@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 17 章　复发事件 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第四部分　估计目标框架下的统计分析 · 第 17 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#17-1-引言">17.1 引言</a><a class="toc-l3" href="#什么叫复发事件">什么叫复发事件</a><a class="toc-l3" href="#事件的定义本身就是估计目标的一部分">事件的定义本身就是估计目标的一部分</a><a class="toc-l3" href="#变量-两种定义">变量：两种定义</a><a class="toc-l3" href="#汇总测量-三个层次">汇总测量：三个层次</a><a class="toc-l3" href="#强度函数为什么不推荐">强度函数为什么不推荐</a><a class="toc-l3" href="#汇总测量不得含统计假定">汇总测量不得含统计假定</a><a class="toc-l3" href="#交互演示-图-17-a-率比随时间变化时-累计计数比是什么">交互演示：图 17-A　率比随时间变化时，累计计数比是什么</a><a class="toc-l2" href="#17-2-常见的复发事件模型">17.2 常见的复发事件模型</a><a class="toc-l3" href="#17-2-1-负二项模型">17.2.1 负二项模型</a><a class="toc-l3" href="#17-2-2-带稳健方差估计的-andersen-gill-模型-lwyy-模型">17.2.2 带稳健方差估计的 Andersen–Gill 模型（LWYY 模型）</a><a class="toc-l2" href="#17-3-复发事件的估计目标及相匹配的分析">17.3 复发事件的估计目标及相匹配的分析</a><a class="toc-l3" href="#17-3-1-治疗策略">17.3.1 治疗策略</a><a class="toc-l3" href="#17-3-2-假设策略">17.3.2 假设策略</a><a class="toc-l3" href="#17-3-3-复合变量策略">17.3.3 复合变量策略</a><a class="toc-l3" href="#17-3-4-治疗期间策略">17.3.4 治疗期间策略</a><a class="toc-l3" href="#交互演示-图-17-b-暴露时间修好了什么-没修好什么">交互演示：图 17-B　暴露时间修好了什么，没修好什么</a><a class="toc-l3" href="#17-3-5-主要层策略">17.3.5 主要层策略</a><a class="toc-l3" href="#五种策略的对照-教学补充">五种策略的对照（教学补充）</a><a class="toc-l2" href="#17-4-案例研究">17.4 案例研究</a><a class="toc-l3" href="#背景">背景</a><a class="toc-l3" href="#17-4-1-治疗策略">17.4.1 治疗策略</a><a class="toc-l3" href="#17-4-2-假设策略">17.4.2 假设策略</a><a class="toc-l2" href="#17-5-死亡作为伴发事件">17.5 死亡作为伴发事件</a><a class="toc-l3" href="#ema-资格认定意见">EMA 资格认定意见</a><a class="toc-l3" href="#资格认定意见之后的文献">资格认定意见之后的文献</a><a class="toc-l2" href="#17-6-结束语">17.6 结束语</a><a class="toc-l2" href="#跨节对照">跨节对照</a><a class="toc-l2" href="#本章可核实的问题">本章可核实的问题</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第四部分　估计目标框架下的统计分析</div>
+      <h1>第 17 章　复发事件</h1>
+      <p class="subtitle">累计计数比与率比；治疗期间策略的选择偏倚；死亡作为伴发事件</p>
+    </div>
+
+    <blockquote>
+<p>原书第 17 章，印刷页 339–358。作者：Tobias Mütze、Tianmeng Lyu（诺华）。</p>
+<p>第 16 讲的终点每人只发生一次；这一讲的终点每人可以发生很多次。多出来的不是一个数字，而是一整条事件史：次数、时间、间隔。于是「汇总测量」第一次成为估计目标里真正要动脑子的要素——同样是「到第 26 周为止的加重次数」，可以问期望次数，可以问单位时间率，也可以问整条率函数。</p>
+<p>这一讲的主线只有一句：<strong>复发事件的估计目标只在两处特殊——变量与汇总测量</strong>（印刷页 340），其余三要素沿用第 2 章。而所有麻烦都从同一个地方长出来：<strong>治疗中止之后没有数据</strong>。治疗策略要靠填补把这段补出来；假设策略把这段当作缺失；复合策略把中止本身记成一次事件；治疗期间策略只看到中止为止，于是暴露时间成了混杂；主要层则干脆不可识别。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>区分复发事件的两种变量定义（次数与时间），并说明什么时候必须用第二种。</li>
+<li>写出均值函数、率、率函数的定义，并解释强度函数为什么不推荐作为汇总测量。</li>
+<li>说明为什么「率成比例」这类统计假定不能写进汇总测量。</li>
+<li>由 Poisson-Gamma 构造推出负二项边际分布的均值 $t\mu_i$ 与方差 $t\mu_i(1+\phi t\mu_i)$。</li>
+<li>说出 Andersen–Gill 模型的两个假定、LWYY 去掉了哪一个，以及两者为什么点估计相同而标准误不同。</li>
+<li>复述治疗策略下复发事件缺失数据的特殊之处（$N(T^*)$ 部分可观测），并列出四种参照基准填补模型。</li>
+<li>说明假设策略下负二项与 LWYY 在什么条件下针对假设估计目标，以及时变混杂为什么使这个条件失效。</li>
+<li>说明复合变量 $N(T^*)+\mathbb{I}(T^*)$ 为什么不能用独立删失处理。</li>
+<li>复述治疗期间策略的选择偏倚机制，并说明「每单位治疗时间的事件数」修好了什么、没修好什么。</li>
+<li>复述案例中治疗策略的 0.766 与假设策略三种方法的差异，并解释为什么只有 IPW 的区间跨 1。</li>
+<li>说明死亡作为伴发事件时为什么治疗策略不适用，以及 while alive 与 composite while alive 的区别。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素</td>
+  <td>人群、变量、治疗条件、伴发事件、人群层面汇总</td>
+  <td>第 2 讲 2.4</td>
+</tr>
+<tr>
+  <td>五种策略</td>
+  <td>治疗、假设、复合变量、治疗期间、主要层</td>
+  <td>第 2 讲 2.5</td>
+</tr>
+<tr>
+  <td>估计目标／估计量／估计值</td>
+  <td>问什么、怎么算、算出什么</td>
+  <td>第 2 讲 2.2</td>
+</tr>
+<tr>
+  <td>缺失机制</td>
+  <td>MCAR／MAR／MNAR</td>
+  <td>第 15 讲 15.1.3</td>
+</tr>
+<tr>
+  <td>多重填补与 Rubin 规则</td>
+  <td>填补 M 次，分别分析，再合并</td>
+  <td>第 15 讲 15.2</td>
+</tr>
+<tr>
+  <td>参照基准填补</td>
+  <td>CR／J2R／CIR 的分工</td>
+  <td>第 15 讲 15.2.2</td>
+</tr>
+<tr>
+  <td>治疗策略在二元终点上的形态</td>
+  <td>事件后数据纳入、缺失靠填补</td>
+  <td>第 16 讲 16.2.1</td>
+</tr>
+<tr>
+  <td>泊松过程</td>
+  <td>计数过程、率、均值函数</td>
+  <td>概率论基础</td>
+</tr>
+<tr>
+  <td>Gamma 分布</td>
+  <td>形状与率参数、期望与方差</td>
+  <td>概率论基础</td>
+</tr>
+<tr>
+  <td>负二项分布</td>
+  <td>计数数据的过离散分布</td>
+  <td>回归分析基础</td>
+</tr>
+<tr>
+  <td>比例风险与偏似然</td>
+  <td>Cox 模型的估计方程</td>
+  <td>生存分析基础</td>
+</tr>
+<tr>
+  <td>稳健三明治方差</td>
+  <td>不依赖模型方差的经验方差</td>
+  <td>生存分析基础</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>缺先修时</strong>　把这一讲的三层先记住：<strong>第一层</strong>是变量（数次数，还是记时间）；<strong>第二层</strong>是汇总测量（期望次数、单位时间率、率函数）；<strong>第三层</strong>是模型（负二项是似然，LWYY 是半参数率模型）。三层各自独立：同一个变量可以配不同汇总，同一个汇总可以配不同模型。原书反复强调的「估计目标先于分析」，在这里就体现为<strong>先定前两层，再选第三层</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="17-1-引言">17.1 引言</h2>
+<h3 id="什么叫复发事件">什么叫复发事件</h3>
+<p>原书的定义很短（印刷页 339）：<strong>一个事件如果可以在同一位患者身上反复发生，就叫复发事件（recurrent event）。</strong> 它举的例子覆盖了很不一样的疾病：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>疾病</th>
+  <th>复发事件</th>
+  <th>文献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>慢性心力衰竭</td>
+  <td>心力衰竭住院</td>
+  <td>Solomon 等（2019）</td>
+</tr>
+<tr>
+  <td>多发性硬化</td>
+  <td>复发</td>
+  <td>Hauser 等（2020）</td>
+</tr>
+<tr>
+  <td>COPD／哮喘</td>
+  <td>急性加重</td>
+  <td>Keene 等（2007, 2008）</td>
+</tr>
+<tr>
+  <td>经导管房间隔缺损封堵术后</td>
+  <td>头痛</td>
+  <td>Rodés-Cabau 等（2015）</td>
+</tr>
+<tr>
+  <td>急性痛风性关节炎</td>
+  <td>发作</td>
+  <td>Schlesinger 等（2011）</td>
+</tr>
+</tbody>
+</table></div>
+<p>本章的前提是：复发事件适合用来定义感兴趣的临床问题、测量疾病负担。实践中经常争论的是「首次事件发生时间」与「事件复发」哪个更合适——这个争论是疾病特异的，Anker 和 McMurray（2012）在心力衰竭的语境下专门讨论过。事件发生时间（TTE）终点的估计目标见第 18 章。</p>
+<blockquote>
+<p><strong>教学补充</strong>　首次事件与复发事件不是「同一个问题的两种算法」，而是两个问题。首次事件问「谁先出问题」，复发事件问「一共出了多少问题」。一个能推迟首次事件、但不能减少后续事件的药，在两种终点上会给出相反印象。第 18 讲会看到，TTE 的估计目标还要处理删失与竞争风险；本讲的复发事件则要把「事件之间的相关性」纳入模型。</p>
+</blockquote>
+<h3 id="事件的定义本身就是估计目标的一部分">事件的定义本身就是估计目标的一部分</h3>
+<p>原书在进入五要素之前先提醒（印刷页 340）：为复发事件定义估计目标时，<strong>关键在于事件的定义，以及它与所研究疾病的关系</strong>。具体要确定三件事：</p>
+<ol>
+<li><strong>严重程度</strong>怎么处理。哮喘急性加重分轻、中、重（National Heart, Lung, and Blood Institute, 2007），但疗效评估可能只关心中重度（Brightling 等, 2021）。</li>
+<li><strong>持续时间</strong>怎么处理。一次持续两周的加重与一次持续两天的加重，算不算同一件事。</li>
+<li><strong>两次事件靠得太近</strong>怎么办。有些设定会把时间上接近的两次事件合并为一次。</li>
+</ol>
+<p>此外，事件往往依据细化标准判定，并由独立委员会裁定；确切定义必须写进方案（Carson 等, 2023）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这三件事不是「数据清理规则」，而是变量定义的一部分。把「中重度」改成「全部严重程度」，变量就变了，估计目标就变了，历史数据也不可比。<strong>方案里写「急性加重次数」而不写严重程度门槛，等于把估计目标留给了分析阶段去决定。</strong></p>
+</blockquote>
+<h3 id="变量-两种定义">变量：两种定义</h3>
+<p>原书把复发事件的变量分成两种（印刷页 340）：</p>
+<ul>
+<li><strong>定义一</strong>：随机化到时间 $T^*$ 之间发生的复发事件数目。</li>
+<li><strong>定义二</strong>：随机化到时间 $T^*$ 之间各次复发事件的发生时间。</li>
+</ul>
+<p>两者的差别在于：<strong>汇总测量是否依赖事件发生的时间</strong>。如果只关心到 $T^*$ 为止的总次数，第一种就够；如果要算某些依赖时间的汇总统计量（例如率函数、或者以时间为权重的量），就必须用第二种。</p>
+<p>时间范围 $T^*$ 由临床考量确定，描述试验比较两种治疗条件所覆盖的时期。作为估计目标定义的一部分，<strong>$T^*$ 对每位患者都是相同的</strong>；患者之间随访长短的差异，是分析阶段要处理的事。</p>
+<blockquote>
+<p><strong>教学补充</strong>　$T^*$ 不是「随访到数据够为止」，也不是「最长随访时间」。它是一个临床决定：26 周、52 周、2 年，各自对应不同的临床问题。把 $T^*$ 从 26 周改成 52 周，不是敏感性分析，而是换了一个估计目标。这也是为什么方案必须在揭盲前把 $T^*$ 写死。</p>
+</blockquote>
+<h3 id="汇总测量-三个层次">汇总测量：三个层次</h3>
+<p>原书先引入记号（印刷页 341）：设 $N_i(t)$ 为第 $i$ 组（$i=1,2$）一位患者从随机化到时间 $t$ 的事件数，$\mu_i(t)=E[N_i(t)]$ 为<strong>均值函数</strong>；<strong>率</strong> $\rho_i(t)=d\mu_i(t)/dt$ 是均值函数对时间的一阶导数。</p>
+<p>汇总测量可以是单变量的（一个数）、多变量的，或者一个函数。常见的单变量汇总有两个：</p>
+<div class="formula">$$
+\mu_i(T^*)\qquad\text{与}\qquad \frac{\mu_i(T^*)}{T^*},\quad i=1,2.
+$$</div>
+<p>前者是「到 $T^*$ 为止的期望事件数」，后者是「单位时间的期望事件数」。对每一种，组间比较都可以用差值或比值。原书特别指出：<strong>这两个汇总测量可以互相转换，组间比值完全相同</strong>——因为分子分母同乘 $T^*$。</p>
+<p>函数型汇总则是 $\mu_i(t)$（$t\in[0,T^*]$），或者率函数 $\rho_i(t)$。原书提醒：<strong>无论单变量还是函数，汇总测量都必须包含时间范围</strong>，否则不精确、有歧义。</p>
+<h3 id="强度函数为什么不推荐">强度函数为什么不推荐</h3>
+<p>原书列了第三种候选：<strong>强度函数</strong>（intensity function，Cook &amp; Lawless, 2007）。它能把数据生成过程完整描述出来，某种意义上信息量最大，但原书明确<strong>不推荐</strong>用它定义临床试验的估计目标。理由有两条：</p>
+<ol>
+<li>它是在<strong>给定事件史</strong>的条件下定义的；</li>
+<li>因此用于比较治疗时很难解释。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　把这两条展开：强度函数问的是「在已知这位患者此前发生过什么的前提下，下一瞬间的事件率是多少」。两位事件史不同的患者，强度不可比；而治疗本身会改变事件史，于是「治疗对强度的影响」依赖于治疗所造成的事件史分布——这是一个循环。均值函数与率函数没有这个问题：它们对事件史取平均，是人群层面的量。这与第 16 章「估计目标要人群层面、不依赖模型」是同一条原则。</p>
+</blockquote>
+<h3 id="汇总测量不得含统计假定">汇总测量不得含统计假定</h3>
+<p>原书这一段值得逐字读（印刷页 341）：汇总测量、以及随之而来的估计目标，都应定义为<strong>不依赖统计假定</strong>；「率成比例」「均值成比例」这类假定应当属于分析，而不应成为估计目标定义的一部分。理由是：<strong>若把假定写进估计目标，假定不成立时，所定义的治疗效应是否存在都成了问题。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>　这句话在复发事件上格外重要。一个「率比」在比例率假定下是一个常数；但估计目标若写成「率比」，并没有说率必须成比例——它只是说我们关心的汇总量是两组率的比。真正把「成比例」写进去的，是模型（例如 LWYY 的比例率假定），不是估计目标。<strong>估计目标定义「问什么」，模型负责「怎么答」，假定是模型的代价。</strong></p>
+</blockquote>
+<h3 id="交互演示-图-17-a-率比随时间变化时-累计计数比是什么">交互演示：图 17-A　率比随时间变化时，累计计数比是什么</h3>
+<p>17.1 说「两个单变量汇总的组间比值相同」，这句话容易被误读成「累计计数比就是率比」。只有在率不随时间变化时，两者才相等。把率比做成一条随时间变化的曲线，看累计计数比落在哪里。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 17-A　率比随时间变化时，累计计数比是什么</p>
+    <p class="viz-sub">教学构造：对照组事件率恒为 λ=0.384/26 次/周，试验组率比按对数线性从期初变到期末，随访 26 周。不是原书数据。左图是两组的事件率，右图是累计计数比 μ₁(t)/μ₀(t)；灰线是它在第 26 周的终值。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="rr0">期初率比 RR(0) <output id="rr0-out">0.75</output></label><input type="range" id="rr0" min="40" max="200" step="5" value="75"></div>
+      <div class="ctl"><label for="rrT">期末率比 RR(26) <output id="rrT-out">1.50</output></label><input type="range" id="rrT" min="40" max="200" step="5" value="150"></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn" id="rr-prop">比例</button>
+      <button class="btn" id="rr-delay">延迟起效</button>
+      <button class="btn" id="rr-early">早期起效</button>
+      <button class="btn" id="rr-cross">交叉</button>
+    </div>
+    <div id="rr-f1"></div>
+    <div id="rr-f2"></div>
+    <div class="viz-readout" id="rr-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>对照组率 ρ₀(t)</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>试验组率 ρ₁(t)</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>累计计数比 μ₁(t)/μ₀(t)</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>第 26 周的终值</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var T = 26, LAM = 0.384 / 26;
+  var PRESETS = { prop: [75, 75], delay: [100, 60], early: [60, 100], cross: [75, 150] };
+  function init() {
+    var a = document.getElementById("rr0"), b = document.getElementById("rrT");
+    var h1 = document.getElementById("rr-f1"), h2 = document.getElementById("rr-f2");
+    var out = document.getElementById("rr-out");
+    if (!a || !b || !h1 || !h2 || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+
+    function f3(v) { return (Math.round(v * 1000) / 1000).toFixed(3); }
+
+    function draw() {
+      var r0 = +a.value / 100, rT = +b.value / 100;
+      document.getElementById("rr0-out").textContent = r0.toFixed(2);
+      document.getElementById("rrT-out").textContent = rT.toFixed(2);
+      var b0 = Math.log(r0), b1 = Math.log(rT / r0);
+
+      function rr(t) { return Math.exp(b0 + b1 * t / T); }
+      function cumRatio(t) {
+        if (Math.abs(b1) < 1e-9) return r0;
+        var z = b1 * t / T;
+        if (Math.abs(z) < 1e-9) return Math.exp(b0);
+        return Math.exp(b0) * (Math.exp(z) - 1) / z;
+      }
+
+      var rate0 = [], rate1 = [], ratio = [], i, t;
+      for (i = 0; i <= 52; i++) {
+        t = i * T / 52;
+        rate0.push([t, LAM]);
+        rate1.push([t, LAM * rr(t)]);
+        ratio.push([t, cumRatio(t)]);
+      }
+      var final = cumRatio(T);
+
+      var ymax = Math.max(LAM, LAM * r0, LAM * rT) * 1.18;
+      var c1 = new Est.Chart(h1, {
+        height: 210,
+        margin: { top: 12, right: 18, bottom: 42, left: 66 },
+        xDomain: [0, T], yDomain: [0, ymax],
+        xTicks: 6, yTicks: 4,
+        xLabel: "周", yLabel: "次/周",
+        xFormat: function (v) { return String(Math.round(v)); },
+        yFormat: function (v) { return v.toFixed(3); }
+      });
+      c1.setScales([0, T], [0, ymax]).axes();
+      c1.line(rate0, { color: "var(--series-1)", width: 2.2 });
+      c1.line(rate1, { color: "var(--series-2)", width: 2.2 });
+      c1.label(T * 0.02, LAM * 1.03, "对照率恒定");
+
+      var all = [1, r0, rT, final];
+      var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+      var pad = Math.max(0.06, (hi - lo) * 0.22);
+      var dom = [lo - pad, hi + pad];
+      var c2 = new Est.Chart(h2, {
+        height: 210,
+        margin: { top: 12, right: 18, bottom: 42, left: 66 },
+        xDomain: [0, T], yDomain: dom,
+        xTicks: 6, yTicks: 4,
+        xLabel: "周", yLabel: "比值",
+        xFormat: function (v) { return String(Math.round(v)); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c2.setScales([0, T], dom).axes();
+      c2.hline(1, { color: "var(--ink-3)", dash: "3 3" });
+      c2.hline(final, { color: "var(--series-3)", dash: "4 3", opacity: 0.8 });
+      c2.line(ratio, { color: "var(--series-3)", width: 2.6 });
+
+      var gm = Math.sqrt(r0 * rT);
+      var msg;
+      if (Math.abs(rT - r0) < 1e-9) {
+        msg = "率比恒定，累计计数比全程等于 " + f3(r0) + "——这是唯一一种「累计比等于率比」的情形。";
+      } else {
+        msg = "率比从 " + f3(r0) + " 变到 " + f3(rT) + "，累计计数比 " + f3(final) +
+          " 落在两端点之间，并略高于两端点的几何平均 " + f3(gm) + "（差 " + f3(final - gm) + "）。" +
+          "闭式解：累计比 = RR(0)·(a−1)/ln a，其中 a = RR(26)/RR(0)。若只看第 26 周的率比，会读到 " +
+          f3(rT) + "，与累计比相差 " + f3(Math.abs(rT - final)) + "。";
+      }
+      out.innerHTML = msg + " 累计计数比是 RR(t) 在 [0,T*] 上以对照率 ρ₀(t) 为权重的加权平均；这里 ρ₀ 恒定，所以是等权平均。";
+    }
+
+    function apply(key) {
+      var p = PRESETS[key];
+      a.value = p[0]; b.value = p[1]; draw();
+    }
+    a.addEventListener("input", draw);
+    b.addEventListener("input", draw);
+    document.getElementById("rr-prop").addEventListener("click", function () { apply("prop"); });
+    document.getElementById("rr-delay").addEventListener("click", function () { apply("delay"); });
+    document.getElementById("rr-early").addEventListener("click", function () { apply("early"); });
+    document.getElementById("rr-cross").addEventListener("click", function () { apply("cross"); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>图的四个预设对应四种常见的非比例情形：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>预设</th>
+  <th>RR(0)</th>
+  <th>RR(26)</th>
+  <th>累计计数比</th>
+  <th>读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>比例</td>
+  <td>0.75</td>
+  <td>0.75</td>
+  <td>0.750</td>
+  <td>唯一一种累计比等于率比的情形</td>
+</tr>
+<tr>
+  <td>延迟起效</td>
+  <td>1.00</td>
+  <td>0.60</td>
+  <td>0.783</td>
+  <td>药效在后半段才出现，前半段白白计入</td>
+</tr>
+<tr>
+  <td>早期起效</td>
+  <td>0.60</td>
+  <td>1.00</td>
+  <td>0.783</td>
+  <td>药效只在早期，累计比仍偏向早期值</td>
+</tr>
+<tr>
+  <td>交叉</td>
+  <td>0.75</td>
+  <td>1.50</td>
+  <td>1.082</td>
+  <td>早期获益、晚期有害，累计比居然大于 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>「延迟」与「早期」两行的累计比<strong>完全相同</strong>（0.783），这不是巧合。在对数线性参数化下，令 $a=\mathrm{RR}(T^*)/\mathrm{RR}(0)$，</p>
+<div class="formula">$$
+\frac{\mu_1(T^*)}{\mu_0(T^*)}=\mathrm{RR}(0)\cdot\frac{a-1}{\log a}
+=\frac{\mathrm{RR}(T^*)-\mathrm{RR}(0)}{\log \mathrm{RR}(T^*)-\log \mathrm{RR}(0)}.
+$$</div>
+<p>右边正是两个端点率比的<strong>对数平均</strong>。它只依赖两个端点，<strong>与哪个端点在先无关</strong>。也就是说，这个参数化无法区分「先好后坏」与「先坏后好」——要区分，必须看率函数本身，而不是累计计数比。这恰好是 17.1 说「汇总测量要带时间范围」的另一层含义：<strong>同一个累计比可以来自完全不同的时间轨迹。</strong></p>
+<p>对数平均还有一个可以手算的性质：对任意 $a&gt;0$，$\dfrac{a-1}{\log a}\ge\sqrt{a}$，等号只在 $a=1$ 时成立。所以<strong>累计计数比总是至少等于两个端点率比的几何平均</strong>——把 $\mathrm{RR}(0)=0.75$、$\mathrm{RR}(26)=1.50$ 代进去，几何平均是 $\sqrt{1.125}=1.0607$，累计比 1.0820 确实略高。这不是「更接近期初值」，而是对数平均的固有位置。</p>
+<p>「交叉」这一行最值得停一下：期末率比 1.50 说明试验组在终点时更差，期初 0.75 说明一开始更好，而累计计数比 1.082 <strong>大于 1</strong>——一个只看累计次数的分析会得出「试验组更差」，一个只看期末率比的分析也会得出「更差」，但两者的含义完全不同：前者是「26 周里总共更差」，后者是「第 26 周这一刻更差」。<strong>这就是为什么汇总测量必须带时间范围，也是为什么「率比」与「累计计数比」是两个估计目标。</strong></p>
+<hr />
+<h2 id="17-2-常见的复发事件模型">17.2 常见的复发事件模型</h2>
+<p>原书先重申估计目标思维（印刷页 342）：估计目标先定义，统计分析方法随后选取并与估计目标保持一致。<strong>针对不同估计目标的统计方法之间的比较通常不合理</strong>，因为那是拿苹果比橘子（Gregson 等, 2023）。</p>
+<p>本节复述两个最常用的模型：负二项模型，以及带稳健方差的 Andersen–Gill 模型（LWYY）。深入讨论见 Cook 和 Lawless（2007）。</p>
+<h3 id="17-2-1-负二项模型">17.2.1 负二项模型</h3>
+<p>标准负二项模型是一个 <strong>Poisson-Gamma 混合</strong>。原书的构造如下（印刷页 342）：</p>
+<ul>
+<li>患者 $j$ 在 $i$ 组、到时刻 $t$ 的事件数记为 $N_{ij}(t)$；</li>
+<li>患者特定事件率 $\lambda_{ij}$ 服从 Gamma 分布，形状 $\alpha=1/\phi$、率 $\beta=1/(\phi\mu_i)$，参数化使得期望为 $\mu_i$、方差为 $\phi\mu_i^2$；</li>
+<li>给定 $\lambda_{ij}$，$N_{ij}(t)\mid\lambda_{ij}\sim\mathrm{Pois}(t\lambda_{ij})$。</li>
+</ul>
+<p>于是边际分布是负二项，均值与方差为</p>
+<div class="formula">$$
+E[N_{ij}(t)]=t\mu_i,\qquad \operatorname{Var}[N_{ij}(t)]=t\mu_i(1+\phi t\mu_i).
+$$</div>
+<p>原书给出了概率函数（未编号）：</p>
+<div class="formula">$$
+P\big(N_{ij}(t)=n\big)=\frac{\Gamma\!\left(n+\frac{1}{\phi}\right)}{\Gamma\!\left(\frac{1}{\phi}\right)n!}
+\left(\frac{1}{1+\phi t\mu_i}\right)^{\frac{1}{\phi}}
+\left(\frac{\phi t\mu_i}{1+\phi t\mu_i}\right)^{n}.
+$$</div>
+<blockquote>
+<p><strong>教学补充：这两个矩是怎么来的</strong>　把全期望与全方差公式写出来就清楚了：</p>
+</blockquote>
+<div class="formula">$$
+&gt; E[N]=E\big[E[N\mid\lambda]\big]=E[t\lambda]=t\mu_i,
+&gt; $$</div>
+<div class="formula">$$
+&gt; \operatorname{Var}[N]=E\big[\operatorname{Var}(N\mid\lambda)\big]+\operatorname{Var}\big(E[N\mid\lambda]\big)
+&gt; =E[t\lambda]+\operatorname{Var}(t\lambda)=t\mu_i+t^2\phi\mu_i^2.
+&gt; $$</div>
+<blockquote>
+<p>第一项是泊松抽样变异，第二项是患者之间的异质。<strong>$\phi$ 就是患者特定率的平方变异系数</strong>：$\operatorname{Var}(\lambda_{ij})/E(\lambda_{ij})^2=\phi$。$\phi\to 0$ 时退化为泊松。方差随均值线性增长，所以计数越大、过离散越明显——这与「病情重的患者既发生更多事件、又更不可预测」的临床直觉一致。</p>
+</blockquote>
+<p>负二项可以推广为<strong>负二项回归</strong>，通过指数链接把协变量向量 $\boldsymbol{X}$ 的影响写进均值：</p>
+<div class="formula">$$
+\mu_i=\exp(\boldsymbol{X}'\boldsymbol{\beta}_i).
+$$</div>
+<p>更详细的讨论见 Lawless（1987a）。上面这个模型假定率不随时间变化；时变率的扩展（带时变基线函数的 Poisson-Gamma 混合）见 Lawless（1987b）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　负二项是<strong>似然</strong>方法：它把「均值—方差关系」写进了模型。这带来两个后果。好处是，如果 Poisson-Gamma 设定正确，估计是有效的；坏处是，如果设定不对，标准误就不可信。相比之下，下一小节的 LWYY 只用一阶矩（率），方差用稳健三明治估计，对分布假定更宽容。</p>
+</blockquote>
+<h3 id="17-2-2-带稳健方差估计的-andersen-gill-模型-lwyy-模型">17.2.2 带稳健方差估计的 Andersen–Gill 模型（LWYY 模型）</h3>
+<p>Andersen 和 Gill（1982）把 Cox 比例风险模型推广到计数过程，用来给复发事件建模。它有两个关键假定（印刷页 343）：</p>
+<ol>
+<li><strong>既往事件对未来事件的影响，都通过时依协变量被化解</strong>；换言之，时刻 $t$ 的强度函数只通过时刻 $t$ 的协变量依赖于过程的历史。</li>
+<li><strong>协变量通过指数链接影响强度函数，基线强度函数不作具体设定。</strong></li>
+</ol>
+<p>未知参数的估计沿用 Cox 模型的偏似然方法。</p>
+<p>Lin 等（2000）提出了一个<strong>比例率模型</strong>，即所谓的 LWYY 模型，<strong>去掉了第一条假定</strong>。它允许未来事件依赖既往事件——只要这种依赖没有被时依协变量刻画完。关键之处在于：<strong>估计未知参数的得分函数与 Andersen–Gill 模型相同，因此两个模型的点估计相同</strong>；但在统计推断上，LWYY 的标准误用<strong>稳健三明治方差估计量</strong>，而不是最大似然估计量。</p>
+<blockquote>
+<p><strong>教学补充：为什么得分函数相同、方差不同</strong>　两个模型估计的是同一个一阶矩结构：$\lambda_i(t\mid X)=\lambda_0(t)\exp(X'\beta)$。偏似然得分只用到「谁在风险集里、谁发生了事件」，不涉及事件之间的相关结构，所以两模型给出同一个估计方程、同一个解。差别在<strong>方差</strong>：Andersen–Gill 的模型方差默认「给定协变量，同一患者的事件相互独立」，这个假定在复发事件里几乎必然错——同一个人的事件是相关的。LWYY 的三明治方差把「同一患者内部相关」用经验残差估出来，不要求独立。<strong>点估计相同、区间不同，是这两种方差观的直接后果。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充：负二项与 LWYY 的分工</strong>　两者都估计率比，但走的是两条路。负二项是参数化的率模型（时间齐次，或显式建模基线），LWYY 是半参数的比例率模型。负二项多一层分布假定，因此在样本小、事件少时更有效；LWYY 少一层假定，因此在分布可疑时更稳健。两者的点估计通常接近但不完全相同——因为加权方式不同（负二项按方差函数加权，LWYY 用风险集加权）。<strong>选择哪一个，取决于你愿意为效率承担多少分布假定的风险，而不是哪一个「更正确」。</strong></p>
+</blockquote>
+<hr />
+<h2 id="17-3-复发事件的估计目标及相匹配的分析">17.3 复发事件的估计目标及相匹配的分析</h2>
+<p>本节聚焦一个简化设定（印刷页 343）：双臂临床试验，<strong>只预期一个非终末伴发事件</strong>——因任何原因中止随机化治疗。终末伴发事件（死亡）在 17.5 讨论。主要目的是证明试验治疗在慢性病中优于对照。</p>
+<p>原书按 ICH（2019）的五种策略逐一讨论，并提醒：<strong>这些只是潜在关注问题的示例，不是穷举清单。</strong></p>
+<h3 id="17-3-1-治疗策略">17.3.1 治疗策略</h3>
+<p>当人们感兴趣的是<strong>包含伴发事件效应在内</strong>的治疗方案之间的比较时，就用治疗策略。原书给的临床问题（印刷页 344）：</p>
+<blockquote>
+<p>「在患有『某疾病』的患者中，不考虑是否中止治疗的试验治疗与不考虑是否中止治疗的对照治疗相比，到时刻 $T^*$ 为止目标事件期望发生数有何差异？」</p>
+</blockquote>
+<p>五要素：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>人群</td>
+  <td>患有所研究疾病的患者</td>
+</tr>
+<tr>
+  <td>治疗条件</td>
+  <td>不考虑是否中止的试验治疗；不考虑是否中止的对照治疗</td>
+</tr>
+<tr>
+  <td>变量</td>
+  <td>$N(T^*)$，$N(t)$ 为随机化到 $t$ 的目标事件数</td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>治疗中止，按治疗策略处理</td>
+</tr>
+<tr>
+  <td>人群层面汇总</td>
+  <td>$E[N(T^*)]$；组间比较用期望事件数之比</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书强调：<strong>伴发事件之后发生的事件仍含与治疗效应相关的信息，应当纳入估计。</strong> 若无缺失，矩估计、负二项、LWYY 都可以直接用。</p>
+<h4 id="缺失数据的特殊之处">缺失数据的特殊之处</h4>
+<p>实践中几乎不会有完整数据。中止随机化治疗的患者更可能缺失，因为这些患者往往不再留在试验中；其结果是，数据完整者与数据缺失者的特征通常不同。前几章已经讨论过一般情形（2.5.2.1 节）、连续终点（15.2.1 节）、二元终点（16.2.1 节）与 TTE（18.2.1 节）。</p>
+<p>复发事件的缺失有一个特殊之处（印刷页 344–345）：<strong>变量 $N(T^*)$ 的一部分是可观测的</strong>——从随机化到缺失开始时刻的事件数是已知的。也就是说，缺失的不是整个变量，而是「缺失开始之后那一段」的计数。</p>
+<p>原书接着指出：负二项与 LWYY 在只分析观测数据时，会在<strong>随机缺失（MAR）<strong>假定下</strong>隐式</strong>处理这种非间歇缺失。但这个 MAR 假定说的是：给定基线协变量，患者中止试验后的行为与仍留在试验中的患者相似。<strong>尤其当患者接受阳性治疗时，这个假定不可信</strong>，因为无缺失者大多仍在接受随机化治疗，两组人的特征本来就不同。</p>
+<p>因此，除非缺失少到不影响结果，治疗中止后的缺失必须<strong>显式</strong>处理，例如：</p>
+<ul>
+<li>多重填补（Rubin, 1987）；</li>
+<li>逆概率删失加权（IPCW；Seaman &amp; White, 2013）；</li>
+<li>对失访过程建模（Lawless &amp; Cook, 2019）。</li>
+</ul>
+<h4 id="参照基准填补">参照基准填补</h4>
+<p>目前的实践中，缺失常用多重填补处理。按分析模型的不同，需要填补的是<strong>重复事件数</strong>或<strong>事件时间</strong>。这要求假定：有缺失的患者若没有退出试验，本会怎样。这类假定通常基于参照组（例如对照组）来表达（见 15.2.1 节；Carpenter 等, 2013），由此得到<strong>参照基准填补（RBI）</strong>：跃至参照（J2R）、复制参照（CR）、复制参照组增量（CIR）。</p>
+<p>对复发事件，原书列了四篇：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>文献</th>
+  <th>填补模型</th>
+  <th>实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Keene 等（2014）</td>
+  <td>负二项</td>
+  <td>SAS；R 包 <code>dejaVu</code>（Burkoff 等, 2021）</td>
+</tr>
+<tr>
+  <td>Akacha 和 Ogundimu（2016）</td>
+  <td>参数化比例 Gamma 脆弱性模型</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Gao 等（2017）</td>
+  <td>分段常数比例率 Gamma 脆弱性模型</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Diao 等（2022）</td>
+  <td>半参数比例强度 Gamma 脆弱性模型</td>
+  <td>作者提供 C 实现</td>
+</tr>
+</tbody>
+</table></div>
+<p>参照基准的思想还可以扩展到<strong>退出后找回填补</strong>（RDO；Roger 等, 2019）。做 RBI 时一个重要的方面是<strong>如何估计方差</strong>（Bartlett, 2023）。</p>
+<p>原书还指出了一个关键的软件缺口：<strong>上述填补模型都只填补事件数，不填补事件时间</strong>；而若最终分析用 LWYY，事件时间是必需的。据作者所知，<strong>尚无公开可用的、对事件时间进行填补的方法实现</strong>。Roger 等（2019）的 SAS 实现由作者在线提供。</p>
+<blockquote>
+<p><strong>教学补充：为什么「只补缺的那一段」很重要</strong>　连续终点与二元终点的缺失，是整个结局缺失；复发事件的缺失，是结局的<strong>后半段</strong>缺失。这带来两个后果。第一，填补模型必须尊重<strong>患者内部相关</strong>：补出来的后半段要与已观测的前半段同属一个人的事件过程，所以 Gamma 脆弱性模型（带患者随机效应）是自然选择。第二，填补的信息量更大：前半段的事件史可以用来预测后半段，这正是「患者特定随机效应」在做的事。<strong>代价是，模型设定错了，误差会沿着同一位患者的前后段传播。</strong></p>
+</blockquote>
+<h3 id="17-3-2-假设策略">17.3.2 假设策略</h3>
+<p>假设策略问的是：<strong>若在 $T^*$ 之前伴发事件不会发生，治疗效果如何</strong>（印刷页 346）。临床问题可以是：</p>
+<blockquote>
+<p>「若患『某疾病』的患者到 $T^*$ 为止不会中止治疗，与对照治疗相比，试验治疗对其到 $T^*$ 为止所关注事件的期望数目有何效应？」</p>
+</blockquote>
+<p>变量与汇总测量的定义<strong>与治疗策略相同</strong>；改变的是治疗条件——变成「试验治疗 vs 对照治疗」，不再带「不考虑中止」。</p>
+<p>原书讨论了假设情境的选择：ICH（2019）指出，有些假设情境比其他更有临床与监管意义。例如<strong>可以通过试验设计实现的假设情境</strong>可能更受关注；而实践中未必会发生的假设情境——例如「患者在出现不良事件时仍不中止治疗」——其临床相关性可能存疑。这件事应逐例讨论，并在试验团队内部、以及与监管机构之间取得一致。</p>
+<h4 id="估计-剔除还是填补">估计：剔除还是填补</h4>
+<p>因为关心的是「伴发事件不发生」的情境，<strong>伴发事件之后采集的数据在目前的实践中通常被排除</strong>，尽管已有针对假设估计目标、且使用伴发事件后数据的统计方法（Lasch &amp; Guizzaro, 2022）。</p>
+<p>于是假设情境下的结局可视为缺失，需要显式或隐式填补，再用于分析。17.3.1 引用的显式填补方法可以用来建模患者的假设轨迹。</p>
+<p>原书给了一个重要判断：<strong>负二项与 LWYY 在直接剔除伴发事件后数据时，针对的就是假设估计目标</strong>——前提是，由此产生的缺失可以假定为「在模型所校正的基线协变量条件下随机缺失」。但这个假定在实践中未必成立，因为<strong>伴发事件的发生很可能依赖同时影响复发事件的时变协变量</strong>——原书把这类协变量叫<strong>时变混杂因素（time-varying confounders）</strong>。</p>
+<p>Olarte Parra 等（2023）讨论了在连续型数据中恰当校正时变混杂、针对假设估计目标的估计方法（g 计算、逆概率加权等）。这些方法<strong>可以</strong>用于复发事件的分析模型，但<strong>现有文献尚未讨论</strong>。</p>
+<p>若用填补：标准负二项只需填补事件数；若最终分析用 LWYY，事件时间也要一并填补。原书还提醒，Olarte Parra 等（2023）也讨论了<strong>利用伴发事件之后的数据</strong>来估计假设估计目标的方法。无论用哪种方法，<strong>都必须清楚交代所选分析方法下、假设情境中未观测结局所依赖的假定</strong>。</p>
+<blockquote>
+<p><strong>教学补充：时变混杂的一个具体例子</strong>　患者在第 10 周症状加重（时变）→ 更可能停药；而「第 10 周症状加重」本身又预示后续事件更多。若模型只校正基线协变量，那么停药后的缺失就<strong>不是</strong> MAR：缺失的概率依赖于一个未观测（或未纳入模型）的、同时影响结局的时变量。这正是「剔除后直接用负二项」会出问题的地方。g 计算与 IPW 的作用，就是把这个时变过程显式建模。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充：「剔除」与「填补」不是同一件事</strong>　两者都可以针对假设估计目标，但机制不同。剔除是<strong>隐式</strong>的：模型把观测到的治疗期间率外推到未观测期间，外推的假定藏在模型里。填补是<strong>显式</strong>的：补出来的值是一个可检查的对象，假定写在填补模型里。原书说「显式或隐式」，指的就是这两条路。<strong>显式不等于更正确，只等于更容易被质疑。</strong></p>
+</blockquote>
+<h3 id="17-3-3-复合变量策略">17.3.3 复合变量策略</h3>
+<p>复合策略的思路是<strong>把伴发事件纳入变量的定义</strong>，因为伴发事件的发生本身携带关于患者结局的信息（ICH, 2019）。</p>
+<p>原书引了 FDA（2022）关于多重终点的指南，其中两条监管考量值得记住：</p>
+<ol>
+<li>只有当<strong>各组成部分具有相近的临床重要性</strong>时，试验治疗对复合终点的效应才可以解释为「整体效应」；</li>
+<li>如果试验治疗对不同组成部分的<strong>效应方向相反</strong>，该治疗的获益就可能受到质疑。</li>
+</ol>
+<p>把治疗中止纳入变量，有两条路（印刷页 347）：</p>
+<p><strong>第一条：层级复合。</strong> 由复发事件次数 $N_i(t)$ 与「随机化至治疗中止的时间」构造层级复合，汇总测量用获胜比、获胜优势或获胜概率（Pocock 等, 2012；Brunner 等, 2021）。原书指出：这类汇总测量<strong>通常难以解释，而且不在期望事件数或率的尺度上</strong>（详见 15.2.3 节）。</p>
+<p><strong>第二条：把中止计为一次额外事件。</strong> 变量定义为</p>
+<div class="formula">$$
+N(T^*)+\mathbb{I}(T^*),
+$$</div>
+<p>其中 $N(t)$ 是随机化到 $t$ 的目标事件数，$\mathbb{I}(t)$ 是一个阶梯函数——患者一旦中止治疗就取 1，否则取 0。汇总测量是 $E[N(T^*)+\mathbb{I}(T^*)]$，组间比较用比值。</p>
+<p>原书对第二条路的评价很坦率：<strong>实践中这种做法多半并不相关</strong>，因为治疗中止的临床重要性通常不同于所关注的复发事件；而且这个复合<strong>不是传统意义上的复发事件</strong>——它的各组成部分并不都具有复发性质——这使解释更复杂。但确实可能存在「把伴发事件计为一次事件颇有意义」的临床情境，所以原书仍然讨论它。</p>
+<h4 id="缺失-为什么不能用独立删失">缺失：为什么不能用独立删失</h4>
+<p>原书给了一个具体例子（印刷页 348）：假设一位患者接受随机化治疗到 $T^*/2$，然后退出试验。一般而言，退出试验意味着同时中止治疗，所以</p>
+<div class="formula">$$
+\mathbb{I}(t)=1,\qquad t\ge T^*/2,
+$$</div>
+<p>也就是说，<strong>中止治疗的指示变量并不缺失</strong>。缺失的只是复合变量中的复发事件部分。</p>
+<p>因此，<strong>在分析复合变量时，对患者离开试验的时点采用独立删失并不合理</strong>——独立删失会把整个复合变量当作删失，而实际上只有一半缺失。正确做法是<strong>对缺失的那一部分填补</strong>，例如用一个<strong>同时建模复发事件部分与治疗中止过程的联合模型</strong>。复发事件与 TTE 的联合模型在文献中已有大量研究（例如 Huang &amp; Wang, 2004）。停药后行为的考虑，与治疗策略下的缺失处理相同。</p>
+<blockquote>
+<p><strong>教学补充：为什么「计为一次事件」会把方向搞反</strong>　复合策略隐含一个价值判断：<strong>中止治疗是坏事</strong>。这在「因毒性退出」时成立，在「因痊愈而停药」时就反了。如果试验组的停药原因是疗效好（例如症状消失），把停药记成一次事件，等于把好转记成恶化。FDA（2022）说的「方向相反则获益存疑」，针对的正是这种情况。<strong>复合变量的每一个组分都要单独报告发生率，否则读者无法判断方向。</strong></p>
+</blockquote>
+<h3 id="17-3-4-治疗期间策略">17.3.4 治疗期间策略</h3>
+<p>治疗期间策略关注<strong>伴发事件发生之前</strong>的治疗效果。为简便，原书沿用 17.1 的第一个变量定义（次数），并继续以治疗中止为伴发事件。</p>
+<h4 id="变量与汇总">变量与汇总</h4>
+<p>因为变量是「截至中止时间与固定随访时间二者较小值处的事件数」，原书把变量写成一个<strong>元组</strong>（印刷页 349）：</p>
+<div class="formula">$$
+\big(N(\min(T^*,T^{ICE})),\;T^{ICE}\big),
+$$</div>
+<p>即「中止（$T^{ICE}$）或固定随访（$T^*$）先到之前的目标事件数」与「治疗中止时间」两者。汇总测量是</p>
+<div class="formula">$$
+\frac{E\big[N(\min(T^*,T^{ICE}))\big]}{E\big[\min(T^*,T^{ICE})\big]},
+$$</div>
+<p>组间比较用这个量的比值。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意这是<strong>两个期望之比</strong>，不是「每位患者的事件数除以治疗时间」再取期望。前者是人群层面的量，后者是个体层面的比——两者一般不等（Jensen 不等式）。估计目标写的是前者，所以分析也必须估前者。</p>
+</blockquote>
+<h4 id="选择偏倚-这一节的核心">选择偏倚：这一节的核心</h4>
+<p>原书用一整段讲机制（印刷页 349），值得复述：</p>
+<blockquote>
+<p>若试验组患者比对照组更早中止治疗，那么随着时间推移，留在试验组的患者与留在对照组的患者相比，是<strong>更倾向于坚持治疗</strong>的那部分（例如可能更健康）。若进一步假定「治疗中止时间」与「复发事件发生时间」正相关，则<strong>更晚中止者（更健康）可能事件更少</strong>，从而对复发事件的治疗效应产生<strong>正向</strong>影响。</p>
+</blockquote>
+<p>于是出现一个反直觉的结论：<strong>对伴发事件发生时间的负向影响（更早中止），可能导致最终汇总测量上的正向效果。</strong> 原书因此提醒：这类情形下必须谨慎解读治疗期间估计目标。</p>
+<h4 id="缓解办法">缓解办法</h4>
+<p>原书给了三条（印刷页 349）：</p>
+<ol>
+<li><strong>复合治疗期间策略</strong>：对在 $T^*$ 之前发生伴发事件的患者，向其事件计数中<strong>加入一项事件</strong>（Schmidli 等, 2023；Wei 等, 2023）。</li>
+<li><strong>单位治疗时间的事件数</strong>：把汇总测量定义为「治疗中止前每单位治疗时间的事件数」。它同时考虑了治疗对事件的影响与治疗对中止时间的影响。</li>
+<li><strong>另设一个针对中止时间的估计目标</strong>，提供更完整的图景，帮助解读。</li>
+</ol>
+<h4 id="估计方法">估计方法</h4>
+<p>Wei 等（2023）在「复发事件 + 终末事件」的联合脆弱性模型下比较了不同估计方法，结论是：</p>
+<ul>
+<li><strong>负二项模型并不以 while alive 估计目标为目标</strong>；</li>
+<li><strong>LWYY 只在一定条件下对 while alive 估计目标有较小偏倚</strong>。</li>
+</ul>
+<p>Mao（2023）针对复发事件中一般的治疗期间估计目标提出了非参数推断。</p>
+<blockquote>
+<p><strong>教学补充：原书在这里从「中止」滑到了「死亡」</strong>　Wei 等（2023）讨论的是 <strong>while alive</strong>（存活期间），即伴发事件是<strong>死亡</strong>时的治疗期间策略；而 17.3.4 的贯穿例子是<strong>治疗中止</strong>。两者形式相同（都是 $\min(T^*,T^{ICE})$），机制却不同：中止之后患者还活着、还可能发生事件，只是没有数据——这是<strong>缺失</strong>；死亡之后不可能再发生事件——这是<strong>结构性零</strong>。前者可以靠填补或加权处理，后者不能。原书自己加了括号「when the intercurrent event is death」，说明作者知道这个区别；但读者容易把「负二项不以 while alive 为目标」误读成「负二项不以治疗期间为目标」。<strong>准确的说法是：负二项不以「死亡截断的存活期间」为目标；对「中止截断的治疗期间」，它是否为目标取决于缺失假定。</strong></p>
+</blockquote>
+<h3 id="交互演示-图-17-b-暴露时间修好了什么-没修好什么">交互演示：图 17-B　暴露时间修好了什么，没修好什么</h3>
+<p>17.3.4 的机制可以用一个可解的模型完整算出来。假设每位患者有一个不可观测的脆弱性 $u$（取值大 = 容易发作），事件过程是率为 $\lambda u$ 的泊松过程；中止时间是率为 $\delta u^\kappa$ 的指数变量，随访截断在 26 周。</p>
+<ul>
+<li>$\kappa=0$：中止与脆弱性<strong>独立</strong>——停药纯属偶然，与病情无关。</li>
+<li>$\kappa=1$：中止风险<strong>与脆弱性成正比</strong>——容易发作的患者更容易停药。</li>
+</ul>
+<p>两个参数一调，就能把「粗计数比」「单位时间率比」与「真实率比」分开看。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 17-B　治疗期间策略：暴露时间修好了什么，没修好什么</p>
+    <p class="viz-sub">教学构造：Poisson-Gamma 脆弱性模型，u~Gamma(1/φ, φ)，φ=0.8；对照组中止风险 δ₀=0.01/周，试验组为 δ₀ 的 m 倍；随访 26 周。闭式解，非模拟，已与 40 万人模拟核对。参数放大到可见，不对应案例的 6.9%。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="wo-m">试验组中止风险倍数 m <output id="wo-m-out">3.0</output></label><input type="range" id="wo-m" min="0.2" max="5" step="0.1" value="3"></div>
+      <div class="ctl"><label for="wo-rr">真实率比 <output id="wo-rr-out">1.00</output></label><input type="range" id="wo-rr" min="0.6" max="1.4" step="0.05" value="1"></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn" id="wo-k0">κ = 0　停药与病情无关</button>
+      <button class="btn on" id="wo-k1">κ = 1　停药与病情成正比</button>
+    </div>
+    <div id="wo-f1"></div>
+    <div id="wo-table" style="margin:10px 0"></div>
+    <div class="viz-readout" id="wo-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>真实率比</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>粗计数比 E[N₁]/E[N₀]</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>单位时间率比</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var T = 26, PHI = 0.8, LAM = 0.384 / 26, D0 = 0.01;
+  function init() {
+    var mIn = document.getElementById("wo-m"), rrIn = document.getElementById("wo-rr");
+    var host = document.getElementById("wo-f1"), tbl = document.getElementById("wo-table");
+    var out = document.getElementById("wo-out");
+    if (!mIn || !rrIn || !host || !tbl || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+    var kappa = 1;
+
+    function EN(lam, del, k) {
+      if (k === 0) return lam / del * (1 - Math.exp(-del * T));
+      return lam / del * (1 - Math.pow(1 + PHI * del * T, -1 / PHI));
+    }
+    function ET(del, k) {
+      if (k === 0) return (1 - Math.exp(-del * T)) / del;
+      var a = 1 / PHI;
+      if (Math.abs(1 - a) < 1e-8) return Math.log(1 + PHI * del * T) / (PHI * del);
+      return (Math.pow(1 + PHI * del * T, 1 - a) - 1) / ((1 - a) * PHI * del);
+    }
+    function PD(del, k) {
+      if (k === 0) return 1 - Math.exp(-del * T);
+      return 1 - Math.pow(1 + PHI * del * T, -1 / PHI);
+    }
+    function f3(v) { return (Math.round(v * 1000) / 1000).toFixed(3); }
+    function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+
+    function draw() {
+      var m = +mIn.value, trueRR = +rrIn.value;
+      document.getElementById("wo-m-out").textContent = m.toFixed(1);
+      document.getElementById("wo-rr-out").textContent = trueRR.toFixed(2);
+      var d1 = D0 * m;
+      var e0 = EN(LAM, D0, kappa), e1 = EN(LAM * trueRR, d1, kappa);
+      var t0 = ET(D0, kappa), t1 = ET(d1, kappa);
+      var crude = e1 / e0, rate = (e1 / t1) / (e0 / t0);
+
+      var all = [trueRR, crude, rate, 1];
+      var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+      var pad = Math.max(0.05, (hi - lo) * 0.2);
+      var dom = [lo - pad, hi + pad];
+      var c = new Est.Chart(host, {
+        height: 118,
+        margin: { top: 12, right: 26, bottom: 34, left: 96 },
+        xDomain: dom, yDomain: [0, 1],
+        xTicks: 5, yTickValues: [],
+        xLabel: "比值", yLabel: "",
+        xFormat: function (v) { return v.toFixed(2); }
+      });
+      c.setScales(dom, [0, 1]).axes();
+      c.vline(1, { color: "var(--ink-3)", dash: "3 3" });
+      c.vline(trueRR, { color: "var(--series-1)", dash: "4 3", opacity: 0.7 });
+      c.dots([[trueRR, 0.62]], { color: "var(--series-1)", r: 6 });
+      c.dots([[crude, 0.42]], { color: "var(--series-2)", r: 6 });
+      c.dots([[rate, 0.22]], { color: "var(--series-3)", r: 6 });
+      c.label(dom[0] + (dom[1] - dom[0]) * 0.02, 0.62, "真实");
+      c.label(dom[0] + (dom[1] - dom[0]) * 0.02, 0.42, "粗计数");
+      c.label(dom[0] + (dom[1] - dom[0]) * 0.02, 0.22, "单位时间");
+
+      var html = "<table><thead><tr><th></th><th>对照组</th><th>试验组</th></tr></thead><tbody>";
+      html += "<tr><td>平均事件数</td><td>" + f3(e0) + "</td><td>" + f3(e1) + "</td></tr>";
+      html += "<tr><td>平均治疗时间（周）</td><td>" + f2(t0) + "</td><td>" + f2(t1) + "</td></tr>";
+      html += "<tr><td>中止比例</td><td>" + (100 * PD(D0, kappa)).toFixed(1) + "%</td><td>" +
+        (100 * PD(d1, kappa)).toFixed(1) + "%</td></tr>";
+      html += "</tbody></table>";
+      tbl.innerHTML = html;
+
+      var msg = "真实率比 " + f3(trueRR) + "；粗计数比 " + f3(crude) + "；单位时间率比 " + f3(rate) + "。";
+      if (kappa === 0) {
+        msg += " κ=0 时中止与病情无关，单位时间率比<b>精确等于</b>真实率比——暴露时间修好了全部问题。但粗计数比仍然偏 " +
+          f3(Math.abs(crude - trueRR)) + "，因为两组的平均治疗时间不同（" + f2(t0) + " vs " + f2(t1) + " 周）。";
+      } else {
+        msg += " κ=1 时中止与病情成正比，单位时间率比也偏 " + f3(Math.abs(rate - trueRR)) +
+          "——因为停药走的是高危患者，留组者的平均脆弱性被拉低。暴露时间修好了「暴露多少」，修不好「谁留了下来」。";
+      }
+      out.innerHTML = msg;
+    }
+
+    var k0 = document.getElementById("wo-k0"), k1 = document.getElementById("wo-k1");
+    mIn.addEventListener("input", draw);
+    rrIn.addEventListener("input", draw);
+    k0.addEventListener("click", function () {
+      kappa = 0;
+      k0.classList.add("on");
+      k1.classList.remove("on");
+      draw();
+    });
+    k1.addEventListener("click", function () {
+      kappa = 1;
+      k1.classList.add("on");
+      k0.classList.remove("on");
+      draw();
+    });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>默认参数（$\kappa=1$、$m=3$、真实率比 1.00）下的读数是：两组平均治疗时间 23.07 与 19.03 周，中止比例 21.0% 与 45.5%，粗计数比 0.720，单位时间率比 0.873。也就是说，<strong>一个完全无效的药（真实率比 1.00），在治疗期间策略下会被读成「有效」</strong>——粗计数比 0.72，单位时间率比 0.87。</p>
+<p>把 $\kappa$ 切到 0，单位时间率比立刻变成 1.000，粗计数比仍然是 0.789。这两行对比把 17.3.4 的两层问题分开了：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>粗计数比</th>
+  <th>单位时间率比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>暴露时间不同（$\kappa=0$）</td>
+  <td>偏（0.789 vs 1.000）</td>
+  <td><strong>不偏</strong>（1.000）</td>
+</tr>
+<tr>
+  <td>停药者更高危（$\kappa=1$）</td>
+  <td>偏得更多（0.720）</td>
+  <td>仍偏（0.873）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「每单位治疗时间」修好的是分母，修不好的是分子里「谁留了下来」。</strong> 这也解释了原书为什么建议再配一个「至中止时间」的估计目标：只有把「谁更早走」单独报告出来，读者才能判断单位时间率比里还剩多少选择偏倚。</p>
+<h3 id="17-3-5-主要层策略">17.3.5 主要层策略</h3>
+<p>主要层策略的动机，是在一个<strong>按伴发事件的潜在发生情况</strong>定义的患者亚组内评估治疗效果（印刷页 350）。临床问题可以是：</p>
+<blockquote>
+<p>「在两种治疗组下均不会中止治疗的疾病患者中，试验治疗相对于对照治疗，对时间 $T^*$ 处复发事件期望数量有何影响？」</p>
+</blockquote>
+<p>主要层基于<strong>潜在结局</strong>而非观测结局定义，以确保两组比较的是<strong>同一人群</strong>。因为永远无法同时观测到两个潜在结局，<strong>主要层效应不可识别</strong>，需要进一步假定才能估计。</p>
+<p>原书特别提醒：<strong>简单地在两组「未中止治疗」的患者亚组内比较，不是因果效应，也不针对主要层估计目标</strong>——因为中止的发生可能受治疗影响。详见第 19 章。Lyu 等（2023）提出了一种贝叶斯建模方法，用于估计「死亡作为伴发事件」的复发事件主要层估计目标；类似思想可以推广到其他伴发事件。假定与建模方法的选择，取决于具体问题与临床情境。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「两组未停药者」为什么不是同一群人？设想停药与病情相关：试验组停药少，说明试验组里「能坚持」的人多；对照组停药多，留下的是更精选的「能坚持」的人。两组的「未停药者」在潜在特征上并不相同。第 19 讲的主要层四类型（always-taker、never-taker、complier、defier）会把这件事讲清楚；这里只需记住：<strong>按观测到的伴发事件分组，分出来的是「幸存者」，不是「同一类人」。</strong></p>
+</blockquote>
+<h3 id="五种策略的对照-教学补充">五种策略的对照（教学补充）</h3>
+<p>原书逐一介绍，没有给对照表。把五种策略放进同一张表，差别集中在四处：变量怎么写、事件后的数据用不用、缺失从哪来、有没有现成软件。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>变量</th>
+  <th>事件后数据</th>
+  <th>缺失的来源</th>
+  <th>主要估计方法</th>
+  <th>公开软件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>$N(T^*)$</td>
+  <td>用</td>
+  <td>停药后的整段</td>
+  <td>RBI（J2R／CR／CIR）+ 负二项或 LWYY</td>
+  <td><code>dejaVu</code> 等</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>$N(T^*)$</td>
+  <td>不用</td>
+  <td>事件后视为缺失</td>
+  <td>剔除 + MAR；g 计算／IPW</td>
+  <td>无专用</td>
+</tr>
+<tr>
+  <td>复合变量</td>
+  <td>$N(T^*)+\mathbb{I}(T^*)$</td>
+  <td>只用 $\mathbb{I}$，$N$ 缺失</td>
+  <td>只有复发部分</td>
+  <td>联合模型填补</td>
+  <td>无专用</td>
+</tr>
+<tr>
+  <td>治疗期间</td>
+  <td>$(N(\min),T^{ICE})$</td>
+  <td>不用</td>
+  <td>无（截断）</td>
+  <td>两个期望之比；Mao（2023）</td>
+  <td>无专用</td>
+</tr>
+<tr>
+  <td>主要层</td>
+  <td>层内 $N(T^*)$</td>
+  <td>层内用</td>
+  <td>依层而定</td>
+  <td>贝叶斯（Lyu 等, 2023）</td>
+  <td>无专用</td>
+</tr>
+</tbody>
+</table></div>
+<p>「无专用」这一列不是小事。原书在 17.6 专门呼吁开发并维护软件，说明作者认为这是当前的实际瓶颈。</p>
+<hr />
+<h2 id="17-4-案例研究">17.4 案例研究</h2>
+<p>原书用一个<strong>基于哮喘 Ⅲ 期试验模拟的合成数据</strong>演示治疗策略与假设策略的估计（印刷页 350）。</p>
+<h3 id="背景">背景</h3>
+<ul>
+<li>612 人随机到 X 药（Drug X），609 人到对照组。</li>
+<li>所有患者预期随访 26 周，但允许随时中止治疗和／或退出试验。</li>
+<li>终点：至第 26 周的哮喘急性加重总数（<strong>包括所有严重程度</strong>）。</li>
+<li>四个基线协变量：地区、哮喘急性加重史、吸入前 FEV1、吸入后 FEV1。</li>
+<li>数据有两个特殊之处：一部分患者因<strong>行政原因</strong>在第 26 周前结束数据采集（「行政删失」）；<strong>患者中止随机化治疗之后没有数据</strong>——所有观测数据都是<strong>治疗期间数据</strong>。</li>
+</ul>
+<p>最后这一点是本章的枢纽：<strong>这个数据集在结构上无法直接支持治疗策略估计</strong>，因为停药后的事件根本没有被收集。治疗策略的 0.766 只能靠填补得到。</p>
+<p>表 17.1 与表 17.2（印刷页 351）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>随机化人数</th>
+  <th>伴发事件人数</th>
+  <th>行政删失人数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照</td>
+  <td>609</td>
+  <td>42</td>
+  <td>45</td>
+</tr>
+<tr>
+  <td>X 药</td>
+  <td>612</td>
+  <td>42</td>
+  <td>46</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th>平均加重次数</th>
+  <th>平均接受随机化治疗天数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照</td>
+  <td>0.384</td>
+  <td>169</td>
+</tr>
+<tr>
+  <td>X 药</td>
+  <td>0.294</td>
+  <td>171</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充：先做三个除法</strong>　用表 17.1 与 17.2 可以算出案例的骨架：</p>
+<ul>
+<li>伴发事件比例：$42/609=6.9\%$，$42/612=6.9\%$——<strong>两组完全相同</strong>。</li>
+<li>行政删失比例：$45/609=7.4\%$，$46/612=7.5\%$。</li>
+<li>合计缺失比例：$87/609=14.3\%$，$88/612=14.4\%$。</li>
+<li>平均暴露占 26 周（182 天）的比例：$169/182=92.9\%$，$171/182=94.0\%$。</li>
+</ul>
+<p>也就是说，<strong>约 93%–94% 的计划暴露是观测到的</strong>，缺失只有 6%–7%。这决定了填补对点估计的杠杆不会太大——下面的粗重建会验证这一点。</p>
+</blockquote>
+<h3 id="17-4-1-治疗策略">17.4.1 治疗策略</h3>
+<p>估计目标五要素（印刷页 351）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（a）人群</td>
+  <td>经诊断患哮喘的有症状患者</td>
+</tr>
+<tr>
+  <td>（b）变量</td>
+  <td>基线与第 26 周之间哮喘急性加重的总次数</td>
+</tr>
+<tr>
+  <td>（c）治疗条件</td>
+  <td>X 药与对照，<strong>不考虑治疗中止</strong></td>
+</tr>
+<tr>
+  <td>（d）伴发事件</td>
+  <td>治疗中止；按治疗策略处理，体现在（c）中</td>
+</tr>
+<tr>
+  <td>（e）人群层面汇总</td>
+  <td>基线与第 26 周之间加重总次数的期望值；组间用比值</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书明确：治疗策略意味着<strong>中止之后收集的数据应纳入分析</strong>；估计用负二项回归，随机化治疗为唯一协变量。</p>
+<h4 id="填补模型">填补模型</h4>
+<p>因为患者退出试验与治疗中止同时发生、且部分患者在 26 周前被行政删失，存在缺失问题。原书用<strong>参照基准填补</strong>，具体如下（印刷页 352）：</p>
+<ul>
+<li><strong>填补模型</strong>：贝叶斯 <strong>Poisson-对数正态混合模型</strong>，对数链接，拟合到全部观测计数（即治疗期间数据）。</li>
+<li><strong>随机效应</strong>：正态分布的患者特定随机效应。原书说明，用正态随机效应而非 Gamma 随机效应通常在计算上更有利。</li>
+<li><strong>固定效应</strong>：随机化治疗、四个基线协变量、以及治疗与任一基线协变量的交互。</li>
+<li><strong>偏移项</strong>：治疗时间（或因行政原因未到第 26 周者的试验中止时间）。</li>
+<li><strong>先验</strong>：固定效应为实轴上的非正常平坦先验；随机效应的标准差为自由度 3、尺度 2.5 的半 student-$t$ 先验。</li>
+<li><strong>软件</strong>：R 包 <code>brms</code>（Bürkner, 2018）。</li>
+</ul>
+<p>填补规则分三种情形：</p>
+<ol>
+<li><strong>对照组</strong>的缺失：在 MAR 假定下用上述模型填补。</li>
+<li><strong>X 药组中中止治疗者</strong>：用<strong>跃至参照（J2R）</strong>——预测时把组别从「X 药」改成「对照」。通过患者特定随机效应，补出的值与观测值相关。</li>
+<li><strong>X 药组中有缺失但未中止者</strong>（即行政删失）：在 MAR 假定下填补，与对照组相同。</li>
+</ol>
+<p>通过多重填补生成 <strong>1000 个完整数据集</strong>，每个用负二项回归分析（随机化治疗为唯一协变量），结果按 Rubin 法则合并。</p>
+<p>结果：</p>
+<div class="formula">$$
+\text{第 26 周加重总数期望值的组间比}=0.766\quad(95\%\ \text{CI}: [0.575,\ 1.02]).
+$$</div>
+<blockquote>
+<p><strong>教学补充：用表 17.2 粗重建这个 0.766</strong>　原书没有说填补把比值移动了多少。用表 17.2 可以粗算一个上下界。设缺失的那段暴露按「治疗期间观测到的率」延续：</p>
+<ul>
+<li>对照：观测 0.384 次 / 169 天 = 0.002272 次/天；补满 182 天得 $0.384+13\times0.002272=0.4135$。</li>
+<li>X 药按<strong>本组率</strong>外推（MAR）：$0.294+11\times0.001719=0.3129$，比值 $0.3129/0.4135=0.7567$。</li>
+<li>X 药按<strong>对照组率</strong>外推（J2R）：$0.294+11\times0.002272=0.3190$，比值 $0.3190/0.4135=0.7714$。</li>
+<li>按原书规则加权：X 药组 42 名停药者按 J2R、46 名行政删失者按 MAR，加权缺失率为 $(42r_0+46r_1)/88=0.001983$，补得 0.3158，比值 <strong>0.7637</strong>。</li>
+</ul>
+<p>原书的 0.766 落在 $[0.7567,\ 0.7714]$ 之内，且最接近「按 42:46 加权」的 0.7637——这与它的填补规则一致（对照组与行政删失按 MAR，X 药停药者按 J2R）。<strong>这个粗算不是复现</strong>：原书用的是带四个协变量与交互的贝叶斯 Poisson-对数正态模型，不是常数率外推。它只说明一件事：<strong>在 6%–7% 的缺失下，填补对点估计的杠杆很小，0.766 基本由观测到的率决定。</strong></p>
+<p>顺带一个恒等式：若两臂都按各自率外推到 182 天，比值恰好等于<strong>每日率比</strong> $0.7567$——因为 $182r_1/(182r_0)=r_1/r_0$。这也说明「补满暴露」与「算率比」在常数率下是同一件事。</p>
+</blockquote>
+<h3 id="17-4-2-假设策略">17.4.2 假设策略</h3>
+<p>假设策略的估计目标（印刷页 353）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（a）人群</td>
+  <td>经诊断患哮喘的有症状患者</td>
+</tr>
+<tr>
+  <td>（b）变量</td>
+  <td>至第 26 周的哮喘急性加重次数</td>
+</tr>
+<tr>
+  <td>（c）治疗条件</td>
+  <td>X 药与对照，<strong>按指示用药且无中止的选择</strong></td>
+</tr>
+<tr>
+  <td>（d）伴发事件</td>
+  <td>治疗中止</td>
+</tr>
+<tr>
+  <td>（e）人群层面汇总</td>
+  <td>基线与第 26 周之间加重总次数的期望值；组间用比值</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书在这里说了一句很实在的话（印刷页 353）：<strong>据我们所知，复发事件情境下假设估计目标的估计尚未在文献中研究。</strong> 因此它给出三种<strong>临时（ad hoc）</strong>方法：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>做法</th>
+  <th>关键假定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>负二项模型</td>
+  <td>对观测数据拟合，随机化治疗为唯一协变量</td>
+  <td>停药后缺失与行政删失都在「给定治疗」下 MAR</td>
+</tr>
+<tr>
+  <td>多重填补 + 负二项</td>
+  <td>用 17.4.1 的同一填补模型，但 X 药组<strong>不再用 J2R</strong>，两臂都按 MAR</td>
+  <td>在「给定治疗 + 四个基线协变量」下 MAR</td>
+</tr>
+<tr>
+  <td>IPW</td>
+  <td>权重 = 删失权重 × 治疗权重；最终对「既未停药也未行政删失」者做加权负二项</td>
+  <td>两个 logistic 模型都设定正确（所有混杂都校正了）</td>
+</tr>
+</tbody>
+</table></div>
+<p>IPW 的细节：删失权重来自「是否因行政删失而缺失」的 logistic 回归；治疗权重来自「是否已中止随机化治疗」的 logistic 回归。两个回归的效应项都是随机化治疗、四个基线协变量、以及治疗与任一协变量的交互。最终分析用 <code>MASS::glm.nb()</code>，置信区间用 <code>sandwich::sandwich()</code> 的稳健标准误。</p>
+<p>结果（表 17.3，印刷页 354）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>估计方法</th>
+  <th>比值（95% CI）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>负二项模型</td>
+  <td>0.740 [0.562, 0.973]</td>
+</tr>
+<tr>
+  <td>多重填补后负二项（MAR）</td>
+  <td>0.749 [0.565, 0.992]</td>
+</tr>
+<tr>
+  <td>IPW</td>
+  <td>0.780 [0.577, 1.050]</td>
+</tr>
+</tbody>
+</table></div>
+<p>三种方法的差别，原书这样解释（印刷页 354）：</p>
+<ul>
+<li><strong>负二项</strong>：在「给定随机化治疗」的 MAR 下，<strong>隐式</strong>预测假设轨迹与行政删失的缺失。</li>
+<li><strong>多重填补</strong>：在「给定治疗 + 四个基线协变量」的 MAR 下，<strong>显式</strong>预测假设轨迹与缺失。</li>
+<li><strong>IPW</strong>：构造一个<strong>伪人群</strong>，其中治疗中止与行政删失都不发生，且与治疗和四个协变量独立——通过分别对两个过程建模实现。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充：三个点估计差 0.04，区间宽度差 0.06</strong>　三个区间宽度分别是 0.411、0.427、0.473；只有 IPW 的区间跨 1。这件事值得停下来看：</p>
+<ol>
+<li><strong>点估计的排序不是「方法好坏」的排序。</strong> 三者针对同一个估计目标，但在不同假定下一致。假定不同，估计就不同；数据本身无法在三个假定之间裁判。</li>
+<li><strong>IPW 的区间最宽，可能有两个来源</strong>：加权本身会膨胀方差（有效样本量变小），以及它只用了「既未停药也未删失」的子集——人数最少。原书没有讨论这一点，这里只作为观察提出。</li>
+<li><strong>「显著 vs 不显著」的翻转，靠的是 0.04 的点估计差与 0.06 的区间宽差。</strong> 这正是敏感性分析要报告的东西：不是「结论稳健」，而是「结论在哪种假定下翻转」。</li>
+</ol>
+<p>原书把三种方法称为 ad hoc，是诚实的：它们都不是为复发事件的假设估计目标专门推导的，而是把别处的工具搬过来。<strong>搬过来的工具，假定也一起搬过来了。</strong></p>
+</blockquote>
+<hr />
+<h2 id="17-5-死亡作为伴发事件">17.5 死亡作为伴发事件</h2>
+<p>到此为止，伴发事件都是<strong>非终末</strong>的：患者在中止治疗之后仍可能经历感兴趣的复发事件。但并非所有伴发事件都如此。<strong>终末伴发事件会阻止未来事件的发生</strong>，最主要的例子就是<strong>死亡</strong>。慢性心力衰竭临床试验是死亡扮演重要角色的典型场景。</p>
+<p>原书指出（印刷页 354）：当伴发事件是死亡时，临床问题的界定尤其困难，因为<strong>治疗获益是多维的</strong>——例如，<strong>复发事件数少并不一定意味着治疗有益，如果事件数少是因为过早死亡</strong>。</p>
+<p>而且，<strong>ICH（2019）的五种策略并非全部适用</strong>：针对死亡的治疗策略<strong>没有意义</strong>，因为死亡不可能成为治疗方案的一部分。</p>
+<h3 id="ema-资格认定意见">EMA 资格认定意见</h3>
+<p>在慢性心衰的语境下，如何界定临床问题曾作为 EMA 资格认定程序的一部分被讨论（EMA, 2023），最终形成一份<strong>资格认定意见（Qualification Opinion，EMA, 2020）</strong>。这份意见<strong>没有推荐任何特定估计目标</strong>，但写明：</p>
+<blockquote>
+<p>「慢性心力衰竭治疗的主要治疗目标是降低心血管死亡率、防止临床状态恶化和心力衰竭事件；这些目标应当体现为慢性心力衰竭治疗新药开发的首要目的。」</p>
+</blockquote>
+<h3 id="资格认定意见之后的文献">资格认定意见之后的文献</h3>
+<p>意见发布后，申请方发表了三篇文稿：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>文献</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Schmidli 等（2023）</td>
+  <td>为死亡存在时的复发事件终点定义<strong>因果估计目标</strong>；概述常见统计方法各自隐含的估计目标，包括但不限于 LWYY（Lin 等, 2000）、PWP（Prentice 等, 1981）、WLW（Wei 等, 1989）</td>
+</tr>
+<tr>
+  <td>Fritsch 等（2023）</td>
+  <td>比较死亡存在时，针对复发事件终点与针对 TTE 终点的分析方法的<strong>效率</strong></td>
+</tr>
+<tr>
+  <td>Wei 等（2023）</td>
+  <td>定义 <strong>while alive 估计目标</strong>与<strong>composite while alive 估计目标</strong>，并比较二者性质</td>
+</tr>
+</tbody>
+</table></div>
+<p>此外还有两封致编辑的信：</p>
+<ul>
+<li>Janvin 等（2023a, 2023b）：强调选择估计目标时<strong>专业知识</strong>的重要性，并讨论为因果估计目标选择方法时<strong>识别假定</strong>的作用。</li>
+<li>Hung 和 Wang（2023）：指出在死亡存在时定义治疗效应的挑战，<strong>同样出现在 TTE 情境中</strong>。</li>
+</ul>
+<p>此后，Mao（2023）为 while alive 估计目标提出非参数推断；Janvin 等（2023b）对因果估计目标及其可识别性假定作了深入讨论。</p>
+<blockquote>
+<p><strong>教学补充：while alive 与 composite while alive 的区别</strong>　两种估计目标都承认「死人不发生事件」这一事实，但处理方式不同。<strong>while alive</strong> 把分析限制在存活期间：变量是 $N(\min(T^*,T^{\text{death}}))$，汇总类似 17.3.4 的「期望事件数除以期望存活时间」。<strong>composite while alive</strong> 则把死亡本身计入复合：在 17.3.3 的 $N(T^*)+\mathbb{I}(T^*)$ 里，把「中止」换成「死亡」。</p>
+<p>两者回答的问题不同。while alive 问「活着的时候病得多重」；composite while alive 问「活得久且病得少」这一整体。前者可能被「早死」美化——死亡早的人，存活期短，分母小，率可能显得高也可能显得低，取决于事件过程；后者把死亡记成一次事件，部分抵消「早死所以事件少」的假象。<strong>具体定义与性质见 Wei 等（2023），本讲不复现其推导。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充：死亡与治疗中止的根本差别</strong>　17.3.4 的治疗中止是<strong>缺失</strong>：患者还活着，事件还会发生，只是没有被记录。死亡是<strong>结构性零</strong>：事件不可能再发生。前者可以用填补、加权、联合模型处理；后者不能——补出来的任何事件都是错的。这就是为什么 17.5 要单独成节，也是为什么 Schmidli 等（2023）要重新定义「因果估计目标」，而不是把 17.3 的方法直接搬过来。</p>
+</blockquote>
+<hr />
+<h2 id="17-6-结束语">17.6 结束语</h2>
+<p>原书的收尾很短，但三句话都值得记（印刷页 355）：</p>
+<ol>
+<li>与连续型、二元数据相比，<strong>专门针对复发事件数据的估计目标文献还很有限</strong>。</li>
+<li>未来研究应着重理解：常用于其他终点的、与估计目标相匹配的估计思路，如何用于复发事件数据。<strong>还需要更多实践经验</strong>，作者鼓励发表结合估计目标框架讨论复发事件试验的案例研究。</li>
+<li><strong>软件是瓶颈</strong>：虽然已有 <code>dejaVu</code> 等工具，但总体上仍缺乏成熟、文档完善、易于获取的复发事件分析软件。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　第 3 点在本章里出现了两次（17.3.1 的「无事件时间填补实现」与 17.6 的「缺乏软件」）。这不是重复，而是同一个缺口的两面：<strong>方法论文写了，但没人能跑。</strong> 对做分析的人来说，这意味着两件事：一是复发事件的估计目标分析目前高度依赖自定义代码，二是<strong>方案里承诺的方法，要先确认团队真的能实现</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="跨节对照">跨节对照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>讲次</th>
+  <th>对照点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第 2 讲 2.4–2.5</td>
+  <td>五要素与五策略的一般定义；本讲只把变量与汇总测量具体化</td>
+</tr>
+<tr>
+  <td>第 12 讲 12.5</td>
+  <td>EMA 关于复发事件终点的慢性病指南；本章 17.5 的资格认定意见是其中一例</td>
+</tr>
+<tr>
+  <td>第 15 讲 15.2</td>
+  <td>连续终点的参照基准填补；本讲的 J2R／CR／CIR 是同一套思想，但填补对象是事件过程</td>
+</tr>
+<tr>
+  <td>第 16 讲 16.2</td>
+  <td>二元终点的复合策略把事件记为「无应答」；本讲把中止记为「一次事件」——同一逻辑，不同编码</td>
+</tr>
+<tr>
+  <td>第 16 讲 16.3</td>
+  <td>「估计目标要人群层面、不依赖模型」；本讲 17.1 的「汇总测量不得含统计假定」是同一条原则</td>
+</tr>
+<tr>
+  <td>第 18 讲</td>
+  <td>TTE 终点：首次事件、删失、风险比与 RMST；本讲的复发事件是「首次之后还有」</td>
+</tr>
+<tr>
+  <td>第 19 讲</td>
+  <td>主要层：不可识别与四类型；本讲 17.3.5 只留了一句「见第 19 章」</td>
+</tr>
+<tr>
+  <td>第 21 讲</td>
+  <td>整合证据：率比与计数比不可混用；本讲图 17-A 说明两者何时相等、何时不等</td>
+</tr>
+<tr>
+  <td>第 22 讲</td>
+  <td>试验设计：样本量按复发事件算，需要事件率与过离散参数 $\phi$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="本章可核实的问题">本章可核实的问题</h2>
+<p>下面每一条都能回到 PDF 对应印刷页核对。列出来不是挑错，是提醒：<strong>照抄公式与表格之前，先确认它自洽。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>问题</th>
+  <th>本讲的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>章标题与正文</td>
+  <td>标题作「复发事件」，摘要与 17.1 正文作「重复事件」；译本两种译法各 33 处</td>
+  <td>本讲统一用「复发事件」，术语表保留对照</td>
+</tr>
+<tr>
+  <td>全章译本</td>
+  <td>intercurrent event 译作「伴随事件」47 处，「伴发事件」0 处</td>
+  <td>按项目约定统一用「伴发事件」</td>
+</tr>
+<tr>
+  <td>印刷页 349</td>
+  <td>变量元组在 PDF 中写作 $T^{ICE}$，译本写成 $T^{CE}$</td>
+  <td>按 PDF 用 $T^{ICE}$</td>
+</tr>
+<tr>
+  <td>印刷页 349</td>
+  <td>「the time of treatment distribution $T^{ICE}$」中 distribution 疑为 discontinuation 之误</td>
+  <td>按「治疗中止时间」理解并注明</td>
+</tr>
+<tr>
+  <td>印刷页 348（译本）</td>
+  <td>复合策略的指示函数被译成 $\left[\left[\left(t\right)\right]=1,\ t\ge T^*/2\right.$，无法读</td>
+  <td>按 PDF 校正为 $\mathbb{I}(t)=1,\ t\ge T^*/2$</td>
+</tr>
+<tr>
+  <td>印刷页 351</td>
+  <td>表 17.1 两组伴发事件人数都是 42，比例都是 6.9%</td>
+  <td>照录；本讲用它说明两组缺失机制相近</td>
+</tr>
+<tr>
+  <td>印刷页 351</td>
+  <td>表 17.2 的粗比值 $0.294/0.384=0.7656$，与治疗策略估计 0.766 几乎相同</td>
+  <td>本讲做粗重建：MAR 外推 0.7567、J2R 外推 0.7714，0.766 落在其间；不声称复现</td>
+</tr>
+<tr>
+  <td>印刷页 354</td>
+  <td>表 17.3 三种方法：负二项与多重填补的区间不含 1，IPW 的区间含 1</td>
+  <td>本讲标为方法依赖，并给出区间宽度（0.411／0.427／0.473）</td>
+</tr>
+<tr>
+  <td>印刷页 353</td>
+  <td>17.4.2 称文献未研究复发事件的假设估计目标，随后给出三种 ad hoc 方法</td>
+  <td>本讲照录并说明「ad hoc」的含义</td>
+</tr>
+<tr>
+  <td>印刷页 345</td>
+  <td>17.3.1 称尚无公开的事件时间填补实现，而 LWYY 需要事件时间</td>
+  <td>本讲标为软件缺口，与 17.6 的呼吁对照</td>
+</tr>
+<tr>
+  <td>印刷页 349</td>
+  <td>17.3.4 的估计方法讨论从「治疗中止」滑到「死亡」（while alive）</td>
+  <td>本讲注明两者形式相同、机制不同</td>
+</tr>
+<tr>
+  <td>印刷页 341</td>
+  <td>「两个单变量汇总的组间比值相同」——正确，因分子分母同乘 $T^*$</td>
+  <td>本讲用图 17-A 说明「相同」不等于「等于率比」</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 17.1　变量与汇总测量的搭配</div>
+<p>对下列四个临床问题，分别写出（b）变量与（e）人群层面汇总，并说明是否需要「事件时间」这一层信息。</p>
+<p>（1）「试验治疗能否减少 52 周内的哮喘急性加重次数？」</p>
+<p>（2）「试验治疗能否降低 52 周内的加重率？」</p>
+<p>（3）「试验治疗能否延缓加重的发生？」</p>
+<p>（4）「试验治疗能否让患者在 52 周内保持无加重？」</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 变量：$N(52\text{ 周})$；汇总：$E[N(52)]$，组间用差值或比值。不需要事件时间。</p>
+<p><strong>（2）</strong> 变量：$N(52\text{ 周})$；汇总：$E[N(52)]/52$。仍不需要事件时间——因为除以的是固定的 $T^*$，不是每位患者的实际随访时间。</p>
+<p><strong>（3）</strong> 变量：各次事件的发生时间（第二种定义）；汇总：率函数 $\rho_i(t)$，或某个时间点上的率。需要事件时间。</p>
+<p><strong>（4）</strong> 变量：首次事件时间（或「52 周内是否发生事件」这一二元变量）；汇总：52 周无事件概率。这是 TTE 或二元问题，不是复发事件的计数问题——见第 18 讲。</p>
+<p><strong>要点：</strong>（1）与（2）的组间比值相同（同乘 $T^*$），所以它们其实是同一个估计目标的两种写法；（3）不同，因为它保留了时间结构；（4）换了一个变量，不是同一族。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.2　负二项的方差</div>
+<p>某复发事件终点，$\phi=0.8$，对照组 $\mu_0=0.384$ 次/周，随访 26 周。</p>
+<p>（1）求 $t\mu_0$ 与 $\operatorname{Var}[N_0(26)]$。</p>
+<p>（2）方差与均值之比是多少？若 $\phi=0$，这个比值是多少？</p>
+<p>（3）若把随访延长到 52 周，方差与均值之比会怎么变？这说明了什么？</p>
+<p>（4）$\phi$ 的统计含义是什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $t\mu_0=26\times0.384=9.984$；$\operatorname{Var}=t\mu_0(1+\phi t\mu_0)=9.984\times(1+0.8\times9.984)=9.984\times8.987=89.73$。</p>
+<p><strong>（2）</strong> 方差/均值 $=1+\phi t\mu_0=8.987$。若 $\phi=0$，比值为 1，退化为泊松。</p>
+<p><strong>（3）</strong> 52 周时 $t\mu_0=19.968$，比值 $=1+0.8\times19.968=16.97$。随访越长、均值越大，过离散越明显——因为患者之间的率差异会随时间累积。</p>
+<p><strong>（4）</strong> $\phi=\operatorname{Var}(\lambda_{ij})/E(\lambda_{ij})^2$，是患者特定率的平方变异系数。它刻画「患者之间有多不一样」，不是「同一患者的事件有多随机」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.3　AG 与 LWYY</div>
+<p>（1）写出 Andersen–Gill 模型的两个关键假定。</p>
+<p>（2）LWYY 去掉了哪一个？去掉之后，模型还剩下什么假定？</p>
+<p>（3）为什么两个模型的点估计相同，而标准误不同？</p>
+<p>（4）如果同一患者的事件高度相关，AG 的标准误会偏大还是偏小？为什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> ①既往事件对未来事件的影响都通过时依协变量化解（时刻 $t$ 的强度只通过 $t$ 时刻的协变量依赖历史）；②协变量通过指数链接影响强度，基线强度不作设定。</p>
+<p><strong>（2）</strong> 去掉①。剩下②，即比例率／比例强度结构：$\lambda_i(t\mid X)=\lambda_0(t)\exp(X'\beta)$。</p>
+<p><strong>（3）</strong> 两者的估计方程（偏似然得分）相同——都只用到「谁在风险集、谁发生事件」，不涉及事件间的相关结构，所以解相同。差别在方差：AG 用模型方差（默认同一患者的事件在给定协变量下独立），LWYY 用稳健三明治方差，把患者内部相关用经验残差估出来。</p>
+<p><strong>（4）</strong> 偏小。AG 假定事件独立，等于把同一患者的多个事件当作独立信息，有效样本量被高估，标准误被低估，置信区间过窄、p 值过小。这正是 LWYY 要用三明治方差的原因。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.4　「部分可观测」意味着什么</div>
+<p>某患者随机化后第 10 周中止治疗并退出，此后无数据。终点是 26 周内的加重次数。</p>
+<p>（1）$N(26)$ 中哪一部分是观测到的？哪一部分缺失？</p>
+<p>（2）这与连续终点「第 26 周体重变化缺失」有什么不同？</p>
+<p>（3）为什么填补模型需要「患者特定随机效应」？</p>
+<p>（4）如果忽略患者内部相关、把每位患者的缺失段独立填补，会有什么后果？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 第 0–10 周的加重次数是观测到的；第 10–26 周的次数缺失。缺失的不是整个 $N(26)$，而是它的后半段。</p>
+<p><strong>（2）</strong> 连续终点的缺失是整个结局缺失（一个数没有）；复发事件的缺失是结局的一部分缺失，且已观测部分提供了关于这位患者的信息（他的事件率大概多高）。</p>
+<p><strong>（3）</strong> 因为补出来的后半段必须与已观测的前半段属于同一位患者的事件过程。随机效应把同一患者的观测段与缺失段关联起来；没有它，填补等于假定这位患者的后半段与人群平均一样。</p>
+<p><strong>（4）</strong> 会低估患者之间的异质性（$\phi$ 被低估），补出来的计数过于「平均」，方差偏小、区间过窄；在 J2R 下还会削弱「跃至参照」的个体化效果。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.5　四种填补模型</div>
+<p>把下列文献与填补模型配对：Keene 等（2014）、Akacha 和 Ogundimu（2016）、Gao 等（2017）、Diao 等（2022）。</p>
+<p>候选模型：半参数比例强度 Gamma 脆弱性模型；负二项模型；分段常数比例率 Gamma 脆弱性模型；参数化比例 Gamma 脆弱性模型。</p>
+<p>（1）完成配对。</p>
+<p>（2）这四种模型的共同点是什么？</p>
+<p>（3）哪一个有公开的 R 包实现？包名是什么？</p>
+<p>（4）这四种模型都缺了什么，导致 LWYY 无法直接使用？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> Keene 等（2014）—负二项；Akacha 和 Ogundimu（2016）—参数化比例 Gamma 脆弱性；Gao 等（2017）—分段常数比例率 Gamma 脆弱性；Diao 等（2022）—半参数比例强度 Gamma 脆弱性。</p>
+<p><strong>（2）</strong> 都含患者特定随机效应（Gamma 脆弱性）或等价结构，因而能刻画患者内部相关；都针对事件<strong>计数</strong>建模。</p>
+<p><strong>（3）</strong> Keene 等（2014）的方法在 R 包 `dejaVu` 中实现（Burkoff 等, 2021）；Diao 等（2022）由作者提供 C 实现；Roger 等（2019）的 SAS 实现由作者在线提供。</p>
+<p><strong>（4）</strong> 都只填补事件数，不填补事件时间。LWYY 需要事件时间，所以不能直接用这些填补结果；据原书，尚无公开的事件时间填补实现。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.6　复合变量为什么不能用独立删失</div>
+<p>变量为 $N(T^*)+\mathbb{I}(T^*)$，$\mathbb{I}(t)$ 在患者中止治疗后取 1。某患者第 13 周（$T^*/2$）停药并退出，此后无数据，$T^*=26$。</p>
+<p>（1）这位患者的 $\mathbb{I}(26)$ 是多少？它缺失吗？</p>
+<p>（2）复合变量中哪一部分缺失？</p>
+<p>（3）如果对第 13 周做独立删失，等于假定什么？这个假定与复合策略的立场一致吗？</p>
+<p>（4）正确做法是什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $\mathbb{I}(26)=1$，因为患者在 13 周已停药，之后一直处于「已停药」状态。它不缺失。</p>
+<p><strong>（2）</strong> 只有 $N(26)$ 中第 13–26 周的部分缺失。</p>
+<p><strong>（3）</strong> 独立删失等于假定「删失之后的信息可以由仍在风险集中的患者代表」，也就是假定退出者的后续事件与留组者相同。这与复合策略的立场不一致：复合策略把停药本身记成一次坏事件，正是在说「停药者与留组者不同」。而且独立删失会把整个复合变量当作删失，浪费了已观测的 $\mathbb{I}=1$。</p>
+<p><strong>（4）</strong> 对缺失的复发事件部分填补，用一个同时建模复发事件与治疗中止过程的联合模型（如 Huang & Wang, 2004 一类）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.7　选择偏倚的方向</div>
+<p>用图 17-B 的模型（$\phi=0.8$，$\delta_0=0.01$，$T=26$，$\lambda_0=0.384/26$）。</p>
+<p>（1）$\kappa=1$、真实率比 1.00、试验组中止风险是对照的 3 倍时，粗计数比与单位时间率比各是多少？</p>
+<p>（2）把倍数改成 0.3（试验组停药更慢），单位时间率比会大于还是小于 1？为什么？</p>
+<p>（3）$\kappa=0$、倍数 3 时，单位时间率比是多少？粗计数比是多少？两者为什么不同？</p>
+<p>（4）如果真实率比是 0.75，$\kappa=1$、倍数 3 时单位时间率比是多少？它离 0.75 更远还是更近？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 粗计数比 0.720，单位时间率比 0.873（本讲 R 脚本与 40 万人模拟均核对：模拟 0.7195 / 0.8718）。</p>
+<p><strong>（2）</strong> 大于 1。试验组停药更慢，留组者中高危患者更多，试验组的观测率被「留住了高危者」抬高；真实率比为 1 时，单位时间率比会大于 1。</p>
+<p><strong>（3）</strong> 单位时间率比 1.000；粗计数比 0.789。前者精确等于真实率比，因为停药与脆弱性独立，观测到的率就是人群率；后者偏离是因为试验组平均治疗时间更短（18.05 vs 22.89 周），累计的事件数更少。</p>
+<p><strong>（4）</strong> 0.655（本讲脚本）。它比 0.75 更远（偏 0.095），说明选择偏倚与真实效应叠加，不是简单相加。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.8　用表 17.2 做三个除法</div>
+<p>表 17.2：对照组平均 0.384 次、169 天；X 药组 0.294 次、171 天。计划随访 182 天。</p>
+<p>（1）粗均值比是多少？</p>
+<p>（2）按每日率算，率比是多少？</p>
+<p>（3）若两臂都按各自率外推到 182 天，比值是多少？为什么与（2）相同？</p>
+<p>（4）若 X 药的缺失段按对照组率外推（J2R），比值是多少？</p>
+<p>（5）原书报告 0.766，落在（3）与（4）之间吗？这说明什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $0.294/0.384=0.7656$。</p>
+<p><strong>（2）</strong> $(0.294/171)/(0.384/169)=0.001719/0.002272=0.7567$。</p>
+<p><strong>（3）</strong> 对照补满：$0.384+13\times0.002272=0.4135$；X 药补满：$0.294+11\times0.001719=0.3129$；比值 $0.3129/0.4135=0.7567$。与（2）相同，因为 $182r_1/(182r_0)=r_1/r_0$——常数率下「补满暴露」与「算率比」是同一件事。</p>
+<p><strong>（4）</strong> $0.294+11\times0.002272=0.3190$；比值 $0.3190/0.4135=0.7714$。</p>
+<p><strong>（5）</strong> 落在 $[0.7567, 0.7714]$ 内。若按原书规则给 42 名停药者（J2R）与 46 名行政删失者（MAR）加权，缺失段率 $=(42\times0.002272+46\times0.001719)/88=0.001983$，补得 0.3158，比值 0.7637——0.766 最接近这个值。这说明：在 6%–7% 的缺失下，填补对点估计的杠杆很小；0.766 基本由观测到的率决定。但这不是复现——原书用的是带协变量的贝叶斯模型。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.9　三种方法，三个区间</div>
+<p>表 17.3：负二项 0.740 [0.562, 0.973]；多重填补 0.749 [0.565, 0.992]；IPW 0.780 [0.577, 1.050]。</p>
+<p>（1）三个区间宽度各是多少？哪个跨 1？</p>
+<p>（2）三种方法各自的关键假定是什么？</p>
+<p>（3）如果三种方法都「正确」，为什么结论不同？</p>
+<p>（4）报告这三种方法，是在做敏感性分析吗？敏感性分析应该报告什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 0.411、0.427、0.473；只有 IPW 跨 1。</p>
+<p><strong>（2）</strong> 负二项：给定随机化治疗的 MAR（隐式外推）。多重填补：给定治疗 + 四个基线协变量的 MAR（显式填补）。IPW：删失与停药两个 logistic 模型都设定正确（所有混杂都校正）。</p>
+<p><strong>（3）</strong> 因为它们的一致性是<strong>在各自假定下</strong>成立的，而这些假定并不都真。数据本身无法在假定之间裁判；不同的假定给出不同的估计，这是「方法依赖」，不是「方法错误」。</p>
+<p><strong>（4）</strong> 是，但只报告三个点估计与区间还不够。敏感性分析应报告：结论在哪个假定下翻转（这里是「IPW 的区间跨 1」），以及翻转的原因（点估计差 0.04、区间宽差 0.06）。<strong>「稳健」不是指三个结果一样，而是指结论不随合理假定改变。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 17.10　死亡与中止的根本差别</div>
+<p>（1）为什么针对死亡的治疗策略「没有意义」？</p>
+<p>（2）治疗中止与死亡都是伴发事件，为什么前者可以填补、后者不能？</p>
+<p>（3）while alive 与 composite while alive 各回答什么问题？</p>
+<p>（4）原书 17.3.4 用 Wei 等（2023）的 while alive 结果讨论治疗中止，这个类比在什么意义上成立、在什么意义上不成立？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 治疗策略要求「不考虑伴发事件是否发生」，把伴发事件当作治疗方案的一部分。死亡不可能成为治疗方案的一部分——没有人能「在死亡后继续接受治疗」。</p>
+<p><strong>（2）</strong> 中止之后患者还活着，事件还可能发生，只是没有记录——这是缺失，可以用填补或加权处理。死亡之后事件不可能再发生——这是结构性零，补出来的任何事件都是错的。</p>
+<p><strong>（3）</strong> while alive 问「活着的时候病得多重」（存活期间的单位时间事件数）；composite while alive 问「活得久且病得少」这一整体（把死亡计入复合）。</p>
+<p><strong>（4）</strong> 成立：两者形式相同，都是 $\min(T^*,T^{ICE})$ 截断，所以「负二项不以 while alive 为目标」的结论提示负二项可能也不以治疗期间为目标。不成立：死亡是结构性零，中止是缺失；「不以 while alive 为目标」的推导依赖死亡机制，不能直接搬到中止上。原书用括号注明「when the intercurrent event is death」，说明作者知道这个边界。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>伴发事件</td>
+  <td>intercurrent event</td>
+  <td>本教程统一用「伴发事件」；本章译本用「伴随事件」（47 处）</td>
+</tr>
+<tr>
+  <td>复发事件</td>
+  <td>recurrent event</td>
+  <td>可在同一患者身上反复发生；译本与「重复事件」混用（各 33 处）</td>
+</tr>
+<tr>
+  <td>事件发生时间</td>
+  <td>time-to-event (TTE)</td>
+  <td>第 18 讲主题</td>
+</tr>
+<tr>
+  <td>均值函数</td>
+  <td>mean function</td>
+  <td>$\mu_i(t)=E[N_i(t)]$</td>
+</tr>
+<tr>
+  <td>率</td>
+  <td>rate</td>
+  <td>$\rho_i(t)=d\mu_i(t)/dt$</td>
+</tr>
+<tr>
+  <td>率函数</td>
+  <td>rate function</td>
+  <td>$\rho_i(t)$，$t\in[0,T^*]$</td>
+</tr>
+<tr>
+  <td>强度函数</td>
+  <td>intensity function</td>
+  <td>给定事件史的条件率；不推荐作估计目标</td>
+</tr>
+<tr>
+  <td>汇总测量</td>
+  <td>summary measure</td>
+  <td>单变量、多变量或函数</td>
+</tr>
+<tr>
+  <td>时间范围</td>
+  <td>time frame</td>
+  <td>$T^*$，对每位患者相同</td>
+</tr>
+<tr>
+  <td>负二项模型</td>
+  <td>negative binomial model</td>
+  <td>Poisson-Gamma 混合</td>
+</tr>
+<tr>
+  <td>泊松-伽马混合</td>
+  <td>Poisson-Gamma mixture</td>
+  <td>患者特定率服从 Gamma</td>
+</tr>
+<tr>
+  <td>脆弱性模型</td>
+  <td>frailty model</td>
+  <td>患者特定随机效应</td>
+</tr>
+<tr>
+  <td>过离散</td>
+  <td>overdispersion</td>
+  <td>方差大于均值</td>
+</tr>
+<tr>
+  <td>负二项回归</td>
+  <td>negative binomial regression</td>
+  <td>$\mu_i=\exp(X'\beta_i)$</td>
+</tr>
+<tr>
+  <td>安德森–吉尔模型</td>
+  <td>Andersen–Gill model</td>
+  <td>计数过程的 Cox 推广</td>
+</tr>
+<tr>
+  <td>比例率模型</td>
+  <td>proportional rate model</td>
+  <td>LWYY 的框架</td>
+</tr>
+<tr>
+  <td>稳健三明治方差</td>
+  <td>robust sandwich variance</td>
+  <td>不依赖模型方差</td>
+</tr>
+<tr>
+  <td>偏似然</td>
+  <td>partial likelihood</td>
+  <td>Cox／AG 的估计方法</td>
+</tr>
+<tr>
+  <td>治疗策略</td>
+  <td>treatment policy strategy</td>
+  <td>事件后数据纳入</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>hypothetical strategy</td>
+  <td>假定事件不发生</td>
+</tr>
+<tr>
+  <td>复合变量策略</td>
+  <td>composite strategy</td>
+  <td>事件进入变量定义</td>
+</tr>
+<tr>
+  <td>治疗期间策略</td>
+  <td>while on treatment strategy</td>
+  <td>只看事件前</td>
+</tr>
+<tr>
+  <td>主要层策略</td>
+  <td>principal stratum strategy</td>
+  <td>按潜在事件状态定义人群</td>
+</tr>
+<tr>
+  <td>参照基准填补</td>
+  <td>reference-based imputation (RBI)</td>
+  <td>以参照组表达假定</td>
+</tr>
+<tr>
+  <td>跃至参照</td>
+  <td>jump to reference (J2R)</td>
+  <td>停药后按对照组行为</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>copy reference (CR)</td>
+  <td>复制参照组的增量</td>
+</tr>
+<tr>
+  <td>复制参照组增量</td>
+  <td>copy increment from reference (CIR)</td>
+  <td>复制参照组的增量分布</td>
+</tr>
+<tr>
+  <td>退出后找回</td>
+  <td>retrieved dropout (RDO)</td>
+  <td>停药后继续收集数据</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>missing at random (MAR)</td>
+  <td>给定观测变量后缺失可忽略</td>
+</tr>
+<tr>
+  <td>逆概率删失加权</td>
+  <td>inverse probability of censoring weighting (IPCW)</td>
+  <td>对删失建模</td>
+</tr>
+<tr>
+  <td>逆概率加权</td>
+  <td>inverse probability weighting (IPW)</td>
+  <td>对治疗与删失同时建模</td>
+</tr>
+<tr>
+  <td>时变混杂</td>
+  <td>time-varying confounder</td>
+  <td>同时影响伴发事件与结局的时变量</td>
+</tr>
+<tr>
+  <td>行政删失</td>
+  <td>administrative censoring</td>
+  <td>因管理原因结束采集</td>
+</tr>
+<tr>
+  <td>偏移项</td>
+  <td>offset</td>
+  <td>把暴露时间放进线性预测</td>
+</tr>
+<tr>
+  <td>半 student-t 先验</td>
+  <td>half student-t prior</td>
+  <td><code>brms</code> 随机效应的先验</td>
+</tr>
+<tr>
+  <td>联合模型</td>
+  <td>joint model</td>
+  <td>复发事件 + TTE 同时建模</td>
+</tr>
+<tr>
+  <td>存活期间估计目标</td>
+  <td>while alive estimand</td>
+  <td>死亡为伴发事件时的治疗期间</td>
+</tr>
+<tr>
+  <td>复合存活期间估计目标</td>
+  <td>composite while alive estimand</td>
+  <td>死亡计入复合</td>
+</tr>
+<tr>
+  <td>终末伴发事件</td>
+  <td>terminal intercurrent event</td>
+  <td>阻止未来事件，如死亡</td>
+</tr>
+<tr>
+  <td>非终末伴发事件</td>
+  <td>nonterminal intercurrent event</td>
+  <td>事件后仍可发生</td>
+</tr>
+<tr>
+  <td>获胜比</td>
+  <td>win ratio</td>
+  <td>层级复合的汇总</td>
+</tr>
+<tr>
+  <td>获胜优势</td>
+  <td>win odds</td>
+  <td>含平局的获胜比</td>
+</tr>
+<tr>
+  <td>资格认定意见</td>
+  <td>Qualification Opinion</td>
+  <td>EMA 对方法的认定</td>
+</tr>
+<tr>
+  <td>PWP 模型</td>
+  <td>Prentice–Williams–Peterson model</td>
+  <td>按事件次序分层</td>
+</tr>
+<tr>
+  <td>WLW 模型</td>
+  <td>Wei–Lin–Weissfeld model</td>
+  <td>边际分布建模</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把「累计计数比」当成「率比」。</strong> 错在：只有率不随时间变化时两者才相等。正确做法：先问汇总测量是 $\mu(T^*)$ 还是 $\rho(t)$，再看是否需要时间结构（图 17-A）。</li>
+<li><strong>把 $T^*$ 当成「随访到数据够为止」。</strong> 错在：$T^*$ 是估计目标的一部分，是临床决定。正确做法：方案揭盲前写死，改变 $T^*$ 就是换估计目标。</li>
+<li><strong>把「率成比例」写进估计目标。</strong> 错在：假定属于模型，不属于问题。正确做法：估计目标写「率比」，模型承担「比例率」假定。</li>
+<li><strong>用强度函数做治疗比较。</strong> 错在：它以事件史为条件，而治疗本身改变事件史。正确做法：用均值函数或率函数。</li>
+<li><strong>以为负二项与 LWYY 是「两个竞争模型」。</strong> 错在：它们针对同一个率比，只是一个参数化、一个半参数。正确做法：按分布假定的可信度与样本量选，不按「哪个更先进」选。</li>
+<li><strong>以为 AG 与 LWYY 的区间也应该相同。</strong> 错在：点估计相同来自相同的得分函数，区间不同来自不同的方差估计。正确做法：报告时说明用的是哪一种方差。</li>
+<li><strong>把复发事件的缺失当成「整个结局缺失」。</strong> 错在：$N(T^*)$ 的前半段是观测到的。正确做法：填补只补缺的那一段，且用随机效应保留患者内部相关。</li>
+<li><strong>以为「只分析观测数据」的负二项自动针对治疗策略。</strong> 错在：它是在 MAR 下隐式外推，而 MAR 在阳性治疗下往往不成立。正确做法：显式填补（RBI）或加权，并说明假定。</li>
+<li><strong>以为「剔除事件后数据」就等于假设策略。</strong> 错在：剔除只是隐式外推，模型假定藏在里面。正确做法：说清外推假定；必要时用 g 计算或 IPW 处理时变混杂。</li>
+<li><strong>在复合变量上用独立删失。</strong> 错在：$\mathbb{I}(T^*)$ 已观测，只有复发部分缺失；独立删失会浪费信息并引入错误假定。正确做法：联合模型填补缺失的复发部分。</li>
+<li><strong>把「停药」一律当成坏事件。</strong> 错在：因痊愈停药是好转。正确做法：复合变量要分组报告各组分发生率，检查方向是否一致。</li>
+<li><strong>把治疗期间策略的「两个期望之比」算成「个体比的期望」。</strong> 错在：$\frac{E[N]}{E[T]}\neq E[N/T]$。正确做法：按估计目标的定义估前者。</li>
+<li><strong>以为「每单位治疗时间」能消除所有偏倚。</strong> 错在：它只修好暴露时间，修不好「谁留了下来」（图 17-B）。正确做法：同时报告中止时间估计目标。</li>
+<li><strong>把「两组未停药者」当成主要层。</strong> 错在：停药受治疗影响，两组未停药者不是同一人群。正确做法：主要层要基于潜在结局定义，并声明识别假定（第 19 讲）。</li>
+<li><strong>以为死亡与治疗中止可以用同一套方法。</strong> 错在：死亡是结构性零，中止是缺失。正确做法：死亡用 while alive 或 composite while alive，并说明其性质。</li>
+<li><strong>以为表 17.2 的 0.7656 就是治疗策略估计。</strong> 错在：0.766 是填补后的估计，粗比值只是它的近似。正确做法：区分「观测数据的粗比值」与「填补后的估计」，并报告填补假定。</li>
+<li><strong>把表 17.3 的三个结果读成「结论稳健」。</strong> 错在：三个区间里有一个跨 1。正确做法：报告方法依赖，指出翻转发生在哪个假定下。</li>
+<li><strong>以为「文献没研究过」等于「不能做」。</strong> 错在：17.4.2 在文献空白下仍给出三种 ad hoc 方法。正确做法：明确标注 ad hoc，并说明各自的假定与局限。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出复发事件变量定义的两种形式，并各举一个必须用它的临床问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $\mu_i(t)$、$\rho_i(t)$ 的定义，并解释为什么强度函数不推荐。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么汇总测量不能包含「率成比例」这类假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能由 Poisson-Gamma 构造推出 $E[N]=t\mu$ 与 $\operatorname{Var}[N]=t\mu(1+\phi t\mu)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $\phi$ 的统计含义，并说出 $\phi=0$ 时退化成什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出负二项的概率函数，并验证它确实是均值 $t\mu$ 的负二项。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 AG 的两个假定，以及 LWYY 去掉了哪一个。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 AG 与 LWYY 点估计相同、标准误不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出治疗策略下复发事件缺失的特殊之处（部分可观测）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出四种参照基准填补模型及其文献。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 LWYY 需要事件时间，而现有填补方法只补次数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明假设策略下 NB／LWYY 在什么条件下针对假设估计目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能举一个时变混杂的例子，并说明它为什么破坏 MAR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出复合变量 $N(T^*)+\mathbb{I}(T^*)$，并解释为什么不能用独立删失。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述治疗期间策略的选择偏倚机制，并说出偏倚的方向依赖哪些因素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「每单位治疗时间」修好了什么、没修好什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明主要层为什么不可识别，以及「两组未停药者」为什么不是主要层。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述案例的五要素、填补模型与 0.766 [0.575, 1.02]。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用表 17.2 做粗重建，并说明它为什么不是复现。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出表 17.3 三种方法的关键假定与结果差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么死亡不能用治疗策略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 while alive 与 composite while alive。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出本章的两个软件缺口（事件时间填补、通用工具）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把本章与第 15、16、18、19 讲的关系各用一句话说清。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="18-tte.html">第 18 章　事件发生时间（TTE）终点</a> —— 复发事件问「一共多少次」，TTE 问「第一次在什么时候」。下一讲要处理删失、风险比与 RMST，并说明为什么「删失不是伴发事件」。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="16-binary.html"><span>上一章</span>16 · 二元终点</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="18-tte.html"><span>下一章</span>18 · TTE 终点</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

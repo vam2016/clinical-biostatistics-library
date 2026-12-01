@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 18 章 缺失数据与退出：多重填补与加权方法 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第四部分 · 缺失与退出 · 第 18 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查与范围">先修检查与范围</a><a class="toc-l2" href="#18-1-两条mar分析路径">18.1 两条MAR分析路径</a><a class="toc-l2" href="#18-2-多重填补-生成-分析-合并">18.2 多重填补：生成、分析、合并</a><a class="toc-l3" href="#18-2-1-rubin规则为何有两种变异">18.2.1 Rubin规则为何有两种变异</a><a class="toc-l3" href="#18-2-2-单调模式的顺序回归与适当抽样">18.2.2 单调模式的顺序回归与适当抽样</a><a class="toc-l3" href="#18-2-3-pmm匹配的是预测位置-填的是供体实测值">18.2.3 PMM匹配的是预测位置，填的是供体实测值</a><a class="toc-l3" href="#18-2-4-非单调缺失-数据增强与链式方程">18.2.4 非单调缺失：数据增强与链式方程</a><a class="toc-l3" href="#18-2-5-填补模型要服务于分析目标">18.2.5 填补模型要服务于分析目标</a><a class="toc-l2" href="#18-3-逆概率加权-用观察机制恢复代表性">18.3 逆概率加权：用观察机制恢复代表性</a><a class="toc-l3" href="#18-3-1-风险集和累计概率">18.3.1 风险集和累计概率</a><a class="toc-l3" href="#18-3-2-ipw-gee为什么能无偏">18.3.2 IPW-GEE为什么能无偏</a><a class="toc-l3" href="#18-3-3-权重诊断与实际含义">18.3.3 权重诊断与实际含义</a><a class="toc-l2" href="#18-4-两个原书案例">18.4 两个原书案例</a><a class="toc-l3" href="#18-4-1-tlc-均值正确-协方差错误仍会出问题">18.4.1 TLC：均值正确、协方差错误仍会出问题</a><a class="toc-l3" href="#18-4-2-dmpa-先核对时间与事件方向">18.4.2 DMPA：先核对时间与事件方向</a><a class="toc-l2" href="#18-5-估计权重的sandwich">18.5 估计权重的sandwich</a><a class="toc-l2" href="#18-6-计算-mi的资料组织与合并检查">18.6 计算：MI的资料组织与合并检查</a><a class="toc-l2" href="#18-7-实际运行案例-同一mar资料上的mi与ipw">18.7 实际运行案例：同一MAR资料上的MI与IPW</a><a class="toc-l2" href="#18-8-复核-报告与延伸阅读">18.8 复核、报告与延伸阅读</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第四部分 · 缺失与退出</div>
+      <h1>第 18 章 缺失数据与退出：多重填补与加权方法</h1>
+      <p class="subtitle">贯通Rubin合并、恰当填补、累计权重与稳健推断</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<ol>
+<li>区分填补模型、分析模型和缺失模型。</li>
+<li>推导Rubin合并的点估计、填补内及填补间方差。</li>
+<li>说明为什么残差随机抽样还不足以构成适当填补。</li>
+<li>实现单调正态回归填补，并解释二元与计数扩展。</li>
+<li>比较PMM、数据增强与链式方程的机制和限制。</li>
+<li>解释辅助变量、交互、非线性和簇结构在填补中的作用。</li>
+<li>构造风险集、累计留存概率和IPW-GEE。</li>
+<li>推导估计权重的联合sandwich，说明转置与簇聚合。</li>
+<li>解读TLC及DMPA两个原书案例的目标与差异。</li>
+<li>用R完成MI、IPW、权重诊断和简单MNAR敏感性复算。</li>
+</ol>
+<h2 id="先修检查与范围">先修检查与范围</h2>
+<p>先修为第17章机制与可忽略性、第13章GEE／sandwich、第4章线性对比、第11章回归预测分布。补充：重复填补的单位是整份缺失资料，不是把每个缺失格独立从边际分布抽值；同一人的跨时点关系和不同参数的不确定性必须保留。</p>
+<p>对应原书18.1–18.8，纸书515–550页，已核对PDF合并公式、IPW方程、表18.4、18.6、18.7。正态后验抽样与联合方程的R实现、MC误差及敏感性为教学补充。本章讲义不把原书2011年的软件限制或默认值泛称为当前所有软件的限制。</p>
+<p><a href="../../books-unavailable.html">中英对照</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="18-1-两条mar分析路径">18.1 两条MAR分析路径</h2>
+<p>正确的观测结局似然适用于可忽略MAR，但缺失协变量、额外辅助变量和离散边际模型会使直接联合似然不便。MI建模未见值给定已见资料的预测分布，IPW建模谁仍被观察到的概率。两者都需要可辩护的MAR及各自模型条件，名字本身不提供稳健性保证。</p>
+<p>MI适合把一套填补资料用于多个预先指定分析，也可利用辅助变量。IPW适合保留直接的总体均值目标、避免指定完整结局联合分布，但小留存概率会造成不稳定。可以比较两者，不能把结果相近当作MAR已验证。</p>
+<h2 id="18-2-多重填补-生成-分析-合并">18.2 多重填补：生成、分析、合并</h2>
+<h3 id="18-2-1-rubin规则为何有两种变异">18.2.1 Rubin规则为何有两种变异</h3>
+<p>第$k$套资料给出目标参数向量$Q_k$及其协方差$U_k$。有$m&gt;1$套时：</p>
+<div class="formula">$$\bar Q=m^{-1}\sum_kQ_k,\quad W=m^{-1}\sum_kU_k,$$</div>
+<div class="formula">$$B=(m-1)^{-1}\sum_k(Q_k-\bar Q)(Q_k-\bar Q)',\qquad T=W+(1+1/m)B.$$</div>
+<p>$W$是每套补全资料内的抽样不确定性；$B$反映不同合理填补间的不确定性；$B/m$还计入有限$m$的额外Monte Carlo误差。因此不能把所有补全资料堆成$mN$个独立人分析，也不能仅平均SE或P值。</p>
+<p>对标量目标，$SE=\sqrt T$。常用大完整样本近似自由度为$\nu=(m-1)(1+1/r)^2$，$r=(1+1/m)B/W$；小完整样本还要合适的有限自由度修正。线性对比$c'Q$使用$c'Tc$，联合检验需相应MI合并规则，不能机械平均各套Wald统计量或似然。OR通常先在log OR尺度合并，再指数变换。</p>
+<p><strong>填补数不是固定教条。</strong> 原书常提10–25，但应按缺失信息、MC误差和结果稳定性决定。估计量的MC标准误可用$\sqrt{B/m}$近似；增加$m$减少这部分误差，不会恢复缺失信息或修复错模型。$m\to\infty$时总方差仍包含$B$。</p>
+<p><div class="viz" data-viz="18-rubin" id="viz-18-rubin"><div class="viz-head"><p class="viz-title">交互18A · 更多填补减少哪一种误差</p></div><div class="viz-body"><div class="viz-controls"><label>填补份数m<input name="m" type="range" min="2" max="200" step="1" value="20"></label><label>填补间方差B<input name="between" type="range" min="0" max="0.2" step="0.005" value="0.04"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">教学构造：W=.04固定。蓝线为总SE，金线为估计量的Monte Carlo SE；横轴为m，两种SE不是同一量。</p></div></div>
+</p>
+<h3 id="18-2-2-单调模式的顺序回归与适当抽样">18.2.2 单调模式的顺序回归与适当抽样</h3>
+<p>若$Y_1$全见、以后只有退出，依次拟合$Y_2\mid Y_1,X$、$Y_3\mid Y_1,Y_2,X$等。先补较早反应，再用其观测与填补值预测以后反应。对第$k$次的正态回归，令观测设计为$Z$，参数为$\gamma$、残差方差为$\sigma^2$，观测人数$N_k$、参数数$q$。在常用无信息先验下：</p>
+<div class="formula">$$\sigma^{2*}=SSE/\chi^2_{N_k-q},\qquad
+\gamma^*\mid\sigma^{2*}\sim N\{\widehat\gamma,\sigma^{2*}(Z'Z)^{-1}\},$$</div>
+<div class="formula">$$Y_{ik}^{mis,*}=z_{ik}'\gamma^*+e_{ik}^*,\qquad e_{ik}^*\sim N(0,\sigma^{2*}).$$</div>
+<p>每套填补先抽一组共同参数，再为每个缺失反应抽独立残差。仅用拟合值没有残差变异；固定参数只抽残差仍漏掉参数估计变异。所有抽样还依赖正态、函数形式、方差及MAR等假设。</p>
+<p>二元反应可抽logistic参数后按预测概率抽Bernoulli，而不是把预测概率直接当0/1或以.5切分；计数应采用适当的计数预测分布，不能在明显过离散时机械坚持Poisson。有序、名义与有界反应也要尊重支持集，稀疏类别和分离会影响参数抽样。</p>
+<h3 id="18-2-3-pmm匹配的是预测位置-填的是供体实测值">18.2.3 PMM匹配的是预测位置，填的是供体实测值</h3>
+<p>先拟合回归并考虑参数不确定性，为缺失者和候选供体得到预测均值；按预测距离选择$K$个相近供体，再随机抽其真实结局作填补。它避免直接生成不合法的数值，通常较少依赖残差正态性。但“供体值是实测值”只保证边际支持合理，不保证与某人的协变量、非线性关系或尾部外推一致。供体不足、稀少亚组和缺乏重叠仍可能有偏。</p>
+<p>原书还提到按缺失倾向匹配的填补。相同退出概率不保证相同结局预测分布，可能不能保持变量关系；它与为估计方程作IPW是不同方法。</p>
+<h3 id="18-2-4-非单调缺失-数据增强与链式方程">18.2.4 非单调缺失：数据增强与链式方程</h3>
+<p>数据增强（DA）交替抽$Y^{mis}\mid Y^{obs},\theta$和$\theta\mid Y^{obs},Y^{mis}$。正态联合模型给出条件正态反应和相应的均值／协方差后验抽样。它与EM不同：EM取条件期望来优化；DA随机抽样来形成目标后验链。足够迭代是必要要求，不能仅凭预热5000次就宣称收敛；应检查轨迹、起点敏感性与链依赖。</p>
+<p>链式方程（MICE／FCS）逐变量指定条件模型，每次用其他变量（可含过去和未来的已见反应）及当前填补值更新一个变量，循环至稳定后生成补全资料。原书强调这些条件分布不一定兼容同一个联合分布。它的灵活性不免除兼容性、函数形式与收敛诊断。为离线教学，本章R只执行单调正态回归填补，未执行DA或MICE。</p>
+<p>填补可以利用后来已观测到的反应，因为目标是重建资料；实际时序预测和退出权重模型不能因此使用未来信息。原书关于抽稀间隔的数字是示例，预热／抽稀本身不能保证独立或收敛。</p>
+<h3 id="18-2-5-填补模型要服务于分析目标">18.2.5 填补模型要服务于分析目标</h3>
+<p>应保留治疗、时间、交互、非线性项和层级结构，纳入重要结局预测及缺失预测变量。辅助变量可只进入填补而不作为最终效应的条件集合，但须解释目标和适配性；最终分析更简单不意味着填补必须删掉这些信息。遗漏治疗×时间交互可能把真实差异朝共同轨迹填回去。</p>
+<p>本书使用宽格式一人一行，以不同时点作为不同变量；之后逐套转成长格式分析。长格式也可在正确的多层填补模型中使用，关键是保留同一人的相关，不能把每次记录当独立人作普通填补。加入个体ID数值本身不等于正确建模聚类。</p>
+<h2 id="18-3-逆概率加权-用观察机制恢复代表性">18.3 逆概率加权：用观察机制恢复代表性</h2>
+<h3 id="18-3-1-风险集和累计概率">18.3.1 风险集和累计概率</h3>
+<p>令$H_{i,j-1}$为此前已见历史，$\pi_{ij}=P(R_{ij}=1\mid R_{i,j-1}=1,H_{i,j-1})$。单调退出下$p_{ij}=\prod_{k\le j}\pi_{ik}$，观测项权重$w_{ij}=1/p_{ij}$，未见项贡献为0。</p>
+<p>每个人给留存模型贡献“成功继续”的1序列，加上首次退出的一个0；首次退出后不再进入风险集。把其后各次缺失继续作为0，会把退出风险模型错误地变成累计存活状态模型。基线全见时无需拟合基线留存，其权重为1。</p>
+<p>若$\pi_2=.8,\pi_3=.75,\pi_4=.9$，第4次累计概率.54，权重1.85185。不是$1/.9$，也不是三项倒数相加。这里“累计／无条件概率”指未条件于仍在上一时点，通常仍给定相应协变量和历史路径，不是所有人的共同边际留存比例。</p>
+<p><div class="viz" data-viz="18-weights" id="viz-18-weights"><div class="viz-head"><p class="viz-title">交互18B · 单次继续概率与累计权重</p></div><div class="viz-body"><div class="viz-controls"><label>每次条件继续概率π<input name="p" type="range" min="0.2" max="1" step="0.02" value="0.8"></label><label>随访步数j<input name="j" type="range" min="1" max="6" step="1" value="3"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">教学构造：各次条件继续概率相同，基线全见。蓝线累计概率π^j，金线以右侧读数给出其倒数；图内只绘概率，避免双纵轴混淆。</p></div></div>
+</p>
+<h3 id="18-3-2-ipw-gee为什么能无偏">18.3.2 IPW-GEE为什么能无偏</h3>
+<p>保留完整计划设计，$D_i=\partial\mu_i/\partial\beta'$，$W_i=\operatorname{diag}(R_{ij}/p_{ij})$。原书方程为</p>
+<div class="formula">$$U(\beta)=\sum_iD_i'V_i^{-1}W_i(Y_i-\mu_i)=0.$$</div>
+<p>在正确的顺序MAR概率、外生设计与相应正值性下，迭代期望恢复$E\{R_{ij}(Y_{ij}-\mu_{ij})/p_{ij}\}=0$。权重在$V^{-1}$哪一侧很重要：一般$V^{-1}W\ne WV^{-1}$，不能任意调换。</p>
+<p>工作独立时，每个时点的加权残差只需其自身已见的均值设计；非对角$V$通常要求完整计划X在未见结局时也已知，涉及更严格的协变量历史条件。本书软件范例为保证权重按所写方程使用，采用工作独立；这不是宣称所有正确实现的IPW都只能工作独立。</p>
+<p>对二元logit、工作独立，$D'=X'\operatorname{diag}\{\mu(1-\mu)\}$与方差抵消，方程化为$\sum_{ij}R_{ij}x_{ij}(Y_{ij}-\mu_{ij})/p_{ij}=0$。标准误仍须按人聚合，而非逐行独立。</p>
+<h3 id="18-3-3-权重诊断与实际含义">18.3.3 权重诊断与实际含义</h3>
+<p>检查各时点／组的留存模型、预测概率、权重分位数和最大值、极端者影响以及$ESS=(\sum w)^2/\sum w^2$。ESS只描述权重不均匀的一种信息指标，不是所有效应的真正有效样本量。模型错配或正值性失败不能由sandwich补救。截断／稳定化可减小波动，但可能改变估计方程、引入偏倚或改变目标；应预先说明并比较敏感性。</p>
+<h2 id="18-4-两个原书案例">18.4 两个原书案例</h2>
+<h3 id="18-4-1-tlc-均值正确-协方差错误仍会出问题">18.4.1 TLC：均值正确、协方差错误仍会出问题</h3>
+<p>作者从100名儿童的完整四时点血铅资料中人为生成非单调MAR缺失；不是原试验所有儿童自然缺失的描述。留存logit为$2.5-.03Y_{baseline}\,Group\,(j-1)$。治疗组基线较高者更易漏测，缺失率随时点上升；第6周治疗组缺失48%，对照4%。</p>
+<p>表18.4的第6周“治疗组相对基线变化减对照组变化”：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">变化之差</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完整资料</td>
+  <td style="text-align:right">−3.152</td>
+  <td style="text-align:right">1.257</td>
+</tr>
+<tr>
+  <td>不完整资料、无结构高斯模型</td>
+  <td style="text-align:right">−2.937</td>
+  <td style="text-align:right">1.532</td>
+</tr>
+<tr>
+  <td>不完整资料、错误独立协方差</td>
+  <td style="text-align:right">−4.669</td>
+  <td style="text-align:right">2.021</td>
+</tr>
+<tr>
+  <td>正态MI（50套）</td>
+  <td style="text-align:right">−3.030</td>
+  <td style="text-align:right">1.542</td>
+</tr>
+</tbody>
+</table></div>
+<p>错误独立模型虽使用经验SE，点估计仍明显更负；稳健SE不能校正选择导致的系数偏差。MI与观测似然都采用相近正态联合假设，结果接近不意外。原书MI用5000次预热、每500步取一套，是具体算法设置，不是普遍收敛证书。本教程没有原TLC100人的完整资料，表中结果为PDF已发表分析，未重新拟合。</p>
+<h3 id="18-4-2-dmpa-先核对时间与事件方向">18.4.2 DMPA：先核对时间与事件方向</h3>
+<p>1151名女性、四个90天治疗后区间。本章用$t=0,1,2,3$表示四区间并包含剂量主效应，与第14章$t=1,2,3,4$且省略剂量主效应的规格不同。首区间的$t=0$不是真实治疗前二元基线。两剂量组总退出率约37%、39%；译文一处误将后一总率写为17%，应按英文与分项校正。</p>
+<p>均值为包含$t,t^2,D,Dt,Dt^2$的边际logit。留存模型表18.6为</p>
+<div class="formula">$$\operatorname{logit}\pi=1.668+.137I(t=2)+.729I(t=3)+.068D-.451Y_{prev}-.238DY_{prev}.$$</div>
+<p>这是“仍被观察到”的概率：前次闭经使留存odds降低，而退出odds增加，100 mg组退出OR$e^{.451}=1.57$，150 mg组$e^{.451+.238}=1.99$，不能丢掉事件方向。原书报告权重1–2.1。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>区间末</th>
+  <th style="text-align:right">IPW风险差（150−100 mg）</th>
+  <th style="text-align:right">SE</th>
+  <th style="text-align:right">MI风险差</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>3个月</td>
+  <td style="text-align:right">.017</td>
+  <td style="text-align:right">.023</td>
+  <td style="text-align:right">.016</td>
+  <td style="text-align:right">.026</td>
+</tr>
+<tr>
+  <td>6个月</td>
+  <td style="text-align:right">.084</td>
+  <td style="text-align:right">.026</td>
+  <td style="text-align:right">.089</td>
+  <td style="text-align:right">.026</td>
+</tr>
+<tr>
+  <td>9个月</td>
+  <td style="text-align:right">.104</td>
+  <td style="text-align:right">.031</td>
+  <td style="text-align:right">.113</td>
+  <td style="text-align:right">.030</td>
+</tr>
+<tr>
+  <td>12个月</td>
+  <td style="text-align:right">.049</td>
+  <td style="text-align:right">.037</td>
+  <td style="text-align:right">.061</td>
+  <td style="text-align:right">.033</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中差值来自未舍入模型预测，不必恰等于已舍入两风险的相减。正文一处将IPW末次差写作5.5%；表18.7为4.9%，5.5%是可用数据分析的值，本讲以表格区分。相近的IPW、MI与可用分析给出一定方法敏感性信息，但不证明MNAR不存在。</p>
+<p>作者把“若所有人持续所分配治疗”的问题称解释性分析。教学上要区分这种持续治疗的假想目标，与按实际治疗重新分组的分析：后者可能破坏随机化。MAR假设需要与希望预测的未见结局及治疗中断策略相匹配，不能仅用“as treated”名称取得生物因果解释。</p>
+<h2 id="18-5-估计权重的sandwich">18.5 估计权重的sandwich</h2>
+<p>令目标得分$u_i(\beta,\theta)$、留存模型得分$s_i(\theta)$，组成按人堆叠向量$q_i=(u_i',s_i')'$。对$\eta=(\beta',\theta')'$，一般联合M估计方差为</p>
+<div class="formula">$$A=-\sum_i\frac{\partial q_i}{\partial\eta'},\quad C=\sum_iq_iq_i',\quad
+\widehat{\operatorname{Cov}}(\widehat\eta)=A^{-1}CA^{-T}.$$</div>
+<p>取$\beta$对应子块或线性对比。右侧用逆转置，尤其非对角工作权重时bread不必对称；不能机械把两边写成同一个逆矩阵。</p>
+<p>在合适的正确logistic概率模型等条件下，影响函数可用投影残差表示：</p>
+<div class="formula">$$u_i^*=u_i-\left(\sum_i u_is_i'\right)\left(\sum_i s_is_i'\right)^{-1}s_i.$$</div>
+<p>用$u_i^*$替换sandwich的肉可减去被留存得分解释的部分，所以估计概率有时比把真概率当作固定权重更有效率。这个投影结论有模型条件；有限样本、错模型、截断权重或不同估计方案下，不能普遍保证修正SE总更小。联合方程或恰当的按人重抽样且每次重新估权重的bootstrap更容易明确计算职责。</p>
+<h2 id="18-6-计算-mi的资料组织与合并检查">18.6 计算：MI的资料组织与合并检查</h2>
+<p>原书SAS范例依次执行MI、按填补编号分析、MIANALYZE合并。保存每套参数估计及其完整协方差，并保持参数顺序、参照组与对比一致。宽转长时须保留个体ID和填补编号；不要把不同填补的同一个人当作多个独立患者。</p>
+<p>本讲以基础R自写正态顺序填补和合并，未执行SAS、PMM或MICE，不依赖未核对的当前软件默认值。二元数据按高斯填补后四舍五入不是上述logistic填补；log变换填补后指数还原时，也不能把条件对数均值的指数等同于原尺度均值。</p>
+<h2 id="18-7-实际运行案例-同一mar资料上的mi与ipw">18.7 实际运行案例：同一MAR资料上的MI与IPW</h2>
+<p><a href="code/chapter-18.R">本章R脚本</a>已用R 4.6.0运行。生成800人、二组、基线及两次后续连续反应，真实末次边际组间差.8；缺失仅依赖治疗和既往已见结局。数据为<a href="data/ch18-teaching-mar.csv">教学构造</a>，不是TLC或DMPA。</p>
+<p>顺序正态回归MI共100套，得到末次边际治疗差.778455，$W=.007970,B=.008236,T=.016288$，SE .127626，近似自由度379.56，95%CI(.527513,1.029398)，MCSE .009075。完整样本的实现差为.747370，单看末次可见者为.696670；有限样本结果不要求恰等于生成真值。</p>
+<p>IPW分两步拟合留存logistic，在正确风险集内使用相应历史，319名末次可见者的最大权重10.864，权重ESS约248.31。IPW治疗差.762619；忽略估权重的SE .157149，联合8维估计方程SE .155006。联合得分总和最大绝对值约$3.1\times10^{-12}$。<a href="data/ch18-mi-draws.csv">MI各套估计</a>、<a href="data/ch18-mi-pooled.csv">合并结果</a>、<a href="data/ch18-ipw.csv">IPW结果</a>、<a href="data/ch18-weights.csv">权重表</a>可复算。</p>
+<p>教学敏感性把治疗组所有末次未见值在每套MAR填补基础上减1，合并点估计从.778455降至.089299。它改变了未见值外推；这里只展示点估计敏感性，不声称已计算该情景的完整合并区间，也不能把这个偏移估计成真实MNAR程度。</p>
+<p><div class="viz" data-viz="18-mi-fit" id="viz-18-mi-fit"><div class="viz-head"><p class="viz-title">交互18C · 同一次MI的估计与方差如何合并</p></div><div class="viz-body"><div class="viz-controls"><label>使用前m套填补<input name="m" type="range" min="2" max="100" step="1" value="50"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">本章已运行R的100套顺序正态MI；实线为逐步合并的点估计，虚线为生成真差.8。读数给出W、B、SE及MCSE；不是重新生成填补资料。</p></div></div>
+</p>
+<h2 id="18-8-复核-报告与延伸阅读">18.8 复核、报告与延伸阅读</h2>
+<p>报告应包括缺失模式、主假设、填补／留存预测变量、时间及事件编码、抽样和合并方法、权重分布、模型适配检查、MC稳定性与敏感性。MI增加$m$与IPW截断权重解决的是不同问题，都不能直接将MNAR变为MAR。</p>
+<p>原书追溯Rubin的MI、Horvitz–Thompson的加权、Robins等的纵向IPW，以及PMM和链式方程文献。若进一步研究双重稳健方法，可把正确的结局预测与正确的观测概率结合，但其具体形式、识别和方差需要独立推导；“同时做MI和IPW”并不自动得到双重稳健估计。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习18.1 · Rubin计算</div><p>三套估计1、2、3，各自方差均.25，求合并估计与总方差。</p><details><summary>展开答案</summary><p>均值2；W=.25；B={(−1)²+0²+1²}/2=1；T=.25+(1+1/3)×1=1.583333，SE≈1.2583。不能把三个方差平均后便结束。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.2 · 适当填补</div><p>为什么每个缺失值加随机残差仍可能低估MI方差？</p><details><summary>展开答案</summary><p>若每次使用相同估计参数，漏掉参数后验不确定性。适当正态回归填补还需每套抽σ²和共同γ，再为各缺失者抽残差。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.3 · 预测信息</div><p>填补间歇缺失能用后来已见结局，退出权重也可以吗？</p><details><summary>展开答案</summary><p>填补是资料重建，可以利用后来已见信息；顺序留存模型只能使用当时已知的历史，否则改变条件概率并发生信息泄漏。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.4 · PMM边界</div><p>供体全是实测值是否意味着任何人的填补一定正确？</p><details><summary>展开答案</summary><p>只保证取值来自观察支持。协变量关系、稀疏亚组、尾部与重叠仍可能错误，匹配模型和供体选择需要检查。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.5 · 累计权重</div><p>三次条件继续概率.8、.75、.9，末次权重？</p><details><summary>展开答案</summary><p>累计概率.54；权重1/.54=1.851852，不是1/.9，也不是把单次权重加起来。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.6 · 风险集</div><p>退出后每次都补一个R=0去拟合条件留存模型，有何问题？</p><details><summary>展开答案</summary><p>已退出者不再有“尚在研究而继续”的风险。应截至首次退出，后续的0会混淆条件转移概率与累计留存状态。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.7 · DMPA事件</div><p>留存logit的既往闭经系数−.451，对退出OR的含义？</p><details><summary>展开答案</summary><p>留存OR=e^(−.451)≈.637；退出odds的相应OR为其倒数e^.451≈1.57，不能说退出概率增加57%。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.8 · 估权重与SE</div><p>为什么估计权重可能使SE较小？</p><details><summary>展开答案</summary><p>正确模型下联合估计可将目标得分投影到留存模型得分后取残差，减少肉的变异。不是对任何权重估计都成立的普遍保证。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.9 · MI份数</div><p>m无限大是否得到无缺失资料的精度？</p><details><summary>展开答案</summary><p>不会。B/m趋0，但T趋W+B；缺失信息仍在。增加m主要减少Monte Carlo误差。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习18.10 · 主目标</div><p>把停止治疗者按实际治疗重新分组，再MI能否保持随机化？</p><details><summary>展开答案</summary><p>不能自动保持。需先明确目标及中断策略，按实际治疗重分组可能混杂；MI处理的是未见值外推，不会自动修复治疗比较的识别问题。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>适当填补</td>
+  <td>proper imputation</td>
+  <td>同时反映参数与预测变异</td>
+</tr>
+<tr>
+  <td>填补内方差</td>
+  <td>within-imputation variance</td>
+  <td>W</td>
+</tr>
+<tr>
+  <td>填补间方差</td>
+  <td>between-imputation variance</td>
+  <td>B</td>
+</tr>
+<tr>
+  <td>预测均值匹配</td>
+  <td>predictive mean matching</td>
+  <td>随机供体实测值</td>
+</tr>
+<tr>
+  <td>数据增强</td>
+  <td>data augmentation</td>
+  <td>随机参数与缺失值交替抽样</td>
+</tr>
+<tr>
+  <td>链式方程</td>
+  <td>chained equations / FCS</td>
+  <td>逐变量条件模型</td>
+</tr>
+<tr>
+  <td>辅助变量</td>
+  <td>auxiliary variable</td>
+  <td>支持缺失与结局预测</td>
+</tr>
+<tr>
+  <td>兼容性</td>
+  <td>compatibility</td>
+  <td>条件模型能否来自共同联合模型</td>
+</tr>
+<tr>
+  <td>风险集</td>
+  <td>risk set</td>
+  <td>此前仍被观察者</td>
+</tr>
+<tr>
+  <td>累计留存概率</td>
+  <td>cumulative retention probability</td>
+  <td>条件继续概率乘积</td>
+</tr>
+<tr>
+  <td>逆概率加权</td>
+  <td>IPW</td>
+  <td>恢复不足代表的贡献</td>
+</tr>
+<tr>
+  <td>联合估计方程</td>
+  <td>stacked estimating equations</td>
+  <td>同时估目标及干扰参数</td>
+</tr>
+<tr>
+  <td>Monte Carlo误差</td>
+  <td>Monte Carlo error</td>
+  <td>有限填补抽样产生的误差</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li>平均P值或SE代替Rubin合并：应合并参数与协方差。</li>
+<li>把m套资料堆成mN人：这会虚增信息。</li>
+<li>固定参数仅抽残差就称适当MI：还要考虑参数不确定性。</li>
+<li>使用高斯填补后简单切成0/1：不等同于二元预测抽样。</li>
+<li>把未来反应加入实际顺序留存模型：它不是当时已知历史。</li>
+<li>把IPW权重当频数复制并用独立SE：应保持人的聚类和权重估计。</li>
+<li>任意交换W与V的逆：非对角矩阵通常不交换。</li>
+<li>认为结果接近证明MAR：模型可在相同错误外推下相近。</li>
+<li>把ESS当所有参数的精确样本量：它只是权重不均匀指标。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分三个模型的职责。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算Q均值、W、B、T。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为线性对比合并协方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分统计SE与MCSE。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释有限m自由度。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导正态参数及预测抽样。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能按单调顺序填补。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释二元、计数与有序支持。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明PMM供体的优势与限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分DA与EM。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释MICE兼容性及诊断。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能保留交互、非线性和层级。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能正确组织宽／长资料。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能构造留存风险集。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算累计概率和权重。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出IPW-GEE且保留矩阵顺序。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能检查正值性、极端权重及ESS。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导联合sandwich及逆转置。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释估权重时的投影条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能正确读TLC及DMPA的时间和事件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分原书转述与本地实际复算。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能设计明确的缺失敏感性报告。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="19-smoothing.html">第19章 纵向数据平滑</a>——把未知的时间函数作为需要估计的对象。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="17-missing-data.html"><span>上一章</span>17 · 缺失数据与退出：概念与方法概述</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="19-smoothing.html"><span>下一章</span>19 · 纵向数据的平滑：半参数回归模型</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

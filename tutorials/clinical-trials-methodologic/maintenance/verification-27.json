@@ -1,0 +1,423 @@
+{
+  "prepared_on": "2026-10-18",
+  "real_chapter": 27,
+  "title": "报告与作者署名",
+  "material_status": "material_ready",
+  "next_chapter": 28,
+  "source": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter33.html",
+  "source_html_page_labels": "751–772",
+  "reading": "complete Chinese and English; selected PDF verification",
+  "pdf_rendered_pages_viewed": [
+    757,
+    758,
+    759,
+    764,
+    767,
+    768,
+    771
+  ],
+  "original_images_viewed": 3,
+  "pdf_numbering": "1-based file order, not asserted printed page numbers",
+  "counts": {
+    "main_text_characters": 17525,
+    "original_figures": 3,
+    "interactive_labs": 2,
+    "explained_reviews": 3,
+    "equation_blocks": 2
+  },
+  "browser": {
+    "pages": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 27,
+        "labs": 2,
+        "math": 2,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 27,
+        "labs": 2,
+        "math": 2,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 27,
+        "labs": 2,
+        "math": 2,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3
+      }
+    ],
+    "navigation": [
+      {
+        "width": 1440,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/sources-27.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/chapter-26.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/sources-27.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/chapter-26.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/sources-27.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/chapter-26.html",
+        "overflow": false,
+        "mathErrors": 0
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "numeric": [
+      {
+        "width": 1440,
+        "key": "lo",
+        "difference": 0
+      },
+      {
+        "width": 1440,
+        "key": "hi",
+        "difference": 0
+      },
+      {
+        "width": 1440,
+        "key": "narrowlo",
+        "difference": 0
+      },
+      {
+        "width": 1440,
+        "key": "narrowhi",
+        "difference": 0
+      },
+      {
+        "width": 1440,
+        "key": "negativehi",
+        "difference": 0
+      },
+      {
+        "width": 390,
+        "key": "lo",
+        "difference": 0
+      },
+      {
+        "width": 390,
+        "key": "hi",
+        "difference": 0
+      },
+      {
+        "width": 390,
+        "key": "narrowlo",
+        "difference": 0
+      },
+      {
+        "width": 390,
+        "key": "narrowhi",
+        "difference": 0
+      },
+      {
+        "width": 390,
+        "key": "negativehi",
+        "difference": 0
+      },
+      {
+        "width": 320,
+        "key": "lo",
+        "difference": 0
+      },
+      {
+        "width": 320,
+        "key": "hi",
+        "difference": 0
+      },
+      {
+        "width": 320,
+        "key": "narrowlo",
+        "difference": 0
+      },
+      {
+        "width": 320,
+        "key": "narrowhi",
+        "difference": 0
+      },
+      {
+        "width": 320,
+        "key": "negativehi",
+        "difference": 0
+      }
+    ],
+    "passed": true
+  },
+  "visual_review": {
+    "desktop": "1440px interval model and controls",
+    "mobile": "390px interval model and controls",
+    "original_images": "all three source tables reviewed against corresponding PDF"
+  },
+  "static": {
+    "passed": true,
+    "issues": [],
+    "protected_files_checked": 42611,
+    "protected_changed": [],
+    "previous_course_bodies_restorable": [
+      [
+        16,
+        true
+      ],
+      [
+        20,
+        true
+      ],
+      [
+        21,
+        true
+      ],
+      [
+        1,
+        true
+      ],
+      [
+        17,
+        true
+      ],
+      [
+        26,
+        true
+      ],
+      [
+        10,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        7,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        24,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        4,
+        true
+      ],
+      [
+        12,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        25,
+        true
+      ],
+      [
+        2,
+        true
+      ],
+      [
+        14,
+        true
+      ],
+      [
+        22,
+        true
+      ],
+      [
+        18,
+        true
+      ],
+      [
+        19,
+        true
+      ],
+      [
+        23,
+        true
+      ],
+      [
+        15,
+        true
+      ],
+      [
+        3,
+        true
+      ]
+    ],
+    "original_figure_hashes": [
+      {
+        "chapter": 27,
+        "file": "page_756_table_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 27,
+        "file": "page_757_table_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 27,
+        "file": "page_758_table_1.jpg",
+        "source_identical": true
+      }
+    ]
+  },
+  "R": {
+    "executed": true,
+    "packages": "base R",
+    "source": "code/chapter-27-course.R",
+    "output_log": "code/run-27.txt",
+    "data": "code/chapter-27-intervals.csv",
+    "scope": "hypothetical binary result, normal intervals and denominator illustration only"
+  },
+  "external_verification": {
+    "CONSORT_SPIRIT": "2025 official homepage, 30 result items and 34 protocol items",
+    "ICMJE": "current official authorship four conditions, registration timing, disclosure and AI pages; corrections pages",
+    "CRediT": "official NISO role description does not determine authorship",
+    "ICH_E3": "official PDF 1995 Step 4",
+    "COPE": "official member archive version 2 November 2019 read; DOI landing page not successfully opened, not claimed read in full"
+  },
+  "learner_records": "No study dates, submitted answers or mastery evidence added"
+}

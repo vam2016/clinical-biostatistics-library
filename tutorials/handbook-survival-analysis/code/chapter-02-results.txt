@@ -1,0 +1,20 @@
+R 4.6.0 ; base R exact conjugacy + numerical quadrature
+Current exposure= 45 events= 5 
+Exponential posterior Gamma(7,55): mean 0.12727273 variance 0.0023140496 
+[1] 0.051170237 0.237444982
+S_predictive(5) 0.54385118 plug-in 0.52921334 
+Exposure by interval:
+[1] 34 11
+[1] 3 2
+Piecewise-exponential teaching model, 95% equal-tail credible intervals:
+  weight   beta_mean beta_low beta_median beta_high  HR_median     HR_low   HR_high   P_HR_lt1      S5_x0
+1    0.0  0.21837210   -1.236       0.228     1.614 1.25608533 0.29054407 5.0228625 0.37358179 0.65289707
+2    0.5 -0.60421797   -1.854      -0.590     0.564 0.55432728 0.15660947 1.7576892 0.83988586 0.54461393
+3    1.0 -1.01456117   -2.152      -0.998     0.034 0.36861594 0.11625142 1.0345846 0.97086900 0.49064259
+       S5_x1
+1 0.59393737
+2 0.70310202
+3 0.75654488
+Grid mean difference 0.002 vs 0.001: -4.773959e-15 
+Published ECOG treatment HR endpoints (transformed beta HPD endpoints, not necessarily HR HPD):
+[1] 0.76414326 0.61940248 0.93894347

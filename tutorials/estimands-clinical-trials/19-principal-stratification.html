@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 19 章　主要分层 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第四部分　估计目标框架下的统计分析 · 第 19 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#19-1-引言">19.1 引言</a><a class="toc-l3" href="#一个疫苗试验的问题">一个疫苗试验的问题</a><a class="toc-l3" href="#为什么不能-直接比较">为什么不能「直接比较」</a><a class="toc-l3" href="#本章路线">本章路线</a><a class="toc-l2" href="#19-2-主要层的定义">19.2 主要层的定义</a><a class="toc-l3" href="#潜在伴发事件变量">潜在伴发事件变量</a><a class="toc-l3" href="#表-19-1-四层">表 19.1：四层</a><a class="toc-l3" href="#主要效应">主要效应</a><a class="toc-l3" href="#能耐受的人-到底指哪一层">「能耐受的人」到底指哪一层</a><a class="toc-l3" href="#主要层不是亚组">主要层不是亚组</a><a class="toc-l3" href="#交互演示-图-19-a-只看完成者-为什么会在治疗完全无效时看出疗效">交互演示：图 19-A　「只看完成者」为什么会在治疗完全无效时看出疗效</a><a class="toc-l2" href="#19-3-主要层策略的统计假定">19.3 主要层策略的统计假定</a><a class="toc-l3" href="#19-3-1-正性假定">19.3.1 正性假定</a><a class="toc-l3" href="#19-3-2-可忽略治疗分配假定">19.3.2 可忽略治疗分配假定</a><a class="toc-l3" href="#19-3-3-个体处理稳定性假设">19.3.3 个体处理稳定性假设</a><a class="toc-l3" href="#19-3-4-单调性假定">19.3.4 单调性假定</a><a class="toc-l3" href="#19-3-5-排除-限制假定">19.3.5 排除–限制假定</a><a class="toc-l3" href="#19-3-6-主要层可忽略性假定">19.3.6 主要层可忽略性假定</a><a class="toc-l3" href="#六条假定的分工">六条假定的分工</a><a class="toc-l3" href="#交互演示-图-19-b-两个观测比例-四个未知层">交互演示：图 19-B　两个观测比例、四个未知层</a><a class="toc-l2" href="#19-4-分析方法与敏感性分析">19.4 分析方法与敏感性分析</a><a class="toc-l3" href="#工具变量与-cace">工具变量与 CACE</a><a class="toc-l3" href="#放宽-er">放宽 ER</a><a class="toc-l3" href="#敏感性参数与界">敏感性参数与界</a><a class="toc-l3" href="#协变量预测与主要层得分">协变量预测与主要层得分</a><a class="toc-l3" href="#缺失数据视角">缺失数据视角</a><a class="toc-l3" href="#贝叶斯方法">贝叶斯方法</a><a class="toc-l3" href="#方法总表">方法总表</a><a class="toc-l2" href="#19-5-事件发生时间终点的特别考量">19.5 事件发生时间终点的特别考量</a><a class="toc-l3" href="#半竞争风险">半竞争风险</a><a class="toc-l3" href="#终点事件与治疗切换-连续统的主要层">终点事件与治疗切换：连续统的主要层</a><a class="toc-l2" href="#19-6-采用主要层估计目标的案例">19.6 采用主要层估计目标的案例</a><a class="toc-l2" href="#19-7-结束语">19.7 结束语</a><a class="toc-l2" href="#跨节对照">跨节对照</a><a class="toc-l2" href="#本章可核实的问题">本章可核实的问题</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第四部分　估计目标框架下的统计分析</div>
+      <h1>第 19 章　主要分层</h1>
+      <p class="subtitle">主要层是反事实人群；单调性只钉比例不钉效应；「只看完成者」的零效应偏倚</p>
+    </div>
+
+    <blockquote>
+<p>原书第 19 章，印刷页 373–382。作者：Zhiyue Huang、Longshen Xie、Wentian Guo、Yongming Qu。</p>
+<p>前四讲（15–18）处理的是「结局怎么量」；这一讲处理的是「人群怎么定」。当临床问题问的是「在<strong>会</strong>发生（或<strong>不会</strong>发生）某个伴发事件的人里，治疗效应多大」时，这个人群由随机化后的潜在变量定义，个体层面永远观测不到。主要层策略就是为这类问题准备的。</p>
+<p>本章的核心主张：<strong>主要层是一个反事实人群，不是「实际没停药的那批人」。</strong> 把后者当后者，就是本章反复警告的「不可比人群的朴素比较」——它在治疗完全无效时也能造出疗效。</p>
+<p>第二句主张：<strong>主要层策略不是一个方法，而是一族估计目标。</strong> 「能耐受的人」可以指 $\{S(1)=0\}$，也可以指 $S_4$；「因治疗才改变行为的人」是 $S_3$。三者的比例、效应与识别条件都不同。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>写出潜在伴发事件变量 $S(0)$、$S(1)$，并说明它为什么在个体层面不可观测。</li>
+<li>画出表 19.1 的四层，并用一句话说清每一层的定义。</li>
+<li>说明主要层与亚组的根本区别（定义变量发生在随机化前还是后）。</li>
+<li>区分「能耐受的人」的两种含义 $\{S(1)=0\}$ 与 $S_4$，并说明各自的比例何时可识别。</li>
+<li>复述六条假定：正性、可忽略治疗分配、SUTVA、单调性、ER、主要层可忽略性。</li>
+<li>说明单调性识别的是<strong>层比例</strong>而不是<strong>层内效应</strong>。</li>
+<li>写出单调性的可检验边际含义，并说明它为什么只是必要不充分。</li>
+<li>说明 ER 在药物试验中为什么常常不可信。</li>
+<li>写出 IV 恒等式 $\mathrm{ITT}=\pi_3\tau_3$ 与 $\tau_3=\mathrm{ITT}/(b-a)$，并说明分母的含义。</li>
+<li>说明主要层可忽略性为什么是跨世界假定，以及 principal score 给的是概率不是标签。</li>
+<li>说明 Chiba–VanderWeele 敏感性参数与转折点的关系。</li>
+<li>说明 TTE 下半竞争风险与「连续统主要层」各自带来什么新困难。</li>
+<li>复述本书中三个可采用主要层估计目标的案例。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素</td>
+  <td>人群、变量、治疗条件、伴发事件、人群层面汇总</td>
+  <td>第 2 讲 2.4</td>
+</tr>
+<tr>
+  <td>五种策略</td>
+  <td>治疗、假设、复合变量、治疗期间、主要层</td>
+  <td>第 2 讲 2.5</td>
+</tr>
+<tr>
+  <td>潜在结局</td>
+  <td>$Y(z)$、一致性、随机化</td>
+  <td>第 5 讲 5.1</td>
+</tr>
+<tr>
+  <td>可忽略性</td>
+  <td>给定协变量后 $Y(z)\perp Z\mid X$</td>
+  <td>第 5 讲 5.1.3</td>
+</tr>
+<tr>
+  <td>SUTVA</td>
+  <td>无干扰 + 单一版本</td>
+  <td>第 5 讲 5.1.3</td>
+</tr>
+<tr>
+  <td>竞争风险</td>
+  <td>竞争事件阻止目标事件</td>
+  <td>第 18 讲 18.4.2</td>
+</tr>
+<tr>
+  <td>半竞争风险</td>
+  <td>非终点事件被终点事件抢先，反之不然</td>
+  <td>第 18 讲 18.4.2</td>
+</tr>
+<tr>
+  <td>缺失数据</td>
+  <td>MCAR／MAR／MNAR</td>
+  <td>第 15 讲 15.1.3</td>
+</tr>
+<tr>
+  <td>贝叶斯</td>
+  <td>先验、后验、敏感性分析</td>
+  <td>基础</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>缺先修时</strong>　记住三句话即可开始：<strong>（1）</strong> 潜在变量是「如果被分到那一组，会发生什么」；<strong>（2）</strong> 一个人只能被分到一组，所以两个潜在变量永远只有一个能被看到；<strong>（3）</strong> 主要层就是按这两个潜在变量给人群分的四类。剩下的全是识别问题。</p>
+</blockquote>
+<hr />
+<h2 id="19-1-引言">19.1 引言</h2>
+<h3 id="一个疫苗试验的问题">一个疫苗试验的问题</h3>
+<p>原书开篇的例子（印刷页 373）：</p>
+<blockquote>
+<p>在一项预防性 HIV 疫苗的随机安慰剂对照试验中，疫苗组被感染者的平均病毒载量设定点若低于安慰剂组，即使证据薄弱，也可能提示临床获益——因为疫苗随后可预防或延缓艾滋病（AIDS）的发生，并降低 HIV 的继发传播速率（Mehrotra 等, 2006）。</p>
+</blockquote>
+<p>这个问题的措辞很小心：<strong>「被感染者中」</strong>。疫苗的首要作用是防止感染；如果它还有第二重作用（降低感染者体内的病毒载量），那么这重作用只能在「本来会被感染」的人身上看到。而「本来会被感染」是一个反事实属性：一个人在试验里要么被感染、要么没被感染，我们看不到他「如果打了另一种针会不会被感染」。</p>
+<p>原书随即给出关键判断（印刷页 373）：<strong>HIV 感染发生在随机化之后，是一个相关的伴发事件</strong>，因为两组病毒载量设定点的比较涉及一个「潜在 HIV 被感染者」亚群体，而这些人在随机化之前无法识别。这要求使用主要层策略（ICH E9(R1), 2019）。</p>
+<blockquote>
+<p><strong>教学补充：为什么不能直接比「被感染者」</strong>　疫苗可能对最易感的人保护最强。于是接种组里被感染的人，是「疫苗也没挡住」的那部分——他们可能恰恰是暴露最多、免疫反应最弱的人；而安慰剂组里被感染的人包含了全部易感谱。两组的「被感染者」不是同一批人，直接比病毒载量，比的是<strong>两个不同人群</strong>。这正是原书说的「各组中经历伴发事件的人群本身不可比」。</p>
+</blockquote>
+<h3 id="为什么不能-直接比较">为什么不能「直接比较」</h3>
+<p>原书把困难说得很直白（印刷页 373）：</p>
+<blockquote>
+<p>由于伴发事件发生在随机化之后，一位患者在一组中的伴发事件潜在结局与他在另一组中的潜在治疗结局不可能被同时观察到。与此同时，若在不同组之间简单地比较发生（或未发生）伴发事件患者的汇总统计量，由于各组中经历（或未经历）伴发事件的人群本身不可比，很可能得到有偏的因果治疗效应分析。</p>
+</blockquote>
+<p>这句话有两个独立的困难，值得拆开：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>困难</th>
+  <th>性质</th>
+  <th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>两个潜在变量只有一个能被看到</td>
+  <td><strong>识别</strong>问题</td>
+  <td>层别成员在个体层面未知</td>
+</tr>
+<tr>
+  <td>两组「发生／未发生者」不是同一批人</td>
+  <td><strong>选择</strong>问题</td>
+  <td>朴素比较有偏，甚至方向相反</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一个困难靠假定与建模解决（19.3、19.4）；第二个困难靠<strong>定义</strong>解决——把目标人群定义成「潜在层」，而不是「观测到的组」。</p>
+<blockquote>
+<p><strong>教学补充：这两件事经常被混为一谈</strong>　「我不知道他属于哪一层」是识别问题；「我拿两组的完成者直接比」是选择问题。前者可以通过模型与假定缓解；后者是<strong>分析对象错了</strong>，再多假定也救不回来——因为你比的根本不是目标人群。图 19-A 会把这一点算给你看。</p>
+</blockquote>
+<h3 id="本章路线">本章路线</h3>
+<p>原书给的结构（印刷页 373）：19.2 定义主要层；19.3 列假定；19.4 方法与敏感性分析；19.5 TTE 的特殊考量；19.6 本书中的案例。</p>
+<hr />
+<h2 id="19-2-主要层的定义">19.2 主要层的定义</h2>
+<h3 id="潜在伴发事件变量">潜在伴发事件变量</h3>
+<p>原书的定义（印刷页 374）：与第 5 章的潜在结局类似，患者的<strong>潜在伴发事件变量</strong>定义为该患者是否会发生某一伴发事件。记 $S=1$ 为发生、$S=0$ 为不发生。由于伴发事件的发生可能受治疗影响，设</p>
+<div class="formula">$$
+S(0)=S(Z=0),\qquad S(1)=S(Z=1)
+$$</div>
+<p>分别为对照组与试验组情形下的潜在伴发事件变量，其中 $Z=0$ 为对照组、$Z=1$ 为试验组。</p>
+<blockquote>
+<p><strong>教学补充：$S(z)$ 与 $Y(z)$ 是同一类对象</strong>　$Y(z)$ 是「如果分到 $z$ 组，结局会是什么」；$S(z)$ 是「如果分到 $z$ 组，会不会发生伴发事件」。两者都是潜在变量，都只有一个能被观测到。主要层策略的本质，是把 $S(z)$ 从「需要处理的麻烦」提升为「定义人群的变量」。</p>
+</blockquote>
+<h3 id="表-19-1-四层">表 19.1：四层</h3>
+<p>两个二值潜在变量把人群分成 $2\times2=4$ 层（印刷页 375，表 19.1）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>试验组发生 $S(1)=1$</th>
+  <th>试验组不发生 $S(1)=0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>对照组发生 $S(0)=1$</strong></td>
+  <td>$S_1=\{S(1)=1\}\cap\{S(0)=1\}$</td>
+  <td>$S_2=\{S(1)=0\}\cap\{S(0)=1\}$</td>
+</tr>
+<tr>
+  <td><strong>对照组不发生 $S(0)=0$</strong></td>
+  <td>$S_3=\{S(1)=1\}\cap\{S(0)=0\}$</td>
+  <td>$S_4=\{S(1)=0\}\cap\{S(0)=0\}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书的四条说明（印刷页 375）：</p>
+<ol>
+<li>$S_1$ 层的患者无论分到试验组还是对照组，都会发生相关伴发事件。</li>
+<li>$S_2$ 层的患者在对照组会发生，在试验组不会。</li>
+<li>$S_3$ 层的患者在试验组会发生，在对照组不会。</li>
+<li>$S_4$ 层的患者无论分到哪一组，都不会发生。</li>
+</ol>
+<p>用一句话记：<strong>$S_1$ 是「总是」，$S_4$ 是「从不」，$S_2$ 与 $S_3$ 是「被治疗改变」。</strong></p>
+<h3 id="主要效应">主要效应</h3>
+<p>原书（印刷页 375）：<strong>主要效应（principal effects）是主要层内部的因果效应。</strong> 我们可以根据感兴趣的临床问题构造相应的主要层。例如，若关注试验药物在<strong>能够耐受</strong>该药物的人群中的治疗效应，并把「因不耐受试验药物而提前中止治疗」视为伴发事件，则相应的主要层是 $S_2$ 与 $S_4$ 的并集。</p>
+<p>为什么是并集？逐层看：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层</th>
+  <th>在试验组会停药吗</th>
+  <th>在对照组会停药吗</th>
+  <th>属于「能耐受」吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$S_1$</td>
+  <td>会</td>
+  <td>会</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>$S_2$</td>
+  <td>不会</td>
+  <td>会</td>
+  <td><strong>是</strong>（在试验组能耐受）</td>
+</tr>
+<tr>
+  <td>$S_3$</td>
+  <td>会</td>
+  <td>不会</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>$S_4$</td>
+  <td>不会</td>
+  <td>不会</td>
+  <td><strong>是</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>所以 $S_2\cup S_4=\{S(1)=0\}$：<strong>「在试验组不会因不耐受停药」的人</strong>。注意这个定义只用到了 $S(1)$，没有用 $S(0)$。</p>
+<h3 id="能耐受的人-到底指哪一层">「能耐受的人」到底指哪一层</h3>
+<p>这是本章最容易混的地方。中文的「能耐受」可以指两个不同的人群：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>说法</th>
+  <th>集合</th>
+  <th>含义</th>
+  <th>比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>在<strong>治疗下</strong>能耐受</td>
+  <td>$\{S(1)=0\}=S_2\cup S_4$</td>
+  <td>打了这个药不会因不耐受停药</td>
+  <td>$1-b$</td>
+</tr>
+<tr>
+  <td>在<strong>两种治疗下都</strong>能耐受</td>
+  <td>$S_4$</td>
+  <td>打不打这个药都不会因不耐受停药</td>
+  <td>$\pi_4$</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 $b=P(S=1\mid Z=1)$ 是试验组观测到的伴发事件比例。两者的关系是</p>
+<div class="formula">$$
+P\{S(1)=0\}=1-b,\qquad \pi_4=P\{S(1)=0,S(0)=0\}=1-b-\pi_2.
+$$</div>
+<p><strong>第一个比例不需要任何假定</strong>：由随机化与一致性，$P(S=0\mid Z=1)=P\{S(1)=0\}=1-b$。<strong>第二个比例需要单调性</strong>（若 $\pi_2=0$ 则 $\pi_4=1-b$），否则只能给界（图 19-B）。</p>
+<blockquote>
+<p><strong>教学补充：原书两处定义的目标不同</strong>　19.2 的「能耐受」例子给的是 $S_2\cup S_4$；19.3.4 的单调性例子说「所关注的主要层是无论治疗如何分配都不会因耐受性差而中止用药的患者」，那是 $S_4$。在单调性 $S(1)\ge S(0)$ 下 $S_2$ 为空，两者重合；不假定单调性时，它们是两个不同的人群、两个不同的估计目标。<strong>读原文时要把这两处分开看。</strong></p>
+</blockquote>
+<h3 id="主要层不是亚组">主要层不是亚组</h3>
+<p>原书（印刷页 374）：<strong>主要层是依据潜在伴发事件变量对人群所作的分层；亚组是按基线特征划分的，而基线特征在随机分组之前即已确定。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>亚组</th>
+  <th>主要层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>定义变量</td>
+  <td>基线协变量（年龄、分期、生物标志物）</td>
+  <td>潜在伴发事件变量 $S(0),S(1)$</td>
+</tr>
+<tr>
+  <td>何时可知</td>
+  <td>随机化前</td>
+  <td>随机化后，且<strong>个体层面永不可知</strong></td>
+</tr>
+<tr>
+  <td>成员是否可观测</td>
+  <td>是</td>
+  <td>否（只能估概率）</td>
+</tr>
+<tr>
+  <td>两组是否可比</td>
+  <td>随机化保证（同一亚组内）</td>
+  <td>不保证（层内两组仍是同一批人，但层别未知）</td>
+</tr>
+<tr>
+  <td>分析</td>
+  <td>分层分析、交互检验</td>
+  <td>需要识别假定与模型</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充：一个可操作的判别法</strong>　问「这个人群能不能在随机化之前就写进入选标准？」能，是亚组；不能，是主要层。「65 岁以上」能写进入选标准；「打了药不会停药的人」不能——因为「会不会停药」要等打了药才知道，而且每个人只有一个潜在版本。</p>
+</blockquote>
+<h3 id="交互演示-图-19-a-只看完成者-为什么会在治疗完全无效时看出疗效">交互演示：图 19-A　「只看完成者」为什么会在治疗完全无效时看出疗效</h3>
+<p>把选择问题算出来。设潜在耐受性 $u\sim U(0,1)$；在 $z$ 组，$u&lt;p_z$ 的人因不耐受中止（伴发事件）。结局</p>
+<div class="formula">$$
+Y=\mu+\gamma u+(\tau_0+\delta u)Z+\varepsilon .
+$$</div>
+<p>$p_1\ge p_0$ 由构造保证（单调性方向：试验组更易中止）。$\gamma$ 是耐受性的预后效应，$\delta$ 是治疗效应的异质性。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 19-A　「只看完成者」的选择偏倚</p>
+    <p class="viz-sub">教学构造：u∼U(0,1) 为潜在耐受性，u&lt;p_z 时在该组因不耐受中止；Y=50+γu+(τ₀+δu)Z+ε。单调性由构造保证（p₁≥p₀，S₂ 为空）。左图两条水平线是两组「观察到未中止」者的 u 密度；右图是三种比较。解析值，非模拟。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="ps-p0">对照组中止阈值 p₀ <output id="ps-p0-out">0.20</output></label><input type="range" id="ps-p0" min="0" max="60" step="5" value="20"></div>
+      <div class="ctl"><label for="ps-p1">试验组中止阈值 p₁ <output id="ps-p1-out">0.50</output></label><input type="range" id="ps-p1" min="0" max="60" step="5" value="50"></div>
+      <div class="ctl"><label for="ps-g">预后效应 γ <output id="ps-g-out">10</output></label><input type="range" id="ps-g" min="0" max="20" step="1" value="10"></div>
+      <div class="ctl"><label for="ps-d">效应异质性 δ <output id="ps-d-out">0</output></label><input type="range" id="ps-d" min="0" max="8" step="1" value="0"></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn on" id="ps-hom">同质零效应</button>
+      <button class="btn" id="ps-het">异质效应</button>
+      <button class="btn" id="ps-nosel">无选择</button>
+      <button class="btn" id="ps-strong">强选择</button>
+      <button class="btn" id="ps-hetnosel">异质但无选择</button>
+    </div>
+    <div id="ps-f1"></div>
+    <div id="ps-f2"></div>
+    <div id="ps-table" style="margin:10px 0"></div>
+    <div class="viz-readout" id="ps-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>对照组完成者（u≥p₀）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>试验组完成者（u≥p₁）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>S₄ 主要层效应</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>0（无效应）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var PRESETS = {
+    hom: [20, 50, 10, 0],
+    het: [20, 50, 10, 4],
+    nosel: [30, 30, 10, 0],
+    strong: [10, 60, 10, 0],
+    hetnosel: [30, 30, 10, 4]
+  };
+  function init() {
+    var p0In = document.getElementById("ps-p0"), p1In = document.getElementById("ps-p1");
+    var gIn = document.getElementById("ps-g"), dIn = document.getElementById("ps-d");
+    var h1 = document.getElementById("ps-f1"), h2 = document.getElementById("ps-f2");
+    var tbl = document.getElementById("ps-table"), out = document.getElementById("ps-out");
+    if (!p0In || !p1In || !gIn || !dIn || !h1 || !h2 || !tbl || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+
+    function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+
+    function draw() {
+      var p0 = +p0In.value / 100, p1 = +p1In.value / 100;
+      if (p1 < p0) { p1 = p0; p1In.value = String(Math.round(p0 * 100)); }
+      var g = +gIn.value, d = +dIn.value;
+      document.getElementById("ps-p0-out").textContent = p0.toFixed(2);
+      document.getElementById("ps-p1-out").textContent = p1.toFixed(2);
+      document.getElementById("ps-g-out").textContent = String(g);
+      document.getElementById("ps-d-out").textContent = String(d);
+
+      // 解析值：ITT = τ0 + δ/2；S4 效应 = τ0 + δ(1+p1)/2；
+      // 朴素完成者 = S4 效应 + γ(p1-p0)/2（因为两组完成者的 E[u] 差 (p1-p0)/2）
+      var itt = d / 2;
+      var s4 = d * (1 + p1) / 2;
+      var naive = s4 + g * (p1 - p0) / 2;
+      var sel = naive - s4;
+      var tgt = s4 - itt;
+
+      var dens0 = 1 / (1 - p0), dens1 = 1 / (1 - p1);
+      var ymax = Math.max(2.7, dens0 * 1.08, dens1 * 1.08);
+      var c1 = new Est.Chart(h1, {
+        height: 210,
+        margin: { top: 12, right: 18, bottom: 40, left: 52 },
+        xDomain: [0, 1], yDomain: [0, ymax],
+        xTicks: 5, yTicks: 4,
+        xLabel: "潜在耐受性 u", yLabel: "完成者的 u 密度",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      c1.setScales([0, 1], [0, ymax]).axes();
+      c1.line([[p0, dens0], [1, dens0]], { color: "var(--series-1)", width: 2.8 });
+      c1.line([[p1, dens1], [1, dens1]], { color: "var(--series-2)", width: 2.2, dash: "5 4" });
+      c1.vline(p0, { color: "var(--series-1)", dash: "2 3", opacity: 0.7 });
+      c1.vline(p1, { color: "var(--series-2)", dash: "2 3", opacity: 0.7 });
+      c1.label(p0 + 0.015, dens0 + 0.10, "p₀=" + p0.toFixed(2));
+      c1.label(p1 + 0.015, dens1 + 0.10, "p₁=" + p1.toFixed(2));
+
+      var vals = [itt, s4, naive, 0];
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      var span = Math.max(0.5, hi - lo);
+      var dom = [lo - 0.18 * span, hi + 0.18 * span];
+      var c2 = new Est.Chart(h2, {
+        height: 210,
+        margin: { top: 12, right: 26, bottom: 40, left: 92 },
+        xDomain: dom, yDomain: [0, 1],
+        xTicks: 5, yTickValues: [],
+        xLabel: "结局差（试验 − 对照）", yLabel: "",
+        xFormat: function (v) { return v.toFixed(1); }
+      });
+      c2.setScales(dom, [0, 1]).axes();
+      c2.vline(0, { color: "var(--ink-3)", dash: "3 3" });
+      c2.dots([[itt, 0.76]], { color: "var(--series-1)", r: 6 });
+      c2.dots([[s4, 0.50]], { color: "var(--series-4)", r: 6 });
+      c2.dots([[naive, 0.24]], { color: "var(--series-2)", r: 6 });
+      var lx = dom[0] + (dom[1] - dom[0]) * 0.02;
+      c2.label(lx, 0.76, "ITT");
+      c2.label(lx, 0.50, "S₄ 效应");
+      c2.label(lx, 0.24, "朴素");
+
+      var html = "<table><thead><tr><th>量</th><th>数值</th></tr></thead><tbody>";
+      html += "<tr><td>ITT（全人群）</td><td>" + f2(itt) + "</td></tr>";
+      html += "<tr><td>S₄ 主要层效应</td><td>" + f2(s4) + "</td></tr>";
+      html += "<tr><td>朴素「完成者」比较</td><td>" + f2(naive) + "</td></tr>";
+      html += "<tr><td>选择偏倚（朴素 − S₄）</td><td>" + f2(sel) + "</td></tr>";
+      html += "<tr><td>目标差异（S₄ − ITT）</td><td>" + f2(tgt) + "</td></tr>";
+      html += "<tr><td>层比例 S₁ / S₃ / S₄</td><td>" + Math.round(p0 * 100) + "% / " +
+        Math.round((p1 - p0) * 100) + "% / " + Math.round((1 - p1) * 100) + "%</td></tr>";
+      html += "</tbody></table>";
+      tbl.innerHTML = html;
+
+      var msg;
+      if (Math.abs(itt) < 1e-9 && Math.abs(naive) > 0.02) {
+        msg = "治疗对<b>任何人</b>都没有效应（ITT = 0，S₄ 层效应也是 0），但「只看完成者」给出 " + f2(naive) +
+          " 的疗效。这 " + f2(naive) + " 全部来自选择：试验组完成者是 u≥" + p1.toFixed(2) +
+          " 的人，对照组完成者是 u≥" + p0.toFixed(2) + " 的人，前者本来预后就好。";
+      } else if (Math.abs(sel) < 0.01 && Math.abs(tgt) > 0.01) {
+        msg = "没有选择偏倚（p₀ = p₁，两组完成者是同一批人），但 S₄ 与 ITT 仍差 " + f2(tgt) +
+          "——这是<b>目标差异</b>，不是偏倚。S₄ 是高 u 人群，而效应随 u 增大（δ = " + d + "）。";
+      } else if (Math.abs(sel) < 0.01 && Math.abs(tgt) < 0.01) {
+        msg = "p₀ = p₁ 且 δ = 0：两组完成者是同一批人，效应又是同质的，三个数完全一致。这是唯一一种「朴素比较 = 主要层效应 = ITT」的情形。";
+      } else {
+        msg = "两种扭曲叠加：S₄ 与 ITT 差 " + f2(tgt) + "（效应随 u 变化，S₄ 是高 u 人群）；朴素比较再因选择偏倚多出 " +
+          f2(sel) + "（两组完成者的平均 u 差 " + ((p1 - p0) / 2).toFixed(2) + "，乘 γ = " + g + "）。";
+      }
+      out.innerHTML = msg;
+    }
+
+    function apply(key) {
+      var p = PRESETS[key];
+      p0In.value = p[0]; p1In.value = p[1]; gIn.value = p[2]; dIn.value = p[3];
+      var ids = ["ps-hom", "ps-het", "ps-nosel", "ps-strong", "ps-hetnosel"];
+      for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).classList.remove("on");
+      document.getElementById("ps-" + key).classList.add("on");
+      draw();
+    }
+    p0In.addEventListener("input", draw);
+    p1In.addEventListener("input", draw);
+    gIn.addEventListener("input", draw);
+    dIn.addEventListener("input", draw);
+    document.getElementById("ps-hom").addEventListener("click", function () { apply("hom"); });
+    document.getElementById("ps-het").addEventListener("click", function () { apply("het"); });
+    document.getElementById("ps-nosel").addEventListener("click", function () { apply("nosel"); });
+    document.getElementById("ps-strong").addEventListener("click", function () { apply("strong"); });
+    document.getElementById("ps-hetnosel").addEventListener("click", function () { apply("hetnosel"); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>五个预设的解析读数（与 <code>code/chapter-19.R</code> 第 3 节逐位一致）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>预设</th>
+  <th>p₀</th>
+  <th>p₁</th>
+  <th>γ</th>
+  <th>δ</th>
+  <th>ITT</th>
+  <th>S₄ 效应</th>
+  <th>朴素</th>
+  <th>选择偏倚</th>
+  <th>目标差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>同质零效应</td>
+  <td>0.20</td>
+  <td>0.50</td>
+  <td>10</td>
+  <td>0</td>
+  <td>0.00</td>
+  <td>0.00</td>
+  <td><strong>1.50</strong></td>
+  <td>1.50</td>
+  <td>0.00</td>
+</tr>
+<tr>
+  <td>异质效应</td>
+  <td>0.20</td>
+  <td>0.50</td>
+  <td>10</td>
+  <td>4</td>
+  <td>2.00</td>
+  <td>3.00</td>
+  <td>4.50</td>
+  <td>1.50</td>
+  <td>1.00</td>
+</tr>
+<tr>
+  <td>无选择</td>
+  <td>0.30</td>
+  <td>0.30</td>
+  <td>10</td>
+  <td>0</td>
+  <td>0.00</td>
+  <td>0.00</td>
+  <td>0.00</td>
+  <td>0.00</td>
+  <td>0.00</td>
+</tr>
+<tr>
+  <td>强选择</td>
+  <td>0.10</td>
+  <td>0.60</td>
+  <td>10</td>
+  <td>0</td>
+  <td>0.00</td>
+  <td>0.00</td>
+  <td><strong>2.50</strong></td>
+  <td>2.50</td>
+  <td>0.00</td>
+</tr>
+<tr>
+  <td>异质但无选择</td>
+  <td>0.30</td>
+  <td>0.30</td>
+  <td>10</td>
+  <td>4</td>
+  <td>2.00</td>
+  <td>2.60</td>
+  <td>2.60</td>
+  <td>0.00</td>
+  <td>0.60</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一行是本章的「判决性实验」：<strong>治疗对任何人都没有效应，ITT 与 S₄ 层效应都是 0，但「只看完成者」给出 1.50。</strong> 这 1.50 不是疗效，是选择——试验组的完成者是 $u\ge0.50$ 的人，对照组是 $u\ge0.20$ 的人，前者的平均 $u$ 高出 $(0.50-0.20)/2=0.15$，乘上 $\gamma=10$ 就是 1.50。</p>
+<p>R 脚本的 40 万人模拟核对（种子 20261020，$\delta=4$）：ITT 2.0169、S₄ 主层效应 3.0061、朴素 4.5100；层比例 S₁ 0.200、S₃ 0.300、S₄ 0.500；对照完成者 0.800、试验完成者 0.501。</p>
+<blockquote>
+<p><strong>教学补充：偏倚的公式</strong>　在 $p_1\ge p_0$ 时，</p>
+</blockquote>
+<div class="formula">$$
+&gt; \text{朴素}-S_4=\frac{\gamma(p_1-p_0)}{2},\qquad S_4-\mathrm{ITT}=\frac{\delta p_1}{2}.
+&gt; $$</div>
+<blockquote>
+<p>第一项是<strong>选择偏倚</strong>：它只依赖「两组完成者的 $u$ 分布差」，与治疗效应无关；$\delta=0$ 时它照样存在。第二项是<strong>目标差异</strong>：即使没有选择偏倚（$p_0=p_1$），只要 $\delta\ne0$，$S_4$ 就不是全人群。<strong>两件事必须分开报</strong>——一个是可以消除的偏倚，一个是估计目标本身的定义。</p>
+</blockquote>
+<hr />
+<h2 id="19-3-主要层策略的统计假定">19.3 主要层策略的统计假定</h2>
+<p>原书（印刷页 375）：要估计主要层效应，需要知道每位参与者属于哪一层；但伴发事件发生在随机化之后，患者不可能同时接受两种安排，因此无法直接把患者分配到某一层。所以要估计主要层效应，必须作出假定并借助统计模型。</p>
+<p>原书列了六条（印刷页 375）：正性、可忽略治疗分配、SUTVA、单调性、排除–限制（ER）、主要层可忽略性。<strong>并明确说：所列假定并非都是估计主要层效应所必需</strong>；下一节讨论它们如何与估计方法配合使用。</p>
+<h3 id="19-3-1-正性假定">19.3.1 正性假定</h3>
+<p>原书的定义（印刷页 376）：<strong>患者处于所关注主要层的概率为正。</strong></p>
+<blockquote>
+<p><strong>教学补充：正性有两层</strong>　第一层是边际的：$P(\text{目标层})&gt;0$。第二层是条件的：在每一个协变量取值上，$P(\text{目标层}\mid X=x)&gt;0$。第二层不做，模型就会在数据稀疏的区域外推；principal score 方法尤其依赖它。原书只写了第一层。</p>
+</blockquote>
+<h3 id="19-3-2-可忽略治疗分配假定">19.3.2 可忽略治疗分配假定</h3>
+<p>原书（印刷页 376）：给定混杂因素，潜在结局变量与治疗分配条件独立。<strong>在随机化试验中，由于治疗是随机分配的，这一假定隐含成立。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>　这一条是六条里唯一「免费」的——前提是<strong>真的随机</strong>。一旦分析变成非随机化的比较（例如用真实世界数据、或按实际接受的治疗分组），这一条就要重新论证。第 21 讲会回到这个问题。</p>
+</blockquote>
+<h3 id="19-3-3-个体处理稳定性假设">19.3.3 个体处理稳定性假设</h3>
+<p>原书（印刷页 376）给了 SUTVA 的两点：</p>
+<ol>
+<li><strong>无干扰</strong>：每个人的潜在变量不随其他人干预状态的改变而改变。原书举了疫苗试验的反例：接受安慰剂的参与者，其感染概率最终会受到接种疫苗者感染概率的影响（群体免疫）。</li>
+<li><strong>单一版本</strong>：所关注的干预已被明确定义。这一点蕴含因果推断中的<strong>一致性</strong>假定——观测到的结局变量与伴发事件变量，分别等于对应的潜在变量。</li>
+</ol>
+<p>在两点都成立时，观测变量可以写成（印刷页 376）：</p>
+<div class="formula">$$
+Y=Y(1)Z+Y(0)(1-Z),\qquad S=S(1)Z+S(0)(1-Z).
+$$</div>
+<blockquote>
+<p><strong>教学补充：疫苗试验的内在张力</strong>　主要层策略在疫苗试验里最常用（19.1 的 HIV 例子、19.6 的 10.5 节），而 SUTVA 的第一点恰恰在疫苗试验里最容易失效——疫苗的群体效应就是「一个人的干预影响另一个人的结局」。这不是说疫苗试验不能用主要层，而是说：<strong>当 SUTVA 失效时，估计目标里的「潜在结局」本身就被定义了两次</strong>（一次是「只有我接种」，一次是「大家都接种」）。读疫苗主要层文献时，要看清它假定的干预版本是哪一个。</p>
+</blockquote>
+<h3 id="19-3-4-单调性假定">19.3.4 单调性假定</h3>
+<p>原书（印刷页 376–377）：单调性是指，若患者在某一个组会发生该伴发事件，则他在另一个组也必然会发生，即</p>
+<div class="formula">$$
+S(1)\ge S(0)\quad\text{或}\quad S(0)\ge S(1).
+$$</div>
+<p>原书说：单调性在许多情形下都能得到合理解释，却往往难以由数据加以验证。</p>
+<p>原书的例子：所关注的主要层是「无论治疗如何分配都不会因耐受性差而中止用药」的患者，即因耐受性差中止则 $S=1$，否则 $S=0$。在 $S(1)\ge S(0)$ 下，分配至试验组且未发生该伴发事件的患者，即使被分配至对照组也不会发生它。<strong>单调性使某些主要层的比例可以被估计</strong>：在上述情形中，试验组未发生伴发事件的患者全部来自所关注的主要层，因此该层的比例等于试验组中伴发事件不发生的概率。</p>
+<h4 id="单调性识别的是比例-不是效应">单调性识别的是比例，不是效应</h4>
+<p>这句话要单独强调，因为它是下一节所有方法的起点：</p>
+<blockquote>
+<p><strong>单调性把某一层的比例钉死，但不告诉你层内的治疗效应。</strong> 在 $S(1)\ge S(0)$ 下，试验组的「未发生者」恰好是 $S_4$；但对照组的「未发生者」是 $S_3\cup S_4$——多了一整层。所以你仍然不能拿两组的未发生者直接比。<strong>比例可识别，效应不可识别</strong>；后者要靠 19.4 的方法。</p>
+</blockquote>
+<h4 id="单调性的可检验含义">单调性的可检验含义</h4>
+<p>原书说单调性「往往难以由数据加以验证」。这句话对，但可以更精确一点：</p>
+<div class="formula">$$
+S(1)\ge S(0)\ \Longrightarrow\ P(S=1\mid Z=1)\ge P(S=1\mid Z=0)\ \Longleftrightarrow\ b\ge a .
+$$</div>
+<p>记 $a=P(S=1\mid Z=0)$、$b=P(S=1\mid Z=1)$。<strong>若观测到 $b&lt;a$，方向 $S(1)\ge S(0)$ 被数据否定</strong>（因为此时必有 $\pi_2&gt;\pi_3\ge0$，即存在「仅在对照组发生」的人）。反过来，$b\ge a$ <strong>不能证明</strong>单调性：$\pi_2$ 与 $\pi_3$ 可以同时为正、只要 $\pi_3\ge\pi_2$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>观测</th>
+  <th>能推出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$b&lt;a$</td>
+  <td>$S(1)\ge S(0)$ 被否定；$S(0)\ge S(1)$ 仍可能</td>
+</tr>
+<tr>
+  <td>$a&lt;b$</td>
+  <td>$S(0)\ge S(1)$ 被否定；$S(1)\ge S(0)$ 仍可能</td>
+</tr>
+<tr>
+  <td>$a=b$</td>
+  <td>两个方向都不被否定，但都不被证明</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　所以「单调性不可检验」应改成「单调性<strong>不可完全</strong>检验」：它的<strong>方向</strong>有可检验的边际含义，它的<strong>个体层面</strong>内容不可检验。实践含义是：<strong>方向必须在看数据之前定好</strong>，否则看到 $b&lt;a$ 再改口说「我们用另一个方向」，就是事后选择。</p>
+</blockquote>
+<h3 id="19-3-5-排除-限制假定">19.3.5 排除–限制假定</h3>
+<p>原书（印刷页 377）：ER 假定意味着，若患者无论处于哪个治疗组其潜在伴发事件变量都相同，则其潜在结局变量也相同，即</p>
+<div class="formula">$$
+S(0)=S(1)\ \Longrightarrow\ Y(0)=Y(1).
+$$</div>
+<p>从因果推断的角度看，<strong>ER 表示治疗效应完全通过伴发事件的发生或不发生来实现</strong>。</p>
+<p>原书紧接着给了一个很重要的判断（印刷页 378）：<strong>ER 意味着 $S_1=\{S(1)=1\}\cap\{S(0)=1\}$ 与 $S_4=\{S(1)=0\}\cap\{S(0)=0\}$ 两个主要层内不存在治疗效应，这使 ER 假定在临床试验中往往有失合理。</strong></p>
+<blockquote>
+<p><strong>教学补充：为什么「往往有失合理」</strong>　以「因不耐受停药」为伴发事件。$S_1$ 是「无论如何都会停药」的人，$S_4$ 是「无论如何都不会停药」的人。ER 说：药物对这两种人都没有效应。可是药物在停药之前已经起了作用——它可能降低了疾病活动度，也可能带来了毒性。<strong>把「停药」当成治疗起效的唯一通道，等于假定药物除了让人停药之外什么也没做。</strong> 这就是为什么 IV 方法在药物试验里很少作为主分析：它的核心假定与药理常识冲突。</p>
+</blockquote>
+<h3 id="19-3-6-主要层可忽略性假定">19.3.6 主要层可忽略性假定</h3>
+<p>原书（印刷页 377）：<strong>给定混杂因素，潜在结局变量与潜在伴发事件变量条件独立。</strong> 由于一位患者不可能同时被随机分入两组，我们无法同时观测 $S(z)$ 与 $Y(1-z)$；主要层可忽略性允许借助混杂因素简化 $S(z)$ 与 $Y(1-z)$ 的联合分布，从而估计每位患者属于各主要层的概率。</p>
+<blockquote>
+<p><strong>教学补充：这是跨世界假定</strong>　严格写出来是</p>
+</blockquote>
+<div class="formula">$$
+&gt; Y(1)\perp S(0)\mid X,\qquad Y(0)\perp S(1)\mid X .
+&gt; $$</div>
+<blockquote>
+<p>左边条件里的 $Y(1)$ 与 $S(0)$ 属于<strong>不同的治疗分配世界</strong>，所以它不是随机化能保证的那种条件独立——随机化保证的是 $Y(z)\perp Z\mid X$，不是 $Y(1)\perp S(0)\mid X$。这一条必须靠领域知识论证，不能靠设计。<strong>principal score 方法的所有说服力，都压在这一条上。</strong></p>
+</blockquote>
+<p>原书还说，这一假定「要求把所有同时影响潜在伴发事件变量与潜在结局变量的混杂因素都纳入模型」。这句话的分量：<strong>漏掉一个共同原因，principal score 就有偏，层别概率就有偏，层内效应就有偏。</strong></p>
+<h3 id="六条假定的分工">六条假定的分工</h3>
+<p>原书的小结（印刷页 377）：<strong>正性、SUTVA、可忽略治疗分配是大多数估计主要层效应的统计方法所必需的</strong>；再辅以其他假定，才能估计主要层效应。</p>
+<p>把「其他假定」补全，得到这张分工表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>假定</th>
+  <th>作用</th>
+  <th>何时必需</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>正性</td>
+  <td>目标层存在且可估</td>
+  <td>所有方法</td>
+</tr>
+<tr>
+  <td>可忽略治疗分配</td>
+  <td>随机化保证</td>
+  <td>RCT 自动；观察性数据需论证</td>
+</tr>
+<tr>
+  <td>SUTVA（含一致性）</td>
+  <td>观测 = 潜在</td>
+  <td>所有方法</td>
+</tr>
+<tr>
+  <td>单调性</td>
+  <td>把 $\pi_2$ 或 $\pi_3$ 设为零 → 比例可识别</td>
+  <td>IV、比例识别</td>
+</tr>
+<tr>
+  <td>ER</td>
+  <td>把效应集中到一层</td>
+  <td>IV（$S_3$ 上的效应）</td>
+</tr>
+<tr>
+  <td>主要层可忽略性</td>
+  <td>用协变量预测层别</td>
+  <td>principal score、填补、贝叶斯</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　原书这句小结容易被读成「有这三条就够了」。准确的说法是：<strong>这三条是必要条件，不是充分条件</strong>。IV 还要 ER 与单调性；principal score 还要主要层可忽略性；贝叶斯方法还要先验。<strong>没有一种方法只需要这三条。</strong></p>
+</blockquote>
+<h3 id="交互演示-图-19-b-两个观测比例-四个未知层">交互演示：图 19-B　两个观测比例、四个未知层</h3>
+<p>把可识别性画出来。四个层比例满足</p>
+<div class="formula">$$
+\pi_1+\pi_2=a,\qquad \pi_1+\pi_3=b,\qquad \pi_1+\pi_2+\pi_3+\pi_4=1 .
+$$</div>
+<p>两个方程、四个未知数，所以全部由<strong>一个自由参数</strong> $\pi_1$ 决定：</p>
+<div class="formula">$$
+\pi_2=a-\pi_1,\qquad \pi_3=b-\pi_1,\qquad \pi_4=1-a-b+\pi_1,
+$$</div>
+<p>可行区间 $\pi_1\in[\max(0,a+b-1),\ \min(a,b)]$。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 19-B　两个观测比例、四个未知层：可识别性缺了什么</p>
+    <p class="viz-sub">教学构造：a=P(S=1|Z=0)、b=P(S=1|Z=1)。四层比例由单个自由参数 π₁ 决定；阴影为可行区间，拖动滑块移动 π₁。竖虚线为两个方向的单调性各自给出的点。解析值，非模拟。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="ib-a">对照伴发事件率 a <output id="ib-a-out">0.20</output></label><input type="range" id="ib-a" min="0" max="90" step="5" value="20"></div>
+      <div class="ctl"><label for="ib-b">试验伴发事件率 b <output id="ib-b-out">0.50</output></label><input type="range" id="ib-b" min="0" max="90" step="5" value="50"></div>
+      <div class="ctl"><label for="ib-t">π₁ 在可行区间内的位置 <output id="ib-t-out">0</output></label><input type="range" id="ib-t" min="0" max="100" step="1" value="0"></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn on" id="ib-tol">能耐受</button>
+      <button class="btn" id="ib-sym">对称</button>
+      <button class="btn" id="ib-ext">极端</button>
+      <button class="btn" id="ib-wide">界最宽</button>
+    </div>
+    <div id="ib-bar" style="margin:10px 0"></div>
+    <div id="ib-f"></div>
+    <div class="viz-readout" id="ib-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>π₁ 总是发生</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>π₂ 仅对照发生</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>π₃ 仅试验发生</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>π₄ 从不发生</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var PRESETS = { tol: [20, 50], sym: [40, 40], ext: [90, 10], wide: [50, 50] };
+  function init() {
+    var aIn = document.getElementById("ib-a"), bIn = document.getElementById("ib-b");
+    var tIn = document.getElementById("ib-t"), host = document.getElementById("ib-f");
+    var bar = document.getElementById("ib-bar"), out = document.getElementById("ib-out");
+    if (!aIn || !bIn || !tIn || !host || !bar || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+
+    function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+
+    function renderBar(p1, p2, p3, p4) {
+      var rows = [
+        ["S₁", p1, "var(--series-1)"],
+        ["S₂", p2, "var(--series-2)"],
+        ["S₃", p3, "var(--series-3)"],
+        ["S₄", p4, "var(--series-4)"]
+      ];
+      var h = "";
+      for (var i = 0; i < rows.length; i++) {
+        var w = Math.max(0, rows[i][1]) * 100;
+        if (w <= 0.05) continue;
+        h += '<div style="width:' + w + '%;background:' + rows[i][2] +
+          ';height:34px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap">' +
+          (w > 8 ? rows[i][0] + " " + w.toFixed(0) + "%" : "") + "</div>";
+      }
+      bar.innerHTML = '<div style="display:flex;border-radius:6px;overflow:hidden;border:1px solid rgba(0,0,0,.14)">' + h + '</div>';
+    }
+
+    function draw() {
+      var a = +aIn.value / 100, b = +bIn.value / 100;
+      document.getElementById("ib-a-out").textContent = a.toFixed(2);
+      document.getElementById("ib-b-out").textContent = b.toFixed(2);
+
+      var L = Math.max(0, a + b - 1), U = Math.min(a, b);
+      var t = +tIn.value / 100;
+      var p1 = L + t * (U - L);
+      var p2 = a - p1, p3 = b - p1, p4 = 1 - a - b + p1;
+      document.getElementById("ib-t-out").textContent = f2(p1);
+
+      var lo4 = Math.max(0, 1 - a - b), hi4 = Math.min(1 - a, 1 - b);
+      var xmax = Math.max(U, 0.05);
+      var c = new Est.Chart(host, {
+        height: 220,
+        margin: { top: 12, right: 26, bottom: 42, left: 56 },
+        xDomain: [0, xmax], yDomain: [-0.05, 1],
+        xTicks: 5, yTicks: 4,
+        xLabel: "自由参数 π₁", yLabel: "层比例",
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      c.setScales([0, xmax], [-0.05, 1]).axes();
+      c.rect(L, -0.05, Math.max(U - L, 0.002), 1.05, { color: "var(--ink-3)", opacity: 0.08 });
+      c.line([[0, 0], [U, U]], { color: "var(--series-1)", width: 2.4 });
+      c.line([[0, a], [U, a - U]], { color: "var(--series-2)", width: 2.4 });
+      c.line([[0, b], [U, b - U]], { color: "var(--series-3)", width: 2.4 });
+      c.line([[L, 1 - a - b + L], [U, 1 - a - b + U]], { color: "var(--series-4)", width: 2.8 });
+      c.vline(p1, { color: "var(--ink-2)", dash: "none", opacity: 0.55 });
+      if (b >= a) c.vline(a, { color: "var(--series-1)", dash: "3 3", opacity: 0.8 });
+      if (a >= b) c.vline(b, { color: "var(--series-3)", dash: "3 3", opacity: 0.8 });
+
+      renderBar(p1, p2, p3, p4);
+
+      var html = "可行区间 π₁∈[" + f2(L) + ", " + f2(U) + "]；π₄∈[" + f2(lo4) + ", " + f2(hi4) +
+        "]（宽 " + f2(hi4 - lo4) + "）。<br>";
+      html += "「在治疗下能耐受」{S(1)=0} 的比例 = 1−b = <b>" + f2(1 - b) + "</b>（无需任何假定）。<br>";
+      if (Math.abs(a - b) < 1e-9) {
+        html += "a = b：两个方向的单调性都与观测相容，且都给出 π₄ = <b>" + f2(1 - a) +
+          "</b>、另一层为 0。但数据无法区分「只有 S₁ 与 S₄」与「π₂、π₃ 同时为正且相等」这两种世界。";
+      } else if (b > a) {
+        html += "单调性 S(1)≥S(0)（π₂=0）把 π₁ 钉在 a=" + f2(a) + "，给出 π₄ = 1−b = <b>" + f2(1 - b) +
+          "</b>、π₃ = b−a = " + f2(b - a) + "。反向 S(0)≥S(1) 要求 a≥b，与观测不相容。";
+      } else {
+        html += "单调性 S(0)≥S(1)（π₃=0）把 π₁ 钉在 b=" + f2(b) + "，给出 π₄ = 1−a = <b>" + f2(1 - a) +
+          "</b>、π₂ = a−b = " + f2(a - b) + "。（a>b，方向 S(1)≥S(0) 被数据否定。）";
+      }
+      html += "<br>注意：b≥a 只是单调性的<b>必要</b>条件。π₂ 与 π₃ 可以同时为正、只要 π₃≥π₂——边际不等式不能排除个体层面的「双向切换」。";
+      out.innerHTML = html;
+    }
+
+    function apply(key) {
+      var p = PRESETS[key];
+      aIn.value = p[0]; bIn.value = p[1]; tIn.value = 0;
+      var ids = ["ib-tol", "ib-sym", "ib-ext", "ib-wide"];
+      for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).classList.remove("on");
+      document.getElementById("ib-" + key).classList.add("on");
+      draw();
+    }
+    aIn.addEventListener("input", draw);
+    bIn.addEventListener("input", draw);
+    tIn.addEventListener("input", draw);
+    document.getElementById("ib-tol").addEventListener("click", function () { apply("tol"); });
+    document.getElementById("ib-sym").addEventListener("click", function () { apply("sym"); });
+    document.getElementById("ib-ext").addEventListener("click", function () { apply("ext"); });
+    document.getElementById("ib-wide").addEventListener("click", function () { apply("wide"); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>四个预设：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>预设</th>
+  <th>a</th>
+  <th>b</th>
+  <th>π₁ 可行区间</th>
+  <th>π₄ 区间（宽）</th>
+  <th>单调性给的点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>能耐受</td>
+  <td>0.20</td>
+  <td>0.50</td>
+  <td>[0.00, 0.20]</td>
+  <td>[0.30, 0.50]（0.20）</td>
+  <td>$S(1)\ge S(0)$：π₄=0.50、π₃=0.30</td>
+</tr>
+<tr>
+  <td>对称</td>
+  <td>0.40</td>
+  <td>0.40</td>
+  <td>[0.00, 0.40]</td>
+  <td>[0.20, 0.60]（0.40）</td>
+  <td>两个方向都给 π₄=0.60</td>
+</tr>
+<tr>
+  <td>极端</td>
+  <td>0.90</td>
+  <td>0.10</td>
+  <td>[0.00, 0.10]</td>
+  <td>[0.00, 0.10]（0.10）</td>
+  <td>$S(0)\ge S(1)$：π₄=0.10、π₂=0.80</td>
+</tr>
+<tr>
+  <td>界最宽</td>
+  <td>0.50</td>
+  <td>0.50</td>
+  <td>[0.00, 0.50]</td>
+  <td>[0.00, 0.50]（0.50）</td>
+  <td>两个方向都给 π₄=0.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>「能耐受」这一行最能说明问题：观测到的两个数 $a=0.20$、$b=0.50$ 只把 $\pi_4$ 夹在 $[0.30,0.50]$；加上单调性才钉到 0.50。而 $\{S(1)=0\}$ 的比例始终是 $1-b=0.50$，<strong>不需要任何假定</strong>。</p>
+<blockquote>
+<p><strong>教学补充：界宽 = 不知道的部分</strong>　$\pi_4$ 的界宽是 $\min(a,b)-\max(0,a+b-1)$。它在 $a=b=0.5$ 时最大（0.5），在 $a+b\le1$ 且 $\min(a,b)$ 小时最小。直观地说：<strong>两组的伴发事件率越接近、越居中，你就越不知道「从不发生」的那一层有多大。</strong> 这不是样本量问题，样本量再大也收不窄——它是识别问题。</p>
+</blockquote>
+<hr />
+<h2 id="19-4-分析方法与敏感性分析">19.4 分析方法与敏感性分析</h2>
+<p>原书（印刷页 378）：本节简要介绍若干估计主要层效应的统计方法；<strong>所讨论的多数假定无法检验，因此针对这些假定的敏感性分析对主要层分析同样不可或缺</strong>。详细综述见 Lipkovich 等（2022）。</p>
+<h3 id="工具变量与-cace">工具变量与 CACE</h3>
+<p>原书（印刷页 378）：传统的工具变量方法依赖 <strong>SUTVA、ER、单调性与正性</strong>（Angrist 等, 1996；Baiocchi 等, 2014）。人们通常关注 $S_3$ 层上的主要层效应，其计算基于<strong>用条件期望公式把各层的平均处理效应加权展开为总体的平均处理效应</strong>。在 ER 与单调性下，$S_3$ 上的主要层效应可识别。</p>
+<p>把这段话写成公式。设单调性方向为 $S(1)\ge S(0)$，于是 $\pi_2=0$、$\pi_1=a$、$\pi_3=b-a$。ER 让 $\tau_1=\tau_4=0$，所以</p>
+<div class="formula">$$
+\mathrm{ITT}=\pi_1\tau_1+\pi_2\tau_2+\pi_3\tau_3+\pi_4\tau_4=\pi_3\tau_3
+=(b-a)\tau_3,
+$$</div>
+<p>于是</p>
+<div class="formula">$$
+\boxed{\ \tau_3=\frac{\mathrm{ITT}}{b-a}\ }
+$$</div>
+<p>这就是 IV 的 Wald 比：<strong>分子是意向性效应，分母是「被治疗改变行为」的那一层所占比例</strong>。R 脚本的核对：$\pi_3=0.30$、$\tau_3=2.0$ 时 ITT 真值 0.60；40 万人模拟得 ITT 0.6043、$\hat\pi_3$ 0.2991、CACE 2.0208。</p>
+<blockquote>
+<p><strong>教学补充：分母的含义与陷阱</strong>　$b-a$ 是<strong>观测到的伴发事件率之差</strong>，不是「依从率」。它的临床含义取决于 $S$ 怎么编码：若 $S=1$ 表示「发生伴发事件」，$S_3$ 就是「仅因治疗才发生」的那一层；若把 $S$ 编成「未接受治疗」，$S_3$ 才对应 IV 文献里的「依从者」。<strong>数学恒等式不依赖编码，临床解释依赖。</strong></p>
+<p>分母还带来两个实践问题：<strong>（1）弱工具</strong>——$b-a$ 很小时，$\tau_3$ 的方差爆炸。例如 ITT $=0.6$、$b-a=0.05$ 时 $\tau_3=12$，置信区间会宽到没有信息。<strong>（2）正性</strong>——$b=a$ 时 $\pi_3=0$，目标层不存在，IV 估计无定义。</p>
+</blockquote>
+<h3 id="放宽-er">放宽 ER</h3>
+<p>原书（印刷页 378）给了三条路：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>放宽了什么</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对分层别治疗效应作参数化建模（如 logit + 贝叶斯先验；Magnusson 等, 2019）</td>
+  <td>ER</td>
+  <td>模型假定</td>
+</tr>
+<tr>
+  <td>在分层别概率建模中引入敏感性参数（Gilbert 等, 2003；Lu 等, 2013）</td>
+  <td>单调性</td>
+  <td>参数取值由研究者设定</td>
+</tr>
+<tr>
+  <td>先算粗略差，再减去敏感性参数（Chiba &amp; VanderWeele, 2011）</td>
+  <td>ER</td>
+  <td>同上</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="敏感性参数与界">敏感性参数与界</h3>
+<p>原书（印刷页 378）：在不采用 ER 的情况下，可以先比较<strong>发生过与未发生过某一伴发事件的患者在各组之间结局变量的粗略差值</strong>，再减去一个敏感性分析参数（Chiba &amp; VanderWeele, 2011）。该参数由研究者根据其认为合理的情形设定；通过调整参数取值，可以对主要层效应作敏感性分析。主要层效应的上下界也可按 Richardson 等（2014）估计。</p>
+<p>写成一行：</p>
+<div class="formula">$$
+\hat\tau_{\text{调整}}=\hat\tau_{\text{朴素}}-\lambda,\qquad \lambda\in[0,\lambda_{\max}].
+$$</div>
+<p>R 脚本的例子：朴素差 1.5 时，$\lambda=0$ 给 1.5、$\lambda=1.5$ 给 0、$\lambda=2$ 给 $-0.5$。<strong>使结论翻转的 $\lambda$ 就是转折点</strong>（tipping point）。</p>
+<blockquote>
+<p><strong>教学补充：转折点怎么读</strong>　转折点本身不是结论，而是一个<strong>可辩论的量</strong>：$\lambda=1.5$ 意味着「只有当未观测的选择效应大到 1.5 时，结论才翻转」。接下来要问的是「1.5 在这个临床情境下合理吗」。合理，结论脆弱；不合理，结论稳健。<strong>没有这个对话，敏感性分析就只是多印了一张表。</strong></p>
+</blockquote>
+<h3 id="协变量预测与主要层得分">协变量预测与主要层得分</h3>
+<p>原书（印刷页 378）：除 IV 外，还可以用含协变量的统计模型预测各主要层中的潜在结局变量，并用预测值估计主要层效应（Jo 等, 2009；Ding &amp; Lu, 2017）。此时可以适度放宽 ER 与单调性，但<strong>需要主要层可忽略性</strong>——它要求把所有同时影响潜在伴发事件变量与潜在结局变量的混杂因素都纳入模型。</p>
+<p>当主要层可忽略性不满足时（印刷页 378）：可对所用统计模型作<strong>转折点分析</strong>（Bornkamp 等, 2021），或在假定存在未测量混杂因素的条件下作敏感性分析（Schwartz 等, 2012）。</p>
+<blockquote>
+<p><strong>教学补充：principal score 给的是概率，不是标签</strong>　模型输出的是 $\hat P(S=s\mid X=x)$——每位患者属于各层的<strong>概率</strong>。你不能据此把患者「分」到某一层再作层内比较；正确做法是把这些概率当作权重或填补模型的一部分。把概率硬分类（例如 $&gt;0.5$ 就算 $S_4$），会引入分类误差，而且误差方向不可控。</p>
+</blockquote>
+<h3 id="缺失数据视角">缺失数据视角</h3>
+<p>原书（印刷页 379）：未观测到的潜在结局变量与潜在伴发事件变量可视为<strong>缺失数据</strong>，因此可以：</p>
+<ul>
+<li>用协变量信息作<strong>多重填补</strong>，按 <strong>Rubin 法则</strong>合并各完整数据集的估计（Luo 等, 2022）；</li>
+<li>用 <strong>EM 算法</strong>作参数的极大似然估计，或采用 <strong>MCMC</strong>（Ding &amp; Lu, 2017）。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　这个视角很有用，因为它把主要层问题翻译成了第 15 讲的语言：<strong>每一行数据都缺了一半潜在变量</strong>（$S(1)$ 或 $S(0)$、$Y(1)$ 或 $Y(0)$）。于是「识别假定」就变成了「缺失机制假定」：主要层可忽略性 ≈ 跨世界的 MAR。<strong>这也解释了为什么敏感性分析在这里格外重要——MAR 从来都是不可检验的。</strong></p>
+</blockquote>
+<h3 id="贝叶斯方法">贝叶斯方法</h3>
+<p>原书（印刷页 379）：贝叶斯分析能对所有缺失的潜在结局与伴发事件变量进行填补，从而提供统一的推断框架。它允许在给定分层别治疗效应的条件下反复填补缺失变量，并在给定已填补变量的条件下更新主要层效应的后验，进而模拟分层别治疗效应、缺失结局与伴发事件变量的联合分布（Li 等, 2023）。应用见 Baccini 等（2017）、Lyu 等（2023）。</p>
+<p>改变先验可以放宽假定（印刷页 379）：例如给某个潜在主要层赋予<strong>十分接近零的先验概率</strong>，相当于一个较温和的单调性假定（Bornkamp 等, 2021）。敏感性分析一般通过改变先验分布或其参数实施。</p>
+<blockquote>
+<p><strong>教学补充：先验即假定</strong>　「给某层接近零的先验」听起来像技术细节，实际上是把「这一层几乎不存在」这个临床判断写进了模型。它的好处是<strong>可辩论、可修改、可做敏感性分析</strong>；坏处是它不像单调性那样干脆——先验不是零，层就不是空的，只是很小。写方案时要明确：这个先验对应什么临床信念？</p>
+</blockquote>
+<h3 id="方法总表">方法总表</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>目标层</th>
+  <th>需要的额外假定</th>
+  <th>主要文献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>IV / Wald</td>
+  <td>$S_3$</td>
+  <td>ER + 单调性</td>
+  <td>Angrist 1996；Baiocchi 2014</td>
+</tr>
+<tr>
+  <td>分层别参数建模</td>
+  <td>各层</td>
+  <td>模型形式</td>
+  <td>Magnusson 2019</td>
+</tr>
+<tr>
+  <td>敏感性参数</td>
+  <td>目标层</td>
+  <td>参数取值</td>
+  <td>Gilbert 2003；Lu 2013；Chiba &amp; VanderWeele 2011</td>
+</tr>
+<tr>
+  <td>非参数界</td>
+  <td>目标层</td>
+  <td>无（只给界）</td>
+  <td>Richardson 2014</td>
+</tr>
+<tr>
+  <td>协变量预测 / principal score</td>
+  <td>各层</td>
+  <td>主要层可忽略性</td>
+  <td>Jo 2009；Ding &amp; Lu 2017</td>
+</tr>
+<tr>
+  <td>多重填补 + Rubin</td>
+  <td>各层</td>
+  <td>填补模型</td>
+  <td>Luo 2022</td>
+</tr>
+<tr>
+  <td>EM / MCMC</td>
+  <td>各层</td>
+  <td>参数模型</td>
+  <td>Ding &amp; Lu 2017</td>
+</tr>
+<tr>
+  <td>贝叶斯联合建模</td>
+  <td>各层</td>
+  <td>先验</td>
+  <td>Li 2023；Baccini 2017；Lyu 2023</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="19-5-事件发生时间终点的特别考量">19.5 事件发生时间终点的特别考量</h2>
+<p>原书（印刷页 379）：对 TTE 终点需要特别留意，因为<strong>在某些情形下伴发事件与结局事件之间可能构成竞争风险或半竞争风险</strong>。若忽略竞争风险，直接用伴发事件的发生（或不发生）来定义主要层，因果治疗效应的估计就会产生偏倚。</p>
+<h3 id="半竞争风险">半竞争风险</h3>
+<p>原书（印刷页 379）：半竞争风险（Fine 等, 2001）出现在这类试验中——对<strong>非终点事件</strong>（如疾病进展）的观察可能被<strong>终点事件</strong>（如死亡）抢先，反之则不然。</p>
+<p>原书的例子：复发性胶质瘤的随机安慰剂对照 Ⅱ 期试验（Xu 等, 2022）。小脑进展的发生会被伴发事件（如死亡）阻止；所关注的估计目标是<strong>在无论接受何种治疗均能存活的患者中，至进展时间的时变治疗效应</strong>。</p>
+<p>这个估计目标的主要层是</p>
+<div class="formula">$$
+\{D(1)&gt;t\}\cap\{D(0)&gt;t\},
+$$</div>
+<p>其中 $D(z)$ 是治疗 $z$ 下的死亡时间。它是「两层都活过 $t$」的人——又是一个反事实人群，而且这次定义在<strong>死亡</strong>这个终点事件上。</p>
+<p>原书给的估计方法：贝叶斯非参数模型（Xu 等, 2022）、参数化脆弱性模型（Comment 等, 2019），在不同假定下对观测数据的联合分布建模。</p>
+<blockquote>
+<p><strong>教学补充：这与第 18 讲的 while-alive 不是一回事</strong>　while-alive 估计目标限制的是<strong>时间窗</strong>（「活着的时候的效应」），人群仍是全部随机化者；这里的主要层限制的是<strong>人群</strong>（「无论如何都能活过 $t$ 的人」），时间窗可以不限。两者都涉及死亡，但一个改的是变量／汇总的时间范围，一个改的是人群。<strong>写估计目标时不能混用。</strong></p>
+</blockquote>
+<h3 id="终点事件与治疗切换-连续统的主要层">终点事件与治疗切换：连续统的主要层</h3>
+<p>原书（印刷页 379–380）：终点型事件（如死亡）会使治疗切换这类伴发事件无从发生。由于这类伴发事件<strong>要么永不发生，要么随终点事件时间在连续时间上发生</strong>，其潜在伴发事件变量是<strong>半连续</strong>的。这使得针对该伴发事件的主要分层由<strong>构成连续体的一整套主要层</strong>组成，其中每个主要层包含<strong>至伴发事件时间相同</strong>的患者。</p>
+<p>Mattei 等（2025）提出了一种灵活的贝叶斯参数化方法：对伴发事件状态（发生／未发生）与终点事件时间结局用灵活参数模型，对潜在至伴发事件时间与潜在至终点事件时间用 Weibull 分布。</p>
+<blockquote>
+<p><strong>教学补充：连续统意味着什么</strong>　表 19.1 的四层是<strong>有限个</strong>；这里变成<strong>不可数多个</strong>——按「切换发生在第几月」分层。后果有三：<strong>（1）</strong> 每一层的人数趋于零，层内效应无法非参数估计，必须靠模型；<strong>（2）</strong> 「层比例」变成「切换时间的分布」，而这本身就是要估的对象；<strong>（3）</strong> 敏感性分析不再是对一个参数调值，而是对一个<strong>函数</strong>（切换时间分布）调形。<strong>主要层策略在这里从「四个格子」变成了「一条曲线」，识别难度是量级上的增加，不是程度上的。</strong></p>
+</blockquote>
+<hr />
+<h2 id="19-6-采用主要层估计目标的案例">19.6 采用主要层估计目标的案例</h2>
+<p>原书（印刷页 380）列了本书中的三个案例：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>出处</th>
+  <th>临床问题</th>
+  <th>主要层</th>
+  <th>终点与汇总</th>
+  <th>分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>6.5 节</td>
+  <td>「若我能按处方依从治疗，它对我的疾病会产生什么效果？」</td>
+  <td>将会依从治疗的患者</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>9.2.5 节（EXPAND, NCT01665144）</td>
+  <td>在不发生复发的继发进展型多发性硬化患者中，治疗效应是否依然存在？</td>
+  <td>在试验组与对照组<strong>两种情形下都不复发</strong>（$S_4$）</td>
+  <td>特定时点前是否残疾进展；危险度比</td>
+  <td>贝叶斯</td>
+</tr>
+<tr>
+  <td>10.5 节</td>
+  <td>预防性疫苗的效力评估</td>
+  <td>未完成免疫程序、监测期前已患病、经历影响效力评估事件者被排除</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>EXPAND 这一条值得多看一眼（Kappos 等, 2018；原书印刷页 380）：siponimod 治疗继发进展型多发性硬化，随机化后的复发是伴发事件；感兴趣的人群是「两种情形下都不复发」的患者，即 $S_4$；终点是「是否在某一特定时间点之前被评估为残疾进展」，是<strong>二元</strong>终点；人群层面汇总选<strong>危险度比</strong>；主分析用<strong>贝叶斯</strong>方法。</p>
+<blockquote>
+<p><strong>教学补充：为什么 EXPAND 用 $S_4$ 而不是 $\{S(1)=0\}$</strong>　问题问的是「复发与否不改变治疗效应吗」，隐含的对照是「如果不复发，两种治疗下的效应」。$S_4$ 是「两种情形下都不复发」，正好对应这个反事实人群；$\{S(1)=0\}$ 只保证在治疗下不复发，对照组下可能复发，不是同一个问题。<strong>选哪一层，取决于问题问的是「治疗下」还是「两种情形下」。</strong></p>
+</blockquote>
+<hr />
+<h2 id="19-7-结束语">19.7 结束语</h2>
+<p>原书（印刷页 381）：主要层策略是 ICH E9(R1) 引入的<strong>四种</strong>伴发事件策略之一，用于刻画那些关心主要层效应的临床问题。由于在这一亚群体中不可能同时观测到结局及其反事实，无论采用频率学派还是贝叶斯方法，估计主要层效应都需要统计建模及相应假定。因此，<strong>敏感性分析在评估这些结果的稳健性方面发挥着重要作用</strong>。</p>
+<p>把主要层策略用于 TTE 数据，会因伴发事件与结局事件之间的（半）竞争风险而增加一层复杂性。本书提供了大量主要层估计目标的示例供读者参考。</p>
+<blockquote>
+<p><strong>教学补充：这里的「四种」是笔误</strong>　ICH E9(R1) 的 A.3.1 列的是<strong>五种</strong>策略（治疗策略、假设策略、复合变量策略、治疗期间策略、主要层策略）；本书第 2 章 2.5.2 也明确写「five strategies」。第 19 章这一句应为「五种之一」。这个笔误值得指出，因为它会让人以为主要层与另外三种并列、而实际上它是五分之一——<strong>五种策略的完整地图见第 2 讲。</strong></p>
+</blockquote>
+<hr />
+<h2 id="跨节对照">跨节对照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>讲次</th>
+  <th>对照点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第 2 讲 2.5</td>
+  <td>五种策略的一般定义；本章是其中「主要层」的展开</td>
+</tr>
+<tr>
+  <td>第 5 讲 5.1</td>
+  <td>潜在结局、一致性、可忽略性；本章把它们复制到 $S(z)$ 上</td>
+</tr>
+<tr>
+  <td>第 7 讲</td>
+  <td>肿瘤案例中的伴发事件；本章的 TTE 主要层与 18 讲的竞争风险衔接</td>
+</tr>
+<tr>
+  <td>第 9 讲 9.2.5</td>
+  <td>EXPAND 的完整案例；本章 19.6 只作索引</td>
+</tr>
+<tr>
+  <td>第 10 讲 10.5</td>
+  <td>疫苗试验的伴发事件；本章 19.6 只作索引</td>
+</tr>
+<tr>
+  <td>第 15 讲 15.2</td>
+  <td>缺失填补；本章 19.4 把主要层问题翻译成「一半潜在变量缺失」</td>
+</tr>
+<tr>
+  <td>第 16 讲 16.3</td>
+  <td>二元终点的汇总量；EXPAND 用危险度比，属同一族</td>
+</tr>
+<tr>
+  <td>第 17 讲 17.3.5</td>
+  <td>复发事件的主要层（Lyu 等, 2023）；本章 19.4 的贝叶斯方法与之一致</td>
+</tr>
+<tr>
+  <td>第 18 讲 18.4.2</td>
+  <td>竞争风险；本章 19.5 的半竞争风险是它的近亲</td>
+</tr>
+<tr>
+  <td>第 20 讲</td>
+  <td>协变量校正；principal score 与协变量调整是两条不同的路</td>
+</tr>
+<tr>
+  <td>第 22 讲</td>
+  <td>设计；主要层的样本量按层比例打折（图 19-A 的层比例表）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="本章可核实的问题">本章可核实的问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>问题</th>
+  <th>本讲的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>全章译本</td>
+  <td>intercurrent event 译作「伴随事件」65 处、「伴发事件」0 处</td>
+  <td>按项目约定统一用「伴发事件」</td>
+</tr>
+<tr>
+  <td>印刷页 381</td>
+  <td>「one of the four intercurrent event strategies」</td>
+  <td>应为五种；ICH E9(R1) A.3.1 与本书第 2 章 2.5.2 均为 five。本讲标为原书笔误</td>
+</tr>
+<tr>
+  <td>印刷页 378</td>
+  <td><code>For exam-$\mathrm{ple}$</code></td>
+  <td>译本把行末断词排成数学；原文为 &quot;For example&quot;。本讲按原文读</td>
+</tr>
+<tr>
+  <td>印刷页 375 / 377</td>
+  <td>19.2 的「能耐受」目标是 $S_2\cup S_4$；19.3.4 的单调性例子目标是 $S_4$</td>
+  <td>两者在单调性下重合，不假定单调性时是不同人群；本讲 19.2 用一张表分开</td>
+</tr>
+<tr>
+  <td>印刷页 377</td>
+  <td>单调性「往往难以由数据加以验证」</td>
+  <td>本讲补充：方向有可检验的边际含义（$b&lt;a$ 否定 $S(1)\ge S(0)$），但只是必要不充分</td>
+</tr>
+<tr>
+  <td>印刷页 378</td>
+  <td>IV 方法「通常关注 $S_3$」</td>
+  <td>本讲补充：$S_3$ 的临床含义取决于 $S$ 的编码；并给出弱工具与正性的两个实践陷阱</td>
+</tr>
+<tr>
+  <td>印刷页 377</td>
+  <td>主要层可忽略性写作「潜在结局与潜在伴发事件条件独立」</td>
+  <td>本讲补全为跨世界形式 $Y(1)\perp S(0)\mid X$、$Y(0)\perp S(1)\mid X$，并说明随机化不保证它</td>
+</tr>
+<tr>
+  <td>印刷页 377</td>
+  <td>小结称正性、SUTVA、可忽略分配「是大多数方法必需的」</td>
+  <td>本讲补一张分工表，说明它们是必要不充分条件</td>
+</tr>
+<tr>
+  <td>印刷页 379</td>
+  <td>「忽略竞争风险……估计就会产生偏倚」</td>
+  <td>本讲区分：对 CIF 的偏倚方向与对 csHR 的影响不同；主要层问题在于层别本身被竞争事件截断</td>
+</tr>
+<tr>
+  <td>印刷页 380</td>
+  <td>「principal stratum comparises patients」</td>
+  <td>原文拼写错误（comprises）；不影响理解，未改译</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 19.1　主要层还是亚组</div>
+<p>判断下列人群是「亚组」还是「主要层」，并说明理由。</p>
+<p>（1）基线 HbA1c ≥ 8% 的患者。</p>
+<p>（2）无论分到哪一组都不会因不良反应停药的患者。</p>
+<p>（3）随机化后 12 周内发生疾病进展的患者。</p>
+<p>（4）若分到试验组会依从、若分到对照组不会依从的患者。</p>
+<p>（5）年龄 ≥ 65 岁且 eGFR &lt; 60 的患者。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 亚组。基线变量，随机化前可知。</p>
+<p><strong>（2）</strong> 主要层（$S_4$）。由两个潜在伴发事件变量定义，个体层面不可观测。</p>
+<p><strong>（3）</strong> 都不是——它是「观测到的伴发事件发生者」，是把主要层与观测混为一谈的典型错误。真正的主要层要写成 $\{S(1)=1\}$、$\{S(1)=1,S(0)=1\}$ 这样的潜在形式。</p>
+<p><strong>（4）</strong> 主要层（$S_3$ 或 $S_2$，取决于 $S$ 的编码）。由两个潜在变量共同定义，是 IV 的「依从者」原型。</p>
+<p><strong>（5）</strong> 亚组。两个基线变量。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.2　四层与目标人群</div>
+<p>以「因不耐受而提前中止治疗」为伴发事件，$S=1$ 表示中止。</p>
+<p>（1）写出 $S_1$–$S_4$ 的定义。</p>
+<p>（2）「在治疗下能耐受」对应哪一层或哪些层？</p>
+<p>（3）「在两种治疗下都能耐受」对应哪一层？</p>
+<p>（4）两者的比例分别怎么表示？哪一个不需要假定？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $S_1=\{S(1)=1,S(0)=1\}$；$S_2=\{S(1)=0,S(0)=1\}$；$S_3=\{S(1)=1,S(0)=0\}$；$S_4=\{S(1)=0,S(0)=0\}$。</p>
+<p><strong>（2）</strong> $S_2\cup S_4=\{S(1)=0\}$。</p>
+<p><strong>（3）</strong> $S_4$。</p>
+<p><strong>（4）</strong> $P\{S(1)=0\}=1-b$，由随机化与一致性即可识别，不需要任何假定；$P(S_4)=\pi_4$，需要单调性（$=1-b$）或只能给界 $[\max(0,1-a-b),\min(1-a,1-b)]$。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.3　单调性的可检验含义</div>
+<p>某试验观测到对照组伴发事件率 $a=0.35$，试验组 $b=0.28$。</p>
+<p>（1）哪个方向的单调性被数据否定？为什么？</p>
+<p>（2）另一个方向是否因此成立？</p>
+<p>（3）若研究者在看数据之前就写了 $S(1)\ge S(0)$，现在该怎么办？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $S(1)\ge S(0)$ 被否定。它要求 $b\ge a$；观测到 $b&lt;a$，说明必然存在 $\pi_2&gt;\pi_3\ge0$，即至少有「仅在对照组发生」的人。</p>
+<p><strong>（2）</strong> 不成立。$b&lt;a$ 只说明 $S(0)\ge S(1)$ <strong>可能</strong>成立，不证明它；$\pi_3$ 可以大于 0、只要小于 $\pi_2$。</p>
+<p><strong>（3）</strong> 不能改口用另一个方向当作主分析——那是事后选择。正确做法：报告预设方向被否定这一事实，把另一个方向作为<strong>敏感性分析</strong>并明确标注它是数据驱动的；同时重新审视伴发事件的定义与数据质量（是否把两组的中止原因记混了）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.4　无假定下的界</div>
+<p>观测到 $a=0.30$、$b=0.60$。</p>
+<p>（1）求 $\pi_1$ 的可行区间。</p>
+<p>（2）求 $\pi_4$ 的界与界宽。</p>
+<p>（3）若假定 $S(1)\ge S(0)$，$\pi_4$、$\pi_3$ 各是多少？</p>
+<p>（4）若假定 $S(0)\ge S(1)$，会得到什么？与观测相容吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $\pi_1\in[\max(0,0.3+0.6-1),\min(0.3,0.6)]=[0,0.3]$。</p>
+<p><strong>（2）</strong> $\pi_4\in[\max(0,1-0.9),\min(0.7,0.4)]=[0.1,0.4]$，界宽 0.3。</p>
+<p><strong>（3）</strong> $\pi_1=a=0.30$，$\pi_3=b-a=0.30$，$\pi_4=1-b=0.40$。</p>
+<p><strong>（4）</strong> $\pi_1=b=0.60$，但 $\pi_1\le\min(a,b)=0.30$，矛盾；等价地，它要求 $a\ge b$，而观测到 $b&gt;a$。<strong>不相容。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.5　ER 可信吗</div>
+<p>某降压药试验以「因不良反应停药」为伴发事件，想用 IV 方法估计 $S_3$ 上的效应。</p>
+<p>（1）ER 在这个情境下要求什么？</p>
+<p>（2）为什么原书说 ER「在临床试验中往往有失合理」？</p>
+<p>（3）如果 ER 不成立，IV 估计的 $\tau_3$ 会偏大还是偏小？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 要求药物对「无论如何都停药」与「无论如何都不停药」的人都没有效应——即降压作用完全通过「是否停药」这一条通道实现。</p>
+<p><strong>（2）</strong> 药物在停药之前已经起了作用（降压、也可能带来不良反应）。把停药当成唯一通道，等于假定药物除了影响停药之外没有别的药理作用，这与常识冲突。</p>
+<p><strong>（3）</strong> 一般会<strong>偏大</strong>。若 $S_1$ 或 $S_4$ 内其实有效应，ITT 里就含有 $\pi_1\tau_1+\pi_4\tau_4$，而 IV 把它全部归给 $\pi_3$，于是 $\tau_3$ 被高估。方向取决于 $\tau_1,\tau_4$ 的符号；若药物对「从不停药」的人有效（$\tau_4&lt;0$，降压有益），则 $\tau_3$ 被高估（更负）。<strong>不能只说「有偏」，要说清方向依赖什么。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.6　Wald 比与弱工具</div>
+<p>某试验 ITT $=0.60$（以有利方向为正），$a=0.20$。</p>
+<p>（1）$b=0.50$ 时，$\pi_3$ 与 $\tau_3$ 各是多少？</p>
+<p>（2）$b=0.25$ 时呢？</p>
+<p>（3）$b=0.20$ 时呢？</p>
+<p>（4）从这三问能得出什么实践教训？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $\pi_3=0.30$，$\tau_3=0.60/0.30=2.00$。</p>
+<p><strong>（2）</strong> $\pi_3=0.05$，$\tau_3=0.60/0.05=12.0$。</p>
+<p><strong>（3）</strong> $\pi_3=0$，$\tau_3$ 无定义（正性失效，目标层不存在）。</p>
+<p><strong>（4）</strong> 同样的 ITT，可以对应从 2 到 12 的层内效应，全看分母。<strong>分母小不仅让估计变大，还让方差爆炸</strong>（$\tau_3$ 的方差约与 $1/\pi_3^2$ 成正比）。所以报 IV 结果时必须同时报 $\pi_3$ 与其置信区间；只报 $\tau_3$ 等于隐藏了最脆弱的一环。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.7　图 19-A 的零效应</div>
+<p>用「同质零效应」预设（$p_0=0.20$、$p_1=0.50$、$\gamma=10$、$\delta=0$）。</p>
+<p>（1）ITT 与 $S_4$ 层效应各是多少？</p>
+<p>（2）朴素完成者比较是多少？</p>
+<p>（3）用 $u$ 的分布解释这个数从哪来。</p>
+<p>（4）如果两组的中止阈值相同（$p_0=p_1=0.30$），朴素比较是多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 都是 0。治疗对任何人都没有效应。</p>
+<p><strong>（2）</strong> 1.50。</p>
+<p><strong>（3）</strong> 对照组的完成者是 $u\ge0.20$，平均 $u=0.60$；试验组的完成者是 $u\ge0.50$，平均 $u=0.75$。差 0.15，乘 $\gamma=10$ 得 1.50。<strong>两组完成者不是同一批人</strong>，前者包含了更多低耐受性（预后差）的人。</p>
+<p><strong>（4）</strong> 0。两组完成者是同一批人（$u\ge0.30$），选择偏倚消失。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.8　主要层可忽略性</div>
+<p>某主要层分析用基线协变量 $X$（年龄、病程、基线严重度）建立 principal score，估计 $S_4$ 上的效应。</p>
+<p>（1）主要层可忽略性的正式表述是什么？</p>
+<p>（2）它为什么不能由随机化保证？</p>
+<p>（3）若存在一个未测量的共同原因 $U$（例如「总体健康状态」），它同时影响「会不会停药」与「结局」，principal score 会怎样偏？</p>
+<p>（4）原书给了哪两条应对路线？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $Y(1)\perp S(0)\mid X$ 且 $Y(0)\perp S(1)\mid X$——潜在结局与另一世界的潜在伴发事件变量在给定 $X$ 下条件独立。</p>
+<p><strong>（2）</strong> 随机化保证的是 $Y(z)\perp Z\mid X$，即同一世界内的独立性；主要层可忽略性跨越两个治疗分配世界（$Y(1)$ 与 $S(0)$），是更强的、不可由设计保证的假定。</p>
+<p><strong>（3）</strong> 若 $U$ 使健康的人更少停药、结局更好，那么「停药概率低」就携带了「结局好」的信息。忽略 $U$ 时，$S_4$ 的估计会混入这部分预后优势——<strong>层内效应被高估</strong>（把健康带来的好处算成了治疗的好处）。方向取决于 $U$ 的作用方向，必须具体分析。</p>
+<p><strong>（4）</strong> 转折点分析（Bornkamp 等, 2021）；在假定存在未测量混杂的条件下作敏感性分析（Schwartz 等, 2012）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.9　半竞争风险</div>
+<p>某肿瘤试验以「疾病进展」为终点、以「死亡」为伴发事件，想估计「无论接受何种治疗都能存活的患者中，至进展时间的治疗效应」。</p>
+<p>（1）写出这个主要层的集合。</p>
+<p>（2）为什么直接按「是否死亡」分层会有偏？</p>
+<p>（3）这个估计目标与第 18 讲的 while-alive 有什么不同？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $\{D(1)&gt;t\}\cap\{D(0)&gt;t\}$，其中 $D(z)$ 是治疗 $z$ 下的死亡时间。</p>
+<p><strong>（2）</strong> 「是否死亡」是随机化后的观测变量，两组死亡者不是同一批人（治疗可能降低死亡，于是试验组存活下来的人包含了更多高危者）。直接分层比的是两个不同人群，与图 19-A 的选择偏倚同构。</p>
+<p><strong>（3）</strong> while-alive 限制<strong>时间窗</strong>（「活着的时候的效应」），人群是全部随机化者；主要层限制<strong>人群</strong>（「无论如何都能活过 $t$ 的人」），时间窗可以不限。一个改变量／汇总的时间范围，一个改人群属性。<strong>写估计目标时两者不能混用。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.10　「四种」还是「五种」</div>
+<p>原书印刷页 381 写「主要层策略是 ICH E9(R1) 引入的四种伴发事件策略之一」。</p>
+<p>（1）ICH E9(R1) 实际列了几种？分别是什么？</p>
+<p>（2）本书哪一处可以交叉核对？</p>
+<p>（3）这个笔误为什么值得指出，而不只是「少写一个数」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 五种：治疗策略、假设策略、复合变量策略、治疗期间策略、主要层策略（ICH E9(R1) A.3.1）。</p>
+<p><strong>（2）</strong> 本书第 2 章 2.5.2「Five Strategies for Addressing Intercurrent Events」，明确写 five。</p>
+<p><strong>（3）</strong> 因为「四种之一」会让人以为主要层与另外三种构成全集，从而漏掉一种策略；更重要的是，五种策略是一个<strong>完整分类</strong>，漏一种就意味着有一类临床问题没有对应的处理方式。<strong>策略的数量不是修辞，是分类的完整性。</strong></p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>主要层</td>
+  <td>principal stratum</td>
+  <td>由潜在伴发事件变量定义的人群</td>
+</tr>
+<tr>
+  <td>主要分层</td>
+  <td>principal stratification</td>
+  <td>按潜在伴发事件变量分层的方法</td>
+</tr>
+<tr>
+  <td>主要效应</td>
+  <td>principal effect</td>
+  <td>主要层内部的因果效应</td>
+</tr>
+<tr>
+  <td>潜在伴发事件变量</td>
+  <td>potential intercurrent event variable</td>
+  <td>$S(0)$、$S(1)$</td>
+</tr>
+<tr>
+  <td>总是发生层</td>
+  <td>always stratum</td>
+  <td>$S_1$</td>
+</tr>
+<tr>
+  <td>从不发生层</td>
+  <td>never stratum</td>
+  <td>$S_4$</td>
+</tr>
+<tr>
+  <td>被治疗改变层</td>
+  <td>switched stratum</td>
+  <td>$S_2$、$S_3$</td>
+</tr>
+<tr>
+  <td>正性假定</td>
+  <td>positivity assumption</td>
+  <td>目标层概率为正</td>
+</tr>
+<tr>
+  <td>可忽略治疗分配</td>
+  <td>ignorable treatment assignment</td>
+  <td>$Y(z)\perp Z\mid X$</td>
+</tr>
+<tr>
+  <td>个体处理稳定性假设</td>
+  <td>stable unit treatment values assumption (SUTVA)</td>
+  <td>无干扰 + 单一版本</td>
+</tr>
+<tr>
+  <td>一致性</td>
+  <td>consistency</td>
+  <td>观测 = 潜在</td>
+</tr>
+<tr>
+  <td>单调性</td>
+  <td>monotonicity</td>
+  <td>$S(1)\ge S(0)$ 或反向</td>
+</tr>
+<tr>
+  <td>排除–限制假定</td>
+  <td>exclusion–restriction (ER) assumption</td>
+  <td>同层则同结局</td>
+</tr>
+<tr>
+  <td>主要层可忽略性</td>
+  <td>principal ignorability</td>
+  <td>$Y(1)\perp S(0)\mid X$</td>
+</tr>
+<tr>
+  <td>主要层得分</td>
+  <td>principal score</td>
+  <td>层别概率的预测值</td>
+</tr>
+<tr>
+  <td>工具变量</td>
+  <td>instrumental variable (IV)</td>
+  <td>用随机化作工具</td>
+</tr>
+<tr>
+  <td>局部平均处理效应</td>
+  <td>local average treatment effect (LATE)</td>
+  <td>IV 的目标量</td>
+</tr>
+<tr>
+  <td>依从者平均因果效应</td>
+  <td>complier average causal effect (CACE)</td>
+  <td>依从者层上的效应</td>
+</tr>
+<tr>
+  <td>敏感性参数</td>
+  <td>sensitivity parameter</td>
+  <td>由研究者设定的偏离量</td>
+</tr>
+<tr>
+  <td>转折点分析</td>
+  <td>tipping point analysis</td>
+  <td>找使结论翻转的参数值</td>
+</tr>
+<tr>
+  <td>非参数界</td>
+  <td>nonparametric bounds</td>
+  <td>无假定下的上下界</td>
+</tr>
+<tr>
+  <td>半竞争风险</td>
+  <td>semi-competing risks</td>
+  <td>非终点事件被终点事件抢先</td>
+</tr>
+<tr>
+  <td>连续统主要层</td>
+  <td>continuum of principal strata</td>
+  <td>按伴发事件时间分层</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>multiple imputation</td>
+  <td>填补缺失潜在变量</td>
+</tr>
+<tr>
+  <td>Rubin 法则</td>
+  <td>Rubin's rule</td>
+  <td>合并多重填补结果</td>
+</tr>
+<tr>
+  <td>期望最大化算法</td>
+  <td>expectation–maximization (EM)</td>
+  <td>极大似然</td>
+</tr>
+<tr>
+  <td>马尔可夫链蒙特卡洛</td>
+  <td>Markov chain Monte Carlo (MCMC)</td>
+  <td>后验抽样</td>
+</tr>
+<tr>
+  <td>贝叶斯非参数模型</td>
+  <td>Bayesian nonparametric model</td>
+  <td>Xu 等 2022</td>
+</tr>
+<tr>
+  <td>脆弱性模型</td>
+  <td>frailty model</td>
+  <td>Comment 等 2019</td>
+</tr>
+<tr>
+  <td>群体免疫</td>
+  <td>herd immunity</td>
+  <td>SUTVA 无干扰的反例</td>
+</tr>
+<tr>
+  <td>继发进展型多发性硬化</td>
+  <td>secondary progressive multiple sclerosis (SPMS)</td>
+  <td>EXPAND 人群</td>
+</tr>
+<tr>
+  <td>危险度比</td>
+  <td>risk ratio</td>
+  <td>EXPAND 的汇总量</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把「实际没停药的人」当成主要层。</strong> 错在：那是观测到的组，不是潜在层；两组不是同一批人。正确做法：用 $S(0),S(1)$ 定义，承认个体层别未知。</li>
+<li><strong>把主要层当亚组。</strong> 错在：亚组由基线变量定义，随机化前可知；主要层由随机化后潜在变量定义。正确做法：用「能不能写进入选标准」判别。</li>
+<li><strong>以为「能耐受的人」只有一种含义。</strong> 错在：$\{S(1)=0\}$ 与 $S_4$ 是两个人群。正确做法：写清是「治疗下」还是「两种情形下」。</li>
+<li><strong>以为主要层的比例都要靠单调性。</strong> 错在：$\{S(1)=0\}$ 的比例 $1-b$ 无需假定。正确做法：分清哪些比例是定义的直接推论、哪些需要假定。</li>
+<li><strong>以为单调性可识别层内效应。</strong> 错在：它只把比例钉死；对照组的未发生者仍混着另一层。正确做法：比例与效应分开处理。</li>
+<li><strong>以为单调性完全不可检验。</strong> 错在：方向有可检验的边际含义（$b&lt;a$ 否定 $S(1)\ge S(0)$）。正确做法：把方向事先定好，并报告边际检验。</li>
+<li><strong>以为 $b\ge a$ 就证明了单调性。</strong> 错在：$\pi_2$ 与 $\pi_3$ 可以同时为正。正确做法：把它当必要条件，不是充分条件。</li>
+<li><strong>看到 $b&lt;a$ 就改口换方向。</strong> 错在：事后选择方向。正确做法：报告预设方向被否定，另一方向只作敏感性分析。</li>
+<li><strong>以为 ER 只是「技术假定」。</strong> 错在：它断言药物除伴发事件外无作用，常与药理常识冲突。正确做法：先论证 ER 的临床可信度，再决定用不用 IV。</li>
+<li><strong>把 IV 的 $\tau_3$ 当成「全人群效应」。</strong> 错在：它只是 $S_3$ 层的效应，且 $S_3$ 的含义取决于编码。正确做法：报 $\pi_3$ 与 $\tau_3$，并解释 $S_3$ 是谁。</li>
+<li><strong>忽略弱工具。</strong> 错在：$b-a$ 很小时 $\tau_3$ 方差爆炸。正确做法：报分母的置信区间，检查正性。</li>
+<li><strong>以为 principal score 能给出层别标签。</strong> 错在：它给的是概率。正确做法：把概率当权重或填补模型输入，不要硬分类。</li>
+<li><strong>以为主要层可忽略性由随机化保证。</strong> 错在：它是跨世界假定。正确做法：靠领域知识论证，并做敏感性分析。</li>
+<li><strong>以为主要层效应可以替代 ITT。</strong> 错在：它是 ITT 的分解项，不是替代品。正确做法：同时报告，并说明各自回答的问题。</li>
+<li><strong>把「朴素差 − 敏感性参数」当成无假定估计。</strong> 错在：$\lambda$ 的取值本身就是假定。正确做法：报转折点，并论证 $\lambda$ 的合理范围。</li>
+<li><strong>以为样本量大了界就会收窄。</strong> 错在：无假定界是识别问题，不是抽样问题。正确做法：区分「估计精度」与「识别宽度」。</li>
+<li><strong>在 TTE 下直接按「是否发生伴发事件」分层。</strong> 错在：竞争事件会截断层别，且观测分层有选择偏倚。正确做法：用潜在变量定义，处理半竞争风险。</li>
+<li><strong>把主要层与 while-alive 混用。</strong> 错在：一个改人群，一个改时间窗。正确做法：写估计目标时逐字核对五要素。</li>
+<li><strong>照抄「四种策略」。</strong> 错在：ICH E9(R1) 是五种。正确做法：以 A.3.1 与本书第 2 章为准。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $S(0)$、$S(1)$ 并说明它们为什么不可同时观测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能画出表 19.1 的四层并各用一句话解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明主要层与亚组的根本区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 $\{S(1)=0\}$ 与 $S_4$，并说出各自的比例怎么表示。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明哪个比例不需要任何假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出六条假定并说明各自作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明单调性识别的是比例而不是效应。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出单调性的可检验边际含义，并说明它只是必要不充分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 ER 在药物试验中为什么常常不可信。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $\mathrm{ITT}=\pi_3\tau_3$ 并推导 $\tau_3=\mathrm{ITT}/(b-a)$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明分母的临床含义取决于 $S$ 的编码。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出弱工具与正性失效的后果。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明主要层可忽略性为什么是跨世界假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 principal score 给的是概率不是标签。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Chiba–VanderWeele 敏感性参数与转折点的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明贝叶斯先验如何编码「温和的单调性」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出半竞争风险下主要层的集合形式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明连续统主要层带来的三个新困难。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 EXPAND 的估计目标（人群、终点、汇总、方法）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释图 19-A 中「治疗无效但朴素比较有效」的原因。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把图 19-A 的偏倚分解为「选择偏倚」与「目标差异」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出给定 $a,b$ 时 $\pi_4$ 的无假定界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出「四种策略」的笔误并给出正确数目。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="20-covariate.html">第 20 章　协变量校正</a> —— 主要层改的是人群，协变量校正改的是<strong>估计量</strong>。下一讲要问：把基线协变量放进模型，究竟改变了估计目标，还是只提高了精度？</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="18-tte.html"><span>上一章</span>18 · TTE 终点</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="20-covariate.html"><span>下一章</span>20 · 协变量校正</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

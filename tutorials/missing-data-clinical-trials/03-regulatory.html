@@ -1,0 +1,1716 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章　监管指南速览 · 缺失数据教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/missing.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">临床试验缺失数据<small>Clinical Trials with Missing Data: A Guide for Practitioners</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　非技术导论：问题、预防与规划 · 第 03 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#3-1-ich-e9-早了十二年的那份文件">3.1 ICH E9：早了十二年的那份文件</a><a class="toc-l3" href="#ich-e9-的独特地位">ICH E9 的独特地位</a><a class="toc-l3" href="#唯一的分歧-对单一填补的态度">唯一的分歧：对单一填补的态度</a><a class="toc-l2" href="#3-2-两份-2010-年的文件-性质决定措辞">3.2 两份 2010 年的文件：性质决定措辞</a><a class="toc-l3" href="#一个容易忽略的事实-fda-没有缺失数据通则">一个容易忽略的事实：FDA 没有缺失数据通则</a><a class="toc-l2" href="#3-3-两份文件共同的推理链">3.3 两份文件共同的推理链</a><a class="toc-l3" href="#ema-的可接受性准则">EMA 的可接受性准则</a><a class="toc-l3" href="#事后分析-允许-但有闸门">事后分析：允许，但有闸门</a><a class="toc-l3" href="#表-3-1-两份文件意见一致的要点">表 3.1：两份文件意见一致的要点</a><a class="toc-l2" href="#3-4-监管方对四类方法的态度">3.4 监管方对四类方法的态度</a><a class="toc-l3" href="#3-4-1-可用数据案例-available-cases">3.4.1 可用数据案例（available cases）</a><a class="toc-l3" href="#3-4-2-单一填补-locf-bocf">3.4.2 单一填补（LOCF、BOCF）</a><a class="toc-l3" href="#3-4-3-通常假定-mar-的方法-mmrm-mi-加权-gee">3.4.3 通常假定 MAR 的方法（MMRM、MI、加权 GEE）</a><a class="toc-l3" href="#3-4-4-mnar-假定下的方法-pmm-sem-共享参数模型">3.4.4 MNAR 假定下的方法（PMM、SEM、共享参数模型）</a><a class="toc-l3" href="#3-4-5-一个补充-应答者分析">3.4.5 一个补充：应答者分析</a><a class="toc-l2" href="#3-5-怎么为缺失数据做规划-nrc-的六条原则">3.5 怎么为缺失数据做规划：NRC 的六条原则</a><a class="toc-l3" href="#ema-的规划输入">EMA 的规划输入</a><a class="toc-l2" href="#3-6-两份文件在侧重点上的差异">3.6 两份文件在侧重点上的差异</a><a class="toc-l3" href="#3-6-1-保守-这个词">3.6.1 「保守」这个词</a><a class="toc-l3" href="#3-6-2-locf-这一节的核心">3.6.2 LOCF：这一节的核心</a><a class="toc-l3" href="#3-6-3-事后分析">3.6.3 事后分析</a><a class="toc-l3" href="#3-6-4-非单调缺失-唯一真正的分歧">3.6.4 非单调缺失：唯一真正的分歧</a><a class="toc-l3" href="#3-6-5-假定应易于解释">3.6.5 假定应易于解释</a><a class="toc-l3" href="#3-6-6-研究报告">3.6.6 研究报告</a><a class="toc-l3" href="#3-6-7-培训">3.6.7 培训</a><a class="toc-l3" href="#表-3-2-差异一览">表 3.2：差异一览</a><a class="toc-l2" href="#3-7-nrc-报告里的两个技术要点">3.7 NRC 报告里的两个技术要点</a><a class="toc-l3" href="#3-7-1-事件发生时间分析">3.7.1 事件发生时间分析</a><a class="toc-l3" href="#3-7-2-转折点-tipping-point-敏感性分析">3.7.2 转折点（tipping point）敏感性分析</a><a class="toc-l2" href="#3-8-其他提到缺失数据的指导文件">3.8 其他提到缺失数据的指导文件</a><a class="toc-l3" href="#3-8-1-chmp-抗肿瘤指南-生存分析中的缺失">3.8.1 CHMP 抗肿瘤指南：生存分析中的缺失</a><a class="toc-l3" href="#3-8-2-ohrp-关于研究被中止的指导">3.8.2 OHRP 关于研究被中止的指导</a><a class="toc-l3" href="#3-8-3-fda-关于数据保留的指导">3.8.3 FDA 关于数据保留的指导</a><a class="toc-l2" href="#3-9-实践中又如何">3.9 实践中又如何？</a><a class="toc-l3" href="#四个实例">四个实例</a><a class="toc-l3" href="#一个详细的案例-fda-批准对照基准填补">一个详细的案例：FDA 批准对照基准填补</a><a class="toc-l2" href="#交互演示">交互演示</a><a class="toc-l3" href="#演示-3-1-locf-保守性方向盘">演示 3.1　LOCF 保守性方向盘</a><a class="toc-l3" href="#演示-3-2-ema-准则的压力测试-δ-有多远">演示 3.2　EMA 准则的压力测试：δ* 有多远</a><a class="toc-l3" href="#演示-3-3-三份文件的时间线与覆盖面">演示 3.3　三份文件的时间线与覆盖面</a><a class="toc-l2" href="#案例-把一份-sap-的缺失数据部分对照三份文件">案例：把一份 SAP 的缺失数据部分对照三份文件</a><a class="toc-l3" href="#待审的段落">待审的段落</a><a class="toc-l3" href="#逐条对照">逐条对照</a><a class="toc-l3" href="#改写后的段落">改写后的段落</a><a class="toc-l3" href="#改写做了什么">改写做了什么</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　非技术导论：问题、预防与规划</div>
+      <h1>第 3 章　监管指南速览</h1>
+      <p class="subtitle">ICH E9、NRC 2010 与 EMA 2010 对四类方法的取舍，以及「保守」一词的两种含义</p>
+    </div>
+
+    <blockquote>
+<p>本章作者：Michael O'Kelly。原书印刷页 53–70（PDF 物理页 85–102）。</p>
+<p>第 2 章讲「怎么少产生缺失」。这一讲讲「剩下的缺失，监管方要求你怎么处理」。它是一份<strong>对照表</strong>：三份文件（ICH E9、NRC 报告、EMA 指导原则）在哪些点上一致、哪些点上措辞不同、哪些点上真正分歧。全章没有公式，但它是第 4 章（规划）与第 7 章（敏感性分析）的<strong>授权依据</strong>——你在 SAP 里写的每一句话，都应该能找到对应的监管出处。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出 ICH E9、NRC 报告、EMA 指导原则三份文件的<strong>性质差异</strong>（指导原则 / 委托报告 / 官方指南），以及这个差异为什么影响它们的措辞；</li>
+<li>复述 ICH E9 在 1998 年就已涵盖、而 2010 年两份文件重新强调的五条要点；</li>
+<li>指出 ICH E9 与后两份文件的<strong>唯一实质分歧</strong>：对单一填补（尤其 LOCF）的态度；</li>
+<li>背出 NRC 与 EMA 一致同意的十一条核心立场（表 3.1），并各举一句原文；</li>
+<li>用「疾病轨迹 × 谁退出更多」的二维表解释：为什么 NRC 说 LOCF 反保守、EMA 说 LOCF 可能保守，而两句话<strong>并不矛盾</strong>；</li>
+<li>解释 EMA 的「可接受性准则」原文，并说明它为什么比「保守」这个词更可操作；</li>
+<li>说明 EMA 为什么允许事后敏感性分析，以及它设的那道闸门（「不能用来挽救一项原本失败的试验」）；</li>
+<li>区分可用数据案例、单一填补、MAR 方法、MNAR 方法四类，并说出监管方对每一类的态度；</li>
+<li>解释 NRC 为什么偏好 PMM 而非 SEM 或共享参数模型——理由不是统计性质，而是<strong>可解释性</strong>；</li>
+<li>说出 NRC 与 EMA 真正分歧的那一条（非单调缺失），以及它为什么在实践中影响有限；</li>
+<li>解释 NRC 的「转折点」思想，并说明它与 EMA 准则的关系；</li>
+<li>判断一份 SAP 的缺失数据部分是否满足这两份文件的要求。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MCAR / MAR / MNAR</td>
+  <td>第 1 讲 1.1.3</td>
+  <td>缺失是否依赖未观测的结局。<strong>无法用数据检验</strong>，这是敏感性分析存在的根本理由。</td>
+</tr>
+<tr>
+  <td>单一填补与 LOCF/BOCF</td>
+  <td>第 1 讲 1.4、第 2 讲 2.2.3</td>
+  <td>每个缺失值填一个值，不反映填补的不确定性。</td>
+</tr>
+<tr>
+  <td>「保守」的歧义</td>
+  <td>第 1 讲易错点 4</td>
+  <td>LOCF 不总是保守；方向取决于结局的自然方向、谁退出、何时退出。</td>
+</tr>
+<tr>
+  <td>可避免与不可避免退出</td>
+  <td>第 2 讲 2.1.1</td>
+  <td>决定了填补该往哪个方向偏，也决定了监管方会怎么看待你的缺失。</td>
+</tr>
+</tbody>
+</table></div>
+<p>本章不需要新工具，但需要一种<strong>读法规的耐心</strong>。监管文件的语言是刻意的：每一处「should」「may」「is not acceptable」的差别都有含义。读的时候要盯住情态动词。</p>
+<hr />
+<h2 id="3-1-ich-e9-早了十二年的那份文件">3.1 ICH E9：早了十二年的那份文件</h2>
+<p>原书 3.1 节开头给了一个有点意外的观察：ICH E9《临床试验的统计原则》发布于 <strong>1998 年</strong>，但它已经涵盖了 2010 年 NRC 报告与 EMA 指导原则的<strong>核心要点</strong>——早了 <strong>12 年</strong>。</p>
+<p>原书列了五条重合点，页码指 ICH E9 原文：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要点</th>
+  <th>ICH E9 原文</th>
+  <th>页码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>应尽可能预防缺失</td>
+  <td>「缺失数据应尽可能预防」</td>
+  <td>pp. 8, 22, 24</td>
+</tr>
+<tr>
+  <td>没有普适方法</td>
+  <td>「处理缺失数据没有普遍适用的方法」</td>
+  <td>p. 22</td>
+</tr>
+<tr>
+  <td>应做敏感性分析</td>
+  <td>考察「结果……对缺失数据处理方法的敏感性」</td>
+  <td>p. 24</td>
+</tr>
+<tr>
+  <td>应预先规定</td>
+  <td>「处理缺失数据的方法……应在方案中预先定义」</td>
+  <td>p. 24</td>
+</tr>
+<tr>
+  <td>应记录退出原因</td>
+  <td>「缺失值的频次与类型应予记录」</td>
+  <td>p. 22</td>
+</tr>
+</tbody>
+</table></div>
+<p>此外，与 EMA 一样，ICH E9 明确建议研究报告描述<strong>缺失数据的程度与退出原因</strong>（p. 30）。</p>
+<blockquote>
+<p><strong>核验说明</strong>：以上五条的原文与页码逐条转录自原书印刷页 54（PDF 86）。教程<strong>没有</strong> ICH E9 原文可核对，因此只能保证「原书这样引用」，不能保证「E9 原文确实如此」。这是一个重要的界限——本章后面还会再遇到。</p>
+</blockquote>
+<h3 id="ich-e9-的独特地位">ICH E9 的独特地位</h3>
+<p>原书特别指出 E9 的一个优势：它被<strong>日本</strong>以及其他使用临床试验结果的、欧美之外的国家广泛接受。</p>
+<p>这句话的分量在于<strong>适用范围</strong>。NRC 报告是 FDA 委托的，EMA 指南是欧盟的；而 ICH E9 是三方协调的产物。如果一项试验要在多个地区注册，E9 是唯一一份各方都认的底本。这也解释了为什么后面两份文件要反复回到 E9 的语言——它们不是要取代 E9，而是要把 E9 的原则<strong>具体化</strong>。</p>
+<h3 id="唯一的分歧-对单一填补的态度">唯一的分歧：对单一填补的态度</h3>
+<p>原书 3.1 节末尾指出了 E9 与后两份文件的实质差异。E9 提到 LOCF 时<strong>没有表示反对</strong>：</p>
+<blockquote>
+<p>「填补技术范围很广，从结转末次观测值到使用复杂的数学模型，均可用于设法弥补缺失数据」（ICH E9, p. 23）</p>
+</blockquote>
+<p>而且除了这一句，E9 对任何特定缺失假定的可接受性<strong>都没有评论</strong>。</p>
+<p>这与 2010 年的两份文件形成鲜明对照——它们对常用假定的优缺点作了详细讨论，并且都对单一填补提出了明确的保留。</p>
+<p><strong>这个差异本身就是一条教学线索</strong>：1998 年到 2010 年之间，监管界对缺失数据的立场从「可以用，但要说明」变成了「可以用，但要论证，而且要配合敏感性分析」。E9 留了空间，2010 年的文件把这个空间收窄了。</p>
+<blockquote>
+<p><strong>教学补充（与 E9(R1) 的接口）</strong>：E9 在 2019 年被 E9(R1) 增补，引入了估计目标框架。R1 并没有推翻 E9 的缺失数据条款，而是给它们提供了一个<strong>组织方式</strong>：先定义估计目标（含伴发事件策略），再讨论缺失。本章讨论的 NRC 与 EMA 文件都早于 R1，因此它们谈「缺失」时，隐含地假定估计目标已经确定——但它们没有工具把这个假定说清楚。这正是今天写 SAP 时需要用 E9(R1) 补上的一层。</p>
+</blockquote>
+<hr />
+<h2 id="3-2-两份-2010-年的文件-性质决定措辞">3.2 两份 2010 年的文件：性质决定措辞</h2>
+<p>NRC 报告与 EMA 指南几乎同时在 <strong>2010 年 7 月</strong>发布。原书强调：它们在绝大多数重要问题上一致，但<strong>性质不同</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>NRC 报告</th>
+  <th>EMA 指导原则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>全名</td>
+  <td>The Prevention and Treatment of Missing Data in Clinical Trials</td>
+  <td>Guideline on Missing Data in Confirmatory Clinical Trials</td>
+</tr>
+<tr>
+  <td>发布者</td>
+  <td>美国国家研究院（NRC）专家组，受 FDA 委托</td>
+  <td>欧洲药品管理局（EMA）</td>
+</tr>
+<tr>
+  <td>性质</td>
+  <td><strong>委托报告</strong>，不是官方指导文件</td>
+  <td><strong>官方监管指导原则</strong></td>
+</tr>
+<tr>
+  <td>篇幅</td>
+  <td>145 页</td>
+  <td>12 页</td>
+</tr>
+<tr>
+  <td>参考文献</td>
+  <td>7 页以上</td>
+  <td>仅 2 份，且都是指导文件</td>
+</tr>
+<tr>
+  <td>写法</td>
+  <td>像学术论文，详细描述方法的统计基础</td>
+  <td>只在讨论监管可接受性需要时才谈统计基础</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个对照解释了后面所有的措辞差异。原书说得很准：NRC 报告<strong>兼作缺失数据方法的入门教程</strong>，而 EMA 指南只关心「这个方法能不能被接受」。</p>
+<h3 id="一个容易忽略的事实-fda-没有缺失数据通则">一个容易忽略的事实：FDA 没有缺失数据通则</h3>
+<p>原书明确指出：<strong>目前没有官方的 FDA 缺失数据通则性指导原则</strong>。</p>
+<p>NRC 报告虽然不是官方指导文件，但原书观察到：美国监管者<strong>有时会在审评中引用该报告</strong>，并在公开论坛的演讲中鼓励业界遵循其建议。</p>
+<p>这个状态很微妙。它意味着：在美国，缺失数据的监管预期<strong>没有一份可以逐条引用的官方文本</strong>，而是通过审评实践、会议发言和咨询委员会文件逐渐形成的。第 3.9 节会给出几个这样的实例。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这一点对写 SAP 有实际影响。在欧洲，你可以直接引 EMA 指南的条款；在美国，你引 NRC 报告更安全（因为它被广泛认可），但要意识到它<strong>不是</strong>具有约束力的文件。实务上的做法通常是两边都引，并说明本试验的做法如何同时满足两者。</p>
+</blockquote>
+<hr />
+<h2 id="3-3-两份文件共同的推理链">3.3 两份文件共同的推理链</h2>
+<p>原书 3.3 节把 NRC 与 EMA 的共同逻辑整理成一条链。这条链值得完整记住，因为它是<strong>任何缺失数据策略的论证骨架</strong>：</p>
+<ol>
+<li><strong>缺失数据很重要</strong>，影响结果的效度、偏倚与解释。</li>
+<li><strong>应尽可能预防缺失</strong>。</li>
+<li><strong>正因为数据缺失，我们无法检验关于它们的假定</strong>。因此没有单一方法能完备处理，单一主分析不够。</li>
+<li><strong>需要敏感性分析</strong>来检验结果对主分析假定的稳健性。</li>
+<li><strong>方法应在方案中预先规定并给出科学论证</strong>。</li>
+<li><strong>大多数方法都有局限</strong>，指导文件对此有描述。</li>
+<li><strong>退出后的数据可能有帮助</strong>，但需置于具体背景中理解。</li>
+<li><strong>退出原因很重要</strong>，应仔细记录。</li>
+</ol>
+<p>第 3 条是整条链的枢纽。「无法检验」不是一个技术细节，而是<strong>整个监管立场的地基</strong>：既然假定不可验证，监管方就不能接受「我们假定 MAR，所以这样分析」这种单点论证，只能接受「我们假定 MAR，做了主分析，又用 δ 调整和 PMM 检验了结论的稳健性」这种<strong>组合论证</strong>。</p>
+<h3 id="ema-的可接受性准则">EMA 的可接受性准则</h3>
+<p>这一段是本章最重要的一段原文。EMA 用来判断一种缺失数据处理是否恰当的准则，不是「正确」，而是：</p>
+<blockquote>
+<p>处理缺失数据应当「<strong>在合理的假定下不太可能相当程度地偏向试验治疗</strong>」，并且其「<strong>置信区间不会低估……变异性</strong>」（EMA 指南, p. 3）</p>
+</blockquote>
+<p>原书对这个准则的评价很到位：<strong>即使研究团队对一项规划中试验可能出现的缺失模式尚不确定，这一准则仍可视为能够达到</strong>。</p>
+<p>这句话点出了 EMA 准则的高明之处。它没有要求你<strong>知道</strong>缺失机制，只要求你<strong>论证</strong>你的处理不会严重偏袒试验组。前者做不到（数据缺失就是不知道），后者可以做到（通过设计、通过敏感性分析）。</p>
+<p>把它拆成两个可检验的条件：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th>含义</th>
+  <th>怎么满足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>不严重偏向试验组</td>
+  <td>在合理假定下，偏倚方向不能系统性地有利于试验药</td>
+  <td>用对试验组不利的敏感性分析（δ 调整、PMM、临界点）</td>
+</tr>
+<tr>
+  <td>不低估变异性</td>
+  <td>置信区间不能因为填补而变得过窄</td>
+  <td>避免单一填补；用 MI 或直接似然；报告填补带来的额外不确定性</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二条常被忽略。单一填补（LOCF、BOCF）恰恰违反它——这正是第 3.4.2 节要讲的。</p>
+<h3 id="事后分析-允许-但有闸门">事后分析：允许，但有闸门</h3>
+<p>EMA 承认预先规定缺失数据分析是困难的，因此允许事后敏感性分析：</p>
+<blockquote>
+<p>「如果数据中发现出乎意料的缺失数据模式，就有必要在统计分析计划中预先定义的敏感性分析之外，进行一些事后敏感性分析」（EMA 指南, p. 7）</p>
+</blockquote>
+<p>但紧接着设了一道闸门：</p>
+<blockquote>
+<p>「<strong>预计这些事后分析不能用于挽救一项原本失败的研究。</strong>」</p>
+</blockquote>
+<p>这道闸门的含义是：事后分析可以用来<strong>检验稳健性</strong>，不能用来<strong>改变结论的方向</strong>。如果主分析失败了，事后找一个能让它成功的缺失数据假定，监管方不会接受。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这条闸门在实务中有一个灰色地带。假设主分析 p=0.06，事后换一个缺失假定后 p=0.04。这算「挽救」吗？严格按字面，是的——因为结论方向改变了。但如果你在 SAP 里预先写明了「若发现非单调缺失比例超过 X%，将追加事后分析」，那么这个事后分析就有了一定的事前合法性。<strong>关键不是分析本身是事前还是事后，而是决策规则是否事前。</strong> 这是第 4 章规划时要解决的问题。</p>
+</blockquote>
+<h3 id="表-3-1-两份文件意见一致的要点">表 3.1：两份文件意见一致的要点</h3>
+<p>原书用一张表把两份文件的<strong>措辞</strong>并排放置，目的是让你在写方案时可以直接引用。</p>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th>要点</th>
+  <th>NRC 报告</th>
+  <th>EMA 指南</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺失数据的重要性</td>
+  <td>「crucial … should have higher priority」（p. 114）</td>
+  <td>「critical」（p. 3）</td>
+</tr>
+<tr>
+  <td>预防缺失数据</td>
+  <td>「minimizing dropouts」（pp. 21–46）</td>
+  <td>「avoid … unobserved measurements」（p. 6）</td>
+</tr>
+<tr>
+  <td>假定无法检验</td>
+  <td>「assumptions unverifiable」（p. 52）</td>
+  <td>「assumptions … cannot be verified」（p. 3）</td>
+</tr>
+<tr>
+  <td>没有普适方法</td>
+  <td>「no universal method」（p. 48）</td>
+  <td>「no single method will provide a … solution」（p. 8）</td>
+</tr>
+<tr>
+  <td>需要敏感性分析</td>
+  <td>「should (conduct) sensitivity analysis」（p. 49）</td>
+  <td>「sensitivity analyses should be presented」（p. 11）</td>
+</tr>
+<tr>
+  <td>预先规定缺失处理方法</td>
+  <td>「should be specified … in study protocols」（p. 110）</td>
+  <td>「essential to pre-specify methods」（p. 6）</td>
+</tr>
+<tr>
+  <td>预先规定敏感性分析</td>
+  <td>「prospective definition of sensitivity analyses」（p. 17）</td>
+  <td>「sensitivity analysis should be … in the protocol」（p. 12）</td>
+</tr>
+<tr>
+  <td>不能只用观测数据</td>
+  <td>「generally inappropriate」（p. 55）</td>
+  <td>「a consequence … may be a bias」（p. 5）</td>
+</tr>
+<tr>
+  <td>谨慎对待 MAR</td>
+  <td>「not … valid estimator of intention-to-treat effect」（p. 55）</td>
+  <td>「(provides) estimate (had) patients continued on treatment」（p. 10）</td>
+</tr>
+<tr>
+  <td>退出后数据帮助有限</td>
+  <td>「may be … uninformative」（p. 9）</td>
+  <td>「'retrieved dropout' information … put in context」（p. 6）</td>
+</tr>
+<tr>
+  <td>记录退出原因</td>
+  <td>「reasons for missing data must be documented」（p. 49）</td>
+  <td>「reasons for discontinuation should be given」（p. 7）</td>
+</tr>
+</tbody>
+</table></div>
+
+<p><small>表 3.1（原书印刷页 58）。英文引文逐字转录自原书；页码为各自文件内的页码。</small></p>
+<p>原书的评价是：<strong>尽管两份文件性质不同，它们在缺失数据许多关键问题上的措辞惊人地相似。</strong></p>
+<p>这张表的实用价值在于：写 SAP 时可以直接引用它来找出处。如果你要论证「为什么必须做敏感性分析」，查表找到 NRC p. 49 与 EMA p. 11，两句话都引上，比只引一份更有说服力。</p>
+<blockquote>
+<p><strong>核验说明</strong>：<code>code/chapter-03.R</code> 把表 3.1 的 11 条页码全部与文件长度做了核对——NRC 的引用都在 145 页之内，EMA 的都在 12 页之内，<strong>没有越界</strong>。但这只证明引用<strong>自洽</strong>，不能证明引文<strong>准确</strong>。两份原始文件都不在本书里，本教程无法核对原文措辞。读者若要引用，应回查原始文件。</p>
+</blockquote>
+<hr />
+<h2 id="3-4-监管方对四类方法的态度">3.4 监管方对四类方法的态度</h2>
+<p>原书 3.4 节按方法类别逐一评述。这是本章最有操作价值的部分，因为它直接告诉你「什么能用、什么要小心、什么需要额外论证」。</p>
+<h3 id="3-4-1-可用数据案例-available-cases">3.4.1 可用数据案例（available cases）</h3>
+<p><strong>两份文件都不赞成把它作为主分析。</strong></p>
+<p>NRC 的理由是统计的：删除不完整病例只有在 <strong>MCAR</strong> 下才能得出有效推断，并直接说「这一方法在监管情境下通常是不合适的」（p. 55）。</p>
+<p>EMA 的理由是<strong>代表性的</strong>：「如果患者被排除在分析之外，这可能影响治疗组之间的可比性……以及研究样本相对于目标总体的代表性（外部效度）」。</p>
+<p>原书把 EMA 的意思翻译得很到位：研究结论可能只适用于「有可能完成研究的那类受试者」，即人群中<strong>或许较为精英的一个亚组</strong>。</p>
+<p>这两条理由值得分开记：</p>
+<ul>
+<li>NRC 说的是<strong>内部效度</strong>（组间可比性被破坏）；</li>
+<li>EMA 说的是<strong>外部效度</strong>（结论推广不到目标人群）。</li>
+</ul>
+<p>在随机对照试验里，基线随机化保证了<strong>全部随机化者</strong>的组间可比；一旦只取完成者，随机化提供的保护就部分失效了——因为「是否完成」是治疗后事件，两组的发生率不同（第 1 讲 1.3 节讲过）。</p>
+<h3 id="3-4-2-单一填补-locf-bocf">3.4.2 单一填补（LOCF、BOCF）</h3>
+<p>这是全章最细的一段，也是 NRC 与 EMA <strong>措辞差异最大</strong>的一段。</p>
+<p><strong>两家的共识</strong>：单一填补会低估标准误。</p>
+<ul>
+<li>EMA：「因无视被填补值的不确定性，有使标准误向下偏倚之险」（p. 9）；</li>
+<li>NRC：「由于被填补的值被当作真值，统计精密度被夸大了」（p. 65）。</li>
+</ul>
+<p>这两句话说的是同一件事，但用了不同的词：「标准误向下偏倚」是统计语言，「精密度被夸大」是测量语言。后者对临床读者更友好——这也是 NRC 一贯的风格。</p>
+<p><strong>分歧</strong>：对 LOCF 的处置。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>NRC</th>
+  <th>EMA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>立场</td>
+  <td>只讲 LOCF 的<strong>坏处</strong></td>
+  <td>描述了 LOCF 的<strong>有限用途</strong></td>
+</tr>
+<tr>
+  <td>关键句</td>
+  <td>「LOCF 并不一定是保守的，例如，在受试者停止试验治疗后总体随时间表现更差的情形下，LOCF 是<strong>反保守</strong>的」（p. 66）</td>
+  <td>「在预期病情会改善的情况下……LOCF……<strong>可能是保守的</strong>……如果试验组患者倾向于更早退出」（p. 9）</td>
+</tr>
+<tr>
+  <td>结论</td>
+  <td>不要假定 LOCF 保守</td>
+  <td>若能证明 LOCF 保守，它仍可提供「疗效的有力证据」</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意 EMA 的措辞有一个重要限定：它说的是「<strong>如果</strong>能证明 LOCF 是保守的」。这不是给 LOCF 开绿灯，而是给「<strong>论证过的</strong> LOCF」开绿灯。而 NRC 的立场更接近：这个「证明」通常做不到，因为 LOCF 的方向取决于疾病轨迹与退出模式。</p>
+<p>原书还提到 EMA 对 BOCF 的态度：BOCF「或许适用于例如慢性疼痛试验」，作为「患者未能从治疗中获益」这一事实的<strong>定量表达</strong>。</p>
+<p>这句话很关键。它说明 BOCF 在疼痛领域的流行，不是因为它统计上更优，而是因为它<strong>编码了一个临床判断</strong>：退出 = 没获益。第 2 章 2.2.3 节的 DAAAP 案例正是这个逻辑。</p>
+<p><strong>最终结论</strong>（原书）：EMA <strong>并未排除</strong> LOCF 与 BOCF 的使用；NRC 则直接给出了反对 LOCF 的论据。</p>
+<h3 id="3-4-3-通常假定-mar-的方法-mmrm-mi-加权-gee">3.4.3 通常假定 MAR 的方法（MMRM、MI、加权 GEE）</h3>
+<p>两份文件对 MAR 的弱点都很直白。</p>
+<p>EMA 的表述是本章最值得背下来的一句：</p>
+<blockquote>
+<p>「MAR 假定（给出）的是对治疗效应的无偏估计，而这一效应本应是<strong>所有患者在整个研究期间持续接受治疗</strong>时所能观测到的」，因而「很可能<strong>高估</strong>实际中可能出现的治疗效应的大小」（p. 10）</p>
+</blockquote>
+<p>NRC 的说法等价但更技术：</p>
+<blockquote>
+<p>「任何依赖 MAR 的方法所估计的都是<strong>所有人都留在治疗条件下</strong>的均值。这通常无法为意向治疗（ITT）效应提供有效的估计量」（p. 55）</p>
+</blockquote>
+<p>这两句话说的是同一件事，但指向了不同的后果：EMA 说「高估疗效」（临床后果），NRC 说「不是 ITT 效应」（定义后果）。</p>
+<p><strong>这正好是第 1 讲 1.5 节的核心</strong>：MAR 下的估计目标是「若无人退出会怎样」，而不是「按随机分配的治疗策略会怎样」。前者在停药后症状反弹的疾病里会高估。</p>
+<h4 id="nrc-的一个技术提醒">NRC 的一个技术提醒</h4>
+<p>NRC 报告提醒：当响应的均值对解释变量<strong>非线性</strong>时（例如二分类结局用 logistic 回归），方案或 SAP 必须明确所要估计的是<strong>受试者间（群体平均）</strong>还是<strong>受试者内（受试者特异）</strong>的治疗效应。</p>
+<p>原书补了一句关键的：对某些变量（如正态分布）两者相同，对另一些（如二分类）则可能不同。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这是条件优势比与边际优势比的区别。在 logistic 模型里，加入随机效应后，固定效应的系数会向 0 收缩（因为它是条件于随机效应的），而边际效应是它的某种平均。在缺失数据的语境下，这个区别会被放大：因为<strong>缺失本身与随机效应相关</strong>时，条件模型与边际模型对缺失的处理不同。E9(R1) 之后，这个问题被归入「估计目标的汇总方式」——你要说清楚估的是人群平均还是个体条件。原书没有用这个语言，但它指出的问题是同一个。</p>
+</blockquote>
+<h4 id="对-mar-方法的谨慎">对 MAR 方法的谨慎</h4>
+<p>原书还提到 EMA 对<strong>数据挖掘</strong>的警惕：在建立 MMRM、MI、加权 GEE 模型时，必须<strong>预先规定模型</strong>；对 MI 还要<strong>预先规定随机种子</strong>。</p>
+<p>随机种子这一条听起来琐碎，其实很重要：MI 的结果随种子略有波动，如果换种子直到结果显著，就是数据挖掘。预先规定种子堵住了这条路。</p>
+<p>NRC 则从另一个角度提醒：MMRM 依赖参数模型的正确性，其方差-协方差矩阵的估计可能涉及难以验证的假定（如正态性）。这一点同样适用于 MI。</p>
+<h4 id="mar-最终被允许了吗">MAR 最终被允许了吗？</h4>
+<p>这是本章最微妙的一处。</p>
+<p>NRC 明确说：「在许多情况下，主要假定可以是随机缺失（MAR）」（p. 49）。</p>
+<p>EMA <strong>没有</strong>作这种明确让步。但原书指出：EMA 的准则（「不太可能相当程度地偏向试验治疗」）<strong>或许允许</strong>为主要分析采用 MAR 提供正当性——在某些情况下，甚至可能在大多数情况下。</p>
+<p><strong>但有一个前提</strong>：任何 MAR 分析都必须辅以敏感性分析，检验结果对 MAR 假定的稳健性。</p>
+<p>NRC 的第 11 条建议说得更直接：「尤其应当谨慎使用随机效应模型，并清晰陈述和论证其全部假定」（p. 77）。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这一段是本章对实务最重要的结论。它说明：<strong>MAR 不是「被批准的默认」，而是「可以被论证的选择」</strong>。两者的区别在于你要不要写论证。如果你的 SAP 里只写「采用 MMRM，基于 MAR 假定」，那是不完整的；完整的写法是「采用 MMRM，基于 MAR 假定，理由如下（列举本试验中 MAR 近似成立的依据），并以 δ 调整与 PMM 作为敏感性分析（见 7.x 节）」。</p>
+</blockquote>
+<h3 id="3-4-4-mnar-假定下的方法-pmm-sem-共享参数模型">3.4.4 MNAR 假定下的方法（PMM、SEM、共享参数模型）</h3>
+<p>原书对这三类方法给出了非技术性概述（技术细节留到第 7 章及其附录）。核心问题是：<strong>哪一种最适合监管用途？</strong></p>
+<p><strong>模式混合模型（PMM）</strong></p>
+<p>PMM 允许<strong>不同的缺失模式有不同的假定</strong>。模式的划分通常由治疗组与退出时间决定，但也可以由<strong>退出原因</strong>或其他临床上合理的方式决定。</p>
+<p>原书给的例子很好：</p>
+<blockquote>
+<p>因<strong>缺乏疗效</strong>而早期退出的受试者，可以假定其随时间不断恶化，直至方案规定的研究结束（<strong>即便其此前的疗效并不支持这一点</strong>）；而因<strong>管理性原因</strong>退出的受试者，则可假定符合 MAR。</p>
+</blockquote>
+<p>这个例子的关键在于「即便其此前的疗效并不支持这一点」——PMM 允许你施加一个<strong>与观测数据相悖</strong>的假定。这正是它能覆盖 MNAR 的原因，也是它必须被论证的原因。</p>
+<p>EMA 认可这种混合假定：「对不同原因导致缺失的数据采用不同方式处理，或许是合适的」（p. 11）。</p>
+<p>NRC 的理由更技术：PMM「明确地将观测数据的分布同缺失数据在给定观测数据条件下的预测分布区分开来」，而且「就缺失观测值如何被填补而言，这些模型是透明的，因为模式内的模型直接规定了预测分布」（p. 74）。</p>
+<p><strong>选择模型（SEM）</strong></p>
+<p>SEM 对「完整」数据（观测 + 缺失）假定<strong>单一分布</strong>，并与缺失指示变量联合建模。</p>
+<p>NRC 承认 SEM 的吸引力：「假设观测个案与缺失个案上的合并分布……服从单一分布，似乎是很自然的」（p. 74）。</p>
+<p>但紧接着是致命的批评：SEM 中用来刻画「缺失对未观测值的依赖」的那个参数，<strong>没有任何信息可以估计它</strong>。模型之所以能拟合，仅仅「因为对完整数据的分布施加了参数和结构上的假定」。而「这一参数模型所依据的任何假定都无法从观测数据中加以检验」。</p>
+<p>原书引了 Carpenter and Kenward (2007, p. 120) 的一句话，是全章最精炼的表述：</p>
+<blockquote>
+<p>「响应与未见数据之间的关系，只能在<strong>无法检验的建模与分布假定</strong>下加以估计。」</p>
+</blockquote>
+<p>半参数 SEM 可能更稳健，但原书指出两个实际问题：<strong>实现困难，且没有现成可用的软件</strong>；而且仍然难以用临床医生或患者能理解的语言解释结果。</p>
+<p><strong>共享参数模型</strong></p>
+<p>通过一个同时影响缺失与结局的<strong>潜变量</strong>来建模。可以通过改变这个变量来生成敏感性分析。</p>
+<p>NRC 的评价：「尽管这些模型对复杂数据结构可能极为有用，但由于将模型拟合到数据需要<strong>层层假定</strong>，在监管环境下必须<strong>格外谨慎</strong>地使用」（p. 76）。</p>
+<p><strong>三者的排序</strong></p>
+<p>原书的结论只有一句：</p>
+<blockquote>
+<p>鉴于报告（p. 103）中概述的这三种途径的全部优缺点，<strong>PMM 似乎最适于透明的解释</strong>。</p>
+</blockquote>
+<p>注意这个排序的<strong>理由不是统计性质</strong>。从统计上看，SEM 的「完整数据单一分布」假设甚至更自然。PMM 胜出的原因是<strong>可解释性</strong>——它能用临床医生听得懂的话说清楚「我们假定了什么」。</p>
+<p>这正是 NRC 第 9 条建议的要求：「假定（应当）以临床医生能够理解的方式陈述」（p. 76）。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个排序在今天的实践中依然成立，但需要补一句。PMM 的可解释性优势，在 E9(R1) 的框架下变成了<strong>估计目标的一致性</strong>优势：PMM 直接规定「某类退出者的结局如何取值」，这与「伴发事件发生后变量取什么值」是同一个问题。SEM 则从缺失机制出发，绕了一圈才回到估计目标。所以在 E9(R1) 之后，PMM 的优势不只是「好解释」，而是「直接对应估计目标」。参照基准填补（RDO/J2R/CR）就是 PMM 的一个特例，如今是主流做法。</p>
+</blockquote>
+<h3 id="3-4-5-一个补充-应答者分析">3.4.5 一个补充：应答者分析</h3>
+<p>原书在 3.4 节末尾补了一段关于<strong>应答者分析</strong>（responder analysis）的说明，容易被跳过，但很实用。</p>
+<p>做法：把连续型终点转成成功/失败，<strong>终点值缺失者计为失败</strong>。</p>
+<p>原书指出的关键条件：要使这种分析<strong>具有潜在的保守性</strong>，必须<strong>预期试验组中有更高比例的缺失</strong>。</p>
+<p>原因很简单：如果试验组缺失更多，那么被判为失败的人也更多，结果对试验组更不利。反过来，如果对照组缺失更多（如躁狂数据集），应答者分析就<strong>偏袒试验组</strong>。</p>
+<p>EMA 把它列为一种可能的支持性或敏感性分析，特别适用于「缺失数据极为严重，以致任何填补或建模策略都难以视为可靠」的情形。</p>
+<p>NRC <strong>没有</strong>评价应答者分析——这是一个值得注意的空白。</p>
+<hr />
+<h2 id="3-5-怎么为缺失数据做规划-nrc-的六条原则">3.5 怎么为缺失数据做规划：NRC 的六条原则</h2>
+<p>原书 3.5 节引了 NRC 报告给出的六条原则（pp. 48–49）。这六条是第 4 章的直接前身：</p>
+<ol>
+<li><strong>检查响应，以确定缺失情况的性质及其含义</strong>。<ul>
+<li>原书的例子：受试者死亡后 CD4 计数缺失，需要特定方法，<strong>不能轻易用 MAR 处理</strong>。</li>
+</ul>
+</li>
+<li><strong>定义一个对缺失数据尽可能稳健的估计目标</strong>。<ul>
+<li>原书在这里加了一句很坦率的评论：NRC 提出了若干这样的估计目标，但「很难设想临床医生、患者或监管方会轻易接受其中任何一种」，除非研究目标十分有限。</li>
+</ul>
+</li>
+<li><strong>记录缺失数据的原因</strong>。</li>
+<li><strong>确定一组对临床医生而言透明且易于理解的主要假定</strong>。</li>
+<li><strong>进行一项在这些假定下有效的分析</strong>。</li>
+<li><strong>开展敏感性分析，捕捉对主要假定的偏离</strong>。</li>
+</ol>
+<p>第 2 条的那句评论值得停一下。它说明：<strong>NRC 自己也知道，纯粹为了「抗缺失」而设计的估计目标，在临床上往往不可接受</strong>。这是 E9(R1) 后来要解决的问题——不是把估计目标改成「抗缺失」，而是把缺失处理纳入估计目标的定义之中。</p>
+<h3 id="ema-的规划输入">EMA 的规划输入</h3>
+<p>EMA 强调<strong>预先规定</strong>（原书指出 NRC 只是提到需要，而 EMA 通篇强调）。它建议用既往研究的数据来界定假定，并给出三个需要评估的因素（p. 8）：</p>
+<ul>
+<li>各治疗组中患者退出的<strong>可能比例和时间</strong>；</li>
+<li>各治疗组之间<strong>退出原因的可能差异</strong>；</li>
+<li>主要响应<strong>随时间的可能轨迹</strong>。</li>
+</ul>
+<p>这三个因素正好对应第 2 章表 2.1（比例与原因）与第 1 讲的疾病轨迹讨论。<strong>监管方要你回答的，就是第 2 章教你怎么收集的那些信息。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>：这三个因素也是判断「该用哪种敏感性分析」的入口。</p>
+<ul>
+<li>如果两组退出<strong>比例</strong>差异大 → 偏倚可能大，需要较强的敏感性分析；</li>
+<li>如果退出<strong>原因</strong>在两组间不同（如试验组多因 AE、对照组多因无效）→ 偏倚方向可预测，可以用定向的 δ；</li>
+<li>如果<strong>轨迹</strong>是改善型 → MAR 可能高估，δ 应往「更差」的方向调。</li>
+</ul>
+<p>这三条合起来，就是第 7 章 δ 调整的论证基础。</p>
+</blockquote>
+<hr />
+<h2 id="3-6-两份文件在侧重点上的差异">3.6 两份文件在侧重点上的差异</h2>
+<p>原书 3.6 节用一张表（表 3.2）列出七处差异，并强调：<strong>即使在这些方面，两份文件之间也几乎没有真正的冲突。</strong></p>
+<h3 id="3-6-1-保守-这个词">3.6.1 「保守」这个词</h3>
+<p>这是最值得学的一处措辞差异。</p>
+<p>NRC 带着<strong>学者的偏好</strong>，倾向用更技术性的表述——「以最小化偏倚为目标的方法」，而不是泛泛的「保守」。</p>
+<p>EMA 频繁使用「保守」，但<strong>频繁加以限定</strong>，把它界定为「不太可能偏向试验治疗」。</p>
+<p>原书的评价：这种限定含义使 EMA 在「最小化估计量偏倚」的建议上与 NRC <strong>相当接近</strong>。</p>
+<p>换句话说：<strong>两家的实质立场一致，只是用词不同</strong>。NRC 嫌「保守」太含糊，EMA 用「不太可能偏向试验治疗」把它精确化了。</p>
+<h3 id="3-6-2-locf-这一节的核心">3.6.2 LOCF：这一节的核心</h3>
+<p>原书对 LOCF 的差异说得很清楚：</p>
+<ul>
+<li>两家<strong>都同意</strong>单一填补有低估方差的风险；</li>
+<li>NRC <strong>只讲</strong> LOCF 作为估计量的不利一面，并着重指出关于其「保守性」的<strong>重要且广为流传的误解</strong>（pp. 65–66）；</li>
+<li>EMA <strong>描述了 LOCF 有限的潜在用途</strong>。</li>
+</ul>
+<p><strong>这两句话矛盾吗？</strong> 不矛盾。它们描述的是同一个二维空间里的不同格子。</p>
+<h4 id="把-保守性-做成一张方向盘">把「保守性」做成一张方向盘</h4>
+<p>原书用文字描述了这个逻辑，我把它形式化成一张表（教学补充，原书没有这张表）：</p>
+<p>设疾病轨迹为「恶化」或「改善」，退出更多的那一组为「试验组」或「对照组」。LOCF 把末次观测冻结到终点，所以：</p>
+<ul>
+<li>若疾病<strong>恶化</strong>，未观测的真实值比冻结值<strong>更差</strong> → 该组被<strong>高估</strong>；</li>
+<li>若疾病<strong>改善</strong>，未观测的真实值比冻结值<strong>更好</strong> → 该组被<strong>低估</strong>。</li>
+</ul>
+<p>偏倚量随该组的退出比例放大，所以<strong>退出更多的组承受更大的同向偏倚</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>疾病轨迹</th>
+  <th>谁退出更多</th>
+  <th>该组被</th>
+  <th>对试验组</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>恶化</td>
+  <td>试验组</td>
+  <td>高估</td>
+  <td>有利</td>
+  <td><strong>反保守</strong></td>
+</tr>
+<tr>
+  <td>改善</td>
+  <td>试验组</td>
+  <td>低估</td>
+  <td>不利</td>
+  <td><strong>保守</strong></td>
+</tr>
+<tr>
+  <td>恶化</td>
+  <td>对照组</td>
+  <td>高估</td>
+  <td>不利</td>
+  <td><strong>保守</strong></td>
+</tr>
+<tr>
+  <td>改善</td>
+  <td>对照组</td>
+  <td>低估</td>
+  <td>有利</td>
+  <td><strong>反保守</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>现在对照原书的两句话：</p>
+<ul>
+<li><strong>NRC（p. 66）</strong>：「LOCF 是反保守的，当停止试验治疗的受试者总体随时间表现更差」——对应<strong>第 1 行</strong>：恶化 + 试验组退出更多 → 高估 → 反保守。注意 NRC 这句话<strong>没有</strong>写明「谁退出更多」，它成立的前提是退出者主要来自试验组——这是多数试验的常见情形，但不是必然。</li>
+<li><strong>EMA（p. 9）</strong>：「LOCF 可能是保守的，当病情随时间改善、且试验组倾向更早退出」——对应<strong>第 2 行</strong>：改善 + 试验组退出更多 → 低估 → 保守。EMA 把「试验组更早退出」写进了条件，NRC 没有写这一条。</li>
+</ul>
+<p><strong>两句话说的是不同的格子。</strong> 原书说「两份文件之间几乎没有真正的冲突」，指的就是这个：不是一方对、一方错，而是各自描述了适用条件不同的情形。</p>
+<blockquote>
+<p><strong>教学补充</strong>：方向盘的第二维（「谁退出更多」）是我加上去的，原书的两句引文只显式提到其中一维。加这一维的理由是：如果只看疾病轨迹，就无法解释为什么同一个 LOCF 在有些试验里被认为保守、在另一些里被认为反保守。<strong>方向由两维共同决定</strong>，缺一维就推不出结论。</p>
+</blockquote>
+<blockquote>
+<p><strong>核验说明</strong>：<code>code/chapter-03.R</code> 第 3 节实际运行了这张表的四种组合（R 4.6.0，base R），输出与上表一致。这张表本身是<strong>教学补充</strong>——原书用文字描述了同样的逻辑，但没有列成表。教程把它列出来，是为了让「保守性」这个含糊的词变得可判定。</p>
+</blockquote>
+<h4 id="bocf-方向相同-幅度更大">BOCF：方向相同，幅度更大</h4>
+<p>用同一个框架看 BOCF。它把所有退出者回填到<strong>基线值</strong>，不论退出时间。</p>
+<p>一个容易犯的错是以为「BOCF 的方向只由疾病轨迹决定」。<strong>不是。</strong> 被回填的仍然是「退出更多的那个组」，所以方向仍然取决于<strong>轨迹 × 谁退出更多</strong>——和 LOCF 完全一样，四格表原样适用。</p>
+<p>真正的区别在<strong>幅度</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>疾病轨迹</th>
+  <th>真实终点</th>
+  <th>LOCF 回填值</th>
+  <th>BOCF 回填值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>恶化（评分升高 = 变差）</td>
+  <td>最差</td>
+  <td>末次观测（居中）</td>
+  <td>基线（最好）</td>
+</tr>
+<tr>
+  <td>改善（评分降低 = 变好）</td>
+  <td>最好</td>
+  <td>末次观测（居中）</td>
+  <td>基线（最差）</td>
+</tr>
+</tbody>
+</table></div>
+<p>恶化型：基线 &gt; 末次观测 &gt; 真实终点，所以 BOCF 的高估<strong>比 LOCF 更大</strong>。
+改善型：基线 &lt; 末次观测 &lt; 真实终点，所以 BOCF 的低估<strong>比 LOCF 更大</strong>。</p>
+<p>换句话说，<strong>BOCF 是 LOCF 的极端版本</strong>：它把「冻结在退出时刻」换成「冻结在基线」，偏倚方向不变，偏倚量按退出时间拉满。</p>
+<p>这解释了 DAAAP 的选择：疼痛试验通常是<strong>改善型</strong>，而试验组往往退出更多（不耐受），所以 BOCF 在这个组合里是保守的——<strong>但保守来自组合，不来自方法本身</strong>。若对照组退出更多，BOCF 同样会偏袒试验组。</p>
+<p>原书引用 EMA 的原话，点出了 BOCF 在疼痛领域的另一层理由：它可作为「患者未能从治疗中获益」这一事实的<strong>定量表达</strong>。这是一个<strong>临床判断</strong>，不只是统计处理——BOCF 把「退出」直接编码为「没有获益」，这正是临床医生会做的解读。原书也提到，当存在大量<strong>治疗无关</strong>退出时，BOCF 会系统性地低估疗效——因为那些退出者本来会改善，却被按在基线。</p>
+<h3 id="3-6-3-事后分析">3.6.3 事后分析</h3>
+<p>与 LOCF 一样，NRC 只描述事后分析的<strong>弊端</strong>；EMA 则<strong>允许</strong>在研究报告中为事后敏感性分析留出位置。</p>
+<p>原书认为这与 EMA 的总体认识一致：<strong>对缺失数据的完美规划并非总能做到</strong>。</p>
+<h3 id="3-6-4-非单调缺失-唯一真正的分歧">3.6.4 非单调缺失：唯一真正的分歧</h3>
+<p>原书明确指出：这「似乎是 NRC 报告与欧盟文件之间<strong>真正存在分歧的唯一一条</strong>」。</p>
+<ul>
+<li><strong>EMA</strong>：只顺带提及间断缺失，并暗示（p. 7）它<strong>不如</strong>因过早退出造成的缺失（即单调缺失）那样重要。</li>
+<li><strong>NRC</strong>：了解 Robins and Gill (1997) 引发的争议。原书对这个论证的概括是：<strong>间断缺失只有在「其缺失不依赖于前一次观测的缺失」时才满足 MAR</strong>，而 Robins 与 Gill 认为这个假定不可信。</li>
+</ul>
+<p>NRC 报告的原话是：对如何处理非单调缺失的不确定性「令委员会成员担忧：非单调退出可能需要更专门的方法来对缺失数据机制建模，并处理对 MAR 的偏离」。</p>
+<p><strong>但原书给了一个务实的下台阶</strong>：实践中，临床试验里非单调数据的数量通常不大，因此监管方在语气上的这一分歧<strong>未必会给未来开发计划的实施造成困难</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个分歧在 E9(R1) 之后变得更重要了。原因：非单调缺失常常对应<strong>伴发事件</strong>（例如中间漏访是因为开始用补救药），而 E9(R1) 要求对伴发事件给出明确策略。所以「非单调缺失不重要」这个判断，在估计目标框架下需要重新审视——不是因为它数量大，而是因为它可能携带关于伴发事件的信息。</p>
+</blockquote>
+<h3 id="3-6-5-假定应易于解释">3.6.5 假定应易于解释</h3>
+<p>NRC 强调：缺失数据的假定应能被<strong>非统计专业人士、尤其是临床医生</strong>理解。</p>
+<p>原书指出：<strong>这一准则不在 EMA 指南的涵盖之列</strong>，但在规划研究、尤其在选择敏感性分析时值得牢记。</p>
+<p>上文已见到，NRC 把这条准则应用于 SEM 与 PMM，并因此对 PMM 给出更有利的评价。</p>
+<h3 id="3-6-6-研究报告">3.6.6 研究报告</h3>
+<p>EMA 描述了它期望在最终研究报告中见到的内容，尤其建议对缺失值的<strong>数量、时间、模式、原因及可能影响</strong>作「批判性讨论」（p. 3）。</p>
+<p>NRC 则指出「尚需对与治疗退出和缺失数据更为普遍地相关的因素进行系统调查」，建议更好的标准化报告，并讨论了「如何判定试验结果是否推翻原假设」——但<strong>没有</strong>就单项研究报告的内容给出详细建议。</p>
+<h3 id="3-6-7-培训">3.6.7 培训</h3>
+<p>NRC 第 17 条建议：分析人员——<strong>无论在业界还是在 FDA</strong>——都应开展「持续培训……以跟上缺失数据分析的最新技术」，并建议 FDA 的<strong>临床审评人员</strong>也应接受培训。</p>
+<p>EMA <strong>未提及</strong>培训。</p>
+<h3 id="表-3-2-差异一览">表 3.2：差异一览</h3>
+<div class="table-wrap"><table class="compact">
+<thead>
+<tr>
+  <th>差异点</th>
+  <th>NRC 报告</th>
+  <th>EMA 指南</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>保守方法</td>
+  <td>「对保守方法的需要在……指导文件中被过度强调」（p. 19）</td>
+  <td>「重要的是……该方法可被视为『保守』」（p. 4）</td>
+</tr>
+<tr>
+  <td>LOCF</td>
+  <td>「LOCF 是反保守的……当受试者随时间表现更差」（p. 66）</td>
+  <td>「LOCF……可能是保守的……当病情随时间改善」（p. 9）</td>
+</tr>
+<tr>
+  <td>事后分析</td>
+  <td>「次要分析与敏感性分析……当然比事后探索性分析更有价值」（p. 17）</td>
+  <td>「若发现出乎意料的缺失模式，有必要进行一些事后敏感性分析」（p. 7）</td>
+</tr>
+<tr>
+  <td>非单调/间断缺失</td>
+  <td>「非单调退出可能需要比简单 MAR 方法更专门的方法」（p. 103）</td>
+  <td>「（MAR）可能导致有偏结果，尤其当数据因退出而缺失时（而非中间访视缺失）」（p. 10）</td>
+</tr>
+<tr>
+  <td>假定应被临床医生理解</td>
+  <td>「假定（应）以临床医生能理解的方式陈述」（p. 76）</td>
+  <td>文件中未提及</td>
+</tr>
+<tr>
+  <td>研究报告</td>
+  <td>「敏感性分析应成为主要报告的一部分」（p. 106）；「更标准化的缺失数据记录」（p. 112）</td>
+  <td>第 5.3 节（p. 7）描述了最终研究报告所需的条目</td>
+</tr>
+<tr>
+  <td>培训</td>
+  <td>「（FDA）与……申办临床试验的公司应开展缺失数据分析的持续培训」（p. 113）</td>
+  <td>文件中未提及</td>
+</tr>
+</tbody>
+</table></div>
+
+<p><small>表 3.2（原书印刷页 64）。英文引文逐字转录自原书；页码为各自文件内的页码。</small></p>
+<blockquote>
+<p><strong>核验说明</strong>：<code>code/chapter-03.R</code> 核对了表 3.2 的 7 条页码，全部落在文件长度之内（NRC 145 页、EMA 12 页），无越界。同样地，这只证明引用自洽，不证明引文准确。</p>
+</blockquote>
+<hr />
+<h2 id="3-7-nrc-报告里的两个技术要点">3.7 NRC 报告里的两个技术要点</h2>
+<h3 id="3-7-1-事件发生时间分析">3.7.1 事件发生时间分析</h3>
+<p>NRC 指出：存在缺失数据时，理想的统计模型应区分<strong>行政删失</strong>（因受试者到达计划结束时间）与<strong>信息性删失</strong>。关键文献是 Scharfstein and Robins (2002)。</p>
+<p>但原书诚实地补了两句：这篇论文<strong>相当复杂</strong>，而且他们的方法<strong>目前没有公开可用的实现</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这条限制到今天仍然部分成立。事件发生时间数据的信息性删失，在实务中通常不是用 Scharfstein–Robins 的完整方法处理，而是用<strong>敏感性分析</strong>（例如把删失者按不同假设计为事件或继续随访）来考察。第 3.8.1 节的 CHMP 抗肿瘤指南给的就是这个思路。</p>
+</blockquote>
+<h3 id="3-7-2-转折点-tipping-point-敏感性分析">3.7.2 转折点（tipping point）敏感性分析</h3>
+<p>这一节是第 7 章的前奏，值得完整理解。</p>
+<p>原书注意到：NRC 报告中论及敏感性分析的那一章里，<strong>所有</strong>建议的敏感性分析都采用同一个形式——把某个量 Δ 加到某个参数上，使结果<strong>对试验治疗更不利</strong>。</p>
+<p>NRC 的原话：</p>
+<blockquote>
+<p>「可以对 δ 的每一个被认为合理的取值生成 m（治疗效应）的一个估计……δ = 0（可能对应于）MAR……考察在包含 δ = 0 的一组或一个范围内的 δ 取值上关于 m 的推断，就能概括偏离 MAR 对推断的影响」（p. 89）</p>
+</blockquote>
+<p>这种做法有时被称为「转折点」检验。FDA 的 Yan et al. (2009) 给出了最清晰的定义：</p>
+<blockquote>
+<p>「转折点是<strong>会导致研究结论改变</strong>的结局。可以把这类结局告知临床审评者，由他们判断其是否<strong>不利到不合情理的程度</strong>。该分析有助于临床审评者对研究中治疗效应作出判断。」</p>
+</blockquote>
+<p>这句话把转折点分析的性质说透了：它<strong>不是</strong>在估计真实偏倚，而是在问「要多大的偏倚，结论才会翻转」，然后把这个问题<strong>交给临床审评者判断这个偏倚是否可信</strong>。</p>
+<h4 id="转折点与-ema-准则的关系">转折点与 EMA 准则的关系</h4>
+<p>把两者放在一起看，会发现它们是一枚硬币的两面：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>EMA 准则</th>
+  <th>转折点分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>形式</td>
+  <td>「不太可能相当程度地偏向试验治疗」</td>
+  <td>「δ 要多大，结论才翻转」</td>
+</tr>
+<tr>
+  <td>需要的输入</td>
+  <td>对偏倚方向的论证</td>
+  <td>一个 δ 的合理范围</td>
+</tr>
+<tr>
+  <td>输出</td>
+  <td>是/否可接受</td>
+  <td>一个临界值 δ*</td>
+</tr>
+<tr>
+  <td>谁判断</td>
+  <td>申办方论证，监管方审阅</td>
+  <td>监管方判断 δ* 是否「不合情理」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>转折点分析是 EMA 准则的一种可操作实现。</strong> 你把 δ* 算出来，等于把「不太可能严重偏向」这个定性判断，转换成了「需要 δ &gt; δ* 才会翻转」这个定量陈述，然后由监管方判断 δ* 是否落在合理范围内。</p>
+<blockquote>
+<p><strong>核验说明</strong>：<code>code/chapter-03.R</code> 第 4 节用四个教学构造的情形演示了这个计算（R 4.6.0，base R）。δ* 定义为「使 95% CI 上界刚好触及 0 的不利偏移量」：</p>
+<div class="table-wrap"><table><thead><tr><th>情形</th><th>估计</th><th>95% CI</th><th>δ*</th></tr></thead><tbody><tr><td>强效应、窄 CI</td><td>−4.00</td><td>−5.57 至 −2.43</td><td><strong>2.43</strong></td></tr><tr><td>强效应、宽 CI</td><td>−4.00</td><td>−7.53 至 −0.47</td><td><strong>0.47</strong></td></tr><tr><td>弱效应、窄 CI</td><td>−1.20</td><td>−2.18 至 −0.22</td><td><strong>0.22</strong></td></tr><tr><td>弱效应、宽 CI</td><td>−1.20</td><td>−3.55 至 1.15</td><td><strong>−1.15</strong></td></tr></tbody></table></div>
+<p>最后一行 δ* 为负，意思是<strong>即使不作任何不利调整，CI 已经跨过 0</strong>——该情形本来就不显著。这不是计算错误，而是提醒：转折点分析只对<strong>已经显著</strong>的结果有意义。</p>
+<p>这四个情形是<strong>教学构造</strong>，不是任何真实试验的数据。它们要说明的是：δ* 同时受效应大小与精度影响——「强效应、宽 CI」的 δ* 只有 0.47，比「强效应、窄 CI」的 2.43 脆弱得多。</p>
+</blockquote>
+<hr />
+<h2 id="3-8-其他提到缺失数据的指导文件">3.8 其他提到缺失数据的指导文件</h2>
+<p>原书 3.8 节简要介绍了三份文件，都不是缺失数据的专门文件，但都有相关条款。</p>
+<h3 id="3-8-1-chmp-抗肿瘤指南-生存分析中的缺失">3.8.1 CHMP 抗肿瘤指南：生存分析中的缺失</h3>
+<p>CHMP 2008 年的抗肿瘤药品评价指南，对生存分析中的缺失数据给出了建议。其推理与 2010 年的两份文件一致：</p>
+<ul>
+<li>「对于这一问题，不存在对所有抗肿瘤研究都最优的处理方式」（附录 p. 2）→ 因此任何主分析都应辅以敏感性分析；</li>
+<li>「应为……所有随机化患者收集结局数据」→ 因此通常不能接受只纳入可用数据案例；</li>
+<li>对生存数据，应<strong>预先界定并论证删失规则</strong>。</li>
+</ul>
+<p>最后一条给了一个具体例子：删失规则可以「在（无进展生存或无病生存）分析中，把经裁定的进展或复发之前发生的<strong>退出或治疗变更计为事件</strong>」。</p>
+<p>这个例子很重要，因为它是<strong>把伴发事件纳入终点定义</strong>的典型做法——正是 E9(R1) 后来称为「复合策略」的东西。原书写作时没有这个词，但逻辑是同一个。</p>
+<p>关于敏感性分析，附录只说它们「应当足以证明试验结果是稳健的，并将取决于临床情境和所观测到的试验数据的性质（例如患者退出的模式）」。这句话很宽松，没有给出具体标准。</p>
+<h3 id="3-8-2-ohrp-关于研究被中止的指导">3.8.2 OHRP 关于研究被中止的指导</h3>
+<p>美国 DHHS 下属的人体研究保护办公室（OHRP）2008 年发布了一份草案，针对由 OHRP 资助或支持的研究。它涵盖的是<strong>基本事项</strong>：确保中止的原因有书面记录，并允许在最终研究报告中使用已被中止的受试者的数据。</p>
+<p>这份文件的性质是<strong>研究保护</strong>，不是统计。它关心的是「数据不能因为受试者退出就丢掉」，而不是「丢掉之后怎么分析」。</p>
+<h3 id="3-8-3-fda-关于数据保留的指导">3.8.3 FDA 关于数据保留的指导</h3>
+<p>FDA 2008 年的《受试者退出 FDA 监管的临床试验时的数据保留》，目标与 OHRP 相同：确保保留已退出受试者的数据。</p>
+<p>它还规定：<strong>若受试者本人给予许可，可在其退出后继续收集数据</strong>（p. 6）。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这份文件与第 2 章附录 2.A 的方案文本直接相关。方案里写「尽一切努力保留受试者」，在美国的监管语境下有这份文件支撑：保留数据不仅是统计需要，也是监管要求。而且它明确了「退出后继续收集数据」需要<strong>受试者许可</strong>——这是伦理边界，也是实操中常被忽略的一步。</p>
+</blockquote>
+<hr />
+<h2 id="3-9-实践中又如何">3.9 实践中又如何？</h2>
+<p>这一节是本章最诚实、也最有用的一节。原书用几个<strong>零散实例</strong>（原书自己称 anecdotal evidence）说明：监管实践与监管文本之间存在差距。</p>
+<h3 id="四个实例">四个实例</h3>
+<ol>
+<li><p><strong>一些监管者仍然推荐或认可 LOCF</strong>，即便对症状随时间加重的疾病也是如此。原书说他们见过某个监管者认可把 LOCF 作为<strong>帕金森病</strong>的主分析方法——而帕金森病的症状确实随时间加重。</p>
+<p>这句话的分量要结合第 3.6.2 节的方向盘来读：帕金森病是<strong>恶化型</strong>，如果试验组退出更多，LOCF 就是<strong>反保守</strong>的。监管者认可它，说明文本与实践之间有落差。</p>
+</li>
+<li><p><strong>BOCF 被一些监管者视为正当甚至必需</strong>，作为对无法耐受的治疗的一种「惩罚」，尤其在疼痛研究中。</p>
+<p>这与第 2 章 2.2.3 节的 DAAAP 案例一致。</p>
+</li>
+<li><p><strong>在欧盟监管机构的一次出访中，五次会面有三次提出了单一填补可能不足的问题</strong>。原书补了一个耐人寻味的细节：<strong>提出这个问题的三个团队，其监管者中都有一位统计师。</strong></p>
+<p>这个细节说明：监管方内部的统计能力，直接影响了他们会不会追问缺失数据。这不是讽刺，而是一个现实约束——你在审评中遇到什么样的追问，部分取决于审评团队里有没有统计师。</p>
+</li>
+<li><p><strong>2011 年 EFSPI 的缺失数据会议上，发言人意见分歧</strong>：一些遇到过<strong>要求 LOCF</strong> 的监管者，另一些遇到过<strong>引用新文件、不赞成单一填补</strong>的监管者。</p>
+</li>
+</ol>
+<h3 id="一个详细的案例-fda-批准对照基准填补">一个详细的案例：FDA 批准对照基准填补</h3>
+<p>这是本章最有信息量的一段，值得完整拆解。</p>
+<p><strong>背景</strong>：2011 年，FDA 在审评一份 SAP 时引用了 NRC 报告，并在讨论后<strong>批准</strong>了一项敏感性分析——采用 PMM 途径实现<strong>对照基准填补</strong>（control-based imputation），方法是 Ratitch and O'Kelly (2011) 与 Ratitch et al. (2013) 描述的。</p>
+<p><strong>方法</strong>：对照基准填补把试验组退出后的数据，建模得<strong>仿佛它们来自对照组</strong>。</p>
+<p><strong>监管要求</strong>：FDA 要求论证这种填补<strong>确实构成对主要结果的一次真正的、「保守」的压力测试</strong>。</p>
+<p><strong>怎么论证的</strong>：需要从<strong>历史数据</strong>中给出证据，表明从试验组早期退出的受试者，往往仍会持续拥有<strong>相对于对照组较为有利</strong>的症状；因此采用对照基准填补的情形，对试验组的有利程度<strong>低于</strong>临床实践中很可能出现的情形。</p>
+<p>这段论证的结构值得学：</p>
+<ol>
+<li>先说明<strong>真实世界</strong>里退出者的结局大概是什么样（用历史数据）；</li>
+<li>再说明<strong>填补假定</strong>给出的结局是什么样；</li>
+<li>比较两者，证明填补假定<strong>更不利</strong>；</li>
+<li>结论：这是一个保守的压力测试。</li>
+</ol>
+<p><strong>但 FDA 并不完全买账</strong>。原书引了肺与过敏药物咨询委员会会议简报文件（FDA, 2013），其中：</p>
+<ul>
+<li>细致指出了 MAR 与 LOCF 的缺陷（意料之中）；</li>
+<li><strong>但也批评了对照基准分析</strong>。</li>
+</ul>
+<p>批评的内容是：仍留在研究中的<strong>对照受试者本身就是一个「精英」群体</strong>，其症状可能好得不具代表性；因此对照基准假定<strong>并不像看上去那样保守</strong>，甚至可能保守得不够。</p>
+<p>这个批评很锋利。它说的是：对照基准填补假定「试验组退出者如果留下，会像对照组一样」——但对照组留下的人本身是经过选择的（能耐受、依从好），所以这个假定可能仍然偏乐观。</p>
+<p><strong>尽管有批评，结论仍是接受</strong>。简报文件的原话：</p>
+<blockquote>
+<p>「尽管如此，令人欣慰的是，申请人开展的 LOCF、MAR 与 CDC MI 分析（施加了各种缺失数据假定）的结果，在<strong>幅度与方向上都与主要分析（MMRM）一致</strong>。」</p>
+</blockquote>
+<p>原书的总结很精辟：<strong>即便敏感性分析的假定受到监管者批评，来自敏感性分析的证据仍可能被接受。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>：这个案例对实务的启示有三层。</p>
+<ol>
+<li><strong>一致性比单个分析的正确性更重要。</strong> 监管方接受的理由不是「CDC 假定正确」，而是「四种方法给出了一致的结论」。这是第 1 讲 1.7 节「压力测试」的监管版本。</li>
+<li><strong>批评假定不等于拒绝结论。</strong> 监管方可以一边说「你这个假定不够保守」，一边说「但结果一致，所以可以接受」。写 SAP 时不必追求一个完美无缺的敏感性分析，而应追求<strong>多个方向不同的分析给出一致的结论</strong>。</li>
+<li><strong>对照基准填补需要历史数据支撑。</strong> FDA 要求的不是「这个方法在文献里是保守的」，而是「<strong>在本适应症、本试验的历史数据里</strong>，这个方法对试验组更不利」。这意味着第 2 章讲的「量化既往试验的缺失」不只是预防工作，也是敏感性分析论证的素材。</li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="交互演示">交互演示</h2>
+<h3 id="演示-3-1-locf-保守性方向盘">演示 3.1　LOCF 保守性方向盘</h3>
+<p>第 3.6.2 节那张四格表，做成可操作的。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 3.1　LOCF 的偏倚方向：疾病轨迹 × 谁退出更多</p>
+    <p class="viz-sub">四格是「疾病轨迹 × 谁退出更多」的全部组合，颜色表示结论对试验组有利还是不利。用上方选择器切换组合，当前组合以粗边框标出。<b>教学构造</b>：逻辑来自原书 3.6.2 节，格子划分是教程补的。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="p1-traj">疾病轨迹</label>
+        <select id="p1-traj">
+          <option value="worsen">恶化（评分升高 = 变差）</option>
+          <option value="improve">改善（评分降低 = 变好）</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="p1-who">退出更多的一组</label>
+        <select id="p1-who">
+          <option value="exp">试验组</option>
+          <option value="ctl">对照组</option>
+        </select>
+      </div>
+    </div>
+    <div id="fig-locf"></div>
+    <div class="viz-readout prose" id="read-locf"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>反保守（有利于试验组）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>保守（不利于试验组）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-locf");
+    if (!host || !window.MD) return;
+    var trajEl = document.getElementById("p1-traj");
+    var whoEl = document.getElementById("p1-who");
+    var read = document.getElementById("read-locf");
+
+    function draw() {
+      var traj = trajEl.value, who = whoEl.value;
+      // 恶化：未观测值比冻结值更差 → 退出多的组被高估
+      // 改善：未观测值比冻结值更好 → 退出多的组被低估
+      var over = (traj === "worsen");       // 退出多的组被高估？
+      var favoursExp = over ? (who === "exp") : (who === "ctl");
+
+      var W = 620, H = 250, padL = 110, padT = 30;
+      var cellW = (W - padL - 20) / 2, cellH = (H - padT - 40) / 2;
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;max-width:620px">';
+      var cols = ["试验组退出更多", "对照组退出更多"];
+      var rows = ["疾病恶化", "疾病改善"];
+      for (var j = 0; j < 2; j++) {
+        svg += '<text x="' + (padL + cellW * (j + 0.5)) + '" y="20" text-anchor="middle" fill="var(--ink-3)" font-size="11">' + cols[j] + "</text>";
+      }
+      for (var i = 0; i < 2; i++) {
+        svg += '<text x="' + (padL - 10) + '" y="' + (padT + cellH * (i + 0.5) + 4) + '" text-anchor="end" fill="var(--ink-3)" font-size="11">' + rows[i] + "</text>";
+        for (var j2 = 0; j2 < 2; j2++) {
+          var isWorsen = (i === 0), isExp = (j2 === 0);
+          var isOver = isWorsen;
+          var fav = isOver ? isExp : !isExp;
+          var active = (isWorsen === (traj === "worsen")) && (isExp === (who === "exp"));
+          var fill = fav ? "var(--series-2)" : "var(--series-1)";
+          var x = padL + j2 * cellW, y = padT + i * cellH;
+          // 未选中的格子保留 0.45 的不透明度：深色主题下再低就分不出橙与蓝。
+          svg += '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (cellW - 8) + '" height="' + (cellH - 8) + '" rx="7" fill="' + fill + '" opacity="' + (active ? "0.9" : "0.45") + '" stroke="' + (active ? "var(--surface-0)" : "none") + '" stroke-width="3"/>';
+          svg += '<text x="' + (x + cellW / 2) + '" y="' + (y + cellH / 2 - 4) + '" text-anchor="middle" fill="#fff" font-size="12" font-weight="650">' + (fav ? "反保守" : "保守") + "</text>";
+          svg += '<text x="' + (x + cellW / 2) + '" y="' + (y + cellH / 2 + 14) + '" text-anchor="middle" fill="#fff" opacity="0.85" font-size="10">' + (isOver ? "该组被高估" : "该组被低估") + "</text>";
+        }
+      }
+      svg += "</svg>";
+      host.innerHTML = svg;
+
+      var overTxt = over ? "高估" : "低估";
+      read.innerHTML =
+        "当前情形：疾病<b>" + (traj === "worsen" ? "恶化" : "改善") + "</b>，" +
+        "<b>" + (who === "exp" ? "试验组" : "对照组") + "</b>退出更多。" +
+        "LOCF 把末次观测冻结到终点，而真实值本应继续" +
+        (traj === "worsen" ? "变差" : "变好") + "，所以退出更多的组被<b>" + overTxt + "</b>。" +
+        "被高估的是" + (who === "exp" ? "试验组" : "对照组") + "，因此结论对试验组" +
+        (favoursExp ? "<b>有利 → 反保守</b>" : "<b>不利 → 保守</b>") + "。" +
+        "<br>对照原书：NRC（p. 66）说「LOCF 是反保守的，当受试者随时间表现更差」，对应第 1 行；" +
+        "EMA（p. 9）说「LOCF 可能是保守的，当病情改善且试验组更早退出」，对应第 2 行。" +
+        "<b>两句话不矛盾，它们说的是不同的格子。</b>";
+    }
+    trajEl.addEventListener("change", draw);
+    whoEl.addEventListener("change", draw);
+    draw();
+    host.__redraw = draw;
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>要观察什么</strong>：</p>
+<ol>
+<li>先保持「恶化 / 试验组」——这是 NRC 那句话的情形，格子显示<strong>反保守</strong>。</li>
+<li>把轨迹切到「改善」，其余不变——变成<strong>保守</strong>。这就是 EMA 那句话的情形。</li>
+<li>再把「谁退出更多」切到对照组——在改善型疾病里，又变回<strong>反保守</strong>。</li>
+<li>四个格子走一遍，你会发现：<strong>「LOCF 保守吗」这个问题本身没有答案</strong>，必须问「在什么疾病轨迹下、谁退出更多」。</li>
+</ol>
+<p>这也是为什么 NRC 说「关于 LOCF 保守性的说法是广为流传的误解」，而 EMA 说「如果能证明它保守」。两家说的是同一件事：<strong>保守性不是方法的固有属性，是方法与情境的组合属性。</strong></p>
+<h3 id="演示-3-2-ema-准则的压力测试-δ-有多远">演示 3.2　EMA 准则的压力测试：δ* 有多远</h3>
+<p>把「不太可能严重偏向试验治疗」这个定性准则，变成一个可算的临界值。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 3.2　转折点：需要多大的不利偏移才会翻转结论</p>
+    <p class="viz-sub">横轴为施加在试验组上的不利偏移 δ（结局单位），纵轴为组间差。阴影为 95% 置信带。δ* 是置信区间上界首次触及 0 的位置。<b>教学构造</b>，不是任何真实试验的数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="p2-est">观测到的组间差 <output id="p2-est-out">−4.0</output></label>
+        <input type="range" id="p2-est" min="-6" max="-0.5" step="0.1" value="-4">
+      </div>
+      <div class="ctl">
+        <label for="p2-se">标准误 <output id="p2-se-out">0.8</output></label>
+        <input type="range" id="p2-se" min="0.3" max="2.0" step="0.05" value="0.8">
+      </div>
+    </div>
+    <div id="fig-tip3"></div>
+    <div class="viz-readout prose" id="read-tip3"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>组间差（随 δ 平移）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1);opacity:.18"></span>95% 置信带</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>δ* 临界点</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-tip3");
+    if (!host || !window.MD) return;
+    var M = window.MD;
+    var estEl = document.getElementById("p2-est");
+    var seEl = document.getElementById("p2-se");
+    var estOut = document.getElementById("p2-est-out");
+    var seOut = document.getElementById("p2-se-out");
+    var read = document.getElementById("read-tip3");
+
+    function draw() {
+      var est = +estEl.value, se = +seEl.value;
+      estOut.textContent = est.toFixed(1);
+      seOut.textContent = se.toFixed(2);
+
+      var pts = [], upper = [], lower = [];
+      for (var d = 0; d <= 6.001; d += 0.1) {
+        var e = est + d;
+        pts.push([d, e]);
+        upper.push([d, e + 1.96 * se]);
+        lower.push([d, e - 1.96 * se]);
+      }
+      var dStar = -(est + 1.96 * se);   // CI 上界 = 0 时的 δ
+
+      var chart = new M.Chart(host, {
+        height: 290, margin: { top: 20, right: 30, bottom: 44, left: 62 },
+        xLabel: "施加在试验组上的不利偏移 δ",
+        yLabel: "组间差（负 = 试验组更好）",
+        xDomain: [0, 6], yDomain: [-10, 10], xTicks: 7, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(0); },
+      });
+      chart.setScales([0, 6], [-10, 10]).axes();
+      chart.hline(0, { color: "var(--line-strong)", dash: "4 4" });
+      chart.band(upper, lower, { color: "var(--series-1)", opacity: 0.16 });
+      chart.line(pts, { color: "var(--series-1)", width: 2.4 });
+      if (dStar >= 0 && dStar <= 6) {
+        chart.vline(dStar, { color: "var(--series-2)", dash: "5 4" });
+        chart.label(dStar, 8.6, "δ* = " + dStar.toFixed(2), { anchor: "start", dx: 6, color: "var(--series-2)" });
+      }
+
+      var robust = dStar > 2 ? "稳健" : (dStar > 1 ? "中等" : "脆弱");
+      read.innerHTML =
+        "观测组间差 <b>" + est.toFixed(2) + "</b>，标准误 <b>" + se.toFixed(2) +
+        "</b>，95% CI 为 <b>" + (est - 1.96 * se).toFixed(2) + " 至 " + (est + 1.96 * se).toFixed(2) + "</b>。" +
+        "<br>临界点 <b>δ* = " + dStar.toFixed(2) + "</b>：需要把试验组的结果再往不利方向推 " +
+        dStar.toFixed(2) + " 个单位，置信区间才会跨过 0。判读：<b>" + robust + "</b>。" +
+        "<br>把标准误从 0.8 拉到 1.8，看 δ* 怎么塌下来——<b>同样的效应量，精度不同，结论的稳健性可以差好几倍</b>。" +
+        "这就是 EMA 准则里「置信区间不会低估变异性」那半句的分量：低估方差会让 δ* 虚高，让脆弱的结论看起来稳健。";
+    }
+    estEl.addEventListener("input", draw);
+    seEl.addEventListener("input", draw);
+    draw();
+    host.__redraw = draw;
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>要观察什么</strong>：</p>
+<ol>
+<li>先固定标准误 0.8，把组间差从 −6 拖到 −0.5。看 δ* 怎么从大变小——<strong>效应越弱，越经不起一点不利偏移</strong>。</li>
+<li>再把标准误从 0.3 拉到 2.0。<em><em>同样的点估计，δ</em> 的差别可以很大。</em>* 这是「不低估变异性」那半句准则的实际含义：如果你的 CI 因为单一填补而被人为收窄，δ* 会虚高，你会误以为结论很稳健。</li>
+<li>注意 δ* 落在哪个区间。原书第 7 章会讲怎么为 δ 找一个<strong>临床上合理的范围</strong>，然后判断 δ* 是否落在这个范围之外。<em><em>δ</em> 本身不是结论，它只是把「稳健性」变成了一个可以讨论的数。</em>*</li>
+</ol>
+<h3 id="演示-3-3-三份文件的时间线与覆盖面">演示 3.3　三份文件的时间线与覆盖面</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 3.3　三份文件的时间线与覆盖主题</p>
+    <p class="viz-sub">横轴为年份，每行一份文件——同一年发布的多份文件不再叠在同一个点上。颜色区分文件性质。<b>教学构造</b>：文件年份与性质取自原书，主题归类由本页整理。</p>
+  </div>
+  <div class="viz-body">
+    <div id="fig-timeline"></div>
+    <div class="viz-readout prose" id="read-timeline"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>ICH 协调指南</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>FDA 委托报告</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>EMA 官方指南</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>其他相关文件</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-timeline");
+    if (!host) return;
+    var read = document.getElementById("read-timeline");
+
+    // 一行一份文件：同一年的多份文件不再叠在同一个点上，标签也不会互相压住。
+    var DOCS = [
+      { y: 1998, label: "ICH E9　统计原则", c: "var(--series-1)", note: "已含 2010 年两份文件的核心要点" },
+      { y: 2008, label: "CHMP 抗肿瘤指南　生存分析删失", c: "var(--series-4)", note: "非缺失数据专门文件" },
+      { y: 2008, label: "FDA 数据保留指导　退出后数据", c: "var(--series-4)", note: "非缺失数据专门文件" },
+      { y: 2008, label: "OHRP 研究中止指导　研究保护", c: "var(--series-4)", note: "非缺失数据专门文件" },
+      { y: 2010, label: "NRC 报告　145 页", c: "var(--series-2)", note: "FDA 委托报告，非官方指南" },
+      { y: 2010, label: "EMA 指南　12 页", c: "var(--series-3)", note: "官方监管指导原则" },
+    ];
+
+    var W = 660, rowH = 40, padT = 46, padL = 40, padR = 150;
+    var H = padT + DOCS.length * rowH + 40;
+    var x0 = 1996, x1 = 2012;
+    function X(y) { return padL + (y - x0) / (x1 - x0) * (W - padL - padR); }
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;max-width:660px">';
+    // 年刻度
+    [1998, 2000, 2002, 2004, 2006, 2008, 2010, 2012].forEach(function (y) {
+      s += '<line x1="' + X(y) + '" x2="' + X(y) + '" y1="' + (padT - 8) + '" y2="' + (H - 26) + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>';
+      s += '<text x="' + X(y) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--ink-3)" font-size="10">' + y + "</text>";
+    });
+    // 1998→2010 的十二年跨度
+    s += '<line x1="' + X(1998) + '" x2="' + X(2010) + '" y1="' + (padT - 20) + '" y2="' + (padT - 20) + '" stroke="var(--series-1)" stroke-width="1.6"/>';
+    s += '<text x="' + ((X(1998) + X(2010)) / 2) + '" y="' + (padT - 26) + '" text-anchor="middle" fill="var(--series-1)" font-size="11" font-weight="650">相隔 12 年</text>';
+
+    DOCS.forEach(function (d, i) {
+      var cy = padT + i * rowH + rowH / 2 - 4;
+      s += '<circle cx="' + X(d.y) + '" cy="' + cy + '" r="6" fill="' + d.c + '"/>';
+      s += '<line x1="' + (X(d.y) + 10) + '" x2="' + (X(d.y) + 18) + '" y1="' + cy + '" y2="' + cy + '" stroke="' + d.c + '" stroke-width="1.4"/>';
+      s += '<text x="' + (X(d.y) + 23) + '" y="' + (cy + 4) + '" fill="var(--ink)" font-size="11">' + d.label + "</text>";
+    });
+    s += "</svg>";
+    host.innerHTML = s;
+
+    read.innerHTML =
+      "1998 年的 ICH E9 已经包含 2010 年两份文件的核心要点，早了 <b>12 年</b>。" +
+      "2010 年 7 月，NRC 报告与 EMA 指南几乎同时发布，但性质不同：<b>145 页的委托报告 vs 12 页的官方指南</b>。" +
+      "2008 年那三份文件不是缺失数据的专门文件，但都含相关条款（生存分析删失、数据保留、研究中止）。" +
+      "<br>时间线的意义：<b>监管立场不是一次成型的</b>。E9 留了空间，2010 年的文件把空间收窄，而 2019 年的 E9(R1) 又把「缺失」纳入了估计目标的框架。";
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>要观察什么</strong>：时间线本身不是重点，重点是<strong>三份主要文件之间的十二年空白</strong>。这十二年里，缺失数据的方法学（MMRM、MI、PMM）已经成熟，但监管文本没有更新。2010 年的两份文件做的事情，很大程度上是把这十二年的方法学进展<strong>追认</strong>为可接受的实践。</p>
+<hr />
+<h2 id="案例-把一份-sap-的缺失数据部分对照三份文件">案例：把一份 SAP 的缺失数据部分对照三份文件</h2>
+<p>本讲的案例不是复现某个数字，而是<strong>用本章的框架审阅一份 SAP 的缺失数据段落</strong>。这是这一章最直接的用途。</p>
+<h3 id="待审的段落">待审的段落</h3>
+<blockquote>
+<p>本研究的主要终点是第 24 周 HbA1c 相对基线的变化。主要分析采用 MMRM，模型包含治疗、访视、治疗×访视、基线 HbA1c 与基线 HbA1c×访视。缺失数据按 MAR 处理。若主要分析达到统计学显著，将进行敏感性分析。</p>
+</blockquote>
+<h3 id="逐条对照">逐条对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>要求</th>
+  <th>出处</th>
+  <th>这段做到了吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>说明缺失的规模与原因</td>
+  <td>EMA p. 3；ICH E9 p. 30</td>
+  <td><strong>否</strong>。没有报告预期缺失率，也没有退出原因分布</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>预防缺失</td>
+  <td>NRC pp. 21–46；EMA p. 6</td>
+  <td><strong>否</strong>。没有保留计划（第 2 章的内容）</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>论证 MAR 假定</td>
+  <td>NRC p. 49；EMA p. 10</td>
+  <td><strong>否</strong>。只写了「按 MAR 处理」，没有论证</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>预先规定敏感性分析</td>
+  <td>EMA p. 6；NRC p. 17</td>
+  <td><strong>部分</strong>。说了「将进行」，但没说<strong>做哪些</strong>、<strong>δ 取什么范围</strong>、<strong>判读标准</strong></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>敏感性分析不能挽救失败试验</td>
+  <td>EMA p. 7</td>
+  <td><strong>不适用</strong>（这段话没有这个意图，但也没排除）</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>不低估变异性</td>
+  <td>EMA p. 3</td>
+  <td><strong>是</strong>。MMRM 是直接似然，不是单一填补</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>不严重偏向试验组</td>
+  <td>EMA p. 3</td>
+  <td><strong>未论证</strong>。没有任何对偏倚方向的讨论</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>报告缺失的时间与模式</td>
+  <td>EMA p. 3</td>
+  <td><strong>否</strong>。只提了「缺失数据」，没提时间与模式</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>假定可被临床医生理解</td>
+  <td>NRC p. 76</td>
+  <td><strong>否</strong>。「按 MAR 处理」对临床医生没有意义</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>退出后数据</td>
+  <td>NRC p. 9；EMA p. 6</td>
+  <td><strong>未提及</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>十项里，明确满足的只有一项。</strong></p>
+<h3 id="改写后的段落">改写后的段落</h3>
+<p>下面是按本章框架重写的一个示例（<strong>教学构造</strong>，不是任何真实 SAP）：</p>
+<blockquote>
+<p><strong>缺失数据的规模与原因</strong>：根据本适应症三项既往 III 期试验（n=1,240），第 24 周时主要终点的缺失比例约为 18%（试验组 16%、对照组 20%）。退出原因中，不良事件占 5%、缺乏疗效占 4%、失访占 6%、受试者决定占 3%。试验组因不良事件退出的比例高于对照组（6% vs 4%），对照组因缺乏疗效退出的比例高于试验组（6% vs 2%）。</p>
+<p><strong>预防措施</strong>：见方案第 X 节（受试者保留）。</p>
+<p><strong>主要分析</strong>：采用 MMRM，模型包含治疗、访视、治疗×访视、基线 HbA1c 与基线 HbA1c×访视，协方差结构为 unstructured。该分析在 MAR 假定下有效。<strong>选择 MAR 的理由</strong>：(a) 既往试验中，退出者的既往 HbA1c 轨迹与继续参与者相近，提示退出更多与已观测的血糖控制水平相关，而非与未观测的未来值相关；(b) 本适应症的停药后反弹不显著（见第 7 章引用的文献）；(c) 主要分析的结果将与三种不同方向的敏感性分析对照（见下）。</p>
+<p><strong>敏感性分析（全部预先规定）</strong>：</p>
+<ol>
+<li><strong>δ 调整</strong>：对试验组退出者的填补值施加 δ ∈ {1, 2, 3, 4} 个百分点的额外不利偏移，考察结论翻转的临界点 δ*。若 δ* 大于 4（即超过本适应症文献报告的最大停药反弹幅度），判定结论稳健。</li>
+<li><strong>对照基准填补（PMM）</strong>：试验组退出后的数据按对照组的观测分布填补。若结果与主分析方向一致，支持 MAR 结论。</li>
+<li><strong>应答者分析</strong>：以 HbA1c &lt; 7.0% 为成功，缺失计为失败。由于试验组缺失比例<strong>低于</strong>对照组，该分析<strong>偏袒对照组</strong>，因此只作为方向性参考，不作为保守性证据。</li>
+</ol>
+<p><strong>事后分析的门槛</strong>：若实际缺失模式与上述预期显著不同（如非单调缺失比例超过 10%），将追加事后敏感性分析，但<strong>不用于改变主要结论的方向</strong>（EMA p. 7）。</p>
+<p><strong>报告要求</strong>：最终报告将按 EMA p. 3 的要求，对缺失值的数量、时间、模式、原因及可能影响作批判性讨论；假定将以临床医生可理解的语言陈述（NRC p. 76）。</p>
+</blockquote>
+<h3 id="改写做了什么">改写做了什么</h3>
+<p>对照上面的十项：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>原段落</th>
+  <th>改后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>无</td>
+  <td>有（18%，含分组与原因）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>无</td>
+  <td>有（引用方案章节）</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>无</td>
+  <td>有（三条理由）</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>模糊</td>
+  <td>有（三种分析，含 δ 范围与判读标准）</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>未提</td>
+  <td>有（明确写了门槛）</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>满足</td>
+  <td>满足</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>未论证</td>
+  <td>有（δ* 判读 + 对照基准）</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>无</td>
+  <td>有（报告要求）</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>无</td>
+  <td>有（可理解性要求）</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>未提</td>
+  <td>未提（本示例未涉及，但应在方案中说明是否收集）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键变化不是「加了很多分析」，而是把每一个选择都接上了一个理由与一个判读标准。</strong> 这正是两份 2010 年文件反复要求的：不是要你做更多分析，而是要你<strong>说清楚为什么这样做、以及什么情况下会改变结论</strong>。</p>
+<blockquote>
+<p><strong>说明</strong>：这个案例的数据与判读标准都是<strong>教学构造</strong>，不对应任何真实试验。它的目的是演示「一份满足监管要求的缺失数据段落长什么样」，不是提供模板。实际写作时必须用本试验的真实历史数据。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 3.1　三份文件的性质</div>
+<p>ICH E9、NRC 报告、EMA 指南三份文件，在「法律/监管约束力」上有什么区别？这个区别对写 SAP 时引用它们有什么影响？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>ICH E9</strong>：ICH 三方协调的指导原则，被日本及欧美之外许多国家广泛接受。它不是任何单一国家的法规，但在多地区注册时是各方都认的底本。</p>
+<p><strong>NRC 报告</strong>：FDA <strong>委托</strong>美国国家研究院专家组撰写的报告，<strong>不是</strong>官方指导文件。原书明确指出「目前尚无官方的 FDA 缺失数据通则性指导原则」。但美国监管者有时会在审评中引用它。</p>
+<p><strong>EMA 指南</strong>：EMA 的<strong>官方监管指导原则</strong>，具有直接的监管约束力。它明确告知读者「本指导原则……让人了解用以评价确证性临床试验的监管标准」。</p>
+<p><strong>对写 SAP 的影响</strong>：在欧洲，可以直接引 EMA 条款作为依据；在美国，引 NRC 报告更安全（因为它被广泛认可），但要意识到它<strong>不是</strong>约束性文件，因此最好同时引用其他依据（如 E9、既往审评先例）。实务上的稳妥做法是两边都引，并说明本试验的做法如何同时满足两者。</p>
+<p><strong>易错点</strong>：把 NRC 报告当成「FDA 指南」引用。它不是。原书特意澄清了这一点。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.2　ICH E9 的「留白」</div>
+<p>ICH E9 在 1998 年就提到了 LOCF，但「未表示反对」。这是否意味着 E9 认可 LOCF？请结合第 3.1 节与第 3.6.2 节回答。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>不是。</strong>E9 的原话是「填补技术范围很广，从结转末次观测值到使用复杂的数学模型，均可用于设法弥补缺失数据」——这是一句<strong>描述性</strong>的话，说的是「有这些技术可用」，不是「LOCF 是可接受的」。</p>
+<p>原书指出：除了这一句，E9 <strong>没有</strong>就任何特定缺失假定的可接受性发表评论。也就是说，E9 对 LOCF 的态度是<strong>沉默</strong>，不是<strong>认可</strong>。</p>
+<p>这个区别在 2010 年被填补了：NRC 与 EMA 都对单一填补提出了明确保留，而且都指出它会低估方差。所以正确的理解是：<strong>E9 留了空间，2010 年的文件把空间收窄了。</strong></p>
+<p><strong>延伸</strong>：如果今天有人引用 E9 的这句话来论证 LOCF 可接受，那是<strong>断章取义</strong>——他引用的是「有这个方法」，却当成了「这个方法没问题」。而且他忽略了 E9 同时要求的「敏感性分析」与「预先规定」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.3　LOCF 的四个格子</div>
+<p>某试验的终点是「6 分钟步行距离」，随访 52 周。已知该疾病患者的步行距离在 52 周内平均下降约 30 米。试验组因不良事件退出 18%，对照组退出 9%。</p>
+<ol>
+<li>用第 3.6.2 节的方向盘判断：LOCF 在这个试验里保守吗？</li>
+<li>如果把终点改成「6 分钟步行距离相对基线的变化」，答案会变吗？</li>
+<li>如果这个疾病是「康复期」，步行距离随时间<strong>增加</strong>，答案会变吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 反保守。</strong>疾病恶化（步行距离下降），试验组退出更多。LOCF 冻结的是退出时的步行距离，而真实值本应继续下降（更差）。所以试验组退出者被<strong>高估</strong>，结论对试验组有利。这对应方向盘第 1 行。</p>
+<p><strong>2. 不变。</strong>「相对基线的变化」只是把同一个量做了线性变换（减去基线值），不改变方向。恶化仍然是「变化为负且越来越负」，冻结仍然高估。这个小题要说明的是：<strong>终点的表达方式（绝对值 vs 变化值）不影响 LOCF 的偏倚方向</strong>，影响方向的是轨迹与退出模式。</p>
+<p><strong>3. 变，变成保守。</strong>康复期步行距离增加，试验组退出更多。LOCF 冻结的是退出时的距离，真实值本应继续增加（更好）。所以试验组退出者被<strong>低估</strong>，结论对试验组不利。对应方向盘第 2 行。</p>
+<p><strong>关键点</strong>：第 1 与第 3 题的<strong>退出模式完全相同</strong>，只有疾病轨迹不同，结论就从反保守变成保守。这证明「LOCF 保守」这个说法本身不成立——必须问「在什么疾病、谁退出更多」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.4　EMA 准则的两个条件</div>
+<p>EMA 的可接受性准则有两个条件：(a) 不太可能相当程度地偏向试验治疗；(b) 置信区间不会低估变异性。</p>
+<ol>
+<li>LOCF 违反哪一个？为什么？</li>
+<li>MMRM 违反哪一个？</li>
+<li>如果一个分析同时满足 (a) 但不满足 (b)，会发生什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 违反 (b)。</strong>LOCF 把每个缺失值填成一个确定的值，然后当作观测数据来分析，因此<strong>不反映填补带来的额外不确定性</strong>。结果是标准误被低估、置信区间过窄。NRC 的说法是「统计精密度被夸大了」。它是否违反 (a) 取决于疾病轨迹与退出模式（见练习 3.3）——所以 LOCF 是「<strong>可能</strong>违反 (a)，<strong>必然</strong>违反 (b)」。</p>
+<p><strong>2. 通常不违反 (b)，但可能违反 (a)。</strong>MMRM 是直接似然，它在 MAR 下正确地传播了不确定性，所以 CI 不会因填补而人为收窄。但它估计的是「若无人退出」的效应，在停药后反弹的疾病里会高估疗效——这是 (a) 的问题。</p>
+<p><strong>3. 这是最危险的情形。</strong>分析看起来保守（点估计对试验组不利），但 CI 过窄，因此<strong>更容易达到统计学显著</strong>。也就是说：它可能在偏倚方向正确的同时，给出一个虚假的「精确」结论。监管方会看到「显著且保守」，但那个「显著」是靠低估方差换来的。</p>
+<p><strong>实务含义</strong>：这正是为什么单一填补即使方向保守，也不能作为主分析。两个条件必须<strong>同时</strong>满足，不能用一个换另一个。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.5　为什么 PMM 胜出</div>
+<p>NRC 报告认为 PMM 比 SEM 和共享参数模型更适于监管用途。请回答：</p>
+<ol>
+<li>这个排序的理由是统计性质吗？</li>
+<li>SEM 的「致命弱点」是什么？用一句话说。</li>
+<li>如果 SEM 在统计上更优雅，为什么监管方还是偏好 PMM？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 不是。</strong>从统计上看，SEM 的「完整数据服从单一分布」假设甚至更自然（NRC 自己也说「似乎是很自然的」）。PMM 胜出的理由是<strong>可解释性</strong>——它能用临床医生听得懂的话说清楚「我们假定了什么」。</p>
+<p><strong>2.</strong> SEM 中刻画「缺失对未观测值的依赖」的那个参数，<strong>没有任何信息可以估计它</strong>；模型能拟合，完全依赖于无法检验的参数与结构假定。Carpenter and Kenward 的表述是：「响应与未见数据之间的关系，只能在无法检验的建模与分布假定下加以估计。」</p>
+<p><strong>3.</strong> 因为监管决策需要<strong>可沟通的论证</strong>。NRC 第 9 条建议明确要求「假定应以临床医生能够理解的方式陈述」。SEM 的核心假定（缺失概率与未观测结局在 logit 尺度上线性相关）无法用临床语言表述，也无法被临床团队质疑或支持。PMM 的假定（「因缺乏疗效退出的人，假定其持续恶化」）则可以直接讨论——临床医生可以判断这个假定是否合理。</p>
+<p><strong>延伸</strong>：这个理由在 E9(R1) 之后变得更强。PMM 直接规定「某类退出者的结局如何取值」，这与「伴发事件发生后变量取什么值」是同一个问题；SEM 则从缺失机制出发，绕了一圈才回到估计目标。<strong>可解释性优势，本质上是估计目标一致性优势。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.6　事后分析的门槛</div>
+<p>某试验的主分析 p = 0.08。统计师提出：「我们可以做一个事后敏感性分析，排除两个离群中心，这样 p 会降到 0.04。」</p>
+<ol>
+<li>EMA 对此会怎么看？引用原文。</li>
+<li>如果这个「排除离群中心」的分析在 SAP 里<strong>预先规定</strong>了，答案会变吗？</li>
+<li>如果主分析 p = 0.03，事后分析 p = 0.06，监管方会因此拒绝吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 会拒绝。</strong>EMA 的原话是「预计这些事后分析<strong>不能用于挽救一项原本失败的研究</strong>」（p. 7）。主分析 p = 0.08 不显著，事后分析把它变成显著，正是「挽救」的典型情形。即使这个分析在方法上站得住，它的<strong>时机</strong>使它不可接受。</p>
+<p><strong>2. 会变，但要看怎么规定。</strong>如果 SAP 预先写明「将进行排除离群中心（定义为……）的敏感性分析」，那么它就不是「事后」的。但要注意两点：(a) 「离群中心」的定义必须在看到数据之前确定，不能是「看了数据发现哪两个中心碍事」；(b) 即使预先规定，如果<strong>只有</strong>这个分析显著、主分析不显著，监管方仍会质疑为什么把它作为敏感性分析而不是主分析。</p>
+<p><strong>3. 通常不会拒绝，但会要求解释。</strong>主分析显著、敏感性分析不显著，说明结论对某个假定敏感。监管方的反应通常是「需要更多论证为什么主分析的假定成立」，而不是直接拒绝。这与情形 1 不对称：<strong>事后分析不能把「不显著」变成「显著」，但可以把「显著」变成「需要解释」。</strong></p>
+<p><strong>关键点</strong>：这条门槛的本质是<strong>防止结论被数据驱动地选择</strong>。它不禁止你做事后分析，它禁止你用事后分析<strong>改变结论的方向</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.7　唯一的真正分歧</div>
+<p>原书说 NRC 与 EMA「真正存在分歧的唯一一条」是非单调缺失。请回答：</p>
+<ol>
+<li>分歧的具体内容是什么？</li>
+<li>Robins and Gill (1997) 的论证要点是什么？</li>
+<li>为什么原书说这个分歧「未必会造成困难」？</li>
+<li>在 E9(R1) 框架下，这个判断需要修正吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> EMA 只顺带提及间断缺失，并暗示它不如单调缺失重要（p. 7）。NRC 则认为非单调退出「可能需要更专门的方法来对缺失数据机制建模，并处理对 MAR 的偏离」（p. 103）。</p>
+<p><strong>2.</strong> 原书的概括是：间断缺失只有在「其缺失<strong>不依赖于前一次观测的缺失</strong>」时才满足 MAR。Robins 与 Gill 认为这个假定不可信——因为实际数据里，错过一次访视的人更可能再错过一次。也就是说，缺失之间存在<strong>序列相关</strong>，而这种相关本身携带信息。</p>
+<p><strong>3.</strong> 因为实践中非单调数据的数量通常不大。如果只有少数受试者有中间漏访，那么无论用哪种方法处理，对总体结论的影响都有限。</p>
+<p><strong>4. 需要修正。</strong>在 E9(R1) 框架下，非单调缺失常常对应<strong>伴发事件</strong>——例如中间漏访是因为开始使用补救药物、或因为短暂住院。E9(R1) 要求对伴发事件给出明确策略，因此「非单调缺失不重要」这个判断需要重新审视：<strong>不是因为它数量大，而是因为它可能携带关于伴发事件的信息</strong>。一个中间漏访可能标志着治疗路径的改变，而这个改变正是估计目标要处理的东西。</p>
+<p><strong>关键点</strong>：原书的判断在 2014 年的语境下是务实的；在 E9(R1) 之后，需要加上「非单调缺失可能是伴发事件的信号」这一层。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.8　转折点分析的性质</div>
+<p>Yan et al. (2009) 说：「转折点是会导致研究结论改变的结局。可以把这类结局告知临床审评者，由他们判断其是否不利到不合情理的程度。」</p>
+<ol>
+<li>转折点分析是在估计真实偏倚吗？</li>
+<li>为什么要把判断交给临床审评者，而不是统计师？</li>
+<li>如果 δ* = 8（结局单位），而临床上能想象的最大不利偏移是 2，结论稳健吗？</li>
+<li>如果 δ* = 0.3，而临床上合理的偏移范围是 0–3，结论稳健吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 不是。</strong>它不估计「真实的偏倚是多少」，而是回答「要让结论翻转，偏倚至少要有多少」。这是一个<strong>反事实问题</strong>，不是估计问题。原书第 7 章会把这种做法系统化。</p>
+<p><strong>2.</strong> 因为「δ = 8 是否合情理」是一个<strong>临床判断</strong>，不是统计判断。统计师可以算出 δ*，但无法判断「退出者的结局比 MAR 假定的差 8 个单位」在临床上是否可能。这需要了解疾病、治疗与患者行为。这正是 EMA 准则「在合理假定下」中「合理」二字的来源——合理性由临床判断，不由统计决定。</p>
+<p><strong>3. 稳健。</strong>δ* = 8 远大于临床上能想象的最大偏移 2，意味着即使施加最极端的合理不利假设，结论也不会翻转。</p>
+<p><strong>4. 脆弱。</strong>δ* = 0.3 落在合理范围 0–3 之内，意味着<strong>临床上完全可能的偏移</strong>就足以翻转结论。这时不能声称结论稳健，必须报告「在 δ = 0.3 时结论翻转」并让监管方判断。</p>
+<p><strong>关键点</strong>：转折点分析的产出不是一个「是/否稳健」的结论，而是一个<strong>数</strong>（δ*）加上一个<strong>范围</strong>（临床合理区间）。稳健性是两个东西的比较，不是 δ* 单独的属性。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.9　审阅一段 SAP</div>
+<p>下面是一段 SAP 的缺失数据部分：</p>
+<blockquote><p>「主要终点为第 12 周 MADRS 相对基线的变化。缺失数据采用 LOCF 填补。敏感性分析将采用 MMRM。」</p></blockquote>
+<ol>
+<li>这段话违反了本章的哪些要求？至少列出四条。</li>
+<li>如果这个试验是抑郁症（MADRS 越低越好，治疗通常改善症状），LOCF 是保守还是反保守？</li>
+<li>把「主分析 LOCF、敏感性分析 MMRM」这个安排颠倒过来，会更好吗？为什么？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 违反的要求</strong>：
+<ul>
+<li><strong>没有报告缺失的规模与原因</strong>（EMA p. 3）。</li>
+<li><strong>没有论证为什么用 LOCF</strong>（EMA p. 9 要求「证明 LOCF 保守」；NRC p. 66 指出它常是反保守的）。</li>
+<li><strong>LOCF 违反「不低估变异性」</strong>（EMA p. 3）——单一填补必然低估方差。</li>
+<li><strong>敏感性分析没有预先规定具体内容</strong>（EMA p. 6）——只说「将采用 MMRM」，没说模型、协方差结构、判读标准。</li>
+<li><strong>没有预防措施</strong>（NRC pp. 21–46）。</li>
+<li><strong>假定不可被临床医生理解</strong>（NRC p. 76）——「LOCF」对临床医生不是一个可讨论的假定。</li>
+</ul>
+</p>
+<p><strong>2. 保守。</strong>抑郁症治疗通常改善症状，MADRS 随时间<strong>下降</strong>。LOCF 把评分冻结在退出那一刻，而真实值本应继续下降（更好）。所以退出者留在数据里的评分<strong>高于</strong>真值——该组的疗效被<strong>低估</strong>了。</p>
+<p>如果试验组退出更多（常见，因不良反应），被低估的就是试验组 → 结论对试验组<strong>不利</strong> → <strong>保守</strong>。这与方向盘第 2 行一致（改善 + 试验组退出更多 → 保守）。</p>
+<p>注意方向：这里的「低估」指的是<strong>低估了该组的改善幅度</strong>，不是「评分被低估」。评分其实是被高估了（留在数据里的值比真值差）。两个说法描述同一件事，写的时候要固定一个口径，否则会绕晕。本讲统一用<strong>「该组被低估 / 高估」指疗效</strong>。</p>
+<p><strong>所以在这个特定情形下，LOCF 恰好是保守的</strong>——这正是 EMA 说「可能是保守的」的那个情形，也是某些监管者仍接受 LOCF 的原因。</p>
+<p><strong>3. 会更好。</strong>理由：
+<ul>
+<li>MMRM 不违反「不低估变异性」，满足 EMA 准则的第二条；</li>
+<li>MMRM 在 MAR 下有效，而 MAR 是「可以被论证的选择」（NRC p. 49）；</li>
+<li>LOCF 作为敏感性分析，可以提供「如果停药后症状冻结会怎样」这一特定情形的对照——它的作用从「主分析」变成了「一种压力测试」，这更符合它的性质。</li>
+</ul>
+但要注意：颠倒之后仍需<strong>论证 MAR</strong>，并仍需<strong>预先规定 LOCF 敏感性分析的判读标准</strong>。颠倒本身不解决所有问题，它只是把方法放到了更合适的位置。</p>
+<p><strong>关键点</strong>：这道题的核心不是「LOCF 坏、MMRM 好」，而是<strong>方法的角色要与其性质匹配</strong>。LOCF 违反方差条件，所以不适合做主分析；但它在特定情形下方向保守，所以适合做敏感性分析。第 1 讲说过 LOCF 的问题，本章补上了「它在什么条件下仍有用」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 3.10　监管实践与监管文本</div>
+<p>原书 3.9 节提到：某个监管者认可把 LOCF 作为帕金森病的主分析方法；而在欧盟的一次出访中，五次会面有三次提出了单一填补的问题，且这三个团队都有统计师。</p>
+<ol>
+<li>这两个现象矛盾吗？</li>
+<li>「有统计师的审评团队更可能追问缺失数据」这个观察，对申办方有什么实务含义？</li>
+<li>如果你遇到一个要求 LOCF 的监管者，而你认为 MMRM 更合适，该怎么办？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 不矛盾。</strong>它们说明监管实践是<strong>异质的</strong>：不同地区、不同审评团队、不同时间点的标准不同。原书自己的总结是「监管者日益倾向于把缺失数据的处理视为重要问题」，但「日益」意味着<strong>尚未统一</strong>。文本是统一的，实践不是。</p>
+<p><strong>2. 实务含义</strong>：不能假设审评团队一定具备缺失数据的专业判断。这意味着：
+<ul>
+<li>SAP 里的论证要写得<strong>更自足</strong>——不能指望审评者自己去查 NRC 报告；</li>
+<li>要准备<strong>两套解释</strong>：一套给统计审评员（技术细节），一套给临床审评员（临床含义）；</li>
+<li>如果预判审评团队可能不熟悉新方法，可以在 SAP 或 briefing document 里主动引用 NRC/EMA 的条款，降低沟通成本。</li>
+</ul>
+</p>
+<p><strong>3. 三个步骤</strong>：
+<ul>
+<li><strong>先理解对方的要求</strong>。要求 LOCF 可能不是「不懂方法」，而是基于该适应症的历史惯例（如帕金森病领域长期用 LOCF），或基于对该疾病轨迹的判断（如果是恶化型且对照组退出更多，LOCF 恰好保守）。先问清楚理由。</li>
+<li><strong>用数据论证</strong>。如果本试验的情形是「试验组退出更多 + 疾病恶化」，那么 LOCF 是反保守的（方向盘第 1 行），可以据此说明。反之，如果 LOCF 恰好保守，那么对方的要求是有道理的。</li>
+<li><strong>提供折中方案</strong>。常见的做法是：主分析用 MMRM，同时把 LOCF 作为预先规定的敏感性分析，并报告两者的一致性。这样既回应了监管者的关切，又不违反 EMA 的方差条件。</li>
+</ul>
+</p>
+<p><strong>关键点</strong>：这道题没有标准答案，但有一个判断标准——<strong>你的回应是否基于本试验的具体情形，而不是基于「哪种方法更先进」</strong>。原书 3.9 节整节都在说这件事：方法的好坏是相对于情境的。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>监管指导原则</td>
+  <td>regulatory guidance / guideline</td>
+  <td>监管机构发布的、说明审评标准的文件</td>
+</tr>
+<tr>
+  <td>委托报告</td>
+  <td>commissioned report</td>
+  <td>监管机构委托外部机构撰写的报告，不具约束力</td>
+</tr>
+<tr>
+  <td>国际协调会议</td>
+  <td>International Conference on Harmonization (ICH)</td>
+  <td>三方协调机制，产物为 ICH 指导原则</td>
+</tr>
+<tr>
+  <td>统计原则</td>
+  <td>Statistical Principles for Clinical Trials (E9)</td>
+  <td>ICH 1998 年发布的统计指导原则</td>
+</tr>
+<tr>
+  <td>确证性试验</td>
+  <td>confirmatory trial</td>
+  <td>用于确证疗效的试验，监管决策的基础</td>
+</tr>
+<tr>
+  <td>可用数据案例</td>
+  <td>available cases</td>
+  <td>只分析在分析时点有观测的受试者</td>
+</tr>
+<tr>
+  <td>单一填补</td>
+  <td>single imputation</td>
+  <td>每个缺失值填一个值</td>
+</tr>
+<tr>
+  <td>末次观测结转</td>
+  <td>last observation carried forward (LOCF)</td>
+  <td>单一填补的一种</td>
+</tr>
+<tr>
+  <td>基线观测结转</td>
+  <td>baseline observation carried forward (BOCF)</td>
+  <td>单一填补的一种</td>
+</tr>
+<tr>
+  <td>保守</td>
+  <td>conservative</td>
+  <td>结果不利于试验组、不易得出优效结论</td>
+</tr>
+<tr>
+  <td>反保守</td>
+  <td>anti-conservative</td>
+  <td>结果有利于试验组、容易得出优效结论</td>
+</tr>
+<tr>
+  <td>变异性</td>
+  <td>variability</td>
+  <td>估计的不确定性，由标准误/置信区间反映</td>
+</tr>
+<tr>
+  <td>数据挖掘</td>
+  <td>data dredging</td>
+  <td>反复尝试直到得到想要的结果</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model (PMM)</td>
+  <td>不同缺失模式允许不同假定</td>
+</tr>
+<tr>
+  <td>选择模型</td>
+  <td>selection model (SEM)</td>
+  <td>用联合似然建模结局与缺失概率</td>
+</tr>
+<tr>
+  <td>共享参数模型</td>
+  <td>shared parameter model (SPM)</td>
+  <td>用潜变量连接结局与缺失</td>
+</tr>
+<tr>
+  <td>对照基准填补</td>
+  <td>control-based imputation</td>
+  <td>把试验组退出后的数据按对照组建模</td>
+</tr>
+<tr>
+  <td>参照增量结转</td>
+  <td>copy increment from reference (CIR)</td>
+  <td>对照基准填补的一种具体形式</td>
+</tr>
+<tr>
+  <td>转折点</td>
+  <td>tipping point</td>
+  <td>使结论翻转的偏倚量</td>
+</tr>
+<tr>
+  <td>临界点分析</td>
+  <td>tipping point analysis</td>
+  <td>寻找 δ* 的分析</td>
+</tr>
+<tr>
+  <td>事后分析</td>
+  <td>post hoc analysis</td>
+  <td>看到数据后才决定的分析</td>
+</tr>
+<tr>
+  <td>预先规定</td>
+  <td>pre-specification</td>
+  <td>在看到数据前写入方案/SAP</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>sensitivity analysis</td>
+  <td>检验结论对假定的稳健性</td>
+</tr>
+<tr>
+  <td>应答者分析</td>
+  <td>responder analysis</td>
+  <td>把连续终点转成成功/失败</td>
+</tr>
+<tr>
+  <td>非单调缺失</td>
+  <td>non-monotone missingness</td>
+  <td>中间缺失后又有观测</td>
+</tr>
+<tr>
+  <td>行政删失</td>
+  <td>administrative censoring</td>
+  <td>因到达计划结束时间而删失</td>
+</tr>
+<tr>
+  <td>信息性删失</td>
+  <td>informative censoring</td>
+  <td>删失与结局相关</td>
+</tr>
+<tr>
+  <td>外部效度</td>
+  <td>external validity</td>
+  <td>结论能否推广到目标人群</td>
+</tr>
+<tr>
+  <td>内部效度</td>
+  <td>internal validity</td>
+  <td>组间比较是否公平</td>
+</tr>
+<tr>
+  <td>精英亚组</td>
+  <td>elite subset</td>
+  <td>能完成试验者构成的、不代表总体的子人群</td>
+</tr>
+<tr>
+  <td>群体平均</td>
+  <td>population-averaged</td>
+  <td>边际效应，对人群平均</td>
+</tr>
+<tr>
+  <td>受试者特异</td>
+  <td>subject-specific</td>
+  <td>条件于个体随机效应的效应</td>
+</tr>
+<tr>
+  <td>咨询委员会</td>
+  <td>advisory committee</td>
+  <td>FDA 的外部专家审评机构</td>
+</tr>
+<tr>
+  <td>简报文件</td>
+  <td>briefing document</td>
+  <td>咨询委员会会议前准备的材料</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<p><strong>1. 把 NRC 报告当成 FDA 官方指南。</strong>
+它不是。原书明确说「目前尚无官方的 FDA 缺失数据通则性指导原则」。NRC 报告是 FDA 委托的，但由 NRC 专家组撰写，不具约束力。引用时要说清性质。</p>
+<p><strong>2. 把「LOCF 保守」当成方法的固有属性。</strong>
+保守性取决于疾病轨迹与谁退出更多（第 3.6.2 节的方向盘）。同一个 LOCF，在恶化型疾病里可能反保守，在改善型疾病里可能保守。原书说这是「广为流传的误解」。</p>
+<p><strong>3. 认为 NRC 与 EMA 在 LOCF 上互相矛盾。</strong>
+它们描述的是不同情形。NRC 说的是「受试者总体随时间表现更差」（恶化），EMA 说的是「病情随时间改善且试验组更早退出」。两句话都对，只是适用条件不同。</p>
+<p><strong>4. 认为 EMA 允许 MAR 就是「批准了 MAR」。</strong>
+EMA 没有作 NRC 那样的明确让步（「在许多情况下，主要假定可以是 MAR」）。EMA 的准则是「不太可能严重偏向试验治疗」——这是一个<strong>需要论证</strong>的标准，不是一个<strong>默认允许</strong>的许可。</p>
+<p><strong>5. 认为单一填补只要方向保守就可以用。</strong>
+单一填补<strong>必然</strong>违反「不低估变异性」这个条件。方向保守不能补偿方差低估。两个条件必须同时满足。</p>
+<p><strong>6. 把「事后敏感性分析」理解成「任何时候都可以补做」。</strong>
+EMA 允许事后分析，但设了闸门：「不能用于挽救一项原本失败的研究」。事后分析可以检验稳健性，不能改变结论方向。</p>
+<p><strong>7. 认为 PMM 比 SEM 好是因为统计性质更优。</strong>
+不是。NRC 的排序理由是<strong>可解释性</strong>。SEM 的「完整数据单一分布」假设在统计上甚至更自然，但它的关键参数无法从数据估计，而且假定无法用临床语言表述。</p>
+<p><strong>8. 忽略「假定应可被临床医生理解」这条准则。</strong>
+这条只在 NRC 报告里，EMA 未提及。但它是选择敏感性分析方法时最有用的准则之一——一个临床团队无法讨论的假定，等于没有假定。</p>
+<p><strong>9. 认为非单调缺失不重要。</strong>
+原书说它在实践中数量不大，所以监管分歧影响有限。但在 E9(R1) 之后需要修正：非单调缺失可能对应<strong>伴发事件</strong>，因此可能携带估计目标相关信息。</p>
+<p><strong>10. 认为监管文本与监管实践一致。</strong>
+第 3.9 节的四个实例说明它们不一致：有监管者仍要求 LOCF，也有监管者主动引用 NRC 报告。写 SAP 时要为这种异质性做准备。</p>
+<p><strong>11. 把转折点分析当成「估计真实偏倚」。</strong>
+δ* 不是偏倚的估计，而是「结论翻转所需的偏倚」。它的用途是把「稳健性」变成一个可与临床团队讨论的数，而不是给出一个「真实值」。</p>
+<p><strong>12. 认为敏感性分析越多越好。</strong>
+原书强调的是<strong>预先规定</strong>与<strong>判读标准</strong>，不是数量。三个方向不同、各自有明确判读标准的分析，胜过十个没有判读标准的事后分析。</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 ICH E9、NRC 报告、EMA 指南三份文件的性质差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 FDA 目前没有缺失数据通则这一事实，以及它的实务含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 ICH E9 在 1998 年就涵盖的五条要点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 E9 与 2010 年两份文件的唯一实质分歧（对单一填补的态度）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能背出 EMA 可接受性准则的两个条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 EMA 的准则比「保守」这个词更可操作。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 EMA 允许事后分析的条件与那道闸门。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出 NRC 与 EMA 一致同意的十一条核心立场（表 3.1）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用「疾病轨迹 × 谁退出更多」解释 LOCF 的四种情形。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 NRC 与 EMA 关于 LOCF 的两句话为什么不矛盾。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 BOCF 与 LOCF 的区别（方向相同、幅度更大），而不是「BOCF 的方向只由轨迹决定」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出监管方对可用数据案例的两条反对理由（内部效度 vs 外部效度）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 MAR 方法的两条弱点（高估疗效 / 不是 ITT 效应）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 EMA 为什么要求 MI 预先规定随机种子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 SEM 的致命弱点，并引用 Carpenter–Kenward 的表述。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 NRC 为什么偏好 PMM（可解释性，不是统计性质）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 NRC 六条原则中的至少四条。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 EMA 建议评估的三个规划因素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 NRC 与 EMA 真正分歧的那一条，以及它在实践中的影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释转折点分析的性质（不是估计偏倚，而是找翻转点）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明转折点分析与 EMA 准则的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 CHMP 抗肿瘤指南对生存数据删失规则的建议。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 FDA 数据保留指导对「退出后继续收集数据」的条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出监管实践与监管文本不一致的至少两个实例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 FDA 为什么接受对照基准填补，尽管批评了它的假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能审阅一段 SAP 的缺失数据部分，指出它缺了什么。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="04-planning.html">第 4 章　缺失数据的规划指南</a> —— 第 2 章讲怎么少产生缺失，第 3 章讲监管方要求什么。第 4 章把两者组装成方案与 SAP 里的具体段落：估计目标怎么写、主分析怎么选、敏感性分析怎么配、样本量怎么算。它是全书最长的一章（59 页），也是唯一一章可以直接照着写文件的。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="02-prevention.html"><span>上一章</span>2 · 预防</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="04-planning.html"><span>下一章</span>4 · 规划</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael O'Kelly、Bohdana Ratitch 著，
+      <em>Clinical Trials with Missing Data: A Guide for Practitioners</em>
+      （Wiley, 2014，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书作者或监管机构立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

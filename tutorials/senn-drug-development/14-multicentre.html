@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章　多中心试验 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 14 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#14-1-背景">14.1 背景</a><a class="toc-l3" href="#14-1-1-为什么必须多中心">14.1.1 为什么必须多中心</a><a class="toc-l3" href="#14-1-2-与荟萃分析的结构相似">14.1.2 与荟萃分析的结构相似</a><a class="toc-l3" href="#14-1-3-随机效应-这个词的歧义">14.1.3 「随机效应」这个词的歧义</a><a class="toc-l2" href="#14-2-议题">14.2 议题</a><a class="toc-l3" href="#14-2-1-各中心的患者数应当大致相等">14.2.1 各中心的患者数应当大致相等</a><a class="toc-l3" href="#泊松到达的论证">泊松到达的论证</a><a class="toc-l3" href="#复算-四中心招募">复算：四中心招募</a><a class="toc-l3" href="#交互演示-招募时间-定额如何把-稳定-变成-极端值">交互演示：招募时间——定额如何把「稳定」变成「极端值」</a><a class="toc-l3" href="#14-2-2-各中心患者数不相等的试验效率低下">14.2.2 各中心患者数不相等的试验效率低下</a><a class="toc-l3" href="#14-2-3-该用-ⅱ-型-还是-ⅲ-型-平方和">14.2.3 该用「Ⅱ 型」还是「Ⅲ 型」平方和？</a><a class="toc-l3" href="#14-2-4-固定效应估计量与随机效应估计量有何区别">14.2.4 固定效应估计量与随机效应估计量有何区别？</a><a class="toc-l3" href="#交互演示-三种权重-众议院-参议院与中间地带">交互演示：三种权重——众议院、参议院与中间地带</a><a class="toc-l3" href="#14-2-5-该用固定效应模型还是随机效应模型">14.2.5 该用固定效应模型还是随机效应模型？</a><a class="toc-l3" href="#14-2-6-该研究来自单个中心的效应吗">14.2.6 该研究来自单个中心的效应吗？</a><a class="toc-l3" href="#14-2-7-治疗-中心交互作用对多中心试验的检验效能有什么影响">14.2.7 治疗-中心交互作用对多中心试验的检验效能有什么影响？</a><a class="toc-l3" href="#14-2-8-该不该把中心之间的信息找回来">14.2.8 该不该把中心之间的信息找回来？</a><a class="toc-l3" href="#14-2-9-我们应利用治疗效应从中心到中心的变化来改进对目标人群的预测">14.2.9 我们应利用治疗效应从中心到中心的变化来改进对目标人群的预测</a><a class="toc-l3" href="#14-2-10-固定效应模型与随机效应模型的贝叶斯对应物">14.2.10 固定效应模型与随机效应模型的贝叶斯对应物</a><a class="toc-l3" href="#14-2-11-中心的主效应被当作随机效应时拟合协变量">14.2.11 中心的主效应被当作随机效应时拟合协变量</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补充-14-1-本章的一张地图">补充 14.1　本章的一张地图</a><a class="toc-l3" href="#补充-14-2-为什么-ⅱ-型等价于-按患者数加权">补充 14.2　为什么 Ⅱ 型等价于「按患者数加权」</a><a class="toc-l3" href="#补充-14-3-效应反转公式的推导">补充 14.3　效应反转公式的推导</a><a class="toc-l3" href="#补充-14-4-ⅲ-型悖论的代数">补充 14.4　Ⅲ 型悖论的代数</a><a class="toc-l3" href="#补充-14-5-找回中心间信息-到底找回了什么">补充 14.5　「找回中心间信息」到底找回了什么</a><a class="toc-l3" href="#补充-14-6-本章与前后章的联系">补充 14.6　本章与前后章的联系</a><a class="toc-l2" href="#案例-14-1-一项四中心哮喘试验的完整分析决策">案例 14.1　一项四中心哮喘试验的完整分析决策</a><a class="toc-l3" href="#设定">设定</a><a class="toc-l3" href="#第一遍-招募规划">第一遍：招募规划</a><a class="toc-l3" href="#第二遍-分析计划-ⅱ-型还是-ⅲ-型">第二遍：分析计划——Ⅱ 型还是 Ⅲ 型</a><a class="toc-l3" href="#第三遍-如果只招到两个中心">第三遍：如果只招到两个中心</a><a class="toc-l3" href="#第四遍-要不要看单个中心的结果">第四遍：要不要看单个中心的结果</a><a class="toc-l3" href="#第五遍-要不要用随机效应模型">第五遍：要不要用随机效应模型</a><a class="toc-l3" href="#第六遍-如果监管要求报告-各中心一致性">第六遍：如果监管要求报告「各中心一致性」</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 14 章　多中心试验</h1>
+      <p class="subtitle">中心要不要等大、Ⅱ 型与 Ⅲ 型平方和、固定效应还是随机效应，以及治疗-中心交互作用怎么处理</p>
+    </div>
+
+    <blockquote>
+<p><strong>对应原书</strong>：第 14 章（印刷页 265–288；PDF 物理页 278–301，偏移 +13）。
+<strong>本章的复算</strong>：<code>code/chapter-14.R</code>（R 4.6.0，base R，8 节，实跑 exit 0，102 行输出）。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说明为什么「各中心人数不等」不是规划不善的征象，并用泊松到达的论证复述 Senn 的理由。</li>
+<li>复算四中心招募的例子：0.527、$0.527^4=0.077$、中位数 1.2 年与 0.997 年。</li>
+<li>说出「数量带来稳定」的机制，以及「各中心定额」如何破坏它。</li>
+<li>区分 Ⅱ 型与 Ⅲ 型平方和，并说明「众议院 vs 参议院」这个类比的确切含义。</li>
+<li>复算 Ⅲ 型的 $1/3$ 阈值：为什么小中心小于大中心三分之一时，Ⅲ 型反而不如只用大中心。</li>
+<li>复述 Secundus 与 Tertius 的对话，并指出 Tertius 在哪一步被逼到墙角。</li>
+<li>复算表 14.1 的三种编码（$-1.43$、$-0.25$、$-0.84$），并解释为什么同一个数据集会给出三个「治疗效应」。</li>
+<li>说明固定效应与随机效应之争的关键，以及 Senn 为什么在这一点上没有坚定立场。</li>
+<li>区分「中心的随机主效应」与「随机的治疗-中心交互作用」，并说明它们各自对应哪个议题。</li>
+<li>复算 14.A.2 的三种权重，并说明随机效应估计为什么总落在 Ⅱ 型与 Ⅲ 型之间。</li>
+<li>复算效应反转概率：$k=6$ 时为什么已经过半（0.555）。</li>
+<li>说明为什么治疗-中心交互作用对单中心试验的伤害更大，并复算 $k=1$ 时的 0.713。</li>
+<li>解释「找回中心间信息」需要什么条件，以及中心很少时为什么不该这么做。</li>
+<li>复述 Fedorov–Jones 的上下界（0.01252 与 0.01294），并说明 3% 的差距意味着什么。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>前置概念</th>
+  <th>在哪里讲过</th>
+  <th>本章怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>方差分析与平方和分解</td>
+  <td>第 7 章</td>
+  <td>Ⅱ 型 / Ⅲ 型平方和</td>
+</tr>
+<tr>
+  <td>协变量调整与 Lord 悖论</td>
+  <td>第 7 章</td>
+  <td>14.2.11 的多层协变量</td>
+</tr>
+<tr>
+  <td>亚组分析与收缩估计</td>
+  <td>第 9 章</td>
+  <td>14.2.6 的中心收缩估计</td>
+</tr>
+<tr>
+  <td>检验效能与样本量</td>
+  <td>第 13 章</td>
+  <td>14.2.7 的效能、14.A.4</td>
+</tr>
+<tr>
+  <td>固定效应与随机效应（荟萃分析）</td>
+  <td>第 16 章（后续）</td>
+  <td>本章先讲，第 16 章再用</td>
+</tr>
+<tr>
+  <td>泊松过程与 Gamma 分布</td>
+  <td>概率论基础</td>
+  <td>14.2.1 的招募模型</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>缺先修的话</strong>：本章的技术门槛主要在 14.2.3。如果对「平方和分解」不熟，只需记住一件事：<strong>在不平衡数据里，先拟合谁后拟合谁，会改变每个因子的平方和</strong>。这一句就是 Ⅱ 型 / Ⅲ 型之争的全部起点。</p>
+<hr />
+<h2 id="14-1-背景">14.1 背景</h2>
+<h3 id="14-1-1-为什么必须多中心">14.1.1 为什么必须多中心</h3>
+<p>Senn 开篇给的是一个很实际的约束：<strong>招募速度</strong>。</p>
+<blockquote>
+<p>大多数临床试验所要求的样本量意味着，只有同时向若干中心招募患者，才能把招募时间控制在可以接受的范围内。</p>
+</blockquote>
+<p>他举的例子很具体：一项「三个月」的哮喘研究，由于招募要花 12 个月，整个完成过程可能需要 <strong>15 个月</strong>。而试验拖得越久，申办方损失越大——尤其是错失销售窗口。</p>
+<blockquote>
+<p>尽管一些评论者认为多中心试验麻烦不断，人们还是承认它确实是<strong>绝对必要的</strong>。</p>
+</blockquote>
+<h3 id="14-1-2-与荟萃分析的结构相似">14.1.2 与荟萃分析的结构相似</h3>
+<p>Senn 指出一个贯穿全章的事实：</p>
+<blockquote>
+<p>一个由若干中心各自按治疗分组得到的一系列结果所构成的数据集，与一个由若干试验各自按治疗分组得到的结果所构成的数据集<strong>极为类似</strong>。</p>
+</blockquote>
+<p>所以多中心试验的分析里会冒出许多与荟萃分析相同的议题——尽管两个领域的传统很不一样。他建议把本章与第 16 章放在一起读。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个类比值得记住，因为它解释了本章为什么反复出现「加权」这个词。中心就是小试验，中心内的治疗估计就是小试验的效应估计，而「怎么合并」这个问题在两边是同一个问题。区别只在于：荟萃分析里你没法回头改试验，多中心试验里你可以改设计。</p>
+</blockquote>
+<h3 id="14-1-3-随机效应-这个词的歧义">14.1.3 「随机效应」这个词的歧义</h3>
+<p>这是全章的第一个技术警告，也是很多人读晕的地方。Senn 说，在多中心试验的语境下，「随机效应」至少可以指两件事：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>说法</th>
+  <th>指什么</th>
+  <th>在哪一节讨论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>随机的治疗-中心交互作用</strong></td>
+  <td>治疗效应本身从中心到中心随机变化</td>
+  <td>14.2.4、14.2.5</td>
+</tr>
+<tr>
+  <td><strong>中心的随机主效应</strong></td>
+  <td>各中心的基线水平随机不同（比如安慰剂下的均值各中心不一样）</td>
+  <td>14.2.8、14.2.10</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>当然，同一个模型里完全可以同时有这两类效应。</p>
+</blockquote>
+<p><strong>为什么这个区分重要</strong>：它们回答的是完全不同的问题。前者关心「这个药在不同地方的效果一样吗」；后者关心「我能不能借用别的中心的信息来更精确地估计这个中心的效应」。混为一谈会导致完全错误的结论。</p>
+<blockquote>
+<p><strong>教学补充</strong>：Senn 专门写过两篇短文谈这个术语问题（Senn 2000, 2014）。他的抱怨是：软件菜单上只有一个 &quot;random effect&quot; 复选框，而实际上你勾选的是两种截然不同的东西之一。读论文时看到「我们用了随机效应模型」，第一件该问的事就是：<strong>哪一种？</strong></p>
+</blockquote>
+<hr />
+<h2 id="14-2-议题">14.2 议题</h2>
+<h3 id="14-2-1-各中心的患者数应当大致相等">14.2.1 各中心的患者数应当大致相等</h3>
+<p><strong>流行观点</strong>：各中心患者数不相等是糟糕试验的征象。</p>
+<p><strong>两条理由</strong>：</p>
+<ol>
+<li>我们理应平等对待各中心，人数不等说明规划不善或执行不力。</li>
+<li>人数相差悬殊的试验是低效的。</li>
+</ol>
+<p>Senn 对第一条的回答很干脆：<strong>恰恰相反</strong>。</p>
+<blockquote>
+<p>各中心患者数不相等，非但不是规划或执行不佳的征象，反而是<strong>理性对待临床试验的必然且合乎逻辑的结果</strong>。</p>
+</blockquote>
+<h3 id="泊松到达的论证">泊松到达的论证</h3>
+<p><strong>模型</strong>：给定诊所、给定时期（比如六个月）内到达的患者数，最简单的候选者是<strong>泊松分布</strong>。泊松分布的方差等于均值。</p>
+<p><strong>关键一步</strong>：描述相对变异时，要紧的不是方差与均值之比，而是<strong>标准差与均值之比</strong>。</p>
+<p>设四个中心，每个的到达率均值都是每六个月 9 名患者：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>范围</th>
+  <th>均值</th>
+  <th>标准差</th>
+  <th>标准差/均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单个中心</td>
+  <td>9</td>
+  <td>3</td>
+  <td><strong>0.33</strong></td>
+</tr>
+<tr>
+  <td>四个中心合计</td>
+  <td>36</td>
+  <td>6</td>
+  <td><strong>0.17</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么</strong>：若干个相互独立的泊松变量之和仍是泊松变量。所以合计的均值是 $4\times9=36$，标准差是 $\sqrt{36}=6$——<strong>均值翻了四倍，标准差只翻了两倍</strong>。</p>
+<blockquote>
+<p>我们由此看到<strong>数量之中自有稳定</strong>。</p>
+</blockquote>
+<p><strong>这份稳定从何而来</strong>：来自各中心能够<strong>相互补偿</strong>。某个中心可能碰巧患者流入少于平均，另一个却可能多于平均。</p>
+<p><strong>怎么破坏它</strong>：坚持为每个中心单独施加同样的定额。一旦这么做，<strong>招募速率就由最慢的那个中心说了算</strong>。</p>
+<blockquote>
+<p>这样非但没有通过大数量换来稳定，反倒<strong>设计出极端值举足轻重的试验</strong>。</p>
+</blockquote>
+<h3 id="复算-四中心招募">复算：四中心招募</h3>
+<p><code>code/chapter-14.R</code> 第 1 节。设定：4 个中心，共 96 例，每中心速率 24 例/年。</p>
+<p><strong>单个中心</strong>招满 24 例所需时间服从 $\text{Gamma}(\text{shape}=24,\ \text{rate}=24)$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>书上</th>
+  <th>复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>均值</td>
+  <td>1 年</td>
+  <td>1.0000</td>
+</tr>
+<tr>
+  <td>中位数</td>
+  <td>0.986 年</td>
+  <td><strong>0.9861</strong></td>
+</tr>
+<tr>
+  <td>$P(\text{一年内完成})$</td>
+  <td>0.527</td>
+  <td><strong>0.5272</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>策略 2（各中心定额，必须都完成）</strong>：</p>
+<div class="formula">$$
+P(\text{一年内全部完成})=0.527^4=0.077
+$$</div>
+<p>复算 <strong>0.0772</strong>。<strong>中位完成时间 1.2 年</strong>（复算 1.2023）；$P(\text{超过 }1.1\text{ 年})=0.7514$——正是书上说的「四分之三的试验将需要 1.1 年以上」。</p>
+<p><strong>策略 1（把四个中心当作一个整体，只要求总数 96）</strong>：</p>
+<p>总到达是 $\text{Gamma}(\text{shape}=96,\ \text{rate}=96)$，中位数 <strong>0.9965 年</strong>（书上 0.997）。</p>
+<p><strong>差距</strong>：$1.2023-0.9965=0.2058$ 年 = <strong>2.47 个月</strong>。书上说「短了近两个半月」。<strong>吻合</strong>。</p>
+<blockquote>
+<p><strong>注意</strong>：Senn 特意说，这<strong>只是最小影响</strong>——它假定了各中心真实的长期招募速率<strong>相等</strong>。如果真实速率本身因中心而异（比如有些中心服务的人口更多），要求人数相等就愈发无从实现。</p>
+</blockquote>
+<h3 id="交互演示-招募时间-定额如何把-稳定-变成-极端值">交互演示：招募时间——定额如何把「稳定」变成「极端值」</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 14.1　图 14.1 之前：两种招募策略的完成时间分布</p>
+    <p class="viz-sub">蓝线是「合并招募」（只要求总数达标），橙线是「各中心定额」（每个中心都必须招满）。纵轴是累计完成概率。按书中参数重算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="rc-k">中心数 k <output id="rc-k-out">4</output></label>
+        <input type="range" id="rc-k" min="1" max="12" step="1" value="4">
+      </div>
+      <div class="ctl">
+        <label for="rc-n">每中心目标例数 n <output id="rc-n-out">24</output></label>
+        <input type="range" id="rc-n" min="10" max="60" step="2" value="24">
+      </div>
+      <div class="ctl">
+        <label for="rc-l">招募速率 λ（例/年） <output id="rc-l-out">24</output></label>
+        <input type="range" id="rc-l" min="12" max="72" step="4" value="24">
+      </div>
+    </div>
+    <div id="fig-recruit"></div>
+    <div class="viz-readout prose" id="read-recruit"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>策略 1：合并招募</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>策略 2：各中心定额</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-recruit");
+    var read = document.getElementById("read-recruit");
+    var kEl = document.getElementById("rc-k");
+    var nEl = document.getElementById("rc-n");
+    var lEl = document.getElementById("rc-l");
+    var kOut = document.getElementById("rc-k-out");
+    var nOut = document.getElementById("rc-n-out");
+    var lOut = document.getElementById("rc-l-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var k = +kEl.value, n = +nEl.value, lam = +lEl.value;
+      kOut.textContent = k; nOut.textContent = n; lOut.textContent = lam;
+
+      var tMax = 3 * n / lam;
+      var pooled = [], quota = [];
+      for (var i = 0; i <= 120; i++) {
+        var t = (tMax * i) / 120;
+        pooled.push([t, S.pgamma(t, k * n, k * lam)]);
+        quota.push([t, Math.pow(S.pgamma(t, n, lam), k)]);
+      }
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "时间（年）", yLabel: "累计完成概率",
+        xDomain: [0, tMax], yDomain: [0, 1], xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); },
+      });
+      c.setScales([0, tMax], [0, 1]).axes();
+      c.hline(0.5, { color: "var(--line-strong)", dash: "4 4", label: "中位数" });
+      c.line(pooled.map(function (p) { return p; }),
+             { color: "var(--series-1)", width: 2.6 });
+      c.line(quota.map(function (p) { return p; }),
+             { color: "var(--series-2)", width: 2.6 });
+
+      var medP = S.qgamma(0.5, k * n, k * lam);
+      var medQ = S.qgamma(Math.pow(0.5, 1 / k), n, lam);
+      c.dots([[medP, 0.5]], { color: "var(--series-1)", r: 5 });
+      c.dots([[medQ, 0.5]], { color: "var(--series-2)", r: 5 });
+
+      var msg = "k = <b>" + k + "</b>，每中心 <b>" + n + "</b> 例，速率 " + lam + " 例/年。";
+      msg += "<br>中位完成时间：合并 <b>" + medP.toFixed(3) + "</b> 年，定额 <b>" + medQ.toFixed(3) + "</b> 年，差 <b>" +
+             ((medQ - medP) * 12).toFixed(1) + "</b> 个月。";
+      msg += "<br>一年内完成的概率：合并 <b>" + S.pgamma(1, k * n, k * lam).toFixed(3) +
+             "</b>，定额 <b>" + Math.pow(S.pgamma(1, n, lam), k).toFixed(3) + "</b>。";
+      if (k === 1) {
+        msg += "<br>只有一个中心时两条线完全重合——定额与合并没有区别。";
+      } else {
+        msg += "<br>k 越大，橙线越靠右：<b>定额把最慢的那个中心变成了瓶颈</b>。";
+      }
+      read.innerHTML = msg;
+    }
+
+    kEl.addEventListener("input", draw);
+    nEl.addEventListener("input", draw);
+    lEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>$k=1$ 时两条曲线完全重合</strong>——没有「定额」可言。</li>
+<li><strong>$k$ 增大时，蓝线左移（更快），橙线右移（更慢）</strong>。因为合并的总速率是 $k\lambda$，而定额要等 $k$ 个独立 Gamma 的<strong>最大值</strong>。</li>
+<li><strong>橙线的右尾特别长</strong>。这正是 Senn 说的「极端值举足轻重」：定额策略下，一个慢中心就能拖垮整个试验。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：这张图值得与第 13 章对照。第 13 章说「样本量要预先定」，本章说「<strong>样本量的分配不要预先定死到每个中心</strong>」。两者不矛盾：总数该定，但分配应该留给各中心的实际招募能力。定额制的错误在于把一个<strong>总量约束</strong>误当成了<strong>逐点约束</strong>。</p>
+</blockquote>
+<h3 id="14-2-2-各中心患者数不相等的试验效率低下">14.2.2 各中心患者数不相等的试验效率低下</h3>
+<p>这条批评<strong>有部分道理</strong>，但 Senn 说：它只对某一个特定的估计量成立。</p>
+<p><strong>为什么复杂</strong>：对任何多中心试验，至少可以设想出<strong>四类</strong>估计：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>固定效应 1</td>
+  <td>基于中心内治疗对比，<strong>等权</strong>（Ⅲ 型）</td>
+</tr>
+<tr>
+  <td>固定效应 2</td>
+  <td>基于中心内治疗对比，<strong>按精密度加权</strong>（Ⅱ 型）</td>
+</tr>
+<tr>
+  <td>随机效应</td>
+  <td>治疗-中心交互作用视为随机</td>
+</tr>
+<tr>
+  <td>恢复中心间信息</td>
+  <td>允许借用中心之间的信息</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>真正构成低效问题的，其实只是两个固定效应估计量中的<strong>那一个</strong>（Ⅲ 型）。</p>
+</blockquote>
+<blockquote>
+<p>除非我们坚持对各中心等权（即 Ⅲ 型进路），否则「各中心患者数不等的试验就是低效的」这一说法<strong>并不成立</strong>。</p>
+</blockquote>
+<h3 id="14-2-3-该用-ⅱ-型-还是-ⅲ-型-平方和">14.2.3 该用「Ⅱ 型」还是「Ⅲ 型」平方和？</h3>
+<h4 id="平方和是怎么来的">平方和是怎么来的</h4>
+<p>把一个数据集里的总变异拆成若干来源（中心、治疗、随机变异），是统计学家的惯用策略。变异的度量是方差，方差建立在平方和之上，所以「分割变异」就是「分割平方和」。</p>
+<p><strong>问题</strong>：只要数据不平衡（各中心人数不等——而临床试验<strong>几乎总是不平衡</strong>），<strong>拆分进行的次序不同就会得到不同的答案</strong>。</p>
+<h4 id="一个极端的例子">一个极端的例子</h4>
+<p>假设两个中心，一个全是男性，一个全是女性。这时「中心之间的差异」与「性别之间的差异」<strong>无从分别</strong>——它们是<strong>混杂的</strong>。</p>
+<ul>
+<li>先拟合「性别」：它解释了一部分变异；再加「中心」，中心<strong>不再额外解释任何变异</strong>。</li>
+<li>先拟合「中心」：它解释了一部分；再加「性别」，性别<strong>不再额外解释任何变异</strong>。</li>
+</ul>
+<h4 id="ⅰ-型平方和与通行的策略">Ⅰ 型平方和与通行的策略</h4>
+<p><strong>Ⅰ 型平方和</strong>：SAS 在计算某个因子的残余变异时，已对模型中<strong>先前指定</strong>的所有其他因子作了调整。</p>
+<pre><code>model OUTCOME = SEX CENTRE TREATMENT
+</code></pre>
+<ul>
+<li>性别的 Ⅰ 型平方和：不作任何调整</li>
+<li>中心的 Ⅰ 型平方和：对性别调整</li>
+<li>治疗的 Ⅰ 型平方和：同时对性别与中心调整</li>
+</ul>
+<p>换成 <code>CENTRE SEX TREATMENT</code>，治疗的不变，性别与中心的<strong>不再相同</strong>（除非完全平衡）。</p>
+<p><strong>通行的策略</strong>（Senn 说这是「统计学家普遍公认是合理的」）：判断某个效应时，<strong>先把所有其他效应拟合进去</strong>。用常识讲：科学家在声称某个要素重要之前，理应先排除别的解释。</p>
+<h4 id="ⅱ-型与-ⅲ-型的分歧点">Ⅱ 型与 Ⅲ 型的分歧点</h4>
+<p>分歧只出现在<strong>交互效应</strong>上：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>学派</th>
+  <th>主张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Ⅲ 型</strong></td>
+  <td>交互效应也应加以调整</td>
+</tr>
+<tr>
+  <td><strong>Ⅱ 型</strong></td>
+  <td>考察治疗效应时，一切其他效应都该调整，<strong>唯独治疗自身卷入的交互效应除外</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的观察</strong>：本书第一版（1997）问世时，制药工业界仍有大批统计学家奉行 Ⅲ 型；此后接受 Ⅱ 型似已更普遍。他愿意相信本书起了作用——但更清晰的阐述在 Gallo (2001)。</p>
+<h4 id="用估计量来看更清楚">用估计量来看更清楚</h4>
+<p>设一项活性治疗 vs 安慰剂的两组试验。两种进路都先在<strong>每个中心各自</strong>估计治疗效应（即活性均值减安慰剂均值）：</p>
+<div class="formula">$$
+\hat\tau_i=\bar y_{i,\text{active}}-\bar y_{i,\text{placebo}}
+$$</div>
+<ul>
+<li><strong>Ⅲ 型</strong>：把这些 $\hat\tau_i$ <strong>等权重</strong>合并，$\hat\tau_{III}=\frac1k\sum\hat\tau_i$。</li>
+<li><strong>Ⅱ 型</strong>：按<strong>精密度</strong>加权，$\hat\tau_{II}=\frac{\sum \hat\tau_i/\sigma_i^2}{\sum 1/\sigma_i^2}$，通常大中心权重大。</li>
+</ul>
+<p><strong>政治类比</strong>（Senn 的，很好记）：</p>
+<blockquote>
+<p>Ⅱ 型平方和好比<strong>美国众议院</strong>，各州按人口多寡获得席位。相反，Ⅲ 型平方和则好比<strong>参议院</strong>：每州席位相等。</p>
+</blockquote>
+<p><strong>反直觉的推论</strong>：</p>
+<blockquote>
+<p>Ⅲ 型估计由于对各中心一视同仁地加权，反倒使<strong>患者</strong>受到的权重不等：较大中心里的患者分到的权重较小。</p>
+</blockquote>
+<p>而 Ⅱ 型在中心内两组配衡时，权重与患者人数成正比——<strong>每位患者得到相等的权重</strong>。</p>
+<h4 id="ⅲ-型的两条辩护与-ⅱ-型的三条反驳">Ⅲ 型的两条辩护与 Ⅱ 型的三条反驳</h4>
+<p><strong>Ⅲ 型</strong>：</p>
+<ol>
+<li>如果治疗效应因中心而异，那么唯一还可解释的总体治疗效应，只能是<strong>各中心效应的直接平均</strong>。</li>
+<li>如果把这个估计当作检验的基础，那么所检验的假设涉及各中心真实效应的某个平均值。<strong>倘若这个被假设的平均值本身竟要取决于我们恰好招募进试验的患者人数，那就太荒唐了。</strong></li>
+</ol>
+<p><strong>Ⅱ 型</strong>：</p>
+<ol>
+<li>只要各中心能贡献足够信息，我们并不在意招入的是哪些中心；不按信息多少加权毫无道理。</li>
+<li>如果把「可以纳入却未纳入」的中心一并考虑，Ⅲ 型<strong>同样</strong>任意地取决于招募人数：它取决于某个中心招了<strong>零个还是若干个</strong>患者。</li>
+<li>在「无治疗效应」这一原假设下，本来就不存在治疗-中心交互作用，因此<strong>任何</strong>加权组合都是有效检验。那为何不用最有效率的那个？</li>
+</ol>
+<h4 id="secundus-与-tertius-的对话">Secundus 与 Tertius 的对话</h4>
+<p>Senn 把这场争论写成了一段苏格拉底式对话。核心的几步：</p>
+<blockquote>
+<p><strong>Secundus</strong>：你在估计治疗效应时对所有中心都等权重对待。这是为何？
+<strong>Tertius</strong>：因为任何别的加权方式都纯属任意。
+…
+<strong>Secundus</strong>：只要各中心合计交付足够的患者，你对试验是基于中心 1、3 和 7，还是基于中心 4、5 和 8……都一样无所谓？
+<strong>Tertius</strong>：正是如此。
+<strong>Secundus</strong>：姑且假定中心 3 一家就能提供你所需要的全部患者：你会只用它一家吗？
+<strong>Tertius</strong>：我当然会。那样日子就简单多了。
+…
+<strong>Secundus</strong>：既然如此，你在各中心之间唯一的偏好就只依据它们所提供信息的精密度……那我便无法理解，你为何坚持要对它们等权重，而且用的还是这样一种<strong>低效率</strong>的方式。
+<strong>Tertius</strong>：可这不正对应于 Ⅱ 型哲学吗？
+<strong>Secundus</strong>：的确对应于它。
+<strong>Tertius</strong>：那我就只能抱歉了，Secundus，你一直在浪费我的时间。那是种<strong>危险的异端邪说</strong>。
+<strong>Secundus</strong>：何以见得？
+<strong>Tertius</strong>：因为<strong>监管方就是这么说的</strong>。
+<strong>Secundus</strong>：那样的话，我确实要为我浪费了你的时间而道歉，Tertius。监管方面的论断是<strong>先验性质</strong>的，纯粹的逻辑战胜不了它。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这段对话的妙处在于，Tertius 最后的回答<strong>不是论证，是权威</strong>。Senn 用「先验性质的」这个词（a priori）点明了：这不是一个可以被数据或逻辑推翻的立场，所以对话到此为止。他自己对这段对话的评论是：「Ⅲ 型哲学乍看似乎合情合理，实则站不住脚，它会引出悖论。」</p>
+</blockquote>
+<h4 id="ⅲ-型的-1-3-悖论">Ⅲ 型的 $1/3$ 悖论</h4>
+<p>Senn 给的悖论很干净。设双中心试验，各中心内两组等分，但中心大小不同（$n_1&gt;n_2$）。</p>
+<div class="formula">$$
+\text{Var}(\hat\tau_{III})=\sigma^2\left(\frac{1}{n_1}+\frac{1}{n_2}\right)\cdot 4,\qquad
+\text{Var}(\hat\tau_{\text{只用中心 1}})=\frac{4\sigma^2}{n_1}
+$$</div>
+<p>Ⅲ 型更差 $\iff \frac1{n_1}+\frac1{n_2}&gt;\frac4{n_1}\iff n_2&lt;\frac{n_1}{3}$。</p>
+<p><strong>复算</strong>（<code>code/chapter-14.R</code> 第 3 节，$n_1=120$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$n_2/n_1$</th>
+  <th>$n_2$</th>
+  <th>Ⅲ 型方差</th>
+  <th>只用大中心</th>
+  <th>比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.20</td>
+  <td>24</td>
+  <td>0.0500</td>
+  <td>0.0333</td>
+  <td><strong>1.50</strong></td>
+</tr>
+<tr>
+  <td>0.25</td>
+  <td>30</td>
+  <td>0.0417</td>
+  <td>0.0333</td>
+  <td><strong>1.25</strong></td>
+</tr>
+<tr>
+  <td><strong>1/3</strong></td>
+  <td>40</td>
+  <td>0.0333</td>
+  <td>0.0333</td>
+  <td><strong>1.00</strong></td>
+</tr>
+<tr>
+  <td>0.40</td>
+  <td>48</td>
+  <td>0.0292</td>
+  <td>0.0333</td>
+  <td>0.88</td>
+</tr>
+<tr>
+  <td>1.00</td>
+  <td>120</td>
+  <td>0.0167</td>
+  <td>0.0333</td>
+  <td>0.50</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>除非小中心的规模至少是大中心的 $1/3$，否则 Ⅲ 型治疗效应估计的方差，反倒比<strong>只依据那个大中心</strong>所得估计的方差更大。这样一来，<strong>信息多反而不如信息少</strong>。</p>
+</blockquote>
+<p><strong>图 14.1</strong> 画的就是这条曲线。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个悖论的结构值得记住。Ⅲ 型把每个中心当成一票，于是<strong>增加一个很小的中心，等于给「噪声」投了一票</strong>，而它带来的信息几乎为零。所以「人数不等 → Ⅲ 型低效」这句话是<strong>对的</strong>——但它批评的是 Ⅲ 型，不是人数不等本身。换用 Ⅱ 型，问题连同悖论一起消失。</p>
+</blockquote>
+<h4 id="表-14-1-同一个数据集-三个-治疗效应">表 14.1：同一个数据集，三个「治疗效应」</h4>
+<p>Chuang-Stein &amp; Tong (1996) 的例子：两种治疗 $T_1,T_2$，两个分层 $F_1,F_2$，二分类结局。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>治疗</th>
+  <th>分层</th>
+  <th>成功数</th>
+  <th>例数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$T_1$</td>
+  <td>$F_1$</td>
+  <td>18</td>
+  <td>100</td>
+</tr>
+<tr>
+  <td>$T_2$</td>
+  <td>$F_1$</td>
+  <td>5</td>
+  <td>100</td>
+</tr>
+<tr>
+  <td>$T_1$</td>
+  <td>$F_2$</td>
+  <td>5</td>
+  <td>50</td>
+</tr>
+<tr>
+  <td>$T_2$</td>
+  <td>$F_2$</td>
+  <td>4</td>
+  <td>50</td>
+</tr>
+</tbody>
+</table></div>
+<p>三种编码 A、B、C 下，log 比值比尺度上的「治疗效应」：</p>
+<p><strong>复算</strong>（<code>code/chapter-14.R</code> 第 2 节）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>编码</th>
+  <th>定义</th>
+  <th>书上</th>
+  <th>复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>$F_1$ 内的治疗效应</td>
+  <td>$-1.43\ (0.528)$</td>
+  <td><strong>$-1.428\ (0.528)$</strong></td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>$F_2$ 内的治疗效应</td>
+  <td>$-0.25\ (0.703)$</td>
+  <td><strong>$-0.245\ (0.703)$</strong></td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>两分层的<strong>未加权平均</strong></td>
+  <td>$-0.84\ (0.440)$</td>
+  <td><strong>$-0.837\ (0.439)$</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>全部吻合</strong>。</p>
+<p><strong>Senn 的评论</strong>：</p>
+<blockquote>
+<p>Chuang-Stein 与 Tong 推荐编码 C，但由此得到的未加权平均实际上便是一种 <strong>Ⅲ 型估计</strong>。倘若这两个分层是试验而不是中心，那么该表就具有荟萃分析的结构，而<strong>没有人会把两个精密度不同的试验给予同等的权重</strong>。</p>
+</blockquote>
+<p><strong>关键洞察</strong>：</p>
+<blockquote>
+<p>只要把交互作用保留在模型里，无论采用编码 A、B 还是 C，给出的<strong>整体预测都相同</strong>；变化的只是「何为治疗主效应、何为交互作用」这个标签罢了。麻烦之所以产生，是因为我们一边把某个东西标注为「治疗效应」，一边实际使用的模型却承认<strong>并不存在所谓单一的治疗效应这种东西</strong>。</p>
+</blockquote>
+<p><strong>Senn 的解决方案</strong>：</p>
+<blockquote>
+<p>如果我们既想保留「治疗效应」这个单一标签，又想使用带交互作用的模型，那么唯一合理的做法是把带交互作用的模型视为<strong>不带交互作用的模型的细化</strong>。换言之，治疗的主效应与分层的主效应必须与不存在交互作用时一样，而交互作用则须被说成是对这一立场的<strong>偏离</strong>。这实质上就是 <strong>Ⅱ 型哲学</strong>。</p>
+</blockquote>
+<p><strong>对 ICH E9 的评价</strong>：</p>
+<blockquote>
+<p>读者也许会体会到，此处<strong>水深</strong>，而 ICH E9 建议首先拟合、并且主要依据<strong>不含治疗-中心交互作用</strong>的模型，是明智的。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：表 14.1 是本章最有说服力的一个例子，因为它不依赖任何关于「应该怎么加权」的哲学立场。它只是说：<strong>同一个数据集，换一种编码，软件会给你三个不同的数，而且每个都「对」</strong>。这就足以说明，「治疗效应」这个标签在带交互作用的模型里是不稳定的。Ⅱ 型之所以胜出，不是因为它更「正确」，而是因为它让这个标签<strong>稳定</strong>：主效应就是无交互模型下的主效应，交互作用是对它的偏离。</p>
+</blockquote>
+<h3 id="14-2-4-固定效应估计量与随机效应估计量有何区别">14.2.4 固定效应估计量与随机效应估计量有何区别？</h3>
+<p><strong>先澄清</strong>：本节比较的是「治疗-中心交互作用应当视为固定的还是随机的」，<strong>不是</strong>「中心的主效应」。后者在 14.2.8 讨论。</p>
+<p><strong>问题的普遍性</strong>：</p>
+<blockquote>
+<p>凡试验单元内部存在多个层次的数据集，都会遇到这个选择：荟萃分析中试验之内套患者、一系列 n-of-1 试验中每位患者的发作次数、多中心试验中中心之内套患者。</p>
+</blockquote>
+<p><strong>Senn 的判断</strong>：</p>
+<blockquote>
+<p>这一议题极为复杂，很难就哪种估计量恰当给出<strong>确定无疑的规则</strong>。</p>
+</blockquote>
+<p><strong>关键</strong>：</p>
+<blockquote>
+<p>两者之间的取舍与治疗-中心交互作用有关，尽管（依我看来）关键在于我们<strong>对它的态度</strong>，而不在于它是否能被检测出来。</p>
+</blockquote>
+<h4 id="五个不同的-治疗效应">五个不同的「治疗效应」</h4>
+<p>Senn 举了个哮喘的例子说明中心之间的巨大差异：一个中心里活性组均值 1870 ml，另一个中心里安慰剂组 1900 ml——<strong>一个中心的活性组还不如另一个中心的安慰剂组</strong>。但两个中心的差值都是 250 ml。</p>
+<p><strong>在「治疗效应处处相同」的假定下，下列五个量全都相等</strong>（Senn 2004）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ⅰ</td>
+  <td>试验中所有患者各自效应的真实均值</td>
+</tr>
+<tr>
+  <td>Ⅱ</td>
+  <td>先求各中心真实效应的均值，再对试验中所有中心取该均值的平均</td>
+</tr>
+<tr>
+  <td>Ⅲ</td>
+  <td>试验中<strong>任何一位</strong>患者的真实个体效应</td>
+</tr>
+<tr>
+  <td>Ⅳ</td>
+  <td>按原设计把所有可能的患者入选组合都算进来时的真实平均效应</td>
+</tr>
+<tr>
+  <td>Ⅴ</td>
+  <td>我们想应用于其上的任何<strong>未来</strong>患者或未来中心的真实效应</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一旦效应因中心而异，这五个就不再全等</strong>。例如：</p>
+<blockquote>
+<p>只有当每个中心里每个治疗组的患者数<strong>相等</strong>时，（Ⅰ）与（Ⅱ）才会一致，否则便不一致。（这至少是每个中心例数相等的试验的一个明显好处！）</p>
+</blockquote>
+<h4 id="固定效应进路的确切含义">固定效应进路的确切含义</h4>
+<p>Senn 给了一个非常精确的刻画。设想我们只把目标定为：<strong>证明该药在这些患者中产生了效应</strong>。那么：</p>
+<ol>
+<li>原假设「该药毫无效应」$\Rightarrow$ 效应在每个中心都恒等于零。</li>
+<li>备择「该药在某处存在效应」$\Rightarrow$ 效应在不同中心很可能并不相同。</li>
+<li>每个中心的例数几乎都不足以单独给出合理估计，但可以先各自估计再合并。</li>
+<li>合并后的估计量「尽管在用于单个中心或单个患者时在技术上带有某种偏倚，其方差却可能低得多」——<strong>这就为 Ⅱ 型态度提供了辩护</strong>。</li>
+</ol>
+<blockquote>
+<p>为检验原假设，我们可以采用各中心估计量的<strong>任意一种组合</strong>，只要这种组合是<strong>事先设定</strong>的即可。</p>
+</blockquote>
+<p><strong>固定效应进路 = 两件事</strong>：</p>
+<blockquote>
+<p>（i）考虑由对这些患者分配治疗所引入的随机变异，并且（ii）旨在描述<strong>这些患者</strong>中实际发生了什么；特别是，如果在计算标准误和置信区间时把（i）视为变异来源，那么我们就得到了所谓的固定效应进路。</p>
+</blockquote>
+<p><strong>随机效应进路</strong>：</p>
+<blockquote>
+<p>如果我们想要对<strong>一般患者</strong>作出概率性陈述，其中包括我们所没有纳入的中心里的患者，那我们就必须转而把<strong>中心本身看作某个随机过程的一次实现</strong>。</p>
+</blockquote>
+<blockquote>
+<p>中心之间治疗效应的真实差异此时成为随机变异的又一个来源：因为尽管若我们把推断限制在这些中心之内，这种变异便是<strong>被冻结的</strong>……可一旦我们谈论未来的中心，这些中心也可能不同。</p>
+</blockquote>
+<h4 id="随机效应估计的位置">随机效应估计的位置</h4>
+<blockquote>
+<p>随机效应模型的技术性后果通常是给出<strong>介于 Ⅱ 型与 Ⅲ 型固定效应进路所得之值之间</strong>的数值。</p>
+</blockquote>
+<p><strong>为什么</strong>：现在有两个随机变异来源——中心内的随机变异（受中心患者数影响）与治疗效应在中心间的随机变异（<strong>通常不受</strong>中心患者数影响）。按可靠性加权时，后者稀释了前者的作用，于是权重只<strong>部分</strong>反映患者数。</p>
+<p><strong>特例</strong>：每个中心每组人数都相等时，Ⅱ 型、Ⅲ 型与随机效应给出<strong>相同的估计</strong>。Ⅱ 型与 Ⅲ 型的<strong>方差</strong>也相同；而随机效应的方差<strong>通常要大得多</strong>。</p>
+<blockquote>
+<p>这本是应有之义，因为在前一种情形我们说的是<strong>实际所研究的中心里</strong>发生了什么，在后一种情形我们则试图说明<strong>其他中心里</strong>可能发生什么。</p>
+</blockquote>
+<h3 id="交互演示-三种权重-众议院-参议院与中间地带">交互演示：三种权重——众议院、参议院与中间地带</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 14.2　14.A.2 的三种权重</p>
+    <p class="viz-sub">四个中心，患者数 30 / 60 / 90 / 120。蓝色是 Ⅱ 型（按患者数），橙色是 Ⅲ 型（等权），绿色是随机效应。拖动滑块改变中心间治疗效应的方差 γ²，看绿柱怎么从蓝柱滑向橙柱。按书中公式计算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="cw-g">中心间方差 γ² <output id="cw-g-out">0.5</output></label>
+        <input type="range" id="cw-g" min="0" max="50" step="0.5" value="0.5">
+      </div>
+    </div>
+    <div id="fig-weights"></div>
+    <div class="viz-readout prose" id="read-weights"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Ⅱ 型（n_i / N）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>Ⅲ 型（1/k）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>随机效应</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-weights");
+    var read = document.getElementById("read-weights");
+    var gEl = document.getElementById("cw-g");
+    var gOut = document.getElementById("cw-g-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var NS = [30, 60, 90, 120];
+
+    function draw() {
+      var g2 = +gEl.value;
+      gOut.textContent = g2.toFixed(1);
+      var w = S.centreWeights(NS, g2, 1);
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "中心", yLabel: "权重",
+        xDomain: [0.4, 4.6], yDomain: [0, 0.5], xTicks: 4, yTicks: 5,
+        xTickValues: [1, 2, 3, 4],
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      c.setScales([0.4, 4.6], [0, 0.5]).axes();
+
+      var bw = 0.2;
+      for (var i = 0; i < 4; i++) {
+        var x = i + 1;
+        c.rect(x - bw * 1.5, 0, bw, w.typeII[i], { color: "var(--series-1)", opacity: 0.85, radius: 2 });
+        c.rect(x - bw * 0.5, 0, bw, w.typeIII[i], { color: "var(--series-2)", opacity: 0.85, radius: 2 });
+        c.rect(x + bw * 0.5, 0, bw, w.random[i], { color: "var(--series-3)", opacity: 0.95, radius: 2 });
+      }
+      c.label(1, 0.47, "n=30", { color: "var(--ink-3)", anchor: "middle" });
+      c.label(2, 0.47, "n=60", { color: "var(--ink-3)", anchor: "middle" });
+      c.label(3, 0.47, "n=90", { color: "var(--ink-3)", anchor: "middle" });
+      c.label(4, 0.47, "n=120", { color: "var(--ink-3)", anchor: "middle" });
+
+      var msg = "γ² = <b>" + g2.toFixed(1) + "</b>。随机效应权重：";
+      msg += w.random.map(function (x) { return x.toFixed(3); }).join(" / ") + "。";
+      msg += "<br>Ⅱ 型：0.100 / 0.200 / 0.300 / 0.400；Ⅲ 型：0.250 / 0.250 / 0.250 / 0.250。";
+      if (g2 < 0.05) {
+        msg += "<br>γ² ≈ 0：绿柱与蓝柱<b>完全重合</b>——中心间没有交互作用时，随机效应退化为 Ⅱ 型。";
+      } else if (g2 > 40) {
+        msg += "<br>γ² 很大：绿柱与橙柱<b>几乎重合</b>——中心间差异压倒中心内精密度时，随机效应退化为等权。";
+      } else {
+        msg += "<br>绿柱落在蓝柱与橙柱<b>之间</b>：随机效应总是介于 Ⅱ 型与 Ⅲ 型之间。";
+      }
+      read.innerHTML = msg;
+    }
+
+    gEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看两件事</strong>：</p>
+<ol>
+<li><strong>$\gamma^2\to0$ 时绿柱 = 蓝柱</strong>，$\gamma^2\to\infty$ 时绿柱 = 橙柱。随机效应不是「第三种东西」，而是一条<strong>连接 Ⅱ 型与 Ⅲ 型的路径</strong>。</li>
+<li><strong>绿柱永远在蓝柱和橙柱之间</strong>。这解释了 14.A.2 那句话：$\hat\tau_{II}\le\hat\tau_R\le\hat\tau_{III}$ 或反过来。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：这个演示揭示了一个容易被忽略的事实：<strong>Ⅱ 型与 Ⅲ 型不是两个「模型」，而是同一条路径的两个端点</strong>。随机效应模型选的是路径上的某一点，而这一点由 $\gamma^2$ 决定——而 $\gamma^2$ 是<strong>估出来的</strong>，不是已知的。这就是 14.2.8 说「中心很少时不该这么做」的原因：$\gamma^2$ 估不准，你连自己站在路径的哪个位置都不知道。</p>
+</blockquote>
+<h3 id="14-2-5-该用固定效应模型还是随机效应模型">14.2.5 该用固定效应模型还是随机效应模型？</h3>
+<p>Senn 把两边的理由并排列出，然后给了一个很少见的、明确的「我不知道」。</p>
+<p><strong>支持固定效应</strong>：</p>
+<ol>
+<li>对一个界定得相当明确的问题，给出相当<strong>精确</strong>的回答。</li>
+<li>对单中心试验而言，这是<strong>唯一可能</strong>的进路。许多试验者只要能做，很乐意只在一个中心开展——这就意味着他们必定隐含地接受了固定效应策略。</li>
+<li>只有很少几个中心时，这是<strong>唯一现实</strong>的选择。</li>
+<li>临床试验中<strong>并不会对中心作随机抽样</strong>，而随机效应模型究竟在回答什么问题，也很难精确界定。</li>
+<li><strong>中心的定义在很大程度上是任意的</strong>。是什么构成了一个中心：是患者（他们明天就不会与今天相同）？还是医生和护士（他们可能离职）？</li>
+</ol>
+<blockquote>
+<p>随机效应模型在某种程度上把中心「<strong>实体化</strong>」（reification）了，赋予它一种它实际上并不具有的实质性意义。<strong>中心并不像患者那样是一个界定明确的试验单元。</strong></p>
+</blockquote>
+<p><strong>支持随机效应</strong>：</p>
+<ol>
+<li>我们开发治疗手段，就是为了陈述它们对<strong>患者一般群体</strong>的效应。即便难以给出精确答案，也不该回避。</li>
+<li>如果试图回答这个困难的问题，随机效应模型<strong>几乎肯定会给出更好的近似</strong>。</li>
+<li>实践中随机效应的置信界限更宽；如果关心的是<strong>预测</strong>，这更真实地呈现了真正的不确定性。</li>
+<li>如果想就某个<strong>给定中心</strong>里的患者说些什么（14.2.6），固定效应几乎只剩「只用那个中心」一条路；随机效应则允许把该中心与所有中心的信息结合起来。</li>
+</ol>
+<p><strong>Senn 的立场</strong>：</p>
+<blockquote>
+<p>与 Ⅱ 型、Ⅲ 型平方和之争不同，对于固定效应与随机效应究竟哪一种是正确的进路，我<strong>并没有坚定的看法</strong>，我以为两者各有其用武之地。
+我<strong>几乎总会</strong>提议对临床试验作固定效应分析。有时我也会认为随机效应分析会有用处，尤其当中心相当多、且选取范围相当广泛时更是如此。</p>
+</blockquote>
+<p><strong>他的怀疑</strong>：</p>
+<blockquote>
+<p>随机效应模型的支持者有时似乎会生出那一番<strong>热情</strong>，对此我颇为怀疑。</p>
+</blockquote>
+<p><strong>技术上的担忧</strong>（这一段很重要）：</p>
+<ul>
+<li>多数试验是在<strong>亚中心区组</strong>内随机化的。如果在区组层面而非中心层面套用随机效应模型，最终会几乎对各区组赋予相等权重；而由于各中心的区组数目不同，<strong>又会退回、并且更接近 Ⅱ 型估计量</strong>。</li>
+<li>如果认为交互作用的原因是「较大中心的结果往往不同于较小中心」，那么<strong>中心规模就成了一个分层因素</strong>。把各中心权重弄得近乎相等，会对「平均情形下发生了什么」给出<strong>误导性的判断</strong>。</li>
+</ul>
+<blockquote>
+<p>由于中心并不是一个界定明确的试验单元（这个标签有时分别用于同一医院里的两位医生，有时用于不同国家的各家医院），随机效应模型所包含的其实是<strong>某种程度上的任意选择</strong>。这并不使它们变得不恰当，但它意味着人们在为它们提出主张时应当<strong>谨慎</strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：注意第 5 条与「技术担忧」的合流。Senn 的论证不是「随机效应在数学上错了」，而是「随机效应模型假定了一个<strong>边界清晰、可交换的单元</strong>，而『中心』在现实中不满足这个假定」。同一个词在医院 A 指两位医生，在医院 B 指整个科室，在国家 C 指全国——这些「中心」怎么可能是同一个随机过程的独立实现？这是一个<strong>概念</strong>层面的批评，比技术层面的批评更难反驳。</p>
+</blockquote>
+<h3 id="14-2-6-该研究来自单个中心的效应吗">14.2.6 该研究来自单个中心的效应吗？</h3>
+<p><strong>Senn 的回答</strong>：很难想到反对的理由，但必须心存谨慎。</p>
+<p><strong>第一点</strong>：单个中心的结果几乎从不本身就有意义。<strong>除非</strong>能找出产生某一类特定结果的中心，从而识别出某种共同因素。此外，搜寻异常中心可能是<strong>侦测造假</strong>的一种方法（Ward 1995）。</p>
+<p><strong>第二点</strong>（关键）：单个中心的估计<strong>精密度非常低</strong>。</p>
+<blockquote>
+<p>几乎无一例外，之所以要考虑多中心试验，正是因为单中心试验的检验效能会低得太多。因此我们可以预期，中心之间会有<strong>相当大的机遇性波动</strong>。</p>
+</blockquote>
+<p><strong>复算</strong>：一项 5% 双侧、整体 80% 效能的试验，真实效应恰等于 $\Delta$，均分到 $k$ 个中心。</p>
+<p>单中心的精密度是 $\psi/\sqrt k$，其中 $\psi=z_{0.975}+z_{0.80}=2.8016$。单中心不出现反转的概率：</p>
+<div class="formula">$$
+\Phi\!\left(\frac{\psi}{\sqrt k}\right)
+$$</div>
+<p>至少一次反转：</p>
+<div class="formula">$$
+1-\Phi\!\left(\frac{\psi}{\sqrt k}\right)^{k}
+$$</div>
+<p><strong>复算</strong>（<code>code/chapter-14.R</code> 第 5 节）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$k$</th>
+  <th>单中心不反转</th>
+  <th>至少一次反转</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>0.9975</td>
+  <td>0.0025</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.9762</td>
+  <td>0.0470</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>0.9194</td>
+  <td>0.2856</td>
+</tr>
+<tr>
+  <td><strong>6</strong></td>
+  <td>0.8736</td>
+  <td><strong>0.5554</strong></td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>0.8122</td>
+  <td>0.8751</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>0.7345</td>
+  <td>0.9979</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>书上说</strong>：只要至少有六个中心，就存在<strong>过半</strong>的几率使其中至少一个中心显示「效应反转」。复算 <strong>0.5554</strong>。<strong>吻合</strong>（图上标 0.56）。</p>
+<blockquote>
+<p>因此试验者需要保持警惕，<strong>不要过度解读单个中心的结果</strong>。</p>
+</blockquote>
+<h4 id="bhat-的例子">BHAT 的例子</h4>
+<p>Horwitz et al. (1996) 再分析了一项 31 个中心的普萘洛尔安慰剂对照试验（BHAT）。让他们震动的是：总体效应显著，而在其中 <strong>10 个中心</strong>，安慰剂下的观测生存竟优于活性治疗。</p>
+<p><strong>Senn &amp; Harrell 的随机效应分析</strong>：</p>
+<blockquote>
+<p>各中心观测结果之间的变异，实际上比<strong>纯粹出于机遇所预期的还要略小一些</strong>。</p>
+</blockquote>
+<blockquote>
+<p>这个例子正是对<strong>过度解读之危险</strong>的一个警示。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：BHAT 这个例子的杀伤力在于：它不仅说明「10 个中心反转」不奇怪，还说明<strong>连反转的数量都偏少了</strong>。如果连「比随机还整齐」的数据都能被读成「药物在某些中心有害」，那么「某中心有效/无效」这类说法基本上不携带信息。这也是第 9 章亚组分析的同一个教训，只是换了个分层变量。</p>
+</blockquote>
+<h4 id="更好的做法-收缩估计">更好的做法：收缩估计</h4>
+<blockquote>
+<p>逐中心独立估计恐怕算不上一个好方法。相形之下，所谓的<strong>收缩估计量</strong>似乎更有前景（Quan et al. 2013）。</p>
+</blockquote>
+<p><strong>定义</strong>：所关注中心的结果与总平均的<strong>加权平均</strong>。权重取决于治疗-中心交互作用与该中心局部方差的相对大小。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>权重落在</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>交互作用<strong>小</strong>、局部方差<strong>大</strong></td>
+  <td>绝大部分给<strong>总平均</strong></td>
+</tr>
+<tr>
+  <td>交互作用<strong>大</strong>、局部估计<strong>很精确</strong></td>
+  <td>绝大部分给<strong>局部估计</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Senn 说这与第 9 章、特别是 9.2.2 节的亚组议题<strong>十分相似</strong>。</p>
+<h3 id="14-2-7-治疗-中心交互作用对多中心试验的检验效能有什么影响">14.2.7 治疗-中心交互作用对多中心试验的检验效能有什么影响？</h3>
+<p><strong>Senn 的判断</strong>：这个议题「并不像它看上去的那个样子」。</p>
+<blockquote>
+<p>治疗-中心交互作用只要对临床试验的检验效能有不利影响，它很可能对<strong>单中心试验的损害比对多中心试验更甚</strong>。</p>
+</blockquote>
+<p><strong>极端情形</strong>：全部中心里只有<strong>一半</strong>有能力显示任何治疗效应。</p>
+<ul>
+<li>不能显示效应的那一半，单中心试验得到显著结果的概率就是 <strong>5%</strong>（Ⅰ 类错误）。</li>
+<li>能显示效应的那一半，充其量也必然<strong>低于 100%</strong>。</li>
+</ul>
+<div class="formula">$$
+\text{单中心试验的整体效能}&lt;\frac12\times5\%+\frac12\times100\%=52.5\%
+$$</div>
+<blockquote>
+<p>无论中心有多大，单中心试验的整体检验效能都必然小于 52.5%。另一方面，对多中心试验来说，靠增加中心数目可以<strong>持续提高</strong>检验效能。</p>
+</blockquote>
+<p><strong>Senn 的洞察</strong>：</p>
+<blockquote>
+<p>多中心试验的要害之处倒在于它<strong>促使我们去思考</strong>治疗-中心交互作用这个问题。于是我们便禁不住相信，这种交互作用<strong>唯有多中心试验才有</strong>。事实上，它对单中心试验更是个问题，只不过由于<strong>没有办法考察这一现象</strong>，我们就假定它并不存在。</p>
+</blockquote>
+<h4 id="复算图-14-3">复算图 14.3</h4>
+<p>设定：设计时假定每个中心的效应都是 6、标准差 10、80% 效能；<strong>实际上</strong>效应以 $1/2$ 概率为 8、$1/2$ 概率为 4。</p>
+<p><strong>复算</strong>（<code>code/chapter-14.R</code> 第 6 节，$\Delta=6$，$\sigma=10$，$N=87.2$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$k$</th>
+  <th>实际平均效应</th>
+  <th>效能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>1</strong></td>
+  <td>6</td>
+  <td><strong>0.7127</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>6</td>
+  <td>0.7563</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>6</td>
+  <td>0.7768</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>6</td>
+  <td>0.7902</td>
+</tr>
+<tr>
+  <td>40</td>
+  <td>6</td>
+  <td>0.7975</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：交互作用使单中心试验的效能从 0.80 掉到 <strong>0.71</strong>；中心越多，掉得越少，$k\to\infty$ 时回到 0.80。</p>
+<p><strong>为什么</strong>：中心多了，各中心的真实效应<strong>平均掉</strong>了；只有一个中心时，你抽到 4 就是 4、抽到 8 就是 8，<strong>没有平均的机会</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这里的逻辑与 14.2.1 的「数量带来稳定」是同一个。中心多 → 相互补偿 → 接近设计的平均值。区别在于：14.2.1 补偿的是<strong>招募速度</strong>，这里补偿的是<strong>治疗效应</strong>。Senn 在全章反复用同一个机制，只是换了个对象。</p>
+</blockquote>
+<p><strong>一个限定</strong>：</p>
+<blockquote>
+<p>上面的讨论以下面这个假定为前提：一项试验中中心数目更多，这一事实<strong>并不会对中心的平均质量造成不利影响</strong>。如果确实可能找出一个在工作质量上胜过所有其他中心的中心，或者如果纳入的中心越多、监查标准就越受影响，那么单中心试验反倒可能居于优势。</p>
+</blockquote>
+<h3 id="14-2-8-该不该把中心之间的信息找回来">14.2.8 该不该把中心之间的信息找回来？</h3>
+<p><strong>背景</strong>：把中心的主效应当<strong>固定</strong>处理时，每拟合一个新中心就拟合一个新参数。为了不产生偏倚，必须把这些参数<strong>消去</strong>；而消去某个中心的参数只能靠<strong>该中心自己的结果</strong>。</p>
+<p><strong>后果</strong>：</p>
+<blockquote>
+<p>假设有少数（规模小的）中心由于机遇而<strong>只有</strong>接受安慰剂的患者，或者<strong>只有</strong>接受活性治疗的患者。对这些中心我们<strong>无法</strong>给出中心内的治疗效应估计。</p>
+</blockquote>
+<p>但这类中心<strong>并非没有信息</strong>：</p>
+<blockquote>
+<p>那些（由于机遇）只给了安慰剂的中心，其结果与那些（由于机遇）只给了活性治疗的中心<strong>相当不同</strong>。显然，这样的中心提供了治疗疗效的某些证据，而我们形式化的估计程序却<strong>未能将其找回</strong>。</p>
+</blockquote>
+<p><strong>怎么找回</strong>：<strong>认定中心的主效应为随机效应</strong>。这允许在不同中心的结果之间作直接比较。</p>
+<p><strong>更一般的情形</strong>：</p>
+<blockquote>
+<p>除了中心内治疗估计之外，任何一个<strong>不均衡</strong>中心中两个治疗组的总体平均应答里还包含着进一步的信息。这是因为如果两种治疗的例数不均衡，平均应答势必受到两种治疗各自所占比例的影响。因此，只给予一种治疗的中心不过是这一更一般现象的<strong>极端情形</strong>。</p>
+</blockquote>
+<p><strong>实践中的做法</strong>：不是费力地走两路信息来源，而是用<strong>混合模型</strong>一步完成。Senn 推荐同一丛书里 Brown &amp; Prescott 的教材。</p>
+<p><strong>不完全区组设计里的对应概念</strong>：为区组（此处与中心相当）拟合随机效应，称为「<strong>恢复区组间信息</strong>」。</p>
+<h4 id="代价">代价</h4>
+<p><strong>核心问题</strong>：为了恰当加权，必须使用<strong>中心间变异与中心内变异之比</strong>。而这个比值<strong>无从得知，只能估计</strong>。</p>
+<blockquote>
+<p>除非有足够的自由度把两个方差估计得相当准确，否则这样做是<strong>危险的</strong>。实践中，由于中心间的自由度通常更少，更令人担心的正是相应的那一变异分量。</p>
+</blockquote>
+<p><strong>两条后果</strong>：</p>
+<ol>
+<li>对治疗主效应的标准误采取朴素处置，会导致 <strong>Ⅰ 类错误膨胀</strong>。宜采用 Kenward &amp; Roger (1997) 的校正。</li>
+<li>但校正<strong>并不保证</strong>估计有效（Senn 2015）。</li>
+</ol>
+<blockquote>
+<p>如果中心数目很少，试图恢复中心间信息恐怕<strong>不是个好主意</strong>。</p>
+</blockquote>
+<h4 id="损失有多大">损失有多大？</h4>
+<p>比较两个极端：中心效应<strong>已知为零</strong>（式 14.12）与中心效应<strong>极大</strong>（式 14.15）。</p>
+<p><strong>Fedorov &amp; Jones (2005) 的例子</strong>：55 个中心、320 例（166 试验药 / 154 安慰剂）。</p>
+<p><strong>复算</strong>（<code>code/chapter-14.R</code> 第 7 节）：</p>
+<div class="formula">$$
+\text{下界}=\frac1{166}+\frac1{154}=0.01252\,\sigma^2
+$$</div>
+<p><strong>与书上 0.01252 完全吻合</strong>。上界书上给 $0.01294\,\sigma^2$，比值：</p>
+<div class="formula">$$
+\frac{0.01294}{0.01252}=1.0335
+$$</div>
+<p>即 <strong>3.4%</strong>（书上说「仅 3%」）。<strong>Senn 补充</strong>：实践中这一差距还会更小。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个例子值得记住，因为它是<strong>定量的</strong>。恢复中心间信息的全部收益，在这个真实规模的例子里只有 3% 的方差——换句话说，标准误会小 1.7%。而代价是：估计一个可能估不准的方差分量、Ⅰ 类错误可能膨胀、需要 Kenward–Roger 校正。<strong>收益 3%，代价是一整套复杂性与风险</strong>。这就是为什么 Senn 说「中心很少时不该这么做」。</p>
+</blockquote>
+<h3 id="14-2-9-我们应利用治疗效应从中心到中心的变化来改进对目标人群的预测">14.2.9 我们应利用治疗效应从中心到中心的变化来改进对目标人群的预测</h3>
+<p>这是 14.2.4 那五个问题里<strong>最有抱负</strong>的一个。</p>
+<p><strong>Fedorov 等人的区分</strong>：试验场地（test ground，正在被研究的这项试验）中的治疗效应 vs 人们想估计的<strong>合并治疗应答</strong>。</p>
+<p><strong>他们的提议</strong>：如果知道特定类型的中心是从某一人群内部某类中心所属各层中抽取的，就可以利用<strong>抽样权重</strong>对该人群中的治疗应答给出无偏估计。他们甚至建议<strong>修改试验设计</strong>，使中心的抽样方式能有效达成这一目标。</p>
+<p>Senn 说这在精神上与 Longford (1999) 的建议相通。</p>
+<p><strong>Senn 的评价</strong>：</p>
+<blockquote>
+<p>这一提议尽管在理论上值得向往，却与实践中的现实<strong>相隔太远</strong>，以致不可行。</p>
+</blockquote>
+<p><strong>理由</strong>：</p>
+<ol>
+<li>证明一种治疗究竟是否有效，任务本已极其艰难，又面临那么多伦理、实务与财务约束。多数试验者竭力设计的，不过是<strong>足以证明该治疗在所研究患者身上有效</strong>的那样的试验。</li>
+<li>如第 3 章所解释的，试验者寻找的不是<strong>典型</strong>患者，而是<strong>适合其试验</strong>的患者。</li>
+<li><strong>哲学上的难题：人不可能从未来之中随机抽样。</strong></li>
+</ol>
+<p><strong>结论</strong>：</p>
+<blockquote>
+<p>我坚持认为，多数试验者将继续满足于证明治疗究竟是否有效这一<strong>有限目标</strong>。至于更有抱负的那个问题——更一般地说，治疗效应会是多少——他们多半不愿超出常规的随机效应估计量。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：第 3 点是最狠的一击。抽样权重的前提是「总体 → 样本」的随机抽取；但临床试验招募的是<strong>愿意参加且符合条件</strong>的人，而未来要治疗的是<strong>另一批</strong>人。你没法对未来抽样，所以「抽样权重」这个工具在这里根本没有定义的余地。这不是技术困难，是<strong>概念上不可能</strong>。</p>
+</blockquote>
+<h3 id="14-2-10-固定效应模型与随机效应模型的贝叶斯对应物">14.2.10 固定效应模型与随机效应模型的贝叶斯对应物</h3>
+<p><strong>前提</strong>：从贝叶斯角度看，<strong>一切效应都是随机的</strong>，因为参数有其概率分布。但先验分布方面的假定可以<strong>模仿</strong>频率学派的诸种进路。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>频率学派</th>
+  <th>贝叶斯对应物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>中心主效应<strong>固定</strong></td>
+  <td>为每个中心的真实均值分别设一个单独的「无信息」先验</td>
+</tr>
+<tr>
+  <td>中心主效应<strong>随机</strong></td>
+  <td>按层次方式处理中心：设单一的分布，其均值与方差都需估计（两个先验）</td>
+</tr>
+<tr>
+  <td>治疗-中心交互<strong>固定</strong></td>
+  <td>用一个<strong>公共参数</strong>取代各个参数</td>
+</tr>
+<tr>
+  <td>治疗-中心交互<strong>随机</strong></td>
+  <td>对每个中心的治疗效应采用层次框架</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>等价关系</strong>（Senn 说得很清楚）：</p>
+<blockquote>
+<p>用一个公共参数取代各个参数，就相当于采用固定效应的进路。等价地说，若把随机效应的方差变得<strong>无穷小</strong>（相应于一个信息极强的先验，即认定各中心之间的效应是相同的），也能达到同样的结果。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这条等价关系解释了一件事：<strong>「固定 vs 随机」在贝叶斯框架下不是两种模型，而是先验方差的两个取值</strong>。固定效应 = 先验方差为 0。所以这个争论在贝叶斯眼里是「你有多确信各中心效应相同」的问题——而这个问题是有答案的（虽然答案可能是「不太确信」）。这也是为什么 Senn 在 14.2.5 里说两边「各有其用武之地」：在贝叶斯框架下，你不需要选边，你只需要说出你的先验。</p>
+</blockquote>
+<h3 id="14-2-11-中心的主效应被当作随机效应时拟合协变量">14.2.11 中心的主效应被当作随机效应时拟合协变量</h3>
+<p><strong>出发点</strong>：当模型的各个层次上都考虑方差时，在各层次上同样考虑<strong>协方差</strong>往往也是合乎逻辑的（Goldstein 1987）。</p>
+<p><strong>糖尿病的例子</strong>：结局是 HbA1c，基线是 BMI。</p>
+<ul>
+<li>我们预期：<strong>同一中心内</strong>，BMI 较高者 HbA1c 较高。</li>
+<li>我们也预期：<strong>中心之间</strong>，平均 BMI 越高则 HbA1c 越高。</li>
+<li>但<strong>假定这两个关系的强度相同，未必合理</strong>。</li>
+</ul>
+<blockquote>
+<p>这就提出了在<strong>两个层次上</strong>对协变量效应建模的可能性。</p>
+</blockquote>
+<p><strong>交叉试验里的类似议题</strong>：若在每一治疗期开始时都测量基线，且试验不均衡，那么尽管大部分信息属于个体内，仍有一些个体间信息可以恢复。Kenward &amp; Roger (2010) 指出此时拟合基线值是<strong>微妙的</strong>。</p>
+<p><strong>回到多中心试验</strong>：</p>
+<blockquote>
+<p>如果中心的主效应是随机的，那么恰当拟合协变量就<strong>不只是把它们作为又一个固定预测子放进混合模型这么简单</strong>，可能需要更细致的建模。</p>
+</blockquote>
+<p>Senn 说此事与 <strong>Lord 悖论</strong>有关（他在两篇博客里讨论过）。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这一节是本章与第 7 章的接口。第 7 章讲过 Lord 悖论：调整基线会改变估计的目标量。这里的情况更复杂——因为中心是随机效应，<strong>「中心内」与「中心间」的协变量关系是两个不同的参数</strong>，把它们合并成一个会得到什么，取决于你用的模型。Senn 没有展开（他只给了两篇博客），但方向是清楚的：<strong>层次结构一旦进入模型，协变量就不再是一个「调整一下」的简单操作</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补充-14-1-本章的一张地图">补充 14.1　本章的一张地图</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>议题</th>
+  <th>争的是什么</th>
+  <th>Senn 的立场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>14.2.1 人数不等</td>
+  <td>是不是坏试验的征象</td>
+  <td><strong>不是</strong>，是理性规划的结果</td>
+</tr>
+<tr>
+  <td>14.2.2 效率</td>
+  <td>人数不等是否低效</td>
+  <td>只对 Ⅲ 型成立</td>
+</tr>
+<tr>
+  <td>14.2.3 Ⅱ/Ⅲ 型</td>
+  <td>中心该等权还是按信息加权</td>
+  <td><strong>Ⅱ 型</strong></td>
+</tr>
+<tr>
+  <td>14.2.4 固定/随机估计量</td>
+  <td>交互作用固定还是随机</td>
+  <td>取决于你要回答哪个问题</td>
+</tr>
+<tr>
+  <td>14.2.5 固定/随机模型</td>
+  <td>该用哪个模型</td>
+  <td><strong>几乎总是固定效应</strong>，但不排斥随机</td>
+</tr>
+<tr>
+  <td>14.2.6 单中心效应</td>
+  <td>该不该看</td>
+  <td>可以看，但<strong>几乎从不本身有意义</strong></td>
+</tr>
+<tr>
+  <td>14.2.7 交互作用与效能</td>
+  <td>交互作用伤害谁</td>
+  <td><strong>单中心试验受害更重</strong></td>
+</tr>
+<tr>
+  <td>14.2.8 找回信息</td>
+  <td>该不该</td>
+  <td><strong>中心少时不该</strong>（收益 3%，代价不小）</td>
+</tr>
+<tr>
+  <td>14.2.9 预测目标人群</td>
+  <td>该不该追求</td>
+  <td><strong>理论上向往，实践上不可行</strong></td>
+</tr>
+<tr>
+  <td>14.2.10 贝叶斯对应</td>
+  <td>—</td>
+  <td>固定 = 先验方差为 0</td>
+</tr>
+<tr>
+  <td>14.2.11 多层协变量</td>
+  <td>—</td>
+  <td>需要更细致的建模</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一条主线</strong>：Senn 在<strong>估计量</strong>层面支持 Ⅱ 型（因为它让「治疗效应」这个标签稳定），在<strong>模型</strong>层面偏好固定效应（因为「中心」不是一个边界清晰的单元），但对两者都不教条。</p>
+<h3 id="补充-14-2-为什么-ⅱ-型等价于-按患者数加权">补充 14.2　为什么 Ⅱ 型等价于「按患者数加权」</h3>
+<p>设中心 $i$ 有 $n_i$ 例，两组各 $n_i/2$，中心内方差 $\sigma^2$。则</p>
+<div class="formula">$$
+\text{Var}(\hat\tau_i)=\frac{\sigma^2}{n_i/2}+\frac{\sigma^2}{n_i/2}=\frac{4\sigma^2}{n_i}
+$$</div>
+<p>逆方差权重：</p>
+<div class="formula">$$
+w_i=\frac{1/\text{Var}(\hat\tau_i)}{\sum_j 1/\text{Var}(\hat\tau_j)}
+=\frac{n_i/4\sigma^2}{\sum_j n_j/4\sigma^2}=\frac{n_i}{\sum_j n_j}=\frac{n_i}{N}
+$$</div>
+<p><strong>所以</strong>：Ⅱ 型 = 按患者数加权 = <strong>每位患者一票</strong>。Ⅲ 型 = 按中心数加权 = <strong>每个中心一票</strong>。</p>
+<p><strong>这个推导解释了 Senn 的「众议院 vs 参议院」类比为什么是准确的</strong>，而不是修辞。</p>
+<h3 id="补充-14-3-效应反转公式的推导">补充 14.3　效应反转公式的推导</h3>
+<p>设整体效能 $1-\beta$、双侧规模 $\alpha$，精密度 $\psi=z_{\alpha/2}+z_\beta$（即 $\Delta/\text{SE}$）。</p>
+<p>均分到 $k$ 个中心，每个中心的精密度是 $\psi/\sqrt k$（因为 SE 乘了 $\sqrt k$）。</p>
+<p>若真实效应处处为正且等于 $\Delta$，则中心 $i$ 的估计 $\hat\tau_i\sim N(\Delta,(\Delta/(\psi/\sqrt k))^2)$。</p>
+<p>标准化的「不反转」概率：</p>
+<div class="formula">$$
+P(\hat\tau_i&gt;0)=\Phi\!\left(\frac{\Delta}{\Delta/(\psi/\sqrt k)}\right)=\Phi\!\left(\frac{\psi}{\sqrt k}\right)
+$$</div>
+<p>$k$ 个中心独立（近似），全部不反转的概率是 $\Phi(\psi/\sqrt k)^k$，于是至少一次反转是 $1-\Phi(\psi/\sqrt k)^k$。</p>
+<p><strong>注意一个反直觉的地方</strong>：$k$ 增大时，<strong>单个</strong>中心的不反转概率<strong>下降</strong>（因为每个中心的信息更少），但<strong>全部</strong>不反转的概率也下降（因为要乘 $k$ 次）。所以反转几乎必然发生。</p>
+<h3 id="补充-14-4-ⅲ-型悖论的代数">补充 14.4　Ⅲ 型悖论的代数</h3>
+<p>两中心，$n_1\ge n_2$，中心内两组等分：</p>
+<div class="formula">$$
+\text{Var}(\hat\tau_{III})=\frac{1}{k^2}\sum_i \frac{4\sigma^2}{n_i}=\frac{4\sigma^2}{4}\left(\frac1{n_1}+\frac1{n_2}\right)=\sigma^2\left(\frac1{n_1}+\frac1{n_2}\right)
+$$</div>
+<p>只用中心 1：$\text{Var}=4\sigma^2/n_1$。</p>
+<div class="formula">$$
+\sigma^2\left(\frac1{n_1}+\frac1{n_2}\right)&gt;\frac{4\sigma^2}{n_1}
+\iff \frac1{n_2}&gt;\frac3{n_1}
+\iff n_2&lt;\frac{n_1}{3}
+$$</div>
+<p><strong>一般化</strong>：$k$ 个中心时，Ⅲ 型的方差是 $\frac{4\sigma^2}{k^2}\sum 1/n_i$。若某个中心极小，$1/n_i$ 爆炸，整个方差被它拖垮。</p>
+<h3 id="补充-14-5-找回中心间信息-到底找回了什么">补充 14.5　「找回中心间信息」到底找回了什么</h3>
+<p>设中心 $i$ 的两组人数为 $n_{i1},n_{i2}$（可能不等）。</p>
+<ul>
+<li><strong>中心内信息</strong>：$\hat\tau_i=\bar y_{i1}-\bar y_{i2}$，只用组<strong>内</strong>对比。</li>
+<li><strong>中心间信息</strong>：$\bar y_{i\cdot}=\frac{n_{i1}\bar y_{i1}+n_{i2}\bar y_{i2}}{n_i}$。若 $n_{i1}\ne n_{i2}$，这个平均值<strong>受两组比例影响</strong>，因而含有 $\tau$ 的信息。</li>
+</ul>
+<p><strong>极端情形</strong>：$n_{i2}=0$。这时 $\hat\tau_i$ 不存在，但 $\bar y_{i\cdot}=\bar y_{i1}$ 仍然告诉你「活性组在这个中心表现如何」。</p>
+<p><strong>代价</strong>：要把这两种信息恰当加权，需要 $\gamma^2/\sigma^2$。估这个比值要自由度，而中心的数目通常不多。</p>
+<h3 id="补充-14-6-本章与前后章的联系">补充 14.6　本章与前后章的联系</h3>
+<p><strong>与第 7 章（基线）</strong>：14.2.11 的多层协变量是 Lord 悖论的多中心版本。</p>
+<p><strong>与第 9 章（亚组）</strong>：14.2.6 的收缩估计与 9.2.2 的亚组收缩是同一个工具。中心与亚组的区别只在于：亚组通常按患者特征分，中心按地点分——但统计结构相同。</p>
+<p><strong>与第 13 章（样本量）</strong>：第 13 章的公式假定「试验开展得称职」。本章问：如果中心之间差异很大，这个假定还成立吗？答案是：<strong>样本量本身不受影响</strong>（总数还是要那么多），但<strong>分析方法和解释</strong>受影响。</p>
+<p><strong>与第 16 章（荟萃分析）</strong>：14.2.3 的表 14.1 直接就是荟萃分析的结构。Senn 说「把本章与第 16 章放在一起研读，或许不无价值」——因为<strong>同一个加权问题在两个领域以不同的名字出现</strong>。</p>
+<hr />
+<h2 id="案例-14-1-一项四中心哮喘试验的完整分析决策">案例 14.1　一项四中心哮喘试验的完整分析决策</h2>
+<blockquote>
+<p><strong>数据来源</strong>：全部参数取自原书 14.2.1、14.2.3、14.A.2（$\sigma=450$ ml 等）。计算由 <code>code/chapter-14.R</code> 实跑。<strong>中心层面的数据是教学构造</strong>，不是原书数据。</p>
+</blockquote>
+<h3 id="设定">设定</h3>
+<p>某公司要在四个中心做一项哮喘试验，主要终点 FEV₁，计划总数 96 例（每中心 24 例），$\sigma=450$ ml，$\Delta=200$ ml。</p>
+<h3 id="第一遍-招募规划">第一遍：招募规划</h3>
+<p>按 14.2.1 的模型，每中心速率 24 例/年：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>中位完成时间</th>
+  <th>一年内完成概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>各中心定额 24 例</td>
+  <td><strong>1.202 年</strong></td>
+  <td>0.077</td>
+</tr>
+<tr>
+  <td>合并招募，总数 96</td>
+  <td><strong>0.997 年</strong></td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>差 2.47 个月</strong>。如果公司坚持定额，就要多等两个半月，而且<strong>四分之三的试验要超过 1.1 年</strong>。</p>
+<p><strong>决策</strong>：不设逐中心定额，只设总数。各中心按实际能力招募。</p>
+<h3 id="第二遍-分析计划-ⅱ-型还是-ⅲ-型">第二遍：分析计划——Ⅱ 型还是 Ⅲ 型</h3>
+<p>假设实际招募结果是 30 / 60 / 90 / 120（总数 300，与计划的 96 不同——现实中总会这样）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>权重</th>
+  <th>每位患者的权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ⅲ 型</td>
+  <td>0.25 / 0.25 / 0.25 / 0.25</td>
+  <td>0.0083 / 0.0042 / 0.0028 / 0.0021</td>
+</tr>
+<tr>
+  <td>Ⅱ 型</td>
+  <td>0.10 / 0.20 / 0.30 / 0.40</td>
+  <td>0.0033 × 4（相等）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：Ⅲ 型下，最小中心的患者权重是最大中心的 <strong>4 倍</strong>（0.0083 vs 0.0021）。Ⅱ 型下，每位患者权重相同。</p>
+<p><strong>决策</strong>：用 Ⅱ 型（等价于按患者数加权）。</p>
+<p><strong>理由</strong>（Senn 的）：如果把「治疗效应」当作一个单一标签，那么它必须在不含交互作用的模型下有定义，交互作用只是对这个定义的偏离。Ⅲ 型做不到这一点——它的「治疗效应」会随中心规模变化。</p>
+<h3 id="第三遍-如果只招到两个中心">第三遍：如果只招到两个中心</h3>
+<p>假设实际只有中心 1（120 例）与中心 2（30 例）开张。</p>
+<div class="formula">$$
+\text{Var}_{III}\propto\frac1{120}+\frac1{30}=0.0417,\qquad
+\text{Var}_{\text{只用中心 1}}\propto\frac4{120}=0.0333
+$$</div>
+<p>比值 <strong>1.25</strong>——Ⅲ 型比只用大中心<strong>差 25%</strong>。而 $n_2=30&lt;120/3=40$，正好落在悖论区。</p>
+<p><strong>决策</strong>：这更加确认了不该用 Ⅲ 型。用 Ⅱ 型，权重是 0.8 / 0.2，方差 $=\sigma^2(1/120+1/30)/4$ 的加权形式，不会比只用大中心差。</p>
+<h3 id="第四遍-要不要看单个中心的结果">第四遍：要不要看单个中心的结果</h3>
+<p>假设试验完成，整体显著，$P=0.03$。四个中心里有两个的点估计为负。</p>
+<p><strong>按 14.2.6 的公式</strong>：$k=4$ 时至少一次反转的概率是 <strong>0.286</strong>；$k=6$ 时是 <strong>0.555</strong>。</p>
+<p><strong>决策</strong>：<strong>不报告逐中心的分析</strong>，除非有预设的理由（比如某中心使用了不同的吸入器批次）。如果要报告，用<strong>收缩估计</strong>，并明确说明它是收缩后的。</p>
+<h3 id="第五遍-要不要用随机效应模型">第五遍：要不要用随机效应模型</h3>
+<p><strong>支持</strong>：四个中心的选取范围较广（不同地区、不同级别的医院），随机效应能反映「未来中心」的不确定性。</p>
+<p><strong>反对</strong>：</p>
+<ul>
+<li>只有 4 个中心，$\gamma^2$ 估不准（自由度只有 3）。</li>
+<li>中心不是随机抽样的。</li>
+<li>恢复中心间信息的收益，按 Fedorov–Jones 的例子只有 <strong>3%</strong> 的方差。</li>
+</ul>
+<p><strong>决策</strong>：主分析用<strong>固定效应（Ⅱ 型）</strong>，随机效应作为<strong>敏感性分析</strong>报告。这与 ICH E9 的建议一致：先拟合不含交互作用的模型，并以其为主要依据。</p>
+<h3 id="第六遍-如果监管要求报告-各中心一致性">第六遍：如果监管要求报告「各中心一致性」</h3>
+<p><strong>做法</strong>：不是逐中心做检验（那会膨胀 Ⅰ 类错误，且效能极低），而是：</p>
+<ol>
+<li>报告治疗-中心交互作用的检验 $P$ 值（并说明它的效能很低）。</li>
+<li>报告各中心的点估计与置信区间，<strong>并同时画出收缩后的估计</strong>。</li>
+<li>用 14.2.6 的概率论证说明：<strong>在整体 80% 效能的试验里，$k=6$ 时出现至少一次反转的概率是 0.56</strong>——所以「某中心反转」不是异常，是<strong>预期之内</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：这个案例最值得记住的是第五遍的结论。<strong>主分析用固定效应、随机效应作敏感性分析</strong>——这不是「和稀泥」，而是有明确理由的：固定效应回答「这些中心里发生了什么」（这是试验能回答的问题），随机效应回答「未来中心可能发生什么」（这是试验想回答但答不准的问题）。两个都报，读者才知道你的结论有多依赖模型选择。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 14.1　招募的泊松模型</div>
+<p>四个中心，每中心速率 24 例/年，目标各 24 例。</p>
+<p>（1）单个中心一年内招满的概率是多少？</p>
+<p>（2）四个中心都必须招满时，一年内全部完成的概率是多少？</p>
+<p>（3）两种策略的中位完成时间各是多少？差多少个月？</p>
+<p>（4）如果把中心数从 4 增到 8（总数也翻倍，每中心仍是 24 例），定额策略的中位时间会怎么变？合并策略呢？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$\text{Gamma}(24,24)$ 在 $t=1$ 处的分布函数：<strong>0.5272</strong>。</p>
+<p>（2）$0.5272^4=\mathbf{0.0772}$。</p>
+<p>（3）定额：$P(\max\le t)=0.5$ 解出 $t=\mathbf{1.202}$ 年；合并：$\text{Gamma}(96,96)$ 的中位数 $=\mathbf{0.9965}$ 年。差 <strong>2.47 个月</strong>。</p>
+<p>（4）<strong>定额策略的中位时间会变长</strong>（要等 8 个独立 Gamma 的最大值，$k$ 越大最大值越靠右）；<strong>合并策略的中位时间不变</strong>（总速率与总数同比例翻倍，$\text{Gamma}(192,192)$ 的中位数仍是约 0.997 年）。这正是「数量带来稳定」与「定额制造极端值」的对照。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.2　Ⅱ 型与 Ⅲ 型的权重</div>
+<p>四个中心，患者数 30 / 60 / 90 / 120。</p>
+<p>（1）写出 Ⅲ 型与 Ⅱ 型的权重。</p>
+<p>（2）在 Ⅲ 型下，最小中心的患者权重是最大中心患者的几倍？</p>
+<p>（3）证明 Ⅱ 型的权重等于 $n_i/N$（提示：中心内两组等分时 $\text{Var}(\hat\tau_i)=4\sigma^2/n_i$）。</p>
+<p>（4）若 $\gamma^2=0.5$、$\sigma^2=1$，随机效应的权重是多少？它落在哪里？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）Ⅲ 型：<strong>0.25 / 0.25 / 0.25 / 0.25</strong>；Ⅱ 型：<strong>0.10 / 0.20 / 0.30 / 0.40</strong>。</p>
+<p>（2）Ⅲ 型下每位患者的权重是 $0.25/n_i$：最小中心 $0.25/30=0.00833$，最大中心 $0.25/120=0.00208$。比值 <strong>4 倍</strong>。这正是 Senn 说的「Ⅲ 型使患者受到的权重不等」。</p>
+<p>（3）逆方差权重 $w_i\propto 1/\text{Var}(\hat\tau_i)=n_i/(4\sigma^2)\propto n_i$，归一化后 $w_i=n_i/\sum n_j=n_i/N$。</p>
+<p>（4）$\text{Var}_i=4/30,4/60,4/90,4/120=0.1333,0.0667,0.0444,0.0333$。加 $\gamma^2=0.5$ 后取倒数：$1.579,1.765,1.839,1.876$，归一化得 <strong>0.224 / 0.250 / 0.260 / 0.266</strong>。它落在 Ⅱ 型（0.10–0.40）与 Ⅲ 型（全 0.25）<strong>之间</strong>，且已经非常接近 Ⅲ 型——因为 $\gamma^2=0.5$ 相对于 $\text{Var}_i\approx0.03$–$0.13$ 已经不小。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.3　Ⅲ 型的 $1/3$ 悖论</div>
+<p>两中心，中心 1 有 120 例，中心内两组等分。</p>
+<p>（1）推导「Ⅲ 型比只用中心 1 更差」的条件。</p>
+<p>（2）$n_2=30$ 时，Ⅲ 型方差是只用中心 1 的几倍？</p>
+<p>（3）$n_2=60$ 时呢？</p>
+<p>（4）这个悖论说明「人数不等的试验低效」这句话错在哪里？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$\text{Var}_{III}=\sigma^2(1/n_1+1/n_2)$，$\text{Var}_{\text{只 1}}=4\sigma^2/n_1$。前者更大 $\iff 1/n_2&gt;3/n_1\iff n_2&lt;n_1/3$。</p>
+<p>（2）$n_2=30$：$\text{Var}_{III}=\sigma^2(1/120+1/30)=0.04167\sigma^2$；$\text{Var}_{\text{只 1}}=0.03333\sigma^2$。比值 <strong>1.25</strong>。</p>
+<p>（3）$n_2=60$：$\text{Var}_{III}=\sigma^2(1/120+1/60)=0.025\sigma^2$；比值 <strong>0.75</strong>。这时 Ⅲ 型反而更好。</p>
+<p>（4）错在<strong>把 Ⅲ 型的缺陷归咎于数据</strong>。人数不等本身不降低效率；是「等权」这个分析选择在人数不等时失效。换用 Ⅱ 型，人数不等反而<strong>提高</strong>效率（因为大中心贡献更多信息）。所以正确的说法是：<strong>「人数不等 + Ⅲ 型」低效</strong>，而不是「人数不等」低效。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.4　表 14.1 的三种编码</div>
+<p>数据：$T_1/F_1$：18/100；$T_2/F_1$：5/100；$T_1/F_2$：5/50；$T_2/F_2$：4/50。</p>
+<p>（1）计算 $F_1$ 与 $F_2$ 内的 log 比值比（$T_2$ 对 $T_1$）及其标准误。</p>
+<p>（2）验证编码 C 是两者的未加权平均。</p>
+<p>（3）为什么编码 C 的标准误（0.439）小于 A（0.528）与 B（0.703）？</p>
+<p>（4）如果这两个分层是两项<strong>试验</strong>，荟萃分析者会给出什么估计？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$F_1$：$\log\frac{5/95}{18/82}=-1.428$，$\text{SE}=\sqrt{1/5+1/95+1/18+1/82}=\mathbf{0.528}$。<br>$F_2$：$\log\frac{4/46}{5/45}=-0.245$，$\text{SE}=\sqrt{1/4+1/46+1/5+1/45}=\mathbf{0.703}$。</p>
+<p>（2）$(-1.428+(-0.245))/2=\mathbf{-0.837}$。书上 $-0.84$。</p>
+<p>（3）因为编码 C 是<strong>两个独立估计的平均</strong>，其方差是 $\frac14(\text{SE}_A^2+\text{SE}_B^2)$，比任一单独估计都小。<strong>但这不是「更好的估计」</strong>——它是把两个精密度差很多的估计等权平均，牺牲了效率换来了「无偏于任何一个分层」。</p>
+<p>（4）荟萃分析者会用<strong>逆方差加权</strong>：$w_A=1/0.528^2=3.59$，$w_B=1/0.703^2=2.02$，加权估计 $=(3.59\times(-1.428)+2.02\times(-0.245))/5.61=\mathbf{-1.002}$，$\text{SE}=1/\sqrt{5.61}=\mathbf{0.422}$。这就是 Ⅱ 型，比编码 C 更靠近编码 A。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.5　效应反转的概率</div>
+<p>一项 5% 双侧、整体 80% 效能的试验，真实效应等于 $\Delta$，均分到 $k$ 个中心。</p>
+<p>（1）$k=4$ 时至少一个中心出现反转的概率是多少？</p>
+<p>（2）$k=6$ 时呢？$k=10$ 时呢？</p>
+<p>（3）为什么 $k$ 增大时这个概率<strong>必然</strong>趋向 1？</p>
+<p>（4）Senn 说这个计算「是对过度解读之危险的一个警示」。它警示的具体是什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$\psi=2.8016$，$\Phi(2.8016/2)=0.9194$，$1-0.9194^4=\mathbf{0.286}$。</p>
+<p>（2）$k=6$：$1-\Phi(1.1438)^6=1-0.8736^6=\mathbf{0.555}$；$k=10$：$1-0.8122^{10}=\mathbf{0.875}$。</p>
+<p>（3）因为单个中心的不反转概率 $\Phi(\psi/\sqrt k)\to\Phi(0)=0.5$，而 $0.5^k\to0$。所以全部不反转的概率趋于 0，至少一次反转趋于 1。<strong>这不是因为药物无效，而是因为中心被切得越小，噪声越大。</strong></p>
+<p>（4）警示的是：<strong>不要因为某个中心的结果反常就下结论</strong>。在整体 80% 效能的试验里，$k=6$ 时反转已经是<strong>比抛硬币更可能</strong>的事。看到反转就说「这个中心有问题」或「药物在某些人群无效」，是把<strong>预期的噪声</strong>当成了<strong>信号</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.6　交互作用与效能</div>
+<p>设计：每中心效应 6、$\sigma=10$、80% 效能、双侧 5%。实际：效应以 $1/2$ 概率为 8、$1/2$ 为 4。</p>
+<p>（1）总样本量 $N$ 是多少？</p>
+<p>（2）$k=1$ 时的实际效能是多少？$k=4$ 呢？$k\to\infty$ 呢？</p>
+<p>（3）为什么 $k=1$ 时效能损失最大？</p>
+<p>（4）Senn 说「交互作用对单中心试验更是个问题，只不过由于没有办法考察这一现象，我们就假定它并不存在」。这句话的含义是什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$N=4\times(1.96+0.8416)^2\times100/36=\mathbf{87.2}$。</p>
+<p>（2）$k=1$：$0.5\times\Phi(8/2.142-1.96)+0.5\times\Phi(4/2.142-1.96)=0.5\times0.962+0.5\times0.463=\mathbf{0.713}$。$k=4$：$\mathbf{0.777}$。$k\to\infty$：$\mathbf{0.80}$。</p>
+<p>（3）因为只有一个中心时，你抽到 4 就是 4、抽到 8 就是 8，<strong>没有平均的机会</strong>。中心越多，各中心的真实效应越接近其期望 6，效能越接近设计值。</p>
+<p>（4）含义是：<strong>单中心试验不是没有交互作用，而是无法察觉它</strong>。多中心试验至少能估计交互作用的方差，从而知道自己的效能损失了多少；单中心试验连这个都不知道，只能<strong>假定它为零</strong>。所以多中心试验的「问题」其实是一种<strong>诚实</strong>——它让你看见单中心试验看不见的东西。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.7　固定效应还是随机效应</div>
+<p>某四中心试验，中心选取范围较广。</p>
+<p>（1）列出支持固定效应的三条理由。</p>
+<p>（2）列出支持随机效应的两条理由。</p>
+<p>（3）Senn 说「中心并不像患者那样是一个界定明确的试验单元」。这句话为什么对随机效应模型构成挑战？</p>
+<p>（4）如果只有 4 个中心，随机效应模型的主要技术风险是什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）①对界定明确的问题给出精确回答；②单中心试验只能这么做；③中心很少时是唯一现实的选择。（另可加：中心不是随机抽样的；中心的定义是任意的。）</p>
+<p>（2）①我们想对<strong>一般患者群体</strong>作陈述；②置信界限更宽，更真实地反映预测的不确定性。（另可加：允许借用其他中心的信息。）</p>
+<p>（3）随机效应模型假定各中心是<strong>同一个随机过程的独立实现</strong>（可交换）。但如果「中心」有时指两位医生、有时指整个科室、有时指全国，它们就不是同质的单元，把它们当作同一分布的实现是<strong>没有根据的</strong>。这使模型里的 $\gamma^2$ 缺乏明确的解释。</p>
+<p>（4）$\gamma^2$ 的自由度只有 $k-1=3$，估得很不准。而 14.2.8 说，朴素地处理标准误会<strong>膨胀 Ⅰ 类错误</strong>；Kenward–Roger 校正能缓解但不能保证有效。中心很少时，恢复中心间信息「恐怕不是个好主意」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.8　找回中心间信息的收益</div>
+<p>Fedorov–Jones 的例子：320 例、55 个中心、166 试验药 / 154 安慰剂。</p>
+<p>（1）方差下界是多少？怎么算的？</p>
+<p>（2）上界是 $0.01294\sigma^2$。与下界相差百分之几？</p>
+<p>（3）这个差距对应的标准误差多少？</p>
+<p>（4）Senn 用这个例子想说明什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$\frac1{166}+\frac1{154}=0.006024+0.006494=\mathbf{0.01252}\,\sigma^2$。这是「中心效应为零」时的方差，等价于把 320 例当作一项两样本试验。</p>
+<p>（2）$0.01294/0.01252=1.0335$，即 <strong>3.4%</strong>（书上说「仅 3%」）。</p>
+<p>（3）标准误是方差的平方根，$\sqrt{1.0335}=1.0166$，即标准误只小 <strong>1.7%</strong>。</p>
+<p>（4）说明<strong>恢复中心间信息的收益很小</strong>。在这个真实规模的例子里，收益只有 3% 的方差；而代价是估计一个可能估不准的方差分量、Ⅰ 类错误可能膨胀、需要 Kenward–Roger 校正。所以「中心很少时不该这么做」不是保守，是<strong>算过账的</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.9　贝叶斯对应物</div>
+<p>（1）频率学派的「中心主效应固定」对应什么先验？</p>
+<p>（2）「中心主效应随机」对应什么先验结构？</p>
+<p>（3）「治疗-中心交互作用固定」对应什么？</p>
+<p>（4）为什么说在贝叶斯框架下「固定 vs 随机」不是两种模型，而是先验方差的两个取值？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）为<strong>每个</strong>中心的真实均值分别设一个单独的「无信息」先验——即各中心之间没有共享结构。</p>
+<p>（2）<strong>层次</strong>结构：设一个单一的分布（其均值与方差都要估计），各中心的均值是这个分布的抽样。</p>
+<p>（3）用一个<strong>公共参数</strong>取代各个中心的治疗效应参数——等价于把随机效应的方差设为零。</p>
+<p>（4）因为「随机效应方差 = 0」恰好给出固定效应模型，「方差 > 0」给出随机效应模型，而方差本身是先验的一部分。所以争论的实质是「你有多确信各中心效应相同」，而不是「用哪个模型」。这也解释了 Senn 为什么说两边「各有其用武之地」：在贝叶斯框架下不需要选边，只需要说出先验。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.10　反例：什么时候「中心多」反而更糟</div>
+<p>这是本章要求你构造反例的一题。</p>
+<p>（1）14.2.7 的论证假定「中心数目更多不会对中心的平均质量造成不利影响」。请写出这个假定的确切内容。</p>
+<p>（2）构造一个反例：中心多反而使效能下降。</p>
+<p>（3）14.2.1 的招募论证也依赖一个类似假定。是哪一个？</p>
+<p>（4）这两个反例是否推翻了 Senn 的结论？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）假定是：<strong>新增的中心与已有中心在质量上同分布</strong>。如果新中心监查更松、方案依从性更差、或测量误差更大，这个假定就破了。</p>
+<p>（2）设想：前 4 个中心是学术医疗中心，效应真实为 6；为了加快招募，又开了 20 个社区诊所，那里的患者依从性差、测量噪声大，效应只有 2。这时中心数从 4 增到 24，<strong>平均效应被拉低</strong>（从 6 降到约 2.7），而噪声增大——效能<strong>下降</strong>。Senn 自己在 14.2.7 结尾承认了这一点：「如果纳入的中心越多、监查标准就越受影响，那么单中心试验反倒可能居于优势。」</p>
+<p>（3）14.2.1 假定<strong>各中心真实的长期招募速率相等</strong>。Senn 明确说：「如果再进一步假定这些真实速率本身因中心而异……那么要求各中心人数相等就愈发无从实现。」注意这个假定的方向与（1）相反：招募论证里，速率不等<strong>加强</strong>了 Senn 的结论；效能论证里，质量不等<strong>削弱</strong>了他的结论。</p>
+<p>（4）<strong>没有推翻，但限定了适用范围</strong>。Senn 的两个论证都是<strong>条件性</strong>的：招募论证说「在速率相等的假定下，定额已经更差」；效能论证说「在质量同分布的假定下，中心多更好」。两个结论都正确，但都需要检查假定。这也是本章反复出现的模式：<strong>每个结论都带着它的条件</strong>。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>多中心试验</td>
+  <td>multicentre trial</td>
+  <td>本章主题</td>
+</tr>
+<tr>
+  <td>中心</td>
+  <td>centre</td>
+  <td>定义本身是任意的（14.2.5）</td>
+</tr>
+<tr>
+  <td>治疗-中心交互作用</td>
+  <td>treatment-by-centre interaction</td>
+  <td>治疗效应随中心变化</td>
+</tr>
+<tr>
+  <td>中心的随机主效应</td>
+  <td>random centre main effect</td>
+  <td>与上一行<strong>不同</strong>（14.1.3）</td>
+</tr>
+<tr>
+  <td>Ⅱ 型平方和</td>
+  <td>type II sums of squares</td>
+  <td>按信息加权（众议院）</td>
+</tr>
+<tr>
+  <td>Ⅲ 型平方和</td>
+  <td>type III sums of squares</td>
+  <td>等权（参议院）</td>
+</tr>
+<tr>
+  <td>Ⅰ 型平方和</td>
+  <td>type I sums of squares</td>
+  <td>依指定次序逐步调整</td>
+</tr>
+<tr>
+  <td>Ⅳ 型平方和</td>
+  <td>type IV sums of squares</td>
+  <td>本章不讨论</td>
+</tr>
+<tr>
+  <td>固定效应估计量</td>
+  <td>fixed-effect estimator</td>
+  <td>只对已研究的中心作推断</td>
+</tr>
+<tr>
+  <td>随机效应估计量</td>
+  <td>random-effects estimator</td>
+  <td>把中心视为随机过程的实现</td>
+</tr>
+<tr>
+  <td>收缩估计量</td>
+  <td>shrinkage estimator</td>
+  <td>局部与总平均的加权</td>
+</tr>
+<tr>
+  <td>效应反转</td>
+  <td>effect reversal</td>
+  <td>某中心的方向与整体相反</td>
+</tr>
+<tr>
+  <td>恢复中心间信息</td>
+  <td>recovering inter-centre information</td>
+  <td>借用中心间的对比</td>
+</tr>
+<tr>
+  <td>恢复区组间信息</td>
+  <td>recovering inter-block information</td>
+  <td>不完全区组设计里的同义词</td>
+</tr>
+<tr>
+  <td>不完全区组设计</td>
+  <td>incomplete block design</td>
+  <td>与多中心同构</td>
+</tr>
+<tr>
+  <td>混合模型</td>
+  <td>mixed model</td>
+  <td>固定 + 随机效应</td>
+</tr>
+<tr>
+  <td>层次模型</td>
+  <td>hierarchical model</td>
+  <td>贝叶斯对应物</td>
+</tr>
+<tr>
+  <td>可交换性</td>
+  <td>exchangeability</td>
+  <td>随机效应模型的前提</td>
+</tr>
+<tr>
+  <td>实体化</td>
+  <td>reification</td>
+  <td>把「中心」当成真实单元</td>
+</tr>
+<tr>
+  <td>亚中心区组</td>
+  <td>sub-centre block</td>
+  <td>随机化的实际单位</td>
+</tr>
+<tr>
+  <td>精密度</td>
+  <td>precision</td>
+  <td>$\Delta/\text{SE}$</td>
+</tr>
+<tr>
+  <td>均势</td>
+  <td>equipoise</td>
+  <td>第 13 章的概念，本章不涉及</td>
+</tr>
+<tr>
+  <td>Kenward–Roger 校正</td>
+  <td>Kenward–Roger correction</td>
+  <td>小样本自由度校正</td>
+</tr>
+<tr>
+  <td>试验场地</td>
+  <td>test ground</td>
+  <td>Fedorov 的术语</td>
+</tr>
+<tr>
+  <td>合并治疗应答</td>
+  <td>combined response to treatment</td>
+  <td>Fedorov 的目标量</td>
+</tr>
+<tr>
+  <td>抽样权重</td>
+  <td>sampling weights</td>
+  <td>14.2.9 的提议</td>
+</tr>
+<tr>
+  <td>目标人群</td>
+  <td>target population</td>
+  <td>未来要治疗的人群</td>
+</tr>
+<tr>
+  <td>分层</td>
+  <td>stratum</td>
+  <td>表 14.1 的 $F_1,F_2$</td>
+</tr>
+<tr>
+  <td>编码</td>
+  <td>coding</td>
+  <td>表 14.1 的 A/B/C</td>
+</tr>
+<tr>
+  <td>主效应</td>
+  <td>main effect</td>
+  <td>带交互作用时标签不稳定</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><p><strong>以为「各中心人数不等 = 坏试验」。</strong> Senn 的论证正相反：不等是理性规划的结果。定额制反而让<strong>最慢的中心</strong>决定整个试验的进度（14.2.1）。</p>
+</li>
+<li><p><strong>把「随机效应」当成一个东西。</strong> 它至少可以指「随机的治疗-中心交互作用」或「中心的随机主效应」，两者回答完全不同的问题（14.1.3）。看论文时要问清是哪一个。</p>
+</li>
+<li><p><strong>以为 Ⅲ 型「更公平」。</strong> Ⅲ 型给每个<strong>中心</strong>一票，于是大中心的<strong>患者</strong>权重更小。Ⅱ 型才是每位患者一票（补充 14.2）。</p>
+</li>
+<li><p><strong>以为「人数不等导致低效」是关于数据的陈述。</strong> 它是关于<strong>分析方法</strong>的陈述：只有 Ⅲ 型会因人数不等而低效，Ⅱ 型反而受益（14.2.2、14.2.3）。</p>
+</li>
+<li><p><strong>忽略 Ⅲ 型的 $1/3$ 悖论。</strong> 小中心小于大中心三分之一时，Ⅲ 型比<strong>只用大中心</strong>还差。这不是极端构造，是常见情形（14.2.3）。</p>
+</li>
+<li><p><strong>以为表 14.1 的三种编码有一个「正确」答案。</strong> 三个数都「对」——它们定义的是不同的目标量。Ⅱ 型的价值在于让「治疗效应」这个标签<strong>稳定</strong>，不在于它更正确（14.2.3）。</p>
+</li>
+<li><p><strong>把固定效应当成「更简单所以更保守」。</strong> 固定效应回答的是「这些中心里发生了什么」，随机效应回答「未来中心可能发生什么」。前者更精确，后者更宽——<strong>宽不等于保守，窄不等于激进</strong>，它们回答不同的问题（14.2.4）。</p>
+</li>
+<li><p><strong>以为随机效应模型总是更「先进」。</strong> 它要求中心是<strong>可交换的独立实现</strong>，而「中心」的定义在实践中是任意的。Senn 说这是「某种程度上的任意选择」（14.2.5）。</p>
+</li>
+<li><p><strong>过度解读单个中心的结果。</strong> $k=6$ 时至少一次反转的概率已经 <strong>0.555</strong>。看到反转就说「这个中心有问题」，是把预期噪声当信号（14.2.6）。</p>
+</li>
+<li><p><strong>以为治疗-中心交互作用是多中心试验的「专利」。</strong> 它对<strong>单中心</strong>试验伤害更大（$k=1$ 时效能 0.713 vs 0.80），只是单中心试验<strong>无法察觉</strong>（14.2.7）。</p>
+</li>
+<li><p><strong>以为「恢复中心间信息」总是值得做。</strong> 收益可能只有 3% 的方差，代价是估一个估不准的方差分量、Ⅰ 类错误膨胀、需要小样本校正。中心少时不该做（14.2.8）。</p>
+</li>
+<li><p><strong>以为可以用抽样权重把结果推广到目标人群。</strong> Senn 的第三条反对是概念性的：<strong>人不可能从未来之中随机抽样</strong>（14.2.9）。</p>
+</li>
+<li><p><strong>把「固定效应」和「随机效应」当成两个不可通约的模型。</strong> 在贝叶斯框架下，它们只是先验方差的两个取值：固定 = 方差为 0（14.2.10）。</p>
+</li>
+<li><p><strong>以为中心是随机效应就可以随便加协变量。</strong> 14.2.11 说，层次结构下「中心内」与「中心间」的协变量关系是两个参数，合并成一个会出问题（Lord 悖论的变体）。</p>
+</li>
+<li><p><strong>把「中心多 → 效能高」当成无条件结论。</strong> 它假定新中心与旧中心<strong>质量同分布</strong>。如果开新中心降低了监查标准，中心多反而更糟（练习 14.10）。</p>
+</li>
+<li><p><strong>把「合并招募更快」当成「随便怎么招都行」。</strong> 合并策略的前提是<strong>总数</strong>达标；如果各中心实际速率差异极大，仍需动态调整。Senn 引用 Anisimov、Fedorov 等人的工作，正是为了处理这种更现实的情形。</p>
+</li>
+</ul>
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>本章<strong>未发现新的数字错误</strong>。所有可复算的数字都与书上吻合：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>书上</th>
+  <th>复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单中心一年内完成概率</td>
+  <td>0.527</td>
+  <td>0.5272</td>
+</tr>
+<tr>
+  <td>四中心全部完成</td>
+  <td>0.077</td>
+  <td>0.0772</td>
+</tr>
+<tr>
+  <td>策略 2 中位时间</td>
+  <td>1.2 年</td>
+  <td>1.2023</td>
+</tr>
+<tr>
+  <td>策略 1 中位时间</td>
+  <td>0.997 年</td>
+  <td>0.9965</td>
+</tr>
+<tr>
+  <td>「四分之三超过 1.1 年」</td>
+  <td>—</td>
+  <td>0.7514</td>
+</tr>
+<tr>
+  <td>「近两个半月」</td>
+  <td>—</td>
+  <td>2.47 个月</td>
+</tr>
+<tr>
+  <td>表 14.1 编码 A</td>
+  <td>$-1.43\ (0.528)$</td>
+  <td>$-1.428\ (0.528)$</td>
+</tr>
+<tr>
+  <td>表 14.1 编码 B</td>
+  <td>$-0.25\ (0.703)$</td>
+  <td>$-0.245\ (0.703)$</td>
+</tr>
+<tr>
+  <td>表 14.1 编码 C</td>
+  <td>$-0.84\ (0.440)$</td>
+  <td>$-0.837\ (0.439)$</td>
+</tr>
+<tr>
+  <td>$k=6$ 至少一次反转</td>
+  <td>0.56（图）</td>
+  <td>0.5554</td>
+</tr>
+<tr>
+  <td>Fedorov–Jones 下界</td>
+  <td>0.01252</td>
+  <td>0.01252</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两处需要说明的表述问题</strong>（不计为错误，但读者可能困惑）：</p>
+<ul>
+<li><strong>14.2.8 的「3%」</strong>：$0.01294/0.01252=1.0335$，严格说是 <strong>3.4%</strong>。书上的 3% 是向下取整，不影响论证。</li>
+<li><strong>14.A.1 的公式在中文译本中缺失</strong>：译本的 14.A.1 只保留了「概率密度为」「分布函数由下式给出」等引导语，公式本身没有转过来。原书 PDF 里这些公式是图片式排版，提取时丢失。本章的复算直接按 Gamma 分布的定义做，不依赖这些公式的具体写法。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用泊松到达的论证说明为什么各中心人数不等是<strong>正常的</strong>。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 0.527、$0.527^4=0.077$、1.2 年与 0.997 年。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「数量带来稳定」的机制，以及定额制如何破坏它。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么定额制让「最慢的中心」决定整个试验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 Ⅱ 型与 Ⅲ 型平方和，并说出「众议院 vs 参议院」的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 Ⅲ 型的 $1/3$ 阈值，并说明它为什么是悖论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Secundus 与 Tertius 的对话，并指出 Tertius 最后诉诸的是什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 14.1 的 $-1.43$、$-0.25$、$-0.84$，并解释为什么三个都「对」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Ⅱ 型为什么让「治疗效应」这个标签稳定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出固定效应与随机效应各自回答什么问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「中心的随机主效应」与「随机的治疗-中心交互作用」的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 14.A.2 的三种权重，并说明随机效应为什么落在两者之间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出支持固定效应的五条理由与支持随机效应的四条理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Senn 为什么对「固定 vs 随机」没有坚定立场，却「几乎总是」提议固定效应。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 $k=6$ 时的 0.555，并说明它为什么随 $k$ 单调上升。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 BHAT 例子的教训。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释收缩估计的权重规则。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 $k=1$ 时交互作用下的效能 0.713，并说明为什么中心越多损失越小。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明「交互作用对单中心试验伤害更大，只是无法察觉」的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 Fedorov–Jones 的 0.01252，并说明 3% 的差距意味着什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明恢复中心间信息的两条代价（估 $\gamma^2$、Ⅰ 类错误膨胀）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Senn 对 14.2.9「预测目标人群」的三条反对，尤其是「人不可能从未来抽样」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出固定/随机效应在贝叶斯框架下的对应物，并说明「固定 = 先验方差为 0」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 14.2.11 为什么说多层协变量需要更细致的建模。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="15-equivalence.html">第 15 章　阳性对照等效性研究</a> —— 本章反复出现「我们想对一般患者作陈述」这个抱负。下一讲把它推到极致：当你<strong>不能</strong>用安慰剂对照时（因为已有有效治疗），你怎么证明新药有效？答案是「证明它不比标准治疗差太多」——而这个「太多」是多少，是一个伦理、统计与监管三方角力的问题。Senn 会说，这是全书里<strong>最容易被误解</strong>的一类试验。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="13-sample-size.html"><span>上一章</span>13 · 样本量</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="15-equivalence.html"><span>下一章</span>15 · 等效性研究</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

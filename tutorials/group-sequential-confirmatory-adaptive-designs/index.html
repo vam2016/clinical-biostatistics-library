@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成组序贯与确证性自适应设计 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">GS</span>
+    <span class="brand-text">成组序贯与确证性自适应设计<small>Group Sequential and Confirmatory Adaptive Designs in Clinical Trials — Wassmer &amp; Brannath (2e, 2025)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Gernot Wassmer · Werner Brannath · Springer Series in Pharmaceutical Statistics · 2025 年第 2 版</div>
+    <h1>成组序贯与确证性自适应设计<br>交互式学习教程</h1>
+    <p class="subtitle">期中分析为什么必须调整临界值？Pocock 与 O'Brien–Fleming 的边界差在哪？
+      α 消耗函数怎样把「什么时候看」变成「花多少 α」？数据驱动地改样本量、改治疗臂、改亚组，
+      为什么仍然能控制 I 类错误？组合检验与条件错误函数是什么关系？
+      这本书用 <strong>12 章、三部分</strong>把经典成组序贯一路推到确证性自适应设计。
+      教程共 13 讲，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">13<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">12 <span class="unit">章 + 软件附录</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">39</div></div>
+    <div class="stat"><div class="label">已生成练习/自检</div><div class="value" id="ex-count">171</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 教学补充 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    这本书的主线可以压成六个问题：
+    <strong>要检验什么假设？允许犯多少 I 类错误？在哪些信息时点看数据？边界或 α 消耗怎么定？期中允许改什么、凭什么改？最后怎样估计、怎样报告？</strong>
+    教程每一讲都把方法放回这六问里，不把公式当成孤立的计算规则。</p>
+    <p style="margin-bottom:0">这本书的定位也可以压成一句话：
+    <strong>自适应不是「边做边改」，而是在预先设定的规则下，用数据决定下一步，同时把错误率守住</strong>。
+    它的收益是效率与伦理；代价是预先设定、计算复杂度、估计与报告上的额外工作。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem"><strong>当前进度（2026-11-19）：</strong>00–12 讲（含软件附录）已生成并验收（39 张交互图、171 道练习/自检）；全书完成。每讲标为 <code>material_ready</code> 只表示资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">13 讲速览、三部分与 12 章地图、26 个译本 HTML ≠ 12 章、EPUB 目录章起点（无 PDF、不做 +23）、MathML 与公式图片核对规则、无随书代码与 base R 教学实现；图 0.1「12 章与三部分起点地图」、图 0.2「26 个译本文件定位器」、图 0.3「三条学习路径」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一部分 · 成组序贯设计（第 1–5 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-repeated-significance-tests.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">重复显著性检验</div>
+      <div class="road-desc">两阶段都用 1.96 的 I 类错误 0.0831；Bonferroni 2.241、常数 2.178、OF 型 2.797/1.977；表 1.1 与 801 点递归积分；无效性停止的 0.0458 与 2.140；效能与 ASN 权衡；Armitage 部分密度 1.18–1.21</div></div>
+    </a>
+    <a class="road-row" href="02-equally-sized-stages.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">各阶段规模相同的程序</div>
+      <div class="road-desc">Pocock、O'Brien–Fleming、Wang–Tsiatis 幂函数族；对称与单侧设计；约束性/非约束性无效边界；双侧设计</div></div>
+    </a>
+    <a class="road-row" href="03-unequally-sized-stages.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">各阶段规模不同的设计</div>
+      <div class="road-desc">等规模边界用于不等规模阶段的后果；预先固定样本量；α 消耗函数；α 与 β 消耗函数；延迟应答设计</div></div>
+    </a>
+    <a class="road-row" href="04-confidence-intervals-p-values-estimation.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">置信区间、p 值与点估计</div>
+      <div class="road-desc">样本空间排序；试验监查；重复置信区间；期中后的点估计偏倚；rpact 数据分析（教程用 base R 复算）</div></div>
+    </a>
+    <a class="road-row" href="05-applications.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">应用</div>
+      <div class="road-desc">正态响应；二分类响应（单一率、平行组）；生存数据；计数数据；把边界与样本量放回具体终点分布</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二部分 · 单一假设的确证性自适应设计（第 6–10 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-adaptive-group-sequential-tests.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">自适应成组序贯检验</div>
+      <div class="road-desc">条件不变性；Fisher 乘积、加权 Fisher、逆正态组合检验；期中样本量调整；条件错误函数；Proschan–Hunsberger、CRP、I 类错误最大化；双侧与多阶段</div></div>
+    </a>
+    <a class="road-row" href="07-decision-tools.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">自适应设计的决策工具</div>
+      <div class="road-desc">条件功效；基于条件功效的无效停止与样本量修改；用 MCID、期中估计、贝叶斯后验均值或预测功效计算；案例</div></div>
+    </a>
+    <a class="road-row" href="08-optimal-adaptive-designs.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">最优自适应设计</div>
+      <div class="road-desc">条件功效约束下的最优条件错误函数；一般形式与验证；具体最优函数；最大似然进路；数值比较；第二阶信息上下界</div></div>
+    </a>
+    <a class="road-row" href="09-estimation-p-values-two-stage.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">两阶段自适应设计的估计与 p 值</div>
+      <div class="road-desc">阶段排序与整体 p 值；重复 p 值；精确与重复自适应置信界；MLE、固定加权、中位数无偏、自适应加权点估计</div></div>
+    </a>
+    <a class="road-row" href="10-survival-data.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">生存数据下的自适应设计</div>
+      <div class="road-desc">对数秩检验 p 值的组合；独立增量；第二阶段左截断；限制用于自适应的信息；样本量重估；风险比估计</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第三部分 · 多重假设下的自适应设计（第 11–12 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="11-multiple-testing-adaptive.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">自适应设计中的多重检验</div>
+      <div class="road-desc">表 11.1 三类多重性来源；FWER 强控制；闭合系统与七个交集手算；局部 Bonferroni = Holm；自适应闭合检验与原书 (11.1) 的移除机制；G=2 四个算例；三臂选臂案例；选择设计下 FWER 0.0644 vs 0.0239 的教学模拟</div></div>
+    </a>
+    <a class="road-row" href="12-applications-case-studies.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">应用与案例研究（含软件附录）</div>
+      <div class="road-desc">三臂选臂完整数值例：WT 边界 2.424/2.038、表 12.1/12.2、Dunnett 0.0224/0.1219、六条组合 2.242–2.721、整体 p 0.0147/0.0153、RCI (0.092;2.534)/(−0.060;2.373) 与臂 3 含 0 的不一致；条件 Dunnett (12.5)–(12.8) 与效能比较；I-SPY 2 富集设计 n=294、表 12.3 与教学模拟；Zeymer/INHANCE/Hemangeol/ADVENT/clonidine；EMA/FDA 与 iDMC；软件附录</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书没有公开的受试者级数据，正文以公式、设计参数表、模拟结果与应用案例为主。
+  教程的数字分三类：<strong>原书数值</strong>（按 EPUB 英文正文 / MathML 转录并复算，注明章起点）、
+  <strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、
+  <strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用只写<strong> EPUB 目录明示的章起点印刷页</strong>：第 1 章 3、第 2 章 27、第 3 章 79、第 4 章 115、第 5 章 137、第 6 章 193、第 7 章 237、第 8 章 261、第 9 章 277、第 10 章 313、第 11 章 327、第 12 章 335；附录 377、References 383、Index 405。本书没有 PDF，<strong>不存在 PDF = 印刷 + 23 的偏移</strong>，也没有逐页锚点；章末页与 Part 分隔页页码均未推定。</p>
+  <p class="muted" style="font-size:.86rem">原书 EPUB 的公式有 MathML 与 LaTeX 图片两套，表格另有独立 XHTML 文件；教程以英文正文与 MathML 核对公式，图片只作版式对照。原书插图不复制，每讲自绘 2–3 张交互图并标注「原书图 X.Y 的重新绘制」或「教学构造」。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Gernot Wassmer、Werner Brannath，
+    <em>Group Sequential and Confirmatory Adaptive Designs in Clinical Trials</em>
+    （Springer Series in Pharmaceutical Statistics，第 2 版，2025）编写。
+    中文讲解、交互图与练习为教学增补。原书讨论的是确证性临床试验中的成组序贯边界、
+    α/β 消耗函数、组合检验、条件错误函数、最优自适应设计、自适应估计与多重假设；
+    教程把<strong>作者观点、定理条件与教学补充</strong>分开标注；模拟数据除注明外均为教学构造，
+    不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("gscad-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("gscad-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

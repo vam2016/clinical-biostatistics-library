@@ -1,0 +1,1955 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章　证据总体 · 监管科学中的创新统计学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/regstats.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">IS</span>
+    <span class="brand-text">监管科学中的创新统计学<small>Innovative Statistics in Regulatory Science — Shein-Chung Chow (2020)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">监管统计的概念底座 · 第 02 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#2-1-引言-三个问题">2.1 引言：三个问题</a><a class="toc-l3" href="#从-substantial-evidence-到-totality-of-the-evidence">从 substantial evidence 到 totality-of-the-evidence</a><a class="toc-l3" href="#三个问题">三个问题</a><a class="toc-l3" href="#本章路线">本章路线</a><a class="toc-l2" href="#2-2-实质性证据">2.2 实质性证据</a><a class="toc-l3" href="#八条标准">八条标准</a><a class="toc-l3" href="#一句话总结">一句话总结</a><a class="toc-l2" href="#2-3-证据总体">2.3 证据总体</a><a class="toc-l3" href="#2-3-1-阶梯式路径">2.3.1 阶梯式路径</a><a class="toc-l3" href="#2-3-2-基本生物类似性假设">2.3.2 基本生物类似性假设</a><a class="toc-l3" href="#2-3-3-案例-abp215-与-myl-1401o">2.3.3 案例：ABP215 与 MYL-1401O</a><a class="toc-l3" href="#2-3-4-评注-tier-1-差异能被忽略吗">2.3.4 评注：Tier 1 差异能被忽略吗</a><a class="toc-l2" href="#2-4-实践问题与挑战">2.4 实践问题与挑战</a><a class="toc-l3" href="#2-4-1-三个域之间的联系">2.4.1 三个域之间的联系</a><a class="toc-l3" href="#2-4-2-证据总体-vs-实质性证据">2.4.2 证据总体 vs 实质性证据</a><a class="toc-l3" href="#2-4-3-同一监管标准">2.4.3 同一监管标准？</a><a class="toc-l2" href="#2-5-证据总体指数的开发">2.5 证据总体指数的开发</a><a class="toc-l3" href="#2-5-1-为什么需要指数">2.5.1 为什么需要指数</a><a class="toc-l3" href="#2-5-2-三步法">2.5.2 三步法</a><a class="toc-l3" href="#2-5-3-p_tr-p_rr-与-p0">2.5.3 P_TR、P_RR 与 p0</a><a class="toc-l3" href="#2-5-4-跨域加权与全局判定">2.5.4 跨域加权与全局判定</a><a class="toc-l3" href="#2-5-5-区间假设与复现概率">2.5.5 区间假设与复现概率</a><a class="toc-l2" href="#教学补充-把本章放回证据链">教学补充：把本章放回证据链</a><a class="toc-l2" href="#交互图">交互图</a><a class="toc-l3" href="#图-2-1-阶梯式路径-五层与三条假设">图 2.1　阶梯式路径：五层与三条假设</a><a class="toc-l3" href="#图-2-2-跨域连接-三条假设与-1-3-推不出-2">图 2.2　跨域连接：三条假设与「(1)+(3) 推不出 (2)」</a><a class="toc-l3" href="#图-2-3-生物类似性指数-三步-权重与判定">图 2.3　生物类似性指数：三步、权重与判定</a><a class="toc-l2" href="#r-复算-从原书公式到算术">R 复算：从原书公式到算术</a><a class="toc-l2" href="#案例-2-1-一个-分析域有一处-notable-difference-的生物类似药">案例 2.1　一个「分析域有一处 notable difference」的生物类似药</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#自检">自检</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">监管统计的概念底座</div>
+      <h1>第 2 章　证据总体</h1>
+      <p class="subtitle">实质性证据（substantial evidence）的监管含义；证据总体（totality-of-the-evidence）与真实世界证据；实际挑战与证据总体的构建</p>
+    </div>
+
+    <blockquote>
+<p>第 1 章留下一个问题：<strong>substantial evidence 只能来自充分且良好对照的研究；可生物类似药的结构与功能太复杂，做不出「同一场考试」的对照试验，那监管机构凭什么批准？</strong> 第 2 章给答案的一半：FDA 在 2015 年引入 <strong>totality-of-the-evidence（证据总体）</strong>，把分析相似性、PK/PD 相似性、临床相似性串成一条<strong>阶梯（stepwise approach）</strong>。本章讲三件事：这条阶梯凭什么成立（三条 fundamental biosimilarity assumptions）、它在哪里断裂（2.4 的实操问题），以及怎样把它量化成一个可判定的指数（2.5 的 biosimilarity index）。</p>
+<p>本章印刷 47–64 / PDF 70–87，其中印刷 64（PDF 87）是章末空白页，正文到印刷 63。译本 <code>chapter09.html</code>。原书仍然没有随书数据或程序；本讲所有计算要么是对原书公式与表格的算术复算，要么明确标为教学构造。</p>
+</blockquote>
+<p><strong>建议分三遍读</strong>：第一遍读 2.1–2.2（问题与实质性证据的八条标准），抓住「totality-of-the-evidence 想替代什么、又不能替代什么」；第二遍读 2.3（阶梯、三条假设、两个 ODAC 案例），知道证据链的每一环在哪里可能松；第三遍读 2.4–2.5，把实操问题与定量指数对应起来。2.4.1 的线性模型与 2.5 的复现概率公式是全章技术含量最高的部分，公式第一次读不懂可以先读「这张图/这条式子在说什么」，再回推。</p>
+<p><strong>图号提醒</strong>：本讲的<strong>图 2.1–2.3 是教程重画的教学图</strong>，编号与原书图 2.1–2.2 不对应；凡引用原书图，一律写「原书图 X」。<strong>表 2.1–2.3 是原书表格的转录</strong>，补充表标为「补充表 2-A」等，不与原书表号冲突。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>说出 21 CFR 314.126 定义的<strong>充分且良好对照研究</strong>的八条标准，并指出哪几条本质上是统计要求；</li>
+<li>说清 substantial evidence 与 totality-of-the-evidence 的<strong>法定关系</strong>：谁是新药标准、谁是生物类似药标准、作者认为二者「没有清楚区分」是什么意思；</li>
+<li>复述 FDA 阶梯式路径的五个层级（分析、动物/毒理、临床药理 PK/PD、免疫原性、临床有效性与安全性），并说明为什么「没有 one-size-fits-all」；</li>
+<li>写出三条 fundamental biosimilarity assumptions，说明为什么它们在实践中难以验证，以及「(1) 与 (3) 同时成立推不出 (2)」；</li>
+<li>用表 2.2 的 ABP215 与 MYL-1401O 说明「分析域有 notable difference 但仍获批」的条件；</li>
+<li>用表 2.3 的八种情形说明整体评估规则，并指出正文「任一失败即拒绝」与表中两行「*」的<strong>不一致</strong>；</li>
+<li>写出线性模型 (1)–(3) 与一般线性模型 (4)–(6)，说明 $B_1=B_2^{-1}B_3$ 与 $\sigma_1^2 I=(\sigma_2^2+\sigma_3^2)B_2^{-1}$ 的含义与成立条件；</li>
+<li>写出生物类似性指数的三步：ABE 90% CI 落在 (80%, 125%) 或对数尺度 (−0.2231, 0.2231)、算复现概率、95% 下界 &gt; $p_0$；</li>
+<li>解释 $p_0=80\%\times P_{RR}=72\%$ 的来历，以及 $P_{TR}$ 与 $P_{RR}$ 的定义差别；</li>
+<li>写出区间假设 $H_0:\theta_L\ge\mu_T-\mu_R$ 或 $\theta_U\le\mu_T-\mu_R$，说明它为什么等价于 ABE 的比值形式；</li>
+<li>说出式 (2.3)–(2.6) 的结构：平行设计的两个非中心 t、Welch–Satterthwaite 自由度、Owen Q 的差、以及把 $\delta$ 换成估计值；</li>
+<li>说出复现概率随样本量、均值比、变异度的三条单调性；</li>
+<li>区分「分析相似性预测 PK/PD」与「PK/PD 相似蕴含临床相似」两类断言，并指出后者<strong>没有</strong> fundamental assumption；</li>
+<li>说出作者对 CQA 分层的批评：Tier 1 的 notable difference 若可被科学论证忽略，说明它一开始就不该进 Tier 1；</li>
+<li>说出 95% CI 与 90% CI 争议在 2.4.3 的表述，以及「TST/TOST 都是 size-α」为什么<strong>不等于</strong>两种标准等价（第 3 章展开）；</li>
+<li>说出本章结语的立场：totality 与 substantial evidence 没有清楚区分、跨域变化未必可翻译，因此建议用指数。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲假定你已经掌握第 1 章的五个概念与基本的回归/矩阵记号。下面八项里哪一项不熟，先补哪一项；第 3 章会系统重讲假设检验与区间，但本章的 2.4.3 与 2.5 已经要用。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>实质性证据与充分良好对照研究</td>
+  <td>第 01 讲 1.1、1.4.1</td>
+  <td>21 CFR 314.126；八条标准；substantial evidence 是新药批准的法定门槛</td>
+</tr>
+<tr>
+  <td>生物类似药与生物等效</td>
+  <td>第 01 讲 1.4.1</td>
+  <td>生物类似药要求「高度相似 + 无临床意义差异」；仿制药走 ABE</td>
+</tr>
+<tr>
+  <td>假设检验、I/II 类错误、size-α</td>
+  <td>第 01 讲 1.2.2–1.2.4</td>
+  <td>size-α 指 H0 为真时拒绝概率不超过 α；双侧与单侧尾面积不同</td>
+</tr>
+<tr>
+  <td>置信区间与检验的对应</td>
+  <td>第 01 讲 1.4.10、第 3 章预告</td>
+  <td>90% 双侧 CI 与 TOST（两个单侧 5%）对应；不是「放宽的 95%」</td>
+</tr>
+<tr>
+  <td>简单线性回归与残差</td>
+  <td>回归分析基础</td>
+  <td>$y=a+bx+e$；$E(e)=0$；$\mathrm{Var}(e)=\sigma^2$；$b$ 的 OLS 估计</td>
+</tr>
+<tr>
+  <td>矩阵记号 $(X'X)^{-1}X'Y$</td>
+  <td>线性模型基础</td>
+  <td>多元线性模型的最小二乘解；可解性取决于设计矩阵的秩</td>
+</tr>
+<tr>
+  <td>多元正态与独立性</td>
+  <td>概率论基础</td>
+  <td>$N(0,\sigma^2 I)$ 表示分量独立、方差相同；相关为 1 的二元分布是退化情形</td>
+</tr>
+<tr>
+  <td>非中心 t 分布</td>
+  <td>假设检验进阶</td>
+  <td>均值不为零时 t 统计量的分布；效能计算的核心；R 中 <code>pt(..., ncp=)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议</strong>：如果「非中心 t」「Welch 自由度」这两个词完全没印象，先读本讲 2.5.4 的「读式子」段落与第 3 章的效能部分，再回头推公式。本章不要求你会手算 Owen Q，但要求你知道它在算什么。</p>
+<p><strong>术语约定</strong>：本讲按译本与 FDA 指南译 <strong>biosimilar / biosimilarity</strong> 为「生物类似药 / 生物类似性」，与第 15 章的「生物类似药」章名一致；部分中文文献写「生物相似性」，同义。<strong>totality-of-the-evidence</strong> 译本作「证据总体」，也有文献译「证据整体」「全部证据」，本讲统一用「证据总体」，首次出现时附英文。</p>
+<h2 id="2-1-引言-三个问题">2.1 引言：三个问题</h2>
+<p>（印刷 47–48 / PDF 70–71）</p>
+<h3 id="从-substantial-evidence-到-totality-of-the-evidence">从 substantial evidence 到 totality-of-the-evidence</h3>
+<p>本章开头重申第 1 章的法定链条：FDA 批准药品、生物制品与器械，要求申请人提供<strong>实质性证据</strong>（substantial evidence），而实质性证据<strong>只能</strong>通过充分且良好对照的研究（adequate and well-controlled studies）获得，法律依据是 21 CFR 314.126。这条链条对新药是清楚的：做对照试验、达到预设的统计与临床标准、提交两项（通常）试验。</p>
+<p>生物类似药打破的正是这条链条的前提。<strong>大分子生物制品由活细胞制造，结构复杂、对工艺变化极敏感</strong>，不可能像小分子仿制药那样证明「化学上同一个东西」。FDA 2015 年《Scientific Considerations in Demonstrating Biosimilarity》指南给出的替代概念就是 <strong>totality-of-the-evidence</strong>：不要求单一试验证明「相同」，而要求把<strong>分析研究（CQA 结构与功能表征）→ 动物研究（毒理）→ 药理研究（PK/PD）→ 临床研究（免疫原性、安全性、有效性）</strong>逐级叠成一条证据链。</p>
+<p>作者特别加了一句限定：</p>
+<blockquote>
+<p>「阶梯路径中<strong>没有 one-size-fits-all 的评估</strong>。」</p>
+</blockquote>
+<p>这句话是本章的基调：证据总体不是一个固定公式，而是「按产品、按 CQA、按临床结局」定制的证据包。它给审评带来灵活性，也带来 2.4 的全部争议。</p>
+<h3 id="三个问题">三个问题</h3>
+<p>引言把全章的争论压缩成三问（PDF 71 原文用斜体列出）：</p>
+<ol>
+<li><strong>分析相似性、PK/PD 相似性、临床相似性之间有联系吗？</strong> 换句话说，分析相似性能否<strong>预测</strong> PK/PD 相似性和/或临床相似性？</li>
+<li><strong>分析相似性评估与 PK/PD、临床相似性论证，在审评中权重相同吗？</strong> 如果相同（equally important），那么三者就都必须证明，才能构成证据总体。</li>
+<li><strong>totality-of-the-evidence 是否构成批准所需的 substantial evidence？</strong></li>
+</ol>
+<p>作者明说本章将尝试回答这三问。读完整章你会看到：<strong>第一问的答案是「理论上假设成立、实践上难验证」；第二问的答案在 2.4.2 用表 2.3 的「打分/加权」思路回应；第三问的答案在 2.6 是「没有清楚区分，不确定是否等价」。</strong></p>
+<p><strong>教学提醒</strong>：这三个问题不是修辞。它们分别对应本章的三个技术块——2.3 的阶梯与假设（第一问）、2.4.2 的跨域评分表（第二问）、2.5 的指数（第三问的定量尝试）。读的时候把每节挂到对应的问题上，全章就不会散。</p>
+<h3 id="本章路线">本章路线</h3>
+<p>作者在引言末尾给了一张路线图：</p>
+<ul>
+<li><strong>2.2</strong> 简要介绍药品评价所需的实质性证据；</li>
+<li><strong>2.3</strong> 考察证据总体概念，含一个近期监管提交的案例；</li>
+<li><strong>2.4</strong> 摆出使用证据总体的实践与挑战性问题；</li>
+<li><strong>2.5</strong> 给出量化证据总体的指数；</li>
+<li><strong>2.6</strong> 结语。</li>
+</ul>
+<p>注意 2.3.3 的「案例」实际讲了<strong>两个</strong>（ABP215 与 MYL-1401O），都在 2017 年 7 月 13 日的 ODAC 会议上讨论；作者在引言里只提一个，是概述写法。</p>
+<h2 id="2-2-实质性证据">2.2 实质性证据</h2>
+<p>（印刷 48–49 / PDF 71–72）</p>
+<h3 id="八条标准">八条标准</h3>
+<p>21 CFR 314.126 用一个定义把「充分且良好对照的研究」拆成八条，作者转录为表 2.1（印刷 49 / PDF 72）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>标准（Criteria）</th>
+  <th>要求（Characteristics）</th>
+  <th>统计含量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>i</td>
+  <td>Objectives（研究目标）</td>
+  <td>清楚陈述研究目的</td>
+  <td>目标决定假设与终点；含糊的目标无法对应检验</td>
+</tr>
+<tr>
+  <td>ii</td>
+  <td>Methods of analysis（分析方法）</td>
+  <td>概述拟定或实际使用的分析方法</td>
+  <td>分析是否预先设定；多重性与缺失处理在此锁定</td>
+</tr>
+<tr>
+  <td>iii</td>
+  <td>Design（设计）</td>
+  <td>与对照的<strong>有效比较</strong>，能定量评估药物效应</td>
+  <td>对照类型（安慰剂/阳性/剂量-反应）、随机化、盲法</td>
+</tr>
+<tr>
+  <td>iv</td>
+  <td>Selection of subjects（受试者选择）</td>
+  <td>对所研究疾病或状况有充分保证</td>
+  <td>诊断标准、入排标准、目标人群定义</td>
+</tr>
+<tr>
+  <td>v</td>
+  <td>Assignment of subjects（受试者分配）</td>
+  <td>最小化偏倚、保证组间可比</td>
+  <td>随机化与分配隐藏；这是「公平比较」的核心</td>
+</tr>
+<tr>
+  <td>vi</td>
+  <td>Participants of studies（研究参与者）</td>
+  <td>最小化受试者、观察者与分析者的偏倚</td>
+  <td>盲法（受试者/研究者/统计师）；破盲管理</td>
+</tr>
+<tr>
+  <td>vii</td>
+  <td>Assessment of responses（反应评估）</td>
+  <td>定义良好且可靠</td>
+  <td>终点定义、测量方法、评定者培训与一致性</td>
+</tr>
+<tr>
+  <td>viii</td>
+  <td>Assessment of the effect（效应评估）</td>
+  <td>需要适当的统计方法</td>
+  <td>检验/估计方法、样本量、界值、敏感性分析</td>
+</tr>
+</tbody>
+</table></div>
+<p>作者随后总结：<strong>八条里 (viii) 直接是统计要求，(iii)(v)(vi)(vii) 是「让统计推断成立」的设计要求，(i)(ii)(iv) 是定义与预先设定的要求。</strong> 换言之，八条不是并列的行政清单，而是一条链：目标清楚 → 设计有效 → 分配公平 → 评估可靠 → 统计适当。任何一环断了，后面的统计再漂亮也不构成实质性证据。</p>
+<p><strong>教学补充（不是原书内容）</strong>：把八条按「统计含量」分类是本讲的教学编排。原书只按 (i)–(viii) 顺序列出并说「all of which are objective and are closely related to statistics」。作者的原话是「all of which are objective」——注意这里的 objective 指「客观可核查」，不是「与主观判断无关」；(i) 目标陈述与 (vii) 终点定义都含判断成分。</p>
+<h3 id="一句话总结">一句话总结</h3>
+<p>作者用一段话把八条串起来：</p>
+<blockquote>
+<p>一项充分且良好对照的研究，从<strong>清楚陈述的研究目标</strong>开始；在目标之下，用<strong>有效的设计与方法</strong>，从目标总体抽取的随机样本（良好代表性样本）中收集<strong>高质量数据</strong>；为此使用<strong>随机化与盲法</strong>等统计方法，最小化潜在偏倚与变异，以便对在研治疗的反应与效应做出<strong>准确可靠的评估</strong>。</p>
+</blockquote>
+<p>这段话里有两个词值得圈出来：<strong>representative（代表性）</strong> 与 <strong>minimize bias and variation（最小化偏倚与变异）</strong>。前者对应第 10 章的外推，后者对应第 6–8 章的缺失、多重性与样本量。第 2 章只是把这两个词放进证据标准的定义里，后面各章才展开。</p>
+<p><strong>易错点预告</strong>：八条标准讲的是<strong>单项研究</strong>的资格。substantial evidence 通常要求<strong>两项</strong>这样的研究（第 1 章 1.4.1）。所以「我的试验满足八条」不等于「我有实质性证据」——还差「证据的量与一致性」。这正是 totality-of-the-evidence 想处理、却又没有法定定义的问题。</p>
+<h2 id="2-3-证据总体">2.3 证据总体</h2>
+<p>（印刷 49–54 / PDF 72–77）</p>
+<h3 id="2-3-1-阶梯式路径">2.3.1 阶梯式路径</h3>
+<p>（印刷 49–50 / PDF 72–73）</p>
+<h4 id="定义从哪来">定义从哪来</h4>
+<p>BPCI Act 2009（Biologics Price Competition and Innovation Act）给生物类似药的定义是两句：</p>
+<ol>
+<li><strong>高度相似</strong>（highly similar）于参照产品，<strong>尽管</strong>临床非活性成分可有微小差异；</li>
+<li>在<strong>安全性、纯度与效力</strong>（safety, purity, and potency）上<strong>没有临床意义差异</strong>（no clinically meaningful differences）。</li>
+</ol>
+<p>作者把这句法定定义翻译成研究类型：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>法定维度</th>
+  <th>对应研究</th>
+  <th>在本章的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Safety（安全性）</td>
+  <td>PK/PD、安全性与耐受性、免疫原性研究</td>
+  <td>阶梯的第 3–5 层</td>
+</tr>
+<tr>
+  <td>Purity（纯度）</td>
+  <td>生产过程中的全部关键质量属性（CQA）</td>
+  <td>阶梯的第 1–2 层（分析）</td>
+</tr>
+<tr>
+  <td>Potency（效力）</td>
+  <td>有效性研究</td>
+  <td>阶梯的第 5 层（临床）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意这个映射不是一一对应</strong>：purity 被铺到整条分析链，potency 被压到临床有效性。作者用这个映射说明：法定定义的三要素与阶梯的五层不是同一套划分，读者不要把「safety/purity/potency」直接当成「分析/PK/临床」。</p>
+<h4 id="五层阶梯">五层阶梯</h4>
+<p>FDA 推荐的阶梯（原书图 2.1，印刷 50 / PDF 73）从下往上：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层级</th>
+  <th>内容</th>
+  <th>主要问题</th>
+  <th>统计工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td><strong>Analytical studies</strong>（结构/功能表征）</td>
+  <td>CQA 是否高度相似？</td>
+  <td>分层 CQA 比较、容忍区间、统计模型（2.4.1 的模型 (3)）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>Animal studies</strong>（毒理）</td>
+  <td>毒理特征是否支持相似？</td>
+  <td>通常不是统计推断的主战场</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>Clinical pharmacology</strong>（PK/PD）</td>
+  <td>暴露与药理反应是否相似？</td>
+  <td>PK 参数（AUC、Cmax）的 ABE 式比较</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><strong>Immunogenicity</strong></td>
+  <td>免疫原性是否相似？</td>
+  <td>发生率比较、抗体滴度</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><strong>Clinical efficacy and safety</strong></td>
+  <td>临床有效性与安全性是否无临床意义差异？</td>
+  <td>临床终点上的相似性检验/区间</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书图 2.1 的绘制有一个细节：金字塔最上层写的是「Clinical Efficacy and Safety」，箭头指向它；<strong>Immunogenicity 被单独放在临床层之下、临床药理之上</strong>。这不是标准五层图，而是作者把免疫原性提为独立层。重画时保留这个结构，但用「层级」而非金字塔形状，避免暗示「越往上越重要」——原书没有这个意思。</p>
+<p><strong>重画说明</strong>：本讲图 2.1 是原书图 2.1 的<strong>重新绘制</strong>（结构相同、措辞按译本、配色与交互为本教程增补）。原书图 2.2（分析 → PK/PD → 临床 的箭头链，下方一条弧形箭头表示「分析直接到临床」）在本讲改写为图 2.2 的「三条假设」交互图，用来演示假设 (1)(2)(3) 与「(1)+(3) 推不出 (2)」。</p>
+<h4 id="为什么不是-一套标准打天下">为什么不是「一套标准打天下」</h4>
+<p>作者两次强调 <strong>no one-size-fits-all</strong>，理由分散在 2.3.1 与 2.3.2：</p>
+<ul>
+<li>CQA 的重要性随产品、适应症、作用机制变化；</li>
+<li>PK/PD 终点的可测性随药物类别变化（有些药没有可靠的 PD 标志物）；</li>
+<li>临床终点在肿瘤、自身免疫、罕见病中的可行性差别巨大；</li>
+<li>因此「每层用同一个 α、同一个 δ」在科学上站不住。</li>
+</ul>
+<p><strong>这是作者观点，不是法规原文</strong>。FDA 2015/2017 指南确实要求「case-by-case」，但具体到「每层用什么统计标准」并没有统一规定；作者在 2.4–2.5 提出的指数，是他对「怎样把 case-by-case 变成可复核的量化规则」的学术提案。</p>
+<h3 id="2-3-2-基本生物类似性假设">2.3.2 基本生物类似性假设</h3>
+<p>（印刷 51–52 / PDF 74–75）</p>
+<h4 id="分析评估的四个目的">分析评估的四个目的</h4>
+<p>在进入假设之前，作者先列出分析数据评估的四个目的（引 BLA 781028 与 BLA 761074，即后面两个案例的申请号）：</p>
+<ol>
+<li>证明拟用生物类似药能以<strong>良好受控且一致</strong>的方式生产，符合适当质量标准；</li>
+<li>支持拟用产品与参照产品<strong>高度相似</strong>的论证；</li>
+<li>可作为 PK/PD 相似性和/或临床相似性的<strong>桥接</strong>（bridging）；</li>
+<li>可为<strong>外推</strong>到其他适应症提供科学论证。</li>
+</ol>
+<p>第 (4) 条附带一个关键限定：对 CQA 的分析相似性评估，FDA 进一步推荐<strong>分层（tiered）方法</strong>，按「与临床结局相关的关键性/风险排序」把 CQA 分成三层；关键性或风险排序要基于<strong>作用机制（MOA）或与临床结局相关的 PK</strong> 建立预测（统计）模型。</p>
+<p><strong>Tier 1/2/3 的含义（教学概括）</strong>：Tier 1 是「最可能影响临床结局」的属性，通常要求最严的统计等价标准；Tier 2 次之，常用较宽的容忍区间；Tier 3 多用描述性比较。原书没有逐一给出三层各自的判定公式，只反复用「Tier 1 CQA 的 notable difference」作为争议焦点（2.3.4、2.4.2）。本讲不替原书补公式，只在图 2.3 中用「层级—严格度」示意，并注明是教学概括。</p>
+<h4 id="三条假设">三条假设</h4>
+<p>为了把阶梯串起来，作者明确列出三条假设：</p>
+<ol>
+<li><strong>分析相似性预测 PK/PD 相似性</strong>；</li>
+<li><strong>分析相似性预测临床结局</strong>；</li>
+<li><strong>PK/PD 相似性预测临床结局</strong>。</li>
+</ol>
+<p>这三条不是作者发明的公理，而是<strong>阶梯逻辑能够成立的必要条件</strong>：如果分析相似不能预测 PK/PD，第 1 层通过就不支持第 3 层；如果 PK/PD 相似不能预测临床，第 3 层通过就不支持第 5 层。作者的原话是「These assumptions, however, are difficult (if not impossible) to verify in practice」。</p>
+<h4 id="为什么难验证">为什么难验证</h4>
+<p>作者逐条给出理由：</p>
+<ul>
+<li><strong>对 (1)(2)</strong>：体外/体内相关性（IVIVC）文献虽多，但<strong>特定 CQA 与 PK/PD 参数或临床终点之间的相关性</strong>并没有被充分研究与理解；多数预测模型「没有建立好，或建立了但没验证」。因此「某个 CQA 的（显著）变化怎样翻译成吸收或临床结局的变化」并不清楚。</li>
+<li><strong>对 (3)</strong>：与仿制药的生物等效评估不同，<strong>不存在</strong>一条「PK/PD 相似蕴含临床相似」的 Fundamental Biosimilarity Assumption。PK/PD 相似或不相似，都可能或不可能导致临床相似。</li>
+</ul>
+<p>作者还加了一句逻辑警告：</p>
+<blockquote>
+<p><strong>假设 (1) 与 (3) 同时成立，并不能自动推出假设 (2) 成立。</strong></p>
+</blockquote>
+<p>这句话值得展开。设 A = 分析相似，P = PK/PD 相似，C = 临床相似。已知 A ⇒ P 与 P ⇒ C，形式上可以推出 A ⇒ C——<strong>但这是在有向链条上的传递性</strong>。作者说「不能自动推出」，指的是<strong>概率意义上的预测关系</strong>：即使「A 预测 P」与「P 预测 C」都在统计上成立，两个预测关系的误差会累积，A 对 C 的预测力不一定达到 (2) 所要求的强度；何况 (1)(3) 的「预测」是经验相关，不是蕴含。<strong>这是本讲对原书那句话的教学解读，作者原文只说 &quot;does not lead to the validity of assumption (2) automatically&quot;，没有给形式化证明。</strong></p>
+<h4 id="假设与图-2-2">假设与图 2.2</h4>
+<p>原书图 2.2（印刷 52 / PDF 75）画了三个方块：Analytical similarity assessment → PK/PD → Clinical，上方写「Fundamental Biosimilarity Assumption?」，下方一条<strong>弧形箭头从 Analytical 直接指向 Clinical</strong>。这张图想表达两件事：</p>
+<ol>
+<li>主链是 A → P → C（两条直箭头，对应假设 (1)(3)）；</li>
+<li>但存在一条<strong>跳过 PK/PD 的直连</strong> A → C（弧形箭头，对应假设 (2)），而且这条直连是否成立正是问号所在（图上方的问号）。</li>
+</ol>
+<p>本讲图 2.2 把这个结构做成交互：三个节点 + 三条边，点击每条边显示「该假设的内容、验证难点、若失败会怎样」。这不是原书图的替代，而是把原书图 2.2 与 2.3.2 的文字合并成一张可探索的图。</p>
+<p><strong>读图要点</strong>：弧形箭头不是「额外的路径」，而是「同一批 CQA 既通过 PK/PD 影响临床、也可能有 PK/PD 之外的影响（如糖基化影响 ADCC 直接作用于肿瘤细胞）」。ABP215 与 MYL-1401O 的案例（2.3.3）正是弧形箭头在真实审评中起作用的例子：糖基化差异的临床影响不是通过 PK 证明的，而是通过<strong>体外 ADCC/CDC 活性</strong>论证的。</p>
+<h3 id="2-3-3-案例-abp215-与-myl-1401o">2.3.3 案例：ABP215 与 MYL-1401O</h3>
+<p>（印刷 52–53 / PDF 75–76）</p>
+<h4 id="会议背景">会议背景</h4>
+<p>两个 BLA 都在 2017 年 7 月 13 日的<strong>肿瘤药物顾问委员会（ODAC）</strong>会议上讨论（Silver Spring, Maryland）。作者用「For illustration purpose」引入，表 2.2（印刷 53 / PDF 76）汇总：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>监管提交</th>
+  <th>创新产品</th>
+  <th>拟用生物类似药</th>
+  <th>分析相似性</th>
+  <th>PK/PD 相似性</th>
+  <th>临床相似性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>BLA 761028（Amgen）</td>
+  <td>Avastin</td>
+  <td>ABP215</td>
+  <td><strong>notable differences</strong>：糖基化含量、FcγRIIIa 结合</td>
+  <td>Pass</td>
+  <td>Pass</td>
+</tr>
+<tr>
+  <td>BLA 761074（Mylan）</td>
+  <td>Herceptin</td>
+  <td>MYL-1401O</td>
+  <td><strong>subtle shifts</strong>：糖基化（唾液酸、高甘露糖、NG-HC）</td>
+  <td>Pass</td>
+  <td>Pass</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="abp215-的论证链">ABP215 的论证链</h4>
+<p>ABP215 是 Genentech Avastin（贝伐珠单抗）的拟用生物类似药。它<strong>通过了 PK/PD 与临床相似性</strong>，但分析域有几个<strong>显著差异</strong>（notable differences）：</p>
+<ul>
+<li>糖基化含量（glycosylation content）；</li>
+<li>FcγRIIIa 结合；</li>
+<li>产品相关物质（product related species：聚集体、片段、电荷变异体）。</li>
+</ul>
+<p>这些差异<strong>没有</strong>让 ODAC 判为不相似。作者的描述是：糖基化与 FcγRIIIa 结合差异通过<strong>体外细胞实验</strong>的 ADCC 与 CDC 活性来处理——这些活性在 ABP215、美国许可的 Avastin、欧盟批准的 Avastin <strong>三者中并非都能检测到</strong>。换句话说，体外功能实验显示「检测不到差异」，弥补了分析域的结构差异。</p>
+<p>ODAC 的结论（作者转述）：在考虑证据总体后，申办方数据<strong>足以支持</strong> ABP215 与美国许可 Avastin 高度相似（尽管临床非活性成分有微小差异），并支持二者在安全性、纯度、效力上没有临床意义差异。</p>
+<h4 id="myl-1401o-的论证链">MYL-1401O 的论证链</h4>
+<p>MYL-1401O 是 Genentech Herceptin（曲妥珠单抗）的拟用生物类似药。同样通过了 PK/PD 与临床相似性，分析域有<strong>细微偏移</strong>（subtle shifts）：</p>
+<ul>
+<li>唾液酸（sialic acid）；</li>
+<li>高甘露糖（high mannose）；</li>
+<li>NG-HC。</li>
+</ul>
+<p>作者说，这些偏移带来的<strong>残余不确定性</strong>（总甘露糖形式与唾液酸增加、NG-HC 减少）由 <strong>ADCC 相似性</strong>与 <strong>PK 相似性</strong>来处理。ODAC 同样认为数据足以支持高度相似与无临床意义差异。</p>
+<h4 id="两个案例的共同结构">两个案例的共同结构</h4>
+<p>把两个案例并排看，结构完全一致：</p>
+<ol>
+<li><strong>分析域有差异</strong>（一个 notable、一个 subtle）；</li>
+<li><strong>PK/PD 与临床都通过</strong>；</li>
+<li><strong>差异的临床相关性由「域的桥接」论证</strong>：ABP215 用 ADCC/CDC 体外活性，MYL-1401O 用 ADCC 相似性 + PK 相似性；</li>
+<li><strong>顾问委员会接受</strong>，批准推进。</li>
+</ol>
+<p>这个结构正是 2.4.2 表 2.3 中「1 个不相似（分析域）+ 科学论证 = *」那一行的现实版本。<strong>案例证明「*」不是纸面规则，而是真实审评路径；但案例也暴露了规则的不确定性——什么算足够的 scientific rationale，指南没有写。</strong></p>
+<p><strong>重要提醒（作者观点 vs 监管事实）</strong>：本讲把「ODAC 接受」写成作者转述。ODAC 是<strong>顾问委员会</strong>，其投票不等于 FDA 最终批准；作者原文也说 &quot;the ODAC panel considered the data submitted by the sponsor sufficient&quot;。引用这两个案例时，应写成「ODAC 认为数据足以支持」，而不是「FDA 已批准」。FDA 的实际批准决定是另一份文件，原书没有展开。</p>
+<h3 id="2-3-4-评注-tier-1-差异能被忽略吗">2.3.4 评注：Tier 1 差异能被忽略吗</h3>
+<p>（印刷 53–54 / PDF 76–77）</p>
+<p>作者对上述案例提出一个尖锐的方法论批评：</p>
+<blockquote>
+<p>当 Tier 1 的某些 CQA 出现<strong>显著差异</strong>时，如果申办方能用科学理由/论证排除「该差异对临床结局有影响」，这些差异<strong>可以被忽略</strong>。但这有些争议，因为 Tier 1 CQA 按定义就是「与临床结局最相关」的那一层。</p>
+</blockquote>
+<p>作者的推理是归谬式的：</p>
+<ul>
+<li>如果某个 notable difference <strong>真的</strong>对临床结局影响很小或没有影响，那么<strong>这个 CQA 一开始就不该被分进 Tier 1</strong>；</li>
+<li>既然它被分进 Tier 1，就说明分层时认为它最相关；</li>
+<li>现在又说「差异可忽略」，等于<strong>用事后论证否定了事先的分层</strong>。</li>
+</ul>
+<p>作者把根源归到<strong>分层的主观性</strong>：CQA 的分层若是<strong>主观判断</strong>而非<strong>客观统计建模</strong>（如 2.4.1 的模型 (3)），就会出现这种「先严后松」的自相矛盾。</p>
+<p><strong>这是本章最值得记住的方法论观点之一</strong>：分层标准的可辩护性，不取决于事后论证多漂亮，而取决于<strong>分层本身是否可复核</strong>。若 Tier 1 的入选靠专家投票，那么「Tier 1 差异可忽略」的论证就等于「专家投票可以推翻专家投票」。作者建议用模型 (3)（CQA → 临床结局的直接回归）来确定关键性/风险排序，正是为了让分层有客观依据。</p>
+<p><strong>教学补充（不是原书内容）</strong>：作者没有给出「怎样用模型 (3) 分层」的具体算法。本讲不替他补；只在图 2.3 中用滑块演示「同一组 CQA，改变分层规则后，Tier 1 集合与判定结果如何变化」，并注明这是<strong>教学示意</strong>，不是原书方法。这一演示想说明的是：<strong>分层的边界移动，会改变整个证据总体的结论</strong>。</p>
+<h4 id="外推问题">外推问题</h4>
+<p>2.3.4 后半段转向<strong>外推</strong>：</p>
+<ul>
+<li>两个案例中，申办方都寻求<strong>跨适应症批准</strong>；</li>
+<li>争论焦点是：从一个或少数几个适应症观察到的 totality-of-the-evidence，能否外推到其他适应症，<strong>即使作用机制相似</strong>；</li>
+<li>ODAC 对「在没有任何临床数据收集的情况下外推」表示关切，并鼓励进一步研究外推的科学有效性与可推广性。</li>
+</ul>
+<p>这段是第 10 章（外推）的引子。本讲只需记住：<strong>证据总体的「总体」不仅指跨域（分析/PK/临床），也指跨适应症；后者在原书被明确标为未解决问题。</strong></p>
+<h2 id="2-4-实践问题与挑战">2.4 实践问题与挑战</h2>
+<p>（印刷 54–59 / PDF 77–82）</p>
+<h3 id="2-4-1-三个域之间的联系">2.4.1 三个域之间的联系</h3>
+<p>（印刷 54–57 / PDF 77–80）</p>
+<h4 id="线性模型-1-3">线性模型 (1)–(3)</h4>
+<p>作者用最简单的线性结构把三个域连起来。令：</p>
+<ul>
+<li>$x$ = 某 CQA 的检测结果；</li>
+<li>$y$ = PK/PD 反应；</li>
+<li>$z$ = 临床结局。</li>
+</ul>
+<p>在假设 (1)–(3) 下，写三个模型（原书式 (1)–(3)，印刷 54 / PDF 77）：</p>
+<div class="formula">$$
+\begin{aligned}
+(1)\quad &amp; y = a_1 + b_1 x + e_1;\\
+(2)\quad &amp; z = a_2 + b_2 y + e_2;\\
+(3)\quad &amp; z = a_3 + b_3 x + e_3;
+\end{aligned}
+$$</div>
+<p>其中 $e_1,e_2,e_3$ 分别服从均值 0、方差 $\sigma_1^2,\sigma_2^2,\sigma_3^2$ 的正态分布。</p>
+<p><strong>三个模型的角色</strong>：</p>
+<ul>
+<li>(1) 是「分析 → PK/PD」的桥：$b_1$ 是 CQA 每变化一个单位，PK/PD 反应变化多少；</li>
+<li>(2) 是「PK/PD → 临床」的桥：$b_2$ 是 PK/PD 每变化一个单位，临床结局变化多少；</li>
+<li>(3) 是「分析 → 临床」的<strong>直连</strong>（跳过 PK/PD）：$b_3$ 是 CQA 直接对临床结局的斜率。</li>
+</ul>
+<p>模型 (1)(2) 对应原书图 2.2 的两条直箭头，模型 (3) 对应弧形箭头。<strong>三个模型不是三个独立假设，而是同一组数据关系的三种参数化</strong>；若线性关系严格成立且无测量误差，$b_3$ 应当等于 $b_1 b_2$。</p>
+<h4 id="两个-接近度-判据">两个「接近度」判据</h4>
+<p>作者接下来定义「预测模型好不好」的两个判据（印刷 55 / PDF 78）。设 $\hat y$ 是模型 (1) 对 $y$ 的预测值，$\delta$ 是临床有意义差异：</p>
+<div class="formula">$$
+\text{Criterion I.}\quad p_1=P\{|y-\hat y|&lt;\delta\},
+$$</div>
+<div class="formula">$$
+\text{Criterion II.}\quad p_2=P\left\{\left|\frac{y-\hat y}{y}\right|&lt;\delta\right\}.
+$$</div>
+<ul>
+<li><strong>判据 I</strong> 用<strong>绝对差</strong>：预测值与观察值的绝对偏差小于 $\delta$ 的概率；</li>
+<li><strong>判据 II</strong> 用<strong>相对差</strong>：相对偏差小于 $\delta$ 的概率。</li>
+</ul>
+<p>作者的要求是「希望这个概率高」。<strong>这两个判据不是检验，而是「预测精密度」的度量</strong>：它们回答「模型预测得准不准」，不回答「两个产品是否相似」。把两者混为一谈是本章常见的误读——判据 I/II 是 2.4.1 的<strong>模型验证</strong>工具，不是 2.5 的<strong>相似性判定</strong>工具。</p>
+<p><strong>教学提醒</strong>：判据 II 的分母是观察值 $y$，当 $y$ 接近 0 时相对差会爆炸；这是相对判据的通病，也是为什么 PK 终点通常先取对数再做相对比较。原书没有讨论这个数值问题，本讲标注为<strong>教学补充</strong>。</p>
+<h4 id="从三个模型推出约束">从三个模型推出约束</h4>
+<p>作者接着做了一件很聪明的事：<strong>用模型 (2)(3) 相等来推出 (1) 的系数与方差</strong>。</p>
+<p>由 (2)(3) 都等于 $z$：</p>
+<div class="formula">$$
+a_2+b_2y+e_2=a_3+b_3x+e_3.
+$$</div>
+<p>把 $y=a_1+b_1x+e_1$ 代入并整理（原书直接给结果，印刷 55 / PDF 78）：</p>
+<div class="formula">$$
+a_1=\frac{a_3-a_2}{b_2},\qquad b_1=\frac{b_3}{b_2},\qquad e_1=\frac{e_3-e_2}{b_2}.
+$$</div>
+<p>以及方差关系：</p>
+<div class="formula">$$
+b_2^2\sigma_1^2=\sigma_3^2+\sigma_2^2
+\quad\Longleftrightarrow\quad
+\sigma_1=\frac{1}{b_2}\sqrt{\sigma_2^2+\sigma_3^2}.
+$$</div>
+<p><strong>这四个式子说的是</strong>：如果三个模型<strong>同时成立</strong>，那么 (1) 不是自由的——它的截距、斜率、误差都由 (2)(3) 决定。这是<strong>可检验的过识别约束</strong>（over-identifying restrictions）：真实数据几乎不会精确满足，但可以用它来检查「三个域是否真在同一条线性链上」。</p>
+<p><strong>成立条件（必须写明）</strong>：</p>
+<ol>
+<li><strong>线性</strong>：三个模型都是线性且<strong>函数形式正确</strong>；</li>
+<li><strong>误差独立于解释变量</strong>：$e_1\perp x$、$e_2\perp y$、$e_3\perp x$；</li>
+<li><strong>误差均值 0、同方差</strong>：否则方差关系不成立；</li>
+<li><strong>无测量误差</strong>：$x,y,z$ 是「真值」，不是含误差的观测；</li>
+<li><strong>$b_2\ne0$</strong>：PK/PD 对临床必须有作用，否则 $b_1=b_3/b_2$ 无定义。</li>
+</ol>
+<p>作者自己加了第 6 条限定：「上述关系<strong>只在</strong>线性假设下成立；(1)–(3) 任一模型偏离线性，关系必然改变。」这句话是本节的免责声明，也是后续所有「用模型证明跨域联系」论证的边界。</p>
+<p><strong>误差结构的两种读法（本讲补注，不是原书内容）</strong>：方差关系有一个容易被忽略的符号问题。若按书上的写法取 $e_1=(e_3-e_2)/b_2$，并假设 $e_2\perp e_3$，则 $\mathrm{Var}(e_1)=(\sigma_3^2+\sigma_2^2)/b_2^2$，即书上的 $b_2^2\sigma_1^2=\sigma_3^2+\sigma_2^2$。但若把代入式 $e_3=b_2e_1+e_2$ 当作精确关系，并假设 $e_1\perp e_2$，则 $\sigma_3^2=b_2^2\sigma_1^2+\sigma_2^2$，即 $b_2^2\sigma_1^2=\sigma_3^2-\sigma_2^2$。两式只在 $\sigma_2^2=0$ 时一致。原书没有说明采用哪一种误差结构；引用这个方差关系时，必须同时写明「误差是否独立、哪一个式子被当作精确关系」。见问题记录第 28 条。</p>
+<h4 id="一般线性模型-4-6">一般线性模型 (4)–(6)</h4>
+<p>考虑多个 CQA 与多个 PK/PD、临床终点时，把 (1)–(3) 推广为矩阵形式（原书式 (4)–(6)，印刷 56 / PDF 79）：</p>
+<div class="formula">$$
+(4)\; Y=B_1X+E_1;\qquad
+(5)\; Z=B_2Y+E_2;\qquad
+(6)\; Z=B_3X+E_3;
+$$</div>
+<p>其中 $E_1,E_2,E_3$ 分别服从 $N(0,\sigma_1^2I)$、$N(0,\sigma_2^2I)$、$N(0,\sigma_3^2I)$。于是：</p>
+<div class="formula">$$
+B_1=B_2^{-1}B_3,
+\qquad
+\sigma_1^2I=(\sigma_2^2+\sigma_3^2)B_2^{-1},
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+B_1=(X'X)^{-1}X'Y,\quad
+B_2=(Y'Y)^{-1}Y'Z,\quad
+B_3=(X'X)^{-1}X'Z.
+$$</div>
+<p><strong>读式子</strong>：</p>
+<ul>
+<li>$B_1=B_2^{-1}B_3$ 是标量关系 $b_1=b_3/b_2$ 的矩阵版；<strong>它要求 $B_2$ 可逆</strong>（PK/PD 变量组对临床变量组满秩），这是比标量情形更强的条件；</li>
+<li>$\sigma_1^2I=(\sigma_2^2+\sigma_3^2)B_2^{-1}$ 是方差关系的矩阵版，但注意<strong>左边是标量 $\sigma_1^2$ 乘单位阵，右边是矩阵</strong>——只有当 $B_2^{-1}$ 恰为「标量 × 单位阵」时两边形才能相等。这是原书这一行的<strong>隐含限制</strong>，不是一般情形。<strong>本讲把它标为原书问题（见问题记录第 19 条）</strong>：一般多元情形下正确的形式应是协方差矩阵关系，而不是「标量 × I」。</li>
+<li>三个 $B$ 的公式是 OLS 解；其<strong>唯一性取决于 $X$ 与 $Y$ 的秩</strong>（作者原话：&quot;The existence of unique solution depends on the rank of matrices, X and Y&quot;）。秩不足时要用数值方法（广义逆/正则化）。</li>
+</ul>
+<h4 id="最小-p-norm-lt-δ-与临床有意义差异">「最小 P(norm(...)&lt;δ)」与临床有意义差异</h4>
+<p>本节的最后（印刷 56–57 / PDF 79–80）给了一个判据：</p>
+<div class="formula">$$
+P\left\{\mathrm{norm}\left(Z-Z(X'X)^{-1}X'Z\right)&lt;\delta\right\}
+\ \text{sufficiently large}.
+$$</div>
+<p><strong>这个式子在说什么</strong>：按书上的写法，括号里是<strong>残差向量</strong>的范数——$Z$ 对 $X$ 的拟合值应为 $X(X'X)^{-1}X'Z$，残差为 $Z-X(X'X)^{-1}X'Z$。但原书印的是 $Z-Z(X'X)^{-1}X'Z$：第一个 $Z$ 出现在本应是 $X$ 的位置，<strong>维度不匹配</strong>（$Z(X'X)^{-1}$ 要求 $Z$ 与 $X$ 同列数，一般也不成立）。PDF 80 开头的第二个式子又把 $Y$ 写成 $Z$——<code>norm(Z - Z(X'X)^{-1}Y'Z)</code>。<strong>本讲按「残差范数 = $Z-\hat Z$」解释其意图，但照录公式会算错；见问题记录第 29 条。<strong>整个式子问「残差范数小于 $\delta$ 的概率是否足够大」，即「模型 (6) 的拟合是否足够好」。作者说 &quot;no clinical meaningful difference might be obtained if the minimum of the ... is sufficiently large&quot;——句子本身绕，意思是</strong>若最小残差都很大，就得不到临床有意义差异的结论</strong>。</p>
+<p><strong>这是本讲要提醒的一个阅读陷阱</strong>：这里的 norm 与 δ 是<strong>模型拟合</strong>的度量，和 2.5 的 ABE 相似性判定不是同一个 δ。原书在 2.4.1 与 2.5 用了同一个符号 δ，但含义随上下文变化（2.4.1 是预测误差界，2.5 是 ABE 的对数界 ±0.2231）。引用时务必写清「哪一个 δ」。<strong>本讲在图 2.3 的读数区把两类 δ 分开显示。</strong></p>
+<h3 id="2-4-2-证据总体-vs-实质性证据">2.4.2 证据总体 vs 实质性证据</h3>
+<p>（印刷 57–58 / PDF 80–81）</p>
+<h4 id="打分系统">打分系统</h4>
+<p>作者把 2.1 的第二、三问合并处理：FDA 要解释 (i) 什么构成 totality-of-the-evidence，(ii) 它是否等价于 substantial evidence。他的观察是：</p>
+<ul>
+<li>FDA 的阶梯聚焦三个域（分析、PK/PD、临床），三者在模型 (1)–(3) 下<strong>高度相关</strong>；</li>
+<li>一些制药科学家把阶梯理解为<strong>带权重的打分系统</strong>（scoring system），证据总体就是各域相似性信息的加权汇总；</li>
+<li>每个域可以用 FDA 推荐的<strong>二元回答</strong>（similar / dis-similar），也可以用 <strong>biosimilarity index</strong>（2.5）给出连续信息。</li>
+</ul>
+<p><strong>本讲提示</strong>：这段话是<strong>作者对同行解读的转述</strong>（&quot;Some pharmaceutical scientists interpret...&quot;），不是 FDA 的官方定义。FDA 指南没有把 totality-of-the-evidence 写成打分公式；把「加权打分」当成监管规则引用，是过度解读。</p>
+<h4 id="表-2-3-八种情形">表 2.3：八种情形</h4>
+<p>表 2.3（印刷 57 / PDF 80）把三个域的通过/失败组合穷举成八行：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>No. of Dis-similarities</th>
+  <th>Analytical</th>
+  <th>PK/PD</th>
+  <th>Clinical</th>
+  <th>Overall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td><strong>Yes</strong></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td>No</td>
+  <td><strong>No</strong></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>Yes</td>
+  <td>No</td>
+  <td>Yes</td>
+  <td><strong>*</strong></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>No</td>
+  <td>Yes</td>
+  <td>Yes</td>
+  <td><strong>*</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Yes</td>
+  <td>No</td>
+  <td>No</td>
+  <td><strong>No</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>No</td>
+  <td>Yes</td>
+  <td>No</td>
+  <td><strong>No</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>No</td>
+  <td>No</td>
+  <td>Yes</td>
+  <td><strong>No</strong></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>No</td>
+  <td>No</td>
+  <td>No</td>
+  <td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>脚注：<code>* Scientific rationale are necessarily provided.</code>（原文语法如此：rationale 用单数、are 用复数；见问题记录第 17 条。）</p>
+<p><strong>规则读法</strong>：</p>
+<ul>
+<li><strong>0 个失败 → Yes</strong>：唯一「无需额外论证」的通过路径；</li>
+<li><strong>临床域单独失败 → No</strong>：作者 2.1 已说「PK/PD 与分析都通过、临床失败，最可能被判不相似」；表 2.3 把它写成硬规则；</li>
+<li><strong>分析域或 PK/PD 域单独失败 → *</strong>：不是自动通过，也不是自动拒绝，而是「必须提供科学论证」；</li>
+<li><strong>两个及以上失败 → No</strong>：无论哪两个。</li>
+</ul>
+<p><strong>注意表中没有「0 个失败 → No」或「3 个失败 → Yes」这类行</strong>；八行穷举了 $2^3$ 的全部组合，规则是确定的。</p>
+<h4 id="正文与表格的矛盾">正文与表格的矛盾</h4>
+<p><strong>这是本章最明显的内部不一致</strong>：表 2.3 下方正文（印刷 57 末–58 首 / PDF 80 末–81 首）写：</p>
+<blockquote>
+<p>「如果拟用生物类似药在<strong>任何</strong>建议的相似性评估中失败（即分析、PK/PD、临床三者之一），监管机构将<strong>拒绝</strong>该拟用生物类似药。」</p>
+</blockquote>
+<p>但表 2.3 有两行（分析单域失败、PK/PD 单域失败）标的是 <strong>*</strong>，即「提供科学论证后<strong>可能</strong>通过」；而且紧接着的段落（PDF 81）又说：</p>
+<blockquote>
+<p>「在实践中，拟用生物类似药在三个评估之一失败并不常见……监管机构可能不愿批准……申办方常提供科学理由说明显著差异对临床结局影响很小或没有影响……如果 FDA 与 ODAC 接受申办方的科学理由，拟用生物类似药<strong>很可能获批</strong>。」</p>
+</blockquote>
+<p><strong>同一节里「任何失败即拒绝」与「单域失败 + 科学论证可获批」并存。</strong> 2.3.3 的两个案例（ABP215、MYL-1401O 都是分析域有差异但通过）也站在后者一边。本讲判定：<strong>表 2.3 与案例反映的是实际审评逻辑，PDF 80 末那句「any → reject」是过度简化的表述</strong>；引用时应以表 2.3 与案例为准，并注明原文的矛盾。见问题记录第 18 条。</p>
+<h4 id="多层比较是否需要-α-调整">多层比较是否需要 α 调整</h4>
+<p>2.4.2 末尾（印刷 58–59 / PDF 81–82）提出：既然要跨三个域做多次相似性比较，<strong>是否需要对多重比较做 α 调整</strong>，才能构成证据总体？</p>
+<p>作者的表述是把它作为<strong>开放问题</strong>提出，没有给答案。本讲提示：这是第 7 章（多重性）的接口。要注意的是，<strong>「三个域」的多重性与「一个域内多个 CQA」的多重性不是同一个问题</strong>：前者是跨域的证据合并，后者是同一域内的族错误率控制；原书没有区分，读第 7 章时要各自对应。</p>
+<h3 id="2-4-3-同一监管标准">2.4.3 同一监管标准？</h3>
+<p>（印刷 58–59 / PDF 81–82）</p>
+<h4 id="争议">争议</h4>
+<p>申办方质疑 FDA「标准不一致」：<strong>新药评价用 95% 置信区间，仿制药与生物类似药评价用 90% 置信区间</strong>。作者的回应分三层：</p>
+<ol>
+<li><strong>检验类型不同</strong>：新药用<strong>双侧检验（TST）检验点假设</strong>（point hypotheses），仿制药/生物类似药用<strong>两单侧检验（TOST）检验区间假设</strong>（interval hypotheses）；</li>
+<li><strong>两者都是 size-α 检验</strong>：TST 与 TOST（原文此处误写为 <strong>TSOT</strong>，见问题记录第 16 条）都是水平 α 的检验；</li>
+<li><strong>因此 FDA 坚持同一监管标准</strong>：混淆源于「混用假设检验与置信区间两种评价方法」。</li>
+</ol>
+<h4 id="这个回应成立吗">这个回应成立吗</h4>
+<p>作者的逻辑是：<strong>「size-α」是共同标准，所以 95% 与 90% 不是双标。</strong> 这个论证在形式上成立——TOST 的两个单侧检验各用 5%，合起来对应 90% 双侧区间；TST 的双侧检验用 5%，对应 95% 双侧区间；两者的<strong>第一类错误控制都是 5%</strong>。</p>
+<p>但<strong>「同一 size」不等于「同一严格度」</strong>：</p>
+<ul>
+<li>两个检验回答的是<strong>不同问题</strong>：TST 问「差异是否为 0」，TOST 问「差异是否落在 ±δ 内」；</li>
+<li>区间假设的 δ 是<strong>临床/监管判断</strong>，不是统计常数；把 δ 设宽，TOST 更容易通过——严格度取决于 δ，不取决于 α；</li>
+<li>95% 与 90% 的区间宽度比约 0.835（本讲 R 复算，df = 58），但<strong>宽度差异本身不构成「放松」或「收紧」</strong>，因为两个区间估计的是不同目标。</li>
+</ul>
+<p><strong>所以本讲的判断是</strong>：作者「same size-α → same standard」的论证<strong>只证明了第一类错误水平相同，没有证明两种标准的严格度可比</strong>。这不是说 FDA 真的双标，而是说<strong>「size-α 相同」不足以回应质疑</strong>；完整的回应需要比较「在各自假设下，一个真正无效/不相似的产品被放行的概率」。第 3 章会用 TST/TOST 的效能与区间对应展开这一点，本讲先把这个缺口标出来。</p>
+<p><strong>这是本讲对作者论证的批评，不是原书观点</strong>。原书 2.4.3 的立场是「FDA 标准一致」；本讲把它记为<strong>作者观点</strong>，并在问题记录中注明论证缺口。</p>
+<h4 id="尾面积与临界值-算术核对">尾面积与临界值（算术核对）</h4>
+<p>本讲 R 复算给出（<code>code/chapter-02.R</code> 第 7 节）：</p>
+<ul>
+<li>df = 58 时，$t_{0.975}=2.0017$、$t_{0.95}=1.6716$；</li>
+<li>临界值之比 $1.6716/2.0017=0.8351$，即 90% 区间比 95% 区间窄约 16.5%。</li>
+</ul>
+<p>这两个数是<strong>算术事实</strong>，与本讲对「严格度」的判断无关；它们只说明「90% 区间更窄」，不说明「标准更松」。</p>
+<h2 id="2-5-证据总体指数的开发">2.5 证据总体指数的开发</h2>
+<p>（印刷 59–62 / PDF 82–85）</p>
+<h3 id="2-5-1-为什么需要指数">2.5.1 为什么需要指数</h3>
+<p>Chow (2009) 提出复合指数的两个理由：</p>
+<ol>
+<li><strong>生物类似性 ≠ 生物等效性</strong>：生物制品由活细胞制成，概念上不同；</li>
+<li><strong>生物制品对工艺变异极敏感</strong>：制造过程的微小变化可能造成临床结局的剧烈变化。</li>
+</ol>
+<p>文献里已有「矩标准 vs 概率标准」的比较研究（Chow et al., 2010；Hsieh et al., 2010），但<strong>监管指南中没有普遍接受的生物类似性标准</strong>。因此 Chow (2009) 与 Chow et al. (2011) 提出基于<strong>复现概率</strong>（probability of reproducibility）的<strong>生物类似性指数</strong>。</p>
+<h3 id="2-5-2-三步法">2.5.2 三步法</h3>
+<p>（印刷 59–60 / PDF 82–83）</p>
+<h4 id="step-1-平均生物类似性-以-abe-为标准">Step 1：平均生物类似性（以 ABE 为标准）</h4>
+<blockquote>
+<p>若给定研究终点<strong>均值之比的 90% 置信区间</strong>落在生物类似性限度 <strong>(80%, 125%)</strong> 内（对数尺度为 <strong>(−0.2231, 0.2231)</strong>），则判生物类似性。</p>
+</blockquote>
+<p><strong>这是 ABE（average bioequivalence）标准的直接套用</strong>：把「仿制药的平均生物等效」换成「生物类似药的平均生物类似」。作者明说「For the purpose of an illustration, consider a bioequivalence criterion as a biosimilarity criterion」——<strong>ABE 只是示例标准，不是唯一标准</strong>；2.5 末尾说指数对「所选终点、标准、设计」稳健，正是因为这个第一步可以替换。</p>
+<p><strong>算术核对</strong>：$\ln 0.80=-0.223144$，$\ln 1.25=0.223144$，四舍五入到四位小数正是原书的 $(-0.2231, 0.2231)$（本讲 R 复算第 1 节）。注意对数的对称性：$|\ln 0.8|=|\ln 1.25|$，所以对数尺度上的区间是<strong>对称</strong>的；原始比值尺度上 $(0.8, 1.25)$ 并不对称（$1.25-1=0.25$，$1-0.8=0.2$）。这正是为什么 ABE 要在对数尺度上判定。</p>
+<h4 id="step-2-复现概率">Step 2：复现概率</h4>
+<blockquote>
+<p>一旦产品通过 Step 1，基于<strong>观测比值（或观测均值差）与变异度</strong>计算复现概率。</p>
+</blockquote>
+<p>作者强调：这样算出的复现概率<strong>把变异度与方差异质性的敏感性纳入了相似性评价</strong>。与 Step 1 只用「均值比的区间」相比，Step 2 多用了「方差信息」——这是指数的核心增量。</p>
+<h4 id="step-3-与-p0-比">Step 3：与 p0 比</h4>
+<blockquote>
+<p>若复现概率的 <strong>95% 置信下界</strong>大于预先指定的 $p_0$，判生物类似性。$p_0$ 可由「参比制剂与自身比较」的 <strong>R-R 研究</strong>（reference-to-reference study）估计的复现概率得到。</p>
+</blockquote>
+<p>或者等价地：「若<strong>生物类似性指数</strong>的 95% 置信下界大于 $p_0$，判（局部）生物类似性。」作者把 Step 2 的复现概率与「生物类似性指数」在此<strong>当成同一个量</strong>——这是原书的用法，但也带来术语滑动（见下方「术语提醒」）。</p>
+<h3 id="2-5-3-p_tr-p_rr-与-p0">2.5.3 P_TR、P_RR 与 p0</h3>
+<p>（印刷 60 / PDF 83）</p>
+<h4 id="两个定义">两个定义</h4>
+<p>原书式 (2.1)：</p>
+<div class="formula">$$
+P_{TR}=P\left(\begin{array}{l}\text{concluding average biosimilarity between the test and the}\\
+\text{reference products in a future trial given that the average}\\
+\text{biosimilarity based on ABE criterion has been established in first trial}\end{array}\right)
+$$</div>
+<p>原书式 (2.2)：</p>
+<div class="formula">$$
+P_{RR}=P\left(\begin{array}{l}\text{concluding average biosimilarity of the two same reference}\\
+\text{products in a future trial given that the average biosimilarity}\\
+\text{based on ABE criterion have been established in first trial}\end{array}\right)
+$$</div>
+<p><strong>两式的唯一差别</strong>：未来试验比较的是 <strong>test vs reference（T-R）</strong>，还是 <strong>reference vs reference（R-R）</strong>；条件都是「第一项试验已按 ABE 判为相似」。</p>
+<p><strong>这两个量在回答不同的问题</strong>：</p>
+<ul>
+<li>$P_{TR}$ 问「<strong>两个不同产品</strong>在第一项试验判相似后，未来再判相似的概率」——这是申办方真正关心的「我的证据能否复现」；</li>
+<li>$P_{RR}$ 问「<strong>同一个参照产品</strong>与自己比较，未来再判相似的概率」——这是<strong>测量系统本身的上限</strong>：即使两个产品完全一样，由于抽样与检测变异，未来试验也不是 100% 判相似。</li>
+</ul>
+<h4 id="p0-的来历">p0 的来历</h4>
+<p>指数的思想是：<strong>R-R 研究的复现概率应高于 T-R 研究</strong>；因此用 R-R 的结果定一个「可接受的下限」$p_0$。作者给的例子：</p>
+<blockquote>
+<p>若 R-R 研究提示复现概率 90%（$P_{RR}=90\%$），则生物类似性研究的复现概率标准取该 90% 的 80%，即 $p_0=80\%\times P_{RR}=72\%$。</p>
+</blockquote>
+<p><strong>算术核对</strong>：$0.8\times0.9=0.72$，即 72%（本讲 R 复算第 1 节）。本讲同时列出 $P_{RR}$ 从 80% 到 99% 时 $p_0$ 的整张表（64.0%–79.2%），方便读者看「$p_0$ 随测量系统上限移动」。</p>
+<p><strong>这里的「80%」是作者选的折扣系数，不是法规常数</strong>。原书只说 &quot;could be chosen as 80% of the 90%&quot;，没有论证为什么是 80% 而不是 90% 或 70%。<strong>本讲标注为作者选择，不是监管要求</strong>；引用 $p_0=72\%$ 时必须同时引用「$P_{RR}=90\%$ 且折扣取 80%」这两个前提，否则 72% 会被误当成通用门槛。</p>
+<h4 id="术语提醒">术语提醒</h4>
+<p>原书在 Step 3 先说「复现概率的 95% 下界 &gt; $p_0$」，再说「<strong>生物类似性指数</strong>的 95% 下界 &gt; $p_0$」，把两者当同义词。但 2.5.1 说指数是「基于复现概率概念」构造的<strong>复合</strong>量，2.5.5 又说跨域时要对 $p_i$ 加权。<strong>所以「指数」至少有三层用法</strong>：(a) 单域的复现概率；(b) 单域的复现概率下界；(c) 跨域加权后的 $\hat p$。本讲在图 2.3 的读数区把这三层分开，并在术语表注明原书的滑动。</p>
+<h3 id="2-5-4-跨域加权与全局判定">2.5.4 跨域加权与全局判定</h3>
+<p>（印刷 60–61 / PDF 83–84）</p>
+<h4 id="三步">三步</h4>
+<p>作者把单域指数推广到 $K$ 个域（PK、生物活性、生物标志物、免疫原性、生产工艺、有效性等）：</p>
+<ol>
+<li>对第 $i$ 个域求复现概率 $\hat p_i$，$i=1,\ldots,K$；</li>
+<li>定义<strong>生物类似性指数</strong> $\hat p=\sum_{i=1}^{K}w_i\hat p_i$，$w_i$ 是第 $i$ 域的权重；</li>
+<li><strong>全局生物类似性</strong>判定：拒绝原假设 $p\le p_0$；或等价地，$\hat p$ 的 <strong>95% 置信下界 &gt; $p_0$</strong>。</li>
+</ol>
+<p><strong>权重 $w_i$ 从哪来</strong>：原书没有给。作者在 2.4.2 说「perhaps, with appropriate weights」，在 2.5 直接写 $w_i$ 而不定义。<strong>这是本章最大的未完成处</strong>：一个「证据总体」指数，其最关键的自由参数（权重）没有推导、没有估计方法、没有敏感性分析建议。本讲在图 2.3 中让用户拖动权重，观察 $\hat p$ 与判定如何变化，目的正是暴露这个未完成处，而不是替原书补一个「标准权重」。</p>
+<h4 id="教学构造例子">教学构造例子</h4>
+<p><code>code/chapter-02.R</code> 第 6 节给了一个<strong>明确标为教学构造</strong>的例子：</p>
+<ul>
+<li>权重：分析 0.50、PK/PD 0.30、临床 0.20；</li>
+<li>各域 $\hat p_i$：0.88、0.84、0.78；</li>
+<li>各域标准误：0.020、0.025、0.030（用于算全局 SE）。</li>
+</ul>
+<p>按独立近似（$w_i$ 固定、各域独立）：</p>
+<div class="formula">$$
+\hat p=0.50\times0.88+0.30\times0.84+0.20\times0.78=0.8480,
+$$</div>
+<div class="formula">$$
+\mathrm{SE}(\hat p)=\sqrt{0.50^2\times0.020^2+0.30^2\times0.025^2+0.20^2\times0.030^2}=0.0139,
+$$</div>
+<div class="formula">$$
+\text{95\% LCL}=0.8480-1.645\times0.0139=0.8252&gt;0.72.
+$$</div>
+<p><strong>结论</strong>：在该构造下判全局生物类似性。<strong>必须说明</strong>：这三个 $\hat p_i$ 与权重都是编的；SE 用独立近似忽略了域间相关（原书 2.4.1 明确说三域「highly correlated」），所以这个 LCL 是<strong>偏乐观</strong>的。真实应用要用相关结构或 bootstrap，且权重要预先设定。<strong>教学构造，不可引用为证据。</strong></p>
+<h4 id="与-2-4-1-的张力">与 2.4.1 的张力</h4>
+<p>2.4.1 说三域高度相关（模型 (1)–(3)），2.5.4 的加权却用<strong>独立近似</strong>算 SE。<strong>这是本讲要指出的方法学不一致</strong>：若三域相关，$\mathrm{SE}(\hat p)$ 的交叉项不能丢；若假设独立，就等于否定了 2.4.1 的模型设定。原书没有处理这个张力。读者做类似计算时，至少要做「相关 vs 独立」的敏感性分析。<strong>这是教学评注，不是原书内容。</strong></p>
+<h3 id="2-5-5-区间假设与复现概率">2.5.5 区间假设与复现概率</h3>
+<p>（印刷 61–62 / PDF 84–85）</p>
+<h4 id="区间假设">区间假设</h4>
+<p>设 $T$ 与 $R$ 为关注参数（如 PK 反应），均值 $\mu_T$、$\mu_R$。ABE 的区间假设（原书，印刷 61 / PDF 84）：</p>
+<div class="formula">$$
+H_0:\ \theta_L'\ge\frac{\mu_T'}{\mu_R'}\ \ \text{或}\ \ \theta_U'\le\frac{\mu_T'}{\mu_R'}
+\qquad\text{vs.}\qquad
+H_a:\ \theta_L'&lt;\frac{\mu_T'}{\mu_R'}&lt;\theta_U',
+$$</div>
+<p>其中 $(\theta_L',\theta_U')$ 是 ABE 限度，体内生物等效取 $(80\%,125\%)$。</p>
+<p>取对数后等价地写成<strong>差值形式</strong>：</p>
+<div class="formula">$$
+H_0:\ \theta_L\ge\mu_T-\mu_R\ \ \text{或}\ \ \theta_U\le\mu_T-\mu_R
+\qquad\text{vs.}\qquad
+H_a:\ \theta_L&lt;\mu_T-\mu_R&lt;\theta_U,
+$$</div>
+<p>其中 $\mu_T,\mu_R$ 是对数尺度均值，$(\theta_L,\theta_U)=(-0.2231,0.2231)$。</p>
+<p><strong>两件事要看清</strong>：</p>
+<ol>
+<li><strong>区间假设的「原假设」是「不相似」</strong>：$H_0$ 是「比值 ≤ 下限<strong>或</strong> ≥ 上限」，$H_a$ 才是「落在区间内」。这与新药的点假设（$H_0$: 差 = 0）方向相反——TOST 的「拒绝」意味着「证明相似」，而 TST 的「拒绝」意味着「证明有差异」；</li>
+<li><strong>对数尺度让乘法变成加法</strong>：比值形式在对数下变成差值，两个单侧检验的统计量才有简单的非中心 t 结构。</li>
+</ol>
+<h4 id="平行设计下的-p_tr">平行设计下的 P_TR</h4>
+<p>生物制品常用<strong>平行设计</strong>（不是交叉），作者给出复现概率（原书式 (2.3)，印刷 61 / PDF 84）：</p>
+<div class="formula">$$
+P(\delta_L,\delta_U)
+=
+P\left(
+T_L(\bar Y_T,\bar Y_R,s_T,s_R)&gt;t_{\alpha,dfp}
+\ \ \text{and}\ \
+T_U(\bar Y_T,\bar Y_R,s_T,s_R)&lt;-t_{\alpha,dfp}
+\ \middle|\
+\delta_L,\delta_U
+\right),
+$$</div>
+<p>其中 $s_T,s_R$、$n_T,n_R$ 是两组的样本标准差与样本量。</p>
+<p><strong>Welch–Satterthwaite 自由度</strong>（原书印刷 61 / PDF 84）：</p>
+<div class="formula">$$
+dfp=\frac{\left(\dfrac{s_T^2}{n_1}+\dfrac{s_R^2}{n_2}\right)^2}
+{\dfrac{\left(\dfrac{s_T^2}{n_T}\right)^2}{n_T-1}+\dfrac{\left(\dfrac{s_R^2}{n_R}\right)^2}{n_R-1}}.
+$$</div>
+<p><strong>原书这里的下标不一致</strong>：分子用了 $n_1,n_2$，分母用了 $n_T,n_R$。按 Welch–Satterthwaite 标准形式，分子应为 $s_T^2/n_T+s_R^2/n_R$。这是<strong>排版/笔误</strong>（见问题记录第 20 条）；本讲按标准形式复算，并在图 2.3 的读数区注明。</p>
+<p><strong>两个统计量</strong>（原书印刷 61 / PDF 84 末）：</p>
+<div class="formula">$$
+T_L(\bar Y_T,\bar Y_R,s_T,s_R)=\frac{(\bar Y_T-\bar Y_R)-\theta_L}{\sqrt{\dfrac{s_T^2}{n_T}+\dfrac{s_R^2}{n_R}}},
+\qquad
+T_U(\bar Y_T,\bar Y_R,s_T,s_R)=\frac{(\bar Y_T-\bar Y_R)-\theta_U}{\sqrt{\dfrac{s_T^2}{n_T}+\dfrac{s_R^2}{n_R}}}.
+$$</div>
+<p><strong>读式子</strong>：$T_L$ 检验「差值是否大于下限」，$T_U$ 检验「差值是否小于上限」。两个都拒绝（$T_L&gt;t_\alpha$ 且 $T_U&lt;-t_\alpha$）才判相似；因为 $T_U&lt;T_L$（$\theta_U&gt;\theta_L$），两个拒绝域是<strong>相容</strong>的（可以同时满足）。</p>
+<h4 id="参数-delta_l-与-delta_u">参数 delta_L 与 delta_U</h4>
+<p>原书式 (2.4)（印刷 62 / PDF 85）：</p>
+<div class="formula">$$
+\delta_L=\frac{\mu_T-\mu_R-\theta_L}{\sqrt{\dfrac{\sigma_T^2}{n_T}+\dfrac{\sigma_R^2}{n_R}}},
+\qquad
+\delta_U=\frac{\mu_T-\mu_R-\theta_U}{\sigma_d\sqrt{\dfrac{\sigma_T^2}{n_T}+\dfrac{\sigma_R^2}{n_R}}}.
+$$</div>
+<p><strong>注意第二式的 $\sigma_d$</strong>：分子多了一个 $\sigma_d$，分母也多了一个 $\sigma_d$ 的位置——原书这一行有明显的<strong>符号/排版错误</strong>（第一式没有 $\sigma_d$，第二式有；若 $\sigma_d$ 是笔误，两式应同构）。按上下文（两个统计量 $T_L,T_U$ 的分母相同，非中心参数应同构），$\delta_U$ 应为</p>
+<div class="formula">$$
+\delta_U=\frac{\mu_T-\mu_R-\theta_U}{\sqrt{\dfrac{\sigma_T^2}{n_T}+\dfrac{\sigma_R^2}{n_R}}}.
+$$</div>
+<p>即<strong>第二式的 $\sigma_d$ 是多余的</strong>（见问题记录第 21 条）。本讲按修正形式复算，不照录错误形式。</p>
+<h4 id="二元非中心-t-与-owen-q">二元非中心 t 与 Owen Q</h4>
+<p>作者说向量 $(T_L,T_U)$ 服从<strong>二元非中心 t 分布</strong>，自由度 $n_1+n_2-2$ 与 $dfp$，<strong>相关为 1</strong>，非中心参数 $\delta_L,\delta_U$（引 Phillips 1990；Owen 1965）。</p>
+<p><strong>相关为 1 是什么意思</strong>：$T_L$ 与 $T_U$ 的分子只差一个常数（$\theta_L$ vs $\theta_U$），分母完全相同，所以两者的随机部分是<strong>同一条</strong>——完全相关。二元分布退化成一维，这正是 Owen (1965) 能把二重积分化成<strong>两个一元非中心 t 积分之差</strong>的原因。</p>
+<p>原书式 (2.5)（印刷 62 / PDF 85）：</p>
+<div class="formula">$$
+P(\delta_L,\delta_U)=Q_f(t_{U},\delta_U;0,R)-Q_f(t_{L},\delta_L;0,R),
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+Q_f(t,\delta;0,R)=\frac{\sqrt{2\pi}}{\Gamma(f/2)2^{(f-2)/2}}
+\int_0^R G\left(tx/\sqrt{f}-\delta\right)x^{f-1}G'(x)\,dx,
+$$</div>
+<div class="formula">$$
+R=(\delta_L-\delta_U)\sqrt{f}/(t_L-t_U),\qquad
+G'(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2},\qquad
+G(x)=\int_{-\infty}^{x}G'(t)\,dt,
+$$</div>
+<p>且 <strong>$t_L=t_{\alpha,dfp}$、$t_U=-t_{\alpha,dfp}$、$f=dfp$</strong>（平行设计）。</p>
+<p><strong>这一串符号在说什么</strong>（本讲的「读式子」）：</p>
+<ul>
+<li>$Q_f$ 是 Owen 的 Q 函数，本质是<strong>非中心 t 分布的尾概率</strong>的积分表示；</li>
+<li>式 (2.5) 的「差」对应「两个单侧拒绝域的差集」——即 $T_L&gt;t_\alpha$ 且 $T_U&lt;-t_\alpha$ 的<strong>联合概率</strong>；</li>
+<li>$R$ 是积分上限，把两个尾概率的差「截」在正确的分位点上。</li>
+</ul>
+<p><strong>不需要手算 Q</strong>：R 里可以用非中心 t 的分布函数直接算。由于相关为 1，联合概率可以化成（本讲推导，见下）：</p>
+<div class="formula">$$
+P(\delta_L,\delta_U)=F_{t'}\left(\delta_L-\delta_U-t_\alpha;\,dfp,\delta_L\right)
+-F_{t'}\left(t_\alpha;\,dfp,\delta_L\right),
+$$</div>
+<p>其中 $F_{t'}(\cdot;dfp,\delta_L)$ 是自由度 $dfp$、非中心参数 $\delta_L$ 的非中心 t 分布函数。<strong>本讲的 R 脚本第 4 节用的就是这个等价形式</strong>，并注明「对应式 2.3–2.5 的降维」。</p>
+<p><strong>这个推导的验证</strong>：本讲用 20,000 次模拟核对（固定种子 20261115），在 GMR = 1.05、CV = 20%、n = 12 时，解析效能 0.5802、模拟通过率 0.6186，差 0.0384。<strong>差不为零</strong>，原因有二：(a) 解析式假设 $\sigma$ 已知，模拟用的是样本 $s$ 与 Welch df，两者不完全相同；(b) 解析式用的是 Satterthwaite 近似，模拟是精确的有限样本行为。差随 n 增大缩小：n = 30 时差 0.0349，n = 60 时差 0.0034（本讲补算）。<strong>所以「解析式是近似、模拟是核对」这个定位必须写明</strong>，不能把两者当成「理论 vs 实测」的简单对照。</p>
+<p><strong>对称性</strong>：当 $0&lt;\theta_U=-\theta_L$ 时，$P(\delta_L,\delta_U)=P(-\delta_U,-\delta_L)$。这对应「区间对称」的情形，可用于检查代码。</p>
+<h4 id="三条单调性">三条单调性</h4>
+<p>作者从式 (2.5) 直接读出：</p>
+<ul>
+<li>复现概率随<strong>样本量</strong>增大而增大；</li>
+<li>随<strong>均值比接近 1</strong> 而增大；</li>
+<li>在样本量与均值比固定时，随<strong>变异度</strong>增大而<strong>减小</strong>。</li>
+</ul>
+<p>本讲 R 复算的效能网格（第 4 节）验证了这三条：GMR = 1.00、CV = 20% 时，n = 12/30/60 对应 0.655/0.984/1.000；CV 从 20% 增到 30%、n = 12 时效能从 0.580 降到 0.102。<strong>注意第三条的「变异度」在原书是 $\sigma$，在复算里是 CV——两者在平行设计下通过 $\sigma=\sqrt{\ln(1+CV^2)}$ 对应（本讲用对数正态的精确关系换算，不是近似）。</strong></p>
+<h4 id="用估计值替换-delta">用估计值替换 delta</h4>
+<p>真实 $\delta_L,\delta_U$ 未知，用第一项研究的样本估计替换（原书式 (2.6)，印刷 62 / PDF 85）：</p>
+<div class="formula">$$
+\hat P(\hat\delta_L,\hat\delta_U)=Q_f(t_L,\hat\delta_U;0,\hat R)-Q_f(t_U,\hat\delta_L;0,\hat R),
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+\hat\delta_L=\frac{\bar Y_T-\bar Y_L-\theta_L'}{\sqrt{\dfrac{s_T^2}{n_T}+\dfrac{s_R^2}{n_R}}},
+\qquad
+\hat\delta_U=\frac{\bar Y_T-\bar Y_L-\theta_U'}{\sqrt{\dfrac{s_T^2}{n_T}+\dfrac{s_R^2}{n_R}}},
+\qquad
+\hat R=(\hat\delta_L-\hat\delta_U)\sqrt{f}/(t_L-t_U).
+$$</div>
+<p><strong>原书式 (2.6) 的四个问题</strong>（见问题记录第 22 条）：</p>
+<ol>
+<li><strong>$\bar Y_L$ 应为 $\bar Y_R$</strong>：$L$ 不是分组名，$R$ 才是 reference；原书把 $\bar Y_R$ 写成 $\bar Y_L$（两处）；</li>
+<li><strong>$\theta_L',\theta_U'$ 与 $\theta_L,\theta_U$ 混用</strong>：式 (2.4) 用无撇号的对数尺度界，式 (2.6) 用带撇号的原始尺度界，但式中其它量都是对数尺度；</li>
+<li><strong>$\hat\delta$ 的分子应是对数尺度差值</strong>：若 $\theta'$ 是原始尺度的 0.8/1.25，直接减对数差值会量纲错乱；</li>
+<li><strong>$Q_f$ 的参数配对接反</strong>：式 (2.5) 是 $Q_f(t_U,\delta_U)-Q_f(t_L,\delta_L)$，式 (2.6) 写成 $Q_f(t_L,\hat\delta_U)-Q_f(t_U,\hat\delta_L)$；按 (2.5) 的结构，第二式应为 $Q_f(t_U,\hat\delta_U)-Q_f(t_L,\hat\delta_L)$。疑为笔误。</li>
+</ol>
+<p>本讲按修正形式（$\bar Y_R$、$\theta_L/\theta_U$、与式 (2.5) 一致的 $Q_f$ 配对）复算，并在图 2.3 的读数区标注修正点。<strong>这不是替原书「改正」，而是让读者知道照录会算错。</strong></p>
+<h4 id="复现概率的估计性质">复现概率的估计性质</h4>
+<p>作者没有给 $\hat P$ 的置信区间公式。Step 3 要求「95% 置信下界 &gt; $p_0$」，但式 (2.6) 只给点估计。<strong>这是本章的第二个未完成处</strong>：没有 LCL，Step 3 无法执行。本讲在图 2.3 中用二项标准误的粗略近似演示「怎样从点估计得到 LCL」，并明确标注<strong>这是教学补法，不是原书方法</strong>；真实应用要用 bootstrap 或 delta 法，并处理域间相关。</p>
+<h2 id="教学补充-把本章放回证据链">教学补充：把本章放回证据链</h2>
+<p><strong>以下不是原书内容，是本讲为衔接后续章节加的框架。</strong></p>
+<ol>
+<li><strong>totality-of-the-evidence 是「证据合并」问题，不是「检验」问题。</strong> 原书把它写成阶梯 + 指数，但合并规则（表 2.3）是<strong>决策规则</strong>，指数（2.5）是<strong>评分规则</strong>；两者都没有回答「合并后的证据的第一类错误是多少」。第 7 章（多重性）与第 11 章（一致性）会回到这个问题。</li>
+<li><strong>「分析相似 → 临床相似」的直连（模型 (3)）在生物类似药里比在仿制药里更重要。</strong> 仿制药的 ABE 已经隐含「PK 相似 ⇒ 临床相似」的经验假设；生物类似药的糖基化、ADCC 等属性可能<strong>绕过 PK</strong> 直接影响临床（ABP215 的 ADCC/CDC 论证就是例子）。这就是原书图 2.2 弧形箭头的现实意义。</li>
+<li><strong>分层 CQA（Tier 1/2/3）是「先验的重要性排序」，而 2.3.4 的批评是「事后论证推翻先验」。</strong> 任何「先分层、后论证」的体系都有这个风险；解法只能是让分层本身可复核（模型 (3) 或预设规则），并在方案中锁定。</li>
+<li><strong>$p_0=72\%$ 是「测量系统上限的 80%」，不是「监管要求 72%」。</strong> 换一个 R-R 研究或换一个折扣系数，$p_0$ 就变；引用时必须带前提。</li>
+<li><strong>本章与第 3 章的分工</strong>：本章的 2.4.3 只提出「95% vs 90%」的争议与作者回应；第 3 章才系统讲 TST/TOST、点/区间假设、样本量与效能。本讲不替第 3 章展开。</li>
+</ol>
+<h2 id="交互图">交互图</h2>
+<p>本讲三张图都是<strong>教学重绘</strong>，不是原书图片的复制。</p>
+<h3 id="图-2-1-阶梯式路径-五层与三条假设">图 2.1　阶梯式路径：五层与三条假设</h3>
+<p><div class="viz" data-viz id="viz-02-pyramid">
+  <div class="viz-head">
+    <p class="viz-title">图 2.1　FDA 阶梯式路径（原书图 2.1 的重绘）与三条假设</p>
+    <p class="viz-sub">左侧五层阶梯按原书图 2.1 的层级排列（分析 → 动物 → 临床药理 → 免疫原性 → 临床有效性与安全性）。点击任一层，右侧显示该层的主要问题、统计工具，以及它依赖哪条 fundamental biosimilarity assumption；点击右侧三条假设，显示「若该假设不成立，哪些层的结论会失效」。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v2-layer">层</label>
+        <select id="v2-layer">
+          <option value="0">1 分析（结构/功能）</option>
+          <option value="1">2 动物（毒理）</option>
+          <option value="2">3 临床药理（PK/PD）</option>
+          <option value="3">4 免疫原性</option>
+          <option value="4" selected>5 临床有效性与安全性</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="v2-assume">假设</label>
+        <select id="v2-assume">
+          <option value="all">显示全部三条假设</option>
+          <option value="a1">(1) 分析 → PK/PD</option>
+          <option value="a2">(2) 分析 → 临床</option>
+          <option value="a3">(3) PK/PD → 临床</option>
+        </select>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v2-pyramid-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v2-pyramid-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v2-pyramid-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var selLayer = document.getElementById("v2-layer");
+    var selAssume = document.getElementById("v2-assume");
+    var read = document.getElementById("v2-pyramid-readout");
+
+    var layers = [
+      { name: "分析（结构/功能）", en: "Analytical", q: "CQA 是否高度相似？",
+        tool: "分层 CQA 比较；容忍区间；模型 (3) 定关键性", color: "var(--series-1)" },
+      { name: "动物（毒理）", en: "Animal", q: "毒理特征是否支持相似？",
+        tool: "通常不是统计推断主战场；描述性比较", color: "var(--series-2)" },
+      { name: "临床药理（PK/PD）", en: "PK/PD", q: "暴露与药理反应是否相似？",
+        tool: "AUC、Cmax 的 ABE 式比较；90% CI", color: "var(--series-3)" },
+      { name: "免疫原性", en: "Immunogenicity", q: "免疫原性是否相似？",
+        tool: "发生率比较；抗体滴度；常无正式检验", color: "var(--series-4)" },
+      { name: "临床有效性与安全性", en: "Clinical", q: "临床终点是否无临床意义差异？",
+        tool: "临床终点的相似性区间；效能是关键", color: "var(--series-5)" }
+    ];
+
+    var assumes = [
+      { id: "a1", text: "(1) 分析相似 → 预测 PK/PD 相似",
+        layers: [2], fail: "若 (1) 不成立，第 1 层（分析）通过不能支持第 3 层（PK/PD）；桥接与外推失去依据。",
+        note: "IVIVC 文献多，但具体 CQA–PK/PD 相关性多未验证。" },
+      { id: "a2", text: "(2) 分析相似 → 预测临床结局",
+        layers: [4], fail: "若 (2) 不成立，第 1 层不能直接支持第 5 层；原书图 2.2 的弧形箭头断裂，ABP215 式的 ADCC 论证要另找桥。",
+        note: "这是原书图 2.2 上方打问号的那条边。" },
+      { id: "a3", text: "(3) PK/PD 相似 → 预测临床结局",
+        layers: [2, 4], fail: "若 (3) 不成立，第 3 层通过不能支持第 5 层；生物类似药没有「PK/PD 相似 ⇒ 临床相似」的 fundamental assumption。",
+        note: "仿制药的 ABE 隐含这条经验假设；生物类似药没有。" }
+    ];
+
+    function draw() {
+      var chart = new P.Chart(host, {
+        height: 430,
+        margin: { top: 22, right: 20, bottom: 40, left: 40 },
+        xDomain: [0, 10], yDomain: [0, 5],
+        xTickValues: [], yTickValues: [], yGrid: false,
+        xLabel: "", yLabel: ""
+      });
+      chart.setScales().axes();
+
+      /* 左侧五层，自下而上；每层高度相同 */
+      for (var i = 0; i < layers.length; i++) {
+        var y = i;   /* 第 1 层在底部：i=0 在底部 */
+        var active = i === +selLayer.value;
+        chart.rect(0.15, y + 0.08, 3.6, 0.84, {
+          color: layers[i].color,
+          opacity: active ? 0.85 : 0.28,
+          radius: 3
+        });
+        chart.text(chart.x(0.35), chart.y(y + 0.5),
+          String(i + 1) + ". " + layers[i].name, {
+            size: 12, weight: active ? 700 : 500,
+            color: active ? "var(--surface-1)" : "var(--ink-2)"
+          });
+        chart.text(chart.x(0.35), chart.y(y + 0.50) + 16,
+          layers[i].en, { size: 10, color: active ? "var(--surface-1)" : "var(--ink-3)", opacity: active ? 0.9 : 0.8 });
+      }
+
+      /* 右侧假设卡 */
+      var ax = 4.4;
+      var sel = selAssume.value;
+      for (var j = 0; j < assumes.length; j++) {
+        var yy = 3.6 - j * 1.25;
+        var hi = sel === "all" || sel === assumes[j].id;
+        chart.rect(ax, yy, 5.3, 1.0, {
+          color: "var(--surface-2)", opacity: hi ? 0.9 : 0.35, radius: 4,
+          stroke: hi ? "var(--line-strong)" : "none", strokeWidth: 1
+        });
+        chart.text(chart.x(ax + 0.15), chart.y(yy + 0.72),
+          assumes[j].text, { size: 11.5, weight: hi ? 700 : 400, color: hi ? "var(--ink)" : "var(--ink-3)" });
+        chart.text(chart.x(ax + 0.15), chart.y(yy + 0.3),
+          hi ? assumes[j].note : "点击上方选择查看细节",
+          { size: 10, color: hi ? "var(--ink-2)" : "var(--ink-3)" });
+      }
+
+      var L = +selLayer.value;
+      var msg = "<b>第 " + (L + 1) + " 层：" + layers[L].name + "（" + layers[L].en + "）</b><br>";
+      msg += "主要问题：" + layers[L].q + "<br>";
+      msg += "统计工具：" + layers[L].tool + "<br>";
+      var deps = [];
+      for (var k = 0; k < assumes.length; k++) {
+        if (-1 !== assumes[k].layers.indexOf(L)) deps.push(assumes[k].text);
+      }
+      msg += deps.length
+        ? "本层结论依赖：" + deps.join("；") + "。"
+        : "本层结论不直接依赖三条 fundamental assumptions，但它的通过是后续层比较的输入。";
+      if (sel !== "all") {
+        var a = assumes.filter(function (x) { return x.id === sel; })[0];
+        msg += "<br><br><b>若 " + a.text + " 不成立：</b>" + a.fail;
+      }
+      msg += "<br><span class='muted'>结构按原书图 2.1（印刷 50 / PDF 73）；措辞按译本；配色与交互为本教程增补。原书图 2.1 是金字塔，本图改为层级条，避免暗示「越往上越重要」——原书没有这个意思。</span>";
+      read.innerHTML = msg;
+    }
+
+    selLayer.addEventListener("change", draw);
+    selAssume.addEventListener("change", draw);
+    document.getElementById("viz-02-pyramid").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>五层不是「越往上越重要」，而是「越往上越接近临床」。</strong> 原书图 2.1 的金字塔形状容易被读成「临床最重要、分析次要」；实际上分析层的 CQA 数量最多、工作量最大，临床层的成本最高。层级条的中性排列更接近原意。</li>
+<li><strong>免疫原性是独立层。</strong> 原书把它放在临床药理与临床有效性之间，本图保留；它不是 PK/PD 的子项，也不是临床安全性的子项。</li>
+<li><strong>三条假设挂在不同层上。</strong> (1) 挂 PK/PD 层，(2) 挂临床层（直连），(3) 同时挂 PK/PD 与临床层。点击任一层，右侧会显示「本层结论依赖哪条假设」——这是把 2.3.2 的文字变成可检查的依赖关系。</li>
+</ol>
+<h3 id="图-2-2-跨域连接-三条假设与-1-3-推不出-2">图 2.2　跨域连接：三条假设与「(1)+(3) 推不出 (2)」</h3>
+<p><div class="viz" data-viz id="viz-02-links">
+  <div class="viz-head">
+    <p class="viz-title">图 2.2　分析 → PK/PD → 临床：三条假设与断裂点</p>
+    <p class="viz-sub">三个节点对应原书图 2.2 的三个方块；两条直箭头是假设 (1) 与 (3)，下方弧形箭头是假设 (2)。拖动「CQA 相关性」滑块，观察三条边的「可支持度」如何变化；点击任一条边，显示它在什么条件下会断。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v2b-r">CQA–PK/PD 相关性 r</label>
+        <input type="range" id="v2b-r" min="0" max="0.95" step="0.05" value="0.6">
+        <span class="ctl-val" id="v2b-r-val">0.60</span>
+      </div>
+      <div class="ctl">
+        <label for="v2b-edge">聚焦边</label>
+        <select id="v2b-edge">
+          <option value="all">全部</option>
+          <option value="e1">(1) 分析 → PK/PD</option>
+          <option value="e2">(2) 分析 → 临床（弧形）</option>
+          <option value="e3">(3) PK/PD → 临床</option>
+        </select>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v2b-links-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v2b-links-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v2b-links-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var rIn = document.getElementById("v2b-r");
+    var rVal = document.getElementById("v2b-r-val");
+    var selEdge = document.getElementById("v2b-edge");
+    var read = document.getElementById("v2b-links-readout");
+
+    var nodes = [
+      { key: "A", x: 1.4, y: 2.6, label: "分析相似性", sub: "Analytical", color: "var(--series-1)" },
+      { key: "P", x: 4.6, y: 2.6, label: "PK/PD 相似性", sub: "PK/PD", color: "var(--series-3)" },
+      { key: "C", x: 7.8, y: 2.6, label: "临床相似性", sub: "Clinical", color: "var(--series-5)" }
+    ];
+
+    function draw() {
+      var r = +rIn.value;
+      rVal.textContent = r.toFixed(2);
+
+      var chart = new P.Chart(host, {
+        height: 400,
+        margin: { top: 30, right: 30, bottom: 34, left: 30 },
+        xDomain: [0, 9.2], yDomain: [0, 4.6],
+        xTickValues: [], yTickValues: [], yGrid: false
+      });
+      chart.setScales().axes();
+
+      /* 三条边：直线 e1、e3；弧形 e2 用折线近似 */
+      var e1 = { from: 0, to: 1, pts: [[2.1, 2.6], [3.9, 2.6]] };
+      var e3 = { from: 1, to: 2, pts: [[5.3, 2.6], [7.1, 2.6]] };
+      /* 弧形：从 A 下方绕到 C 下方，用两段折线 + 箭头近似 */
+      var e2pts = [[1.6, 2.2], [1.6, 1.0], [7.6, 1.0], [7.6, 2.2]];
+
+      var focus = selEdge.value;
+      var e1op = (focus === "all" || focus === "e1") ? 1 : 0.25;
+      var e2op = (focus === "all" || focus === "e2") ? 1 : 0.25;
+      var e3op = (focus === "all" || focus === "e3") ? 1 : 0.25;
+
+      /* e1 线宽随 r 变 */
+      chart.line(e1.pts, { color: "var(--series-1)", width: 2 + 4 * r, opacity: e1op });
+      P.el("polygon", { points: (chart.x(3.9)-9) + "," + (chart.y(2.6)-5) + " " +
+        (chart.x(3.9)+1) + "," + chart.y(2.6) + " " +
+        (chart.x(3.9)-9) + "," + (chart.y(2.6)+5),
+        fill: "var(--series-1)", opacity: e1op }, chart.plotG);
+      /* e3 固定：PK/PD → 临床 的经验强度 */
+      chart.line(e3.pts, { color: "var(--series-3)", width: 4, opacity: e3op });
+      P.el("polygon", { points: (chart.x(7.1)-9) + "," + (chart.y(2.6)-5) + " " +
+        (chart.x(7.1)+1) + "," + chart.y(2.6) + " " +
+        (chart.x(7.1)-9) + "," + (chart.y(2.6)+5),
+        fill: "var(--series-3)", opacity: e3op }, chart.plotG);
+      /* e2 弧形：虚线表示「直连是否成立是问号」 */
+      chart.line(e2pts, { color: "var(--series-4)", width: 2.5, dash: "6 4", opacity: e2op });
+      P.el("polygon", { points: (chart.x(7.6)-5) + "," + (chart.y(2.2)+1) + " " +
+        chart.x(7.6) + "," + (chart.y(2.2)-9) + " " +
+        (chart.x(7.6)+5) + "," + (chart.y(2.2)+1),
+        fill: "var(--series-4)", opacity: e2op }, chart.plotG);
+
+      /* 节点 */
+      for (var i = 0; i < nodes.length; i++) {
+        chart.rect(nodes[i].x - 0.75, nodes[i].y - 0.35, 1.5, 0.7, {
+          color: nodes[i].color, opacity: 0.80, radius: 6
+        });
+        chart.text(chart.x(nodes[i].x), chart.y(nodes[i].y) - 4,
+          nodes[i].label, { anchor: "middle", size: 11.5, weight: 700, color: "var(--surface-1)" });
+        chart.text(chart.x(nodes[i].x), chart.y(nodes[i].y) + 12,
+          nodes[i].sub, { anchor: "middle", size: 9.5, color: "var(--surface-1)", opacity: 0.9 });
+      }
+
+      /* 图上方的问号（原书图 2.2 的 Fundamental Biosimilarity Assumption?） */
+      chart.text(chart.x(4.6), chart.m.top + 8,
+        "Fundamental Biosimilarity Assumption?", { anchor: "middle", size: 10.5, color: "var(--ink-3)" });
+      chart.text(chart.x(4.6), chart.y(0.95) + 12, "假设 (2)：跳过 PK/PD 的直连",
+        { anchor: "middle", size: 10, color: "var(--series-4)" });
+
+      /* 边标签 */
+      chart.text(chart.x(3.0), chart.y(2.6) - 14, "假设 (1)：r = " + r.toFixed(2),
+        { anchor: "middle", size: 10.5, color: "var(--series-1)" });
+      chart.text(chart.x(6.2), chart.y(2.6) - 14, "假设 (3)",
+        { anchor: "middle", size: 10.5, color: "var(--series-3)" });
+
+      var msg = "";
+      if (focus === "all") {
+        msg += "三条边同时显示：<b>(1)</b> 的强度随滑块变化（原书说「多数预测模型未建立或未验证」）；<b>(3)</b> 在原书被明确标为「<b>没有</b> fundamental assumption」——PK/PD 相似或不相似都可能、也可能不导致临床相似；<b>(2)</b> 是虚线（问号）。";
+        msg += "<br>逻辑要点：假设 (1) 与 (3) 同时成立，<b>不能自动推出</b> (2) 成立——两个经验预测的误差会累积，且「预测」不是「蕴含」。";
+      } else if (focus === "e1") {
+        msg += "<b>假设 (1)：分析相似 → 预测 PK/PD 相似。</b><br>验证难点：具体 CQA 与 PK/PD 参数的相关性多未验证；IVIVC 文献多是体外的，不等于体内 PK。<br>若断：第 1 层通过不能支持第 3 层，桥接与外推失去依据。当前 r = " + r.toFixed(2) + "，线宽按 r 缩放（教学示意，不是模型预测）。";
+      } else if (focus === "e2") {
+        msg += "<b>假设 (2)：分析相似 → 预测临床结局。</b><br>这是原书图 2.2 上方打问号的那条边。<br>现实版：ABP215 的糖基化/FcγRIIIa 差异由 <b>ADCC/CDC 体外活性</b>论证；MYL-1401O 的糖基化偏移由 <b>ADCC 相似性 + PK 相似性</b>论证——都不是通过 PK 间接证明，而是直连或旁证。<br>若断：临床层的结论不能从分析层推出，必须靠独立的临床数据。";
+      } else {
+        msg += "<b>假设 (3)：PK/PD 相似 → 预测临床结局。</b><br>原书明确：生物类似药<b>没有</b>「PK/PD 相似 ⇒ 临床相似」的 fundamental assumption；仿制药的 ABE 隐含这条经验假设，生物类似药没有。<br>若断：第 3 层通过不能支持第 5 层，临床相似性必须另行证明。";
+      }
+      msg += "<br><span class='muted'>结构按原书图 2.2（印刷 52 / PDF 75）；本图把原书的「三方块 + 两箭头 + 一弧」改为可点击的边，线宽与滑块为教学示意。原书图 2.2 本身没有数据。</span>";
+      read.innerHTML = msg;
+    }
+
+    rIn.addEventListener("input", draw);
+    selEdge.addEventListener("change", draw);
+    document.getElementById("viz-02-links").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>(1) 与 (3) 的画法不同</strong>：(1) 的线宽随滑块变（强调「预测力是需要验证的」），(3) 的线宽固定（原书只说「没有 fundamental assumption」，不是「一定不成立」）。</li>
+<li><strong>(2) 必须是虚线</strong>：原书图 2.2 用一条实心弧形箭头画它，但同时在上方打问号；本图用虚线 + 问号，表示「路径存在、成立性未定」。</li>
+<li><strong>两个案例挂在 (2) 上</strong>：ABP215 的 ADCC/CDC 与 MYL-1401O 的 ADCC+PK 都是「绕过 PK 的论证」，正好对应 (2) 的现实版本。点击 (2) 可看到这段。</li>
+</ol>
+<h3 id="图-2-3-生物类似性指数-三步-权重与判定">图 2.3　生物类似性指数：三步、权重与判定</h3>
+<p><div class="viz" data-viz id="viz-02-index">
+  <div class="viz-head">
+    <p class="viz-title">图 2.3　生物类似性指数（2.5）：三步判定与权重敏感性</p>
+    <p class="viz-sub">按原书 2.5 的三步：ABE 90% CI → 复现概率 → 95% LCL 与 p0 比较。上排是单域输入（GMR、CV、n、P_RR、折扣），中间显示 90% CI 与 ABE 判定，下排是复现概率与 LCL；右侧是跨域加权与全局判定。拖动参数，观察判定翻转的边界。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v2c-gmr">GMR</label>
+        <input type="range" id="v2c-gmr" min="0.95" max="1.20" step="0.01" value="1.05">
+        <span class="ctl-val" id="v2c-gmr-val">1.05</span>
+      </div>
+      <div class="ctl">
+        <label for="v2c-cv">CV</label>
+        <input type="range" id="v2c-cv" min="0.10" max="0.60" step="0.01" value="0.20">
+        <span class="ctl-val" id="v2c-cv-val">20%</span>
+      </div>
+      <div class="ctl">
+        <label for="v2c-n">n / 组</label>
+        <input type="range" id="v2c-n" min="6" max="120" step="2" value="30">
+        <span class="ctl-val" id="v2c-n-val">30</span>
+      </div>
+      <div class="ctl">
+        <label for="v2c-prr">P_RR</label>
+        <input type="range" id="v2c-prr" min="0.60" max="0.99" step="0.01" value="0.90">
+        <span class="ctl-val" id="v2c-prr-val">90%</span>
+      </div>
+      <div class="ctl">
+        <label for="v2c-disc">折扣</label>
+        <input type="range" id="v2c-disc" min="0.50" max="1.00" step="0.05" value="0.80">
+        <span class="ctl-val" id="v2c-disc-val">80%</span>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v2c-index-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v2c-index-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v2c-index-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var gmr = document.getElementById("v2c-gmr");
+    var cv  = document.getElementById("v2c-cv");
+    var nIn = document.getElementById("v2c-n");
+    var prr = document.getElementById("v2c-prr");
+    var disc = document.getElementById("v2c-disc");
+    var gmrVal = document.getElementById("v2c-gmr-val");
+    var cvVal = document.getElementById("v2c-cv-val");
+    var nVal = document.getElementById("v2c-n-val");
+    var prrVal = document.getElementById("v2c-prr-val");
+    var discVal = document.getElementById("v2c-disc-val");
+    var read = document.getElementById("v2c-index-readout");
+
+    var TH_L = Math.log(0.80);
+    var TH_U = Math.log(1.25);
+
+    /* --- 非中心 t 的 CDF（正则化不完全 beta 的连分式，Lentz 法） --- */
+    function lgamma(x) {
+      var c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+               -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+      var y = x, tmp = x + 5.5, ser = 1.000000000190015;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      for (var j = 0; j < 6; j++) { y += 1; ser += c[j] / y; }
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+    function betacf(a, b, x) {
+      var MAXIT = 300, EPS = 3e-12, FPMIN = 1e-300;
+      var qab = a + b, qap = a + 1, qam = a - 1;
+      var c = 1, d = 1 - qab * x / qap;
+      if (Math.abs(d) < FPMIN) d = FPMIN;
+      d = 1 / d;
+      var h = d;
+      for (var m = 1; m <= MAXIT; m++) {
+        var m2 = 2 * m;
+        var aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+        d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+        c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+        d = 1 / d; h *= d * c;
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+        d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+        c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+        d = 1 / d;
+        var del = d * c; h *= del;
+        if (Math.abs(del - 1) < EPS) break;
+      }
+      return h;
+    }
+    function ibeta(a, b, x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      var lb = lgamma(a + b) - lgamma(a) - lgamma(b) +
+               a * Math.log(x) + b * Math.log(1 - x);
+      if (x < (a + 1) / (a + b + 2)) return Math.exp(lb) * betacf(a, b, x) / a;
+      return 1 - Math.exp(lb) * betacf(b, a, 1 - x) / b;
+    }
+
+    /* 正态 CDF（Abramowitz–Stegun 26.2.17） */
+    function ncdf(z) {
+      var t = 1 / (1 + 0.2316419 * Math.abs(z));
+      var d = 0.3989422804014327 * Math.exp(-z * z / 2);
+      var p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+      return z >= 0 ? 1 - p : p;
+    }
+    /* 非中心 t 的 CDF：P(T <= t; df, ncp) = Φ(-ncp) + ... 用数值积分
+       P(T<=t) = ∫ Φ(t x/√df - ncp) dχ² ; 用 Simpson 对 x 积分 */
+    function nctcdf(t, df, ncp) {
+      /* P(T ≤ t) = 1 - ∫_0^∞ Φ(t√(y/df) - ncp) f_χ²(y) dy  （t 有限时） */
+      var N = 400;
+      var ymax = df + 12 * Math.sqrt(2 * df) + 60;
+      var h = ymax / N;
+      var sum = 0;
+      for (var i = 0; i <= N; i++) {
+        var y = i * h;
+        var w = (i === 0 || i === N) ? 1 : (i % 2 ? 4 : 2);
+        /* f_χ²(y; df) 的 log */
+        var logf = -lgamma(df / 2) - (df / 2) * Math.log(2) +
+                   (df / 2 - 1) * Math.log(Math.max(y, 1e-300)) - y / 2;
+        var f = Math.exp(logf);
+        var arg = t * Math.sqrt(y / df) - ncp;
+        sum += w * ncdf(arg) * f;
+      }
+      var tail = sum * h / 3;
+      return tail;   /* P(T ≤ t) = ∫ Φ(t√(y/df) − ncp) f_χ²(y) dy */
+    }
+    /* t 分位数（二分） */
+    function tquant(p, df) {
+      var lo = -50, hi = 50;
+      for (var i = 0; i < 200; i++) {
+        var mid = (lo + hi) / 2;
+        if (nctcdf(mid, df, 0) < p) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    function sigmaFromCV(c) { return Math.sqrt(Math.log(1 + c * c)); }
+
+    function draw() {
+      var g = +gmr.value, c = +cv.value, nn = +nIn.value, rr = +prr.value, d = +disc.value;
+      gmrVal.textContent = g.toFixed(2);
+      cvVal.textContent = Math.round(c * 100) + "%";
+      nVal.textContent = String(nn);
+      prrVal.textContent = Math.round(rr * 100) + "%";
+      discVal.textContent = Math.round(d * 100) + "%";
+
+      var s = sigmaFromCV(c);
+      var se = s * Math.sqrt(2 / nn);
+      var df = 2 * nn - 2;
+      var diff = Math.log(g);
+      var t90 = tquant(0.95, df);
+      var ciLo = Math.exp(diff - t90 * se);
+      var ciHi = Math.exp(diff + t90 * se);
+      var abePass = ciLo > 0.80 && ciHi < 1.25;
+      var tL = tquant(0.95, df);
+      var dL = (diff - TH_L) / se;
+      var dU = (diff - TH_U) / se;
+      /* 相关为 1 的联合概率降维形式 */
+      var repro = nctcdf(dL - dU - tL, df, dL) - nctcdf(tL, df, dL);
+      /* LCL：用正态近似（教学补法，不是原书方法） */
+      var seP = Math.sqrt(repro * (1 - repro) / (2 * nn));   /* 粗略 */
+      var lcl = repro - 1.645 * seP;
+      var p0 = d * rr;
+
+      /* --- 画图：上方 CI 条；下方复现概率与 p0 --- */
+      var chart = new P.Chart(host, {
+        height: 420,
+        margin: { top: 34, right: 40, bottom: 56, left: 66 },
+        xDomain: [0.70, 1.30], yDomain: [0, 1],
+        xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(2); },
+        xLabel: "", yLabel: "概率"
+      });
+      chart.setScales().axes();
+
+      /* ABE 限度的竖向参考线 */
+      chart.vline(0.80, { color: "var(--line-strong)", dash: "3 4", label: "0.80" });
+      chart.vline(1.25, { color: "var(--line-strong)", dash: "3 4", label: "1.25" });
+
+      /* 用「条」把 90% CI 画在 ABE 区域上：横条在概率 1 的下方 */
+      var yBar = chart.y(0.92);
+      var xLo = chart.x(Math.max(0.70, ciLo));
+      var xHi = chart.x(Math.min(1.30, ciHi));
+      P.el("rect", { x: xLo, y: yBar - 9, width: Math.max(1, xHi - xLo), height: 18,
+        fill: abePass ? "var(--series-3)" : "var(--series-2)", opacity: 0.55, rx: 3 }, chart.plotG);
+      /* 复现概率曲线：固定 n、CV，扫 GMR */
+      var pts = [];
+      for (var k = 0; k <= 60; k++) {
+        var gg = 0.95 + k * (0.25 / 60);
+        var dd = Math.log(gg);
+        var ddL = (dd - TH_L) / se;
+        var ddU = (dd - TH_U) / se;
+        var pp = nctcdf(ddL - ddU - tL, df, ddL) - nctcdf(tL, df, ddL);
+        if (pp < 0) pp = 0; if (pp > 1) pp = 1;
+        pts.push([gg, pp]);
+      }
+      chart.line(pts, { color: "var(--series-1)", width: 2 });
+      /* 当前点 */
+      chart.dots([[g, repro]], { color: "var(--series-1)", r: 5 });
+      chart.text(chart.x(g) - 8, chart.y(repro) + 16,
+        "当前 (" + g.toFixed(2) + ", " + repro.toFixed(3) + ")",
+        { anchor: "end", size: 10.5, weight: 700, color: "var(--series-1)" });
+
+      /* p0 横线 */
+      chart.hline(p0, { color: "var(--series-4)", dash: "5 4", label: "p0 = " + (100 * p0).toFixed(1) + "%" });
+
+      var msg = "";
+      msg += "<b>Step 1（ABE）：</b>90% CI = (" + ciLo.toFixed(3) + ", " + ciHi.toFixed(3) + ")；"
+           + (abePass ? "<b>落在 (0.80, 1.25) 内，通过</b>。" : "<b>未完全落在 (0.80, 1.25) 内，不通过</b>。");
+      msg += "<br><b>Step 2（复现概率）：</b>按 n/组 = " + nn + "、df = " + df + " 的非中心 t 计算，"
+           + "P̂_TR = <b>" + repro.toFixed(3) + "</b>。";
+      msg += "<br><b>Step 3（判定）：</b>p0 = 折扣 × P_RR = " + (100 * d).toFixed(0) + "% × " + (100 * rr).toFixed(0)
+           + "% = <b>" + (100 * p0).toFixed(1) + "%</b>；"
+           + "教学近似的 95% LCL = <b>" + lcl.toFixed(3) + "</b>，"
+           + (lcl > p0 ? "<b>LCL > p0，可判（局部）生物类似性</b>。" : "<b>LCL ≤ p0，不能判</b>。");
+      if (!abePass) {
+        msg += "<br><b>但 Step 1 未通过：按原书三步法，Step 2–3 只在 Step 1 通过后才执行；此处仍显示 Step 2–3，是为了演示参数变化对复现概率的影响，不代表判定路径。</b>";
+      }
+      msg += "<br><span class='muted'>LCL 用的是二项标准误的粗略近似（教学补法，不是原书方法）；原书式 (2.6) 只给点估计、没有给 LCL 公式。"
+           + "曲线是固定 n、CV、扫 GMR 的复现概率；p0 横线是折扣 × P_RR。</span>";
+
+      /* 跨域加权（教学构造，固定三个域，权重随输入微调） */
+      var dom = [
+        { name: "分析", w: 0.50, p: Math.min(0.99, Math.max(0.40, 0.70 + 0.30 * repro)) },
+        { name: "PK/PD", w: 0.30, p: Math.min(0.99, Math.max(0.40, 0.65 + 0.30 * repro)) },
+        { name: "临床", w: 0.20, p: Math.min(0.99, Math.max(0.40, 0.60 + 0.30 * repro)) }
+      ];
+      var pg = dom[0].w * dom[0].p + dom[1].w * dom[1].p + dom[2].w * dom[2].p;
+      msg += "<br><br><b>跨域加权（教学构造）：</b>p̂ = Σ wᵢ p̂ᵢ = "
+           + dom.map(function (x) { return x.w.toFixed(2) + "×" + x.p.toFixed(2); }).join(" + ")
+           + " = <b>" + pg.toFixed(3) + "</b>；"
+           + (pg > p0 ? "全局判据（点估计）> p0" : "全局判据（点估计）≤ p0");
+      msg += "。";
+      if (pg > p0 && (!abePass || lcl <= p0)) {
+        msg += "<b>注意</b>：全局点估计 > p0 不等于单域通过——只要有一个域未通过，加权点估计仍可能被高权重域拉过 p0；这正是加权指数的风险（权重可以掩盖失败域）。";
+      }
+      msg += "<b>注意</b>：三个域的 p̂ᵢ 是按单域复现概率缩放的教学示意，不是原书数据；权重 0.5/0.3/0.2 也是教学设定，原书没有给权重推导。";
+      read.innerHTML = msg;
+    }
+
+    gmr.addEventListener("input", draw);
+    cv.addEventListener("input", draw);
+    nIn.addEventListener("input", draw);
+    prr.addEventListener("input", draw);
+    disc.addEventListener("input", draw);
+    document.getElementById("viz-02-index").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>Step 1 与 Step 2 的翻转点不同。</strong> 90% CI 是否落在 (0.80, 1.25) 只取决于 GMR、CV、n；复现概率还取决于「第一项研究的观测与变异」，本图用参数化曲线近似。拖动 GMR 到 1.10、CV 到 30%，看 CI 先出界、还是 P̂ 先跌破 p0。</li>
+<li><strong>p0 随「折扣 × P_RR」移动。</strong> 把 P_RR 从 90% 拖到 80%，p0 从 72% 降到 64%；把折扣从 80% 拖到 90%，p0 从 72% 升到 81%。<strong>这说明 $p_0$ 不是固定门槛，而是两个可调参数的乘积</strong>——原书只给了 72% 这一个例子。</li>
+<li><strong>LCL 是本讲的补法。</strong> 原书式 (2.6) 只给点估计，Step 3 却要求「95% LCL &gt; p0」；本图用二项标准误粗略近似算出 LCL，并明确标注「不是原书方法」。真实应用需要 bootstrap 或 delta 法，且要处理域间相关（2.4.1 说三域高度相关，本图的加权却用独立近似）。</li>
+</ol>
+<h2 id="r-复算-从原书公式到算术">R 复算：从原书公式到算术</h2>
+<blockquote>
+<p>以下输出来自 <code>code/chapter-02.R</code>，R 4.6.0，exit 0。脚本是<strong>教学实现，不是原书代码/SAS 输出</strong>。</p>
+</blockquote>
+<pre><code>============================================================
+第 2 章《证据总体》复算 —— 教学实现，不是原书代码/SAS 输出
+============================================================
+
+=== 1. ABE 对数限度与 p0（原书印刷 61、60 / PDF 84、83）===
+log(0.80)  = -0.223144
+log(1.25)  = 0.223144
+原书写作 (-0.2231, 0.2231)：四舍五入到四位小数 = (-0.2231, 0.2231)
+
+R-R 研究 P_RR = 90%；p0 = 80% × P_RR = 72.00%
+
+P_RR 从 80% 到 99% 时 p0 的取值（p0 = 0.8 × P_RR）：
+  P_RR = 80% -&gt; p0 = 64.0%
+  P_RR = 81% -&gt; p0 = 64.8%
+  P_RR = 82% -&gt; p0 = 65.6%
+  P_RR = 83% -&gt; p0 = 66.4%
+  P_RR = 84% -&gt; p0 = 67.2%
+  P_RR = 85% -&gt; p0 = 68.0%
+  P_RR = 86% -&gt; p0 = 68.8%
+  P_RR = 87% -&gt; p0 = 69.6%
+  P_RR = 88% -&gt; p0 = 70.4%
+  P_RR = 89% -&gt; p0 = 71.2%
+  P_RR = 90% -&gt; p0 = 72.0%
+  P_RR = 91% -&gt; p0 = 72.8%
+  P_RR = 92% -&gt; p0 = 73.6%
+  P_RR = 93% -&gt; p0 = 74.4%
+  P_RR = 94% -&gt; p0 = 75.2%
+  P_RR = 95% -&gt; p0 = 76.0%
+  P_RR = 96% -&gt; p0 = 76.8%
+  P_RR = 97% -&gt; p0 = 77.6%
+  P_RR = 98% -&gt; p0 = 78.4%
+  P_RR = 99% -&gt; p0 = 79.2%
+
+=== 2. 表 2.3 八种情形与整体评估 ===
+No. Analytical  PK/PD    Clinical  Overall 
+0   Yes         Yes      Yes       Yes     
+1   Yes         Yes      No        No      
+1   Yes         No       Yes       *       
+1   No          Yes      Yes       *       
+2   Yes         No       No        No      
+2   No          Yes      No        No      
+2   No          No       Yes       No      
+3   No          No       No        No      
+
+计数：Yes = 1；No = 5；* = 2
+原书脚注：* Scientific rationale are necessarily provided.
+注意：正文（PDF 80 末–81 首）说“任一相似性检验失败就拒绝”，
+      与表中两行 *（分析或 PK/PD 单域失败、需科学论证）不一致。
+
+=== 3. 教学构造：ABE 90% CI 与 TOST（不是原书数据）===
+例 A（接近、变异小）：GMR = 1.05，CV = 20%，n/组 = 30，df = 58
+  sigma(log) = 0.1980，SE(diff) = 0.0511，t(0.95, df) = 1.6716
+  90% CI（均值比）= (0.964, 1.144)；ABE 判定：通过
+  TOST p 值：左 = 0.0000，右 = 0.0006，max = 0.0006
+
+例 B（接近、变异大）：GMR = 1.05，CV = 35%，n/组 = 30，df = 58
+  sigma(log) = 0.3399，SE(diff) = 0.0878，t(0.95, df) = 1.6716
+  90% CI（均值比）= (0.907, 1.216)；ABE 判定：通过
+  TOST p 值：左 = 0.0015，右 = 0.0259，max = 0.0259
+
+例 C（偏离、变异大）：GMR = 1.08，CV = 35%，n/组 = 30，df = 58
+  sigma(log) = 0.3399，SE(diff) = 0.0878，t(0.95, df) = 1.6716
+  90% CI（均值比）= (0.933, 1.251)；ABE 判定：不通过
+  TOST p 值：左 = 0.0006，右 = 0.0506，max = 0.0506
+
+例 D（偏离更大、样本更小）：GMR = 1.10，CV = 35%，n/组 = 20，df = 38
+  sigma(log) = 0.3399，SE(diff) = 0.1075，t(0.95, df) = 1.6860
+  90% CI（均值比）= (0.918, 1.319)；ABE 判定：不通过
+  TOST p 值：左 = 0.0026，右 = 0.1209，max = 0.1209
+
+=== 4. 平行设计 TOST 效能（教学实现；对应式 2.3–2.5 的降维）===
+效能网格（行按 GMR、CV、n 排列）：
+GMR = 1.00
+  CV = 20%：n = 12 -&gt; 0.655；n = 30 -&gt; 0.984；n = 60 -&gt; 1.000
+  CV = 30%：n = 12 -&gt; 0.110；n = 30 -&gt; 0.776；n = 60 -&gt; 0.983
+GMR = 1.03
+  CV = 20%：n = 12 -&gt; 0.625；n = 30 -&gt; 0.959；n = 60 -&gt; 0.999
+  CV = 30%：n = 12 -&gt; 0.107；n = 30 -&gt; 0.740；n = 60 -&gt; 0.961
+GMR = 1.05
+  CV = 20%：n = 12 -&gt; 0.580；n = 30 -&gt; 0.924；n = 60 -&gt; 0.995
+  CV = 30%：n = 12 -&gt; 0.102；n = 30 -&gt; 0.686；n = 60 -&gt; 0.926
+GMR = 1.08
+  CV = 20%：n = 12 -&gt; 0.490；n = 30 -&gt; 0.834；n = 60 -&gt; 0.974
+  CV = 30%：n = 12 -&gt; 0.092；n = 30 -&gt; 0.576；n = 60 -&gt; 0.834
+
+读出：样本量增大、均值比接近 1 -&gt; 效能增大；变异度增大 -&gt; 效能减小。
+这与原书 PDF 85 的三条单调性结论一致。
+
+=== 5. 复现概率：真实参数 vs 一次研究估计 vs 模拟 ===
+设定：GMR = 1.05，CV = 20%，n/组 = 12
+真实参数下的效能（式 2.3–2.5 的降维形式）= 0.5802
+
+一次模拟的第一项研究（固定种子）：
+  均值差 = 0.0125，sT = 0.2337，sR = 0.1714，Welch df = 20.18
+  delta_L_hat = 2.8161，delta_U_hat = -2.5183，估计复现概率 = 0.6013
+
+模拟 TOST 通过率（20000 次，固定种子）= 0.6186
+解析效能之差 = 0.5802（模拟 - 解析 = 0.0384）
+不同 n 的模拟核对（每组 20000 次）：
+n = 30：解析 = 0.9238，模拟 = 0.9587，差 = 0.0349
+n = 60：解析 = 0.9952，模拟 = 0.9986，差 = 0.0034
+
+=== 6. 跨域加权指数（教学构造，不是原书数据）===
+权重：分析 0.50，PK/PD 0.30，临床 0.20
+各域 p_hat：0.88，0.84，0.78
+全局 p_hat = 0.8480；SE = 0.0139；95% LCL = 0.8252
+p0 = 0.72；判定：95% LCL &gt; p0，可判全局生物类似性
+
+=== 7. 95% 双侧 vs 90% 双侧（同一 df 的算术）===
+df = 58：t(0.975) = 2.0017，t(0.95) = 1.6716
+90% CI 的临界值 / 95% CI 的临界值 = 0.8351
+即 90% 区间比 95% 区间窄约 16.5%；对应的是 TOST 的两个单侧 5% 检验，
+不是把新药的 95% 标准“放松”为 90%。
+
+=== 复算结束 ===
+</code></pre>
+<p><strong>读输出时注意四件事</strong>：</p>
+<ol>
+<li><strong>第 1 节的 72% 是 $0.8\times0.9$ 的算术结果</strong>，不是原书独立算出的常数；引用时必须带「P_RR = 90%、折扣 80%」两个前提。</li>
+<li><strong>第 2 节的表格是逐行转录</strong>，不是脚本自己「推断」的；脚本用 <code>overall</code> 向量直接写原书的判定，以免把教学理解混入原书数据。</li>
+<li><strong>第 5 节的「模拟 - 解析 = 0.0384」不是错误</strong>：解析式假设 σ 已知、用 Satterthwaite 近似；模拟用样本 s 与 Welch df。差随 n 增大缩小（n = 30 时 0.0349，n = 60 时 0.0034，本讲补算），说明这是近似误差，不是逻辑错误。</li>
+<li><strong>第 6 节的 LCL = 0.8252 是偏乐观的</strong>：SE 用独立近似，忽略了 2.4.1 明确说的「三域高度相关」。教学构造，不可引用为证据。</li>
+</ol>
+<h2 id="案例-2-1-一个-分析域有一处-notable-difference-的生物类似药">案例 2.1　一个「分析域有一处 notable difference」的生物类似药</h2>
+<blockquote>
+<p><strong>教学构造</strong>：下面的产品、CQA 与数字是为练习本章决策规则编的，不是原书案例，也不构成监管建议。</p>
+</blockquote>
+<p><strong>场景</strong>：某单抗生物类似药拟申请两个适应症。分析域做了 24 个 CQA 的比较，其中 <strong>Tier 1 的 3 个 CQA 中有 1 个（糖基化中的岩藻糖含量）出现 notable difference</strong>；PK/PD 与临床相似性都通过。申办方提交了一份体外实验，显示该糖基化差异在该适应症的 ADCC 活性上「检测不到功能差异」，但在第二个适应症上没有做对应的体外实验。</p>
+<p>按本章框架拆：</p>
+<ol>
+<li><strong>它对应表 2.3 的哪一行？</strong> 分析域单域失败、PK/PD 与临床通过 → 第 3 行（No. = 1，Analytical = No，其余 Yes），整体评估为 <strong>*</strong>，即「必须提供科学论证」。</li>
+<li><strong>科学论证够不够？</strong> 本章没有给「够」的标准，只有 ABP215/MYL-1401O 两个先例。先例的共同点是：<strong>体外功能实验 + PK 相似性 + 临床相似性三者都指向「无临床意义差异」</strong>。本场景第二个适应症缺体外实验，论证链在「(2) 分析 → 临床」这条边上断了——不能靠 PK 补，因为 ADCC 是 PK 之外的机制。</li>
+<li><strong>2.3.4 的批评在这里成立吗？</strong> 成立。如果岩藻糖含量真的对两个适应症的临床结局都「影响很小」，它<strong>不该进 Tier 1</strong>；既然进了 Tier 1，又用「体外检测不到」来豁免，就是「事后论证推翻先验分层」。可辩护的做法是：<strong>预先</strong>用模型 (3) 或 MOA 论证把该 CQA 分到 Tier 2，而不是先放 Tier 1 再豁免。</li>
+<li><strong>指数（2.5）能不能救？</strong> 单域复现概率可以算，但跨域加权时「分析域」的 $p_i$ 该如何定？若按「通过/不通过」二元记 0，加权后全局 $\hat p$ 会被拉低；若按「有论证地通过」记 1，就等于把「*」当成了 Yes。<strong>指数没有回答「* 该记几分」</strong>——这是本章指数的一个未定义输入。</li>
+<li><strong>监管可接受性</strong>：若申办方补做第二个适应症的体外实验并纳入临床数据，论证链完整，可按 ABP215 路径推进；若坚持外推而不补数据，就落入 2.3.4 末尾 ODAC 对「无临床数据外推」的关切。</li>
+</ol>
+<p><strong>这个案例的要点</strong>：</p>
+<ul>
+<li><strong>表 2.3 的「*」不是自动通过，也不是自动拒绝</strong>；它是一个「论证义务」，而论证标准本章没有写。</li>
+<li><strong>Tier 1 的豁免会反噬分层本身</strong>；要么预先分层，要么承认分层是主观的。</li>
+<li><strong>指数不能替代论证</strong>；它只能把已经定好的「通过/不通过/有论证通过」变成数字。</li>
+</ul>
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 2.1</div>
+<p>写出 21 CFR 314.126 的八条标准，并按「统计含量」分成三类（定义与预设、设计、统计推断）。哪一条是「让统计推断成立」的核心？</p>
+<details><summary>展开答案</summary>
+<div><p>八条：(i) 目标清楚陈述；(ii) 分析方法概述；(iii) 与对照的有效比较、能定量评估药物效应；(iv) 受试者选择有充分保证；(v) 受试者分配最小化偏倚、保证可比；(vi) 参与者（受试者/观察者/分析者）偏倚最小化；(vii) 反应评估定义良好且可靠；(viii) 效应评估需要适当统计方法。按统计含量分：定义与预设 = (i)(ii)(iv)；设计 = (iii)(v)(vi)(vii)；统计推断 = (viii)。核心是 (v) 随机化/分配隐藏——没有公平分配，后面的检验都在比较不可比的两组；(viii) 是执行层，但它的有效性依赖 (iii)(v)(vi)(vii)。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.2</div>
+<p>substantial evidence 与 totality-of-the-evidence 的法定关系是什么？作者在 2.6 说「没有清楚区分」，你同意吗？用本章的哪两处文本支持你的判断？</p>
+<details><summary>展开答案</summary>
+<div><p>substantial evidence 是新药（及生物制品）批准的法定标准，只能来自充分且良好对照的研究（21 CFR 314.126）；totality-of-the-evidence 是 FDA 2015 年针对生物类似药提出的替代概念，由分析、动物、PK/PD、免疫原性、临床五层证据叠成。作者在 2.6 说二者「没有清楚区分」，并问 totality 是否提供「same degree of substantial evidence」。支持判断的两处文本：① 2.1 第三问「does totality-of-the-evidence constitute substantial evidence?」——作者把它作为<strong>未解决</strong>的问题提出；② 2.4.2 表 2.3 把跨域合并写成决策规则，但没有任何一处把它对应到 314.126 的八条。所以「没有清楚区分」是<strong>作者的观点</strong>（2020 年本书），不是法规原文；FDA 指南也没有说 totality 等价于 substantial evidence。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.3</div>
+<p>写出三条 fundamental biosimilarity assumptions，说明为什么 (1)(2) 难以验证、(3) 在生物类似药里「没有」对应假设。再用一个反例说明「(1)+(3) 推不出 (2)」。</p>
+<details><summary>展开答案</summary>
+<div><p>(1) 分析相似预测 PK/PD 相似；(2) 分析相似预测临床结局；(3) PK/PD 相似预测临床结局。难验证：(1)(2) 的具体 CQA–PK/PD/临床相关性多未建立或未验证，IVIVC 文献不等于体内因果；(3) 生物类似药没有「PK/PD 相似 ⇒ 临床相似」的 fundamental assumption（仿制药的 ABE 隐含这条经验假设）。反例思路：假设某 CQA 通过 PK 影响临床（(1)(3) 成立），但同一 CQA 还通过 PK 之外的机制（如糖基化 → ADCC）直接影响临床，且这个直连路径未被 (1)(3) 覆盖；此时 (1)(3) 都成立，但 A 对 C 的预测不完整——这正是 ABP215 用 ADCC/CDC 补论证、MYL-1401O 用 ADCC+PK 补论证的现实版。形式上，「预测」是经验相关不是蕴含，两个预测的误差会累积。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.4</div>
+<p>用表 2.3 判断：① 分析失败、PK/PD 与临床通过；② PK/PD 失败、分析失败、临床通过；③ 临床失败、其余通过。各自的整体评估是什么？正文「任一失败即拒绝」与表格在哪一行冲突？</p>
+<details><summary>展开答案</summary>
+<div><p>① 第 3 行：No. = 1，Analytical = No，其余 Yes → 整体 <strong>\</strong>*（须科学论证）；② 第 6 行：No. = 2，Analytical = No，PK/PD = No，Clinical = Yes → 整体 <strong>No</strong>；③ 第 2 行：No. = 1，Clinical = No，其余 Yes → 整体 <strong>No</strong>。冲突在 ① 与另一行（PK/PD 单域失败）——正文（PDF 80 末–81 首）说「任一失败即拒绝」，但表 2.3 把这两行标为 \*，且紧跟的段落与 2.3.3 的两个案例都说「单域失败 + 科学论证可获批」。所以正文的「any → reject」是过度简化。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.5</div>
+<p>写出线性模型 (1)–(3)，并推出 $a_1=(a_3-a_2)/b_2$、$b_1=b_3/b_2$、$b_2^2\sigma_1^2=\sigma_3^2+\sigma_2^2$。说明这四个式子成立需要哪些条件，以及 $b_2=0$ 时会发生什么。</p>
+<details><summary>展开答案</summary>
+<div><p>由 (2)(3) 相等：$a_2+b_2y+e_2=a_3+b_3x+e_3$；代入 $y=a_1+b_1x+e_1$ 得 $a_2+b_2(a_1+b_1x+e_1)+e_2=a_3+b_3x+e_3$。比较常数项：$a_2+b_2a_1=a_3$ → $a_1=(a_3-a_2)/b_2$；比较 $x$ 系数：$b_2b_1=b_3$ → $b_1=b_3/b_2$；比较误差项：按书上的 $e_1=(e_3-e_2)/b_2$ 并假设 $e_2\perp e_3$，得 $b_2^2\sigma_1^2=\sigma_3^2+\sigma_2^2$；但若把代入式 $e_3=b_2e_1+e_2$ 当作精确关系并假设 $e_1\perp e_2$，则得 $b_2^2\sigma_1^2=\sigma_3^2-\sigma_2^2$。两式只在 $\sigma_2^2=0$ 时一致，说明原书的误差结构没有说清（见问题记录第 28 条）。成立条件：三个模型都线性且形式正确；$e$ 均值 0、同方差；$x,y,z$ 无测量误差；$b_2\ne0$；方差关系还需明确误差独立结构。$b_2=0$ 时 PK/PD 对临床无作用，(2) 退化，$b_1=b_3/b_2$ 无定义，整条链断裂——这正是「PK/PD 相似不蕴含临床相似」的极端情形。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.6</div>
+<p>写出一般线性模型 (4)–(6) 与 $B_1=B_2^{-1}B_3$、$\sigma_1^2I=(\sigma_2^2+\sigma_3^2)B_2^{-1}$。第二个式子一般情况下成立吗？为什么？</p>
+<details><summary>展开答案</summary>
+<div><p>(4) $Y=B_1X+E_1$；(5) $Z=B_2Y+E_2$；(6) $Z=B_3X+E_3$；$E_i\sim N(0,\sigma_i^2I)$；$B_1=(X'X)^{-1}X'Y$、$B_2=(Y'Y)^{-1}Y'Z$、$B_3=(X'X)^{-1}X'Z$。由 (5)(6) 相等并代入 (4) 得 $B_1=B_2^{-1}B_3$（需 $B_2$ 可逆）。方差关系左边是<strong>标量 $\sigma_1^2$ 乘单位阵</strong>，右边是<strong>矩阵 $(\sigma_2^2+\sigma_3^2)B_2^{-1}$</strong>；只有当 $B_2^{-1}$ 恰为「标量 × I」时两者才能相等。一般多元情形下正确形式应是协方差矩阵关系（$\sigma_1^2$ 与 $B_2$ 的协方差结构），原书这一行是<strong>标量情形的直接照搬</strong>，不是一般结论。见问题记录第 19 条。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.7</div>
+<p>写出生物类似性指数的三步。ABE 90% CI 的原始尺度与对数尺度界限各是什么？为什么 $\ln 0.8$ 与 $\ln 1.25$ 的绝对值相等？</p>
+<details><summary>展开答案</summary>
+<div><p>Step 1：均值比 90% CI 落在 (80%, 125%)（对数尺度 (−0.2231, 0.2231)）内即判平均生物类似性；Step 2：通过后基于观测比值/均值差与变异度算复现概率；Step 3：复现概率（或指数）的 95% LCL > $p_0$ 即判生物类似性。原始尺度 (0.80, 1.25)；对数尺度 $(\ln 0.8,\ln 1.25)=(-0.223144,0.223144)$，四舍五入即 (−0.2231, 0.2231)。$|\ln 0.8|=\ln(1/0.8)=\ln 1.25$，因为 1.25 = 1/0.8；所以对数尺度区间对称，而原始尺度不对称（上限距 1 为 0.25，下限距 1 为 0.20）。这就是 ABE 要在对数尺度判定的原因。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.8</div>
+<p>$P_{TR}$ 与 $P_{RR}$ 的定义差别是什么？$P_{RR}=90\%$、折扣取 80% 时 $p_0$ 是多少？如果折扣改成 90%，$p_0$ 变多少？这说明了什么？</p>
+<details><summary>展开答案</summary>
+<div><p>$P_{TR}$：未来试验比较 test vs reference，在第一项试验已按 ABE 判相似的前提下，再次判相似的概率；$P_{RR}$：未来试验比较 reference vs reference（同一产品与自己），同样条件下的复现概率。$P_{RR}$ 是「测量系统本身的上限」。$p_0=0.8\times0.9=0.72$（72%）；折扣改 90% → $p_0=0.9\times0.9=0.81$（81%）。说明 $p_0$ 不是法规常数，而是「R-R 上限 × 折扣系数」的乘积；原书只给了 72% 一个例子，换参数就变。引用 72% 必须同时引用两个前提。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.9</div>
+<p>写出 ABE 的区间假设（比值形式与差值形式），说明为什么 TOST 的「拒绝」意味着「证明相似」，而 TST 的「拒绝」意味着「证明有差异」。两种检验的 size-α 相同，是否意味着严格度相同？</p>
+<details><summary>展开答案</summary>
+<div><p>比值形式：$H_0:\theta_L'\ge\mu_T'/\mu_R'$ 或 $\theta_U'\le\mu_T'/\mu_R'$ vs $H_a:\theta_L'&lt;\mu_T'/\mu_R'&lt;\theta_U'$；差值形式（对数尺度）：$H_0:\theta_L\ge\mu_T-\mu_R$ 或 $\theta_U\le\mu_T-\mu_R$ vs $H_a:\theta_L&lt;\mu_T-\mu_R&lt;\theta_U$，其中 $(\theta_L,\theta_U)=(-0.2231,0.2231)$。TOST 的原假设是「不相似」，拒绝它 = 证明相似；TST 的原假设是「无差异」，拒绝它 = 证明有差异。size-α 相同只说明两者在各自 H0 下的第一类错误都 ≤ α，<strong>不说明严格度相同</strong>：严格度还取决于区间假设的 δ（临床/监管判断）以及「在真实无效/不相似产品下被放行的概率」。作者的「same size-α → same standard」论证只完成了第一半。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 2.10</div>
+<p>说出式 (2.3)–(2.6) 的结构：两个统计量、Welch 自由度、Owen Q 的差、以及把 δ 换成估计值。式 (2.6) 有哪三处需要修正？复现概率的三条单调性是什么？</p>
+<details><summary>展开答案</summary>
+<div><p>结构：$T_L=(\bar Y_T-\bar Y_R-\theta_L)/\sqrt{s_T^2/n_T+s_R^2/n_R}$，$T_U=(\bar Y_T-\bar Y_R-\theta_U)/\sqrt{\cdots}$；两条同时拒绝才判相似；$dfp$ 用 Welch–Satterthwaite；$(T_L,T_U)$ 相关为 1 的二元非中心 t，Owen Q 的差化成两个一元非中心 t 积分之差（式 2.5）；把真实 $\delta$ 换成第一项研究的估计（式 2.6）。式 (2.6) 四处修正：① $\bar Y_L$ 应为 $\bar Y_R$；② $\theta_L',\theta_U'$ 与对数尺度 $\theta_L,\theta_U$ 混用；③ $\hat\delta$ 的分子应是对数尺度差值（原始尺度界直接相减会量纲错乱）；④ $Q_f$ 的参数配对与式 (2.5) 相反，应为 $Q_f(t_U,\hat\delta_U)-Q_f(t_L,\hat\delta_L)$。单调性：样本量增大 → 复现概率增大；均值比接近 1 → 增大；变异度增大 → 减小。</p></div>
+</details>
+</div>
+
+<h2 id="自检">自检</h2>
+<div class="check">
+<div class="check-q"><span class="label">自检 1</span>本章 2.3.4 对 Tier 1 的批评是什么？如果申办方用「体外实验检测不到功能差异」豁免一个 Tier 1 CQA 的 notable difference，这个论证在什么条件下可辩护、在什么条件下自相矛盾？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>批评：Tier 1 按定义是「与临床结局最相关」的 CQA；若其 notable difference 可被论证为「对临床结局影响很小或没有」，那么这个 CQA 一开始就不该进 Tier 1——等于用事后论证推翻事先分层。可辩护条件：分层本身有客观依据（模型 (3) 或预设 MOA 规则），且豁免论证是<strong>预先</strong>在方案中写好的敏感性分析；自相矛盾条件：分层靠专家主观判断，审评时再用体外实验推翻它——这是「专家投票推翻专家投票」，没有可复核的标准。</p></div>
+</details></div>
+</div>
+
+<div class="check">
+<div class="check-q"><span class="label">自检 2</span>作者在 2.4.3 用「TST 与 TOST 都是 size-α」回应「FDA 双标」的质疑。这个回应证明了什么、没证明什么？第 3 章会补哪一块？</div>
+<div class="check-a"><details><summary>展开答案</summary>
+<div><p>证明了：两种检验在各自 H0 下的第一类错误都不超过 5%，所以「95% vs 90%」不是「α 不同」。没证明：两种检验的<strong>严格度可比</strong>——它们回答不同问题（点假设 vs 区间假设），区间假设的 δ 是临床判断，且「真实无效/不相似产品被放行」的概率取决于 δ 与效能，不只是 α。第 3 章会补 TST/TOST 的对应关系、效能与区间宽度、以及「同一 α 不同问题的可比性」。</p></div>
+</details></div>
+</div>
+
+<div class="check">
+<div class="check-q"><span class="label">自检 3</span>2.5 的指数有哪三个「未完成处」？为什么说「指数不能替代论证」？</div>
+<details open><summary>展开答案</summary>
+<div><p>三个未完成处：① 权重 $w_i$ 没有推导、没有估计方法、没有敏感性分析建议（2.4.2 只说 "perhaps, with appropriate weights"）；② 式 (2.6) 只给点估计，Step 3 要 95% LCL 却没有 LCL 公式；③ 跨域 SE 用独立近似（教学构造例子），与 2.4.1「三域高度相关」矛盾。指数不能替代论证：表 2.3 的 \* 行要求「科学论证」，指数没有定义「有论证地通过」该记几分；把 \* 记 0 或记 1 都会改变全局判定，而这个选择本身不是统计问题。</p></div>
+</details></div>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文</th>
+  <th>一句话解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>substantial evidence</td>
+  <td>实质性证据</td>
+  <td>新药批准的法定证据标准；21 CFR 314.126</td>
+</tr>
+<tr>
+  <td>totality-of-the-evidence</td>
+  <td>证据总体</td>
+  <td>生物类似药的证据合并概念；分析 + 动物 + PK/PD + 免疫原性 + 临床</td>
+</tr>
+<tr>
+  <td>adequate and well-controlled study</td>
+  <td>充分且良好对照的研究</td>
+  <td>314.126 的八条标准；substantial evidence 的唯一来源</td>
+</tr>
+<tr>
+  <td>stepwise approach</td>
+  <td>阶梯式路径</td>
+  <td>从分析到临床的逐级证据；FDA 2015 指南推荐</td>
+</tr>
+<tr>
+  <td>critical quality attribute (CQA)</td>
+  <td>关键质量属性</td>
+  <td>与临床结局相关的结构/功能属性；分层评估的对象</td>
+</tr>
+<tr>
+  <td>tiered approach</td>
+  <td>分层方法</td>
+  <td>按关键性/风险把 CQA 分 Tier 1/2/3</td>
+</tr>
+<tr>
+  <td>fundamental biosimilarity assumption</td>
+  <td>基本生物类似性假设</td>
+  <td>2.3.2 的三条；阶梯逻辑成立的必要条件</td>
+</tr>
+<tr>
+  <td>analytical similarity</td>
+  <td>分析相似性</td>
+  <td>CQA 层面的相似；证据链第一层</td>
+</tr>
+<tr>
+  <td>PK/PD similarity</td>
+  <td>药代/药效相似性</td>
+  <td>暴露与药理反应的相似；第三层</td>
+</tr>
+<tr>
+  <td>clinical similarity</td>
+  <td>临床相似性</td>
+  <td>临床终点上无临床意义差异；第五层</td>
+</tr>
+<tr>
+  <td>immunogenicity</td>
+  <td>免疫原性</td>
+  <td>抗体产生与滴度；第四层</td>
+</tr>
+<tr>
+  <td>extrapolation</td>
+  <td>外推</td>
+  <td>从已研究适应症推到未研究适应症；2.3.4 的开放问题</td>
+</tr>
+<tr>
+  <td>inter-individual variability</td>
+  <td>个体间变异</td>
+  <td>平行设计下影响复现概率的变异来源</td>
+</tr>
+<tr>
+  <td>sensitivity of heterogeneity in variance</td>
+  <td>方差异质性的敏感性</td>
+  <td>指数 Step 2 纳入的方差信息</td>
+</tr>
+<tr>
+  <td>average bioequivalence (ABE)</td>
+  <td>平均生物等效</td>
+  <td>均值比的 90% CI 落在 (80%, 125%)</td>
+</tr>
+<tr>
+  <td>interval hypothesis</td>
+  <td>区间假设</td>
+  <td>$H_0$: 比值 ≤ 下限或 ≥ 上限；TOST 的对象</td>
+</tr>
+<tr>
+  <td>point hypothesis</td>
+  <td>点假设</td>
+  <td>$H_0$: 差 = 0；TST 的对象</td>
+</tr>
+<tr>
+  <td>two one-sided test (TOST)</td>
+  <td>两单侧检验</td>
+  <td>区间假设的标准检验；两个单侧 5%</td>
+</tr>
+<tr>
+  <td>two-sided test (TST)</td>
+  <td>双侧检验</td>
+  <td>点假设的标准检验；双侧 5%</td>
+</tr>
+<tr>
+  <td>size-α test</td>
+  <td>水平 α 的检验</td>
+  <td>H0 为真时拒绝概率 ≤ α</td>
+</tr>
+<tr>
+  <td>reproducibility probability</td>
+  <td>复现概率</td>
+  <td>第一项研究判相似后，未来再判相似的概率</td>
+</tr>
+<tr>
+  <td>biosimilarity index</td>
+  <td>生物类似性指数</td>
+  <td>基于复现概率的复合指数；可跨域加权</td>
+</tr>
+<tr>
+  <td>R-R study (reference-to-reference)</td>
+  <td>参比-参比研究</td>
+  <td>同一参照产品与自己比较；定 $p_0$ 的上限</td>
+</tr>
+<tr>
+  <td>P_TR / P_RR</td>
+  <td>试验-参比 / 参比-参比复现概率</td>
+  <td>式 (2.1)、式 (2.2)</td>
+</tr>
+<tr>
+  <td>noncentral t distribution</td>
+  <td>非中心 t 分布</td>
+  <td>均值不为零的 t；效能与复现概率的核心</td>
+</tr>
+<tr>
+  <td>bivariate noncentral t</td>
+  <td>二元非中心 t</td>
+  <td>$(T_L,T_U)$ 的联合分布；相关为 1</td>
+</tr>
+<tr>
+  <td>Owen's Q function</td>
+  <td>Owen Q 函数</td>
+  <td>二元非中心 t 积分的闭式表示</td>
+</tr>
+<tr>
+  <td>Welch–Satterthwaite df</td>
+  <td>Welch–Satterthwaite 自由度</td>
+  <td>两组方差不等时的近似自由度</td>
+</tr>
+<tr>
+  <td>scoring system</td>
+  <td>打分系统</td>
+  <td>作者转述的同行解读；不是 FDA 官方定义</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 totality-of-the-evidence 当成 substantial evidence 的同义词。</strong> 前者是生物类似药的证据合并概念，后者是新药批准的法定标准；作者在 2.6 明说「没有清楚区分」，但<strong>没有说二者等价</strong>。</li>
+<li><strong>把表 2.3 的 * 当成自动通过。</strong> * 是「必须提供科学论证」，不是「通过」；论证标准本章没写。</li>
+<li><strong>把正文「任一失败即拒绝」当成完整规则。</strong> 它与表 2.3 的两行 * 及 2.3.3 的两个案例冲突；引用时以表 2.3 与案例为准，并注明矛盾。</li>
+<li><strong>把 ODAC 的「数据足以支持」当成 FDA 已批准。</strong> ODAC 是顾问委员会；最终批准是另一份文件，原书没有展开。</li>
+<li><strong>把三条 fundamental assumptions 当成公理。</strong> 它们是阶梯逻辑成立的必要条件，而作者说「difficult (if not impossible) to verify」。</li>
+<li><strong>以为 (1)+(3) 能推出 (2)。</strong> 两个经验预测的误差会累积，且「预测」不是「蕴含」；原书明说不能自动推出。</li>
+<li><strong>把判据 I/II（2.4.1）当成相似性判定。</strong> 它们是模型预测精度的度量，不是 ABE 的 90% CI 判定；两者的 δ 含义不同。</li>
+<li><strong>把 2.4.1 的 δ 与 2.5 的 ±0.2231 混用。</strong> 前者是预测误差界，后者是 ABE 对数界限；图 2.3 的读数区把它们分开显示。</li>
+<li><strong>照录式 (2.6) 的 $\bar Y_L$ 与 $\theta'$。</strong> 应改为 $\bar Y_R$ 与对数尺度 $\theta_L,\theta_U$；否则量纲错乱。</li>
+<li><strong>照录式 (2.4) 的 $\sigma_d$。</strong> $\delta_U$ 分子的 $\sigma_d$ 是多余符号；按上下文两式应同构。</li>
+<li><strong>照录 Welch df 的 $n_1,n_2$。</strong> 分子应为 $n_T,n_R$；原书的下标不一致是笔误。</li>
+<li><strong>把 $p_0=72\%$ 当成法规常数。</strong> 它是「$P_{RR}=90\%$ × 折扣 80%」的乘积；换参数就变。</li>
+<li><strong>以为 $P_{RR}$ 与 $P_{TR}$ 只差一个下标。</strong> 它们回答不同问题：$P_{RR}$ 是测量系统上限，$P_{TR}$ 是申办方关心的复现概率。</li>
+<li><strong>把指数的加权 SE 当成可加。</strong> 2.4.1 说三域高度相关，独立近似的 SE 偏小、LCL 偏乐观；本讲的 0.8252 就是这种偏乐观的例子。</li>
+<li><strong>以为指数能处理 * 行。</strong> 指数没有定义「有论证地通过」的记分；* 记 0 或 1 都会改变全局判定，而这不是统计问题。</li>
+<li><strong>把 Tier 1 的豁免论证当成「科学胜利」。</strong> 若 Tier 1 靠主观分层，豁免就是事后推翻先验；可辩护的做法是预先分层、预先写敏感性分析。</li>
+<li><strong>把 ABP215 的 ADCC/CDC 论证当成「PK 之外没有机制」。</strong> 恰恰相反，它说明糖基化可以通过 ADCC 直接影响临床，这正是原书图 2.2 弧形箭头的现实意义。</li>
+<li><strong>把 2.4.2 的「打分系统」当成 FDA 规则。</strong> 作者明说是 &quot;Some pharmaceutical scientists interpret&quot;，是同行解读。</li>
+<li><strong>以为「TST 与 TOST 都是 size-α」就证明标准一致。</strong> 它只证明第一类错误水平相同，没证明严格度可比；第 3 章展开。</li>
+<li><strong>把本讲的 LCL 近似当成原书方法。</strong> 原书式 (2.6) 只给点估计；本讲的二项标准误近似与 bootstrap 演示都是教学补法。</li>
+<li><strong>把案例 2.1 当成原书案例。</strong> 它是教学构造；原书只有 ABP215 与 MYL-1401O 两个真实案例。</li>
+<li><strong>把「no one-size-fits-all」当成「没有标准」。</strong> 它是「按产品定制证据包」，不是「随便怎么都行」；表 2.3 与 2.5 的指数仍是可复核的规则。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>本讲逐节核对英文 PDF 后，除 00 讲已记录的 9 条与 01 讲的第 10–16 条外，新增以下问题（编号接 01 讲）：</p>
+<ol start="17">
+<li><strong>表 2.3 脚注的语法错误。</strong> 印刷 57（PDF 80）脚注原文：「* Scientific rationale <strong>are</strong> necessarily provided.」rationale 是单数、are 是复数；应为 &quot;is necessarily provided&quot; 或 &quot;rationales are&quot;。不影响含义。</li>
+<li><strong>正文与表 2.3 的规则冲突。</strong> 印刷 57 末–58 首（PDF 80 末–81 首）：正文说「如果拟用生物类似药在<strong>任何</strong>建议的相似性评估中失败……监管机构将<strong>拒绝</strong>」；但表 2.3 把「分析单域失败」「PK/PD 单域失败」两行标为 *（须科学论证），且 PDF 81 首段与 2.3.3 的两个案例都说「单域失败 + 科学论证可获批」。<strong>本讲判定：表 2.3 与案例反映实际审评逻辑，正文那句是过度简化。</strong></li>
+<li><strong>式 (4)–(6) 的方差关系在一般多元情形下不成立。</strong> 印刷 56（PDF 79）：$\sigma_1^2I=(\sigma_2^2+\sigma_3^2)B_2^{-1}$。左边是「标量 × 单位阵」，右边是矩阵；只有当 $B_2^{-1}$ 恰为「标量 × I」时才相等。一般情形应为协方差矩阵关系，原书是标量情形的直接照搬。</li>
+<li><strong>Welch–Satterthwaite 自由度的下标不一致。</strong> 印刷 61（PDF 84）：$dfp=\dfrac{(s_T^2/n_1+s_R^2/n_2)^2}{\dfrac{(s_T^2/n_T)^2}{n_T-1}+\dfrac{(s_R^2/n_R)^2}{n_R-1}}$。分子应为 $n_T,n_R$；原书用了 $n_1,n_2$。按标准形式复算。</li>
+<li><strong>式 (2.4) 的 $\delta_U$ 多了一个 $\sigma_d$。</strong> 印刷 62（PDF 85）：$\delta_U=\dfrac{\mu_T-\mu_R-\theta_U}{\sigma_d\sqrt{\sigma_T^2/n_T+\sigma_R^2/n_R}}$，而 $\delta_L$ 的分母没有 $\sigma_d$；按上下文（$T_L,T_U$ 分母相同、非中心参数应同构），$\sigma_d$ 是多余符号。</li>
+<li><strong>式 (2.6) 的四处问题。</strong> 印刷 62（PDF 85）：① $\bar Y_L$ 应为 $\bar Y_R$（两处）；② $\theta_L',\theta_U'$ 与式 (2.4) 的对数尺度 $\theta_L,\theta_U$ 混用；③ $\hat\delta$ 的分子应是对数尺度差值；④ $Q_f$ 的参数配对接反：式 (2.5) 为 $Q_f(t_U,\delta_U)-Q_f(t_L,\delta_L)$，式 (2.6) 写成 $Q_f(t_L,\hat\delta_U)-Q_f(t_U,\hat\delta_L)$。照录会算错。</li>
+<li><strong>「TSOT」笔误。</strong> 印刷 58（PDF 81）：&quot;Both TST (for point hypotheses) and <strong>TSOT</strong> (for interval hypotheses) are size-α tests.&quot; 应为 TOST；同一段前面写的是 TOST。译本照录。</li>
+<li><strong>2.4.2 的「As it can be seen from Table 2.1」应为表 2.3。</strong> 印刷 57（PDF 80）：&quot;As it can be seen from <strong>Table 2.1</strong>, if the proposed biosimilar product passes similarity test in all domains...&quot;——这里讨论的是三域组合，应引表 2.3；表 2.1 是 314.126 的八条标准。疑为笔误。</li>
+<li><strong>2.1 引言只说「一个案例」，2.3.3 讲了两个。</strong> 印刷 48（PDF 71）：&quot;Also included in this section is <strong>an example</strong> concerning a recent regulatory submission&quot;；2.3.3 实际讨论 ABP215 与 MYL-1401O 两个 BLA。概述与正文不一致，不影响理解。</li>
+<li><strong>2.2 的八条标准被 PDF 分页切断。</strong> 印刷 48–49（PDF 71–72）：PDF 71 末只到 &quot;(ii) method&quot;，&quot;assignment of subjects; (vi) participants...&quot; 从 PDF 72 开头接上，(iii)(iv)(v) 的标签在转页处丢失。核对八条时必须拼两页读。</li>
+<li><strong>「BLA 781028」与「BLA 761028」不一致。</strong> 印刷 51（PDF 74）写 &quot;BLA 781028 and BLA 761074&quot;；表 2.2（印刷 53 / PDF 76）写 &quot;BLA 761028 (Amgen)&quot;。同一申请号两种写法，表 2.2 的 761028 与公开信息一致；正文的 781028 疑为笔误。</li>
+<li><strong>2.4.1 的误差结构不一致（方差关系的正负号）。</strong> 印刷 55（PDF 78）：书从 $e_1=(e_3-e_2)/b_2$ 推出 $b_2^2\sigma_1^2=\sigma_3^2+\sigma_2^2$，前提是 $e_2\perp e_3$；但代入式本身给出 $e_3=b_2e_1+e_2$，若 $e_1\perp e_2$，则 $\sigma_3^2=b_2^2\sigma_1^2+\sigma_2^2$，即 $b_2^2\sigma_1^2=\sigma_3^2-\sigma_2^2$。两式只在 $\sigma_2^2=0$ 时一致。原书没有说明采用哪一种误差结构；引用方差关系时必须写明假设。</li>
+<li><strong>2.4.1 的残差范数公式维度不匹配。</strong> 印刷 56–57（PDF 79–80）：$P\{\mathrm{norm}(Z-Z(X'X)^{-1}X'Z)&lt;\delta\}$。$Z$ 对 $X$ 的拟合值应为 $X(X'X)^{-1}X'Z$，残差应为 $Z-X(X'X)^{-1}X'Z$；原式把第一个 $Z$ 放在 $X$ 的位置，$Z(X'X)^{-1}$ 一般维度不匹配。PDF 80 开头的第二个式子又写成 $Z-Z(X'X)^{-1}Y'Z$。本讲按「残差范数」解释意图，但照录会算错。</li>
+</ol>
+<p><strong>另需注意（不是错误，是引用陷阱）</strong>：</p>
+<ul>
+<li><strong>表 2.2 的「Notable differences observed in glycosylation content and FcgRllla binding」</strong>：原文的 &quot;FcgRllla&quot; 是 FcγRIIIa 的 OCR/排版写法（γ 写成 g、III 写成 lll）；引用时写 FcγRIIIa，不要照抄 &quot;FcgRllla&quot;。</li>
+<li><strong>原书图 2.1 的金字塔形状</strong>：容易被读成「越往上越重要」；原书文字没有这个意思。本讲图 2.1 改为层级条并注明。</li>
+<li><strong>原书图 2.2 的弧形箭头</strong>：图上画的是实心箭头，上方打问号；引用时不要只说「有直连」，要说「直连存在、成立性未定」。</li>
+<li><strong>2.5 的「95% CI」与「95% LCL」</strong>：Step 3 要的是复现概率的 95% <strong>置信下界</strong>，不是 ABE 的 90% CI；两个区间的水平与对象都不同。</li>
+<li><strong>2.5.4 的 $\hat p_i$ 与 $\hat p$</strong>：原书用 $\hat p_{i'}$（带撇）与 $\hat p$，印刷上易混；引用时写清「第 i 域的 $\hat p_i$」与「全局 $\hat p$」。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 21 CFR 314.126 的八条标准，并指出哪条是统计推断的核心</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说清 substantial evidence 与 totality-of-the-evidence 的法定关系与作者立场</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出 FDA 阶梯的五层，并说明「no one-size-fits-all」的含义</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出三条 fundamental biosimilarity assumptions</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明为什么 (1)(2) 难验证、(3) 在生物类似药里没有对应假设</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明「(1)+(3) 推不出 (2)」的逻辑与误差累积</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用 ABP215 说明「分析域 notable difference + 体外功能实验 + PK + 临床 = 通过」</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用 MYL-1401O 说明「subtle shifts + ADCC + PK = 通过」</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 2.3.4 对 Tier 1 豁免的批评与可辩护条件</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出表 2.3 的八种情形与整体评估规则</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能指出正文「任一失败即拒绝」与表 2.3 两行 * 的冲突</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出线性模型 (1)–(3)，并推出 $a_1,b_1,\sigma_1$ 的关系</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明这四个式子成立的条件（线性、独立、同方差、无测量误差、$b_2\ne0$）</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出一般线性模型 (4)–(6) 与 $B_1=B_2^{-1}B_3$</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 $\sigma_1^2I=(\sigma_2^2+\sigma_3^2)B_2^{-1}$ 在一般情形下不成立</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出判据 I/II，并说明它们与 ABE 判定的区别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出生物类似性指数的三步</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能算出 $\ln 0.8$ 与 $\ln 1.25$ 的对称性</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能算出 $p_0=72\%$ 并说明两个前提</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 $P_{TR}$ 与 $P_{RR}$ 的定义差别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 ABE 区间假设的比值形式与差值形式</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 TOST 与 TST 的「拒绝」各意味着什么</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出式 (2.3)–(2.6) 的结构与三个统计量</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 Welch df 的下标笔误与式 (2.4) 的 $\sigma_d$ 笔误</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出式 (2.6) 的四处修正</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出复现概率的三条单调性</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出作者「TST/TOST 都是 size-α」论证的缺口</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出指数的三个未完成处</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 2.6 结语的两句话：没有清楚区分、跨域变化未必可翻译</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>下一讲是<strong>第 3 章　假设检验与置信区间</strong>（印刷 65–92 / PDF 88–115，<code>chapter10.html</code>；Appendix 在印刷 91–92）。第 2 章的 2.4.3 只把「95% vs 90%」作为争议提出来，第 3 章才系统展开：TST 与 TOST 的对应、点假设与区间假设、置信区间与检验的等价、样本量与效能、以及为什么「同一个 α」不等于「同一个标准」。</p>
+<p>如果这一讲只记一件事，记这个：<strong>totality-of-the-evidence 不是「更多证据」，而是「一条必须逐环闭合的证据链」——每一环（分析→PK/PD、分析→临床、PK/PD→临床）都是一个需要验证的假设，而最容易被忽略的，是那条跳过 PK/PD 的直连。</strong></p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="01-introduction.html"><span>上一章</span>1 · 导论</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="03-hypothesis-testing-vs-ci.html"><span>下一章</span>3 · 假设与区间</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Shein-Chung Chow，
+      <em>Innovative Statistics in Regulatory Science</em>（Chapman &amp; Hall/CRC Biostatistics Series，2020）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是监管审评与批准过程中使用的统计方法、证据标准与监管政策：
+      什么样的证据能被接受，假设检验与置信区间怎样对应，终点与界值怎么选，缺失/多重性/样本量怎样影响结论，
+      特殊产品（中医药、仿制药/生物类似药、精准医学、大数据、罕见病）走什么监管路径。
+      教程把<strong>作者观点、领域共识、监管要求与教学补充</strong>分开标注；原书没有受试者级数据，
+      模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

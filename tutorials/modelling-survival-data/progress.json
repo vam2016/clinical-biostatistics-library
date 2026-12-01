@@ -1,0 +1,179 @@
+{
+  "book": "Modelling Survival Data in Medical Research",
+  "edition": "Fourth edition (CRC Press, 2023)",
+  "last_material_generated": "18",
+  "next_chapter_to_generate": null,
+  "chapters": [
+    {
+      "num": "00",
+      "chapter": 0,
+      "title": "学习规划与工作流",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "01",
+      "chapter": 1,
+      "title": "生存分析导论",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "02",
+      "chapter": 2,
+      "title": "非参数方法",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "03",
+      "chapter": 3,
+      "title": "Cox 回归模型",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "04",
+      "chapter": 4,
+      "title": "Cox 模型的检验",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "05",
+      "chapter": 5,
+      "title": "参数回归模型",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "06",
+      "chapter": 6,
+      "title": "灵活参数模型",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "07",
+      "chapter": 7,
+      "title": "参数模型的检验",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "08",
+      "chapter": 8,
+      "title": "时变变量",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "09",
+      "chapter": 9,
+      "title": "区间删失数据",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "10",
+      "chapter": 10,
+      "title": "脆弱性模型",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "11",
+      "chapter": 11,
+      "title": "非比例风险与机构比较",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "12",
+      "chapter": 12,
+      "title": "竞争风险",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "13",
+      "chapter": 13,
+      "title": "多重事件与事件史",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "14",
+      "chapter": 14,
+      "title": "依赖性删失",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "15",
+      "chapter": 15,
+      "title": "样本量",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "16",
+      "chapter": 16,
+      "title": "贝叶斯生存分析",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "17",
+      "chapter": 17,
+      "title": "用 R 做生存分析",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    },
+    {
+      "num": "18",
+      "chapter": null,
+      "title": "附录：极大似然与全书速查",
+      "status": "material_ready",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "questions": []
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+[
+  {
+    "num": "00",
+    "file": "00-plan.html",
+    "src": "00-plan.md",
+    "title": "学习规划与工作流",
+    "short": "规划与工作流",
+    "part": "开始",
+    "subtitle": "这本书为什么值得读、25 章怎么排、教程怎么用、每一步产出什么"
+  },
+  {
+    "num": "01",
+    "file": "01-introduction.html",
+    "src": "01-introduction.md",
+    "title": "第 1 章　引言",
+    "short": "1 · 引言",
+    "part": "导论",
+    "subtitle": "药物开发的流程、统计学在其中的位置，以及作者自己的「能力边界声明」",
+    "printed_pages": "1–8"
+  },
+  {
+    "num": "02",
+    "file": "02-history.html",
+    "src": "02-history.md",
+    "title": "第 2 章　面向药物开发者的统计学简史与浅史",
+    "short": "2 · 统计学简史",
+    "part": "第一部分　药物开发统计学的四种视角",
+    "subtitle": "从机会游戏到临床试验：伯努利、阿巴思诺特、贝叶斯、高尔顿、费希尔，以及「现在完成时」的神话",
+    "printed_pages": "11–30"
+  },
+  {
+    "num": "03",
+    "file": "03-design-interpretation.html",
+    "src": "03-design-interpretation.md",
+    "title": "第 3 章　统计学家眼中的临床试验设计与解读",
+    "short": "3 · 设计与解读",
+    "part": "第一部分　药物开发统计学的四种视角",
+    "subtitle": "效应怎么定义、均值回归为什么毁掉非随机比较、对照与随机化与盲法各自解决什么问题",
+    "printed_pages": "31–48"
+  },
+  {
+    "num": "04",
+    "file": "04-probability-bayes.html",
+    "src": "04-probability-bayes.md",
+    "title": "第 4 章　概率、贝叶斯、P 值、假设检验与置信区间",
+    "short": "4 · 概率与推断",
+    "part": "第一部分　药物开发统计学的四种视角",
+    "subtitle": "同一个二项结果，贝叶斯与频率学派给出什么、为什么临床试验选了后者，以及两者的批评各自打在哪里",
+    "printed_pages": "49–60"
+  },
+  {
+    "num": "05",
+    "file": "05-pharma-statistician.html",
+    "src": "05-pharma-statistician.md",
+    "title": "第 5 章　制药业统计学家的工作",
+    "short": "5 · 统计师的工作",
+    "part": "第一部分　药物开发统计学的四种视角",
+    "subtitle": "从方案到报告：一个统计师在试验生命周期每个节点上真正要做的事",
+    "printed_pages": "61–73"
+  },
+  {
+    "num": "06",
+    "file": "06-allocation.html",
+    "src": "06-allocation.md",
+    "title": "第 6 章　临床试验中为患者分配治疗",
+    "short": "6 · 治疗分配",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "安慰剂导入期、分层、最小化法、截断设计与「追随胜者」，以及盲法检验这个反直觉的建议",
+    "printed_pages": "77–108"
+  },
+  {
+    "num": "07",
+    "file": "07-baselines.html",
+    "src": "07-baselines.md",
+    "title": "第 7 章　基线与协变量信息",
+    "short": "7 · 基线与协变量",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "基线均衡要不要检验、变化分值与 ANCOVA 之争、Lord 悖论，以及协变量调整的十六条常见误解",
+    "printed_pages": "109–131"
+  },
+  {
+    "num": "08",
+    "file": "08-treatment-effects.html",
+    "src": "08-treatment-effects.md",
+    "title": "第 8 章　治疗效应的度量",
+    "short": "8 · 效应的度量",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "加法性、个体应答、连续变量二分化的代价、NNT 与标准化均值差，以及应答者分析的因果陷阱",
+    "printed_pages": "133–157"
+  },
+  {
+    "num": "09",
+    "file": "09-subgroups.html",
+    "src": "09-subgroups.md",
+    "title": "第 9 章　人口学亚组：代表性与分析",
+    "short": "9 · 亚组分析",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "代表性要求、亚组该不该分开分析、交互作用检验的效能，以及辛普森悖论与非线性模型里的亚组",
+    "printed_pages": "159–179"
+  },
+  {
+    "num": "10",
+    "file": "10-multiplicity.html",
+    "src": "10-multiplicity.md",
+    "title": "第 10 章　多重性",
+    "short": "10 · 多重性",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "十六种「解决多重性」的说法逐条拆解：Bonferroni、整体检验、门控、条件错误率与错误发现率",
+    "printed_pages": "181–202"
+  },
+  {
+    "num": "11",
+    "file": "11-itt-missing.html",
+    "src": "11-itt-missing.md",
+    "title": "第 11 章　意向治疗、缺失数据与相关议题",
+    "short": "11 · ITT 与缺失数据",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "ITT 与 PP 各自的理论依据、LOCF 为什么坏、MCAR/MAR/MNAR 与估计目标——以及 Senn 与 O'Kelly/Ratitch 的分歧",
+    "printed_pages": "203–223"
+  },
+  {
+    "num": "12",
+    "file": "12-one-two-sided.html",
+    "src": "12-one-two-sided.md",
+    "title": "第 12 章　单侧与双侧检验，及显著性与 P 值的其他议题",
+    "short": "12 · 单双侧与 P 值",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "为什么药监用单侧、学术期刊用双侧；两倍关系的失效条件；复现概率、可重复性危机与无效倒置",
+    "printed_pages": "225–239"
+  },
+  {
+    "num": "13",
+    "file": "13-sample-size.html",
+    "src": "13-sample-size.md",
+    "title": "第 13 章　样本量的确定",
+    "short": "13 · 样本量",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "效能不是成功概率；「大试验更有意义」与「小试验更有说服力」两条相反直觉的调和；保证度与严峻性",
+    "printed_pages": "241–264"
+  },
+  {
+    "num": "14",
+    "file": "14-multicentre.html",
+    "src": "14-multicentre.md",
+    "title": "第 14 章　多中心试验",
+    "short": "14 · 多中心",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "中心要不要等大、Ⅱ 型与 Ⅲ 型平方和、固定效应还是随机效应，以及治疗-中心交互作用怎么处理",
+    "printed_pages": "265–288"
+  },
+  {
+    "num": "15",
+    "file": "15-equivalence.html",
+    "src": "15-equivalence.md",
+    "title": "第 15 章　阳性对照等效性研究",
+    "short": "15 · 等效性研究",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "「无证据不等于证明无」、非劣效界值为什么必须预先设定、金标准试验的假设，以及 ACES 的伦理依据",
+    "printed_pages": "289–305"
+  },
+  {
+    "num": "16",
+    "file": "16-meta-analysis.html",
+    "src": "16-meta-analysis.md",
+    "title": "第 16 章　荟萃分析",
+    "short": "16 · 荟萃分析",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "合并的合法性、固定与随机效应之争、加权与自由度、发表偏倚、I² 的误读、网络荟萃的失拟，以及 IPD 为什么不总占优",
+    "printed_pages": "307–337"
+  },
+  {
+    "num": "17",
+    "file": "17-crossover.html",
+    "src": "17-crossover.md",
+    "title": "第 17 章　交叉试验",
+    "short": "17 · 交叉试验",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "表观效应为什么被削掉一半、携带效应几乎检验不出来、表 17.5/17.6 的权重与 q=6、两阶段程序 7–9.5% 的 Ⅰ 类错误、患者×治疗交互，以及吸收性二元终点与对侧研究",
+    "printed_pages": "339–353"
+  },
+  {
+    "num": "18",
+    "file": "18-n-of-1.html",
+    "src": "18-n-of-1.md",
+    "title": "第 18 章　n-of-1 试验",
+    "short": "18 · n-of-1",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "n-of-1 的定义与两股对立的力、逐患者算 P 值的四条反对、固定与随机效应方差 $2\\sigma^2/(nk)$ 与 $\\psi^2/n+2\\sigma^2/(nk)$、表 18.1 的 logit-正态拟合与收缩、加患者还是加周期、序列相关与盲法、逐患者估方差为什么不行",
+    "printed_pages": "355–365"
+  },
+  {
+    "num": "19",
+    "file": "19-sequential.html",
+    "src": "19-sequential.md",
+    "title": "第 19 章　序贯与灵活试验",
+    "short": "19 · 序贯与灵活",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "四种频率学派进路与贝叶斯的立场；Pocock c=2.4132 与 OBF C=2.0401 怎么反解出来；Peto 的 2.1% 膨胀；固定临界值下 K→∞ 时 Ⅰ 类错误趋于 1；A/B 医师论证与 Senn 的三步反驳；19% 存活率例子的 0.104 与书上的 0.025；一个观测压过一百个观测（翻转点 v1=0.454）；表 19.1 的 60/120 与 17.1% vs 29.2%；Denne 双重判据只损失 1.7 个百分点；选择悖论与「因无效而停」在剂量探索里为什么失效",
+    "printed_pages": "367–391"
+  },
+  {
+    "num": "20",
+    "file": "20-dose-finding.html",
+    "src": "20-dose-finding.md",
+    "title": "第 20 章　剂量探索",
+    "short": "20 · 剂量探索",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "折半设计与 6:3=4:4 的方差恒等式、剂量度量漏掉 0.75、CRM 的 2^24 条路径、MCP-Mod 临界值 1.879 对 Bonferroni 2.241，以及随样本量滑动的「最小有效剂量」",
+    "printed_pages": "393–417"
+  },
+  {
+    "num": "21",
+    "file": "21-pk-pd.html",
+    "src": "21-pk-pd.md",
+    "title": "第 21 章　关于药代动力学与药效动力学",
+    "short": "21 · PK 与 PD",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "剂量比例性、群体模型、谷峰比与平滑度指数，以及起效与定量限这两个设计问题",
+    "printed_pages": "419–446"
+  },
+  {
+    "num": "22",
+    "file": "22-bioequivalence.html",
+    "src": "22-bioequivalence.md",
+    "title": "第 22 章　生物等效性研究",
+    "short": "22 · 生物等效性",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "0.8–1.2 的对数中点 −0.020 与标签不变性、TOST 的 Ⅰ 类错误随 SE 下降、Westlake 在 SE>0.11386 时无解、75/75 加样本量反而更难通过、f2 只是均方根差的单调变换，以及批间变异把 Ⅰ 类错误抬到 25%",
+    "printed_pages": "447–471"
+  },
+  {
+    "num": "23",
+    "file": "23-safety.html",
+    "src": "23-safety.md",
+    "title": "第 23 章　安全性数据、危害、药物监测与药物流行病学",
+    "short": "23 · 安全性",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "表 23.1 的 KM 手算与 68 月风险集 17 例；TESS 在基线症状普遍时两组都报 0 例；混合两个恒定风险率让总体风险率降 82%；三法则 3/n 在 n=1000 时仍是 0.3%，压到 10⁻⁴ 要 3 万例；RR 与 PRR 只在稀疏表里分得开、PZ 衡量的是证据量；½ 校正在人数不等时凭空造出 0.045 的风险差；SMR 换一套标准人群就从 2.12 变 1.06",
+    "printed_pages": "473–506"
+  },
+  {
+    "num": "24",
+    "file": "24-economics.html",
+    "src": "24-economics.md",
+    "title": "第 24 章　药物经济学与项目组合管理",
+    "short": "24 · 药物经济学",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "掷币游戏里两个「总成本、成功率、奖励」完全相同的项目为什么差 6 倍；Pearson 指数与放弃期权；Star 平均方差 1.6 对 Chain 2.0；Rutten-van Mölken 的三个比值不能同时成立；可接受性曲线为什么必须是贝叶斯的；标准博弈只需要符号；Kwerel 公开基因分型信息后收益从 0.102 升到 0.105；ODYSSEY 的 ICER 从 92 200 掉到 41 800",
+    "printed_pages": "507–539"
+  },
+  {
+    "num": "25",
+    "file": "25-pharmacogenetics.html",
+    "src": "25-pharmacogenetics.md",
+    "title": "第 25 章　关于药物遗传学、药物基因组学与个体化医学",
+    "short": "25 · 药物遗传学",
+    "part": "第二部分　统计学议题：可辩与争议的主题",
+    "subtitle": "基因-治疗交互作用的可识别性、富集设计、应答者的统计定义，以及用异方差识别应答",
+    "printed_pages": "541–569"
+  }
+]

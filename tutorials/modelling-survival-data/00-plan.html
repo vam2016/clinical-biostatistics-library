@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习规划与工作流 · 生存数据分析教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/survival.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存数据分析<small>Modelling Survival Data in Medical Research</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">开始 · 第 00 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#这本书是什么">这本书是什么</a><a class="toc-l2" href="#三条学习路径">三条学习路径</a><a class="toc-l3" href="#路径-a-临床统计师的标准路径-推荐">路径 A：临床统计师的标准路径（推荐）</a><a class="toc-l3" href="#路径-b-只想做-cox-分析">路径 B：只想做 Cox 分析</a><a class="toc-l3" href="#路径-c-方法学研究者">路径 C：方法学研究者</a><a class="toc-l2" href="#每讲的结构">每讲的结构</a><a class="toc-l2" href="#交互图怎么用">交互图怎么用</a><a class="toc-l2" href="#关于公式">关于公式</a><a class="toc-l2" href="#关于-r-代码">关于 R 代码</a><a class="toc-l2" href="#学习产出与进度">学习产出与进度</a><a class="toc-l2" href="#建议的学习节奏">建议的学习节奏</a><a class="toc-l2" href="#这套教程是怎么做出来的">这套教程是怎么做出来的</a><a class="toc-l2" href="#开始学习">开始学习</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">开始</div>
+      <h1>学习规划与工作流</h1>
+      <p class="subtitle">这本书怎么读、教程怎么用、每一步产出什么</p>
+    </div>
+
+    <blockquote>
+<p>这一讲不涉及统计内容，而是把整本书的结构、学习路径和这套教程的用法讲清楚。<strong>先读这一页，再决定从哪一章开始。</strong></p>
+</blockquote>
+<h2 id="这本书是什么">这本书是什么</h2>
+<p>David Collett 的《Modelling Survival Data in Medical Research》第四版（CRC Press, 2023）是医学研究生存分析的经典教材。它的定位很明确：<strong>给需要真正分析生存数据的统计师和研究人员</strong>，而不是给只想了解概念的读者。</p>
+<p>作者在前言里写得很清楚，本书假定读者&quot;具备统计方法的基础知识，并对线性回归分析有一定了解&quot;，会&quot;偶尔使用矩阵代数&quot;，但&quot;理解线性代数并非必备要求&quot;。这意味着：</p>
+<ul>
+<li>你会遇到大量公式，但每个公式都有明确的统计含义和适用条件；</li>
+<li>你会看到完整的数值计算过程，而不只是软件输出；</li>
+<li>每章末尾都有延伸阅读，指向更数学化的文献。</li>
+</ul>
+<p>原书的结构分为<strong>主体</strong>（第 1–7 章）和<strong>扩展</strong>（第 8–17 章）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>章节</th>
+  <th>主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>主体</td>
+  <td>1–2</td>
+  <td>生存数据的基本概念；非参数方法</td>
+</tr>
+<tr>
+  <td>主体</td>
+  <td>3–4</td>
+  <td>Cox 回归模型及其检验</td>
+</tr>
+<tr>
+  <td>主体</td>
+  <td>5–7</td>
+  <td>参数模型、灵活参数模型及其检验</td>
+</tr>
+<tr>
+  <td>扩展</td>
+  <td>8–10</td>
+  <td>时变变量、区间删失、脆弱性模型</td>
+</tr>
+<tr>
+  <td>扩展</td>
+  <td>11–14</td>
+  <td>非比例风险、竞争风险、多重事件、依赖性删失</td>
+</tr>
+<tr>
+  <td>扩展</td>
+  <td>15–17</td>
+  <td>样本量、贝叶斯方法、R 软件</td>
+</tr>
+<tr>
+  <td>附录</td>
+  <td>A–B</td>
+  <td>极大似然估计；附加数据集</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="三条学习路径">三条学习路径</h2>
+<p>不同背景的读者需要不同的顺序。下面三条路径覆盖了最常见的三种需求。</p>
+<h3 id="路径-a-临床统计师的标准路径-推荐">路径 A：临床统计师的标准路径（推荐）</h3>
+<p>这是本教程的默认顺序，也是原书作者的写作顺序。</p>
+<p><strong>第 1 → 2 → 3 → 4 → 5 → 6 → 7 讲</strong></p>
+<p>先建立删失、风险函数这些最基本的概念（第 1 讲），再学不依赖模型假设的 KM 和 log-rank（第 2 讲）。这两讲是后面所有内容的地基，<strong>不要跳过</strong>。</p>
+<p>然后是 Cox 模型（第 3 讲）——这是医学研究中使用最广的生存模型，必须彻底掌握。第 4 讲教你怎么检验 Cox 模型是否成立，这在实践中比拟合模型本身更重要。</p>
+<p>参数模型（第 5 讲）在样本量小、需要外推、或者要估计绝对风险时比 Cox 更有优势。第 6 讲的灵活参数模型是现代方法（Royston-Parmar 模型）的核心，值得认真学。第 7 讲是参数模型的诊断。</p>
+<p><strong>第 8 → 9 → 10 → 11 讲</strong></p>
+<p>这四讲处理 Cox 和参数模型无法直接应对的情形：协变量随时间变化、事件只在区间内被观察到、个体之间存在未被观测的异质性、比例风险假定不成立。</p>
+<p><strong>第 12 → 13 → 14 讲</strong></p>
+<p>竞争风险（一个个体可能经历多种类型的事件）、多重事件（同一个体可以反复经历事件）、依赖性删失（删失与生存时间相关）。这三讲在真实数据中非常常见，但很多分析者会错误地用标准方法处理。</p>
+<p><strong>第 15 → 16 → 17 讲</strong></p>
+<p>样本量计算、贝叶斯方法、R 实现。第 17 讲可以配合前面任何一讲阅读。</p>
+<h3 id="路径-b-只想做-cox-分析">路径 B：只想做 Cox 分析</h3>
+<p>如果时间有限，只需要能做标准的 Cox 分析并正确报告结果：</p>
+<p><strong>第 1 → 2 → 3 → 4 → 17 讲</strong></p>
+<p>这五讲覆盖了 80% 的实际需求：描述数据、画 KM 曲线、做 log-rank 检验、拟合 Cox 模型、检验比例风险假定、用 R 实现。</p>
+<h3 id="路径-c-方法学研究者">路径 C：方法学研究者</h3>
+<p>如果关心模型的理论性质和扩展：</p>
+<p><strong>第 1 → 2 → 3 → 5 → 6 → 10 → 13 → 16 讲</strong></p>
+<p>重点在模型的构造、似然函数的推导、以及各种扩展模型之间的关系。</p>
+<h2 id="每讲的结构">每讲的结构</h2>
+<p>每一讲都遵循同样的结构，这样你可以快速定位需要的内容：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>内容</th>
+  <th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>学习目标</strong></td>
+  <td>学完这一讲你应该能做什么</td>
+  <td>先读，带着问题往下看</td>
+</tr>
+<tr>
+  <td><strong>先修检查</strong></td>
+  <td>需要的前置知识</td>
+  <td>有不懂的，先补再往下</td>
+</tr>
+<tr>
+  <td><strong>按节讲解</strong></td>
+  <td>对应原书各节的核心内容</td>
+  <td>主体部分，配合原书阅读</td>
+</tr>
+<tr>
+  <td><strong>交互演示</strong></td>
+  <td>可操作的图表</td>
+  <td>先预测，再操作，最后解释</td>
+</tr>
+<tr>
+  <td><strong>案例</strong></td>
+  <td>用原书数据分析</td>
+  <td>跟着算一遍</td>
+</tr>
+<tr>
+  <td><strong>练习</strong></td>
+  <td>5–10 道题，答案折叠</td>
+  <td>先独立作答，再展开</td>
+</tr>
+<tr>
+  <td><strong>术语表</strong></td>
+  <td>中英对照</td>
+  <td>读英文文献时查阅</td>
+</tr>
+<tr>
+  <td><strong>复习清单</strong></td>
+  <td>自检问题</td>
+  <td>能全部回答才算掌握</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="交互图怎么用">交互图怎么用</h2>
+<p>这套教程的交互图不是装饰。每一个都对应一个<strong>需要动手才能建立直觉</strong>的概念。使用方法：</p>
+<ol>
+<li><strong>先预测</strong>：看到图表和控件，先想一下&quot;如果我把这个参数调大，曲线会往哪走&quot;。</li>
+<li><strong>再操作</strong>：拖动滑块，观察变化。</li>
+<li><strong>后解释</strong>：用文字说明为什么曲线会这样变。如果说不出来，回去读对应的讲解。</li>
+</ol>
+<p>例如第 1 讲的&quot;删失模拟器&quot;：你可以调整删失比例，看 KM 曲线如何变化。关键不是看曲线长什么样，而是理解<strong>为什么删失比例高时曲线末端会变得不稳定</strong>——因为风险集在缩小。</p>
+<h2 id="关于公式">关于公式</h2>
+<p>教程里的公式使用 LaTeX 编写，由 KaTeX 在浏览器中渲染。所有公式都标注了原书编号（如式 2.4），方便对照原书。</p>
+<p>阅读公式时注意三件事：</p>
+<ul>
+<li><strong>适用条件</strong>：每个公式都有前提（独立删失、比例风险、特定的分布假设等），这些前提比公式本身更重要；</li>
+<li><strong>符号含义</strong>：同一符号在不同章节可能含义不同，教程会在首次出现时说明；</li>
+<li><strong>极限情形</strong>：把参数取极端值，看公式退化成什么，这是检验理解的好方法。</li>
+</ul>
+<h2 id="关于-r-代码">关于 R 代码</h2>
+<p>第 17 讲集中介绍 R 的使用，但其他各讲也会在需要时给出 R 代码片段。所有代码都：</p>
+<ul>
+<li>使用免费、广泛可用的包（主要是 <code>survival</code>）；</li>
+<li>标注是否实际运行过；</li>
+<li>给出预期的输出，方便对照。</li>
+</ul>
+<p>教程中的交互图是在浏览器里用 JavaScript 重新实现的算法，数值已与 R 的 <code>survival</code> 包核对一致。这样做的目的是让你能立即看到参数变化的效果，而不是为了替代 R。</p>
+<h2 id="学习产出与进度">学习产出与进度</h2>
+<p>建议每讲学完后产出一份简短笔记，包含：</p>
+<ol>
+<li>这一讲解决的<strong>核心问题</strong>（一句话）；</li>
+<li>最重要的<strong>一个公式</strong>及其适用条件；</li>
+<li>一个你<strong>还不确定</strong>的地方；</li>
+<li>练习题中<strong>做错</strong>的题及原因。</li>
+</ol>
+<p>进度状态分为：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>状态</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>not_started</code></td>
+  <td>未开始</td>
+</tr>
+<tr>
+  <td><code>material_ready</code></td>
+  <td>资料已就绪，尚未学习</td>
+</tr>
+<tr>
+  <td><code>in_progress</code></td>
+  <td>学习中</td>
+</tr>
+<tr>
+  <td><code>review_needed</code></td>
+  <td>需要复习</td>
+</tr>
+<tr>
+  <td><code>mastered</code></td>
+  <td>已掌握（有作答或应用证据）</td>
+</tr>
+</tbody>
+</table></div>
+<p>教程生成资料本身<strong>不代表已经掌握</strong>。掌握状态需要你实际作答、应用或讨论后才能标记。</p>
+<h2 id="建议的学习节奏">建议的学习节奏</h2>
+<p>全书 18 讲，按每讲 2–4 小时（含练习）计算，完整学习约需 50–70 小时。</p>
+<ul>
+<li><strong>每周 2–3 讲</strong>：约 2 个月完成，适合系统学习；</li>
+<li><strong>每周 1 讲</strong>：约 4 个月，适合工作之余学习；</li>
+<li><strong>集中学习</strong>：每天 1 讲，约 3 周，适合考前或项目前突击。</li>
+</ul>
+<p>第 3 讲（Cox 模型）和第 5 讲（参数模型）内容最多，建议各安排两次学习。第 12–14 讲概念密集，建议连续学习，不要间隔太久。</p>
+<h2 id="这套教程是怎么做出来的">这套教程是怎么做出来的</h2>
+<p>为了让内容可核查，这里说明制作流程：</p>
+<ol>
+<li><strong>数据核对</strong>：原书表 1.1–1.4 的数据从 PDF 逐行提取，与中英对照 HTML 交叉核对；</li>
+<li><strong>数值验证</strong>：KM 估计、log-rank 检验、Cox 回归的结果用 R 的 <code>survival</code> 包重新计算，与原书报告的值比对（例如乳腺癌数据的 log-rank 统计量 $W_L = 3.515$、$P = 0.061$，完全一致）；</li>
+<li><strong>公式核对</strong>：关键公式回查 PDF 原文，确认符号和编号；</li>
+<li><strong>交互图验证</strong>：浏览器端的算法实现与 R 输出比对，确保数值正确；</li>
+<li><strong>讲解撰写</strong>：以原书内容为骨架，补充直觉解释、常见误区和实践建议。</li>
+</ol>
+<p>教程中标注为&quot;教学补充&quot;的内容是原书没有的，包括部分直觉解释、模拟示例和扩展讨论。这些内容旨在帮助理解，不改变原书的结论。</p>
+<h2 id="开始学习">开始学习</h2>
+<p>准备好了就可以从<a href="01-introduction.html">第 1 讲：生存分析导论</a>开始。</p>
+<p>如果你已经熟悉生存分析的基本概念，可以直接跳到<a href="02-nonparametric.html">第 2 讲：非参数方法</a>或<a href="03-cox.html">第 3 讲：Cox 回归模型</a>。</p>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="01-introduction.html"><span>下一章</span>1 · 生存分析导论</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Collett《Modelling Survival Data in Medical Research》(4th ed., CRC Press, 2023) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。数据示例用于教学，不构成临床建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图基于原书数据集在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

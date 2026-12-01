@@ -1,0 +1,2545 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 21 章　关于药代动力学与药效动力学 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 21 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#21-1-背景">21.1 背景</a><a class="toc-l3" href="#21-1-1-两条主线">21.1.1 两条主线</a><a class="toc-l3" href="#21-1-2-一室口服模型-四个数">21.1.2 一室口服模型：四个数</a><a class="toc-l3" href="#21-1-3-叠加原理与稳态">21.1.3 叠加原理与稳态</a><a class="toc-l3" href="#交互演示-一室口服模型的锯齿与叠加">交互演示：一室口服模型的锯齿与叠加</a><a class="toc-l3" href="#21-1-4-emax-hill-模型">21.1.4 Emax / Hill 模型</a><a class="toc-l3" href="#交互演示-hill-方程的形状参数">交互演示：Hill 方程的形状参数</a><a class="toc-l3" href="#21-1-5-一体化-pk-pd-以及图-21-5-的-13-小时">21.1.5 一体化 PK/PD，以及图 21.5 的「13 小时」</a><a class="toc-l3" href="#21-1-6-二分类应答">21.1.6 二分类应答</a><a class="toc-l2" href="#21-2-议题">21.2 议题</a><a class="toc-l3" href="#21-2-1-非线性模型-六条困难">21.2.1 非线性模型：六条困难</a><a class="toc-l3" href="#21-2-2-剂量比例性">21.2.2 剂量比例性</a><a class="toc-l3" href="#交互演示-三剂量设计的方差与-loq-造成的内点最优">交互演示：三剂量设计的方差与 LOQ 造成的内点最优</a><a class="toc-l3" href="#21-2-3-为-pd-建模界定效应">21.2.3 为 PD 建模界定效应</a><a class="toc-l3" href="#21-2-4-随机效应模型与重复测量">21.2.4 随机效应模型与重复测量</a><a class="toc-l3" href="#交互演示-三种模型的标准误何时失真">交互演示：三种模型的标准误何时失真</a><a class="toc-l3" href="#21-2-5-群体设计与模型">21.2.5 群体设计与模型</a><a class="toc-l3" href="#21-2-6-谷峰比与平滑度指数">21.2.6 谷峰比与平滑度指数</a><a class="toc-l3" href="#21-2-7-随机分配至浓度的试验">21.2.7 随机分配至浓度的试验</a><a class="toc-l3" href="#21-2-8-起效-一个设计问题">21.2.8 起效：一个设计问题</a><a class="toc-l3" href="#21-2-9-定量限">21.2.9 定量限</a><a class="toc-l3" href="#交互演示-删失比例与四种方法的偏倚">交互演示：删失比例与四种方法的偏倚</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补充-21-1-为什么-过原点二次项-与-截距冗余-在两剂量时恒等">补充 21.1　为什么「过原点二次项」与「截距冗余」在两剂量时恒等</a><a class="toc-l3" href="#补充-21-2-表-21-1-的自由度是怎么数出来的">补充 21.2　表 21.1 的自由度是怎么数出来的</a><a class="toc-l3" href="#补充-21-3-安慰剂校正为什么让谷峰比下降">补充 21.3　安慰剂校正为什么让谷峰比下降</a><a class="toc-l3" href="#补充-21-4-l_c-l_m-times-l_t-的代数">补充 21.4　$L_C=L_M\times L_T$ 的代数</a><a class="toc-l3" href="#补充-21-5-浓度随机化省多少样本">补充 21.5　浓度随机化省多少样本</a><a class="toc-l3" href="#补充-21-6-13-小时-的三种读法">补充 21.6　「13 小时」的三种读法</a><a class="toc-l2" href="#案例-一个四剂量四周期交叉试验的六种读法-教学构造">案例：一个四剂量四周期交叉试验的六种读法（教学构造）</a><a class="toc-l3" href="#数据">数据</a><a class="toc-l3" href="#第一遍-模型-a-把-64-个观测当独立">第一遍：模型 A（把 64 个观测当独立）</a><a class="toc-l3" href="#第二遍-模型-b-个体截距">第二遍：模型 B（个体截距）</a><a class="toc-l3" href="#第三遍-模型-c-加二次-三次项">第三遍：模型 C（加二次、三次项）</a><a class="toc-l3" href="#第四遍-模型-d-每人一个斜率">第四遍：模型 D（每人一个斜率）</a><a class="toc-l3" href="#第五遍-模型-e-汇总测量">第五遍：模型 E（汇总测量）</a><a class="toc-l3" href="#第六遍-模型-f-随机效应-lme4">第六遍：模型 F（随机效应，lme4）</a><a class="toc-l3" href="#经验贝叶斯的收缩">经验贝叶斯的收缩</a><a class="toc-l3" href="#六种读法的对照">六种读法的对照</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 21 章　关于药代动力学与药效动力学</h1>
+      <p class="subtitle">剂量比例性、群体模型、谷峰比与平滑度指数，以及起效与定量限这两个设计问题</p>
+    </div>
+
+    <blockquote>
+<p><strong>对应原书</strong>：第 21 章（印刷页 419–446；PDF 物理页 426–453，偏移 +7）。
+<strong>本章的复算</strong>：<code>code/chapter-21.R</code>（R 4.6.0，11 节，实跑 exit 0，两次运行输出字节相同；只有第 10 节的随机效应模型用了 <code>lme4</code>，其余全部 base R）。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说清 PK（机体对药物做什么）与 PD（药物对机体做什么）各自回答什么问题，以及它们在第 17 章那个「荒谬的携带效应模型」里如何联手。</li>
+<li>写出 $F \times \text{Dose} = \text{Clearance} \times \text{AUC}$，并说明它为什么让 AUC 成为最重要的 PK 参数。</li>
+<li>由 $k_a$、$k_e$ 算出 $T_{\max}$、$C_{\max}$、半衰期，并解释「叠加原理」为什么只在剂量比例性成立时才可用。</li>
+<li>写出 Hill 方程，说明 $EC_{50}$ 与 $\gamma$ 各自管什么，并解释为什么半效应点与 $\gamma$ 无关。</li>
+<li>复述非线性模型的六条困难，并说明哪一条是「非线性」特有的、哪一条其实是「过程复杂」造成的。</li>
+<li>说明剂量比例性的三种检验口径，并证明两剂量时「过原点二次项」与「截距冗余」两个检验恒等。</li>
+<li>由 (21.10) 推出「三剂量使 $\hat\beta$ 的方差变成 1.5 倍」，并说明很低的剂量为什么不是好主意。</li>
+<li>复现表 21.1 的五个模型的自由度，并说明「残差自由度大于受试者人数」为什么令人不安。</li>
+<li>复述模型 A–F 各自的假定，并说清为什么只有 E（汇总测量）在这个例子里运作得好。</li>
+<li>复算表 21.2，说明安慰剂校正为什么让谷峰比<strong>下降</strong>。</li>
+<li>说明「真实比值 60%、逐患者判定」为什么必然造出一批「不合格者」，以及 Senn 对此的建议。</li>
+<li>复述随机分配至浓度试验的三个优点与三个代价。</li>
+<li>写出 $L_C = L_M \times L_T$，说明「知道有几个删失」为什么本身就是信息，并比较 M1/M2/M3/M5/M7。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>前置概念</th>
+  <th>在哪里讲过</th>
+  <th>本章怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>效应不能定义为「相对基线的差值」</td>
+  <td>第 3、7 章</td>
+  <td>21.2.3 整节、21.2.6 的安慰剂校正</td>
+</tr>
+<tr>
+  <td>协方差分析优于变化分值</td>
+  <td>第 7 章</td>
+  <td>21.2.3 的结论</td>
+</tr>
+<tr>
+  <td>交叉试验与携带效应</td>
+  <td>第 17 章</td>
+  <td>21.1 开篇的批评、21.2.4 的模型 C</td>
+</tr>
+<tr>
+  <td>固定效应与随机效应</td>
+  <td>第 14 章</td>
+  <td>21.2.4、21.2.5</td>
+</tr>
+<tr>
+  <td>收缩估计</td>
+  <td>第 18 章</td>
+  <td>21.2.4 末尾、案例的经验贝叶斯</td>
+</tr>
+<tr>
+  <td>逐患者达标率的陷阱</td>
+  <td>第 8 章</td>
+  <td>21.2.6 的「15% 支气管扩张」类比</td>
+</tr>
+<tr>
+  <td>等效性检验</td>
+  <td>第 15 章</td>
+  <td>21.2.2 末尾「只检验 $\beta=1$ 不够」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>缺先修的话</strong>：本章只需要三样东西——「方差正比于 $1/\sum (x_i-\bar x)^2$」、「随机效应模型把个体参数看作从总体抽取的样本」、以及「删失数据的似然 = 未删失部分的密度 × 删失部分落在界外的概率」。前两样第 7、14、18 章有；第三样在本讲 21.2.9 用一个两行的分解补上。</p>
+<hr />
+<h2 id="21-1-背景">21.1 背景</h2>
+<h3 id="21-1-1-两条主线">21.1.1 两条主线</h3>
+<p>Senn 开门见山地把临床药代动力学抬到与统计学并列的位置：</p>
+<blockquote>
+<p>与统计学一道，临床药代动力学堪称药物开发的核心科学。……一种成功的药物不仅仅是一个分子和一种制剂，而是一个<strong>单位剂量</strong>和一个<strong>给药方案</strong>。</p>
+</blockquote>
+<p>两个缩写：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>缩写</th>
+  <th>全称</th>
+  <th>一句话</th>
+  <th>Senn 的说法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>PK</td>
+  <td>pharmacokinetics</td>
+  <td>机体对药物做什么</td>
+  <td>吸收、分布、代谢、消除（ADME）</td>
+</tr>
+<tr>
+  <td>PD</td>
+  <td>pharmacodynamics</td>
+  <td>药物对机体做什么</td>
+  <td>浓度 → 生理应答</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>作者观点</strong>（值得单独标出，因为这是全章的情绪起点）：Senn 说，在 Ⅰ 期和早期 Ⅱ 期工作的统计学家对 PK 理解得不错，还发展了非线性随机效应模型的拟合技术；但<strong>在后期开发阶段工作的统计学家几乎不用它的理论</strong>。他给了一个具体的靶子：第 17 章讲过的、设计理论界用了几十年的标准携带效应模型，「基于对药代动力学与药效动力学的浅显理解便可证明是相当荒谬的」。</p>
+<p>这句话不是修辞。第 17 章我们算过：那个模型假定携带效应只来自前一周期、且四个序列的携带系数满足 $l_{AA}+l_{AB}+l_{BA}+l_{BB}=0$。而从 PK 看，携带效应是<strong>残留浓度</strong>，它按指数衰减、与给药间隔和半衰期之比有关，根本不会整齐地只影响下一个周期。两套语言对不上，是模型错了，不是数据错了。</p>
+<p><strong>教学补充</strong>：这一章在全书的地位比较特殊。它是唯一一章以「我懂得不多」开头的——Senn 原话是「我所能说的只有『但愿我懂得更多』」。他把这一章定位成「提出若干令人感兴趣的统计问题」，而不是 PK 教程。读的时候要接受这个定位：本章不教你建群体 PK 模型，它教你<strong>在别人的 PK 模型送到你桌上时，该问哪几个问题</strong>。</p>
+<h3 id="21-1-2-一室口服模型-四个数">21.1.2 一室口服模型：四个数</h3>
+<p>先建立最小可用的计算框架。一次口服给药后，血药浓度常被写成两个指数之差：</p>
+<div class="formula">$$C(t)=\frac{F D k_a}{V(k_a-k_e)}\left(e^{-k_e t}-e^{-k_a t}\right),\qquad t&gt;0. \tag{21.1'}$$</div>
+<p>四个符号：$F$ 生物利用度、$D$ 剂量、$V$ 表观分布容积、$k_a$ 与 $k_e$ 是吸收与消除速率常数。前面那一坨只影响<strong>尺度</strong>，曲线的<strong>形状</strong>只由 $k_a$、$k_e$ 决定。</p>
+<p>三个可算的量：</p>
+<div class="formula">$$T_{\max}=\frac{\ln(k_a/k_e)}{k_a-k_e},\qquad
+C_{\max}=C(T_{\max}),\qquad
+t_{1/2}=\frac{\ln 2}{k_e}.$$</div>
+<p>第四个量是曲线下面积，它有闭式解，而且闭式解里没有 $k_a$：</p>
+<div class="formula">$$\mathrm{AUC}_{0\to\infty}=\int_0^\infty C(t)\,dt=\frac{F D}{V k_e}=\frac{F D}{CL}.$$</div>
+<p><strong>这一个式子值得停下来看</strong>。把它改写成</p>
+<div class="formula">$$F\times \text{Dose}=\text{Clearance}\times \mathrm{AUC},$$</div>
+<p>就是原书 21.1 节给的那个恒等式。它的意思是：<strong>进入体内的总量 = 清除掉的总量</strong>。左边是「进去多少」，右边是「出来多少」，中间用 AUC 这个可测量的量连接。所以 AUC 不是「曲线下面积」这么个几何概念，它是<strong>暴露量的度量</strong>。</p>
+<p><strong>教学补充</strong>：为什么 $k_a$ 在 AUC 里消失了？因为 AUC 是 $0\to\infty$ 的积分，而吸收是一个瞬态过程——药最终要么进血液要么不进，进多快不影响总量。这也解释了为什么生物等效性研究只比 AUC 和 $C_{\max}$，不比 $T_{\max}$：$T_{\max}$ 对吸收速率敏感，但吸收速率的差异未必有临床意义。</p>
+<p>用一组教学参数算一遍（$k_a=1.5\ \mathrm{h^{-1}}$、$k_e=0.1\ \mathrm{h^{-1}}$、$V=50$ L、$F=0.8$、$D=100$ mg）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>公式</th>
+  <th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$T_{\max}$</td>
+  <td>$\ln(15)/1.4$</td>
+  <td><strong>1.9343 h</strong></td>
+</tr>
+<tr>
+  <td>$C_{\max}$</td>
+  <td>$C(1.9343)$</td>
+  <td><strong>1.3186 mg/L</strong></td>
+</tr>
+<tr>
+  <td>半衰期</td>
+  <td>$\ln 2/0.1$</td>
+  <td><strong>6.9315 h</strong></td>
+</tr>
+<tr>
+  <td>$\mathrm{AUC}$</td>
+  <td>$0.8\times100/(50\times0.1)$</td>
+  <td><strong>16.0000 mg·h/L</strong></td>
+</tr>
+<tr>
+  <td>清除率</td>
+  <td>$Vk_e$</td>
+  <td><strong>5.00 L/h</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>（以上是 <code>code/chapter-21.R</code> 第 1 节的实跑输出。）</p>
+<h3 id="21-1-3-叠加原理与稳态">21.1.3 叠加原理与稳态</h3>
+<p>如果剂量比例性成立（下一节细讲），浓度就与剂量成正比，于是<strong>叠加原理</strong>成立：</p>
+<blockquote>
+<p>多剂量方案在时刻 $t$ 的浓度 = 各单剂若单独给药在 $t$ 时刻的浓度之和。</p>
+</blockquote>
+<p>这条原理把「算稳态」变成「加一串指数」。给药间隔 $\tau$ 下，累积比（稳态 AUC 与单剂 AUC 之比）是几何级数：</p>
+<div class="formula">$$R=\frac{1}{1-e^{-k_e\tau}}.$$</div>
+<p>而达到 90% 稳态所需的剂量数是</p>
+<div class="formula">$$n_{90}=\frac{\ln 10}{k_e\tau}.$$</div>
+<p>注意这两个式子里的 $\tau$ 都<strong>只在分母</strong>：间隔越短，累积越多、达稳态越快。用上面那组参数：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$\tau$ (h)</th>
+  <th>$e^{-k_e\tau}$</th>
+  <th>$R$</th>
+  <th>$n_{90}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>6</td>
+  <td>0.5488</td>
+  <td>2.2164</td>
+  <td>3.84</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>0.4493</td>
+  <td>1.8160</td>
+  <td>2.88</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>0.3012</td>
+  <td><strong>1.4310</strong></td>
+  <td>1.92</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td>0.0907</td>
+  <td>1.0998</td>
+  <td>0.96</td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-21.R</code> 第 1 节。）每 12 小时给药时，稳态 AUC 是单剂的 1.431 倍，不到两剂就到 90% 稳态。</p>
+<h3 id="交互演示-一室口服模型的锯齿与叠加">交互演示：一室口服模型的锯齿与叠加</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 21.1　叠加原理与稳态的锯齿</p>
+    <p class="viz-sub">单剂口服曲线（$k_a=1.5$、$k_e=0.1\ \mathrm{h^{-1}}$），按给药间隔 $\tau$ 反复给药。纵轴已按单剂 $C_{\max}$ 归一，所以稳态峰值直接读作累积倍数。拖动滑块改变 $\tau$。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch21-tau">给药间隔 $\tau$ <output id="ch21-tau-out">12 h</output></label>
+        <input type="range" id="ch21-tau" min="4" max="24" step="1" value="12">
+      </div>
+    </div>
+    <div id="fig-ch21-stack"></div>
+    <div class="viz-readout prose" id="read-ch21-stack"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>实际浓度（叠加后）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>单剂曲线</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>稳态峰 / 谷</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch21-stack");
+    var read = document.getElementById("read-ch21-stack");
+    var tEl = document.getElementById("ch21-tau");
+    var tOut = document.getElementById("ch21-tau-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var KA = 1.5, KE = 0.1, TEND = 96;
+
+    function draw() {
+      var tau = +tEl.value;
+      tOut.textContent = tau + " h";
+      var cm1 = S.cmaxOral(KA, KE);
+
+      var c = new S.Chart(host, {
+        height: 320, xLabel: "给药后时间（小时）", yLabel: "浓度（单剂 Cmax 的倍数）",
+        xDomain: [0, TEND], yDomain: [0, 3.4], xTicks: 8, yTicks: 5,
+        yTickValues: [0, 1, 2, 3],
+        xFormat: function (v) { return String(Math.round(v)); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      c.setScales([0, TEND], [0, 3.4]).axes();
+
+      // 单剂归一化曲线
+      var one = [];
+      for (var k = 0; k <= 400; k++) {
+        var t = (k / 400) * TEND;
+        one.push([t, S.concOralNorm(t, KA, KE)]);
+      }
+      c.line(one, { color: "var(--series-1)", width: 1.4, dash: "5 4", opacity: 0.85 });
+
+      // 叠加
+      var nd = Math.floor(TEND / tau);
+      var pts = [];
+      for (var k2 = 0; k2 <= 2000; k2++) {
+        var t2 = (k2 / 2000) * TEND;
+        var v = S.concStacked(t2, KA, KE, tau, nd + 1) / cm1;
+        pts.push([t2, v]);
+      }
+      c.line(pts, { color: "var(--series-2)", width: 2.2 });
+
+      // 稳态峰谷
+      var R = S.accumRatio(KE, tau);
+      var nst = Math.max(3, Math.ceil(S.dosesToSteady(KE, tau)) + 2);
+      var tA = (nst - 1) * tau, tB = nst * tau;
+      var pk = 0, tr = Infinity, tp = tA;
+      for (var k3 = 0; k3 <= 200; k3++) {
+        var t3 = tA + (k3 / 200) * tau;
+        var v3 = S.concStacked(t3, KA, KE, tau, nst) / cm1;
+        if (v3 > pk) { pk = v3; tp = t3; }
+        if (k3 === 0) tr = v3;
+      }
+      c.hline(pk, { color: "var(--line-strong)", dash: "3 3" });
+      c.hline(tr, { color: "var(--line-strong)", dash: "3 3" });
+
+      var msg = "单剂 $T_{\\max}$ = <b>" + S.tmaxOral(KA, KE).toFixed(2) +
+        " h</b>，半衰期 <b>" + (Math.LN2 / KE).toFixed(2) + " h</b>。";
+      msg += "<br>$\\tau$ = " + tau + " h 时，累积比 $R=1/(1-e^{-k_e\\tau})$ = <b>" +
+        R.toFixed(3) + "</b>；达 90% 稳态要 <b>" + S.dosesToSteady(KE, tau).toFixed(2) + "</b> 剂。";
+      msg += "<br>第 " + nst + " 个间隔内：谷 <b>" + tr.toFixed(3) + "</b>、峰 <b>" + pk.toFixed(3) +
+        "</b>，峰谷比 " + (pk / tr).toFixed(3) + "。";
+      msg += "<br><span style=\"color:var(--ink-3)\">注意峰 " + pk.toFixed(3) +
+        " 与累积比 1.431 不是同一个量：前者是「第 " + nst +
+        " 个间隔内的最高浓度 / 单剂 Cmax」，后者是「稳态 AUC / 单剂 AUC」。两者接近但不等——完全到稳态后峰浓度的累积比是 1.468（略大于 1.431），而且稳态 $T_{\\max}$ 从 1.93 h 前移到 1.68 h，因为吸收项比消除项衰减得快。</span>";
+      if (tau <= 6) {
+        msg += "<br><b>间隔越短，累积越狠</b>：$\\tau$ = " + tau + " h 时稳态浓度是单剂的 " +
+          R.toFixed(2) + " 倍。药还是那个药，剂量还是那个剂量，改的只是间隔。";
+      }
+      if (tau >= 20) {
+        msg += "<br><b>间隔一长，锯齿就深</b>：峰谷比 " + (pk / tr).toFixed(2) +
+          "。这时候只看谷浓度会严重低估暴露，只看峰浓度会严重高估谷时的保护。";
+      }
+      read.innerHTML = msg;
+    }
+
+    tEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：把 $\tau$ 拉到 4 h，锯齿几乎看不见，浓度稳稳堆在单剂峰值的 3 倍左右。拉到 24 h，每一剂都几乎单独起落，累积只有 1.10 倍。<strong>同一个药、同一个剂量，只改间隔，暴露量差三倍。</strong></p>
+<p>这正是 21.1 节说「给药方案是药物的一部分」的算术内容。</p>
+<p><strong>一个容易被忽略的细节</strong>：峰浓度的累积比<strong>不等于</strong> AUC 的累积比。$\tau=12$ h 时 $R_{\mathrm{AUC}}=1.431$，但完全到稳态后的峰浓度比是 <strong>1.468</strong>，而且稳态 $T_{\max}$ 从 1.93 h 前移到 <strong>1.68 h</strong>。原因是叠加的两项衰减速率不同：吸收项 $e^{-k_a t}$ 衰减快，几剂之后对稳态的贡献趋于饱和；消除项 $e^{-k_e t}$ 衰减慢，还会继续累积。于是稳态曲线相对单剂曲线<strong>在早期被抬得更多</strong>，峰点自然左移。</p>
+<p>这意味着：<strong>用 AUC 的累积比去预测峰浓度，会低估约 2.5%。</strong> 临床上做负荷剂量或剂量调整时，这个 2.5% 通常不重要；但在治疗窗很窄的药上，「峰」正是毒性那一端，就值得算准。</p>
+<p>（<code>code/chapter-21.R</code> 之外的独立核对，解析式 $C_{ss}(t)=\frac{e^{-k_e t}}{1-e^{-k_e\tau}}-\frac{e^{-k_a t}}{1-e^{-k_a\tau}}$。）</p>
+<h3 id="21-1-4-emax-hill-模型">21.1.4 Emax / Hill 模型</h3>
+<p>浓度到应答那一步，最常用的模型是 Hill 方程（原书 (21.1)）：</p>
+<div class="formula">$$R=\frac{E_{\max}\,C^{\gamma}}{C^{\gamma}+EC_{50}^{\gamma}}.$$</div>
+<p>三个参数：最大效应 $E_{\max}$、半最大效应浓度 $EC_{50}$、形状参数 $\gamma$。$\gamma=1$ 时退化成最简形式，有些作者只把这个特例叫「$E_{\max}$ 模型」。</p>
+<p>一个必须记住的性质：<strong>$C=EC_{50}$ 处 $R/E_{\max}$ 恒等于 $1/2$，与 $\gamma$ 无关</strong>。$\gamma$ 只改陡度。</p>
+<p>而陡度有一个很实用的读数：达到 90% 最大效应所需的浓度是</p>
+<div class="formula">$$\frac{C_{90}}{EC_{50}}=9^{1/\gamma}.$$</div>
+<p>$\gamma=1$ 时要 9 倍 $EC_{50}$，$\gamma=2$ 时要 3 倍，$\gamma=4$ 时只要 1.73 倍。这就是 21.2.6 说的「规模报酬递减」——$\gamma$ 越大，越早撞到天花板。</p>
+<h3 id="交互演示-hill-方程的形状参数">交互演示：Hill 方程的形状参数</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 21.2　形状参数 $\gamma$ 只改陡度，不改半效应点</p>
+    <p class="viz-sub">横轴是 $\log_{10}(C/EC_{50})$，纵轴是 $R/E_{\max}$。四条曲线的 $\gamma$ 分别是 0.5、1、2、4。拖动滑块看当前 $\gamma$ 的曲线，并读出 $C_{90}/EC_{50}$。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch21-gam">形状参数 $\gamma$ <output id="ch21-gam-out">2.0</output></label>
+        <input type="range" id="ch21-gam" min="0.25" max="4" step="0.05" value="2">
+      </div>
+    </div>
+    <div id="fig-ch21-hill"></div>
+    <div class="viz-readout prose" id="read-ch21-hill"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>当前 $\gamma$</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>$\gamma$ = 0.5 / 1 / 4</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch21-hill");
+    var read = document.getElementById("read-ch21-hill");
+    var gEl = document.getElementById("ch21-gam");
+    var gOut = document.getElementById("ch21-gam-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var XLO = -2, XHI = 1.7;
+
+    function curve(gam) {
+      var pts = [];
+      for (var k = 0; k <= 300; k++) {
+        var lx = XLO + (k / 300) * (XHI - XLO);
+        pts.push([lx, S.hillResp(Math.pow(10, lx), 1, gam)]);
+      }
+      return pts;
+    }
+
+    function draw() {
+      var gam = +gEl.value;
+      gOut.textContent = gam.toFixed(2);
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "log10(C / EC50)", yLabel: "R / Emax",
+        xDomain: [XLO, XHI], yDomain: [0, 1.04], xTicks: 5, yTicks: 5,
+        xTickValues: [-2, -1, 0, 1],
+        yTickValues: [0, 0.25, 0.5, 0.75, 1],
+        xFormat: function (v) { return String(v); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c.setScales([XLO, XHI], [0, 1.04]).axes();
+
+      var refs = [0.5, 1, 4];
+      for (var i = 0; i < refs.length; i++) {
+        c.line(curve(refs[i]), { color: "var(--ink-3)", width: 1.3, dash: "4 3", opacity: 0.7 });
+      }
+      c.line(curve(gam), { color: "var(--series-2)", width: 2.6 });
+      c.hline(0.5, { color: "var(--line-strong)", dash: "3 3" });
+      c.dots([[0, 0.5]], { color: "var(--series-4)", r: 5 });
+      c.label(0.05, 0.5, "恒在 C = EC50", { color: "var(--series-4)", dx: 4, dy: -8 });
+
+      var c90 = S.c90Ratio(gam);
+      var lx90 = Math.log10(c90);
+      if (lx90 <= XHI) {
+        c.dots([[lx90, 0.9]], { color: "var(--series-3)", r: 4.5 });
+        c.label(lx90, 0.9, "C90", { color: "var(--series-3)", dx: 6, dy: 4 });
+      }
+
+      var v25 = S.hillResp(0.25, 1, gam), v4 = S.hillResp(4, 1, gam);
+      var msg = "$\\gamma$ = <b>" + gam.toFixed(2) + "</b>：$C_{90}/EC_{50}=9^{1/\\gamma}$ = <b>" +
+        c90.toFixed(3) + "</b>。";
+      msg += "<br>$C=EC_{50}$ 处永远是 0.500（橙点），与 $\\gamma$ 无关。";
+      msg += "<br>$C/EC_{50}=0.25$ 时 $R/E_{\\max}$ = " + v25.toFixed(3) +
+        "；$C/EC_{50}=4$ 时 = " + v4.toFixed(3) + "。";
+      if (gam < 0.9) {
+        msg += "<br><b>低 $\gamma$ 的曲线很浅</b>：浓度从 1/4 倍升到 4 倍，效应只从 " +
+          v25.toFixed(2) + " 爬到 " + v4.toFixed(2) + "。这类药「加量没什么用」，但也「不容易过量」。";
+      } else if (gam > 2.5) {
+        msg += "<br><b>高 $\gamma$ 的曲线近乎开关</b>：浓度从 1/4 倍升到 4 倍，效应从 " +
+          v25.toFixed(3) + " 跳到 " + v4.toFixed(3) + "。这类药剂量稍一过头就顶到天花板，稍一不足就几乎无效——治疗窗名义上宽，实际上窄。";
+      }
+      read.innerHTML = msg;
+    }
+
+    gEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：滑块从 0.25 拉到 4，曲线绕 $(0,\ 0.5)$ 这个点旋转——<strong>半效应点不动，陡度变</strong>。绿点是 $C_{90}$ 的位置，$\gamma$ 越大它越靠近 $EC_{50}$。</p>
+<p><strong>教学补充</strong>：$\gamma$ 在临床上比 $E_{\max}$ 更要命。$E_{\max}$ 决定「天花板多高」，$\gamma$ 决定「撞天花板多突然」。一个 $\gamma=4$ 的药，剂量从 $0.5\,EC_{50}$ 加到 $2\,EC_{50}$ 就从 6% 效应跳到 94%；同一个 $\gamma=1$ 的药只从 33% 到 67%。<strong>剂量探索试验如果只在低剂量区做，$\gamma=4$ 的药会被严重误判为「无效」。</strong></p>
+<h3 id="21-1-5-一体化-pk-pd-以及图-21-5-的-13-小时">21.1.5 一体化 PK/PD，以及图 21.5 的「13 小时」</h3>
+<p>把「剂量 → 浓度」和「浓度 → 应答」两个模型串起来，就是<strong>一体化 PK/PD 模型</strong>。Senn 的关键观察：</p>
+<blockquote>
+<p>只要该模型是完全因果的（其中不含随机成分），剂量决定浓度，浓度又决定应答，因此剂量决定应答；于是理论上所有必要的参数都可以只通过研究剂量与应答来估计，而把浓度略去。</p>
+</blockquote>
+<p><strong>这是一个「理论上可以、实践上很难」的典型</strong>。图 21.5 就是演示：把 $\gamma=2$ 的 Hill 函数套到几条浓度-时间曲线上，得到几条应答-时间曲线。曲线有两个特征：每条的峰值都在 2.5 h（因为动力学是线性的，$T_{\max}$ 与剂量无关），以及「到 13 小时浓度降到峰值的一半」。</p>
+<p><strong>原书问题记录 #69</strong>：书上接着说「因而半衰期就是 13 小时」。这句话不对。13 h 是<strong>从给药算起</strong>的时间；峰值在 2.5 h，所以「从峰值减半」实际用了 $13-2.5=10.5$ h。而且 10.5 h 也不是末端半衰期：峰点处导数为零，浓度先慢后快地下降，真正的 $t_{1/2}$ 比 10.5 h 更短。</p>
+<p>本讲按「$T_{\max}=2.5$ 且 $C(13)/C(2.5)=0.5$」反解一室模型，得 $k_a=1.1966$、$k_e=0.0719\ \mathrm{h^{-1}}$，末端半衰期 $9.64$ h。也就是说：<strong>「13 h」这个数本身是自洽的，错的是给它贴的标签</strong>。</p>
+<p>（<code>code/chapter-21.R</code> 第 3 节，拟合残差平方和 $1.8\times10^{-12}$。）</p>
+<p><strong>为什么这个细节值得记</strong>：半衰期决定给药间隔。把 13 h 当成半衰期，会推出「每日两次」；按 9.6 h 算，每日两次也还行，但每日一次就会让谷浓度掉到峰值的 18% 以下。差 3.4 小时看着不多，在「谷时是否还有保护」这个问题上足以改变结论。</p>
+<h3 id="21-1-6-二分类应答">21.1.6 二分类应答</h3>
+<p>如果结局不是连续变量而是「有 / 无」，$E_{\max}$ 模型不能直接套——它的输出是连续量，不是 0/1。做法是先假定<strong>受影响的是一给定结果的概率</strong>，再把这个概率变换到合适的尺度（例如 logit），然后假定变换后的量服从 $E_{\max}$ 型应答：</p>
+<div class="formula">$$\operatorname{logit} p(C)=\frac{E_{\max}C^{\gamma}}{C^{\gamma}+EC_{50}^{\gamma}}.$$</div>
+<p><strong>教学补充</strong>：这一步看着像技术细节，其实决定了模型的可解释性。在 logit 尺度上做 Hill 拟合，$EC_{50}$ 仍然是「概率达到基线到最大值一半处」的浓度，但「一半」是相对<strong>logit 尺度</strong>的中点半，不是概率的中点。$\gamma$ 也不再是陡度，而是「logit 陡度」——概率尺度上看起来会陡得多。报告时要说清是在哪个尺度上。</p>
+<hr />
+<h2 id="21-2-议题">21.2 议题</h2>
+<h3 id="21-2-1-非线性模型-六条困难">21.2.1 非线性模型：六条困难</h3>
+<p>这一节是全章的「技术底座」。Senn 先给出普通线性回归的一般形式（原书 (21.2)）：</p>
+<div class="formula">$$Y=\beta_0+\beta_1X_1+\cdots+\beta_kX_k+\varepsilon,$$</div>
+<p>然后指出：很多看起来不同的模型，取个变换就能化成这个形式。例如 $Y=AX^{\beta}\varepsilon$（$\varepsilon$ 对数正态）取对数后是 $\log Y=\log A+\beta\log X+\log\varepsilon$，就是线性模型。这类模型叫<strong>对参数线性</strong>。</p>
+<p>但正弦波模型 $Y=\sin(X/\gamma)+\varepsilon$ <strong>对参数不线性</strong>（除非 $\gamma$ 已知）。而 PK/PD 里大多数模型都属于这一类：口服制剂的浓度模型、$E_{\max}$ 模型，都不是对参数线性的。</p>
+<p>六条困难，逐条说：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>困难</th>
+  <th>一句话</th>
+  <th>在本章哪里出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(i)</td>
+  <td>拟合</td>
+  <td>比线性模型难，可能要好的初值</td>
+  <td>21.2.9 的 ML 拟合</td>
+</tr>
+<tr>
+  <td>(ii)</td>
+  <td>可识别性</td>
+  <td>可能估不出全部参数，且难以预先察觉</td>
+  <td>21.2.2 的 $\alpha,\beta$ 共线</td>
+</tr>
+<tr>
+  <td>(iii)</td>
+  <td>解释</td>
+  <td>去掉一个参数，别的参数值会变，模型之间不好比</td>
+  <td>案例的模型 C</td>
+</tr>
+<tr>
+  <td>(iv)</td>
+  <td>随机效应不「可加」</td>
+  <td>$\mathbb{E}[f(\theta)]\neq f(\mathbb{E}[\theta])$</td>
+  <td>21.2.4、21.2.5</td>
+</tr>
+<tr>
+  <td>(v)</td>
+  <td>外推</td>
+  <td>对给定患者的结果较难推广</td>
+  <td>21.2.7</td>
+</tr>
+<tr>
+  <td>(vi)</td>
+  <td>设计</td>
+  <td>最优设计依赖未知参数</td>
+  <td>21.2.2 的剂量选择</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 (iv) 条是本章最常被忽略的一条</strong>，值得单独说。线性模型里，给每个患者一个随机截距，总体平均就是「平均截距 + 固定斜率」——随机效应和固定效应能加。非线性模型不行：如果每个人的 $EC_{50}$ 不同，<strong>平均应答不等于「用平均 $EC_{50}$ 算出的应答」</strong>。这就是第 20 章演示 20.1 讲的那件事，在这里以「模型不可加」的形式又出现一次。</p>
+<p>第 (vi) 条可以用一个式子说清。线性模型里，</p>
+<div class="formula">$$\operatorname{var}(\hat{\boldsymbol\beta})=\sigma^2(\mathbf X'\mathbf X)^{-1},$$</div>
+<p>$\sigma^2$ 不依赖设计，所以方差只由设计矩阵 $\mathbf X$ 决定——<strong>最优设计可以在做试验之前定下来</strong>。非线性模型里，参数估计的方差依赖参数本身，所以「最优设计」需要先知道参数。这就是所谓的<strong>序贯设计</strong>：先做一小批，估个粗值，再定下一批的取点。</p>
+<p><strong>作者观点</strong>：Senn 在段末加了一句平衡的话——「其中一些问题源于潜在过程的复杂性，而非非线性模型本身」。他用多项式模型作例子：用多项式替代「正确的」非线性模型，(i) 会变容易，(v) 会变糟。这句话的分量在于：<strong>换模型不是免费的</strong>，你只是在六条困难之间重新分配负担。</p>
+<p><strong>原书问题记录 #70</strong>：这句话在 PDF 里印成「will make it easier to deal with problem (21.1) above but will make problem (21.5) worse」。这里的 (21.1) 与 (21.5) 是 (i) 与 (v) 的排版损坏——原书那六条困难编号是 (i)–(vi)，而 (21.1) 是 Hill 方程、(21.5) 是正弦波模型，两处都对不上。按文意只能是 (i) 与 (v)：多项式让拟合变容易、让外推变糟。</p>
+<h3 id="21-2-2-剂量比例性">21.2.2 剂量比例性</h3>
+<p><strong>定义</strong>：若 $F$ 与 $CL$ 都不随剂量变，则 AUC 与剂量成正比，称该药具有<strong>剂量比例性</strong>（dose proportionality）。这时叠加原理成立，改剂量、改方案都容易预测。</p>
+<p>标准做法是多周期交叉：若干健康志愿者，每人接受每个受试剂量，比 AUC。</p>
+<p><strong>三种检验口径</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>口径</th>
+  <th>做法</th>
+  <th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>过原点 + 二次项</td>
+  <td>拟合 $\mathrm{AUC}=aD+bD^2$，检验 $b=0$</td>
+  <td>需要至少三个剂量</td>
+</tr>
+<tr>
+  <td>截距冗余</td>
+  <td>拟合 $\mathrm{AUC}=c+aD$，检验 $c=0$</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>幂模型</td>
+  <td>拟合 $\log\mathrm{AUC}=\alpha+\beta\log D$，检验 $\beta=1$</td>
+  <td>最常用，与生物等效性同构</td>
+</tr>
+</tbody>
+</table></div>
+<p>Senn 说前两种「在只有两个剂量时是等价的」。本讲验证了这一点：</p>
+<pre><code class="language-r"># 教学数据：剂量 10 与 50，各 4 次重复
+# 过原点二次项 F = 0.02385162，p = 0.8823
+# 截距冗余   F = 0.02385162，p = 0.8823
+# 两个拟合值之差的最大绝对值 = 1.4e-14
+</code></pre>
+<p><strong>为什么恒等</strong>：两个剂量时，数据只有两个 $x$ 水平。任何一条过原点的二次曲线 $y=ax+bx^2$，在两个点上等价于一条过原点的直线加一个「两点插值」的自由度——而这个自由度恰好就是「截距」那一个。所以两个检验都在检验同一个一维的偏离方向。</p>
+<p><strong>教学补充</strong>：这不是巧合，是「两个点确定一条直线」的代数后果。三个剂量时两者就分开了：过原点二次项检验的是「曲线弯不弯」，截距检验的是「在 $D=0$ 处偏不偏」。<strong>两个剂量时你根本分不清这两件事</strong>，所以 Senn 说「至少研究三个剂量似乎是明智的」。</p>
+<h4 id="21-10-与-最低剂量该多低">(21.10) 与「最低剂量该多低」</h4>
+<p>幂模型的对数形式用 OLS 拟合，斜率估计的方差是</p>
+<div class="formula">$$\operatorname{var}(\hat\beta)=\frac{\sigma^2}{\sum_i (X_i-\bar X)^2},\qquad X_i=\log D_i. \tag{21.10}$$</div>
+<p>对固定的观测数，分母在「把观测均分到相距尽可能远的两个 $X$ 上」时最大。所以<strong>两剂量设计是最优的</strong>，而且应该取在关注范围的两端。上限不难定：接近最大耐受剂量。下限呢？</p>
+<p>Senn 说「这似乎颇为令人困惑」。字面上，下限越低越好（分母里有 $(\log D_{\max}-\log D_{\min})^2$），但不能为零（对数发散）。他给出的实际理由是：<strong>很低的剂量会让血药浓度低于检测限</strong>，于是 $\log\mathrm{AUC}$ 的方差在低剂量端更大——正确的模型根本不是 OLS 假设的那个。</p>
+<p>本讲把这个论证算成了数：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设定</th>
+  <th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\operatorname{var}(\log\mathrm{AUC})=\sigma^2[1+(5/D)^2]$，$\sigma=0.3$，$D_3=100$ mg</td>
+  <td>最优 $D_1=3.98$ mg</td>
+</tr>
+<tr>
+  <td>无 LOQ 效应（方差恒定）</td>
+  <td>最优 $D_1\to 0$</td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-21.R</code> 第 4.3 节，$D_1$ 在 $[0.5,50]$ 上按对数网格扫 4000 点。）</p>
+<p><strong>读法</strong>：是 LOQ 把「越低越好」扭成一个<strong>内点最优</strong>。而且这个最优点不在数据里，它取决于 $\sigma$ 与 LOQ 的相对大小——也就是说，它取决于你用的检测方法。</p>
+<h4 id="三剂量的代价">三剂量的代价</h4>
+<p>Senn 说「至少三个剂量」是明智的，但没说代价。代价可以精确算：</p>
+<ul>
+<li>两剂量、$n$ 个观测均分、对数间隔 $h$：$\sum(X_i-\bar X)^2 = n h^2$</li>
+<li>三剂量、$n$ 个观测均分、相邻对数间隔 $h$：$\sum(X_i-\bar X)^2 = \tfrac{2}{3}nh^2$</li>
+</ul>
+<div class="formula">$$\frac{\operatorname{var}(\hat\beta)_{\text{三}}}{\operatorname{var}(\hat\beta)_{\text{两}}}=\frac{n h^2}{\tfrac{2}{3}nh^2}=\frac{3}{2}.$$</div>
+<p>（<code>code/chapter-21.R</code> 第 4.2 节数值核对：$h=\ln 2$、$n=12$ 时两个分母分别是 5.7654 与 3.8436，方差比 1.5000。）</p>
+<p><strong>同样的总观测数，三个等距剂量让 $\hat\beta$ 的方差变成 1.5 倍。</strong> 要补回来，样本量也得乘 1.5。这就是「至少三个剂量」的价格标签。</p>
+<p><strong>作者观点</strong>：Senn 在段末提了最后一点——只检验 $\beta=1$ 是不够的，应该像生物等效性那样，证明 $\beta$ <strong>足够接近</strong> 1（置信区间落在某个范围内）。这条与第 15 章的 TOST 完全同构，下一章会展开。</p>
+<h3 id="交互演示-三剂量设计的方差与-loq-造成的内点最优">交互演示：三剂量设计的方差与 LOQ 造成的内点最优</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 21.3　最低剂量为什么不是「越低越好」</p>
+    <p class="viz-sub">三剂量 $D_1$、$\sqrt{D_1D_3}$、$D_3$，$D_3=100$ mg 固定。蓝线是 $\operatorname{var}(\hat\beta)$（$\operatorname{var}(\log\mathrm{AUC})=\sigma^2[1+(5/D)^2]$），灰虚线是无 LOQ 效应时的情形。橙点是最优 $D_1$。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch21-d1">最低剂量 $D_1$ <output id="ch21-d1-out">4.0 mg</output></label>
+        <input type="range" id="ch21-d1" min="1" max="50" step="0.5" value="4">
+      </div>
+    </div>
+    <div id="fig-ch21-dp"></div>
+    <div class="viz-readout prose" id="read-ch21-dp"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>含 LOQ 效应</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>方差恒定（无 LOQ）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>最优 $D_1$</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch21-dp");
+    var read = document.getElementById("read-ch21-dp");
+    var dEl = document.getElementById("ch21-d1");
+    var dOut = document.getElementById("ch21-d1-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var SIG = 0.3, DREF = 5, D3 = 100;
+
+    // 最优 D1：在 [1,50] 上扫 4000 点（与 R 脚本的 3.98 mg 对齐）
+    var bestD1 = 1, bestV = Infinity;
+    for (var i = 0; i <= 4000; i++) {
+      var d = 1 + (i / 4000) * 49;
+      var v = S.dosePropVar(d, D3, SIG, DREF);
+      if (v < bestV) { bestV = v; bestD1 = d; }
+    }
+
+    function draw() {
+      var d1 = +dEl.value;
+      dOut.textContent = d1.toFixed(1) + " mg";
+      var vnow = S.dosePropVar(d1, D3, SIG, DREF);
+
+      // y 上限按最差点定，避免曲线冲出画布
+      var ymax = S.dosePropVar(50, D3, SIG, DREF) * 1.08;
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "最低剂量 D1（mg）", yLabel: "Var(beta_hat)",
+        xDomain: [1, 50], yDomain: [0, ymax], xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(3); }
+      });
+      c.setScales([1, 50], [0, ymax]).axes();
+
+      // 无 LOQ：Var(log AUC) = sigma^2 恒定
+      var flat = [];
+      for (var k = 0; k <= 200; k++) {
+        var d2 = 1 + (k / 200) * 49;
+        var ds = [d2, Math.sqrt(d2 * D3), D3];
+        var xs = [Math.log(ds[0]), Math.log(ds[1]), Math.log(ds[2])];
+        var xb = (xs[0] + xs[1] + xs[2]) / 3, den = 0;
+        for (var j = 0; j < 3; j++) den += (xs[j] - xb) * (xs[j] - xb);
+        flat.push([d2, SIG * SIG / den]);
+      }
+      c.line(flat, { color: "var(--line-strong)", width: 1.5, dash: "5 4" });
+
+      // 含 LOQ
+      var curve = [];
+      for (var k2 = 0; k2 <= 200; k2++) {
+        var d3 = 1 + (k2 / 200) * 49;
+        curve.push([d3, S.dosePropVar(d3, D3, SIG, DREF)]);
+      }
+      c.line(curve, { color: "var(--series-1)", width: 2.4 });
+
+      c.dots([[bestD1, bestV]], { color: "var(--series-2)", r: 5.5 });
+      c.dots([[d1, vnow]], { color: "var(--series-4)", r: 5 });
+      c.vline(d1, { color: "var(--series-4)", dash: "3 3" });
+
+      var ratio = vnow / bestV;
+      var msg = "$D_1$ = <b>" + d1.toFixed(1) + " mg</b> 时三个剂量是 " +
+        d1.toFixed(1) + " / " + Math.sqrt(d1 * D3).toFixed(1) + " / " + D3.toFixed(0) +
+        " mg，$\\operatorname{var}(\\hat\\beta)$ = <b>" + vnow.toFixed(4) + "</b>。";
+      msg += "<br>最优点在 $D_1$ = <b>" + bestD1.toFixed(1) + " mg</b>（方差 " +
+        bestV.toFixed(4) + "）。当前是最优的 <b>" + ratio.toFixed(2) + " 倍</b>。";
+      if (d1 < 2.5) {
+        msg += "<br><b>再往下走就变糟了</b>：$D_1$ 太小，$\\log\\mathrm{AUC}$ 的方差被 LOQ 抬高，多出来的那点杠杆抵不过噪声。";
+      }
+      if (d1 > 30) {
+        msg += "<br><b>三剂量挤在一起</b>：$\\log$ 尺度上跨度太小，分母 $\\sum(X-\\bar X)^2$ 塌了，方差飙升。";
+      }
+      read.innerHTML = msg;
+    }
+
+    dEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：蓝线在 $D_1\approx4$ mg 处有个最低点，再往左反而上升。灰虚线（方差恒定）一路往下——那才是 (21.10) 的字面结论。<strong>两条线分岔的地方，就是 LOQ 开始说话的地方。</strong></p>
+<p>把 $D_1$ 拉到 50，三个剂量挤成 50/70.7/100，方差飙到最优点的 10 倍以上。这是另一种失败：不是 LOQ，是<strong>设计点太挤</strong>。</p>
+<h3 id="21-2-3-为-pd-建模界定效应">21.2.3 为 PD 建模界定效应</h3>
+<p>这一节把全书的老话题（第 3、7 章）搬到 PK/PD 的语境里，但加了一个新角度。</p>
+<p><strong>纯 PK 的目的不受「基线」困扰</strong>，理由很干净：</p>
+<blockquote>
+<p>相关的血药浓度测量是绝对的。我们所检测到的分子只能来自治疗。因此基线测量为零，且完全无关紧要。</p>
+</blockquote>
+<p>但<strong>PD 建模就不行</strong>。患者在不接受治疗时也有血压；要建模的是<strong>对血压的效应</strong>，不是血压本身。</p>
+<p>三种处理方式，各有各的问题：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>优点</th>
+  <th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>效应 = 相对基线的差值</td>
+  <td>简单</td>
+  <td>测量误差会产生「不可能的效应」（血压「升高」）；安慰剂效应强时会完全误判</td>
+</tr>
+<tr>
+  <td>安慰剂校正（逐时间点减安慰剂组均值）</td>
+  <td>去掉安慰剂效应</td>
+  <td>平行组里只能得到组均值，<strong>估不出精密度</strong></td>
+</tr>
+<tr>
+  <td>显式建模安慰剂效应随时间的变化</td>
+  <td>保留个体信息</td>
+  <td>需要假定安慰剂效应的时间形状</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三种在数学上是（原书 (21.11)）：</p>
+<div class="formula">$$Y_{i,t}=\mu_t+\frac{E_{\max}C_{i,t}}{C_{i,t}+EC_{50}}+\varepsilon_{i,t},$$</div>
+<p>其中 $\mu_t$ 是「所有患者共有的时间趋势」。安慰剂组的 $C\equiv0$，第二项消失，于是 $\hat\mu_t$ 就是安慰剂组的均值——<strong>用安慰剂组校正其他组，在这个模型里是自动完成的，不需要手工减</strong>。</p>
+<p><strong>教学补充</strong>：这三行的排序不是随意的，它对应第 7 章「变化分值 vs 协方差分析」的同一件事。第二种做法（逐时间点减安慰剂组均值）之所以「估不出精密度」，正是因为它把每组的 $n$ 个观测压成了一个均值，个体间的变异被丢掉了——与「只报组均值的变化分值」是同一种信息损失。</p>
+<h3 id="21-2-4-随机效应模型与重复测量">21.2.4 随机效应模型与重复测量</h3>
+<p>这是全章技术含量最高、也最值得反复读的一节。</p>
+<p><strong>设定</strong>（Ezzet &amp; Spiegelhalter 1993）：4 个周期、4 个剂量（10、50、100、200 mg）、16 名受试者，共 $16\times4=64$ 个观测。忽略周期效应与携带效应——后者的理由是「既然测的是血清浓度，就完全可以确证并未发生携带效应」，这本身是第 17 章那个批评的正面应用。</p>
+<p>于是问题只剩：怎么建模<strong>受试者效应</strong>与<strong>剂量效应</strong>。表 21.1 给了五个模型（本讲补上 F）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>类型</th>
+  <th>参数</th>
+  <th>模型 df</th>
+  <th>残差 df</th>
+  <th>总计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>固定</td>
+  <td>$\alpha,\ \beta$</td>
+  <td>2</td>
+  <td>62</td>
+  <td>64</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>固定</td>
+  <td>$\alpha_i,\ \beta$</td>
+  <td>17</td>
+  <td>47</td>
+  <td>64</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>固定</td>
+  <td>$\alpha_i,\ \beta,\ \gamma,\ \delta$</td>
+  <td>19</td>
+  <td>45</td>
+  <td>64</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>固定</td>
+  <td>$\alpha_i,\ \beta_i$</td>
+  <td>32</td>
+  <td>32</td>
+  <td>64</td>
+</tr>
+<tr>
+  <td>E</td>
+  <td>汇总</td>
+  <td>$\beta$（逐人先估）</td>
+  <td>1</td>
+  <td>15</td>
+  <td>16</td>
+</tr>
+<tr>
+  <td>F</td>
+  <td>随机</td>
+  <td>第一层 $\alpha_i,\beta_i$；第二层 $\mu_\alpha,\mu_\beta,\sigma^2_\alpha,\sigma^2_\beta,\sigma_{\alpha\beta}$</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>（A–E 的数字与书上表 21.1 逐位一致；F 在书上表里是 NA，因为随机效应模型的「自由度」不是这个意义上的计数。）</p>
+<p><strong>读法</strong>：</p>
+<ul>
+<li><strong>A</strong> 把 64 个观测当 64 个独立个体。它「实际上是一种本适用于如下试验的分析：该试验将 64 名受试者随机分到四个不同剂量」。</li>
+<li><strong>B</strong> 承认每人测了四次，给每人一个截距，但假定斜率相同。</li>
+<li><strong>C</strong> 在 B 上再加二次、三次项，等价于把四个剂量当四种治疗的标准交叉分析（15 个受试者 df + 3 个治疗 df + 1 个总平均 = 19）。</li>
+<li><strong>D</strong> 给每人一个斜率。<strong>它的残差 df 之所以还剩 32，唯一原因是研究了四个剂量而不是两个</strong>：两个剂量时 $16\times2=32$ 个观测，$\alpha_i+\beta_i$ 也是 32 个参数，残差 df 恰好为零。</li>
+<li><strong>E</strong> 逐人拟合四个点得到 16 个 $\hat\beta_i$，再做单样本 $t$。16 个估计<strong>互相独立</strong>，「测量之间相关」这个麻烦被绕开了。</li>
+</ul>
+<p><strong>Senn 点出的「令人不安的特征」</strong>：A–D 的残差自由度（62、47、45、32）<strong>全都大于受试者人数 16</strong>。这意味着残差之间不是同等关系——有些来自同一人，有些来自不同人。任何基于「残差同分布」的推断都站不住。</p>
+<p><strong>原书问题记录 #67</strong>：正文说标准交叉分析「剩下 47 个误差自由度，等价于模型 C」。按 15 + 3 + 1 = 19 个模型 df，$64-19=45$。表 21.1 给模型 C 的残差 df 正是 45；47 是<strong>模型 B</strong> 的数字。表内部自洽，正文的 47 是笔误。</p>
+<h4 id="模型-d-与-e-的分工">模型 D 与 E 的分工</h4>
+<p>Senn 的比较很精炼，值得逐句读：</p>
+<ul>
+<li>估<strong>总体</strong> $\beta$：E 简单——16 个独立估计取平均就是最有效的。D 则「似乎无话可说」，因为模型里根本没有 $\beta$ 这个参数；硬取 $\bar\beta_i$ 也「不清楚该作何解释」。</li>
+<li>估<strong>个体</strong> $\beta_i$：D 简单——只有本人的数据能直接说话。E 则遇到一个谜：<strong>如果各人的 $\hat\beta_i$ 不同，你不知道是为什么</strong>。可能只是个体内误差（那么总体均值对每个人都最好），也可能是每人真有不同斜率（那么个体估计最好）。</li>
+</ul>
+<blockquote>
+<p>真相很可能介于这两个极端之间，而这正是随机效应模型 F 有用武之地。</p>
+</blockquote>
+<p>F 把两层<strong>同时</strong>处理：第一层是个体参数，第二层是它们来自的正态总体。E 是「分两阶段」，F 是「一次拟合」——概念上同源，操作上不同。</p>
+<h4 id="本讲的复算-模型-a-f-的标准误">本讲的复算：模型 A–F 的标准误</h4>
+<p>用教学数据（16 人、4 剂量，按 4×4 拉丁方安排周期——<strong>拉丁方是本讲的安排，原书只说「4 周期、4 剂量、16 名受试者」，未说明设计</strong>；真值 $\beta=1.15$、$\tau_\beta=0.12$、$\sigma=0.25$）拟合六个模型：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>$\hat\beta$</th>
+  <th>SE</th>
+  <th>95% CI</th>
+  <th>残差 df</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>1.0941</td>
+  <td>0.0631</td>
+  <td>[0.968, 1.220]</td>
+  <td>62</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>1.0941</td>
+  <td>0.0290</td>
+  <td>[1.036, 1.152]</td>
+  <td>47</td>
+</tr>
+<tr>
+  <td>C（中心化）</td>
+  <td>0.9923</td>
+  <td>0.1625</td>
+  <td>[0.665, 1.320]</td>
+  <td>45</td>
+</tr>
+<tr>
+  <td>E</td>
+  <td>1.0941</td>
+  <td>0.0380</td>
+  <td>[1.013, 1.175]</td>
+  <td>15</td>
+</tr>
+<tr>
+  <td>F（lme4，REML）</td>
+  <td>1.0941</td>
+  <td>0.0380</td>
+  <td>[1.020, 1.168]</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-21.R</code> 第 10 节。模型 D 没有单一的 $\hat\beta$，见下。）</p>
+<p><strong>SE 的次序是 A（0.0631）&gt; E（0.0380）&gt; B（0.0290），两头都错</strong>：</p>
+<ul>
+<li>A 把受试者之间的差异全落进残差，残差方差被抬高，SE 偏大——「保守」，但保守不等于正确。</li>
+<li>B 给了每人一个截距却假定斜率相同，<strong>真实的个体斜率变异没进 SE</strong>，于是偏小——这会直接导致 Ⅰ 类错误膨胀。</li>
+</ul>
+<p>2000 次模拟把这件事量化了：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>$\hat\beta$ 均值</th>
+  <th>经验 SD</th>
+  <th>平均报告 SE</th>
+  <th>报告/经验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>1.1514</td>
+  <td>0.0412</td>
+  <td>0.0756</td>
+  <td><strong>1.832</strong></td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>1.1514</td>
+  <td>0.0412</td>
+  <td>0.0326</td>
+  <td><strong>0.790</strong></td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>1.1446</td>
+  <td>0.1589</td>
+  <td>0.1834</td>
+  <td>1.154</td>
+</tr>
+<tr>
+  <td>E</td>
+  <td>1.1514</td>
+  <td>0.0412</td>
+  <td>0.0403</td>
+  <td><strong>0.979</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>只有 E 的报告 SE 是对的</strong>。A 高估 83%，B 低估 21%。而 A 与 B 的点估计都是无偏的——<strong>问题全在标准误</strong>。</p>
+<h4 id="模型-c-的另一课-中心化">模型 C 的另一课：中心化</h4>
+<p>模型 C 里如果不中心化 $\log(\text{dose})$，<code>logdose</code> 的系数是 <strong>3.360</strong>（SE 3.272）。这个数不是 $\beta$：它代表 $\log(\text{dose})=0$（即 1 mg）处的斜率，而数据最左端是 10 mg——<strong>离它还有 10 倍距离，纯属外推</strong>。中心化之后系数回到 0.9923，才是「平均剂量处的斜率」。</p>
+<p>这正是 21.2.1 困难 (iii) 的具体形态：加进高阶项后，低阶项的系数<strong>不再是同一个东西</strong>，两个模型的参数无法直接比较。同样的现象在 logistic 回归里也有（加入一个强预测因子会让其他系数大幅移动，即便整体拟合几乎没变）。</p>
+<h4 id="senn-的判断">Senn 的判断</h4>
+<p><strong>作者观点</strong>，三句都要原样记住：</p>
+<ol>
+<li>「在这一特定应用中，模型 E 的汇总测量方法运作得非常好……易于应用和解释，而且检验效能很高。」</li>
+<li>「B 型和 C 型的固定效应模型对扰动项作了很强的假定，有时可能会非常误导人。」</li>
+<li>「模型 D 则几乎没有实用价值。」</li>
+</ol>
+<p><strong>但他没有全盘否定固定效应</strong>。他给了一个反例：如果<strong>单个受试者</strong>在多个剂量上被研究，那就可以当标准回归问题处理，直接检验 $\beta=1$。「如果我们能表明这一假设对该受试者不成立，那么它一般就不成立」——<strong>一个反例就够推翻一个普遍命题</strong>。这是第 20 章 20.2.9 那个伦理论证的同一种逻辑。</p>
+<h4 id="什么时候随机效应是唯一选择">什么时候随机效应是唯一选择</h4>
+<p>Senn 举了一个很有临床味的例子：你根据一项大研究定出「最优剂量」，给新患者用了，测得浓度偏低，想加量。但固定效应模型能告诉你的只是「更高剂量下患者的<strong>平均</strong>浓度」——这个平均值当然高于目标，可你当初就是因为怕太高才从低剂量开始的。于是「我们无法利用来自整个试验的信息，而所能利用的只是基于该患者测量值的某种猜测」。</p>
+<p><strong>正确的做法</strong>是把全局信息与局部信息按各自的不确定性加权——这正是随机效应模型（也叫贝叶斯预测）。Senn 说这与第 18 章 n-of-1 的论证「实质上是同一点」。</p>
+<p><strong>教学补充</strong>：用公式写出来就是收缩：</p>
+<div class="formula">$$\hat\beta_i^{*}=w\hat\beta_i+(1-w)\hat\mu_\beta,\qquad w=\frac{\tau_\beta^2}{\tau_\beta^2+\sigma^2/S_i},$$</div>
+<p>其中 $S_i$ 是第 $i$ 个人的 $\sum(X-\bar X)^2$。案例里 $\tau^2=0.01039$、$\sigma^2=0.0625$、$S_i=4.9373$，于是 $w=0.4509$——<strong>个体估计与总体均值各占一半</strong>。第 1 位受试者的个体 OLS 是 1.1559，收缩后 1.1219。</p>
+<h3 id="交互演示-三种模型的标准误何时失真">交互演示：三种模型的标准误何时失真</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 21.4　固定效应模型的 SE 错在哪一边</p>
+    <p class="viz-sub">纵轴是「平均报告 SE / $\hat\beta$ 的经验 SD」，横轴是个体斜率的真实 SD $\tau_\beta$。比值等于 1 才正确。数据来自 400 次模拟（每档），设计同案例。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch21-tau2">个体斜率 SD $\tau_\beta$ <output id="ch21-tau2-out">0.12</output></label>
+        <input type="range" id="ch21-tau2" min="0" max="0.45" step="0.01" value="0.12">
+      </div>
+    </div>
+    <div id="fig-ch21-se"></div>
+    <div class="viz-readout prose" id="read-ch21-se"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>模型 A（合并全部）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>模型 B（个体截距）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>模型 E（汇总测量）</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>正确值 1</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch21-se");
+    var read = document.getElementById("read-ch21-se");
+    var tEl = document.getElementById("ch21-tau2");
+    var tOut = document.getElementById("ch21-tau2-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var tau = +tEl.value;
+      tOut.textContent = tau.toFixed(2);
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "个体斜率 SD（tau_beta）", yLabel: "报告 SE / 经验 SD",
+        xDomain: [0, 0.45], yDomain: [0.4, 2.0], xTicks: 6, yTicks: 5,
+        yTickValues: [0.5, 0.75, 1, 1.25, 1.5, 1.75],
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c.setScales([0, 0.45], [0.4, 2.0]).axes();
+
+      var keys = [["A", "var(--series-1)"], ["B", "var(--series-3)"], ["E", "var(--series-2)"]];
+      for (var i = 0; i < keys.length; i++) {
+        var pts = [];
+        for (var k = 0; k <= 90; k++) {
+          var tv = (k / 90) * 0.45;
+          pts.push([tv, S.seRatioAt(tv)[keys[i][0]]]);
+        }
+        c.line(pts, { color: keys[i][1], width: 2.2 });
+      }
+      c.hline(1, { color: "var(--line-strong)", dash: "4 4" });
+      c.vline(tau, { color: "var(--series-4)", dash: "3 3" });
+
+      var r = S.seRatioAt(tau);
+      c.dots([[tau, r.A]], { color: "var(--series-1)", r: 5 });
+      c.dots([[tau, r.B]], { color: "var(--series-3)", r: 5 });
+      c.dots([[tau, r.E]], { color: "var(--series-2)", r: 5 });
+
+      var msg = "$\\tau_\\beta$ = <b>" + tau.toFixed(2) + "</b> 时：A 的比值 <b>" +
+        r.A.toFixed(2) + "</b>，B 的 <b>" + r.B.toFixed(2) + "</b>，E 的 <b>" +
+        r.E.toFixed(2) + "</b>。";
+      if (r.B < 0.85) {
+        msg += "<br><b>B 已经明显偏激进</b>：它假定斜率人人相同，真实的个体斜率变异没进 SE。按它报的 95% 区间做检验，实际覆盖率远低于 95%。";
+      }
+      msg += "<br>A 的比值几乎不随 $\\tau_\\beta$ 变——它压根不认「同一个人测四次」，把受试者之间的截距与斜率差异全算进残差，残差方差被高估约 <b>7.4 倍</b>（0.463 对真值 0.0625）。";
+      msg += "<br>E 始终贴着 1：逐人拟合再取平均，个体斜率变异被如实算了进去。";
+      read.innerHTML = msg;
+    }
+
+    tEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：橙线（E）全程贴着 1。绿线（B）随着 $\tau_\beta$ 增大一路往下掉到 0.6——<strong>个体的斜率变异越大，B 越危险</strong>。蓝线（A）一直在 1.8 上下，与 $\tau_\beta$ 几乎无关：它的错来自「不认重复测量」，与斜率变异无关。</p>
+<p>把 $\tau_\beta$ 拉到 0，B 和 E 都回到 1，只有 A 还是 1.88。<strong>这是三种完全不同的错，不能笼统说「固定效应模型不行」</strong>。</p>
+<p><strong>一个必须算清的地方</strong>：A 的残差方差被高估 <strong>7.4 倍</strong>（$0.463$ 对真值 $0.0625$），可它的 SE 只偏大 <strong>1.8 倍</strong>，不是 $\sqrt{7.4}=2.7$ 倍。为什么？</p>
+<p>因为比值 $\text{SE}/\text{经验 SD}$ 里，分子和分母<strong>都</strong>受同一个设定影响：</p>
+<ul>
+<li>分子 $\sigma_A/\sqrt{S_{xx}}$，其中 $\sigma_A^2\approx\sigma^2+\sigma_a^2+\tau_\beta^2E[x^2]=0.474$，算出 $0.0757$；</li>
+<li>分母是 $\hat\beta_A$ 的经验 SD，它本身就含有真实的斜率变异：$\sqrt{\sigma^2/S_{xx}+\tau_\beta^2/16}=\sqrt{0.0281^2+0.0300^2}=0.0411$。</li>
+</ul>
+<p>两者之比 $0.0757/0.0411=1.84$。<strong>如果把分母换成「纯噪声下的 SD」$0.0281$，比值就是 $2.7$ 了</strong>——但那不是 A 犯的错，A 的估计本来就该随真实斜率变异而波动。所以 1.8 才是「A 报的 SE 相对于它自己估计量的真实波动」的正确度量。</p>
+<h3 id="21-2-5-群体设计与模型">21.2.5 群体设计与模型</h3>
+<p>经典的 PK 试验在健康志愿者身上做、采样密集、时点预先定好，数据质量高，容易逐人估参数，于是汇总测量法好用。<strong>问题是患者与健康人在吸收、分布、尤其消除上常常不同</strong>，所以外推未必准。</p>
+<p>另一头：治疗试验里的采样是<strong>稀疏的</strong>，时点也不受控。70 年代起，随机效应模型被用到这类数据上，这套做法后来叫<strong>群体方法</strong>（population approach）。</p>
+<p><strong>作者观点</strong>（Senn 罕见地直接批评一个术语）：「尽管我推崇这一领域，我却认为这个术语无益且令人困惑。」</p>
+<p><strong>反对意见</strong>来自传统药代动力学家：他们怀疑这是「试图纯粹用统计手段来弥补劣质数据的缺陷」。Senn 的回应是：双方的许多论点 21.2.4 已经讨论过了。</p>
+<p>Nedelman (2005) 在悼念 Sheiner 时列出群体方法的四项潜在缺陷（Sheiner 等 1977 就已指出）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>缺陷</th>
+  <th>能不能靠设计解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>混杂效应造成的偏倚</td>
+  <td><strong>不能</strong>（最难）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>数据信度</td>
+  <td>能（改进记录与采样）</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>变量相关导致的低效</td>
+  <td>部分（是临床试验固有的）</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>设计缺乏控制导致的低效</td>
+  <td>能（理论上）</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 1 项值得单独展开，因为它是本章最重要的因果论证之一。Nedelman 的例子：患者被随机分到三个剂量之一或安慰剂，每人算一个 $C_{\min}$（谷浓度均值），再测一个疗效 $Y$（高为坏）。结果是 $C_{\min}$ 与 $Y$ 负相关——浓度越高结局越好。<strong>问题在于 $C_{\min}$ 本身是一个结局</strong>：</p>
+<blockquote>
+<p>假设清除率低的患者临床结局更差。那么同一剂量的任意两名患者中，$C_{\min}$ 较高的那位，其临床结局在不接受治疗时本来就更差。</p>
+</blockquote>
+<p>于是观察到的「浓度-效应」关系<strong>偏向零</strong>（bias towards zero）：它把真实的保护作用低估了。这与第 20 章 20.2.2 的「分析一」是同一种结构——按一个<strong>治疗后</strong>的量分组，而这个量本身受结局影响。</p>
+<p><strong>教学补充</strong>：这个偏倚的方向值得记住。如果「清除率低 → 结局差」且「清除率低 → 浓度高」，那么高浓度组里混进了更多重症患者，观察到的浓度-效应就被<strong>稀释</strong>。所以群体 PK 分析出的浓度-效应关系，通常是<strong>真实关系的下限</strong>。这个结论只有在「清除率与结局的关联方向已知」时才能下；方向反了，偏倚方向也反。</p>
+<p>第 3 项（变量相关）也有个精确的说法。第 7 章说过：只关心治疗效应时，人口学变量彼此相关不是问题。但群体 PK 里，人口学变量通常被当作<strong>效应修饰因子</strong>（参与交互），这时共线性就麻烦了。年龄是好例子：年龄大 → 清除率低 → 同剂量下浓度高。要剥离「年龄 × 治疗」的交互，而年龄又与清除率部分混杂，就很难。</p>
+<p>不过 Senn 给了一个缓解：「（近）多重共线性会使参数估计变差，却未必使预测变差。关键在于：临床试验结果将来所应用的那些人群，是否呈现同样程度的混杂。」</p>
+<h3 id="21-2-6-谷峰比与平滑度指数">21.2.6 谷峰比与平滑度指数</h3>
+<p>这一节的靶子是一个具体的监管要求：降压药的<strong>谷峰比</strong>（trough-to-peak ratio, T:P）应达到 50%–75%。</p>
+<p><strong>来源</strong>：Lipicky 讨论钙通道阻滞剂尼卡地平，算出谷峰比 25%–43%，结论是「每日三次给药时，给药间隔太长……从尼卡地平这个案例中得出了一条有理然而武断的标准：在谷值处希望保有峰值效应的 50%–75%」。</p>
+<p><strong>作者观点</strong>：Senn 用「rational, but arbitrary」（有理，但武断）这个说法，态度已经很清楚了。</p>
+<h4 id="四个方法学困难">四个方法学困难</h4>
+<p>Elliott 与 Meredith (1994) 列了三个，Senn 补了第四个：</p>
+<ol>
+<li><strong>安慰剂效应</strong>。用「相对基线的差值」定义效应会<strong>高估</strong>活性治疗。</li>
+<li><strong>昼夜节律</strong>。一天之内测量值本来就按某种模式波动，与给药方案无关。</li>
+<li><strong>测量条件变化</strong>。试验过程中条件可能变。</li>
+<li><strong>均值回归</strong>（Senn 补的，见第 3 章）。</li>
+</ol>
+<p>四个困难的共同教训：「以对照而非基线为参照来测量一个治疗的效应」。</p>
+<h4 id="表-21-2-的算术">表 21.2 的算术</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>未校正</th>
+  <th></th>
+  <th></th>
+  <th>安慰剂校正</th>
+  <th></th>
+  <th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td></td>
+  <td>谷</td>
+  <td>峰</td>
+  <td>T:P</td>
+  <td>谷</td>
+  <td>峰</td>
+  <td>T:P</td>
+</tr>
+<tr>
+  <td>安慰剂</td>
+  <td>−8</td>
+  <td>−11</td>
+  <td>70%</td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>非洛地平 10 mg</td>
+  <td>−10</td>
+  <td>−17</td>
+  <td>56%</td>
+  <td>−2</td>
+  <td>−6</td>
+  <td>33%</td>
+</tr>
+<tr>
+  <td>非洛地平 20 mg</td>
+  <td>−14</td>
+  <td>−23</td>
+  <td>61%</td>
+  <td>−6</td>
+  <td>−12</td>
+  <td>50%</td>
+</tr>
+</tbody>
+</table></div>
+<p>（原书表 21.2，印刷页 437；改编自 Elliott &amp; Meredith 1994，其源为 Rose &amp; McMahon 1990。）</p>
+<p><strong>本讲复算</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>行</th>
+  <th>谷</th>
+  <th>峰</th>
+  <th>书上印</th>
+  <th>$|谷|/|峰|$</th>
+  <th>差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>安慰剂</td>
+  <td>−8</td>
+  <td>−11</td>
+  <td>70%</td>
+  <td><strong>72.73%</strong></td>
+  <td>+2.73</td>
+</tr>
+<tr>
+  <td>10 mg 未校正</td>
+  <td>−10</td>
+  <td>−17</td>
+  <td>56%</td>
+  <td><strong>58.82%</strong></td>
+  <td>+2.82</td>
+</tr>
+<tr>
+  <td>20 mg 未校正</td>
+  <td>−14</td>
+  <td>−23</td>
+  <td>61%</td>
+  <td>60.87%</td>
+  <td>−0.13</td>
+</tr>
+<tr>
+  <td>10 mg 校正</td>
+  <td>−2</td>
+  <td>−6</td>
+  <td>33%</td>
+  <td>33.33%</td>
+  <td>+0.33</td>
+</tr>
+<tr>
+  <td>20 mg 校正</td>
+  <td>−6</td>
+  <td>−12</td>
+  <td>50%</td>
+  <td>50.00%</td>
+  <td>0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>五条里三条对得上，两条对不上——<strong>原书问题记录 #68</strong>。而且正文说「10 mg 的谷峰比或是 33%、或是 60%」，表里印的是 33% 与 <strong>56%</strong>；58.82% 四舍五入也是 59% 而不是 56%。三个数（56、58.8、60）互不相同，至少有两个是错的。表里的定性结论不受影响，但读者若拿这串数去核对会卡住。</p>
+<p><strong>真正重要的一点</strong>：安慰剂校正把 10 mg 的效应从 $10/17$ 拉到 $2/6$——<strong>分子分母同时变小，比值反而下降</strong>（58.8% → 33.3%）。这就是 Elliott 与 Meredith 说的「用相对基线的差值定义效应会高估疗效」的算术形态：基线差值里混进了安慰剂效应，而安慰剂效应在谷时和峰时的比例不同，于是比值被扭曲。</p>
+<h4 id="个体层面的麻烦">个体层面的麻烦</h4>
+<p>Elliot 与 Meredith 指出：平均谷峰比可能是 60%，但<strong>逐患者看，很多人不达标</strong>。Senn 把它类比成第 8 章那个「15% 支气管扩张」的要求，并指出危险在于「我们没有对个体内误差留足余地」：</p>
+<blockquote>
+<p>即便所有患者长期谷均值与峰均值的真实比值超过 60%，如果每位患者只有有限次测量，我们必然会发现一些人纯属偶然地给出一个偏大的峰值读数和一个偏小的谷值读数。</p>
+</blockquote>
+<p>本讲把它算成了数。设每位患者的真实谷效应 6、峰效应 10（比值恒为 0.60），每人每处测一次、读数 SD 为 $s$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$s$</th>
+  <th>每次测 1 次</th>
+  <th>每人测 3 次（用均值）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.5</td>
+  <td>0.0376</td>
+  <td>0.0009</td>
+</tr>
+<tr>
+  <td>1.0</td>
+  <td>0.1852</td>
+  <td>0.0600</td>
+</tr>
+<tr>
+  <td>1.5</td>
+  <td>0.2762</td>
+  <td>0.1507</td>
+</tr>
+<tr>
+  <td>2.0</td>
+  <td><strong>0.3289</strong></td>
+  <td>0.2213</td>
+</tr>
+<tr>
+  <td>3.0</td>
+  <td>0.3830</td>
+  <td>0.3040</td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-21.R</code> 第 7 节，20 万次模拟；正态近似给出 0.3274，与模拟差 0.0015。）</p>
+<p><strong>真实比值人人都是 0.60，却有三成患者被判「不合格」。</strong> 而且注意 $s=3$ 时测三次仍然有 30% 不合格——因为读数噪声与真实效应同量级时，平均也救不了多少。</p>
+<p>Senn 的结论很硬：</p>
+<blockquote>
+<p>如果不采用随机效应模型，我并不建议去看均值以外的任何东西。</p>
+</blockquote>
+<p><strong>教学补充</strong>：为什么是「均值以外」而不是「全都别看」？因为组均值受个体内误差的影响是 $\sigma/\sqrt{n_{\text{患者}}}$，而<strong>逐患者达标率</strong>受的影响是 $\sigma/\sqrt{m_{\text{每人测量次数}}}$。前者随患者数增加而稳定，后者不随患者数增加而改善——<strong>加患者不能减少「有多少人不达标」的误判，只有加每人测量次数才行</strong>。这是一个非常反直觉的结论，也是「个体化」类指标的通病。</p>
+<h4 id="谷峰比还可能依赖剂量">谷峰比还可能依赖剂量</h4>
+<p>两个解释：制剂不具剂量比例性，或 PD 应答的「规模报酬递减」。第二种更微妙：药是剂量比例的，但 $E_{\max}$ 曲线在高剂量处变平，于是<strong>高剂量的谷峰比更高</strong>。极端情况下可以接近 1。所以「谷峰比达标」这件事，可以靠加大剂量做出来，而不是靠改进制剂。</p>
+<h4 id="平滑度指数">平滑度指数</h4>
+<p>Parati 等 (1998) 提出替代指标。做法：在重复的 24 小时周期里，对每个时点 $t$ 求基线均值 $\bar X_t$ 与治疗后均值 $\bar Y_t$，令 $d_t=\bar Y_t-\bar X_t$；再对 $t$ 求均值 $\bar d$ 与标准差 $s_d$。<strong>平滑度指数 = $\bar d/s_d$</strong>——「实际上就是一个变异系数的倒数」。</p>
+<p>它的优点是用了更多信息。缺点 Senn 列了三条：</p>
+<ol>
+<li>它用变异性折减平均效应。两药平均效应相同、变异性不同，低变异者指数高——但这不等于它更好（可能只是「温和而平稳」）。</li>
+<li>它反映<strong>测量误差</strong>：观察期越长、观测越多，$s_d$ 越小，指数越大。<strong>同一个药，做得更仔细就更「平滑」</strong>。</li>
+<li>它没有和「损害模型」挂钩。</li>
+</ol>
+<p><strong>作者观点</strong>（立场比第一版强硬）：</p>
+<blockquote>
+<p>在本书第一版与第二版之间，我对这类指数的立场变得强硬，并开始认为：无论用的是谷峰比还是平滑度指数，两者都是临时设定的，不能令人满意。</p>
+</blockquote>
+<p>他建议的替代是正经建模，例如 Fourier 级数：「在正弦波模型里，均值水平能说明治疗的整体效应，振幅则说明其是否恒定。」以及：</p>
+<blockquote>
+<p>除非把某种刻画高血压（以及可能的低血压）所造成损害程度的模型，与按时程依次测得的血压值耦合起来，否则任何单一指数都无法充分反映一种治疗的合意程度。</p>
+</blockquote>
+<p><strong>教学补充</strong>：这句话可以翻译成一个更一般的判据。任何一个「把多个维度压成一个数」的指标，都必须回答：<strong>压缩的权重从哪来？</strong> 谷峰比把权重放在「谷」与「峰」两个点上，平滑度指数把权重放在「均值 / SD」上，两者都没有说清「为什么是这个权重」。只有把<strong>后果模型</strong>（血压波动如何造成损害）写出来，权重才有依据。这与第 8 章批评 NNT、第 13 章批评「效能即成功概率」是同一种批评。</p>
+<h3 id="21-2-7-随机分配至浓度的试验">21.2.7 随机分配至浓度的试验</h3>
+<p>常规 PK/PD 框架的含义是：<strong>已知真实血药浓度时，剂量对预测效应无关</strong>。所以从解释的角度，把效应当作浓度的函数来研究更「锋利」。</p>
+<p>但常规 Ⅲ 期框架要求<strong>随机分配治疗</strong>，而「观测到的浓度」不是一种治疗。能不能把患者随机分配到<strong>浓度</strong>？</p>
+<p>Sheiner 与 Tozer (1978) 提出这个策略。Kraiczi 等 (2003) 的综述找到 23 项已实施的浓度随机化研究。做法是：先用预期能产生目标浓度的剂量，再逐步调整。</p>
+<p><strong>三个优点</strong>：</p>
+<ol>
+<li><strong>处理混杂</strong>。这是 21.2.5 第 1 项缺陷的解药：随机化到浓度，$C_{\min}$ 就不再是「结局」。</li>
+<li><strong>效率</strong>。常规试验只是随机到剂量，无法保证想研究的浓度范围被覆盖。浓度随机化能确保覆盖，可能用更少患者就看出效应。</li>
+<li><strong>务实解读</strong>。在将来处方本身就要做浓度监测的适应证里（患者按浓度逐个滴定），这个试验直接对应临床实践。</li>
+</ol>
+<p><strong>效率能提高多少</strong>？本讲算了一遍。设三个对数等距的剂量，相邻间隔 $h=\ln2$，则 $\operatorname{var}(\log D)=2h^2/3=0.3203$。若个体间浓度变异（在固定剂量下）是 $s_c$，则剂量随机化时 $\operatorname{var}(\log C)=0.3203+s_c^2$，而浓度随机化时只有 $0.3203$。斜率估计的方差反比于这个量，于是所需样本量之比是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$s_c$</th>
+  <th>$\operatorname{var}(\log C)$</th>
+  <th>剂量随机化需要的人数 / 浓度随机化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.10</td>
+  <td>0.3303</td>
+  <td>1.031</td>
+</tr>
+<tr>
+  <td>0.25</td>
+  <td>0.3828</td>
+  <td>1.195</td>
+</tr>
+<tr>
+  <td>0.50</td>
+  <td>0.5703</td>
+  <td><strong>1.781</strong></td>
+</tr>
+<tr>
+  <td>0.75</td>
+  <td>0.8828</td>
+  <td><strong>2.756</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-21.R</code> 第 9 节。）$s_c=0.5$ 时省 44% 的样本，$s_c=0.75$ 时省 64%。<strong>变异越大，浓度随机化越值钱</strong>——因为它把「个体间变异」这个噪声源从设计里拿掉了。</p>
+<p><strong>三个代价</strong>：</p>
+<ol>
+<li><strong>要逐患者滴定</strong>，操作复杂，而且滴定本身可能引入偏倚（谁来决定加多少？）。</li>
+<li><strong>很难设盲</strong>。持续监测浓度显然无法设盲。一个变通：导入期全部用活性药，期末算出调整后的剂量，再随机分到「活性（按调整剂量）」或「安慰剂」。Senn 说这「并非总是令人满意」，但接着补了一句：「假定设盲对所有临床试验都必不可少，将是一个错误。」</li>
+<li><strong>不一定总是更优</strong>。这是最反直觉的一条。Senn 设想：如果个体间吸收与消除的变异，相对于<strong>浓度测量的变异</strong>或<strong>分布的变异</strong>都很小，那么「所给剂量」可能比「血清浓度」与效应部位浓度相关得更好。极端情况下血清浓度与效应部位浓度甚至<strong>负相关</strong>——患者血清浓度低，恰恰因为血已经分布到别处，包括效应部位。</li>
+</ol>
+<p><strong>教学补充</strong>：第三条值得用一个不等式写清。设效应部位浓度 $C_e=C_s+\eta$，$\eta$ 是分布误差。剂量 $D$ 决定 $C_s$ 的<strong>真值</strong>，但观测的 $C_s$ 带测量误差 $\epsilon$。于是：</p>
+<ul>
+<li>用剂量预测：误差 = $\eta$（分布误差）</li>
+<li>用观测浓度预测：误差 = $\eta+\epsilon$（分布误差 + 测量误差）</li>
+</ul>
+<p><strong>只要测量误差不为零，观测浓度就不如剂量。</strong> 浓度随机化的价值来自另一个方向：它去掉了「个体清除率差异」这个大噪声源。两件事在拔河，谁赢取决于哪个方差更大——这就是为什么 Senn 说「总体上似乎不大可能出现」，而不是「绝不可能」。</p>
+<p><strong>Holford 的补充</strong>（2001）：</p>
+<ul>
+<li>选<strong>目标浓度</strong>与 PK 无关，只与 PD 有关。</li>
+<li>若知道每人的 $V$ 与 $CL$，负荷剂量 = 目标浓度 × $V$，维持剂量 = 目标浓度 × $CL$。实际不知道，所以要用混合效应模型 + 贝叶斯预测（Bayesian forecasting）逐步更新。</li>
+<li>「如果我们要调整患者的剂量，心中需要有一个目标浓度，而不是一列浓度范围。」</li>
+<li><strong>什么时候监测浓度没用</strong>：若患者间长期平均浓度的真实变异相对于可接受范围很小，同一剂量在每个人身上都落在范围内，监测没有额外价值；若个体内变异很大，控制浓度根本不可能。</li>
+<li>「控制」一词有歧义：浓度控制试验指的是<strong>控制浓度本身</strong>，不是「把浓度调整策略与常规按剂量给药做对照」。后者很罕见，但 Evans 等 (1998) 报道过：浓度控制的甲氨蝶呤使急性淋巴细胞白血病五年生存率从 66% 升到 76%。</li>
+</ul>
+<h3 id="21-2-8-起效-一个设计问题">21.2.8 起效：一个设计问题</h3>
+<p>这一节短，但结构漂亮，值得当模板记。</p>
+<p><strong>问题</strong>：吸入型 β-受体激动剂治疗哮喘，起效可以<strong>不到一分钟</strong>。这个速度对发作时的治疗极有价值，但<strong>安慰剂反应也相当可观</strong>。所以必须设盲。</p>
+<p><strong>设盲需要双模拟</strong>：患者或者「A + B 的安慰剂」，或者「B + A 的安慰剂」。假设 A 是黄色、B 是蓝色。</p>
+<p><strong>陷阱</strong>：患者总得先吃一个。如果指示「总是先黄后蓝」，那么<strong>无论何时，B 都是第二个被给予的</strong>。于是起效的比较被系统性地偏倚——后给的那个总是「慢」的。</p>
+<p><strong>一个看似可行的补丁</strong>：从「该药对中活性成分被给予的时刻」起计时。Senn 说这「可能难以安排，且无论如何未必能处理所有偏倚」——因为患者知道自己在做两件事，第一件的体验会影响第二件的报告。</p>
+<p><strong>正确的解法</strong>：在随机分到两个治疗组之外，<strong>再随机分到两种颜色顺序</strong>（黄–蓝、蓝–黄）。这是一个 $2\times2$ 的设计：治疗（A / B）× 顺序（先黄 / 先蓝）。</p>
+<p><strong>教学补充</strong>：这个设计在统计上叫<strong>双重随机化</strong>，与 21.2.4 讨论的交叉设计（本讲用拉丁方生成数据）是同一个思想——<strong>把顺序当成一个要平衡的因子，而不是当成噪声</strong>。第 17 章的交叉试验也是这个思想。三处用的是同一招：凡是「时间上先后发生」的东西，都要么平衡它，要么建模它，不能假装它不存在。</p>
+<h3 id="21-2-9-定量限">21.2.9 定量限</h3>
+<p><strong>背景</strong>：监管方要求任何药物检定都建立<strong>定量限</strong>（limit of quantitation, QL）。低于它的值不被记录，只标注「低于定量限」（below the limit of quantitation, BQL）。</p>
+<p><strong>问题</strong>：这样的数据集怎么分析？Beal (2001, 2002) 讨论了七种方法（原书表 21.3）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>做法</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>M1</td>
+  <td>丢弃 BQL 值</td>
+  <td>完全忽略</td>
+</tr>
+<tr>
+  <td>M2</td>
+  <td>ML 截断</td>
+  <td>忽略 BQL，但把其余值看作来自在 QL 处截断的分布</td>
+</tr>
+<tr>
+  <td>M3</td>
+  <td>ML 删失</td>
+  <td>用删失值与观测值的完整似然</td>
+</tr>
+<tr>
+  <td>M4</td>
+  <td>ML 约束</td>
+  <td>同 M3，但加「所有值 &gt; 0」的约束</td>
+</tr>
+<tr>
+  <td>M5</td>
+  <td>用 QL/2 替代</td>
+  <td>常见的权宜做法</td>
+</tr>
+<tr>
+  <td>M6</td>
+  <td>M5 但丢弃后续值</td>
+  <td>假定一旦出现 BQL，之后高于 BQL 的值都是假的</td>
+</tr>
+<tr>
+  <td>M7</td>
+  <td>用 0 替代</td>
+  <td>另一种常见的权宜做法</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Beal 的定性结论</strong>：M1 偏高（保留的都高于丢弃的），M7 偏低（许多 BQL 值其实大于 0）；M2–M4 无偏；M3 的 MSE 略低于 M2；M7 总是不及 M5。</p>
+<h4 id="本讲的解析处理-l_c-l_m-times-l_t">本讲的解析处理：$L_C=L_M\times L_T$</h4>
+<p>Beal 用的是模拟。Senn 换了一个更简单的设定，让解析成为可能：$n$ 个值都测同一个参数（例如每人一个浓度，同一时点测），目标是估 $\mu$ 与 $\sigma$。</p>
+<p>设 $r$ 个低于 QL。三个似然：</p>
+<div class="formula">$$L_T=\prod_{y_i&gt;QL}\frac{\phi\!\left(\frac{y_i-\mu}{\sigma}\right)}{\sigma\left[1-\Phi\!\left(\frac{QL-\mu}{\sigma}\right)\right]}\quad\text{（截断，M2）}$$</div>
+<div class="formula">$$L_M=\Phi\!\left(\frac{QL-\mu}{\sigma}\right)^{r}\left[1-\Phi\!\left(\frac{QL-\mu}{\sigma}\right)\right]^{n-r}\quad\text{（只看个数）}$$</div>
+<div class="formula">$$L_C=\prod_{y_i&gt;QL}\frac{\phi\!\left(\frac{y_i-\mu}{\sigma}\right)}{\sigma}\cdot\Phi\!\left(\frac{QL-\mu}{\sigma}\right)^{r}\quad\text{（删失，M3）}$$</div>
+<p>把前两个乘起来：$L_T$ 分母里的 $\left[1-\Phi\right]^{n-r}$ 与 $L_M$ 里的同次幂<strong>恰好抵消</strong>，剩下的正是 $L_C$。所以</p>
+<div class="formula">$$L_C=L_M\times L_T.$$</div>
+<p>（<code>code/chapter-21.R</code> 第 8.1 节核对：$|L_C-L_T-L_M|$ 的最大值 $2.5\times10^{-14}$，即机器精度。）</p>
+<p><strong>这个分解为什么重要</strong>：它把「删失似然」拆成「只用未删失值的信息」+「只知道有几个删失的信息」。而第二块<strong>不是零</strong>。</p>
+<h4 id="l_m-单独能给出什么">$L_M$ 单独能给出什么</h4>
+<p>固定 $\sigma$，$L_M$ 只依赖 $\Phi((QL-\mu)/\sigma)$，所以对每个 $\sigma$ 只有一个 $\mu$ 使它最大：</p>
+<div class="formula">$$\hat\mu(\sigma)=QL-\sigma\,\Phi^{-1}\!\left(\frac{r}{n}\right).$$</div>
+<p>这是一条<strong>直线</strong>——正是原书图 21.6 左上图那条粗虚线。本讲的数值（$r/n=0.14$，$\Phi^{-1}(0.14)=-1.0803$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$\sigma$</th>
+  <th>$\hat\mu$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>200</td>
+  <td>1216.06</td>
+</tr>
+<tr>
+  <td>300</td>
+  <td>1324.10</td>
+</tr>
+<tr>
+  <td>400</td>
+  <td>1432.13</td>
+</tr>
+<tr>
+  <td>500</td>
+  <td>1540.16</td>
+</tr>
+<tr>
+  <td>600</td>
+  <td>1648.19</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：只知道「10 个低于 QL、40 个不低于」，你无法同时定出 $\mu$ 与 $\sigma$——只能定出它们的<strong>一条线性组合</strong>。这就是可识别性（21.2.1 困难 (ii)）的最干净的实例。</p>
+<h4 id="各方法的偏倚">各方法的偏倚</h4>
+<p>用教学数据（真值 $\mu=1500$、$\sigma=400$、$n=50$、$QL=1000$，实际 7 个低于 QL）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>$\hat\mu$</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>M2 截断 ML</td>
+  <td>1613.31</td>
+  <td>$\hat\sigma=388.03$</td>
+</tr>
+<tr>
+  <td>M3 删失 ML</td>
+  <td>1537.33</td>
+  <td>$\hat\sigma=448.03$</td>
+</tr>
+<tr>
+  <td>真值</td>
+  <td>1500.00</td>
+  <td>400.00</td>
+</tr>
+<tr>
+  <td>M1 丢弃</td>
+  <td>1660.37</td>
+  <td>只用 43 个</td>
+</tr>
+<tr>
+  <td>M5 QL/2</td>
+  <td>1497.92</td>
+  <td></td>
+</tr>
+<tr>
+  <td>M7 归零</td>
+  <td>1427.92</td>
+  <td></td>
+</tr>
+</tbody>
+</table></div>
+<p>2000 次模拟的系统偏倚：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>均值</th>
+  <th>偏倚</th>
+  <th>相对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>M1 丢弃</td>
+  <td>1582.81</td>
+  <td>+82.81</td>
+  <td><strong>+5.52%</strong></td>
+</tr>
+<tr>
+  <td>M5 QL/2</td>
+  <td>1469.07</td>
+  <td>−30.93</td>
+  <td>−2.06%</td>
+</tr>
+<tr>
+  <td>M7 归零</td>
+  <td>1416.61</td>
+  <td>−83.39</td>
+  <td><strong>−5.56%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>M1 与 M7 的偏倚几乎一样大、方向相反</strong>。这是一个很好的提醒：<strong>「保守」和「激进」不是一回事，「偏」就是偏</strong>。</p>
+<h4 id="一个必须如实报告的差异">一个必须如实报告的差异</h4>
+<p>Beal 说 M2–M4 <strong>无偏</strong>。本讲在自己的设定下复核，结论不完全一致：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$n$</th>
+  <th>$r$</th>
+  <th>M2: $\mu$ 偏倚</th>
+  <th>M2: $\sigma$ 偏倚</th>
+  <th>M3: $\mu$ 偏倚</th>
+  <th>M3: $\sigma$ 偏倚</th>
+  <th>MSE 比 (M2/M3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>50</td>
+  <td>5</td>
+  <td><strong>+55.59</strong></td>
+  <td>−33.68</td>
+  <td>+39.95</td>
+  <td>−4.90</td>
+  <td>1.32</td>
+</tr>
+<tr>
+  <td>200</td>
+  <td>21</td>
+  <td>+4.88</td>
+  <td>−1.42</td>
+  <td>+1.04</td>
+  <td>+0.18</td>
+  <td>2.28</td>
+</tr>
+<tr>
+  <td>800</td>
+  <td>85</td>
+  <td><strong>+3.80</strong></td>
+  <td>−2.23</td>
+  <td>+0.23</td>
+  <td>−0.16</td>
+  <td>2.17</td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-21.R</code> 第 8.4b 节，每档 300 次重复。）</p>
+<ul>
+<li><strong>M2 在有限样本下并不无偏</strong>。$n=50$ 时 $\mu$ 偏倚 +56（约 +3.7%），$n=800$ 时仍有 +3.8。截断 ML 在截断点也要估的时候是有偏的。</li>
+<li><strong>M3 的偏倚在各档都更小</strong>，且 $\sigma$ 几乎无偏。</li>
+<li><strong>M3 的 MSE 更小</strong>（$n=50$ 时 M2/M3 = 1.32，$n=200$ 时 2.28）。</li>
+</ul>
+<p>所以「M3 优于 M2」在本机成立，「M2 无偏」不成立。<strong>Beal 的模拟设定（完整的剂量-浓度模型、更多参数）与本节的单参数例子不同，两者不必逐位一致</strong>；这里的结论只对本节的例子负责。这个差异本讲如实列出，不凑数。</p>
+<h4 id="删失比例的影响">删失比例的影响</h4>
+<p>把 QL 从 $0.3\mu$ 扫到 $1.3\mu$（删失比例 $p$ 从 0.05 到 0.50），四种方法的偏倚（$\mu$ 的真值 1500）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$p$</th>
+  <th>M1 偏倚</th>
+  <th>M3 偏倚</th>
+  <th>M5 偏倚</th>
+  <th>M7 偏倚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.05</td>
+  <td>+43.4</td>
+  <td>−4.5</td>
+  <td>−12.7</td>
+  <td>−33.7</td>
+</tr>
+<tr>
+  <td>0.15</td>
+  <td>+109.7</td>
+  <td>−5.0</td>
+  <td>−50.3</td>
+  <td>−131.7</td>
+</tr>
+<tr>
+  <td>0.25</td>
+  <td>+169.5</td>
+  <td>−5.6</td>
+  <td>−94.1</td>
+  <td>−247.9</td>
+</tr>
+<tr>
+  <td>0.35</td>
+  <td>+227.9</td>
+  <td>−6.1</td>
+  <td>−141.3</td>
+  <td>−376.8</td>
+</tr>
+<tr>
+  <td>0.50</td>
+  <td><strong>+319.2</strong></td>
+  <td><strong>−5.5</strong></td>
+  <td>−215.4</td>
+  <td><strong>−590.4</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>（<code>code/chapter-21.R</code> 第 8.5 节。M1、M5、M7 用闭式解，M3 用 2 万次抽样 + ML 拟合；M3 的残余偏倚在 ±3 以内是蒙特卡洛噪声。）</p>
+<p><strong>读法</strong>：M1 的偏倚随 $p$ <strong>线性</strong>增长（$+43\to+319$，约 $640p$），M7 的更快（约 $-1180p$）。<strong>M3 基本是一条平线</strong>（−5 上下，且不随 $p$ 增长）。所以删失越多，用错方法的代价越大——而 M3 的代价与 $p$ 无关。</p>
+<h3 id="交互演示-删失比例与四种方法的偏倚">交互演示：删失比例与四种方法的偏倚</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 21.5　删失越多，用错方法的代价越大</p>
+    <p class="viz-sub">纵轴是 $\hat\mu$ 的偏倚（真值 $\mu=1500$），横轴是删失比例 $p$。四条线是 M1（丢弃）、M3（删失 ML）、M5（QL/2）、M7（归零）。数值来自 `code/chapter-21.R` 第 8.5 节。教学构造，不是原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch21-p">删失比例 p <output id="ch21-p-out">0.25</output></label>
+        <input type="range" id="ch21-p" min="0.05" max="0.5" step="0.01" value="0.25">
+      </div>
+    </div>
+    <div id="fig-ch21-bql"></div>
+    <div class="viz-readout prose" id="read-ch21-bql"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>M1 丢弃</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>M3 删失 ML</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>M5 QL/2</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>M7 归零</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>无偏（0）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch21-bql");
+    var read = document.getElementById("read-ch21-bql");
+    var pEl = document.getElementById("ch21-p");
+    var pOut = document.getElementById("ch21-p-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var PLO = 0.05, PHI = 0.5, YLO = -650, YHI = 400;
+
+    function draw() {
+      var p = +pEl.value;
+      pOut.textContent = p.toFixed(2);
+
+      var c = new S.Chart(host, {
+        height: 320, xLabel: "删失比例 p", yLabel: "mu_hat 的偏倚",
+        xDomain: [PLO, PHI], yDomain: [YLO, YHI], xTicks: 6, yTicks: 5,
+        yTickValues: [-600, -400, -200, 0, 200, 400],
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return String(Math.round(v)); }
+      });
+      c.setScales([PLO, PHI], [YLO, YHI]).axes();
+
+      var series = [
+        ["m1", "var(--series-1)", "M1"],
+        ["m3", "var(--series-2)", "M3"],
+        ["m5", "var(--series-4)", "M5"],
+        ["m7", "var(--series-5)", "M7"]
+      ];
+      for (var i = 0; i < series.length; i++) {
+        var pts = [];
+        for (var k = 0; k <= 90; k++) {
+          var pv = PLO + (k / 90) * (PHI - PLO);
+          pts.push([pv, S.bqlBiasAt(pv, series[i][0])]);
+        }
+        c.line(pts, { color: series[i][1], width: 2.2 });
+      }
+      c.hline(0, { color: "var(--line-strong)", dash: "4 4" });
+      c.vline(p, { color: "var(--ink-3)", dash: "3 3" });
+
+      var b1 = S.bqlBiasAt(p, "m1"), b3 = S.bqlBiasAt(p, "m3");
+      var b5 = S.bqlBiasAt(p, "m5"), b7 = S.bqlBiasAt(p, "m7");
+      c.dots([[p, b1]], { color: "var(--series-1)", r: 5 });
+      c.dots([[p, b3]], { color: "var(--series-2)", r: 5 });
+      c.dots([[p, b5]], { color: "var(--series-4)", r: 5 });
+      c.dots([[p, b7]], { color: "var(--series-5)", r: 5 });
+
+      var msg = "$p$ = <b>" + p.toFixed(2) + "</b>（约 " + Math.round(p * 100) +
+        "% 的值低于 QL）时，$\\hat\\mu$ 的偏倚：M1 <b>" + b1.toFixed(1) + "</b>，M3 <b>" +
+        b3.toFixed(1) + "</b>，M5 <b>" + b5.toFixed(1) + "</b>，M7 <b>" + b7.toFixed(1) + "</b>。";
+      msg += "<br>相对偏倚：" + (100 * b1 / 1500).toFixed(2) + "% / " + (100 * b3 / 1500).toFixed(2) +
+        "% / " + (100 * b5 / 1500).toFixed(2) + "% / " + (100 * b7 / 1500).toFixed(2) + "%。";
+      if (p >= 0.3) {
+        msg += "<br><b>M7 已经偏了四分之一到三分之一</b>：把「低于定量限」当成「等于零」，等于替所有低值编造了一个它们显然不是的数。";
+      }
+      msg += "<br>四条线里只有 M3 贴着零轴，而且<b>它的偏倚不随 $p$ 增长</b>——这就是「把删失当信息」与「把删失当缺失」的差别。";
+      read.innerHTML = msg;
+    }
+
+    pEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>读法</strong>：把 $p$ 从 0.05 拉到 0.50，M1 从 +43 爬到 +319，M7 从 −34 掉到 −590——<strong>两条线的斜率都很大，方向相反</strong>。M5 居中。只有 M3 是一条平线。</p>
+<p>注意 M7 在 $p=0.5$ 时偏了 −590，占真值的 39%。这不是「差一点」，是<strong>把 1500 报成 910</strong>。</p>
+<h4 id="多实验室">多实验室</h4>
+<p>若不同实验室用不同的 QL，问题会更复杂（Berger 等 2018）。本讲不展开。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补充-21-1-为什么-过原点二次项-与-截距冗余-在两剂量时恒等">补充 21.1　为什么「过原点二次项」与「截距冗余」在两剂量时恒等</h3>
+<p>设两个剂量 $D_1&lt;D_2$，每个有 $k$ 次重复。</p>
+<p><strong>检验一</strong>：拟合 $y=aD+bD^2$，检验 $b=0$。这是一个「过原点、含二次项」的模型，有 2 个参数。</p>
+<p><strong>检验二</strong>：拟合 $y=c+aD$，检验 $c=0$。这是一个「含截距、线性」的模型，也有 2 个参数。</p>
+<p>两个模型各自把 $2k$ 个观测压成 2 个参数，所以<strong>都只有 1 个残差自由度</strong>用于检验。而两个模型各自的<strong>拟合值空间</strong>是同一个二维子空间：由向量 $(D_1,\ldots,D_2)$ 与 $(D_1^2,\ldots,D_2^2)$ 张成；检验二的模型由 $(1,\ldots,1)$ 与 $(D_1,\ldots,D_2)$ 张成。在两个 $x$ 水平上，$\{1, D\}$ 与 $\{D, D^2\}$ 张成同一个二维空间（因为 $D^2$ 在两个点上可以写成 $1$ 与 $D$ 的线性组合）。<strong>拟合值相同，残差相同，$F$ 相同</strong>。</p>
+<p>数值核对（<code>code/chapter-21.R</code> 之外的独立检查）：</p>
+<pre><code>过原点二次项 F = 0.02385162，p = 0.8823
+截距冗余   F = 0.02385162，p = 0.8823
+两个拟合值差的最大绝对值 = 1.4e-14
+</code></pre>
+<p>三个剂量时，$\{D, D^2\}$ 与 $\{1, D\}$ 不再张成同一个空间（在三个点上 $D^2$ 不能写成 $1,D$ 的组合），两个检验就分开了：一个问「弯不弯」，一个问「在 0 处偏不偏」。</p>
+<h3 id="补充-21-2-表-21-1-的自由度是怎么数出来的">补充 21.2　表 21.1 的自由度是怎么数出来的</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>参数个数</th>
+  <th>算法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>2</td>
+  <td>一个截距 + 一个斜率</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>17</td>
+  <td>16 个受试者截距 + 1 个共同斜率</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>19</td>
+  <td>16 个受试者截距 + 3 个多项式系数（一次、二次、三次）</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>32</td>
+  <td>16 个截距 + 16 个斜率</td>
+</tr>
+<tr>
+  <td>E</td>
+  <td>1</td>
+  <td>16 个个体斜率先算出来，只用 1 个总体均值</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>模型 C 与标准交叉分析的等价</strong>：标准分析把四个剂量当四种治疗，用 15 个受试者 df（16 人减 1）+ 3 个治疗 df + 1 个总平均 = 19，与 C 的 19 相同。</p>
+<p><strong>模型 D 的 32 为什么刚好用完一半</strong>：$16\times4=64$ 个观测，32 个参数，剩 32 个残差 df。若只做两个剂量，$16\times2=32$ 个观测，还是 32 个参数，<strong>残差 df = 0</strong>。所以 Senn 说「对于这个模型，与 A、B、C 不同，我们尚有任何残差自由度的唯一理由，是所研究的剂量多于两个」。</p>
+<h3 id="补充-21-3-安慰剂校正为什么让谷峰比下降">补充 21.3　安慰剂校正为什么让谷峰比下降</h3>
+<p>表 21.2 的 10 mg 行：</p>
+<ul>
+<li>未校正：谷 $-10$，峰 $-17$，比 $10/17=58.8\%$</li>
+<li>校正：谷 $-10-(-8)=-2$，峰 $-17-(-11)=-6$，比 $2/6=33.3\%$</li>
+</ul>
+<p><strong>分子分母都变小了，但分母缩得更多</strong>（$17\to6$，缩到 35%；$10\to2$，缩到 20%）。原因在算术上：设活性药的真实效应为 $A$、安慰剂为 $P$，未校正比是 $A_{\text{谷}}/A_{\text{峰}}$，校正比是 $(A_{\text{谷}}-P_{\text{谷}})/(A_{\text{峰}}-P_{\text{峰}})$。若安慰剂效应在<strong>峰时更大</strong>（$P_{\text{峰}}/P_{\text{谷}}&gt;A_{\text{峰}}/A_{\text{谷}}$），校正后的比值就更小。</p>
+<p>本例中 $P_{\text{峰}}/P_{\text{谷}}=11/8=1.375$，$A_{\text{峰}}/A_{\text{谷}}=17/10=1.70$，所以 $1.375&lt;1.70$，校正后比值下降。<strong>这不是错误，恰恰是校正要揭示的东西</strong>：未校正的 58.8% 里，有一部分「峰谷差」其实是安慰剂效应的峰谷差，不是药物的。</p>
+<h3 id="补充-21-4-l_c-l_m-times-l_t-的代数">补充 21.4　$L_C=L_M\times L_T$ 的代数</h3>
+<p>把三个似然取对数（省略常数）：</p>
+<div class="formula">$$\ell_T=\sum_{y_i&gt;QL}\left[-\log\sigma-\tfrac12 z_i^2\right]-(n-r)\log\!\left[1-\Phi(\zeta)\right]$$</div>
+<div class="formula">$$\ell_M=r\log\Phi(\zeta)+(n-r)\log\!\left[1-\Phi(\zeta)\right]$$</div>
+<div class="formula">$$\ell_C=\sum_{y_i&gt;QL}\left[-\log\sigma-\tfrac12 z_i^2\right]+r\log\Phi(\zeta)$$</div>
+<p>其中 $z_i=(y_i-\mu)/\sigma$、$\zeta=(QL-\mu)/\sigma$。$\ell_T+\ell_M$ 中 $-(n-r)\log[1-\Phi]$ 与 $+(n-r)\log[1-\Phi]$ 抵消，剩下的正是 $\ell_C$。<strong>恒等，不是近似。</strong></p>
+<h3 id="补充-21-5-浓度随机化省多少样本">补充 21.5　浓度随机化省多少样本</h3>
+<p>设剂量随机化下 $\log C=\log D+\eta$，$\eta\sim N(0,s_c^2)$；浓度随机化下 $\log C$ 只由设计决定。</p>
+<p>斜率估计的方差 $\propto 1/\operatorname{var}(\log C)$（这是 (21.10) 的直接推论：$\sum(X-\bar X)^2=n\,\operatorname{var}(X)$）。所以</p>
+<div class="formula">$$\frac{n_{\text{剂量随机}}}{n_{\text{浓度随机}}}=\frac{\operatorname{var}(\log C)_{\text{剂量}}}{\operatorname{var}(\log C)_{\text{浓度}}}=\frac{\operatorname{var}(\log D)+s_c^2}{\operatorname{var}(\log D)}.$$</div>
+<p>三个对数等距剂量时 $\operatorname{var}(\log D)=2h^2/3$（$h$ 为相邻间隔）。$h=\ln2$ 时是 0.3203。</p>
+<p><strong>注意这个式子假设 $s_c$ 是「固定剂量下个体间浓度的变异」</strong>，也就是清除率与生物利用度的个体间变异。真实世界里它常常是 0.3–0.5（即浓度相差 35%–65%），所以 1.2–1.8 倍是常见量级。</p>
+<h3 id="补充-21-6-13-小时-的三种读法">补充 21.6　「13 小时」的三种读法</h3>
+<p>图 21.5 的那句话可以有三种读法，只有一种对：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>读法</th>
+  <th>数值</th>
+  <th>对不对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>半衰期 = 13 h</td>
+  <td>13</td>
+  <td>错。13 h 是从给药算起</td>
+</tr>
+<tr>
+  <td>从峰值减半的时间 = 13 h</td>
+  <td>13</td>
+  <td>错。峰值在 2.5 h，减半用了 10.5 h</td>
+</tr>
+<tr>
+  <td>从峰值减半的时间 = 10.5 h</td>
+  <td>10.5</td>
+  <td>对，但它仍不是末端半衰期</td>
+</tr>
+</tbody>
+</table></div>
+<p>末端半衰期是 $\ln2/k_e$。本讲反解得 $k_e=0.0719$，$t_{1/2}=9.64$ h。<strong>为什么 9.64 &lt; 10.5</strong>：峰点处 $dC/dt=0$，浓度一开始几乎不降，所以「降到一半」比纯指数衰减慢。这个效应在 $T_{\max}$ 越晚时越明显。</p>
+<hr />
+<h2 id="案例-一个四剂量四周期交叉试验的六种读法-教学构造">案例：一个四剂量四周期交叉试验的六种读法（教学构造）</h2>
+<h3 id="数据">数据</h3>
+<p>16 名受试者，4 个剂量（10、50、100、200 mg），按 4×4 拉丁方排周期（4 个序列各 4 人）。真值 $\beta=1.15$、个体斜率 SD $\tau_\beta=0.12$、残差 SD $\sigma=0.25$、个体截距 SD 0.4。</p>
+<p><strong>原书只给出「4 周期、4 剂量、16 名受试者」与剂量值，没有说明周期如何安排</strong>；拉丁方是本讲为了让数据可生成而补的设定，不是原书信息。这一点不影响表 21.1 的自由度（那只取决于 16×4 与模型参数个数），但读者不应把「拉丁方」当成原书事实。</p>
+<p><strong>这是教学构造，不是原书数据</strong>。数据由 <code>code/chapter-21.R</code> 第 10 节生成，种子 2102。</p>
+<p>$\log$ 剂量的离差平方和 $\sum(x-\bar x)^2=78.9973$。</p>
+<h3 id="第一遍-模型-a-把-64-个观测当独立">第一遍：模型 A（把 64 个观测当独立）</h3>
+<p>$\hat\beta=1.0941$，SE $=0.0631$，95% CI $[0.968,\ 1.220]$。</p>
+<p><strong>读法</strong>：点估计没问题（无偏），但 SE 不可信。它的残差方差里混着受试者之间的差异，比真实误差方差大得多。</p>
+<h3 id="第二遍-模型-b-个体截距">第二遍：模型 B（个体截距）</h3>
+<p>$\hat\beta=1.0941$，SE $=0.0290$，95% CI $[1.036,\ 1.152]$。</p>
+<p><strong>读法</strong>：区间比 A 窄了一半多，看起来「更精确」。但这是<strong>假的精确</strong>——2000 次模拟显示它的 SE 只有真实 SD 的 79%。用这个区间做检验，Ⅰ 类错误会明显超过 5%。</p>
+<h3 id="第三遍-模型-c-加二次-三次项">第三遍：模型 C（加二次、三次项）</h3>
+<p>中心化后 $\hat\beta=0.9923$，SE $=0.1625$，95% CI $[0.665,\ 1.320]$。</p>
+<p><strong>读法</strong>：点估计掉到 0.99，SE 涨到 0.16。这不是因为数据变了，而是因为<strong>模型在估不同的东西</strong>：C 里的「一次项系数」是「平均剂量处的斜率」，而 A、B 里的是「对数剂量上的平均斜率」。四个剂量在 $\log$ 尺度上跨度只有 $\ln 20=3.0$，三次多项式在这里几乎共线，于是系数极不稳定（模拟里 C 的经验 SD 是 0.1589，确实很大）。</p>
+<p><strong>如果不中心化</strong>，<code>logdose</code> 的系数是 3.360（SE 3.272）——那是 1 mg 处的斜率，纯外推。<strong>同一份数据，同一个模型，只因为原点的位置不同，系数从 3.36 变成 0.99。</strong></p>
+<h3 id="第四遍-模型-d-每人一个斜率">第四遍：模型 D（每人一个斜率）</h3>
+<p>没有单一的 $\hat\beta$。32 个残差自由度，全部来自「剂量多于两个」。</p>
+<p><strong>读法</strong>：Senn 说它「几乎没有实用价值」。但注意他的保留意见：<strong>如果只有一个人</strong>在多个剂量上被研究，那 D 就退化成标准回归，可以直接检验 $\beta=1$，而且「如果我们能表明这一假设对该受试者不成立，那么它一般就不成立」。</p>
+<h3 id="第五遍-模型-e-汇总测量">第五遍：模型 E（汇总测量）</h3>
+<p>逐人拟合四个点得 16 个 $\hat\beta_i$，再取平均：$\hat\beta=1.0941$，SE $=0.0380$，95% CI $[1.013,\ 1.175]$，$df=15$。</p>
+<p><strong>读法</strong>：这是本案例里<strong>唯一 SE 正确</strong>的做法（模拟比值 0.979）。16 个估计互相独立，相关性这个麻烦被绕开了。</p>
+<h3 id="第六遍-模型-f-随机效应-lme4">第六遍：模型 F（随机效应，lme4）</h3>
+<p>$\hat\beta=1.0941$，SE $=0.0380$，95% CI $[1.020,\ 1.168]$。</p>
+<p>方差分量：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>来源</th>
+  <th>方差</th>
+  <th>SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>受试者截距</td>
+  <td>0.3668</td>
+  <td>0.6056</td>
+</tr>
+<tr>
+  <td>受试者斜率</td>
+  <td>0.0141</td>
+  <td>0.1188</td>
+</tr>
+<tr>
+  <td>截距–斜率相关</td>
+  <td>−0.0414</td>
+  <td>−0.5757</td>
+</tr>
+<tr>
+  <td>残差</td>
+  <td>0.0442</td>
+  <td>0.2102</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：F 与 E 的点估计、SE 几乎相同（$0.0380$ vs $0.0380$）。这不是巧合——两者在概念上同源，E 是「分两阶段」，F 是「一次拟合」。截距与斜率的相关是 $-0.58$：截距高的受试者斜率偏低，这在 $\log$ 剂量中心化后很常见（中心化点附近的拟合更稳）。</p>
+<p><strong>注意残差 SD 是 0.2102，而真值是 0.25</strong>。这不是估计错了，而是因为 F 把一部分变异分给了「受试者斜率」——总变异被拆成了几块，残差那块自然小。</p>
+<h3 id="经验贝叶斯的收缩">经验贝叶斯的收缩</h3>
+<p>用矩估计：$\hat\tau^2=0.01039$、$\hat\sigma^2=0.0625$（用真值）、每人 $S_i=4.9373$。</p>
+<p>个体斜率的抽样方差 $\sigma^2/S_i=0.01266$，收缩权重</p>
+<div class="formula">$$w=\frac{0.01039}{0.01039+0.01266}=0.4509.$$</div>
+<p>前四位受试者：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>受试者</th>
+  <th>个体 OLS</th>
+  <th>总体均值</th>
+  <th>收缩后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>1.1559</td>
+  <td>1.0941</td>
+  <td>1.1219</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>1.2102</td>
+  <td>1.0941</td>
+  <td>1.1464</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>1.0040</td>
+  <td>1.0941</td>
+  <td>1.0535</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>0.9148</td>
+  <td>1.0941</td>
+  <td>1.0132</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：每人向总体均值拉回约 55%。第 2 位从 1.2102 拉到 1.1464，第 4 位从 0.9148 拉到 1.0132——<strong>极值被拉得更多</strong>（因为它们的抽样误差更大）。</p>
+<h3 id="六种读法的对照">六种读法的对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>$\hat\beta$</th>
+  <th>SE</th>
+  <th>SE/经验 SD</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td>1.0941</td>
+  <td>0.0631</td>
+  <td>1.83（偏大）</td>
+  <td>点估计可用，区间过宽</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td>1.0941</td>
+  <td>0.0290</td>
+  <td>0.79（偏小）</td>
+  <td>区间过窄，Ⅰ 类错误膨胀</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td>0.9923</td>
+  <td>0.1625</td>
+  <td>1.15</td>
+  <td>在估另一个量</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>只对单人有意义</td>
+</tr>
+<tr>
+  <td>E</td>
+  <td>1.0941</td>
+  <td>0.0380</td>
+  <td>0.98</td>
+  <td><strong>正确</strong></td>
+</tr>
+<tr>
+  <td>F</td>
+  <td>1.0941</td>
+  <td>0.0380</td>
+  <td>—</td>
+  <td><strong>正确</strong>，且能给出个体估计</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同一个数据集，六种做法，点估计从 0.99 到 1.09，SE 从 0.029 到 0.163——相差 5.6 倍。</strong> 而真值是 1.15。</p>
+<p>这不是方法有 bug，而是 21.2.4 的核心论点：<strong>在重复测量的数据上，「模型」这个词承载的东西比在线性回归里多得多</strong>。选错模型，你报的不是「精度差一点」，而是「另一个量的、方向不明的误差」。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 21.1　四个数</div>
+<p>某药口服后 $k_a=2.0\ \mathrm{h^{-1}}$、$k_e=0.14\ \mathrm{h^{-1}}$、$V=40$ L、$F=0.6$，剂量 200 mg。求 $T_{\max}$、$C_{\max}$、半衰期、$\mathrm{AUC}_{0\to\infty}$ 与清除率。</p>
+<details><summary>展开答案</summary>
+<div><p>$T_{\max}=\ln(2.0/0.14)/(2.0-0.14)=\ln(14.286)/1.86=2.659/1.86=\mathbf{1.430\ h}$。</p>
+<p>前面的系数 $A=FDk_a/[V(k_a-k_e)]=0.6\times200\times2.0/[40\times1.86]=240/74.4=3.226$。$C_{\max}=A(e^{-0.14\times1.430}-e^{-2.0\times1.430})=3.226(0.8187-0.0573)=3.226\times0.7614=\mathbf{2.456\ mg/L}$。</p>
+<p>半衰期 $=\ln2/0.14=\mathbf{4.951\ h}$。</p>
+<p>$\mathrm{AUC}=FD/(Vk_e)=120/(40\times0.14)=120/5.6=\mathbf{21.43\ mg\cdot h/L}$。</p>
+<p>清除率 $=Vk_e=\mathbf{5.60\ L/h}$。核对：$FD/CL=120/5.6=21.43$，一致。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.2　累积比与稳态</div>
+<p>接上题（$k_e=0.14\ \mathrm{h^{-1}}$）。若改为每 8 小时给药一次：(a) 稳态 AUC 是单剂的几倍？(b) 达 90% 稳态需要几剂？(c) 若把间隔改成 12 小时，这两个数怎么变？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $R=1/(1-e^{-0.14\times8})=1/(1-e^{-1.12})=1/(1-0.3263)=1/0.6737=\mathbf{1.484}$。</p>
+<p>(b) $n_{90}=\ln10/(k_e\tau)=2.3026/1.12=\mathbf{2.06}$ 剂，即第 3 剂后基本到稳态。</p>
+<p>(c) 12 小时：$R=1/(1-e^{-1.68})=1/(1-0.1864)=1/0.8136=\mathbf{1.229}$；$n_{90}=2.3026/1.68=\mathbf{1.37}$ 剂。</p>
+<p><b>注意方向</b>：间隔拉长，累积比下降（1.484→1.229），但达稳态更快（2.06→1.37 剂）。两个变化同向吗？不——累积比下降意味着每剂留下的更少，达稳态更快也是因为留下的更少。它们是同一个原因的两个表现。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.3　Hill 方程的三个读数</div>
+<p>某药 $E_{\max}=100$、$EC_{50}=20\ \mathrm{ng/mL}$、$\gamma=3$。(a) 浓度为 5、20、80 时的效应？(b) $C_{90}$ 是多少？(c) 若 $\gamma$ 改成 1，$C_{90}$ 怎么变？这对剂量探索意味着什么？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $R/E_{\max}=C^3/(C^3+20^3)$。</p>
+<p>$C=5$：$125/(125+8000)=0.0154$，$R=\mathbf{1.54}$。</p>
+<p>$C=20$：$8000/16000=0.5$，$R=\mathbf{50}$。</p>
+<p>$C=80$：$512000/(512000+8000)=0.9846$，$R=\mathbf{98.46}$。</p>
+<p>(b) $C_{90}/EC_{50}=9^{1/3}=2.080$，$C_{90}=\mathbf{41.6\ ng/mL}$。</p>
+<p>(c) $\gamma=1$ 时 $C_{90}/EC_{50}=9$，$C_{90}=\mathbf{180\ ng/mL}$——是原来的 4.3 倍。</p>
+<p><b>含义</b>：$\gamma=3$ 的药，在 41.6 ng/mL 就接近天花板；$\gamma=1$ 的药要到 180。如果剂量探索只在 20–60 ng/mL 做，$\gamma=3$ 的药会显得「已经到顶」，$\gamma=1$ 的药会显得「还在爬坡」。<strong>同一个 $EC_{50}$、不同的 $\gamma$，会给出完全不同的剂量建议。</strong></p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.4　两剂量的两个检验</div>
+<p>为什么「过原点二次项检验」与「截距冗余检验」在两个剂量时给出完全相同的 $F$？如果只做三个剂量，它们还相同吗？给出理由。</p>
+<details><summary>展开答案</summary>
+<div><p><b>两个剂量时相同</b>：设两个剂量为 $D_1,D_2$。模型一的拟合空间由 $(D_1,D_2)$ 与 $(D_1^2,D_2^2)$ 张成；模型二的由 $(1,1)$ 与 $(D_1,D_2)$ 张成。在<b>只有两个点</b>时，任何两个线性无关的二维向量组都张成同一个二维空间——具体地，$D^2$ 在两个点上可以写成 $1$ 与 $D$ 的线性组合。所以两个模型的拟合值完全相同，残差相同，$F$ 相同（本讲实测差 $1.4\times10^{-14}$）。</p>
+<p><b>三个剂量时不同</b>：三个点上 $D^2$ 一般不能写成 $1$ 与 $D$ 的线性组合（三个方程两个未知数，一般无解）。两个模型张成不同的二维子空间，检验的是不同的偏离方向：一个问「曲线弯不弯」，一个问「$D=0$ 处偏不偏」。</p>
+<p><b>更深一层</b>：这解释了 Senn 为什么说「至少研究三个剂量」。两个剂量时，你连「该检验哪个假设」都分不清。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.5　三剂量的代价</div>
+<p>接练习 21.2 的剂量比例性设定：两剂量设计（对数间隔 $\ln2$）用 12 个观测。若改成三剂量（同样跨度、对数等距、12 个观测均分），$\hat\beta$ 的方差变成多少倍？要保持同样的精度，三剂量设计需要多少观测？</p>
+<details><summary>展开答案</summary>
+<div><p>两剂量、12 个观测均分、对数间隔 $h=\ln2$：$\sum(X-\bar X)^2=12\times(\ln2)^2=12\times0.4805=\mathbf{5.765}$。</p>
+<p>三剂量、12 个观测（每剂量 4 个）、相邻间隔 $h=\ln2$：$X$ 取 $0,h,2h$，$\bar X=h$，$\sum(X-\bar X)^2=4(h^2+0+h^2)=8h^2=\mathbf{3.844}$。</p>
+<p>方差比 $=5.765/3.844=\mathbf{1.5}$。</p>
+<p>要保持同样精度，需要 $12\times1.5=\mathbf{18}$ 个观测（每剂量 6 个）。</p>
+<p><b>但要看清这是在比什么</b>：两剂量设计的两个点放在 $0$ 与 $2h$（跨度相同），三剂量放在 $0,h,2h$。三个点里有两个落在端点，第三个落在中间——中间那个点对「估计斜率」几乎不贡献，却分走了三分之一的观测。<b>这就是 1.5 倍的来源。</b></p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.6　表 21.1 的自由度</div>
+<p>把表 21.1 的模型 A–E 的自由度重算一遍。若设计改成 20 名受试者 × 5 个剂量，各模型的模型 df 与残差 df 分别是多少？</p>
+<details><summary>展开答案</summary>
+<div><p><b>原设计（16×4=64）</b>：A = 2/62；B = 17/47；C = 19/45；D = 32/32；E = 1/15（E 的总计是 16，因为它是 16 个个体估计）。</p>
+<p><b>新设计（20×5=100）</b>：</p>
+<p>A：2 个参数 → 模型 df 2，残差 98。</p>
+<p>B：20 个截距 + 1 个斜率 = 21 → 残差 79。</p>
+<p>C：20 个截距 + 4 个多项式系数（一次到四次，因为 5 个剂量） = 24 → 残差 76。</p>
+<p>D：20 个截距 + 20 个斜率 = 40 → 残差 60。</p>
+<p>E：20 个个体斜率，1 个总体均值 → 残差 19，总计 20。</p>
+<p><b>检查 D 的「唯一理由」</b>：20 人 × 5 剂量 = 100 个观测，40 个参数，剩 60。若只做 2 个剂量，$20\times2=40$ 个观测，40 个参数，残差 0。所以 D 的残差自由度确实只来自「剂量多于两个」。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.7　表 21.2 的算术</div>
+<p>(a) 复算表 21.2 的五条谷峰比，指出哪几条与书上印的不一致。(b) 解释为什么安慰剂校正让 10 mg 的比值从 58.8% 降到 33.3%。(c) 若安慰剂效应在峰时为 −22（而不是 −11），10 mg 的校正比值是多少？这说明什么？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) 安慰剂 $8/11=72.73\%$（印 70%）；10 mg 未校正 $10/17=58.82\%$（印 56%）；20 mg 未校正 $14/23=60.87\%$（印 61%，对）；10 mg 校正 $2/6=33.33\%$（印 33%，对）；20 mg 校正 $6/12=50.00\%$（印 50%，对）。<b>两条不一致。</b></p>
+<p>(b) 校正比 $=(A_{\text{谷}}-P_{\text{谷}})/(A_{\text{峰}}-P_{\text{峰}})$。未校正比 $=10/17$，其中 $A_{\text{峰}}/A_{\text{谷}}=1.70$；安慰剂的 $P_{\text{峰}}/P_{\text{谷}}=11/8=1.375$。因为 $1.375&lt;1.70$，安慰剂效应的峰谷差<b>小于</b>药物的峰谷差，减掉它之后，剩下的比值必然更小。换句话说，未校正的 58.8% 里有一部分「峰谷差」是安慰剂造成的。</p>
+<p>(c) 峰 $=-17-(-22)=+5$，谷 $=-10-(-8)=-2$。比值 $=2/5=\mathbf{40\%}$（取绝对值）。</p>
+<p><b>说明</b>：校正后的比值可以<b>任意</b>变化，取决于安慰剂效应的时间形状。若安慰剂在峰时下降得比药物还多，校正后的「峰效应」甚至可以变成正的（血压升高）。<b>这就是「谷峰比不是治疗的固有属性」的算术证明。</b></p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.8　个体达标率</div>
+<p>某降压药的真实谷效应 8 mmHg、峰效应 12 mmHg（比值 0.667）。每位患者谷、峰各测一次，读数 SD 都是 2.5 mmHg。求「观测比值 &lt; 0.5」的概率。若改为每人测 3 次取均值，概率变成多少？</p>
+<details><summary>展开答案</summary>
+<div><p>「观测比值 &lt; 0.5」等价于 $T-0.5P&lt;0$（$P&gt;0$）。</p>
+<p>$T\sim N(8,\ 2.5^2)$，$P\sim N(12,\ 2.5^2)$，所以 $T-0.5P\sim N(8-6,\ 2.5^2+0.25\times2.5^2)=N(2,\ 6.25\times1.25)=N(2,\ 7.8125)$。</p>
+<p>SD $=\sqrt{7.8125}=2.795$。$P(T-0.5P&lt;0)=\Phi(-2/2.795)=\Phi(-0.7156)=\mathbf{0.237}$。</p>
+<p><b>接近四分之一的人被判「不合格」，而真实比值人人都是 0.667。</b></p>
+<p>每人测 3 次：读数 SD 变成 $2.5/\sqrt3=1.443$，$T-0.5P$ 的 SD 变成 $1.443\times\sqrt{1.25}=1.614$。$P=\Phi(-2/1.614)=\Phi(-1.239)=\mathbf{0.108}$。</p>
+<p><b>注意</b>：从 0.237 降到 0.108，仍然有一成。要让这个概率降到 5%，需要 $2/1.645=1.216$ 的 SD，即每人测 $(2.5/1.216)^2\times1.25\approx5.3$ 次。<b>加患者完全帮不上忙</b>——这个概率只取决于每人的测量次数。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.9　删失似然的分解</div>
+<p>设 $n=10$ 个观测，QL 处有 $r=3$ 个删失。写出 $L_T$、$L_M$、$L_C$ 的表达式，并验证 $L_C=L_M\times L_T$。若只报告「3 个低于 QL、7 个不低于」而不给具体数值，能估出什么？</p>
+<details><summary>展开答案</summary>
+<div><p>记 $\zeta=(QL-\mu)/\sigma$，$z_i=(y_i-\mu)/\sigma$（$i$ 取 7 个未删失值）。</p>
+<p>$L_T=\prod_{i}\frac{\phi(z_i)}{\sigma[1-\Phi(\zeta)]}=\frac{\prod_i\phi(z_i)}{\sigma^7[1-\Phi(\zeta)]^7}$。</p>
+<p>$L_M=\Phi(\zeta)^3[1-\Phi(\zeta)]^7$。</p>
+<p>$L_C=\frac{\prod_i\phi(z_i)}{\sigma^7}\Phi(\zeta)^3$。</p>
+<p>相乘：$L_T L_M=\frac{\prod_i\phi(z_i)}{\sigma^7[1-\Phi(\zeta)]^7}\cdot\Phi(\zeta)^3[1-\Phi(\zeta)]^7=\frac{\prod_i\phi(z_i)}{\sigma^7}\Phi(\zeta)^3=L_C$。<b>恒等。</b></p>
+<p><b>只报告个数时</b>：$L_M$ 只依赖 $\Phi(\zeta)$，即只依赖 $\zeta=(QL-\mu)/\sigma$。固定 $\sigma$，只能定出 $\mu=QL-\sigma\Phi^{-1}(r/n)$——一条直线，不是点。<b>无法同时定出 $\mu$ 与 $\sigma$。</b>这正是 21.2.1 困难 (ii)「可识别性」的最干净的例子。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 21.10　浓度随机化值不值</div>
+<p>某药三个剂量（对数等距，$h=\ln2$），个体间浓度变异 $s_c=0.4$。(a) 浓度随机化能省多少样本？(b) 如果测量误差很大，这个计算忽略了什么？(c) 什么情况下浓度随机化反而更差？</p>
+<details><summary>展开答案</summary>
+<div><p>(a) $\operatorname{var}(\log D)=2(\ln2)^2/3=0.3203$。剂量随机化下 $\operatorname{var}(\log C)=0.3203+0.16=0.4803$。样本量之比 $=0.4803/0.3203=\mathbf{1.50}$，即省 $1-1/1.5=\mathbf{33\%}$。</p>
+<p>(b) 这个计算只算「设计带来的 $\log C$ 散布」，<b>没算观测误差</b>。用观测浓度做自变量时，斜率估计会有<b>回归稀释偏倚</b>（attenuation），幅度约 $1/(1+\sigma^2_{\text{测量}}/\operatorname{var}(\log C))$。所以真实收益比 1.50 小，甚至可能没有。</p>
+<p>(c) 当「个体间吸收与消除的变异」小于「测量误差 + 分布误差」时。极端情形：血清浓度与效应部位浓度<b>负相关</b>（血药分布到效应部位，血清浓度反而低）。这时用剂量预测比用血清浓度预测更准。Senn 说这种情况「总体上似乎不大可能出现」，但逻辑上存在。</p>
+<p><b>还有一个非统计的代价</b>：浓度随机化要逐患者滴定，操作复杂、难以设盲、可能引入「谁来决定加多少」的操作者偏倚。这些都不在上面的算术里。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>药代动力学</td>
+  <td>pharmacokinetics (PK)</td>
+  <td>机体对药物做什么：ADME</td>
+</tr>
+<tr>
+  <td>药效动力学</td>
+  <td>pharmacodynamics (PD)</td>
+  <td>药物对机体做什么</td>
+</tr>
+<tr>
+  <td>药动测量学</td>
+  <td>pharmacometrics</td>
+  <td>PK/PD 的定量建模领域</td>
+</tr>
+<tr>
+  <td>吸收</td>
+  <td>absorption</td>
+  <td>ADME 的第一个</td>
+</tr>
+<tr>
+  <td>分布</td>
+  <td>distribution</td>
+  <td>ADME 的第二个</td>
+</tr>
+<tr>
+  <td>代谢</td>
+  <td>metabolism</td>
+  <td>ADME 的第三个</td>
+</tr>
+<tr>
+  <td>消除</td>
+  <td>elimination</td>
+  <td>ADME 的第四个</td>
+</tr>
+<tr>
+  <td>生物利用度</td>
+  <td>bioavailability ($F$)</td>
+  <td>完整进入循环的比例</td>
+</tr>
+<tr>
+  <td>表观分布容积</td>
+  <td>(apparent) volume of distribution ($V$)</td>
+  <td>体内药量 / 血浆浓度</td>
+</tr>
+<tr>
+  <td>清除率</td>
+  <td>clearance ($CL$)</td>
+  <td>单位时间被清除的血浆体积</td>
+</tr>
+<tr>
+  <td>提取率</td>
+  <td>extraction ratio</td>
+  <td>一次通过器官被清除的比例</td>
+</tr>
+<tr>
+  <td>半衰期</td>
+  <td>half-life ($t_{1/2}$)</td>
+  <td>浓度降一半的时间</td>
+</tr>
+<tr>
+  <td>消除速率常数</td>
+  <td>elimination rate constant ($k_e$)</td>
+  <td>$t_{1/2}=\ln2/k_e$</td>
+</tr>
+<tr>
+  <td>吸收速率常数</td>
+  <td>absorption rate constant ($k_a$)</td>
+  <td>决定 $T_{\max}$</td>
+</tr>
+<tr>
+  <td>峰浓度</td>
+  <td>maximum concentration ($C_{\max}$)</td>
+  <td>单剂研究里的最高点</td>
+</tr>
+<tr>
+  <td>达峰时间</td>
+  <td>time to maximum ($T_{\max}$)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>谷浓度</td>
+  <td>trough concentration</td>
+  <td>下次给药前的最低点</td>
+</tr>
+<tr>
+  <td>曲线下面积</td>
+  <td>area under the curve (AUC)</td>
+  <td>暴露量的度量</td>
+</tr>
+<tr>
+  <td>剂量比例性</td>
+  <td>dose proportionality</td>
+  <td>AUC 与剂量成正比</td>
+</tr>
+<tr>
+  <td>叠加原理</td>
+  <td>superposition principle</td>
+  <td>多剂浓度 = 各单剂之和</td>
+</tr>
+<tr>
+  <td>稳态</td>
+  <td>steady state</td>
+  <td>输入 = 输出</td>
+</tr>
+<tr>
+  <td>负荷剂量</td>
+  <td>loading dose</td>
+  <td>快速达到目标浓度</td>
+</tr>
+<tr>
+  <td>治疗窗</td>
+  <td>therapeutic window</td>
+  <td>最低有效到最大耐受之间</td>
+</tr>
+<tr>
+  <td>迟滞</td>
+  <td>hysteresis</td>
+  <td>浓度与效应之间的时间错位</td>
+</tr>
+<tr>
+  <td>顺时针迟滞</td>
+  <td>clockwise hysteresis</td>
+  <td>效应随时间减弱</td>
+</tr>
+<tr>
+  <td>逆时针迟滞</td>
+  <td>anti-clockwise hysteresis</td>
+  <td>效应随时间增强</td>
+</tr>
+<tr>
+  <td>前药</td>
+  <td>pro-drug</td>
+  <td>代谢物才有活性</td>
+</tr>
+<tr>
+  <td>蛋白结合</td>
+  <td>protein binding</td>
+  <td>只有游离药能过膜</td>
+</tr>
+<tr>
+  <td>最大效应</td>
+  <td>maximum effect ($E_{\max}$)</td>
+  <td>Hill 方程的天花板</td>
+</tr>
+<tr>
+  <td>半最大效应浓度</td>
+  <td>$EC_{50}$</td>
+  <td>恒在 $R/E_{\max}=0.5$ 处</td>
+</tr>
+<tr>
+  <td>形状参数</td>
+  <td>shape parameter ($\gamma$)</td>
+  <td>只改陡度</td>
+</tr>
+<tr>
+  <td>一体化 PK/PD 模型</td>
+  <td>integrated PK/PD model</td>
+  <td>剂量 → 浓度 → 应答</td>
+</tr>
+<tr>
+  <td>非线性模型</td>
+  <td>nonlinear model</td>
+  <td>对参数不线性</td>
+</tr>
+<tr>
+  <td>对参数线性</td>
+  <td>linear in the parameters</td>
+  <td>变换后可线性化</td>
+</tr>
+<tr>
+  <td>可识别性</td>
+  <td>identifiability</td>
+  <td>能否估出全部参数</td>
+</tr>
+<tr>
+  <td>最优设计</td>
+  <td>optimal design</td>
+  <td>依赖未知参数（非线性时）</td>
+</tr>
+<tr>
+  <td>随机效应模型</td>
+  <td>random-effects model</td>
+  <td>个体参数来自总体</td>
+</tr>
+<tr>
+  <td>混合效应模型</td>
+  <td>mixed-effects model</td>
+  <td>固定 + 随机</td>
+</tr>
+<tr>
+  <td>重复测量</td>
+  <td>repeated measures</td>
+  <td>同一人多次观测</td>
+</tr>
+<tr>
+  <td>汇总测量</td>
+  <td>summary measures</td>
+  <td>先逐人算，再合并</td>
+</tr>
+<tr>
+  <td>群体方法</td>
+  <td>population approach</td>
+  <td>稀疏数据的随机效应建模</td>
+</tr>
+<tr>
+  <td>贝叶斯预测</td>
+  <td>Bayesian forecasting</td>
+  <td>用个体数据更新先验</td>
+</tr>
+<tr>
+  <td>收缩</td>
+  <td>shrinkage</td>
+  <td>个体估计向总体均值靠拢</td>
+</tr>
+<tr>
+  <td>谷峰比</td>
+  <td>trough-to-peak ratio (T:P)</td>
+  <td>监管要求的指标</td>
+</tr>
+<tr>
+  <td>平滑度指数</td>
+  <td>smoothness index</td>
+  <td>$\bar d/s_d$</td>
+</tr>
+<tr>
+  <td>动态血压监测</td>
+  <td>ambulatory blood pressure monitoring</td>
+  <td>平滑度指数的前提</td>
+</tr>
+<tr>
+  <td>随机分配至浓度</td>
+  <td>randomized to concentration</td>
+  <td>直接随机化暴露量</td>
+</tr>
+<tr>
+  <td>双模拟</td>
+  <td>double dummy</td>
+  <td>两种制剂互相模拟</td>
+</tr>
+<tr>
+  <td>双盲双模拟</td>
+  <td>double-blind double-dummy</td>
+  <td>起效试验的标配</td>
+</tr>
+<tr>
+  <td>定量限</td>
+  <td>limit of quantitation (QL)</td>
+  <td>低于它不记录</td>
+</tr>
+<tr>
+  <td>低于定量限</td>
+  <td>below the limit of quantitation (BQL)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>截断似然</td>
+  <td>truncated likelihood</td>
+  <td>忽略 BQL 但修正其余值</td>
+</tr>
+<tr>
+  <td>删失似然</td>
+  <td>censored likelihood</td>
+  <td>用「低于 QL」这个信息</td>
+</tr>
+<tr>
+  <td>检测限</td>
+  <td>limit of detection</td>
+  <td>能检出但不能定量</td>
+</tr>
+<tr>
+  <td>昼夜节律</td>
+  <td>circadian rhythm</td>
+  <td>谷峰比的干扰因素之一</td>
+</tr>
+<tr>
+  <td>均值回归</td>
+  <td>regression to the mean</td>
+  <td>谷峰比的第四个干扰</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><p><strong>把「给药后 13 小时浓度减半」当成「半衰期 13 小时」。</strong> 错在：减半的起点是<strong>峰值时刻</strong>（2.5 h），不是给药时刻。正确做法：先减掉 $T_{\max}$，再讨论是不是末端半衰期（峰点附近导数接近零，实际还要更短）。</p>
+</li>
+<li><p><strong>以为「剂量比例性」等于「线性动力学」。</strong> 错在：剂量比例性说的是 $F$ 与 $CL$ 不随剂量变，它管的是<strong>稳态与单剂的对应关系</strong>；线性动力学说的是「叠加原理成立」。两者通常同时成立，但逻辑上不是一件事——一个药可以 AUC 与剂量成正比，却在分布上非线性。</p>
+</li>
+<li><p><strong>用「相对基线的差值」定义 PD 效应。</strong> 错在：这是第 3、7 章反复讲的，但 PK/PD 里多一层——基线差值会把<strong>安慰剂效应的时间形状</strong>混进「效应」里。正确做法：显式建模 $\mu_t$，或者用安慰剂组校正，并且保留个体信息。</p>
+</li>
+<li><p><strong>以为安慰剂校正「总是让效应变小」。</strong> 错在：表 21.2 的 20 mg 行，未校正 60.9%、校正后 50%，只降了一点；10 mg 行从 58.8% 降到 33.3%，降了很多。<strong>降多少取决于安慰剂效应的时间形状</strong>，不是固定比例。极端情况下校正后的「峰效应」可以是正的。</p>
+</li>
+<li><p><strong>把「M2–M4 无偏」当成定理。</strong> 错在：那是 Beal 在<strong>他自己的模拟设定</strong>下的结论。本讲在单参数设定下复核，M2 在 $n=50$ 时偏倚 +3.7%，$n=800$ 时仍有 +3.8。正确做法：说清「在什么设定下无偏」。</p>
+</li>
+<li><p><strong>用 M1（丢弃 BQL）并声称「保守」。</strong> 错在：M1 是<strong>偏高</strong>，不是保守。它把低值全扔掉，均值必然上移。本讲实测 +5.52%，与 M7 的 −5.56% 幅度相当。<strong>「偏」就是偏，方向不改变性质。</strong></p>
+</li>
+<li><p><strong>以为「加患者」能改善逐患者达标率。</strong> 错在：逐患者达标率受<strong>每人测量次数</strong>控制（$\sigma/\sqrt{m}$），不受患者数控制。加患者只让<strong>组均值</strong>更准。这是第 8 章「15% 支气管扩张」的同一个陷阱。</p>
+</li>
+<li><p><strong>在模型 C 里不中心化就解释 $\log(\text{dose})$ 的系数。</strong> 错在：不中心化时它代表 $\log(\text{dose})=0$（1 mg）处的斜率，离数据 10 倍距离。本讲实测 3.360，中心化后 0.9923。<strong>同一份数据，同一个模型，差 3.4 倍。</strong></p>
+</li>
+<li><p><strong>把模型 A 与 B 的 SE 当成「精度高低」。</strong> 错在：A 的 SE 偏大 83%（把受试者差异当误差），B 的偏小 21%（斜率变异没进 SE）。<strong>两者都不是「精度差一点」，而是「方向不同的错」。</strong> 只有 E 是对的。</p>
+</li>
+<li><p><strong>以为随机效应模型「总是比固定效应好」。</strong> 错在：Senn 自己说 E（汇总测量）在这个例子里「运作得非常好」。随机效应模型的代价是拟合难、第二层参数难解释。正确做法：看数据结构——独立估计可用时，E 往往够用。</p>
+</li>
+<li><p><strong>把「平滑度指数高」当成「药更好」。</strong> 错在：它用变异性折减均值。一个「温和但极平稳」的药可以有很高的指数。而且它<strong>反映测量误差</strong>——做得更仔细就更「平滑」。Senn 的立场是两者都「临时设定，不能令人满意」。</p>
+</li>
+<li><p><strong>以为「浓度随机化」总能省样本。</strong> 错在：只在「个体间浓度变异」占主导时成立。若测量误差或分布误差大，用观测浓度反而不如用剂量。本讲算了 $s_c=0.5$ 时省 44%，但那是<strong>没算测量误差</strong>的上界。</p>
+</li>
+<li><p><strong>把 $L_C=L_M\times L_T$ 当成近似。</strong> 错在：它是<strong>恒等式</strong>，$[1-\Phi]^{n-r}$ 精确抵消。本讲核对到 $2.5\times10^{-14}$（机器精度）。这个恒等式是「知道有几个删失也是信息」的全部代数依据。</p>
+</li>
+<li><p><strong>以为「谷峰比 50–75%」是科学结论。</strong> 错在：Senn 的原话是「有理然而武断」。它来自尼卡地平一个案例的监管判断，不是从损害模型推出来的。正确做法：把它当成<strong>监管门槛</strong>，不是<strong>治疗优劣的度量</strong>。</p>
+</li>
+<li><p><strong>在双模拟试验里固定给药顺序。</strong> 错在：后给的那个总被判定为「起效慢」。正确做法：治疗组 × 颜色顺序双重随机化。这与拉丁方、交叉试验是同一个思想——<strong>顺序要平衡，不能假装它不存在</strong>。</p>
+</li>
+<li><p><strong>把「群体方法」当成一个中性的技术名词。</strong> 错在：Senn 明确说这个术语「无益且令人困惑」，因为它把「用随机效应模型分析稀疏数据」和「在目标人群中研究」两件事混在一起。读文献时要注意作者指的是哪一个。</p>
+</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p><strong>#67　21.2.4 正文的「47」与表 21.1 的「45」不一致</strong>（印刷页 432–433）</p>
+<p>正文：「A standard analysis of cross-over trials would then use 15 degrees of freedom for subjects, three for treatments and one for a grand mean, leaving 47 degrees of freedom for error. This is equivalent to model C.」</p>
+<p>核对：$15+3+1=19$ 个模型自由度，$64-19=45$ 个误差自由度。表 21.1 给模型 C 的残差自由度正是 <strong>45</strong>。<strong>47 是模型 B 的数字</strong>（17 个模型 df → 47 个残差 df）。表内部自洽，正文的 47 是笔误。</p>
+<p><strong>#68　表 21.2 的两条谷峰比对不上</strong>（印刷页 437）</p>
+<p>按表内数字复算 $|谷|/|峰|$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>行</th>
+  <th>复算</th>
+  <th>书上印</th>
+  <th>差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>安慰剂</td>
+  <td>72.73%</td>
+  <td>70%</td>
+  <td>+2.73</td>
+</tr>
+<tr>
+  <td>10 mg 未校正</td>
+  <td>58.82%</td>
+  <td>56%</td>
+  <td>+2.82</td>
+</tr>
+<tr>
+  <td>20 mg 未校正</td>
+  <td>60.87%</td>
+  <td>61%</td>
+  <td>−0.13</td>
+</tr>
+<tr>
+  <td>10 mg 校正</td>
+  <td>33.33%</td>
+  <td>33%</td>
+  <td>+0.33</td>
+</tr>
+<tr>
+  <td>20 mg 校正</td>
+  <td>50.00%</td>
+  <td>50%</td>
+  <td>0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>而且正文紧接着说「the trough : peak ratio for 10 mg, for example, is either 33 or 60%」——表里印的是 33% 与 <strong>56%</strong>。三个数（56、58.8、60）互不相同，至少两个是错的。定性结论（安慰剂校正让比值下降）不受影响。</p>
+<p><strong>#69　图 21.5 的「13 小时」被当成了半衰期</strong>（印刷页 426）</p>
+<p>原文：「It is also possible to deduce from the curves that the concentration reduces to half of its maximum value by 13 hours, which is thus the half‐life.」</p>
+<p>13 h 是<strong>从给药算起</strong>的时间；峰值在 2.5 h，所以「从峰值减半」用了 10.5 h。而 10.5 h 也不是末端半衰期：峰点处导数为零，下降先慢后快。本讲反解一室模型（$T_{\max}=2.5$、$C(13)/C(2.5)=0.5$）得 $k_e=0.0719$、$t_{1/2}=9.64$ h。「13 h」这个数本身自洽，错的是标签。</p>
+<p><strong>#70　21.2.1 末段的「(21.1)」与「(21.5)」是 (i) 与 (v) 的排版损坏</strong>（印刷页 428）</p>
+<p>原文：「…using a polynomial model as an alternative to a 'correct' nonlinear model will make it easier to deal with problem (21.1) above but will make problem (21.5) worse.」</p>
+<p>那六条困难的编号是 (i)–(vi)，而 (21.1) 是 Hill 方程、(21.5) 是正弦波模型，两处都对不上文意。按上下文只能是 <strong>(i) 拟合</strong> 与 <strong>(v) 外推</strong>：多项式让拟合变容易，让外推变糟。PDF 的字符级检查显示 <code>(21.1)</code> 与 <code>(21.5)</code> 的每个字符都是 10 pt 正文大小、无上下标异常，说明这是排版系统的自动编号错误，不是提取问题。</p>
+<p><strong>#71　21.2.2 的公式交叉引用错位</strong>（印刷页 429）</p>
+<p>原文：「If dose-proportionality applies, then $\beta$ in (21.7) should be equal to 1.」</p>
+<p>$\beta$ 出现在 (21.8) 里，(21.7) 是线性模型的 $\operatorname{var}(\hat\beta)=\sigma^2(X'X)^{-1}$。应为 (21.8)。</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 PK 与 PD 各回答什么问题，并各举一个本章的例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $F\times\text{Dose}=CL\times\mathrm{AUC}$，并解释为什么 AUC 是「暴露量」而不是「面积」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能由 $k_a$、$k_e$ 算出 $T_{\max}$、$C_{\max}$、半衰期，并说明 $k_a$ 为什么在 AUC 里消失。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出累积比 $R=1/(1-e^{-k_e\tau})$ 与 $n_{90}=\ln10/(k_e\tau)$，并解释两者为什么都随 $\tau$ 反向变化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Hill 方程，说明 $EC_{50}$ 与 $\gamma$ 各自管什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么半效应点与 $\gamma$ 无关，并算出 $C_{90}/EC_{50}=9^{1/\gamma}$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述非线性模型的六条困难，并指出哪一条最容易被忽略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么「最优设计依赖未知参数」只对非线性模型成立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明两剂量时「过原点二次项」与「截距冗余」两个检验恒等，并说明三剂量时为什么分开。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能由 (21.10) 推出三剂量使 $\hat\beta$ 方差变成 1.5 倍，并说出这相当于多少额外样本。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 LOQ 为什么把「最低剂量越低越好」扭成内点最优。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复现表 21.1 的五个模型自由度，并说明模型 D 的 32 从哪来。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 A–D 的「残差 df 大于受试者人数」为什么令人不安。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述模型 A、B、C、D、E、F 各自的假定，并说出哪一个在本章例子里 SE 正确。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么模型 A 的 SE 偏大、B 的偏小，两者都是「错」而不是「精度差」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释中心化如何改变模型 C 的系数（3.360 → 0.9923）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 21.2，并指出哪两条对不上。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释安慰剂校正为什么让谷峰比下降，并说出这依赖什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出「真实比值 0.667、读数 SD 2.5」时约 24% 的患者被判不合格，并说明加患者无用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Senn 对谷峰比与平滑度指数的立场，以及他建议的替代。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出随机分配至浓度试验的三个优点与三个代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出 $s_c=0.5$ 时浓度随机化省 44% 的样本，并说出这个计算忽略了什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释双模拟试验里为什么必须双重随机化颜色顺序。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $L_C=L_M\times L_T$ 并验证它。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「只知道有几个删失」为什么只能定出一条直线。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 M1、M5、M7 的偏倚方向与量级，并解释为什么「保守」不等于「好」。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="22-bioequivalence.html">第 22 章　生物等效性研究</a> —— 本章末尾说「只检验 $\beta=1$ 不够，要证明它足够接近 1」。下一讲把这个「足够接近」变成可操作的规则：90% 还是 95% 置信区间、为什么必须对数变换、Fieller 定理解决了什么、$C_{\max}$ 与 $T_{\max}$ 该不该比、个体生物等效性与「可互换」的区别，以及 75/75 规则与生物类似药这一整套监管算术。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="20-dose-finding.html"><span>上一章</span>20 · 剂量探索</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="22-bioequivalence.html"><span>下一章</span>22 · 生物等效性</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

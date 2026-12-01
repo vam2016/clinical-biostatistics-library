@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生存数据分析 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存数据分析<small>Modelling Survival Data in Medical Research</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">David Collett · 4th Edition · CRC Press 2023</div>
+    <h1>生存数据分析<br>交互式学习教程</h1>
+    <p class="subtitle">从删失数据的第一原理，到 Cox 模型、参数模型、竞争风险与贝叶斯方法。
+      规划 18 讲覆盖原书 17 章与附录（当前 18 讲已就绪），每个概念都配有可操作的图形与真实数据。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">15<span class="unit"> / 18</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">17 <span class="unit">+ 附录</span></div></div>
+    <div class="stat"><div class="label">交互图表</div><div class="value" id="viz-count">89</div></div>
+    <div class="stat"><div class="label">练习与自测</div><div class="value" id="ex-count">204</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，包含：<strong>学习目标 → 先修检查 → 按节讲解 → 可交互演示 → 案例 → 练习（答案折叠）→ 术语表 → 复习清单</strong>。
+    建议按顺序读，但第 2 章与第 5 章之后各讲相对独立，可按需跳读。</p>
+    <p style="margin-bottom:0">所有交互图都在浏览器里用原书数据实时计算，不依赖网络。图表下方的数字可以拖动、切换、悬停——先自己预测曲线会怎么变，再去拖动，学习效果最好。</p>
+  </div>
+
+  <h2>学习路线</h2>
+
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">全书知识地图、三条学习路径、每讲的产出标准，以及这套教程是怎么做出来的</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一部分　基础</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">生存分析导论</div>
+      <div class="road-desc">生存时间、右/左/区间删失、独立删失、研究时间与患者时间；生存函数、风险函数、累积风险函数三者的换算</div></div>
+    </a>
+    <a class="road-row" href="02-nonparametric.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">非参数方法</div>
+      <div class="road-desc">寿命表、Kaplan-Meier、Nelson-Aalen；Greenwood 标准误与置信区间；log-rank、Wilcoxon、Peto-Peto、分层与趋势检验</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二部分　半参数模型</h3>
+  <div class="roadmap">
+    <a class="road-row" href="03-cox.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">Cox 回归模型</div>
+      <div class="road-desc">比例风险假定、偏似然、结的处理、风险比解释、嵌套模型比较、变量选择与 lasso、非线性项、C-index 与时间依赖 ROC</div></div>
+    </a>
+    <a class="road-row" href="04-cox-check.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">Cox 模型的检验</div>
+      <div class="road-desc">Cox-Snell、martingale、deviance、Schoenfeld、score 残差；影响点诊断；比例风险的各种检验与补救</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第三部分　参数模型</h3>
+  <div class="roadmap">
+    <a class="road-row" href="05-parametric.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">参数回归模型</div>
+      <div class="road-desc">指数、Weibull、对数逻辑、对数正态、Gompertz；极大似然拟合；Weibull PH 与 AFT；比例优势；治愈模型</div></div>
+    </a>
+    <a class="road-row" href="06-flexible.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">灵活参数模型</div>
+      <div class="road-desc">分段指数模型、B 样条、限制性立方样条；对风险函数与对数累积风险函数建模</div></div>
+    </a>
+    <a class="road-row" href="07-parametric-check.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">参数模型的检验</div>
+      <div class="road-desc">标准化残差、Cox-Snell 与 martingale 残差在参数模型中的形式；观测与拟合生存曲线比较；影响点</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第四部分　模型扩展</h3>
+  <div class="roadmap">
+    <a class="road-row" href="08-time-dependent.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">时变变量</div>
+      <div class="road-desc">时变系数、计数过程格式、内部与外部协变量；纵向与生存数据的联合建模</div></div>
+    </a>
+    <a class="road-row" href="09-interval.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">区间删失数据</div>
+      <div class="road-desc">区间删失的类型、Turnbull 算法、现况数据、半参数与参数模型</div></div>
+    </a>
+    <a class="road-row" href="10-frailty.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">脆弱性模型</div>
+      <div class="road-desc">个体与共享脆弱性、gamma 与 lognormal 分布、可观测风险、脆弱性检验</div></div>
+    </a>
+    <a class="road-row" href="11-nph.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">非比例风险与机构比较</div>
+      <div class="road-desc">分层 PH 模型、限制平均生存时间、伪值、标准化风险比与机构间比较</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第五部分　特殊结局</h3>
+  <div class="roadmap">
+    <a class="road-row" href="12-competing.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">竞争风险</div>
+      <div class="road-desc">病因特异性风险与累积发病率、Aalen-Johansen 估计、Fine-Gray 模型、模型检验</div></div>
+    </a>
+    <a class="road-row" href="13-multiple.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">多重事件与事件史</div>
+      <div class="road-desc">计数过程、复发事件的 AG 与 PWP 模型、WLW 模型、多状态事件史分析</div></div>
+    </a>
+    <a class="road-row" href="14-dependent.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">依赖性删失</div>
+      <div class="road-desc">独立删失为何不可检验、两个极端分析、Siannis–Copas–Lu 敏感性分析与 IPCW</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第六部分　设计与推断</h3>
+  <div class="roadmap">
+    <a class="road-row" href="15-sample-size.html">
+      <div class="road-num">15</div>
+      <div><div class="road-title">样本量</div>
+      <div class="road-desc">Schoenfeld 事件数公式、Simpson 三点死亡概率、入组期与随访期的设计取舍</div></div>
+    </a>
+    <a class="road-row" href="16-bayesian.html">
+      <div class="road-num">16</div>
+      <div><div class="road-title">贝叶斯生存分析</div>
+      <div class="road-desc">先验、后验、MCMC、预测分布、DIC 与 WAIC</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第七部分　落地</h3>
+  <div class="roadmap">
+    <a class="road-row" href="17-r.html">
+      <div class="road-num">17</div>
+      <div><div class="road-title">用 R 做生存分析</div>
+      <div class="road-desc">从读入数据到完整报告：survival、flexsurv、cmprsk 等包的实际用法</div></div>
+    </a>
+    <a class="road-row" href="18-appendix.html">
+      <div class="road-num">18</div>
+      <div><div class="road-title">附录：极大似然与全书速查</div>
+      <div class="road-desc">似然推断的完整推导、全书公式总表、术语中英对照</div></div>
+    </a>
+  </div>
+
+  <h2>原书数据</h2>
+  <p>本教程的交互图全部使用原书前两章给出的数据集。这些数据规模小、结构清晰，适合观察每个估计量的行为：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>数据</th><th>来源</th><th>规模</th><th>事件数</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>IUD 停用时间</td><td>例 1.1（WHO, 1987）</td><td>18</td><td>9</td><td>KM、Greenwood、中位数、Nelson-Aalen</td></tr>
+      <tr><td>乳腺癌 HPA 染色</td><td>例 1.2（Leathem &amp; Brooks, 1987）</td><td>45（13 + 32）</td><td>26</td><td>两组比较、log-rank、Wilcoxon</td></tr>
+      <tr><td>多发性骨髓瘤</td><td>例 1.3（Krall et al., 1975）</td><td>48</td><td>36</td><td>寿命表、Cox 多变量、模型选择</td></tr>
+      <tr><td>前列腺癌试验</td><td>例 1.4（VACURG）</td><td>38</td><td>6</td><td>两组 Cox、风险比、样本量直觉</td></tr>
+      <tr><td>肾上腺样瘤</td><td>例 3.4（Lee &amp; Wang, 2013）</td><td>36</td><td>32</td><td>因子编码、交互作用、基线风险与生存函数</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:.86rem">数据取自原书表 1.1–1.4，已与 PDF 原文逐行核对。教学中的 R 输出使用 <code>survival</code> 包重新拟合，数值与原书一致。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Collett《Modelling Survival Data in Medical Research》(4th ed., CRC Press, 2023) 编写。
+    中文讲解、交互图与练习为教学增补，不代表原书表述；数据示例不构成临床建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图基于原书数据集在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 统计各章交互图与练习数量
+  var pages = [...document.querySelectorAll(".road-row")].map(a => a.getAttribute("href"));
+  var viz = 0, ex = 0;
+  var done = 0;
+  pages.forEach(function (href) {
+    fetch(href).then(r => r.text()).then(function (t) {
+      var d = new DOMParser().parseFromString(t, "text/html");
+      viz += d.querySelectorAll(".viz").length;
+      ex += d.querySelectorAll(".exercise, .check").length;
+      if (++done === pages.length) {
+        document.getElementById("viz-count").textContent = viz;
+        document.getElementById("ex-count").textContent = ex;
+      }
+    }).catch(function () {});
+  });
+  // 主题切换
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("sa-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("sa-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+{
+  "prepared_on": "2026-10-18",
+  "real_chapter": 26,
+  "title": "荟萃分析",
+  "material_status": "material_ready",
+  "next_chapter": 27,
+  "source": "books/Clinical Trials A Methodologic Perspective/中文译本/chapter32.html",
+  "source_html_page_labels": "742–750",
+  "reading": "complete Chinese and English; selected PDF verification",
+  "pdf_text_pages": [
+    747,
+    748,
+    750
+  ],
+  "pdf_rendered_pages_viewed": [
+    747,
+    748
+  ],
+  "original_images_viewed": 2,
+  "pdf_numbering": "1-based file order, not asserted printed page numbers",
+  "counts": {
+    "main_text_characters": 13213,
+    "original_figures": 2,
+    "interactive_labs": 3,
+    "explained_reviews": 3,
+    "equation_blocks": 6
+  },
+  "browser": {
+    "pages": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 26,
+        "labs": 3,
+        "math": 6,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 26,
+        "labs": 3,
+        "math": 6,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 26,
+        "labs": 3,
+        "math": 6,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3
+      }
+    ],
+    "navigation": [
+      {
+        "width": 1440,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/sources-26.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/chapter-25.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/sources-26.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/chapter-25.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/sources-26.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/chapter-25.html",
+        "overflow": false,
+        "mathErrors": 0
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "numeric": [
+      {
+        "width": 1440,
+        "key": "U",
+        "difference": 0
+      },
+      {
+        "width": 1440,
+        "key": "V",
+        "difference": 3.410605131648481e-13
+      },
+      {
+        "width": 1440,
+        "key": "OR",
+        "difference": 3.3306690738754696e-16
+      },
+      {
+        "width": 1440,
+        "key": "hyper10",
+        "difference": 2.636779683484747e-16
+      },
+      {
+        "width": 1440,
+        "key": "mu",
+        "difference": 1.1102230246251565e-16
+      },
+      {
+        "width": 1440,
+        "key": "se",
+        "difference": 3.0531133177191805e-16
+      },
+      {
+        "width": 390,
+        "key": "U",
+        "difference": 0
+      },
+      {
+        "width": 390,
+        "key": "V",
+        "difference": 3.410605131648481e-13
+      },
+      {
+        "width": 390,
+        "key": "OR",
+        "difference": 3.3306690738754696e-16
+      },
+      {
+        "width": 390,
+        "key": "hyper10",
+        "difference": 2.636779683484747e-16
+      },
+      {
+        "width": 390,
+        "key": "mu",
+        "difference": 1.1102230246251565e-16
+      },
+      {
+        "width": 390,
+        "key": "se",
+        "difference": 3.0531133177191805e-16
+      },
+      {
+        "width": 320,
+        "key": "U",
+        "difference": 0
+      },
+      {
+        "width": 320,
+        "key": "V",
+        "difference": 3.410605131648481e-13
+      },
+      {
+        "width": 320,
+        "key": "OR",
+        "difference": 3.3306690738754696e-16
+      },
+      {
+        "width": 320,
+        "key": "hyper10",
+        "difference": 2.636779683484747e-16
+      },
+      {
+        "width": 320,
+        "key": "mu",
+        "difference": 1.1102230246251565e-16
+      },
+      {
+        "width": 320,
+        "key": "se",
+        "difference": 3.0531133177191805e-16
+      }
+    ],
+    "passed": true
+  },
+  "visual_review": {
+    "desktop": "1440px forest reconstruction and controls",
+    "mobile": "390px forest reconstruction and controls",
+    "original_images": "both source figures viewed alongside PDF"
+  },
+  "static": {
+    "passed": true,
+    "issues": [],
+    "protected_files_checked": 42611,
+    "protected_changed": [],
+    "previous_course_bodies_restorable": [
+      [
+        16,
+        true
+      ],
+      [
+        20,
+        true
+      ],
+      [
+        21,
+        true
+      ],
+      [
+        1,
+        true
+      ],
+      [
+        17,
+        true
+      ],
+      [
+        10,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        7,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        24,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        4,
+        true
+      ],
+      [
+        12,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        25,
+        true
+      ],
+      [
+        2,
+        true
+      ],
+      [
+        14,
+        true
+      ],
+      [
+        22,
+        true
+      ],
+      [
+        18,
+        true
+      ],
+      [
+        19,
+        true
+      ],
+      [
+        23,
+        true
+      ],
+      [
+        15,
+        true
+      ],
+      [
+        3,
+        true
+      ]
+    ],
+    "original_figure_hashes": [
+      {
+        "chapter": 26,
+        "file": "page_746_table_9.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 26,
+        "file": "page_747_chart_1.jpg",
+        "source_identical": true
+      }
+    ]
+  },
+  "R": {
+    "executed": true,
+    "packages": "base R",
+    "source": "code/chapter-26-course.R",
+    "output_log": "code/run-26.txt",
+    "data": [
+      "code/chapter-26-trials.csv",
+      "code/chapter-26-cumulative.csv"
+    ],
+    "scope": "historical printed row data, exact hypergeometric identities, Peto approximation, generic inverse variance, DL sensitivity and hypothetical examples"
+  },
+  "important_source_discrepancies": [
+    "control total in printed table differs from sum of rows",
+    "95/99 interval descriptions conflict",
+    "several forest plot row values do not correspond to printed table",
+    "HTML extraction of hypergeometric combinatorial coefficient and max corrected from PDF"
+  ],
+  "learner_records": "No study dates, submitted answers or mastery evidence added"
+}

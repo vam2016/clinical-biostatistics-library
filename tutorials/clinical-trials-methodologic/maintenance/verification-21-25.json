@@ -1,0 +1,368 @@
+{
+  "prepared_on": "2026-10-18",
+  "book": "Clinical Trials: A Methodologic Perspective, fourth edition",
+  "real_chapters": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "material_status": "material_ready",
+  "next_chapter": 26,
+  "reading": {
+    "Chinese": "complete five chapter translations",
+    "English": "targeted verification of relevant sections and ambiguities",
+    "PDF": "selected text pages and rendered pages, not entire PDF"
+  },
+  "pdf_rendered_pages_viewed": [
+    679,
+    690,
+    691,
+    709,
+    721,
+    723,
+    726,
+    730,
+    731,
+    735,
+    739
+  ],
+  "pdf_page_numbering": "1-based file page order, not asserted printed pagination",
+  "counts": [
+    {
+      "chapter": 21,
+      "title": "临床试验结果的推广",
+      "main_text_characters": 8188,
+      "original_figures": 3,
+      "interactive_labs": 1,
+      "answered_exercises": 3,
+      "equation_blocks": 1
+    },
+    {
+      "chapter": 22,
+      "title": "预后因素分析",
+      "main_text_characters": 13002,
+      "original_figures": 6,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "equation_blocks": 6
+    },
+    {
+      "chapter": 23,
+      "title": "析因设计",
+      "main_text_characters": 7973,
+      "original_figures": 1,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "equation_blocks": 5
+    },
+    {
+      "chapter": 24,
+      "title": "交叉设计",
+      "main_text_characters": 7957,
+      "original_figures": 2,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "equation_blocks": 6
+    },
+    {
+      "chapter": 25,
+      "title": "运行特性",
+      "main_text_characters": 10132,
+      "original_figures": 2,
+      "interactive_labs": 4,
+      "answered_exercises": 3,
+      "equation_blocks": 3
+    }
+  ],
+  "browser": {
+    "passed": true,
+    "offline": true,
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "new_course_page_checks": 15,
+    "runtime_errors": [],
+    "external_resource_requests": [],
+    "checks": [
+      "local image decode and fonts",
+      "rendered KaTeX, no raw equation blocks or errors in navigation regression",
+      "all slider boundaries and select options, reset",
+      "keyboard ArrowRight on sliders; native select options checked by selection API",
+      "SVG label bounds at default state",
+      "note reload and export in fresh isolated contexts",
+      "print expand and restore",
+      "no page-level horizontal overflow"
+    ],
+    "numeric_R_comparisons": [
+      {
+        "key": "risk21",
+        "difference": 5.551115123125783e-17
+      },
+      {
+        "key": "rd21",
+        "difference": 1.3877787807814457e-17
+      },
+      {
+        "key": "coding22",
+        "difference": 4.440892098500626e-16
+      },
+      {
+        "key": "or22",
+        "difference": 4.440892098500626e-16
+      },
+      {
+        "key": "omission22",
+        "difference": 0
+      },
+      {
+        "key": "events22",
+        "difference": 1.7053025658242404e-13
+      },
+      {
+        "key": "average23",
+        "difference": 0
+      },
+      {
+        "key": "interaction23",
+        "difference": 0
+      },
+      {
+        "key": "se23",
+        "difference": 4.440892098500626e-16
+      },
+      {
+        "key": "case24",
+        "difference": 2.9411764979059285e-07
+      },
+      {
+        "key": "se24",
+        "difference": 4.2262084898325725e-07
+      },
+      {
+        "key": "carry24",
+        "difference": 0
+      },
+      {
+        "key": "ratio24",
+        "difference": 0
+      },
+      {
+        "key": "power25",
+        "difference": 6.661338147750939e-16
+      },
+      {
+        "key": "events25",
+        "difference": 5.684341886080801e-13
+      },
+      {
+        "key": "mc25",
+        "difference": 1.0842021724855044e-19
+      },
+      {
+        "key": "censor25",
+        "difference": 1.1102230246251565e-16
+      }
+    ]
+  },
+  "navigation_regression": {
+    "passed": true,
+    "entry_page_checks": 18,
+    "old_and_new_chapter_checks": 30,
+    "print_checks": 21
+  },
+  "visual_review": {
+    "desktop": "chapter 22 coding explanation and chart at 1440",
+    "mobile": "chapter 25 adaptive allocation histogram and controls at 390",
+    "original_image_contact_sheet": "all 14 used figures inspected, unchanged copies"
+  },
+  "static": {
+    "passed": true,
+    "issues": [],
+    "protected_files_checked": 42611,
+    "protected_changed": [],
+    "previous_course_bodies_restorable": [
+      [
+        16,
+        true
+      ],
+      [
+        20,
+        true
+      ],
+      [
+        1,
+        true
+      ],
+      [
+        17,
+        true
+      ],
+      [
+        10,
+        true
+      ],
+      [
+        6,
+        true
+      ],
+      [
+        7,
+        true
+      ],
+      [
+        11,
+        true
+      ],
+      [
+        8,
+        true
+      ],
+      [
+        4,
+        true
+      ],
+      [
+        12,
+        true
+      ],
+      [
+        13,
+        true
+      ],
+      [
+        5,
+        true
+      ],
+      [
+        9,
+        true
+      ],
+      [
+        2,
+        true
+      ],
+      [
+        14,
+        true
+      ],
+      [
+        18,
+        true
+      ],
+      [
+        19,
+        true
+      ],
+      [
+        15,
+        true
+      ],
+      [
+        3,
+        true
+      ]
+    ],
+    "original_figure_hashes": [
+      {
+        "chapter": 21,
+        "file": "page_666_image_3.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 21,
+        "file": "page_670_table_5.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 21,
+        "file": "page_669_image_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 22,
+        "file": "page_678_table_2.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 22,
+        "file": "page_685_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 22,
+        "file": "page_681_table_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 22,
+        "file": "page_689_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 22,
+        "file": "page_694_table_3.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 22,
+        "file": "page_697_image_2.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 23,
+        "file": "page_703_image_2.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 24,
+        "file": "page_714_image_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 24,
+        "file": "page_724_table_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 25,
+        "file": "page_732_image_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 25,
+        "file": "page_734_chart_2.jpg",
+        "source_identical": true
+      }
+    ]
+  },
+  "R": {
+    "executed_chapters": [
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "log": "code/run-21-25.txt",
+    "packages": "base R only",
+    "chapter25": {
+      "seed": 252025,
+      "replicates_per_rule": 5000,
+      "scope": "explicit teaching algorithms, not exact reproduction of book code",
+      "CSV_outputs": [
+        "accrual",
+        "censoring",
+        "adaptive",
+        "adaptive-hist",
+        "greedy",
+        "ssr"
+      ]
+    }
+  },
+  "learner_records": "No study dates, submitted answers or mastery evidence added",
+  "source_record": "sources-21-25.html"
+}

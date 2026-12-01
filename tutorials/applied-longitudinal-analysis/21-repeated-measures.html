@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 21 章 重复测量及相关设计 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第五部分 · 进阶专题 · 第 21 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标与先修">学习目标与先修</a><a class="toc-l2" href="#21-1-按问题识别设计">21.1 按问题识别设计</a><a class="toc-l2" href="#21-2-重复测量设计-个体自己作为对照">21.2 重复测量设计：个体自己作为对照</a><a class="toc-l3" href="#配对比较到底节省了什么">配对比较到底节省了什么</a><a class="toc-l3" href="#设计的几个常见变体">设计的几个常见变体</a><a class="toc-l3" href="#anova-manova与相关回归">ANOVA、MANOVA与相关回归</a><a class="toc-l2" href="#21-4-案例1-三种治疗-两个时期的不完全交叉试验">21.4 案例1：三种治疗、两个时期的不完全交叉试验</a><a class="toc-l3" href="#从顺序表建立均值模型">从顺序表建立均值模型</a><a class="toc-l3" href="#差值回归保留了什么-丢掉了什么">差值回归保留了什么，丢掉了什么</a><a class="toc-l3" href="#书中结果与实际运行的汇总矩匹配演示">书中结果与实际运行的汇总矩匹配演示</a><a class="toc-l2" href="#21-3与21-5-多来源数据-把来源当作模型的一部分">21.3与21.5 多来源数据：把来源当作模型的一部分</a><a class="toc-l3" href="#不急于把报告压成一个结局">不急于把报告压成一个结局</a><a class="toc-l3" href="#堆叠成联合均值模型">堆叠成联合均值模型</a><a class="toc-l3" href="#共享效应与来源交互">共享效应与来源交互</a><a class="toc-l3" href="#关联不是一致性-更不是真值验证">关联不是一致性，更不是真值验证</a><a class="toc-l2" href="#21-6-21-7-实践工作流与r实训">21.6–21.7 实践工作流与R实训</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第五部分 · 进阶专题</div>
+      <h1>第 21 章 重复测量及相关设计</h1>
+      <p class="subtitle">交叉试验的携带效应与多知情者的联合比较</p>
+    </div>
+
+    <h2 id="学习目标与先修">学习目标与先修</h2>
+<p>本章把纵向方法用于“测量之间有相关、主要问题却不是随时间变化”的研究。应能：</p>
+<ol>
+<li>区分纵向、重复条件、多来源与交叉试验的分析目标。</li>
+<li>推导配对比较的精度收益及其条件。</li>
+<li>区分个体内因子与个体间因子的误差层次。</li>
+<li>判断传统重复测量ANOVA、MANOVA与混合模型的适用范围。</li>
+<li>为不完全交叉设计构造直接、时期和携带效应的设计矩阵。</li>
+<li>解释差值分析为何可能丢失重要信息。</li>
+<li>把多个来源的回归写成一个联合模型。</li>
+<li>使用协方差正式检验来源间效应差异。</li>
+<li>区分来源关联、来源一致性与临床真实性。</li>
+<li>对缺失报告提出与模型匹配的处理假设。</li>
+</ol>
+<p>先修：第5章的分类因子与对比，第8–9章的个体内/间信息，第12–13章的边际二元模型和稳健方差。这里同一个体的不同报告不是独立样本；“来源”也没有天然时间顺序。</p>
+<p>本章对应原书第21章，已核对印刷页611–626；译本文件编号不是原书章号。<a href="../../books-unavailable.html">本地中英对照</a> · <a href="../../books-unavailable.html">原书PDF</a>。</p>
+<h2 id="21-1-按问题识别设计">21.1 按问题识别设计</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>同一个体被重复测量的原因</th>
+  <th>主要目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>纵向研究</td>
+  <td>不同时点</td>
+  <td>变化、轨迹、时变因素</td>
+</tr>
+<tr>
+  <td>重复条件实验</td>
+  <td>不同处理或部位</td>
+  <td>条件之间的效应对比</td>
+</tr>
+<tr>
+  <td>交叉试验</td>
+  <td>按序接受不同处理</td>
+  <td>调整时期与可能携带后的直接效应</td>
+</tr>
+<tr>
+  <td>多来源研究</td>
+  <td>多位知情者或多种仪器</td>
+  <td>协变量效应、来源差异及关联</td>
+</tr>
+</tbody>
+</table></div>
+<p>作者以学童活动问卷说明边界可以交叉：母亲和孩子各两次报告，再与24小时回顾比较，既有来源又有重复时点。应由主要目标决定模型，而非看见长格式就一律把来源编码成连续时间。</p>
+<p><strong>教学补充：</strong>“同量纲”是联合比较的重要前提。不同量表若没有可解释的共同尺度，直接把数值混在同一结局中会改变模型含义；标准化、潜变量或测量模型需要另外论证。</p>
+<h2 id="21-2-重复测量设计-个体自己作为对照">21.2 重复测量设计：个体自己作为对照</h2>
+<h3 id="配对比较到底节省了什么">配对比较到底节省了什么</h3>
+<p>$N$名个体各接受两种条件，估计$\delta=\mu_1-\mu_2$：</p>
+<div class="formula">$$\widehat\delta=\frac1N\sum_i(Y_{i1}-Y_{i2}),\qquad \operatorname{Var}(\widehat\delta)=\frac{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}{N}.$$</div>
+<p>共同方差时为$2\sigma^2(1-\rho)/N$。比较一个平行设计：每组$N$人，共$2N$人、同样$2N$条观测，组间均值差方差为$2\sigma^2/N$。因此两个设计在<strong>相同观测行数</strong>下的方差比为$1-\rho$。$\rho=.75$时配对方差为四分之一；但一个设计有$N$人，另一个有$2N$人，成本比较要考虑每人的访视负担，不能混淆比较基准。</p>
+<p>随机截距模型$Y_{ij}=\mu_j+b_i+\epsilon_{ij}$中，$b_i$在差值里消去，留下$\epsilon_{i1}-\epsilon_{i2}$。若个体对条件的反应不同，需要随机条件效应；此时对比仍含相关异质性。正相关带来的精度收益也不保证携带、时期或测量误差偏倚被消除。</p>
+<p><div class="viz" data-viz="21-pairing" id="viz-21-pairing"><div class="viz-head"><p class="viz-title">配对设计的精度收益：比较基准必须一致</p></div><div class="viz-body"><div class="viz-controls"><label>同一个体两次测量的相关<input name="rho" type="range" min="-0.5" max="0.95" step="0.05" value="0.5"></label><label>配对个体数；平行设计每组人数<input name="N" type="range" min="10" max="200" step="10" value="50"></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">教学参数：边际方差9。两种设计各有2N条观测；配对N人，平行设计2N人。展示均值差标准误，未计携带效应。</p></div></div>
+</p>
+<h3 id="设计的几个常见变体">设计的几个常见变体</h3>
+<p>两种处理A、B按AB和BA等比例随机顺序给予，可平衡时期与处理的分布。顺序平衡不会自动洗掉药物残留，也不证明直接效应在时期之间恒定。交叉试验适合能在不同期反复接受处理、结局相对可逆的情景；这些是设计逻辑的教学补充，不能仅靠模型解决不适合交叉的问题。</p>
+<p>裂区设计同时含个体间与个体内因子。例如口服抗生素分配到患者，左右眼凝胶在患者内随机分配。口服因素的信息来自患者之间，凝胶来自患者内；交互作用说明凝胶效应是否因口服因素而异。不能把两只眼当成两名独立患者来检验口服因素。</p>
+<h3 id="anova-manova与相关回归">ANOVA、MANOVA与相关回归</h3>
+<p>传统单变量重复测量ANOVA对个体内对比要求球形性；复合对称是足够但更强的条件。若$C$是正交的零和对比矩阵，球形性可写为$C\Sigma C'=\sigma_c^2 I$。不能把“任何命名对比都等方差”理解为任意缩放后的向量仍等方差。</p>
+<p>MANOVA允许更一般的共同协方差，但经典形式通常要求平衡完整数据，估计参数较多。混合模型可以表达非平衡、随机效应与适当的残差协方差；二元/计数结局则可用GEE或GLMM，效应解释应延续第16章的区别。</p>
+<p>作者讨论随机化对简单协方差结构的设计论证。<strong>教学上须限定：</strong>它不能作为“只要随机化就必然满足所有正态、等方差、球形性假设”的通行证。条件特异方差、个体×处理异质性、非随机缺失仍需检查。对于两次重复测量，只有一个非平凡差值方向，球形性限制没有多维的实质内容。</p>
+<h2 id="21-4-案例1-三种治疗-两个时期的不完全交叉试验">21.4 案例1：三种治疗、两个时期的不完全交叉试验</h2>
+<h3 id="从顺序表建立均值模型">从顺序表建立均值模型</h3>
+<p>书中的头痛缓解试验有A、B两种活性药和安慰剂P。每人只接受两种，六种顺序AB、BA、AP、PA、BP、PB。AB/BA的分配约为其他顺序的三倍，以加强A对B的比较。每个时期的结局使用两次头痛缓解测量的平均。缺少第三种治疗是<strong>设计性不完全</strong>，并不等于失访，也不该填补成每人都接受三种药。</p>
+<p>采用P为直接效应参照，设$A_{ij},B_{ij}$为当期处理指示，$P2_{ij}$为第二期，$C^A_{ij},C^B_{ij}$仅在第二期、分别当第一期用A或B时为1：</p>
+<div class="formula">$$E(Y_{ij})=\beta_1+\beta_2A_{ij}+\beta_3B_{ij}+\beta_4P2_{ij}+\beta_5C^A_{ij}+\beta_6C^B_{ij}.$$</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>顺序</th>
+  <th>第一期均值</th>
+  <th>第二期均值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>AB</td>
+  <td>$\beta_1+\beta_2$</td>
+  <td>$\beta_1+\beta_3+\beta_4+\beta_5$</td>
+</tr>
+<tr>
+  <td>BA</td>
+  <td>$\beta_1+\beta_3$</td>
+  <td>$\beta_1+\beta_2+\beta_4+\beta_6$</td>
+</tr>
+<tr>
+  <td>AP</td>
+  <td>$\beta_1+\beta_2$</td>
+  <td>$\beta_1+\beta_4+\beta_5$</td>
+</tr>
+<tr>
+  <td>PA</td>
+  <td>$\beta_1$</td>
+  <td>$\beta_1+\beta_2+\beta_4$</td>
+</tr>
+<tr>
+  <td>BP</td>
+  <td>$\beta_1+\beta_3$</td>
+  <td>$\beta_1+\beta_4+\beta_6$</td>
+</tr>
+<tr>
+  <td>PB</td>
+  <td>$\beta_1$</td>
+  <td>$\beta_1+\beta_3+\beta_4$</td>
+</tr>
+</tbody>
+</table></div>
+<p>直接A−B为$\beta_2-\beta_3$，差异携带为$\beta_5-\beta_6$。模型假定携带仅由前一期药物决定，不因第二期接受何药而变。P的共同残余可与时期项混在一起；更细的携带×当期处理模型不由这张表自动识别。</p>
+<h3 id="差值回归保留了什么-丢掉了什么">差值回归保留了什么，丢掉了什么</h3>
+<p>设$d_i=Y_{i2}-Y_{i1}$：</p>
+<div class="formula">$$E(d_i)=\beta_4+\beta_2\Delta A_i+\beta_3\Delta B_i+\beta_5C^A_{i2}+\beta_6C^B_{i2}.$$</div>
+<p>截距$\beta_1$和共同随机个体截距都消失。这里时期效应$\beta_4$成为差值回归截距。利用全部两期数据的随机截距模型，还保留了个体间信息；在此不完全设计中，这些信息对于区分直接与携带效应可能很重要。仅有AB/BA的经典两处理两期设计具有不同的可识别限制，不能直接套用本例可估携带的结论。</p>
+<h3 id="书中结果与实际运行的汇总矩匹配演示">书中结果与实际运行的汇总矩匹配演示</h3>
+<p>已核对PDF表21.1–21.3（印刷页618–620，对应PDF第628–630页）。原书共有423对完整观测，报告如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th>不含携带：A−B ± SE</th>
+  <th>含携带：A−B ± SE</th>
+  <th>含携带：携带差 ± SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>差值回归</td>
+  <td>1.06 ± .24</td>
+  <td>.46 ± .67</td>
+  <td>−1.19 ± 1.26</td>
+</tr>
+<tr>
+  <td>混合模型</td>
+  <td>1.02 ± .23</td>
+  <td>.55 ± .32</td>
+  <td>−1.06 ± .52</td>
+</tr>
+</tbody>
+</table></div>
+<p>这不是在两份独立资料中看到不同结果，而是同一资料使用不同信息及不同假设。无携带时两法相近；允许携带后，混合模型更精确。不能用差值法“不显著的携带检验”证明无携带，再有选择地报告无携带模型显著的直接效应。这类先检验后选模型也会改变整个推断过程。</p>
+<p>教学脚本以每个顺序公开的样本数、两期均值、SD与相关，构造<strong>汇总矩完全匹配的人工观测</strong>。这些不是恢复的个体原始资料，仅足以演示依赖一、二阶矩的高斯分析。原表已取整，重算结果不要求逐位相同：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>实际运行结果</th>
+  <th style="text-align:right">A−B</th>
+  <th style="text-align:right">SE</th>
+  <th style="text-align:right">携带差</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>无携带，混合模型</td>
+  <td style="text-align:right">1.02060</td>
+  <td style="text-align:right">.23110</td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">—</td>
+</tr>
+<tr>
+  <td>有携带，混合模型</td>
+  <td style="text-align:right">.55324</td>
+  <td style="text-align:right">.32470</td>
+  <td style="text-align:right">−1.06395</td>
+  <td style="text-align:right">.51989</td>
+</tr>
+<tr>
+  <td>有携带，差值回归</td>
+  <td style="text-align:right">.46282</td>
+  <td style="text-align:right">.67321</td>
+  <td style="text-align:right">−1.18600</td>
+  <td style="text-align:right">1.25893</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此，这是一项明确说明数据来源的数值核对，不是新的疗效证据。无显著直接效应也不能证明A、B等效。</p>
+<p><div class="viz" data-viz="21-crossover" id="viz-21-crossover"><div class="viz-head"><p class="viz-title">同一设计：纳入携带效应后，比较如何改变</p></div><div class="viz-body"><div class="viz-controls"><label>均值模型<select name="carry"><option value="false">不含携带效应</option><option value="true">含携带效应</option></select></label><label>显示对比<select name="contrast"><option value="A-B">当期直接效应 A−B</option><option value="carryA-carryB">携带差 A−B</option></select></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">人工观测匹配书中已取整汇总矩，R实际拟合。图示估计±1.96SE的近似点式区间，未作多重比较或小样本t校正。无携带模型下携带对比不可估，控件会禁用该选项。</p></div></div>
+</p>
+<h2 id="21-3与21-5-多来源数据-把来源当作模型的一部分">21.3与21.5 多来源数据：把来源当作模型的一部分</h2>
+<h3 id="不急于把报告压成一个结局">不急于把报告压成一个结局</h3>
+<p>儿童外化行为由家长与教师分别评定。两者观察环境不同，可能都反映有意义的行为。单独拟合后对“一个显著、一个不显著”作比较，不是来源效应差异的正式检验。把报告取“或”会提高阳性率，取“与”会降低阳性率，所定义的结局均不同于任一来源。</p>
+<p>作者案例共2501名儿童，其中1428人有双来源、1073人仅有家长报告；协变量为单亲状态$S$及身体健康问题$H$。这是观察性关联分析，不能从系数直接声称单亲导致行为异常。</p>
+<h3 id="堆叠成联合均值模型">堆叠成联合均值模型</h3>
+<p>令$X_i'=(1,S_i,H_i)$。完全来源特异模型可写成两行设计矩阵：</p>
+<div class="formula">$$Z_i=\begin{pmatrix}X_i'&amp;0'\\0'&amp;X_i'\end{pmatrix},\quad\beta=\binom{\beta^P}{\beta^T},\quad\operatorname{logit}(\mu_i)=Z_i\beta.$$</div>
+<p>每个孩子的报告是一个簇。某来源缺失时删去对应行，但<strong>可计算不代表无偏</strong>。普通GEE一般要求适当的缺失独立条件；若教师缺失依赖已观察家长结局，不能仅靠非零工作相关就宣称在MAR下有效，需第17–18章的MI、IPW、完整联合似然或专门的无偏方程。</p>
+<p>完整六参数模型中的“公共向量”只是把两套来源特异系数装进一个向量，不是已经强制两来源共享效应。工作独立时其点估计等于分别logistic回归；经验三明治以孩子聚合残差得分，仍能估计两套系数的协方差。非零工作关联则可能改变点估计，尤其在资料不全时；这不自动证明其更接近真值。</p>
+<p>若检验第$k$个协变量的来源差：</p>
+<div class="formula">$$d_k=\widehat\beta_k^P-\widehat\beta_k^T,\quad \operatorname{Var}(d_k)=V_{PP,kk}+V_{TT,kk}-2V_{PT,kk}.$$</div>
+<p>忽略最后一项等于假装两来源估计独立。多参数检验使用$C\widehat\beta$与$CVC'$，$C=(I,-I)$，大样本Wald统计量近似$\chi_p^2$，不应逐个看显著性后推断整个向量。</p>
+<h3 id="共享效应与来源交互">共享效应与来源交互</h3>
+<p>令$I=1$为家长、$I=0$为教师：</p>
+<div class="formula">$$\operatorname{logit}(\mu)=\beta_1+\beta_2I+\beta_3S+\beta_4H+\beta_5IH.$$</div>
+<p>教师：$\beta_1+\beta_3S+\beta_4H$；家长：$(\beta_1+\beta_2)+\beta_3S+(\beta_4+\beta_5)H$。共享单亲效应是约束，需科学与资料支持；健康效应之差由交互$\beta_5$检验。<strong>主效应$\beta_2$仅指$H=0$时的来源差。</strong></p>
+<p>原书表21.6（印刷页624，PDF第634页）报告：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">经验SE</th>
+  <th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>截距</td>
+  <td style="text-align:right">−1.685</td>
+  <td style="text-align:right">.100</td>
+  <td>教师、非单亲、无健康问题</td>
+</tr>
+<tr>
+  <td>家长指示</td>
+  <td style="text-align:right">−.467</td>
+  <td style="text-align:right">.118</td>
+  <td>无健康问题时家长−教师log odds</td>
+</tr>
+<tr>
+  <td>单亲</td>
+  <td style="text-align:right">.611</td>
+  <td style="text-align:right">.108</td>
+  <td>共享协变量效应</td>
+</tr>
+<tr>
+  <td>健康问题</td>
+  <td style="text-align:right">.146</td>
+  <td style="text-align:right">.135</td>
+  <td>教师健康效应</td>
+</tr>
+<tr>
+  <td>家长×健康</td>
+  <td style="text-align:right">.452</td>
+  <td style="text-align:right">.157</td>
+  <td>两来源健康效应差</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以教师健康OR约$e^{.146}=1.157$，家长约$e^{.598}=1.819$，两者OR之比约$e^{.452}=1.571$；不能把交互OR1.571直接当成家长健康OR。交互$z=.452/.157\approx2.88$，支持来源特异效应。教师健康系数不显著并不等于健康对教师报告完全无关联。</p>
+<p>没有完整参数协方差就不能计算家长组合健康效应的精确SE；$.135^2+.157^2$缺少交叉项。本讲义的概率交互图只展示点预测，不杜撰其置信区间。</p>
+<p><div class="viz" data-viz="21-informants" id="viz-21-informants"><div class="viz-head"><p class="viz-title">来源交互：同一个协变量，两条报告概率</p></div><div class="viz-body"><div class="viz-controls"><label>单亲状态<select name="single"><option value="0">非单亲</option><option value="1">单亲</option></select></label><label>纵轴尺度<select name="scale"><option value="prob">阳性概率</option><option value="logit">对数优势</option></select></label></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div><p class="viz-note">使用原书表21.6的已核对系数，不是重新拟合儿童原始数据。健康问题编码为0/1；连线只帮助对照两个类别，不表示连续剂量反应。</p></div></div>
+</p>
+<h3 id="关联不是一致性-更不是真值验证">关联不是一致性，更不是真值验证</h3>
+<p>原书联合来源模型估计报告间关联OR为4.75，95%区间3.52–6.39。它描述两位报告者阳性共同出现的关联，不能当成家长或教师的灵敏度、准确率，也不等于协变量的健康OR。即使关联很高，两位报告者的边际阳性率仍可不同。没有外部真值或额外测量假设，不能断定哪位“报告更正确”。</p>
+<p>作者提出教师可能不了解孩子身体健康，解释其健康效应较小；这是解释性假说，不是本回归已证明的机制。共享来源测量误差、观察场景差异等也需要研究设计来区分。</p>
+<h2 id="21-6-21-7-实践工作流与r实训">21.6–21.7 实践工作流与R实训</h2>
+<p>先明确处理/来源、时期、随机化单位与聚类单位；再将直接、携带、交互等效应写成可估计的对比；随后设定与设计相符的协方差和缺失处理，最后报告点估计、对比区间及敏感性分析。多于两个来源时，用$J-1$个指示及所需交互，关联结构也需扩大，不是凭空增加独立人数。</p>
+<p><a href="code/chapter-21.R">chapter-21.R</a>已在R中实际运行，使用<code>nlme</code>；数据见<a href="data/ch21-moment-matched-teaching.csv">汇总矩匹配人工观测</a>、<a href="data/ch21-book-summaries.csv">原表汇总量</a>与<a href="data/ch21-crossover-fits.csv">拟合结果</a>。</p>
+<pre><code class="language-r">m &lt;- nlme::lme(y ~ A + B + period + cA + cB,
+               random = ~1 | id, data = long, method = &quot;REML&quot;)
+b &lt;- nlme::fixef(m); V &lt;- vcov(m)
+L &lt;- c(0, 1, -1, 0, 0, 0)
+c(estimate = sum(L*b), SE = sqrt(drop(t(L) %*% V %*% L)))
+# 直接比较A−B时，必须包含A与B系数的协方差
+</code></pre>
+<p>这里没有运行多知情者原始资料的GEE，表21.5–21.6均标为原书报告。人工配对数据的负值或非整数仅用于高斯矩匹配，不代表任何真实患者测量；不应用它作分布尾部或临床范围的验证。本章已阅读完整中英内容并核对上述PDF表格。R中<code>lme</code>的模型与预测接口可参见<a href="https://stat.ethz.ch/R-manual/R-devel/library/nlme/html/lme.html">nlme官方文档</a>。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习21.1 · 配对精度</div><p>共同方差9、N=50、ρ=.75，配对与平行设计均值差SE分别是多少？</p><details><summary>展开答案</summary><p>配对sqrt(18×.25/50)=.30，平行sqrt(18/50)=.60；两者都是100行，但分别50人与100人。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.2 · 随机化层次</div><p>口服药分到患者、凝胶分到左右眼，检验口服药时能否按眼的独立样本数计算SE？</p><details><summary>展开答案</summary><p>不能。口服因素位于患者层，左右眼相关；须使用对应层次的模型与误差。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.3 · 设计不完全</div><p>头痛试验每人只有两种治疗，是否应填补第三种？</p><details><summary>展开答案</summary><p>不应。第三种未接受是预先设计的不完全，区别于原本计划观察却缺失的结局。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.4 · 携带编码</div><p>AB与PA的第二期设计行分别是什么？</p><details><summary>展开答案</summary><p>按(截距,A,B,P2,C_A,C_B)，AB为(1,0,1,1,1,0)，PA为(1,1,0,1,0,0)。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.5 · 携带检验</div><p>差值回归携带检验p&gt;.30能否证明不存在携带？</p><details><summary>展开答案</summary><p>不能。SE很大、检验精度低；应报告区间，不能据不显著就排除携带并改报另一模型的显著直接效应。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.6 · 显著性差异</div><p>家长健康效应显著、教师不显著，是否足以说明两效应不同？</p><details><summary>展开答案</summary><p>不够。应正式检验系数差或来源×健康交互，并用联合协方差。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.7 · 交互解释</div><p>表21.6中家长健康问题的log OR与OR是多少？</p><details><summary>展开答案</summary><p>log OR=.146+.452=.598，OR≈1.819。交互.452对应两来源健康OR之比≈1.571。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.8 · 缺失报告</div><p>教师报告缺失依赖家长阳性，非零工作相关GEE是否自动有效？</p><details><summary>展开答案</summary><p>不自动。须判断估计方程在该缺失机制下是否无偏；可考虑包含家长信息的MI、IPW或正确联合似然。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习21.9 · 来源真值</div><p>来源关联OR4.75说明家长报告正确率高吗？</p><details><summary>展开答案</summary><p>不说明。关联不同于一致性与真值准确性，没有金标准或额外测量假设不能据此排序准确率。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>重复条件设计</td>
+  <td>repeated measures design</td>
+  <td>同一个体接受多种条件</td>
+</tr>
+<tr>
+  <td>裂区设计</td>
+  <td>split-plot design</td>
+  <td>因子分配位于不同层次</td>
+</tr>
+<tr>
+  <td>携带效应</td>
+  <td>carryover effect</td>
+  <td>前期处理对后期结果的残余影响</td>
+</tr>
+<tr>
+  <td>直接效应</td>
+  <td>direct treatment effect</td>
+  <td>本期处理对比</td>
+</tr>
+<tr>
+  <td>不完全区组</td>
+  <td>incomplete block</td>
+  <td>每个区组未接受全部处理</td>
+</tr>
+<tr>
+  <td>多来源数据</td>
+  <td>multiple source data</td>
+  <td>同一对象由不同来源报告</td>
+</tr>
+<tr>
+  <td>知情者交互</td>
+  <td>informant interaction</td>
+  <td>协变量效应依报告来源改变</td>
+</tr>
+<tr>
+  <td>球形性</td>
+  <td>sphericity</td>
+  <td>正交零和对比协方差为标量单位阵</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li>把来源编号当连续时间，强加等距线性趋势。</li>
+<li>比较显著性标签而不检验效应差。</li>
+<li>把设计性不完全误当失访并填补。</li>
+<li>没有携带证据等同于证明没有携带。</li>
+<li>认为工作独立意味着系数估计真的相互独立。</li>
+<li>把报告关联OR当作病因OR或准确率。</li>
+<li>在缺失报告下默认普通GEE自动满足MAR有效性。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>说清重复测量和多来源的主要目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>推导配对差方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>说明两设计效率比较的样本基准。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>解释随机截距何时在差值中抵消。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>区分个体内与个体间因素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>解释裂区交互的意义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>区分球形性与复合对称。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>说出经典MANOVA的限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>构造六个交叉顺序的两期均值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>指出第一期携带指示必须为零。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>写出直接A−B与差异携带对比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>解释差值回归截距。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>说明全部数据为何可更有效率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>区分不完全设计与真实缺失。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>正确解读原书表21.3。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>构建双来源堆叠设计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>使用交叉协方差检验来源差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>拆开共享效应与交互模型。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>区分关联、一致性和准确率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>为缺失报告提出明确假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>区分原书结果与人工矩匹配实训。</li>
+</ul>
+<blockquote>
+<p>下一章：<a href="22-multilevel.html">第22章 多水平模型</a>，把独立单位与相关结构扩展到学校、班级、学生等嵌套层次。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="20-sample-size-power.html"><span>上一章</span>20 · 纵向研究的样本量与检验效能</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="22-multilevel.html"><span>下一章</span>22 · 多水平模型</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

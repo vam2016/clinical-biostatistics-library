@@ -1,0 +1,256 @@
+{
+  "prepared_on": "2026-10-18",
+  "edition": "4th (2024)",
+  "scope": "Chapters 1–4: native HTML guided course",
+  "content_counts": {
+    "original_figures": 9,
+    "interactive_labs": 12,
+    "exercises_with_feedback": 34
+  },
+  "reading": {
+    "chinese": "Complete reread of translated chapters 1–4",
+    "english": "Targeted verification; not a new full English reread",
+    "pdf": "Visual verification of nine figure/table pages and their context",
+    "pdf_file_page_order_1_based": [
+      33,
+      56,
+      58,
+      62,
+      86,
+      138,
+      139,
+      140,
+      141
+    ]
+  },
+  "browser": {
+    "engine": "Local Google Chrome via Playwright",
+    "viewports": [
+      1440,
+      390,
+      320
+    ],
+    "chapter_runs": 12,
+    "passed": true,
+    "notes_reload_and_export": "passed in isolated test browser contexts",
+    "correct_answer_feedback": "all 34 exercised at each viewport",
+    "unselected_and_wrong_answer_feedback": "tested in each chapter",
+    "boundary_control_cases": 64,
+    "print_events": [
+      {
+        "n": 1,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "n": 2,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "n": 3,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "n": 4,
+        "expanded": true,
+        "restored": true
+      }
+    ],
+    "external_network_resource_requests": [],
+    "limits": "No exhaustive cross-browser or assistive-device testing; print event behavior tested, no exported-print layout certification."
+  },
+  "numerical_verification": {
+    "reference_engine": "Rscript (actually executed)",
+    "reference_values": [
+      {
+        "name": "zero20",
+        "value": 0.139108340668265
+      },
+      {
+        "name": "zero20_two",
+        "value": 0.168433470983085
+      },
+      {
+        "name": "fisher_lo",
+        "value": 0.0738018869581826
+      },
+      {
+        "name": "fisher_hi",
+        "value": 0.771764238725656
+      },
+      {
+        "name": "wilson_lo",
+        "value": 0.29929491442982
+      },
+      {
+        "name": "wilson_hi",
+        "value": 0.70070508557018
+      },
+      {
+        "name": "norm975",
+        "value": 1.95996398454005
+      },
+      {
+        "name": "cdf196",
+        "value": 0.97500210485178
+      },
+      {
+        "name": "ppv",
+        "value": 0.153846153846154
+      },
+      {
+        "name": "arr",
+        "value": 0.004
+      },
+      {
+        "name": "nnt",
+        "value": 250.0
+      },
+      {
+        "name": "geometric10",
+        "value": 0.258865550893052
+      }
+    ],
+    "browser_comparisons": [
+      {
+        "key": "zero20",
+        "value": 0.13910834066826516,
+        "reference": 0.139108340668265,
+        "difference": 1.6653345369377348e-16,
+        "passed": true
+      },
+      {
+        "key": "zero20_two",
+        "value": 0.16843347098308536,
+        "reference": 0.168433470983085,
+        "difference": 3.608224830031759e-16,
+        "passed": true
+      },
+      {
+        "key": "fisher_lo",
+        "value": 0.07380188695818261,
+        "reference": 0.0738018869581826,
+        "difference": 1.3877787807814457e-17,
+        "passed": true
+      },
+      {
+        "key": "fisher_hi",
+        "value": 0.7717642387256564,
+        "reference": 0.771764238725656,
+        "difference": 3.3306690738754696e-16,
+        "passed": true
+      },
+      {
+        "key": "wilson_lo",
+        "value": 0.2992949144298199,
+        "reference": 0.29929491442982,
+        "difference": 5.551115123125783e-17,
+        "passed": true
+      },
+      {
+        "key": "wilson_hi",
+        "value": 0.7007050855701801,
+        "reference": 0.70070508557018,
+        "difference": 1.1102230246251565e-16,
+        "passed": true
+      },
+      {
+        "key": "norm975",
+        "value": 1.9599628032746725,
+        "reference": 1.95996398454005,
+        "difference": 1.1812653775145066e-06,
+        "passed": true
+      },
+      {
+        "key": "cdf196",
+        "value": 0.9750021738917761,
+        "reference": 0.97500210485178,
+        "difference": 6.90399961644772e-08,
+        "passed": true
+      }
+    ],
+    "default_display_checks": [
+      "NNT ≈ 250",
+      "PPV 15.4%"
+    ]
+  },
+  "static_checks": {
+    "local_links_and_assets": "passed",
+    "html_ids_and_tag_balance": "passed",
+    "control_characters": "none",
+    "figures_identical_to_source": [
+      {
+        "file": "page_57_chart_4.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_55_table_3.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_61_table_1.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_139_chart_0.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_85_table_5.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_140_chart_0.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_137_chart_1.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_32_table_6.jpg",
+        "unchanged_copy": true
+      },
+      {
+        "file": "page_138_chart_0.jpg",
+        "unchanged_copy": true
+      }
+    ],
+    "protected_book_or_pipeline_changes": [],
+    "old_lesson_changes": [],
+    "deleted_preexisting_files": []
+  },
+  "learner_state": {
+    "status": "material_ready",
+    "studied_on": null,
+    "mastery_evidence": null,
+    "answers_fabricated": false
+  },
+  "course_file_sha256": {
+    "assets/course.css": "074285e37c289e9d9b5ef951ff2b823455e8dd52e66c0c8ed3614efc93197023",
+    "assets/course.js": "fa48650c223aa055466920b616f97ed4e356fbf047ff4257c8af3fb0110e6106",
+    "assets/katex/contrib/auto-render.js": "c3a6b981b6ea0e3f3de472f7bddcef78307c7129c1017cd0b19cf9dabb09446a",
+    "assets/katex/contrib/auto-render.min.js": "7b57d427ac6270677daf8d8380ded2cc73336f9149a167b8e1fe0d6ef66604ae",
+    "assets/katex/contrib/copy-tex.js": "2a0cbb0816ea3fa4558b2c810f833fd9c2e293708898c4a1e590617c9ab204eb",
+    "assets/katex/contrib/copy-tex.min.js": "07770af90943a1de1a1010794bc78c6a7346d46d48fb63e35cc76ba76b827604",
+    "assets/katex/contrib/mathtex-script-type.js": "26ac089b9fedab2395f2c8f12503ae18ccf2e3be57b22493fb74e50518256f11",
+    "assets/katex/contrib/mathtex-script-type.min.js": "fea4211d25044a9b76ae3a875c03f743d5805781a27612874cf8b4d4d0819af8",
+    "assets/katex/contrib/mhchem.js": "c8e407b2d012dfdc5bd94edc96d618ab00476e721ae9d02eca6e3b7933913d44",
+    "assets/katex/contrib/mhchem.min.js": "f0ca03df194b8c3d6017ff455db6a0ef98857905663fa311a6cded788b15340b",
+    "assets/katex/contrib/render-a11y-string.js": "b6e09e4ca9f2075430a50ee6cceb2ea47267614b3fd53c15004ff2f425b2b757",
+    "assets/katex/contrib/render-a11y-string.min.js": "0e4900f90287ca1e23772f52885d739b569c72e7400e2e2aff3f85076eeed379",
+    "assets/katex/katex.css": "9b166b8a2f96d4ca0ef5a07634551405a50d1afe77c79af5c14cb9b57548142e",
+    "assets/katex/katex.js": "e0cf1ac3508a85a439800821de03c9b77d1bedbdfb47dc70738dc417ea1b5cbe",
+    "assets/katex/katex.min.css": "717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258",
+    "assets/katex/katex.min.js": "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4",
+    "assets/math.js": "5775f031536d84dd804e240482c42858f465ab1f30d64a675920e483f44ca767",
+    "chapter-01.html": "103aa9112aec8707d8048700244237a28b3b1b5b840788f52613c961bf20b278",
+    "chapter-02.html": "adbf0939e053330453013fbbe102eb8c9f10292c20b281600048c6f2110edba8",
+    "chapter-03.html": "a9097077fdebb8280128ed8ed02ddf6b861222a31d554615c5da4229abc6c132",
+    "chapter-04.html": "037e864f42597e976b626e9c821969bf35c148b4501c1fa13e2b89b206e166b6",
+    "index.html": "617dd8528c5755440ea847b17c13ba33cd91a59143727b67bf936aace0f6fd52",
+    "sources.html": "85030e3e9c4b02d127f2e5193073e6d2afe6ca722dc339324fbdecbd23b0b071"
+  }
+}

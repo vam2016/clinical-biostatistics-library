@@ -1,0 +1,2063 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 19 章　结合多重填补的敏感性分析 · 缺失数据方法论手册</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/mdm.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">缺失数据方法论手册<small>Handbook of Missing Data Methodology — Molenberghs et al. (CRC, 2015)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第 5 部分　敏感性分析 · 第 19 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#19-1-引言-两类敏感性分析与-mi-的桥梁">19.1 引言：两类敏感性分析与 MI 的桥梁</a><a class="toc-l3" href="#19-1-1-本章要解决什么问题">19.1.1 本章要解决什么问题</a><a class="toc-l3" href="#19-1-2-两个类别">19.1.2 两个类别</a><a class="toc-l3" href="#19-1-3-透明性要求">19.1.3 透明性要求</a><a class="toc-l2" href="#19-2-nmar-建模回顾">19.2 NMAR 建模回顾</a><a class="toc-l3" href="#19-2-1-两种分解">19.2.1 两种分解</a><a class="toc-l3" href="#19-2-2-mar-的两种形式">19.2.2 MAR 的两种形式</a><a class="toc-l3" href="#19-2-3-建模出发点">19.2.3 建模出发点</a><a class="toc-l2" href="#19-3-基于多重填补的模式混合建模">19.3 基于多重填补的模式混合建模</a><a class="toc-l3" href="#19-3-1-修改-mar-填补分布">19.3.1 修改 MAR 填补分布</a><a class="toc-l3" href="#19-3-2-缺失协变量">19.3.2 缺失协变量</a><a class="toc-l3" href="#19-3-3-在生存分析中的应用">19.3.3 在生存分析中的应用</a><a class="toc-l2" href="#19-4-纵向临床试验数据">19.4 纵向临床试验数据</a><a class="toc-l3" href="#19-4-1-估计目标">19.4.1 估计目标</a><a class="toc-l3" href="#19-4-2-偏离">19.4.2 偏离</a><a class="toc-l3" href="#19-4-3-偏离后斜率变化-δ-方法">19.4.3 偏离后斜率变化：「Δ 方法」</a><a class="toc-l3" href="#交互演示-图-19-1-δ-方法-偏离后每次访视多下降-δ">交互演示：图 19.1　Δ 方法：偏离后每次访视多下降 δ</a><a class="toc-l3" href="#19-4-4-示例-哮喘研究">19.4.4 示例：哮喘研究</a><a class="toc-l3" href="#19-4-5-参照基准填补">19.4.5 参照基准填补</a><a class="toc-l3" href="#19-4-6-联合分布的构造-以-跃至参照组-为例">19.4.6 联合分布的构造：以「跃至参照组」为例</a><a class="toc-l3" href="#19-4-7-示例-哮喘研究的参照基准分析">19.4.7 示例：哮喘研究的参照基准分析</a><a class="toc-l3" href="#交互演示-图-19-2-五种参照基准填补的偏离后均值">交互演示：图 19.2　五种参照基准填补的偏离后均值</a><a class="toc-l3" href="#19-4-8-区分两类敏感性分析">19.4.8 区分两类敏感性分析</a><a class="toc-l2" href="#19-5-以重要性加权逼近选择模型">19.5 以重要性加权逼近选择模型</a><a class="toc-l3" href="#19-5-1-基本思想">19.5.1 基本思想</a><a class="toc-l3" href="#19-5-2-单个单元的推导">19.5.2 单个单元的推导</a><a class="toc-l3" href="#19-5-3-算法">19.5.3 算法</a><a class="toc-l3" href="#19-5-4-近似的可靠性">19.5.4 近似的可靠性</a><a class="toc-l3" href="#19-5-5-例-同行评审试验的再分析">19.5.5 例：同行评审试验的再分析</a><a class="toc-l3" href="#交互演示-图-19-3-重加权后的估计与有效填补数">交互演示：图 19.3　重加权后的估计与有效填补数</a><a class="toc-l3" href="#19-5-6-进一步发展">19.5.6 进一步发展</a><a class="toc-l2" href="#19-6-讨论">19.6 讨论</a><a class="toc-l2" href="#案例-一次完整的敏感性分析工作流-教学构造">案例：一次完整的敏感性分析工作流（教学构造）</a><a class="toc-l2" href="#r-复算">R 复算</a><a class="toc-l3" href="#结果解读-五层">结果解读：五层</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第 5 部分　敏感性分析</div>
+      <h1>第 19 章　结合多重填补的敏感性分析</h1>
+      <p class="subtitle">MI 框架下的敏感性分析；δ 调整、模式混合、NAR FCS；参照臂与信息锚定；多重填补的诊断与报告</p>
+    </div>
+
+    <blockquote>
+<p><strong>本章作者</strong>：James R. Carpenter（伦敦卫生与热带医学院、UCL 医学研究理事会临床试验单位）与 Michael G. Kenward（伦敦卫生与热带医学院）。原书第 19 章，印刷页 435–470（正文到 467，参考文献 467–470），译本 <code>chapter32.html</code>。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说清敏感性分析的<strong>两个类别</strong>，并判断一个具体分析属于哪一类；</li>
+<li>写出选择分解与模式混合分解，说明 MAR 在两种语言下的等价形式；</li>
+<li>用「修改 MAR 填补分布」的框架，把专家先验或组间规则变成模式混合敏感性分析；</li>
+<li>复述同行评审试验的 MI 算法，解释为什么 ρ=0 时标准误最大；</li>
+<li>说明缺失协变量与生存数据（NCAR）两种应用里敏感性参数的作用位置；</li>
+<li>区分<strong>法定（de jure）</strong>与<strong>实际（de facto）</strong>估计目标，并说明它们对应的填补规则；</li>
+<li>实现 Δ 方法：偏离后第 k 次访视的均值平移 kδ；</li>
+<li>写出参照基准填补的五种方案，并构造「跃至参照组」的联合分布；</li>
+<li>验证 J2R 协方差的三条约束与正定性；</li>
+<li>推导重要性权重 (19.18)，解释为什么 α0、α2 会抵消，以及为什么要看有效填补数。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>缺失机制与分解</strong>：选择模型、模式混合模型、MAR/MNAR 的两种写法——第 04 讲。</li>
+<li><strong>多重填补与 Rubin 规则</strong>：填补模型、实质模型、proper imputation、$T=\bar U+(1+1/m)B$——第 11–13 讲。</li>
+<li><strong>敏感性参数与不可识别性</strong>：第 16–18 讲。本章把「敏感性参数」换成「偏离后分布」或「专家先验」。</li>
+<li><strong>纵向数据的多元正态模型</strong>：无结构均值与协方差、条件正态——第 06、14 讲。</li>
+<li><strong>生存分析</strong>：Weibull 模型、Kaplan–Meier、删失——第 06 讲与生存分析基础。</li>
+</ul>
+<p>缺先修时，先回看第 04 讲的 (4.1)–(4.6) 与第 12 讲的 Rubin 规则；本章不再重复推导。</p>
+<hr />
+<h2 id="19-1-引言-两类敏感性分析与-mi-的桥梁">19.1 引言：两类敏感性分析与 MI 的桥梁</h2>
+<h3 id="19-1-1-本章要解决什么问题">19.1.1 本章要解决什么问题</h3>
+<p>前三章（第 16–18 章）展示了敏感性分析的三种语言：似然、半参数、贝叶斯。本章给出第四种，也是最「工程化」的一种：<strong>把敏感性分析写成一个多重填补过程</strong>。它的出发点是：MI 把两个模型分开了——</p>
+<ul>
+<li><strong>填补模型</strong> $f(Z^m\mid Z^o)$ 对应「数据生成机制」；</li>
+<li><strong>实质模型</strong> $f(Y\mid X;\theta)$ 对应「分析模型」。</li>
+</ul>
+<p>敏感性分析要问的恰恰是：如果数据生成机制不是 MAR，而是某个 NMAR 机制，分析结论会怎样？MI 的分离结构让这个问题可以用「改填补模型、保留实质模型」的方式回答。</p>
+<h3 id="19-1-2-两个类别">19.1.2 两个类别</h3>
+<p>原书在引言里作了一个关键区分（表 19.1 为教学整理，不是原书表格）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>第一类</th>
+  <th>第二类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>填补模型</td>
+  <td>某个 NMAR 机制</td>
+  <td>某个 NMAR 机制</td>
+</tr>
+<tr>
+  <td>实质模型</td>
+  <td><strong>与 NMAR 机制相符</strong></td>
+  <td><strong>保留原来的（通常是 MAR）分析</strong></td>
+</tr>
+<tr>
+  <td>两模型关系</td>
+  <td>congenial（相容）</td>
+  <td>uncongenial（不相容）</td>
+</tr>
+<tr>
+  <td>频率学派性质</td>
+  <td>可按常规长期表现评估</td>
+  <td>不能按常规长期表现评估</td>
+</tr>
+<tr>
+  <td>典型例子</td>
+  <td>19.3 节的模式混合分析</td>
+  <td>19.4 节的参照基准填补</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书的原话是：第一类中「分析模型按所选机制的底层假说来选取」，第二类中「原先的主要分析被保留下来，即使它与所假定的数据生成机制不相一致」。</p>
+<p><strong>为什么这个区分重要？</strong> 因为它决定了你如何评估程序的频率性质。第一类是一个常规的 NMAR 模型分析，重复抽样性质可以用模拟研究按常规方式检查。第二类则是一个「错配」：数据按 NMAR 生成，分析却仍用 MAR 下的实质模型。此时点估计的长期行为可能仍然良好，但<strong>精密度的估计必须反映这种错配</strong>，不能拿常规的抽样分布去套。</p>
+<blockquote>
+<p><strong>作者观点</strong>：原书反复强调第二类分析在临床试验中的价值——它回答的是「如果实际运作的是另一种退出行为，原来的主要分析会看到什么？」这正是监管沟通需要的语言。</p>
+</blockquote>
+<h3 id="19-1-3-透明性要求">19.1.3 透明性要求</h3>
+<p>原书把「透明性」列为敏感性分析实用价值的第二个要求（第一个是计算可行）。具体要求是：</p>
+<ul>
+<li>清楚表达隐含假定；</li>
+<li>假定要能被需要使用结果的非统计专家理解；</li>
+<li>假定的形式要与实质设定相关，而不是只停留在调整后的对数优势比上。</li>
+</ul>
+<p>这也是为什么本章后半部分大量使用「偏离后均值剖面」这种可视化语言：它比「选择模型的系数」更容易和临床医生讨论。</p>
+<hr />
+<h2 id="19-2-nmar-建模回顾">19.2 NMAR 建模回顾</h2>
+<h3 id="19-2-1-两种分解">19.2.1 两种分解</h3>
+<p>设 $Z_1$ 恒被观测，$Z_2$ 有非零缺失概率，$R=1$ 表示 $Z_2$ 被观测。对一般单元，</p>
+<div class="formula">$$
+f(Z_1,Z_2\mid R)f(R)=f(Z_1,Z_2,R)=f(R\mid Z_1,Z_2)f(Z_1,Z_2).
+\tag{19.1}
+$$</div>
+<ul>
+<li>右端是<strong>选择分解</strong>：选择密度 $f(R\mid Z_1,Z_2)$ 乘数据密度 $f(Z_1,Z_2)$；</li>
+<li>左端是<strong>模式混合分解</strong>：按缺失模式分层，每层有自己的 $(Z_1,Z_2)$ 分布，再按模式概率平均。</li>
+</ul>
+<p>在更现实的设定中有 $M$ 个缺失模式，整体密度是各模式密度的加权平均。</p>
+<h3 id="19-2-2-mar-的两种形式">19.2.2 MAR 的两种形式</h3>
+<p>选择形式：</p>
+<div class="formula">$$
+f(R\mid Z_1,Z_2)=f(R\mid Z_1),
+$$</div>
+<p>模式混合形式：</p>
+<div class="formula">$$
+f(Z_2\mid Z_1,R)=f(Z_2\mid Z_1).
+$$</div>
+<p>前者说「给定 $Z_1$，缺失与 $Z_2$ 无关」；后者说「给定 $Z_1$，$Z_2$ 的条件分布在观测组与缺失组相同」。在简单情形下两者显然等价；原书指出这一等价相当一般地成立（Molenberghs et al. 1998）。</p>
+<blockquote>
+<p><strong>教学补充</strong>：等价性的要点是 $f(Z_2\mid Z_1,R)=f(R\mid Z_1,Z_2)f(Z_2\mid Z_1)/f(R\mid Z_1)$。若 $f(R\mid Z_1,Z_2)$ 不依赖 $Z_2$，右端就只剩 $f(Z_2\mid Z_1)$。反过来，若条件分布不随 $R$ 变，则由贝叶斯法则可推出选择概率不依赖 $Z_2$。</p>
+</blockquote>
+<h3 id="19-2-3-建模出发点">19.2.3 建模出发点</h3>
+<p>当有多个部分观测变量（向量 $Z_2$）时，原书建议写成</p>
+<div class="formula">$$
+f(Z_1,Z_2\mid R)=f(Z_2\mid Z_1,R)f(Z_1),
+$$</div>
+<p>并保持 $f(Z_1\mid R)=f(Z_1)$：完全观测变量的边际模型在各模式间不变，只让 $f(Z_2\mid Z_1,R)$ 随 $R$ 变化。</p>
+<p><strong>为什么从 MAR 出发？</strong> 因为 MAR 给出一个<strong>无歧义的起点</strong>：$f(Z_2\mid Z_1,R)=f(Z_2\mid Z_1)$。然后我们只需回答「在缺失组里，这个条件分布与观测组差多少？」——这个问题可以用专家知识、组间规则或敏感性参数来回答。直接为每个模式指定一个联合分布，绝大多数形式在科学上都不合理。</p>
+<hr />
+<h2 id="19-3-基于多重填补的模式混合建模">19.3 基于多重填补的模式混合建模</h2>
+<h3 id="19-3-1-修改-mar-填补分布">19.3.1 修改 MAR 填补分布</h3>
+<h4 id="例-同行评审试验">例：同行评审试验</h4>
+<p>Schroter et al. (2004) 报告了一项单盲随机对照试验：把两种培训（面对面、自学包）与不培训比较，结局是审稿质量指数（RQI，1–5 分，越高越好）。这里只看<strong>自学包 vs 不培训</strong>。</p>
+<p>基线是第 1 篇文章的审稿质量。表 19.1 按「是否交回第 2 篇审稿」拆分基线分数（转录自原书表 19.1）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>组</th>
+  <th style="text-align:right">交回第 2 篇 $n$</th>
+  <th style="text-align:right">均值</th>
+  <th style="text-align:right">SD</th>
+  <th style="text-align:right">未交回 $n$</th>
+  <th style="text-align:right">均值</th>
+  <th style="text-align:right">SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对照</td>
+  <td style="text-align:right">162</td>
+  <td style="text-align:right">2.65</td>
+  <td style="text-align:right">0.81</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">3.02</td>
+  <td style="text-align:right">0.50</td>
+</tr>
+<tr>
+  <td>邮寄（自学包）</td>
+  <td style="text-align:right">120</td>
+  <td style="text-align:right">2.80</td>
+  <td style="text-align:right">0.62</td>
+  <td style="text-align:right">46</td>
+  <td style="text-align:right">2.55</td>
+  <td style="text-align:right">0.75</td>
+</tr>
+<tr>
+  <td>面对面</td>
+  <td style="text-align:right">158</td>
+  <td style="text-align:right">2.75</td>
+  <td style="text-align:right">0.70</td>
+  <td style="text-align:right">25</td>
+  <td style="text-align:right">2.51</td>
+  <td style="text-align:right">0.73</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：<strong>未交回者在自学组的基线反而更低</strong>（2.55 vs 2.80），这提示「质量较差者更可能退出」的 NMAR 机制。观测数据分析在 5% 水平上显示自学包更好；问题是这个结论对缺失假定有多稳健。</p>
+<h4 id="记号与算法">记号与算法</h4>
+<p>对第 $i$ 个单元，$Z_i=(Z_{i1},\ldots,Z_{ip})'$，$R_i$ 为应答示性向量；共有 $M\ll N$ 种应答模式。记单元 $i$ 的模式为 $m(i)$，观测与缺失变量为 $Z^o_{m(i)},Z^m_{m(i)}$。缺失数据的分布记为</p>
+<div class="formula">$$
+[Z^m_{m(i)}\mid Z^o_{m(i)},m,\eta_m].
+\tag{19.2}
+$$</div>
+<p>MAR 时它不依赖 $m$，$\eta_m=\eta$；NMAR 时随模式变化。</p>
+<p>标准 MI 程序：</p>
+<ul>
+<li><strong>MI1</strong>：从 $[\eta_m\mid Z^o,m]$ 的贝叶斯后验抽一次 $\eta_m$；</li>
+<li><strong>MI2</strong>：用这个 $\eta_m$ 从 (19.2) 抽缺失值。</li>
+</ul>
+<p>重复得到 $K$ 份填补数据，分别估计 $\hat\theta_k$ 与 $\hat\sigma_k$，再用 Rubin 规则合并。</p>
+<p>实施 MI1 需要一个观测数据模型（本章一律在 MAR 下用全部观测数据估计 $\eta$）；实施 MI2 需要给出 $\eta_m$ 的规则，可以是：</p>
+<ol>
+<li>显式设定 $\eta_m\mid\eta$ 的分布（例如专家先验）；</li>
+<li>设定 $\eta_m$ 如何由 $\eta$ 构造（例如跨治疗组的规则）。</li>
+</ol>
+<h4 id="实质模型与专家先验">实质模型与专家先验</h4>
+<p>实质模型是基线调整的线性回归：</p>
+<div class="formula">$$
+Y_i=\beta_0+\beta_1X_{i1}+\beta_2X_{i2}+e_i,\qquad e_i\stackrel{iid}{\sim}N(0,\sigma^2),
+\tag{19.3}
+$$</div>
+<p>其中 $Y_i$ 是第 2 篇 RQI，$X_{i1}$ 是第 1 篇 RQI，$X_{i2}$ 是自学组指示。完整记录分析的 $\hat\beta_2=0.237$（SE 0.070），见表 19.2 第一行。</p>
+<p>White et al. (2007) 用问卷从 2 名研究者与 20 名 BMJ 编辑处提炼了「未观测审稿与观测审稿的平均质量差」的先验：负偏，均值 $-0.21$，SD $0.46$。用一个双变量正态近似：</p>
+<div class="formula">$$
+\begin{pmatrix}\delta_0\\ \delta_1\end{pmatrix}
+\sim N\left(\begin{pmatrix}-0.21\\-0.21\end{pmatrix},
+0.46^2\begin{pmatrix}1&amp;\rho\\ \rho&amp;1\end{pmatrix}\right).
+\tag{19.4}
+$$</div>
+<p>$\rho$ 无法从专家处提炼，因此取固定值 $0,0.5,1$ 分别分析。</p>
+<p>给定 $(\delta_0,\delta_1)$，模式混合模型为</p>
+<div class="formula">$$
+\begin{aligned}
+Y_i&amp;=\beta_0+\beta_1X_{i1}+\beta_2X_{i2}+e_i &amp;&amp;\text{若 }Y_i\text{ 被观测},\\
+Y_i&amp;=(\beta_0-\delta_0)+\beta_1X_{i1}+(\beta_2+\delta_1-\delta_0)X_{i2}+e_i &amp;&amp;\text{若 }Y_i\text{ 未观测}.
+\end{aligned}
+\tag{19.5}
+$$</div>
+<blockquote>
+<p><strong>原书问题记录（重要）</strong>：按 (19.5)，未观测的<strong>邮寄组</strong>均值为</p>
+</blockquote>
+<div class="formula">$$(\beta_0-\delta_0)+\beta_1X_{i1}+(\beta_2+\delta_1-\delta_0)=\beta_0+\beta_2+\beta_1X_{i1}+(\delta_1-2\delta_0),$$</div>
+<blockquote>
+<p>即相对观测均值偏移 $\delta_1-2\delta_0$，而不是正文所说的「减少 $\delta_1$」。若要让两组分别减少 $\delta_0,\delta_1$，交互项应为 $(\beta_2+\delta_0-\delta_1)X_{i2}$。这个符号错误不影响<strong>对比</strong>的方差（两种写法下对比的随机漂移都是 $\pm(\delta_1-\delta_0)$），但会误导对单组均值的解释。本讲后文一律按「对照组减 $\delta_0$、自学组减 $\delta_1$」的正确版本理解。</p>
+</blockquote>
+<p>算法（注意本例实质模型与 MAR 填补模型恰好重合）：</p>
+<ol>
+<li>用观测数据拟合 (19.3)，从 $\eta=(\beta_0,\beta_1,\beta_2,\sigma^2)$ 的后验抽一次；</li>
+<li>从 (19.4) 抽 $(\delta_0,\delta_1)$；</li>
+<li>用前两步的抽样值按 (19.5) 填补缺失 $Y_i$。</li>
+</ol>
+<p>重复 $K$ 次，对每份填补数据拟合 (19.3)，用 Rubin 规则合并。</p>
+<h4 id="结果">结果</h4>
+<p>表 19.2（转录自原书）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">SE</th>
+  <th style="text-align:right">MI 自由度</th>
+  <th style="text-align:right">$p$</th>
+  <th>95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完整记录，MAR</td>
+  <td style="text-align:right">0.237</td>
+  <td style="text-align:right">0.070</td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">&lt;0.001</td>
+  <td>(0.099, 0.376)</td>
+</tr>
+<tr>
+  <td>MAR，$K=10{,}000$</td>
+  <td style="text-align:right">0.237</td>
+  <td style="text-align:right">0.070</td>
+  <td style="text-align:right">$\approx\infty$</td>
+  <td style="text-align:right">&lt;0.001</td>
+  <td>(0.099, 0.375)</td>
+</tr>
+<tr>
+  <td>NMAR，$\rho=0$，$K=20$</td>
+  <td style="text-align:right">0.209</td>
+  <td style="text-align:right">0.178</td>
+  <td style="text-align:right">27</td>
+  <td style="text-align:right">0.25</td>
+  <td>(−0.158, 0.575)</td>
+</tr>
+<tr>
+  <td>NMAR，$\rho=0$，$K=10{,}000$</td>
+  <td style="text-align:right">0.193</td>
+  <td style="text-align:right">0.151</td>
+  <td style="text-align:right">$\approx\infty$</td>
+  <td style="text-align:right">0.20</td>
+  <td>(−0.102, 0.488)</td>
+</tr>
+<tr>
+  <td>NMAR，$\rho=0.5$，$K=20$</td>
+  <td style="text-align:right">0.205</td>
+  <td style="text-align:right">0.167</td>
+  <td style="text-align:right">27</td>
+  <td style="text-align:right">0.23</td>
+  <td>(−0.141, 0.234)*</td>
+</tr>
+<tr>
+  <td>NMAR，$\rho=1$，$K=20$</td>
+  <td style="text-align:right">0.213</td>
+  <td style="text-align:right">0.134</td>
+  <td style="text-align:right">34</td>
+  <td style="text-align:right">0.12</td>
+  <td>(−0.059, 0.486)</td>
+</tr>
+</tbody>
+</table></div>
+<p>* 原书这一行的上界 0.234 低于点估计 0.205，显然是印刷错误；按 $t_{27}$ 重算约为 $(-0.14,0.55)$。</p>
+<p><strong>三个观察</strong>：</p>
+<ol>
+<li>MAR 下 MI 与完整记录分析几乎相同——这是理论要求（填补模型与实质模型相容）；</li>
+<li>NMAR 下点估计略降（0.19–0.21），但<strong>标准误大幅上升</strong>（0.13–0.18），结论从显著变为不显著；</li>
+<li>$\rho=0$ 时 SE 最大，$\rho\to1$ 时 SE 减小。</li>
+</ol>
+<p><strong>为什么 $\rho=1$ 时 SE 反而小？</strong> 因为 $\rho=1$ 时 $\delta_0=\delta_1$，两组的平移同步；治疗对比 $\delta_0-\delta_1$ 的随机部分几乎抵消，只剩两组缺失比例不同带来的小差异。$\rho=0$ 时两个 $\delta$ 独立，对比的方差是两份方差之和，故最大。这一机制在下面教学补充 19.A 中做定量核对。</p>
+<h4 id="不可合并性">不可合并性</h4>
+<p>原书提醒：把模式混合方法用于离散结局时，要注意尺度。线性链接（恒等链接）下，混合分布的边际期望保留线性结构；对数链接下除截距外也保留。但 <strong>logit 与对数风险链接不保留</strong>：logistic 模型的混合一般不再是 logistic 形式，成分模型里的优势比在边际化后甚至不存在。这就是<strong>不可合并性</strong>（non-collapsibility，Ford et al. 1995；Greenland et al. 1999）。此时必须明确推断所在的尺度。</p>
+<h4 id="教学补充-19-a-表-19-2-的标准误放大算术">教学补充 19.A　表 19.2 的标准误放大算术</h4>
+<p>我们不需要受试者级数据，也能核对 SE 放大的量级。由表 19.1 的计数：</p>
+<ul>
+<li>对照组缺失比例 $1-\pi_0=11/173=0.0636$；</li>
+<li>邮寄组缺失比例 $1-\pi_1=46/166=0.2771$。</li>
+</ul>
+<p>在正确版本的 (19.5) 下，两组的未观测均值各减 $\delta_a$，故治疗对比的随机漂移为 $\delta_0-\delta_1$。其方差为</p>
+<div class="formula">$$
+\operatorname{Var}(\delta_0-\delta_1)
+=0.46^2\left[(1-\pi_0)^2+(1-\pi_1)^2-2\rho(1-\pi_0)(1-\pi_1)\right].
+$$</div>
+<p>合成 SE 近似为 $\sqrt{0.070^2+\operatorname{Var}(\delta_0-\delta_1)}$。数值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$\rho$</th>
+  <th style="text-align:right">Var</th>
+  <th style="text-align:right">SD</th>
+  <th style="text-align:right">合成 SE</th>
+  <th style="text-align:right">书中 SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0.01710</td>
+  <td style="text-align:right">0.1308</td>
+  <td style="text-align:right">0.1483</td>
+  <td style="text-align:right">0.151</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.5</td>
+  <td style="text-align:right">0.01338</td>
+  <td style="text-align:right">0.1157</td>
+  <td style="text-align:right">0.1352</td>
+  <td style="text-align:right">0.167</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.00965</td>
+  <td style="text-align:right">0.0982</td>
+  <td style="text-align:right">0.1206</td>
+  <td style="text-align:right">0.134</td>
+</tr>
+</tbody>
+</table></div>
+<p>$\rho=0$ 与 $\rho=1$ 两行几乎逐位对上，$\rho=0.5$ 行差 0.03，原因是我们忽略了参数抽样与缺失比例估计的不确定性。<strong>方向与量级完全正确</strong>，足以解释「SE 从 0.070 跳到 0.15」不是程序错误，而是先验不确定性通过缺失比例进入对比。</p>
+<blockquote>
+<p><strong>注意</strong>：这个算术也说明，专家先验的<strong>均值</strong>（$-0.21$）对两组的点估计是同步平移，对<strong>对比</strong>没有系统性影响；真正改变结论的是先验的<strong>方差</strong>。表 19.2 中点估计从 0.237 降到 0.19–0.21，主要是抽样波动，不是先验均值的直接效应。</p>
+</blockquote>
+<hr />
+<h3 id="19-3-2-缺失协变量">19.3.2 缺失协变量</h3>
+<h4 id="例-青年队列研究-ycs">例：青年队列研究（YCS）</h4>
+<p>YCS 是英格兰与威尔士 16–17 岁离校青年的代表性调查。原书分析五个队列（1990、1993、1995、1997、1999 年完成 11 年级），共 61,609 条记录；主要缺失模式是父母职业缺失（11%），其余复杂模式合计 &lt;3%。</p>
+<p>实质模型是 GCSE 分数对族裔的线性回归，调整性别、父母职业与队列。父母职业是三分类（管理层、中间层、劳动层）。填补模型是多项 logit，以「管理层」为参照：</p>
+<div class="formula">$$
+\log(\pi_{iI}/\pi_{iM})=X_i\alpha_I,
+\tag{19.6}
+$$</div>
+<div class="formula">$$
+\log(\pi_{iW}/\pi_{iM})=X_i\alpha_W,
+\tag{19.7}
+$$</div>
+<p>$X_i$ 包含常数、以 38 分为中心的 GCSE 分数、男生指示、族裔指示（6 个）与队列指示（3 个）。</p>
+<p>MAR 填补下，巴基斯坦裔与孟加拉裔的系数明显变得更负且显著（表 19.3 左侧两列）。以孟加拉裔为例，完整记录为 $0.69$（SE 1.05），MAR 下变成 $-2.99$（0.72）。</p>
+<h4 id="两种-nmar-情形">两种 NMAR 情形</h4>
+<p>在 (19.6)、(19.7) 的孟加拉裔系数上分别加：</p>
+<ul>
+<li>情形 (i)：$\delta_I=-2,\ \delta_W=-2$；</li>
+<li>情形 (ii)：$\delta_I=0,\ \delta_W=1.8$。</li>
+</ul>
+<p>在缺乏先验信息时，本例取 $\operatorname{Var}(\delta)=0$（点质量先验）。几率尺度上，$e^{-2}=0.135$，$e^{1.8}=6.05$：情形 (i) 把「劳动层 vs 管理层」的几率压到约 1/7，情形 (ii) 把它抬高约 6 倍。</p>
+<p>表 19.4（转录自原书）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>父母职业</th>
+  <th style="text-align:right">完整记录</th>
+  <th style="text-align:right">MAR</th>
+  <th style="text-align:right">NMAR（$\delta_I=\delta_W=-2$）</th>
+  <th style="text-align:right">NMAR（$\delta_I=0,\delta_W=1.8$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>管理层</td>
+  <td style="text-align:right">26 (12%)</td>
+  <td style="text-align:right">48 (9%)</td>
+  <td style="text-align:right">143 (26%)</td>
+  <td style="text-align:right">34 (6%)</td>
+</tr>
+<tr>
+  <td>中间层</td>
+  <td style="text-align:right">91 (41%)</td>
+  <td style="text-align:right">215 (40%)</td>
+  <td style="text-align:right">174 (32%)</td>
+  <td style="text-align:right">126 (23%)</td>
+</tr>
+<tr>
+  <td>劳动层</td>
+  <td style="text-align:right">104 (47%)</td>
+  <td style="text-align:right">272 (51%)</td>
+  <td style="text-align:right">221 (41%)</td>
+  <td style="text-align:right">378 (70%)</td>
+</tr>
+<tr>
+  <td>合计</td>
+  <td style="text-align:right">221</td>
+  <td style="text-align:right">538</td>
+  <td style="text-align:right">538</td>
+  <td style="text-align:right">538</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>原书问题记录</strong>：正文总结说「所得填补的职业分别以劳动层为主、以管理层为主」——这与表 19.4 的方向相反。表 19.4 显示：$\delta_W=-2$ 把分布推向<strong>管理层</strong>（26% vs MAR 的 9%），$\delta_W=1.8$ 把它推向<strong>劳动层</strong>（70%）。正文的「respectively」应互换。</p>
+</blockquote>
+<p>表 19.3 的关键行（转录）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>协变量</th>
+  <th style="text-align:right">完整记录</th>
+  <th style="text-align:right">MAR</th>
+  <th style="text-align:right">NMAR（$-2,-2$）</th>
+  <th style="text-align:right">NMAR（$0,1.8$）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>孟加拉裔</td>
+  <td style="text-align:right">0.69 (1.05)</td>
+  <td style="text-align:right">−2.99 (0.72)</td>
+  <td style="text-align:right">−4.93 (0.79)</td>
+  <td style="text-align:right">−1.44 (0.70)</td>
+</tr>
+<tr>
+  <td>巴基斯坦裔</td>
+  <td style="text-align:right">−1.79 (0.59)</td>
+  <td style="text-align:right">−3.55 (0.47)</td>
+  <td style="text-align:right">−3.59 (0.47)</td>
+  <td style="text-align:right">−3.53 (0.47)</td>
+</tr>
+<tr>
+  <td>黑人</td>
+  <td style="text-align:right">−5.39 (0.57)</td>
+  <td style="text-align:right">−6.88 (0.50)</td>
+  <td style="text-align:right">−6.92 (0.49)</td>
+  <td style="text-align:right">−6.88 (0.50)</td>
+</tr>
+</tbody>
+</table></div>
+<p>结论：孟加拉裔系数在两种极端 NMAR 情形下都保持负号且显著，但幅度从 $-4.93$ 到 $-1.44$ 变化很大。原书说「推断极为稳健」，更准确的说法是<strong>方向稳健、幅度不稳健</strong>。</p>
+<hr />
+<h3 id="19-3-3-在生存分析中的应用">19.3.3 在生存分析中的应用</h3>
+<h4 id="car-与-ncar">CAR 与 NCAR</h4>
+<p>设 $T$ 为事件时间，$C$ 为失访（删失）时间，观测 $Y_i=\min(T_i,C_i)$ 与基线协变量 $X_i$。</p>
+<ul>
+<li><strong>随机删失（CAR）</strong>：给定 $X$，$T\perp C$。这是生存数据里「协变量依赖的 MAR」的对应物。删失单元对似然的贡献是 $\Pr(T_i&gt;C_i\mid X_i,\beta)$。</li>
+<li><strong>非随机删失（NCAR）</strong>：给定 $X$，$T$ 与 $C$ 仍不独立。这是生存数据的 NMAR。</li>
+</ul>
+<h4 id="敏感性参数">敏感性参数</h4>
+<p>先按 CAR 估计风险，再引入「删失者与未删失者的风险比」$\delta$：</p>
+<div class="formula">$$
+h(t_i\mid C_i,X_i)=
+\begin{cases}
+h_{\mathrm{CAR}}(t_i\mid X_i), &amp; t_i&lt;C_i,\\
+\delta\,h_{\mathrm{CAR}}(t_i\mid X_i), &amp; t_i\ge C_i.
+\end{cases}
+\tag{19.8}
+$$</div>
+<p>$\delta=1$ 即 CAR。$\delta$ 是敏感性参数，数据本身不提供它的信息；可以从专家或其他研究提炼，也可以让 $\delta$ 逐步远离 1，看结论在哪个值发生实质变化。假定</p>
+<div class="formula">$$
+\log\delta\sim N(\mu_\delta,\sigma_\delta^2).
+\tag{19.9}
+$$</div>
+<h4 id="算法">算法</h4>
+<ol>
+<li>在 CAR 下拟合参数生存模型，得到 $\hat\beta$ 与协方差 $\hat\Sigma$（通常来自观测信息）；</li>
+<li>从 (19.9) 抽 $\delta$，从 $N(\hat\beta,\hat\Sigma)$ 抽 $\beta$；</li>
+<li>对每个删失单元，从风险 $\delta h_{\mathrm{CAR}}(t_i,\beta,X_i)$ 填补事件时间，并以「填补时间大于 $C_i$」为条件。</li>
+</ol>
+<p>重复 2–3 得到 $K$ 份填补数据，对每份拟合实质模型（可以是参数模型、半参数模型，或最简单的某时刻 Kaplan–Meier），用 Rubin 规则合并。</p>
+<h4 id="逆-cdf-与-weibull-特例">逆 CDF 与 Weibull 特例</h4>
+<p>若 $F(T;X,\beta,\delta)\sim U[0,1]$，则抽 $u\sim U(0,1)$ 后令</p>
+<div class="formula">$$
+t_i=F^{-1}(u_i;X_i,\beta,\delta),
+$$</div>
+<p>并做拒绝抽样以保证 $t_i&gt;C_i$。Weibull 模型下 (19.8) 变为</p>
+<div class="formula">$$
+h(t;X,\beta,C)=
+\begin{cases}
+\exp(X'\beta)\gamma t^{\gamma-1}, &amp; t&lt;C,\\
+\delta\exp(X'\beta)\gamma t^{\gamma-1}, &amp; t\ge C,
+\end{cases}
+\tag{19.10}
+$$</div>
+<p>其中 $t&gt;0,\gamma&gt;1,\delta&gt;0$，$X$ 含截距。相应的条件生存函数是</p>
+<div class="formula">$$
+S(t\mid t&gt;C,X,\beta,\gamma,\delta)
+=\frac{S(t;X,\beta,\gamma,\delta)}{S(C;X,\beta,\gamma,\delta)}
+=\exp\{-\delta(t^\gamma-C^\gamma)\exp(X'\beta)\}.
+$$</div>
+<blockquote>
+<p><strong>教学补充 19.B</strong>：由 $S(t)=\exp(-\delta H(t))$（$t\ge C$）与 $H(t)=t^\gamma e^{X'\beta}$ 直接得到上式；解 $S(t\mid t&gt;C)=u$ 得</p>
+</blockquote>
+<div class="formula">$$t=\left[C^\gamma-\frac{\log u}{\delta e^{X'\beta}}\right]^{1/\gamma}.$$</div>
+<blockquote>
+<p>因 $-\log u&gt;0$，自动有 $t&gt;C$，不需要额外拒绝。原书说「辅以恰当的拒绝抽样」，在 Weibull 下其实是多余的；对更一般的参数模型才可能需要。</p>
+</blockquote>
+<h4 id="例-撒哈拉以南非洲-art-项目">例：撒哈拉以南非洲 ART 项目</h4>
+<p>Brinkhof et al. (2010) 用五个 ART 项目的数据，实质模型是启动治疗后一年生存的 Kaplan–Meier，填补用 Weibull。表 19.5（转录）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>研究</th>
+  <th style="text-align:right">$\hat\delta$</th>
+  <th style="text-align:right">观测数据一年死亡</th>
+  <th style="text-align:right">(19.10) $\delta=1$</th>
+  <th style="text-align:right">(19.10) $\delta=\hat\delta$</th>
+  <th style="text-align:right">相对增加</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Lighthouse</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">10.9% (9.6–12.4)</td>
+  <td style="text-align:right">10.8% (9.4–12.3)</td>
+  <td style="text-align:right">16.9% (15.0–19.1)</td>
+  <td style="text-align:right">56%</td>
+</tr>
+<tr>
+  <td>AMPATH</td>
+  <td style="text-align:right">12</td>
+  <td style="text-align:right">5.7% (4.9–6.5)</td>
+  <td style="text-align:right">5.9% (5.1–6.9)</td>
+  <td style="text-align:right">10.2% (8.9–11.6)</td>
+  <td style="text-align:right">73%</td>
+</tr>
+</tbody>
+</table></div>
+<p>$\delta=1$ 的填补结果与观测 KM 高度一致——这是理论要求，也是一个重要的程序检查。$\hat\delta$ 由其他研究的荟萃回归估计，固定为常数而非从分布抽取。</p>
+<blockquote>
+<p><strong>原书问题记录</strong>：正文说「after CAR imputation ($\delta=0$, $K=10$ imputations)」，CAR 应为 $\delta=1$，$\delta=0$ 会让风险恒为 0。表 19.5 的表头写的是 $\delta=1$，正文笔误。</p>
+</blockquote>
+<hr />
+<h2 id="19-4-纵向临床试验数据">19.4 纵向临床试验数据</h2>
+<h3 id="19-4-1-估计目标">19.4.1 估计目标</h3>
+<p>临床试验的缺失数据问题，除了「缺失机制」之外，还有一个更基本的问题：<strong>推断的目标是什么？</strong> 原书用美国国家研究委员会（NRC 2010）的<strong>估计目标（estimand）</strong>概念来刻画。</p>
+<p>设 $\tilde f_{\mathrm{act}}$ 为「被随机分配到活性治疗、严格遵循方案、经受住包括不良事件在内的各种严酷条件而不背离方案」的患者的基线后反应联合分布；$\tilde f_{\mathrm{cont}}$ 类似定义。再设 $f_{\mathrm{act}},f_{\mathrm{cont}}$ 为「被随机分配到该组、在实际情况下会呈现的」反应分布。</p>
+<p><strong>法定（de jure）估计目标</strong>：</p>
+<div class="formula">$$
+E_{\tilde f_{\mathrm{act}}}[g(Y)]-E_{\tilde f_{\mathrm{cont}}}[g(Y)].
+\tag{19.11}
+$$</div>
+<p>它问：「若治疗与对照都按方案规定使用，合格人群中的期望治疗效应是多少？」——「最好情形下治疗是否有效？」</p>
+<p><strong>实际（de facto）估计目标</strong>：</p>
+<div class="formula">$$
+E_{f_{\mathrm{act}}}[g(Y)]-E_{f_{\mathrm{cont}}}[g(Y)].
+\tag{19.12}
+$$</div>
+<p>它问：「若把治疗施用于试验入选标准定义的人群，实践中会看到怎样的效应？」</p>
+<p>注意：</p>
+<ul>
+<li>$\tilde f$ 可能是<strong>反事实</strong>的（患者未必能承受方案的全部严酷条件）；</li>
+<li>$f$ 只要患者存活，原则上<strong>可以观测</strong>（投入足够时间与资源）；</li>
+<li>常用词 effectiveness/efficacy 与这对术语不是一回事：它们描述的是干预使用的条件（NICE 2011），而且字面相近容易混淆。</li>
+</ul>
+<p>原书用 YCS 举例：对「经常在校者」的推断是法定目标，对「包含被开除者与出勤不规律者的整个人群」的推断是实际目标。</p>
+<p><strong>不论估计目标是什么，推断通常都要在 MAR 与 NMAR 两种机制下各估计一次</strong>；只不过 NMAR 的具体选择会随估计目标而变。</p>
+<h3 id="19-4-2-偏离">19.4.2 偏离</h3>
+<p>设基线加 $n$ 个随访时点 $Y_{i0},Y_{i1},\ldots,Y_{in}$。对某个估计目标，<strong>偏离</strong>定义为：违背方案，且偏离后的数据（若已知）不能直接用于对该估计目标的推断。</p>
+<p>本章暂假定偏离后数据缺失；偏离后若还有可用数据，19.6 节会讨论。预先设定分析问题与偏离之后，数据集满足：(i) 每位患者都有直到偏离或计划终点为止的纵向数据；(ii) 每次偏离的性质可知。</p>
+<p>分析的做法是：对每次偏离（更常见的是「一组相似原因导致的相似偏离」）构造一个<strong>偏离后分布</strong>，它考虑：(i) 该患者偏离前的观测；(ii) 其他患者偏离前的数据；(iii) 偏离的性质；(iv) 偏离的原因。</p>
+<h3 id="19-4-3-偏离后斜率变化-δ-方法">19.4.3 偏离后斜率变化：「Δ 方法」</h3>
+<p>设偏离后患者的反应比 MAR 预测更差。若组 $a$ 的下降速率变化为 $\delta_a$，则第 1 个偏离后访视的 MAR 条件均值减 $\delta$，第 2 个减 $2\delta$，依此类推。图 19.1 是示意。</p>
+<p>计算上：先在 MAR 下产生 $K$ 份填补；对每份填补 $k$，从</p>
+<div class="formula">$$
+\begin{pmatrix}\delta_{1k}\\ \delta_{2k}\end{pmatrix}
+\sim N\left(\begin{pmatrix}\mu_{\delta_1}\\ \mu_{\delta_2}\end{pmatrix},
+\begin{pmatrix}\sigma_1^2&amp;\rho\sigma_1\sigma_2\\ \rho\sigma_1\sigma_2&amp;\sigma_2^2\end{pmatrix}\right)
+$$</div>
+<p>抽两个组的增量（原书此处矩阵印成带 $-1$ 的精度矩阵，按上下文与前后文应为协方差矩阵；本讲按协方差矩阵写），然后对每位患者、每个组、每份填补，把第 1 个 MAR 填补值减 $\delta_{ak}$，第 2 个减 $2\delta_{ak}$，依此类推。若访视间隔不等，倍数 $1,2,3,\ldots$ 要相应调整。间断性缺失可以只减 $\delta_l$，或保留 MAR 填补值——后者对应「间断缺失与退出由不同机制驱动」的假定。</p>
+<p>$\delta$ 的取值要事先决定：可以依据先验知识；缺乏先验时 $\delta_1=\delta_2$ 常是最合理的选择；若一组是安慰剂且退出与停药相关，可把安慰剂组的 $\delta$ 设为 0。也可以让 $\delta$ 逐步增大，直到治疗效应不再具有临床意义——这就是<strong>转折点分析</strong>（Yan et al. 2009）。</p>
+<h3 id="交互演示-图-19-1-δ-方法-偏离后每次访视多下降-δ">交互演示：图 19.1　Δ 方法：偏离后每次访视多下降 δ</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 19.1　偏离后下降速率增加 δ：Δ 方法</p>
+    <p class="viz-sub">拖动 δ 与 σδ：第 8 周减 δ、第 12 周减 2δ；σδ 控制单个偏离者的不确定带。示意曲线，对应原书图 19.1 的重新绘制（教学构造）。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="f191-d">每次访视增量 δ <output id="f191-d-out">0.10</output></label>
+        <input type="range" id="f191-d" min="0" max="0.30" step="0.005" value="0.10">
+      </div>
+      <div class="ctl">
+        <label for="f191-s">δ 的 SD σδ <output id="f191-s-out">0.00</output></label>
+        <input type="range" id="f191-s" min="0" max="0.15" step="0.005" value="0">
+      </div>
+    </div>
+    <div id="f191"></div>
+    <div class="viz-readout" id="f191-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>观测均值（偏离前）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>MAR 预测</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>Δ 方法</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2);opacity:.25"></span>±1.96·kσδ</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("f191");
+    if (!host || !window.MDM) return;
+    var dIn = document.getElementById("f191-d");
+    var sIn = document.getElementById("f191-s");
+    var dOut = document.getElementById("f191-d-out");
+    var sOut = document.getElementById("f191-s-out");
+    var out = document.getElementById("f191-out");
+    var wk = [0, 2, 4, 8, 12];
+    var obs = [1.60, 1.62, 1.60];
+    var mar = [1.60, 1.57, 1.54];
+
+    function draw() {
+      var d = parseFloat(dIn.value), sd = parseFloat(sIn.value);
+      dOut.textContent = d.toFixed(3);
+      sOut.textContent = sd.toFixed(3);
+      host.innerHTML = "";
+      var C = new MDM.Chart(host, {
+        height: 360, margin: { top: 24, right: 28, bottom: 48, left: 64 },
+        xDomain: [0, 12], yDomain: [1.30, 2.00],
+        xTickValues: [0, 2, 4, 8, 12], yTicks: 5,
+        xLabel: "随机化后周数", yLabel: "FEV1（升）",
+        xFormat: function (v) { return String(v); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      C.setScales([0, 12], [1.30, 2.00]).axes();
+
+      // 观测段
+      C.line([[0, obs[0]], [2, obs[1]], [4, obs[2]]],
+        { color: "var(--series-1)", width: 2.6 });
+      C.dots([[0, obs[0]], [2, obs[1]], [4, obs[2]]],
+        { color: "var(--series-1)", r: 4 });
+      // MAR 预测
+      C.line([[4, mar[0]], [8, mar[1]], [12, mar[2]]],
+        { color: "var(--series-3)", width: 2, dash: "5 4" });
+      C.dots([[8, mar[1]], [12, mar[2]]], { color: "var(--series-3)", r: 3.5 });
+      // Δ 方法
+      var d8 = mar[1] - d, d12 = mar[2] - 2 * d;
+      C.line([[4, mar[0]], [8, d8], [12, d12]],
+        { color: "var(--series-2)", width: 2.6 });
+      C.dots([[8, d8], [12, d12]], { color: "var(--series-2)", r: 4 });
+      // 不确定带
+      var b8 = 1.96 * sd, b12 = 1.96 * 2 * sd;
+      C.line([[8, d8 - b8], [12, d12 - b12]],
+        { color: "var(--series-2)", width: 1, dash: "2 3", opacity: 0.45 });
+      C.line([[8, d8 + b8], [12, d12 + b12]],
+        { color: "var(--series-2)", width: 1, dash: "2 3", opacity: 0.45 });
+      if (sd > 0) {
+        C.vline(12, { color: "var(--series-2)", dash: "2 4", opacity: 0.25 });
+      }
+      // 标注
+      C.text(C.x(9.6), C.y(mar[1]) + 12, "MAR", { size: 10, color: "var(--series-3)" });
+      C.text(C.x(9.6), C.y(d12) + 14, "Δ", { size: 10, color: "var(--series-2)" });
+      C.text(C.x(11.55), C.y(d12) + 18, "−2δ",
+        { anchor: "end", size: 10, color: "var(--series-2)", mono: true });
+      out.innerHTML = "当前 δ=" + d.toFixed(3) + "，σδ=" + sd.toFixed(3) +
+        "。第 8 周平移 " + d.toFixed(3) + "，第 12 周平移 " + (2 * d).toFixed(3) +
+        "；若两组缺失比例不同，治疗差还会按缺失比例之差缩放。" +
+        (sd > 0
+          ? " 单个偏离者在第 12 周的 ±1.96·2σδ 带为 ±" + (1.96 * 2 * sd).toFixed(3) +
+            "；试验层面的 SE 还要按缺失比例缩放。"
+          : " σδ=0 时平移是确定的，SE 基本不变（见表 19.7 的 0.108）。");
+    }
+    dIn.addEventListener("input", draw);
+    sIn.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="19-4-4-示例-哮喘研究">19.4.4 示例：哮喘研究</h3>
+<p>这是一项 5 组、12 周、随机双盲多中心平行组试验，473 例慢性哮喘患者，比较每日 200、400、800、1600 mcg 布地奈德与安慰剂。这里只看安慰剂与最低活性剂量组，结局是 FEV1（升），基线后第 2、4、8、12 周测量。</p>
+<p>剔除 3 例间断性缺失后，两组的退出模式都是单调的（表 19.6，转录）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>周</th>
+  <th>模式</th>
+  <th style="text-align:right">0</th>
+  <th style="text-align:right">2</th>
+  <th style="text-align:right">4</th>
+  <th style="text-align:right">8</th>
+  <th style="text-align:right">12</th>
+  <th style="text-align:right">人数</th>
+  <th style="text-align:right">%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>安慰剂</td>
+  <td>1</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">37</td>
+  <td style="text-align:right">40</td>
+</tr>
+<tr>
+  <td></td>
+  <td>2</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">16</td>
+</tr>
+<tr>
+  <td></td>
+  <td>3</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">24</td>
+</tr>
+<tr>
+  <td></td>
+  <td>4</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">16</td>
+  <td style="text-align:right">17</td>
+</tr>
+<tr>
+  <td>活性</td>
+  <td>1</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">71</td>
+  <td style="text-align:right">78</td>
+</tr>
+<tr>
+  <td></td>
+  <td>2</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">9</td>
+</tr>
+<tr>
+  <td></td>
+  <td>3</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">9</td>
+</tr>
+<tr>
+  <td></td>
+  <td>4</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">√</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">·</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>实质模型是 12 周 FEV1 对治疗回归、基线调整。它与填补模型<strong>不相容</strong>（uncongenial）：它不反映退出者与未退出者的统计差异，但这正是实践中会用的分析，基本就是原研究的主要分析。</p>
+<p>表 19.7（转录）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">估计（升）</th>
+  <th style="text-align:right">SE</th>
+  <th style="text-align:right">$p$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完整记录，法定</td>
+  <td style="text-align:right">0.247</td>
+  <td style="text-align:right">0.100</td>
+  <td style="text-align:right">0.0155</td>
+</tr>
+<tr>
+  <td>MI，法定，随机分组 MAR</td>
+  <td style="text-align:right">0.335</td>
+  <td style="text-align:right">0.107</td>
+  <td style="text-align:right">0.0017</td>
+</tr>
+<tr>
+  <td>MI，法定，$\delta=0.1,\sigma_\delta=0$</td>
+  <td style="text-align:right">0.361</td>
+  <td style="text-align:right">0.108</td>
+  <td style="text-align:right">0.0008</td>
+</tr>
+<tr>
+  <td>MI，法定，$\delta=0.1,\sigma_\delta=0.1$</td>
+  <td style="text-align:right">0.362</td>
+  <td style="text-align:right">0.156</td>
+  <td style="text-align:right">0.0207</td>
+</tr>
+<tr>
+  <td>MI，法定，$\delta=0.2,\sigma_\delta=0$</td>
+  <td style="text-align:right">0.388</td>
+  <td style="text-align:right">0.110</td>
+  <td style="text-align:right">0.0004</td>
+</tr>
+<tr>
+  <td>MI，法定，$\delta=0.2,\sigma_\delta=0.1$</td>
+  <td style="text-align:right">0.392</td>
+  <td style="text-align:right">0.158</td>
+  <td style="text-align:right">0.0132</td>
+</tr>
+</tbody>
+</table></div>
+<p>解读：</p>
+<ul>
+<li>完整记录 0.247，临床相关；</li>
+<li>「给定基线、治疗与中间测量值下 MAR」比「给定基线与治疗下 MAR」更合理，效应升到 0.335；</li>
+<li>Δ 方法把每个偏离后访视的 MAR 条件均值减 0.1；由于安慰剂组 53/90、活性组只有 19/90 在 12 周前偏离，<strong>安慰剂组被压得更多</strong>，治疗效应反而增大到 0.361；</li>
+<li>$\sigma_\delta=0.1$ 时 SE 从 0.108 升到 0.156，但效应仍显著（$p=0.021$）。</li>
+</ul>
+<blockquote>
+<p><strong>原书问题记录</strong>：正文说「$\sigma_\delta=0$ 时精密度不变；$\sigma_\delta=0.1$ 时<strong>精密度提高</strong>」。实际是 SE 从 0.108 增到 0.156，<strong>精密度下降</strong>；中文译本把「it is increased」译成「精密度有所提高」，方向错了。原句的 it 应指 SE。</p>
+</blockquote>
+<hr />
+<h3 id="19-4-5-参照基准填补">19.4.5 参照基准填补</h3>
+<p>前面所有模式混合分析都依赖于敏感性参数向量 $\delta$ 的分布。参照基准填补（reference-based imputation）换一种思路：偏离后的分布通过<strong>对其他组的定性参照</strong>来构造，不设定 $\delta$ 的数值分布。这一思想由 Little and Yau (1996) 引入，与模式混合模型里「用同一治疗组的信息构造偏离后分布」的识别性限制形成对照。</p>
+<p>关键点是：当患者偏离时，我们假定他随后遵循试验中的某种治疗，或遵循一种与试验中某种治疗表现相同的治疗。对<strong>法定</strong>目标，这通常是他最初被随机分配的治疗；对<strong>实际</strong>目标，通常不同。这个治疗假定体现在填补模型里：未来的统计行为从「仍在相应治疗下留在试验中的患者」那里借用。法定目标下，借用的正是 MAR 似然分析隐含的「借用」；实际目标下，信息从另一组借来。</p>
+<p><strong>关键优势</strong>：各种情形下被借用的模型成分都取自已拟合的 MAR 模型，因此<strong>不需要直接拟合 NMAR 模型</strong>。</p>
+<h4 id="五种方案">五种方案</h4>
+<p>对连续结局，整个程序如下：</p>
+<ol>
+<li>每个治疗组分别拟合均值无结构的多元正态线性模型（MGLM）：每个时点一个均值，一个无结构协方差矩阵；</li>
+<li>每组从后验抽均值向量与协方差矩阵；</li>
+<li>对每位偏离者，用抽到的值构造其偏离前与偏离后结局的联合分布；</li>
+<li>由联合分布构造「给定偏离前数据的偏离后条件分布」，抽填补值；</li>
+<li>重复 2–4 共 $K$ 次；</li>
+<li>对每份填补数据拟合实质模型，用 Rubin 规则合并。</li>
+</ol>
+<p>五种构造方案：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方案</th>
+  <th>偏离后均值</th>
+  <th>协方差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机分组 MAR</td>
+  <td>继续本组剖面</td>
+  <td>本组协方差</td>
+</tr>
+<tr>
+  <td>跃至参照组（J2R）</td>
+  <td>立即切换到参照组均值</td>
+  <td>前段本组、后段参照组的条件结构（见 19.4.7）</td>
+</tr>
+<tr>
+  <td>末次均值结转（LMCF）</td>
+  <td>停在偏离前末次组均值</td>
+  <td>本组协方差</td>
+</tr>
+<tr>
+  <td>复制参照组增量</td>
+  <td>保留本组水平，增量追随参照组</td>
+  <td>同 J2R</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>整个分布（前后皆然）都取自参照组</td>
+  <td>参照组协方差</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>直观</strong>：LMCF 与「复制参照组增量」有一个共同点：对同一时点偏离的活性患者与安慰剂患者，其偏离后两个均值之差保持恒定，直到试验结束。它们都是「LOCF 类」假定在规范建模框架内的实现。</p>
+</blockquote>
+<h3 id="19-4-6-联合分布的构造-以-跃至参照组-为例">19.4.6 联合分布的构造：以「跃至参照组」为例</h3>
+<p>设活性组 $a$ 与对照组，参照组为对照 $r$。第 2 步当前抽到的参照组均值与协方差为 $\mu_{r,0},\ldots,\mu_{r,n}$ 与 $\Sigma_r$；另一组为 $\mu_a,\Sigma_a$。</p>
+<p>患者 $i$ 未随机分到参照组，偏离前末次观测在 $d_i\in(1,\ldots,n-2)$。在 J2R 下，其观测与偏离后结局的联合分布是多元正态，均值为</p>
+<div class="formula">$$
+\tilde\mu_i=(\mu_{a,0},\ldots,\mu_{a,d_i},\mu_{r,d_i+1},\ldots,\mu_{r,n-1})'.
+$$</div>
+<p>即偏离后「跳」到参照组。</p>
+<p>协方差矩阵按 $d_i$ 分块：</p>
+<div class="formula">$$
+\Sigma_r=\begin{pmatrix}R_{11}&amp;R_{12}\\ R_{21}&amp;R_{22}\end{pmatrix},
+\qquad
+\Sigma_a=\begin{pmatrix}A_{11}&amp;A_{12}\\ A_{21}&amp;A_{22}\end{pmatrix}.
+$$</div>
+<p>新矩阵 $\tilde\Sigma=\begin{pmatrix}\Sigma_{11}&amp;\Sigma_{12}\\ \Sigma_{21}&amp;\Sigma_{22}\end{pmatrix}$ 必须满足：</p>
+<ol>
+<li>偏离前部分与活性组一致：$\Sigma_{11}=A_{11}$；</li>
+<li>给定偏离前，偏离后的回归系数与参照组一致：$\Sigma_{21}\Sigma_{11}^{-1}=R_{21}R_{11}^{-1}$；</li>
+<li>给定偏离前，偏离后的条件协方差与参照组一致：$\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}=R_{22}-R_{21}R_{11}^{-1}R_{12}$。</li>
+</ol>
+<p>解为</p>
+<div class="formula">$$
+\Sigma_{11}=A_{11},\qquad
+\Sigma_{21}=R_{21}R_{11}^{-1}A_{11},\qquad
+\Sigma_{22}=R_{22}-R_{21}R_{11}^{-1}(R_{11}-A_{11})R_{11}^{-1}R_{12}.
+$$</div>
+<blockquote>
+<p><strong>教学补充 19.C</strong>：把解代回约束 2、3 即可验证。约束 2：</p>
+</blockquote>
+<div class="formula">$$\Sigma_{21}\Sigma_{11}^{-1}=R_{21}R_{11}^{-1}A_{11}A_{11}^{-1}=R_{21}R_{11}^{-1}.$$</div>
+<blockquote>
+<p>约束 3：</p>
+</blockquote>
+<div class="formula">$$\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}
+&gt; =R_{22}-R_{21}R_{11}^{-1}(R_{11}-A_{11})R_{11}^{-1}R_{12}
+&gt; -R_{21}R_{11}^{-1}A_{11}R_{11}^{-1}R_{12}
+&gt; =R_{22}-R_{21}R_{11}^{-1}R_{12}.$$</div>
+<blockquote>
+<p><strong>正定性</strong>：$\Sigma_{11}=A_{11}\succ0$；Schur 补等于参照组的条件协方差 $R_{22}-R_{21}R_{11}^{-1}R_{12}\succ0$（因 $\Sigma_r\succ0$）。故 $\tilde\Sigma\succ0$。R 复算第 4 节用数值验证了这两条约束（误差 $1.1\times10^{-16}$）与最小特征值 0.0538。</p>
+</blockquote>
+<p>其余方案：</p>
+<ul>
+<li><strong>复制参照组增量</strong>：$\tilde\Sigma$ 同上，但</li>
+</ul>
+<div class="formula">$$\tilde\mu_i=\{\mu_{a,0},\ldots,\mu_{a,d_i-1},\mu_{a,d_i},\mu_{a,d_i}+(\mu_{r,d_i+1}-\mu_{r,d_i}),\mu_{a,d_i}+(\mu_{r,d_i+2}-\mu_{r,d_i}),\ldots\}'$$</div>
+<ul>
+<li><strong>末次均值结转</strong>：$\tilde\Sigma=\Sigma_a$，</li>
+</ul>
+<div class="formula">$$\tilde\mu_i=(\mu_{a,0},\ldots,\mu_{a,d_i-1},\mu_{a,d_i},\mu_{a,d_i},\ldots)'$$</div>
+<ul>
+<li><strong>复制参照</strong>：均值与协方差全取自参照组，与偏离时点无关。</li>
+</ul>
+<h3 id="19-4-7-示例-哮喘研究的参照基准分析">19.4.7 示例：哮喘研究的参照基准分析</h3>
+<p>表 19.8（转录）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">估计（升）</th>
+  <th style="text-align:right">SE</th>
+  <th style="text-align:right">自由度</th>
+  <th style="text-align:right">$t$</th>
+  <th style="text-align:right">$p$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>法定</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>DJ1 ANCOVA（完成者）</td>
+  <td style="text-align:right">0.247</td>
+  <td style="text-align:right">0.101</td>
+  <td style="text-align:right">105.0</td>
+  <td style="text-align:right">2.46</td>
+  <td style="text-align:right">0.0155</td>
+</tr>
+<tr>
+  <td>DJ2 MGLM，共同协方差</td>
+  <td style="text-align:right">0.283</td>
+  <td style="text-align:right">0.094</td>
+  <td style="text-align:right">131.0</td>
+  <td style="text-align:right">3.02</td>
+  <td style="text-align:right">0.0030</td>
+</tr>
+<tr>
+  <td>DJ3 MGLM，分开协方差</td>
+  <td style="text-align:right">0.346</td>
+  <td style="text-align:right">0.104</td>
+  <td style="text-align:right">72.8</td>
+  <td style="text-align:right">3.34</td>
+  <td style="text-align:right">0.0013</td>
+</tr>
+<tr>
+  <td>DJ4 随机分组 MAR</td>
+  <td style="text-align:right">0.334</td>
+  <td style="text-align:right">0.107</td>
+  <td style="text-align:right">130.6</td>
+  <td style="text-align:right">3.13</td>
+  <td style="text-align:right">0.0022</td>
+</tr>
+<tr>
+  <td><strong>实际</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>DF1 LMCF</td>
+  <td style="text-align:right">0.296</td>
+  <td style="text-align:right">0.102</td>
+  <td style="text-align:right">141.6</td>
+  <td style="text-align:right">2.90</td>
+  <td style="text-align:right">0.0043</td>
+</tr>
+<tr>
+  <td>DF2 J2R（参照=活性）</td>
+  <td style="text-align:right">0.141</td>
+  <td style="text-align:right">0.119</td>
+  <td style="text-align:right">102.7</td>
+  <td style="text-align:right">1.18</td>
+  <td style="text-align:right">0.2390</td>
+</tr>
+<tr>
+  <td>DF3 J2R（参照=安慰剂）</td>
+  <td style="text-align:right">0.264</td>
+  <td style="text-align:right">0.108</td>
+  <td style="text-align:right">135.5</td>
+  <td style="text-align:right">2.46</td>
+  <td style="text-align:right">0.0153</td>
+</tr>
+<tr>
+  <td>DF4 复制参照（参照=活性）</td>
+  <td style="text-align:right">0.252</td>
+  <td style="text-align:right">0.087</td>
+  <td style="text-align:right">139.4</td>
+  <td style="text-align:right">2.88</td>
+  <td style="text-align:right">0.0046</td>
+</tr>
+<tr>
+  <td>DF5 复制参照（参照=安慰剂）</td>
+  <td style="text-align:right">0.295</td>
+  <td style="text-align:right">0.105</td>
+  <td style="text-align:right">146.5</td>
+  <td style="text-align:right">2.82</td>
+  <td style="text-align:right">0.0055</td>
+</tr>
+<tr>
+  <td>DF6 复制增量（参照=活性）</td>
+  <td style="text-align:right">0.295</td>
+  <td style="text-align:right">0.103</td>
+  <td style="text-align:right">139.7</td>
+  <td style="text-align:right">2.87</td>
+  <td style="text-align:right">0.0048</td>
+</tr>
+<tr>
+  <td>DF7 复制增量（参照=安慰剂）</td>
+  <td style="text-align:right">0.323</td>
+  <td style="text-align:right">0.104</td>
+  <td style="text-align:right">139.6</td>
+  <td style="text-align:right">3.12</td>
+  <td style="text-align:right">0.0022</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有 MI 分析用 1000 份填补，预热 1000 次更新，相邻填补间隔 500 次更新。</p>
+<p>解读：</p>
+<ul>
+<li>DJ1 是回答法定问题的主要分析，0.247（$p=0.0155$）；DJ2、DJ3 的 MAR 假定更强，结果稳健，DJ3 甚至更大更显著（0.346，$p=0.0013$）；</li>
+<li>DJ4 与 DJ3 结构等价（差别只在基线×时间交互），MI 结果 0.334 与 MGLM 0.346 接近，符合理论；</li>
+<li>DF1（LMCF）0.296，比 DJ1 大但小于 DJ3；</li>
+<li><strong>DF2（J2R，参照=活性）是最极端</strong>：安慰剂偏离者的均值突然跳到活性组，治疗效应降到 0.141，$p=0.239$，不再显著；</li>
+<li>DF3（J2R，参照=安慰剂）变化小（0.264，$p=0.015$），因为活性组偏离者少；</li>
+<li>DF4/DF6（参照=活性）给出 0.252/0.295；DF5/DF7（参照=安慰剂）给出 0.295/0.323。</li>
+</ul>
+<p><strong>结论</strong>：在 MAR 下回答法定问题，治疗显著优于安慰剂；对偏离后转用活性治疗采取保守假定（复制参照/复制增量），仍显著；但若用「跃至参照组（参照=活性）」，获益减少一半以上且不再显著。原书指出，这正是有人反对实际（或 ITT）分析的原因（Keene 2011）——如果大量早期偏离的安慰剂患者转用活性治疗，实际分析本就会看到这种结果。</p>
+<h3 id="交互演示-图-19-2-五种参照基准填补的偏离后均值">交互演示：图 19.2　五种参照基准填补的偏离后均值</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 19.2　参照基准填补：偏离后均值剖面</p>
+    <p class="viz-sub">选择方案，观察一位在第 4 周偏离的患者的第 8/12 周填补均值。数值由本章 R 复算第 4 节的 MGLM 条件分布给出（教学构造），对应原书图 19.2 的重新绘制。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="f192-scheme">填补方案</label>
+        <select id="f192-scheme">
+          <option value="0">随机分组 MAR（安慰剂偏离）</option>
+          <option value="1">跃至参照组（安慰剂→活性）</option>
+          <option value="2">复制参照组增量（安慰剂→活性）</option>
+          <option value="3">末次均值结转（安慰剂偏离）</option>
+          <option value="4">复制参照（安慰剂→活性）</option>
+          <option value="5">跃至参照组（活性→安慰剂）</option>
+        </select>
+      </div>
+    </div>
+    <div id="f192"></div>
+    <div class="viz-readout" id="f192-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>活性组观测均值</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>安慰剂组观测均值</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>所选方案的填补均值</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("f192");
+    if (!host || !window.MDM) return;
+    var sel = document.getElementById("f192-scheme");
+    var out = document.getElementById("f192-out");
+    var wk = [0, 2, 4, 8, 12];
+    var act = [1.60, 1.78, 1.88, 1.92, 1.94];
+    var pla = [1.60, 1.62, 1.60, 1.57, 1.54];
+    var PROF = {
+      "0": {arm: "placebo", post: [1.57, 1.54],
+            txt: "随机分组 MAR：安慰剂偏离者继续本组剖面，第 8/12 周为 1.57/1.54。"},
+      "1": {arm: "placebo", post: [1.92, 1.94],
+            txt: "跃至参照组（参照=活性）：偏离后立即采用活性组均值，第 8/12 周为 1.92/1.94，治疗差最小。"},
+      "2": {arm: "placebo", post: [1.64, 1.66],
+            txt: "复制参照组增量：保留安慰剂水平 1.60，增量追随活性组（+0.04,+0.06），第 8/12 周为 1.64/1.66。"},
+      "3": {arm: "placebo", post: [1.60, 1.60],
+            txt: "末次均值结转：偏离后停在末次均值 1.60，第 8/12 周都是 1.60。"},
+      "4": {arm: "placebo", post: [1.7828, 1.872772],
+            txt: "复制参照（参照=活性）：整段分布取自活性组；偏离前残差为负，条件均值缓慢追向活性均值，第 8/12 周为 1.78/1.87。"},
+      "5": {arm: "active", post: [1.57, 1.54],
+            txt: "跃至参照组（参照=安慰剂）：活性组偏离者跳到安慰剂均值，第 8/12 周为 1.57/1.54。"}
+    };
+    function draw() {
+      var key = sel.value, P = PROF[key];
+      host.innerHTML = "";
+      var C = new MDM.Chart(host, {
+        height: 380, margin: { top: 24, right: 30, bottom: 48, left: 64 },
+        xDomain: [0, 12], yDomain: [1.30, 2.05],
+        xTickValues: [0, 2, 4, 8, 12], yTicks: 5,
+        xLabel: "随机化后周数", yLabel: "FEV1（升）",
+        xFormat: function (v) { return String(v); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      C.setScales([0, 12], [1.30, 2.05]).axes();
+      C.line(wk.map(function (w, i) { return [w, act[i]]; }),
+        { color: "var(--series-1)", width: 2, opacity: 0.55 });
+      C.dots(wk.map(function (w, i) { return [w, act[i]]; }),
+        { color: "var(--series-1)", r: 3, ring: true });
+      C.line(wk.map(function (w, i) { return [w, pla[i]]; }),
+        { color: "var(--series-2)", width: 2, opacity: 0.55 });
+      C.dots(wk.map(function (w, i) { return [w, pla[i]]; }),
+        { color: "var(--series-2)", r: 3, ring: true });
+      var pre = P.arm === "placebo" ? pla : act;
+      C.line([[0, pre[0]], [2, pre[1]], [4, pre[2]]],
+        { color: "var(--series-3)", width: 2.8 });
+      C.dots([[0, pre[0]], [2, pre[1]], [4, pre[2]]],
+        { color: "var(--series-3)", r: 4 });
+      C.line([[4, pre[2]], [8, P.post[0]], [12, P.post[1]]],
+        { color: "var(--series-3)", width: 2.4, dash: "5 4" });
+      C.dots([[8, P.post[0]], [12, P.post[1]]],
+        { color: "var(--series-3)", r: 4 });
+      C.vline(4, { color: "var(--ink-3)", dash: "2 4", opacity: 0.5 });
+      C.text(C.x(4) + 5, C.y(1.34), "偏离", { size: 10, color: "var(--ink-3)" });
+      out.innerHTML = P.txt + " 虚线表示填补，实线表示观测；第 4 周竖线是偏离时点。";
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="19-4-8-区分两类敏感性分析">19.4.8 区分两类敏感性分析</h3>
+<p>19.4 节的分析属于<strong>第二类</strong>：数据生成机制按 NMAR 假定，但实质分析仍是原来的 ANCOVA。用 MI 的语言说，实质模型保留原分析，填补模型遵循 NMAR，两者<strong>不相容</strong>。</p>
+<p>对比第一类（填补模型与实质模型都遵循同一 NMAR 机制）：在纵向临床试验这个具体设定下，第一类分析从推断角度看反而<strong>不那么有趣</strong>。原因是它反映的治疗效应信息与原来的 MAR 分析相同：简单设定下 NMAR 假定会把治疗效应缩小，但精密度的度量也按类似方式缩放，统计显著性几乎不变。若只需这类分析，MI 并不是必需的——估计量只是 MAR 模型的一个预测，精密度可由信息矩阵常规给出。</p>
+<p>渐近地，两类做法给出同一个治疗效应估计量，因此很容易以为精密度也有同样的长期行为。但第二类分析<strong>不是</strong>这样：它使用原来的实质分析，而该分析不承认 NMAR 下治疗组内均值的潜在异质性。因此：</p>
+<ul>
+<li>残差方差必须包含每个随机化组内的均值异质性；</li>
+<li>缺失造成的信息损失也必须反映；</li>
+<li>MI 方差估计至少应近似同时做到这两点；</li>
+<li><strong>不能</strong>用治疗效应估计量的常规长期抽样分布来评估整个程序。</li>
+</ul>
+<hr />
+<h2 id="19-5-以重要性加权逼近选择模型">19.5 以重要性加权逼近选择模型</h2>
+<h3 id="19-5-1-基本思想">19.5.1 基本思想</h3>
+<p>前面所有敏感性分析都是模式混合形式：偏离用「给定观测数据下缺失数据的条件行为」表述。这在 MI 语境中很自然，因为它直接对应填补模型。本节换到<strong>选择模型</strong>：偏离直接用缺失机制表述，但<strong>不在 NMAR 机制下填补</strong>。</p>
+<p>Carpenter et al. (2007) 的想法：在 MAR 下填补 $K$ 份数据、分别拟合实质模型后，不取简单平均，而是<strong>加权平均</strong>，给「在所考察的 NMAR 机制下更可能出现」的填补更大权重。</p>
+<p>重要性抽样的基本恒等式：若 $Z^1,\ldots,Z^K$ 独立取自 $g$，但需要 $Z\sim f$ 时 $h(Z)$ 的期望，且 $f$ 的支撑包含在 $g$ 的支撑内、$f/g$ 有界，则</p>
+<div class="formula">$$
+E_f[h(Z)]\approx\frac{\sum_{k=1}^K w_k h(Z^k)}{\sum_{k=1}^K w_k},
+\qquad w_k=\frac{f(Z^k)}{g(Z^k)},
+\tag{19.13}
+$$</div>
+<p>$K\to\infty$ 时趋于等号。</p>
+<h3 id="19-5-2-单个单元的推导">19.5.2 单个单元的推导</h3>
+<p>设两个变量 $Z_1,Z_2$，$Z_1$ 缺失，$R=0$。MAR 下从</p>
+<div class="formula">$$
+f(Z_1\mid Z_2,R=1)
+\tag{19.14}
+$$</div>
+<p>抽两个填补 $Z_1^1,Z_1^2$；需要的是 NMAR 下的</p>
+<div class="formula">$$
+f(Z_1\mid Z_2,R=0).
+\tag{19.15}
+$$</div>
+<p>选择模型用 logistic 回归隐式定义这个关系：</p>
+<div class="formula">$$
+\operatorname{logit}\Pr(R=1)=\alpha_0+\alpha_1Z_1+\alpha_2Z_2.
+\tag{19.16}
+$$</div>
+<p>权重是比值</p>
+<div class="formula">$$
+\begin{aligned}
+\frac{f(Z_1\mid Z_2,R=0)}{f(Z_1\mid Z_2,R=1)}
+&amp;=\frac{f(Z_1,Z_2,R=0)\,f(Z_2,R=1)}{f(Z_1,Z_2,R=1)\,f(Z_2,R=0)}\\
+&amp;=\frac{f(R=0\mid Z_1,Z_2)\,f(Z_2,R=1)}{f(R=1\mid Z_1,Z_2)\,f(Z_2,R=0)}.
+\end{aligned}
+\tag{19.17}
+$$</div>
+<p>在 (19.16) 下，$f(R=0\mid Z_1,Z_2)=\{1+\exp(\alpha_0+\alpha_1Z_1+\alpha_2Z_2)\}^{-1}$，故 (19.17) 等于</p>
+<div class="formula">$$
+\exp\{-(\alpha_0+\alpha_1Z_1+\alpha_2Z_2)\}\frac{f(Z_2,R=1)}{f(Z_2,R=0)}.
+$$</div>
+<p>两个填补的权重为</p>
+<div class="formula">$$
+\tilde w_1=\exp(-\alpha_1Z_1^1)\left\{\exp[-(\alpha_0+\alpha_2Z_2)]\frac{f(Z_2,R=1)}{f(Z_2,R=0)}\right\},
+$$</div>
+<div class="formula">$$
+\tilde w_2=\exp(-\alpha_1Z_1^2)\left\{\exp[-(\alpha_0+\alpha_2Z_2)]\frac{f(Z_2,R=1)}{f(Z_2,R=0)}\right\}.
+\tag{19.18}
+$$</div>
+<p>花括号对两个权重是公共的，归一化后</p>
+<div class="formula">$$
+w_1\propto\exp(-\alpha_1Z_1^1),\qquad w_2\propto\exp(-\alpha_1Z_1^2).
+$$</div>
+<p><strong>关键结论</strong>：估计权重<strong>不需要</strong> $\alpha_0,\alpha_2$，只需要 MAR 填补值与 $\alpha_1$。与模式混合一样，$\alpha_1$ 不估计，而是从 0 起变动来考察敏感性。</p>
+<blockquote>
+<p><strong>教学补充 19.D</strong>：更一般地，$\alpha_0+\alpha_2Z_2$ 可以是观测数据的任意函数，因为它会在归一化中抵消。这意味着：只要「退出过程作用于未观测数据」的那一层关系设定正确，推断对「观测概率与已观测部分数据之间关系」的误设是稳健的。这与完整联合建模方法形成对比。</p>
+</blockquote>
+<p>多单元情形：若有 $N_1$ 个单元的 $Z_1$ 缺失，第 $k$ 份 MAR 填补为 $Z_{i1}^k$，则</p>
+<div class="formula">$$
+w_k\propto\exp\left(-\alpha_1\sum_{i=1}^{N_1}Z_{i1}^k\right).
+\tag{19.19}
+$$</div>
+<h3 id="19-5-3-算法">19.5.3 算法</h3>
+<p>设单元 $i$ 的数据为 $Z_i^o,Z_i^m$，$\theta$ 为标量目标量。MAR 下已得 $K$ 份填补、估计 $\hat\theta_1,\ldots,\hat\theta_K$ 与方差 $\hat\sigma_1^2,\ldots,\hat\sigma_K^2$。对部分观测变量 $Z_1$ 的 NMAR 敏感性，考虑选择模型</p>
+<div class="formula">$$
+\operatorname{logit}\Pr(R_{i1}=1)=\alpha_1Z_{i1}+g(Z_i^{\mathrm{full}}),
+\tag{19.20}
+$$</div>
+<p>其中 $Z_i^{\mathrm{full}}$ 是完全观测变量。分析师先选定 $\alpha_1$；把数据重排使 $i=1,\ldots,n_1$ 的 $Z_{i1}$ 缺失。对每份填补 $k$ 计算</p>
+<div class="formula">$$
+\tilde w_k=\exp\left(\sum_{i=1}^{n_1}-\alpha_1Z_{i1}^k\right),
+\qquad
+w_k=\tilde w_k\Big/\sum_{k=1}^K\tilde w_k.
+\tag{19.21}
+$$</div>
+<p>在 (19.20) 隐含的 NMAR 模型下，</p>
+<div class="formula">$$
+\hat\theta_{\mathrm{NMAR}}=\sum_{k=1}^K w_k\hat\theta_k,
+\tag{19.22}
+$$</div>
+<p>方差近似为</p>
+<div class="formula">$$
+V_{\mathrm{NMAR}}\approx\tilde V_W+(1+1/K)\tilde V_B,
+\tag{19.23}
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+\tilde V_W=\sum_{k=1}^K w_k\hat\sigma_k^2,
+\qquad
+\tilde V_B=\sum_{k=1}^K w_k(\hat\theta_k-\hat\theta_{\mathrm{NMAR}})^2.
+\tag{19.24}
+$$</div>
+<p>（原书 (19.24) 把求和指标写成 $m$，应为 $k$。）</p>
+<h3 id="19-5-4-近似的可靠性">19.5.4 近似的可靠性</h3>
+<p>近似随 $K$ 增大而改善，前提是两条重要性抽样条件：</p>
+<ul>
+<li><strong>I1</strong>：给定观测数据，缺失部分的 NMAR 分布支撑包含在 MAR 分布支撑内；</li>
+<li><strong>I2</strong>：NMAR 分布与 MAR 分布之比有界。</li>
+</ul>
+<p>实际含义：</p>
+<ol>
+<li>对 NMAR 模型的完全一般形式，I1 不可能成立。因此本方法只适合考察<strong>对 MAR 的局部偏离</strong>（Carpenter &amp; Kenward 2013, §10.6.1 有图形诊断）。</li>
+<li>即使在局部，比值仍可能无界。例如 MAR 为 $N(1,1)$、NMAR 为 $N(0.5,1)$，左尾无界。此时可把 NMAR 分布在给定范围外定义为 0，使比值有界。</li>
+<li>I1 与 I2 的失效方向相反：I1 失效会<strong>低估</strong> NMAR 与 MAR 的差；I2 失效会让 $\hat\theta_{\mathrm{NMAR}}$ 随 $K$ 增大仍不稳定。模拟研究显示实际表现良好。</li>
+<li>通常需要 $K\ge50$；即使 $K$ 较大，$V_{\mathrm{NMAR}}$ 仍略低估方差，但置信区间覆盖率可接受。原因是重加权后<strong>有效填补数</strong>常远小于 $K$。修正方法之一是把 (19.23) 中的 $K$ 换成有效样本量，例如 $\{Kw_k\}$ 中 $\ge1$ 的个数。</li>
+<li>纵向数据通常需要不止一个敏感性参数。三个测量 $Z_{i1},Z_{i2},Z_{i3}$、$R_i=1$ 若 $Z_{i3}$ 被观测，一般模型是</li>
+</ol>
+<div class="formula">$$\operatorname{logit}\Pr(R_i=1)=\alpha_0+\alpha_1Z_{i1}+\alpha_2Z_{i2}+\alpha_3Z_{i3}.$$</div>
+<p>若 $Z_{i2}$ 或 $Z_{i3}$ 也有缺失，$\alpha_2,\alpha_3$ 都要事先给定，因为归一化时涉及缺失数据的参数不会抵消。</p>
+<ol start="6">
+<li><strong>小样本的尾部问题</strong>：权重的分母是真实的 MAR 分布 $f(Y\mid X,R=1)$，实际用观测数据估计。数据很小或缺失很多时，估计分布尾部更厚，抽出的缺失值会被不成比例地加权，使估计<strong>超过</strong> NMAR 真值。$n\gg20$ 时这一误差次要。</li>
+</ol>
+<h3 id="19-5-5-例-同行评审试验的再分析">19.5.5 例：同行评审试验的再分析</h3>
+<p>用选择模型</p>
+<div class="formula">$$
+\operatorname{logit}\Pr(R_i=1)=\alpha_0+\alpha_1X_{i1}+\alpha_2X_{i2}+\alpha_3Y_i,
+\tag{19.25}
+$$</div>
+<p>其中 $X_1$ 是基线 RQI，$X_2$ 是自学组指示。$\alpha_3=0$ 即 MAR；$\alpha_3&gt;0$ 时 RQI 越高越可能被观测。$\alpha_3=0$ 的 logistic 回归结果（表 19.9）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th style="text-align:right">$\alpha_0$</th>
+  <th style="text-align:right">$\alpha_1$</th>
+  <th style="text-align:right">$\alpha_2$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估计</td>
+  <td style="text-align:right">2.14</td>
+  <td style="text-align:right">0.21</td>
+  <td style="text-align:right">−1.75</td>
+</tr>
+<tr>
+  <td>SE</td>
+  <td style="text-align:right">(0.64)</td>
+  <td style="text-align:right">(0.22)</td>
+  <td style="text-align:right">(0.35)</td>
+</tr>
+</tbody>
+</table></div>
+<p>$\hat\alpha_1=0.21$：基线 RQI 每升 1 分，应答优势比乘 1.23。</p>
+<p>正文取 $\alpha_4=0.3$ 与 $0.5$（注意：模型与表中写的是 $\alpha_3$，正文用 $\alpha_4$，这是原书的指标不一致）。换算到几率尺度：</p>
+<ul>
+<li>$e^{0.3}=1.35$，相对 $\hat\alpha_1=0.21$ 的 $e^{0.21}=1.23$，强约 $1.35/1.23-1=10\%$；</li>
+<li>$e^{0.5}=1.65$，相对 1.23 强约 $34\%$（正文说「约 35%」）。</li>
+</ul>
+<p>表 19.10（转录）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>退出随机，回归</td>
+  <td style="text-align:right">0.236</td>
+  <td style="text-align:right">0.070</td>
+</tr>
+<tr>
+  <td>退出随机，MI（$M=1000$）</td>
+  <td style="text-align:right">0.237</td>
+  <td style="text-align:right">0.070</td>
+</tr>
+<tr>
+  <td>退出随机，WinBUGS</td>
+  <td style="text-align:right">0.236</td>
+  <td style="text-align:right">0.070</td>
+</tr>
+<tr>
+  <td><strong>NMAR，$\alpha_4=0.3$</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>贝叶斯</td>
+  <td style="text-align:right">0.215</td>
+  <td style="text-align:right">0.071</td>
+</tr>
+<tr>
+  <td>加权，$M=50$</td>
+  <td style="text-align:right">0.209</td>
+  <td style="text-align:right">0.066</td>
+</tr>
+<tr>
+  <td>加权，$M=150$</td>
+  <td style="text-align:right">0.201</td>
+  <td style="text-align:right">0.069</td>
+</tr>
+<tr>
+  <td>加权，$M=250$</td>
+  <td style="text-align:right">0.205</td>
+  <td style="text-align:right">0.068</td>
+</tr>
+<tr>
+  <td>加权，$M=1000$</td>
+  <td style="text-align:right">0.205</td>
+  <td style="text-align:right">0.069</td>
+</tr>
+<tr>
+  <td><strong>NMAR，$\alpha_4=0.5$</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"></td>
+</tr>
+<tr>
+  <td>贝叶斯</td>
+  <td style="text-align:right">0.202</td>
+  <td style="text-align:right">0.071</td>
+</tr>
+<tr>
+  <td>加权，$M=50$</td>
+  <td style="text-align:right">0.205</td>
+  <td style="text-align:right">0.063</td>
+</tr>
+<tr>
+  <td>加权，$M=150$</td>
+  <td style="text-align:right">0.197</td>
+  <td style="text-align:right">0.067</td>
+</tr>
+<tr>
+  <td>加权，$M=250$</td>
+  <td style="text-align:right">0.199</td>
+  <td style="text-align:right">0.066</td>
+</tr>
+<tr>
+  <td>加权，$M=1000$</td>
+  <td style="text-align:right">0.195</td>
+  <td style="text-align:right">0.067</td>
+</tr>
+</tbody>
+</table></div>
+<p>结论：邮寄干预的效应减小但仍显著；贝叶斯与重加权估计相差不超过 0.01；$K$ 小时 SE 略被低估。若 RQI 每升 1 分交回第 2 篇的调整对数优势增加 0.5（OR 1.65），置信区间接近无效值。与表 19.2 相比，主要差别在 SE：选择模型把敏感性参数固定在若干值，模式混合里 $\delta$ 有一个分布。</p>
+<h3 id="交互演示-图-19-3-重加权后的估计与有效填补数">交互演示：图 19.3　重加权后的估计与有效填补数</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 19.3　重要性加权的敏感性曲线与有效填补数</p>
+    <p class="viz-sub">拖动 α1：上图为加权估计与 95% CI，下图为有效填补数占名义 K 的比例。数值来自本章 R 复算第 6 节的教学数据（非原书数据）。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="f193-a">敏感性参数 α1 <output id="f193-a-out">0.50</output></label>
+        <input type="range" id="f193-a" min="0" max="1" step="0.02" value="0.50">
+      </div>
+    </div>
+    <div id="f193-top"></div>
+    <div id="f193-bot"></div>
+    <div class="viz-readout" id="f193-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>加权估计与 CI</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>当前 α1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>有效填补数 / K</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var hostT = document.getElementById("f193-top");
+    var hostB = document.getElementById("f193-bot");
+    if (!hostT || !hostB || !window.MDM) return;
+    var aIn = document.getElementById("f193-a");
+    var aOut = document.getElementById("f193-a-out");
+    var out = document.getElementById("f193-out");
+    var AG = [0.00,0.02,0.04,0.06,0.08,0.10,0.12,0.14,0.16,0.18,0.20,0.22,0.24,0.26,0.28,0.30,0.32,0.34,0.36,0.38,0.40,0.42,0.44,0.46,0.48,0.50,0.52,0.54,0.56,0.58,0.60,0.62,0.64,0.66,0.68,0.70,0.72,0.74,0.76,0.78,0.80,0.82,0.84,0.86,0.88,0.90,0.92,0.94,0.96,0.98,1.00];
+    var EST = [0.2016,0.1850,0.1692,0.1548,0.1422,0.1319,0.1242,0.1187,0.1151,0.1128,0.1115,0.1109,0.1107,0.1108,0.1112,0.1116,0.1122,0.1128,0.1134,0.1140,0.1147,0.1154,0.1160,0.1167,0.1173,0.1179,0.1185,0.1191,0.1197,0.1202,0.1207,0.1212,0.1217,0.1222,0.1226,0.1230,0.1234,0.1238,0.1241,0.1245,0.1248,0.1251,0.1254,0.1257,0.1259,0.1262,0.1264,0.1266,0.1268,0.1270,0.1272];
+    var LO = [0.0219,0.0059,-0.0093,-0.0230,-0.0342,-0.0426,-0.0485,-0.0523,-0.0546,-0.0559,-0.0565,-0.0566,-0.0563,-0.0558,-0.0552,-0.0544,-0.0535,-0.0526,-0.0516,-0.0506,-0.0496,-0.0486,-0.0475,-0.0465,-0.0455,-0.0446,-0.0436,-0.0427,-0.0418,-0.0409,-0.0401,-0.0393,-0.0385,-0.0378,-0.0371,-0.0364,-0.0358,-0.0352,-0.0346,-0.0340,-0.0335,-0.0330,-0.0325,-0.0321,-0.0317,-0.0313,-0.0309,-0.0306,-0.0302,-0.0299,-0.0296];
+    var HI = [0.3813,0.3641,0.3478,0.3325,0.3185,0.3065,0.2968,0.2897,0.2847,0.2815,0.2795,0.2784,0.2778,0.2775,0.2775,0.2776,0.2778,0.2781,0.2784,0.2787,0.2790,0.2793,0.2796,0.2799,0.2801,0.2804,0.2807,0.2809,0.2811,0.2813,0.2816,0.2818,0.2819,0.2821,0.2823,0.2824,0.2826,0.2827,0.2829,0.2830,0.2831,0.2832,0.2834,0.2835,0.2836,0.2836,0.2837,0.2838,0.2839,0.2840,0.2841];
+    var ESS = [1000,423,330,263,200,153,119,100,76,61,47,33,28,28,27,24,22,21,21,17,15,14,13,13,13,12,11,9,9,9,8,8,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5];
+
+    function draw() {
+      var a = parseFloat(aIn.value);
+      var i = Math.round(a / 0.02);
+      if (i < 0) i = 0;
+      if (i > AG.length - 1) i = AG.length - 1;
+      aOut.textContent = a.toFixed(2);
+      hostT.innerHTML = "";
+      hostB.innerHTML = "";
+      var C = new MDM.Chart(hostT, {
+        height: 270, margin: { top: 18, right: 26, bottom: 40, left: 66 },
+        xDomain: [0, 1], yDomain: [-0.08, 0.42],
+        xTicks: 5, yTicks: 3,
+        xLabel: "α1（每单位未观测值的对数优势）", yLabel: "治疗效应估计",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      C.setScales([0, 1], [-0.08, 0.42]).axes();
+      C.line(AG.map(function (x, k) { return [x, HI[k]]; }),
+        { color: "var(--series-1)", width: 1, dash: "2 3", opacity: 0.45 });
+      C.line(AG.map(function (x, k) { return [x, LO[k]]; }),
+        { color: "var(--series-1)", width: 1, dash: "2 3", opacity: 0.45 });
+      C.line(AG.map(function (x, k) { return [x, EST[k]]; }),
+        { color: "var(--series-1)", width: 2.4 });
+      C.hline(EST[0], { color: "var(--ink-3)", dash: "4 4", opacity: 0.7 });
+      C.vline(AG[i], { color: "var(--series-2)", dash: "3 3", opacity: 0.9 });
+      C.dots([[AG[i], EST[i]]], { color: "var(--series-2)", r: 4 });
+      C.text(C.x(0.06), C.y(EST[0]) + 9, "MAR " + EST[0].toFixed(3),
+        { size: 9, color: "var(--ink-3)" });
+      C.text(C.x(AG[i]) + 4, C.y(0.38), "α1=" + a.toFixed(2),
+        { size: 9, color: "var(--series-2)" });
+
+      var C2 = new MDM.Chart(hostB, {
+        height: 220, margin: { top: 12, right: 26, bottom: 40, left: 66 },
+        xDomain: [0, 1], yDomain: [0, 1],
+        xTicks: 5, yTicks: 2,
+        xLabel: "α1", yLabel: "有效 K / K",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      C2.setScales([0, 1], [0, 1]).axes();
+      C2.line(AG.map(function (x, k) { return [x, ESS[k] / 1000]; }),
+        { color: "var(--series-3)", width: 2.2 });
+      C2.vline(AG[i], { color: "var(--series-2)", dash: "3 3", opacity: 0.9 });
+      C2.dots([[AG[i], ESS[i] / 1000]], { color: "var(--series-2)", r: 4 });
+      C2.text(C2.x(0.62), C2.y(0.9), "K=1000 时有效数 " + ESS[i],
+        { size: 9, color: "var(--ink-3)" });
+
+      out.innerHTML = "当前 α1=" + a.toFixed(2) + "：加权估计 " +
+        EST[i].toFixed(3) + "，95% CI (" + LO[i].toFixed(3) + ", " +
+        HI[i].toFixed(3) + ")，有效填补数 " + ESS[i] + "/1000。" +
+        (a === 0
+          ? " α1=0 即 MAR，权重全相等。"
+          : " α1 越大，高填补值权重越小，估计被拉向低值；权重集中使有效 K 迅速下降。");
+    }
+    aIn.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="19-5-6-进一步发展">19.5.6 进一步发展</h3>
+<ul>
+<li>Carpenter et al. (2011) 把重加权用于荟萃分析的发表偏倚，漏斗图明显不对称时尤其要慎选填补分布；</li>
+<li>Bousquet et al. (2011) 用于缺失协变量：MAR 填补后，用选择模型考察缺失机制对协变量的依赖，实质模型是 logistic 回归；每个协变量单独做一次敏感性分析。</li>
+</ul>
+<hr />
+<h2 id="19-6-讨论">19.6 讨论</h2>
+<p>本章的核心信息可以概括为四点：</p>
+<ol>
+<li><strong>MAR 是敏感性分析的天然起点</strong>。它给出无歧义的条件分布；偏离的影响可以在此基础上评估。</li>
+<li><strong>MI 的价值在于分离</strong>。填补模型对应数据生成机制，实质模型对应分析模型；两者可以相容（第一类）或不相容（第二类）。</li>
+<li><strong>模式混合的语言更适合与专家沟通</strong>。完整记录分布 + MAR 填补图，可以作为讨论 NMAR 分布的起点；选择模型的对数优势比则更间接。两种框架可以通过「对填补数据拟合选择模型」或「把选择模型转成权重」互相连接。</li>
+<li><strong>参照基准填补把「借用」显式化</strong>。法定目标借用本组，实际目标借用参照组；不需要直接拟合 NMAR 模型。</li>
+</ol>
+<blockquote>
+<p><strong>作者观点</strong>：原书认为，基于 MI 的模式混合方法「高度实用」，其最大优点是让使用者聚焦于与实质设定直接关联的关键假定，以及这些假定在不同敏感性情形下应如何改变。这个判断建立在三个案例上，本章的复算也支持其机制。</p>
+</blockquote>
+<hr />
+<h2 id="案例-一次完整的敏感性分析工作流-教学构造">案例：一次完整的敏感性分析工作流（教学构造）</h2>
+<p>我们用 R 复算第 5 节的教学试验走一遍流程。数据是两臂、5 个时点（0、2、4、8、12 周）、每臂 90 人；退出概率依赖<strong>未观测的第 12 周值</strong>（MNAR），并剔除偏离后的观测。完整数据（仅作参照，实际不可得）的治疗效应为 <strong>0.409（SE 0.058）</strong>。分析结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">SE</th>
+  <th>95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完整数据（参照）</td>
+  <td style="text-align:right">0.409</td>
+  <td style="text-align:right">0.058</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>完整病例</td>
+  <td style="text-align:right">0.420</td>
+  <td style="text-align:right">0.076</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>MAR MI</td>
+  <td style="text-align:right">0.402</td>
+  <td style="text-align:right">0.079</td>
+  <td>(0.247, 0.557)</td>
+</tr>
+<tr>
+  <td>Δ 方法，$\delta=0.1$</td>
+  <td style="text-align:right">0.499</td>
+  <td style="text-align:right">0.084</td>
+  <td>(0.334, 0.664)</td>
+</tr>
+<tr>
+  <td>Δ 方法，$\delta=0.2$</td>
+  <td style="text-align:right">0.593</td>
+  <td style="text-align:right">0.090</td>
+  <td>(0.417, 0.770)</td>
+</tr>
+<tr>
+  <td>J2R（参照=活性）</td>
+  <td style="text-align:right">0.208</td>
+  <td style="text-align:right">0.076</td>
+  <td>(0.058, 0.358)</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个例子的选择强度有限，完整病例与 MAR MI 都接近完整数据（0.42/0.40 对 0.409）。但改变偏离后假定会把估计推向两个方向：</p>
+<ul>
+<li><strong>Δ 方法</strong>假定偏离后更差，把安慰剂组的填补值压低（安慰剂组退出更多），治疗效应升到 0.50–0.59；</li>
+<li><strong>J2R</strong>假定安慰剂偏离者跳到活性组，把安慰剂组的填补值抬高，治疗效应降到 0.21。</li>
+</ul>
+<p>这正是表 19.8 的机制：<strong>结论对偏离后假定敏感</strong>，而不是对某个「正确」数字敏感。敏感性分析的任务是把这种依赖关系摆到台面上，让决策者看到「在什么假定下结论会改变」。</p>
+<hr />
+<h2 id="r-复算">R 复算</h2>
+<p>脚本 <code>code/chapter-19.R</code>（教学实现，不是原书代码；原书三项应用的受试者级数据均未公开，只使用表 19.1、19.2、19.5、19.8 的汇总数字做算术核对）。以下是本次运行的真实输出（R 4.6.0，base R + survival）：</p>
+<pre><code class="language-text">== 1. 表 19.2 的标准误放大：用表 19.1 的缺失比例做先验算术 ==
+对照组缺失比例 1-pi0 = 0.0636 (11/173)；邮寄组 1-pi1 = 0.2771 (46/166)
+先验 (19.4)：均值 (-0.21,-0.21)，SD 0.46，相关 rho。
+校正符号后的 (19.5) 下，两组未观测均值各减 delta_a，故对比的随机漂移为 delta0-delta1。
+Var(delta0-delta1) = 0.46^2 * [(1-pi0)^2 + (1-pi1)^2 - 2*rho*(1-pi0)*(1-pi1)]
+rho    Var(漂移)   SD(漂移)   合成 SE    书中 SE
+0.0    0.01710     0.1308      0.1483      0.151
+0.5    0.01338     0.1157      0.1352      0.167
+1.0    0.00965     0.0982      0.1206      0.134
+读法：rho 越小，两组 delta 越独立，对比的漂移方差越大；rho=1 时两 delta 同步，
+      对比只受 (1-pi1)-(1-pi0) 的差驱动，放大最小。数量级与表 19.2 一致。
+
+== 2. 验证式 (19.18)：f(Z1|Z2,R=0)/f(Z1|Z2,R=1) 正比于 exp(-alpha1*Z1) ==
+网格上的比值/exp(-alpha1*Z1)：最小 0.491644197461，最大 0.491644197461，相对波动 6.88e-15
+MAR 抽样均值 0.5087；加权后 -0.0436；NMAR 条件均值（网格）-0.0398
+读法：权重只需 alpha1，alpha0、alpha2 在归一化中抵消，与式 (19.18) 一致。
+
+== 3. Weibull NCAR 填补：δ=1 复现观测 KM，δ=6 提高死亡率 ==
+Weibull 拟合：mu=2.687, beta=-0.463, gamma=1.529；删失比例 24.5%
+观测 KM 一年生存 = 0.359 (SE 0.026)；真实一年生存 = 0.343
+δ=1：一年生存 0.357 (SE 0.026)，一年死亡 64.3%
+δ=6：一年生存 0.281 (SE 0.024)，一年死亡 71.9%
+读法：δ=1 的填补结果与观测 KM 接近（理论要求）；δ=6 时死亡明显上升，
+      对应表 19.5 中 Lighthouse 研究 δ=6 的方向（原书 10.9% → 16.9%）。
+
+== 4. 教学纵向试验：均值剖面与参照基准填补的协方差构造 ==
+J2R 约束核对（安慰剂偏离者，参照=活性）：
+  ||Sigma11-A11|| = 0.00e+00；||Sigma21 Sigma11^-1 - R21 R11^-1|| = 1.11e-16
+  最小特征值 = 0.0538（正定）
+一位零残差安慰剂偏离者的第 8/12 周条件均值：
+  Randomised-arm MAR               1.570  1.540
+  Jump to reference (active)       1.920  1.940
+  Copy increments in reference     1.640  1.660
+  Last mean carried forward        1.600  1.600
+  Copy reference (active)          1.783  1.873
+教学试验：安慰剂组完成 12 周 46/90，活性组 72/90；总缺失 195 个观测。
+已写入 data/chapter-19-profiles.csv： 20 行
+
+== 5. 教学案例：完整数据、完整病例、MAR MI、Δ 方法与 J2R ==
+完整数据（不可得，仅作参照）：治疗效应 0.409 (SE 0.058)
+完整病例：治疗效应 0.420 (SE 0.076)
+MAR MI       治疗效应 0.402 (SE 0.079)  95% CI (0.247, 0.557)
+Delta=0.1    治疗效应 0.499 (SE 0.084)  95% CI (0.334, 0.664)
+Delta=0.2    治疗效应 0.593 (SE 0.090)  95% CI (0.417, 0.770)
+J2R active   治疗效应 0.208 (SE 0.076)  95% CI (0.058, 0.358)
+读法：真实数据由 MNAR 退出生成（退出概率依赖未观测的第 12 周值）。
+      本例选择强度有限，完整病例与 MAR MI 与完整数据接近（0.42/0.40 对 0.409）。
+      改变偏离后假定会把估计推向两个方向：Delta 方法压低安慰剂组填补值，
+      效应升到 0.50/0.59；J2R 把安慰剂偏离者跳到活性组，效应降到 0.21。
+      这正是表 19.8 的机制：结论对偏离后假定敏感。
+      所有数字为教学构造，不是原书表 19.7/19.8 的数值。
+
+== 6. 重要性加权的教学演示（同行评审试验的机制，非原书数据） ==
+观测比例 74.0%；真实 x2 系数 0.25
+MAR 下 1000 次填补：x2 系数均值 0.202，SD 0.052
+alpha1=0.5：加权估计 0.118 (SE 0.083)，有效填补数 12/1000
+alpha1=0.3：加权估计 0.112 (SE 0.085)，有效填补数 24/1000
+已写入 data/chapter-19-weights.csv： 51 行
+读法：alpha1&gt;0 表示质量越高越可能被观测，故高填补值权重更小；
+      权重只依赖 alpha1 与填补值之和，alpha0、alpha2 抵消（式 (19.18)-(19.19)）。
+
+全部完成。本次运行只使用 base R + survival；所有模拟均为教学构造。
+</code></pre>
+<h3 id="结果解读-五层">结果解读：五层</h3>
+<ol>
+<li><strong>算术层</strong>：表 19.2 的 SE 放大可以由先验方差 × 缺失比例解释；$\rho=0$ 与 $\rho=1$ 两行几乎逐位对上。</li>
+<li><strong>恒等式层</strong>：式 (19.18) 的比值与 $\exp(-\alpha_1Z_1)$ 只差一个常数，网格相对波动 $6.9\times10^{-15}$；蒙特卡洛加权均值与精确 NMAR 条件均值相差 0.004。</li>
+<li><strong>算法层</strong>：Weibull NCAR 填补在 $\delta=1$ 时复现观测 KM（0.357 vs 0.359），$\delta=6$ 时死亡率从 64.3% 升到 71.9%——方向与表 19.5 一致。</li>
+<li><strong>构造层</strong>：J2R 协方差的三条约束数值误差 $10^{-16}$，矩阵正定；五种方案对同一偏离者给出从 1.54 到 1.94 的偏离后均值，直观展示假定差异。</li>
+<li><strong>推断层</strong>：教学案例中 MAR 与完整数据接近，但 Δ 方法与 J2R 把治疗效应分别推到 0.50–0.59 与 0.21；这说明敏感性分析改变的是<strong>结论的稳健性叙述</strong>，不是找一个「真值」。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 19.1　两类敏感性分析</div>
+<p>判断下列分析属于第一类还是第二类，并说明理由：(a) 用模式混合模型拟合 NMAR，实质模型与填补模型都包含偏离参数；(b) 保留原 ANCOVA，用 J2R 填补；(c) 用选择模型拟合 NMAR，并用该模型估计治疗效应；(d) 用专家先验修改 MAR 填补分布，但仍拟合原回归。</p>
+<details><summary>展开答案</summary>
+<div><p>(a) 第一类；(b) 第二类；(c) 第一类；(d) 第二类。判据是<strong>实质模型是否与所假定的数据生成机制相符</strong>，而不是是否用了 MI。第二类的频率性质不能按常规长期表现评估。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.2　两种分解</div>
+<p>写出 (19.1) 的选择分解与模式混合分解，并证明在简单情形下 MAR 的两种形式等价。</p>
+<details><summary>展开答案</summary>
+<div><p>选择：$f(R\mid Z_1,Z_2)f(Z_1,Z_2)$；模式混合：$f(Z_1,Z_2\mid R)f(R)$。由贝叶斯法则
+
+<div class="formula">$$f(Z_2\mid Z_1,R)=\frac{f(R\mid Z_1,Z_2)f(Z_2\mid Z_1)}{f(R\mid Z_1)}.$$</div>
+<p>若 $f(R\mid Z_1,Z_2)=f(R\mid Z_1)$，右端为 $f(Z_2\mid Z_1)$。反之若左端不依赖 $R$，则 $f(R\mid Z_1,Z_2)/f(R\mid Z_1)$ 不依赖 $Z_2$，故选择概率不依赖 $Z_2$。</p></div></p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.3　表 19.2 的 SE</div>
+<p>用表 19.1 的计数计算两组缺失比例；取先验 SD 0.46、MAR SE 0.070，计算 $\rho=0,0.5,1$ 时的合成 SE，并解释为什么 $\rho=0$ 最大。</p>
+<details><summary>展开答案</summary>
+<div><p>缺失比例：对照 $11/173=0.0636$，邮寄 $46/166=0.2771$。方差公式见 19.A；结果 0.1483/0.1352/0.1206，与书中 0.151/0.167/0.134 同量级。$\rho=0$ 时 $\delta_0,\delta_1$ 独立，对比的漂移方差是两份方差之和；$\rho=1$ 时同步平移，对比只受两组缺失比例之差驱动。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.4　(19.5) 的符号</div>
+<p>展开 (19.5) 中未观测的邮寄组均值，说明为什么它与正文「减少 $\delta_1$」矛盾，并给出修正。</p>
+<details><summary>展开答案</summary>
+<div><p>按 (19.5)，邮寄组未观测均值为 $(\beta_0-\delta_0)+\beta_1X_1+(\beta_2+\delta_1-\delta_0)=\beta_0+\beta_2+\beta_1X_1+\delta_1-2\delta_0$，偏移是 $\delta_1-2\delta_0$。要得到「减 $\delta_1$」，交互项应为 $(\beta_2+\delta_0-\delta_1)X_2$。两种写法下对比的随机漂移都是 $\pm(\delta_1-\delta_0)$，故对比的方差不变，但单组解释不同。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.5　专家先验的均值与方差</div>
+<p>专家先验均值为 $-0.21$、SD 为 0.46。它对治疗对比的点估计和标准误各有什么影响？</p>
+<details><summary>展开答案</summary>
+<div><p>均值对两组是同步平移，对<strong>对比</strong>没有系统性影响；点估计从 0.237 到 0.19–0.21 的变化主要是抽样波动。真正改变结论的是<strong>方差</strong>：它通过缺失比例进入对比的方差，使 SE 从 0.070 升到 0.15 左右。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.6　YCS 的方向</div>
+<p>$\delta_W=1.8$ 把「劳动层 vs 管理层」的几率乘以多少？表 19.4 中该情形下劳动层占比是多少？正文的总结哪里说反了？</p>
+<details><summary>展开答案</summary>
+<div><p>$e^{1.8}=6.05$，劳动层占比 70%（378/538）。正文说「分别以劳动层为主、以管理层为主」，但 $\delta_W=-2$ 才推向管理层（26%），$\delta_W=1.8$ 推向劳动层（70%），两者应互换。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.7　NCAR 的 δ</div>
+<p>为什么 $\delta=1$ 的填补应复现观测 Kaplan–Meier？为什么 $\delta=0$ 不可能？</p>
+<details><summary>展开答案</summary>
+<div><p>$\delta=1$ 时填补风险等于 CAR 风险，填补后的完整数据在期望上重现观测数据的风险与生存，故 KM 应接近（差异只是蒙特卡洛误差）。$\delta=0$ 表示删失者风险为 0，即永远不会发生事件，与观测到的删失模式矛盾，且 (19.8) 的分段风险在 $t\ge C$ 处恒为 0。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.8　J2R 的协方差</div>
+<p>验证 J2R 的三条约束与解的表达式，并说明为什么 $\tilde\Sigma$ 正定。</p>
+<details><summary>展开答案</summary>
+<div><p>见 19.C。约束 2 直接代入；约束 3 的 Schur 补等于参照组的条件协方差 $R_{22}-R_{21}R_{11}^{-1}R_{12}$。正定性：$\Sigma_{11}=A_{11}\succ0$，Schur 补 $\succ0$，故整体正定。R 复算的最小特征值 0.0538。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.9　五种方案排序</div>
+<p>对一位第 4 周偏离的安慰剂患者，把五种方案的偏离后第 12 周均值从低到高排序，并解释「复制参照」为什么可能不如「跃至参照组」极端。</p>
+<details><summary>展开答案</summary>
+<div><p>由 R 复算：MAR 1.54 < LMCF 1.60 < 复制增量 1.66 < 复制参照 1.873 < J2R 1.94。复制参照下，偏离前残差是相对<strong>参照组</strong>（活性）的负残差；条件分布会把患者缓慢拉向活性均值，而 J2R 是立即跳过去。因此复制参照往往不如 J2R 极端。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 19.10　重加权的有效样本量</div>
+<p>为什么权重只依赖 $\alpha_1$？为什么 $K=1000$ 时有效填补数可能只有 12？这对推断意味着什么？</p>
+<details><summary>展开答案</summary>
+<div><p>由 (19.17)-(19.18)，$\alpha_0$ 与 $\alpha_2$ 出现在所有填补的公共因子中，归一化后抵消；只有 $\alpha_1Z_1$ 随填补变化。权重是 $\exp(-\alpha_1\sum Z_{i1}^k)$，当 $\alpha_1$ 较大或缺失单元较多时，权重高度集中，$\{Kw_k\ge1\}$ 的个数远小于 $K$。这意味着 $V_{\mathrm{NMAR}}$ 可能低估方差（原书也指出这一点），应报告有效填补数，并考虑用 $\{Kw_k\ge1\}$ 的个数替代 (19.23) 中的 $K$。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>敏感性分析</td>
+  <td>sensitivity analysis</td>
+  <td>考察结论对假定偏离的稳健性</td>
+</tr>
+<tr>
+  <td>可忽略性</td>
+  <td>ignorability</td>
+  <td>MAR 下观测似然不依赖缺失机制</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>missing at random (MAR)</td>
+  <td>给定观测，缺失与未观测无关</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>not missing at random (NMAR)</td>
+  <td>缺失依赖未观测值</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model</td>
+  <td>按缺失模式分层建模</td>
+</tr>
+<tr>
+  <td>选择模型</td>
+  <td>selection model</td>
+  <td>对缺失指示变量建模</td>
+</tr>
+<tr>
+  <td>填补模型</td>
+  <td>imputation model</td>
+  <td>生成缺失值的条件分布</td>
+</tr>
+<tr>
+  <td>实质模型</td>
+  <td>substantive model</td>
+  <td>最终用于推断的模型</td>
+</tr>
+<tr>
+  <td>相容 / 不相容</td>
+  <td>congenial / uncongenial</td>
+  <td>两模型是否在同一机制下一致</td>
+</tr>
+<tr>
+  <td>估计目标</td>
+  <td>estimand</td>
+  <td>推断要估计的目标量</td>
+</tr>
+<tr>
+  <td>法定估计目标</td>
+  <td>de jure estimand</td>
+  <td>按方案规定使用的效应</td>
+</tr>
+<tr>
+  <td>实际估计目标</td>
+  <td>de facto estimand</td>
+  <td>实际使用条件下的效应</td>
+</tr>
+<tr>
+  <td>方案偏离</td>
+  <td>protocol deviation</td>
+  <td>违背方案且偏离后数据不能直接用于目标推断</td>
+</tr>
+<tr>
+  <td>Δ 方法</td>
+  <td>delta method</td>
+  <td>偏离后每访视平移 kδ 的模式混合</td>
+</tr>
+<tr>
+  <td>转折点分析</td>
+  <td>tipping point analysis</td>
+  <td>增大 δ 直到结论改变</td>
+</tr>
+<tr>
+  <td>参照基准填补</td>
+  <td>reference-based imputation</td>
+  <td>偏离后分布参照其他组构造</td>
+</tr>
+<tr>
+  <td>跃至参照组</td>
+  <td>jump to reference (J2R)</td>
+  <td>偏离后均值立即切换到参照组</td>
+</tr>
+<tr>
+  <td>末次均值结转</td>
+  <td>last mean carried forward (LMCF)</td>
+  <td>偏离后均值停在末次组均值</td>
+</tr>
+<tr>
+  <td>复制参照组增量</td>
+  <td>copy increments in reference</td>
+  <td>增量追随参照组</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>copy reference</td>
+  <td>整个分布取自参照组</td>
+</tr>
+<tr>
+  <td>随机分组 MAR</td>
+  <td>randomised-arm MAR</td>
+  <td>偏离后继续本组 MAR</td>
+</tr>
+<tr>
+  <td>多元高斯线性模型</td>
+  <td>multivariate Gaussian linear model (MGLM)</td>
+  <td>每时点一个均值、无结构协方差</td>
+</tr>
+<tr>
+  <td>控制性填补</td>
+  <td>controlled imputation</td>
+  <td>参照基准填补的一类特例</td>
+</tr>
+<tr>
+  <td>重要性抽样</td>
+  <td>importance sampling</td>
+  <td>用 g 的样本估计 f 下的期望</td>
+</tr>
+<tr>
+  <td>重要性权重</td>
+  <td>importance weight</td>
+  <td>$f(Z^k)/g(Z^k)$</td>
+</tr>
+<tr>
+  <td>有效填补数</td>
+  <td>effective number of imputations</td>
+  <td>重加权后实际起作用的填补数</td>
+</tr>
+<tr>
+  <td>随机删失</td>
+  <td>censoring at random (CAR)</td>
+  <td>生存数据的 MAR</td>
+</tr>
+<tr>
+  <td>非随机删失</td>
+  <td>not censoring at random (NCAR)</td>
+  <td>生存数据的 NMAR</td>
+</tr>
+<tr>
+  <td>不可合并性</td>
+  <td>non-collapsibility</td>
+  <td>非线性链接下边际模型不保留原形式</td>
+</tr>
+<tr>
+  <td>专家意见提炼</td>
+  <td>expert elicitation</td>
+  <td>用问卷把专家信念转成先验</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把 MI 等同于 MAR</strong>。MI 本身不要求 MAR；本章的整个主题就是「在 NMAR 下填补」。MAR 只是大多数 MI 软件的默认起点。</li>
+<li><strong>混淆两类敏感性分析</strong>。第一类改实质模型，第二类保留实质模型。两类都重要，但频率性质不同；用第二类的 MI 方差套常规 Rubin 评估会低估不确定性。</li>
+<li><strong>以为 NMAR 一定让治疗效应变小</strong>。方向取决于偏离发生在哪一组、偏离后假定是什么。表 19.8 中 J2R（参照=活性）让效应变小，DF6/DF7 却让它变大。</li>
+<li><strong>照抄 (19.5) 的符号</strong>。按印刷版展开，邮寄组偏移是 $\delta_1-2\delta_0$，与正文矛盾；交互项应为 $(\beta_2+\delta_0-\delta_1)X_2$。</li>
+<li><strong>把专家先验的均值当成对比的偏移</strong>。均值对两组同步平移，对比主要受方差影响。</li>
+<li><strong>把 ρ=1 时 SE 变小当成程序错误</strong>。这是同步平移导致对比漂移抵消，符合理论。</li>
+<li><strong>把 YCS 的两种 NMAR 情形方向弄反</strong>。$\delta_W=-2$ 推向管理层，$\delta_W=1.8$ 推向劳动层；表 19.4 与正文总结相反。</li>
+<li><strong>把 δ=0 当成 CAR</strong>。CAR 是 δ=1；δ=0 表示删失者风险为 0，不可能。</li>
+<li><strong>用 Cox 模型直接做 NCAR 填补</strong>。基线风险的不确定性难以恰当传播；原书建议用参数生存模型填补，Cox 可以拟合填补后的数据。</li>
+<li><strong>把 LMCF 当成简单 LOCF</strong>。LMCF 是在 MGLM 框架内保持组均值，个体的正残差会按协方差结构缓慢回归；它与 LOCF 的数值行为不同。</li>
+<li><strong>把「复制参照」当成最极端</strong>。由于条件分布会把患者缓慢拉向参照均值，它往往不如 J2R 极端。</li>
+<li><strong>在第二类分析中用常规长期抽样分布评估</strong>。实质模型不承认组内均值异质性，残差方差必须放大；原书明确警告不能按常规方式评估。</li>
+<li><strong>重加权时还去估计 α0、α2</strong>。它们在归一化中抵消；只需 α1 与 MAR 填补值。</li>
+<li><strong>只看 K 不看有效填补数</strong>。权重集中时有效 K 远小于名义 K，方差会低估；应报告 $\{Kw_k\ge1\}$ 的个数。</li>
+<li><strong>忽略 I1/I2</strong>。本方法只适合局部偏离；NMAR 支撑超出 MAR 支撑或比值无界时，结论不可靠。</li>
+</ul>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>(19.5) 的交互项符号</strong>：印刷版 $(\beta_2+\delta_1-\delta_0)X_2$ 使邮寄组未观测偏移为 $\delta_1-2\delta_0$，与正文「减少 $\delta_1$」矛盾；应为 $(\beta_2+\delta_0-\delta_1)X_2$。</li>
+<li><strong>表 19.2 的 $\rho=0.5$ 行 CI</strong>：上界 0.234 低于点估计 0.205；按 $t_{27}$ 重算约 $(-0.14,0.55)$。</li>
+<li><strong>§19.3.3 的 δ=0</strong>：正文说 CAR 填补用 $\delta=0$，应为 $\delta=1$；表 19.5 表头写的是 $\delta=1$。</li>
+<li><strong>§19.3.2 的队列数</strong>：正文说「五个 YCS 队列（cohorts 5, 7, 8 and 10）」，只列了四个编号，却对应五个年份（1990、1993、1995、1997、1999）。</li>
+<li><strong>§19.3.2 的方向</strong>：正文「分别以劳动层为主、以管理层为主」与表 19.4 相反。</li>
+<li><strong>§19.3.2 的等号</strong>：$(\delta_I=-2,\delta_W-2)$ 缺等号，应为 $\delta_W=-2$。</li>
+<li><strong>§19.4.4 的表格编号</strong>：正文「Table 19.4.4」应为表 19.6。</li>
+<li><strong>p.446 的变量</strong>：$F(T;Y,\beta,\delta)\sim U[0,1]$ 中 $Y$ 应为 $X$。</li>
+<li><strong>§19.4.8 的交叉引用</strong>：「Table refch20:dpat」是未解析的 LaTeX 引用，应为表 19.6。</li>
+<li><strong>§19.5 的参数名</strong>：正文用 $\alpha_4=0.3,0.5$，模型 (19.25) 与表 19.9 用 $\alpha_3$。</li>
+<li><strong>表 19.8 的 DF1 标签</strong>：「Macro, last mean carr. fwd.」中的「Macro」没有解释，疑为排版残留。</li>
+<li><strong>§19.4.4 的精密度方向</strong>：正文说 $\sigma_\delta=0.1$ 时「precision is increased」，实际 SE 从 0.108 升到 0.156（精密度下降）；中文译本译成「精密度有所提高」，方向错误。</li>
+<li><strong>参考文献的卷号/年份</strong>：Schroter et al. (2004) 的 BMJ 卷号「32」应为 328；Keene (2011) 的 Pharmaceutical Statistics 卷号 1 可疑；Bousquet et al. (2011) 的卷号 12 对应 2012；Mallinckrodt et al. (2012) 的卷号 12 对应 2013；Boulle et al. (2008) 的页码 657–736 与 Brinkhof et al. (2008) 的 497–576 都过宽。</li>
+<li><strong>参考文献的刊名</strong>：Statistica Nederlandica 应为 Statistica Neerlandica；Lancet Infections Diseases 应为 Lancet Infectious Diseases。</li>
+<li><strong>正文引用的 Brinkhof et al. 2009</strong> 不在参考文献列表中（只有 2008 与 2010）。</li>
+<li><strong>姓名拼写</strong>：§19.1「Mallenckrodt (2013)」、§19.4.1「Mallinkrodt (2013)」。</li>
+<li><strong>文字重复/笔误</strong>：§19.4.1「terms terms」；§19.5.1「thee completed datasets」；§19.6「much wore widely」。</li>
+<li><strong>表 19.7 与 19.8 的 SE</strong>：同一完整记录分析，表 19.7 写 0.100，表 19.8 写 0.101；$p$ 都是 0.0155。</li>
+<li><strong>§19.4.7 的转置符号</strong>：复制增量的均值向量把撇号放在花括号外，排版不稳定。</li>
+<li><strong>译本问题</strong>：译本页眉用 PDF 物理页（460–495）而非印刷页（435–470）；表 19.1–19.10 多为 <code>[FIGURE]</code> 占位符或仅保留标题，需回查 PDF；多处展示公式在抽取文本中缺失（如 19.3.1 的抽样分布、19.4.3 的 $\delta$ 抽样、19.4.7 的分块矩阵）。</li>
+</ol>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用一句话区分第一类与第二类敏感性分析，并各举一例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 (19.1) 的两种分解，并说明 MAR 的两种形式为何等价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述「从 MAR 出发、只改条件分布」的建模策略及其理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 (19.2) 与 MI1/MI2 算法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释表 19.2 中 SE 随 ρ 变化的机制，并做 19.A 的算术。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出 (19.5) 的符号问题并给出修正。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释专家先验的均值与方差分别影响什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明不可合并性为什么与 logit/对数风险链接有关。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 YCS 的两种 NMAR 情形，并核对表 19.4 的方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 CAR 与 NCAR，并写出 (19.8)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导 Weibull 的 $S(t\mid t&gt;C)$ 与逆 CDF 填补公式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么 δ=1 的填补应复现观测 KM。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分法定与实际估计目标，并各举一个临床试验问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Δ 方法的平移规则与转折点分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 19.7 的六行结果及其含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出参照基准填补的五种方案，并说明各自的均值/协方差来源。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 J2R 的三条约束、解与正定性论证。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释表 19.8 中 DF2 为什么最极端、DF4/DF6 为什么不如它极端。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明第二类分析为什么不能按常规长期表现评估。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导 (19.18)，并说明 α0、α2 为什么抵消。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 (19.20)–(19.24) 的算法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 I1/I2、K≥50 与有效填补数的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 19.10 的主要结论与 α4=0.3/0.5 的 OR 换算。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出本章三个案例各自验证了哪一个机制。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="20-sensitivity-expert-opinion.html">第 20 章　敏感性分析：专家意见的提炼与使用</a> —— 本章的 (19.4) 只用一个现成的专家先验；下一讲讨论先验本身怎么提炼、怎么合并、怎么检验。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="18-sensitivity-bayesian.html"><span>上一章</span>18 · 贝叶斯敏感性</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="20-sensitivity-expert-opinion.html"><span>下一章</span>20 · 专家意见</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Geert Molenberghs、Garrett Fitzmaurice、Michael G. Kenward、
+      Anastasios Tsiatis、Geert Verbeke 编，
+      <em>Handbook of Missing Data Methodology</em>
+      （Chapman &amp; Hall/CRC，Handbooks of Modern Statistical Methods，2015；
+      ISBN-13 978-1-4398-5462-4）编写。中文讲解、交互图与练习为教学增补。
+      原书是编著型方法手册：24 章、6 个 Part，各章作者不同，符号与术语不完全统一；
+      教程把<strong>作者观点、推导条件与教学补充</strong>分开标注。
+      原书各章示例多来自已发表研究，不带受试者级数据；模拟数据除注明外均为教学构造，
+      不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

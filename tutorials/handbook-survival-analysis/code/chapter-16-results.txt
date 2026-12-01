@@ -1,0 +1,30 @@
+R 4.6.0 survival 3.8.6 
+Teaching piecewise two-group model, fixed tau=8; target is equation16.9 truncated at tau.
+  censor_rate    beta_PL beta_KM_target prob_censored
+1        0.00 0.46301700       0.463017    0.18359770
+2        0.10 0.59112365       0.463017    0.33093812
+3        0.25 0.74000553       0.463017    0.47248326
+4        0.40 0.84540989       0.463017    0.56244581
+     censor_rate    mean_PL       SD_PL    mean_KM       SD_KM mean_censor
+0           0.00 0.46338331 0.058115614 0.46338331 0.058115614  0.18297500
+0.1         0.10 0.59334653 0.068583329 0.46597529 0.071581504  0.33180625
+0.25        0.25 0.73233700 0.069478333 0.45476887 0.078178188  0.47467813
+0.4         0.40 0.84595369 0.073311217 0.47036199 0.108084116  0.56285312
+Weighted target vs simple event-time beta mean: 0.463017 0.4354625 
+1800-person teaching example estimates 0.57276764 0.40282777 
+Ordinary/sandwich SE: 0.06029476 0.061369662 
+399 full-process patient bootstrap weighted-beta CI: 0.27756487 0.53626792 
+Custom Cox score verified vs coxph, tie-free and tied KM scores agree.
+      dependent mean_working SD_working working_coverage sandwich_coverage mean_correct correct_coverage
+FALSE     FALSE   0.39072379 0.10636438             0.90             0.925   0.40566604            0.925
+TRUE       TRUE   0.18914115 0.17536933             0.75             0.785   0.40497604            0.955
+PO alpha=2, full infinite horizon:
+  group1_probability   beta_star
+1                0.5 -1.00000000
+2                0.3 -0.94260962
+  risk_n mean_p       var_p   formula_p     mean_logit var_logit
+1      2    0.5 0.062500000 0.062500000  0.0000000e+00 1.2069490
+2      3    0.5 0.074074074 0.074074074  1.4802974e-16 1.7268603
+3      5    0.5 0.080000000 0.080000000  1.7763568e-16 2.2182838
+4     10    0.5 0.082500000 0.082500000 -1.7763568e-16 2.6617978
+No PHMM, phmm/coxme or original simulation tables refit; all patient-level data constructed.

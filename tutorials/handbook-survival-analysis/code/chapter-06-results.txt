@@ -1,0 +1,15 @@
+R 4.6.0 base R direct MLE and EM; smcure not used
+n= 500 events= 307 censored= 193 
+        parameter        true    estimate          SE
+1  gamma0_uncured  1.00000000  1.45471774 0.187408547
+2  gamma1_uncured -1.00000000 -1.46148238 0.240007556
+3      log_lambda -1.38629436 -1.27223710 0.109621455
+4 beta_PH_uncured -0.40000000 -0.32076139 0.170538202
+5       log_shape  0.26236426  0.16570381 0.055281204
+Estimated cure x0/x1: 0.18927656 0.50169115 
+Predicted S5 x0/x1: 0.31391977 0.62975916 
+Multiple-start objective spread: 7.8183575e-09 
+Exponential teaching EM: cure= 0.45008453 rate= 0.26626621 iterations= 28 loglik= -20.33562 direct difference= 5.9330318e-13 
+Censored toy: pi=.7, Su=.2 => uncured posterior= 0.31818182 
+Fixed-cure unified model q=.3, Su=.2: mixture= 0.44 PHC= 0.38167789 
+Relative survival H_excess=1-exp(-.5t), t=10: relative= 0.37036656 observed with background .03= 0.2743743 

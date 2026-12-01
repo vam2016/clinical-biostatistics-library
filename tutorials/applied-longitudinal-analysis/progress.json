@@ -1,0 +1,292 @@
+{
+  "book": "Applied Longitudinal Analysis",
+  "edition": 2,
+  "last_material_generated": "2026-10-21",
+  "next_chapter_to_generate": null,
+  "guide_status": "material_ready",
+  "status_definitions": {
+    "not_started": "尚未开始",
+    "material_ready": "资料就绪",
+    "in_progress": "正在学习",
+    "review_needed": "需要复习",
+    "mastered": "有掌握证据"
+  },
+  "chapters": [
+    {
+      "real_chapter": 1,
+      "title": "第 1 章 纵向数据与聚类数据",
+      "status": "material_ready",
+      "material_file": "01-data-and-design.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 2,
+      "title": "第 2 章 纵向数据：基本概念",
+      "status": "material_ready",
+      "material_file": "02-basic-concepts.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 3,
+      "title": "第 3 章 纵向数据线性模型概述",
+      "status": "material_ready",
+      "material_file": "03-linear-model-overview.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 4,
+      "title": "第 4 章 估计与统计推断",
+      "status": "material_ready",
+      "material_file": "04-estimation-inference.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 5,
+      "title": "第 5 章 均值建模：反应剖面分析",
+      "status": "material_ready",
+      "material_file": "05-response-profiles.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 6,
+      "title": "第 6 章 均值建模：参数化曲线",
+      "status": "material_ready",
+      "material_file": "06-parametric-curves.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 7,
+      "title": "第 7 章 协方差建模",
+      "status": "material_ready",
+      "material_file": "07-covariance.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 8,
+      "title": "第 8 章 线性混合效应模型",
+      "status": "material_ready",
+      "material_file": "08-linear-mixed-models.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 9,
+      "title": "第 9 章 固定效应模型与随机效应模型",
+      "status": "material_ready",
+      "material_file": "09-fixed-versus-random.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 10,
+      "title": "第 10 章 残差分析与诊断",
+      "status": "material_ready",
+      "material_file": "10-diagnostics.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 11,
+      "title": "第 11 章 广义线性模型回顾",
+      "status": "material_ready",
+      "material_file": "11-glm-review.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 12,
+      "title": "第 12 章 边际模型：引言与概述",
+      "status": "material_ready",
+      "material_file": "12-marginal-overview.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 13,
+      "title": "第 13 章 边际模型：广义估计方程（GEE）",
+      "status": "material_ready",
+      "material_file": "13-gee.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 14,
+      "title": "第 14 章 广义线性混合效应模型",
+      "status": "material_ready",
+      "material_file": "14-glmm.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 15,
+      "title": "第 15 章 广义线性混合效应模型：近似估计方法",
+      "status": "material_ready",
+      "material_file": "15-approximate-estimation.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 16,
+      "title": "第 16 章 边际模型与混合效应模型的对比",
+      "status": "material_ready",
+      "material_file": "16-marginal-versus-mixed.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 17,
+      "title": "第 17 章 缺失数据与退出：概念与方法概述",
+      "status": "material_ready",
+      "material_file": "17-missing-data.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 18,
+      "title": "第 18 章 缺失数据与退出：多重填补与加权方法",
+      "status": "material_ready",
+      "material_file": "18-imputation-weighting.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 19,
+      "title": "第 19 章 纵向数据的平滑：半参数回归模型",
+      "status": "material_ready",
+      "material_file": "19-smoothing.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 20,
+      "title": "第 20 章 纵向研究的样本量与检验效能",
+      "status": "material_ready",
+      "material_file": "20-sample-size-power.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 21,
+      "title": "第 21 章 重复测量及相关设计",
+      "status": "material_ready",
+      "material_file": "21-repeated-measures.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "real_chapter": 22,
+      "title": "第 22 章 多水平模型",
+      "status": "material_ready",
+      "material_file": "22-multilevel.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    }
+  ],
+  "note": "资料制作与学习掌握分开记录；页面浏览和复习勾选不自动更新本文件。",
+  "appendices": [
+    {
+      "appendix": "A",
+      "status": "material_ready",
+      "material_file": "appendices.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "appendix": "B",
+      "status": "material_ready",
+      "material_file": "appendices.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    },
+    {
+      "appendix": "C",
+      "status": "material_ready",
+      "material_file": "appendices.html",
+      "material_generated_on": "2026-10-21",
+      "studied_on": null,
+      "answers": null,
+      "weak_points": null,
+      "mastery_evidence": null
+    }
+  ],
+  "all_chapter_materials_ready": true
+}

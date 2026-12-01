@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 20 章　协变量校正 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第四部分　估计目标框架下的统计分析 · 第 20 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#20-1-背景">20.1 背景</a><a class="toc-l3" href="#20-1-1-协变量校正引言">20.1.1 协变量校正引言</a><a class="toc-l3" href="#交互演示-图-20-a-分层切掉了多少方差-分析还能再切多少">交互演示：图 20-A　分层切掉了多少方差，分析还能再切多少</a><a class="toc-l3" href="#20-1-2-监管指南">20.1.2 监管指南</a><a class="toc-l2" href="#20-2-临床试验目标与估计目标">20.2 临床试验目标与估计目标</a><a class="toc-l3" href="#两阶段">两阶段</a><a class="toc-l3" href="#不可合并性">不可合并性</a><a class="toc-l3" href="#交互演示-图-20-b-条件-or-恒为-0-5-边际-or-却可以一路升到-0-58">交互演示：图 20-B　条件 OR 恒为 0.5，边际 OR 却可以一路升到 0.58</a><a class="toc-l2" href="#20-3-无条件估计目标的估计">20.3 无条件估计目标的估计</a><a class="toc-l3" href="#20-3-1-线性情形">20.3.1 线性情形</a><a class="toc-l3" href="#20-3-2-非线性-二元-有序与计数终点">20.3.2 非线性：二元、有序与计数终点</a><a class="toc-l3" href="#20-3-3-事件发生时间终点">20.3.3 事件发生时间终点</a><a class="toc-l2" href="#20-4-条件估计目标的估计与检验">20.4 条件估计目标的估计与检验</a><a class="toc-l3" href="#条件效应的三个脆弱点">条件效应的三个脆弱点</a><a class="toc-l3" href="#检验可以稳健">检验可以稳健</a><a class="toc-l2" href="#20-5-实务考量">20.5 实务考量</a><a class="toc-l3" href="#20-5-1-缺失数据">20.5.1 缺失数据</a><a class="toc-l3" href="#20-5-2-多治疗组">20.5.2 多治疗组</a><a class="toc-l3" href="#20-5-3-样本量">20.5.3 样本量</a><a class="toc-l3" href="#20-5-4-小样本">20.5.4 小样本</a><a class="toc-l3" href="#20-5-5-收敛性">20.5.5 收敛性</a><a class="toc-l3" href="#20-5-6-软件">20.5.6 软件</a><a class="toc-l2" href="#20-6-结束语">20.6 结束语</a><a class="toc-l2" href="#跨节对照">跨节对照</a><a class="toc-l2" href="#本章可核实的问题">本章可核实的问题</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第四部分　估计目标框架下的统计分析</div>
+      <h1>第 20 章　协变量校正</h1>
+      <p class="subtitle">校正属于估计方法而非估计目标；条件与无条件的分野；OR/HR 的不可合并性</p>
+    </div>
+
+    <blockquote>
+<p>原书第 20 章，印刷页 383–402。作者：Kelly Van Lancker、Marlena Bannick、Ting Ye。</p>
+<p>这一讲要回答一个看起来很简单的问题：<strong>把基线协变量放进模型，是在改变估计目标，还是在改进估计？</strong> 答案取决于你做的是条件还是无条件估计目标。做对了，协变量校正只是「同一个问题的更精确的答案」；做错了，你会在不知不觉中把「人群平均效应」换成「某个人群的效应」。</p>
+<p>本章的核心主张：<strong>估计目标先于校正。</strong> 先决定要估的是 $E(Y^z)$ 还是 $E(Y^z\mid X=x)$，再决定用 ANCOVA、g 计算、IPW 还是 AIPW。反过来的顺序——先挑方法再解释结果——正是 FDA 2023 指南要纠正的做法。</p>
+<p>第二句主张：<strong>无条件效应不是「不校正」，而是「校正了也不改变目标」。</strong> 校正后的估计量仍在估 $E(Y^1)-E(Y^0)$；这正是 g 计算要把预测值在<strong>全部患者</strong>的协变量分布上平均、而不是只在组内平均的原因。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说明在设计和分析两个阶段处理协变量的区别，以及各自的代价。</li>
+<li>说明为什么按某变量分层随机化后，再校正该变量几乎不再带来精密度收益（设计与分析的对偶性）。</li>
+<li>写出条件估计目标 $E(Y^z\mid X=x)$ 与无条件估计目标 $E(Y^z)$，并说明后者对什么分布求平均。</li>
+<li>说明为什么 ANCOVA 的 $\hat\beta$ 在模型误设下仍是 $E(Y^1)-E(Y^0)$ 的一致估计。</li>
+<li>说明 ANCOVA2 与 ANHECOVA 的区别，以及为什么必须做样本中心化。</li>
+<li>写出 g 计算估计量，并说明为什么要在<strong>全部</strong>患者的 $X$ 上平均。</li>
+<li>说明 g 计算在什么条件下对模型误设稳健（预测无偏性）。</li>
+<li>写出 AIPW 的校正项，并说明它修正的是什么。</li>
+<li>说明 IPW 与 ANHECOVA 在两组试验中的渐近等价关系。</li>
+<li>说明为什么非线性 g 计算的方差不能用「系数三明治 + Delta 方法」。</li>
+<li>说明不可合并性对「条件 vs 无条件」的解释意味着什么。</li>
+<li>说明 TTE 下协变量校正的三种做法（校正 log-rank、校正 Cox、校正 RMST）。</li>
+<li>复述缺失协变量与缺失结局的不同处理原则。</li>
+<li>说明样本量计算、多臂试验、小样本与收敛性各自的实务要点。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>估计目标与估计量</td>
+  <td>问什么 vs 怎么算</td>
+  <td>第 2 讲 2.2</td>
+</tr>
+<tr>
+  <td>潜在结局</td>
+  <td>$Y(z)$、一致性、随机化</td>
+  <td>第 5 讲 5.1</td>
+</tr>
+<tr>
+  <td>可忽略性</td>
+  <td>$Y(z)\perp Z\mid X$</td>
+  <td>第 5 讲 5.1.3</td>
+</tr>
+<tr>
+  <td>标准化 / g 计算</td>
+  <td>用模型预测再平均</td>
+  <td>第 3 讲、第 5 讲 5.1.5</td>
+</tr>
+<tr>
+  <td>不可合并性</td>
+  <td>OR、HR 不可合并；RD、RR、均数差可合并</td>
+  <td>第 16 讲 16.2</td>
+</tr>
+<tr>
+  <td>竞争风险</td>
+  <td>csHR 与 sHR</td>
+  <td>第 18 讲 18.4.2</td>
+</tr>
+<tr>
+  <td>RMST</td>
+  <td>KM 曲线下面积</td>
+  <td>第 18 讲 18.4.1</td>
+</tr>
+<tr>
+  <td>缺失数据</td>
+  <td>MCAR／MAR／MNAR</td>
+  <td>第 15 讲 15.1.3</td>
+</tr>
+<tr>
+  <td>广义线性模型</td>
+  <td>链接函数、规范链接</td>
+  <td>基础</td>
+</tr>
+<tr>
+  <td>三明治方差</td>
+  <td>稳健标准误</td>
+  <td>基础</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>缺先修时</strong>　先记住三句话：<strong>（1）</strong> 条件效应是「对某个 $x$ 的人」，无条件效应是「对整个人群平均」；<strong>（2）</strong> 校正可以只改精度、不改目标，前提是你把预测值在正确的分布上平均；<strong>（3）</strong> 有些效应量（OR、HR）在条件与无条件之间<strong>数值本身就会变</strong>，这不是偏倚，是定义。</p>
+</blockquote>
+<hr />
+<h2 id="20-1-背景">20.1 背景</h2>
+<h3 id="20-1-1-协变量校正引言">20.1.1 协变量校正引言</h3>
+<p>原书开篇（印刷页 383）：在随机化临床试验中对基线协变量作校正历史悠久，统计文献丰富；多年来它作为提升治疗效应评价<strong>可靠性与效率</strong>的策略已获公认。协变量可以在<strong>设计阶段</strong>和／或<strong>统计分析阶段</strong>加以考虑。</p>
+<h4 id="设计阶段-协变量自适应随机化">设计阶段：协变量自适应随机化</h4>
+<p>原书（印刷页 383）：分层置换区组随机化（Matts &amp; Lachin, 1988）与最小化法（Taves, 1974）已成为标准实践，因为它们能在基线预后因素上平衡各组的患者数，增强结果的可信度。原书给了两个数字：1989–2008 年超过 500 项 RCT 使用了最小化法（Taves, 2010）；2009 与 2014 两年发表的近 300 项试验中有 237 项采用了协变量自适应随机化（Ciolino 等, 2019）。</p>
+<p>但原书紧接着给了一个必须记住的警告（印刷页 383）：<strong>协变量自适应随机化会生成存在相关性的治疗分配序列</strong>，后续统计分析必须对此加以考虑，<strong>尤其在估计治疗效应的方差时</strong>（EMA, 2015；FDA, 2023；Ye 等, 2022；Shao 等, 2010）。</p>
+<blockquote>
+<p><strong>教学补充：为什么分配序列会相关</strong>　分层区组随机化在每个区组内保证各组人数相等。于是「下一位患者分到哪组」取决于「这个区组里已经分了多少人」——分配不是独立的。最小化法更直接：它根据已有患者的协变量分布来决定下一位的分配概率。<strong>独立性被设计主动放弃了</strong>，所以方差公式必须改。忽略这一点，标准误就会算错（通常偏大），置信区间过宽、Ⅰ 类错误率偏低。</p>
+</blockquote>
+<p>原书指出，通常用<strong>分层分析</strong>来应对，但它针对的可能是<strong>以分层因素为条件的效应</strong>（条件效应），而不是<strong>人群平均效应</strong>（无条件／边际效应）。两者的区别（印刷页 383）：条件效应关注人群内部由分层因素定义的特定亚组；无条件效应在不以任何特定因素为条件的情况下对整个人群作总体评估。原书说，后文将讨论既考虑协变量自适应随机化、又可以无条件估计目标为目标的途径。</p>
+<h4 id="分析阶段-协变量校正">分析阶段：协变量校正</h4>
+<p>原书的定义（印刷页 383）：<strong>在估计目标参数时使用预先设定的、在基线收集的变量（例如在回归模型中）。</strong> 这个目标参数可以聚焦于特定层的效应（条件效应），也可以聚焦于整个人群（无条件效应）。</p>
+<p>原书给了四条关键判断：</p>
+<ol>
+<li><strong>假定要少</strong>：这种方法所依赖的统计假定应与未校正估计的假定<strong>同样少</strong>，尤其在估计无条件效应时。</li>
+<li><strong>效率</strong>：以无条件效应为目标时，在分析阶段考虑基线协变量的一个关键原因是提高统计效率；针对无条件治疗效应，<strong>已证明校正估计量比未校正估计量更有效</strong>。</li>
+<li><strong>但条件效应的校正估计不一定更有效</strong>：条件效应的协变量校正估计<strong>并不总是</strong>比无条件效应的未校正估计更有效（Daniel 等, 2021）。</li>
+<li><strong>减少偶然失衡带来的条件偏倚</strong>：校正基线变量可以减少因这些变量在各组间偶然失衡而产生的条件偏倚；虽然偶然失衡应随样本量增大而减少，但它在大样本研究中<strong>仍是一个问题</strong>（Senn, 1989）。因此，校正基线预后变量带来的效率提升<strong>在任何样本量下都能实现</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充：第 4 条值得停一下</strong>　「大样本下偶然失衡会消失」是常见的直觉，但 Senn（1989）指出：偶然失衡的<strong>幅度</strong>随 $n^{-1/2}$ 缩小，而它对<strong>条件效应估计</strong>的影响并不以同样的速度消失——因为条件估计本身就在以那个失衡为条件。所以「样本够大就不用校正」是错的。原书的措辞是「仍是一个问题」，不是「仍是主要问题」。</p>
+</blockquote>
+<h4 id="设计与分析的对偶性">设计与分析的对偶性</h4>
+<p>原书用一段很密的话讲了这件事（印刷页 384）：</p>
+<blockquote>
+<p>直观而言，能否通过校正获得精密度取决于随机化策略。即使某一分类变量在采用简单随机化的试验中实现了完美平衡，这种平衡也出于偶然，因此进一步对该变量作校正仍可能带来精密度收益（Proschan 等, 2005）。然而，如果改为按该变量作分层置换区组随机化，则每次实现的试验都会在该协变量上达到（接近）完美的平衡；再校正它一般不会带来多少精密度，因为在设计阶段就已经降低了由该变量引起的方差。具体而言，<strong>进一步校正将渐近地得到与不校正相同的方差</strong>。这一结果体现了协变量校正中<strong>设计与分析的对偶性</strong>（Ye 等, 2022）：对分类协变量，用线性模型作完全校正所达到的渐近效率，与在随机化时按这些协变量分层所达到的渐近效率相同（前提是使用了正确的方差估计量）。不过在小样本中，校正可能仍略有优势。</p>
+<p>尽管如此，即使校正并非必不可少，<strong>方差估计量也应当适当纳入分层因素</strong>，这就导致了在治疗效应估计中对分层因素作校正的普遍做法。具体而言，<strong>不作校正的分析会导致置信区间过宽、Ⅰ 类错误率过低以及检验效能下降</strong>（Kahan &amp; Morris, 2012）。</p>
+</blockquote>
+<p>这段话有一个容易被忽略的转折：<strong>「校正没有效率收益」不等于「不校正就好」。</strong> 因为分层随机化让分配序列相关，不校正的方差估计量会<strong>高估</strong>方差；校正分层因素（或至少用正确的方差估计量）才能把方差拉回正确水平。所以实践中的规则是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>随机化方式</th>
+  <th>校正分层因素</th>
+  <th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>简单随机化</td>
+  <td>有收益（可能）</td>
+  <td>减少偶然失衡带来的方差</td>
+</tr>
+<tr>
+  <td>分层随机化</td>
+  <td>收益很小，但<strong>仍应校正</strong></td>
+  <td>让方差估计量正确；不校正会过于保守</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书还补了一条实践上很有用的观察（印刷页 384）：<strong>我们无法基于连续变量做随机化分层</strong>，所以常见做法是用预后性连续变量的<strong>分类化版本</strong>做协变量自适应随机化；此时在分析阶段纳入该变量的<strong>连续版本</strong>，仍可实现进一步的方差缩减。</p>
+<blockquote>
+<p><strong>教学补充：这句话解释了「为什么校正连续变量总有收益」</strong>　分层把连续变量切成几档，档内的变异没有被平衡掉；分析时用连续版本，正好把这部分变异也利用起来。<strong>设计与分析的对偶性只对「分层时用的那个变量」成立，不对「它的更细版本」成立。</strong></p>
+</blockquote>
+<h3 id="交互演示-图-20-a-分层切掉了多少方差-分析还能再切多少">交互演示：图 20-A　分层切掉了多少方差，分析还能再切多少</h3>
+<p>把「设计与分析的对偶性」算成两个数。设 $X\sim N(0,1)$、结局 $Y=\tau Z+\beta X+\varepsilon$，$\mathrm{Var}(\varepsilon)=1$，则 $X$ 可解释的方差比例 $\rho^2=\beta^2/(\beta^2+1)$。按 $X$ 的 $K$ 等分位分层后：</p>
+<ul>
+<li><strong>分层消除的部分</strong> $=\rho^2\cdot\dfrac{\sum_k \pi_k \mu_k^2}{\mathrm{Var}(X)}$，其中 $\mu_k=E(X\mid X\in\text{层 }k)$；</li>
+<li><strong>分析再消除的部分</strong> $=\rho^2\cdot\dfrac{\sum_k \pi_k \sigma_k^2}{\mathrm{Var}(X)}$，其中 $\sigma_k^2=\mathrm{Var}(X\mid X\in\text{层 }k)$。</li>
+</ul>
+<p>两部分之和恒为 $\rho^2$——<strong>总增益固定，只是由谁来完成</strong>。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 20-A　分层数与残余校正增益：总增益固定，分工可变</p>
+    <p class="viz-sub">教学构造：X∼N(0,1)，Y=τZ+βX+ε，Var(ε)=1；按 X 的 K 等分位分层。左图分层消除的方差比例与残余（分析再校正）比例，右图两者的堆叠。解析值，非模拟。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="dv-k">分层数 K <output id="dv-k-out">4</output></label><input type="range" id="dv-k" min="1" max="20" step="1" value="4"></div>
+      <div class="ctl"><label for="dv-r">X 可解释方差 ρ² <output id="dv-r-out">0.40</output></label><input type="range" id="dv-r" min="0" max="80" step="5" value="40"></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn on" id="dv-4">4 层</button>
+      <button class="btn" id="dv-2">2 层</button>
+      <button class="btn" id="dv-8">8 层</button>
+      <button class="btn" id="dv-16">16 层</button>
+      <button class="btn" id="dv-1">不分层</button>
+    </div>
+    <div id="dv-f1"></div>
+    <div id="dv-f2"></div>
+    <div class="viz-readout" id="dv-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>分层已消除</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>分析再校正消除</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>合计 = ρ²</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var kIn = document.getElementById("dv-k"), rIn = document.getElementById("dv-r");
+    var h1 = document.getElementById("dv-f1"), h2 = document.getElementById("dv-f2");
+    var out = document.getElementById("dv-out");
+    if (!kIn || !rIn || !h1 || !h2 || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+
+    function dnorm(x) { return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); }
+
+    // K 等分位层的 E[X] 与 Var(X)
+    function strata(K) {
+      var ex = [], vx = [], pr = [], prevP = 0;
+      for (var k = 1; k <= K; k++) {
+        var b = Est.qnorm(k / K), a = Est.qnorm((k - 1) / K);
+        var pb = k / K, pa = (k - 1) / K, d = pb - pa;
+        var ma = isFinite(a) ? dnorm(a) : 0;
+        var mb = isFinite(b) ? dnorm(b) : 0;
+        var m = (ma - mb) / d;
+        var v = 1 + ((isFinite(a) ? a * ma : 0) - (isFinite(b) ? b * mb : 0)) / d - m * m;
+        ex.push(m); vx.push(Math.max(v, 0)); pr.push(d);
+      }
+      var between = 0, within = 0;
+      for (var j = 0; j < K; j++) { between += pr[j] * ex[j] * ex[j]; within += pr[j] * vx[j]; }
+      return { between: between, within: within };
+    }
+    function f3(v) { return (Math.round(v * 1000) / 1000).toFixed(3); }
+
+    function draw() {
+      var K = +kIn.value, r2 = +rIn.value / 100;
+      document.getElementById("dv-k-out").textContent = String(K);
+      document.getElementById("dv-r-out").textContent = r2.toFixed(2);
+
+      var s = strata(K);
+      var byStrata = r2 * s.between, byAnalysis = r2 * s.within;
+
+      var pts1 = [], pts2 = [];
+      for (var kk = 1; kk <= 24; kk++) {
+        var ss = strata(kk);
+        pts1.push([kk, r2 * ss.between]);
+        pts2.push([kk, r2 * ss.within]);
+      }
+      var c1 = new Est.Chart(h1, {
+        height: 220,
+        margin: { top: 12, right: 18, bottom: 42, left: 62 },
+        xDomain: [1, 24], yDomain: [0, Math.max(r2, 0.05) * 1.12],
+        xTicks: 6, yTicks: 4,
+        xLabel: "分层数 K", yLabel: "消除的方差比例",
+        xFormat: function (v) { return String(Math.round(v)); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c1.setScales([1, 24], [0, Math.max(r2, 0.05) * 1.12]).axes();
+      c1.line(pts1, { color: "var(--series-2)", width: 2.6 });
+      c1.line(pts2, { color: "var(--series-3)", width: 2.6 });
+      c1.vline(K, { color: "var(--ink-3)", dash: "3 3" });
+      c1.label(2, r2 * 0.92, "分层消除");
+      c1.label(2, Math.max(r2 * 0.45, 0.02), "分析再校正");
+
+      var c2 = new Est.Chart(h2, {
+        height: 120,
+        margin: { top: 10, right: 18, bottom: 34, left: 62 },
+        xDomain: [0, 1], yDomain: [0, 1],
+        xTicks: 5, yTickValues: [],
+        xLabel: "占总增益 ρ² 的比例", yLabel: "",
+        xFormat: function (v) { return v.toFixed(1); }
+      });
+      c2.setScales([0, 1], [0, 1]).axes();
+      var share = r2 > 1e-9 ? byStrata / r2 : 0;
+      c2.rect(0, 0.15, Math.max(share, 0.001), 0.6, { color: "var(--series-2)", opacity: 0.85, radius: 3 });
+      c2.rect(share, 0.15, Math.max(1 - share, 0.001), 0.6, { color: "var(--series-3)", opacity: 0.85, radius: 3 });
+      c2.vline(share, { color: "var(--ink-2)", dash: "none", opacity: 0.8 });
+      c2.label(0.03, 0.86, "分层 " + (100 * share).toFixed(0) + "%");
+      c2.label(0.97, 0.86, "分析 " + (100 * (1 - share)).toFixed(0) + "%");
+
+      var msg = "K = " + K + " 层：分层消除 ρ² 的 " + f3(byStrata) + "（占 " + (100 * share).toFixed(1) +
+        "%），分析再校正 " + f3(byAnalysis) + "（占 " + (100 * (1 - share)).toFixed(1) + "%），合计 " +
+        f3(byStrata + byAnalysis) + " = ρ²。";
+      if (K === 1) {
+        msg += " 不分层时全部增益来自分析校正——这就是简单随机化下的情形。";
+      } else if (K >= 8) {
+        msg += " 分层已很细，残余增益很小；但注意它<b>不为零</b>，因为层内仍有变异。";
+      } else {
+        msg += " 层数增加时，「分析」那一块被逐渐搬给「设计」，但总和不变。";
+      }
+      out.innerHTML = msg;
+    }
+
+    function apply(K) {
+      kIn.value = String(K);
+      var ids = ["dv-1", "dv-2", "dv-4", "dv-8", "dv-16"];
+      for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).classList.remove("on");
+      document.getElementById("dv-" + K).classList.add("on");
+      draw();
+    }
+    kIn.addEventListener("input", draw);
+    rIn.addEventListener("input", draw);
+    document.getElementById("dv-1").addEventListener("click", function () { apply(1); });
+    document.getElementById("dv-2").addEventListener("click", function () { apply(2); });
+    document.getElementById("dv-4").addEventListener("click", function () { apply(4); });
+    document.getElementById("dv-8").addEventListener("click", function () { apply(8); });
+    document.getElementById("dv-16").addEventListener("click", function () { apply(16); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>$\rho^2=0.4$ 时的读数（与 <code>code/chapter-20.R</code> 第 2 节一致）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>K</th>
+  <th>分层消除</th>
+  <th>分析再消除</th>
+  <th>合计</th>
+  <th>分层占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>0.0000</td>
+  <td>0.4000</td>
+  <td>0.4000</td>
+  <td>0%</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.2546</td>
+  <td>0.1454</td>
+  <td>0.4000</td>
+  <td>63.7%</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>0.3442</td>
+  <td>0.0558</td>
+  <td>0.4000</td>
+  <td>86.1%</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>0.3780</td>
+  <td>0.0220</td>
+  <td>0.4000</td>
+  <td>94.5%</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>0.3911</td>
+  <td>0.0089</td>
+  <td>0.4000</td>
+  <td>97.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张图解释了两件事。第一，<strong>总增益是 $\rho^2$，不随分层数改变</strong>——分层只是把这份增益提前兑现，不会凭空创造。第二，<strong>残余增益永远不为零</strong>，因为连续变量被切成 $K$ 档后，档内仍有变异。所以原书说「分析阶段纳入连续版本仍可实现进一步的方差缩减」——它缩的正是这一块。</p>
+<h3 id="20-1-2-监管指南">20.1.2 监管指南</h3>
+<p>原书（印刷页 385）：鉴于其丰富的统计创新历史，是否以及如何做协变量校正一直存在广泛争论。<strong>争论的一个核心焦点始终是担心它给研究者留下「作弊」的空间</strong>：开展若干种分析，只选择性地呈现展示最有利结果的那些（Kahan &amp; Morris, 2012）。出于在工业界建立一致做法的需要，若干监管机构已发布指导文件。</p>
+<h4 id="ich-e9-r1">ICH E9(R1)</h4>
+<p>原书（印刷页 385）：ICH E9(R1) 强调需要精确描述治疗效应（即估计目标），使之直接对应具体临床试验目标所提出的临床问题。<strong>这阐明了要旨：先定义估计目标，再决定是否实施协变量校正以及如何实施</strong>（图 20.1）。</p>
+<p>图 20.1（印刷页 386）的结构值得记住：左边是「试验目标 → 估计目标 → 主要估计量 → 主要估计值」的竖直链；右边把「估计目标」展开成五要素与「治疗效应」；底部用一个大括号标注 <strong>「协变量校正（分析阶段）是一种估计方法」</strong>，并列出两条：由协变量校正估计量及其在极少假定下对应的标准误构成；对边际估计目标而言，因高效利用数据而得到更窄的置信区间与更高的检验效能。</p>
+<blockquote>
+<p><strong>教学补充：这张图的位置本身就是结论</strong>　协变量校正挂在「主要估计量」这一层，<strong>不在「估计目标」那一层</strong>。换句话说：<strong>校正属于「怎么估」，不属于「估什么」。</strong> 一旦你发现「校正之后估的东西变了」，那不是校正的功劳或过错，是你原本的估计目标就没写清。</p>
+</blockquote>
+<h4 id="fda-与-ema">FDA 与 EMA</h4>
+<p>原书（印刷页 385–386）：EMA 于 2015 年发布临床试验中基线协变量校正的指南；FDA 于 2023 年发布完整指南，论述如何在 RCT 中实施协变量校正以提高统计效率。两份文件与 ICH E9(R1) 一起强调：<strong>应当以最具临床相关性的估计目标来指导估计量的选择。</strong> 特别地，FDA 指南强调了<strong>无条件治疗效应与条件治疗效应之间的区别</strong>。</p>
+<p>两份文件的具体要求（印刷页 386）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要求</th>
+  <th>EMA 2015</th>
+  <th>FDA 2023</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>鼓励用协变量校正提高效率</td>
+  <td>是</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>连续型结局的基线值应作为协变量</td>
+  <td><strong>明确强调</strong></td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>治疗×协变量交互的处理</td>
+  <td>若怀疑交互，按该协变量分层随机化，并按亚组分别报告</td>
+  <td>要求讨论模型假定评估</td>
+</tr>
+<tr>
+  <td>预先设定</td>
+  <td><strong>强调</strong></td>
+  <td><strong>强调</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>原书还指出（印刷页 386）：历史上，实践者通过交互作用聚焦亚组效应时要求模型设定正确；但后文将讨论如何利用交互作用来提高<strong>无条件</strong>治疗效应估计的效率，而<strong>无需对模型设定作出假定</strong>。</p>
+<hr />
+<h2 id="20-2-临床试验目标与估计目标">20.2 临床试验目标与估计目标</h2>
+<p>原书（印刷页 387）：所有临床试验都应有研究目标及相应的估计目标。<strong>协变量校正必须与估计目标相匹配</strong>；换言之，先确定估计目标，再决定是否以及如何校正。若对人群平均／无条件／边际效应作校正，<strong>无论分析是否校正，所针对的都应是同一推断目标</strong>。</p>
+<h3 id="两阶段">两阶段</h3>
+<p>原书把估计目标拆成两个阶段（印刷页 387）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>选择什么</th>
+  <th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第一</td>
+  <td>每个治疗组的<strong>组内量</strong>：无条件还是条件</td>
+  <td>$E(Y^z)$ 还是 $E(Y^z\mid X=x)$</td>
+</tr>
+<tr>
+  <td>第二</td>
+  <td><strong>组间比较的汇总测量</strong></td>
+  <td>均数差、风险差、RR、OR、RMST 差……</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书对第一阶段的定义（印刷页 387）：设 $Y$ 为结局，$Z$ 为治疗分配（$Z=1$ 试验、$Z=0$ 对照），$X$ 为基线协变量，$Y^z$ 为潜在结局。<strong>条件估计目标</strong>的例子是 $E(Y^z\mid X=x)$——协变量特征为 $x$ 者接受治疗 $z$ 时的期望潜在结局；<strong>无条件估计目标</strong> $E(Y^z)$ 则依据某一分布对可能的协变量特征求平均。原书强调：对无条件估计目标，我们不关心期望结局如何随协变量水平而异，<strong>我们关心的是关于 $X$ 分布的整体均值</strong>。</p>
+<p>原书对第二阶段的例子（印刷页 387）：若目标是确立某治疗能否降低血压，估计目标可以是两组之间血压自基线至随访变化量之差。第一阶段选了无条件量，第二阶段以均数差为汇总。</p>
+<p>不同终点可用的汇总（印刷页 387）：二元与有序终点可考虑风险差、相对危险度、比值比或 Mann–Whitney 估计目标；TTE 可考虑 RMST 之差、特定时点生存概率之差、至特定时点的相对累积风险；<strong>若愿意接受比例风险假定，也可以考虑风险比</strong>。</p>
+<blockquote>
+<p><strong>教学补充：这句话的语序有信息</strong>　原书把 HR 放在最后，并加了「若愿意接受 PH 假定」。这与第 18 讲一致：HR 不是无条件分布的天然汇总量，它需要额外假定。RMST 差与生存概率差则是无条件分布的<strong>泛函</strong>，不需要 PH。</p>
+</blockquote>
+<h3 id="不可合并性">不可合并性</h3>
+<p>原书（印刷页 387）：当某一额外的基线协变量（与治疗独立）与结局相关时，一旦以该协变量为条件，某些效应度量的大小可能改变；<strong>无条件治疗效应未必落在任何条件治疗效应的取值范围之内</strong>。这称为<strong>不可合并性</strong>（Agresti, 2002；Daniel 等, 2021）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>度量</th>
+  <th>可合并？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>均数差</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>风险差</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>相对危险度</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>比值比</td>
+  <td><strong>否</strong></td>
+</tr>
+<tr>
+  <td>风险比</td>
+  <td><strong>否</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>原书建议感兴趣的读者研读 Sjölander 等（2016）与 Daniel 等（2021），并指向第 16 章。</p>
+<blockquote>
+<p><strong>教学补充：不可合并性是本章的「暗线」</strong>　如果汇总量是 OR 或 HR，那么「条件」与「无条件」不只是<strong>两个问题</strong>，还是<strong>两个不同的数</strong>——而且无条件的那个可以落在所有条件值之外（第 16 讲的图 16-A 演示过）。这意味着：<strong>对 OR/HR 而言，「校正与否不改变目标」这句话根本不成立</strong>。你能做的只有两件事之一：<strong>（a）</strong> 明确报条件 OR/HR，并说明以哪些协变量为条件；<strong>（b）</strong> 用 g 计算从条件模型推出<strong>边际</strong> OR/HR，并说明这是另一个量。<strong>不能</strong>把 Cox 或 logistic 的 $\hat\beta$ 直接称作「人群平均效应」。</p>
+</blockquote>
+<p>原书对本章的定位（印刷页 387）：不介入「应报无条件还是条件效应」的讨论；虽会讨论条件估计目标，但<strong>主要关注无条件效应</strong>，这与近来对无条件估计目标协变量校正的重视（FDA, 2023）一致。</p>
+<h3 id="交互演示-图-20-b-条件-or-恒为-0-5-边际-or-却可以一路升到-0-58">交互演示：图 20-B　条件 OR 恒为 0.5，边际 OR 却可以一路升到 0.58</h3>
+<p>把不可合并性算出来。设 $X\sim\mathrm{Bern}(0.5)$，$\mathrm{logit}\,P(Y=1\mid Z,X)=\alpha+\beta Z+\gamma X$，取 $\beta=\log 0.5$（条件 OR = 0.5）。调 $\gamma$ 与基线风险 $p_0=E(Y\mid Z=0)$，看边际 OR 怎么变。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 20-B　不可合并性：条件 OR 不变，边际 OR 随基线风险漂移</p>
+    <p class="viz-sub">教学构造：X∼Bern(0.5)，logit P(Y=1|Z,X)=α+βZ+γX，β=log 0.5（条件 OR 恒为 0.500）。α 由「边际基线风险 p₀」反解。左图四条曲线（条件 OR、边际 OR、边际 RD、边际 RR），右图同一组数的条形对照。解析值，非模拟。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="nc-g">协变量效应 γ <output id="nc-g-out">1.0</output></label><input type="range" id="nc-g" min="0" max="30" step="1" value="10"></div>
+      <div class="ctl"><label for="nc-p">边际基线风险 p₀ <output id="nc-p-out">0.20</output></label><input type="range" id="nc-p" min="2" max="90" step="2" value="20"></div>
+      <div class="ctl"><label for="nc-b">条件 OR <output id="nc-b-out">0.50</output></label><input type="range" id="nc-b" min="20" max="100" step="5" value="50"></div>
+    </div>
+    <div class="viz-controls" style="margin-top:6px">
+      <button class="btn on" id="nc-mid">中等基线</button>
+      <button class="btn" id="nc-low">低基线</button>
+      <button class="btn" id="nc-high">高基线</button>
+      <button class="btn" id="nc-nog">无协变量效应</button>
+    </div>
+    <div id="nc-f1"></div>
+    <div id="nc-f2"></div>
+    <div class="viz-readout" id="nc-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>条件 OR（恒定）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>边际 OR</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>边际 RR</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>边际 RD（右轴 ×10）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var gIn = document.getElementById("nc-g"), pIn = document.getElementById("nc-p"), bIn = document.getElementById("nc-b");
+    var h1 = document.getElementById("nc-f1"), h2 = document.getElementById("nc-f2");
+    var out = document.getElementById("nc-out");
+    if (!gIn || !pIn || !bIn || !h1 || !h2 || !out) return;
+    var Est = window.Est;
+    if (!Est || !Est.Chart) return;
+
+    function expit(x) { return 1 / (1 + Math.exp(-x)); }
+    // 反解 alpha 使 0.5*expit(a) + 0.5*expit(a+g) = p0
+    function solveAlpha(p0, g) {
+      var lo = -30, hi = 30, k, m;
+      for (k = 0; k < 200; k++) {
+        m = (lo + hi) / 2;
+        var v = 0.5 * expit(m) + 0.5 * expit(m + g);
+        if (v < p0) lo = m; else hi = m;
+      }
+      return (lo + hi) / 2;
+    }
+    function summary(p0, beta, g) {
+      var a = solveAlpha(p0, g);
+      var q0 = expit(a), q1 = expit(a + g);
+      var r0 = expit(a + beta), r1 = expit(a + beta + g);
+      var P0 = 0.5 * q0 + 0.5 * q1, P1 = 0.5 * r0 + 0.5 * r1;
+      return {
+        a: a, P0: P0, P1: P1,
+        cOR: Math.exp(beta),
+        mOR: (P1 / (1 - P1)) / (P0 / (1 - P0)),
+        mRD: P1 - P0,
+        mRR: P1 / P0,
+        cRD0: r0 - q0, cRD1: r1 - q1,
+        cRR0: r0 / q0, cRR1: r1 / q1
+      };
+    }
+    function f3(v) { return (Math.round(v * 1000) / 1000).toFixed(3); }
+
+    function draw() {
+      var g = +gIn.value / 10, p0 = +pIn.value / 100, cOR = +bIn.value / 100;
+      var beta = Math.log(cOR);
+      document.getElementById("nc-g-out").textContent = g.toFixed(1);
+      document.getElementById("nc-p-out").textContent = p0.toFixed(2);
+      document.getElementById("nc-b-out").textContent = cOR.toFixed(2);
+
+      var cur = summary(p0, beta, g);
+
+      // 左图：沿 p0 扫描
+      var pOR = [], pRR = [], pRD = [], pC = [];
+      for (var i = 1; i <= 90; i++) {
+        var pp = i / 100;
+        var s = summary(pp, beta, g);
+        pOR.push([pp, s.mOR]);
+        pRR.push([pp, s.mRR]);
+        pRD.push([pp, s.mRD]);
+        pC.push([pp, s.cOR]);
+      }
+      var ymax = 1.3;
+      var c1 = new Est.Chart(h1, {
+        height: 240,
+        margin: { top: 12, right: 52, bottom: 42, left: 56 },
+        xDomain: [0, 0.9], yDomain: [0, ymax],
+        xTicks: 6, yTicks: 4,
+        xLabel: "边际基线风险 p₀", yLabel: "比值",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c1.setScales([0, 0.9], [0, ymax]).axes();
+      c1.hline(1, { color: "var(--ink-3)", dash: "3 3" });
+      c1.line(pC, { color: "var(--series-1)", width: 2.4 });
+      c1.line(pOR, { color: "var(--series-2)", width: 2.8 });
+      c1.line(pRR, { color: "var(--series-3)", width: 2.2 });
+      c1.vline(p0, { color: "var(--ink-2)", dash: "none", opacity: 0.5 });
+      c1.label(p0 + 0.02, 1.22, "当前 p₀");
+
+      // 右图：当前 p0 下的四个数
+      var vals = [cur.cOR, cur.mOR, cur.mRR, 1];
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      var pad = Math.max(0.06, (hi - lo) * 0.3);
+      var dom = [Math.max(0, lo - pad), hi + pad];
+      var c2 = new Est.Chart(h2, {
+        height: 180,
+        margin: { top: 12, right: 26, bottom: 42, left: 92 },
+        xDomain: dom, yDomain: [0, 1],
+        xTicks: 5, yTickValues: [],
+        xLabel: "当前 p₀ 下的比值", yLabel: "",
+        xFormat: function (v) { return v.toFixed(2); }
+      });
+      c2.setScales(dom, [0, 1]).axes();
+      c2.vline(1, { color: "var(--ink-3)", dash: "3 3" });
+      c2.dots([[cur.cOR, 0.74]], { color: "var(--series-1)", r: 6 });
+      c2.dots([[cur.mOR, 0.50]], { color: "var(--series-2)", r: 6 });
+      c2.dots([[cur.mRR, 0.26]], { color: "var(--series-3)", r: 6 });
+      var lx = dom[0] + (dom[1] - dom[0]) * 0.02;
+      c2.label(lx, 0.74, "条件 OR");
+      c2.label(lx, 0.50, "边际 OR");
+      c2.label(lx, 0.26, "边际 RR");
+
+      var html = "条件 OR 恒为 <b>" + f3(cur.cOR) + "</b>；边际 OR = <b>" + f3(cur.mOR) +
+        "</b>（差 " + f3(Math.abs(cur.mOR - cur.cOR)) + "）。<br>";
+      html += "边际 RD = " + f3(cur.mRD) + "；条件 RD 在 X=0 处 " + f3(cur.cRD0) +
+        "、X=1 处 " + f3(cur.cRD1) + "——边际值落在两者之间。<br>";
+      html += "边际 RR = " + f3(cur.mRR) + "；条件 RR 在 X=0 处 " + f3(cur.cRR0) +
+        "、X=1 处 " + f3(cur.cRR1) + "——边际值也落在两者之间。<br>";
+      if (Math.abs(cur.mOR - cur.cOR) < 0.002) {
+        html += "γ = 0（协变量与结局无关）：条件与边际 OR 相同，不可合并性不显现。";
+      } else {
+        html += "γ ≠ 0：OR 不可合并，边际值<b>不等于</b>任何条件值，且随基线风险漂移；RD 与 RR 可合并，边际值始终夹在条件值之间。";
+      }
+      out.innerHTML = html;
+    }
+
+    function apply(key) {
+      var cfg = { mid: [10, 20], low: [10, 6], high: [10, 80], nog: [0, 20] };
+      var c = cfg[key];
+      gIn.value = String(c[0]); pIn.value = String(c[1]);
+      var ids = ["nc-mid", "nc-low", "nc-high", "nc-nog"];
+      for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).classList.remove("on");
+      document.getElementById("nc-" + key).classList.add("on");
+      draw();
+    }
+    gIn.addEventListener("input", draw);
+    pIn.addEventListener("input", draw);
+    bIn.addEventListener("input", draw);
+    document.getElementById("nc-mid").addEventListener("click", function () { apply("mid"); });
+    document.getElementById("nc-low").addEventListener("click", function () { apply("low"); });
+    document.getElementById("nc-high").addEventListener("click", function () { apply("high"); });
+    document.getElementById("nc-nog").addEventListener("click", function () { apply("nog"); });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>读数（与 <code>code/chapter-20.R</code> 第 1 节逐位一致，条件 OR 固定 0.5）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>γ</th>
+  <th>p₀</th>
+  <th>条件 OR</th>
+  <th>边际 OR</th>
+  <th>边际 RD</th>
+  <th>边际 RR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>0.20</td>
+  <td>0.500</td>
+  <td>0.500</td>
+  <td>−0.089</td>
+  <td>0.556</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>0.05</td>
+  <td>0.500</td>
+  <td>0.503</td>
+  <td>−0.024</td>
+  <td>0.516</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>0.20</td>
+  <td>0.500</td>
+  <td>0.510</td>
+  <td>−0.087</td>
+  <td>0.566</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>0.50</td>
+  <td>0.500</td>
+  <td>0.520</td>
+  <td>−0.158</td>
+  <td>0.685</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.50</td>
+  <td>0.500</td>
+  <td><strong>0.577</strong></td>
+  <td>−0.134</td>
+  <td>0.732</td>
+</tr>
+</tbody>
+</table></div>
+<p>三件事同时发生：</p>
+<ol>
+<li><strong>γ = 0 时条件 OR = 边际 OR = 0.500</strong>——协变量与结局无关时，不可合并性不显现。</li>
+<li><strong>γ ≠ 0 时边际 OR 偏离 0.500</strong>，且<strong>随基线风险漂移</strong>：同一批条件 OR 都是 0.5 的试验，只因为人群基线风险不同，边际 OR 可以从 0.503 到 0.577。<strong>这就是「不可跨试验比较边际 OR」的具体原因。</strong></li>
+<li><strong>RD 与 RR 的边际值始终夹在条件值之间</strong>（R 脚本核对：条件 RD 为 −0.0576 与 −0.1161，加权得 −0.0869，与边际 RD 完全相同；条件 RR 为 0.533 与 0.580，边际 0.566 落在其间）。<strong>可合并与不可合并的差别，在这张图上是肉眼可见的。</strong></li>
+</ol>
+<blockquote>
+<p><strong>教学补充：为什么 OR 会「衰减」</strong>　条件 OR 控制住了 $X$，比较的是「同一个 $X$ 水平上的两个人」。边际 OR 把两个 $X$ 水平混在一起，而 $X$ 同时影响结局（γ ≠ 0）——混合后，治疗组与对照组之间的差异被 $X$ 的分布差异「稀释」了。基线风险越高，稀释越明显，边际 OR 越靠近 1。<strong>注意方向：这里边际 OR 比条件 OR 更靠近 1（衰减），而不是更远。</strong> 第 16 讲图 16-A 展示的是相反的情形（OR 出界），两者不矛盾——「出界」指的是边际值落在所有条件值之外，而「衰减」指的是向 1 靠拢；在只有两个 $X$ 水平时，条件 OR 恒定，边际 OR 只能落在 1 与 0.5 之间，不可能「出界」。<strong>出界需要至少两个不同的条件 OR。</strong></p>
+</blockquote>
+<hr />
+<h2 id="20-3-无条件估计目标的估计">20.3 无条件估计目标的估计</h2>
+<h3 id="20-3-1-线性情形">20.3.1 线性情形</h3>
+<h4 id="ancova">ANCOVA</h4>
+<p>原书（印刷页 388）：协方差分析（ANCOVA）是估计无条件治疗效应时可接受的协变量校正途径。一般做法是把结局 $Y$ 对截距、治疗指示 $Z$ 与基线协变量向量 $X$ 回归：</p>
+<div class="formula">$$
+E[Y\mid Z,X]=\alpha+\beta Z+\gamma^\top X,
+$$</div>
+<p>系数用普通最小二乘估计。<strong>与治疗指示对应的系数 $\hat\beta$ 就是无条件治疗效应 $\theta_1-\theta_0$ 的估计</strong>，其中 $\theta_z=E[Y^z]$。</p>
+<p>原书给了一个很强的性质（印刷页 388）：<strong>即使线性回归模型设定有误——即未能准确刻画结局、基线协变量与治疗之间的真实关系——该估计量仍是一致的</strong>（Yang &amp; Tsiatis, 2001）。不过，由于检验效能与估计准确性通常随模型逼近真实关系的程度提高而提升，应当有动力去考虑一个能较好刻画真实关系的模型。</p>
+<blockquote>
+<p><strong>教学补充：为什么误设下仍一致</strong>　把真实模型写成 $E[Y\mid Z,X]=m(Z,X)$。OLS 的 $\hat\beta$ 收敛到「$Z$ 对 $Y$ 的偏回归系数」，而在线性模型里 $Z$ 与 $X$ 独立（随机化），所以这个偏系数恰好等于 $\mathrm{Cov}(Z,Y)/\mathrm{Var}(Z)$，也就是<strong>未校正的均数差</strong>——它一致地估计 $E(Y^1)-E(Y^0)$。<strong>换句话说：线性 ANCOVA 的 $\hat\beta$ 在误设下「退化」成未校正差，仍然一致，只是没赚到效率。</strong> 这解释了原书为什么说「仍一致」却又说「应有动力选好模型」。</p>
+</blockquote>
+<p>原书对推断的建议（印刷页 389）：当模型<strong>不含</strong>治疗×协变量交互时，可用稳健标准误（Huber–White 三明治，Rosenblum &amp; van der Laan, 2009；Lin, 2013；FDA, 2023）或非参数自助法。原书还注明：对 <strong>1:1 随机化的两组试验</strong>，即使模型误设，<strong>基于模型的标准误也能提供有效推断</strong>（Wang 等, 2023）。</p>
+<h4 id="ancova2-与-anhecova">ANCOVA2 与 ANHECOVA</h4>
+<p>原书（印刷页 389）：上述模型假定不存在治疗×协变量交互。<strong>这一假定并非由随机化蕴含</strong>，在很多情形下可能不成立——接受同一治疗但基线特征不同的患者获益不同，往往很合理。因此考虑含交互的模型是合理的：</p>
+<div class="formula">$$
+E[Y\mid Z,X]=\alpha+\beta Z+\gamma^\top X+\delta^\top ZX .
+$$</div>
+<p>原书称其为 <strong>ANCOVA2</strong>（Yang &amp; Tsiatis, 2001；Tsiatis 等, 2008；Cassel 等, 1976）。关键警告（印刷页 389）：<strong>由于纳入了交互项，$\beta$ 与 $\delta$ 通常会失去其边际／无条件解释，除非基线协变量 $X$ 经过样本中心化</strong>（计算稳健标准误时，中心化步骤引入的额外噪声不可忽略）。</p>
+<p>原书把「样本中心化」的版本称为 <strong>ANHECOVA</strong>（Analysis of HEterogeneous COVAriance；Ye 等, 2022）。它有三条性质（印刷页 389）：</p>
+<ol>
+<li>模型误设下仍一致；</li>
+<li>（大样本中）<strong>保证</strong>较之完全不用协变量的估计量有效率增益；</li>
+<li>当协变量自适应随机化中使用的<strong>全部</strong>协变量都被纳入 ANHECOVA 时，<strong>普遍适用</strong>于简单随机化与常用协变量自适应随机化方案。</li>
+</ol>
+<p>推断用稳健标准误即可（Ye 等, 2022）。原书还补一句（印刷页 389）：一般而言，当估计目标由<strong>估计方程</strong>定义时，线性校正仍可用于提高效率（Zhang 等, 2008）。</p>
+<blockquote>
+<p><strong>教学补充：中心化为什么能救回边际解释</strong>　把交互模型写成</p>
+</blockquote>
+<div class="formula">$$
+&gt; E[Y\mid Z,X]=\alpha+\beta Z+\gamma^\top(X-\bar X)+\delta^\top Z(X-\bar X).
+&gt; $$</div>
+<blockquote>
+<p>在 $Z=1$ 与 $Z=0$ 的模型之间取差、再对 $X$ 的<strong>样本分布</strong>求平均，交互项因为 $(X-\bar X)$ 的样本均值为零而消失，只剩 $\beta$。<strong>所以 $\beta$ 恰是「对样本协变量分布平均后的处理效应」</strong>——这就是无条件效应。若不中心化，交互项的均值不为零，$\beta$ 就被污染了。这也正是原书说的「$X_i$ 中心化后，g 计算估计量化简为 $\hat\beta$」。</p>
+</blockquote>
+<h4 id="g-计算-标准化">g 计算（标准化）</h4>
+<p>原书（印刷页 389–390）：另一条路是用线性工作模型，对基线协变量的<strong>整个观测分布</strong>取平均。设 $\hat\mu_z(x)$ 为条件均值 $E[Y\mid Z=z,X=x]$ 的估计，则</p>
+<div class="formula">$$
+\hat\theta_z=\frac1n\sum_{i=1}^n\hat\mu_z(X_i).
+$$</div>
+<p>这就是 <strong>g 计算</strong>或<strong>标准化</strong>（Robins, 1986；Vansteelandt &amp; Keiding, 2011；Hernán &amp; Robins, 2023）。它允许对连续型结局作校正，<strong>同时兼顾可能的治疗×协变量交互</strong>。</p>
+<p>在线性情形下（印刷页 390），若无交互，</p>
+<div class="formula">$$
+\frac1n\sum_i\big(\hat\alpha+\hat\beta+\hat\gamma X_i\big)-\frac1n\sum_i\big(\hat\alpha+\hat\gamma X_i\big)=\hat\beta ;
+$$</div>
+<p>若有交互，</p>
+<div class="formula">$$
+\frac1n\sum_i\big(\hat\alpha+\hat\beta+\hat\gamma X_i+\hat\delta X_i\big)-\frac1n\sum_i\big(\hat\alpha+\hat\gamma X_i\big)=\frac1n\sum_i\big(\hat\beta+\hat\delta X_i\big).
+$$</div>
+<p>方差可用三明治估计量配合 Delta 方法（Tsiatis 等, 2008）。原书注明：<strong>若 $X_i$ 经过中心化，最后一式化简为 $\hat\beta$；这也说明了为什么 ANHECOVA 对连续型结局所针对的是无条件治疗效应。</strong></p>
+<blockquote>
+<p><strong>教学补充：g 计算的关键是「在谁的分布上平均」</strong>　注意求和的 $i$ 跑遍<strong>全部</strong> $n$ 位患者，不是组 $z$ 内的 $n_z$ 位。这是 g 计算与「组内平均」的分水岭：</p>
+<ul>
+<li>在<strong>全部患者</strong>的 $X$ 上平均 → 估计 $E(Y^z)$，即「如果<strong>所有人</strong>都接受治疗 $z$」；</li>
+<li>在<strong>组 $z$ 内</strong>的 $X$ 上平均 → 估计的是「实际接受 $z$ 的那批人」的效应，随机化下与前者相同，但一旦有混杂或依从性问题就不再相同。</li>
+</ul>
+<p>随机化保证了两种平均在期望上相等；但<strong>只有在全部患者上平均，才在非随机化数据里仍然正确</strong>。原书在 20.3.2 把这一点称为「g 计算的基本概念」，值得单独记住。</p>
+</blockquote>
+<h4 id="ipw">IPW</h4>
+<p>原书（印刷页 390）：另一种替代是治疗逆概率加权。拟合倾向评分模型 $e(X)=P(Z=1\mid X)$；估计后用 $1/e(X)$ 加权试验组、用 $1/[1-e(X)]$ 加权对照组，构造一个<strong>伪人群</strong>，使两组的观测协变量分布相同。</p>
+<p>原书引了两条结果：对两组试验，用大多数参数族拟合倾向评分可得到平均处理效应的一致 IPW 估计量（Shen 等, 2014）；<strong>特别地，基于 logistic 倾向评分模型的 IPW 估计量与 ANHECOVA 估计量渐近等价</strong>。但回归调整框架（g 计算、AIPW）在处理多臂与非线性校正时<strong>更一般</strong>。</p>
+<blockquote>
+<p><strong>教学补充：渐近等价不是「随便选一个」</strong>　等价只在「两组、logistic 倾向模型、正确设定」时成立。一旦臂数多于两个、或结局是非线性、或倾向模型误设，两者就分开了。原书的措辞是「 Nonetheless, the regression adjustment framework is more general」——<strong>一般性</strong>才是选择回归框架的理由，不是效率。</p>
+</blockquote>
+<h3 id="20-3-2-非线性-二元-有序与计数终点">20.3.2 非线性：二元、有序与计数终点</h3>
+<p>原书（印刷页 390）：二元与有序终点的估计方法与连续型类似，区别在于需要带<strong>非线性链接函数</strong>的结局模型，即 $\hat\alpha_z$ 是某个非线性函数。</p>
+<p>原书的设定（印刷页 391）：</p>
+<div class="formula">$$
+\hat\mu_z(x)=g^{-1}\big(\hat\alpha+\hat\beta z+\hat\gamma^\top x\big),
+$$</div>
+<p>其中 $g$ 是 GLM 的<strong>规范链接函数</strong>（canonical link），$(\hat\alpha,\hat\beta,\hat\gamma)$ 用极大似然估计。线性情形是它的特例（$g^{-1}$ 为恒等函数）。原书再次强调（印刷页 391）：<strong>要估计 $\hat\theta_z$，需要对整个协变量分布边际化，而不仅仅是治疗组 $z$ 内部的协变量——这是 g 计算的基本概念。</strong></p>
+<h4 id="方差-不能只用-delta-方法">方差：不能只用 Delta 方法</h4>
+<p>原书（印刷页 391）：为 g 计算使用正确的方差估计量十分重要（Bannick 等, 2023）。<strong>最初的思路可能是先求估计系数的三明治方差，再对 $g^{-1}$ 用 Delta 方法；但当 $g$ 非线性时，这种做法并不正确：不仅估计系数存在不确定性，对观测变量 $X_i$ 求和同样存在不确定性。</strong> logistic 链接下的正确方差估计量见 Ye 等（2023b）。</p>
+<blockquote>
+<p><strong>教学补充：第二个不确定性从哪来</strong>　$\hat\theta_z=\frac1n\sum_i\hat\mu_z(X_i)$ 里有两类随机性：<strong>（a）</strong> $\hat\mu_z$ 本身是估出来的；<strong>（b）</strong> 求和所用的 $X_i$ 是从人群里抽出来的。Delta 方法只处理（a）。当 $g^{-1}$ 非线性时，$\frac1n\sum_i g^{-1}(\cdot)$ 不是 $g^{-1}\big(\frac1n\sum_i\cdot\big)$，所以（b）不能被忽略。<strong>线性情形下 $g^{-1}$ 是恒等函数，求和与函数可交换，（b）恰好消失——这就是为什么线性情形的 Delta 方法是对的，而非线性不是。</strong></p>
+</blockquote>
+<h4 id="预测无偏性">预测无偏性</h4>
+<p>原书（印刷页 391）：g 计算在 RCT 中的一个主要优点是，<strong>只要满足预测无偏性条件，它就对模型误设稳健</strong>：</p>
+<div class="formula">$$
+\frac1{n_z}\sum_{i:Z_i=z}\hat\mu_z(X_i)=\frac1{n_z}\sum_{i:Z_i=z}Y_i .
+$$</div>
+<p>用原书的话说：<strong>某一治疗组内预测均值的平均数，应与该治疗组内结局变量的平均数相等。</strong></p>
+<p>原书（印刷页 391）：由于极大似然估计的经验得分方程，<strong>使用规范链接函数的非线性结局</strong>满足这一条件；对<strong>非规范链接函数</strong>，则无法保证。此时可改用 <strong>AIPW</strong> 恢复稳健性（Robins 等, 1994）：</p>
+<div class="formula">$$
+\hat\theta_z=\frac1n\sum_{i=1}^n\hat\mu_z(X_i)+\left\{\frac1{n_z}\sum_{i:Z_i=z}Y_i-\frac1{n_z}\sum_{i:Z_i=z}\hat\mu_z(X_i)\right\}.
+$$</div>
+<p>原书解释（印刷页 391）：这一估计量可看作 g 计算与 IPW 的结合——<strong>第一项是 g 计算估计量，第二项（花括号）是校正项，即预测结局与观测结局之差的加权和，来自一个加权模型。</strong></p>
+<blockquote>
+<p><strong>教学补充：AIPW 的校正项在修什么</strong>　如果模型对，花括号里的两项在组内应当相等，校正项趋近于零，AIPW 退化为 g 计算。如果模型错，花括号捕捉「模型在组内平均上错了多少」，把它加回去，于是 $\hat\theta_z$ 在<strong>组内平均</strong>这个层面重新对齐到观测值。<strong>这就是「双重稳健」的来源：结局模型对时靠第一项，倾向模型对时靠第二项。</strong> 注意原书写的是「组内平均」的对齐，不是逐个体的对齐——这也是为什么它只能恢复<strong>边际</strong>量的稳健性。</p>
+</blockquote>
+<h4 id="数据自适应方法与-tmle">数据自适应方法与 TMLE</h4>
+<p>原书（印刷页 391–392）：数据自适应方法（逐步回归、机器学习）也可与这一策略结合使用；<strong>TMLE</strong>（目标极大似然估计）提供了一个容纳这些技术的框架（van der Laan &amp; Rose, 2011；Moore &amp; van der Laan, 2009；Díaz 等, 2016；Williams 等, 2022）。TMLE 可看作 g 计算与 AIPW 在<strong>条件均值用非参数模型</strong>时的扩展：不必依赖 GLM 估计 $\hat\mu_z$，可用机器学习算法，并以目标导向的方式更新预测，以确保预测无偏性。</p>
+<p>原书也给了限制（印刷页 392）：经典地，机器学习方法必须满足某些条件（收敛速率、函数类复杂度界限），其中一些条件可借助<strong>交叉拟合</strong>修正或放宽（Chernozhukov 等, 2017）。<strong>但在模型误设下，或用灵活方法估计条件均值时，无法保证 g 计算与 AIPW 比未校正估计量更有效。</strong> 为解决这一点，近期工作提出了两阶段建模策略以渐近恢复确定的效率增益（Cohen &amp; Fogarty, 2024；Bannick 等, 2023）：用 GLM 或灵活方法为每个个体在<strong>所有</strong>治疗组下「填补」反事实结局，再把这些填补值作为<strong>衍生协变量</strong>放进线性回归。</p>
+<blockquote>
+<p><strong>教学补充：这条限制很反直觉</strong>　「用了机器学习，应该更准」是错的。机器学习降低了模型误设的风险，却引入了估计噪声（收敛速率慢于 $\sqrt n$ 时尤其严重），于是<strong>效率增益不再有保证</strong>。两阶段策略的思路是：<strong>先用灵活模型把反事实结局填出来，再回到线性回归里做一次「干净」的校正</strong>——把灵活性的收益留下，把它的噪声挡在推断之外。</p>
+</blockquote>
+<h3 id="20-3-3-事件发生时间终点">20.3.3 事件发生时间终点</h3>
+<p>原书（印刷页 392）：TTE 分析复杂，原因是有删失，而且汇总无条件分布的常用方法多种多样（风险、RMST、中位生存时间、固定时点生存概率）。</p>
+<h4 id="检验">检验</h4>
+<p>原书（印刷页 392）：<strong>log-rank 检验</strong>检验的原假设是「在治疗组给定的条件下删失与失效时间独立时，两组的无条件风险（或生存）函数相等」。它<strong>不作协变量校正</strong>，且在<strong>分层随机化下偏保守</strong>（Ye &amp; Shao, 2020）。</p>
+<p>校正的做法：Ye 等（2023c）提出<strong>协变量校正的 log-rank 检验</strong>——先通过对数秩检验的<strong>线性化</strong>得到一个特定的「衍生结局」，再对衍生结局应用 <strong>ANHECOVA</strong>。原书强调（印刷页 392）：这一检验<strong>不仅在与 log-rank 相同的假定下检验相同的原假设</strong>，而且得益于 ANHECOVA，<strong>保证有确定的效率增益</strong>，并具有普适适用性（不同协变量自适应随机化方案下渐近显著性水平均为 $\alpha$）。</p>
+<p>另一种流行方法是<strong>分层 log-rank 检验</strong>，它检验「在治疗组与分层因子给定的条件下删失与失效时间独立时，两组的分层风险（或生存）函数相等」；Ye 与 Shao（2020）证明它也具有普适适用性。Ye 等（2023c）还提出了<strong>协变量校正的分层 log-rank 检验</strong>，可进一步校正连续协变量。</p>
+<h4 id="估计">估计</h4>
+<p>原书（印刷页 392–393）：风险比传统上在额外的 Cox 比例风险假定下汇总：</p>
+<div class="formula">$$
+\lambda(t\mid z)=\lambda_0(t)\exp(\beta z).
+$$</div>
+<p>通常用偏似然拟合，在不校正协变量、且假定「治疗组给定下删失与失效时间独立」时估计<strong>无条件风险比</strong> $\beta$。在同一删失假定下，可用 Lu 与 Tsiatis（2008，简单随机化）或 Ye 等（2023c，协变量自适应随机化）的方法计算 $\beta$ 的<strong>协变量校正估计量</strong>。可扩展到分层 Cox 模型：</p>
+<div class="formula">$$
+\lambda(t\mid z,s)=\lambda_{0s}(t)\exp(\beta z),
+$$</div>
+<p>其中 $\lambda_{0s}$ 是分层 $s$ 的基线风险，$\beta$ 是每个分层的风险比；Ye 等（2023c）在该模型下发展了校正估计与推断方法。</p>
+<p>原书还提到 Daniel 等（2021）针对<strong>无条件因果风险比</strong>提出的基于模拟的 g 计算估计量：先拟合条件 Cox 模型，再估计无条件因果生存函数，最后由生存函数估计无条件因果 HR。</p>
+<h4 id="替代汇总量">替代汇总量</h4>
+<p>原书（印刷页 393）：尽管 HR 被常规使用，但它们<strong>需要额外的（分层）Cox 假定，且不直观易解释</strong>（Hernán, 2010；Uno 等, 2014）。因此，对「非参数定义良好、易于解释」的替代估计目标的兴趣与开发日益增长。沿此思路：Zhang（2015）提出生存函数的<strong>协变量校正 Kaplan–Meier 估计量</strong>；Díaz 等（2019）提出 <strong>RMST 的协变量校正估计量</strong>。</p>
+<blockquote>
+<p><strong>教学补充：TTE 下「校正」有两条完全不同的路</strong>　<strong>（a）</strong> 校正<strong>检验</strong>：log-rank → 协变量校正 log-rank（衍生结局 + ANHECOVA），原假设不变；<strong>（b）</strong> 校正<strong>估计</strong>：Cox → 校正 Cox（仍是条件 HR）或 g 计算 → 无条件因果 HR（另一个量）。<strong>这两条路不能混着说</strong>：一个改的是检验的效能，一个改的是被估的量。原书把它们分开写，正是因为混起来最容易出错。</p>
+</blockquote>
+<hr />
+<h2 id="20-4-条件估计目标的估计与检验">20.4 条件估计目标的估计与检验</h2>
+<p>原书（印刷页 393）：条件治疗效应也被广泛使用，尤其对离散与 TTE 终点。估计通常需要拟合回归模型：logistic 回归估条件 OR，Cox 回归估条件 HR。</p>
+<h3 id="条件效应的三个脆弱点">条件效应的三个脆弱点</h3>
+<p>原书（印刷页 393–394）给了三条：</p>
+<ol>
+<li><strong>要求模型正确设定。</strong> 若模型误设（例如遗漏重要的二次项），估计的治疗效应可能有偏。</li>
+<li><strong>交互的处理影响解释。</strong> 若不含交互的模型反映真实情况，条件效应在各协变量水平上恒定；若模型误设且效应随协变量水平差异很大，解释就颇具挑战。FDA 因此强调申办方「应讨论任何计划开展的模型假定评估」（FDA, 2023）。EMA 的建议是：若怀疑交互，按该协变量分层随机化，并按亚组分别报告（EMA, 2015）。</li>
+<li><strong>解读依赖条件基线。</strong> 条件效应的解读应放在<strong>对照条件下期望结局</strong>的背景下，<strong>切勿与对照条件下非条件期望结局相混淆</strong>；理解条件基线水平对正确解读至关重要。此外，条件效应的解读<strong>取决于校正了哪些协变量</strong>——某些协变量的纳入或排除会影响所观察到的效应（例如由于不可合并性），这也使<strong>跨试验比较</strong>变得复杂。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充：第 3 条的具体形态</strong>　条件 OR 的解读是「在 $X=x$ 的两个人之间，一个用药一个不用药，odds 之比」。它不需要知道 $E(Y^0\mid X=x)$ 的绝对值，但<strong>需要知道这是哪个 $x$</strong>。两个试验都报「校正后 OR = 0.7」，若一个校正了年龄与分期、另一个只校正了年龄，这两个 0.7 不可直接比较。<strong>这不是统计细节，是报告规范问题。</strong></p>
+</blockquote>
+<h3 id="检验可以稳健">检验可以稳健</h3>
+<p>原书（印刷页 394）：检验「条件效应为零」在某些情形下可以做到<strong>模型误设时仍有效</strong>。例子：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>检验</th>
+  <th>检验什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>分层 log-rank</td>
+  <td>所有分层的风险比相等</td>
+</tr>
+<tr>
+  <td>基于 Cox 的稳健得分检验</td>
+  <td>条件 HR 为 1（Ye 等, 2023c）</td>
+</tr>
+<tr>
+  <td>基于 GLM 的检验</td>
+  <td>给定协变量后结局与治疗条件独立（Gail 等, 1988）</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书还给了两条重要的比较（印刷页 394）：</p>
+<ul>
+<li>对<strong>不可合并</strong>的度量，条件估计目标<strong>至少与无条件估计目标一样远离原假设</strong>（Daniel 等, 2021）；但两个估计目标<strong>存在检验效能相等的估计量</strong>。</li>
+<li>对<strong>规范链接、无交互</strong>的 GLM，$g\{E(Y\mid Z,X)\}=\alpha+\beta Z+\gamma X$，基于 $\hat\beta$ 的 Wald 检验与基于该模型的 g 计算检验<strong>都（渐近）控制 Ⅰ 类错误率，且大样本下效能相等</strong>（Rosenblum &amp; Steingrimsson, 2016）。</li>
+<li><strong>「条件效应为零」的原假设比「无条件效应为零」更强，因为前者蕴含后者。</strong></li>
+</ul>
+<blockquote>
+<p><strong>教学补充：为什么「条件原假设更强」</strong>　条件效应为零意味着<strong>对每一个 $x$</strong> 都有 $\tau(x)=0$；无条件效应为零只要求 $\tau(x)$ 的<strong>平均</strong>为零。所以拒绝条件原假设，一定也拒绝无条件原假设；反之不然。这带来一个实践后果：<strong>用条件检验去做无条件推断是保守的</strong>（更难拒绝），但<strong>用无条件检验去支持条件结论是无效的</strong>（可能在平均为零时某些亚组有强效应）。</p>
+</blockquote>
+<hr />
+<h2 id="20-5-实务考量">20.5 实务考量</h2>
+<h3 id="20-5-1-缺失数据">20.5.1 缺失数据</h3>
+<p>原书（印刷页 395）把缺失分成两类，处理原则完全不同：</p>
+<h4 id="缺失的基线协变量">缺失的基线协变量</h4>
+<p>原书（印刷页 395）：只要治疗分配与初始协变量以及缺失机制保持无关——<strong>由于随机化，这一假定预计成立</strong>——在以无条件效应为目标时，可以使用<strong>单一填补、缺失指示变量</strong>等简单技术。由于无论采用何种预先设定的协变量，协变量校正都保持有效，这一方法的可靠性有保障。<strong>不过，填补不够准确会削弱协变量的预后价值，从而使效率增益打折。</strong></p>
+<p>更复杂的填补也可以，但<strong>填补模型不应依赖治疗与结局</strong>，以在填补后的数据中保持治疗与协变量的独立性。Zhao 与 Ding（2022）、Song 等（2024）探讨了这类方法并展示了提升效率的潜力。</p>
+<p>Benkeser 等（2020）建议把<strong>缺失严重</strong>的基线协变量从分析中剔除，以保护精密度。<strong>剔除患者</strong>（而非填补缺失值或剔除缺失协变量）能确保随机化仍可用于估计因果效应，但有两个缺点：样本量减小、效能降低；治疗效应只能外推到基线协变量无缺失的人群。</p>
+<blockquote>
+<p><strong>教学补充：为什么协变量缺失「好办」</strong>　因为<strong>缺失的协变量不是结局</strong>。你填错了协变量，损失的只是效率（模型变差），不会把估计目标弄歪——只要填补模型不依赖治疗与结局。这与结局缺失形成鲜明对比。</p>
+</blockquote>
+<h4 id="缺失的结局">缺失的结局</h4>
+<p>原书（印刷页 395）：与基线协变量不同，<strong>处理缺失的结局数据时必须作出假定</strong>（ICH, 2019）。按 ICH E9(R1)，缺失数据的处理应建立在临床上说得通的假定之上，并在可能时从估计目标描述中所采用的处理策略获得指引。</p>
+<p>具体做法（印刷页 395）：可以假定结局<strong>在治疗与协变量给定下随机缺失</strong>，而不是未校正估计量所要求的更强的「仅在治疗给定下随机缺失」。前者意味着：<strong>在治疗与协变量给定的条件下，缺失应与结局独立。</strong> 于是可以把标准化程序调整为<strong>为数据集中所有患者作预测</strong>，而不仅为完整病例——这称为<strong>回归填补</strong>或<strong>单一填补</strong>（Little &amp; Rubin, 2019）。与原书对照：<strong>与结局无缺失的情形不同，此时所得治疗效应估计量的有效性依赖于正确设定的结局模型。</strong> 多重填补是另一条路，依赖类似假定（Rubin, 2004；Schafer, 1997），并用 <strong>Rubin 法则</strong>处理填补带来的不确定性。</p>
+<p>若结局与协变量<strong>同时</strong>缺失（印刷页 395）：均值填补与缺失指示变量策略可能不再妥当，因为 MAR 对这些被填补的协变量未必成立。<strong>如何在此类情形下选择最优方法仍是研究中的问题。</strong></p>
+<blockquote>
+<p><strong>教学补充：一个重要的对称性</strong>　协变量缺失 → 结论对填补<strong>稳健</strong>，只损失效率；结局缺失 → 结论对模型<strong>敏感</strong>，需要正确设定。原因：协变量是「用来预测的工具」，工具钝一点只影响精度；结局是「被预测的对象」，它的缺失直接改变你估的量。<strong>这解释了为什么 ICH E9(R1) 把结局缺失放进「估计目标」的讨论，而协变量缺失只放进「估计方法」。</strong></p>
+</blockquote>
+<h3 id="20-5-2-多治疗组">20.5.2 多治疗组</h3>
+<p>原书（印刷页 396）：多臂试验常见。若主要分析只比较其中两臂，简单做法是取两臂子集再分析。<strong>不作协变量校正时，这一做法不会因剔除其他臂而损失效率；但作协变量校正时会损失效率</strong>，因为它未能充分利用其他臂可得的协变量信息（Ye 等, 2022）。因此，<strong>协变量校正中建议使用全部臂的数据</strong>。Ye 等推荐一个一般的<strong>模型辅助估计量</strong>，可研究多臂以及响应均值的任意函数（线性对比、比值、比值比），并保证效率增益与普适适用性。</p>
+<blockquote>
+<p><strong>教学补充：为什么「不校正时没损失、校正时才有」</strong>　不校正的两臂比较只用两臂的结局，其他臂的结局本来就用不上；校正时你要估的是<strong>条件均值模型</strong>，其他臂的数据能帮你把这个模型估得更准（尤其是共享的 $\gamma$），丢掉它们就浪费了。<strong>换句话说：协变量校正把「其他臂」从「无关数据」变成了「有用数据」。</strong></p>
+</blockquote>
+<h3 id="20-5-3-样本量">20.5.3 样本量</h3>
+<p>原书（印刷页 396）：样本量与效能可以来自<strong>校正</strong>或<strong>未校正</strong>方法（FDA, 2023）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>做法</th>
+  <th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>校正方法</td>
+  <td>用外部（试验）数据评估可获得的精密度提升（Li 等, 2023）</td>
+  <td><strong>对协变量预后价值估计错误</strong> → 效能过高或过低</td>
+</tr>
+<tr>
+  <td>未校正方法</td>
+  <td>保守，假定校正不提升精密度</td>
+  <td>任何精密度提升都变成效能增益</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书还给了一条替代路线（印刷页 396）：把协变量校正与<strong>信息自适应设计</strong>（information monitoring）结合（Tsiatis &amp; Davidian, 2022；Van Lancker 等, 2025）。做法是全程持续监测<strong>统计信息</strong>（与实际精密度提升密切相关），据此确定分析的最佳时机。与标准样本量计算相比，这能<strong>确保试验具有恰当的效能</strong>；若校正估计量更有效，样本量与试验持续时间会自动适应信息更快的积累——<strong>协变量校正会带来更短的试验</strong>。</p>
+<h3 id="20-5-4-小样本">20.5.4 小样本</h3>
+<p>原书（印刷页 397）：本章关注渐近结果，适用于<strong>样本量较大、协变量较少</strong>的情形。但有些试验样本量相对较小（早期试验、罕见病），和／或协变量较多（例如对所有中心校正）。此时应谨慎。</p>
+<h4 id="小样本校正因子">小样本校正因子</h4>
+<p>原书（印刷页 397）给了 Tsiatis 等（2008）的校正因子。对在各臂<strong>分别</strong>拟合模型的 g 计算，把稳健方差乘以</p>
+<div class="formula">$$
+\frac{(n_0-p_0-1)^{-1}+(n_1-p_1-1)^{-1}}{(n_0-p_0)^{-1}+(n_1-p_1)^{-1}},
+$$</div>
+<p>其中 $n_z$ 是用于拟合该臂结局工作模型的患者数，$p_z$ 是这些模型中拟合的参数个数（<strong>不含截距</strong>）。</p>
+<p>原书紧接着说（印刷页 397）：<strong>尽管施加小样本调整可以改善表现，但并不能保证有良好的统计表现。</strong></p>
+<h4 id="随机化检验">随机化检验</h4>
+<p>原书（印刷页 397）：另一条路是<strong>随机化／置换检验</strong>，在小样本下尤为有用，因为它能作<strong>精确推断</strong>而非渐近推断（Lin, 2013；Guo &amp; Basse, 2023）。它也易于应用于协变量自适应随机化——按设计对治疗分配重抽样即可（Shao 等, 2010；Simon &amp; Simon, 2011；Bugni 等, 2018）。</p>
+<p>但原书强调（印刷页 397）：<strong>这些有限样本保证是在检验更受限的原假设时取得的</strong>，例如「治疗不改变结局的<strong>分布</strong>（而不仅是期望）」（Simon &amp; Simon, 2011），以及 Fisher 的<strong>尖锐原假设</strong>「治疗对任何患者都无效应」（Zhao &amp; Ding, 2022）。</p>
+<blockquote>
+<p><strong>教学补充：这是「精确」的代价</strong>　随机化检验给的是<strong>精确</strong> $p$ 值，但精确性针对的是<strong>它自己那个原假设</strong>。如果你的原假设是「平均效应为零」，随机化检验对「分布不同但均值相同」的情形也会拒绝——<strong>它检验的是更强的命题</strong>。所以「小样本用置换检验」不能不加说明：你要的是哪个原假设？</p>
+</blockquote>
+<h3 id="20-5-5-收敛性">20.5.5 收敛性</h3>
+<p>原书（印刷页 397–398）：本章讨论的各类方法（g 计算、ANHECOVA、IPW、AIPW、条件目标的直接校正）都依赖算法估计工作模型与参数。Morris 等（2022）告诫不要选择可能不收敛的程序，<strong>收敛性是对所选分析程序的关键要求</strong>。</p>
+<p>不收敛的两个主因（印刷页 398）：</p>
+<ol>
+<li><strong>特定模型本身</strong>：例如结局为二元但采用<strong>恒等链接或对数链接</strong>的 GLM；</li>
+<li><strong>参数相对有效样本量过多</strong>。</li>
+</ol>
+<p>原书还引 Van Lancker 等（2024）：协变量数应相对样本量保持较少，以避免 Ⅰ 类错误膨胀；与监管指南一致，保守做法是只纳入少量关键协变量（EMA, 2015；FDA, 2023）。由于<strong>选择规范链接函数能提高收敛的可能性</strong>，IPW、g 计算、AIPW（均用带规范链接的 GLM）与 ANHECOVA 在收敛方面较可靠；<strong>以条件估计目标为目标的直接校正更容易受此问题影响</strong>（Morris 等, 2022）。</p>
+<h3 id="20-5-6-软件">20.5.6 软件</h3>
+<p>原书表 20.1（印刷页 398）列了 7 个 R 包：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>R 包</th>
+  <th>方法</th>
+  <th>终点</th>
+  <th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RobinCar（Ye 等, 2023a）</td>
+  <td>g 计算与 ANHECOVA</td>
+  <td>连续、二元、有序、TTE</td>
+  <td>允许机器学习；可与协变量自适应随机化结合</td>
+</tr>
+<tr>
+  <td>AIPW（Zhong 等, 2021）</td>
+  <td>AIPW 与 TMLE</td>
+  <td>连续、二元</td>
+  <td>允许机器学习并使用交叉拟合</td>
+</tr>
+<tr>
+  <td>speff2trial（Juraska 等, 2022）</td>
+  <td>AIPW</td>
+  <td>连续、二元、TTE</td>
+  <td>允许模型选择</td>
+</tr>
+<tr>
+  <td>Adjrct（Díaz &amp; Williams, 2021）</td>
+  <td>TMLE</td>
+  <td>TTE、有序</td>
+  <td>允许机器学习；允许违反比例风险与 odds 假定</td>
+</tr>
+<tr>
+  <td>survtmle（Benkeser &amp; Hejazi, 2017）</td>
+  <td>TMLE</td>
+  <td>TTE</td>
+  <td>允许机器学习；可纳入竞争风险</td>
+</tr>
+<tr>
+  <td>drord（Benkeser, 2021）</td>
+  <td>TMLE</td>
+  <td>有序</td>
+  <td>允许机器学习</td>
+</tr>
+<tr>
+  <td>PSW</td>
+  <td>IPW</td>
+  <td>连续、二元</td>
+  <td>同时考虑接受治疗者与对照者的平均处理效应</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充：这张表怎么读</strong>　先看「方法」列——你要的是 g 计算、AIPW 还是 TMLE；再看「终点」列——你的终点在不在支持范围；最后看「特点」列——是否需要机器学习、交叉拟合、竞争风险。<strong>不要按包名选，按方法选。</strong> 另外，表里没有「条件估计目标」的包——因为条件估计用标准回归就能做，不需要专门工具；这也侧面说明条件效应的方法门槛低、但解释门槛高。</p>
+</blockquote>
+<hr />
+<h2 id="20-6-结束语">20.6 结束语</h2>
+<p>原书（印刷页 399）：本章重点是在 RCT 中应用协变量校正以提高精密度——在不断演进的监管环境下，这是至关重要的方面。我们阐明了条件与无条件估计目标的区别，强调使统计分析方法与所选估计目标相匹配的必要性；也分享了实务考量。</p>
+<p>原书承认选择困难（印刷页 399）：在估计无条件治疗效应时，可供选择的校正方式众多，这给试验专家<strong>事先</strong>挑选最适合当前数据的做法带来了挑战。需要强调：<strong>本章讨论的这些相互竞争的估计量可视为一个更大估计量族的一部分</strong>（Van Lancker 等, 2024）。</p>
+<p>原书给了两条选型建议（印刷页 399）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>建议</th>
+  <th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>样本量较大</strong></td>
+  <td>g 计算及类似方法</td>
+  <td>易于解释；允许灵活选择结局工作模型；模型选得好，最有可能减小方差</td>
+</tr>
+<tr>
+  <td><strong>样本量较小、担心收敛</strong></td>
+  <td>ANHECOVA 等有<strong>效率保证</strong>的方法</td>
+  <td>相对未校正估计量有保证的效率增益</td>
+</tr>
+</tbody>
+</table></div>
+<p>至于特定情境下最合适的协变量校正方法，<strong>仍需进一步研究</strong>。</p>
+<blockquote>
+<p><strong>教学补充：这段收尾其实给出了决策树</strong>　把原书的两条建议与前面各节拼起来，可以得到一个可操作的顺序：</p>
+<ol>
+<li><strong>先定估计目标</strong>：条件还是无条件？（20.2）</li>
+<li><strong>若是无条件，且汇总量可合并</strong>（均数差、RD、RR）：校正只改精度，任选 g 计算／ANHECOVA／IPW。</li>
+<li><strong>若是无条件，且汇总量不可合并</strong>（OR、HR）：必须明确你是要<strong>条件</strong> OR/HR，还是从模型推出的<strong>边际</strong> OR/HR。两者是不同的数。</li>
+<li><strong>样本大、模型可信</strong>：g 计算（灵活、可解释）。</li>
+<li><strong>样本小、怕不收敛</strong>：ANHECOVA（有保证的效率增益）。</li>
+<li><strong>无论如何</strong>：预先设定；用稳健标准误；报出用了哪些协变量。</li>
+</ol>
+</blockquote>
+<hr />
+<h2 id="跨节对照">跨节对照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>讲次</th>
+  <th>对照点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第 2 讲 2.2</td>
+  <td>估计目标 vs 估计量；本章的「校正属于估计方法」是它的直接推论</td>
+</tr>
+<tr>
+  <td>第 3 讲</td>
+  <td>七步流程中的估计量选择；本章给出具体的估计量菜单</td>
+</tr>
+<tr>
+  <td>第 5 讲 5.1.5</td>
+  <td>标准化 / g 计算的因果推断版本；本章把它落到 RCT 的实操</td>
+</tr>
+<tr>
+  <td>第 12 讲</td>
+  <td>EMA 2015 指南；本章 20.1.2 引用其具体要求</td>
+</tr>
+<tr>
+  <td>第 13 讲</td>
+  <td>FDA 2023 指南；本章 20.1.2 与 20.5.3 引用</td>
+</tr>
+<tr>
+  <td>第 15 讲 15.2</td>
+  <td>缺失填补；本章 20.5.1 区分协变量缺失与结局缺失</td>
+</tr>
+<tr>
+  <td>第 16 讲 16.2</td>
+  <td>不可合并性；本章 20.2 把它作为「条件 vs 无条件」的核心</td>
+</tr>
+<tr>
+  <td>第 18 讲 18.4.1</td>
+  <td>RMST 与 HR；本章 20.3.3 给出两者的校正估计量</td>
+</tr>
+<tr>
+  <td>第 19 讲</td>
+  <td>主要层；principal score 与协变量校正是两条不同的路</td>
+</tr>
+<tr>
+  <td>第 21 讲</td>
+  <td>整合证据；本章 20.4 的「跨试验比较条件效应很困难」是它的前置</td>
+</tr>
+<tr>
+  <td>第 22 讲</td>
+  <td>设计；本章 20.1.1 的分层随机化与 20.5.3 的样本量直接服务设计</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="本章可核实的问题">本章可核实的问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>问题</th>
+  <th>本讲的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>印刷页 391 / 398</td>
+  <td>译本把 canonical link 交替译作「规范链接」与「正则链接」</td>
+  <td>同一概念两种译名；本讲统一用「规范链接」，术语表保留对照</td>
+</tr>
+<tr>
+  <td>印刷页 384</td>
+  <td>「设计与分析的对偶性」一句信息密度极高，未展开</td>
+  <td>本讲补一张两行表，区分「简单随机化」与「分层随机化」下校正的收益与必要性</td>
+</tr>
+<tr>
+  <td>印刷页 387</td>
+  <td>不可合并性只给结论，未说明对「校正不改变目标」的破坏</td>
+  <td>本讲补一段：OR/HR 下「校正与否不改变目标」根本不成立，只能二选一</td>
+</tr>
+<tr>
+  <td>印刷页 388</td>
+  <td>ANCOVA「误设下仍一致」未给直觉</td>
+  <td>本讲补：误设时 $\hat\beta$ 退化为未校正均数差，仍一致但无效率增益</td>
+</tr>
+<tr>
+  <td>印刷页 391</td>
+  <td>非线性 g 计算「Delta 方法不对」未解释第二类不确定性</td>
+  <td>本讲补：求和所用的 $X_i$ 也是随机的，$g^{-1}$ 非线性时两者不可交换</td>
+</tr>
+<tr>
+  <td>印刷页 391</td>
+  <td>预测无偏性写作「组内预测均值 = 组内结局均值」</td>
+  <td>本讲说明这是<strong>组内平均</strong>层面的对齐，故只能恢复边际量的稳健性</td>
+</tr>
+<tr>
+  <td>印刷页 392</td>
+  <td>「g 计算与 AIPW 不保证比未校正更有效」</td>
+  <td>本讲补直觉：灵活性降低误设风险，却引入估计噪声；两阶段策略是折中</td>
+</tr>
+<tr>
+  <td>印刷页 393</td>
+  <td>条件效应「解读取决于校正了哪些协变量」</td>
+  <td>本讲给出具体形态：两个「校正后 OR = 0.7」不可直接比较</td>
+</tr>
+<tr>
+  <td>印刷页 394</td>
+  <td>「条件原假设更强，因为前者蕴含后者」</td>
+  <td>本讲补实践后果：条件检验用于无条件推断偏保守，反向无效</td>
+</tr>
+<tr>
+  <td>印刷页 397</td>
+  <td>小样本校正因子公式的 $p_z$ 定义</td>
+  <td>原书明确「不含截距」；本讲照录，避免误用</td>
+</tr>
+<tr>
+  <td>印刷页 398</td>
+  <td>表 20.1 的 PSW 未给文献</td>
+  <td>原书表中该行无引用；本讲照录并注明</td>
+</tr>
+<tr>
+  <td>全章</td>
+  <td>本章无「伴发事件」相关术语出现（0 处）</td>
+  <td>与 17–19 章不同，本章不涉及 ICE 术语翻译问题</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 20.1　设计还是分析</div>
+<p>判断下列做法属于设计阶段还是分析阶段的协变量处理，并说明各自的代价。</p>
+<p>（1）按基线 ECOG 评分（0–1 vs ≥2）做分层区组随机化。</p>
+<p>（2）在 Cox 模型中加入年龄、性别、分期。</p>
+<p>（3）用最小化法平衡 5 个预后因素。</p>
+<p>（4）用 g 计算把预测值在全部患者的协变量上平均。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 设计阶段。代价：分配序列相关，方差估计必须考虑分层。</p>
+<p><strong>（2）</strong> 分析阶段。代价：模型假定；若做条件 HR，还需正确设定。</p>
+<p><strong>（3）</strong> 设计阶段。代价同（1），且最小化法的分配机制更复杂，方差估计更需谨慎。</p>
+<p><strong>（4）</strong> 分析阶段。代价：需要结局模型；但目标仍是无条件效应。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.2　对偶性</div>
+<p>某试验按「疾病分期（Ⅰ/Ⅱ/Ⅲ）」做分层置换区组随机化。</p>
+<p>（1）分析时再校正「疾病分期」，能带来多少效率增益？</p>
+<p>（2）那为什么还要校正它？</p>
+<p>（3）如果把「分期」换成分期内的「肿瘤大小（连续）」，结论会变吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 渐近上没有增益——分层已经消除了由该变量引起的方差（设计与分析的对偶性）。小样本中可能略有优势。</p>
+<p><strong>（2）</strong> 为了让<strong>方差估计量正确</strong>。分层随机化使分配序列相关；不校正（或不用正确的方差估计量）会导致置信区间过宽、Ⅰ 类错误率过低、效能下降（Kahan & Morris, 2012）。</p>
+<p><strong>（3）</strong> 会。分层用的是分期的<strong>分类版本</strong>，肿瘤大小在分期内部的变异没有被平衡掉；分析时纳入连续版本仍能进一步缩减方差。<strong>对偶性只对「分层时实际用的那个变量」成立。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.3　条件还是无条件</div>
+<p>某降压试验，$Y$ 为 12 周时相对基线的血压变化（mmHg，负值为改善），$X$ 为基线血压。</p>
+<p>（1）写出条件与无条件估计目标。</p>
+<p>（2）若汇总量是均数差，条件与无条件的数值关系如何？</p>
+<p>（3）若汇总量换成「血压达标（<140/90）的比值比」，关系还一样吗？</p>
+<p>（4）第（3）问对报告有什么要求？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 条件：$E(Y^1-Y^0\mid X=x)$；无条件：$E(Y^1-Y^0)=E(Y^1)-E(Y^0)$。</p>
+<p><strong>（2）</strong> 均数差<strong>可合并</strong>：若无交互，条件差恒定且等于无条件差；若有交互，无条件差是条件差在 $X$ 分布上的平均，仍落在条件差的范围之内。</p>
+<p><strong>（3）</strong> 不一样。OR <strong>不可合并</strong>：无条件 OR 可以不落在任何条件 OR 的范围内（第 16 讲图 16-A）。</p>
+<p><strong>（4）</strong> 必须说明报的是哪一个：若报条件 OR，写明以哪些协变量为条件；若报边际 OR，说明是从什么模型、用什么方法（g 计算／标准化）推出来的。<strong>不能把 logistic 回归的 $\hat\beta$ 直接称为「人群平均效应」。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.4　ANCOVA 误设仍一致</div>
+<p>某连续终点试验，真实关系是 $E[Y\mid Z,X]=\alpha+\beta Z+\gamma X^2$，但分析者拟合了 $E[Y\mid Z,X]=\alpha'+\beta'Z+\gamma'X$。</p>
+<p>（1）$\hat\beta'$ 还一致吗？估计的是什么？</p>
+<p>（2）效率会怎样？</p>
+<p>（3）如果真实关系里还有 $Z\times X^2$ 交互，结论变吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 一致。它收敛到未校正的均数差，即 $E(Y^1)-E(Y^0)$（Yang & Tsiatis, 2001）。直观地说：随机化保证 $Z\perp X$，所以线性投影里 $Z$ 的系数就等于 $\mathrm{Cov}(Z,Y)/\mathrm{Var}(Z)$。</p>
+<p><strong>（2）</strong> 效率下降——用 $X$ 而不是 $X^2$ 校正，只吸收了一部分本可解释的变异。估计仍无偏，但方差比正确模型大。</p>
+<p><strong>（3）</strong> 不变（对 $\hat\beta'$ 的一致性而言）。误设下它仍退化为未校正差。但<strong>若目标是条件效应</strong>，则完全失效——条件效应必须模型正确。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.5　g 计算在谁的分布上平均</div>
+<p>某试验 200 人，试验组 100 人、对照组 100 人。分析者用 logistic 模型拟合了 $P(Y=1\mid Z,X)$，然后：</p>
+<p>（1）在<strong>试验组</strong>的 $X$ 上平均预测值，得到 $\hat\theta_1^{(A)}$；</p>
+<p>（2）在<strong>全部 200 人</strong>的 $X$ 上平均，得到 $\hat\theta_1^{(B)}$。</p>
+<p>（1）随机化下两者在期望上相等吗？</p>
+<p>（2）哪个估计的是 $E(Y^1)$？</p>
+<p>（3）如果数据来自观察性研究（治疗非随机），两者还相等吗？哪个仍正确？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 相等（在期望上）。随机化保证 $Z\perp X$，两组协变量分布相同。</p>
+<p><strong>（2）</strong> 两者都估 $E(Y^1)$——在随机化下。但定义上 $E(Y^1)$ 是对<strong>目标人群</strong>的 $X$ 分布平均，所以（2）的写法（全部患者）才是 g 计算的定义形式。</p>
+<p><strong>（3）</strong> 不相等。观察性数据里治疗组与对照组的 $X$ 分布不同；（1）估的是「实际接受治疗那批人」的效应，（2）估的是「整个人群都接受治疗」的效应。<strong>只有（2）仍正确</strong>——这正是原书说「要对整个协变量分布边际化，而不仅是组内」的原因。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.6　预测无偏性</div>
+<p>某二元终点用 logistic 回归（规范链接）拟合，试验组 100 人。</p>
+<p>（1）预测无偏性要求什么等式成立？</p>
+<p>（2）为什么规范链接下它自动成立？</p>
+<p>（3）若改用恒等链接（线性概率模型），还成立吗？</p>
+<p>（4）不成立时该怎么办？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $\frac1{n_1}\sum_{i:Z_i=1}\hat\mu_1(X_i)=\frac1{n_1}\sum_{i:Z_i=1}Y_i$——组内预测均值等于组内观测均值。</p>
+<p><strong>（2）</strong> 规范链接下，极大似然的得分方程在含截距时恰好给出「残差和为零」，即 $\sum_{i:Z_i=1}(Y_i-\hat\mu_1(X_i))=0$。</p>
+<p><strong>（3）</strong> 不保证。恒等链接不是二项分布的规范链接，得分方程不再给出这个等式；而且恒等链接还可能给出超出 $[0,1]$ 的预测值。</p>
+<p><strong>（4）</strong> 用 AIPW：在 g 计算估计量上加一个校正项 $\{\frac1{n_z}\sum_{Z_i=z}Y_i-\frac1{n_z}\sum_{Z_i=z}\hat\mu_z(X_i)\}$，把组内平均重新对齐。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.7　AIPW 的校正项</div>
+<p>某 g 计算模型系统性高估了试验组的应答率：组内预测均值 0.70，观测均值 0.60。</p>
+<p>（1）校正项是多少？</p>
+<p>（2）AIPW 估计与纯 g 计算估计差多少？</p>
+<p>（3）如果模型是对的，校正项是多少？</p>
+<p>（4）这说明 AIPW 的稳健性来自哪里？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> $0.60-0.70=-0.10$。</p>
+<p><strong>（2）</strong> AIPW 比纯 g 计算低 0.10（在试验组那一项上）。</p>
+<p><strong>（3）</strong> 约等于 0（抽样误差内）。此时 AIPW 与 g 计算几乎相同。</p>
+<p><strong>（4）</strong> 来自「组内平均对齐」：无论结局模型错在哪，校正项都把组内平均拉回观测值；而倾向模型保证这个对齐的权重正确。<strong>两个模型只要有一个对，边际量就一致。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.8　非线性的方差</div>
+<p>某分析者对二元终点用 logistic g 计算，方差按「系数三明治 + Delta 方法」算。</p>
+<p>（1）漏掉了哪一类不确定性？</p>
+<p>（2）为什么线性情形下漏掉它没关系？</p>
+<p>（3）漏掉它会导致置信区间偏宽还是偏窄？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 求和所用的 $X_i$ 的抽样不确定性——$\hat\theta_z=\frac1n\sum_i\hat\mu_z(X_i)$ 中 $X_i$ 本身是随机的。</p>
+<p><strong>（2）</strong> 线性时 $g^{-1}$ 是恒等函数，$\frac1n\sum_i(\hat\alpha+\hat\beta z+\hat\gamma X_i)$ 对 $X_i$ 是线性的，$X_i$ 的变异已被 $\hat\gamma$ 的方差吸收；求和与函数可交换。</p>
+<p><strong>（3）</strong> 一般<strong>偏窄</strong>——漏掉一项方差来源。这正是原书强调「必须用正确的方差估计量」（Bannick 等, 2023；Ye 等, 2023b）的原因。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.9　缺失的两类</div>
+<p>某试验有 8% 的基线 eGFR 缺失、12% 的 12 周结局缺失。</p>
+<p>（1）两类缺失的处理原则有何不同？</p>
+<p>（2）对基线 eGFR 做单一填补，会损害估计的一致性吗？</p>
+<p>（3）对结局做单一填补（回归填补），会吗？</p>
+<p>（4）如果两者同时缺失，原书怎么说？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 协变量缺失可以用简单方法（单一填补、缺失指示变量），只要填补模型不依赖治疗与结局；结局缺失<strong>必须作出假定</strong>，且假定要与估计目标一致。</p>
+<p><strong>（2）</strong> 不会损害一致性（在无条件目标下），只可能损失效率——填补不准会让协变量的预后价值下降。</p>
+<p><strong>（3）</strong> 会。此时估计量的有效性<strong>依赖正确设定的结局模型</strong>；模型错了，估计就有偏。</p>
+<p><strong>（4）</strong> 均值填补与缺失指示变量可能不再妥当，因为 MAR 对这些被填补的协变量未必成立；最优方法仍是研究中的问题。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 20.10　条件原假设更强</div>
+<p>某试验的条件效应为：男性 $\tau=0$、女性 $\tau=0$，但两组人数不等、基线风险不同。</p>
+<p>（1）条件原假设成立吗？</p>
+<p>（2）无条件原假设呢？</p>
+<p>（3）反过来：男性 $\tau=+2$、女性 $\tau=-2$，人数相等。条件原假设成立吗？无条件呢？</p>
+<p>（4）从这两问能得出什么实践教训？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）</strong> 成立（对每个 $x$ 都有 $\tau(x)=0$）。</p>
+<p><strong>（2）</strong> 也成立（平均为零）。条件蕴含无条件。</p>
+<p><strong>（3）</strong> 条件原假设<strong>不成立</strong>（有非零的 $\tau(x)$）；无条件原假设<strong>成立</strong>（平均为 $(-2+2)/2=0$）。</p>
+<p><strong>（4）</strong> 无条件检验对「方向相反、相互抵消」的异质效应<strong>不敏感</strong>。若临床上关心的是「是否对某些人有效」，只做无条件检验会漏掉；若关心的是「总体是否有效」，条件检验过于严格。<strong>先想清楚问题，再选检验。</strong></p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协变量校正</td>
+  <td>covariate adjustment</td>
+  <td>本章主题</td>
+</tr>
+<tr>
+  <td>条件治疗效应</td>
+  <td>conditional treatment effect</td>
+  <td>$E(Y^z\mid X=x)$</td>
+</tr>
+<tr>
+  <td>无条件治疗效应</td>
+  <td>unconditional treatment effect</td>
+  <td>$E(Y^z)$；亦称边际效应</td>
+</tr>
+<tr>
+  <td>边际效应</td>
+  <td>marginal effect</td>
+  <td>与无条件同义</td>
+</tr>
+<tr>
+  <td>人群平均效应</td>
+  <td>population-average effect</td>
+  <td>与无条件同义</td>
+</tr>
+<tr>
+  <td>协变量自适应随机化</td>
+  <td>covariate-adaptive randomization</td>
+  <td>分层区组、最小化</td>
+</tr>
+<tr>
+  <td>分层置换区组随机化</td>
+  <td>stratified permuted block randomization</td>
+  <td>常用设计</td>
+</tr>
+<tr>
+  <td>最小化法</td>
+  <td>minimization</td>
+  <td>Taves 1974</td>
+</tr>
+<tr>
+  <td>设计与分析的对偶性</td>
+  <td>duality of design and analysis</td>
+  <td>分层 ≈ 完全校正</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>analysis of covariance (ANCOVA)</td>
+  <td>线性校正</td>
+</tr>
+<tr>
+  <td>异质协变量分析</td>
+  <td>analysis of heterogeneous covariance (ANHECOVA)</td>
+  <td>中心化交互模型</td>
+</tr>
+<tr>
+  <td>样本中心化</td>
+  <td>sample-centering</td>
+  <td>ANHECOVA 的关键步骤</td>
+</tr>
+<tr>
+  <td>g 计算</td>
+  <td>g-computation</td>
+  <td>亦称标准化</td>
+</tr>
+<tr>
+  <td>标准化</td>
+  <td>standardization</td>
+  <td>与 g 计算同义</td>
+</tr>
+<tr>
+  <td>倾向评分</td>
+  <td>propensity score</td>
+  <td>$e(X)=P(Z=1\mid X)$</td>
+</tr>
+<tr>
+  <td>逆概率加权</td>
+  <td>inverse probability weighting (IPW)</td>
+  <td>构造伪人群</td>
+</tr>
+<tr>
+  <td>增广逆概率加权</td>
+  <td>augmented IPW (AIPW)</td>
+  <td>g 计算 + 校正项</td>
+</tr>
+<tr>
+  <td>目标极大似然估计</td>
+  <td>targeted maximum likelihood estimation (TMLE)</td>
+  <td>机器学习友好的框架</td>
+</tr>
+<tr>
+  <td>交叉拟合</td>
+  <td>cross-fitting</td>
+  <td>放宽机器学习条件</td>
+</tr>
+<tr>
+  <td>预测无偏性</td>
+  <td>prediction unbiasedness</td>
+  <td>组内预测均值 = 组内观测均值</td>
+</tr>
+<tr>
+  <td>规范链接</td>
+  <td>canonical link</td>
+  <td>本章统一译名；译本亦作「正则链接」</td>
+</tr>
+<tr>
+  <td>不可合并性</td>
+  <td>non-collapsibility</td>
+  <td>OR、HR 不可合并</td>
+</tr>
+<tr>
+  <td>可合并</td>
+  <td>collapsible</td>
+  <td>均数差、RD、RR</td>
+</tr>
+<tr>
+  <td>稳健标准误</td>
+  <td>robust standard error</td>
+  <td>三明治估计</td>
+</tr>
+<tr>
+  <td>Huber–White 三明治</td>
+  <td>Huber–White sandwich</td>
+  <td>常用稳健方差</td>
+</tr>
+<tr>
+  <td>自助法</td>
+  <td>bootstrap</td>
+  <td>非参数方差估计</td>
+</tr>
+<tr>
+  <td>受限平均生存时间</td>
+  <td>restricted mean survival time (RMST)</td>
+  <td>可校正的汇总量</td>
+</tr>
+<tr>
+  <td>协变量校正 log-rank</td>
+  <td>covariate-adjusted log-rank</td>
+  <td>衍生结局 + ANHECOVA</td>
+</tr>
+<tr>
+  <td>衍生结局</td>
+  <td>derived outcome</td>
+  <td>线性化 log-rank 得到</td>
+</tr>
+<tr>
+  <td>信息自适应设计</td>
+  <td>information-adaptive design</td>
+  <td>信息监测</td>
+</tr>
+<tr>
+  <td>随机化检验</td>
+  <td>randomization test</td>
+  <td>精确推断</td>
+</tr>
+<tr>
+  <td>Fisher 尖锐原假设</td>
+  <td>Fisher's sharp null</td>
+  <td>对任何人都无效应</td>
+</tr>
+<tr>
+  <td>缺失指示变量</td>
+  <td>missingness indicator</td>
+  <td>简单处理协变量缺失</td>
+</tr>
+<tr>
+  <td>回归填补</td>
+  <td>regression imputation</td>
+  <td>单一填补的一种</td>
+</tr>
+<tr>
+  <td>Rubin 法则</td>
+  <td>Rubin's rules</td>
+  <td>合并多重填补</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>以为「校正 = 改变估计目标」。</strong> 错在：校正属于估计方法；目标由五要素决定。正确做法：先写估计目标，再选校正方式。</li>
+<li><strong>以为「无条件效应 = 不校正」。</strong> 错在：无条件效应可以（且常常应该）校正，只要在正确的分布上平均。正确做法：区分「是否校正」与「估什么」。</li>
+<li><strong>以为分层随机化后校正分层因素没用。</strong> 错在：效率上确实几乎没用，但<strong>方差估计</strong>需要它。正确做法：仍校正，或用正确的方差估计量。</li>
+<li><strong>以为连续变量分层后就没得校正了。</strong> 错在：分层用的是分类版本，连续版本仍有信息。正确做法：分析时纳入连续版本。</li>
+<li><strong>以为 ANCOVA 必须模型正确才一致。</strong> 错在：线性 ANCOVA 误设下仍一致（退化为未校正差）。正确做法：区分「一致」与「有效」。</li>
+<li><strong>以为 ANCOVA2 的 $\hat\beta$ 还是边际效应。</strong> 错在：未中心化时交互项污染了它。正确做法：用 ANHECOVA（样本中心化）。</li>
+<li><strong>以为 g 计算在组内平均。</strong> 错在：要在<strong>全部患者</strong>的 $X$ 上平均。正确做法：检查求和的 $i$ 是否跑遍全样本。</li>
+<li><strong>以为 g 计算总要模型正确。</strong> 错在：满足预测无偏性时对误设稳健。正确做法：用规范链接，或改用 AIPW。</li>
+<li><strong>以为 AIPW 的校正项是逐个体修正。</strong> 错在：它是<strong>组内平均</strong>的对齐。正确做法：理解它恢复的是边际量的稳健性。</li>
+<li><strong>用「系数三明治 + Delta」算非线性 g 计算的方差。</strong> 错在：漏掉 $X_i$ 的抽样不确定性。正确做法：用专为 g 计算设计的方差估计量。</li>
+<li><strong>以为机器学习一定提高效率。</strong> 错在：灵活性引入估计噪声，效率增益不再有保证。正确做法：用交叉拟合或两阶段策略。</li>
+<li><strong>把 logistic 的 $\hat\beta$ 当边际 OR。</strong> 错在：OR 不可合并。正确做法：明确报条件还是边际，并用 g 计算推边际。</li>
+<li><strong>以为条件与无条件的检验效能总是一样。</strong> 错在：只在规范链接、无交互的 GLM 下成立。正确做法：按具体模型判断。</li>
+<li><strong>以为「条件原假设更强」只是理论细节。</strong> 错在：它决定检验的保守性方向。正确做法：条件检验用于无条件推断偏保守，反向无效。</li>
+<li><strong>以为协变量缺失和结局缺失可以同样处理。</strong> 错在：前者只损失效率，后者影响一致性。正确做法：分开处理，结局缺失必须声明假定。</li>
+<li><strong>以为多臂试验只取两臂就行。</strong> 错在：校正时会浪费其他臂的协变量信息。正确做法：用全部臂的数据。</li>
+<li><strong>以为小样本校正因子能保证表现。</strong> 错在：原书明确「不能保证」。正确做法：优先考虑随机化检验或有保证的方法。</li>
+<li><strong>以为置换检验的「精确」适用于任何原假设。</strong> 错在：它精确针对的是更强的原假设（分布不变、尖锐原假设）。正确做法：先确认你要检验的是哪个。</li>
+<li><strong>忽略收敛性。</strong> 错在：不收敛的程序给不出可信结果。正确做法：用规范链接、控制协变量数、预先检查。</li>
+<li><strong>按包名选软件。</strong> 错在：应接方法与终点选。正确做法：先定方法，再查表 20.1 的支持范围。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明设计阶段与分析阶段处理协变量的区别与代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释协变量自适应随机化为什么使分配序列相关。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述设计与分析的对偶性，并说明「没收益仍要校正」的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分条件估计目标与无条件估计目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明无条件估计目标对哪个分布求平均。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 ANCOVA 在误设下为什么仍一致。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 ANCOVA2 与 ANHECOVA 的区别，以及中心化的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 g 计算估计量并说明求和的 $i$ 跑遍谁。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出预测无偏性条件并说明它何时成立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 AIPW 的校正项并解释它在修什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 IPW 与 ANHECOVA 的渐近等价条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明非线性 g 计算为什么不能用「三明治 + Delta」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明不可合并性对 OR/HR 报告的要求。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 TTE 下「校正检验」与「校正估计」是两条路。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明协变量缺失与结局缺失的处理原则为何不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明多臂试验为什么建议用全部数据。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述样本量计算的两种立场及各自风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明信息自适应设计如何让试验变短。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出小样本校正因子并说明 $p_z$ 不含截距。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明随机化检验的「精确」代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出不收敛的两个主因与规避办法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能按方法（而非包名）从表 20.1 选工具。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能给出「先定目标、再选方法」的六步决策顺序。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="21-integrated-evidence.html">第 21 章　整合证据规划</a> —— 前二十讲都在单个试验内部。下一讲要把估计目标放到<strong>跨试验、跨数据源</strong>的尺度上：当你要把多个证据合并时，「每个证据各自估的是什么」决定了它们能不能合并。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="19-principal-stratification.html"><span>上一章</span>19 · 主要分层</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="21-integrated-evidence.html"><span>下一章</span>21 · 整合证据</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1008 @@
+{
+  "prepared_on": "2026-10-18",
+  "chapters": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "status": "material_ready",
+  "reading": "完整中文正文；英文与PDF关键选页；未声称完整英文或PDF逐页核验",
+  "lesson_counts": {
+    "16": {
+      "original_figures": 3,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 18898
+    },
+    "17": {
+      "original_figures": 3,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 12707
+    },
+    "18": {
+      "original_figures": 4,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 14986
+    },
+    "19": {
+      "original_figures": 2,
+      "interactive_labs": 2,
+      "answered_exercises": 3,
+      "main_text_characters": 10147
+    },
+    "20": {
+      "original_figures": 5,
+      "interactive_labs": 3,
+      "answered_exercises": 3,
+      "main_text_characters": 20083
+    }
+  },
+  "r": {
+    "runtime": "R 4.6.0",
+    "exit_codes": {
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0
+    },
+    "output": "code/run-16-20.txt"
+  },
+  "browser": {
+    "pages": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "math": 16,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "precision-power",
+            "组1 63人，组2 63人，总N=126；近似双侧效能=80.1302%；相对等量信息代价=1.0000。"
+          ],
+          [
+            "event-calendar",
+            "入组N=180，期望事件=70.973881（对照44.634、新治疗26.340）；90%效能对数近似目标D=88。青对照、蓝新治疗。"
+          ]
+        ],
+        "chapter": 16
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "math": 4,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "allocation-path",
+            "A=24、B=16，差=8；下一次A条件概率=50.0000%。随机种子固定，仅教学。"
+          ],
+          [
+            "shared-control",
+            "优化：对照146.410，各治疗84.530；等量每组100.000；每比较方差（σ²=1）：等量0.020000、优化0.018660。"
+          ]
+        ],
+        "chapter": 17
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "math": 7,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "alpha-spend",
+            "t=0.50：OF型累计α=0.00557460；Pocock型累计α=0.03100573。青OF、蓝Pocock；不是当次p界。"
+          ],
+          [
+            "conditional-power",
+            "原计划CP=63.662866%；当前趋势CP=22.009910%；未来零CP=3.820902%。青原计划、蓝当前、橙零。"
+          ]
+        ],
+        "chapter": 18
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "math": 2,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "evaluability",
+            "全体28/100=28.0%；删除后28/70=40.0000%。应答数没有变化。"
+          ],
+          [
+            "missing-risk",
+            "A风险=48.0000%；B风险=40.0000%；RD(A−B)=0.08000000。全部可能情景范围−0.06至0.24。"
+          ]
+        ],
+        "chapter": 19
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "math": 14,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 3,
+        "checks": 3,
+        "defaults": [
+          [
+            "pk-model",
+            "无限中心药量AUC=100.000000；外周AUC=100.000000；中心0–80峰高≈4.85963。青中心、蓝外周。"
+          ],
+          [
+            "effect-scale",
+            "新治疗风险=10.0000%；绝对降低=10.0000%；相对降低=50.00%；OR=0.44444444；NNT=10.0000（向上整数10）。"
+          ],
+          [
+            "support-curve",
+            "logHR支持区间[-0.00786680, 0.80786680]；HR尺度[0.992164, 2.243118]。青相对似然、蓝1/R。"
+          ]
+        ],
+        "chapter": 20
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "math": 16,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "precision-power",
+            "组1 63人，组2 63人，总N=126；近似双侧效能=80.1302%；相对等量信息代价=1.0000。"
+          ],
+          [
+            "event-calendar",
+            "入组N=180，期望事件=70.973881（对照44.634、新治疗26.340）；90%效能对数近似目标D=88。青对照、蓝新治疗。"
+          ]
+        ],
+        "chapter": 16
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "math": 4,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "allocation-path",
+            "A=24、B=16，差=8；下一次A条件概率=50.0000%。随机种子固定，仅教学。"
+          ],
+          [
+            "shared-control",
+            "优化：对照146.410，各治疗84.530；等量每组100.000；每比较方差（σ²=1）：等量0.020000、优化0.018660。"
+          ]
+        ],
+        "chapter": 17
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "math": 7,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "alpha-spend",
+            "t=0.50：OF型累计α=0.00557460；Pocock型累计α=0.03100573。青OF、蓝Pocock；不是当次p界。"
+          ],
+          [
+            "conditional-power",
+            "原计划CP=63.662866%；当前趋势CP=22.009910%；未来零CP=3.820902%。青原计划、蓝当前、橙零。"
+          ]
+        ],
+        "chapter": 18
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "math": 2,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "evaluability",
+            "全体28/100=28.0%；删除后28/70=40.0000%。应答数没有变化。"
+          ],
+          [
+            "missing-risk",
+            "A风险=48.0000%；B风险=40.0000%；RD(A−B)=0.08000000。全部可能情景范围−0.06至0.24。"
+          ]
+        ],
+        "chapter": 19
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "math": 14,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 3,
+        "checks": 3,
+        "defaults": [
+          [
+            "pk-model",
+            "无限中心药量AUC=100.000000；外周AUC=100.000000；中心0–80峰高≈4.85963。青中心、蓝外周。"
+          ],
+          [
+            "effect-scale",
+            "新治疗风险=10.0000%；绝对降低=10.0000%；相对降低=50.00%；OR=0.44444444；NNT=10.0000（向上整数10）。"
+          ],
+          [
+            "support-curve",
+            "logHR支持区间[-0.00786680, 0.80786680]；HR尺度[0.992164, 2.243118]。青相对似然、蓝1/R。"
+          ]
+        ],
+        "chapter": 20
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "math": 16,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "precision-power",
+            "组1 63人，组2 63人，总N=126；近似双侧效能=80.1302%；相对等量信息代价=1.0000。"
+          ],
+          [
+            "event-calendar",
+            "入组N=180，期望事件=70.973881（对照44.634、新治疗26.340）；90%效能对数近似目标D=88。青对照、蓝新治疗。"
+          ]
+        ],
+        "chapter": 16
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "math": 4,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "allocation-path",
+            "A=24、B=16，差=8；下一次A条件概率=50.0000%。随机种子固定，仅教学。"
+          ],
+          [
+            "shared-control",
+            "优化：对照146.410，各治疗84.530；等量每组100.000；每比较方差（σ²=1）：等量0.020000、优化0.018660。"
+          ]
+        ],
+        "chapter": 17
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "math": 7,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "alpha-spend",
+            "t=0.50：OF型累计α=0.00557460；Pocock型累计α=0.03100573。青OF、蓝Pocock；不是当次p界。"
+          ],
+          [
+            "conditional-power",
+            "原计划CP=63.662866%；当前趋势CP=22.009910%；未来零CP=3.820902%。青原计划、蓝当前、橙零。"
+          ]
+        ],
+        "chapter": 18
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "math": 2,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 2,
+        "checks": 3,
+        "defaults": [
+          [
+            "evaluability",
+            "全体28/100=28.0%；删除后28/70=40.0000%。应答数没有变化。"
+          ],
+          [
+            "missing-risk",
+            "A风险=48.0000%；B风险=40.0000%；RD(A−B)=0.08000000。全部可能情景范围−0.06至0.24。"
+          ]
+        ],
+        "chapter": 19
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "math": 14,
+        "mathErrors": [],
+        "badImages": 0,
+        "nav": 20,
+        "labs": 3,
+        "checks": 3,
+        "defaults": [
+          [
+            "pk-model",
+            "无限中心药量AUC=100.000000；外周AUC=100.000000；中心0–80峰高≈4.85963。青中心、蓝外周。"
+          ],
+          [
+            "effect-scale",
+            "新治疗风险=10.0000%；绝对降低=10.0000%；相对降低=50.00%；OR=0.44444444；NNT=10.0000（向上整数10）。"
+          ],
+          [
+            "support-curve",
+            "logHR支持区间[-0.00786680, 0.80786680]；HR尺度[0.992164, 2.243118]。青相对似然、蓝1/R。"
+          ]
+        ],
+        "chapter": 20
+      }
+    ],
+    "numeric": [
+      {
+        "key": "n16",
+        "difference": 0
+      },
+      {
+        "key": "power16",
+        "difference": 0
+      },
+      {
+        "key": "events16",
+        "difference": 1.4210854715202004e-14
+      },
+      {
+        "key": "control17",
+        "difference": 4.831690603168681e-13
+      },
+      {
+        "key": "variance17",
+        "difference": 1.3877787807814457e-17
+      },
+      {
+        "key": "of18",
+        "difference": 1.249000902703301e-16
+      },
+      {
+        "key": "pocock18",
+        "difference": 2.42861286636753e-17
+      },
+      {
+        "key": "cp18",
+        "difference": 3.3306690738754696e-16
+      },
+      {
+        "key": "evaluable19",
+        "difference": 0
+      },
+      {
+        "key": "rd19",
+        "difference": 1.3877787807814457e-17
+      },
+      {
+        "key": "auc20",
+        "difference": 2.0367991737657576e-09
+      },
+      {
+        "key": "or20",
+        "difference": 4.996003610813204e-16
+      },
+      {
+        "key": "nnt20",
+        "difference": 0
+      },
+      {
+        "key": "supportlo20",
+        "difference": 1.734723475976807e-18
+      },
+      {
+        "key": "pk10",
+        "difference": 8.118838934478845e-12
+      },
+      {
+        "key": "pk20",
+        "difference": 6.928679852080677e-12
+      },
+      {
+        "key": "pk80",
+        "difference": 4.996003610813204e-16
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "passed": true
+  },
+  "navigation": {
+    "pages": [
+      {
+        "width": 1440,
+        "file": "course/index.html",
+        "title": "第一至二十章逐章精读课｜临床试验方法学",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "file": "course/sources-16-20.html",
+        "title": "第16–20章来源与核验",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "file": "README.html",
+        "title": "本书逐章精读课程",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "file": "课程设计.html",
+        "title": "本书逐章精读课程组织约定",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "file": "../index.html",
+        "title": "生物统计学习书房",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "file": "../学习计划.html",
+        "title": "生物统计书库学习计划",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "file": "course/index.html",
+        "title": "第一至二十章逐章精读课｜临床试验方法学",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "file": "course/sources-16-20.html",
+        "title": "第16–20章来源与核验",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "file": "README.html",
+        "title": "本书逐章精读课程",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "file": "课程设计.html",
+        "title": "本书逐章精读课程组织约定",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "file": "../index.html",
+        "title": "生物统计学习书房",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "file": "../学习计划.html",
+        "title": "生物统计书库学习计划",
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "file": "course/index.html",
+        "title": "第一至二十章逐章精读课｜临床试验方法学",
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "file": "course/sources-16-20.html",
+        "title": "第16–20章来源与核验",
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "file": "README.html",
+        "title": "本书逐章精读课程",
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "file": "课程设计.html",
+        "title": "本书逐章精读课程组织约定",
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "file": "../index.html",
+        "title": "生物统计学习书房",
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "file": "../学习计划.html",
+        "title": "生物统计书库学习计划",
+        "overflow": false
+      }
+    ],
+    "print": [
+      {
+        "width": 1440,
+        "chapter": 16,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 1440,
+        "chapter": 18,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 1440,
+        "chapter": 19,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 1440,
+        "chapter": 20,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "chapter": 16,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "chapter": 18,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "chapter": 19,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 390,
+        "chapter": 20,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 320,
+        "chapter": 16,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 320,
+        "chapter": 18,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 320,
+        "chapter": 19,
+        "expanded": true,
+        "restored": true
+      },
+      {
+        "width": 320,
+        "chapter": 20,
+        "expanded": true,
+        "restored": true
+      }
+    ],
+    "math": [
+      {
+        "width": 1440,
+        "chapter": 1,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "chapter": 9,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "chapter": 15,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "chapter": 16,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "chapter": 18,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "chapter": 19,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "chapter": 20,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "chapter": 1,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "chapter": 9,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "chapter": 15,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "chapter": 16,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "chapter": 18,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "chapter": 19,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "chapter": 20,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "chapter": 1,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "chapter": 9,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "chapter": 15,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "chapter": 16,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "chapter": 18,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "chapter": 19,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "chapter": 20,
+        "nav": 20,
+        "errors": 0,
+        "raw": 0,
+        "overflow": false
+      }
+    ],
+    "passed": true
+  },
+  "static": {
+    "passed": true,
+    "issues": [],
+    "preservation": {
+      "protected_checked": 42611,
+      "old_course_restorable": [
+        [
+          1,
+          true
+        ],
+        [
+          10,
+          true
+        ],
+        [
+          6,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          11,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          4,
+          true
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          13,
+          true
+        ],
+        [
+          5,
+          true
+        ],
+        [
+          9,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          14,
+          true
+        ],
+        [
+          15,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ],
+      "protected_changed": [],
+      "other_tutorial_changes": [
+        "tutorial/clinical-trials-methodologic/课程设计.md",
+        "tutorial/clinical-trials-methodologic/README.html",
+        "tutorial/clinical-trials-methodologic/README.md",
+        "tutorial/clinical-trials-methodologic/课程设计.html",
+        "tutorial/clinical-trials-methodologic/chapters.json",
+        "tutorial/clinical-trials-methodologic/progress.json",
+        "tutorial/clinical-trials-methodologic/course/index.html"
+      ]
+    },
+    "figures": [
+      {
+        "chapter": 16,
+        "file": "page_449_image_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 16,
+        "file": "page_465_image_6.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 16,
+        "file": "page_482_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 17,
+        "file": "page_514_table_3.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 17,
+        "file": "page_520_table_3.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 17,
+        "file": "page_524_chart_3.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 18,
+        "file": "page_542_image_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 18,
+        "file": "page_565_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 18,
+        "file": "page_576_chart_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 18,
+        "file": "page_580_chart_4.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 19,
+        "file": "page_589_table_3.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 19,
+        "file": "page_595_table_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 20,
+        "file": "page_606_image_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 20,
+        "file": "page_608_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 20,
+        "file": "page_615_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 20,
+        "file": "page_627_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 20,
+        "file": "page_637_chart_0.jpg",
+        "source_identical": true
+      }
+    ]
+  },
+  "visual_checks": [
+    "PDF文件页序450、513、576、637渲染",
+    "17张原图联系表核对",
+    "1440宽第16章正文与公式",
+    "390宽第20章PK图与控件"
+  ],
+  "limits": [
+    "未独立复现原始FAP/CAP及书后全部病例数据",
+    "教学交互不是临床方案设计系统",
+    "外部资料链接需联网，课程本身无HTTP请求",
+    "未测试实际实体打印机，仅检验打印展开与恢复"
+  ],
+  "preserved": "原书及pdf-pipeline内42611个基线文件哈希一致；第1–15章除导航及第15章衔接文字外可还原原哈希；旧讲义和笔记机制保留",
+  "artifact_sha256": {
+    "chapter-16.html": "a953d8bc6c530e4caeb30669a0e59fb3024ec5cf9387248bdbbd7ed561837bfe",
+    "chapter-17.html": "282e7fbef677fb9e39fc7e40f5aa47bbf92015993fb08aac01792485d8648f98",
+    "chapter-18.html": "20425024ee14ceb22ccd62a815f8077decc71b6d8cc425dc88d6db98b97828e8",
+    "chapter-19.html": "75663083ef0da0257760092642b676c0244e9b5c53c264dfc4d2b284e78c1dbe",
+    "chapter-20.html": "5ef2f49555046a2d7c795255897d8627042b50e274c633f936b86e6b2f16a211",
+    "assets/learning-16-20.js": "0a627ac2fb494dfb58f08de0eee1a390a3212cd9b3a67aa8d771ad6057c6ff54",
+    "code/chapter-16-course.R": "522826e43e0a316087b37b19c26a4cb0f5ea3188272fc248e8178301765ed03d",
+    "code/chapter-17-course.R": "501d14b047cf2bb09c807ccb65e1fe53ec325716d2b0cdc7ea23e5fcf258f8c9",
+    "code/chapter-18-course.R": "df098793a6c36b4a9bcd5f80beaa0883644a92d5bc2ffd5d3b25700de62e0980",
+    "code/chapter-19-course.R": "b5f9863bad63ea93f5399a9bae8a86f87e535274c2260be18babbca9d9cd2e20",
+    "code/chapter-20-course.R": "611f3cc14ba1d4967706d8237d8f25d4adc83841aaccc51660271556bed8ffaa"
+  }
+}

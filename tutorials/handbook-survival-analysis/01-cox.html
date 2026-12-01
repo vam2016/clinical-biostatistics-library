@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　Cox 回归模型 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">I · 右删失数据的回归模型 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-基本统计概念">1.1 基本统计概念</a><a class="toc-l3" href="#1-1-1-生存时间与删失时间-先问-实际知道了什么">1.1.1 生存时间与删失时间：先问「实际知道了什么」</a><a class="toc-l3" href="#1-1-2-风险集与-kaplan-meier-为什么删失不让曲线下降">1.1.2 风险集与 Kaplan–Meier：为什么删失不让曲线下降</a><a class="toc-l3" href="#1-1-3-风险率-累积风险与生存-三个量不要混淆">1.1.3 风险率、累积风险与生存：三个量不要混淆</a><a class="toc-l2" href="#1-2-比例风险模型-相对效应必须和基线一起理解">1.2 比例风险模型：相对效应必须和基线一起理解</a><a class="toc-l3" href="#模型结构与-hr">模型结构与 HR</a><a class="toc-l3" href="#为什么没有截距-中心化为什么会改变基线">为什么没有截距；中心化为什么会改变基线</a><a class="toc-l3" href="#从风险率推到生存曲线">从风险率推到生存曲线</a><a class="toc-l3" href="#平均个体-不是-总体平均生存">「平均个体」不是「总体平均生存」</a><a class="toc-l2" href="#1-3-cox-模型的拟合">1.3 Cox 模型的拟合</a><a class="toc-l3" href="#从个体似然到基线风险增量">从个体似然到基线风险增量</a><a class="toc-l3" href="#条件概率为什么能消去基线">条件概率为什么能消去基线</a><a class="toc-l3" href="#并列事件-breslow-不等于精确离散时间似然">并列事件：Breslow 不等于精确离散时间似然</a><a class="toc-l3" href="#得分-信息矩阵与置信区间">得分、信息矩阵与置信区间</a><a class="toc-l3" href="#绝对生存预测与它的不确定性">绝对生存预测与它的不确定性</a><a class="toc-l2" href="#1-4-原书案例-nki-乳腺癌数据">1.4 原书案例：NKI 乳腺癌数据</a><a class="toc-l3" href="#先还原问题与信息量">先还原问题与信息量</a><a class="toc-l3" href="#表-1-1-系数先看单位-再看调整口径">表 1.1：系数先看单位，再看调整口径</a><a class="toc-l3" href="#原图-1-3-一条-hr-不等于一条生存曲线">原图 1.3：一条 HR 不等于一条生存曲线</a><a class="toc-l2" href="#1-5-鞅残差与模型拟合">1.5 鞅残差与模型拟合</a><a class="toc-l3" href="#从-实际减期望-理解计数过程">从「实际减期望」理解计数过程</a><a class="toc-l3" href="#分开检查函数形式-ph-和影响点">分开检查函数形式、PH 和影响点</a><a class="toc-l2" href="#1-6-扩展数据结构">1.6 扩展数据结构</a><a class="toc-l3" href="#1-6-1-延迟进入与左截断-没有观察到的早期时间不能加入分母">1.6.1 延迟进入与左截断：没有观察到的早期时间不能加入分母</a><a class="toc-l3" href="#1-6-2-时变协变量-把-当时知道的值-放到当时">1.6.2 时变协变量：把「当时知道的值」放到当时</a><a class="toc-l3" href="#1-6-3-时间尺度续例-年龄与诊断后时间回答不同问题">1.6.3 时间尺度续例：年龄与诊断后时间回答不同问题</a><a class="toc-l2" href="#1-7-超越比例风险假设">1.7 超越比例风险假设</a><a class="toc-l3" href="#1-7-1-分层-cox-让基线按组变化">1.7.1 分层 Cox：让基线按组变化</a><a class="toc-l3" href="#1-7-2-时变系数与-schoenfeld-残差">1.7.2 时变系数与 Schoenfeld 残差</a><a class="toc-l3" href="#用基函数把时变效应变成可估计模型">用基函数把时变效应变成可估计模型</a><a class="toc-l3" href="#1-7-3-nki-续例-看效应曲线-别只看一次检验">1.7.3 NKI 续例：看效应曲线，别只看一次检验</a><a class="toc-l3" href="#1-7-4-共同衰减与降秩-减少参数需要可检验的限制">1.7.4 共同衰减与降秩：减少参数需要可检验的限制</a><a class="toc-l2" href="#完整案例与-r-实操">完整案例与 R 实操</a><a class="toc-l3" href="#案例-a-把手算-部分似然与绝对预测连起来">案例 A：把手算、部分似然与绝对预测连起来</a><a class="toc-l3" href="#案例-b-320-人教学数据的一次完整分析">案例 B：320 人教学数据的一次完整分析</a><a class="toc-l3" href="#建议采用的报告写法">建议采用的报告写法</a><a class="toc-l2" href="#递进练习-先作答-再展开解释">递进练习：先作答，再展开解释</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点-错在哪里-应该怎样改">易错点：错在哪里，应该怎样改</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#对照阅读与下一章">对照阅读与下一章</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">I · 右删失数据的回归模型</div>
+      <h1>第 1 章　Cox 回归模型</h1>
+      <p class="subtitle">从删失与风险集出发，推导部分似然，走向绝对风险预测与模型诊断。</p>
+    </div>
+
+    <div class="source-note">原书：Hans C. van Houwelingen 与 Theo Stijnen，Chapter 1, “Cox Regression Model”，印刷第 5–25 页；本地 PDF 第 20–41 个文件页（末页为空白）。本讲依原书 1.1–1.7 顺序展开。标为「教学补充」的推导、反例和教学数据用于搭桥，原书案例另行注明。</div>
+
+<h2 id="学习目标">学习目标</h2>
+<p>学完本讲，应能独立做到：</p>
+<ol>
+<li>从研究问题定义事件、时间零点、观察时间、删失与风险集。</li>
+<li>说明独立删失的条件含义，辨别「删失比例低」为什么不能证明假设成立。</li>
+<li>手算 KM、生存标准误与 Nelson–Aalen 累积风险，解释其有限样本差别。</li>
+<li>从条件发生概率解释风险率，区分风险率、累积风险和发生概率。</li>
+<li>推导 PH 模型的生存曲线，解释 HR、中心化和总体标准化。</li>
+<li>从完整似然走到 Breslow 估计与部分似然，说明删失个体如何贡献信息。</li>
+<li>写出得分与信息矩阵，说明事件数、风险集内变异和不确定性的关系。</li>
+<li>正确阅读 NKI 案例的多因素结果，并把相对效应与绝对预测分开。</li>
+<li>区分鞅残差、Schoenfeld 残差和影响诊断各自回答的问题。</li>
+<li>处理延迟进入、时变协变量及不同时间尺度，避免使用未来信息。</li>
+<li>比较分层 Cox 与时变系数模型，认识非 PH 下单一 HR 的局限。</li>
+<li>用 R 完成从数据检查、估计、预测到诊断的可复核分析，并准确报告其边界。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>需要熟悉条件概率、对数求导、积分、回归系数和标准误。似然可理解为「在某个参数下观察到当前数据的相对支持度」；得分是一阶导数，信息矩阵是负二阶导数，描述峰顶的曲率。矩阵转置用 $^\top$，$I_p^{-1}$ 表示信息矩阵的逆，不是每个元素逐一取倒数。</p>
+<p><strong>记号桥梁</strong>：原书以 $T_{\rm surv}$ 表示真实事件时间，$T=\min(T_{\rm surv},T_{\rm cens})$ 表示观察时间。本讲统一写作 $T^*$、$C$、$U=\min(T^*,C)$、$\delta=I(T^*\le C)$。连续时间下二者完全相等的概率为零；记录取整出现并列时，应规定事件与删失在同一时刻的处理顺序。</p>
+<p><div class="unit-guide">
+<a href="#1-1-基本统计概念"><strong>单元 A · 观测与目标量</strong><small>1.1–1.2：删失、KM、风险率与 PH</small></a>
+<a href="#1-3-cox-模型的拟合"><strong>单元 B · 估计与检查</strong><small>1.3–1.5：似然、案例、残差</small></a>
+<a href="#1-6-扩展数据结构"><strong>单元 C · 数据与模型扩展</strong><small>1.6–1.7：进入时间、时变信息与非 PH</small></a>
+</div>
+</p>
+<h2 id="1-1-基本统计概念">1.1 基本统计概念</h2>
+<h3 id="1-1-1-生存时间与删失时间-先问-实际知道了什么">1.1.1 生存时间与删失时间：先问「实际知道了什么」</h3>
+<p>研究终点可以是死亡、复发、设备失效或首次某事件。开始计算前先规定三个东西：事件的定义；统一的时间零点；什么机制使观察停止。以诊断日为零点和以随机化日为零点回答的问题不同。总生存与无复发生存也不能仅靠改一个变量名互换。</p>
+<p>每个人的观测记录是 $(U_i,\delta_i,X_i)$。若 $U_i=5,\delta_i=1$，知道事件在第 5 年发生；若 $U_i=5,\delta_i=0$，只知道事件时间超过第 5 年。后者对 0–5 年的风险过程提供了信息，对其真实事件时间没有完整观测。把删失当作未发生事件的永久结局，或直接删掉这类人，都会改变问题。</p>
+<p>原书定义两个生存型函数：</p>
+<div class="formula">$$
+S(t)=P(T^*&gt;t),\qquad G(t)=P(C&gt;t).
+$$</div>
+<p>$S$ 描述事件分布，$G$ 描述潜在观察终止时间的分布。$1-S(t)$ 才是截至 $t$ 的事件发生概率。在单一事件模型下，二者互补；到了竞争风险章节，某一种原因的发生概率不能再简单写作一条原因别生存曲线的补。</p>
+<p><strong>独立删失条件</strong>：基础 KM 通常要求在所分析的总体或组内，事件时间与删失时间独立；回归可放宽为 $T^*\perp C\mid X$。更一般的计数过程表述要求，给定已观察历史以后，退出观察不额外改变事件强度。在关注的时间范围还需要足够的随访支持，即相关协变量层内仍有可能观察到该时刻。</p>
+<p><strong>教学补充：条件独立不等于「所有人同样容易失访」。</strong> 假设年龄大的人事件和失访都更多，但给定年龄后两过程独立。正确纳入年龄的回归可能有依据；直接忽略年龄的总体 KM 却不自动得到同样的保证。若病情突然恶化导致失访，而病情并未被充分记录，调整已有基线变量可能仍不够。</p>
+<p>行政性截止常比病情驱动退出更容易辩护，但「行政删失」只是机制名称。不同入组年代若同时影响随访长度和治疗效果，仍需考虑年代、时间尺度和目标总体。仅从观察到的 $(U,\delta)$ 通常不能检验并证明潜在 $T^*$ 与 $C$ 独立，必须结合设计与退出原因判断。</p>
+<p><strong>随访如何描述？</strong> 原书强调同时看 $S$ 和 $G$。反向 KM 把删失作为事件、真实事件作为对观察终止时间的删失，用于估计 $G$。它和「只在存活者中算随访中位数」不同。若记录有并列，反向分析的顺序规则需保持一致。下面小例子没有同时发生的事件与删失，因而不受这一细节影响。</p>
+<h3 id="1-1-2-风险集与-kaplan-meier-为什么删失不让曲线下降">1.1.2 风险集与 Kaplan–Meier：为什么删失不让曲线下降</h3>
+<p>先考虑从零开始观察、每人最多一次事件的数据：</p>
+<div class="formula">$$
+Y_i(t)=I(U_i\ge t),\quad N_i(t)=I(U_i\le t,\delta_i=1),\quad
+R(t)=\{i:Y_i(t)=1\}.
+$$</div>
+<p>$Y_i(t)$ 表示在 $t$ 前一刻仍存活且仍在观察。$\bar Y(t)=\sum_iY_i(t)$ 是风险人数；$\Delta\bar N(t)=\sum_i\Delta N_i(t)$ 是该时刻事件数。若第 $j$ 个不同事件时刻为 $t_j$，写 $n_j=\bar Y(t_j)$、$d_j=\Delta\bar N(t_j)$。当时发生事件的人仍在这一次比较的分母中。</p>
+<p>条件生存比例估计为 $1-d_j/n_j$。活过多个时点需要连续活过每个条件区间，因此：</p>
+<div class="formula">$$
+\widehat S_{KM}(t)=\prod_{t_j\le t}\left(1-\frac{d_j}{n_j}\right).
+$$</div>
+<p>删失时没有已观察事件，曲线不跳；但此人此后退出风险集，改变后续跳跃的分母。这个逻辑也说明：删失个体不是「没有信息」，而是只对尚在观察的时段贡献信息。</p>
+<p><strong>8 人教学构造数据</strong>：时间单位为年，$x$ 为二元协变量。它用于手算与计算核对，不是 NKI 数据，也不足以支持实质医学推断。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>个体</th>
+  <th style="text-align:right">时间 $U$</th>
+  <th style="text-align:right">事件 $\delta$</th>
+  <th style="text-align:right">$x$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>B</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>C</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>D</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>E</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>F</td>
+  <td style="text-align:right">7</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>G</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>H</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>事件时刻</th>
+  <th style="text-align:right">风险集人数 $n_j$</th>
+  <th style="text-align:right">$d_j$</th>
+  <th style="text-align:right">条件生存比例</th>
+  <th style="text-align:right">累计 KM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">$7/8$</td>
+  <td style="text-align:right">0.875000</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">$5/6$</td>
+  <td style="text-align:right">0.729167</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">$4/5$</td>
+  <td style="text-align:right">0.583333</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">$2/3$</td>
+  <td style="text-align:right">0.388889</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">$1/2$</td>
+  <td style="text-align:right">0.194444</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 4 年的风险集只有 6 人：A 已发生事件，B 已被删失。第 8 年虽只有一个事件，估计却减半，因为当时仅剩两人处于风险集中。尾部的巨大跳跃首先反映稀疏信息，不能只看曲线形状下结论。</p>
+<p><div class="viz" id="km-viz" data-viz>
+<div class="viz-head"><p class="viz-title">交互 1 · 跟随时间，检查风险集与 KM</p><p class="viz-sub">8 人教学构造数据。先预测第 3 年删失是否使生存曲线下降，再拖动时间。可把 B 的记录改成事件，比较已改变的观测事实。</p></div>
+<div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="km-time">观察时刻 <output id="km-time-out">5.0</output></label><input id="km-time" type="range" min="0" max="10" step="0.1" value="5"></div><div class="ctl"><label for="km-b">B 在第 3 年的记录</label><select id="km-b"><option value="0">删失：只知 T* &gt; 3</option><option value="1">事件：已知 T* = 3</option></select></div></div><div id="km-plot"></div><div class="viz-readout" id="km-readout" aria-live="polite"></div><div class="viz-legend"><span><i class="swatch" style="background:var(--series-1)"></i>KM 实线</span><span><i class="swatch" style="background:var(--series-2)"></i>exp(−NA) 虚线</span><span>竖短线：删失</span></div></div></div>
+</p>
+<p><strong>Greenwood 不确定性</strong>（原书印刷第 7 页）：</p>
+<div class="formula">$$
+\widehat{\operatorname{Var}}\{\widehat S(t)\}
+=\widehat S(t)^2\sum_{t_j\le t}\frac{d_j}{n_j(n_j-d_j)}.
+$$</div>
+<p>在 $t=5$ 时，累加项为 $1/(8\cdot7)+1/(6\cdot5)+1/(5\cdot4)$，标准误为 $0.185561$。常规正态区间 $\widehat S\pm1.96SE$ 可能超出 $[0,1]$。可用 $g(S)=\log[-\log S]$ 变换：</p>
+<div class="formula">$$
+SE\{g(\widehat S)\}\approx\frac{SE(\widehat S)}{\widehat S\,|\log\widehat S|}.
+$$</div>
+<p>令 $g_\pm=g(\widehat S)\pm1.96SE(g)$，则生存下限是 $\exp[-\exp(g_+)]$，上限是 $\exp[-\exp(g_-)]$，顺序相反源于逆变换递减。本例第 5 年为约 $(0.180189,0.844069)$。这是<strong>逐点置信区间</strong>，不能说整条曲线有 95% 概率落在其中；也不是预测单个患者真实寿命的区间。$\widehat S=0$ 或 1 时此变换不可直接套用；当 $n_j=d_j$ 时尾部 Greenwood 表达式退化，不用「0 乘无穷」硬算一个零标准误。</p>
+<h3 id="1-1-3-风险率-累积风险与生存-三个量不要混淆">1.1.3 风险率、累积风险与生存：三个量不要混淆</h3>
+<p>在连续时间、$S(t)&gt;0$ 且适当光滑的区间，风险率定义为：</p>
+<div class="formula">$$
+\lambda(t)=\lim_{h\downarrow0}\frac{P(t\le T^*&lt;t+h\mid T^*\ge t)}{h}
+=\frac{f(t)}{S(t)}=-\frac{d\log S(t)}{dt}.
+$$</div>
+<p>风险率是「已经存活到此时」人群的瞬时发生速率，单位是时间的倒数，可大于 1。只有很短区间内的条件概率才近似 $\lambda(t)h$。例如恒定风险 $0.2$/年对应一年事件概率 $1-e^{-0.2}=0.1813$，不恰好是 0.2。</p>
+<div class="formula">$$
+\Lambda(t)=\int_0^t\lambda(s)\,ds,\qquad S(t)=e^{-\Lambda(t)}.
+$$</div>
+<p>$\Lambda$ 无量纲、非递减，但不是累积事件概率。$\Lambda=2$ 对应 $S=e^{-2}\approx0.1353$，而不是「发生概率 200%」。</p>
+<p>KM 是阶梯函数，直接对它求导不能得到通常意义的连续风险率估计。原书先估计累积风险：</p>
+<div class="formula">$$
+\widehat\Lambda_{NA}(t)=\sum_{t_j\le t}\frac{d_j}{n_j},\quad
+\widehat{\operatorname{Var}}\{\widehat\Lambda_{NA}(t)\}=\sum_{t_j\le t}\frac{d_j}{n_j^2},\quad
+\widehat\Lambda_{KM}(t)=-\log\widehat S_{KM}(t).
+$$</div>
+<p>NA 方差式是原书采用的计数过程估计形式。存在并列或特定抽样设计时，还可能采用其他有限样本方差约定；不要跨方法混用。NA 的跳跃 $d_j/n_j$ 是风险测度的增量，不应当作某个较长区间的恒定连续风险率。</p>
+<p><strong>公式辨析（教学补充）</strong>：原书印刷第 7 页把 $-\log\widehat S_{KM}$ 写成了没有前导负号的对数和。正确关系是：</p>
+<div class="formula">$$
+\widehat\Lambda_{KM}(t)=-\sum_{t_j\le t}\log(1-d_j/n_j)\ge0.
+$$</div>
+<p>因为 $-\log(1-u)=u+u^2/2+\cdots$，每个跳跃小且累计高阶项小的时候，NA 与 $-\log KM$ 接近。本例第 5 年 NA 为 $1/8+1/6+1/5=0.491667$，而 $-\log(7/12)=0.538997$；$e^{-NA}=0.611606$，高于 KM 的 $0.583333$。小风险集、大跳跃时差别不能忽略，不能仅凭总样本量大就保证尾部近似好。</p>
+<p><strong>原图带读：图 1.1（印刷第 8 页）</strong>。看累积风险的斜率，而不是纵坐标高低来判断瞬时风险：曲线越来越陡意味着后续速率增大；逐渐变平意味着后续速率减小。有限随访中变平也可能因为尾部几乎没有信息，不能单凭这一点证明有治愈人群。</p>
+<p><figure class="original-figure"><div class="figure-pair"><img src="assets/figures/page_22_chart_2.jpg" alt="原书图1.1左：ALL患者累积风险"><img src="assets/figures/page_22_chart_3.jpg" alt="原书图1.1右：CML患者累积风险"></div><figcaption>原书图 1.1：ALL 患者死亡或复发（左）与 CML 患者死亡（右）的 NA 累积风险。两图的纵轴范围不同，应比较各自曲线的斜率变化。</figcaption></figure>
+</p>
+<h2 id="1-2-比例风险模型-相对效应必须和基线一起理解">1.2 比例风险模型：相对效应必须和基线一起理解</h2>
+<h3 id="模型结构与-hr">模型结构与 HR</h3>
+<p>原书用下面的半参数模型描述协变量与事件强度的关系：</p>
+<div class="formula">$$
+\lambda(t\mid x)=\lambda_0(t)\exp(x^\top\beta).
+$$</div>
+<p>「半参数」指 $\beta$ 是有限维参数，而 $\lambda_0$ 不规定为某个有限维分布族。它仍有函数形式与 PH 等实质约束，并非完全无模型假设。对固定协变量向量 $x_a,x_b$：</p>
+<div class="formula">$$
+HR_{a:b}(t)=\frac{\lambda(t\mid x_a)}{\lambda(t\mid x_b)}
+=\exp\{(x_a-x_b)^\top\beta\}.
+$$</div>
+<p>在模型条件下，这个比值与时间无关。连续变量每增加 $\Delta x$ 单位，其他协变量固定时 HR 为 $e^{\beta\Delta x}$。交互作用存在时，要把相应乘积项一起改变，不能只对一个主效应取指数。</p>
+<p><strong>HR 的准确表达</strong>：「在已存活到时刻 $t$ 且协变量条件相同的人群中，x 增加一个单位对应的瞬时事件风险率比为……」。HR=0.6 不能直接改写为一年死亡概率减少 40%，也不能说每个人寿命增加 40%。即使在随机化研究中，晚期条件风险集也经过生存选择；条件 HR 与因果解释的关系要到第 7 章专门处理。</p>
+<h3 id="为什么没有截距-中心化为什么会改变基线">为什么没有截距；中心化为什么会改变基线</h3>
+<p>若在 $x^\top\beta$ 中再加常数 $a$，它可被 $\lambda_0(t)e^a$ 吸收，截距与基线无法分别识别。改用 $z=x-c$，则：</p>
+<div class="formula">$$
+\lambda(t\mid z)=\underbrace{\lambda_0(t)e^{c^\top\beta}}_{\lambda_{0,c}(t)}e^{z^\top\beta}.
+$$</div>
+<p>系数和个体间 HR 不变，但基线变为 $x=c$ 的人。实践中务必说明基线对应的年龄、分类参照组和连续变量单位；「软件给了 baseline」不足以让读者知道代表谁。</p>
+<h3 id="从风险率推到生存曲线">从风险率推到生存曲线</h3>
+<p>在 $x$ 固定时，对风险率积分可得：</p>
+<div class="formula">$$
+\Lambda(t\mid x)=\Lambda_0(t)e^{x^\top\beta},\qquad
+S(t\mid x)=\exp\{-\Lambda_0(t)e^{x^\top\beta}\}=S_0(t)^{e^{x^\top\beta}}.
+$$</div>
+<p>这就是「同一 HR 必须结合基线」的数学原因。HR=2 时，若 $S_0(5)=0.95$，另一组 $S(5)=0.95^2=0.9025$，绝对差 0.0475；若 $S_0(5)=0.6$，另一组为 0.36，绝对差 0.24。相同 HR 对应的时间点事件概率之比也随基线变化。</p>
+<p><div class="viz" id="ph-viz" data-viz><div class="viz-head"><p class="viz-title">交互 2 · 相同 HR，为什么绝对生存差不同？</p><p class="viz-sub">教学构造的指数基线，保证第 5 年基线生存等于所选值。蓝实线为参照，橙虚线为比较组。只有这张示意图假设基线风险恒定，Cox 本身没有此要求。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="ph-s">基线第 5 年生存 <output id="ph-s-out">0.80</output></label><input id="ph-s" type="range" min="0.20" max="0.98" step="0.01" value="0.80"></div><div class="ctl"><label for="ph-hr">HR <output id="ph-hr-out">2.00</output></label><input id="ph-hr" type="range" min="0.25" max="4" step="0.05" value="2"></div></div><div id="ph-plot"></div><div class="viz-readout" id="ph-readout" aria-live="polite"></div><div class="viz-legend"><span><i class="swatch" style="background:var(--series-1)"></i>参照组实线</span><span><i class="swatch" style="background:var(--series-2)"></i>比较组虚线</span></div></div></div>
+</p>
+<h3 id="平均个体-不是-总体平均生存">「平均个体」不是「总体平均生存」</h3>
+<p>原书强调 $E\{S(t\mid X)\}\ne S(t\mid E[X])$。教学例：总体半数 $x=0$、半数 $x=1$，$\beta=\log4$、$S_0(t)=0.8$。总体平均生存是 $(0.8+0.8^4)/2=0.6048$，而把均值 $x=0.5$ 代入得到 $0.8^2=0.64$。它们的目标量不同，不是四舍五入误差。</p>
+<p>若要标准化到一个目标协变量分布，可对该分布中的每个人分别预测再平均。若要比较治疗策略，还需明确如何固定治疗变量、是否有混杂、是否满足交换性等因果条件；不能仅把预测值平均就称为因果效应。原书在预后指数变异小、生存较接近 1 时提到二者可能接近，这不是普遍等式。</p>
+<h2 id="1-3-cox-模型的拟合">1.3 Cox 模型的拟合</h2>
+<h3 id="从个体似然到基线风险增量">从个体似然到基线风险增量</h3>
+<p>在独立个体、条件独立删失且删失机制参数可分离时，忽略不含事件模型参数的删失因子，个体贡献为：</p>
+<div class="formula">$$
+L_i\propto f(U_i\mid x_i)^{\delta_i}S(U_i\mid x_i)^{1-\delta_i}
+=\lambda(U_i\mid x_i)^{\delta_i}e^{-\Lambda(U_i\mid x_i)}.
+$$</div>
+<p>发生事件者贡献「活到该时刻」和「此时发生」；删失者仍贡献「活过所观察时间」。相应对数似然是：</p>
+<div class="formula">$$
+\ell(\lambda_0,\beta)=\sum_i\left[\delta_i\{\log\lambda_0(U_i)+x_i^\top\beta\}-\Lambda_0(U_i)e^{x_i^\top\beta}\right].
+$$</div>
+<p>原书把基线风险集中为事件时刻的跳跃。为了避免把跳跃量和连续速率混为一谈，本讲将第 $j$ 个基线<strong>累积风险增量</strong>记为 $a_j=\Delta\Lambda_0(t_j)$，并定义 $S^{(0)}(\beta,t)=\sum_{i\in R(t)}e^{x_i^\top\beta}$。计数过程的乘法强度似然写为：</p>
+<div class="formula">$$
+\ell=\sum_j\left[d_j\log a_j-a_jS^{(0)}(\beta,t_j)+\sum_{i:\,U_i=t_j,\delta_i=1}x_i^\top\beta\right].
+$$</div>
+<p><strong>教学补充</strong>：这里采用半参数计数过程的跳跃估计表示，不是在所有任意尖峰的连续密度上作普通光滑密度最大化；也不是把有限时间区间的事件概率直接等同于连续风险率。固定 $\beta$ 对 $a_j$ 求导，得到 $d_j/a_j-S^{(0)}=0$，因此：</p>
+<div class="formula">$$
+\widehat a_j(\beta)=\frac{d_j}{S^{(0)}(\beta,t_j)},\qquad
+\widehat\Lambda_0(t)=\sum_{t_j\le t}\widehat a_j(\widehat\beta).
+$$</div>
+<p>这就是 Breslow 基线累积风险估计。当 $\beta=0$ 时，分母退化为风险人数，得到 NA。代回上式后，关于 $\beta$ 的部分为：</p>
+<div class="formula">$$
+pl_B(\beta)=\sum_j\left[\sum_{i:\,U_i=t_j,\delta_i=1}x_i^\top\beta-d_j\log S^{(0)}(\beta,t_j)\right].
+$$</div>
+<p>其积分表达对应原书公式 <strong>(1.1)</strong>：</p>
+<div class="formula">$$
+pl(\beta)=\sum_i\int_0^\infty\log\left\{\frac{e^{x_i^\top\beta}}{\sum_kY_k(t)e^{x_k^\top\beta}}\right\}dN_i(t).\tag{1.1}
+$$</div>
+<p>轮廓似然与 $pl_B$ 相差不含 $\beta$ 的常数 $\sum_j(d_j\log d_j-d_j)$。原书印刷第 10 页的该常数印式缺少一个 $d_j$ 因子；这个差异不改变 $\widehat\beta$，但从代回推导可辨明正确形式。</p>
+<h3 id="条件概率为什么能消去基线">条件概率为什么能消去基线</h3>
+<p>无并列事件时，给定某时刻风险集内恰有一人发生事件，模型赋给个体 $i$ 的条件概率为：</p>
+<div class="formula">$$
+p_i(t;\beta)=\frac{\lambda_0(t)e^{x_i^\top\beta}}{\sum_{k\in R(t)}\lambda_0(t)e^{x_k^\top\beta}}
+=\frac{e^{x_i^\top\beta}}{S^{(0)}(\beta,t)}.
+$$</div>
+<p>基线消去，因为同一个时刻比较的是同一个风险集。把每次真正发生者的条件概率相乘得到部分似然。它利用了事件顺序和当时的协变量对比；删失者在退出前一直在分母里，改变比较和估计精度。</p>
+<p>在 8 人例子里，令 $r=e^\beta$，五个事件风险集分别有 $(n_0,n_1)=(4,4),(3,3),(2,3),(2,1),(1,1)$，事件者的 $x$ 为 $1,0,1,0,1$。于是：</p>
+<div class="formula">$$
+L_p(r)=\frac{r^3}{(4+4r)(3+3r)(2+3r)(2+r)(1+r)}.
+$$</div>
+<p>在 $\beta=0$ 时每个人权重相同，第一个发生者概率为 $1/8$。把 $\beta$ 调大并不会让所有项都更好：它支持 $x=1$ 的发生者，却削弱 $x=0$ 的发生者。最大值来自这些比较的平衡。</p>
+<p><div class="viz" id="lik-viz" data-viz><div class="viz-head"><p class="viz-title">交互 3 · 部分似然如何找到系数？</p><p class="viz-sub">8 人教学构造数据，无并列事件。横轴为候选 β，蓝曲线是相对峰顶的偏对数似然；逐行列出真正发生者的条件概率。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="lik-beta">候选 β <output id="lik-beta-out">0.00</output></label><input id="lik-beta" type="range" min="-2" max="3" step="0.01" value="0"></div></div><div id="lik-plot"></div><div class="viz-readout" id="lik-readout" aria-live="polite"></div></div></div>
+</p>
+<h3 id="并列事件-breslow-不等于精确离散时间似然">并列事件：Breslow 不等于精确离散时间似然</h3>
+<p>同一记录时点有 $d_j&gt;1$ 时，不知道组内事件的先后顺序。Breslow 把相同风险集分母重复 $d_j$ 次，是一种常用近似。少量、主要由时间取整造成的并列时通常差异较小；大量并列时不宜把它称作精确处理。</p>
+<p><strong>教学补充</strong>：Efron 近似逐步扣除当时发生者的平均风险权重。令 $D_j$ 为该时点的事件者集合，其对数似然贡献为：</p>
+<div class="formula">$$
+\sum_{i\in D_j}\eta_i-\sum_{l=0}^{d_j-1}\log\left\{S^{(0)}_j-\frac{l}{d_j}\sum_{i\in D_j}e^{\eta_i}\right\},\quad \eta_i=x_i^\top\beta.
+$$</div>
+<p>精确部分似然的分母则对风险集内所有大小为 $d_j$ 的子集计算权重和，计算可能很大。选择取决于事件时间是否本质离散、记录精度和并列多少。当前 R 的普通单状态 <code>coxph</code> 默认 Efron；为与本章手算推导对齐，示例明确设 <code>ties=&quot;breslow&quot;</code>。<a href="https://www.stat.ethz.ch/R-manual/R-devel/library/survival/html/coxph.html">官方函数说明</a>也区分了单状态与多状态情形的默认规则。</p>
+<h3 id="得分-信息矩阵与置信区间">得分、信息矩阵与置信区间</h3>
+<p>定义风险集内的加权平均与协方差：</p>
+<div class="formula">$$
+\bar x(\beta,t)=\frac{\sum_{i\in R(t)}x_i e^{x_i^\top\beta}}{S^{(0)}(\beta,t)},\quad
+V(\beta,t)=\frac{\sum_{i\in R(t)}(x_i-\bar x)(x_i-\bar x)^\top e^{x_i^\top\beta}}{S^{(0)}(\beta,t)}.
+$$</div>
+<p>在无并列或 Breslow 表达下：</p>
+<div class="formula">$$
+U(\beta)=\sum_j\sum_{i\in D_j}\{x_i-\bar x(\beta,t_j)\},\qquad
+I_{pl}(\beta)=\sum_j d_j V(\beta,t_j).
+$$</div>
+<p>得分比较「实际事件者的协变量」和「模型加权后预期的协变量」。若所有风险集里某个变量都没有差异，就不能识别其效应。事件多通常带来更多信息，但如果发生事件时暴露几乎没有变异，或与其他变量高度共线，很多事件也救不了该参数。删失比例和总样本量都不能独自决定精度。</p>
+<p>Newton–Raphson 更新为 $\beta_{new}=\beta_{old}+I^{-1}U$。在常规正则条件、模型正确、事件信息充分且估计有限时，$\widehat\beta$ 渐近正态，协方差约为 $I_{pl}(\widehat\beta)^{-1}$。HR 的 Wald 区间先在对数尺度构造再取指数：</p>
+<div class="formula">$$
+\widehat{HR}=e^{c^\top\widehat\beta},\quad
+CI=\exp\left[c^\top\widehat\beta\pm1.96\sqrt{c^\top\widehat\Sigma c}\right].
+$$</div>
+<p>向量 $c$ 表示所比较的协变量差。检验嵌套模型还可用偏似然比 $2(pl_{full}-pl_{reduced})$ 或得分检验，在相应常规条件下作卡方近似。比较必须基于相同受试者、相同观测结构及一致的拟合口径。无限系数、极少事件、严重共线或数据驱动大量选择会破坏朴素 Wald 推断的可靠性，不能看到一张结果表就自动接受。</p>
+<h3 id="绝对生存预测与它的不确定性">绝对生存预测与它的不确定性</h3>
+<p>先估计 $\widehat\beta$，再计算 Breslow $\widehat\Lambda_0$，个体预测为：</p>
+<div class="formula">$$
+\widehat S(t\mid x)=\exp\{-\widehat\Lambda_0(t)e^{x^\top\widehat\beta}\}.
+$$</div>
+<p>原书另讨论乘积极限形式 $\prod_{t_j\le t}(1-e^{x^\top\widehat\beta}\widehat a_j)$。若某个因子为负，它不是合法生存曲线。指数形式总在 $[0,1]$ 内，但合法不等于校准良好，更不保证超出随访范围后的外推正确。</p>
+<p>预测的不确定性来自基线和系数，两者还相互关联。设 $r_x=e^{x^\top\widehat\beta}$，在本节无并列/Breslow 框架下原书印刷第 11 页给出：</p>
+<div class="formula">$$
+\widehat{\operatorname{Var}}\{\widehat\Lambda(t\mid x)\}
+=\sum_{t_j\le t}\frac{r_x^2d_j}{\{S^{(0)}(\widehat\beta,t_j)\}^2}
++q(t\mid x)^\top I_{pl}^{-1}q(t\mid x),
+$$</div>
+<div class="formula">$$
+q(t\mid x)=\sum_{t_j\le t}\{x-\bar x(\widehat\beta,t_j)\}
+\frac{r_xd_j}{S^{(0)}(\widehat\beta,t_j)}.
+$$</div>
+<p>第一项是基线跳跃的不确定性；第二项反映系数估计误差及动态中心化后的协变量偏离。由 delta 方法，$\operatorname{Var}(\widehat S)\approx\widehat S^2\operatorname{Var}(\widehat\Lambda)$。可再用适当变换构造有界区间。只把 HR 的上下限代进一条固定基线，通常不是完整的生存概率置信区间。</p>
+<p>当前 R 的 <code>survfit(fit, newdata=..., stype=2)</code> 使用累积风险指数形式；<code>ctype</code> 还影响并列处理。用显式 <code>newdata</code> 声明要预测谁。<a href="https://www.stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.coxph.html">官方预测说明</a>提醒默认中心化的假想协变量组合未必有实际意义。不要把默认曲线称作总体平均生存。</p>
+<h2 id="1-4-原书案例-nki-乳腺癌数据">1.4 原书案例：NKI 乳腺癌数据</h2>
+<h3 id="先还原问题与信息量">先还原问题与信息量</h3>
+<p><strong>原书报告</strong>：NKI 数据包括 295 名乳腺癌患者，79 次总生存事件；本章只用临床变量，高维基因表达留待第 5、15 章。原书图 1.2 的生存曲线尾部约在 60% 附近趋缓，反向 KM 所示随访中位数约为 9 年。这些是原书对该历史数据集的描述，不是适用于当前患者的生存率。</p>
+<p><figure class="original-figure"><img src="assets/figures/page_26_chart_2.jpg" alt="原书图1.2：NKI患者生存函数和删失函数"><figcaption>原书图 1.2，印刷第 12 页：左边看事件分布，右边看潜在随访终止时间分布。曲线稳定时要同时问尾部还有多少人提供信息。</figcaption></figure>
+</p>
+<p>为何不能用这张图直接证明治愈？因为有限随访时未发生事件的人可能未来仍会发生；随访结束和稀疏尾部都可能造成平台。第 6 章会讨论治愈模型需要的额外结构和支持。</p>
+<h3 id="表-1-1-系数先看单位-再看调整口径">表 1.1：系数先看单位，再看调整口径</h3>
+<p>以下保留用于学习的系数与标准误，来自原书印刷第 13 页。$B$ 为对数 HR，SE 为该系数标准误。「单因素」是每次只含一个风险因素；「多因素」是共同纳入所列表中的因素。分类变量的参照组系数为零是编码约定，不表示该组无基础风险。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>比较或变量</th>
+  <th style="text-align:right">单因素 $B$</th>
+  <th style="text-align:right">SE</th>
+  <th style="text-align:right">多因素 $B$</th>
+  <th style="text-align:right">SE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>化疗：是 vs 否</td>
+  <td style="text-align:right">−0.235</td>
+  <td style="text-align:right">0.240</td>
+  <td style="text-align:right">−0.423</td>
+  <td style="text-align:right">0.298</td>
+</tr>
+<tr>
+  <td>内分泌治疗：是 vs 否</td>
+  <td style="text-align:right">−0.502</td>
+  <td style="text-align:right">0.426</td>
+  <td style="text-align:right">−0.172</td>
+  <td style="text-align:right">0.442</td>
+</tr>
+<tr>
+  <td>乳房切除 vs 局部切除</td>
+  <td style="text-align:right">0.185</td>
+  <td style="text-align:right">0.225</td>
+  <td style="text-align:right">0.154</td>
+  <td style="text-align:right">0.249</td>
+</tr>
+<tr>
+  <td>组织学低分化 vs 中等分化</td>
+  <td style="text-align:right">0.789</td>
+  <td style="text-align:right">0.248</td>
+  <td style="text-align:right">0.266</td>
+  <td style="text-align:right">0.281</td>
+</tr>
+<tr>
+  <td>组织学高分化 vs 中等分化</td>
+  <td style="text-align:right">−1.536</td>
+  <td style="text-align:right">0.540</td>
+  <td style="text-align:right">−1.308</td>
+  <td style="text-align:right">0.547</td>
+</tr>
+<tr>
+  <td>血管浸润 + vs −</td>
+  <td style="text-align:right">0.682</td>
+  <td style="text-align:right">0.234</td>
+  <td style="text-align:right">0.603</td>
+  <td style="text-align:right">0.253</td>
+</tr>
+<tr>
+  <td>血管浸润 +/− vs −</td>
+  <td style="text-align:right">−0.398</td>
+  <td style="text-align:right">0.474</td>
+  <td style="text-align:right">−0.146</td>
+  <td style="text-align:right">0.491</td>
+</tr>
+<tr>
+  <td>肿瘤直径，每 1 mm</td>
+  <td style="text-align:right">0.037</td>
+  <td style="text-align:right">0.011</td>
+  <td style="text-align:right">0.020</td>
+  <td style="text-align:right">0.013</td>
+</tr>
+<tr>
+  <td>阳性淋巴结数，每增加 1</td>
+  <td style="text-align:right">0.064</td>
+  <td style="text-align:right">0.046</td>
+  <td style="text-align:right">0.074</td>
+  <td style="text-align:right">0.052</td>
+</tr>
+<tr>
+  <td>诊断年龄，每增加 1 年</td>
+  <td style="text-align:right">−0.058</td>
+  <td style="text-align:right">0.020</td>
+  <td style="text-align:right">−0.039</td>
+  <td style="text-align:right">0.020</td>
+</tr>
+<tr>
+  <td>雌激素指标，每增加原书量表 1 单位</td>
+  <td style="text-align:right">−1.000</td>
+  <td style="text-align:right">0.183</td>
+  <td style="text-align:right">−0.750</td>
+  <td style="text-align:right">0.211</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书表 1.1 把第二个治疗因素写为 “Hormonal surgery”，表 1.2 则写 “Hormonal therapy”；本讲采用后者的名称。雌激素指标的具体量表必须随原始数据字典使用，不能把此处每单位 HR 解释为某个普通浓度单位的临床效应。</p>
+<p><strong>第一步：把尺度改成有意义的比较。</strong> 年龄单因素 $B=-0.058$，每增加 10 年的 $HR=e^{-0.58}=0.559898$；其区间用 $10SE=0.2$ 得到 $(0.378326,0.828615)$。多因素下相同 10 年比较则用 $-0.039$ 与 $0.020$，不是沿用单因素结果。年龄效应来自所观察年龄范围，不能外推到任意年龄。</p>
+<p><strong>第二步：说明条件。</strong> 手术的单因素 HR 为 $e^{0.185}=1.203218$，区间 $(0.774142,1.870115)$。它不是随机化手术比较的因果证据。肿瘤情况和治疗选择有关，且 HR 具有条件与非可折叠性质；单、多因素系数的变化不能仅凭表格唯一归因为混杂，也不能把 P 值不显著解释为两种手术等效。</p>
+<p><strong>第三步：识别模型负担。</strong> 这组风险因素展开后有 11 个回归系数，只有 79 个事件。不能简单数变量名字；分类水平、非线性项、交互作用和时变效应都消耗自由度。是否足够还依赖信号强度、预测目的与验证，不能用一条固定「每变量若干事件」规则宣布安全。</p>
+<h3 id="原图-1-3-一条-hr-不等于一条生存曲线">原图 1.3：一条 HR 不等于一条生存曲线</h3>
+<p>作者报告预后指数的标准差为 1.125。图左按 PI 百分位预测；图右比较两名患者的预测与逐点置信区间：一名无血管浸润且高分化，另一名有血管浸润且低分化，其他变量按作者设定固定。</p>
+<p><figure class="original-figure"><div class="figure-pair"><img src="assets/figures/page_28_chart_2.jpg" alt="原书图1.3左：按预后指数百分位预测的生存曲线"><img src="assets/figures/page_28_chart_3.jpg" alt="原书图1.3右：两名代表性患者的预测及置信区间"></div><figcaption>原书图 1.3，印刷第 14 页。左图从高到低对应 PI 的第 10、25、50、75、90 百分位；右图展示两种明确协变量组合的预测。区间描述估计曲线的不确定性。</figcaption></figure>
+</p>
+<p>用表中多因素系数，仅由这两个因素引起的两人 PI 差为 $(0.603+0.266)-(-1.308)=2.177$，对应 HR 约 8.82。这个比较说明协变量组合可以产生很大的相对差，但没有基线累积风险就算不出准确的第 5 年生存率。也不能从 PI 的标准差直接推出生存时间的标准差；二者的单位与量纲不同。</p>
+<p>本讲没有 NKI 原始患者级数据的重新拟合。表中系数、图与作者报告结果用于带读；HR 的代数计算可复核，后面的完整实操使用另行标注的教学数据。</p>
+<h2 id="1-5-鞅残差与模型拟合">1.5 鞅残差与模型拟合</h2>
+<h3 id="从-实际减期望-理解计数过程">从「实际减期望」理解计数过程</h3>
+<p>事件计数过程的条件强度为 $Y_i(t)\lambda_i(t)$。已知过去观察历史后，在一小段时间内的模型期望事件数约为 $Y_i(t)\lambda_i(t)dt$。实际累计数减去补偿项：</p>
+<div class="formula">$$
+M_i(t)=N_i(t)-\int_0^tY_i(s)\lambda_i(s)\,ds.
+$$</div>
+<p>模型与观测条件正确时，它的未来增量在给定过去后均值为零；常规可积条件下 $E\{M_i(t)\}=0$，方差为累计补偿项的期望。这是本章使用鞅语言的核心。它不意味着所有人或所有区间的实际计数都相互独立，也不能把单次终点过程直接等同于一个无限继续计数的齐次 Poisson 过程。</p>
+<p>基线固定协变量模型的终点鞅残差为：</p>
+<div class="formula">$$
+\widehat M_i=\delta_i-\widehat\Lambda_0(U_i)e^{x_i^\top\widehat\beta}.
+$$</div>
+<p>第二项是被模型累计强度赋予的补偿量，不是「截至观察时刻的死亡概率」，可以大于 1。发生事件者残差上界为 1；删失者残差不大于零；负向没有固定下界，所以分布往往不对称，不能照搬线性回归残差的正态阈值。</p>
+<p>在正常收敛、无惩罚的标准 Cox/Breslow 拟合中，估计方程导致 $\sum_i\widehat M_i=0$、$\sum_ix_i\widehat M_i=0$。因此「残差均值为零」只是估计构造，不是模型正确的证据。第二个关系也解释了为何线性趋势被压平，但非线性或分组差异仍可能留下结构。</p>
+<h3 id="分开检查函数形式-ph-和影响点">分开检查函数形式、PH 和影响点</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>需要回答的问题</th>
+  <th>常见工具</th>
+  <th>判断的边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>连续变量对 log 风险的关系是否可用直线表示？</td>
+  <td>鞅残差对该变量作图并局部平滑；必要时比较样条或变换</td>
+  <td>平滑曲线的系统弯曲提示失配；无弯曲不能证明完全正确</td>
+</tr>
+<tr>
+  <td>不同亚组的关系是否不同？</td>
+  <td>分组残差图、临床可解释的交互项</td>
+  <td>组间斜率差是线索，需正式建模与验证</td>
+</tr>
+<tr>
+  <td>效应是否随时间变化？</td>
+  <td>Schoenfeld 残差与时间关系</td>
+  <td>见 1.7；不与函数形式检验混为一谈</td>
+</tr>
+<tr>
+  <td>个别记录是否改变系数估计？</td>
+  <td>dfbeta、核查原始记录、必要时实际删一重拟合</td>
+  <td>影响大不等于数据错；不同实现可能采用不同符号方向</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>原书案例带读</strong>：图 1.4 中 PI 与雌激素指标的鞅残差平滑没有明显非线性迹象；图 1.5 按组织学分级分组，雌激素斜率差异提示可能交互。要用同一批数据继续检验时，记住这是探索后的检验，不能把未经验证的筛选结果直接当成确认性证据。</p>
+<p><figure class="original-figure"><div class="figure-pair"><img src="assets/figures/page_29_chart_8.jpg" alt="原书图1.4左：鞅残差对PI及LOESS"><img src="assets/figures/page_29_chart_10.jpg" alt="原书图1.4右：鞅残差对雌激素及LOESS"></div><figcaption>原书图 1.4，印刷第 15 页。先看相对零线有无系统曲率，再看点的离散；不要要求不对称残差看起来像正态云团。</figcaption></figure>
+<figure class="original-figure"><img src="assets/figures/page_30_chart_2.jpg" alt="原书图1.5：不同组织学分级的鞅残差与雌激素关系"><figcaption>原书图 1.5，印刷第 16 页：三组直线的斜率不同，是雌激素与组织学分级交互的探索线索。</figcaption></figure>
+</p>
+<p>原书还用 $\widehat M_i/\sqrt{\widehat\Lambda_i(U_i)}$ 或组内汇总量辅助找异常。但作者明确指出其偏斜、缺少简单参照分布。它不是标准正态 Z 分数。dfbeta 则关注删去个体后系数如何变化，是影响性而非单纯离群性；对于极少事件或极端协变量，近似值还应配合实际重拟合。</p>
+<h2 id="1-6-扩展数据结构">1.6 扩展数据结构</h2>
+<h3 id="1-6-1-延迟进入与左截断-没有观察到的早期时间不能加入分母">1.6.1 延迟进入与左截断：没有观察到的早期时间不能加入分母</h3>
+<p>设 $L_i$ 为进入时间，只有在 $L_i&lt;U_i$ 时该个体才出现在所观察样本中。若把年龄作时间轴，60 岁入组的人不应该被算进 50 岁的死亡风险集：他们必须先活到 60 岁才有机会入组。与左删失不同，左截断会让某些人根本不出现在样本里。</p>
+<p>风险指示改为：</p>
+<div class="formula">$$
+Y_i(t)=I(L_i&lt;t\le U_i),\qquad
+R(t)=\{i:L_i&lt;t\le U_i\}.
+$$</div>
+<p>这是 start–stop 数据常用的左开右闭约定。只要在正确风险集中计算，部分似然、Breslow 与 KM/NA 的基本结构可以保留。但这依赖适当的独立截断/独立删失条件（可以在协变量或观察历史条件下表达），不是「改了风险集便能消除任意选择偏倚」。</p>
+<p><strong>教学例</strong>：I 在 $(0,4]$ 被观察并在 4 年发生事件；J 在 $(3,6]$ 被观察、6 年删失；K 在 $(5,8]$ 被观察并在 8 年发生事件。第 4 年风险集是 I、J，不能纳入 K。若忽略进入时间，分母从 2 错成 3，低估这次风险跳跃。风险人数现在可以上升，因而不再单调减少。</p>
+<p><div class="viz" id="entry-viz" data-viz><div class="viz-head"><p class="viz-title">交互 4 · 谁在这个时刻真正进入风险集？</p><p class="viz-sub">I、J、K 为上面的教学构造。实线段只表示被观察区间；切换错误做法可直观看到过早纳入的人。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="entry-time">时刻 <output id="entry-time-out">4.0</output></label><input id="entry-time" type="range" min="0" max="8" step="0.1" value="4"></div><div class="ctl"><label for="entry-mode">风险集定义</label><select id="entry-mode"><option value="correct">正确：L &lt; t ≤ U</option><option value="wrong">错误示范：忽略 L</option></select></div></div><div id="entry-plot"></div><div class="viz-readout" id="entry-readout" aria-live="polite"></div></div></div>
+</p>
+<p><strong>可识别的时间范围</strong>：若零点附近无人处于风险中，就没有数据来估计那段基线累积风险；不能不加条件地声称已重建从零开始的总体生存。原书提出有一部分人从零开始的充分支持条件 $P(L=0)&gt;0$。更一般应检查目标时间范围的支持与可观察性，不能把这个原子概率条件当作所有左截断问题的唯一必要条件。</p>
+<h3 id="1-6-2-时变协变量-把-当时知道的值-放到当时">1.6.2 时变协变量：把「当时知道的值」放到当时</h3>
+<p>对 $X_i(t)$，模型成为：</p>
+<div class="formula">$$
+\lambda_i(t\mid\mathcal H_{t-})=\lambda_0(t)\exp\{X_i(t)^\top\beta\}.
+$$</div>
+<p>协变量在事件比较之前可知，不能偷看未来。若某人在第 3 年开始治疗、第 6 年发生事件，正确记录例如：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>id</th>
+  <th style="text-align:right">start</th>
+  <th style="text-align:right">stop</th>
+  <th style="text-align:right">event</th>
+  <th style="text-align:right">treated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>P</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一行的 event=0 表示该段末没有终点，不表示这个人退出随访；第二行在同一个人的后续区间继续贡献信息。同一单次终点不可重复标为事件；重叠区间会把人重复计入风险集，空隙则漏掉观察时间。事件与更新同一时刻发生时，应明确先后及采用更新前还是更新后的值，不能让事件本身定义用于预测该事件的协变量。</p>
+<p>把「随访中曾经治疗过」当作基线变量，会把开始治疗前必须存活的时间错误归入治疗组，产生不死时间偏倚。正确的时变编码解决这类时间归属错误，却不自动解决治疗指征混杂或受既往治疗影响的时变混杂，第 7 章再处理因果结构。</p>
+<p><strong>预测为什么更难？</strong> 拟合只需各事件时刻已经观察到的值；从现在预测未来却需要未来协变量路径或其分布。对外部给定、可预知的路径 $x(s)$，模型下的路径情景生存写为：</p>
+<div class="formula">$$
+S_{\mathrm{path}}\{t;x(\cdot)\}=\exp\left\{-\int_0^t\lambda_0(s)e^{x(s)^\top\beta}ds\right\}.
+$$</div>
+<p>这不是一般意义的 $S_0(t)^{e^{X(t)^\top\beta}}$。后者错误地把终点时刻的值用于整个历史。外部路径可作情景预测；体内生物标志物的未来轨迹往往未知，还与病程有关，不能简单地把对完整未来内部轨迹的条件概率等同于上述外部路径公式。此时需地标分析、联合模型或其他明确的动态预测框架（第 20、21、26 章）。作者说该模型不能直接用于预后，针对的正是未知未来路径的问题，并不是说任何时变模型都不能预测。</p>
+<h3 id="1-6-3-时间尺度续例-年龄与诊断后时间回答不同问题">1.6.3 时间尺度续例：年龄与诊断后时间回答不同问题</h3>
+<p>原书用 NKI 比较两种分析：以诊断为零点，年龄作为协变量；或以实际年龄为时间轴，诊断年龄作为延迟进入点。关系为 $\text{当前年龄}=\text{诊断年龄}+\text{诊断后时间}$，在同一个年龄风险集中比较的人，诊断后经过的时间可能不同。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>表 1.2 的部分比较</th>
+  <th style="text-align:right">诊断后时间 $B$（SE）</th>
+  <th style="text-align:right">年龄时间轴 $B$（SE）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>化疗：是</td>
+  <td style="text-align:right">−0.423（0.298）</td>
+  <td style="text-align:right">−0.370（0.300）</td>
+</tr>
+<tr>
+  <td>组织学高分化</td>
+  <td style="text-align:right">−1.308（0.547）</td>
+  <td style="text-align:right">−1.281（0.550）</td>
+</tr>
+<tr>
+  <td>血管浸润 +</td>
+  <td style="text-align:right">0.603（0.253）</td>
+  <td style="text-align:right">0.624（0.259）</td>
+</tr>
+<tr>
+  <td>年龄（诊断时）</td>
+  <td style="text-align:right">−0.039（0.020）</td>
+  <td style="text-align:right">−0.051（0.042）</td>
+</tr>
+<tr>
+  <td>雌激素指标</td>
+  <td style="text-align:right">−0.750（0.211）</td>
+  <td style="text-align:right">−0.771（0.215）</td>
+</tr>
+</tbody>
+</table></div>
+<p>系数接近不证明两个模型相同。作者特别提醒：年龄时间轴下，诊断年龄和诊断后时长在同一当前年龄上完全相连，不能把年龄系数简单解释成纯粹的生物学年龄效应。选择时间轴需要根据事件机制与研究问题，而不是挑 P 值更小的一套。</p>
+<p><figure class="original-figure"><div class="figure-pair"><img src="assets/figures/page_32_chart_2.jpg" alt="原书图1.6左：年龄时间轴风险人数"><img src="assets/figures/page_32_chart_3.jpg" alt="原书图1.6右：按年龄估计的平滑风险率"></div><figcaption>原书图 1.6，印刷第 18 页。年龄轴上的风险人数可随新患者进入而上升；早期和晚期的样本支持不同。</figcaption></figure>
+<figure class="original-figure"><div class="figure-pair"><img src="assets/figures/page_33_chart_2.jpg" alt="原书图1.7左：年龄尺度预测"><img src="assets/figures/page_33_chart_3.jpg" alt="原书图1.7右：诊断后时间尺度预测"></div><figcaption>原书图 1.7，印刷第 19 页：诊断年龄 35、45、55 岁的曲线。年龄轴可画到相同最大年龄，并不意味着各诊断年龄都具有同样长的实测随访支持。</figcaption></figure>
+</p>
+<p><strong>教学补充：从入组开始的预测要条件化。</strong> 在年龄轴上，对于已经活到入组年龄 $a_0$、固定 $x$ 的人，后续生存应是 $P(T^*&gt;a\mid T^*&gt;a_0,x)=S(a\mid x)/S(a_0\mid x)$，不是未经条件化的出生起生存。若模型含时变协变量，应改用 $a_0$ 到 $a$ 的路径积分。35 岁患者预测至 65 岁相当于 30 年，不会因为别人在 65 岁有观察就自动变成该患者有 30 年实证随访。</p>
+<h2 id="1-7-超越比例风险假设">1.7 超越比例风险假设</h2>
+<h3 id="1-7-1-分层-cox-让基线按组变化">1.7.1 分层 Cox：让基线按组变化</h3>
+<div class="formula">$$
+\lambda(t\mid x,G=g)=\lambda_{0g}(t)e^{x^\top\beta}.
+$$</div>
+<p>每层有自己的基线、自己的风险集；$\beta$ 默认跨层共享。适合某分类因素不满足 PH、又不需要用一个系数概括其影响的情形。分层因素本身不再对应一个可报告的单一 HR，它的组间差异放在多条基线函数中。</p>
+<p>分层和加入分类虚拟变量不同：后者仍限制组间基线成比例。分层和 <code>cluster</code> 也不同：<code>cluster</code> 主要用于方差的相关性处理，并不自动拟合分层基线。各层事件过少时，其他协变量的系数可能尚可估计，但每层绝对生存预测仍很不稳定。若协变量效应本身也跨层不同，需额外建模交互或分层特异效应。</p>
+<p>原书举年龄分组调整混杂的用途。<strong>教学补充</strong>：年龄分组并非无条件「去除全部混杂」；组内仍有年龄差异，其他混杂也可能存在。模型及识别条件仍需成立。把连续变量切成很多层还会让风险集碎片化。</p>
+<h3 id="1-7-2-时变系数与-schoenfeld-残差">1.7.2 时变系数与 Schoenfeld 残差</h3>
+<p>时变协变量是 $x(t)$ 在变；时变系数是同一个 $x$ 的作用 $\beta(t)$ 在变，不能混淆：</p>
+<div class="formula">$$
+\lambda(t\mid x)=\lambda_0(t)e^{x^\top\beta(t)}.
+$$</div>
+<p>无并列事件时，每次事件的 Schoenfeld 残差是：</p>
+<div class="formula">$$
+r_j=x_{\mathrm{event},j}-\bar x(\widehat\beta,t_j).
+$$</div>
+<p>它恰是该时点得分贡献。正确 PH 模型下，真参数处的条件期望为零；拟合后全体残差求和为零源于估计方程。因此应看<strong>随时间的系统趋势</strong>，而不是只检验总体均值。删失个体没有自己的事件时点残差，但在风险集中影响加权均值。并列时原书用平均事件协变量减风险集平均的形式；总得分须按该时刻事件数加权，软件的 Efron 残差又会作相应调整。</p>
+<p>原书用局部加权协方差 $V(t)$ 给出启发式缩放：$\widehat\beta+V(t)^{-1}r(t)$，帮助把纵轴理解为局部系数。实际软件采用的缩放和时间变换需按其定义，不能把未缩放原始残差的零线与估计 $\beta(t)$ 的参考线混用。</p>
+<p>当前 R 的 <code>cox.zph</code> 给出 PH 得分检验，绘图展示缩放残差的时间关系，水平趋势与 PH 相符；正式细节见<a href="https://www.stat.ethz.ch/R-manual/R-devel/library/survival/html/cox.zph.html">官方诊断说明</a>。大 P 值只表示当前数据没有足够反对证据，不能证明 PH 成立；小样本、尾部稀疏、多次检验和其他模型失配都要考虑。</p>
+<h3 id="用基函数把时变效应变成可估计模型">用基函数把时变效应变成可估计模型</h3>
+<p>作者建议以有限维函数控制复杂度，例如：</p>
+<div class="formula">$$
+\beta(t)=\gamma_1+\gamma_2\log(1+t).
+$$</div>
+<p>当时间以年记时，$\gamma_1$ 对应零时刻效应，$\gamma_2$ 描述随时间变化。更严谨的量纲写法为 $\log(1+t/t_{ref})$，此处 $t_{ref}=1$ 年；换成月以后不能保持原有数值与解释不变。$\log t$ 在接近零时发散，$\log(1+t)$ 缓和这一问题，但只是所选择的形状，不能穷尽所有非 PH。</p>
+<div class="formula">$$
+x\beta(t)=\gamma_1x+\gamma_2\{x\log(1+t)\}.
+$$</div>
+<p>代数上可按时变协变量拟合。应在<strong>每个事件风险集的当前时间</strong>更新 $x\log(1+t)$，不能预先用每人最终 $U_i$ 算一个固定乘积，那会使用未来结果并拟合不同模型。</p>
+<p>参数数目增加也带来过拟合。某因素早期有害、晚期有益，平均常数效应可能接近零；若先按常数效应的显著性筛选，会把这种因素过早丢弃。原书讨论把主效应与时间交互联合考察的策略。它说明「只筛一个平均效应」的危险，并不是推荐在任意数据中机械逐步筛选；探索的乐观偏差、复杂度和验证仍需第 13–16 章处理。</p>
+<h3 id="1-7-3-nki-续例-看效应曲线-别只看一次检验">1.7.3 NKI 续例：看效应曲线，别只看一次检验</h3>
+<p>作者将诊断年龄分为 $&lt;42$、42–48、$&gt;48$ 三层观察基线，图 1.8 提示不成比例；图 1.9 再用年龄的缩放 Schoenfeld 残差观察时间趋势。这是临床背景、图形与模型共同判断的例子，不能说年龄有一个永远适用的 HR。</p>
+<p><figure class="original-figure"><div class="figure-pair"><img src="assets/figures/page_36_chart_2.jpg" alt="原书图1.8：按年龄组分层的基线生存"><img src="assets/figures/page_36_chart_5.jpg" alt="原书图1.9：年龄的缩放Schoenfeld残差"></div><figcaption>原书图 1.8（左）与 1.9（右），印刷第 22 页。基线分层图用于探索，残差随时间的平滑趋势用于考察常数效应是否合理。</figcaption></figure>
+</p>
+<p>雌激素的时间交互在作者分析中给出 $\chi^2_1=4.96$、P=0.026，并报告：</p>
+<div class="formula">$$
+\widehat\beta_E(t)=-2.28+0.95\log(1+t).
+$$</div>
+<p>二次时间模型为 $-2.36+0.58t-0.036t^2$，与相应基准模型比较报告 $\chi^2_2=6.25$、P=0.044。这两种形状的局部接近不表示它们在任意未来时间都相同，二次函数外推尤其可能给出没有支持的趋势。</p>
+<p><figure class="original-figure"><img src="assets/figures/page_37_chart_2.jpg" alt="原书图1.10：雌激素的缩放Schoenfeld残差"><figcaption>原书图 1.10，印刷第 23 页。纵轴是雌激素回归效应的局部信息；后期事件少，不能对平滑曲线的起伏作过强解释。</figcaption></figure>
+<div class="viz" id="tv-viz" data-viz><div class="viz-head"><p class="viz-title">交互 5 · 从 β(t) 读 HR(t)：效应减弱不等于生存差立刻消失</p><p class="viz-sub">曲线由原书报告的两组雌激素时变系数公式计算；没有拟合患者数据。时间单位为年，HR 针对雌激素指标增加 1 个原书量表单位；图中没有置信区间。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="tv-time">检查时刻 <output id="tv-time-out">5.0</output></label><input id="tv-time" type="range" min="0" max="15" step="0.1" value="5"></div><div class="ctl"><label for="tv-scale">纵轴</label><select id="tv-scale"><option value="beta">β(t)：对数 HR</option><option value="hr">HR(t)：瞬时风险率比</option></select></div></div><div id="tv-plot"></div><div class="viz-readout" id="tv-readout" aria-live="polite"></div><div class="viz-legend"><span><i class="swatch" style="background:var(--series-1)"></i>log(1+t) 模型实线</span><span><i class="swatch" style="background:var(--series-2)"></i>二次时间模型虚线</span></div></div></div>
+</p>
+<p>按第一式，第 0、5、10 年的 HR 约为 0.102、0.561、0.998，在约 10.02 年时局部 HR 穿过 1。它只表示那一时刻的瞬时速率相等，不表示此前累积的风险差已经抵消。非 PH 下生存曲线用 $\exp[-\int\lambda_0(s)e^{x^\top\beta(s)}ds]$，不能把 $\beta(t)$ 直接代入 $S_0(t)^{e^{x^\top\beta(t)}}$。</p>
+<h3 id="1-7-4-共同衰减与降秩-减少参数需要可检验的限制">1.7.4 共同衰减与降秩：减少参数需要可检验的限制</h3>
+<p>当多个变量随时间呈相似模式，作者提出先用固定 Cox 得到 $PI_{fixed}=x^\top\widehat\beta_{fixed}$，再让这个单一指数的作用随时间变化。它把许多协变量的时间交互压缩为一个共同模式。</p>
+<p>原书报告 $\widehat\beta_{PI}(t)=2.27-0.72\log(1+t)$、模型改善 $\chi^2_1=7.21$、P=0.007。<strong>数值辨析</strong>：原文称第 10 年为 0.44；按它同时列出的系数计算应为 $2.27-0.72\log11=0.543515$。本讲使用公式的直接计算值，不将不一致数字解释为精确复现。</p>
+<p>形式化的秩 1 模型是：</p>
+<div class="formula">$$
+\lambda(t\mid x)=\lambda_0(t)\exp\left[\{x^\top\beta\}\left\{\sum_{k=1}^m\gamma_kf_k(t)\right\}\right].
+$$</div>
+<p>所有协变量效应是同一条时间曲线的倍数，不能各自任意变形。<strong>教学补充</strong>：若 $\beta$ 与 $\gamma$ 同时估计，二者相乘存在尺度不可识别，需如固定 $\gamma_1=1$ 或等价约束；仅令 $f_1(t)=1$ 本身不够。两阶段复用同一数据形成 PI 具有启发性，不能忽略第一阶段不确定性，把它当成一个事先已知的外部预测变量。完整建模与验证需要相应处理。</p>
+<p>到这里，本章的主线闭合：基本 Cox 的每个扩展都改变了风险集、协变量历史或效应结构中的一部分；不能只换函数名，却保持旧的解释不变。</p>
+<h2 id="完整案例与-r-实操">完整案例与 R 实操</h2>
+<h3 id="案例-a-把手算-部分似然与绝对预测连起来">案例 A：把手算、部分似然与绝对预测连起来</h3>
+<p>继续使用 8 人教学数据。实际运行 R 得到 $\widehat\beta=0.47302648$、$HR=1.6048439$、$SE(\widehat\beta)=0.92691493$，95% HR 区间约 $(0.260880,9.872433)$。方向上的点估计不能掩盖极大的不确定性，更不能因为 $x=1$ 的事件更多就判定该因素有确定影响。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>时刻</th>
+  <th style="text-align:right">加权风险集分母</th>
+  <th style="text-align:right">基线风险增量</th>
+  <th style="text-align:right">基线累积风险</th>
+  <th style="text-align:right">$\widehat S(t\mid x=0)$</th>
+  <th style="text-align:right">$\widehat S(t\mid x=1)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">10.419376</td>
+  <td style="text-align:right">0.095975</td>
+  <td style="text-align:right">0.095975</td>
+  <td style="text-align:right">0.908487</td>
+  <td style="text-align:right">0.857251</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">7.814532</td>
+  <td style="text-align:right">0.127967</td>
+  <td style="text-align:right">0.223942</td>
+  <td style="text-align:right">0.799362</td>
+  <td style="text-align:right">0.698101</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td style="text-align:right">6.814532</td>
+  <td style="text-align:right">0.146745</td>
+  <td style="text-align:right">0.370687</td>
+  <td style="text-align:right">0.690260</td>
+  <td style="text-align:right">0.551621</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td style="text-align:right">3.604844</td>
+  <td style="text-align:right">0.277405</td>
+  <td style="text-align:right">0.648092</td>
+  <td style="text-align:right">0.523043</td>
+  <td style="text-align:right">0.353424</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td style="text-align:right">2.604844</td>
+  <td style="text-align:right">0.383900</td>
+  <td style="text-align:right">1.031992</td>
+  <td style="text-align:right">0.356297</td>
+  <td style="text-align:right">0.190866</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些模型条件预测不必等于未经分组 KM；前者使用共同 PH 结构、Breslow 累积风险与协变量，后者直接估计观察总体的生存。二者估计方式和目标表述不同，不能逐格强求相等。事件第 5 年的分母 $2+3e^{0.47302648}=6.814532$ 可以直接手算核对。</p>
+<p>第 10 年 H 删失后没有任何新的事件，模型曲线维持最后值只是估计的形式；数据不支持无止境外推。曲线平坦不是模型发现以后永久无人死亡。</p>
+<h3 id="案例-b-320-人教学数据的一次完整分析">案例 B：320 人教学数据的一次完整分析</h3>
+<p><strong>教学构造，不是原书数据。</strong> 设 $age10=(age-50)/10$、标准化标志物 marker、组别 A/B。生成机制设定基线风险为 $0.10$/年，真系数为 $0.35,-0.60,0.40$，删失独立生成并在第 10 年行政截止。固定种子 1019 得到 320 人、193 次事件。知道生成真值只是为了练习，不意味着在真实研究中能知道机制正确。</p>
+<p>先检查 <code>time &gt; 0</code>、<code>event</code> 是明确的 0/1、每人一条记录、组别参照、变量缺失及随访范围。本数据没有缺失；真实项目若有缺失，完整案例分析会改变样本与假设，不能悄悄丢掉记录以后继续宣称同一总体。</p>
+<p>以下代码是<a href="code/chapter-01.R">完整可运行脚本</a>的核心分析，所有下载文件为本地文件；在 R 中把工作目录设为本教程目录后执行下面片段：</p>
+<pre><code class="language-r">library(survival)
+d &lt;- read.csv(&quot;data/practice-cohort.csv&quot;)
+d$group &lt;- factor(d$group, levels=c(&quot;A&quot;, &quot;B&quot;))
+stopifnot(all(d$time &gt; 0), all(d$event %in% c(0,1)),
+          !anyDuplicated(d$id), !anyNA(d))
+
+fit &lt;- coxph(Surv(time,event) ~ age10 + marker + group,
+             data=d, ties=&quot;breslow&quot;, x=TRUE, model=TRUE)
+summary(fit)
+
+# 显式声明预测对象；均为50岁、组别A，标志物分别为-1与+1。
+nd &lt;- data.frame(age10=c(0,0), marker=c(-1,1),
+                 group=factor(c(&quot;A&quot;,&quot;A&quot;), levels=levels(d$group)))
+sf &lt;- survfit(fit, newdata=nd, stype=2, ctype=1, conf.type=&quot;log-log&quot;)
+summary(sf, times=5)
+
+# 各自检查不同问题，不用一个P值为整个模型盖章。
+mart &lt;- residuals(fit, type=&quot;martingale&quot;)
+plot(d$marker, mart, xlab=&quot;marker&quot;, ylab=&quot;Martingale residual&quot;)
+lines(lowess(d$marker,mart), col=2)
+ph &lt;- cox.zph(fit, transform=&quot;km&quot;)
+print(ph)
+plot(ph)
+dfb &lt;- residuals(fit, type=&quot;dfbeta&quot;)
+
+# 分层：group不再估计一个共同HR。
+strat &lt;- coxph(Surv(time,event) ~ age10 + marker + strata(group),
+               data=d, ties=&quot;breslow&quot;)
+
+# 时变系数：在风险集当前时间计算交互，不能预先乘最终观察时间。
+tv &lt;- coxph(Surv(time,event) ~ age10 + marker + group + tt(marker),
+            data=d, ties=&quot;breslow&quot;,
+            tt=function(x,t,...) x*log1p(t))
+</code></pre>
+<p>实际运行环境为 <strong>R 4.6.0 / survival 3.8.6</strong>。完整脚本还检查了 KM 手算、Breslow 基线、得分为零、鞅残差汇总关系和正确拆分数据后的系数不变性。它们验证计算与编码的一致性，不是对真实数据假设的检验。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th style="text-align:right">$\widehat\beta$</th>
+  <th style="text-align:right">HR</th>
+  <th style="text-align:right">95% HR 区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>age10，每增加 10 岁</td>
+  <td style="text-align:right">0.396823</td>
+  <td style="text-align:right">1.487093</td>
+  <td style="text-align:right">1.226268–1.803395</td>
+</tr>
+<tr>
+  <td>marker，每增加 1 单位</td>
+  <td style="text-align:right">−0.546611</td>
+  <td style="text-align:right">0.578909</td>
+  <td style="text-align:right">0.498931–0.671707</td>
+</tr>
+<tr>
+  <td>B vs A</td>
+  <td style="text-align:right">0.460294</td>
+  <td style="text-align:right">1.584539</td>
+  <td style="text-align:right">1.188126–2.113215</td>
+</tr>
+</tbody>
+</table></div>
+<p>结果没有恰好等于生成参数，这是有限样本变异，而不是应当调种子把它凑准。三项相对空模型的偏似然比统计量为 70.830987（3 自由度）。它说明该样本中联合预测信息，不能单凭这个统计量评价校准、可迁移性或因果效应。</p>
+<p>两个指定患者的第 5 年生存分别为 <strong>0.453739</strong>（95% 逐点区间 0.357736–0.544721）和 <strong>0.767333</strong>（0.694180–0.825188）。这里改变 marker 的同时保持年龄与组别相同；这些是同一模型下的条件预测，不是整个 A 组的平均生存。两个区间有无重叠也不是生存差的正式检验，后者需要联合协方差。</p>
+<p><code>cox.zph</code> 的总体 P=0.791620，各变量 P 分别约为 0.847、0.418、0.520。本数据没有发现明确的 PH 反对证据；仍应看残差图与风险集支持。marker 时间交互的似然比为 0.373669，1 自由度 P=0.541011，这只针对所选 $\log(1+t)$ 形状，不能排除所有可能的时变关系。</p>
+<p><code>tt</code> 模型不能直接沿用普通 <code>cox.zph</code> 或普通 <code>survfit</code> 的调用路径。本例只展示其估计与模型比较。要得到时变系数模型的预测，需要在事件时刻按拟合出的效应函数积分基线增量，并对不确定性作相应处理；不能为了让软件输出一条曲线而把时间交互变回错误的固定变量。</p>
+<h3 id="建议采用的报告写法">建议采用的报告写法</h3>
+<p>「在教学构造的 320 人数据中，观察到 193 次事件。以组别 A 为参照，用 Breslow 并列处理拟合包含每 10 岁年龄、标准化标志物及组别的 Cox 模型。marker 每增加 1 单位的调整后条件 HR 为 0.579（95% CI 0.499–0.672）。指定为 50 岁、A 组且 marker 分别为 −1 与 +1 的两种协变量组合，其第 5 年模型预测生存约为 0.454 和 0.767。PH 诊断未发现明确时间趋势证据；结果仍依赖函数形式、删失条件及观察时间范围。预测未作独立外部验证。」</p>
+<p>这段话把样本、尺度、调整口径、绝对预测对象、诊断证据与局限连在一起。它没有把统计显著性等同于临床价值，也没有把教学机制当成真实临床结论。</p>
+<h2 id="递进练习-先作答-再展开解释">递进练习：先作答，再展开解释</h2>
+<p><div class="exercise"><div class="ex-num">练习 1 · 从删失记录恢复信息</div><p>某患者第 4 年行政截止时仍存活。记录应怎样写？为什么不能把它当作第 4 年死亡，也不能完全剔除？</p><details><summary>展开答案</summary><div><p>记录 U=4、δ=0，含义是真实事件时间超过4年。它贡献了观察期内的生存信息和事件时刻的风险集分母；没有观察到第4年的事件，因此不应制造KM向下跳跃。剔除它会改变风险集并浪费信息。采用标准删失分析还需辩护独立删失与时间支持条件。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2 · 手算 KM、NA 与标准误</div><p>在8人数据中计算第5年KM、NA、exp(−NA)与Greenwood标准误。第3年的删失起了什么作用？</p><details><summary>展开答案</summary><div><p>第2、4、5年风险人数为8、6、5。KM=(7/8)(5/6)(4/5)=7/12=0.583333；NA=1/8+1/6+1/5=0.491667；exp(−NA)=0.611606。Greenwood方差=(7/12)²[1/56+1/30+1/20]，标准误0.185561。B在第3年退出，此后不能计入风险集，但不使第3年生存曲线下降。两种生存估计的差别来自有限跳跃而非计算错误。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 3 · 风险率与一年概率</div><p>连续时间恒定风险率为2/年。它是否合法？一年事件概率和累积风险分别是多少？</p><details><summary>展开答案</summary><div><p>合法。风险率是速率，可以超过1。一年累积风险为2，对应生存exp(−2)=0.135335，事件概率约0.864665。把2当作概率错误；把λΔt用于整整一年也是错误，因为短区间近似在这里不够准确。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 4 · 同一HR的两个基线</div><p>HR=2，基线第5年生存分别为0.95与0.60。比较组的第5年生存与绝对生存差各是多少？为什么HR不能直接叫累计死亡风险比？</p><details><summary>展开答案</summary><div><p>PH下比较组生存是基线生存的平方，分别为0.9025与0.36，绝对生存差为−0.0475与−0.24。累计事件概率之比分别为0.0975/0.05=1.95与0.64/0.4=1.6，并不都等于2。HR比较瞬时条件速率，累计概率还依赖基线和时间。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 5 · 部分似然里删失者在哪</div><p>在第5年，风险集中的x=0和x=1人数各是多少？候选β=0时D的事件概率是多少？β=log 2时又是多少？删失的E是否参与？</p><details><summary>展开答案</summary><div><p>风险集为D、E、F、G、H，共x=0两人、x=1三人。D的条件概率在β=0时为1/5；β=log2时为2/(2+3×2)=1/4。E第6年才删失，所以第5年仍以权重2参与分母。β增大会提高本次x=1事件的概率，但其他x=0事件的概率会降低，必须综合所有事件决定估计。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 6 · 条件独立与总体KM的反例</div><p>给定病情组以后T*与C独立，但重症组同时更早死亡、更早失访。能否不分组直接用总体KM，并仅凭“已条件独立”断言其一致？</p><details><summary>展开答案</summary><div><p>不能。分组条件独立不意味着总体无条件独立。后期仍留在观察中的病情构成可能偏向轻症，使简单总体风险集不再代表目标存活人群。可考虑分组估计后按目标分布标准化，或使用正确条件模型/适当加权，但都要检查模型和随访支持；这不是通过一句“控制病情”便自动完成的。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 7 · 左截断与条件生存</div><p>I、J、K的观察区间是(0,4]、(3,6]、(5,8]。第4年的风险集是什么？年龄60岁才入组的人，后续生存为何不能直接使用出生起S(a)？</p><details><summary>展开答案</summary><div><p>第4年是I、J，K尚未进入；第5年的准确时点K也尚不属于左开右闭风险集。60岁入组已知其活到60岁，固定协变量下应使用S(a|x)/S(60|x)描述从60岁以后的条件生存，并需要相应时间范围的支持。忽略入组条件会改变目标；忽略左截断则会把不可能早期入样的人放入分母。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 8 · 不死时间与两类时变</div><p>一个人在第3年接受治疗、第6年事件。怎样编码？“年龄数值逐年增长”与“基线年龄效应逐年衰减”是否一回事？</p><details><summary>展开答案</summary><div><p>至少拆为(0,3]、event=0、treated=0与(3,6]、event=1、treated=1，保留同一id并明确边界更新约定。把曾治疗过提前记为基线1会把治疗前必须存活的时间划入治疗组。年龄数值增长是x(t)变，基线年龄效应衰减是β(t)变，两者可同时存在但解释不同。正确时变编码也不自动识别治疗因果效应。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 9 · 三种诊断别混用</div><p>鞅残差对marker呈U形，Schoenfeld残差随时间无明显趋势，且有一个dfbeta很大的患者。分别提示什么？能否据此直接删掉此人或宣布PH已证明？</p><details><summary>展开答案</summary><div><p>U形提示marker在线性预测子中的函数形式可能不充分，需考虑非线性；无时间趋势是当前数据对PH的支持有限，不能证明PH；大dfbeta提示该患者对参数有影响，需查数据质量、协变量极端性并作敏感性重拟合。三者不是同一个问题。不能因为影响大而无理由剔除合法记录；其他失配也可能影响残差判断。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 10 · 非PH下的解释边界</div><p>β(t)=−2.28+0.95log(1+t)在约10.02年等于零。是否意味着两组此前累计死亡概率相同？能否用S₀(t)的exp[β(t)]次方直接算比较组生存？</p><details><summary>展开答案</summary><div><p>都不能。β(t)=0只表示当时、在相应风险集条件下HR=1，过去累计的风险差不会因此瞬间归零。生存需要累计整个历史的风险：对x=1为exp{−∫₀ᵗλ₀(s)exp[β(s)]ds}。只有时间常数效应等特殊情形才能从积分中提出expβ。没有基线和全程效应就不能算累计概率，尾部效应形状也需考虑实际信息支持。</p></div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>本章用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>事件时间</td>
+  <td>event time / failure time</td>
+  <td>真实发生终点的时间 $T^*$</td>
+</tr>
+<tr>
+  <td>右删失</td>
+  <td>right censoring</td>
+  <td>只知道事件晚于观察停止时间</td>
+</tr>
+<tr>
+  <td>独立删失</td>
+  <td>independent censoring</td>
+  <td>给定相应条件后，删失不额外告知事件时间</td>
+</tr>
+<tr>
+  <td>左截断</td>
+  <td>left truncation</td>
+  <td>未满足进入条件者不在所观察样本中</td>
+</tr>
+<tr>
+  <td>延迟进入</td>
+  <td>delayed entry</td>
+  <td>从 $L_i$ 才开始贡献信息</td>
+</tr>
+<tr>
+  <td>风险集</td>
+  <td>risk set</td>
+  <td>当时已进入、未事件且未退出观察的人</td>
+</tr>
+<tr>
+  <td>生存函数</td>
+  <td>survival / survivor function</td>
+  <td>$P(T^*&gt;t)$</td>
+</tr>
+<tr>
+  <td>风险率</td>
+  <td>hazard rate</td>
+  <td>条件瞬时发生速率，具有时间倒数单位</td>
+</tr>
+<tr>
+  <td>累积风险</td>
+  <td>cumulative hazard</td>
+  <td>风险率积分，不是发生概率</td>
+</tr>
+<tr>
+  <td>乘积极限估计</td>
+  <td>product-limit estimator</td>
+  <td>KM 的条件生存比例累乘</td>
+</tr>
+<tr>
+  <td>反向 KM</td>
+  <td>reverse Kaplan–Meier</td>
+  <td>交换事件/删失角色描述潜在随访时间</td>
+</tr>
+<tr>
+  <td>比例风险</td>
+  <td>proportional hazards</td>
+  <td>固定协变量比较的风险率比不随时间变</td>
+</tr>
+<tr>
+  <td>基线风险</td>
+  <td>baseline hazard</td>
+  <td>参照协变量组合的风险率</td>
+</tr>
+<tr>
+  <td>预后指数</td>
+  <td>prognostic index</td>
+  <td>线性预测子 $x^\top\beta$</td>
+</tr>
+<tr>
+  <td>半参数模型</td>
+  <td>semiparametric model</td>
+  <td>有限维回归参数与未指定基线并存</td>
+</tr>
+<tr>
+  <td>完整似然</td>
+  <td>full likelihood</td>
+  <td>包含基线与回归参数的似然</td>
+</tr>
+<tr>
+  <td>部分似然（偏似然）</td>
+  <td>partial likelihood</td>
+  <td>用风险集中事件者的相对权重估计系数</td>
+</tr>
+<tr>
+  <td>轮廓似然</td>
+  <td>profile likelihood</td>
+  <td>对干扰参数最大化后关于目标参数的函数</td>
+</tr>
+<tr>
+  <td>得分</td>
+  <td>score</td>
+  <td>对数似然对参数的一阶导数</td>
+</tr>
+<tr>
+  <td>信息矩阵</td>
+  <td>information matrix</td>
+  <td>负二阶导数；逆矩阵近似参数协方差</td>
+</tr>
+<tr>
+  <td>并列</td>
+  <td>ties</td>
+  <td>多个事件记录在同一时间值</td>
+</tr>
+<tr>
+  <td>补偿项</td>
+  <td>compensator</td>
+  <td>计数过程按条件强度累计的期望项</td>
+</tr>
+<tr>
+  <td>鞅残差</td>
+  <td>martingale residual</td>
+  <td>实际事件数减累计拟合强度</td>
+</tr>
+<tr>
+  <td>Schoenfeld 残差</td>
+  <td>Schoenfeld residual</td>
+  <td>事件者协变量减风险集加权平均</td>
+</tr>
+<tr>
+  <td>影响诊断</td>
+  <td>influence diagnostics</td>
+  <td>观察记录改变参数估计的程度</td>
+</tr>
+<tr>
+  <td>时变协变量</td>
+  <td>time-dependent covariate</td>
+  <td>个体的信息值随时间更新</td>
+</tr>
+<tr>
+  <td>时变系数</td>
+  <td>time-varying coefficient</td>
+  <td>同一变量的效应随时间改变</td>
+</tr>
+<tr>
+  <td>分层 Cox</td>
+  <td>stratified Cox model</td>
+  <td>层内比较、各层不同基线</td>
+</tr>
+<tr>
+  <td>降秩风险回归</td>
+  <td>reduced-rank hazard regression</td>
+  <td>用共享时间模式压缩交互结构</td>
+</tr>
+<tr>
+  <td>逐点置信区间</td>
+  <td>pointwise confidence interval</td>
+  <td>对一个固定时点的参数推断区间</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点-错在哪里-应该怎样改">易错点：错在哪里，应该怎样改</h2>
+<ul>
+<li><strong>把 hazard 翻成某段时间的死亡概率。</strong> 风险率有时间倒数单位，必须积分后转成生存或发生概率；HR 也不是累积风险比。</li>
+<li><strong>把删失者删掉，或让 KM 在删失时下降。</strong> 删失者此前在风险集内，之后退出；跳跃只由已观察事件触发。</li>
+<li><strong>因删失少或行政截止便宣称独立。</strong> 假设关乎机制与条件信息，少量高选择性失访也可能改变估计。</li>
+<li><strong>认为 Cox 无需基线，所以可以只报告 HR。</strong> 系数估计可消去基线；绝对预测必须估计基线并声明参照组合。</li>
+<li><strong>用平均协变量代替总体平均。</strong> 非线性链接使两者不同；总体目标需逐人预测后按目标分布平均。</li>
+<li><strong>把 KM 与 exp(−NA) 的差别当作程序错。</strong> 二者有限样本不同，尤其在尾部大跳跃时；先检查定义再比数值。</li>
+<li><strong>看到残差和为零就说拟合好。</strong> 这是估计方程的结果；应查看系统非线性、时间趋势和影响性。</li>
+<li><strong>给最终随访时间乘一个协变量就称时变模型。</strong> 事件风险集要使用当时的时间和信息，不能使用未来的最终观察时长。</li>
+<li><strong>忽略左截断，或把分段数据每行都标事件。</strong> 前者错误放大早期分母，后者重复终点；按真实进入和事件时点建立区间。</li>
+<li><strong>把 strata、虚拟变量和 cluster 当成同一功能。</strong> 分别改变基线结构、相对效应结构或方差处理；目标不同。</li>
+<li><strong>PH 检验不显著便宣布成立。</strong> 它只是特定诊断下未发现足够证据，仍需检查函数形式、图形和尾部支持。</li>
+<li><strong>把原书 2014 年的软件叙述当作当前限制。</strong> 本讲 R 接口按官方说明与本地实际版本使用；例如当前 <code>coxph</code> 可用 <code>tt</code>，不必把所有时变系数模型都手工展开。</li>
+</ul>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $(U,\delta)$ 分别知道和不知道什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能给出一个条件独立但无条件不独立的删失例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能逐事件时点重建风险集，正确处理事件前后的状态。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能手算 8 人例子的 KM、NA 与 Greenwood 标准误。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释逐点区间、整条曲线置信带与个体预测的差别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 $S$、$\lambda$、$\Lambda$ 的关系和单位。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导 $S(t\mid x)=S_0(t)^{e^{x^\top\beta}}$ 的成立条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把每年年龄系数改成每 10 年 HR 及区间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释中心化如何改变基线但不改变个体预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用反例说明平均个体不代表总体平均生存。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从基线跳跃似然推导 Breslow 估计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释部分似然的每一项与删失者的贡献。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明信息来自事件时刻的协变量对比，不只来自总人数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能分别解释三类残差/影响诊断的用途与边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出左截断与时变协变量的 start–stop 数据。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出一例使用未来信息或不死时间偏倚。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分分层、时变系数和时变协变量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能在非 PH 下用历史积分而不是终点效应计算生存。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能准确报告一个 HR 和一组明确对象的绝对生存预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出当前分析尚未由数据证明的假设与验证需求。</li>
+</ul>
+<h2 id="对照阅读与下一章">对照阅读与下一章</h2>
+<p>本讲覆盖原书 <strong>1.1.1–1.1.3、1.2、1.3、1.4、1.5、1.6.1–1.6.3、1.7.1–1.7.4</strong>，包括所有续例和降秩结束语。公式 (1.1) 对应原书编号，其他式为原书无编号关系或教学展开。原书个别跨节引用写成“Section 5.5”“Section 2.1”，本讲按当前第 1 章上下文组织，不据此跳到错误章节。</p>
+<p>原书<a href="../../books-unavailable.html">中英对照第 1 章</a> · <a href="../../books-unavailable.html">本地 PDF</a>。主要位置：基础与 KM 印刷第 5–7 页，模型与拟合第 8–11 页，NKI 与残差第 11–16 页，扩展数据结构第 16–19 页，非 PH 第 19–23 页，参考文献第 24–25 页。原图、表 1.1/1.2 的系数和本讲标出的印式歧义，均以这些 PDF 页面为对照来源。</p>
+<p>软件补充依据 <code>survival</code> 作者提供的官方 R 帮助：<a href="https://www.stat.ethz.ch/R-manual/R-devel/library/survival/html/coxph.html">coxph</a>、<a href="https://www.stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.coxph.html">survfit.coxph</a>、<a href="https://www.stat.ethz.ch/R-manual/R-devel/library/survival/html/cox.zph.html">cox.zph</a>；核对日期 2026-10-19。R-devel 文档随开发版更新，脚本实际运行版本已在案例中注明。</p>
+<p><strong>下一章主题</strong>：<a href="02-bayesian-cox.html">第 2 章「Cox 模型的贝叶斯分析」</a>。保留相同的删失和风险模型框架，进一步学习基线与回归参数的先验、后验推断及计算。返回<a href="index.html#chapters">全书路线</a>查看后续专题。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>00 · 学习路线</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-bayesian-cox.html"><span>下一章</span>02 · Cox 模型的贝叶斯分析</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

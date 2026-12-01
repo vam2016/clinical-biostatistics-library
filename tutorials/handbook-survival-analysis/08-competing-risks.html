@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章　竞争风险的经典回归模型 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/chapters07-09.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">II · 竞争风险 · 第 08 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修与第二部分导引">先修与第二部分导引</a><a class="toc-l2" href="#8-1-先问研究问题-再选回归尺度">8.1 先问研究问题，再选回归尺度</a><a class="toc-l2" href="#8-2-多状态表示">8.2 多状态表示</a><a class="toc-l3" href="#8-2-1-从一个未发生事件状态出发">8.2.1 从一个未发生事件状态出发</a><a class="toc-l3" href="#8-2-2-为什么不从独立潜在时间出发">8.2.2 为什么不从独立潜在时间出发</a><a class="toc-l2" href="#8-3-非参数估计-把概率质量逐步分配">8.3 非参数估计：把概率质量逐步分配</a><a class="toc-l3" href="#六人手算">六人手算</a><a class="toc-l3" href="#区间与检验">区间与检验</a><a class="toc-l2" href="#8-4-原书实例-一-onko-kiss">8.4 原书实例（一）：ONKO-KISS</a><a class="toc-l3" href="#常风险率反例-速率降低仍可提高最终概率">常风险率反例：速率降低仍可提高最终概率</a><a class="toc-l2" href="#8-5-对原因别风险建模">8.5 对原因别风险建模</a><a class="toc-l3" href="#8-5-1-原因别-cox">8.5.1 原因别 Cox</a><a class="toc-l3" href="#从所有原因风险合成预测">从所有原因风险合成预测</a><a class="toc-l3" href="#8-5-2-aalen-加法风险">8.5.2 Aalen 加法风险</a><a class="toc-l2" href="#8-6-原书实例-二-两条-cox-模型一起读">8.6 原书实例（二）：两条 Cox 模型一起读</a><a class="toc-l2" href="#8-7-直接对-cif-建模">8.7 直接对 CIF 建模</a><a class="toc-l3" href="#fine-gray-形式及参数尺度">Fine–Gray 形式及参数尺度</a><a class="toc-l3" href="#其他直接回归与相容性">其他直接回归与相容性</a><a class="toc-l3" href="#8-7-1-亚分布风险与特殊风险集">8.7.1 亚分布风险与特殊风险集</a><a class="toc-l2" href="#8-8-原书实例-三-shr-与原因别-hr-为何不同">8.8 原书实例（三）：sHR 与原因别 HR 为何不同</a><a class="toc-l2" href="#8-9-其他回归思路">8.9 其他回归思路</a><a class="toc-l3" href="#混合模型-先是哪种原因-再何时发生">混合模型：先是哪种原因，再何时发生</a><a class="toc-l3" href="#垂直建模-先何时-再是哪种原因">垂直建模：先何时，再是哪种原因</a><a class="toc-l3" href="#条件概率函数与降秩">条件概率函数与降秩</a><a class="toc-l2" href="#8-10-缺失事件原因-预测误差与实施">8.10 缺失事件原因、预测误差与实施</a><a class="toc-l3" href="#已运行的-r-案例">已运行的 R 案例</a><a class="toc-l2" href="#易错点速查">易错点速查</a><a class="toc-l2" href="#自测练习-8-题">自测练习（8 题）</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#阅读定位与下一章">阅读定位与下一章</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">II · 竞争风险</div>
+      <h1>第 8 章　竞争风险的经典回归模型</h1>
+      <p class="subtitle">用完整风险过程理解首事件概率，区分原因别风险与亚分布风险。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>按原书 8.1–8.10 学习后，应能：</p>
+<ol>
+<li>用互斥首事件和多状态图定义竞争风险，而非直接假设潜在时间独立。</li>
+<li>写出原因别风险、无事件生存、累积发生概率（CIF）与亚分布风险的关系。</li>
+<li>手算 Nelson–Aalen、总体 KM 与 Aalen–Johansen（AJ）。</li>
+<li>解释为何将竞争事件编码为删失可拟合原因别 Cox，却不能据此把 1−KM 当 CIF。</li>
+<li>同时拟合各原因风险并合成合法的概率预测。</li>
+<li>说明 Aalen 模型的可加封闭性及负风险估计问题。</li>
+<li>准确解释 Fine–Gray 参数，区分 HR、sHR、风险比与 odds 比。</li>
+<li>认识删失权重、比例性、时变协变量与跨原因相容性。</li>
+<li>读懂 ONKO-KISS 的「较低感染风险率、较高长期感染概率」。</li>
+<li>在报告中按目标选择模型、诊断和不确定性表达。</li>
+</ol>
+<h2 id="先修与第二部分导引">先修与第二部分导引</h2>
+<p>需掌握 <a href="01-cox.html">第 1 章</a> 的风险集、KM、Nelson–Aalen、Cox 与 Breslow；<a href="03-alternatives.html">第 3 章</a> 的 Aalen 加法风险；<a href="07-causal.html">第 7 章</a> 对 HR 因果解释的限制。这里的回归首先是条件关联和预测模型，除非额外给出干预定义和识别依据，不把系数称为因果效应。</p>
+<p>本书第二部分关注互斥的首事件：例如在移植后尚未感染、仍处于中性粒细胞减少期的人中，可能先感染，也可能先结束中性粒细胞减少状态。一个竞争事件会阻止<strong>本次定义的首事件</strong>再发生；它未必阻止所有后续临床事件。若要研究感染后的死亡，应改用更完整的多状态过程。</p>
+<p>本讲统一用 $T$ 表示首事件时间，$J\in\{1,\ldots,K\}$ 表示首事件类型；$U=\min(T,C)$ 为观察时间，$\Delta=0$ 表示删失、$\Delta=j$ 表示已观察到类型 $j$。译文的「病因特异性风险」与本讲「原因别风险」指同一 cause-specific hazard；「累积发生率」在此是<strong>概率</strong>，并非人时发生率。</p>
+<h2 id="8-1-先问研究问题-再选回归尺度">8.1 先问研究问题，再选回归尺度</h2>
+<p>同一临床研究常同时需要两类答案：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>目标量</th>
+  <th>适合的起点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>仍未发生任何首事件者，当下发生某事件的速度？</td>
+  <td>原因别风险 $\alpha_j(t\mid z)$</td>
+  <td>原因别 Cox / Aalen</td>
+</tr>
+<tr>
+  <td>到第 $t$ 天实际先发生某事件的概率？</td>
+  <td>$F_j(t\mid z)$</td>
+  <td>AJ，或各原因风险合成，或直接 CIF 回归</td>
+</tr>
+<tr>
+  <td>比较指定时间点的绝对概率差？</td>
+  <td>$F_j(t\mid z_1)-F_j(t\mid z_0)$</td>
+  <td>预测与标准化、合适的区间</td>
+</tr>
+<tr>
+  <td>假如消除所有其他事件会怎样？</td>
+  <td>额外定义的反事实量</td>
+  <td>需要额外的因果/结构假设，不能只读 CIF 或「净风险」</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一套资料可以回答前两类问题，但两个回归系数不必方向相同。把两种结果解释为互相矛盾，往往是把分母人群混在了一起。</p>
+<h2 id="8-2-多状态表示">8.2 多状态表示</h2>
+<h3 id="8-2-1-从一个未发生事件状态出发">8.2.1 从一个未发生事件状态出发</h3>
+<p>状态 $0$ 是尚无事件，向吸收态 $1,2,\ldots,K$ 各有一条转移。对连续时间：</p>
+<div class="formula">$$
+\alpha_j(t)=\lim_{dt\downarrow0}
+\frac{P(t\le T&lt;t+dt,J=j\mid T\ge t)}{dt},\quad
+A_j(t)=\int_0^t\alpha_j(u)du.\tag{8.1}
+$$</div>
+<p>所有原因共享仍无任何首事件的风险集。总体风险为 $\alpha_{\cdot}=\sum_j\alpha_j$，因此</p>
+<div class="formula">$$
+S(t)=P(T&gt;t)=\exp\{-\textstyle\sum_j A_j(t)\}.\tag{8.2}
+$$</div>
+<div class="formula">$$
+F_j(t)=P(T\le t,J=j)=\int_0^t S(u-)\,dA_j(u).\tag{8.3}
+$$</div>
+<p>$S(u-)$ 是事件前仍无事件的比例，乘原因 $j$ 的瞬时跳跃，再积累。连续分布时左右极限一致，经验估计有跳跃时必须保留左极限。恒有</p>
+<div class="formula">$$
+S(t)+\sum_j F_j(t)=1.\tag{8.4}
+$$</div>
+<p>因此，原因 $j$ 的 CIF 不只由 $\alpha_j$ 决定，还取决于其他所有原因。第二部分导言强调两种尺度不同，不应误读为「两者没有数学关系」；式 (8.3) 就是关键关系，只是单个原因风险不足以决定 CIF。</p>
+<p>给定事件恰在 $t$ 发生，其类型分布在连续模型中为 $P(J=j\mid T=t)=\alpha_j(t)/\sum_k\alpha_k(t)$。它是事件时间条件下的类型概率，既不是 $F_j(t)$，也不是观察到的原因比例。</p>
+<h3 id="8-2-2-为什么不从独立潜在时间出发">8.2.2 为什么不从独立潜在时间出发</h3>
+<p>可以想象每个原因有潜在失效时间 $T_j$，观测到 $T=\min_jT_j$；但其余较晚的潜在时间不会被观测。不同的潜在联合分布可导出完全相同的可观测 $(T,J)$ 分布，因此一般无法由首事件数据识别潜在时间相关性。</p>
+<p>这不妨碍估计原因别风险和 CIF，它们由可观测首事件分布决定。为估计某一原因风险而把其他事件临时编码为删失，是风险集计算方式，<strong>不要求证明不同原因的潜在时间独立</strong>。真正的失访/行政删失仍需相应的独立性和支持条件；将两者都编码为 0 并不使它们具有相同科学含义。</p>
+<h2 id="8-3-非参数估计-把概率质量逐步分配">8.3 非参数估计：把概率质量逐步分配</h2>
+<p>若无延迟进入，$Y(u)=\sum_iI(U_i\ge u)$；原因事件增量 $dN_j(u)=\sum_iI(U_i=u,\Delta_i=j)$。有左截断时需把进入时间 $E_i$ 纳入风险指示 $I(E_i&lt;u\le U_i)$，并说明独立截断条件；本讲教学资料没有延迟进入。</p>
+<div class="formula">$$
+\widehat A_j(t)=\sum_{u\le t}\frac{dN_j(u)}{Y(u)}.
+$$</div>
+<div class="formula">$$
+\widehat S(t)=\prod_{u\le t}\left\{1-\frac{\sum_jdN_j(u)}{Y(u)}\right\}.
+$$</div>
+<div class="formula">$$
+\widehat F_j(t)=\sum_{u\le t}\widehat S(u-)\frac{dN_j(u)}{Y(u)}.\tag{8.5}
+$$</div>
+<p>最后一式就是本场景的 AJ；每次把事件前剩余的质量按各原因增量分给吸收态。删失者在其观察结束后离开风险集，当时不分走事件概率。在同一事件时间有多个原因事件时，统一使用事件前 $Y$ 和 $S$；不能顺序扣减后再算第二个原因。</p>
+<h3 id="六人手算">六人手算</h3>
+<p><strong>教学构造</strong>：六人的时间依次为 2、3、4、5、6、7；状态依次为原因 2、删失、原因 1、原因 1、原因 2、删失。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">事件时间</th>
+  <th style="text-align:right">$Y$</th>
+  <th style="text-align:right">$dN_1$</th>
+  <th style="text-align:right">$dN_2$</th>
+  <th style="text-align:right">$\widehat S$（更新后）</th>
+  <th style="text-align:right">$\widehat F_1$</th>
+  <th style="text-align:right">$\widehat F_2$</th>
+  <th style="text-align:right">误作 $1-\mathrm{KM}_1$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.833333</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">.166667</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">.625000</td>
+  <td style="text-align:right">.208333</td>
+  <td style="text-align:right">.166667</td>
+  <td style="text-align:right">.250000</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">.416667</td>
+  <td style="text-align:right">.416667</td>
+  <td style="text-align:right">.166667</td>
+  <td style="text-align:right">.500000</td>
+</tr>
+<tr>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">.208333</td>
+  <td style="text-align:right">.416667</td>
+  <td style="text-align:right">.375000</td>
+  <td style="text-align:right">.500000</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如时间 4，先前有 $5/6$ 的无事件质量，原因 1 得到 $(5/6)(1/4)=5/24$。普通原因 1 KM 则把原因 2 视作普通右删失，只从原因 1 的风险增量构造生存，得到 $1-(1-1/4)=1/4$。它没有保留已被原因 2 分走的质量，不能称为实际发生概率。</p>
+<p><div class="viz" id="c8-aj" data-viz><div class="viz-head"><p class="viz-title">交互 8.1 · 跟踪六人样本的概率质量</p><p class="viz-sub">蓝线 F1，橙线 F2，绿线无事件 S；灰虚线是把原因2编码为删失后误用的1−KM。选择随访截止时间查看当时风险人数和概率和。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c8-time">截止时间 <output id="c8-time-out">5</output></label><input id="c8-time" type="range" min="0" max="7" step="1" value="5"></div></div><div id="c8-aj-plot"></div><div class="viz-readout" id="c8-aj-readout" aria-live="polite"></div></div></div>
+</p>
+<p>这里 $1-\mathrm{KM}_1$ 可作为只由某个原因风险构造的数学量；将它解释为「消除其他原因后的风险」还需额外说明消除干预是否改变原因 1 风险，不能由该编码自动获得因果含义。</p>
+<h3 id="区间与检验">区间与检验</h3>
+<p>AJ 点估计之外，应给逐点标准误/区间、风险人数和删失情况。某一个时点的 95% 区间只保证该时点的覆盖；从许多时点中事后寻找差异，需要同时置信带或预先定义的检验。Gray 检验针对组间 CIF，log-rank 针对相应风险结构，两者不能因为都比较「事件」就互换。重抽样中须按原始独立单元抽取整个记录，而非按事件类型拆散。</p>
+<h2 id="8-4-原书实例-一-onko-kiss">8.4 原书实例（一）：ONKO-KISS</h2>
+<p>原书抽取 1,000 名外周血干细胞移植者，564 名异基因、436 名自体；感染分别为 120 和 83 人，未先感染即存活结束中性粒细胞减少者为 428 和 345 人，另有少量未感染死亡与删失。为展示，将未先感染情况下中性粒细胞减少结束（包括死亡）合并为竞争事件。这里的分母和原始比例不能替代考虑随访长短、竞争事件和删失的 CIF。</p>
+<p><figure class="original-figure"><img src="assets/figures/ch08-aj.jpg" alt="原书图8.3：异基因和自体移植的感染CIF与中性粒细胞减少结束CIF"><figcaption>原书图 8.3，PDF 文件第 177 页、印刷第 164 页。灰为异基因，黑为自体；左为感染，右为结束中性粒细胞减少（存活或死亡）。本图未给不确定性带，不能单凭曲线局部高低宣布差异显著。</figcaption></figure>
+</p>
+<p>读图顺序：先看右图，自体组更快结束风险状态；再看左图，异基因组早期感染并不更多，但风险窗口拖得更长，晚期累计概率可略高。原书图 8.2 的两个累积原因风险在异基因组都较低，尤其竞争事件降幅很大，延长了感染机会。</p>
+<h3 id="常风险率反例-速率降低仍可提高最终概率">常风险率反例：速率降低仍可提高最终概率</h3>
+<p><strong>教学模型</strong>：参照组 $\lambda_1=.10,\lambda_2=.40$；比较组 $\lambda_1=.08,\lambda_2=.08$。恒定风险下</p>
+<div class="formula">$$
+S(t)=e^{-(\lambda_1+\lambda_2)t},\qquad
+F_1(t)=\frac{\lambda_1}{\lambda_1+\lambda_2}\{1-e^{-(\lambda_1+\lambda_2)t}\}.\tag{8.6}
+$$</div>
+<p>原因 1 HR=.8，但 $F_1(5)$ 从约 .1836 升至 .2753；无限时间平台从 .2 升至 .5。两组早期导数分别为 .10 与 .08，后期却反转；这个例子直接解释为什么固定比例亚分布模型可能不适合有交叉的 CIF。</p>
+<p><div class="viz" id="c8-competition" data-viz><div class="viz-head"><p class="viz-title">交互 8.2 · 保持感染风险率较低，改变竞争事件</p><p class="viz-sub">参照组 λ1=.10、λ2=.40；比较组 λ1 固定 .08，调节 λ2。蓝线为参照 F1，橙线为比较 F1，绿虚线为比较组1−S（任意首事件概率）。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c8-lambda2">比较组竞争风险率 λ2 <output id="c8-lambda2-out">0.08</output></label><input id="c8-lambda2" type="range" min="0.02" max="0.6" step="0.02" value="0.08"></div></div><div id="c8-competition-plot"></div><div class="viz-readout" id="c8-competition-readout" aria-live="polite"></div></div></div>
+</p>
+<h2 id="8-5-对原因别风险建模">8.5 对原因别风险建模</h2>
+<h3 id="8-5-1-原因别-cox">8.5.1 原因别 Cox</h3>
+<p>每个原因分别假设</p>
+<div class="formula">$$
+\alpha_j(t\mid z)=\alpha_{j0}(t)e^{\beta_j^\top z}.
+$$</div>
+<p>若 $\beta_j$ 是不同且无跨原因约束的参数，联合部分似然可分为各原因的部分似然；计算时将其他首事件编码为该原因模型的删失。例如 <code>Surv(time, status == 1)</code> 只在原因 1 上记事件，但原因 2 个体直到其实际首事件前都在风险集中。这是估计可观测原因风险的正确方式。</p>
+<p>$e^{\beta_{jk}}$ 是给定其他 $z$、在当前仍无任何首事件者中的原因 $j$ 风险率比。若只关心该原因的关联速率，可以单独报告；若要解释多个原因的共同演化或预测绝对发生概率，就必须处理其他原因，不能只用这一条模型。</p>
+<p><strong>复合终点 PH 不自动成立</strong>。两组全因 HR 为</p>
+<div class="formula">$$
+\frac{\alpha_{10}(t)e^{\beta_1}+\alpha_{20}(t)e^{\beta_2}}
+{\alpha_{10}(t)+\alpha_{20}(t)}.
+$$</div>
+<p>当两原因基线相对权重随时间变化且 $\beta_1\ne\beta_2$，这个比通常随时间变。相同系数、或适当比例的基线等特殊情形可保持 PH，故不应说原因别 PH 与全因 PH 永远不可能同时成立。</p>
+<h3 id="从所有原因风险合成预测">从所有原因风险合成预测</h3>
+<p>估计 $\widehat A_j(t\mid z)=\widehat A_{j0}(t)e^{\widehat\beta_j^\top z}$ 后，在各原因事件时间的并集上做递推。原书使用乘积积分近似：</p>
+<div class="formula">$$
+\widehat S(t\mid z)=\prod_{u\le t}\{1-\textstyle\sum_j\Delta\widehat A_j(u\mid z)\},
+$$</div>
+<div class="formula">$$
+\widehat F_j(t\mid z)=\sum_{u\le t}\widehat S(u-\mid z)\Delta\widehat A_j(u\mid z).
+$$</div>
+<p>原书两个相应 CIF 求和式在增量位置写成 $t$，依求和变量应为 $u$；这是索引核对。还要注意：经验 AJ 增量天然总和不超过 1；外推协变量下的 Cox 预测增量未必如此，不能仅凭形式就保证所有有限样本预测非负。大跳跃时可采用分段常数风险的指数转移。令 $q=\sum_j\Delta A_j$，把剩余质量 $S_-$ 中的 $S_-(1-e^{-q})$ 按 $\Delta A_j/q$ 分给各原因，更新 $S=S_-e^{-q}$。$q=0$ 则不更新。</p>
+<p>本讲脚本采用后一种一致的指数转移，保证各概率非负且和为 1；它与非参数 AJ 的乘积估计是<strong>不同的有限样本计算约定</strong>，小跳跃下接近。不能把一个规则的 $S$ 与另一规则的 CIF 混用后仍声称质量严格守恒。</p>
+<h3 id="8-5-2-aalen-加法风险">8.5.2 Aalen 加法风险</h3>
+<div class="formula">$$
+\alpha_j(t\mid z)=\alpha_{j0}(t)+z^\top b_j(t),\qquad
+A_j(t\mid z)=A_{j0}(t)+z^\top B_j(t),\quad B_j(t)=\int_0^t b_j(u)du.
+$$</div>
+<p>$b_{jk}(t)$ 是单位协变量的原因风险率差，$B_{jk}$ 是其积分。所有原因相加仍是加法风险，系数函数相加；在相同协变量、相同风险集和估计约定下，事件时点最小二乘估计也保持这项加法性质。</p>
+<p>包含截距的设计矩阵 $X$ 与风险对角阵 $Y(t)$ 下，可写</p>
+<div class="formula">$$
+d\widehat B_j(t)=\{X^\top Y(t)X\}^{-1}X^\top dN_j(t).
+$$</div>
+<p>矩阵必须可逆或有明示的广义逆/正则化规则。因为该公式对 $dN_j$ 线性，$\sum_jd\widehat B_j=d\widehat B_{\cdot}$。灵活性带来的限制是：单个系数积分可下降并不一定错，但组合出的<strong>个体累计风险</strong>应非递减；无约束拟合可能给负风险和越界概率。不能只报告一条很平滑的 $B(t)$ 而不检查预测合法性。</p>
+<p>时依协变量方面，风险回归可拟合当前状态关联，但从单条结局风险预测未来概率，还需要未来协变量路径或其转移模型。尤其是内部健康指标，不能把实际未来路径当成基线就已知；这也是后面多状态和联合模型的动机。</p>
+<h2 id="8-6-原书实例-二-两条-cox-模型一起读">8.6 原书实例（二）：两条 Cox 模型一起读</h2>
+<p>表 8.1 的异基因相对自体估计：感染原因别 HR=.77（.58–1.03），竞争事件 HR=.27（.23–.31）。二者都向下，但后者降得更多。感染 HR 的区间包含 1，不应把点估计方向直接说成已证实的降低。</p>
+<p>对实际 CIF 的影响还取决于原因基线风险的大小与时间形状，不能只比较 .77 与 .27 的相对数字就定量预测某一天的感染概率。作者把预测 CIF 与 AJ 比较，指出结束中性粒细胞减少这一原因存在时变效应，恒定系数 Cox 不能完全刻画。诊断既要检查每条原因模型，也要检查合成概率。</p>
+<h2 id="8-7-直接对-cif-建模">8.7 直接对 CIF 建模</h2>
+<h3 id="fine-gray-形式及参数尺度">Fine–Gray 形式及参数尺度</h3>
+<p>对所关心的单一原因：</p>
+<div class="formula">$$
+\widetilde\alpha_j(t\mid z)=\widetilde\alpha_{j0}(t)e^{\theta_j^\top z},\qquad
+F_j(t\mid z)=1-\exp\{-\widetilde A_{j0}(t)e^{\theta_j^\top z}\}.\tag{8.7}
+$$</div>
+<p>所以 $\log[-\log\{1-F_j(t\mid z)\}]=\log\widetilde A_{j0}(t)+\theta_j^\top z$；固定其他变量，正系数意味着各个时间的 CIF 均较高。$e^\theta$ 是 sHR，即亚分布风险比，既不是原因别 HR，也不是 $F_1/F_0$。</p>
+<p>二元组别在同一模型下满足</p>
+<div class="formula">$$
+F_j(t\mid z=1)=1-\{1-F_j(t\mid z=0)\}^{e^{\theta_j}}.\tag{8.8}
+$$</div>
+<p>例如 sHR=2，参照 CIF=.20，比较 CIF=.36；风险比 1.8，绝对差 .16。常数 sHR 的非零组效应不允许两组真 CIF 交叉。经验曲线的小幅交叉可能来自抽样误差；应结合不确定性、残差及时间交互诊断，而非以肉眼交叉自动完成检验。</p>
+<p>原书链接函数 $h_{\mathrm{fg}}(a,b,z)$ 的文字表达漏了负号；若 $a=\widetilde A_0\ge0$，应是 $1-\exp\{-a\exp(bz)\}$，否则得到负概率。此处已按前面的主公式核对。</p>
+<p><div class="viz" id="c8-fg" data-viz><div class="viz-head"><p class="viz-title">交互 8.3 · sHR 不是概率比</p><p class="viz-sub">教学 CIF 关系 F比较=1−(1−F参照)^sHR。横轴是参照组某时间的 CIF，而非日历时间。蓝线为比较组 CIF，灰虚线为两组相等。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c8-shr">亚分布风险比 sHR <output id="c8-shr-out">2.00</output></label><input id="c8-shr" type="range" min="0.25" max="3" step="0.05" value="2"></div></div><div id="c8-fg-plot"></div><div class="viz-readout" id="c8-fg-readout" aria-live="polite"></div></div></div>
+</p>
+<h3 id="其他直接回归与相容性">其他直接回归与相容性</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>链接</th>
+  <th>示例</th>
+  <th>系数解释</th>
+  <th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>cloglog / Fine–Gray</td>
+  <td>$\log[-\log(1-F)]=a(t)+\theta^\top z$</td>
+  <td>sHR 的对数</td>
+  <td>$F$ 随时间应非递减</td>
+</tr>
+<tr>
+  <td>logit</td>
+  <td>$\log\{F/(1-F)\}=a(t)+\theta^\top z$</td>
+  <td>CIF odds 比</td>
+  <td>基线和效应需构成合法 CIF</td>
+</tr>
+<tr>
+  <td>identity</td>
+  <td>$F=a(t)+\theta^\top z$</td>
+  <td>概率差</td>
+  <td>需保持 0–1 及单调</td>
+</tr>
+<tr>
+  <td>log</td>
+  <td>$F=a(t)e^{\theta^\top z}$</td>
+  <td>概率比</td>
+  <td>上界约束可能活跃</td>
+</tr>
+</tbody>
+</table></div>
+<p>不同链接下的 $a(t)$ 定义不同，例如 logit 基线不能简单限制为非负累计风险。删失资料不能当普通完整二元数据直接拟合；需要 IPCW、伪观测或其他有效估计方程，第 10–11 章继续展开。</p>
+<p>逐个原因独立拟合 Fine–Gray，不自动保证 $\sum_j\widehat F_j\le1$，也不自动满足给定总体 $\widehat S$ 的概率和约束。在有非零竞争事件的全时间域中，若所有亚分布基线都无界，每个 CIF 都趋近 1，显然不相容。预测多原因联合分布时应使用共同合法的结构，见 <a href="09-bayesian-competing.html">第 9 章</a>。</p>
+<h3 id="8-7-1-亚分布风险与特殊风险集">8.7.1 亚分布风险与特殊风险集</h3>
+<p>连续情形：</p>
+<div class="formula">$$
+\widetilde\alpha_j(t)=\frac{F_j'(t)}{1-F_j(t)}
+=\frac{S(t)\alpha_j(t)}{1-F_j(t)}.\tag{8.9}
+$$</div>
+<p>分母包括仍无事件者，<strong>也包括已经发生其他原因的人</strong>。可以定义 $T_j^*=T$（当 $J=j$），否则为 $\infty$，于是 $P(T_j^*\le t)=F_j(t)$；其有限时间分布是缺陷分布。这是概率建模的数学风险集，不表示竞争事件后的人真的仍有机会发生这个首事件。</p>
+<p>无删失时，特殊风险集保留已发生竞争事件者；有删失时，需要估计这些人的可观察性。简单独立删失下，设 $G(t)=P(C\ge t)$，已在 $u$ 发生竞争事件者在后续 $t&gt;u$ 的相对权重涉及 $\widehat G(t)/\widehat G(u)$。它随时间改变，不能给所有竞争事件固定权重 1，也不能把它们从普通风险集删掉后宣称已经拟合 Fine–Gray。</p>
+<p>用完整亚分布计数过程 $\widetilde N_j$ 与 $\widetilde Y_j=1-\widetilde N_j(t-)$ 表示时，估计方程形式为</p>
+<div class="formula">$$
+U(\theta)=\sum_i\int\{z_i-\overline z_w(\theta,u)\}w_i(u)d\widetilde N_{ij}(u),
+$$</div>
+<div class="formula">$$
+\overline z_w(\theta,u)=
+\frac{\sum_iw_i(u)\widetilde Y_{ij}(u)e^{\theta^\top z_i}z_i}
+{\sum_iw_i(u)\widetilde Y_{ij}(u)e^{\theta^\top z_i}}.
+$$</div>
+<p>若删失依赖协变量，简单总体 KM 的 $G$ 未必足够，需要分层或条件删失模型。条件独立删失不是「删失与所有协变量都独立」。左截断、内部时变变量和成簇资料还需对应扩展，不能把无截断基线例的程序直接套上。</p>
+<h2 id="8-8-原书实例-三-shr-与原因别-hr-为何不同">8.8 原书实例（三）：sHR 与原因别 HR 为何不同</h2>
+<p>原书感染的 Fine–Gray sHR=1.09（.83–1.44），logistic 链接的 odds 比=1.07（.78–1.46）；与感染原因别 HR=.77 回答不同问题。不能把 1.09 写成「感染概率提高 9%」，也不能把不显著直接说成没有任何作用。</p>
+<p>作者指出原书感染 AJ 曲线交叉，固定比例亚分布模型无法刻画该形状；拟合的汇总更多反映后期平台。<strong>教学限制</strong>：误设模型的平均效应依赖事件、删失与随访窗口，不是一个自动具有通用临床意义的时间平均。不要把此实例中「捕捉平台」推广为任意误设 Fine–Gray 都只估计平台。</p>
+<p>若关注某日临床概率，应报告该日 CIF 及差与区间，结合非参数曲线。若只报一个 sHR，还需说明比例性检查。两个不同尺度的系数数值接近，也不能因此认定估计对象相同；早期竞争事件很少时，两类风险率可能近似接近。</p>
+<h2 id="8-9-其他回归思路">8.9 其他回归思路</h2>
+<h3 id="混合模型-先是哪种原因-再何时发生">混合模型：先是哪种原因，再何时发生</h3>
+<div class="formula">$$
+F_j(t\mid z)=P(J=j\mid z)P(T\le t\mid J=j,z).
+$$</div>
+<p>它对最终原因概率及该原因条件时间分别建模。解释时记住 $J$ 在事件前尚未知；条件时间效应不等于仍无事件者的原因风险效应。有限随访可能无法非参数识别 $P(J=j)=F_j(\infty)$，所以尾部参数化和先验会起作用。可把目标限制在有资料支持的 $\tau$ 内，用 $P(T\le\tau,J=j)$ 与条件时间分解，避免无说明地外推到终生。</p>
+<h3 id="垂直建模-先何时-再是哪种原因">垂直建模：先何时，再是哪种原因</h3>
+<div class="formula">$$
+f_j(t\mid z)=f_T(t\mid z)P(J=j\mid T=t,z).
+$$</div>
+<p>先拟合任意首事件时间，再用随时间变化的多项模型刻画事件类型。后一概率通常需要时间函数，如样条；只拟合不随时间变化的原因比例会增添限制。这种分解沿着可观测的「事件时间—事件类型」关系，不需要潜在原因时间的相关性。</p>
+<h3 id="条件概率函数与降秩">条件概率函数与降秩</h3>
+<p>Pepe–Mori 型量 $F_1(t)/\{1-F_2(t)\}$ 在两原因情形可解释为 $P(T\le t,J=1\mid \text{未在}t\text{前发生原因2})$。它不等于 $F_1$，也不等于潜在 $T_1$ 的分布；在特定尾部条件下可从 0 趋向 1，但这不让它自动成为目标事件的普通生存分布。作者对其一般竞争风险解释持保留态度。</p>
+<p>原因多、变量多而每类事件少时，可把各原因系数矩阵作降秩分解：用共享预后评分汇聚信息，再估计评分对不同原因的作用。节省参数的代价是额外结构约束，需验证预测与可解释性，而不是只追求更少参数。</p>
+<h2 id="8-10-缺失事件原因-预测误差与实施">8.10 缺失事件原因、预测误差与实施</h2>
+<p>如果事件时间已知而原因缺失，把它当普通删失会错误处理已经发生的首事件。原书提到在完全随机缺失下删除病例，或新增「原因未知」类别；后者能保留首事件风险集，但得到的是带未知类别的可观测原因概率，<strong>不会自动恢复真实原因 CIF</strong>。即使 MCAR，完整病例分析也是效率和目标表示的取舍；MAR/MNAR 下需模型、插补或敏感性分析。</p>
+<p>预测不确定性应传播各原因模型估计的不确定性；不能固定竞争原因参数只算目标原因误差。参数曲线的逐点区间与同时带有不同覆盖范围。实际应用中还应在预先定义的时间窗上检查校准、区分能力与随访支持；风险集极小时不作强外推。</p>
+<h3 id="已运行的-r-案例">已运行的 R 案例</h3>
+<p><a href="code/chapter-08.R">完整代码</a>、<a href="code/chapter-08-results.txt">运行结果</a>与<a href="data/ch08-aj-steps.csv">六人 AJ 步骤</a>均可离线阅读。R 4.6.0、survival 3.8.6 已实际执行；未安装或调用 cmprsk、timereg，本讲用 <code>survival::finegray</code> 展开加权资料，再拟合 Cox。此路径及因子状态要求见<a href="https://therneau.r-universe.dev/survival/doc/manual.html#finegray">作者官方说明</a>。</p>
+<pre><code class="language-r">d$state &lt;- factor(d$status, levels=0:2,
+                  labels=c(&quot;censor&quot;,&quot;target&quot;,&quot;competing&quot;))
+cs1 &lt;- survival::coxph(survival::Surv(time,status==1) ~ x, data=d)
+fg &lt;- survival::finegray(survival::Surv(time,state) ~ x + id,
+                        data=d, etype=&quot;target&quot;)
+fitFG &lt;- survival::coxph(survival::Surv(fgstart,fgstop,fgstatus) ~ x,
+                        data=fg, weights=fgwt, cluster=id, robust=TRUE)
+</code></pre>
+<p>必须让状态因子的<strong>首水平表示删失</strong>；<code>id</code> 保留在展开资料，后续按人聚类，不能把每个展开区间当独立样本。教学模拟用独立删失；若数据的删失依赖 $z$，应相应建模权重分布，不能把这里的总体展开方法当成自动解决。</p>
+<p>3,000 人教学模拟来自上面的常风险反例：两组原因 1 真 HR=.8、原因 2 真 HR=.2。实际得到：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th style="text-align:right">比值估计</th>
+  <th>95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原因 1 Cox</td>
+  <td style="text-align:right">.821</td>
+  <td>.703–.958</td>
+</tr>
+<tr>
+  <td>原因 2 Cox</td>
+  <td style="text-align:right">.188</td>
+  <td>.168–.209</td>
+</tr>
+<tr>
+  <td>原因 1 Fine–Gray</td>
+  <td style="text-align:right">2.174</td>
+  <td>1.872–2.525</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一个值是 PH 工作汇总；模拟的 CIF 可交叉，<strong>并没有恒定的真 sHR=2.174</strong>。这正适合练习为什么模型形式检查比寻找系数「相互印证」更重要。脚本还用指数转移从两条 Cox 合成各原因概率，核对概率和误差小于 $10^{-12}$；用事件时点最小二乘核对 Aalen 可加性，最大数值差约 $2.7\times10^{-15}$。未重新拟合原书 ONKO-KISS 患者资料，原书表和曲线只作带读。</p>
+<h2 id="易错点速查">易错点速查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>误解</th>
+  <th>正确区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>竞争风险就是潜在时间相互独立</td>
+  <td>可观测竞争风险结构不依赖该不可检验假设</td>
+</tr>
+<tr>
+  <td>原因别 Cox 用其他原因为删失，所以 CIF 也用 1−KM</td>
+  <td>前者估计速率，后者漏掉竞争事件消耗的概率质量</td>
+</tr>
+<tr>
+  <td>sHR=2 就是概率翻倍</td>
+  <td>应使用 $1-(1-F_0)^2$ 转换</td>
+</tr>
+<tr>
+  <td>感染 HR&lt;1 与感染 CIF 较高矛盾</td>
+  <td>竞争事件降低可能延长风险窗口</td>
+</tr>
+<tr>
+  <td>全因与每个原因都拟合 PH 必然协调</td>
+  <td>原因风险相加的相对权重可能随时间变化</td>
+</tr>
+<tr>
+  <td>各原因分别拟合 CIF 就一定和为 1</td>
+  <td>需要共同相容结构或明确检查约束</td>
+</tr>
+<tr>
+  <td>「原因未知」一类解决了所有缺失问题</td>
+  <td>只保留观测类别与风险集，真实原因仍需识别</td>
+</tr>
+<tr>
+  <td>Fine–Gray 风险集里保留死亡者表示死后仍会首发</td>
+  <td>是用于亚分布的数学分母，不是生物学状态</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="自测练习-8-题">自测练习（8 题）</h2>
+<p><div class="exercise"><div class="ex-num">练习 8.1 · 定义终点</div><p>研究「移植后感染先于中性粒细胞减少结束」。患者先感染、后恢复、再死亡，如何进入本章首事件数据？若要分析后续死亡怎么办？</p><details><summary>展开答案</summary><div>首事件记作感染，T为感染时间，后续恢复和死亡不再改变其J。若研究感染后死亡，需拓展多状态过程，例如无感染→感染→死亡及无感染→死亡，并重新定义风险集与转移目标。不能把同一人后来的死亡再作为本次互斥首事件。</div></details></div>
+<div class="exercise"><div class="ex-num">练习 8.2 · 手算 AJ</div><p>六人例中时间2发生原因2，时间3一人删失，时间4发生原因1。计算时间4的 F1、F2、S。</p><details><summary>展开答案</summary><div>时间2后S=5/6、F2=1/6。时间3不分事件质量，但风险人数在时间4降至4。ΔF1=(5/6)/4=5/24；S=(5/6)(3/4)=5/8；F2仍1/6。和为5/24+15/24+4/24=1。</div></details></div>
+<div class="exercise"><div class="ex-num">练习 8.3 · 编码的含义</div><p>为什么把竞争事件记为0可以拟合原因别 Cox，却不能据此解释1−KM为实际概率？需要潜在时间独立吗？</p><details><summary>展开答案</summary><div>Cox的原因风险分母是在当时尚无任何首事件的人，竞争事件后离开风险集正确。CIF则需用所有原因决定的S乘目标原因增量；1−目标KM没有保留竞争原因已消耗的质量。原因风险估计不要求潜在原因时间独立，真正观察删失仍需相应独立性条件。</div></details></div>
+<div class="exercise"><div class="ex-num">练习 8.4 · 方向反转</div><p>参照λ1=.1、λ2=.4，比较λ1=.08、λ2=.08。计算两组F1(∞)及原因1 HR，并解释。</p><details><summary>展开答案</summary><div>参照平台=.1/.5=.2；比较平台=.08/.16=.5；HR=.8。比较组尽管目标事件的瞬时速率较低，但离开风险状态的竞争事件减少得更多，因而更长时间有机会首发目标事件。平台依赖恒定风险长期延续的教学假设。</div></details></div>
+<div class="exercise"><div class="ex-num">练习 8.5 · Fine–Gray 尺度</div><p>sHR=2，指定时间参照CIF=.20。比较组CIF、概率比、绝对差各是多少？</p><details><summary>展开答案</summary><div>在正确的比例亚分布模型下，F1=1−.8²=.36，概率比=.36/.20=1.8，绝对差=.16。sHR=2是亚分布风险比，不能直接称风险比或概率增加100%。</div></details></div>
+<div class="exercise"><div class="ex-num">练习 8.6 · 相容性</div><p>两个原因分别拟合的预测给出F1=.7、F2=.5。每条曲线都单调且在0–1内，是否足够？</p><details><summary>展开答案</summary><div>不够。两事件互斥，概率和1.2使S=−.2，不构成合法联合分布。单原因模型合法并不推出跨原因相容。可以从共同原因风险结构合成，或使用明确满足概率约束的联合CIF模型。</div></details></div>
+<div class="exercise"><div class="ex-num">练习 8.7 · 模型与诊断</div><p>两个原因都通过各自PH检查，能否省略复合终点的PH检查？给出代数理由。</p><details><summary>展开答案</summary><div>不能。全因风险是α10(t)e^β1+α20(t)e^β2，组间比值是按随时间变化的基线原因权重对两个HR作平均，通常不恒定。β1=β2或特定比例基线等例外可恒定；需要分别检查，而非断言永不相容。</div></details></div>
+<div class="exercise"><div class="ex-num">练习 8.8 · 删失与原因缺失</div><p>删失依赖移植类型，但给定类型后独立；部分人的事件原因未知。简单总体G权重和把未知原因当删失是否稳妥？</p><details><summary>展开答案</summary><div>总体G未必正确，应考虑分层或条件删失模型。未知原因者已发生事件，不能按普通未观察首事件的删失处理；新增未知类别能保留总风险集，却不能恢复真实原因分配。需说明缺失机制并选插补/模型/敏感性分析。两种缺失机制要分别处理。</div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文</th>
+  <th>分母或目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>competing risks</td>
+  <td>竞争风险</td>
+  <td>多种互斥首事件</td>
+</tr>
+<tr>
+  <td>cause-specific hazard</td>
+  <td>原因别 / 病因特异性风险</td>
+  <td>仍无任何事件者</td>
+</tr>
+<tr>
+  <td>cumulative incidence function</td>
+  <td>累积发生概率函数</td>
+  <td>原始人群的首事件概率</td>
+</tr>
+<tr>
+  <td>event-free survival</td>
+  <td>无事件生存</td>
+  <td>未发生任一首事件</td>
+</tr>
+<tr>
+  <td>Aalen–Johansen estimator</td>
+  <td>Aalen–Johansen 估计</td>
+  <td>转移概率 / 此处 CIF</td>
+</tr>
+<tr>
+  <td>subdistribution hazard</td>
+  <td>亚分布风险</td>
+  <td>包括既往竞争事件的数学集合</td>
+</tr>
+<tr>
+  <td>proportional subdistribution hazards</td>
+  <td>比例亚分布风险</td>
+  <td>cloglog CIF 位移</td>
+</tr>
+<tr>
+  <td>Fine–Gray model / sHR</td>
+  <td>Fine–Gray 模型 / 亚分布风险比</td>
+  <td>不等于原因别 HR</td>
+</tr>
+<tr>
+  <td>net failure probability</td>
+  <td>净失效概率</td>
+  <td>不自动具有消除竞争事件的因果含义</td>
+</tr>
+<tr>
+  <td>product integral</td>
+  <td>乘积积分</td>
+  <td>以转移增量递推概率</td>
+</tr>
+<tr>
+  <td>direct absolute risk regression</td>
+  <td>直接绝对风险回归</td>
+  <td>对 CIF 指定链接</td>
+</tr>
+<tr>
+  <td>vertical modeling</td>
+  <td>垂直建模</td>
+  <td>事件时间与给定时间的原因分解</td>
+</tr>
+<tr>
+  <td>simultaneous confidence band</td>
+  <td>同时置信带</td>
+  <td>整段时间覆盖</td>
+</tr>
+<tr>
+  <td>missing cause of failure</td>
+  <td>失效原因缺失</td>
+  <td>已发生事件但类别未知</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分首事件与后续事件过程。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明竞争事件是否取决于所定义的终点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出原因别风险与总体风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能从所有原因风险推导 S 和 CIF。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能核对 S+ΣF=1。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释潜在原因时间依赖的不可识别性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能手算六人例的每次概率更新。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释事件前左极限的作用。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分原因别 Cox 的编码与概率估计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 1−KM 何以高估本例实际 CIF。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能从竞争事件变化解释 HR/CIF 的不同方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能检查复合终点 PH 与原因别 PH 的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分乘积积分和指数转移的有限样本规则。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 Aalen 可加性与非负约束的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能用 sHR 把参照 CIF 转成比较 CIF。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能描述 Fine–Gray 的数学风险集与删失权重。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明不同链接的参数与约束。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能检查独立原因预测是否相容。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分混合与垂直分解。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分逐点区间与同时置信带。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明未知原因类别没有恢复真正原因分布。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能准确报告教学模拟与原书病例的来源。</li>
+</ul>
+<h2 id="阅读定位与下一章">阅读定位与下一章</h2>
+<p>依据 Beyersmann 与 Scheike 原书第 8 章，中英对照 <a href="../../books-unavailable.html">chapter17.html</a>，PDF 文件第 170–190 页、印刷第 157–177 页，并结合第二部分导言。已回查 PDF 的风险与 CIF 关系、预测递推、Aalen 模型、Fine–Gray 定义、式 (8.1)–(8.2) 和表 8.1。常风险例、六人表、指数转移检查与 R 模拟为教学增补。</p>
+<p>下一章 <a href="09-bayesian-competing.html">竞争风险的贝叶斯回归模型</a> 继续比较 CS、混合与完全指定的亚分布模型，重点是完整似然、尾部约束、后验预测与模型比较。资料就绪不表示学习完成。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="07-causal.html"><span>上一章</span>07 · 因果模型</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="09-bayesian-competing.html"><span>下一章</span>09 · 竞争风险的贝叶斯回归模型</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

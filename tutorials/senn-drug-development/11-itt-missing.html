@@ -1,0 +1,2231 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 章　意向治疗、缺失数据与相关议题 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 11 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#11-1-背景">11.1 背景</a><a class="toc-l3" href="#11-1-1-一个试验里-实际发生的和计划发生的">11.1.1 一个试验里，实际发生的和计划发生的</a><a class="toc-l3" href="#11-1-2-两个定义">11.1.2 两个定义</a><a class="toc-l3" href="#11-1-3-双方的立场">11.1.3 双方的立场</a><a class="toc-l3" href="#11-1-4-依从性能测得多准">11.1.4 依从性能测得多准</a><a class="toc-l3" href="#11-1-5-本章最重要的一段-缺失数据-itt">11.1.5 本章最重要的一段：缺失数据 ≠ ITT</a><a class="toc-l3" href="#11-1-6-wald-的飞机-一个关于-看不见的数据-的寓言">11.1.6 Wald 的飞机：一个关于「看不见的数据」的寓言</a><a class="toc-l2" href="#11-2-议题">11.2 议题</a><a class="toc-l3" href="#11-2-1-意向治疗的理论依据">11.2.1 意向治疗的理论依据</a><a class="toc-l3" href="#11-2-2-按方案分析的理论依据">11.2.2 按方案分析的理论依据</a><a class="toc-l3" href="#交互演示-itt-被稀释-pp-被高估">交互演示：ITT 被稀释，PP 被高估</a><a class="toc-l3" href="#11-2-3-超越意向治疗与按方案">11.2.3 超越意向治疗与按方案</a><a class="toc-l3" href="#11-2-4-末次观测结转分析">11.2.4 末次观测结转分析</a><a class="toc-l3" href="#11-2-5-完全随机缺失">11.2.5 完全随机缺失</a><a class="toc-l3" href="#交互演示-等权合并浪费多少信息">交互演示：等权合并浪费多少信息</a><a class="toc-l3" href="#11-2-6-随机缺失">11.2.6 随机缺失</a><a class="toc-l3" href="#11-2-7-非随机缺失">11.2.7 非随机缺失</a><a class="toc-l3" href="#交互演示-缺失机制越强-两种分析差得越远">交互演示：缺失机制越强，两种分析差得越远</a><a class="toc-l3" href="#11-2-8-关于多重填补">11.2.8 关于多重填补</a><a class="toc-l3" href="#11-2-9-是否应当分析误纳入者">11.2.9 是否应当分析误纳入者</a><a class="toc-l3" href="#11-2-10-应用意向治疗时的实际困难">11.2.10 应用意向治疗时的实际困难</a><a class="toc-l3" href="#11-2-11-应用按方案分析时的实际困难">11.2.11 应用按方案分析时的实际困难</a><a class="toc-l3" href="#11-2-12-补救用药的使用">11.2.12 补救用药的使用</a><a class="toc-l3" href="#11-2-13-退出试验与失访之别">11.2.13 退出试验与失访之别</a><a class="toc-l3" href="#11-2-14-论估计目标的定义">11.2.14 论估计目标的定义</a><a class="toc-l3" href="#11-2-15-论缺失的研究">11.2.15 论缺失的研究</a><a class="toc-l3" href="#11-2-16-论发表偏倚">11.2.16 论发表偏倚</a><a class="toc-l3" href="#交互演示-同一对曲线-两种投稿规则">交互演示：同一对曲线，两种投稿规则</a><a class="toc-l2" href="#11-a-技术附录">11.A 技术附录</a><a class="toc-l3" href="#11-a-1-一个反例">11.A.1 一个反例</a><a class="toc-l3" href="#senn-的评语-这个证明没有必要">Senn 的评语：这个证明没有必要</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补充-11-1-itt-与缺失数据-一张表说清">补充 11.1　ITT 与缺失数据：一张表说清</a><a class="toc-l3" href="#补充-11-2-为什么-locf-在-治疗效应恒定-时无害-在-效应累积-时有害">补充 11.2　为什么 LOCF 在「治疗效应恒定」时无害，在「效应累积」时有害</a><a class="toc-l3" href="#补充-11-3-表-11-1-的两个相关系数为什么差这么远">补充 11.3　表 11.1 的两个相关系数为什么差这么远</a><a class="toc-l3" href="#补充-11-4-mcnemar-检验-不一致的方向">补充 11.4　McNemar 检验：不一致的方向</a><a class="toc-l3" href="#补充-11-5-为什么-按录用概率投稿-会产生自我实现的预言">补充 11.5　为什么「按录用概率投稿」会产生自我实现的预言</a><a class="toc-l3" href="#补充-11-6-本章与第-10-章的隐藏联系">补充 11.6　本章与第 10 章的隐藏联系</a><a class="toc-l2" href="#案例-11-1-一个-202-个对比的真实交叉表">案例 11.1　一个 202 个对比的真实交叉表</a><a class="toc-l3" href="#数据">数据</a><a class="toc-l3" href="#六种读法">六种读法</a><a class="toc-l3" href="#这些数字放在一起说什么">这些数字放在一起说什么</a><a class="toc-l3" href="#一个容易被忽略的细节">一个容易被忽略的细节</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 11 章　意向治疗、缺失数据与相关议题</h1>
+      <p class="subtitle">ITT 与 PP 各自的理论依据、LOCF 为什么坏、MCAR/MAR/MNAR 与估计目标——以及 Senn 与 O'Kelly/Ratitch 的分歧</p>
+    </div>
+
+    <blockquote>
+<p>原书印刷页 203–223（PDF 物理页 218–238），偏移 +15。21 页，含 1 张表、2 张图、1 节技术附录。</p>
+<p>第 10 章处理的是「同一批数据里问太多问题」。这一章处理的是<strong>另一个方向的信息损失</strong>：患者没有按计划服药，或者根本没留下数据。表面上这是两个问题，Senn 花了整章篇幅说明<strong>它们不是一回事</strong>——而这个混淆正在毁掉很多试验的结论。</p>
+<p>全章的骨架可以压成一句话：<strong>ITT 是一个关于「分析谁」的规则，缺失数据是一个关于「知道什么」的问题。前者在数据完整时总能执行，后者在数据缺失时永远无法完全解决；把前者当作后者的解药，是本章要拆掉的最大误解。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>复述 Senn 的核心区分：<strong>为什么「结局与随机化数据完整」时 ITT 可行，而一旦这些数据缺失，严格意义上的 ITT 就不可能</strong>；</li>
+<li>写出 ITT 与 PP 的准确定义，并说明为什么 PP 会同时排除退出者、不依从者、依从欠佳者与误纳入者；</li>
+<li>复述 ITT 的随机化论证，并说明 Senn 的两条反驳（双盲下第三种解释归约、亚中心区组）；</li>
+<li>复述 PP 的两条隐含假定，并说明「因不满疗效而退出」为什么会造成系统性高估；</li>
+<li>区分<strong>意愿型</strong>与<strong>机制型</strong>两种因果观，并说明它们各自自然导向哪种分析；</li>
+<li>写出 Gould (1980) 的秩方法的规则，并说明它的核心约定为什么是任意的；</li>
+<li>准确写出 MCAR、MAR、MNAR 三个定义，并说明为什么「MAR」这个词在实践中被用得很不一致（Seaman et al. 2013）；</li>
+<li>说明视角 1、2a、2b 分别指什么，以及 LOCF 在 2a 与 2b 下为什么评价完全不同；</li>
+<li>列出 LOCF 在视角 2a 下的两条严重缺陷，并说明 Senn 自己最看重的是哪一条；</li>
+<li>推导式 (11.1) 与 (11.2)，说明等权合并与最优加权的方差之比就是<strong>调和均值除以算术均值</strong>；</li>
+<li>复算表 11.1 的四分相关 0.85、$\kappa$、McNemar 精确 P，并指出行合计 108 是印错的；</li>
+<li>说明为什么「模拟显示 LOCF 很糟」这个论证需要格外小心（Senn 的「往布丁里多打蛋」）；</li>
+<li>说明为什么「应答剖面的选择取决于治疗效应随时间的变化，而不是个体剖面的形状」；</li>
+<li>说明多重填补补上的是哪一部分方差，以及式 (11.A.7) 为什么说明单一填补未必导致方差错；</li>
+<li>说明误纳入者该不该分析的两派理由，并复述 Senn 的座右铭；</li>
+<li>说明「退出治疗」与「退出试验」的区别，以及为什么生存试验里 ITT 最容易执行；</li>
+<li>用 A（方便）与 B（不方便）的双模拟例子说明估计目标（estimand）要解决什么问题；</li>
+<li>说明发表偏倚的「表面矛盾」如何用<strong>按录用概率投稿</strong>来化解，以及图 11.1/11.2 的几何差别。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机化的作用</td>
+  <td>第 2 讲 2.3 节</td>
+  <td>随机化让组间差异有可计算的概率解释。</td>
+</tr>
+<tr>
+  <td>显著性检验的逻辑</td>
+  <td>第 4 讲 4.6 节</td>
+  <td>P 值是原假设下「至少这么极端」的概率。</td>
+</tr>
+<tr>
+  <td>检验效能</td>
+  <td>第 4 讲 4.7.6 节</td>
+  <td>备择为真时拒绝原假设的概率。</td>
+</tr>
+<tr>
+  <td>重复测量与混合模型</td>
+  <td>第 8 讲 8.5 节</td>
+  <td>时间不能随机化，个体内有相关。</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>第 7 讲 7.2 节</td>
+  <td>用基线校正终点，提高精度。</td>
+</tr>
+<tr>
+  <td>亚组与交互作用</td>
+  <td>第 9 讲 9.2 节</td>
+  <td>交互作用检验的效能远低于主效应。</td>
+</tr>
+<tr>
+  <td>多重性与 FWER</td>
+  <td>第 10 讲 10.1 节</td>
+  <td>多个检验需要控制族错误率。</td>
+</tr>
+<tr>
+  <td>生存分析与删失</td>
+  <td>第 5 讲 5.5 节</td>
+  <td>删失不是缺失：我们知道患者到某时刻仍存活。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>本章需要的数学</strong>：正态分布、logistic 函数、二元正态分布函数、一点代数（11.A）、加权平均的方差。全部可以在纸面上推完。</p>
+<p><strong>本章需要的软件</strong>：<code>code/chapter-11.R</code> 只用 base R，运行环境 R 4.6.0，全部数值已实跑（153 行输出）。</p>
+<p><strong>本章的一个特殊困难</strong>：原书<strong>没有给出任何可复算的数据集</strong>。表 11.1 是唯一的原始数字表，其余全是论证。因此本讲的模拟一律标注「教学构造」，只在表 11.1 与 11.A 的公式上做真正的复算。</p>
+<hr />
+<h2 id="11-1-背景">11.1 背景</h2>
+<h3 id="11-1-1-一个试验里-实际发生的和计划发生的">11.1.1 一个试验里，实际发生的和计划发生的</h3>
+<p>Senn 的开场是一个定义式的观察：<strong>实验的精髓在于科学家操纵某一条件，以观察随之而来的效应。</strong> 条件控制得越好，解释越容易。</p>
+<p>临床试验里被操纵的条件是「患者接受的治疗」。然后他立刻指出：<strong>除了单剂药效动力学研究和住院治疗的研究，几乎总有患者不按计划服药。</strong></p>
+<p>不依从有四种形态（Vrijens et al. 2012 的分类）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>形态</th>
+  <th>英文</th>
+  <th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>退出试验</td>
+  <td>drop out</td>
+  <td>完全不再来随访</td>
+</tr>
+<tr>
+  <td>假装服药</td>
+  <td>take none while pretending</td>
+  <td>把药冲进厕所，回来时药板是空的</td>
+</tr>
+<tr>
+  <td>间歇漏服</td>
+  <td>forget from time to time</td>
+  <td>记起来才吃</td>
+</tr>
+<tr>
+  <td>错误服用</td>
+  <td>wrong time or wrong way</td>
+  <td>该早晚各一次，实际中午一次吃两片</td>
+</tr>
+</tbody>
+</table></div>
+<p>除此之外还有<strong>医生的不依从</strong>：把不符合入选标准的患者纳入试验。</p>
+<p>Senn 强调，这些不是罕见事故，而是<strong>常态</strong>，分析时必须正面处理。于是就有了那个必须回答的问题：<strong>哪些患者进入分析？</strong></p>
+<h3 id="11-1-2-两个定义">11.1.2 两个定义</h3>
+<p>这是本章最需要精确的两个词。Senn 给的原文定义值得逐字读：</p>
+<blockquote>
+<p><strong>按方案（per-protocol）分析排除所有已知未按计划完成试验的患者。</strong> 因此它会排除退出者、不依从者、依从欠佳者，以及被错误纳入者。</p>
+<p><strong>意向治疗（intention-to-treat）分析实际上是根据试验者原本打算给予的治疗来分析患者。</strong> 一个被分到活性药组、却自承并未服用该药的患者，仍然会像她确实接受了活性药治疗那样加以分析。</p>
+</blockquote>
+<p>注意第二句里那个「像……那样」（as if）。ITT 不是「患者实际接受了什么」，而是「<strong>如果患者按计划接受了什么</strong>」。这个 as if 是后面所有麻烦的根源。</p>
+<p>Senn 还点出一个常见的同义表述：「凡随机化即分析」（if randomized then analysed），并<strong>当场打了一个括号警告</strong>：「but see Section 11.2.8 below」。这个伏笔在 11.2.13 才完全揭开——<strong>当数据缺失时，「凡随机化即分析」根本做不到</strong>。</p>
+<h3 id="11-1-3-双方的立场">11.1.3 双方的立场</h3>
+<p>监管方通常要求 ITT；一般认为申办方偏好 PP。Senn 的措辞很谨慎：「it is often supposed that...」（人们往往认为）。他没有说这是事实，只是说这是一个被广泛相信的分野。</p>
+<h3 id="11-1-4-依从性能测得多准">11.1.4 依从性能测得多准</h3>
+<p>这一小节在第三版里被改写过，值得注意它透露的判断。</p>
+<p>历史上靠两种办法：患者自述、药片计数（pill counts，清点患者交回的药）。两种都不可靠——自述会撒谎，药片计数可以靠丢弃药片伪造。</p>
+<p>第一版（1997）提到两项「开辟了新可能」的技术：</p>
+<ol>
+<li><strong>电子监测</strong>：给药器里装微芯片，记录它被打开的时刻；</li>
+<li><strong>低剂量、缓慢转换的化学标记物</strong>：掺进药里，抽血可检出。</li>
+</ol>
+<p>Senn 的评语很尖锐：<strong>「尽管这些技术进步起初备受热捧，在第一版之后近四分之一世纪的时间里它们却几乎未被采用。」</strong></p>
+<p>真正快速发展的是<strong>处理缺失数据的统计方法</strong>。他列了一串书：Molenberghs &amp; Kenward (2007)、Lui (2011)、Carpenter &amp; Kenward (2013)、O'Kelly &amp; Ratitch (2014)、Dodge (1985)、Little &amp; Rubin (2002)、Mallinckrodt (2013)。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个观察本身就是一个关于学科走向的判断。测量技术没有普及，是因为它贵、麻烦、且会揭示申办方不想看到的东西（真实的依从率往往远低于自述）。而统计方法发展快，是因为它不需要改变任何现场操作——只要在分析阶段多跑几个模型。<strong>方法论的进步有时是在绕开测量问题，而不是解决它。</strong></p>
+</blockquote>
+<h3 id="11-1-5-本章最重要的一段-缺失数据-itt">11.1.5 本章最重要的一段：缺失数据 ≠ ITT</h3>
+<p>这是全章的核心论点，Senn 用了一整段：</p>
+<blockquote>
+<p>尽管缺失数据与意向治疗这两个议题密切相关，<strong>它们并不是一回事</strong>。只要结局数据与随机化数据没有缺失，意向治疗分析就是可行的；<strong>一旦这些数据缺失，它（在严格意义上）便不可能。</strong></p>
+</blockquote>
+<p>这句话值得拆开：</p>
+<ul>
+<li><strong>ITT 是一个分配规则</strong>：按随机化时的组别分析，不看实际吃了什么。</li>
+<li><strong>执行这个规则需要两样东西</strong>：知道每个人被分到哪组（随机化数据），以及知道每个人的结局（结局数据）。</li>
+<li>第一样几乎总是有的。<strong>第二样一旦缺失，ITT 就无从执行</strong>——你没法「按原组分析」一个根本不知道结局的人。</li>
+</ul>
+<p>Senn 提到 FDA 委托的报告（Little et al. 2012, NEJM）强调了<strong>把缺失情况（missingness）与不依从区分开来</strong>。</p>
+<p>而 PP 分析需要的是<strong>依从情况</strong>，不是完整结局：你可以说「我只关心既按指示服药、又记录了结局的人」。</p>
+<blockquote>
+<p><strong>作者观点</strong>：Senn 在这里的立场比很多教科书激进。多数教科书把 ITT 当作「处理缺失数据的原则」，Senn 明确否认这一点。ITT 处理的是<strong>不依从</strong>，不是<strong>缺失</strong>。把两者混为一谈，就会产生 11.2.13 批评的那种做法：给所有随机化患者都贴上「ITT」标签，实际上做的是 LOCF 填补。</p>
+</blockquote>
+<h3 id="11-1-6-wald-的飞机-一个关于-看不见的数据-的寓言">11.1.6 Wald 的飞机：一个关于「看不见的数据」的寓言</h3>
+<p>Senn 用二战飞机装甲的故事做类比。Mangel &amp; Samaniego (1984, p. 259) 的叙述：</p>
+<blockquote>
+<p>执行任务归来的飞机上，敌方武器的命中点散布在飞机的各个部位。作战指挥官必须决定如何加固飞机的不同部位以提高可生存性……<strong>而指挥官并不知道那些未能归来的飞机上命中点的分布。</strong></p>
+</blockquote>
+<p>Senn 指出两个陷阱，Wald 都避开了：</p>
+<ol>
+<li><strong>以为该加固最常被命中的部位。</strong> 错——归来飞机上中弹多的地方，恰恰说明<strong>打在那里不致命</strong>。</li>
+<li><strong>以为归来飞机的命中分布就是总体分布。</strong> 错——这是选择偏倚的教科书例子。</li>
+</ol>
+<p>正确推理：真正指示脆弱的是<strong>未能归来的飞机上</strong>的命中分布。如果假定命中点在所有飞机上随机分布，那么该加固的是<strong>归来飞机上中弹最少</strong>的部位。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个寓言在本章的位置很讲究。它出现在 11.1 末尾、11.2 之前，是在为整章定调：<strong>你看到的数据，是经过一个筛选过程之后剩下的。</strong> 退出试验的患者就像没归来的飞机——他们的结局恰恰可能是最坏的，而你完全看不到。LOCF 的错误正是「拿归来飞机的弹孔分布当作全体」。</p>
+</blockquote>
+<hr />
+<h2 id="11-2-议题">11.2 议题</h2>
+<p>本章的小节编号到 11.2.16，是全书最长的一节。下面按原书顺序走。</p>
+<h3 id="11-2-1-意向治疗的理论依据">11.2.1 意向治疗的理论依据</h3>
+<p><strong>随机化论证</strong>（这是最常见的辩护）：</p>
+<p>最简单的情形：患者随机分入两组。如果观察到较大差异，那么这要么是 (i) 随机分配造成的，要么是 (ii) 治疗造成的。与随机分配相联系的概率可计算，显著性检验就有依据。</p>
+<p><strong>但如果只分析一部分患者</strong>（比如只分析完成者），组间差异就有了<strong>三种</strong>解释：</p>
+<ul>
+<li>(i) 随机分配</li>
+<li>(ii) 治疗</li>
+<li>(iii) 不依从的效应</li>
+</ul>
+<p>于是常见的说法是：此时显著性检验不再有依据，因为排除 (i) 之后，无法在 (ii) 与 (iii) 之间判断。</p>
+<p><strong>Senn 的反驳一：双盲下第三种解释会归约。</strong></p>
+<blockquote>
+<p>就检验各种治疗严格相等而言，这个论证并不十分正确。举例来说，假设两组之间的不依从情况差别很大。<strong>在一项双盲试验中，看似只有两种合理的解释：差异或者归于偶然，或者归于治疗。</strong> 这样一来，上面的第三种解释就可以归约为另外两种。</p>
+</blockquote>
+<p>理由：双盲下患者不知道自己吃的是哪种药，所以「不依从」这个行为本身不可能系统性地偏向某一组。如果两组的退出率真的不同，那本身就是一个治疗效应的信号（比如副作用），仍然归因于治疗。</p>
+<p><strong>Senn 的反驳二：试验从来不是严格按随机化分析的。</strong></p>
+<blockquote>
+<p>临床试验几乎从不按随机化的原样来分析。通常会使用亚中心区组，但分析时并不把它们当作分层因素。</p>
+</blockquote>
+<p>这一点削弱了「纯粹随机化论证」的实际重要性：如果分析本身已经偏离了随机化结构（忽略区组、忽略分层），那么「必须按随机化分析」就不是一条能严格兑现的原则。</p>
+<p><strong>实务论证</strong>（第二重辩护，Senn 认为这个更结实）：</p>
+<blockquote>
+<p>如果主要的医疗决策者是医生，那么切要的就是他们所作的决策……在评估这种决策的后果时，切要的是<strong>治疗的总效应，而其中包含依从性</strong>。</p>
+</blockquote>
+<p>换句话说：医生开药时，无法预知这个患者会不会依从。所以对医生有意义的量是「<strong>如果我给这个患者开这个药，平均会发生什么</strong>」——这个量里自然包含了「有些人不会好好吃」这件事。</p>
+<p>从<strong>患者</strong>角度看，事情复杂一点：患者可能更想知道「如果我完全依从，效果会怎样」。但 Senn 补了一句：知道<strong>依从的概率</strong>同样可能是切要的。</p>
+<p><strong>文献</strong>：Ellenberg (1996)、Lewis (1988)、Lewis &amp; Machin (1993)。Hollis &amp; Campbell (1999, BMJ) 的综述（截至 2020 年 5 月被引 2100 次）结论是：<strong>「意向治疗的做法常常描述得不充分，运用得也不充分。」</strong> 作者应当明确交代如何处理偏离随机分配的情形以及缺失的应答。</p>
+<p>最后 Senn 提到 Sheiner (1991)：这位药代动力学家「甚至有时声称，统计学家对意向治疗的痴迷已经毁了临床研究」。</p>
+<blockquote>
+<p><strong>作者观点</strong>：Senn 对 Sheiner 的引用是善意的调侃，但立场很清楚——他站在 ITT 一边，同时承认 Sheiner 的批评有道理。这个「两边都听」的姿态贯穿全章。</p>
+</blockquote>
+<h3 id="11-2-2-按方案分析的理论依据">11.2.2 按方案分析的理论依据</h3>
+<p><strong>辩护理由</strong>：治疗确实有效时，PP 能对<strong>纯药物效应</strong>给出更好的估计。没被服用的药不可能影响结局，所以纳入不依从者会稀释效应。</p>
+<p><strong>两条隐含假定</strong>（Senn 的拆解）：</p>
+<ol>
+<li><strong>不依从者在健康状态上与依从者并无差别</strong>，除了他们本可从那次未服用的治疗中获得的益处；</li>
+<li><strong>或者</strong>：是否依从这一决定本身<strong>不受治疗影响</strong>。</li>
+</ol>
+<p><strong>为什么两条都容易破</strong>：</p>
+<ul>
+<li>若患者<strong>因对疗效不满意</strong>而退出，那么被排除的恰恰是<strong>效果最差</strong>的那批人。把他们从分母里拿掉，剩下的自然好看——这就是系统性高估。</li>
+<li>若副作用导致退出，被排除的是<strong>耐受性最差</strong>的那批人，同样不是随机缺失。</li>
+</ul>
+<p><strong>Schwartz &amp; Lellouch (1967) 的区分</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>解释性试验（explanatory）</th>
+  <th>实用性试验（pragmatic）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>问的问题</td>
+  <td>治疗在理想条件下有没有药理作用？</td>
+  <td>在真实条件下，这个治疗策略好不好？</td>
+</tr>
+<tr>
+  <td>对应的分析</td>
+  <td>PP</td>
+  <td>ITT</td>
+</tr>
+<tr>
+  <td>类比</td>
+  <td>实验室里的机制研究</td>
+  <td>公共卫生决策</td>
+</tr>
+</tbody>
+</table></div>
+<p>Senn 认为这个区分「颇有意味」，但也埋下伏笔：<strong>大多数试验两者都不是纯粹的</strong>，所以这个二分法不能直接当操作指南。</p>
+<h3 id="交互演示-itt-被稀释-pp-被高估">交互演示：ITT 被稀释，PP 被高估</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 11.1　两个估计夹住真值：ITT 向下稀释，PP 向上偏倚</p>
+    <p class="viz-sub">治疗组中，耐受性 U 同时抬高依从概率与结局；对照组依从随机。拖动滑块改变平均依从比例与耐受性异质性。教学构造的模拟，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ip-pi">平均依从比例 <output id="ip-pi-out">0.70</output></label>
+        <input type="range" id="ip-pi" min="0.3" max="1" step="0.02" value="0.70">
+      </div>
+      <div class="ctl">
+        <label for="ip-bu">耐受性异质性 betaU <output id="ip-bu-out">0.80</output></label>
+        <input type="range" id="ip-bu" min="0" max="1.5" step="0.05" value="0.80">
+      </div>
+    </div>
+    <div id="fig-ittpp"></div>
+    <div class="viz-readout prose" id="read-ittpp"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>ITT 估计</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>PP 估计</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>真实药理效应 tau = 1</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ittpp");
+    var read = document.getElementById("read-ittpp");
+    var piEl = document.getElementById("ip-pi");
+    var buEl = document.getElementById("ip-bu");
+    var piOut = document.getElementById("ip-pi-out");
+    var buOut = document.getElementById("ip-bu-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var pi = +piEl.value, bu = +buEl.value;
+      piOut.textContent = pi.toFixed(2);
+      buOut.textContent = bu.toFixed(2);
+
+      var curve = S.ittPpCurve(bu, 0.3, 1, 10, { n: 250, B: 200 });
+      var ittPts = curve.map(function (p) { return [p.pi, p.itt]; });
+      var ppPts = curve.map(function (p) { return [p.pi, p.pp]; });
+
+      var c = new S.Chart(host, {
+        height: 290, xLabel: "平均依从比例", yLabel: "估计的治疗效应",
+        xDomain: [0.3, 1], yDomain: [0, 1.6], xTicks: 5, yTicks: 6,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); },
+      });
+      c.setScales([0.3, 1], [0, 1.6]).axes();
+      c.hline(1.0, { color: "var(--ink-3)", dash: "5 4", label: "真实效应 1.0" });
+      c.line(ppPts, { color: "var(--series-2)", width: 2.5, dash: "6 3" });
+      c.line(ittPts, { color: "var(--series-1)", width: 2.5 });
+      c.vline(pi, { color: "var(--line-strong)", dash: "3 3" });
+
+      var now = S.ittPp(pi, bu, 250, 1, 300);
+      c.dots([[pi, now.itt]], { color: "var(--series-1)", r: 5 });
+      c.dots([[pi, now.pp]], { color: "var(--series-2)", r: 5 });
+
+      var msg = "依从比例 <b>" + pi.toFixed(2) + "</b>、betaU = <b>" + bu.toFixed(2) + "</b> 时：";
+      msg += "<br>ITT 估计 <b>" + now.itt.toFixed(3) + "</b>（偏低 " + (1 - now.itt).toFixed(3) + "），";
+      msg += "PP 估计 <b>" + now.pp.toFixed(3) + "</b>（偏高 " + (now.pp - 1).toFixed(3) + "）。";
+      if (bu < 0.05) {
+        msg += "<br>betaU = 0：依从与预后无关，PP 无偏——但它只用了 " +
+          (100 * pi).toFixed(0) + "% 的人，标准误更大。";
+      } else {
+        msg += "<br>两个估计一上一下，<b>真值 1.0 夹在中间</b>——" +
+          "谁更接近真值，取决于依从者是否本来就预后更好。";
+      }
+      read.innerHTML = msg;
+    }
+
+    piEl.addEventListener("input", draw);
+    buEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>ITT 曲线就是那条 $y=\pi$ 的直线</strong>——依从比例每降 0.1，估计值就少 0.1。这叫<strong>稀释</strong>（dilution）。</li>
+<li><strong>PP 曲线在 $\beta_U=0$ 时贴在 1.0 上</strong>，但一旦 $\beta_U&gt;0$（能耐受的人既更依从、结局也更好），它整条抬起来。抬高多少随 $\beta_U$ 增大。</li>
+<li><strong>两条曲线随 $\pi$ 分道扬镳</strong>：$\pi\to1$ 时它们重合（没有不依从，两种分析等价）；$\pi$ 越小，差距越大。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：图里只有「真值」一条水平线，但<strong>没有一个估计是无条件正确的</strong>。ITT 在 $\pi&lt;1$ 时必然低估药理效应；PP 在 $\beta_U&gt;0$ 时必然高估。选择哪个，取决于你要回答的问题——这正是 11.2.2 里 Schwartz &amp; Lellouch 那个区分的实际含义。</p>
+</blockquote>
+<h3 id="11-2-3-超越意向治疗与按方案">11.2.3 超越意向治疗与按方案</h3>
+<p>Senn 把两个极端压成两句话：</p>
+<ul>
+<li><strong>PP 假定</strong>：来自不依从者的信息与判断治疗效应<strong>并不相干</strong>；</li>
+<li><strong>ITT 假定</strong>：只有把所有关于结局的信息都加以分析才是稳妥的，<strong>把不依从者当作依从者那样处理</strong>。</li>
+</ul>
+<p>然后他引入自己 1997 年的区分——这是本章最有个人色彩的一段：</p>
+<p><strong>意愿型因果观（voluntary）</strong>，Senn 说「我更多地把它同统计学家联系在一起」：</p>
+<blockquote>
+<p>意愿型因果观否认因果陈述可以有任何意义，<strong>除非它同行为者能够自愿加以改变的行动相关联</strong>。在大多数临床试验中，这一行为者被默认是开具处方的医生。</p>
+</blockquote>
+<p>漫画版：「一种患者拒绝服用、而按方案分析显示只要患者服用就会极为有效的治疗，其实并不比这样一种治疗更好——所有患者都愿意服用它，而只要它不是没用的，它就会极为有效。」</p>
+<p><strong>机制型因果观（mechanistic）</strong>，「更多同药代动力学家联系在一起」：</p>
+<blockquote>
+<p>因与果是分子与分子之间、分子与受体之间、受体与细胞之间如此这般的联结，而最终这些可以用支配药物与机体系统相互作用的微分方程来表达。</p>
+</blockquote>
+<p>漫画版：「药物统计学家带着他们的意向治疗分析，从事的是医学社会学而非生物学。」</p>
+<blockquote>
+<p><strong>作者观点</strong>：这两段漫画是 Senn 的自我定位。他既不是纯粹的意愿型（他做药代动力学合作），也不是纯粹的机制型（他捍卫 ITT）。他真正的立场是：<strong>这两种因果观回答的是不同的问题，而「哪个对」这个问法本身是错的。</strong></p>
+</blockquote>
+<p><strong>Gould (1980) 的秩方法</strong>——一个把两者折中的早期尝试：</p>
+<p>把患者分三组：</p>
+<ol>
+<li>因<strong>与疗效无关</strong>的原因退出者；</li>
+<li>因<strong>疗效不佳</strong>而退出者；</li>
+<li>完成试验者。</li>
+</ol>
+<p>分析时：第 1 组可以忽略；第 2、3 组赋秩——<strong>所有退出者按其在试验中「存活」的时间长短定秩，所有完成者获得比他们更高的秩，完成者之间再按原先设想的结局测量定秩。</strong></p>
+<p>于是：第一个退出的患者得到最低的秩，结局最好的完成者得到最高的秩。</p>
+<p><strong>这个方法的约定</strong>：<strong>「完成」本身就被当作优于「退出」。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>：这个约定的任意性值得点破。它等价于假定「任何完成者的结局都好于任何退出者」，无论完成者的结局多差、退出者多早退出。如果一项试验的结局是「疼痛评分」，一个坚持到终点但评分 10 分的患者，会排在因为疼痛难忍而在第 1 天退出的患者之上。这个排序在临床上合理吗？未必。Gould 的方法之所以在 1980 年代有吸引力，是因为它<strong>不需要任何分布假定</strong>；但代价是它把一个很强的临床判断藏进了秩的构造里。</p>
+</blockquote>
+<p><strong>Rubin (1976) 的三重区分</strong>——Senn 说这篇「比 Gould 的论文更早，是这一学科发展的关键论文」：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>术语</th>
+  <th>英文</th>
+  <th>定义</th>
+  <th>直觉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>完全随机缺失</td>
+  <td>MCAR</td>
+  <td>缺失不依赖于<strong>任何</strong>结局，无论观测到与否（可以依赖协变量）</td>
+  <td>抛硬币决定谁缺失</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>MAR</td>
+  <td>缺失可以依赖<strong>已观测</strong>的结局与协变量，但不依赖未观测的结局</td>
+  <td>病情重的人更容易退出，而病情是观测到的</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>MNAR</td>
+  <td>缺失依赖<strong>未观测</strong>的取值</td>
+  <td>病情重的人更容易退出，而病情没测到</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的两个补充</strong>：</p>
+<ol>
+<li><strong>术语被用得很不一致</strong>。Seaman et al. (2013) 专门讨论了不同作者如何不同地解读 MAR 与 MCAR。这是实践中的真问题：两个人说「我们假定 MAR」，可能指的是不同的事。</li>
+<li><strong>没有缺失不等于随机出现</strong>。Senn 的原话：「仅仅因为没有数据缺失，并不意味着所有数据都是随机出现的。幕后可能有一系列数据过滤器在起作用。」</li>
+</ol>
+<p>他给的例子是<strong>定量限</strong>（limit of quantification）：测量过程本身决定了只有高于某个界限的数值才能被测出。样本里或许不存在低于界限的值——不是因为它们不存在，而是因为<strong>测量过程把它们筛掉了</strong>。不同推断体系对这件事的反应不同。</p>
+<p><strong>三种建模框架</strong>（Molenberghs et al. 2007）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>框架</th>
+  <th>英文</th>
+  <th>怎么建模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>选择模型</td>
+  <td>selection model</td>
+  <td>对结局考虑边际模型，在<strong>给定结局</strong>的条件下对缺失建模</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model</td>
+  <td>缺失是边际过程，测量是条件过程（每种缺失模式一个应答模型）</td>
+</tr>
+<tr>
+  <td>共享参数模型</td>
+  <td>shared-parameter model</td>
+  <td>借助<strong>潜变量</strong>在缺失与测量之间建立联系</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 对「结果依赖假定」的态度</strong>——这段话很重要：</p>
+<blockquote>
+<p>人们发现结果对假定的依赖相当强烈，<strong>但若据此认为这本身就是反对采用这些方法的理由，那就错了。较为简单的方法可能只是给出一致而错误的答案。</strong></p>
+</blockquote>
+<p>监管方的担忧可以通过「在研究方案中详尽规定拟采用的做法」来缓解。要求多种模型下都显著则要付出效能代价（见第 13 章），而且有些适应证下<strong>结果无论样本量多大都永远不会一致</strong>。</p>
+<p><strong>三种视角</strong>（Molenberghs et al. 2007）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>视角</th>
+  <th>关心什么</th>
+  <th>缺失怎么定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>1</strong></td>
+  <td>整条纵向序列</td>
+  <td>需要纵向模型</td>
+</tr>
+<tr>
+  <td><strong>2a</strong></td>
+  <td><strong>计划中的最后一个观测时点</strong>的取值</td>
+  <td>凡退出者，其数据都是缺失的</td>
+</tr>
+<tr>
+  <td><strong>2b</strong></td>
+  <td><strong>患者自身的结束</strong>（最后一次观测到他的时点）</td>
+  <td>缺失只在患者自己的时间轴上定义</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个 2a / 2b 的区分是理解 LOCF 的关键，下一节马上用到。</p>
+<h3 id="11-2-4-末次观测结转分析">11.2.4 末次观测结转分析</h3>
+<p>Senn 的第一句是全书最直白的判断之一：<strong>「这是一种被大量使用也被大量鄙弃的分析形式。」</strong> 严厉抨击见 Mallinckrodt (2006)。</p>
+<p><strong>两种解读</strong>——这是本节的关键：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>视角</th>
+  <th>LOCF 是什么</th>
+  <th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>2a</strong></td>
+  <td>把<strong>计划终点</strong>处的缺失值替换为最后观测到的那个值</td>
+  <td>单一填补，两条严重缺陷</td>
+</tr>
+<tr>
+  <td><strong>2b</strong></td>
+  <td>患者的「终点」就是他最后一次被观测到的时点</td>
+  <td>实际上基于观测数据，性质「据称还不算太差」（Shao &amp; Zhong 2003, 2006）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>视角 2a 下的两条缺陷</strong>：</p>
+<ol>
+<li><strong>观测假定极强，几乎不可能符合现实</strong>：倘若患者留在试验中，便可指望他们<strong>维持在同样的总体水平</strong>。</li>
+<li><strong>单一填补不表达填补本身固有的不确定性</strong>。Senn 的推论很直接：<strong>「第二条意味着标准误会偏小。」</strong></li>
+</ol>
+<p><strong>Senn 自己的主要异议</strong>——这一段是全节的重心：</p>
+<blockquote>
+<p>遗憾的是，第一条在一定程度上对<strong>几乎所有</strong>处理缺失数据的方法都成立：它们都涉及既不完全符合现实、也完全不可检验的假定。依我看来，若取视角 2a，对 LOCF 的主要异议在于<strong>它太常被当作偷工的速效解法使用</strong>（我自己有时也难辞其咎），于是在事实上需要审慎思考与批评的地方，反倒得到自动的认可。</p>
+</blockquote>
+<blockquote>
+<p><strong>作者观点</strong>：这是一个很 Senn 的批评方式——他不否认 LOCF 的统计缺陷，但他认为<strong>真正的罪过是它让人停止思考</strong>。同样的批评可以安到任何「一键分析」上：多重填补软件点一下就出结果，也可能是另一种偷工。区别在于，LOCF 的假定太容易被看穿，所以它成了靶子。</p>
+</blockquote>
+<p><strong>替替代方法说话</strong>：Senn 也指出，某些替代方法「带有强烈的假设性或反事实色彩」，支持者「有时是把问题扫到地毯底下去了」。他引 Shih &amp; Quan (1997, p. 1225)：</p>
+<blockquote>
+<p>我们认为，那个<strong>在退出模式之上取平均的假想完整数据边际均值</strong>，其临床相关性并不及<strong>完成者的条件均值连同完成或退出试验的概率</strong>。</p>
+</blockquote>
+<p>Shih &amp; Quan 提出两阶段分析：第一阶段对退出过程建模，第二阶段只对完成者建模，再结合起来。Senn 的评语：「尽管这算不上全部真相，但<strong>至少不含任何虚假</strong>。」</p>
+<blockquote>
+<p><strong>教学补充</strong>：「不含任何虚假」这个标准值得记住。一个方法可以很粗糙、效能很低，但只要它报出的量是真实可解释的，就比一个精巧但依赖不可检验假定的方法更可靠。这是本章反复出现的价值判断。</p>
+</blockquote>
+<h3 id="11-2-5-完全随机缺失">11.2.5 完全随机缺失</h3>
+<p>MCAR 是最简单的情形：<strong>常规分析方法可用，完整病例分析是可行的。</strong> 主要缺点是信息损失。</p>
+<p><strong>汇总测量（summary measures）</strong> 的思路：</p>
+<p>假设我们确信：与安慰剂相比，治疗的作用是在观测期内<strong>把报告值改进一个恒定的量</strong>，并且某些患者退出的原因与治疗全然无关。那么一个合适的度量就是<strong>观测期内各次访视测量值的均值</strong>。</p>
+<p>Senn 加了一个限定：这样的测量<strong>是否高效取决于相关结构</strong>。但「在一个并不现实的场合——试验没有基线测量、随机化后只有两个取值——它将是一个完全高效的测量」。</p>
+<p><strong>现在的核心论证</strong>：假设所有治疗后测量值的均值是对该患者所受影响的高效测量。</p>
+<ul>
+<li><strong>完整病例分析</strong>：丢掉不完整的人 → <strong>信息损失</strong>。</li>
+<li><strong>纳入全部患者，两阶段汇总测量</strong>：先算每人的均值，再在第二阶段把这些均值当作原始输入 → <strong>忽视了患者的测量精密度各不相同</strong>，等权合并 → <strong>效率受损</strong>。</li>
+</ul>
+<p><strong>形式化</strong>（这是本章唯一的两个编号公式）：</p>
+<p>设 n 名患者，患者 i 的治疗估计方差为 $V_i$——它同时反映<strong>真实效应在患者间的随机变异</strong>与<strong>对该患者测量的次数</strong>。</p>
+<p><strong>等权合并</strong>（算术均值）：</p>
+<div class="formula">$$
+\operatorname{Var}\!\left(\frac{1}{n}\sum_{i=1}^{n}\hat\tau_i\right)=\frac{1}{n^2}\sum_{i=1}^{n}V_i=\frac{\bar V}{n},\qquad \bar V=\frac{1}{n}\sum_{i=1}^{n}V_i
+\tag{11.1}
+$$</div>
+<p><strong>最优加权</strong>（权重 $w_i\propto 1/V_i$）：</p>
+<div class="formula">$$
+\operatorname{Var}\!\left(\frac{\sum_i w_i\hat\tau_i}{\sum_i w_i}\right)=\frac{1}{\sum_i (1/V_i)}=\frac{\bar V_h}{n},\qquad \bar V_h=\frac{n}{\sum_i 1/V_i}
+\tag{11.2}
+$$</div>
+<p><strong>结论</strong>：除非所有 $V_i$ 相同（意味着没人有缺失数据），<strong>调和均值小于算术均值</strong>，所以汇总测量法损失效率。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个论证值得在纸上走一遍。设完整者测 4 次（$V=1/4$）、缺失者只测 1 次（$V=1$）。若 20% 的人只测一次：</p>
+<ul>
+<li>$\bar V = 0.8\times0.25+0.2\times1=0.40$</li>
+<li>$\bar V_h = 1/(0.8\times4+0.2\times1)=1/3.4=0.2941$</li>
+<li>比值 $=0.2941/0.40=0.735$</li>
+</ul>
+<p>等权合并的方差是最优的 $1/0.735=1.36$ 倍——<strong>相当于白白丢掉 26% 的样本量</strong>。<code>code/chapter-11.R</code> 第 5 节把这条曲线整个扫了一遍，并指出效率比<strong>不是单调的</strong>：两端都是 1（方差全相等），$f=0.5$ 时最差（0.64）。代数上 $\text{ratio}=1/[(4-3f)(0.25+0.75f)]$，分母在 $f=0.5$ 取极大。</p>
+</blockquote>
+<p><strong>出路</strong>：要正确找回这些信息，就得转向<strong>混合模型</strong>。「能够处理缺失数据正是这类方法的一项关键优势。」</p>
+<p><strong>MCAR 方法的主要问题</strong>：那个关键假定很难论证其合理性。</p>
+<h3 id="交互演示-等权合并浪费多少信息">交互演示：等权合并浪费多少信息</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 11.2　式 (11.1) 与 (11.2)：算术均值与调和均值的差距</p>
+    <p class="viz-sub">每位患者的测量次数决定其均值的方差（V = 1/k）。拖动滑块改变「只测一次」的比例，看等权合并相对最优加权损失多少效率。按书中公式计算，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="sm-f">只测 1 次的比例 <output id="sm-f-out">0.20</output></label>
+        <input type="range" id="sm-f" min="0" max="1" step="0.02" value="0.20">
+      </div>
+      <div class="ctl">
+        <label for="sm-k">完整者的测量次数 <output id="sm-k-out">4</output></label>
+        <input type="range" id="sm-k" min="2" max="8" step="1" value="4">
+      </div>
+    </div>
+    <div id="fig-summary"></div>
+    <div class="viz-readout prose" id="read-summary"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>算术均值 V_bar（等权，式 11.1）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>调和均值 V_h（最优，式 11.2）</span>
+      <span class="item"><span class="swatch" style="background:var(--accent);opacity:.28"></span>阴影 = 等权多出来的方差</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-summary");
+    var read = document.getElementById("read-summary");
+    var fEl = document.getElementById("sm-f");
+    var kEl = document.getElementById("sm-k");
+    var fOut = document.getElementById("sm-f-out");
+    var kOut = document.getElementById("sm-k-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var f = +fEl.value, k = +kEl.value;
+      fOut.textContent = f.toFixed(2);
+      kOut.textContent = k;
+
+      // 扫 f 从 0 到 1
+      var pts = [];
+      for (var i = 0; i <= 50; i++) {
+        var ff = i / 50;
+        var r = S.summaryCurve(ff, 1, k, 100);
+        pts.push({ f: ff, arith: r.arith, harm: r.harm, ratio: r.ratio });
+      }
+      var now = S.summaryCurve(f, 1, k, 100);
+
+      var c = new S.Chart(host, {
+        height: 280, xLabel: "只测 1 次的比例 f", yLabel: "每位患者均值的方差 V",
+        xDomain: [0, 1], yDomain: [0, 1], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      c.setScales([0, 1], [0, 1]).axes();
+      c.line(pts.map(function (p) { return [p.f, p.arith]; }), { color: "var(--series-2)", width: 2.5 });
+      c.line(pts.map(function (p) { return [p.f, p.harm]; }), { color: "var(--series-3)", width: 2.5 });
+      c.band(
+        pts.map(function (p) { return [p.f, p.arith]; }),
+        pts.map(function (p) { return [p.f, p.harm]; }),
+        { color: "var(--accent)", opacity: 0.10 }
+      );
+      c.vline(f, { color: "var(--line-strong)", dash: "3 3" });
+      c.dots([[f, now.arith]], { color: "var(--series-2)", r: 5 });
+      c.dots([[f, now.harm]], { color: "var(--series-3)", r: 5 });
+      c.label(0.52, 0.94, "阴影 = 等权合并浪费的方差", { color: "var(--accent)", dy: 0 });
+
+      var infl = now.inflation;
+      var lost = 1 - 1 / infl;
+      var msg = "f = <b>" + f.toFixed(2) + "</b>，完整者测 <b>" + k + "</b> 次时：";
+      msg += "算术均值 <b>" + now.arith.toFixed(4) + "</b>，调和均值 <b>" + now.harm.toFixed(4) + "</b>。";
+      msg += "<br>等权合并的方差是最优加权的 <b>" + infl.toFixed(3) + "</b> 倍——";
+      msg += "等价于<b>白白丢掉 " + (100 * lost).toFixed(1) + "% 的样本量</b>。";
+      if (f < 0.01) msg += "<br>没人缺失时两者相等，效率比为 1。";
+      else if (f > 0.99) msg += "<br>所有人都只测一次时又相等了——方差全都相同，等权就是最优。";
+      else if (f > 0.42 && f < 0.58) msg += "<br>正好在最坏处：两种方差各占一半时，等权的错配最贵。";
+      else msg += "<br>膨胀在 f = 0.5 处达到最大，等于 1+(k−1)²/(4k)；往两端都回落到 1。";
+      read.innerHTML = msg;
+    }
+
+    fEl.addEventListener("input", draw);
+    kEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>两条曲线在 $f=0$ 与 $f=1$ 两端重合</strong>——所有方差相等时，等权就是最优。这不是巧合，是加权平均的必然。</li>
+<li><strong>中间的阴影就是损失</strong>。$f=0.2$、$k=4$ 时，等权方差 0.40、最优 0.294，比值 1.36。</li>
+<li><strong>$k$ 越大，阴影越宽</strong>：完整者测得越多次，两种患者的方差差距越大，等权的惩罚越重。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：这个论证解释了为什么「把每人算一个均值，再拿去做 $t$ 检验」这个看起来无害的做法会损失效率。它不产生偏倚，只是<strong>把已知的精度信息扔掉了</strong>。混合模型的价值之一就是把这个信息用上——不是因为它更「高级」，而是因为它没有浪费。</p>
+</blockquote>
+<h3 id="11-2-6-随机缺失">11.2.6 随机缺失</h3>
+<p><strong>Senn 的判断</strong>：从实务观点看，MAR 是三种情形中<strong>最重要</strong>的一种。理由很干脆：<strong>MCAR 未必适用，而 MNAR 又极难处理。</strong></p>
+<p>他明确不综述文献，把读者引向 Molenberghs &amp; Kenward (2007)。然后提出<strong>两点警示</strong>——这是全章方法学批评最集中的地方。</p>
+<h4 id="警示一-模拟研究">警示一：模拟研究</h4>
+<blockquote>
+<p>已有若干模拟研究显示，末次观测方法与混合模型方法相比，表现是何等糟糕。然而一般而言，<strong>倘若以为模拟告诉我们的就是自己以为它告诉我们的东西，那就必须极为小心。</strong></p>
+</blockquote>
+<p>他引自己 1993–2007 的一系列文章。关键问题在于：<strong>把较简单的方法与较精巧的方法加以比较，一个关键问题在于是否隐含地假定了一些实务中并不会拥有的信息。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>：这句话值得展开。一个典型的模拟是这样做的：生成完整数据 → 按某种机制删除 → 比较 LOCF 与 MMRM。但生成完整数据时，模拟者<strong>知道真实的缺失机制</strong>（因为是他自己设定的）。而 MMRM 的正确性恰恰依赖于「缺失机制被正确指定」。所以模拟在给 MMRM 一个它在现实中得不到的优势。这不是说 MMRM 不好，而是说<strong>模拟的结论不能直接搬到现实</strong>。</p>
+</blockquote>
+<h4 id="警示二-往布丁里多打蛋">警示二：往布丁里多打蛋</h4>
+<blockquote>
+<p>在对末次观测方法的某些抨击中，一些批评者未免<strong>往布丁上多打了蛋</strong>（over-egged the pudding）。一种典型的可误导分析是<strong>分别考察每个治疗组</strong>的结果，从而发现方法之间的差异颇为要紧；而事实上，当所研究的是<strong>治疗效应（试验治疗与对照之差）</strong>时，方法之间的差异就没那么惊人了。</p>
+</blockquote>
+<p>这是一个纯统计的论点：LOCF 会让每个治疗组的均值都向各自的基线回归，<strong>两个组都偏，差值反而可能抵消</strong>。所以「LOCF 让治疗组均值偏了多少」这个说法本身有误导性——该看的是<strong>差值</strong>。</p>
+<p><strong>Senn 的第二个纯统计论点</strong>（经常被误解）：</p>
+<blockquote>
+<p>与有时所声称的相反，<strong>应答剖面方法（斜率、均值等）的选择并不取决于个体剖面的形状，而是取决于治疗效应——亦即组间之差——随时间变化的方式</strong>（Senn et al. 2000）。</p>
+</blockquote>
+<p>推论：<strong>LOCF 可能造成的治疗曲线随时间变平，只有在它导致对比产生偏倚的程度上，才提示问题存在。</strong> 曲线变平本身不是问题。</p>
+<h4 id="表-11-1-202-个对比">表 11.1：202 个对比</h4>
+<p>Senn 用 Mallinckrodt et al. (2004a, c) 的研究做经验检验：8 项度洛西汀治疗抑郁症试验、20 个结局变量、部分试验有多个剂量，共 <strong>202 个与安慰剂的比较</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th></th>
+  <th>LOCF 不显著</th>
+  <th>LOCF 显著</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>MMRM</strong></td>
+  <td>不显著</td>
+  <td>107</td>
+  <td>11</td>
+  <td><strong>108</strong>（应为 118）</td>
+</tr>
+<tr>
+  <td></td>
+  <td>显著</td>
+  <td>25</td>
+  <td>59</td>
+  <td>84</td>
+</tr>
+<tr>
+  <td></td>
+  <td>合计</td>
+  <td>132</td>
+  <td>70</td>
+  <td><strong>202</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>原书问题 #51</strong>：行合计印作 108，但 $107+11=118$，且 $108+84=192\ne202$。列合计 132、70 与总合计 202 都是对的，所以错的只是这一个格子。<code>code/chapter-11.R</code> 第 1 节核实了这一点。</p>
+</blockquote>
+<p><strong>Senn 的解读</strong>（这一段是本章的经验核心）：</p>
+<ul>
+<li>这 202 个度量只基于 8 项试验，同一结局的安慰剂组有时被用了不止一次；</li>
+<li>但作为<strong>纯描述性汇总</strong>，结果「并不特别令人不安」；</li>
+<li><strong>四分相关</strong>（假定数据是二元正态的离散实现）为 <strong>0.85</strong>；</li>
+<li>「尽管有人十分正确地指出末次观测分析并不总是保守的，但<strong>在本例中它平均来看确实显得保守</strong>」；</li>
+<li>Mallinckrodt et al. (2004a) 的标题是「对度洛西汀疗效的解读不因分析技术的选择而改变」，这「很难为『末次观测分析成问题』这一看法提供支持」。</li>
+</ul>
+<p><strong>复算</strong>（<code>code/chapter-11.R</code> 第 1 节，实跑输出）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>值</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>四分相关</td>
+  <td><strong>0.8482</strong></td>
+  <td>书上印 0.85 ✓</td>
+</tr>
+<tr>
+  <td>Pearson $\phi$</td>
+  <td>0.6309</td>
+  <td>同样的表，不同的相关定义</td>
+</tr>
+<tr>
+  <td>优势比</td>
+  <td>22.96</td>
+  <td>$\log\text{OR}=3.13$</td>
+</tr>
+<tr>
+  <td>观察一致率</td>
+  <td>0.8218</td>
+  <td>$(107+59)/202$</td>
+</tr>
+<tr>
+  <td>期望一致率</td>
+  <td>0.5258</td>
+  <td>按边际算</td>
+</tr>
+<tr>
+  <td>Cohen's $\kappa$</td>
+  <td>0.6241</td>
+  <td>「扣除偶然之后的一致」</td>
+</tr>
+<tr>
+  <td>McNemar 精确双侧 P</td>
+  <td><strong>0.0288</strong></td>
+  <td>$b=11$，$c=25$</td>
+</tr>
+<tr>
+  <td>LOCF 显著率</td>
+  <td>0.3465</td>
+  <td>$70/202$</td>
+</tr>
+<tr>
+  <td>MMRM 显著率</td>
+  <td>0.4158</td>
+  <td>$84/202$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两个数要说清</strong>：</p>
+<ol>
+<li><strong>$\kappa=0.62$ 与四分相关 $0.85$ 差得很远</strong>，这不是矛盾。四分相关是<strong>潜在连续变量</strong>的相关，$\kappa$ 是<strong>观察到的二分一致率</strong>扣除偶然。二分化本身就会损失信息（第 8 章讲过），所以 $\kappa$ 必然低于四分相关。</li>
+<li><strong>McNemar P = 0.0288</strong> 说明不一致是<strong>有方向的</strong>：LOCF 不显著而 MMRM 显著的有 25 个，反向只有 11 个。所以「LOCF 平均偏保守」不是随机波动，而是一个可检测的系统性差异。</li>
+</ol>
+<h4 id="混合模型也不是无可挑剔的尺子">混合模型也不是无可挑剔的尺子</h4>
+<p>Senn 的最后一段是对 MMRM 支持者的直接反驳：</p>
+<blockquote>
+<p>许多混合效应模型的热心者<strong>隐含地假定，这类模型为评判其他方法提供了无可挑剔的尺度</strong>。事实远非如此，因为<strong>即使数据完整无缺，它们也可能给出误导性的推断</strong>。</p>
+</blockquote>
+<p>他给的例子是<strong>随机斜率模型</strong>：</p>
+<blockquote>
+<p>通常所用的、极受欢迎的随机斜率方法，是<strong>用试验开始时的差异来校正试验结束时的差异</strong>。也就是说，<strong>早期测量以相反的符号进入</strong>。（见第 8 章测量趋势效应那一节。）</p>
+</blockquote>
+<p>所以随机斜率本质上是一种<strong>基线后校正</strong>。假定满足时「可以极为有力」，假定不成立时「远谈不上安全」（Senn et al. 2000）。</p>
+<p>他进一步说：「我认为广义混合模型的应用曾使数十位研究者得出错误结论」（Senn 2006），更近期的讨论见 Bamia et al. (2013)。</p>
+<blockquote>
+<p><strong>作者观点</strong>：这是全章最容易被误读的一段。Senn <strong>不是</strong>在为 LOCF 辩护。他是在说：<strong>「LOCF 坏」这个结论不能靠「MMRM 好」来证明</strong>，因为 MMRM 也有它自己的、同样不可检验的假定。正确的说法是「两者在不同假定下各有优劣」，而不是「一个对、一个错」。</p>
+</blockquote>
+<h3 id="11-2-7-非随机缺失">11.2.7 非随机缺失</h3>
+<p>Senn 的姿态很谦逊：「我并不装作能为这一问题贡献什么穿透性的洞见。」他只想提一个<strong>显而易见的要点</strong>：</p>
+<blockquote>
+<p>既然非随机缺失是缺失情况依赖于未观测取值的情形，那么<strong>你能否声称某样东西是随机缺失，还是被迫承认它可能是非随机缺失，就取决于你已经观测到了什么。问题永远在于是否观测得足够。</strong></p>
+</blockquote>
+<p>类比：<strong>这与流行病学的核心问题极为相像——对混杂的成功调整，取决于知道什么相关、如何相关，并且把它测量出来。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>：这个类比很精确。流行病学里，「无未测混杂」这个假定永远无法从数据本身验证；缺失数据里，「MAR」这个假定同样无法验证。两者都是<strong>用观测到的信息去论证一个关于未观测部分的假定</strong>。这也是为什么监管方要求「在方案里预先规定」——预先规定不能使假定成立，但能防止看到数据之后挑一个最有利的假定。</p>
+</blockquote>
+<h3 id="交互演示-缺失机制越强-两种分析差得越远">交互演示：缺失机制越强，两种分析差得越远</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 11.3　从 MCAR 滑到 MNAR：完整病例与 LOCF 的分岔</p>
+    <p class="viz-sub">缺失概率 = plogis(−1 + gamma × 终点值)。gamma = 0 即 MCAR；gamma 越大，病情越重的人越容易缺失。拖动滑块看两条曲线。教学构造的模拟，非原书数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="mn-g">缺失依赖强度 gamma <output id="mn-g-out">1.20</output></label>
+        <input type="range" id="mn-g" min="0" max="2" step="0.05" value="1.20">
+      </div>
+    </div>
+    <div id="fig-missing"></div>
+    <div class="viz-readout prose" id="read-missing"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>完整病例分析</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>LOCF（基线填补）</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>真实效应 tau = 1</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-missing");
+    var read = document.getElementById("read-missing");
+    var gEl = document.getElementById("mn-g");
+    var gOut = document.getElementById("mn-g-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    var sweep = S.missingSweep(2, 10, 260, 1, 200);
+
+    function draw() {
+      var g = +gEl.value;
+      gOut.textContent = g.toFixed(2);
+
+      var c = new S.Chart(host, {
+        height: 290, xLabel: "缺失对终点的依赖强度 gamma", yLabel: "估计的治疗效应",
+        xDomain: [0, 2], yDomain: [0, 1.15], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); },
+      });
+      c.setScales([0, 2], [0, 1.15]).axes();
+      c.hline(1.0, { color: "var(--ink-3)", dash: "5 4", label: "真实效应 1.0" });
+      c.line(sweep.map(function (p) { return [p.gamma, p.cc]; }), { color: "var(--series-1)", width: 2.5 });
+      c.line(sweep.map(function (p) { return [p.gamma, p.locf]; }), { color: "var(--series-2)", width: 2.5, dash: "6 3" });
+      c.vline(g, { color: "var(--line-strong)", dash: "3 3" });
+
+      var now = S.missingMechanismG(g, 260, 1, 300);
+      c.dots([[g, now.cc]], { color: "var(--series-1)", r: 5 });
+      c.dots([[g, now.locf]], { color: "var(--series-2)", r: 5 });
+
+      var msg = "gamma = <b>" + g.toFixed(2) + "</b> 时：完整病例 <b>" + now.cc.toFixed(3) +
+        "</b>，LOCF <b>" + now.locf.toFixed(3) + "</b>。";
+      msg += "<br>完整病例的偏倚 <b>" + (now.cc - 1).toFixed(3) + "</b>，";
+      msg += "LOCF 的偏倚 <b>" + (now.locf - 1).toFixed(3) + "</b>。";
+      if (g < 0.05) {
+        msg += "<br>gamma = 0：缺失与终点无关，完整病例<b>无偏</b>——只是损失了信息。";
+      } else if (g < 0.8) {
+        msg += "<br>缺失开始依赖病情：完整病例慢慢下滑，LOCF 下滑得快得多。";
+      } else {
+        msg += "<br>缺失强烈依赖病情：完整病例仍保留部分信号，LOCF 几乎把差异<b>压平</b>。";
+      }
+      read.innerHTML = msg;
+    }
+
+    gEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>$\gamma=0$ 时完整病例正好在 1.0 上</strong>——MCAR 下它无偏，这是 11.2.5 的结论。而 LOCF 已经偏到 0.73，因为把缺失者的基线当终点，把两组的差异压小了。</li>
+<li><strong>$\gamma$ 增大时两条曲线都下滑，但斜率完全不同</strong>。完整病例在 $\gamma=1$ 时还有 0.78，LOCF 只剩 0.14。</li>
+<li><strong>LOCF 永远在完整病例下方</strong>——在这个「缺失依赖病情」的机制下，LOCF 的偏倚方向是系统性的，不是随机波动。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：为什么完整病例的偏倚比 LOCF 小得多？因为完整病例至少用的是<strong>真实的终点值</strong>，只是样本被筛选了（病重的人更容易缺失，于是剩下的样本偏轻）。而 LOCF 用的是<strong>基线的值</strong>，等于把「没变化」强加给缺失者。两者都偏，但偏的机制不同：一个是选择偏倚，一个是测量替换。</p>
+</blockquote>
+<blockquote>
+<p><strong>注意</strong>：$\gamma=0$ 时缺失率约 27%，所以图上的完整病例仍会因抽样波动偏离 1.0 一点点（约 ±0.01）。这不是偏倚。</p>
+</blockquote>
+<h3 id="11-2-8-关于多重填补">11.2.8 关于多重填补</h3>
+<p><strong>问题的起点</strong>：LOCF 是<strong>单一填补</strong>——一个缺失值被一个填补值取代。即使估计无偏，<strong>方差仍可能有偏</strong>。原因：</p>
+<blockquote>
+<p>信息并非真实存在，而统计算法却可能假定数据是完整的。于是<strong>信息量被高估，所声明的标准误因而偏小</strong>。</p>
+</blockquote>
+<p><strong>多重填补的做法</strong>：</p>
+<ol>
+<li>生成一个<strong>带随机变异</strong>的填补值；</li>
+<li>把这一程序重复许多次；</li>
+<li>得到一系列治疗估计，每个因填补值不同而略有差异；</li>
+<li>各次填补所声明的方差<strong>取平均</strong>，<strong>再加上一项反映结果在模拟之间差异程度的方差</strong>。</li>
+</ol>
+<p>这个「加上的」部分就是关键。用 Rubin 的记号：</p>
+<div class="formula">$$
+T = \bar W + \left(1+\frac{1}{m}\right)B
+$$</div>
+<p>其中 $\bar W$ 是<strong>填补内方差</strong>的平均，$B$ 是<strong>填补间方差</strong>。</p>
+<p><strong>复算</strong>（<code>code/chapter-11.R</code> 第 7 节，实跑）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>数据完整时的标准误</td>
+  <td>0.0707</td>
+</tr>
+<tr>
+  <td>40/200 缺失时的<strong>正确</strong>标准误</td>
+  <td><strong>0.0775</strong></td>
+</tr>
+<tr>
+  <td>单一填补的平均标准误</td>
+  <td>0.0631</td>
+</tr>
+<tr>
+  <td>多重填补的平均标准误</td>
+  <td><strong>0.0776</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>：这里有个容易漏掉的点。<strong>正确的标准误不是「完整数据的标准误」</strong>（0.0707），而是 0.0775——因为 40 个未知值本身的均值还有一个方差。单一填补给出 0.0631，<strong>比完整数据还小</strong>：它把 40 个未知值当成了已知的常数，于是「信息量」被高估。多重填补的 0.0776 与 0.0775 几乎完全吻合。</p>
+</blockquote>
+<p><strong>Senn 对多重填补的保留</strong>：</p>
+<blockquote>
+<p>由于涉及模拟，多重填补与其他基于模拟的估计程序——例如自助法与 MCMC 贝叶斯方法——<strong>共有同一个问题：即便所用的数据完全相同，可以设想它在不同场合会给出不同的答案。</strong></p>
+</blockquote>
+<p>这可能导致监管方有所保留，「尽管监管方有时也确实接受过多重填补的结果」。</p>
+<p><strong>一个重要的转折</strong>：</p>
+<blockquote>
+<p>事实上，<strong>要得到正确的方差估计，多重填补并非总是必需</strong>。这取决于单一填补之后采取的分析策略。技术附录中给出一个简单的例子。</p>
+</blockquote>
+<p>这句话直接连到 11.A——下一节就是它。</p>
+<h3 id="11-2-9-是否应当分析误纳入者">11.2.9 是否应当分析误纳入者</h3>
+<p>这是一个看似琐碎、实则涉及试验质量文化的问题。</p>
+<p><strong>反方（不该纳入）的三条理由</strong>：</p>
+<ol>
+<li>原本的意向治疗<strong>并不包括</strong>这类患者；</li>
+<li>既然<strong>入选标准不受治疗影响</strong>，剔除他们不会带来偏倚；</li>
+<li>因此剔除会得到<strong>更好的估计</strong>。</li>
+</ol>
+<p><strong>Senn 的反驳</strong>：</p>
+<ol>
+<li><strong>信息多总比信息少好。</strong> 医生把患者纳入试验，他的主观印象无疑是这名患者合适；客观标准本身也不完美。「何必把这类患者提供的信息扔掉？」</li>
+<li><strong>事后纠错是质量控制的下策。</strong> 「长远来看，允许统计学家在分析中剔除患者，会助长医生在决定谁入选时不够警惕。」他引 Deming 的 14 条箴言之一：<strong>「停止依靠检验来获得质量」</strong>（Cease dependence on inspection）。</li>
+<li><strong>任意性。</strong> 一旦允许事后剔除，就没人能就「该剔除谁」达成一致。</li>
+</ol>
+<p><strong>那个 17 岁的例子</strong>（Senn 自己举的，很有力）：</p>
+<blockquote>
+<p>我们可能误把一名 17 岁的患者纳入了试验。把她排除出去的理由<strong>不是科学的而是伦理的</strong>：不要让未成年人暴露于试验性治疗。然而，<strong>她已受到这种暴露这一事实，并不会因把她排除出分析而改变。</strong></p>
+</blockquote>
+<p>推论：完全可以主张（「我参与过的一项试验里就确实有人这样主张」）这名患者<strong>应当纳入分析</strong>。监管方可能不愿留下任何把已随机化患者排除出去的余地，「唯恐这种余地被滥用」。</p>
+<p><strong>Lewis (1988) 的立场</strong>：违反入选标准的患者<strong>通常应剔除</strong>，而且这个问题可以在<strong>揭盲之前</strong>处理。</p>
+<p><strong>Senn 的座右铭</strong>（本章最常被引用的一句）：</p>
+<blockquote>
+<p><strong>「入选标准是帮助医生决定谁该进入试验，不是用来告诉统计学家谁该进入分析。」</strong></p>
+</blockquote>
+<p>（Inclusion criteria are there to help the physician decide who should enter the trial, not to tell the statistician who should enter the analysis.）</p>
+<p><strong>折中方案</strong>：按入选状态<strong>分层</strong>分析。Senn 承认这「大概能给出更为精确的分析」，但也指出它「也许会让申办方获得某种余地（在界定分层上），而监管方未必乐见」。</p>
+<p><strong>Lewis &amp; Machin (1993) 的反例</strong>——什么时候<strong>应该</strong>剔除：</p>
+<blockquote>
+<p>设想如此情形：该治疗<strong>已在总体上得到证明</strong>，其疗效并无争议，只是<strong>在一个界定更窄的特定人群中是否有效尚存疑问</strong>。如果来自更宽泛人群的一些患者被误纳入了这项聚焦更窄的试验，那么意向治疗分析给出的就可能是不相干的答案。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这个反例很精妙，因为它说明「误纳入者该不该分析」<strong>没有统一答案</strong>。关键在于：这项试验要回答的问题是什么？如果问题是「在这个窄人群里有效吗」，那么把宽人群的患者混进来会稀释答案；如果问题是「在这个药会被实际使用的全部人群里有效吗」，那么纳入他们恰恰是对的。<strong>这不是统计问题，是估计目标问题</strong>——正好接上 11.2.14。</p>
+</blockquote>
+<p><strong>Senn 对误纳入现象的归因</strong>（一段带情绪的批评）：</p>
+<blockquote>
+<p>责任多半落在申办方总部的试验者身上，他们<strong>喜欢往方案里塞满入选标准</strong>，并且——依我之见大错特错——<strong>把这当作一项好试验的标志</strong>。</p>
+</blockquote>
+<p><strong>他提的解决办法</strong>（一个伦理举措，不是统计举措）：</p>
+<blockquote>
+<p>应当要求试验医生在试验结束时，<strong>把患者的数据究竟被怎样使用（或毫无使用）如实告知所有患者</strong>。</p>
+</blockquote>
+<p>他的论证是行为经济学的：想象医生不得不告诉一名患者，她三个月来每周填的日记、四次到访、运动平板上的力气、三个月拿安慰剂凑合的日子，<strong>全都付诸东流</strong>——「这一前景足以让医生打起十二分精神」。</p>
+<blockquote>
+<p><strong>作者观点</strong>：这个提议在本章里显得突兀，但它体现了 Senn 的一贯立场：<strong>统计规范的问题往往要靠改变激励结构来解决，而不是靠更复杂的方法。</strong></p>
+</blockquote>
+<h3 id="11-2-10-应用意向治疗时的实际困难">11.2.10 应用意向治疗时的实际困难</h3>
+<p><strong>哪里最容易</strong>：以<strong>生存</strong>为终点的重症疾病试验。理由：不论患者是否仍在用最初分配的治疗，<strong>多数患者通常都随访得到</strong>。</p>
+<p>Senn 举了自己参与的 <strong>UPLIFT 研究</strong>（Tashkin et al. 2008，噻托溴铵治疗 COPD）：下了很大力气去查明已退出患者的生死状况。</p>
+<p><strong>哪里最难</strong>：许多慢性病试验（哮喘、风湿病）需要<strong>定期测量</strong>。患者一旦退出，测量便不再可得。「于是，试验者或许完全愿意奉行意向治疗的理念，却<strong>无力将它贯彻</strong>。」</p>
+<p><strong>LOCF 作为权宜之计的三条正当性论证</strong>：</p>
+<ol>
+<li><strong>粗糙但简单的填补尝试</strong>：预测倘若患者仍能接受测量、本应观测到的那个值；</li>
+<li><strong>不依赖填补合理性的解释</strong>：在三个月比较 β-受体激动剂与安慰剂的哮喘试验中，可以回答「<strong>当患者停止治疗的那一刻——无论是三个月期满，还是他们退出试验——用 β-受体激动剂治疗患者会产生什么效应？</strong>」；</li>
+<li><strong>原假设下不会抬高假阳性</strong>：「倘若治疗毫无效应，就很难看出这种分析形式怎会提高得出『其有效』结论的概率」（Shao &amp; Zhong 2003）。</li>
+</ol>
+<p><strong>Senn 的结论</strong>（有点无奈）：</p>
+<blockquote>
+<p>意向治疗说来容易做来难，仍是事实。在实践中，要把所有患者都纳入分析本就困难，即使你愿意这么做；而<strong>即使真的做到了，也未必清楚这样的纳入能解决意向治疗被认为能够克服的全部困难</strong>。</p>
+</blockquote>
+<p><strong>那句刻薄的俏皮话</strong>（值得记住，因为它精确概括了本章的张力）：</p>
+<blockquote>
+<p>临床试验的分析只有两种：意向治疗（intention-to-treat）与<strong>存心作弊</strong>（intention-to-cheat）。</p>
+</blockquote>
+<h3 id="11-2-11-应用按方案分析时的实际困难">11.2.11 应用按方案分析时的实际困难</h3>
+<p>Senn 的判断：<strong>总的来看，这些困难比应用 ITT 的要少。</strong></p>
+<p><strong>难点一：判定依从性。</strong> 术语本身就混乱——compliance / adherence / persistence / concordance（Vrijens et al. 2012）。患者自述不可靠；微芯片能测出容器被打开的时刻，「这并不能证明患者此后没有把药冲进厕所，但对于化解『是否用药、何时用药』的不确定性，已经帮上不少忙」。</p>
+<p><strong>难点二：依从的「程度」。</strong> 仅因一次未依从就剔除患者「通常会被视为极端做法」；一般需要更差的依从记录。</p>
+<p><strong>折中的可能</strong>：把依从程度作为一个<strong>连续变量</strong>纳入分析，就在 ITT 与 PP 两个极端之间。<strong>Efron &amp; Feldman (1991)</strong> 考虑的正是这种可能。</p>
+<blockquote>
+<p><strong>教学补充</strong>：Efron &amp; Feldman 的方法在 1991 年引起很大争议（Senn 提到「1991 年两篇颇具争议的论文到 2020 年每篇都至少被引 300 次」）。核心思想是把依从比例当作一个<strong>解释变量</strong>，估计「效应随依从比例的变化」。问题在于：依从不是随机化的，所以这个「效应」仍然是观察性的，混杂没有解决。这也是为什么它争议大——它看起来像因果推断，实际上是回归。</p>
+</blockquote>
+<h3 id="11-2-12-补救用药的使用">11.2.12 补救用药的使用</h3>
+<p><strong>场景</strong>：哮喘患者随身带 β-受体激动剂吸入器应对发作。试验中没道理拒绝他们使用。</p>
+<p><strong>策略一：首次使用补救药的时间作为终点</strong>，从未使用者视为<strong>删失</strong>（像生存分析）。</p>
+<p>缺点：<strong>无视第二次、第三次求助</strong>；对从未使用者的信息用得<strong>很不充分</strong>。可用 Gould 的方法补救。</p>
+<p><strong>策略二：干脆不管</strong>，按常规分析结局，完全不利用「已服用补救药」这一事实。</p>
+<p>Senn 的评价：<strong>「这有明显的缺点，但依我看来，绝对好于因患者用过补救用药就重新安排访视之类的处置。」</strong></p>
+<p><strong>为什么改期访视更糟</strong>——这是本节最精彩的论证：</p>
+<blockquote>
+<p>我们之所以不愿使用服用补救用药之后测得的值，是因为担心它已受到额外用药的影响。最理想的情形，是我们能拿到患者<strong>若不服用补救用药本会给出的那个读数</strong>。我们觉得，拿补救用药之后的值去顶替这一「反事实」测量并不合适。<strong>然而，如果我们改期访视，也同样是在用另一个测量值去顶替这个反事实值。</strong></p>
+</blockquote>
+<p>于是问题变成：<strong>「补救用药后」与「改期后」这两个顶替值，哪一个更接近反事实值？</strong></p>
+<p>Senn 的回答：<strong>「这一点绝没有定论。」</strong></p>
+<p><strong>风湿病的例子</strong>（一击致命）：</p>
+<blockquote>
+<p>患者风湿病很严重时服用对乙酰氨基酚，但在状态好的那天一点都不吃。<strong>如果我们只肯在状态好的日子给他们测量，这与在他们服过对乙酰氨基酚之后测量相比，难道偏倚不是更大吗？</strong></p>
+</blockquote>
+<p><strong>策略三：把标准结局与求助补救药分开分析。</strong> 某些情形下两者各自都能给出证据，但「恰当的结合分析应当能改善局面」。可能适用 O'Brien (1984) 的方法（第 10 章）或 Shih &amp; Quan (1997)。</p>
+<blockquote>
+<p><strong>作者观点</strong>：这一节的方法论教训超出补救用药本身：<strong>当你拒绝一个「有偏」的测量时，你必须问自己「替代方案是不是偏得更厉害」</strong>。改期访视看起来更干净，实际上引入了一个与结局相关的选择机制——状态好的日子才来测，这本身就是 MNAR。</p>
+</blockquote>
+<h3 id="11-2-13-退出试验与失访之别">11.2.13 退出试验与失访之别</h3>
+<p><strong>核心区分</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>退出治疗</th>
+  <th>退出试验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>英文</td>
+  <td>withdraw from treatment</td>
+  <td>withdraw from trial</td>
+</tr>
+<tr>
+  <td>含义</td>
+  <td>不再吃分配的药</td>
+  <td>不再提供任何数据</td>
+</tr>
+<tr>
+  <td>对 ITT 的影响</td>
+  <td>不影响——仍可按原组分析</td>
+  <td><strong>致命</strong>——结局数据没了</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的论证</strong>：在生存试验里，「患者脱离了试验这一事实，并不意味着他们的数据缺失」——即使退出，也几乎总能查明是否在世、何时去世。</p>
+<p><strong>实践建议</strong>：向患者讲清这两者的区别（Cobo, Senn &amp; Elmore 2008, Bull WHO）。FDA 委托的报告（Little et al. 2012, p. 1356）说得更明确：</p>
+<blockquote>
+<p><strong>当研究治疗被中止时，应努力取得受试者对收集治疗与结局数据的同意。</strong></p>
+</blockquote>
+<p><strong>Senn 对「ITT」标签滥用的批评</strong>（这就是 11.1.2 埋的伏笔）：</p>
+<blockquote>
+<p>数据缺失时，<strong>真正的意向治疗分析无法施行</strong>，尽管可以设法估计一次真正的 ITT 分析可能显示什么。近年来，研究者使用 ITT 这个标签<strong>颇为随意</strong>，仅仅因为所有随机化的患者都作了分析，尽管数据确有缺失，而且为使分析得以进行还采用了某种填补（常为 LOCF）。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这一段应该和第 11.1.5 节对着读。两处说的是同一件事：<strong>「所有随机化患者都进入分析」不等于 ITT</strong>。ITT 要求的是「按原组分析<strong>他们的结局</strong>」；如果结局是填补出来的，分析的就是填补值，不是结局。标签可以随便贴，但那个量已经不是 ITT 估计量了。</p>
+</blockquote>
+<h3 id="11-2-14-论估计目标的定义">11.2.14 论估计目标的定义</h3>
+<p><strong>问题的诊断</strong>（Senn 说得很好）：</p>
+<blockquote>
+<p>缺失数据的处理如今已成一个令人困惑的领域……这不仅因为其中的统计学议题颇有挑战性，还因为<strong>术语的使用一直不一致</strong>，不同的研究者赋予 ITT 这类术语以不同的含义。<strong>问题的一部分似乎在于把目的与方法混为一谈。</strong></p>
+</blockquote>
+<p><strong>估计目标（estimand）</strong> 的定义：</p>
+<blockquote>
+<p>大体而言，它是<strong>研究者想要估计的那个概念性量</strong>，提出它是为了把它与用于测量它的<strong>估计值或估计量</strong>区分开来。</p>
+</blockquote>
+<p><strong>Akacha et al. (2017)</strong> 考察了不同各方——<strong>患者、监管方、报销方</strong>——可能关心的种种问题。</p>
+<p><strong>A/B 双模拟的例子</strong>（本节的核心，值得慢慢读）：</p>
+<p>设比较 A、B 两种治疗。<strong>A 用起来更方便，B 更麻烦</strong>（给药途径或给药安排不那么便利）。</p>
+<p>若试验以<strong>双盲</strong>方式实施、并按 ITT 分析，就<strong>必须使用双模拟</strong>：两组都要承受较不方便的那个治疗的短处——一组接受 B，接受 A 的那组要<strong>服用 B 的安慰剂</strong>。</p>
+<p>于是试验看起来回答的问题是：<strong>「哪种治疗的药理疗效更好？」</strong></p>
+<blockquote>
+<p>由于使用了双模拟技术，<strong>A 在使用便利性上相对 B 的任何优势，都被盲法技术抹去了</strong>。</p>
+</blockquote>
+<p>因此，如果研究者想回答的是「<strong>实践中哪种治疗能给出更好的结局？</strong>」，就<strong>有必要以非盲方式开展这项试验</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个例子精妙之处在于它揭示了一个反直觉的结论：<strong>双盲 + ITT 不是「更严谨」的同义词，它只是回答了某一个特定的问题</strong>。如果你想知道「在真实世界里，患者更愿意用 A 会不会带来更好的结果」，双盲试验在设计上就把这个信息删掉了。这不是执行失误，是<strong>设计选择</strong>。这也是 ICH E9(R1) 引入 estimand 框架的现实动机。</p>
+</blockquote>
+<h3 id="11-2-15-论缺失的研究">11.2.15 论缺失的研究</h3>
+<p><strong>类比</strong>：研究的缺失（在荟萃分析中）与试验内部的数据缺失，问题结构相似——<strong>信息损失</strong>；若缺失的研究与在列的研究<strong>不相似</strong>（本质上非 MCAR），朴素的汇总「足以误导人」。</p>
+<p><strong>Cochrane 协作网的关切</strong>：确保找出并纳入<strong>所有</strong>合格研究。</p>
+<p><strong>Senn 的反驳</strong>：对<strong>药物开发</strong>中的荟萃分析，这反倒不太成问题——申办方与监管方要识别出所有研究<strong>容易得多</strong>。</p>
+<p><strong>他认为更严重的问题</strong>：<strong>一些研究被重复计数</strong>（Senn 2009）。将在第 16 章讨论。</p>
+<p><strong>那句俏皮话</strong>：</p>
+<blockquote>
+<p>Cochrane 协作网极为担心你可能会漏掉某些研究。<strong>我更担心的，是你找到的某些研究压根就不存在。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>作者观点</strong>：「压根不存在」指的不只是学术造假，也包括<strong>同一批患者被写进多篇论文</strong>（salami slicing）、<strong>同一试验的多个报告被当作独立研究</strong>。在药企资助的荟萃分析里，这比「漏掉一篇」更现实。</p>
+</blockquote>
+<h3 id="11-2-16-论发表偏倚">11.2.16 论发表偏倚</h3>
+<p><strong>现象</strong>：阴性试验比阳性试验更不容易发表。</p>
+<p><strong>两类研究，两个相反的结论</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>研究类型</th>
+  <th>做法</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>编辑偏倚研究</strong></td>
+  <td>把投向期刊的论文标为阳性/阴性，跟踪其命运</td>
+  <td><strong>没有编辑偏倚</strong>：阴性研究被接受的可能性与阳性一样大</td>
+</tr>
+<tr>
+  <td><strong>盲审实验</strong></td>
+  <td>同一篇论文的阴性版与阳性版「盲式」投给审稿人</td>
+  <td><strong>检测到偏向阳性研究的偏倚</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>文献：Lynch et al. (2007)、Okike et al. (2008)、Olson et al. (2002)（第一类）；Emerson et al. (2010)、Epstein (1990, 2004)（第二类）。综述：Song et al. (2009)。</p>
+<p><strong>Senn 的化解</strong>（这是他 2012、2013 两篇 F1000Research 文章的核心）：</p>
+<blockquote>
+<p>倘若<strong>作者决定投稿所依据的不是质量而是对成功概率的预测</strong>，这一表面上的矛盾便可化解。指引投稿的是<strong>对编辑决定的预期</strong>，而<strong>录用概率相等不过是一种自我实现的预言</strong>。</p>
+</blockquote>
+<p><strong>图 11.1 与 11.2 的几何</strong>（这是全书最精巧的一对图）：</p>
+<p>两图画的是<strong>同一对曲线</strong>——录用概率对质量，阳性研究整体左移（同等质量下录用率更高）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>图 11.1</th>
+  <th>图 11.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>投稿规则</td>
+  <td><strong>按质量</strong>投稿</td>
+  <td><strong>按录用概率</strong>投稿</td>
+</tr>
+<tr>
+  <td>图中的线</td>
+  <td><strong>垂直线</strong>（同一质量）</td>
+  <td><strong>水平线</strong>（同一录用率）</td>
+</tr>
+<tr>
+  <td>观察到的</td>
+  <td>两条曲线交于<strong>不同</strong>的录用率</td>
+  <td>两条曲线交于<strong>不同</strong>的质量</td>
+</tr>
+<tr>
+  <td>实证研究会看到</td>
+  <td>「阴性录用率更低」→ 有偏倚</td>
+  <td>「录用率相同」→ 似乎无偏倚</td>
+</tr>
+<tr>
+  <td>真相</td>
+  <td>有偏倚</td>
+  <td><strong>仍有偏倚</strong>，只是表现为质量差异</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Senn 的推理链</strong>：</p>
+<ol>
+<li>研究者看到「阳性与阴性的录用率相同」；</li>
+<li>于是下结论「两条曲线必定重合，没有偏倚」；</li>
+<li><strong>隐含假定</strong>：投稿的阳性与阴性研究<strong>在质量上并无二致</strong>；</li>
+<li>但若作者按录用概率投稿，这个假定就错了——阴性研究必须<strong>质量更高</strong>才能达到同样的录用率。</li>
+</ol>
+<p><strong>证据</strong>：</p>
+<blockquote>
+<p>在他们针对已投论文的研究中，Lynch et al. (2007) 观察到的<strong>全部发现里最为重要的，是阴性论文的质量优于阳性论文</strong>。</p>
+</blockquote>
+<p>这正是图 11.2 的签名。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个论证的结构值得单独记住——<strong>一个「没有差异」的观察，可以对应两种截然不同的世界</strong>：(a) 真的没有差异；(b) 有差异，但选择机制把它抹平了。要区分这两者，必须知道<strong>选择机制</strong>是什么。这与本章开头 Wald 的飞机是同一个逻辑：<strong>归来的飞机上没有弹孔的地方，不等于那些地方不会中弹。</strong></p>
+</blockquote>
+<p><strong>图 11.1/11.2 的复算</strong>（<code>code/chapter-11.R</code> 第 10 节）：</p>
+<p>按图上读出的关键点反推参数：阳性曲线在质量 50 处过 50%，阴性曲线在质量 50 处约 27%，两条分别在质量 37 与 46 处过 20%。拟合得 logistic 的<strong>位移 9 个质量单位、尺度 9.4</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>质量 50 处的阴性录用率</td>
+  <td>0.277</td>
+</tr>
+<tr>
+  <td>质量 50 处的阳性录用率</td>
+  <td>0.500</td>
+</tr>
+<tr>
+  <td>规则 A（同质量 50）的录用率差</td>
+  <td><strong>0.223</strong></td>
+</tr>
+<tr>
+  <td>规则 B（同录用率 20%）的阴性质量</td>
+  <td><strong>46.0</strong></td>
+</tr>
+<tr>
+  <td>规则 B（同录用率 20%）的阳性质量</td>
+  <td><strong>37.0</strong></td>
+</tr>
+<tr>
+  <td>规则 B 的质量差</td>
+  <td><strong>9.0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>：图上两条曲线的间距在纵向上是恒定的（logistic 位移），在横向上是 9 个质量单位。这个 9 就是<strong>偏倚的大小</strong>——它在图 11.1 里表现为录用率差（0.22），在图 11.2 里表现为质量差（9 分）。<strong>同一份偏倚，两种可见形态。</strong></p>
+</blockquote>
+<h3 id="交互演示-同一对曲线-两种投稿规则">交互演示：同一对曲线，两种投稿规则</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 11.4　图 11.1 与图 11.2 的重新绘制：垂直线 vs 水平线</p>
+    <p class="viz-sub">两条 logistic 录用曲线，阳性研究整体左移。灰线是「按质量投稿」（同一质量，看录用率差），红线是「按录用概率投稿」（同一录用率，看质量差）。按图 11.1/11.2 反推的参数重绘，非原书图片。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="pb-q">投稿质量（决定垂直线） <output id="pb-q-out">50</output></label>
+        <input type="range" id="pb-q" min="10" max="90" step="1" value="50">
+      </div>
+      <div class="ctl">
+        <label for="pb-t">水平线的录用率 <output id="pb-t-out">0.20</output></label>
+        <input type="range" id="pb-t" min="0.05" max="0.6" step="0.01" value="0.20">
+      </div>
+      <div class="ctl">
+        <label for="pb-gap">阳性优势（质量单位） <output id="pb-gap-out">9</output></label>
+        <input type="range" id="pb-gap" min="2" max="20" step="0.5" value="9">
+      </div>
+    </div>
+    <div id="fig-pubbias"></div>
+    <div class="viz-readout prose" id="read-pubbias"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>阴性研究</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>阳性研究</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>垂直线 = 按质量投稿</span>
+      <span class="item"><span class="swatch" style="background:var(--accent)"></span>水平线 = 按录用概率投稿</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-pubbias");
+    var read = document.getElementById("read-pubbias");
+    var qEl = document.getElementById("pb-q");
+    var tEl = document.getElementById("pb-t");
+    var gEl = document.getElementById("pb-gap");
+    var qOut = document.getElementById("pb-q-out");
+    var tOut = document.getElementById("pb-t-out");
+    var gOut = document.getElementById("pb-gap-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var q = +qEl.value, target = +tEl.value, gap = +gEl.value;
+      qOut.textContent = q;
+      tOut.textContent = target.toFixed(2);
+      gOut.textContent = gap.toFixed(1);
+
+      var cur = S.acceptanceCurves(gap, 9.4, 50);
+      var negPts = cur.neg.map(function (p) { return [p.x, p.y]; });
+      var posPts = cur.pos.map(function (p) { return [p.x, p.y]; });
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "质量（0–100）", yLabel: "录用概率",
+        xDomain: [0, 100], yDomain: [0, 1], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(1); },
+      });
+      c.setScales([0, 100], [0, 1]).axes();
+      c.line(negPts, { color: "var(--series-2)", width: 2.5 });
+      c.line(posPts, { color: "var(--series-1)", width: 2.5, dash: "6 3" });
+
+      // 规则 A：垂直线（同一质量）
+      var qa = S.qualityRule(q, gap, 9.4);
+      c.vline(q, { color: "var(--ink-3)", dash: "5 4" });
+      c.dots([[q, qa.neg]], { color: "var(--series-2)", r: 5 });
+      c.dots([[q, qa.pos]], { color: "var(--series-1)", r: 5 });
+
+      // 规则 B：水平线（同一录用率）
+      var pb = S.probabilityRule(target, gap, 9.4);
+      c.hline(target, { color: "var(--accent)", dash: "2 3" });
+      c.dots([[pb.qNeg, target]], { color: "var(--series-2)", r: 5, ring: false });
+      c.dots([[pb.qPos, target]], { color: "var(--series-1)", r: 5, ring: false });
+
+      var msg = "质量 <b>" + q + "</b>、阳性优势 <b>" + gap.toFixed(1) + "</b> 个质量单位时：";
+      msg += "<br><b>按质量投稿</b>（垂直线）：阴性录用率 <b>" + qa.neg.toFixed(3) +
+        "</b>，阳性 <b>" + qa.pos.toFixed(3) + "</b>，差 <b>" + qa.diff.toFixed(3) + "</b>——偏倚<b>看得见</b>。";
+      msg += "<br><b>按录用概率 " + (100 * target).toFixed(0) + "% 投稿</b>（水平线）：阴性质量 <b>" +
+        pb.qNeg.toFixed(1) + "</b>，阳性 <b>" + pb.qPos.toFixed(1) + "</b>，差 <b>" +
+        pb.diff.toFixed(1) + "</b> 分——录用率相同，偏倚<b>藏在质量里</b>。";
+      msg += "<br>两个质量差恒等于曲线位移 " + gap.toFixed(1) +
+        " 分——<b>同一份偏倚，两种投影</b>。";
+      read.innerHTML = msg;
+    }
+
+    qEl.addEventListener("input", draw);
+    tEl.addEventListener("input", draw);
+    gEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li><strong>垂直线（灰）</strong> 与两条曲线交于<strong>不同的高度</strong>——这就是图 11.1。研究者若做「同质量比较」，会看到阴性录用率低。</li>
+<li><strong>水平线（红）</strong> 与两条曲线交于<strong>不同的横坐标</strong>——这就是图 11.2。研究者若做「同录用率比较」，会看到质量差异。</li>
+<li><strong>两个横坐标之差恒等于曲线位移</strong>（滑块拖动时这个关系不变）。这不是巧合：logistic 位移在纵向上是乘法、在横向上是加法，所以<strong>同一份偏倚在两种投影下都能被完整读出</strong>，只是读法不同。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>：这张图的方法论价值超出发表偏倚本身。它演示了一个普遍模式：<strong>当一个选择机制作用于数据时，「没有观察到差异」可能意味着「差异被机制吸收了」</strong>。要区分「真无差异」与「差异被吸收」，必须知道机制。这与本章开头 Wald 的飞机是同一个逻辑。</p>
+</blockquote>
+<hr />
+<h2 id="11-a-技术附录">11.A 技术附录</h2>
+<p>附录只有一节，但它是全章最反直觉的结论：<strong>单一填补并不必然导致方差估计错误。</strong></p>
+<h3 id="11-a-1-一个反例">11.A.1 一个反例</h3>
+<p><strong>设定</strong>：患者在随机化后两个时点测量，得 $Y_1, Y_2$。部分患者在第二次测量前<strong>随机缺失</strong>。用 LOCF：第二次的值用第一次填补。</p>
+<p><strong>假定</strong>：填补<strong>无偏</strong>——即治疗效应在整个观察期内保持恒定。（Senn 说哮喘的 β-受体激动剂大致符合。）</p>
+<p><strong>计算</strong>：每位患者取两次观测的均值。</p>
+<blockquote>
+<p>Senn 在这里插了一句很有意思的话：「实际上，对本例而言这就让填补程序变得毫无必要，因为对取值被填补的患者来说，两次观测的均值与第一次观测的均值相同，不过这足以说明问题。」</p>
+</blockquote>
+<p><strong>记号</strong>：某治疗组有</p>
+<ul>
+<li>$i=1,\ldots,m_1$：只测一次者，汇总测量 $S_i$，样本均值 $\bar S_1$，期望 $\mu$，方差 $\sigma_1^2$；</li>
+<li>$j=1,\ldots,m_2$：测两次者，汇总测量 $S_j$，样本均值 $\bar S_2$，期望 $\mu$，方差 $\sigma_2^2$；</li>
+<li>$m_1+m_2=n$，且 $\sigma_1^2&gt;\sigma_2^2$。</li>
+</ul>
+<p>（两个方差的相对大小取决于个体内与个体间方差，「但要完成这一论证并无必要知道它们」。）</p>
+<p><strong>组均值</strong>：</p>
+<div class="formula">$$
+\bar S=\frac{\sum_{i=1}^{m_1}S_i+\sum_{j=1}^{m_2}S_j}{n}=\frac{m_1\bar S_1+m_2\bar S_2}{n}
+\tag{11.A.1}
+$$</div>
+<p><strong>期望</strong>（显然）：</p>
+<div class="formula">$$
+E[\bar S]=\mu
+\tag{11.A.2}
+$$</div>
+<p><strong>方差</strong>（这是关键的一步）：</p>
+<div class="formula">$$
+V=\frac{m_1\sigma_1^2+m_2\sigma_2^2}{n^2}=\frac{1}{n}\left(\frac{m_1}{n}\sigma_1^2+\frac{m_2}{n}\sigma_2^2\right)=\frac{1}{n}\sigma^2
+\tag{11.A.3}
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+\sigma^2=\theta\sigma_1^2+(1-\theta)\sigma_2^2,\qquad \theta=\frac{m_1}{n}
+$$</div>
+<p><strong>方差估计</strong>：</p>
+<div class="formula">$$
+\hat\sigma^2=\frac{\sum_{i=1}^{m_1}(S_i-\bar S)^2+\sum_{j=1}^{m_2}(S_j-\bar S)^2}{n-1}
+=\frac{\sum_i(S_i-\bar S_1)^2+\sum_j(S_j-\bar S_2)^2+m_1(\bar S_1-\bar S)^2+m_2(\bar S_2-\bar S)^2}{n-1}
+\tag{11.A.4}
+$$</div>
+<p><strong>中间代数</strong>（这一步是附录的核心）：</p>
+<div class="formula">$$
+m_1(\bar S_1-\bar S)^2=m_1\left(\frac{(n-m_1)\bar S_1-m_2\bar S_2}{n}\right)^2=\frac{m_1m_2^2}{n^2}(\bar S_1-\bar S_2)^2
+\tag{11.A.5}
+$$</div>
+<p>同理 $m_2(\bar S_2-\bar S)^2=\frac{m_2m_1^2}{n^2}(\bar S_2-\bar S_1)^2$。</p>
+<p><strong>因为 $\bar S_1,\bar S_2$ 独立且期望相同</strong>：</p>
+<div class="formula">$$
+E\left[m_1(\bar S_1-\bar S)^2+m_2(\bar S_2-\bar S)^2\right]=\left(\frac{m_1m_2}{n}\right)\left(\frac{\sigma_1^2}{m_1}+\frac{\sigma_2^2}{m_2}\right)
+\tag{11.A.6}
+$$</div>
+<p><strong>合并</strong>：</p>
+<div class="formula">$$
+E[\hat\sigma^2]=\frac{1}{n-1}\left[(m_1-1)\sigma_1^2+(m_2-1)\sigma_2^2+\left(\frac{m_1m_2}{n}\right)\left(\frac{\sigma_1^2}{m_1}+\frac{\sigma_2^2}{m_2}\right)\right]
+\tag{11.A.7}
+$$</div>
+<p>Senn 说：「经过大量繁琐但初等的代数运算，可以证明它等于 $\sigma^2$。」</p>
+<p><strong>验证</strong>（<code>code/chapter-11.R</code> 第 8 节，实跑）：</p>
+<p>取 $m_1=40$、$m_2=60$、$\sigma_1^2=4$、$\sigma_2^2=1$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>量</th>
+  <th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>式 (11.A.7) 的数值</td>
+  <td><strong>2.2000</strong></td>
+</tr>
+<tr>
+  <td>$\sigma^2=\theta\sigma_1^2+(1-\theta)\sigma_2^2$</td>
+  <td><strong>2.2000</strong></td>
+</tr>
+<tr>
+  <td>差</td>
+  <td>$0.00\times10^0$</td>
+</tr>
+<tr>
+  <td>$V=\sigma^2/n$</td>
+  <td>0.0220</td>
+</tr>
+<tr>
+  <td>模拟 $B=20000$：$E[\hat\sigma^2]$</td>
+  <td><strong>2.2014</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>代数验证</strong>：把 $(n-1)$ 乘过去，看 $\sigma_1^2$ 的系数。</p>
+<p>式 (11.A.6) 里 $\sigma_1^2$ 的系数是 $\dfrac{m_1m_2}{n}\cdot\dfrac{1}{m_1}=\dfrac{m_2}{n}$。所以式 (11.A.7) 中 $\sigma_1^2$ 的总系数是</p>
+<div class="formula">$$
+(m_1-1)+\frac{m_2}{n}=m_1-1+\left(1-\frac{m_1}{n}\right)=m_1-\frac{m_1}{n}=m_1\left(1-\frac{1}{n}\right)
+$$</div>
+<p>而 $(n-1)\sigma^2$ 里 $\sigma_1^2$ 的系数是</p>
+<div class="formula">$$
+(n-1)\theta=(n-1)\frac{m_1}{n}=m_1-\frac{m_1}{n}
+$$</div>
+<p><strong>两边相等。</strong> $\sigma_2^2$ 的系数同理：$(m_2-1)+\frac{m_1}{n}=m_2-\frac{m_2}{n}=(n-1)(1-\theta)$。</p>
+<h3 id="senn-的评语-这个证明没有必要">Senn 的评语：这个证明没有必要</h3>
+<blockquote>
+<p>这种论证在某种意义上<strong>并无必要</strong>，因为显而易见，由 $S_1,S_2$ 混合所构成的分布<strong>本身就定义了一个新的随机变量 $S$</strong>，而关于均值与平方和期望的<strong>标准定理对 $S$ 照样适用</strong>。$S$ 是如何产生的并不重要。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>：这句话是整章的方法论眼。它说的是：<strong>填补之后，你手上的数据就是一个普通的样本。</strong> 只要这个样本的每个值都有正确的期望与方差，标准公式就自动成立——不管这些值是怎么来的。11.A.1 的例子之所以「单一填补不出错」，是因为这里填补的值恰好是 $Y_1$，而 $Y_1$ 在「治疗效应恒定」的假定下与 $Y_2$ 同分布。<strong>换成别的填补规则，这个结论立刻失效。</strong></p>
+</blockquote>
+<p><strong>这个结论的边界</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗效应恒定（填补无偏）</td>
+  <td>$\hat\sigma^2$ 无偏，单一填补<strong>不出错</strong></td>
+</tr>
+<tr>
+  <td>治疗效应随时间变化</td>
+  <td>填补值有偏 → $\hat\sigma^2$ 有偏</td>
+</tr>
+<tr>
+  <td>填补值不是 $Y_1$（如回归预测）</td>
+  <td>需要重新推导，未必成立</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以 Senn 说「<strong>要得到正确的方差估计，多重填补并非总是必需。这取决于单一填补之后采取的分析策略</strong>」（11.2.8）——11.A 给的就是那个「不必需」的例子。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补充-11-1-itt-与缺失数据-一张表说清">补充 11.1　ITT 与缺失数据：一张表说清</h3>
+<p>这是全章最容易混淆的地方。把三个概念放进一张表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>不依从</th>
+  <th>缺失结局</th>
+  <th>严格 ITT 可行？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>患者退出治疗但继续随访</td>
+  <td>有</td>
+  <td>无</td>
+  <td><strong>可行</strong>——按原组分析随访到的结局</td>
+</tr>
+<tr>
+  <td>患者退出试验</td>
+  <td>有</td>
+  <td><strong>有</strong></td>
+  <td><strong>不可行</strong>——结局不知道</td>
+</tr>
+<tr>
+  <td>患者漏服但记录完整</td>
+  <td>有</td>
+  <td>无</td>
+  <td><strong>可行</strong></td>
+</tr>
+<tr>
+  <td>患者死亡（生存终点）</td>
+  <td>—</td>
+  <td>无（死亡是结局）</td>
+  <td><strong>可行</strong>——生存分析本来就处理这个</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读法</strong>：ITT 的敌人只有一个——<strong>结局缺失</strong>。不依从本身不构成障碍。</p>
+<h3 id="补充-11-2-为什么-locf-在-治疗效应恒定-时无害-在-效应累积-时有害">补充 11.2　为什么 LOCF 在「治疗效应恒定」时无害，在「效应累积」时有害</h3>
+<p>设真实轨迹 $Y(t)=a+bt$，患者在访视 $d$ 后退出，计划终点 $T$。</p>
+<ul>
+<li><strong>LOCF 的值</strong>：$a+bd$</li>
+<li><strong>真实值</strong>：$a+bT$</li>
+<li><strong>偏倚</strong>：$b(d-T)$</li>
+</ul>
+<p><code>code/chapter-11.R</code> 第 6 节的复算（$T=4$，退出访视均值 2）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>斜率 $b$</th>
+  <th>LOCF 偏倚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$-0.5$</td>
+  <td>$+1.0007$</td>
+</tr>
+<tr>
+  <td>$0$</td>
+  <td>$0.0000$</td>
+</tr>
+<tr>
+  <td>$+0.5$</td>
+  <td>$-1.0007$</td>
+</tr>
+<tr>
+  <td>$+1.0$</td>
+  <td>$-2.0014$</td>
+</tr>
+<tr>
+  <td>$+2.0$</td>
+  <td>$-4.0028$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：</p>
+<ul>
+<li>$b=0$（效应恒定）：<strong>无偏</strong>。这正是 11.A 的假定。</li>
+<li>$b&gt;0$（逐渐改善）：LOCF <strong>低估</strong>。</li>
+<li>$b&lt;0$（逐渐恶化）：LOCF <strong>高估</strong>。</li>
+</ul>
+<p><strong>对治疗对比的含义</strong>：若两组斜率相同，偏倚相消；若治疗组改善更快（$b_{\text{trt}}&gt;b_{\text{ctrl}}$），LOCF 把治疗效应<strong>压小</strong>——所以它偏保守。这解释了表 11.1 里 LOCF 显著率（0.3465）低于 MMRM（0.4158）。</p>
+<h3 id="补充-11-3-表-11-1-的两个相关系数为什么差这么远">补充 11.3　表 11.1 的两个相关系数为什么差这么远</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>系数</th>
+  <th>值</th>
+  <th>它在问什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>四分相关</td>
+  <td>0.8482</td>
+  <td><strong>潜在连续变量</strong>的相关（假定二元正态）</td>
+</tr>
+<tr>
+  <td>Pearson $\phi$</td>
+  <td>0.6309</td>
+  <td><strong>观察到的二分变量</strong>的相关</td>
+</tr>
+<tr>
+  <td>Cohen's $\kappa$</td>
+  <td>0.6241</td>
+  <td>扣除偶然一致后的观察一致率</td>
+</tr>
+</tbody>
+</table></div>
+<p>三者都在描述同一张表，但<strong>问的问题不同</strong>：</p>
+<ul>
+<li>四分相关假设「背后有一个连续的易感性变量，我们看到的是它在某处的二分」，所以它估的是那个潜在相关。<strong>它比 $\phi$ 高，是因为二分化损失了信息。</strong></li>
+<li>$\phi$ 直接算二分变量的相关，受边际比例影响很大。这里两个边际分别是 132/70 与 118/84，不算极端，所以 $\phi$ 与 $\kappa$ 接近。</li>
+<li>$\kappa$ 扣除的是<strong>偶然一致</strong>。当两个边际都接近 50/50 时，偶然一致率接近 0.5，$\kappa$ 会被压得很低。</li>
+</ul>
+<p><strong>实践含义</strong>：书上说「四分相关 0.85」是在说「两种方法在潜在尺度上高度一致」；如果换成 $\kappa=0.62$，读起来就没那么好听了。<strong>选哪个系数，本身就是一种修辞。</strong></p>
+<h3 id="补充-11-4-mcnemar-检验-不一致的方向">补充 11.4　McNemar 检验：不一致的方向</h3>
+<p>表 11.1 的对角线之外有两个格子：$b=11$（MMRM 不显著、LOCF 显著）、$c=25$（MMRM 显著、LOCF 不显著）。</p>
+<p>McNemar 检验的原假设是「两个方向的不一致等概率」：</p>
+<div class="formula">$$
+P = 2\sum_{k=0}^{\min(b,c)}\binom{b+c}{k}\left(\frac{1}{2}\right)^{b+c}=2\sum_{k=0}^{11}\binom{36}{k}0.5^{36}=0.0288
+$$</div>
+<p><strong>解读</strong>：$P=0.029$ 说明 LOCF 漏掉显著结果的情况<strong>显著多于</strong>它多检出显著结果的情况。所以「LOCF 平均偏保守」不是一个模糊的印象，而是一个可检验的方向性结论。</p>
+<blockquote>
+<p><strong>注意</strong>：McNemar 只检验<strong>方向</strong>，不检验<strong>幅度</strong>。LOCF 的显著率低 7 个百分点，但每个对比的效应量差多少，这张表看不出来。</p>
+</blockquote>
+<h3 id="补充-11-5-为什么-按录用概率投稿-会产生自我实现的预言">补充 11.5　为什么「按录用概率投稿」会产生自我实现的预言</h3>
+<p>Senn 的论证可以形式化：</p>
+<p>设作者按<strong>预期录用概率</strong> $p^*$ 决定是否投稿。若阳性与阴性研究的 $p^*$ 相同，那么：</p>
+<div class="formula">$$
+p^*=\text{accept}(q_{\text{pos}},\text{pos})=\text{accept}(q_{\text{neg}},\text{neg})
+$$</div>
+<p>因为 $\text{accept}(q,\text{pos})&gt;\text{accept}(q,\text{neg})$ 对所有 $q$ 成立，所以必然 $q_{\text{neg}}&gt;q_{\text{pos}}$。</p>
+<p><strong>观察者的困境</strong>：他看到的是「录用率相同」，于是推断「$q_{\text{neg}}=q_{\text{pos}}$ 且没有偏倚」。但这个推断<strong>只有在作者按质量投稿时才成立</strong>。若作者按概率投稿，同样的观察对应的是「阴性质量更高」。</p>
+<p><strong>为什么这是「自我实现的预言」</strong>：作者预期阴性会被拒，于是只投质量特别高的阴性研究；结果阴性研究的录用率看起来与阳性一样。<strong>预期造就了它自己的证据。</strong></p>
+<h3 id="补充-11-6-本章与第-10-章的隐藏联系">补充 11.6　本章与第 10 章的隐藏联系</h3>
+<p>第 10 章讲多重性，本章讲缺失。表面无关，实际上共享同一个结构：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>第 10 章</th>
+  <th>第 11 章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>你看到的</td>
+  <td>显著的几个结果</td>
+  <td>有数据的那批患者</td>
+</tr>
+<tr>
+  <td>你没看到的</td>
+  <td>不显著的检验</td>
+  <td>退出/缺失的患者</td>
+</tr>
+<tr>
+  <td>危险</td>
+  <td>把「挑出来的」当作「代表性的」</td>
+  <td>把「剩下的」当作「全体的」</td>
+</tr>
+<tr>
+  <td>解药</td>
+  <td>预先指定、控制 FWER/FDR</td>
+  <td>预先指定缺失处理、敏感性分析</td>
+</tr>
+<tr>
+  <td>无法解决的</td>
+  <td>选择本身</td>
+  <td>缺失机制不可验证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>共同点</strong>：两章都在处理<strong>「观测过程本身改变了你看到的东西」</strong>。Wald 的飞机是同一个故事的第三个版本。</p>
+<hr />
+<h2 id="案例-11-1-一个-202-个对比的真实交叉表">案例 11.1　一个 202 个对比的真实交叉表</h2>
+<blockquote>
+<p><strong>数据来源</strong>：表 11.1 是<strong>原书数据</strong>（Mallinckrodt et al. 2004b, c 的汇总）。下面的描述统计量是本教程按该表复算的，不是原书印的。</p>
+</blockquote>
+<h3 id="数据">数据</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>LOCF 不显著</th>
+  <th>LOCF 显著</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>MMRM 不显著</strong></td>
+  <td>107</td>
+  <td>11</td>
+  <td>118</td>
+</tr>
+<tr>
+  <td><strong>MMRM 显著</strong></td>
+  <td>25</td>
+  <td>59</td>
+  <td>84</td>
+</tr>
+<tr>
+  <td><strong>合计</strong></td>
+  <td>132</td>
+  <td>70</td>
+  <td>202</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="六种读法">六种读法</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>读法</th>
+  <th>统计量</th>
+  <th>值</th>
+  <th>它在说什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一致率</td>
+  <td>$(107+59)/202$</td>
+  <td><strong>0.8218</strong></td>
+  <td>82% 的对比两种方法结论相同</td>
+</tr>
+<tr>
+  <td>扣除偶然</td>
+  <td>$\kappa$</td>
+  <td><strong>0.6241</strong></td>
+  <td>扣除偶然之后仍有 62% 的一致</td>
+</tr>
+<tr>
+  <td>潜在相关</td>
+  <td>四分相关</td>
+  <td><strong>0.8482</strong></td>
+  <td>潜在尺度上高度一致（书上 0.85）</td>
+</tr>
+<tr>
+  <td>二分相关</td>
+  <td>$\phi$</td>
+  <td><strong>0.6309</strong></td>
+  <td>观察尺度上的相关</td>
+</tr>
+<tr>
+  <td>关联强度</td>
+  <td>OR</td>
+  <td><strong>22.96</strong></td>
+  <td>「一种方法显著」时另一种也显著的优势</td>
+</tr>
+<tr>
+  <td>方向性</td>
+  <td>McNemar</td>
+  <td><strong>P = 0.0288</strong></td>
+  <td>不一致<strong>偏向 LOCF 漏检</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="这些数字放在一起说什么">这些数字放在一起说什么</h3>
+<p><strong>表面上</strong>：两种方法高度一致（$\kappa=0.62$，四分相关 0.85，OR=23）。Senn 引用 Mallinckrodt 的标题「解读不因分析技术而改变」，看起来有道理。</p>
+<p><strong>但</strong>：</p>
+<ol>
+<li><strong>LOCF 显著率 34.65% vs MMRM 41.58%</strong>——MMRM 多检出 7 个百分点。</li>
+<li><strong>McNemar P=0.029</strong>——这个差异不是随机的，方向一致。</li>
+<li><strong>25 vs 11</strong>——LOCF 漏掉的比它多检出的多一倍多。</li>
+</ol>
+<p><strong>所以准确的结论是</strong>：</p>
+<blockquote>
+<p>在 202 个对比中，两种方法在<strong>大多数</strong>情况下给出一致的显著性结论；当它们不一致时，<strong>LOCF 更常漏掉 MMRM 检出的结果</strong>。这支持「LOCF 平均偏保守」，但<strong>不支持</strong>「LOCF 无害」——因为它同时也在 11 个对比上给出了 MMRM 不支持的显著结果。</p>
+</blockquote>
+<h3 id="一个容易被忽略的细节">一个容易被忽略的细节</h3>
+<p>Senn 自己指出了这张表的一个局限：<strong>这 202 个度量只基于 8 项试验，而且同一结局的安慰剂组有时被用了不止一次。</strong></p>
+<p>这意味着：</p>
+<ul>
+<li>202 个对比<strong>不是独立的</strong>；</li>
+<li>有效的样本量远小于 202；</li>
+<li>所有基于独立性的 P 值（包括 McNemar 的 0.0288）都<strong>只是描述性的</strong>，不能当作严格的推断。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>：这正是 Senn 说的「作为一个纯粹的描述性汇总，其结果并不特别令人不安」的含义。他没有把这张表当作正式的证据，只是当作一个<strong>方向性的指示</strong>。在写论文时，这种「描述性 vs 推断性」的区分常常被模糊掉，值得警惕。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 11.1　ITT 与缺失数据的区别</div>
+<p>某试验随机化 500 人，其中 80 人退出试验（不再提供任何数据），另有 60 人退出治疗但继续随访。</p>
+<p>（1）严格意义上的 ITT 分析能覆盖多少人？</p>
+<p>（2）如果对这 80 人做 LOCF 填补，分析还能叫 ITT 吗？为什么？</p>
+<p>（3）Senn 会怎么评价「所有 500 人都进入分析，所以这是 ITT」这个说法？</p>
+<p>（4）若对这 80 人用 Gould (1980) 的秩方法处理，他们会得到什么秩？这个处理与 LOCF 相比好在哪、差在哪？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）<strong>420 人</strong>（500 − 80）。退出治疗的 60 人仍有结局数据，可以按原组分析；退出试验的 80 人结局未知，严格 ITT 无法覆盖。</p>
+<p>（2）<strong>不能</strong>。ITT 的定义是「按随机化时的组别分析患者的<strong>结局</strong>」。LOCF 填补出来的是基线值（或末次观测），不是结局。分析的对象变成了「结局 + 填补值」的混合体，那个量已经不是 ITT 估计量。</p>
+<p>（3）Senn 在 11.2.13 明确批评过这个说法：「研究者使用 ITT 这个标签颇为随意，仅仅因为所有随机化的患者都作了分析，尽管数据确有缺失。」他会说这是<strong>标签滥用</strong>——把「分析人数」当成了「分析什么」。</p>
+<p>（4）这 80 人按各自「在试验中存活的时间」定秩，全部排在完成者之下；完成者内部按结局定秩。好处：<strong>不编造数值</strong>，只记录「退出得早」这个事实，且不需要分布假定。坏处：它把「任何完成者都好于任何退出者」这个很强的临床判断藏进了秩的构造里——一个坚持到终点但结局极差的患者，仍排在第一天退出的人之上。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.2　PP 的偏倚方向</div>
+<p>一项抗抑郁药试验，两组各 200 人。治疗组有 50 人因「疗效不佳」退出，对照组有 20 人因同样原因退出。</p>
+<p>（1）PP 分析会纳入多少人？</p>
+<p>（2）如果这些退出者的真实结局确实很差，PP 的效应估计会偏高还是偏低？</p>
+<p>（3）Senn 在 11.2.2 说的「两条隐含假定」，哪一条在这里被违反了？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）治疗组 150 人，对照组 180 人，共 <strong>330 人</strong>（假设没有其他排除）。</p>
+<p>（2）<strong>偏高</strong>。治疗组排除了 50 个结局差的人（占 25%），对照组只排除了 20 个（占 10%）。治疗组的分母被削减得更多，剩下的均值被抬得更高。这会<strong>高估</strong>治疗效应。</p>
+<p>（3）违反的是<strong>第二条</strong>：「是否依从这一决定本身并不受治疗的影响」。这里治疗组的退出率（25%）远高于对照组（10%），说明退出决定<strong>确实受治疗影响</strong>——很可能是因为疗效不够或副作用。Senn 的原话：「若对自身治疗效应不满意的患者因而未能依从，那么把他们排除在分析之外就会高估治疗的效应。」</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.3　算术均值与调和均值</div>
+<p>某试验 100 名患者。60 人完成全部 4 次访视，40 人只测了 1 次。设 $\sigma^2=1$，患者均值的方差 $V_i=1/k_i$。</p>
+<p>（1）计算 $\bar V$ 与 $\bar V_h$。</p>
+<p>（2）等权合并的方差是 $0.4/100$，最优加权是 $0.2941/100$。前者是后者的多少倍？</p>
+<p>（3）这等价于损失了多少样本量？</p>
+<p>（4）如果所有人都只测 1 次，效率比是多少？为什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）$f=0.4$，所以 $\bar V=0.6\times(1/4)+0.4\times1=0.15+0.40=\mathbf{0.55}$，$\bar V_h=100/\sum k_i=100/(60\times4+40\times1)=100/280=\mathbf{0.3571}$。</p>
+<p><strong>注意</strong>：这里 $f=0.4$，与讲义正文举例的 $f=0.2$ 不同，所以数字也不同。</p>
+<p>（2）$0.55/0.3571=\mathbf{1.54}$ 倍。</p>
+<p>（3）等价于损失 $1-1/1.54=\mathbf{35.1\%}$ 的样本量。等价地，100 人只相当于 $100/1.54=65$ 人。</p>
+<p>（4）效率比 $=\mathbf{1}$。所有 $V_i$ 相同（都等于 1），算术均值等于调和均值——等权就是最优。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.4　LOCF 的偏倚方向</div>
+<p>某试验计划 4 次访视（第 0、1、2、3 月），患者在退出后用 LOCF 填补。设真实轨迹为 $Y(t)=10+2t$（$t$ 以月计），患者在第 2 月后退出。</p>
+<p>（1）LOCF 在终点（第 3 月）填入什么值？</p>
+<p>（2）真实值应是多少？偏倚多大？</p>
+<p>（3）如果对照组也用 LOCF，且对照组轨迹为 $Y(t)=10+1t$，治疗对比的偏倚是多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）LOCF 填入第 2 月的观测值：$10+2\times2=\mathbf{14}$。</p>
+<p>（2）真实值 $10+2\times3=\mathbf{16}$，偏倚 $14-16=\mathbf{-2}$。</p>
+<p>（3）治疗组：LOCF 值 14、真实 16，偏倚 $-2$。对照组：LOCF 值 $10+1\times2=12$、真实 $10+1\times3=13$，偏倚 $-1$。</p>
+<p>于是 LOCF 给出的治疗差值 $=14-12=2$，真实差值 $=16-13=3$。<strong>治疗效应被低估 1 个单位</strong>——正好是两组偏倚之差 $-2-(-1)=-1$。</p>
+<p><strong>结论</strong>：两组斜率不同时（治疗组改善更快），LOCF 的偏倚<strong>不相消</strong>，治疗效应被压小。这就是「LOCF 偏保守」的机制。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.5　表 11.1 的四分相关</div>
+<p>用表 11.1 的数据（107, 11; 25, 59）。</p>
+<p>（1）不查表，估计四分相关应该比 Pearson $\phi$ 高还是低？为什么？</p>
+<p>（2）如果把这 202 个对比当作独立观测，McNemar 检验的 P 值是多少？</p>
+<p>（3）为什么 Senn 说这个 P 值「只是描述性的」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）<strong>更高</strong>。四分相关假定背后有一个连续的易感性变量，二分化会损失信息。$\phi=0.6309$，四分相关 $=0.8482$——差 0.22，正是二分化损失的体现。</p>
+<p>（2）$b=11$，$c=25$，$n=36$。精确双侧 $P=2\sum_{k=0}^{11}\binom{36}{k}0.5^{36}=\mathbf{0.0288}$。</p>
+<p>（3）因为这 202 个对比只来自 <strong>8 项试验</strong>，而且同一结局的安慰剂组被重复使用。观测之间<strong>不独立</strong>，有效样本量远小于 202。McNemar 的零分布假定每次观测独立，所以这个 P 值只能当作<strong>方向性的描述</strong>，不能当作严格的推断。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.6　11.A 的结论边界</div>
+<p>11.A.1 证明了单一填补后 $\hat\sigma^2$ 无偏。请回答：</p>
+<p>（1）这个证明用到了哪个关键假定？</p>
+<p>（2）如果治疗效应随时间线性增长（不是恒定），这个结论还成立吗？</p>
+<p>（3）Senn 说这个证明「没有必要」，他的理由是什么？</p>
+<p>（4）Senn 说「较为简单的方法可能只是给出一致而错误的答案」。这句话是在为 LOCF 辩护吗？如果不是，它在主张什么？</p>
+<p>（5）按这个标准，一个「假定很强但明说了」的方法，与一个「假定较弱但没明说」的方法，哪个更可取？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）<strong>治疗效应恒定</strong>。原文：「我们假定这样做没有偏倚，也就是说，所处的条件是治疗效应在整个观察期内保持恒定。」这个假定保证了 $Y_1$ 与 $Y_2$ 同分布，所以用 $Y_1$ 填补 $Y_2$ 不引入偏倚。</p>
+<p>（2）<strong>不成立</strong>。若 $Y(t)=a+bt$，则填补值 $Y_1=a+b$ 与真实值 $Y_2=a+2b$ 差 $b$。填补后的样本有了系统性偏移，$\hat\sigma^2$ 会偏大（因为填补值集中在早期，增加了离散度）。</p>
+<p>（3）因为「由 $S_1,S_2$ 混合所构成的分布<strong>本身就定义了一个新的随机变量 $S$</strong>，而关于均值与平方和期望的标准定理对 $S$ 照样适用。$S$ 是如何产生的并不重要」。换句话说：只要每个填补值有正确的期望与方差，标准公式自动成立，不需要逐项推导。</p>
+<p>（4）<strong>不是</strong>。Senn 在 11.2.4 明确说 LOCF 有两条严重缺陷，而且他自己的主要异议是「它太常被当作偷工的速效解法」。他从未说 LOCF 应该继续用。他在主张的是：<strong>「结果依赖假定」这个事实本身，不是拒绝一个方法的理由</strong>——因为所有方法都依赖假定。真正该问的是「假定是什么、是否明说了、是否可检验」。</p>
+<p>（5）<strong>「假定很强但明说了」更可取</strong>。读者可以判断这个假定在自己的场景下是否合理，也可以做敏感性分析。而「假定较弱但没明说」的方法，会让读者误以为结果是数据自己说的。这也是监管方要求「在方案中详尽规定拟采用的做法」的原因。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.7　估计目标的选择</div>
+<p>比较两种给药方式：A 是口服片剂（方便），B 是静脉注射（不方便但生物利用度高）。</p>
+<p>（1）若做双盲双模拟试验 + ITT，回答的是什么问题？</p>
+<p>（2）若想知道「在真实临床中，患者更愿意用 A 会不会带来更好的结果」，该怎么设计？</p>
+<p>（3）这两种设计能互相替代吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）回答「<strong>哪种治疗的药理疗效更好</strong>」。双模拟让两组都承受 B 的不方便（A 组吃 B 的安慰剂），所以便利性差异被抹掉，剩下的是纯药理效应。</p>
+<p>（2）<strong>非盲（开放标签）试验 + ITT</strong>。让患者知道自己用的是什么，这样便利性差异会真实地影响依从性、满意度和最终结局。分析时按原组分析，捕捉「实际使用条件下」的总效应。</p>
+<p>（3）<strong>不能</strong>。它们回答不同的问题。双盲双模拟试验在设计上就删掉了「便利性」这个信息，开放标签试验则无法分离药理效应与心理/行为效应。Senn 在 11.2.14 的结论是：<strong>「如果研究者想回答的是『实践中哪种治疗能给出更好的结局？』，就有必要以非盲方式开展这项试验。」</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.8　发表偏倚的两个投影</div>
+<p>设阳性与阴性研究的录用曲线是位移 9 个质量单位的 logistic（尺度 9.4）。</p>
+<p>（1）在质量 50 处，两条曲线的录用率各是多少？差多少？</p>
+<p>（2）若作者按 20% 的录用概率投稿，阴性稿与阳性稿的质量各是多少？</p>
+<p>（3）为什么「录用率相同」不能推出「没有偏倚」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）阳性：$\text{logistic}((50-50)/9.4)=0.5$。阴性：$\text{logistic}((50-59)/9.4)=\text{logistic}(-0.957)=\mathbf{0.277}$。差 $\mathbf{0.223}$。</p>
+<p>（2）阳性：$50+9.4\times\text{logit}(0.2)=50+9.4\times(-1.386)=\mathbf{37.0}$。阴性：$37.0+9=\mathbf{46.0}$。</p>
+<p>（3）因为录用率相同可以对应两种世界：(a) 两条曲线重合、真无偏倚；(b) 曲线有位移、但作者按录用概率投稿，于是阴性稿的质量被抬高到与阳性稿同样的录用率。要区分这两者，必须知道<strong>投稿规则</strong>。Lynch et al. (2007) 观察到「阴性论文质量更高」，正是 (b) 的证据。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.9　误纳入者</div>
+<p>一项试验的入选标准是 18–65 岁。揭盲后发现 3 名 17 岁患者被纳入。</p>
+<p>（1）按 Lewis (1988)，应该怎么处理？</p>
+<p>（2）按 Senn 的座右铭，应该怎么处理？</p>
+<p>（3）什么情况下 Senn 会同意剔除？（提示：Lewis & Machin 1993 的反例）</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）Lewis 建议「患者若违反入选标准，通常应将其从疗效分析中剔除，而且这一问题可以在试验揭盲之前加以处理」。</p>
+<p>（2）Senn 的座右铭：「入选标准是帮助医生决定谁该进入试验，不是用来告诉统计学家谁该进入分析。」他会<strong>纳入</strong>这 3 名患者。理由：她已受到试验性治疗的暴露，这个事实不会因排除出分析而改变；而且事后剔除会助长医生在入选时不够警惕。</p>
+<p>（3）当试验要回答的是一个<strong>更窄人群</strong>的问题时。Lewis & Machin 的例子：治疗已在总体上得到证明，只在某个界定更窄的人群中是否有效存疑；若宽泛人群的患者被误纳入，ITT 给出的可能是<strong>不相干的答案</strong>。此时剔除（或分层）才合理。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 11.10　一个反例：什么时候「保守」是坏事</div>
+<p>某止痛药试验，主要终点是 4 小时疼痛评分。患者可以随时使用补救药（吗啡）。</p>
+<p>（1）如果把「首次使用补救药的时间」作为终点，会丢失什么信息？</p>
+<p>（2）Senn 认为「改期访视」比「使用补救药后的测量」更糟，理由是什么？</p>
+<p>（3）构造一个场景，说明 LOCF 的「保守」在这里反而是坏事。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）丢失<strong>第二次、第三次</strong>使用补救药的信息；对<strong>从未使用</strong>补救药的患者，只用了「没使用」这一个二值信息，浪费了他们完整的疼痛评分轨迹。</p>
+<p>（2）因为改期访视同样是「用另一个测量值顶替反事实值」。Senn 的原话：「如果我们改期访视，也同样是在用另一个测量值去顶替这个反事实值。」而且改期引入了新的选择：<strong>状态好的日子才来测</strong>，这本身就是 MNAR。风湿病的例子：患者病重时吃对乙酰氨基酚，状态好时不吃；只在状态好的日子测量，偏倚比在服药后测量<strong>更大</strong>。</p>
+<p>（3）设治疗组疼痛持续改善，对照组无改善。LOCF 把治疗组早期退出的患者钉在较高的疼痛水平上，把对照组早期退出的患者钉在同样高的水平上。若治疗组退出更多（因为起效慢），LOCF 会把治疗效应<strong>压小到不显著</strong>——一个真正有效的止痛药被判定为无效。这里「保守」的代价是<strong>假阴性</strong>，对患者是实实在在的损失。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>意向治疗</td>
+  <td>intention to treat (ITT)</td>
+  <td>按随机化时的组别分析患者的结局</td>
+</tr>
+<tr>
+  <td>按方案分析</td>
+  <td>per protocol (PP)</td>
+  <td>只分析遵守方案的患者</td>
+</tr>
+<tr>
+  <td>依从性</td>
+  <td>compliance / adherence</td>
+  <td>患者是否按医嘱服药</td>
+</tr>
+<tr>
+  <td>坚持性</td>
+  <td>persistence</td>
+  <td>患者持续用药的时间长度</td>
+</tr>
+<tr>
+  <td>一致性</td>
+  <td>concordance</td>
+  <td>医患对用药决策达成共识</td>
+</tr>
+<tr>
+  <td>末次观测结转</td>
+  <td>last observation carried forward (LOCF)</td>
+  <td>用最后一次观测值填补终点缺失</td>
+</tr>
+<tr>
+  <td>完全随机缺失</td>
+  <td>missing completely at random (MCAR)</td>
+  <td>缺失不依赖任何结局</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>missing at random (MAR)</td>
+  <td>缺失可依赖已观测的结局</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>missing at random 之外（MNAR）</td>
+  <td>缺失依赖未观测的取值</td>
+</tr>
+<tr>
+  <td>选择模型</td>
+  <td>selection model</td>
+  <td>对结局建边际模型，对缺失建条件模型</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model</td>
+  <td>每种缺失模式一个应答模型</td>
+</tr>
+<tr>
+  <td>共享参数模型</td>
+  <td>shared-parameter model</td>
+  <td>用潜变量连接缺失与测量</td>
+</tr>
+<tr>
+  <td>单一填补</td>
+  <td>single imputation</td>
+  <td>一个缺失值填一个值</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>multiple imputation (MI)</td>
+  <td>填补多次，合并方差</td>
+</tr>
+<tr>
+  <td>填补内方差</td>
+  <td>within-imputation variance</td>
+  <td>每次填补内部的方差</td>
+</tr>
+<tr>
+  <td>填补间方差</td>
+  <td>between-imputation variance</td>
+  <td>不同填补之间的方差</td>
+</tr>
+<tr>
+  <td>汇总测量</td>
+  <td>summary measure</td>
+  <td>把每人的多次测量压成一个数</td>
+</tr>
+<tr>
+  <td>算术均值</td>
+  <td>arithmetic mean</td>
+  <td>等权合并</td>
+</tr>
+<tr>
+  <td>调和均值</td>
+  <td>harmonic mean</td>
+  <td>按 $1/V_i$ 加权后的等效方差</td>
+</tr>
+<tr>
+  <td>估计目标</td>
+  <td>estimand</td>
+  <td>研究者想估计的概念性量</td>
+</tr>
+<tr>
+  <td>估计量</td>
+  <td>estimator</td>
+  <td>用来测量估计目标的统计量</td>
+</tr>
+<tr>
+  <td>解释性试验</td>
+  <td>explanatory trial</td>
+  <td>问「理想条件下有没有药理作用」</td>
+</tr>
+<tr>
+  <td>实用性试验</td>
+  <td>pragmatic trial</td>
+  <td>问「真实条件下这个策略好不好」</td>
+</tr>
+<tr>
+  <td>意愿型因果观</td>
+  <td>voluntary causation</td>
+  <td>因果只在可自愿改变的行动上有意义</td>
+</tr>
+<tr>
+  <td>机制型因果观</td>
+  <td>mechanistic causation</td>
+  <td>因果是分子与受体之间的联结</td>
+</tr>
+<tr>
+  <td>补救用药</td>
+  <td>rescue medication</td>
+  <td>试验中允许使用的应急药物</td>
+</tr>
+<tr>
+  <td>误纳入者</td>
+  <td>mistakenly included patient</td>
+  <td>不符合入选标准却进入试验的人</td>
+</tr>
+<tr>
+  <td>定量限</td>
+  <td>limit of quantification</td>
+  <td>低于此界限的测量值测不出</td>
+</tr>
+<tr>
+  <td>发表偏倚</td>
+  <td>publication bias</td>
+  <td>阳性研究更容易被发表</td>
+</tr>
+<tr>
+  <td>引用偏倚</td>
+  <td>citation bias</td>
+  <td>阳性研究更容易被引用</td>
+</tr>
+<tr>
+  <td>赢家诅咒</td>
+  <td>winner's curse</td>
+  <td>选出的最大值系统性高估</td>
+</tr>
+<tr>
+  <td>四分之一</td>
+  <td>quartile</td>
+  <td>把分布分成四等份的三个分割点</td>
+</tr>
+<tr>
+  <td>五分位</td>
+  <td>quintile</td>
+  <td>把分布分成五等份的四个分割点</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><p><strong>把「所有随机化患者都进入分析」当成 ITT。</strong> ITT 的定义是「按原组分析患者的<strong>结局</strong>」。如果结局是 LOCF 填补出来的，分析的就是填补值，不是结局。这个量已经不是 ITT 估计量——Senn 的原话是研究者「使用 ITT 这个标签颇为随意」。</p>
+</li>
+<li><p><strong>以为不依从本身就破坏了 ITT。</strong> 不依从不是 ITT 的敌人，<strong>结局缺失</strong>才是。患者退出治疗但继续随访，严格 ITT 完全可行。只有退出试验（不再提供任何数据）才让 ITT 无法施行。</p>
+</li>
+<li><p><strong>以为双盲下 PP 分析也能保持随机化的性质。</strong> 双盲确实让「不依从」不可能系统性地偏向某一组，但<strong>排除本身</strong>就是一个与结局相关的选择：因疗效不佳退出的人被拿掉了。随机化保护的是「分组」，不是「分析集」。</p>
+</li>
+<li><p><strong>以为 LOCF 只是「保守」。</strong> 它确实在多数情形下压小治疗效应（<code>code/chapter-11.R</code> 第 6 节：LOCF 显著率 0.3465 vs MMRM 0.4158），但「保守」的代价是<strong>假阴性</strong>。而且 LOCF 在四种缺失机制下都比完整病例差（MCAR 0.6977 vs 0.9982，MARb 0.6839 vs 0.9977，MARi 0.3547 vs 0.9653，MNAR 0.0917 vs 0.7270）——它不是「保守地接近真值」，是<strong>系统性地偏离</strong>。</p>
+</li>
+<li><p><strong>以为单一填补只是「方差估计不准」。</strong> 更严重的是方向：<code>code/chapter-11.R</code> 第 7 节里，单一填补的平均标准误是 <strong>0.0631</strong>，比<strong>完整数据</strong>的标准误 0.0707 还小。它把 40 个未知值当成已知常数，于是「信息量」被高估。正确的参照不是 0.0707，而是 $\sqrt{1/n+n_{\text{miss}}/n^2}=0.0775$。</p>
+</li>
+<li><p><strong>以为多重填补只是「多填几次取平均」。</strong> 关键在于<strong>加上填补间方差</strong>：$T=\bar W+(1+1/m)B$。只取平均而不加 $B$，结果和单一填补一样窄。</p>
+</li>
+<li><p><strong>把 MCAR / MAR / MNAR 当成「缺失比例」的分类。</strong> 它们描述的是<strong>缺失机制</strong>，与缺失多少无关。1% 的 MNAR 可以比 30% 的 MCAR 更糟。</p>
+</li>
+<li><p><strong>以为 MAR 是「可检验的假定」。</strong> MAR 与 MNAR 的区别依赖<strong>未观测</strong>的数据，所以从数据本身无法检验。只能做敏感性分析。</p>
+</li>
+<li><p><strong>以为「没有缺失」就等于「数据随机出现」。</strong> 定量限是个反例：低于界限的值不是不存在，是测量过程把它们筛掉了。样本里看不到，不等于总体里没有。</p>
+</li>
+<li><p><strong>以为等权合并汇总测量「损失不大」。</strong> $f=0.2$ 时膨胀 1.36 倍，相当于白扔 26% 的样本；$f=0.5$ 时膨胀 $1+(k-1)^2/(4k)$，$k=4$ 时是 1.5625。而且这个损失<strong>不是单调的</strong>：两端都回落到 1。</p>
+</li>
+<li><p><strong>把 Gould 的秩方法当成「无假定」的万能解。</strong> 它不需要分布假定，但把「任何完成者都好于任何退出者」这个很强的临床判断藏进了秩的构造里。</p>
+</li>
+<li><p><strong>以为「改期访视」比「用补救用药后的测量」更干净。</strong> 两者都是用一个测量值顶替反事实值。Senn 的风湿病例子：状态好的日子才来测，这本身就是 MNAR，偏倚可能<strong>更大</strong>。</p>
+</li>
+<li><p><strong>以为事后剔除误纳入者「反正不会引入偏倚」。</strong> 入选标准不受治疗影响，所以剔除确实不引入<strong>统计</strong>偏倚——但 Senn 反对的理由是<strong>行为</strong>上的：允许事后剔除会助长医生在入选时不够警惕。他引 Deming：「停止依靠检验来获得质量。」</p>
+</li>
+<li><p><strong>把「退出治疗」与「退出试验」混为一谈。</strong> 前者不影响 ITT（仍可随访），后者是致命的（结局没了）。这是全章最实用的一个区分。</p>
+</li>
+<li><p><strong>以为发表偏倚就是「阴性研究不发表」。</strong> 它是一个<strong>双投影</strong>问题：按质量截断（垂直线）与按录用概率投稿（水平线）是同一份偏倚的两种读法。观察到「阴性论文质量更高」不能推出「没有偏倚」——它可能是作者按录用概率投稿的结果。</p>
+</li>
+</ul>
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>本章新增 2 条（编号接第 10 章）：</p>
+<ul>
+<li><p><strong>#51</strong>（表 11.1，p. 211）MMRM「不显著」行的合计印作 <strong>108</strong>，应为 <strong>118</strong>。表内 $107+11=118$，而 $108+84=192\ne202$；列合计 132、70 与总合计 202 都正确，所以错的只是这一个格子。<code>code/chapter-11.R</code> 第 1 节核实了这一点，并且按正确边际（118/84、132/70）算出的四分相关是 <strong>0.8482</strong>，与书上印的 0.85 吻合——这是 118 正确的独立佐证。</p>
+</li>
+<li><p><strong>#52</strong>（参考文献，p. 223）Schwartz, Flamant &amp; Lellouch (1980) 条目把 Academic Press 印成 &quot;<strong>Acadamic</strong> Press&quot;。中译本照录。</p>
+</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用一句话说清 ITT 与 PP 各自回答什么问题，并各举一个该用它的场景。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 ITT 的随机化论证，以及 Senn 的两条反驳（双盲下第三种解释归约、试验从不严格按随机化分析）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 PP 的两条隐含假定，并各构造一个违反它的场景。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能画出 Schwartz &amp; Lellouch 的解释性/实用性二分表，并说明 Senn 为什么说「大多数试验两者都不是纯粹的」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述意愿型与机制型因果观，并说出 Senn 自己站在哪里。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Gould 秩方法的三组划分，并说明它的约定为什么是任意的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 MCAR / MAR / MNAR 的定义，并说明为什么 MAR 不可检验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释定量限为什么是「没有缺失但不随机」的例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 LOCF 在视角 2a 下的两条缺陷，以及 Senn 自己的主要异议是什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明视角 2a 与 2b 的区别，以及为什么它决定了 LOCF 是好是坏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导式 (11.1) 与 (11.2)，并解释 $\bar V_h\le\bar V$ 为什么意味着效率损失。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出 $f=0.2$、$k=4$ 时的 0.4000 / 0.2941 / 1.36，并说明这个损失不是单调的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $T=\bar W+(1+1/m)B$，并说明 $B$ 项为什么不能省。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算单一填补的 0.0631 为什么「比完整数据还小」是病态的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 11.A 的反例：式 (11.A.7) 在什么条件下等于 $\sigma^2$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Senn 为什么说 11.A 的证明「没有必要」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出反对事后剔除误纳入者的三条理由，以及 Senn 的三条反驳。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出「退出治疗」与「退出试验」的区别，以及它对 ITT 的不同影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Senn 对「ITT 标签滥用」的批评，并举一个具体例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「改期访视」为什么可能比「补救用药后的测量」偏得更厉害。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 A/B 双模拟的例子说明「双盲 + ITT 只回答了一个特定问题」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 estimand 的定义，以及它与 estimator 的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Senn 对 Cochrane「漏掉研究」的调侃，以及他认为更严重的问题是什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释发表偏倚的两个投影（垂直线与水平线），并说明为什么「录用率相同」不能推出「没有偏倚」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把本章的结论与第 10 章「写进方案」、第 12 章「预先指定单双侧」串成一条线。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="12-one-two-sided.html">第 12 章　单侧与双侧检验，及显著性与 P 值的其他议题</a> —— 本章反复说「处理缺失的方法要写进方案」。下一讲把同样的逻辑用到另一个更基本的选择上：<strong>检验该做单侧还是双侧</strong>。这个选择必须在看数据之前定，因为它直接决定了 P 值的大小；而「双侧 P 是否等于单侧的两倍」这个看似技术性的问题，会在离散分布下彻底破产。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="10-multiplicity.html"><span>上一章</span>10 · 多重性</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="12-one-two-sided.html"><span>下一章</span>12 · 单双侧与 P 值</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

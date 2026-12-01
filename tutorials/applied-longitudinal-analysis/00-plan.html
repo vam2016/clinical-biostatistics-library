@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全书学习路线 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">导读 · 学习导读</div>
+    <nav class="toc"><a class="toc-l2" href="#这本书要帮你解决什么问题">这本书要帮你解决什么问题</a><a class="toc-l2" href="#统计师的五项最终能力">统计师的五项最终能力</a><a class="toc-l2" href="#五个阶段-按原书顺序建立知识链">五个阶段：按原书顺序建立知识链</a><a class="toc-l3" href="#每一章的具体任务">每一章的具体任务</a><a class="toc-l2" href="#三条学习路径">三条学习路径</a><a class="toc-l3" href="#a-标准路径-推荐作为主线">A：标准路径，推荐作为主线</a><a class="toc-l3" href="#b-工作任务优先的最小路径">B：工作任务优先的最小路径</a><a class="toc-l3" href="#c-方法学深入路径">C：方法学深入路径</a><a class="toc-l2" href="#每一章怎样学">每一章怎样学</a><a class="toc-l2" href="#公式怎样读">公式怎样读</a><a class="toc-l2" href="#交互图怎样用">交互图怎样用</a><a class="toc-l2" href="#代码与数据怎样用">代码与数据怎样用</a><a class="toc-l2" href="#把掌握变成可检查的证据">把掌握变成可检查的证据</a><a class="toc-l2" href="#开始第1章">开始第1章</a><a class="toc-l2" href="#附录与综合验收">附录与综合验收</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">导读</div>
+      <h1>全书学习路线</h1>
+      <p class="subtitle">从研究问题、相关结构到可信推断</p>
+    </div>
+
+    <h2 id="这本书要帮你解决什么问题">这本书要帮你解决什么问题</h2>
+<p>同一名患者测了六次，不等于增加了六名患者；两组在第6周的均值不同，也不等于两组的变化速率不同。纵向分析的核心，是把<strong>研究问题、时间、重复测量的相关性与可解释的统计参数</strong>连接起来。</p>
+<p>本课程面向需要独立设计、分析并审核纵向研究的统计师。目标不止于调用一个混合模型或GEE程序，而是能够解释为什么选择该模型、系数回答什么问题、推断依赖什么条件，以及条件失效时如何改进。</p>
+<p>依据的书籍是 Garrett M. Fitzmaurice、Nan M. Laird、James H. Ware 合著的 <em>Applied Longitudinal Analysis</em> 第二版（Wiley，2011）。正文22章，分五部分；另有向量与矩阵、期望与方差、混合卡方分布临界点三个附录。</p>
+<blockquote>
+<p><strong>作者观点（转述）</strong>：以相关反应的回归模型统一组织纵向与聚类数据分析，强调实际应用和结果解读。对参数线性的模型可以描述随时间弯曲的轨迹；模型的描述能力也不自动意味着因果解释。</p>
+</blockquote>
+<h2 id="统计师的五项最终能力">统计师的五项最终能力</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>能力</th>
+  <th>最终应能交付的工作成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>定义问题</td>
+  <td>写出分析人群、结局、时间起点、关注的组间或组内对比及目标尺度</td>
+</tr>
+<tr>
+  <td>建立模型</td>
+  <td>同时说明均值结构、协方差结构、估计方法与缺失假设</td>
+</tr>
+<tr>
+  <td>计算与核查</td>
+  <td>用数据复算关键结果，对照设计矩阵、参数约束和标准误口径</td>
+</tr>
+<tr>
+  <td>诊断与解释</td>
+  <td>识别均值误设、异常个体、过离散、模型不收敛及参数解释错位</td>
+</tr>
+<tr>
+  <td>设计与报告</td>
+  <td>评估访视、样本量和退出的影响，写出具有条件与局限的结论</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是学习目标。资料可用、阅读页面或勾选清单本身，都不构成已掌握的证据。</p>
+<h2 id="五个阶段-按原书顺序建立知识链">五个阶段：按原书顺序建立知识链</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>原书章节</th>
+  <th>贯穿的问题</th>
+  <th>阶段练习产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一、识别数据</td>
+  <td>1–2</td>
+  <td>哪些是个体内变化？哪些是个体间差异？相关性意味着什么？</td>
+  <td>一张研究结构图与一份分析问题说明</td>
+</tr>
+<tr>
+  <td>二、连续结局</td>
+  <td>3–10</td>
+  <td>如何同时对均值和协方差建模？固定与随机效应如何选择？</td>
+  <td>一份含模型比较、诊断与解释的连续结局报告</td>
+</tr>
+<tr>
+  <td>三、离散结局</td>
+  <td>11–16</td>
+  <td>二分类、计数和有序结局如何处理？边际效应与条件效应有何区别？</td>
+  <td>同一问题的GEE与GLMM对照分析</td>
+</tr>
+<tr>
+  <td>四、缺失与退出</td>
+  <td>17–18</td>
+  <td>哪些缺失假设支持推断？填补与加权在什么条件下有效？</td>
+  <td>缺失模式分析、主分析假设及敏感性方案</td>
+</tr>
+<tr>
+  <td>五、设计与推广</td>
+  <td>19–22</td>
+  <td>如何平滑曲线、计算效能，处理相关设计及多水平结构？</td>
+  <td>一份从设计到分析的纵向研究方案</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="每一章的具体任务">每一章的具体任务</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>章</th>
+  <th>主题</th>
+  <th>重点能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>纵向数据与聚类数据</td>
+  <td>从四个研究案例辨认结局、聚类、时间与问题</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>基本概念</td>
+  <td>区分变化的目标、相关的来源和忽略相关的后果</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>线性模型概述</td>
+  <td>将响应向量、设计矩阵与协方差连接起来</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>估计与推断</td>
+  <td>理解极大似然、参数不确定性和比较原则</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>反应剖面</td>
+  <td>用时间类别及对比回答非线性变化问题</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>参数化曲线</td>
+  <td>比较多项式、分段曲线等均值模型</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>协方差建模</td>
+  <td>识别可接受的相关结构及均值与协方差的相互影响</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>线性混合模型</td>
+  <td>解释随机截距、随机斜率、异质性与预测</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>固定与随机效应模型</td>
+  <td>明确个体效应、协变量关系和偏差与方差的权衡</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>残差与诊断</td>
+  <td>区分观测异常、个体异常及系统性拟合不足</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>GLM回顾</td>
+  <td>连接分布、均值、链接、方差、有序结局与过离散</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>边际模型概述</td>
+  <td>清楚定义总体平均效应</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>GEE</td>
+  <td>理解估计方程、工作相关、稳健方差和时变协变量问题</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td>GLMM</td>
+  <td>解释个体条件效应及随机效应积分</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>近似估计</td>
+  <td>理解PQL、MQL的近似来源及偏差风险</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>边际与混合效应模型对比</td>
+  <td>判断两个系数是否在回答同一个科学问题</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td>缺失与退出概念</td>
+  <td>将缺失机制和可忽略性落实到具体分析</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td>多重填补与加权</td>
+  <td>判断填补模型、权重模型和推断条件是否相容</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td>平滑与半参数模型</td>
+  <td>将惩罚样条与混合模型联系起来</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>样本量与效能</td>
+  <td>同时考虑对比、相关结构、访视次数和时长</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td>重复测量及相关设计</td>
+  <td>将统一回归思路推广到多来源等相关设计</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td>多水平模型</td>
+  <td>明确嵌套层次、变异来源和推断单位</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="三条学习路径">三条学习路径</h2>
+<h3 id="a-标准路径-推荐作为主线">A：标准路径，推荐作为主线</h3>
+<p>按第1→22章顺序学习。遇到向量、矩阵乘法或方差推导时，按需查附录A、B；遇到方差分量边界检验时再查附录C。原书带星号的技术内容可以第一次阅读先抓结论，第二次补推导。</p>
+<p>这条路径能保留“先连续后离散、先完整数据再缺失”的逻辑。每完成一个阶段，用一份小报告检验自己能否把前后章节连接起来。</p>
+<h3 id="b-工作任务优先的最小路径">B：工作任务优先的最小路径</h3>
+<p>连续结局任务：1→2→3→4→5→6→7→8→10→17→18。涉及个体固定效应时补第9章；涉及设计时补第20章。</p>
+<p>二分类或计数任务：先走1→2→3→4→7→8，再走11→12→13→14→16→17→18。使用近似估计时必须补第15章。这里只是调整阅读优先级，不能把后续章节的假设省略掉。</p>
+<h3 id="c-方法学深入路径">C：方法学深入路径</h3>
+<p>以标准路径为骨架，补齐原书星号部分、附录A–C及R复算。重点重新推导均值对比的方差、似然与估计方程、混合模型的边际化、缺失条件、设计的效能。用“同一数据、不同目标量”比较模型，而不是只比较哪个P值更小。</p>
+<h2 id="每一章怎样学">每一章怎样学</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>学习环节</th>
+  <th>你要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>目标与先修</td>
+  <td>先判断自己是否理解必要的基础概念</td>
+</tr>
+<tr>
+  <td>按节讲解</td>
+  <td>跟随原书问题，理解动机、符号、条件和失效情形</td>
+</tr>
+<tr>
+  <td>公式</td>
+  <td>说出每一项是什么、单位是什么、为什么出现</td>
+</tr>
+<tr>
+  <td>交互图</td>
+  <td>先预测参数改变的方向，再操作，最后解释结果</td>
+</tr>
+<tr>
+  <td>案例</td>
+  <td>将科学问题转成变量、模型、对比和有条件的结论</td>
+</tr>
+<tr>
+  <td>练习</td>
+  <td>先独立作答，再展开答案比对条件与表达</td>
+</tr>
+<tr>
+  <td>英汉术语与易错点</td>
+  <td>为阅读英文原书和审核分析报告建立词汇</td>
+</tr>
+<tr>
+  <td>复习清单</td>
+  <td>闭卷解释，再到案例中应用</td>
+</tr>
+</tbody>
+</table></div>
+<p>一章可以分成若干学习单元，不必一次读完。建议每次45–75分钟；数学密集章节可拆成“理解—手算—代码—诊断”四次学习。这个安排只是起点，可按你的反馈调整。</p>
+<h2 id="公式怎样读">公式怎样读</h2>
+<p>记号约定：$i$表示个体或群，$j$表示群内测量，$t_{ij}$表示实际测量时间，$Y_{ij}$表示结局，$X_{ij}$表示协变量。后续章节会明确具体向量和矩阵的维度。</p>
+<p>遇到公式依次检查：<strong>对象、尺度、条件、对比</strong>。例如，$\log E(Y\mid X)$的左侧是均值的对数，和$E(\log Y\mid X)$不是一回事；$E(Y\mid X,b)$与$E(Y\mid X)$的条件集合也不同。</p>
+<p>原书有编号的公式保留原编号；本课程额外推导会标“教学补充”，不冒充原书公式编号。公式支持离线显示，可在浏览器缩放阅读。</p>
+<h2 id="交互图怎样用">交互图怎样用</h2>
+<p>第1章的四个实验分别对应：队列差异、相关与精度、原书血铅轨迹、治疗与时间交互。操作滑块前，请写一句预测，例如“正相关增加时，配对差值的标准误会下降，但总体均值的标准误会上升”。</p>
+<p>操作后再回答三个问题：图中改变了哪个量？什么量保持不变？结论依赖哪些假设？在教学构造数据上观察到的规律，不直接构成真实临床证据。</p>
+<h2 id="代码与数据怎样用">代码与数据怎样用</h2>
+<p>数学与计算内容优先提供R。第1章的复算脚本见<a href="code/chapter-01.R">chapter-01.R</a>，数据文件放在本目录的<code>data/</code>中。脚本使用自身路径定位数据，不需要修改工作目录。</p>
+<p>书中数据、书中汇总数和教学构造数据分别标注。根据汇总表重新计算均值差，不等于重新拟合原研究模型；缺少个体协方差时，也不会据此给出配对标准误。</p>
+<p>每章只有实际执行过的代码才标为“已运行”；未执行示例会明确标注。方法理解应落实到解释，不应以“程序没有报错”作为正确性的充分证据。</p>
+<h2 id="把掌握变成可检查的证据">把掌握变成可检查的证据</h2>
+<p>学习记录使用五种状态：<code>not_started</code>（尚未开始）、<code>material_ready</code>（资料就绪）、<code>in_progress</code>（正在学习）、<code>review_needed</code>（需要复习）和<code>mastered</code>（有掌握证据）。资料就绪只说明可开始学习。</p>
+<p>建议每章保留三类产出：一段用自己的话写的解释、一道带条件的计算、一份用于实际工作的判断。你提交答案后，可以逐项核对正确点、遗漏条件与表达，而不是只看是否与参考答案相同。</p>
+<h2 id="开始第1章">开始第1章</h2>
+<p>先回答：“如果一个研究包含100个人，每人测4次，它的样本量一定是400吗？”再问：“我真正关心的是总体水平，还是同一个人的变化？”带着这两个问题进入<a href="01-data-and-design.html">第1章：纵向数据与聚类数据</a>。</p>
+<h2 id="附录与综合验收">附录与综合验收</h2>
+<p><a href="appendices.html">附录A–C</a>提供矩阵、期望方差与边界检验工具，以及贯通22章的综合分析提纲。正文和附录均为资料就绪；个人学习验收仍以自己的答案、计算与解释为准。</p>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="01-data-and-design.html"><span>下一章</span>1 · 纵向数据与聚类数据</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

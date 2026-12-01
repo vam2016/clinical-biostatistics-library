@@ -1,0 +1,102 @@
+[
+  {
+    "num": "00",
+    "file": "00-plan.html",
+    "src": "00-plan.md",
+    "title": "学习规划与工作流",
+    "short": "规划与工作流",
+    "part": "开始",
+    "subtitle": "七章怎么排、三条学习路径、编著与专著的读法差异、每一步产出什么"
+  },
+  {
+    "num": "01",
+    "file": "01-regulatory-perspective.html",
+    "src": "01-regulatory-perspective.md",
+    "title": "第 1 章　临床试验中的多重性问题：监管视角",
+    "short": "1 · 监管视角",
+    "part": "监管与问题",
+    "subtitle": "监管者眼中的九类多重性问题：临床 win 标准、共同主要终点、次级终点、剂量-对照、亚组、复方、三臂试验与安全性终点",
+    "printed_pages": "1–33",
+    "pdf_pages": "16–48",
+    "offset": 15,
+    "authors": "Mohammad Huque, Joachim Röhmel"
+  },
+  {
+    "num": "02",
+    "file": "02-methodology.html",
+    "src": "02-methodology.md",
+    "title": "第 2 章　多重检验方法论",
+    "short": "2 · 方法论",
+    "part": "方法核心",
+    "subtitle": "误差率、union-intersection 与 intersection-union、闭检验与划分原则，以及基于 p 值、参数与重抽样的常用程序",
+    "printed_pages": "35–98",
+    "pdf_pages": "49–112",
+    "offset": 14,
+    "authors": "Alex Dmitrienko, Frank Bretz, Peter H. Westfall, James Troendle, Brian L. Wiens, Ajit C. Tamhane, Jason C. Hsu"
+  },
+  {
+    "num": "03",
+    "file": "03-dose-response.html",
+    "src": "03-dose-response.md",
+    "title": "第 3 章　剂量-反应问题中的多重检验",
+    "short": "3 · 剂量-反应",
+    "part": "临床试验专题",
+    "subtitle": "趋势检验、最低有效剂量与最大安全剂量的多重检验估计，以及把建模与检验结合的 MCP-Mod",
+    "printed_pages": "99–130",
+    "pdf_pages": "113–144",
+    "offset": 14,
+    "authors": "Frank Bretz, Ajit C. Tamhane, José Pinheiro"
+  },
+  {
+    "num": "04",
+    "file": "04-multiple-endpoints.html",
+    "src": "04-multiple-endpoints.md",
+    "title": "第 4 章　临床试验中的多终点分析",
+    "short": "4 · 多终点",
+    "part": "临床试验专题",
+    "subtitle": "至少一个、全部、优效-非劣效四类推断目标，以及对应的 p 值、正态理论与重抽样程序",
+    "printed_pages": "131–164",
+    "pdf_pages": "145–178",
+    "offset": 14,
+    "authors": "Ajit C. Tamhane, Alex Dmitrienko"
+  },
+  {
+    "num": "05",
+    "file": "05-gatekeeping.html",
+    "src": "05-gatekeeping.md",
+    "title": "第 5 章　临床试验中的门控程序",
+    "short": "5 · 门控",
+    "part": "临床试验专题",
+    "subtitle": "串联、并联与树结构门控：层级假设如何在控制 FWER 的同时保留检验效能",
+    "printed_pages": "165–191",
+    "pdf_pages": "179–205",
+    "offset": 14,
+    "authors": "Alex Dmitrienko, Ajit C. Tamhane"
+  },
+  {
+    "num": "06",
+    "file": "06-adaptive-designs.html",
+    "src": "06-adaptive-designs.md",
+    "title": "第 6 章　自适应设计与确证性假设检验",
+    "short": "6 · 自适应设计",
+    "part": "设计与组学",
+    "subtitle": "组合检验、条件错误率、自适应闭合检验，以及期中治疗与亚组选择的多重性控制",
+    "printed_pages": "193–237",
+    "pdf_pages": "206–250",
+    "offset": 13,
+    "authors": "Willi Maurer, Michael Branson, Martin Posch"
+  },
+  {
+    "num": "07",
+    "file": "07-microarray.html",
+    "src": "07-microarray.md",
+    "title": "第 7 章　药物基因组学微阵列实验的设计与分析",
+    "short": "7 · 微阵列",
+    "part": "设计与组学",
+    "subtitle": "基因与亚组两重多重性、置换检验为什么可能失效，以及一个 proof-of-concept 微阵列实验",
+    "printed_pages": "239–264",
+    "pdf_pages": "251–276",
+    "offset": 12,
+    "authors": "Jason C. Hsu, Youlan Rao, Yoonkyung Lee, Jane Chang, Kristin Bergsteinsdottir, Magnus Karl Magnússon, Tao Wang, Eirikur Steingrímsson"
+  }
+]

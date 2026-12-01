@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章　在实践中使用多重填补（含附录 C） · 多重填补及其应用</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/mi.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MI</span>
+    <span class="brand-text">多重填补及其应用<small>Multiple Imputation and its Application — Carpenter et al. (2e, 2023)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第三部分　多重填补的实践 · 第 14 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#14-1-一套一般方法-10-个步骤">14.1 一套一般方法：10 个步骤</a><a class="toc-l3" href="#14-1-1-考察缺失比例与模式">14.1.1 考察缺失比例与模式</a><a class="toc-l3" href="#交互演示-缺失模式与完整记录">交互演示：缺失模式与完整记录</a><a class="toc-l3" href="#14-1-2-考虑合理的缺失数据机制">14.1.2 考虑合理的缺失数据机制</a><a class="toc-l3" href="#14-1-3-判断-mar-是否合理">14.1.3 判断 MAR 是否合理</a><a class="toc-l3" href="#14-1-4-选择填补模型的变量">14.1.4 选择填补模型的变量</a><a class="toc-l3" href="#14-1-5-选择填补策略与模型">14.1.5 选择填补策略与模型</a><a class="toc-l3" href="#14-1-6-设置并记录伪随机数种子">14.1.6 设置并记录伪随机数种子</a><a class="toc-l3" href="#14-1-7-拟合填补模型-先做少量填补">14.1.7 拟合填补模型：先做少量填补</a><a class="toc-l3" href="#14-1-8-必要时迭代与修订">14.1.8 必要时迭代与修订</a><a class="toc-l3" href="#14-1-9-估计蒙特卡洛误差">14.1.9 估计蒙特卡洛误差</a><a class="toc-l3" href="#14-1-10-敏感性分析">14.1.10 敏感性分析</a><a class="toc-l2" href="#14-2-对多重填补的反对意见">14.2 对多重填补的反对意见</a><a class="toc-l2" href="#14-3-不完全数据分析的报告">14.3 不完全数据分析的报告</a><a class="toc-l2" href="#14-4-呈现不完全的基线数据">14.4 呈现不完全的基线数据</a><a class="toc-l2" href="#14-5-模型诊断">14.5 模型诊断</a><a class="toc-l2" href="#14-6-需要多少次填补">14.6 需要多少次填补？</a><a class="toc-l3" href="#交互演示-蒙特卡洛误差">交互演示：蒙特卡洛误差</a><a class="toc-l3" href="#14-6-1-用刀切法估计蒙特卡洛标准误">14.6.1 用刀切法估计蒙特卡洛标准误</a><a class="toc-l3" href="#交互演示-三条选-k-规则的对比">交互演示：三条选 K 规则的对比</a><a class="toc-l2" href="#14-7-面向每个实质模型-每个项目还是每个数据集">14.7 面向每个实质模型、每个项目还是每个数据集？</a><a class="toc-l2" href="#14-8-大型数据集">14.8 大型数据集</a><a class="toc-l3" href="#14-8-1-大型数据集与联合建模">14.8.1 大型数据集与联合建模</a><a class="toc-l3" href="#14-8-2-通过约束参数实现收缩">14.8.2 通过约束参数实现收缩</a><a class="toc-l3" href="#14-8-3-两种途径的比较">14.8.3 两种途径的比较</a><a class="toc-l2" href="#14-9-多重填补与记录连锁">14.9 多重填补与记录连锁</a><a class="toc-l2" href="#14-10-为-mi-分析设置随机数种子">14.10 为 MI 分析设置随机数种子</a><a class="toc-l2" href="#14-11-包含多重填补的模拟研究">14.11 包含多重填补的模拟研究</a><a class="toc-l3" href="#14-11-1-模拟研究中的种子陷阱">14.11.1 模拟研究中的种子陷阱</a><a class="toc-l3" href="#14-11-2-重复模拟全部数据还是只重复缺失机制">14.11.2 重复模拟全部数据还是只重复缺失机制？</a><a class="toc-l3" href="#14-11-3-模拟研究中应使用多少个填补">14.11.3 模拟研究中应使用多少个填补？</a><a class="toc-l3" href="#14-11-4-用多重填补模拟数据">14.11.4 用多重填补模拟数据</a><a class="toc-l2" href="#14-12-讨论">14.12 讨论</a><a class="toc-l2" href="#附录-c-r-与-stata-中的多重填补">附录 C　R 与 Stata 中的多重填补</a><a class="toc-l3" href="#c-1-用-r-做基本-mi">C.1 用 R 做基本 MI</a><a class="toc-l3" href="#c-2-用-stata-做基本-mi">C.2 用 Stata 做基本 MI</a><a class="toc-l3" href="#c-3-stata-的四种存储样式">C.3 Stata 的四种存储样式</a><a class="toc-l3" href="#c-4-r-与-stata-命令对照">C.4 R 与 Stata 命令对照</a><a class="toc-l2" href="#全书回顾-14-章的一条主线">全书回顾：14 章的一条主线</a><a class="toc-l2" href="#案例-一次完整的-mi-分析-教学构造">案例：一次完整的 MI 分析（教学构造）</a><a class="toc-l2" href="#r-复算">R 复算</a><a class="toc-l3" href="#结果解读">结果解读</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第三部分　多重填补的实践</div>
+      <h1>第 14 章　在实践中使用多重填补（含附录 C）</h1>
+      <p class="subtitle">一般工作流十步；对 MI 的常见反对与回应；含缺失数据的报告与基线表；模型诊断；填补次数与蒙特卡洛误差；大数据的联合建模与参数约束收缩；记录链接；随机数种子；含 MI 的模拟研究。教学补充：附录 C（R 与 Stata 概览）</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>按原书的 10 个步骤组织一次完整的 MI 分析：从缺失模式、机制判断、变量选择，到种子、诊断、蒙特卡洛误差与敏感性分析。</li>
+<li>用 UpSet 图或点阵图描述缺失模式，并解释「每个变量缺失 10%」为什么可能导致「完整记录只剩一半」。</li>
+<li>判断一个辅助变量是否值得放进填补模型（原书 14.1.4 的四条准则）。</li>
+<li>回应常见的 MI 反对意见：结果不唯一、MAR 可能错、结局/协变量不该填补、缺失比例太小/太大、Rubin 方差保守/宽松等。</li>
+<li>写出一份可复现的 MI 方法学报告，并说明「只写 mice 10 次」为什么不够。</li>
+<li>说明报告不完全基线数据时，「可用记录」「完整记录」「填补数据」三种汇总的差别。</li>
+<li>对每份填补数据分别做实质模型诊断，并知道参数型、p 值型、似然比型诊断量各自的合并方式。</li>
+<li>用 Bodner 线性规则、von Hippel 二次规则 (14.1)、以及基于 MCSE 的两步法选择 \(K\)，并解释三者的差别。</li>
+<li>说明「为每个实质模型 / 每个项目 / 每个数据集做 MI」三种策略的利弊。</li>
+<li>处理大型数据集的联合建模问题：病态协方差、ridge 收缩 (14.2)、约束参数、twofold MI。</li>
+<li>说明记录连锁中的先验信息填补 (PII)：匹配权重、先验 (14.3)、以及是否把先验并入填补。</li>
+<li>避免模拟研究中的种子陷阱，解释为什么不能固定完整数据来评估覆盖率，并为模拟研究选择 \(K\)。</li>
+<li>在 R（mice）与 Stata（mi）中完成基本 MI 分析，并读懂 Stata 的四种存储样式。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>第 1–2 讲</strong>：MAR、Rubin 规则、相对效率、FMI。14.6 的 \(K\) 选择与 14.11.3 的相对效率直接建立在这两讲上。</li>
+<li><strong>第 6 讲</strong>：SMC-FCS。14.7 的「一个足够包容的填补模型」与附录 C 的 mice 操作都涉及 FCS。</li>
+<li><strong>第 9 讲</strong>：多水平填补。14.8.2 的 twofold MI 与「轮换窗口」提案都以多水平模型为基础。</li>
+<li><strong>第 10 讲</strong>：MNAR 与敏感性分析。14.2 的多条反对意见与 14.7 的 δ 方法都要用到。</li>
+<li><strong>基础 R</strong>：数据框、<code>lm</code>、<code>glm</code>、<code>with</code>、<code>pool</code>。附录 C 假定你能读懂 <code>mice</code> 的基本输出。</li>
+</ul>
+<p><strong>说明</strong>：本讲是全书最后一讲，内容偏「操作与判断」，公式密度低于前面各讲；但每一条建议背后都有前 13 讲的方法论支撑。附录 C 并入本讲（原书印刷 394–397）。</p>
+<hr />
+<h2 id="14-1-一套一般方法-10-个步骤">14.1 一套一般方法：10 个步骤</h2>
+<p>原书 14.1 给出 10 个「总是或通常相关」的步骤。它们不是必须照搬的流程，而是一个<strong>基准</strong>：你可以偏离，但要知道自己偏离了什么、改做什么、为什么。</p>
+<p><strong>前提</strong>：数据已经收集完毕。原书提醒，在研究的更早阶段就应当采取减少缺失的措施（美国国家科学院 2010 年报告；Hussain et al., 2022）；本章讨论的是「数据已经这样了，怎么办」。这些步骤也与观察性研究的 tarmos 框架（Lee et al., 2021; Carpenter and Smuk, 2021）相关。</p>
+<p><strong>一个锚点</strong>：在随机化试验（以及越来越多的其他研究）中，分析在看结局之前就已预指定。原书建议：无论是否要求正式统计分析计划，都先写下「如果没有缺失数据，我会拟合什么实质模型」。MI 的价值在于<strong>让这个实质模型保持不变</strong>——填补只是把缺失数据补上，而不是改变科学问题。这能把「选择实质模型」的决策与「应对缺失」的决策分开。</p>
+<h3 id="14-1-1-考察缺失比例与模式">14.1.1 考察缺失比例与模式</h3>
+<p>先看哪些变量缺得最多，和研究团队讨论：有没有意外？有没有特别常见的模式？完整记录与不完全记录各多少？UpSet 图是原书推荐的可视化工具（Tierney et al., 2021; Tierney and Cook, 2018）。</p>
+<p><strong>教学补充：为什么完整记录比例会「断崖式」下降</strong>。如果 5 个变量各自独立地缺失 10%，完整记录的比例是 \(0.9^5\approx 0.59\)——只剩六成。若变量之间还有相关缺失（例如同一份问卷的题目一起缺失），比例会更低。原书图 14.1 的 UpSet 图就是用竖条展示每种缺失组合的频率；我们的图 14.1 用更简单的点阵重绘同一思想。</p>
+<h3 id="交互演示-缺失模式与完整记录">交互演示：缺失模式与完整记录</h3>
+<p><div class="viz" data-viz id="viz-14-pattern">
+  <div class="viz-head">
+    <p class="viz-title">图 14.1　缺失模式：完整记录的比例比你想的低</p>
+    <p class="viz-sub">原书图 14.1（UpSet 图）的简化重新绘制；数值为教学构造。30 个个体 × 5 个变量，橙色 = 缺失。拖动整体缺失程度，看每个变量的缺失率与完整记录比例。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v14-mrate">整体缺失程度倍数 <output id="v14-mrate-out">1.00</output></label>
+        <input type="range" id="v14-mrate" min="0" max="1.5" step="0.05" value="1">
+      </div>
+    </div>
+    <div id="v14-pattern-plot" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v14-pattern-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>观测到</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>缺失</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v14-pattern-plot");
+    if (!host || !window.MI) return;
+    var P = window.MI;
+    var mr = document.getElementById("v14-mrate");
+    var ol = document.getElementById("v14-mrate-out");
+    var read = document.getElementById("v14-pattern-readout");
+
+    var vars = ["年龄", "性别", "BMI", "吸烟", "血压"];
+    var baseP = [0.02, 0.0, 0.12, 0.22, 0.10];
+    var N = 30;
+    var seed = 90210;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var U = [];
+    for (var i = 0; i < N; i++) {
+      var row = [];
+      for (var j = 0; j < 5; j++) row.push(rnd());
+      U.push(row);
+    }
+
+    function draw() {
+      var f = +mr.value;
+      ol.textContent = f.toFixed(2);
+      var chart = new P.Chart(host, {
+        height: 340,
+        margin: { top: 18, right: 26, bottom: 50, left: 40 },
+        xDomain: [0.5, 5.5], yDomain: [0.5, N + 0.5],
+        xTickValues: [1, 2, 3, 4, 5], yTickValues: [],
+        xFormat: function (v) { return vars[v - 1]; },
+        yFormat: function (v) { return ""; },
+        xLabel: "变量", yLabel: ""
+      });
+      chart.setScales().axes();
+      var missPct = [0, 0, 0, 0, 0], complete = 0;
+      for (var i = 0; i < N; i++) {
+        var anyMiss = false;
+        for (var j = 0; j < 5; j++) {
+          var p = Math.min(0.95, baseP[j] * f);
+          var isMiss = U[i][j] < p;
+          if (isMiss) { missPct[j]++; anyMiss = true; }
+          chart.dots([[j + 1, i + 1]], {
+            color: isMiss ? "var(--series-2)" : "var(--series-1)",
+            r: isMiss ? 4.2 : 3.0
+          });
+        }
+        if (!anyMiss) complete++;
+      }
+      var parts = [];
+      for (var j = 0; j < 5; j++) {
+        parts.push(vars[j] + " " + Math.round(100 * missPct[j] / N) + "%");
+      }
+      read.innerHTML =
+        "缺失程度 = <b>" + f.toFixed(2) + "</b>：各变量缺失率 " + parts.join("，") +
+        "；<b>完整记录 " + complete + " / " + N + " = " + Math.round(100 * complete / N) + "%</b>。" +
+        "注意：每个变量缺得都不算多，但「一行里所有变量都在」的概率是各变量观测概率的乘积，" +
+        "所以完整记录比例下降得很快。若缺失还相互关联（同一问卷一起缺失），会下降得更快。" +
+        "这就是为什么必须先画缺失模式，而不能只看每个变量的缺失率。";
+    }
+    mr.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li>每个变量的缺失率都在 0–25% 之间，但完整记录比例可以低得多。</li>
+<li>缺失是<strong>按行</strong>发生的：一个个体只要缺一个变量，就从完整记录里消失。</li>
+<li>横轴是变量、纵轴是个体，橙色点的分布就是「缺失模式」；原书用 UpSet 图把同样的信息压成竖条。</li>
+</ol>
+<h3 id="14-1-2-考虑合理的缺失数据机制">14.1.2 考虑合理的缺失数据机制</h3>
+<p>这项任务很难，因为缺失机制<strong>无法被数据证实</strong>（缺失值本身看不到）。原书建议借助数据之外的信息：</p>
+<ul>
+<li>与「一线」数据收集人员讨论；</li>
+<li>在数据收集阶段记录缺失原因；</li>
+<li>区分「移居国外」「研究期间死亡」「因不良事件退出」——它们对应不同的机制。</li>
+</ul>
+<p>对机制的考量<strong>可能让你放弃 MI</strong>。例如，若结局的缺失完全由死亡造成，且死亡后的结局没有定义，那么「填补结局」本身就是错的（第 13 讲的主要分层正是为此）。这时应当改变估计目标，而不是硬填。</p>
+<h3 id="14-1-3-判断-mar-是否合理">14.1.3 判断 MAR 是否合理</h3>
+<p>MAR 是 MI 的默认假定，也是「不注入外部信息」时能挽回缺失信息的最一般机制。原书有一句很值得记住的提醒：<strong>MAR 假定对分析师几乎构成一种「利益冲突」</strong>——假定 MAR 会让任务变简单。所以更要认真检查：以观测数据为条件，MAR 是否可信？</p>
+<p>考虑变量之间的因果关系会有帮助，用图形模型（DAG）表达更好（Daniel et al., 2011; Moreno-Betancur et al., 2018; Hughes et al., 2019）。例如，若缺失依赖于一个未被测量的共同原因，MAR 不成立；若缺失只依赖于已测量的变量，MAR 至少是可信的。</p>
+<h3 id="14-1-4-选择填补模型的变量">14.1.4 选择填补模型的变量</h3>
+<p>填补模型应包含：</p>
+<ol>
+<li><strong>实质模型中的所有变量</strong>（填补协变量时包括结局）；</li>
+<li>所有识别出的辅助变量。</li>
+</ol>
+<p>原书给出四条辅助变量准则（14.1.4）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>辅助变量</th>
+  <th>与缺失机制的关系</th>
+  <th>与不完全变量的关系</th>
+  <th>是否纳入</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(a)</td>
+  <td>在不完全变量缺失时有时可观测</td>
+  <td>—</td>
+  <td>必须</td>
+  <td>否则不含缺失值信息</td>
+</tr>
+<tr>
+  <td>(b)</td>
+  <td>预测缺失</td>
+  <td>预测不完全变量</td>
+  <td>纳入</td>
+  <td>减小完整记录分析的偏倚</td>
+</tr>
+<tr>
+  <td>(c)</td>
+  <td>不预测缺失</td>
+  <td>高度相关</td>
+  <td>纳入</td>
+  <td>不影响偏倚，提高效率</td>
+</tr>
+<tr>
+  <td>(d)</td>
+  <td>预测缺失</td>
+  <td>不相关</td>
+  <td>可省略</td>
+  <td>不增加信息（但常事先不知道）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>准则 (a) 最容易被忽视</strong>：一个变量若只在「不完全变量也被观测」时才被观测，它对填补缺失值没有信息。检查缺失模式时要把这一点画出来（图 14.1 的行列结构就是在看这个）。</p>
+<p><strong>准则 (d) 的反直觉之处</strong>：把「只预测缺失、与不完全变量无关」的变量放进填补模型，不会改变填补值的分布（在期望上），所以省略它不会引入偏倚。原书用「不会改变抽取填补值的分布」来解释。</p>
+<h3 id="14-1-5-选择填补策略与模型">14.1.5 选择填补策略与模型</h3>
+<p>一般策略：联合模型（JM）或完全条件设定（FCS）。具体模型要反映：</p>
+<ul>
+<li>变量类型（连续、二元、无序/有序分类、计数、生存）；</li>
+<li>交互作用与非线性；</li>
+<li>多水平/层次结构（第 9 讲）；</li>
+<li>与实质模型的相容性（SMC，第 6 讲）。</li>
+</ul>
+<h3 id="14-1-6-设置并记录伪随机数种子">14.1.6 设置并记录伪随机数种子</h3>
+<p>MI 本质上是模拟，必须设种子。要精确复现，至少需要：</p>
+<ul>
+<li>相同的种子；</li>
+<li>相同的数据排序；</li>
+<li>相同的变量顺序；</li>
+<li>相同的随机数生成方法与流（Stata 的某些方法有 32,000 条流）；</li>
+<li>相同的软件版本与操作系统。</li>
+</ul>
+<p>原书原话：<strong>不允许设置种子的 MI 实现，质量可存疑</strong>。</p>
+<h3 id="14-1-7-拟合填补模型-先做少量填补">14.1.7 拟合填补模型：先做少量填补</h3>
+<p>先做 3 份填补，检查：</p>
+<ul>
+<li>填补值是否合理（分布、范围、与观测值的关系）；</li>
+<li>实质模型能否拟合；</li>
+<li>联合模型的收敛诊断；</li>
+<li>实质模型诊断应在合并后做还是逐份做（见 14.5）。</li>
+</ul>
+<p><strong>FMI 可以用来发现问题</strong>：原书见过「约 10% 缺失，但 FMI 接近 1」的例子——这通常意味着填补模型有严重问题（例如某个变量几乎完全由另一个变量决定，或模型设定错误）。</p>
+<h3 id="14-1-8-必要时迭代与修订">14.1.8 必要时迭代与修订</h3>
+<p>常见问题：</p>
+<ul>
+<li>漏了重要变量或结构；</li>
+<li>分类变量填补中的<strong>分离</strong>（perfect prediction）：观测数据能完美预测缺失值，导致后验抽样困难。处理：改变模型特征，或按 White et al. (2010) 扩充观测数据（第 4 讲 §4.6）。</li>
+</ul>
+<h3 id="14-1-9-估计蒙特卡洛误差">14.1.9 估计蒙特卡洛误差</h3>
+<p>MI 的模拟误差可以用 \(\sqrt{\hat B/K}\) 估计（标量参数）；其他统计量可用刀切法（White et al., 2011; Efron, 1992）。若关键统计量的 MCSE 太大，就增加 \(K\) 并重新估计。14.6 节专门讲 \(K\) 的选择。</p>
+<h3 id="14-1-10-敏感性分析">14.1.10 敏感性分析</h3>
+<p>除非缺失机制已知，或结论无可辩驳，都应当做敏感性分析（第 10 讲）。要点：<strong>保持估计目标不变</strong>，只改变缺失假定。若主分析用了某个 MNAR 假定，也要报告 MAR 与其他合理 MNAR 假定下的结果。MI 是敏感性分析特别灵活的工具。</p>
+<p><strong>教学补充：10 步的「最小可行版」</strong>。如果时间/篇幅有限，至少要做：① 画缺失模式；② 写清 MAR 论证；③ 填补模型含实质模型全部变量 + 结局；④ 设种子；⑤ 报告 \(K\)、FMI、MCSE；⑥ 做一次敏感性分析。其余步骤可以按项目复杂度增减。</p>
+<hr />
+<h2 id="14-2-对多重填补的反对意见">14.2 对多重填补的反对意见</h2>
+<p>原书 14.2 列出工作中遇到的反对意见，并逐条回应。有些有根据，有些没有，多数要看情境。下面按「反对意见 → 回应」组织；带「教学补充」的是我们对论证的展开。</p>
+<p><strong>反对 1：「MI 会给出好几个不同的结果，所以不能用。」</strong></p>
+<p>通常源于两种误解。第一种是以为 MI 返回 \(K\) 组结果、不知道 Rubin 合并规则——这容易纠正。第二种是反对「模拟」本身。回应：研究者有责任用足够大的 \(K\) 把蒙特卡洛误差压到不影响推断，并证明换种子后结果不会实质改变。</p>
+<p><strong>反对 2：「MI 假定 MAR，而 MAR 可能是错的。」</strong></p>
+<p>确实。默认实现要求 MAR（还有本书反复强调的其他条件）。但 MI 可以加入敏感性参数来反映对 MAR 的偏离（第 10 讲）。而且，「缺失机制假定可能错」是对<strong>任何</strong>不完整数据分析都成立的批评，不是 MI 独有的。恰当的回应是问：「与什么相比？」没有缺失数据这个选项并不存在。</p>
+<p><strong>反对 3：「结局变量不应被填补。」</strong></p>
+<p>有时确实无谓。但如果填补模型设定正确，最坏的结果只是引入一点（通常可忽略的）蒙特卡洛误差。von Hippel (2007) 建议在拟合实质模型前删掉被填补的结局，以避免这点 MCSE。原书认为多数应用不值得这么做；而且，当填补模型包含实质模型之外的信息（辅助变量、敏感性参数、非线性结构）时，<strong>保留</strong>被填补的结局更可取（Sullivan et al., 2015）——删掉会把那些信息也丢掉。</p>
+<p><strong>反对 4：「协变量不应被填补。」</strong></p>
+<p>MI 在协变量缺失时尤其有吸引力（第 3–6 讲）。但要区分情形（第 1 讲 §1.6.2）：</p>
+<ul>
+<li>若完整记录的概率只取决于协变量取值，完整记录分析有效；</li>
+<li>若取决于<strong>本身有缺失</strong>的协变量，数据是 MNAR，严格说 MI 有偏——但精密度增益可能让 MSE 更小；</li>
+<li>若完整记录概率同时取决于结局与协变量，完整记录分析有偏，MI 的优势最明显；</li>
+<li>一个微妙情形：缺失只在其他协变量被观测时才依赖它们——此时 MAR 的 MI 有效，完整记录也无偏。</li>
+</ul>
+<p>原书还回应了一个「逆因果」的直觉：结局通常在协变量之后测量，所以「协变量相对于结局 MAR」似乎要求因果倒流。原书说：<strong>关联不是因果</strong>；最常见的解释是存在一个未测量的共同原因，同时影响缺失与结局。</p>
+<p><strong>反对 5：「MI 需要对不完全协变量建模型。」</strong></p>
+<p>这是事实，但不是缺点。完整数据分析的回归不需要协变量模型，因为协变量被观测到。缺失协变量时，所有方法都需要缺失机制假定；似然方法（含 MI、贝叶斯）还需要协变量分布模型。MI 的吸引力正在于：它能把每个个体的<strong>全部</strong>观测数据带回实质模型，并把辅助变量信息纳入。非标准情形可用本书前面的 SMC 等方法避免关键误设。Little et al. (2022) 有一篇通俗的 MI vs 完整记录 vs IPW 的讨论。</p>
+<p><strong>反对 6：「只有当完整记录分析效能低时才该用 MI。」</strong></p>
+<p>原书不同意。正确顺序是：先考虑缺失假定 → 选在该假定下有效的方法 → 做敏感性分析。当 MI 与完整记录都有效时，MI 通常更有力，且能利用辅助变量。</p>
+<p><strong>反对 7：「MI 用模拟，不同人结果不同。」</strong></p>
+<p>对，但奇怪。自助法和 MCMC 也用模拟。模拟误差可以量化为 MCSE，并通过增大 \(K\) 控制（14.6）。</p>
+<p><strong>反对 8：「只有 MAR 时才能用 MI。」</strong></p>
+<p>默认软件假定 MAR；第 10 讲说明 MNAR 下如何用 MI。MNAR 需要观测数据之外的信息，因此要更谨慎。</p>
+<p><strong>反对 9：「MNAR 下 MI 不合适，因为敏感性参数不是数据支持的，纯属编造。」</strong></p>
+<p>原书有一个漂亮的反驳：假设只有一个定量变量，MNAR 填补 = MAR 填补 + 固定 δ。δ 确实不是观测数据支持的。但 <strong>MAR 相当于 δ = 0</strong>——δ=0 和其他 δ 一样是「编造」的。问题的实质是：缺失机制未知，你愿不愿意在一组（最好是一个范围）假定下继续。δ 可以由数据外的知识提供依据：数据收集人员、外部数据（Pham et al., 2018）、结构化专家意见（Mason et al., 2017）。</p>
+<p><strong>反对 10：「Rubin 方差公式可能太保守或太宽松。」</strong></p>
+<p>第 2 讲 §2.8.3 详细讨论过。原书判断：只要正确应用本书的方法，这不太可能构成实质问题。若仍有顾虑，可考虑自助法（Bartlett and Hughes, 2020）。</p>
+<p><strong>反对 11：「MI 只适合缺失比例很小/很大的情形。」</strong></p>
+<p>原书拆成两半：</p>
+<ul>
+<li>「缺失比例大到多少就不该用 MI？」没有简单答案。关键不是比例，而是<strong>与问题相关的信息损失</strong>。过马路的例子：来车尾灯状况全部缺失，但不损失任何信息；罕见病发病率：几个疾病分类缺失就可能影响很大。此外，缺失信息量取决于缺失机制假定。</li>
+<li>「缺失比例太小，用 MI 没意义。」多数情况下完整记录与 MI 的结果确实接近，但不实际比较就无法确信；而且存在（少见）情形：很小比例的缺失也能让完整记录严重偏倚，而 MI 无偏。</li>
+</ul>
+<p><strong>原书的一个自省</strong>：MI 在医学研究里有时成了「自身成功的牺牲品」——在没必要甚至不合适时被合作者/审稿人强求。一个例子：随机化试验只有结局缺失，却把「对结局做 MI」说成「维护 ITT」。原书指出，MI 确实尊重「分析所有随机化个体」，但当只有结局缺失时，MI 与对所有观测数据做相应设定的似然分析在以下条件下会一致（蒙特卡洛误差除外）：</p>
+<ol>
+<li>似然分析完全有效；</li>
+<li>MI 假定 MAR；</li>
+<li>实质模型的参数由似然分析直接估计，或是其参数的函数。</li>
+</ol>
+<p><strong>教学补充：什么时候可以不用 MI</strong>。若满足以下全部条件，完整记录分析可能已足够：缺失只发生在结局、缺失概率不依赖结局（MAR 且可忽略）、完整记录比例高、辅助变量很少。反之，若缺失发生在关键协变量、缺失概率依赖结局、或需要利用辅助变量，MI 的价值更大。这个判断要在看数据前尽量写下。</p>
+<hr />
+<h2 id="14-3-不完全数据分析的报告">14.3 不完全数据分析的报告</h2>
+<p>原书对常见写法有一句很直接的批评：<strong>「缺失数据用 MICE 法多重填补了 10 次」</strong>——如果没有补充材料里的细节，这句话不构成可复现的方法学描述。原因有两点：</p>
+<ol>
+<li>缺失数据的处理方式直接影响偏倚；</li>
+<li>结果部分取决于<strong>不可检验的假定</strong>，读者需要知道这些假定是什么，才能批判性评价整个分析。</li>
+</ol>
+<p>Carroll et al. (2020) 综述了缺失协变量的处理，发现 148 篇文章中有 106 篇通过「入选资格」标准把不完全数据的人直接排除出研究。这样一来，文中报告的「总样本量」是筛完之后的数量，读者根本无法判断缺失的真实规模。原书引 Çay et al. (2021) 的讽刺：这种做法等于告诉读者「所有有缺失数据的患者都已被剔除，现在不存在缺失数据问题了」。</p>
+<p><strong>报告的目标</strong>（原书表述）：读者应当能在主报告与补充材料中找到足够细节，<strong>给定数据就能复现分析</strong>。具体建议见 Sterne et al. (2009)；一种自然的组织方式是<strong>按 14.1 的每个子标题报告所作决定及理据</strong>。</p>
+<p><strong>教学补充：一份可复现的 MI 方法段应包含</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>示例写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺失规模与模式</td>
+  <td>各变量缺失比例、完整记录比例、UpSet/点阵图</td>
+</tr>
+<tr>
+  <td>机制假定与论证</td>
+  <td>「假定 MAR；缺失概率依赖于已观测的 X 与结局，依据是……」</td>
+</tr>
+<tr>
+  <td>填补模型</td>
+  <td>变量清单（含实质模型变量与辅助变量）、变量类型对应的模型、是否含交互/非线性</td>
+</tr>
+<tr>
+  <td>软件与版本</td>
+  <td>R 4.6.0，mice 3.19.0；或 Stata 17 <code>mi</code></td>
+</tr>
+<tr>
+  <td>种子与可复现设置</td>
+  <td><code>seed = 2026</code>；数据排序、变量顺序</td>
+</tr>
+<tr>
+  <td>填补数目与理由</td>
+  <td>\(K=20\)；FMI 最大 0.48；MCSE 目标</td>
+</tr>
+<tr>
+  <td>合并方法</td>
+  <td>Rubin 规则；自由度（Barnard–Rubin / 大样本）</td>
+</tr>
+<tr>
+  <td>诊断</td>
+  <td>逐份实质模型诊断、收敛、填补值检查</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>替代机制、δ 范围、加权方法</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="14-4-呈现不完全的基线数据">14.4 呈现不完全的基线数据</h2>
+<p>大多数分析报告以数据汇总开头，让读者了解数据集构成，为后续分析提供背景。基线表（「表 1」）在病因学与预后研究中尤其常见。</p>
+<p>原书的顺序建议：<strong>先说缺失的比例与模式，再描述观测数据</strong>。如果一项肿瘤研究包含多个肿瘤测量值，它们可能总是同时缺失；UpSet 图能把这种「同一模式」直接显示出来（14.1.1 的图 14.1）。</p>
+<p><strong>试验中的特殊问题</strong>：当结局有缺失时，「表 1」是呈现<strong>全部随机化个体</strong>的基线，还是只呈现<strong>结局被观测到者</strong>的基线？</p>
+<ul>
+<li>两种都可能提供信息；</li>
+<li>完全可能「全部随机化者」看起来组间平衡，而「结局观测者」看起来不平衡；</li>
+<li>这种不平衡说明数据不是 MCAR，但可能与「结局随机缺失且缺失依赖于随机化组 × 协变量 × 中间结局的交互」相容；</li>
+<li>预测结局缺失的变量应当放进实质模型和/或填补模型。</li>
+</ul>
+<p><strong>三种汇总口径</strong>（原书 14.4 的核心区分）：</p>
+<ol>
+<li><strong>可用记录</strong>（available records）：每个变量各自所有可得的观测值；</li>
+<li><strong>完整记录</strong>（complete records）：所有变量都观测到的那些行；</li>
+<li><strong>填补数据</strong>（imputed data）：观测值 + 填补值。</li>
+</ol>
+<p>原书的立场是：<strong>按变量汇总可用记录总是合适的</strong>，因为它如实描述了被观测到的部分。在此基础上，同时汇总「观测 vs 填补」也合适，特别是当 (i) 两者有实质差异，或 (ii) 主分析使用 MI 时。</p>
+<p><strong>教学补充：不要只报「完整记录」的表 1</strong>。只报完整记录会把「谁被排除」藏起来，读者无法判断缺失是否与基线特征相关。最小做法：一列「全部随机化/全部入组」，一列「结局观测到/完整记录」，让差异自己说话。</p>
+<hr />
+<h2 id="14-5-模型诊断">14.5 模型诊断</h2>
+<p>完整数据分析在拟合实质模型后要做诊断：残差、影响点、函数形式、比例风险假定等。MI 给诊断带来额外挑战（Marshall et al., 2009; Vergouwe et al., 2010; White et al., 2011; Wood et al., 2015）。</p>
+<p><strong>原书建议</strong>：诊断量 \(\hat Q_k\) <strong>对每份填补数据分别计算</strong>（或者说，对拟合于每份填补数据的实质模型分别计算），然后像完整数据情形一样检查、调查极端值。发表篇幅通常不允许详细叙述，但至少应说明做过诊断检查。</p>
+<p><strong>跨填补汇总时的三种情况</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>诊断量形式</th>
+  <th>合并方式</th>
+  <th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>(a) 参数估计（如 Cox 模型检验非比例风险的时间交互项）</td>
+  <td>常规 Rubin 规则</td>
+  <td>非正态估计量先变换（相关系数用 Fisher z）</td>
+</tr>
+<tr>
+  <td>(b) p 值</td>
+  <td>p 值合并规则（第 2 讲 p.73）或 p 值的 logistic 变换 + Rubin 规则</td>
+  <td>哪种最好尚不清楚</td>
+</tr>
+<tr>
+  <td>(c) 似然比检验统计量</td>
+  <td>针对 LRT 的 Rubin 规则（§2.5.4）</td>
+  <td>推断性质较弱</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书明确：p 值与 LRT 版本的 Rubin 规则，其推断性质<strong>不如参数估计版本</strong>，尤其可能缺乏效能。所以<strong>能选 (a) 就选 (a)</strong>。</p>
+<p>不过，「跨填补合并后的诊断检验不显著」+「检查 \(\hat Q_k\) 取极端值的个别填补数据集」两者结合，仍能提供有用的 reassurance：没有发现假定的重大违背。</p>
+<p><strong>教学补充：诊断要「逐份看」，不要只「合并看」</strong>。合并后的 p 值可能掩盖某一两份填补数据的严重问题；反过来，某一份的极端残差也可能只是该次抽样的正常波动。实践顺序：先逐份画诊断图 → 标记极端值 → 再合并参数型诊断量 → 最后在报告中一句话说明。</p>
+<hr />
+<h2 id="14-6-需要多少次填补">14.6 需要多少次填补？</h2>
+<p><strong>第一个要点</strong>：少量填补给出的推断<strong>在统计上是有效的</strong>，但可能<strong>效率低</strong>。在相容 MI 下，\(K=5\) 与 \(K=500\) 的置信区间都有正确的频率学派覆盖率，但前者的区间平均更宽。计算能力受限的年代，这是 MI 的关键优势；分析超大数据集时，今天仍然有用。</p>
+<p>区间宽度的差异来自<strong>模拟误差</strong>，即蒙特卡洛误差（Monte Carlo error, MCSE）。\(K\) 增大，MCSE 减小。</p>
+<p><strong>原书图 14.2 的例子</strong>：用 Stata <code>mi</code> 帮助文件的虚构「心脏病发作数据」，按帮助文件中的填补模型与实质模型，用两个不同种子各生成 \(K=10\) 次填补。图中画出「高焦油吸烟 → 心脏病发作」的比值比与 95% 置信区间随 \(K=3,4,\dots,10\) 的变动：每加一次填补，统计量会上下移动，但 \(K\) 越大移动越弱；到 10 次时，两组填补之间仍有可见差异。</p>
+<p>我们的图 14.2 重绘同一思想：固定一份观测数据，用两个种子各跑一条「累计平均」路径，看它们如何随 \(K\) 收敛。</p>
+<h3 id="交互演示-蒙特卡洛误差">交互演示：蒙特卡洛误差</h3>
+<p><div class="viz" data-viz id="viz-14-mcse">
+  <div class="viz-head">
+    <p class="viz-title">图 14.2　蒙特卡洛误差：两个种子的路径</p>
+    <p class="viz-sub">原书图 14.2 的重新绘制；数值为教学构造（n = 200、30% MCAR 的均值估计）。实线为种子 A、虚线为种子 B 的累计估计；竖直虚线为真值 5。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v14-k">填补次数 K <output id="v14-k-out">20</output></label>
+        <input type="range" id="v14-k" min="3" max="40" step="1" value="20">
+      </div>
+    </div>
+    <div id="v14-mcse-plot" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v14-mcse-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>种子 A</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>种子 B</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>真值</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v14-mcse-plot");
+    if (!host || !window.MI) return;
+    var P = window.MI;
+    var ks = document.getElementById("v14-k");
+    var out = document.getElementById("v14-k-out");
+    var read = document.getElementById("v14-mcse-readout");
+
+    // 教学构造：固定观测数据（n = 200，30% 缺失），参数后验抽样
+    var ybar = 5.0, s = 1.0, nobs = 140, nmiss = 60;
+    function makeNorm(seed) {
+      var st = seed >>> 0;
+      return function () {
+        st = (st + 0x6D2B79F5) >>> 0;
+        var t = st;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function path(seed) {
+      var rnd = makeNorm(seed);
+      function norm() {
+        var u = 0, v = 0;
+        while (u === 0) u = rnd();
+        while (v === 0) v = rnd();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      }
+      var outP = [0], run = 0;
+      for (var k = 1; k <= 40; k++) {
+        // 逆卡方抽样：s2k = s2 * (nobs-1)/chi2(nobs-1)，用 Wilson-Hilferty 近似
+        var z = norm();
+        var chi = (nobs - 1) * Math.pow(Math.max(0.001, 1 - 2 / (9 * (nobs - 1)) + z * Math.sqrt(2 / (9 * (nobs - 1)))), 3);
+        var s2k = s * s * (nobs - 1) / chi;
+        var muk = ybar + norm() * Math.sqrt(s2k / nobs);
+        // 缺失部分的 nmiss 个抽样值：均值为 muk，方差为 nmiss*s2k
+        var full = (nobs * ybar + nmiss * muk + norm() * Math.sqrt(nmiss * s2k)) / 200;
+        run += full;
+        outP.push(run / k);
+      }
+      return outP;
+    }
+    var pA = path(101), pB = path(202);
+
+    function draw() {
+      var K = +ks.value;
+      out.textContent = K;
+      var chart = new P.Chart(host, {
+        height: 330,
+        margin: { top: 18, right: 30, bottom: 52, left: 64 },
+        xDomain: [1, 40], yDomain: [4.94, 5.02],
+        xTickValues: [1, 5, 10, 20, 30, 40],
+        yTickValues: [4.94, 4.96, 4.98, 5.00, 5.02],
+        xFormat: function (v) { return String(v); },
+        yFormat: function (v) { return v.toFixed(2); },
+        xLabel: "填补次数 K", yLabel: "均值估计"
+      });
+      chart.setScales().axes();
+      chart.hline(5.0, { color: "var(--ink-3)", dash: "4 4", width: 1.2 });
+      var lineA = [], lineB = [];
+      for (var k = 1; k <= 40; k++) {
+        lineA.push([k, pA[k]]);
+        lineB.push([k, pB[k]]);
+      }
+      chart.line(lineA, { color: "var(--series-1)", width: 2.2 });
+      chart.line(lineB, { color: "var(--series-2)", width: 2.2, dash: "6 4" });
+      chart.vline(K, { color: "var(--line-strong)", dash: "3 4", width: 1 });
+      chart.dots([[K, pA[K]]], { color: "var(--series-1)", r: 5.5 });
+      chart.dots([[K, pB[K]]], { color: "var(--series-2)", r: 5.5 });
+      var diff = Math.abs(pA[K] - pB[K]);
+      read.innerHTML =
+        "当前 K = <b>" + K + "</b>：种子 A 估计 <b>" + pA[K].toFixed(4) +
+        "</b>，种子 B 估计 <b>" + pB[K].toFixed(4) + "</b>，两者相差 <b>" +
+        diff.toFixed(4) + "</b>。" +
+        "K 增大时，两条路径围绕真值 5 振荡并逐渐靠近；但收敛速度只有 1/√K，" +
+        "所以从 K = 10 加到 40（4 倍）只能把典型差异减半。" +
+        "这就是为什么「换一个种子，结果会不会变」要靠 MCSE 来回答，而不是靠肉眼看着差不多。";
+    }
+    ks.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li>两条路径都不是单调收敛的：它们围绕极限值上下摆动，这就是蒙特卡洛误差。</li>
+<li>摆动幅度大致按 \(1/\sqrt{K}\) 缩小：\(K\) 从 10 到 40，典型差异约减半，而不是降到 1/4。</li>
+<li>「两个分析师用不同种子得到不同结果」不是 MI 的缺陷，而是模拟方法的本性；可复现性靠记录种子，可靠性靠足够的 \(K\)。</li>
+</ol>
+<p><strong>选择 \(K\) 的目标</strong>（原书）：需要足够的填补次数，使得<strong>另一位分析师用不同种子重复分析时，结果差异足够小</strong>。什么算「足够小」取决于情境：药企分析临床试验，若治疗效应的 p 值恰在 0.05 附近，会希望它几乎没有模拟噪声；分析超大的电子健康记录数据库时，估计本身的不确定性很小，这就不太要紧。</p>
+<p><strong>用 MCSE 指导选择</strong>：对统计量 \(\hat S\)（参数、标准误或 p 值），若有 MCSE 估计 \(\hat\sigma_{MC,\hat S}\)，且该估计相合，则重复 MI 分析并计算 \(\hat S\pm 1.96\,\hat\sigma_{MC,\hat S}\)，会在 95% 的情形下覆盖 \(K\to\infty\) 的极限值。例如，若想让估计值在小数点后 1 位可复现，需要至少 \(-1.96\hat\sigma_{MC,\hat S}&lt;0.5\)，即 \(\hat\sigma_{MC,\hat S}&lt;0.026\)（原文此处以 \(\hat\sigma_{MC,q}\) 表示点估计的 MCSE）。</p>
+<p><strong>Bodner 线性规则</strong>（Bodner, 2008; White et al., 2011）：</p>
+<div class="formula">\[
+K \ge \text{不完全记录的百分比}.
+\]</div>
+<p>理据：对给定统计量，不完全记录百分比通常是 FMI \(\gamma\in(0,1)\) 的保守估计；若 \(\gamma/K\le 0.01\)，各统计量的 MCSE 就「足够低」。\(\gamma\) 随统计量变化，应用时应取<strong>感兴趣统计量中最大的 \(\gamma\)</strong>。</p>
+<p><strong>von Hippel 的批评与二次规则</strong>：von Hippel (2020) 指出，对<strong>标准误</strong>而言，所需的 \(K\) 是 \(\gamma\) 的<strong>二次函数</strong>，不是线性。为控制标准误的 MCSE，有</p>
+<div class="formula">\[
+K = 1 + \tfrac12\left(\frac{\hat\gamma\; E[\widehat{\mathrm{SE}}]}{\sqrt{\mathrm{Var}[\widehat{\mathrm{SE}}]}}\right)^2. \tag{14.1}
+\]</div>
+<p>（原书式 (14.1)。）因为 \(\hat\gamma\)、\(E[\widehat{\mathrm{SE}}]\)、\(\mathrm{Var}[\widehat{\mathrm{SE}}]\) 都要估计，von Hippel 提出<strong>两步策略</strong>：</p>
+<ol>
+<li>先抽少量初始填补，估计这三个量；</li>
+<li>代入 (14.1)，确定所需的总填补数。</li>
+</ol>
+<p>\(\gamma\) 本身估计得不准：低估会低估所需 \(K\)，高估会多做无用功。因此原书建议可把 \(\hat\gamma\) 的 <strong>95% 置信上限</strong>代入，作为保守做法。</p>
+<h3 id="14-6-1-用刀切法估计蒙特卡洛标准误">14.6.1 用刀切法估计蒙特卡洛标准误</h3>
+<p>原书认为，选择 \(K\) 的<strong>正确目标</strong>是让关键统计量的 MCSE 足够小，从而使发表结果在报告的小数位数上准确。Bodner 规则的吸引力是一阶段、偏保守；但既然它对标准误不正确，原书提出如下<strong>两阶段算法</strong>：</p>
+<ol>
+<li>确定核心统计量 \(S\)（点估计、p 值、置信区间上下限等）；</li>
+<li>先做少量初始填补，如 \(K_{\text{init}}=10\)，拟合实质模型，用<strong>刀切法</strong>（jack-knife）估计 \(\widehat{\mathrm{MCSE}}_{K_{\text{init}}}(\hat S)\)；</li>
+<li>若该 MCSE 大于目标值，利用 \(\mathrm{MCSE}(\hat S)\) 局部近似正比于 \(K^{-1/2}\) 的性质，估计所需总数：</li>
+</ol>
+<div class="formula">\[
+   K_{\text{total}} = K_{\text{init}}\left(\frac{\widehat{\mathrm{MCSE}}_{K_{\text{init}}}(\hat S)}
+   {\mathrm{MCSE}_{\text{target}}}\right)^2,
+   \qquad
+   K_{\text{req}} = K_{\text{total}} - K_{\text{init}};
+   \]</div>
+<ol start="4">
+<li>再补做 \(K_{\text{req}}\) 次填补，用全部 \(K_{\text{init}}+K_{\text{req}}\) 份重新估计 MCSE；</li>
+<li>必要时重复 3–4，直到达到目标。</li>
+</ol>
+<p>原书明确提醒：<strong>这个提议尚未与前两个提议做过全面比较</strong>；本章最后一题（练习 14.10）就是用来探索这一点的。</p>
+<h3 id="交互演示-三条选-k-规则的对比">交互演示：三条选 K 规则的对比</h3>
+<p><div class="viz" data-viz id="viz-14-krules">
+  <div class="viz-head">
+    <p class="viz-title">图 14.3　线性规则与二次规则给出的 K</p>
+    <p class="viz-sub">教学构造（依原书 14.6 的公式绘制）。绿线：Bodner 线性规则 K = 100γ；橙线：von Hippel 二次规则 K = (γ/τ)²。纵轴截断在 800。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v14-gamma">信息缺失比例 γ <output id="v14-gamma-out">0.50</output></label>
+        <input type="range" id="v14-gamma" min="0.05" max="0.95" step="0.01" value="0.5">
+      </div>
+      <div class="ctl">
+        <label for="v14-tau">MCSE 目标 τ（占 SE 的比例） <output id="v14-tau-out">0.025</output></label>
+        <input type="range" id="v14-tau" min="0.01" max="0.08" step="0.005" value="0.025">
+      </div>
+    </div>
+    <div id="v14-krules-plot" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v14-krules-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>线性 K = 100γ</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>二次 K = (γ/τ)²</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v14-krules-plot");
+    if (!host || !window.MI) return;
+    var P = window.MI;
+    var gs = document.getElementById("v14-gamma");
+    var ts = document.getElementById("v14-tau");
+    var go = document.getElementById("v14-gamma-out");
+    var to = document.getElementById("v14-tau-out");
+    var read = document.getElementById("v14-krules-readout");
+
+    function draw() {
+      var g = +gs.value, tau = +ts.value;
+      go.textContent = g.toFixed(2);
+      to.textContent = tau.toFixed(3);
+      var chart = new P.Chart(host, {
+        height: 340,
+        margin: { top: 18, right: 30, bottom: 54, left: 82 },
+        xDomain: [0, 1], yDomain: [0, 800],
+        xTickValues: [0, 0.25, 0.5, 0.75, 1],
+        yTickValues: [0, 200, 400, 600, 800],
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return String(v); },
+        xLabel: "信息缺失比例 γ", yLabel: "K"
+      });
+      chart.setScales().axes();
+      var lin = [], quad = [];
+      for (var i = 0; i <= 100; i++) {
+        var x = i / 100;
+        lin.push([x, 100 * x]);
+        var yq = Math.pow(x / tau, 2);
+        if (yq <= 800) quad.push([x, yq]);
+      }
+      chart.line(lin, { color: "var(--series-3)", width: 2.2 });
+      chart.line(quad, { color: "var(--series-4)", width: 2.2 });
+      var kq = Math.pow(g / tau, 2);
+      chart.vline(g, { color: "var(--line-strong)", dash: "3 4", width: 1 });
+      chart.dots([[g, 100 * g]], { color: "var(--series-3)", r: 5.5 });
+      if (kq <= 800) chart.dots([[g, kq]], { color: "var(--series-4)", r: 5.5 });
+      var re = 1 / (1 + g / kq);
+      read.innerHTML =
+        "γ = <b>" + g.toFixed(2) + "</b>，τ = <b>" + tau.toFixed(3) + "</b>：线性规则要求 <b>K ≥ " +
+        Math.ceil(100 * g) + "</b>；二次规则要求 <b>K ≈ " + Math.ceil(kq) +
+        "</b>，对应相对效率 RE = 1/(1+γ/K) = <b>" + re.toFixed(3) + "</b>。" +
+        (kq > 800 ? "（二次规则的点超出纵轴范围，说明在这个 τ 下仅靠增加 K 已不现实。）" : "") +
+        "两条线的差距随 γ 增大、τ 减小而迅速拉大：线性规则对点估计尚可，对标准误则明显不足。";
+    }
+    gs.addEventListener("input", draw);
+    ts.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>这张图要看三件事</strong>：</p>
+<ol>
+<li>线性规则与 \(\gamma\) 成正比，二次规则与 \(\gamma^2/\tau^2\) 成正比；后者在 \(\gamma\) 大、\(\tau\) 小时爆炸式增长。</li>
+<li>「Bodner 规则足够」只在点估计的意义上近似成立；要控制<strong>标准误</strong>的 MCSE，必须用二次规则或 14.6.1 的两步法。</li>
+<li>报告 \(K\) 时要同时报告依据：\(\gamma\)（或 FMI）、目标 MCSE、最终 \(K\)。只写「\(K=10\)」等于没写为什么。</li>
+</ol>
+<hr />
+<h2 id="14-7-面向每个实质模型-每个项目还是每个数据集">14.7 面向每个实质模型、每个项目还是每个数据集？</h2>
+<p>本书通常讨论<strong>一个</strong>实质模型，但多数项目/数据集有多个模型。三种策略：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>做法</th>
+  <th>优点</th>
+  <th>代价/风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1. 每个实质模型分别 MI</td>
+  <td>每个模型配自己的填补模型</td>
+  <td>每个问题都得到最贴合的答案；每个模型都能选足够的 \(K\)</td>
+  <td>工作量大；描述性表格要事先决定用哪个填补模型，否则不同模型给出略有差别的汇总，读者会困惑</td>
+</tr>
+<tr>
+  <td>2. 每个项目（如一篇论文）做一次 MI</td>
+  <td>一个足够包容的填补模型支持所有计划分析</td>
+  <td>避免重复填补与额外蒙特卡洛误差</td>
+  <td>必须确保填补模型能支持所有分析：不同结局、不同协变量、不同线性预测子</td>
+</tr>
+<tr>
+  <td>3. 每个数据集做一次 MI（Rubin 的 imputer/analyst 模式）</td>
+  <td>由「填补者」生成并发布填补数据，多位「分析师」各自分析</td>
+  <td>适合调查数据、模型种类少的简单数据集</td>
+  <td>对复杂数据/模型，填补者无法预判所有分析，负担不可承受</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>策略 2 的关键技术</strong>：在 SMC 语境下，Bartlett et al. (2015b) 建议用一个<strong>丰富（灵活）的结局模型</strong>做相容填补；随后可以对同一组填补数据拟合一系列<strong>相互嵌套</strong>的实质模型。这样既避免为每个模型重新填补，又保持相容性。</p>
+<p><strong>敏感性分析怎么办</strong>：若希望做敏感性分析而不重新填补，第 10.6 节的<strong>加权方法</strong>是自然选择。连续数据的模式混合 δ 方法（第 10.3 节）不需要重新填补；<strong>分类数据的 δ 方法需要重新填补</strong>（§10.3.1）。所以「一次填补支持所有分析」并不总能覆盖敏感性分析。</p>
+<p><strong>策略 3 的现实提醒</strong>：使用外部提供的填补数据时，分析师必须获得「填补是如何构建的」信息，并自行判断把特定实质模型拟合上去是否合理。这与 14.3 的报告要求是一体两面。</p>
+<p><strong>教学补充：选哪一种？</strong> 如果项目只有一篇论文、几个预设模型 → 策略 2；如果项目要产出多篇论文、模型差异大 → 策略 1（或至少按论文分组）；如果数据要对外发布、使用者未知 → 策略 3，但必须提供完整的填补说明与诊断。不要把策略 3 当成「省事」的选项——它把最难的工作推给了填补者。</p>
+<hr />
+<h2 id="14-8-大型数据集">14.8 大型数据集</h2>
+<p>大型数据集给 MI 带来特殊问题。它们可能是大型横断面数据，也可能是观测时间规律或不规律的纵向数据。多水平/层次结构的问题已在第 9 讲讨论；本节聚焦<strong>同时填补大量变量</strong>带来的问题，先看联合建模，再看 FCS。</p>
+<h3 id="14-8-1-大型数据集与联合建模">14.8.1 大型数据集与联合建模</h3>
+<p>先考虑联合多元正态模型（所有变量连续，或为填补目的当作连续）。关键困难是<strong>协方差矩阵病态</strong>（ill-conditioned），行列式接近零。常见原因：</p>
+<ol>
+<li>两个或更多变量高度相关；</li>
+<li>变量数 \(p\) 相对于观测数 \(n\) 太大。</li>
+</ol>
+<p><strong>原因 1 的处理</strong>：先剔除在结构上依赖于其他变量的变量（例如「总分」由各分项相加得到）；再计算样本相关矩阵——注意每个两两相关要用<strong>全部可用数据</strong>估计；剔除相关系数超过 0.9（举例阈值）的变量。一般性讨论见 Hansen (1998)。</p>
+<p><strong>原因 2 的处理</strong>：\(p\) 元正态有 \(p\) 个均值与 \(p(p+1)/2\) 个方差/协方差参数，估计时既有统计精密度问题，也有数值稳定性问题。经验法则：只要 \(n&gt;10p\)，无结构协方差矩阵与更简约的参数化替代相比表现良好（Molenberghs and Kenward, 2007, §5.6）。若担心数值稳定性，可监测收敛过程以识别病态。两条途径：</p>
+<ol>
+<li><strong>增大对角项</strong>（ridge）；</li>
+<li><strong>把逆矩阵的一些非对角项设为零</strong>（约束/变量选择）。</li>
+</ol>
+<p><strong>Ridge 更新</strong>：精度矩阵 \(\boldsymbol\Omega^{-1}\) 在先验 \(W(\nu,\mathbf S_P)\) 下的更新步骤为</p>
+<div class="formula">\[
+\boldsymbol\Omega^{-1}\sim
+W\!\left[n+\nu,\;
+\left\{\mathbf S_P^{-1}+\sum_{i=1}^n(\mathbf Y_i-\boldsymbol\beta)(\mathbf Y_i-\boldsymbol\beta)^T+\lambda\mathbf I_p\right\}^{-1}\right],
+\tag{14.2}
+\]</div>
+<p>其中 \(\lambda&gt;0\) 为选定的标量，\(\mathbf I_p\) 为 \(p\) 维单位矩阵。这就是 ridge（Hoerl and Kennard, 1970; Schafer, 1997, pp.155–156）。</p>
+<p><strong>Schafer 的替代方案</strong>：令</p>
+<div class="formula">\[
+\mathbf S=\sum_{i=1}^n(\mathbf Y_i-\boldsymbol\beta)(\mathbf Y_i-\boldsymbol\beta)^T,
+\]</div>
+<p>并令 \(\mathbf S^\star\) 为只保留 \(\mathbf S\) 对角元、非对角元置零的矩阵。然后把 (14.2) 中的 \(\mathbf S\) 替换为</p>
+<div class="formula">\[
+\frac{\lambda}{n+\lambda}\mathbf S^\star+\frac{n}{n+\lambda}\mathbf S .
+\]</div>
+<p>\(\lambda\) 取得足够大，就通过给非对角项降权来稳定协方差矩阵。</p>
+<p><strong>Ridge 的直觉</strong>：在含协变量的线性回归中，ridge 等价于在「回归参数平方和小于某常数」的约束下最小化残差平方和；\(\lambda\) 越大，\(\boldsymbol\beta\) 的绝对值越小。在 MI 中，填补模型<strong>不追求简约</strong>，而是希望尽可能多地找回缺失值分布的信息；所以应选足够大的 \(\lambda\) 让 \(\boldsymbol\beta\) 稳定，但<strong>不要施加明显收缩</strong>。</p>
+<p><strong>混合变量类型</strong>：分类/有序变量对协方差矩阵施加约束（潜正态结构）。可以对<strong>连续变量对应的子矩阵</strong>施加 ridge：把数据重排，使 \(q\) 个连续变量在前，对应 \(\boldsymbol\Omega\) 的左上 \(q\times q\) 子块；在 (14.2) 中把 \(\lambda\mathbf I_p\) 换成 \(\lambda\tilde{\mathbf I}\)，其中 \(\tilde{\mathbf I}\) 的前 \(q\) 个对角元为 1、其余为 0。</p>
+<h3 id="14-8-2-通过约束参数实现收缩">14.8.2 通过约束参数实现收缩</h3>
+<p>另一条路是明确指定哪些参数为零。在 FCS 中，对变量 \(j\)，就是指定填补 \(\mathbf Y_j\) 时从 \((p-1)\) 个协变量中排除哪些。用联合建模的语言，这相当于把逆协方差矩阵的某些项约束为零：</p>
+<div class="formula">\[
+\boldsymbol\Omega^{-1}=
+\begin{pmatrix}
+\omega_{11}&amp;\omega_{12}&amp;0&amp;0&amp;0\\
+\omega_{12}&amp;\omega_{22}&amp;\omega_{23}&amp;0&amp;0\\
+0&amp;\omega_{23}&amp;\omega_{33}&amp;\omega_{34}&amp;0\\
+0&amp;0&amp;\omega_{34}&amp;\omega_{44}&amp;\omega_{45}\\
+0&amp;0&amp;0&amp;\omega_{45}&amp;\omega_{55}
+\end{pmatrix}
+\]</div>
+<p>（\(p=5\) 的带状例子，矩阵对称。）这种结构称为<strong>前置依赖</strong>（antedependence），在非平稳时间有序数据建模中有用（Zimmerman and Núnez-Antón, 2010）。它等价于条件设定：每个变量只依赖相邻变量。</p>
+<p><strong>实际问题</strong>：预先指定哪些系数为零，对 100 个问题的问卷几乎不可能；用显著性检验做变量选择又不可靠。可选的非参数收缩方法见 Shah et al. (2014)，贝叶斯 lasso 的有前景应用见 Zhao and Long (2016)。</p>
+<p><strong>纵向数据的时间窗口</strong>：若在时点 \(1,\dots,t\) 各有 \(k\) 个变量，填补时点 \(t\) 时可以只用 \(t-1,t,t+1\) 的数据。这引出 Nevalainen et al. (2009) 的<strong>双重 MI</strong>（twofold MI）：</p>
+<ol>
+<li>\(t=1\)：用 FCS 填补这 \(k\) 个变量，把 \(t=2\) 的 \(k\) 个变量作为协变量（<strong>不填补</strong>）；</li>
+<li>\(t=2,\dots,t-1\)：用 FCS 填补，把 \(t-1\) 与 \(t+1\) 的 \(k\) 个变量作为协变量（不填补）；</li>
+<li>\(t=t\)：用 FCS 填补，把 \(t-1\) 的 \(k\) 个变量作为协变量（不填补）。</li>
+</ol>
+<p>每个时点的 FCS 运行 \(C_w\) 个「时内」循环，整个算法运行 \(C_a\) 个「跨时」循环。窗口 \(t\pm1\) 可以放宽，也可以只选部分协变量。Nevalainen et al. (2009) 的三时点模拟显示偏倚很小、覆盖率良好，建议 \(C_w\) 比 \(C_a\) 大一个数量级（如 10 个时内、5 个跨时）。</p>
+<p><strong>Welch et al. (2014) 的全科医疗记录应用</strong>：患者可能中途注册/离开，吸烟、饮酒、血压、体重等关键变量常常缺失（尤其健康人）。用「周围窗口内的测量」填补个体的临床测量，避免填补模型过拟合。严格按 Nevalainen 的做法，窗口只向前滑动；实际可能<strong>双向</strong>滑动更好。模拟显示，超出窗口宽度的纵向相关也能以较小偏倚恢复，但<strong>收敛需要多得多的填补</strong>（Kalaycioglu et al., 2015）。与三时点情形不同，此时 \(C_a\) 应比 \(C_w\) 大一个数量级：一年窗口可取 \(C_a=30\)、\(C_w=10\)。</p>
+<p><strong>一个尚未被探索的想法</strong>（原书提出）：把图 14.3 的窗口「旋转」。依次对每个变量（或每组变量，如体重、血压、吸烟史）在给定其他变量的条件下对其纵向测量建模，然后像 FCS 那样轮换变量。此时每个填补模型都应是多水平模型（第 9 讲）。</p>
+<h3 id="14-8-3-两种途径的比较">14.8.3 两种途径的比较</h3>
+<p>Ridge 收缩是相对于<strong>主成分</strong>构成的正交基进行的：方差最小的成分被收缩得最多。因此，把这种<strong>基于数据的收缩</strong>用于多元填补模型，似乎比「把某些系数设为零」更可取——除非时间顺序或数据的某种自然属性能够指出哪些系数该保留。没有这种线索时，ridge 会把收缩集中到对预测影响最小的地方。</p>
+<p>注意：也可以对 FCS 的每个条件回归分别用 ridge 稳定，但这需要推导与 ridge 参数相容的条件方差与回归参数抽样步骤，且与联合建模不直接对应。联合建模施加收缩的优势是：通过潜正态结构，对不同反应类型采用<strong>统一</strong>方法。</p>
+<p><strong>教学补充：实践检查清单</strong>。\(p\) 大时先做三件事：① 查结构依赖（总分、恒等式）；② 查相关矩阵，\(|r|&gt;0.9\) 的变量对考虑合并或删一个；③ 查 \(n/p\)，若 \(n&lt;10p\) 就考虑 ridge 或约束。不要等 <code>mice</code> 报「系统计算奇异」才处理。</p>
+<hr />
+<h2 id="14-9-多重填补与记录连锁">14.9 多重填补与记录连锁</h2>
+<p>很多社会与健康应用需要跨数据库链接个体记录：医院数据与登记库、不同调查之间。目标通常是把某些变量加进主数据，例如把死亡日期与死因加到医院记录，或把住院事件信息加到全科医疗数据库。</p>
+<p><strong>问题</strong>：先找两个数据库共有的匹配变量（姓、出生日期、性别等）。理想情况能唯一匹配所有人；现实中因记录错误与遗漏，很少如此。没有唯一匹配的个体，可能被剔除，或被赋予「最可能」的匹配。<strong>赋予单一最可能匹配，不能反映匹配过程的不确定性</strong>。</p>
+<p><strong>先验信息填补（PII）</strong>（Goldstein et al., 2012）：对每个没有唯一匹配的个体，用<strong>匹配权重</strong>计算缺失变量的先验分布；填补时把它作为填补模型中该变量的先验。</p>
+<p>设要从次数据库链接一个取值为 \(m=1,\dots,M\) 的分类变量。对主数据库个体 \(i\)，有权重 \(w_{ij}\) 表示与次数据库个体 \(j\) 匹配的可信度，归一化为 \(\sum_j w_{ij}=1\)。完全匹配时 \(w_{ij'}=1\)、其余为零；不完美匹配时若干权重非零。</p>
+<p>权重本身的构造是专门领域（Clark, 2004; Jaro, 1995）：对匹配变量上的模式 \(p\)，用「确信匹配」的个体估计 \(P(p\mid\text{match})\)，用「确信不匹配」的个体估计 \(P(p\mid\text{no match})\)，传统记录连锁取</p>
+<div class="formula">\[
+w_{ij}\propto \log_2\frac{\Pr(p\mid\text{match})}{\Pr(p\mid\text{no match})}.
+\]</div>
+<p>有了 \(w_{ij}\)，个体 \(i\) 的链接变量取 \(m\) 的先验概率为</p>
+<div class="formula">\[
+p_{im}=\frac{\sum_j w_{ij}\,\delta_{jm}}{\sum_j w_{ij}},
+\tag{14.3}
+\]</div>
+<p>其中 \(\delta_{jm}=1\) 当次数据库个体 \(j\) 的待链接变量取 \(m\)，否则为 0。</p>
+<p><strong>填补时的两种选择</strong>：</p>
+<ol>
+<li><strong>忽略先验</strong>，按标准 MI 用「给定观测数据的缺失值分布」填补；</li>
+<li><strong>结合先验</strong>：把 (14.3) 与从其余数据估计的填补分布结合。</li>
+</ol>
+<p>Goldstein et al. (2012) 指出：在 MAR 下、未匹配数据量很小时，选项 1 通常足够好，实践中往往够用。但若怀疑<strong>正确匹配的概率与待链接变量的取值相关</strong>，就应改用选项 2。该文还把方法扩展到连续数据，模拟结果有前景。</p>
+<p><strong>优点</strong>：用 MI 统一处理缺失与连锁，既纳入链接不确定的个体（增加分析样本），又恰当反映连锁过程的不确定性。这与第 11 讲的测量误差问题天然相通：给定观测值时，用外部数据确定个体潜在取值的概率分布。</p>
+<p><strong>教学补充：PII 的适用边界</strong>。PII 适合「匹配变量有噪声、但匹配过程可与分析变量分开建模」的情形。若匹配质量本身依赖结局（例如病情重的人更容易被登记库匹配到），则选项 1 的 MAR 论证不成立，必须用选项 2 或在敏感性分析中改变匹配假定。另注意隐私与伦理：链接与填补都涉及可识别信息，报告时要避免泄露个体级匹配权重。</p>
+<hr />
+<h2 id="14-10-为-mi-分析设置随机数种子">14.10 为 MI 分析设置随机数种子</h2>
+<p>若 MI 用真随机数，蒙特卡洛误差意味着每次分析结果都不同。实践中软件用<strong>伪随机数</strong>，可以设「种子」决定生成器的初始状态。这样同一过程跑两次可得到完全相同的结果——这是伪随机数在可复现性与审计线索上的优点。</p>
+<p><strong>原书立场</strong>：任何时候都应当设种子；<strong>不允许设种子的 MI 实现，质量可存疑</strong>。</p>
+<p><strong>精确复现的依赖</strong>（原书列出）：</p>
+<ul>
+<li>相同的种子；</li>
+<li>相同的软件版本；</li>
+<li>相同的操作系统；</li>
+<li>相同的随机数生成方法；</li>
+<li>数据集按相同顺序排序；</li>
+<li>（不常见的情形）变量按相同顺序排列。</li>
+</ul>
+<p><strong>跨软件不通用</strong>：Stata 的 <code>set seed 1</code> 与 R 的 <code>set.seed(1)</code> 产生的随机数<strong>没有对应关系</strong>。所以「用 Stata 复现 R 的填补」在随机数层面不可能；只能复现方法与结果的数量级。</p>
+<p><strong>教学补充：种子的记录方式</strong>。不要只写「seed = 123」。至少记录：软件与版本、种子、<code>m</code>、数据行数、变量顺序。若使用并行/多线程，记录并行设置与 RNG 类型（如 R 的 <code>RNGkind</code>、<code>sample.kind</code>）。这些细节决定了「一年后你自己能不能复现」。</p>
+<hr />
+<h2 id="14-11-包含多重填补的模拟研究">14.11 包含多重填补的模拟研究</h2>
+<h3 id="14-11-1-模拟研究中的种子陷阱">14.11.1 模拟研究中的种子陷阱</h3>
+<p>模拟研究设种子要同时保证：(i) 整组模拟可复现；(ii) 模拟数据与填补分析具有<strong>正确的变异度</strong>。考虑伪代码：</p>
+<pre><code>set seed A
+for r in 1..n_reps:
+    simulate complete data
+    simulate missingness -&gt; incomplete data
+    set seed B            # 错误：在循环内重置
+    run multiple imputation
+    fit and pool
+</code></pre>
+<p>第 1 次重复在生成不完全数据后把种子设为 B；随后每次重复开始时种子都相同，于是<strong>第 2 到第 \(n_{\text{reps}}\) 次的数据与 MI 分析完全相同</strong>。原书说，他们在核查模拟代码时见过这个问题被忽略。</p>
+<p><strong>解决办法</strong>：不要在循环内任何地方设种子；在循环外设一次 A。此外，最好在每次迭代前<strong>记录随机数生成器的状态</strong>，这样模拟跑完（或意外崩溃）后，可以重跑并详细检查特定的不完全数据与对应填补分析（Morris et al., 2019）。Stata 用 <code>r(rngstate)</code> 返回紧邻 MI 之前的状态。</p>
+<p>也可以先生成并保存 \(n_{\text{reps}}\) 份不完全数据，再分别填补；但<strong>每次填补仍不能用同一个种子</strong>。</p>
+<h3 id="14-11-2-重复模拟全部数据还是只重复缺失机制">14.11.2 重复模拟全部数据还是只重复缺失机制？</h3>
+<p>评估缺失数据处理方法的模拟研究，通常先模拟一份完整数据，再模拟缺失示性变量（选择模型进路），施加于完整数据得到不完全数据，重复 \(n_{\text{reps}}\) 次。有些作者认为，既然研究的是「缺失数据处理方法」，只需<strong>固定一份完整数据</strong>，把缺失值模拟 \(n_{\text{reps}}\) 次即可（如 Brand et al., 2003; Rodwell et al., 2014）。</p>
+<p><strong>原书明确：一般不应这样做</strong>。只有在「完整数据分析已知表现良好、且只关心缺失数据给各方法带来的偏倚」时才可正当化。若目标是评估频率学派推断性质（方差估计的准确性、置信区间覆盖率等），这种做法会给出<strong>错误答案</strong>。原因：</p>
+<p>(a) 固定完整数据时，完整数据分析的置信区间在各次重复中完全相同，覆盖率只能是 <strong>100% 或 0%</strong>；它无法评估完整数据分析的推断性质，也就无法评估任何施加于不完全数据的方法。
+(b) 无法把缺失数据处理方法的效率与完整数据分析比较：完整数据分析的估计方差被人为固定为零，任何方法按定义都「更差」。更糟的是，Meng (1994) 与 Rubin (1996) 给出过 MI 具有<strong>超效率</strong>（superefficiency，比完整数据程序更有效）的例子；固定完整数据会让超效率无法被察觉。</p>
+<p>我们的 R 复算 §5 用一个 n=50 的均值例子演示了 (a)：固定数据时覆盖率 1.000，重新模拟数据时 0.954。</p>
+<h3 id="14-11-3-模拟研究中应使用多少个填补">14.11.3 模拟研究中应使用多少个填补？</h3>
+<p>模拟研究常在每次重复中用固定的少量填补（\(K=5\) 或 10），主要为了节省计算时间。这与 14.6 的建议矛盾吗？</p>
+<p><strong>不矛盾，但有代价</strong>。MI 推断在 \(K\) 小时仍有效，所以关于偏倚与覆盖率的结果在 \(K=5\) 与 \(K=500\) 下<strong>随机等价</strong>。然而，\(K\) 小会让 MI 相对其他方法<strong>显得低效</strong>：用第 2 讲的相对效率</p>
+<div class="formula">\[
+\mathrm{RE}=\frac{1}{1+\gamma/K},
+\]</div>
+<p>当 \(\gamma=0.25\)、\(K=5\) 时约为 95%，\(\gamma=0.5\) 时约为 91%。经验标准误会偏大，但若把这归因于 MI 方法就错了——这是选择小 \(K\) 的后果。</p>
+<p>所以：<strong>\(K\) 的选择应被考虑并给出理由</strong>。若模拟研究展示的是「计算资源受限时 MI 的表现」，小 \(K\) 可以正当化；若要把 MI 与极大似然比较，则可能需要很多填补，因为形式等价要求 \(K\to\infty\)。若要在不同 FMI 下控制相对效率（例如 0.99），\(K\) 需随设定改变：上例中 \(\gamma=0.25\) 需 \(K=25\)，\(\gamma=0.5\) 需 \(K=50\)。</p>
+<p><strong>教学补充：模拟研究里的 K 报告什么</strong>。至少报告每次重复的 \(K\)、FMI（或缺失比例）、以及所选 \(K\) 的理由。如果 \(K\) 小是出于计算限制，明确写出来，并讨论它是否影响结论（例如比较 MI 与完整记录时的效率差）。</p>
+<h3 id="14-11-4-用多重填补模拟数据">14.11.4 用多重填补模拟数据</h3>
+<p>规划模拟研究的一个常见挑战：如何模拟出结构「逼真」、能模仿真实数据的数据。下面利用<strong>单调 FCS MI 算法</strong>的关键特点；它与 Audigier et al. (2018) 的做法有关，也见 Welch et al. (2014)。</p>
+<p>基本思想：从单变量边际分布出发，通过一系列<strong>条件步骤</strong>构建联合分布。若真实数据本身含缺失，先做初始处理（限于完整病例，或单一填补）。有些变量可以固定，或有放回重抽样进入模拟数据。</p>
+<p><strong>五步法</strong>（原书示例：固定协变量 \(X\)，模拟 \(Y_1,Y_2,Y_3\)）：</p>
+<ol>
+<li>取真实数据集，添加 \(n_{\text{obs}}\) 行空白行；</li>
+<li>决定条件顺序：固定变量（如 \(X\)）先填；后续顺序应 (i) 让条件模型尽可能简单，(ii) 尽量使用其恰当性能结合背景知识核实的模型（例如医学场景中检查年龄效应是否合理）；</li>
+<li>拟合所选模型并估计参数：\(Y_1\mid X\)、\(Y_2\mid Y_1,X\)、\(Y_3\mid Y_1,Y_2,X\)；</li>
+<li>用<strong>极大似然多重填补</strong>填入空白：先 \(Y_1\)，再 \(Y_2\mid Y_1\)，最后 \(Y_3\mid Y_1,Y_2\)；</li>
+<li>分离出原始数据，只保留 \(n_{\text{obs}}\times 3\) 的模拟数据集。</li>
+</ol>
+<p><strong>为什么必须是极大似然 MI</strong>：要确保「数据模拟所用参数的真值」在各次重复之间一致。R 的 <code>mice</code> 用 <code>mice.impute.norm.nob</code>；Stata 的 <code>ice</code> 用 <code>nodraw</code> 选项（<code>mi impute</code> 似乎不提供）。</p>
+<p><strong>教学补充：这不是普通 MI</strong>。普通 MI 从参数后验抽样，目的是反映不确定性；这里的「填补」是从估计的预测分布抽样，目的是<strong>生成</strong>数据。两者算法相似，目标不同。模拟数据前应先确定：哪些变量固定、哪些重抽样、条件顺序是什么、每个条件模型用什么；这些决定会直接塑造模拟数据的相关结构。</p>
+<hr />
+<h2 id="14-12-讨论">14.12 讨论</h2>
+<p>原书全书的收束可以概括为三句话：</p>
+<ol>
+<li><strong>缺失数据给推断引入额外的模糊性</strong>（第 1 讲），这种模糊性需要额外的假定来填补。</li>
+<li>本书展示了如何在关于缺失数据分布的<strong>合理假定</strong>下，用 MI 在广泛场景中获得有效推断。</li>
+<li>现成的 MI 软件让计算变得容易，但<strong>好的 MI 分析是思考密集的过程</strong>。粗心使用时，即便数据满足 MAR，MI 造成的偏倚也可能超过不恰当的完整记录分析——警示案例见 Tilling et al. (2016) 与 Morris et al. (2014b)。</li>
+</ol>
+<p>因此，本章强调：分析师要批判性评估自己的假定与模型，同时审慎考虑数据（尤其是如何收集）与更大的研究背景。这不能保证推断有效，但能大幅降低重大错误的风险，并提升 MI 分析的质量、透明度、报告水平与可复现性。</p>
+<hr />
+<h2 id="附录-c-r-与-stata-中的多重填补">附录 C　R 与 Stata 中的多重填补</h2>
+<p>（原书印刷 394–397，PDF 416–419。本附录并入本讲。）</p>
+<h3 id="c-1-用-r-做基本-mi">C.1 用 R 做基本 MI</h3>
+<p>基本 FCS 分析用 <code>mice</code> 包（细节见包文档；系统指南见 van Buuren, 2018）。第一步加载：</p>
+<pre><code class="language-r">library(mice)
+</code></pre>
+<p>对数据框 <code>dataf</code> 中的部分观测变量生成多重填补：</p>
+<pre><code class="language-r">imp &lt;- mice(dataf, m = 10, seed = 123)
+</code></pre>
+<p>这里指定 10 重填补并设种子，使结果可复现。默认 <code>mice</code> 会填补数据框中<strong>全部</strong>缺失值，并按变量类型自动选方法：连续（数值）变量的默认方法是<strong>预测均值匹配</strong>（PMM，见第 6 讲 §6.3.4）。若想改用正态线性回归填补数值变量，可修改 <code>defaultMethod</code>：</p>
+<pre><code class="language-r">imp &lt;- mice(dataf, m = 10, seed = 123,
+            defaultMethod = c(&quot;norm&quot;, &quot;logreg&quot;, &quot;polyreg&quot;, &quot;polr&quot;))
+</code></pre>
+<p>这表示：数值型用正态线性回归，二元用 logistic，无序因子用多项 logistic，有序因子用比例优势模型。</p>
+<p>创建填补后，用 <code>with()</code> 把实质模型逐一用于每份填补数据：</p>
+<pre><code class="language-r">fit &lt;- with(imp, lm(y1 ~ 1))
+</code></pre>
+<p>这拟合的是「以 <code>y1</code> 为因变量、只有截距」的线性模型；截距就是 <code>y1</code> 的均值，所以估计变量均值时很方便。<code>with</code> 会保存各份的估计与填补内方差。</p>
+<p>用 <code>pool()</code> 应用 Rubin 规则：</p>
+<pre><code class="language-r">pool(fit)
+</code></pre>
+<p>输出形如：</p>
+<pre><code>        term  estimate  std.error  statistic       df    p.value
+1  (Intercept)  ...       ...       ...          ...     ...
+</code></pre>
+<p><code>estimate</code> 与 <code>std.error</code> 是 Rubin 规则的估计与标准误；随后是检验「参数 = 0」的统计量、自由度、p 值，以及 95% 置信区间上下限。</p>
+<p><strong>本机实测</strong>（R 4.6.0，mice 3.19.0）：<code>summary(pool(fit))</code> 的列名为 <code>term, estimate, std.error, statistic, df, p.value</code>；<code>lambda</code>（FMI 的估计）与 <code>fmi</code> 在 <code>pool(fit)$pooled</code> 中，列为 <code>term, m, estimate, ubar, b, t, dfcom, df, riv, lambda, fmi</code>。写报告时 FMI 要从这里取，而不是从 <code>summary()</code> 取。</p>
+<h3 id="c-2-用-stata-做基本-mi">C.2 用 Stata 做基本 MI</h3>
+<p>Stata 用 <code>mi</code> 命令族（完整细节见 StataCorp, 2021b）。描述缺失数据可用 <code>misstable</code> 命令族。四个关键命令：</p>
+<p><strong>第一步：声明要做 MI</strong></p>
+<pre><code class="language-stata">mi set wide
+</code></pre>
+<p><code>style</code> 指 Stata 存储填补数据的方式（见下）。</p>
+<p><strong>第二步：注册变量</strong>。假设要填补单个不完全变量 <code>y1</code>：</p>
+<pre><code class="language-stata">mi register imputed y1
+</code></pre>
+<p><strong>第三步：填补</strong>。例如以 <code>y0</code> 为协变量、用线性回归填补：</p>
+<pre><code class="language-stata">mi impute regress y1 y0
+</code></pre>
+<p>除 <code>regress</code> 外还有 <code>pmm</code>（预测均值匹配）、<code>logit</code>（logistic 回归填补）等选项。</p>
+<p><strong>第四步：分析</strong>。例如估计 <code>y1</code> 的均值：</p>
+<pre><code class="language-stata">mi estimate: regress y1
+</code></pre>
+<p>只需在拟合实质模型的命令前加前缀 <code>mi estimate:</code>。Stata 会在每份填补数据中拟合，并用 Rubin 规则合并。要看结果表的蒙特卡洛误差：</p>
+<pre><code class="language-stata">mi estimate, mcerror: regress y1
+</code></pre>
+<p>要看填补内/填补间方差与 FMI：</p>
+<pre><code class="language-stata">mi estimate, vartable: regress y1
+</code></pre>
+<p>返回原始数据（清除填补）：</p>
+<pre><code class="language-stata">mi convert wide, clear
+</code></pre>
+<h3 id="c-3-stata-的四种存储样式">C.3 Stata 的四种存储样式</h3>
+<p>原书表 C.1 用一个两行两变量的简单例子说明：<code>y0</code> 与 <code>y1</code>，唯一的缺失在 <code>y1</code> 的第二行，被填补两次（2 和 5）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>样式</th>
+  <th>结构</th>
+  <th>特点/适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>wide</code></td>
+  <td>每个填补生成新变量 <code>_1_y1</code>、<code>_2_y1</code>；完整行的观测值也复制进去；另建 <code>_mi_miss</code> 指示该行是否含缺失</td>
+  <td>变量少、填补次数少时直观</td>
+</tr>
+<tr>
+  <td><code>mlong</code></td>
+  <td>填补行堆叠在原数据下方；<code>_mi_m</code> 为填补编号（0 = 原始不完全数据）；<code>_mi_id</code> 为行标识</td>
+  <td>便于查看同一个体被填成的各个值</td>
+</tr>
+<tr>
+  <td><code>flong</code></td>
+  <td>类似 <code>mlong</code>，但<strong>完整行</strong>也按各填补重复一份</td>
+  <td>分析/绘图方便；数据量较大</td>
+</tr>
+<tr>
+  <td><code>flongsep</code></td>
+  <td>类似 <code>flong</code>，但每份填补数据集<strong>单独存为文件</strong></td>
+  <td>极大 数据集或极大 \(K\)，内存放不下时</td>
+</tr>
+</tbody>
+</table></div>
+<p>样式之间可转换，例如从 <code>mlong</code> 转 <code>wide</code>：</p>
+<pre><code class="language-stata">mi convert wide, clear
+</code></pre>
+<p>不同样式各有优点：有些便于查看/绘制填补数据，有些让估计稍快。不确定时随便选一个即可，Stata 会按样式工作。所有 <code>mi</code> 命令（<code>mi impute</code>、<code>mi estimate</code> 等）都会自动识别样式。</p>
+<p><strong>练习材料</strong>：Stata 官网提供小型示例数据 <code>miproto.dta</code>（Stata 17）：<code>https://www.stata-press.com/data/r17/miproto.dta</code>。可载入后在各样式间转换，检验理解。</p>
+<p><strong>说明</strong>：本机没有 Stata，以上 Stata 命令按原书附录 C 转录，<strong>未实际执行</strong>；R 部分已实际运行（见下一节）。</p>
+<h3 id="c-4-r-与-stata-命令对照">C.4 R 与 Stata 命令对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>任务</th>
+  <th>R（mice）</th>
+  <th>Stata（mi）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>声明/准备</td>
+  <td><code>imp &lt;- mice(...)</code></td>
+  <td><code>mi set wide</code></td>
+</tr>
+<tr>
+  <td>注册填补变量</td>
+  <td>自动（<code>mice</code> 默认填补全部缺失）</td>
+  <td><code>mi register imputed y1</code></td>
+</tr>
+<tr>
+  <td>填补</td>
+  <td><code>mice(dataf, m = 10, seed = 123)</code></td>
+  <td><code>mi impute regress y1 y0</code></td>
+</tr>
+<tr>
+  <td>逐份拟合</td>
+  <td><code>with(imp, lm(y ~ x))</code></td>
+  <td><code>mi estimate: regress y x</code></td>
+</tr>
+<tr>
+  <td>Rubin 合并</td>
+  <td><code>pool(fit)</code></td>
+  <td>（<code>mi estimate:</code> 自动）</td>
+</tr>
+<tr>
+  <td>MCSE</td>
+  <td>无直接对应（可自算/刀切）</td>
+  <td><code>mi estimate, mcerror:</code></td>
+</tr>
+<tr>
+  <td>方差分解/FMI</td>
+  <td><code>pool(fit)$pooled</code></td>
+  <td><code>mi estimate, vartable:</code></td>
+</tr>
+<tr>
+  <td>返回原始数据</td>
+  <td>不修改原数据</td>
+  <td><code>mi convert wide, clear</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="全书回顾-14-章的一条主线">全书回顾：14 章的一条主线</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>讲次</th>
+  <th>主题</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>00</td>
+  <td>规划</td>
+  <td>学习路径与工作流</td>
+</tr>
+<tr>
+  <td>01</td>
+  <td>引言</td>
+  <td>缺失数据的三种机制、MI 的基本思想</td>
+</tr>
+<tr>
+  <td>02</td>
+  <td>Rubin 规则</td>
+  <td>点估计、方差、自由度、FMI、相对效率</td>
+</tr>
+<tr>
+  <td>03</td>
+  <td>数据符合多元正态时的 MI</td>
+  <td>联合模型、后验抽样、相容性</td>
+</tr>
+<tr>
+  <td>04</td>
+  <td>分类/混合类型</td>
+  <td>潜正态、PMM、分离问题</td>
+</tr>
+<tr>
+  <td>05</td>
+  <td>纵向数据</td>
+  <td>多水平/重复测量</td>
+</tr>
+<tr>
+  <td>06</td>
+  <td>FCS 与 SMC</td>
+  <td>条件设定、相容填补</td>
+</tr>
+<tr>
+  <td>07</td>
+  <td>生存数据</td>
+  <td>事件时间、删失</td>
+</tr>
+<tr>
+  <td>08</td>
+  <td>预后模型</td>
+  <td>模型构建、表现、验证</td>
+</tr>
+<tr>
+  <td>09</td>
+  <td>多水平数据</td>
+  <td>层次结构、聚类</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>MNAR 与敏感性分析</td>
+  <td>δ 调整、模式混合、加权</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>测量误差</td>
+  <td>回归稀释、外部数据</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>加权 MI</td>
+  <td>调查权重、设计效应</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>因果推断</td>
+  <td>PS、IPW、主要分层、IV</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td>实践</td>
+  <td>10 步、报告、K、模拟、附录 C</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果只带走一句话：<strong>MI 不是「把缺失值补上」，而是在明确的假定下，把缺失带来的不确定性正确地传递到最终推断中</strong>。</p>
+<hr />
+<h2 id="案例-一次完整的-mi-分析-教学构造">案例：一次完整的 MI 分析（教学构造）</h2>
+<p>下面用本讲 R 脚本的数据，把 14.1 的 10 步走一遍。数据是<strong>教学构造，非原书数据</strong>：</p>
+<div class="formula">\[
+X_1\sim N(0,1),\quad X_2=0.6X_1+\varepsilon_2,\quad X_3=0.5X_1-0.3X_2+\varepsilon_3,
+\]</div>
+<div class="formula">\[
+Y=1+0.8X_1+0.6X_2-0.4X_3+\varepsilon_Y,
+\]</div>
+<p>\(n=500\)。\(X_2\) 的缺失概率为 \(\mathrm{logit}^{-1}(-0.3+0.8X_1)\)，\(X_3\) 的缺失概率为 \(\mathrm{logit}^{-1}(-0.8+0.5Y)\)，\(Y\) 自身 10% MCAR。真值：\(\beta_1=0.8\)、\(\beta_2=0.6\)、\(\beta_3=-0.4\)。</p>
+<p><strong>第 1 步：缺失模式</strong>。Y 10.0%、X2 44.0%、X3 42.8%；完整记录 148/500 = 29.6%，至少缺一个变量 70.4%。X1 无缺失，所以它不是「不完全变量」，但它是 X2 缺失机制的驱动变量。</p>
+<p><strong>第 2 步：机制</strong>。X2 的缺失依赖已观测的 X1；X3 的缺失依赖 Y（Y 自身 10% MCAR，多数行可观测）。按构造，MAR 是合理近似。严格地说，当 Y 与 X3 同时缺失时，X3 的缺失依赖未观测的 Y；这是敏感性分析应当检查的点。</p>
+<p><strong>第 3 步：变量选择</strong>。实质模型变量 Y、X1、X2、X3 全部纳入填补模型（尤其 Y 不能漏）。本例没有额外辅助变量；若真实数据中有与缺失强相关的变量，应按 14.1.4 的 (a)–(d) 判断。</p>
+<p><strong>第 4 步：填补策略</strong>。FCS；数值变量默认 PMM（mice 3.19.0）；\(K=20\)；<code>seed = 2026</code>；其余用默认设置，因为变量关系近似线性、无交互/非线性。</p>
+<p><strong>第 5 步：诊断</strong>。观察填补值分布是否覆盖观测值范围、MCMC 链是否收敛、FMI 是否异常（若 10% 缺失却 FMI≈1 就要查模型）。</p>
+<p><strong>第 6 步：结果</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>参数</th>
+  <th>真值</th>
+  <th>MI 估计 (SE)</th>
+  <th>完整记录估计 (SE)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>\(\beta_0\)</td>
+  <td>1.0</td>
+  <td>1.043 (0.057)</td>
+  <td>0.816 (0.086)</td>
+</tr>
+<tr>
+  <td>\(\beta_1\)</td>
+  <td>0.8</td>
+  <td>0.795 (0.073)</td>
+  <td>0.679 (0.093)</td>
+</tr>
+<tr>
+  <td>\(\beta_2\)</td>
+  <td>0.6</td>
+  <td>0.641 (0.058)</td>
+  <td>0.575 (0.077)</td>
+</tr>
+<tr>
+  <td>\(\beta_3\)</td>
+  <td>−0.4</td>
+  <td>−0.444 (0.054)</td>
+  <td>−0.363 (0.074)</td>
+</tr>
+</tbody>
+</table></div>
+<p>MI 的估计整体更接近真值，标准误更小；完整记录分析因 70% 行被丢弃而有明显偏倚。FMI 为 0.35–0.48（截距 0.418、X1 0.481、X2 0.466、X3 0.345）。</p>
+<p><strong>第 7 步：K 的选择</strong>。不完全记录 70.4% → Bodner 线性规则 \(K\ge71\)；最大 FMI 0.481 → 若按 \(\gamma/K\le0.01\)，\(K\ge49\)。本演示用 \(K=20\)，两条规则都不满足——这是<strong>故意的</strong>，用来展示「教材演示的 K」与「可发表分析的 K」之间的差距。真实分析应当增加 \(K\) 并报告 MCSE；若只为展示方法，必须说明 \(K\) 的限制。</p>
+<p><strong>第 8 步：敏感性分析</strong>。本例可按 14.1.10 做：对 X3 施加 δ 平移（模式混合），或在 X3 的填补模型中加入一个 MNAR 参数；也可改变 X2 缺失机制（例如让缺失依赖未观测的 X2）。本讲 R 脚本未执行敏感性分析，因此这里只列计划，不报告数值。</p>
+<p><strong>附录 C 的对应</strong>：若在 R 中，以上流程就是 <code>mice()</code> → <code>with()</code> → <code>pool()</code>；若在 Stata 中，则是 <code>mi set wide</code> → <code>mi register imputed</code> → <code>mi impute</code> → <code>mi estimate:</code>，其中 <code>mi estimate, vartable:</code> 直接给出填补内/间方差与 FMI，<code>mcerror</code> 给出 MCSE。</p>
+<hr />
+<h2 id="r-复算">R 复算</h2>
+<p>以下输出由 <code>Rscript code/chapter-14.R</code> 实际运行得到（R 4.6.0，mice 3.19.0），原样粘贴：</p>
+<pre><code class="language-text">=== 1. 缺失模式、完整记录与一次完整的 mice 分析 ===
+教学构造：n = 500，X1 ~ N(0,1)，X2 = 0.6 X1 + e，X3 = 0.5 X1 - 0.3 X2 + e，
+Y = 1 + 0.8 X1 + 0.6 X2 - 0.4 X3 + e。
+X2 的缺失依赖 X1（MAR），X3 的缺失依赖 Y（MAR），Y 自身缺失 10%。
+用 mice 做 m = 20 次 FCS 填补，实质模型 Y ~ X1 + X2 + X3。
+
+各变量缺失百分比：
+  Y    10.0%
+  X1    0.0%
+  X2   44.0%
+  X3   42.8%
+完整记录（所有变量均观测）：148 / 500 = 29.6%
+至少缺一个变量：70.4%
+
+mice + Rubin 规则：
+        term   estimate  std.error        df      p.value
+ (Intercept)  1.0427750 0.05715174  83.46342 7.230564e-31
+          X1  0.7952801 0.07252671  65.81962 1.700147e-16
+          X2  0.6410059 0.05767090  69.64354 4.399939e-17
+          X3 -0.4437420 0.05429698 112.28268 5.047324e-13
+
+填补间方差成分：
+        term    lambda       fmi
+ (Intercept) 0.4038880 0.4176768
+          X1 0.4655199 0.4810527
+          X2 0.4503790 0.4655110
+          X3 0.3338822 0.3454385
+
+完整记录分析（供对照）：
+            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)    0.816      0.086   9.517        0
+X1             0.679      0.093   7.325        0
+X2             0.575      0.077   7.434        0
+X3            -0.363      0.074  -4.914        0
+
+不完全记录比例 = 70.4%；Bodner 线性规则建议 K &gt;= 71。
+最大 FMI = 0.481；若按 gamma/K &lt;= 0.01 则 K &gt;= 49。本次用了 K = 20，两条规则都不满足。
+读法：X2 与 X3 的缺失都依赖观测信息（X1 或 Y），MAR 可信；
+mice 的 FCS 默认对数值变量用预测均值匹配。FMI 与缺失比例不是一回事：
+若缺失变量与结局强相关，即使缺失比例不高，FMI 也可能较大。
+
+=== 2. 蒙特卡洛误差：同一数据、两个种子、K = 1..40 ===
+教学构造：n = 200，Y ~ N(5,1)，30% MCAR；用正态填补模型（参数后验抽样）。
+固定观测数据，重复整套 MI 500 次（不同种子），看估计的波动。
+同时报告每次的 sqrt(B/K) —— 14.1.9 的蒙特卡洛误差估计。
+
+K = 10，重复 500 次：
+  MI 估计的经验 SD        = 0.0120
+  平均 Rubin SE           = 0.0829
+  平均 sqrt(B/K)（MCSE）  = 0.0128
+  MCSE 与经验 SD 之比     = 1.068
+
+两个种子在前 10 个 K 的估计：
+  K 种子 101 种子 202     差值
+  3    5.0026    4.9759     0.0267
+  5    4.9760    4.9808    -0.0048
+ 10    4.9645    4.9710    -0.0065
+ 20    4.9784    4.9693     0.0091
+ 40    4.9713    4.9656     0.0058
+读法：Rubin SE（约 0.083）是单次分析的参数不确定性；MCSE（约 0.013）
+是重复整套 MI（换种子）带来的模拟波动，二者不是一回事。
+K 增大时两条路径的差按 1/sqrt(K) 缩小；K = 10 时仍有约 0.01 的差异，
+这就是为什么报告结果时要说明 K，并检查关键统计量的 MCSE。
+
+=== 3. 选择 K：线性规则 vs 二次规则 ===
+设控制标准误的 MCSE 目标为 SE 的 tau 倍；若 MCSE(SE) 近似为 gamma/sqrt(K)，
+则二次规则 K = (gamma/tau)^2；线性规则 K = 100 * gamma（Bodner 2008）。
+同时给出相对效率 RE = 1/(1 + gamma/K)。
+
+ gamma      tau   线性 K   二次 K  二次 RE
+  0.10    0.050         10          4      0.976
+  0.10    0.025         10         16      0.994
+  0.25    0.050         25         25      0.990
+  0.25    0.025         25        100      0.998
+  0.50    0.050         50        100      0.995
+  0.50    0.025         50        400      0.999
+  0.75    0.050         75        225      0.997
+  0.75    0.025         75        900      0.999
+
+读法：gamma 越大、目标越严，二次规则与线性规则的差距越大。
+gamma = 0.5、tau = 0.025 时，线性规则只要 K = 50，二次规则要 K = 400。
+Bodner 的线性规则对点估计的 MCSE 尚可，但对标准误不够——这正是
+von Hippel (2020) 的批评。
+
+=== 4. 模拟研究中的种子陷阱（14.11.1） ===
+错误写法：在循环内、生成数据之后重置种子 B。
+        [,1]   [,2]  [,3]
+[1,] -0.5910 0.0266 0.214
+[2,]  0.4797 0.0878 0.214
+[3,]  0.4797 0.0878 0.214
+[4,]  0.4797 0.0878 0.214
+第 2–4 行完全相同：每次循环都从种子 99 的同一状态重新开始。
+
+正确写法：种子只在循环外设一次。
+        [,1]    [,2]    [,3]
+[1,] -0.5910  0.0266 -1.5166
+[2,] -1.3627  1.1785 -0.9342
+[3,]  1.3236  0.6249 -0.0457
+[4,] -1.0041 -0.8284 -0.3484
+四行互不相同，且整组模拟可由 set.seed(11) 复现。
+
+=== 5. 固定完整数据 vs 重新模拟完整数据（14.11.2） ===
+n = 50，真值 mu = 0；固定一份完整数据，重复『分析』1000 次；
+再每次重新模拟完整数据，重复 1000 次。比较 95% CI 的覆盖率。
+
+固定完整数据：CI = [-0.436, 0.111]，覆盖率 = 1.000
+重新模拟数据：覆盖率 = 0.954
+读法：固定数据时 CI 每次相同，覆盖率只能是 0 或 1；
+把完整数据固定后，无法评估任何方法的频率学派性质（覆盖率、效率）。
+
+=== 6. 附录 C：R 与 Stata 的对应命令（对照表） ===
+R（mice）：
+  suppressMessages(library(mice))
+  imp &lt;- mice(dataf, m = 10, seed = 123)
+  fit &lt;- with(imp, lm(y ~ x1 + x2))
+  pool(fit)
+
+Stata：
+  mi set wide
+  mi register imputed y1
+  mi impute regress y1 y0
+  mi estimate: regress y1
+  mi estimate, mcerror: regress y1
+  mi estimate, vartable: regress y1
+  mi convert wide, clear
+
+本机没有 Stata，以上 Stata 命令按原书附录 C 转录，未实际执行；
+R 部分（第 1 节）实际运行，mice 版本： 3.19.0 。
+</code></pre>
+<h3 id="结果解读">结果解读</h3>
+<p><strong>§1：FMI 与缺失比例不是一回事。</strong> X2 与 X3 的缺失比例都在 43% 左右，但 FMI 分别只有 0.466 与 0.345。原因：FMI 取决于「缺失变量与已观测变量（尤其是实质模型与结局）的相关程度」，不是简单的缺失百分比。反过来，10% 缺失也可能有很高的 FMI（14.1.7 的警告）。所以选 \(K\) 时要看 FMI 或 MCSE，不能只看缺失率。</p>
+<p><strong>§1：完整记录为什么偏得更远。</strong> 完整记录分析要求 Y、X2、X3 全部观测，只剩 29.6% 的行。X2 的缺失依赖 X1、X3 的缺失依赖 Y，完整记录样本在 X1 与 Y 上都不是随机子样本，因此回归系数被拉向零（0.679 vs 0.795；−0.363 vs −0.444）。MI 保留了全部 500 行，并用 X1/Y 的信息填补，估计更接近真值。</p>
+<p><strong>§2：MCSE 与 Rubin SE 的区别。</strong> Rubin SE ≈ 0.083 是「单次 MI 分析」对均值不确定性的估计；MCSE ≈ 0.013 是「重复整套 MI、换种子」带来的额外模拟波动。两者相差约 6 倍；把 MCSE 误当成 SE 会严重低估不确定性，反之会高估。报告时应分别说明。</p>
+<p><strong>§2：路径差的收敛不是严格单调的。</strong> 表中两个种子的差从 0.0267（K=3）到 −0.0048（K=5）到 0.0091（K=20）再到 0.0058（K=40），总体趋势向下但不单调。这是随机路径的正常表现；不要因为某两个 \(K\) 之间差异变大就认为「K 越大越不稳定」。</p>
+<p><strong>§3：线性 vs 二次。</strong> \(\gamma=0.5\)、\(\tau=0.025\) 时，线性规则 \(K=50\)，二次规则 \(K=400\)，差 8 倍。若目标是「标准误的 MCSE 不超过 SE 的 2.5%」，线性规则明显不够。二次规则的 RE 在 \(K=400\) 时是 0.999，说明多做的填补几乎不损失效率——代价只是计算时间。</p>
+<p><strong>§4：种子陷阱。</strong> 错误写法下第 2–4 行的第三列完全相同（0.214），因为每次循环都从种子 99 的同一状态重新抽一个正态数。正确写法四行互不相同，且整组可由 <code>set.seed(11)</code> 复现。注意前两列（数据）在两种写法下相同——陷阱只影响「填补/分析」的随机性，所以更容易被忽视。</p>
+<p><strong>§5：固定完整数据的代价。</strong> 固定一份数据时，CI 是 [−0.436, 0.111]，每次都一样，覆盖率只能是 1.000；换一份数据才是 0.954。这直接说明：<strong>固定完整数据的模拟研究不能评估覆盖率</strong>。原书 14.11.2 的 (a)(b) 两点，在这个小例子里一目了然。</p>
+<p><strong>§6：命令对照。</strong> R 与 Stata 的步骤一一对应，但 Stata 的 <code>mi</code> 是「声明式」的：先 <code>mi set</code> 声明样式，再注册、填补、分析；R 的 <code>mice</code> 是「函数式」的：一次调用完成填补，<code>with</code>/<code>pool</code> 分开。Stata 的 <code>vartable</code> 直接给 FMI，R 要从 <code>pool()$pooled</code> 取。跨软件复现时，方法与参数可以对齐，随机数不能对齐。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 14.1　辨析反对意见（原书练习 1）</div>
+<p>对下列四条反对意见，判断它们「有理据」「无根据」还是「视情形而定」，并写两三句理由：</p>
+<p>(a)「多重填补就是编造数据。」</p>
+<p>(b)「若 MI 与完整记录分析结果差很多，MI 一定错了。」</p>
+<p>(c)「只有 MCAR 时才能用 MI。」</p>
+<p>(d)「对基线变量做 MI 时，不应使用未来测量的变量。」</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(a) <strong>视情形而定/多为无根据</strong>。MI 确实生成观测数据中没有的数值，但它是在明确假定（MAR、填补模型）下对缺失值分布抽样，并把不确定性纳入方差；「编造」的批评若指「没有假定支撑」，那所有缺失数据处理方法（包括完整记录分析隐含的 MCAR 假定）都在「编造」。关键区别是假定是否透明、是否做敏感性分析。</p>
+<p>(b) <strong>无根据</strong>。两者结果差异大，恰恰可能是完整记录分析有偏（缺失依赖结局或关键协变量），而 MI 纠正了偏倚。差异本身不是判错的标准；要看哪种方法的假定更可信，并用敏感性分析检验。</p>
+<p>(c) <strong>无根据</strong>。标准 MI 软件假定 MAR（不是 MCAR）；本书第 10 讲还讨论了 MNAR 下的 MI。MCAR 是 MAR 的特例，不是使用 MI 的前提。</p>
+<p>(d) <strong>视情形而定</strong>。若「未来变量」是缺失机制的驱动变量或与基线变量强相关，纳入它能提高填补质量；但若未来变量本身受处理/结局影响，纳入可能引入「逆因果」式的偏倚（例如用治疗后指标填补基线）。原书 14.2 的反对 4 讨论的正是这类情形：关联不等于因果，要画 DAG 判断。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.2　写一段可复现的方法（原书练习 2）</div>
+<p>取你在第 6 讲练习中做过的一次 MI 分析（或本讲案例），假设要收入论文补充材料（不限字数），写出方法段。要求：(a) 别人拿着数据、没有你的代码也能复现；(b) 每个选择都给出理由。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>参考答案应覆盖：数据与样本量；各变量缺失比例、完整记录比例、缺失模式图；机制假定与论证；填补模型（变量清单、变量类型、模型、交互/非线性、是否 SMC/FCS）；软件与版本；种子；\(K\) 及选择理由（FMI/MCSE/规则）；合并方法（Rubin 规则、自由度）；诊断（逐份 + 合并）；敏感性分析（假定、参数范围、结果）。</p>
+<p>示例句式：「采用 FCS MI（mice 3.19.0，R 4.6.0，seed = 2026，m = 20）。填补模型包含实质模型全部变量及辅助变量 A、B；连续变量用 PMM，二元变量用 logistic 回归。选择 m = 20 是因为最大 FMI 为 0.48，按 \(\gamma/K\le0.05\) 需 \(K\ge10\)，并额外留出余量；主要结果的 MCSE 为……。对每份填补数据分别检查残差与影响点；用 Rubin 规则合并，自由度按 Barnard–Rubin。敏感性分析对缺失变量施加 δ = ±0.5 SD 的平移，结论方向不变。」</p>
+<p>评分要点不是「写得多」，而是「另一个人能否照做」：软件版本、种子、变量清单、K 的理由、敏感性参数，缺一项就扣一项。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.3　审查一篇已发表论文（原书练习 3）</div>
+<p>在你所在领域检索「multiple imputation」，选一篇论文，回答：(a) 方法细节够不够复现？(b) 若不够，你还需要什么？(c) 作者是否给出建模理由、是否做敏感性分析？你认为推断有效吗？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>没有标准答案。检查清单：是否报告缺失比例/模式；是否说明 MAR 论证；填补模型是否列出变量；是否报告软件、版本、种子、\(K\)；是否报告 FMI/MCSE；是否做敏感性分析；是否把「完整记录」与「MI」结果并列。常见问题：只写「MI 10 次」；不报告种子与软件版本；把「剔除缺失者」藏在入选标准里（14.3 的 pre-filtering）；只报 MI 不报完整记录，读者无法判断缺失的影响。</p>
+<p>(c) 的「推断是否有效」要谨慎：不能仅凭报告不全就断定无效；应区分「报告不足」与「方法错误」。但报告不足本身就妨碍批判性评价，这是原书 14.3 的立场。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.4　三条 K 规则的比较（原书练习 4 的简化版）</div>
+<p>用本讲 R 脚本 §1 的数据（或自选数据），完成：(a) 按 Bodner 线性规则确定 \(K\)；(b) 按 (14.1) 的二次规则，用初始 \(K_{\text{init}}=5\) 估计 FMI 后确定 \(K_{\text{total}}\)；(c) 按 14.6.1 的两步法，用刀切 MCSE 确定 \(K_{\text{total}}\)。比较三者，并换种子重复一次。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>本讲数据的不完全记录比例为 70.4%，线性规则给 \(K\ge71\)；最大 FMI 0.481，若 \(\gamma/K\le0.01\) 则 \(K\ge49\)。二次规则的公式为 \(K=1+0.5(\hat\gamma E[\widehat{\mathrm{SE}}]/\sqrt{\mathrm{Var}[\widehat{\mathrm{SE}}]})^2\)，需要从初始 5 份填补估计 \(E[\widehat{\mathrm{SE}}]\) 与 \(\mathrm{Var}[\widehat{\mathrm{SE}}]\)，因此结果依赖初始种子，换种子会变。</p>
+<p>典型发现：线性规则最简单、确定性，但对标准误可能不足；二次规则对标准误更针对，但在 \(\gamma\) 大、目标严时给出很大的 \(K\)；两步刀切法直接以目标统计量的 MCSE 为准，最贴合「报告到几位小数」的需求，但也最依赖初始估计，且原书说尚未全面评估。比较时应报告三者的 \(K_{\text{total}}\)、换种子后的差异、以及最终统计量在小数点后几位一致。</p>
+<p>注意：三种规则回答的是不同问题——线性规则控制「平均意义下的 MCSE」，二次规则控制「标准误的 MCSE」，两步法控制「你指定的统计量的 MCSE」。不要把它们当成同一问题的三种近似。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.5　完整记录比例的计算</div>
+<p>某数据集有 8 个变量，每个变量独立地缺失 5%。(a) 完整记录比例是多少？(b) 若其中 4 个变量（同一问卷）总是一起缺失，且这组变量的缺失率仍为 5%，完整记录比例是多少？(c) 比较两者，说明为什么「看每个变量的缺失率」不够。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(a) 独立缺失：\((1-0.05)^8=0.95^8\approx0.663\)，即约 66.3%。</p>
+<p>(b) 把 4 个变量看成一组，整组以 5% 概率缺失；另外 4 个变量各自独立缺失 5%。完整记录要求整组不缺失且其余 4 个都观测：\(0.95\times0.95^4=0.95^5\approx0.774\)，即约 77.4%。（若「这组变量的缺失率仍为 5%」指每个变量各 5% 且完全相关，则整组缺失概率是 5%。）</p>
+<p>(c) 两种情形下每个变量的缺失率都是 5%，但完整记录比例相差 11 个百分点。原因是缺失的<strong>相关性</strong>：一起缺失时，「一行全在」的概率按「组」而不是按「变量」相乘。只看单变量缺失率会高估可用样本，也会误判缺失机制（相关缺失往往提示问卷/流程层面的原因）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.6　FMI 与缺失比例</div>
+<p>原书 14.1.7 提到「约 10% 缺失，但 FMI 接近 1」的例子。请解释：什么情况下会出现这种现象？它提示填补模型可能有什么问题？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>FMI 衡量的是「缺失信息占总体信息的比例」，取决于缺失变量与已观测变量（尤其结局）的关系，而不是简单的缺失百分比。若缺失变量几乎完全由其他变量决定（例如「总分」由各分项相加、或某个变量是另一个变量的确定性函数），那么即使缺失比例不高，关于该变量分布的信息也几乎全部来自模型假定，FMI 会接近 1。</p>
+<p>常见原因：(i) 填补模型里有一个与缺失变量近乎共线的变量（完全共线性/结构依赖）；(ii) 模型设定错误，例如把本应非线性/交互的关系设成线性；(iii) 分类变量的分离（perfect prediction）；(iv) 缺失机制极强，观测数据对缺失值几乎无信息。处理：检查变量间的确定性关系，去掉冗余变量，改用合适的模型（如 passive imputation 处理总分），或用 White et al. (2010) 的方法处理分离。FMI 接近 1 不是「缺失太多」的必然结果，而是「模型/数据有问题」的信号。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.7　基线表的三种口径</div>
+<p>一项随机试验的结局有 20% 缺失，基线协变量 X 有 10% 缺失。请设计「表 1」的列，并说明每一列的含义与用途。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>建议至少三列（或两列 + 脚注）：</p>
+<p>(1) <strong>全部随机化个体</strong>（所有随机分到的人，基线变量按可用记录汇总）：用于检查随机化是否平衡，不受结局缺失影响。</p>
+<p>(2) <strong>结局观测到者</strong>（或完整记录）：用于检查「谁被纳入分析」，若与 (1) 差异大，说明缺失不是 MCAR，可能依赖基线。</p>
+<p>(3) <strong>填补数据</strong>（观测 + 填补，按 MI 的 \(K\) 份合并或取一份展示）：当主分析用 MI 时，让读者看到实际进入分析的数据分布。</p>
+<p>含义：列 (1) 回答「 randomization 是否成功」；列 (2) 回答「分析样本是否代表随机化人群」；列 (3) 回答「MI 是否改变了分布」。若 (1) 与 (2) 差异实质，应在正文解释，并把预测缺失的变量纳入实质模型/填补模型。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.8　诊断量怎么合并</div>
+<p>下列诊断量分别应按 14.5 的哪种方式合并？(a) Cox 模型的时间交互项；(b) 残差正态性检验的 p 值；(c) 嵌套模型的似然比检验；(d) 相关系数（作为诊断量）。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(a) 参数估计 → 常规 Rubin 规则（若分布偏斜，先变换）。</p>
+<p>(b) p 值 → p 值合并规则，或 p 值的 logistic 变换后按 Rubin 规则；原书说哪种最好尚不清楚。</p>
+<p>(c) LRT 统计量 → 针对 LRT 的 Rubin 规则（§2.5.4），但其效能可能较低。</p>
+<p>(d) 相关系数 → 先做 Fisher z 变换，再按参数估计的 Rubin 规则合并，最后反变换。</p>
+<p>总原则：能选参数估计形式 (a) 就选 (a)，因为其推断性质最好；p 值与 LRT 版本可能缺乏效能。合并前要逐份检查极端值。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.9　种子与可复现性</div>
+<p>同事说：「我在 Stata 里用 `set seed 1`，你在 R 里用 `set.seed(1)`，我们应该得到相同的填补。」这句话对吗？列出至少五个影响精确复现的因素。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>不对。随机数种子在不同软件之间<strong>没有对应关系</strong>：Stata 的 `set seed 1` 与 R 的 `set.seed(1)` 生成的随机数序列不同，即使种子数值相同。跨软件只能复现方法与结果的数量级，不能复现具体填补值。</p>
+<p>影响精确复现的因素：① 种子；② 软件版本；③ 操作系统；④ 随机数生成方法与流（如 Stata 的多条流、R 的 `RNGkind`/`sample.kind`）；⑤ 数据排序；⑥ 变量顺序（少见但可能）；⑦ 填补模型与参数（`m`、方法、预测变量）；⑧ 并行/多线程设置。</p>
+<p>实践建议：报告「软件 + 版本 + 种子 + m + 数据行数/变量顺序」；保存脚本与 session info；若跨软件核对，比较估计值与标准误，而不是逐个填补值。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 14.10　模拟研究设计与 K（综合）</div>
+<p>你要做一项模拟研究，比较「完整记录分析」与「MI」在缺失比例 25% 和 50% 下的偏倚与覆盖率。请回答：(a) 种子应怎么设？(b) 完整数据应固定还是每次重模拟？(c) 每次重复的 \(K\) 选多少，理由是什么？(d) 若发现 MI 的经验标准误比完整记录大，能否结论「MI 效率更低」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>(a) 在模拟循环<strong>外</strong>设一次种子；循环内不要重置（否则第 2 次起的数据/分析完全相同）。最好每次迭代前记录 RNG 状态，便于复现特定数据集。</p>
+<p>(b) 每次<strong>重新模拟完整数据</strong>。固定完整数据会使完整数据分析的 CI 每次相同，覆盖率只能是 0 或 1，也无法比较效率（完整数据方差被人为固定为 0），还会掩盖 MI 可能的超效率。</p>
+<p>(c) \(K=5\) 或 10 在推断有效性上没问题，但会让 MI 显得低效。若研究目的是比较推断性质，\(K\) 小是可接受的，但要报告并说明；若要比较效率或与极大似然对比，应增大 \(K\)（例如按 \(\gamma/K\le0.01\) 或目标 RE=0.99）。可用 14.6.1 的两步法在预试验中确定 \(K\)，并在不同 FMI 设定下保持 RE 一致。</p>
+<p>(d) 不能。经验标准误大可能来自 \(K\) 小（\(RE=1/(1+\gamma/K)\)），而不是 MI 方法本身效率低。应报告 \(K\) 与 FMI，并在更大 \(K\) 下复核；若大 \(K\) 下仍更大，才谈得上效率差异。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>蒙特卡洛误差</td>
+  <td>Monte Carlo error (MCSE)</td>
+  <td>模拟带来的估计波动，可用 \(\sqrt{B/K}\) 或刀切法估计</td>
+</tr>
+<tr>
+  <td>刀切法</td>
+  <td>jack-knife</td>
+  <td>逐个删除一份填补，估计 MCSE 的重抽样方法</td>
+</tr>
+<tr>
+  <td>信息缺失比例</td>
+  <td>fraction of missing information (FMI)</td>
+  <td>缺失信息占总体信息的比例，随统计量变化</td>
+</tr>
+<tr>
+  <td>相对效率</td>
+  <td>relative efficiency (RE)</td>
+  <td>\(K\) 次与无穷次填补相比的效率，\(1/(1+\gamma/K)\)</td>
+</tr>
+<tr>
+  <td>线性规则</td>
+  <td>linear rule (Bodner)</td>
+  <td>\(K\ge\) 不完全记录百分比</td>
+</tr>
+<tr>
+  <td>二次规则</td>
+  <td>quadratic rule (von Hippel)</td>
+  <td>式 (14.1)，针对标准误的 MCSE</td>
+</tr>
+<tr>
+  <td>两阶段规则</td>
+  <td>two-stage rule</td>
+  <td>先小 \(K\) 估计 MCSE，再按 \(K^{-1/2}\) 推算</td>
+</tr>
+<tr>
+  <td>缺失模式</td>
+  <td>missing data pattern</td>
+  <td>哪些变量在哪些行同时缺失</td>
+</tr>
+<tr>
+  <td>UpSet 图</td>
+  <td>UpSet plot</td>
+  <td>用竖条与点阵展示缺失组合频率</td>
+</tr>
+<tr>
+  <td>可用记录</td>
+  <td>available records</td>
+  <td>每个变量各自可得的观测值</td>
+</tr>
+<tr>
+  <td>完整记录</td>
+  <td>complete records</td>
+  <td>所有变量都观测到的行</td>
+</tr>
+<tr>
+  <td>基线表</td>
+  <td>baseline table / table 1</td>
+  <td>各组基线特征的汇总</td>
+</tr>
+<tr>
+  <td>模型诊断</td>
+  <td>model diagnostics</td>
+  <td>残差、影响点、假定检验等</td>
+</tr>
+<tr>
+  <td>合并诊断量</td>
+  <td>combining diagnostics</td>
+  <td>参数型用 Rubin 规则，p 值/LRT 用专门规则</td>
+</tr>
+<tr>
+  <td>病态协方差矩阵</td>
+  <td>ill-conditioned covariance matrix</td>
+  <td>行列式接近零，数值不稳定</td>
+</tr>
+<tr>
+  <td>岭回归</td>
+  <td>ridge regression</td>
+  <td>增大对角项以稳定估计</td>
+</tr>
+<tr>
+  <td>收缩</td>
+  <td>shrinkage</td>
+  <td>把系数拉向零/常数</td>
+</tr>
+<tr>
+  <td>前置依赖</td>
+  <td>antedependence</td>
+  <td>逆协方差矩阵呈带状，变量只依赖相邻变量</td>
+</tr>
+<tr>
+  <td>双重 MI</td>
+  <td>twofold MI</td>
+  <td>纵向数据按时间窗口分块填补（Nevalainen）</td>
+</tr>
+<tr>
+  <td>时内/跨时循环</td>
+  <td>within/across time cycles (\(C_w/C_a\))</td>
+  <td>双重 MI 的两层迭代</td>
+</tr>
+<tr>
+  <td>轮换窗口</td>
+  <td>rotating window</td>
+  <td>按变量轮流建模的提案</td>
+</tr>
+<tr>
+  <td>记录连锁</td>
+  <td>record linkage</td>
+  <td>跨数据库匹配同一人</td>
+</tr>
+<tr>
+  <td>匹配权重</td>
+  <td>matching weight \(w_{ij}\)</td>
+  <td>个体 \(i\) 与次库个体 \(j\) 匹配的可信度</td>
+</tr>
+<tr>
+  <td>先验信息填补</td>
+  <td>prior informed imputation (PII)</td>
+  <td>用匹配权重构造先验再填补</td>
+</tr>
+<tr>
+  <td>种子</td>
+  <td>seed</td>
+  <td>伪随机数生成器的初始状态</td>
+</tr>
+<tr>
+  <td>随机数状态</td>
+  <td>RNG state</td>
+  <td>迭代开始前的生成器状态，便于复现</td>
+</tr>
+<tr>
+  <td>固定完整数据</td>
+  <td>fixed complete data</td>
+  <td>模拟中只重抽缺失机制，不重抽数据</td>
+</tr>
+<tr>
+  <td>超效率</td>
+  <td>superefficiency</td>
+  <td>MI 比完整数据分析更有效的现象</td>
+</tr>
+<tr>
+  <td>极大似然多重填补</td>
+  <td>maximum-likelihood MI</td>
+  <td>从预测分布抽样、不抽参数后验，用于生成数据</td>
+</tr>
+<tr>
+  <td>预筛选</td>
+  <td>pre-filtering</td>
+  <td>通过入选标准排除缺失者，掩盖缺失规模</td>
+</tr>
+<tr>
+  <td>存储样式</td>
+  <td>storage style</td>
+  <td>Stata 的 wide/mlong/flong/flongsep</td>
+</tr>
+<tr>
+  <td>宽格式</td>
+  <td>wide</td>
+  <td>每份填补生成新变量</td>
+</tr>
+<tr>
+  <td>长格式</td>
+  <td>mlong/flong</td>
+  <td>填补行堆叠；flong 重复完整行</td>
+</tr>
+<tr>
+  <td>分离</td>
+  <td>separation</td>
+  <td>分类变量被完美预测，导致抽样困难</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>只看单变量缺失率，不看缺失模式</strong>：每个变量 5% 缺失也可能让完整记录只剩 66%，相关缺失时更糟。</li>
+<li><strong>把 FMI 当成缺失比例</strong>：FMI 取决于缺失变量与观测变量/结局的关系；10% 缺失可以有 FMI≈1。</li>
+<li><strong>认为 \(K\) 小则推断无效</strong>：小 \(K\) 的推断仍有效，只是效率低、MCSE 大；两者要分开说。</li>
+<li><strong>用 Bodner 规则控制标准误</strong>：线性规则对标准误不足，标准误要用二次规则或两步法。</li>
+<li><strong>只报告 \(K\)，不报告依据</strong>：必须报告 FMI/MCSE、目标与选择规则。</li>
+<li><strong>把 MCSE 当成 Rubin SE</strong>：前者是模拟波动，后者是参数不确定性；量级可能差很多。</li>
+<li><strong>固定完整数据做模拟</strong>：覆盖率只能是 0/1，无法评估频率学派性质，还会掩盖超效率。</li>
+<li><strong>在模拟循环内设种子</strong>：导致后续重复完全相同；种子应在循环外设一次。</li>
+<li><strong>跨软件用相同种子求相同结果</strong>：Stata 与 R 的随机数不对应。</li>
+<li><strong>只写「MI 10 次」</strong>：不可复现；缺软件版本、种子、模型、变量清单、敏感性分析。</li>
+<li><strong>只报完整记录的基线表</strong>：隐藏了「谁被排除」，读者无法判断缺失是否依赖基线。</li>
+<li><strong>所有诊断量都用 Rubin 规则合并</strong>：p 值与 LRT 要用各自的规则；能选参数型就选参数型。</li>
+<li><strong>用显著性检验做填补模型的变量选择</strong>：不可靠；大 \(p\) 时考虑 ridge/约束/非参数收缩。</li>
+<li><strong>把 ridge 的 λ 设得过大</strong>：填补模型不追求简约，λ 只需稳定估计，不要明显收缩。</li>
+<li><strong>把「极大似然 MI」当成普通 MI</strong>：14.11.4 的 <code>norm.nob</code> 不抽参数后验，目的是生成数据，不是反映不确定性。</li>
+<li><strong>认为 PII 可以忽略匹配质量与结局的关联</strong>：若匹配概率依赖待链接变量，必须用选项 2。</li>
+<li><strong>把附录 C 的 Stata 命令当成已在本机验证</strong>：本教程只转录，未执行。</li>
+</ul>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>译本 14.4 把 outcome data 译作「反应数据」</strong>（如「存在反应数据缺失的试验中」）。按中文统计术语，outcome 应译「结局」；本教程统一用「结局数据」。这是全书译本的系统性译法，不是单处错误。</li>
+<li><strong>14.6 正文作 von Hippel (2020)，练习 4 作 Von Hippel (2009)</strong>。原书前后不一致；以正文与参考文献的 2020 为准，练习中的 2009 疑为笔误。</li>
+<li><strong>14.8.2 首句译文语义含混</strong>：「与把收缩施加于全部参数 β, 不同，另一种途径是明确指定哪些参数应当设为零。」英文原意是「另一种对全部参数施加收缩的途径，是明确指定哪些应设为零」；译文把「alternative approach」拆错，读者可能误以为两种途径互斥。</li>
+<li><strong>14.11.4 的「极大似然多重填补」未在译文中解释</strong>。它对应 <code>mice.impute.norm.nob</code>（不抽参数后验的 norm）与 Stata <code>ice</code> 的 <code>nodraw</code>，与普通 MI 的目标不同；译文直接沿用「MI」一词，易被误解为 14.1–14.6 的 MI。</li>
+<li><strong>附录 C 的 C.1 输出表在译本中为 [FIGURE]</strong>（图片），无法从文本读取具体数值。本教程按原书正文描述列含义，并用本机 mice 3.19.0 实测补充了列名（<code>term, estimate, std.error, statistic, df, p.value</code>；<code>lambda</code>/<code>fmi</code> 在 <code>$pooled</code>）。</li>
+<li><strong>附录 C 的 Stata 命令在译本中以代码块/图片混合呈现</strong>，部分命令可见、部分不可见。本教程按英文原文转录了 <code>mi set</code>、<code>mi register</code>、<code>mi impute</code>、<code>mi estimate</code>、<code>mi convert</code>，并明确标注未执行。</li>
+<li><strong>表 C.1 在译本中标记为 [FIGURE]</strong>。四个样式的变量名（<code>_1_y1</code>、<code>_2_y1</code>、<code>_mi_miss</code>、<code>_mi_m</code>、<code>_mi_id</code>）在正文可核对；本教程按正文重建表，未复制原图。</li>
+<li><strong>页码说明</strong>：译本附录 C 顶部写「原书第 416–419 页」，这是 PDF 物理页；按全书偏移 22，印刷页为 394–397。本教程引用印刷页，并在标题处注明两者。</li>
+<li><strong>图 14.2 的图例符号（∘、•、◇、■）在译本中可能显示不全</strong>。本教程重绘时改用颜色 + 线型区分（实线/虚线、实心点），避免依赖特殊符号。</li>
+<li><strong>14.5 的「p 值的合并规则（第 73 页）」是原书印刷页</strong>，对应本教程第 2 讲 §2.6 的 p 值合并；译本未加交叉说明，读者直接翻页可能找不到。</li>
+<li><strong>14.2 的「自身成功的牺牲品」段落</strong>：译文可读，但「合作者/审稿人强求」的语气比原文弱；原文对「不必要地使用 MI」的批评更直接。这里按原意重述，未逐字照译。</li>
+<li><strong>14.6.1 的刀切法脚注</strong>：Stata 用 <code>mi estimate</code> 的 <code>mcerror</code> 选项，R 有 beta 版（Gasparini, 2022）。译本把 beta version 译「测试版」，可接受，但读者可能误以为 R 已有稳定实现；本教程明确写「beta 版」。</li>
+</ol>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能按顺序说出 14.1 的 10 个步骤，并解释每一步的目的。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能画/解释缺失模式图，并计算「独立缺失时完整记录比例」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出辅助变量四准则 (a)–(d)，并各举一例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么 MAR 假定对分析师构成「利益冲突」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能回应「MI 就是编造数据」「只有 MCAR 才能用 MI」两条反对意见。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释「MAR 相当于 δ=0」的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出一份可复现的 MI 方法段（九要素）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分可用记录、完整记录、填补数据三种基线汇总。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出诊断量合并的三种方式，并知道优先选参数型。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释「小 K 推断有效但效率低」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 Bodner 线性规则与 von Hippel 二次规则 (14.1)，并说明差别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能描述 14.6.1 的两阶段刀切算法（5 步）与 \(K_{\text{total}}\) 公式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能比较「每个模型/每个项目/每个数据集」三种 MI 策略的利弊。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释病态协方差矩阵的两个原因与两条处理途径。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 ridge 更新 (14.2)，并说明 Schafer 的 \(\mathbf S^\star\) 替代方案。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能描述 twofold MI 的三个时间步骤与 \(C_w/C_a\) 的建议。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 PII 的先验 (14.3)，并区分选项 1 与选项 2。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出精确复现的至少五个依赖因素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能识别模拟研究中的种子陷阱，并写出正确写法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么固定完整数据的模拟研究不能评估覆盖率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释模拟研究中 \(K=5\) 为什么会「让 MI 显得低效」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能描述用 MI 模拟数据的五步法，并说明为何要用极大似然 MI。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能在 R（mice）与 Stata（mi）之间对照基本命令。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 Stata 四种存储样式的结构与适用场景。</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>全书完</strong>。感谢你读完这 15 讲。回到<a href="index.html">目录</a>可以按讲次重看；若想检验掌握程度，任选一讲的练习作答后发给我，我会逐项反馈并更新进度。最后一讲没有「下一讲」，但第 14 章的问题意识——<strong>先想清楚假定，再动软件</strong>——适用于此后的每一个不完整数据分析。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="13-causal-inference.html"><span>上一章</span>13 · 因果推断</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn disabled"></span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 James R. Carpenter、Jonathan W. Bartlett、Tim P. Morris、
+      Angela M. Wood、Matteo Quartagno、Michael G. Kenward，
+      <em>Multiple Imputation and its Application</em>
+      （Wiley，Statistics in Practice，第 2 版，2023；ISBN 978-1-119-75608-8）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是缺失数据机制、多重填补的贝叶斯理据与 Rubin 规则、
+      连续/二元/有序/无序分类数据的填补模型、非线性与生存数据、多水平结构、敏感性分析、测量误差、
+      抽样权重与因果推断；教程把<strong>作者观点、推导条件与教学补充</strong>分开标注。
+      原书没有公开的受试者级数据；模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

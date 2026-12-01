@@ -1,0 +1,11 @@
+R 4.6.0 survival 3.8.6 
+Teaching data: training n=120, genomic p=180, test n=240; events= 53 103 
+Four-fold inner CV uses fold-specific means/SDs; test set used only after tuning. Uno C at tau=3, half credit for score ties.
+                     method lambda genes   inner_C   train_C    test_C          KKT
+Ridge                 Ridge    0.8   180 0.7225888 0.8858067 0.7281794 3.691086e-07
+ElasticNet       ElasticNet    0.1    26 0.7715681 0.8756138 0.7621378 9.048591e-07
+Lasso                 Lasso    0.1     8 0.7802470 0.8366677 0.7749077 5.299213e-07
+PCR5       PCR5_preselected     NA   180        NA 0.7103437 0.7249420           NA
+Gradient maximum finite difference error: 3.438248e-11 
+Unpenalized 3-variable beta difference vs coxph: 3.131975e-09 
+Orthogonal quadratic teaching example z=1.2, lambda=.5: Lasso= 0.7 Ridge= 0.8 EN mixing .5= 0.76 

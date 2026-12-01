@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　引言 · 临床试验的统计监测</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/monitoring.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SM</span>
+    <span class="brand-text">临床试验的统计监测<small>Statistical Monitoring of Clinical Trials: A Unified Approach — Proschan · Lan · Wittes (2006)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">动机与框架 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-为什么临床试验需要监测">1.1 为什么临床试验需要监测</a><a class="toc-l2" href="#1-2-cast-当早期数据指向危害">1.2 CAST：当早期数据指向危害</a><a class="toc-l3" href="#1-2-1-设计与背景">1.2.1 设计与背景</a><a class="toc-l3" href="#1-2-2-第一次查看-3-对-19-但不知道方向">1.2.2 第一次查看：3 对 19，但不知道方向</a><a class="toc-l3" href="#1-2-3-揭盲与终止">1.2.3 揭盲与终止</a><a class="toc-l2" href="#1-3-mustt-早期不利趋势的反转">1.3 MUSTT：早期不利趋势的反转</a><a class="toc-l2" href="#1-4-whi-当总体风险超过总体获益">1.4 WHI：当总体风险超过总体获益</a><a class="toc-l2" href="#1-5-个体伦理与集体伦理">1.5 个体伦理与集体伦理</a><a class="toc-l2" href="#1-6-新出现的数据与试验结束时的数据">1.6 新出现的数据与试验结束时的数据</a><a class="toc-l2" href="#1-7-上边界与下边界为什么不对称">1.7 上边界与下边界为什么不对称</a><a class="toc-l3" href="#1-7-1-上边界-证明获益">1.7.1 上边界：证明获益</a><a class="toc-l3" href="#1-7-2-下边界-防止不可接受的风险">1.7.2 下边界：防止不可接受的风险</a><a class="toc-l3" href="#1-7-3-例外-什么时候对称边界才恰当">1.7.3 例外：什么时候对称边界才恰当</a><a class="toc-l2" href="#1-8-从-brown-到-pocock-一条简史">1.8 从 Brown 到 Pocock：一条简史</a><a class="toc-l2" href="#1-9-本章的三个教训">1.9 本章的三个教训</a><a class="toc-l2" href="#交互图-1-1-早期不利趋势会不会反转">交互图 1.1　早期不利趋势会不会反转？</a><a class="toc-l2" href="#案例与-r-复算">案例与 R 复算</a><a class="toc-l3" href="#案例-1-1-cast-第一次查看的算术">案例 1.1　CAST 第一次查看的算术</a><a class="toc-l3" href="#案例-1-2-早期趋势反转的概率">案例 1.2　早期趋势反转的概率</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">动机与框架</div>
+      <h1>第 1 章　引言</h1>
+      <p class="subtitle">CAST、MUSTT、WHI 三个案例：个体伦理与集体伦理、获益与危害的不对称、单侧上边界与模糊的下边界</p>
+    </div>
+
+    <div class="meta">
+<p><strong>原书</strong>：第 1 章，印刷页 1–8（PDF 14–21）。</p>
+<p><strong>定位</strong>：全书的问题意识。它不讲边界公式，而是用 CAST、MUSTT、WHI 三个真实试验说明：为什么「看数据」这件事本身需要统计纪律；为什么获益与危害的边界不对称；为什么新出现的数据不能拿来做最终推断。</p>
+<p><strong>注意</strong>：本章没有一条需要推导的公式，但概念密度很高。后面每一章的技术选择，几乎都能回到本章的三个区分：个体伦理／集体伦理、决策／推断、上边界／下边界。</p>
+</div>
+
+<p>本讲把内容分成三类：<strong>作者观点</strong>（转述原书立场）、<strong>领域共识</strong>（监管指南或教科书共识）、<strong>教学补充</strong>（本教程的推导、R 复算与跨章连接）。原书第 1 章基本上是作者的观点性引言，因此下文凡涉及「监测应当怎样做」的判断，均按作者观点处理；试验事实、日期与数字属于可核对的历史记录。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说明随机化、盲法与知情同意各自解决什么问题，以及它们为什么构成监测的伦理起点。</li>
+<li>复述 CAST 的设计、第一次期中查看的数据与 DSMB 的决策逻辑，解释「无论方向如何都不停」是什么意思。</li>
+<li>用 CAST 说明「早期数据提示危害」与「最终推断证明危害」不是一回事。</li>
+<li>复述 MUSTT 的早期趋势与最终结果，说明为什么早期不利趋势可以反转。</li>
+<li>复述 WHI 的终点结构与提前终止的理由，说明多终点试验中「总体风险超过总体获益」如何成为停止依据。</li>
+<li>区分个体伦理与集体伦理，并说明「停得太晚」与「停得太早」各自的代价。</li>
+<li>区分新出现的数据与试验结束时的数据：前者用于决策，后者用于推断。</li>
+<li>解释为什么有效性上边界是单侧的，而危害下边界虽然也是单侧、形状却通常不同。</li>
+<li>说明「越过下边界只是提示危害，通常不证明危害」的含义，以及为什么一项试验可以有多条下边界。</li>
+<li>说出从 Brown 到 Einstein、Wald、Armitage、Pocock 的简史，以及成组序贯方法解决了什么实际问题。</li>
+<li>用一句话概括本章的核心张力：<strong>证据要足够强才能改变实践，但又不能强到让受试者无谓地暴露于劣势治疗。</strong></li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>随机临床试验的基本结构</strong>：知道对照组、随机化、双盲、主要终点、知情同意。若这些词还陌生，先看任何临床试验概论的第一章。</li>
+<li><strong>假设检验的两类错误</strong>：知道 $\alpha$ 是原假设为真时错误拒绝的概率，$\beta$ 是备择为真时未拒绝的概率。本章不计算，但后面每一章都要用。</li>
+<li><strong>数据安全监测委员会（DSMB）</strong>：知道它是一个独立于申办方与研究者、定期审阅期中数据的委员会。本章会反复出现。</li>
+<li><strong>风险与获益</strong>：能区分「疗效终点」与「安全性终点」，知道同一种治疗可能在一个终点上获益、在另一个终点上致害。</li>
+</ul>
+<p>本章不需要公式先修。唯一需要记住的记号是后面才会正式定义的 $Z(t)$ 与 $B(t)$；这一讲只要理解它们的直觉：$Z$ 是「估计除以标准误」，$B$ 是「$Z$ 乘以信息分数的平方根」。</p>
+<hr />
+<h2 id="1-1-为什么临床试验需要监测">1.1 为什么临床试验需要监测</h2>
+<p><strong>作者观点</strong>：临床医学的进步依赖于对新治疗干预安全性与有效性的准确评价。相关数据可以来自理论生物学、体外实验、动物研究、流行病学资料，但对一项干预效果的最终检验，来自随机临床试验。</p>
+<p>随机试验的逻辑很短：</p>
+<ol>
+<li>一部分参与者接受新疗法，另一部分接受对照；</li>
+<li>分配由随机机制决定，而不是由研究者或患者选择；</li>
+<li>在可能的情况下，患者与研究者都不知道分组（双盲）；</li>
+<li>事件判定依据方案中事先规定的明确标准，并尽可能在不知分组的情况下进行。</li>
+</ol>
+<p>随机化使两组在期望上可比，并消除「研究者主观挑选谁接受新药」带来的选择偏倚。对患者设盲，使安慰剂效应在各组之间保持一致；对研究者设盲，防止因为同情被认为接受了较差治疗的患者，而在各组之间出现不同的背景治疗。因为试验单元是人，随机化与盲法又要求患者在被分配之前接受不确定的状态，所以还需要正式的知情同意，以及研究期间对安全性的持续监测。</p>
+<p>监测（monitoring）在这里不是「巡查临床中心是否按方案执行」的行政动作，而是一个统计过程：<strong>在试验尚未结束时，反复评估不断累积的数据，判断是否应当继续、暂停或终止。</strong> 这个判断通常由数据安全监测委员会（DSMB）承担。DSMB 由与试验没有其他利益关联的专家组成，向申办方建议是否终止试验，并宣告试验治疗是有益还是有害。</p>
+<div class="box key">
+<div class="box-title">George Eliot 的那句话</div>
+<p>原书引了《Daniel Deronda》里的一句话：「凡对应当在何处停下缺少些许判断者，我们便无法安全地做成任何事。」这句话放在临床试验里有两层意思：第一，停止规则必须事先想清楚；第二，停止本身不是纯粹的统计问题，它包含判断。本书后面会给出严格的边界，但边界从来不能替代判断。</p>
+</div>
+
+<p>监测的困难在于，它同时服务于两群人：</p>
+<ul>
+<li><strong>试验中的受试者</strong>：如果已有证据表明一种治疗明显更好或明显更差，继续让他们接受劣势治疗是不道德的。</li>
+<li><strong>未来的患者</strong>：如果试验停得太早，证据不够强，医学界不会改变实践，监管机构不会批准产品，未来患者反而失去获得更好治疗的机会。</li>
+</ul>
+<p>这两种考虑有时一致，有时冲突。第 1 章的三个试验，就是三种不同的冲突形态。</p>
+<hr />
+<h2 id="1-2-cast-当早期数据指向危害">1.2 CAST：当早期数据指向危害</h2>
+<h3 id="1-2-1-设计与背景">1.2.1 设计与背景</h3>
+<p>心律失常抑制试验（Cardiac Arrhythmia Suppression Trial，CAST）要回答的问题是：对既往有心肌梗死的患者，抑制其心律失常能否预防心脏骤停与猝死？</p>
+<p>背景看起来很合理：心律失常已知会使这类患者易于发生心脏骤停和猝死，因此抑制心律失常应当能预防这些事件。CAST 的入组流程是：</p>
+<ol>
+<li>每名候选患者按预定顺序接受抗心律失常药物；</li>
+<li>直到找到一种能抑制其至少 80% 心律失常的药物；</li>
+<li>找到者随机分配接受该药或匹配的安慰剂；</li>
+<li>找不到者不入组。</li>
+</ol>
+<p>试验设计时，医学界许多人相信抑制心律失常有益，几乎没有人认为它可能有害。事实上，一些专家强烈认为这项试验不合伦理，因为一半心律失常可被抑制的患者被剥夺了能够抑制其心律失常的药物（Moore, 1995，第 217 页）。</p>
+<p>试验最初采用关于获益的<strong>单侧</strong>检验：危害的可能性在统计上根本没有被考虑。但在查看任何数据之前，DSMB 成员就建议加入一条对称的下边界，用于监测危害。这是本章第一个重要细节：<strong>下边界可以在没有先验假设的情况下，作为安全网被事先加进去。</strong></p>
+<h3 id="1-2-2-第一次查看-3-对-19-但不知道方向">1.2.2 第一次查看：3 对 19，但不知道方向</h3>
+<p>1988 年 9 月 16 日，DSMB 第一次审阅结局数据。他们选择保持盲态：看到按 A、B 两组分开的数据，但不知道哪一组是抗心律失常药、哪一组是安慰剂。他们知道的只是：</p>
+<div class="table-wrap">
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>事件（是）</th><th>事件（否）</th><th>合计</th></tr></thead>
+<tbody>
+<tr><td>A 组</td><td>3</td><td>573</td><td>576</td></tr>
+<tr><td>B 组</td><td>19</td><td>552</td><td>571</td></tr>
+<tr><td>合计</td><td>22</td><td>1125</td><td>1147</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<p class="muted" style="font-size:.86rem">表 1.1　CAST 中截至 1988 年 9 月 16 日的心律失常性死亡／心脏骤停例数（原书表 1.1 的重新录入；原书以图片呈现）。</p>
+
+<p>用 R 复算这组数（<code>code/chapter-01.R</code>）：</p>
+<ul>
+<li>A 组事件率 $3/576=0.5208\%$；</li>
+<li>B 组事件率 $19/571=3.3275\%$；</li>
+<li>风险比 $6.3888$，风险差 $2.8067$ 个百分点；</li>
+<li>优势比 $6.5743$；</li>
+<li>Fisher 精确检验双侧 $p=0.000414$；</li>
+<li>合计事件 $22/1147=1.92\%$。</li>
+</ul>
+<p>数字本身很刺眼：两组的相对差异超过 6 倍。但 DSMB 当时不知道 A 组是药还是安慰剂。他们审阅后得出结论：<strong>无论结果的方向如何，都不会终止试验。</strong></p>
+<p>理由分两种情形：</p>
+<ul>
+<li>如果 A 组是抗心律失常药（委员会当时相信如此），3 对 19 说明药物更好，但数据还不足以令人信服地得出获益结论；</li>
+<li>即使 A 组是安慰剂，试验仍处于极早期，结果可能还不足以令人信服到改变医疗实践。</li>
+</ul>
+<p>这就是「盲态审阅」的实际含义：不仅看不见分组标签，而且要在两种方向下分别问「这个证据够不够改变行动」。答案是：都不够。</p>
+<h3 id="1-2-3-揭盲与终止">1.2.3 揭盲与终止</h3>
+<p>随着时间推移，A、B 两组之间的差别越拉越大。1989 年 4 月，应未设盲的协调中心的要求，DSMB 解除盲态。委员会惊讶而警觉地发现：<strong>A 组确实是安慰剂。</strong> 也就是说，早期数据提示，用药物抑制心律失常是有害的。</p>
+<p>即便如此，建议终止仍然困难：</p>
+<ul>
+<li>医学界许多人「知道」抗心律失常治疗有益。许多医生愿意把患者随机分组这一事实，本身就说明获益的证据并不强，但信念一旦形成，很难被早期数据动摇。</li>
+<li>委员会有些成员甚至争辩：问题不是服抗心律失常药的人死得太多，而是安慰剂组死得太少。</li>
+<li>委员会担心，迄今所见的事件数只约占试验结束时预期事件数的 5%，恐怕难以说服那些已经相信抑制心律失常有益的医生。</li>
+</ul>
+<p>委员会最终建议停用恩卡尼（encainide）与氟卡尼（flecainide），这两种药似乎与超额事件相关。两年后，他们建议停用第三种药物莫雷西嗪（moricizine）。1989 年，委员会被同时指责「停得太早」和「停得太晚」；如今几乎所有人都认为，终止的决定与时机都是恰当的。</p>
+<div class="box key">
+<div class="box-title">CAST 的统计教训</div>
+<p>第一次查看时，$p=0.0004$ 已经很小，但 DSMB 仍然没有停。原因不是 $p$ 值不够小，而是<strong>证据的用途不同</strong>：期中数据用于决定「继续还是停止」，最终数据用于推断「治疗效应有多大」。前者要考虑方向未知、事件数少、实践改变的门槛；后者才要求严格的 $\alpha$ 控制。把期中 $p$ 值直接当作最终结论，是监测中最常见的概念错误。</p>
+</div>
+
+<hr />
+<h2 id="1-3-mustt-早期不利趋势的反转">1.3 MUSTT：早期不利趋势的反转</h2>
+<p>第二个例子是多中心非持续性心动过速试验（Multicenter Unsustained Tachycardia Trial，MUSTT；Buxton et al., 1999）。它同样用抗心律失常药物治疗心律失常患者，但与 CAST 有一个关键差别：<strong>MUSTT 用心脏电生理（EP）检查来指导治疗</strong>；药物治疗未成功的患者接受植入式心脏复律除颤器（ICD）。</p>
+<p>图 1.1 显示的是 MUSTT 的早期结果：前 12 例事件中，有 9 例发生在 EP 指导组。</p>
+<div class="box">
+<div class="box-title">图 1.1 的读法（原书图 1.1 的文字描述）</div>
+<p>原图按「无治疗」与「EP 指导治疗」两行排列事件发生时间，横轴为天数（0–650）。叉号代表死亡，圆圈代表心脏骤停；箭头标出「同一患者」先发生心脏骤停、后死亡的情形。早期事件在 EP 指导组更密集，这就是「9/12」的直观来源。教程不复制原图，只保留读图要点。</p>
+</div>
+
+<p>CAST 的阴影笼罩着 DSMB 的审议。讨论十分紧张，但 DSMB 决定试验继续。最终，这个决定被证明是正确的：尽管早期呈不利趋势，到试验结束时，数据显示出统计学显著的治疗获益。倘若试验提前停止，试验中的受试者与未来的患者都会接受获益较少的治疗。</p>
+<div class="box key">
+<div class="box-title">MUSTT 与 CAST 的对照</div>
+<p>CAST 与 MUSTT 的早期数据都「不好看」，但结论相反：CAST 的药物确实有害，MUSTT 的治疗最终有益。差别不在早期趋势的方向，而在<strong>趋势是否真实、是否足以改变实践</strong>。这正是监测的困难：同样的早期信号，可能是危害，也可能是随机波动的表现。统计边界的作用，是把「多看了几次」这件事量化，而不是替医生做价值判断。</p>
+</div>
+
+<hr />
+<h2 id="1-4-whi-当总体风险超过总体获益">1.4 WHI：当总体风险超过总体获益</h2>
+<p>第三个例子来自妇女健康倡议（Women's Health Initiative，WHI）的雌激素／孕激素替代疗法（PERT）试验。它在仍保留子宫（即未行子宫切除）的绝经后女性中比较 PERT 与安慰剂。</p>
+<p>研究设计为 12 年。DSMB 每年集会两次，审阅 PERT 的安全性与有效性。试验设有多个终点与多个假设，其中最重要的是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方向</th>
+  <th>终点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>预期降低</td>
+  <td>心肌梗死、髋部骨折、结直肠癌</td>
+</tr>
+<tr>
+  <td>预期升高</td>
+  <td>肺栓塞、浸润性乳腺癌、子宫内膜癌</td>
+</tr>
+</tbody>
+</table></div>
+<p>DSMB 事先并未就 PERT 对卒中的作用提出假设，但对卒中的发生进行了监测。试验过程中，多数期中发现与假设相符；然而 PERT 组的心肌梗死与卒中发生率高于安慰剂组。最终，DSMB 在计划结束前 3 年建议终止研究，理由是<strong>治疗的总体风险超过了总体获益</strong>。</p>
+<p>WHI 的教训与 CAST 不同：它不是「一个终点上出现危害信号」，而是「多个终点上获益与危害并存，需要做一个总体判断」。这个判断无法由单一终点的 $p$ 值给出。第 9 章（安全性监测）会回到这个问题：多个不良事件、多个终点时，如何区分「真信号」与「多重性带来的假信号」。</p>
+<hr />
+<h2 id="1-5-个体伦理与集体伦理">1.5 个体伦理与集体伦理</h2>
+<p>三个试验反复出现同一个张力。原书把它拆成两种伦理：</p>
+<ul>
+<li><strong>个体伦理（individual ethics）</strong>：试验中患者的福祉。如果已有证据表明一种治疗更好或更差，继续让患者接受劣势治疗是不对的。</li>
+<li><strong>集体伦理（collective ethics）</strong>：未来患者的福祉。试验结果将影响未来的诊疗；如果证据不够强，医学界不会改变实践，监管机构不会批准产品，未来患者反而失去机会。</li>
+</ul>
+<p>两种伦理对应两种错误：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>错误</th>
+  <th>表现</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>停得太晚</td>
+  <td>证据已经足够，仍继续试验</td>
+  <td>试验中的患者无谓地暴露于劣势治疗</td>
+</tr>
+<tr>
+  <td>停得太早</td>
+  <td>证据尚不够强，就终止试验</td>
+  <td>结果不足以改变实践；未来患者失去有效治疗</td>
+</tr>
+</tbody>
+</table></div>
+<p>CAST 的 DSMB 在 1989 年被同时指责犯了这两种错误，说明这两种压力可以同时存在。监测的艺术，不是消除张力，而是在事先约定的规则下，把张力转化为可执行的决策。</p>
+<div class="box key">
+<div class="box-title">DSMB 不是检验科</div>
+<p>DSMB 的职责不是「跑一个检验，看 $p$ 值是否小于 0.05」。它要综合考虑：事件数、方向、终点的重要性、证据对实践的说服力、继续试验的风险。统计边界是它决策的依据之一，不是全部。反过来，统计学家也不能把「边界没越过」当成「可以无限继续」的许可证。</p>
+</div>
+
+<hr />
+<h2 id="1-6-新出现的数据与试验结束时的数据">1.6 新出现的数据与试验结束时的数据</h2>
+<p>这是本章最重要的一组区分，也是后面所有技术工作的前提。</p>
+<p><strong>作者观点</strong>：新出现的数据（emerging data）构成「是否继续试验」的决策基础；试验结束时的数据（data at the end of a trial）构成「治疗效应是什么」的推断基础。两者的用途不同，因此处理方式也不同。</p>
+<p>具体地说：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>新出现的数据</th>
+  <th>试验结束时的数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>用途</td>
+  <td>决策：继续、暂停、终止</td>
+  <td>推断：效应大小、置信区间、$p$ 值</td>
+</tr>
+<tr>
+  <td>主要风险</td>
+  <td>反复查看导致假阳性；方向未知</td>
+  <td>停止规则导致的偏倚；朴素推断失真</td>
+</tr>
+<tr>
+  <td>统计要求</td>
+  <td>控制总 I 类错误；安全监测</td>
+  <td>控制 I 类错误；校正停止后的估计</td>
+</tr>
+<tr>
+  <td>常见错误</td>
+  <td>把期中 $p$ 值当最终结论</td>
+  <td>忽略停止规则，用固定样本公式</td>
+</tr>
+</tbody>
+</table></div>
+<p>对有效性而言，试验需要以与事先设定的 I 类错误率相一致的程度，证明所研究的治疗有益。换句话说，试验的目标是「证明有效」。对危害而言，试验通常<strong>不以「证明危害」为目标</strong>：如果人们知道一项试验的目的是显示新疗法有害，几乎没有人会同意参加。因此，危害的监测是「防止不可接受的风险」，而不是「以同样的严格性证明危害」。</p>
+<p>这个不对称，直接决定了上下边界的形状不同。</p>
+<hr />
+<h2 id="1-7-上边界与下边界为什么不对称">1.7 上边界与下边界为什么不对称</h2>
+<h3 id="1-7-1-上边界-证明获益">1.7.1 上边界：证明获益</h3>
+<p>在典型的序贯随机试验中，DSMB 会在研究过程中多次查看数据。受试者签署的知情同意书，本质上是一份约定：<strong>受试者自愿参加，以帮助显示所研究的治疗是否有益。</strong> 对统计工作者来说，这份同意书是监测方法的伦理基础。因此，序贯方案的上边界必须与「证明获益」相一致。</p>
+<p>期中监测这一事实，迫使上边界取<strong>单侧</strong>形式：我们在证明获益时停止，而不仅仅是在证明存在差异时停止。</p>
+<p>为什么典型的非序贯实验用双侧检验？因为严谨的科学原则要求：如果数据显示试验组比对照组更差，实验者不应因为用了单侧检验而被迫说「两组无差异」。但在序贯试验中，停止规则的设计目标不同：我们不会因为「证明试验组更差」而停止并宣布新疗法劣于对照（除非是等效性或非劣效性试验）；我们只在证明获益时停止。因此上边界是单侧的。</p>
+<h3 id="1-7-2-下边界-防止不可接受的风险">1.7.2 下边界：防止不可接受的风险</h3>
+<p>处理危害的下边界同样是单侧的，但它的形状往往与上边界大不相同。它<strong>不是为了证明危害，而是为了防止试验中的受试者承受不可接受的风险</strong>。</p>
+<p>事实上，一项试验可能有多条下边界：</p>
+<ul>
+<li>有些是明确设定的，例如「严重不良事件率超过某个阈值就暂停」；</li>
+<li>有些是未加界定的，例如 DSMB 在看到某一类事件聚集时，凭临床判断要求暂停；</li>
+<li>有些是针对特定终点的，例如肝毒性、心脏毒性；</li>
+<li>有些是针对特定人群的，例如孕妇、儿童。</li>
+</ul>
+<p>可以把比较新疗法与安慰剂（或旧疗法）的试验，看作具有：</p>
+<ul>
+<li><strong>一条清晰定义的单侧上边界</strong>：越过它便证明获益；</li>
+<li><strong>若干条界定较为含糊的单侧下边界</strong>：越过它们会使 DSMB 担忧。</li>
+</ul>
+<p>本书的大部分内容讨论上边界，因为它反映研究的统计目标，并允许正式的统计推断。但读者需要认识到，构建下边界（或在一项没有正式边界的试验中监测安全性）的考量，与上边界有重要差别。第 9 章会专门处理安全性监测。</p>
+<h3 id="1-7-3-例外-什么时候对称边界才恰当">1.7.3 例外：什么时候对称边界才恰当</h3>
+<p>前面的讨论假定试验在比较新疗法与旧疗法或标准疗法。有些试验的设计目的不同，此时对称的监测边界才是恰当的：</p>
+<ul>
+<li><strong>多臂试验</strong>：比较两种或多种已知均有效的疗法，确定哪一种最好；</li>
+<li><strong>等效性试验</strong>：显示新疗法与旧疗法差别不大；</li>
+<li><strong>非劣效性试验</strong>：显示新疗法不比旧疗法差到不可接受的程度。</li>
+</ul>
+<p>这些情形下，「更好」与「更差」都可能改变实践，因此上下边界需要对称对待。第 12 章会回到这些设计。</p>
+<hr />
+<h2 id="1-8-从-brown-到-pocock-一条简史">1.8 从 Brown 到 Pocock：一条简史</h2>
+<p>序贯分析的技术，最初并不是为临床试验发明的。</p>
+<ul>
+<li>1827 年，英国植物学家 Robert Brown 在显微镜下看到悬浮于水中的花粉粒沿曲折路径颤动。这就是布朗运动。</li>
+<li>1905 年，Albert Einstein 建立了布朗运动的第一个数学理论，并因这一贡献获得诺贝尔奖。</li>
+<li>第二次世界大战期间，美国军方希望减少弹药检验的样本量，Wald 的序贯分析经典著作由此产生（Wald, 1947）。序贯方法随后进入许多领域。</li>
+<li>1960 年代，序贯方法进入临床试验。Armitage 于 1960 年提出、并在 1975 年的版本中阐述的早期方法，需要<strong>逐例患者</strong>地监测结果。在许多场合，这些方法用起来颇为繁琐。</li>
+<li>1977 年，Pocock 提议：查看临床试验数据时，不要一次只看一个观测值，而是<strong>成组</strong>地看。这就是成组序贯（group-sequential）方法。</li>
+</ul>
+<p>本书对成组序贯方法给出统一的论述。所谓「统一」，指的是：无论结局是连续、二分类还是生存，无论边界是 Pocock、O'Brien–Fleming 还是消耗函数，只要能把数据化成布朗运动，就可以用同一套数学处理。第 2 章会建立这个框架。</p>
+<hr />
+<h2 id="1-9-本章的三个教训">1.9 本章的三个教训</h2>
+<p>把第 1 章压缩成三句话：</p>
+<ol>
+<li><strong>监测是伦理要求，不是可选的统计装饰。</strong> 试验进行中可能出现改变风险—获益平衡的数据；继续试验而不看数据，本身就是一种伦理立场。</li>
+<li><strong>期中数据用于决策，最终数据用于推断。</strong> 两者的统计要求不同；把期中 $p$ 值当最终结论，或者用固定样本公式分析停止后的数据，都会出错。</li>
+<li><strong>获益与危害不对称。</strong> 上边界证明获益，下边界防止不可接受的风险；上边界通常单侧且形状明确，下边界可能有多条且界定含糊。</li>
+</ol>
+<p>后面 11 章，就是把这三点变成可计算的方法：</p>
+<ul>
+<li>第 2 章：把三类结局统一成布朗运动；</li>
+<li>第 3 章：条件效能、无条件效能与预测效能；</li>
+<li>第 4–5 章：历史边界与消耗函数；</li>
+<li>第 6 章：生存监测；</li>
+<li>第 7 章：停止后的推断；</li>
+<li>第 8 章：布朗运动不成立时怎么办；</li>
+<li>第 9–11 章：安全性、贝叶斯与自适应样本量；</li>
+<li>第 12 章与附录：收束与工具。</li>
+</ul>
+<hr />
+<h2 id="交互图-1-1-早期不利趋势会不会反转">交互图 1.1　早期不利趋势会不会反转？</h2>
+<p>MUSTT 的故事可以压缩成一个条件概率问题：如果在信息分数 $t=0.1$ 时，$Z$ 分数已经是 $-1.5$（相当于前 12 例事件中 9 例在 EP 组），那么最终 $Z(1)$ 越过上边界 $1.96$ 的机会还有多大？</p>
+<p>答案取决于真实的漂移 $\theta=E\{Z(1)\}$。下图条件于 $Z(0.1)=-1.5$，按 $B(t)=\theta t+W(t)$ 生成 40 条路径；拖动 $\theta$，看有多少条路径最终越过上边界。</p>
+<p><div class="viz" data-viz id="viz-01-reversal">
+  <div class="viz-head">
+    <p class="viz-title">图 1.1　早期不利趋势会不会反转？</p>
+    <p class="viz-sub">条件于 $t=0.1$ 时 $Z=-1.5$，按布朗运动 $B(t)=\theta t+W(t)$ 生成 40 条路径。横轴是信息分数，纵轴是 B 值；在 $t=1$ 时 $B=Z$，上边界为 1.96。<strong>教学构造，非原书数据。</strong></p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v1-theta">最终漂移 θ <output id="v1-theta-out">2.5</output></label>
+        <input type="range" id="v1-theta" min="0" max="4" step="0.1" value="2.5">
+      </div>
+      <div class="ctl">
+        <button type="button" id="v1-resample" class="viz-btn">重新抽样</button>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v1-chart" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v1-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>最终越过上边界</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>最终未越过</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>上边界 1.96</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const host = document.getElementById("v1-chart");
+  const thetaIn = document.getElementById("v1-theta");
+  const thetaOut = document.getElementById("v1-theta-out");
+  const readout = document.getElementById("v1-readout");
+  const btn = document.getElementById("v1-resample");
+  const T0 = 0.1, Z0 = -1.5, B0 = Z0 * Math.sqrt(T0), C = 1.96;
+  let seed = 20261103;
+
+  function draw() {
+    const theta = +thetaIn.value;
+    thetaOut.textContent = theta.toFixed(1);
+    const paths = Monitor.brownianBridgePaths(40, 80, T0, B0, theta, seed);
+    const chart = new Monitor.Chart(host, {
+      height: 360,
+      margin: { top: 18, right: 24, bottom: 56, left: 76 },
+      xLabel: "信息分数 t", yLabel: "B(t)",
+      xDomain: [0, 1], yDomain: [-3, 6],
+      xTicks: 6, yTicks: 6,
+    });
+    chart.setScales([0, 1], [-3, 6]).axes();
+    let hits = 0;
+    for (const p of paths) {
+      const end = p.b[p.b.length - 1];
+      const hit = end > C;
+      if (hit) hits++;
+      chart.line(p.t.map((t, i) => [t, p.b[i]]), {
+        color: hit ? "var(--series-1)" : "var(--line-strong)",
+        width: hit ? 1.4 : 1.0,
+        opacity: hit ? 0.8 : 0.35,
+      });
+    }
+    chart.vline(T0, { label: "第一次查看 t=0.1", color: "var(--ink-3)" });
+    chart.hline(C, { label: "上边界 1.96", color: "var(--series-2)" });
+    chart.dots([[T0, B0]], { color: "var(--series-2)", r: 4 });
+
+    const theory = Monitor.condPowerZ(Z0, T0, theta, C);
+    readout.innerHTML =
+      '<span class="k">早期数据</span><b>Z(0.1) = -1.5</b>，即 B(0.1) = ' + B0.toFixed(3) +
+      '；<span class="k">最终漂移</span><b>θ = ' + theta.toFixed(1) + '</b>。' +
+      '理论上最终越过 1.96 的概率为 <b>' + (100 * theory).toFixed(1) + '%</b>；' +
+      '本次 40 条模拟路径中有 <b>' + hits + ' 条</b>（' + (100 * hits / 40).toFixed(1) + '%）。' +
+      '<br><span class="k">对照</span>θ=0 时约 ' + (100 * Monitor.condPowerZ(Z0, T0, 0, C)).toFixed(1) +
+      '%；θ=4 时约 ' + (100 * Monitor.condPowerZ(Z0, T0, 4, C)).toFixed(1) + '%。';
+  }
+  thetaIn.addEventListener("input", draw);
+  btn.addEventListener("click", function () { seed = (seed * 1664525 + 1013904223) >>> 0; draw(); });
+  (window.__viz = window.__viz || []).push(draw);
+})();
+</script>
+</p>
+<p>读图要点：</p>
+<ol>
+<li>所有路径都从 $B(0.1)=-0.474$ 出发，这是 $Z=-1.5$ 在 $B$ 尺度上的位置。</li>
+<li>早期不利并不等于最终失败。$\theta=2.5$ 时，理论上有 42.3% 的路径最终越过上边界；模拟 40 条路径通常有 15–18 条越界。</li>
+<li>$\theta=0$（治疗无效）时，条件概率只有约 0.5%：早期不利趋势在无效假设下几乎不会反转。</li>
+<li>$\theta=4$（效应很强）时，条件概率约 89%：即使早期落后，最终仍很可能成功。</li>
+</ol>
+<p>这正是 MUSTT 与 CAST 的分野：早期趋势的方向不能告诉你 $\theta$ 是多少；能告诉你的是，在什么样的 $\theta$ 下，早期趋势有多大的可能被最终结果推翻。</p>
+<hr />
+<h2 id="案例与-r-复算">案例与 R 复算</h2>
+<h3 id="案例-1-1-cast-第一次查看的算术">案例 1.1　CAST 第一次查看的算术</h3>
+<p><code>code/chapter-01.R</code> 的第一段复算表 1.1。关键输出：</p>
+<pre><code class="language-text">Event rate A = 0.5208%; B = 3.3275%
+Risk ratio B vs A = 6.3888; risk difference = 2.8067 percentage points
+Odds ratio = 6.5743
+Fisher exact two-sided p = 0.000414
+Total events = 22 of 1147 (1.92%)
+</code></pre>
+<p>三点解释：</p>
+<ol>
+<li><strong>相对差异很大，绝对事件很少。</strong> 6.4 倍的风险比看起来很惊人，但总事件只有 22 例，占 1147 人的 1.92%。期中监测面对的常常就是这种「相对信号强、绝对信息少」的局面。</li>
+<li><strong>$p$ 值小，不等于证据足以改变实践。</strong> DSMB 的任务不是判断「两组是否有差异」，而是判断「这个差异是否足以支持停止、并说服医学界」。后者需要方向、可重复性、终点重要性等额外信息。</li>
+<li><strong>盲态让方向未知。</strong> 如果 A 组是药，3 对 19 是获益；如果 A 组是安慰剂，3 对 19 是危害。同一个 $p$ 值，两种完全相反的临床解释。这就是为什么 DSMB 要在揭盲前分别问「两种方向下是否停止」。</li>
+</ol>
+<h3 id="案例-1-2-早期趋势反转的概率">案例 1.2　早期趋势反转的概率</h3>
+<p>同一脚本的第二段计算：条件于 $Z(0.1)=-1.5$，最终 $Z(1)&gt;1.96$ 的概率。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$\theta$</th>
+  <th>条件概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>0.51%</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>5.29%</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>25.19%</td>
+</tr>
+<tr>
+  <td>2.5</td>
+  <td>42.30%</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>61.03%</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>89.04%</td>
+</tr>
+</tbody>
+</table></div>
+<p>20 万条模拟路径在 $\theta=2.5$ 下给出 0.4247，与理论值 0.4230 相差 0.0017，属于蒙特卡洛误差。</p>
+<p>这张表说明：<strong>早期趋势的反转不是奇迹，而是由真实效应大小决定的概率事件。</strong> 监测规则要做的，是在「信号可能真实」与「信号可能只是波动」之间，给出一个事先约定的判断框架。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 1.1　CAST 的第一次查看</div>
+<p>表 1.1 中 A 组 3/576、B 组 19/571。计算两组事件率、风险比与风险差；Fisher 双侧 $p$ 约为多少？如果只看 $p$ 值，是否应当停止试验？说明理由。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>A 组 $3/576=0.5208\%$，B 组 $19/571=3.3275\%$。风险比 $3.3275/0.5208=6.389$；风险差 $3.3275-0.5208=2.807$ 个百分点。Fisher 精确检验双侧 $p=0.000414$。</p>
+<p>不能只凭 $p$ 值决定停止。原因有三：第一，当时处于盲态，不知道 A 组是药还是安慰剂，方向未知；第二，总事件只有 22 例，试验仍处于极早期（约为预期事件数的 5%）；第三，期中数据用于决策，不是最终推断，$p$ 值没有校正反复查看，也没有考虑证据对实践的说服力。DSMB 的结论是：无论方向如何，都不停止。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.2　盲态下的两种解释</div>
+<p>CAST 第一次查看时，DSMB 不知道 A 组是药还是安慰剂。分别写出「A 组是药」与「A 组是安慰剂」两种情形下，3 对 19 的临床含义。为什么两种情形下 DSMB 都决定不停止？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>若 A 组是药：药物组 3 例事件、安慰剂组 19 例，提示药物可能有益；但事件太少、试验太早，不足以证明获益，也不足以改变实践。</p>
+<p>若 A 组是安慰剂：安慰剂组 3 例、药物组 19 例，提示药物可能有害；但同样因为事件少、试验早，证据还不足以支持立即终止，尤其需要考虑停止对医学界信念的影响。</p>
+<p>两种情形都不停止，体现的是「盲态审阅」的决策逻辑：不是先看方向再决定，而是分别在两种方向下问「这个证据够不够强」。这也是 DSMB 与普通数据监控的区别。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.3　CAST 与 MUSTT 的分野</div>
+<p>CAST 的早期数据提示危害，试验最终因危害而停止；MUSTT 的早期数据也提示危害（9/12 事件在 EP 组），试验继续并最终显示获益。列出至少三条导致不同决策的依据。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）<strong>证据强度与事件数</strong>：CAST 第一次查看只有 22 例事件，但相对差异极大且随后持续扩大；MUSTT 的 12 例事件更少，早期趋势更可能是随机波动。</p>
+<p>（2）<strong>生物学与背景证据</strong>：CAST 的设计基于「抑制心律失常有益」的强信念，但缺乏危害的先验证据；MUSTT 的 EP 指导治疗有更直接的机制支持，且 ICD 作为后备治疗改变了风险结构。</p>
+<p>（3）<strong>停止的后果</strong>：CAST 停止后，医学界迅速接受了「抗心律失常药可能有害」的结论；MUSTT 若早期停止，可能把一种最终有效的治疗误判为有害，剥夺未来患者的获益。</p>
+<p>（4）<strong>监测规则与判断</strong>：CAST 有明确的对称下边界建议；MUSTT 的 DSMB 在 CAST 阴影下仍选择继续，说明边界不是自动开关，需要结合临床判断。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.4　个体伦理与集体伦理</div>
+<p>分别举一个「停得太晚」与「停得太早」的例子，说明各自损害了哪种伦理，并指出为什么 DSMB 可能同时被指责犯了这两种错误。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>停得太晚</strong>：CAST 若在 1989 年 4 月揭盲后仍继续，试验中的患者会继续接受明显有害的药物，损害个体伦理。</p>
+<p><strong>停得太早</strong>：MUSTT 若因早期 9/12 的不利趋势而停止，最终有效的治疗会被误判，医学界不会改变实践，未来患者失去获益，损害集体伦理。</p>
+<p>DSMB 同时被指责两种错误，是因为「证据是否足够」没有唯一标准：主张继续的人认为停止太早，主张停止的人认为继续太晚。两种指责可以同时成立，取决于对「足够」的定义。监测规则的作用，就是事先约定这个定义，减少事后争论。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.5　上边界与下边界</div>
+<p>为什么有效性上边界通常是单侧的？为什么危害下边界虽然也是单侧，却可能有多条、而且形状不固定？各举一个下边界的例子。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>上边界单侧，是因为试验的目标是「证明获益」，不是「证明有差异」。期中监测只在证明获益时停止；如果数据显示试验组更差，通常不会因此宣布新疗法劣于对照（除非是等效性/非劣效性设计）。</p>
+<p>下边界单侧，是因为它的目标是「防止不可接受的风险」，不是「证明危害」。危害的证据往往来自多个终点、多个系统，且「不可接受」是临床判断，难以用单一 $\alpha$ 统一。因此一项试验可以有多条下边界：例如严重不良事件率超过阈值、特定器官毒性聚集、死亡数超过预期、DSMB 临床判断要求暂停。</p>
+<p>下边界的形状不固定，是因为不同危害的严重性、可逆性、可监测性不同；肝毒性与过敏反应不能用同一条边界。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.6　期中 $p$ 值能直接当结论吗？</div>
+<p>某试验期中分析得到 $p=0.01$，研究者想直接在论文中写「治疗有效」。指出至少三个错误，并说明正确做法。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>错误一：期中 $p$ 值没有校正反复查看，实际 I 类错误高于名义水平；错误二：期中数据用于决策，不是最终推断，效应估计与置信区间会因停止规则而偏倚；错误三：$p=0.01$ 未说明是单侧还是双侧、是否为首个主要终点、是否考虑了多重性。</p>
+<p>正确做法：按事先规定的成组序贯边界判断是否越过上边界；若越过，用校正停止规则的方法（第 7 章）报告 $p$ 值、置信区间与中位数无偏估计；若未越过，不能因为 $p&lt;0.05$ 就宣布有效。论文应明确报告监测计划、查看次数与边界。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.7　简史匹配</div>
+<p>把下列人物与贡献配对：Brown、Einstein、Wald、Armitage、Pocock。（a）1827 年观察花粉粒的曲折运动；（b）1905 年建立布朗运动的数学理论；（c）二战期间发展序贯分析；（d）1960 年代将序贯方法引入临床试验，需逐例监测；（e）1977 年提出成组序贯。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>Brown—（a）；Einstein—（b）；Wald—（c）；Armitage—（d）；Pocock—（e）。</p>
+<p>这条线索的意义：布朗运动不是临床统计学家发明的，而是物理学现象；Wald 的序贯分析最初用于弹药检验；Armitage 的逐例监测在临床中过于繁琐；Pocock 的成组查看使方法可操作。本书的「统一」正是建立在布朗运动这一数学共性上。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.8　概念辨析</div>
+<p>判断对错并说明理由：（1）下边界越过就证明治疗有害；（2）上边界应当是双侧的，因为科学实验通常用双侧检验；（3）一项试验只能有一条下边界；（4）期中数据与最终数据可以用同一套推断方法。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）错。越过下边界只是提示危害，通常不证明危害；下边界的设计目的是防止不可接受的风险，不是以严格 $\alpha$ 证明危害。</p>
+<p>（2）错。序贯试验的上边界通常单侧，因为停止规则只在证明获益时触发；典型非序贯实验用双侧，是因为要避免「试验组更差却被迫说无差异」。两者目的不同。</p>
+<p>（3）错。一项试验可以有多条下边界，有些明确设定，有些未加界定；不同终点、不同器官系统可以有不同边界。</p>
+<p>（4）错。期中数据用于决策，最终数据用于推断；期中推断需要校正反复查看与停止规则，不能直接套用固定样本公式。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>monitoring</td>
+  <td>监测</td>
+  <td>试验进行中反复评估累积数据，决定继续、暂停或终止</td>
+</tr>
+<tr>
+  <td>interim analysis</td>
+  <td>期中分析</td>
+  <td>试验正式结束前的分析</td>
+</tr>
+<tr>
+  <td>Data and Safety Monitoring Board (DSMB)</td>
+  <td>数据安全监测委员会</td>
+  <td>独立审阅期中数据并向申办方建议的专家委员会</td>
+</tr>
+<tr>
+  <td>individual ethics</td>
+  <td>个体伦理</td>
+  <td>试验中受试者的福祉</td>
+</tr>
+<tr>
+  <td>collective ethics</td>
+  <td>集体伦理</td>
+  <td>未来患者的福祉</td>
+</tr>
+<tr>
+  <td>emerging data</td>
+  <td>新出现的数据</td>
+  <td>试验过程中累积的数据，用于决策</td>
+</tr>
+<tr>
+  <td>data at the end of a trial</td>
+  <td>试验结束时的数据</td>
+  <td>用于最终推断的数据</td>
+</tr>
+<tr>
+  <td>upper boundary</td>
+  <td>上边界</td>
+  <td>越过即证明获益的监测边界</td>
+</tr>
+<tr>
+  <td>lower boundary</td>
+  <td>下边界</td>
+  <td>越过即提示不可接受风险的监测边界</td>
+</tr>
+<tr>
+  <td>one-sided test</td>
+  <td>单侧检验</td>
+  <td>只在一个方向上拒绝原假设</td>
+</tr>
+<tr>
+  <td>two-sided test</td>
+  <td>双侧检验</td>
+  <td>在两个方向上拒绝原假设</td>
+</tr>
+<tr>
+  <td>group-sequential</td>
+  <td>成组序贯</td>
+  <td>按信息分数成组查看，而非逐例查看</td>
+</tr>
+<tr>
+  <td>informed consent</td>
+  <td>知情同意</td>
+  <td>受试者在了解风险与潜在获益后自愿参加</td>
+</tr>
+<tr>
+  <td>randomization</td>
+  <td>随机化</td>
+  <td>由随机机制分配治疗，保证组间可比</td>
+</tr>
+<tr>
+  <td>blinding</td>
+  <td>盲法</td>
+  <td>患者和／或研究者不知道治疗分组</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把期中 $p$ 值当最终结论。</strong> 期中 $p$ 没有校正反复查看，也不能直接用于效应估计；它只服务于「继续/停止」的决策。</li>
+<li><strong>把「没有越过边界」当成「可以无限继续」。</strong> 边界是事先约定的停止规则，不是安全的许可证；下边界与临床判断同样重要。</li>
+<li><strong>把下边界当成「证明危害」。</strong> 下边界的功能是防止不可接受的风险，不是以严格 $\alpha$ 证明危害。</li>
+<li><strong>把上边界做成双侧。</strong> 序贯试验的上边界通常单侧；双侧适用于等效性、非劣效性或多臂比较等「两个方向都可能改变实践」的设计。</li>
+<li><strong>把 DSMB 当成检验科。</strong> DSMB 不只看 $p$ 值，还要看事件数、方向、终点重要性、证据对实践的说服力。</li>
+<li><strong>把 CAST 的 3 对 19 直接解释成「药物有益」。</strong> 当时处于盲态，方向未知；同一个数字在两种分组下有完全相反的含义。</li>
+<li><strong>把「早期趋势」当成「真实效应」。</strong> 早期趋势可能反转（MUSTT），也可能持续（CAST）；区分二者需要效应大小、事件数与监测规则，而不是只看方向。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>位置</th>
+  <th>问题</th>
+  <th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>封面（PDF 1）</td>
+  <td>作者名印作「K.K. Gordan Lan」，书名页与正文为「K.K. Gordon Lan」</td>
+  <td>以 Gordon 为准；已在 00 讲与 README 记录</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>印刷页 2（PDF 15）</td>
+  <td>「individualethics」缺空格，应为「individual ethics」</td>
+  <td>译文与教程均按「个体伦理」处理；此为排版问题，不影响语义</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>印刷页 2（PDF 15）</td>
+  <td>「pre-vent」因换行断词</td>
+  <td>教程写作「prevent」；不视为原书错误</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>表 1.1（印刷页 2–3）</td>
+  <td>原书以图片呈现表格，无法直接检索</td>
+  <td>按图片转录为 HTML 表；合计 22/1125/1147 自洽</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>图 1.1（印刷页 4）</td>
+  <td>原图为示意图，事件符号有重叠；正文称「前 12 例事件中 9 例在 EP 组」</td>
+  <td>以正文的 9/12 为准；教程不复制原图，只描述读图要点</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>译本 <code>chapter05.html</code></td>
+  <td>文件头标「原书第 14–21 页」是 PDF 物理页，不是印刷页</td>
+  <td>教程引用印刷页 1–8；换算见 00 讲</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出随机化、盲法、知情同意各自解决什么问题</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 CAST 的设计与第一次查看的数据</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 CAST 为什么在 3 对 19 时仍不停止</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明 CAST 揭盲后发现了什么</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能复述 MUSTT 的 9/12 早期趋势与最终结果</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么早期不利趋势可以反转</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 WHI 的终点结构与提前终止理由</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分个体伦理与集体伦理</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出「停得太晚」与「停得太早」的代价</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分新出现的数据与试验结束时的数据</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么上边界通常是单侧的</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么下边界可能有多条</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明「越过下边界只是提示危害」的含义</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出至少两种对称边界才恰当的设计</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能按时间顺序说出 Brown、Einstein、Wald、Armitage、Pocock</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出成组序贯相对于逐例监测的优势</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出本章的三个教训</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出第 2 章要建立什么框架</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>第 2 章把本章的直觉变成数学：无论结局是连续、二分类还是生存，都可以化成「求和 → 估计 → Z 分数 → 布朗运动」。我们会定义 S-过程、E-过程、信息量 $I_n$、信息分数 $t$ 与 B 值 $B(t)$，并说明 $B(t)\sim N(\theta t,t)$ 与独立增量为什么是后面所有边界计算的基础。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>规划与工作流</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-general-framework.html"><span>下一章</span>2 · 通用框架</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael A. Proschan、K.K. Gordon Lan、Janet Turk Wittes，
+      <em>Statistical Monitoring of Clinical Trials: A Unified Approach</em>（Springer，2006）编写。
+      中文讲解、交互图与练习为教学增补。原书是三位作者的专著，全书围绕一条论证线展开：
+      <strong>多数监测方法共享布朗运动这一数学框架</strong>；教程顺着这条线讲，并在原书立场之外明确标注教学补充。
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

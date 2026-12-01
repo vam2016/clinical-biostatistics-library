@@ -1,0 +1,39 @@
+Baseline simulation n= 4000 ; conditional true HR=.65
+                 HR.A     2.5 %    97.5 %
+naive       1.1745054 1.0896321 1.2659896
+conditional 0.6064926 0.5519556 0.6664182
+IPTW        0.6333233 0.5778276 0.6941489
+  A    n    C_mean C_weighted      ESS
+1 0 1991 0.2014063     0.5015 1276.359
+2 1 2009 0.7989049     0.5015 1295.666
+  A   S5_true   S5_IPTW
+1 0 0.4148304 0.4050749
+2 1 0.5498599 0.5793133
+Marginal true HR at 0,5,10: 0.65 0.7125942 0.7496852 
+  regime      naive       IPTW   gformula
+1     00 0.14487573 0.21557694 0.21557694
+2     11 0.07435349 0.05186417 0.05186417
+Mini-trial CSV includes zero-length markers for artificial censoring: omit these markers from Cox input.
+CHECKS PASSED: feedback exact IPW=gformula; probabilities sum to one.
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] survival_3.8-6
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0 Matrix_1.7-5   splines_4.6.0  grid_4.6.0     lattice_0.22-9

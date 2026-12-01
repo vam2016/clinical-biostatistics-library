@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章 边际模型：引言与概述 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第三部分 · 离散结局 · 第 12 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查与来源">先修检查与来源</a><a class="toc-l2" href="#12-1-边际-究竟对什么而言">12.1 “边际”究竟对什么而言</a><a class="toc-l2" href="#12-2-三个成分及必要条件">12.2 三个成分及必要条件</a><a class="toc-l3" href="#12-2-1-资料与均值">12.2.1 资料与均值</a><a class="toc-l3" href="#12-2-2-方差与关联">12.2.2 方差与关联</a><a class="toc-l3" href="#12-2-3-为什么二元关联不用随意的ρ">12.2.3 为什么二元关联不用随意的ρ</a><a class="toc-l3" href="#12-2-4-时变协变量的历史条件">12.2.4 时变协变量的历史条件</a><a class="toc-l2" href="#12-3-四类结局的完整模型">12.3 四类结局的完整模型</a><a class="toc-l3" href="#12-3-1-连续型">12.3.1 连续型</a><a class="toc-l3" href="#12-3-2-计数型">12.3.2 计数型</a><a class="toc-l3" href="#12-3-3-二分类">12.3.3 二分类</a><a class="toc-l3" href="#12-3-4-有序型-两层相关">12.3.4 有序型：两层相关</a><a class="toc-l2" href="#12-4-为什么完整联合似然并非估计β所必需">12.4 为什么完整联合似然并非估计β所必需</a><a class="toc-l3" href="#12-4-1-参数数目与高阶关联">12.4.1 参数数目与高阶关联</a><a class="toc-l3" href="#12-4-2-三元反例-两两独立仍可能不相互独立">12.4.2 三元反例：两两独立仍可能不相互独立</a><a class="toc-l3" href="#12-4-3-两条估计路线">12.4.3 两条估计路线</a><a class="toc-l2" href="#教学案例-为一个重复二元结局研究写清模型">教学案例：为一个重复二元结局研究写清模型</a><a class="toc-l2" href="#12-5-延伸阅读">12.5 延伸阅读</a><a class="toc-l2" href="#自测练习">自测练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习验收清单">复习验收清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第三部分 · 离散结局</div>
+      <h1>第 12 章 边际模型：引言与概述</h1>
+      <p class="subtitle">分开描述总体均值与关联，理解联合分布的边界</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<ol>
+<li>用科学问题区分总体平均模型、随机效应条件模型与转移模型。</li>
+<li>完整写出边际均值、方差函数与个体内关联三个成分。</li>
+<li>解释“不需要完整联合分布”包含什么、不包含什么。</li>
+<li>推导两个Bernoulli变量的联合概率与相关可行范围。</li>
+<li>区分协变量—结局OR与两个时点结局之间的关联OR。</li>
+<li>为连续、计数、二分类和有序纵向结局分别建立边际模型。</li>
+<li>解释同一时点累计二分指标之间的已知协方差。</li>
+<li>用三次二元测量反例证明二阶矩不能确定联合分布。</li>
+<li>写出协变量历史条件并识别反应影响未来暴露的反馈。</li>
+<li>为下一章GEE指定独立单位、目标参数、工作关联与缺失条件。</li>
+</ol>
+<h2 id="先修检查与来源">先修检查与来源</h2>
+<p>需要第11章的链接、方差函数和累计logit；第7章的相关矩阵正定性；第9章的个体内/间目标区别。概率补充：两个二元变量只需用一个联合成功概率$q$，就能从边际概率恢复一个2×2表；每格概率非负会产生额外约束。</p>
+<p>本章覆盖原书12.1–12.5，纸书341–352页。已核对PDF三成分定义、式(12.1)、有序指标协方差和10次二元测量的参数计数；下文的Fréchet界推导、三元构造分布、R枚举及设计示例为教学补充。</p>
+<p><a href="../../books-unavailable.html">本章中英对照</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="12-1-边际-究竟对什么而言">12.1 “边际”究竟对什么而言</h2>
+<p>边际均值模型描述给定所列协变量的人群均值：$E(Y_{ij}\mid X_{ij})$。它不再条件于未观测随机效应，也不把既往结局作为这里定义的均值条件。它仍然可以条件于治疗组、年龄等可观测特征，<strong>不是把所有协变量都平均掉的无条件均值</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模型</th>
+  <th>典型问题</th>
+  <th>均值条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>边际／总体平均</td>
+  <td>具有相同所列协变量的人群中，某组事件概率如何随时间变化？</td>
+  <td>给定协变量，对未观测异质性平均</td>
+</tr>
+<tr>
+  <td>混合效应／个体特定</td>
+  <td>给定相同潜在个体倾向，协变量改变与结局如何关联？</td>
+  <td>另给定随机效应$b_i$</td>
+</tr>
+<tr>
+  <td>转移</td>
+  <td>已知上次结局后，本次发生的概率是什么？</td>
+  <td>另给定既往反应</td>
+</tr>
+</tbody>
+</table></div>
+<p>边际模型可对亚群体给出概率预测；混合模型也可积分得到总体预测。但它们原始回归系数的条件不同，非线性链接下通常不相等。称“个体特定”也不等于已经识别某一个人的因果治疗效应。作者因此主张先用学科问题确定模型类，而非让一个自动筛选程序决定解释。</p>
+<p>以logistic为例，$E_b\{\operatorname{expit}(X'\beta+b)\}$一般不等于$\operatorname{expit}(X'\beta)$；积分后的边际曲线也未必仍是同一个logistic线性预测子。这是目标差异的代数根源，第16章会系统比较。</p>
+<h2 id="12-2-三个成分及必要条件">12.2 三个成分及必要条件</h2>
+<h3 id="12-2-1-资料与均值">12.2.1 资料与均值</h3>
+<p>$i=1,\ldots,N$为相互独立的个体，个体内$j=1,\ldots,n_i$可相关；不要求共同测量次数或等距日期。$X_i$为$n_i\times p$设计矩阵，时间及其基函数、固定组别与时变协变量可以同时进入。</p>
+<div class="formula">$$g(\mu_{ij})=X_{ij}'\beta.$$</div>
+<p>例如治疗组$G_i$、时间$t$：$\eta=\beta_0+\beta_GG+\beta_t t+\beta_{Gt}Gt$。在logit链接下，$t$时刻的总体平均组间OR为$\exp(\beta_G+\beta_{Gt}t)$；$\exp(\beta_{Gt})$是时间每增加1单位时组间OR的乘性变化，既不是概率差的变化，也不是两时点反应的关联OR。</p>
+<h3 id="12-2-2-方差与关联">12.2.2 方差与关联</h3>
+<p>第二个成分是</p>
+<div class="formula">$$\operatorname{Var}(Y_{ij}\mid X_{ij})=\phi v(\mu_{ij}).$$</div>
+<p>连续结局可设恒定或随时间变化的尺度；计数可用超泊松方差；Bernoulli方差由概率决定。第三个成分用另一组参数描述同一人内两个反应的关联，例如相关、两两OR或log OR。为衔接GEE，可写</p>
+<div class="formula">$$V_i=\phi A_i^{1/2}R_i(\alpha)A_i^{1/2},\quad A_i=\operatorname{diag}\{v(\mu_{ij})\}.$$</div>
+<p>它是工作的二阶矩模型，不必是完整联合概率分布。均值与关联分开建模，使$\beta$的<strong>目标解释</strong>不随选择交换型还是AR结构而改变；有限样本估计、效率和标准误仍可能改变。若均值误设、选择性缺失或协变量反馈使方程有偏，甚至可能收敛到不同的加权近似目标。</p>
+<p>“不作分布假设”更准确地说是<strong>不必指定整个$Y_i$的完整联合分布</strong>。Bernoulli单个边际分布已由其概率确定，方差和关联也仍需工作设定；相合和稳健推断还需要独立簇、正确均值、适当矩条件和足够样本等条件。</p>
+<h3 id="12-2-3-为什么二元关联不用随意的ρ">12.2.3 为什么二元关联不用随意的ρ</h3>
+<p>令$p_1=P(Y_1=1)$、$p_2=P(Y_2=1)$、$q=P(Y_1=1,Y_2=1)$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>$Y_2=1$</th>
+  <th>$Y_2=0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$Y_1=1$</td>
+  <td>$q$</td>
+  <td>$p_1-q$</td>
+</tr>
+<tr>
+  <td>$Y_1=0$</td>
+  <td>$p_2-q$</td>
+  <td>$1-p_1-p_2+q$</td>
+</tr>
+</tbody>
+</table></div>
+<p>每格非负要求</p>
+<div class="formula">$$\max(0,p_1+p_2-1)\le q\le\min(p_1,p_2).$$</div>
+<p>而</p>
+<div class="formula">$$\rho=\frac{q-p_1p_2}{\sqrt{p_1(1-p_1)p_2(1-p_2)}}.$$</div>
+<p>将$q$两端代入即得相关界。当$p_1=0.2,p_2=0.8$时$q\in[0,0.2]$，分母0.16，故$\rho\in[-1,0.25]$。即使一个2×2相关矩阵在ρ=0.6时正定，也不存在具有这两个边际概率及此ρ的真实二元联合分布。</p>
+<p>二时点关联OR为</p>
+<div class="formula">$$\psi=\frac{q(1-p_1-p_2+q)}{(p_1-q)(p_2-q)}.$$</div>
+<p>在非退化边际下，内部$q$对应正的有限$\psi$，独立时$q=p_1p_2$、$\psi=1$、$\rho=0$。固定两两OR的含义通常比固定ρ更易跨不同概率比较，但多时点还涉及更复杂的联合兼容性；任意指定所有两两参数不一定能组成合法高维分布。</p>
+<p><div class="viz" data-viz="12-bounds" id="viz-12-bounds"><div class="viz-head"><p class="viz-title">交互12A · 边际概率决定相关能有多大</p></div><div class="viz-body"><div class="viz-controls"><label>第一次概率p₁<input max="0.9" min="0.1" name="p1" step="0.05" type="range" value="0.2"/></label><label>第二次概率p₂<input max="0.9" min="0.1" name="p2" step="0.05" type="range" value="0.8"/></label><label>q在允许区间的位置<input max="1" min="0" name="qpos" step="0.05" type="range" value="1"/></label></div><div class="plot"></div><div aria-live="polite" class="viz-readout"></div><p class="viz-note">教学精确2×2表：依次显示11、10、01、00的概率。滑块只选择可行q；边界可能出现0格和无限／零的关联OR。</p></div></div>
+</p>
+<h3 id="12-2-4-时变协变量的历史条件">12.2.4 时变协变量的历史条件</h3>
+<p>原书强调的条件是</p>
+<div class="formula">$$E(Y_{ij}\mid X_i)=E(Y_{ij}\mid X_{i1},\ldots,X_{in_i})=E(Y_{ij}\mid X_{ij}). \tag{12.1}$$</div>
+<p>它是<strong>条件均值</strong>限制，不等于要求整个条件分布与其他协变量独立。若$X_{ij}$只有当前运动量，但当前血糖异常会促使以后增加运动，则未来运动量带有关于当前结局的信息，这一等式可能失败。非对角工作权重会把别的时点协变量与当前残差交叉组合，因而条件很关键。</p>
+<p>设计固定的时间或组别序列消除了这种结果驱动的随机协变量反馈，但仍需正确指定均值：例如存在滞后或交叉试验的残留作用时，只放当前治疗并不自动完整。原书“设计固定则无此困难”应在预先设计和相应均值模型正确的语境下理解。工作独立可在较弱的当前均值条件下有效，具体留给13.5；它也不会自动消除时变混杂并产生因果效应。</p>
+<h2 id="12-3-四类结局的完整模型">12.3 四类结局的完整模型</h2>
+<h3 id="12-3-1-连续型">12.3.1 连续型</h3>
+<p>均值$\mu_{ij}=X_{ij}'\beta$，方差$\phi$，等距访视相关$\alpha^{|j-k|}$，构成原书的一个示例。连续结局也可使用非恒等链接、异方差或非AR结构。连续时间指数相关$\exp(-\lambda|t_j-t_k|)$是应对不等间隔的一种选择；不能把访视编号相差1一概当作实际相同时间间隔。</p>
+<p>恒等链接下$\beta_{Gt}$为两组每单位时间平均变化率差。若用线性混合模型生成相关且$E(b\mid X)=0$，条件与边际共同固定系数可相同，但协方差假设仍影响效率与推断。</p>
+<h3 id="12-3-2-计数型">12.3.2 计数型</h3>
+<p>例如每次随访区间的事件数：$\log\mu_{ij}=\log T_{ij}+X_{ij}'\beta$，$\operatorname{Var}(Y)=\phi\mu$，再设交换型、AR或在共同时点的无结构相关。个体内关联与单个计数的过离散是两个层面：独立的NB2观测可以过离散却没有跨时点相关；相反，边际泊松观测也可以在个体内相关。</p>
+<p>$e^{\beta_G+\beta_{Gt}t}$是同样所列协变量下的总体平均率比。若每次测量区间重叠，同一事件可能重复计入，还需明确计数定义，不能把它视为普通不重叠区间。</p>
+<h3 id="12-3-3-二分类">12.3.3 二分类</h3>
+<p>$\operatorname{logit}(p_{ij})=X_{ij}'\beta$，方差$p_{ij}(1-p_{ij})$，关联可用$\log\psi_{jk}=\alpha_{jk}$。两种OR必须区分：均值模型中的治疗OR比较<strong>不同协变量条件的人群概率</strong>；$\psi_{jk}$比较<strong>同一人两次反应的联合依赖</strong>。治疗OR=0.7不意味着结局的时点间关联OR也为0.7。</p>
+<p>关联很强意味着同一个人的重复测量提供的信息有重叠；它不会把总体平均OR的定义改成随机效应条件OR。边际模型主要用于总体曲线，不以预测个体随机倾向和BLUP为直接产出。</p>
+<h3 id="12-3-4-有序型-两层相关">12.3.4 有序型：两层相关</h3>
+<p>设$U_{ijk}=I(Y_{ij}\le k)$，$F_{ijk}=P(Y_{ij}\le k)$，</p>
+<div class="formula">$$\operatorname{logit}F_{ijk}=\alpha_k+X_{ij}'\beta.$$</div>
+<p>原来$n_i$个等级反应被表述为$n_i(K-1)$个累计二元指标。对同一个时点、$k&lt;l$，因为$U_kU_l=U_k$，有</p>
+<div class="formula">$$\operatorname{Cov}(U_{ijk},U_{ijl})=F_{ijk}-F_{ijk}F_{ijl},$$</div>
+<div class="formula">$$\operatorname{Corr}(U_{ijk},U_{ijl})=\frac{F_{ijk}(1-F_{ijl})}{\sqrt{F_{ijk}(1-F_{ijk})F_{ijl}(1-F_{ijl})}}.$$</div>
+<p>这一层是同一等级结局的<strong>确定性嵌套结构</strong>，由累计概率给定；第二层是不同时点反应之间的纵向关联，另需建模。把所有累计指标直接当作互相独立会重复计算信息。展开后独立簇仍是个体，不是“时点×切点”。原书四种设定仅为示例，不能当作各类型唯一正确的链接和关联搭配。</p>
+<h2 id="12-4-为什么完整联合似然并非估计β所必需">12.4 为什么完整联合似然并非估计β所必需</h2>
+<h3 id="12-4-1-参数数目与高阶关联">12.4.1 参数数目与高阶关联</h3>
+<p>$n$个二元测量有$2^n$条可能的0/1轨迹，饱和联合分布需要$2^n-1$个自由概率。若分出$n$个边际均值，其余$2^n-n-1$个为两两及更高阶关联参数。$n=10$时为1013个，其中两两只有45个，仍有大量三阶以上参数。完整联合分布可以通过约束简化，这个计数不意味着每个实际模型都必须估计全部1013个参数；它说明仅指定二阶矩无法唯一决定饱和分布。</p>
+<h3 id="12-4-2-三元反例-两两独立仍可能不相互独立">12.4.2 三元反例：两两独立仍可能不相互独立</h3>
+<p><strong>教学构造。</strong> 3个二元反应，8条轨迹概率设为</p>
+<div class="formula">$$P(Y_1=y_1,Y_2=y_2,Y_3=y_3)=\frac18\left\{1+\delta\prod_{j=1}^3(2y_j-1)\right\},\quad -1\le\delta\le1.$$</div>
+<p>对任何一个$Y_j$，另外两个变量求和会使乘积项抵消，所以各时点概率均为0.5。对任意一对求和也抵消，故所有两两联合表均为四格0.25、相关0、OR1。但$P(111)=(1+\delta)/8$随$\delta$改变：$\delta=0.8$时为0.225，$\delta=-0.8$时为0.025。均值与协方差完全相同，整条轨迹分布截然不同。</p>
+<p><div class="viz" data-viz="12-joint" id="viz-12-joint"><div class="viz-head"><p class="viz-title">交互12B · 均值和所有两两相关都没变，联合轨迹却变了</p></div><div class="viz-body"><div class="viz-controls"><label>三阶结构参数δ<input max="1" min="-1" name="delta" step="0.1" type="range" value="0.8"/></label></div><div class="plot"></div><div aria-live="polite" class="viz-readout"></div><p class="viz-note">教学精确分布，横轴1至8依次为000、001、010、011、100、101、110、111。所有设置下各时点概率0.5、任意两时点相关0；δ=0才是三者相互独立。</p></div></div>
+</p>
+<h3 id="12-4-3-两条估计路线">12.4.3 两条估计路线</h3>
+<p>一条路线补充高阶结构或其他完整分布假设，用联合似然估计；假设合理时可更有效率，也可研究完整轨迹概率。另一条路线只为目标均值构造无偏估计方程，以工作二阶矩提高效率，并用经验簇变异估计方差，即GEE。它不需要知道反例中的$\delta$，也不能因此给出唯一的三次全成功概率。</p>
+<p>稳健性的代价可能是相对正确完整似然的效率损失，以及缺失处理需要更谨慎。原书称可容纳不平衡设计，是指观测次数和日期不一的资料形态；<strong>这不等于任意选择性退出都可忽略</strong>。普通未加权GEE常以MCAR或适当的协变量依赖可忽略条件为基础；MAR通常需要加权GEE、插补等扩展，后续章节详述。</p>
+<p>原书关于某类软件是否提供联合似然的描述属于2011年的背景，本教程不据此推断现行软件能力。核心数学区别在于所需的概率假设及估计目标。</p>
+<h2 id="教学案例-为一个重复二元结局研究写清模型">教学案例：为一个重复二元结局研究写清模型</h2>
+<p>设虚构研究每人4次二元状态$Y$（1表示不良），$t=0,1,2,3$，治疗$G$固定。指定</p>
+<div class="formula">$$\operatorname{logit}(p_{ij})=-1+0.4G_i+0.2t_{ij}-0.3G_it_{ij}.$$</div>
+<p>参考组概率由$\operatorname{expit}(-1)=0.2689$升至$\operatorname{expit}(-0.4)=0.4013$；治疗组从$\operatorname{expit}(-0.6)=0.3543$降至$\operatorname{expit}(-0.9)=0.2891$。第3时点组间OR=$e^{0.4-0.9}=0.6065$。这个基线差仅为教学参数，不应因为研究可能随机化就把样本基线完全相同当作必然。</p>
+<p>第二成分设Bernoulli方差，第三成分可设工作交换型并在第13章估计关联。要报告：独立单位是人、事件编码、时间单位、所列协变量、总体平均对比、是否有结果驱动的治疗调整、观测是否选择性缺失，以及工作关联与稳健SE。这个模型不能单独给出4次均不良的联合概率，也不为单个患者生成BLUP。</p>
+<p><a href="code/chapter-12.R">完整R核验脚本</a> · <a href="data/chapter-12-bivariate.csv">二元表与相关界</a> · <a href="data/chapter-12-joint.csv">三元联合分布</a> · <a href="data/chapter-12-probabilities.csv">示例概率曲线</a></p>
+<p>附件已实际运行，以精确枚举核验所有概率和为1、非负，三元例各均值均0.5、两两协方差为0；并核验上面的2×2界与示例概率。不拟合原研究资料，也没有虚构患者结果。这里的计算是模型性质验证，下一章才实施GEE估计。</p>
+<h2 id="12-5-延伸阅读">12.5 延伸阅读</h2>
+<p>作者介绍了Agresti的边际模型说明，并在文献注记中区分两类高阶关联参数化：以边际OR/概率表示，或混合使用边际均值与条件关联。学习时保留一个判断标准：模型是否为目标均值提供清楚解释，关联假设是否可实现，估计方法需要哪些额外条件。先掌握本章三成分与高阶反例，再阅读高维联合模型的专门理论。</p>
+<h2 id="自测练习">自测练习</h2>
+<div class="exercise"><div class="ex-num">练习12.1 · 边际的条件</div><p>边际模型是否意味着完全不条件于协变量？</p><details><summary>展开答案</summary><p>不是。它仍给定所列协变量；“边际”主要指不再条件于随机效应或既往反应。</p></details></div>
+<div class="exercise"><div class="ex-num">练习12.2 · 三成分</div><p>为每月发作计数、暴露天数不同的资料写三个成分。</p><details><summary>展开答案</summary><p>例：log μ=log T+Xβ；Var(Y)=φμ；同一人内采用工作交换相关或适当时间相关。还应说明人之间独立及缺失、协变量条件。</p></details></div>
+<div class="exercise"><div class="ex-num">练习12.3 · 相关界</div><p>p₁=0.2、p₂=0.8，能指定ρ=0.6作为真实相关吗？</p><details><summary>展开答案</summary><p>不能。q最多0.2，ρ最多(0.2−0.16)/0.16=0.25。正定性只是必要约束之一。</p></details></div>
+<div class="exercise"><div class="ex-num">练习12.4 · 两种OR</div><p>治疗均值OR与两时点结局关联OR有什么不同？</p><details><summary>展开答案</summary><p>前者比较给定协变量人群的边际概率优势，后者比较同一人的两个反应联合表交叉乘积。分别属于均值参数和关联参数。</p></details></div>
+<div class="exercise"><div class="ex-num">练习12.5 · 有序指标</div><p>F₁=0.2、F₂=0.6，同一时点累计指标的协方差和相关是多少？</p><details><summary>展开答案</summary><p>协方差0.2×0.4=0.08；相关0.08/√(0.2×0.8×0.6×0.4)约0.40825。它由均值已确定。</p></details></div>
+<div class="exercise"><div class="ex-num">练习12.6 · 高阶反例</div><p>三元教学模型δ=0.8与−0.8的P(111)各是多少？二阶矩是否相同？</p><details><summary>展开答案</summary><p>分别0.225和0.025。各均值0.5、方差0.25，所有两两协方差均0；高阶结构不同。</p></details></div>
+<div class="exercise"><div class="ex-num">练习12.7 · 历史条件</div><p>当前血糖升高促使下次增加运动，为什么非独立GEE要谨慎？</p><details><summary>展开答案</summary><p>未来运动含当前结局的信息，可能违反E(Yj|整个X历史)=E(Yj|当前Xj)。非对角权重将跨时点残差与协变量组合，方程可能不再无偏。</p></details></div>
+<div class="exercise"><div class="ex-num">练习12.8 · 缺失与联合预测</div><p>普通边际模型能否在任意MAR退出下直接有效，并唯一预测所有访视均不良的概率？</p><details><summary>展开答案</summary><p>都不能无条件成立。普通未加权GEE需要更严格的缺失条件或扩展方法；均值和工作关联通常不足以唯一确定高阶联合轨迹概率。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文与含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>marginal / population-averaged model</td>
+  <td>边际／总体平均模型</td>
+</tr>
+<tr>
+  <td>subject-specific model</td>
+  <td>个体特定模型</td>
+</tr>
+<tr>
+  <td>transition model</td>
+  <td>转移模型</td>
+</tr>
+<tr>
+  <td>working association</td>
+  <td>工作关联</td>
+</tr>
+<tr>
+  <td>pairwise odds ratio</td>
+  <td>两两关联优势比</td>
+</tr>
+<tr>
+  <td>Fréchet bounds</td>
+  <td>联合概率的Fréchet界</td>
+</tr>
+<tr>
+  <td>compatibility</td>
+  <td>兼容性；能否组成合法联合分布</td>
+</tr>
+<tr>
+  <td>higher-order association</td>
+  <td>高阶关联</td>
+</tr>
+<tr>
+  <td>cumulative indicator</td>
+  <td>累计二元指标</td>
+</tr>
+<tr>
+  <td>covariate history</td>
+  <td>协变量历史</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li>把边际理解成不调整任何协变量：它仍是给定协变量的总体均值模型。</li>
+<li>把工作相关与真实联合分布混为一谈：正定工作矩阵不保证离散联合分布可实现。</li>
+<li>认为更改关联不影响任何结果：目标解释可保持，数值估计和效率仍会变化。</li>
+<li>把条件均值等式当作整个条件分布独立：式(12.1)只直接约束均值。</li>
+<li>把累计二分后增加的行数当新样本：独立单位仍是个体。</li>
+<li>将可计算不平衡资料写成可忽略任意退出：资料形态与缺失机制是不同问题。</li>
+<li>把两两独立当相互独立：三元反例说明还可能有高阶依赖。</li>
+</ul>
+<h2 id="复习验收清单">复习验收清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分三个模型类的均值条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明边际仍条件于协变量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释非线性积分为什么改变模型系数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出个体及观测的索引。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能定义设计矩阵维数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能完整写出边际模型三个成分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释工作协方差的组成。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道目标不变不等于估计不变。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分两种OR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能恢复二元2×2概率表。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导q和ρ的可行界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道正定性不足以保证二元兼容性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为四类结局选择合理的均值和方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明计数过离散与跨时间相关的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导有序累计指标的同次协方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释两个层面的有序关联。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导二元联合分布参数数目。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述三元反例并运行核验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明GEE为什么不需要完整联合分布。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出协变量历史条件并举出反馈反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分不平衡设计和选择性缺失。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为教学研究写明目标、事件方向与限制。</li>
+</ul>
+<p>下一章进入<a href="13-gee.html">第13章：广义估计方程GEE</a>，从无偏方程推导估计、sandwich方差和完整分析流程。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="11-glm-review.html"><span>上一章</span>11 · 广义线性模型回顾</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="13-gee.html"><span>下一章</span>13 · 边际模型：广义估计方程（GEE）</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

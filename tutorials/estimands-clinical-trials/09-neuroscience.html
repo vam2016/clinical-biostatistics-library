@@ -1,0 +1,2045 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 9 章　神经科疾病案例 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　估计目标框架下的案例研究 · 第 09 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#9-1-引言-神经科为什么难">9.1 引言：神经科为什么难</a><a class="toc-l2" href="#9-2-多发性硬化-当终点需要一个-确认">9.2 多发性硬化：当终点需要一个「确认」</a><a class="toc-l3" href="#9-2-1-背景">9.2.1 背景</a><a class="toc-l3" href="#9-2-2-试验目的与设计">9.2.2 试验目的与设计</a><a class="toc-l3" href="#9-2-3-估计目标考量">9.2.3 估计目标考量</a><a class="toc-l3" href="#交互演示-ms-的伴发事件路由与先导事件">交互演示：MS 的伴发事件路由与先导事件</a><a class="toc-l3" href="#9-2-4-统计分析">9.2.4 统计分析</a><a class="toc-l3" href="#9-2-5-案例研究-spms-中的主要层估计目标">9.2.5 案例研究：SPMS 中的主要层估计目标</a><a class="toc-l3" href="#交互演示-四个主要层与单调性">交互演示：四个主要层与单调性</a><a class="toc-l3" href="#9-2-6-小结与讨论">9.2.6 小结与讨论</a><a class="toc-l2" href="#9-3-偏头痛预防-当伴发事件被写进终点定义">9.3 偏头痛预防：当伴发事件被写进终点定义</a><a class="toc-l3" href="#9-3-1-背景">9.3.1 背景</a><a class="toc-l3" href="#9-3-2-试验目的与设计">9.3.2 试验目的与设计</a><a class="toc-l3" href="#9-3-3-估计目标考量">9.3.3 估计目标考量</a><a class="toc-l3" href="#交互演示-28-天日记里的-mmd">交互演示：28 天日记里的 MMD</a><a class="toc-l3" href="#9-3-4-统计分析">9.3.4 统计分析</a><a class="toc-l3" href="#9-3-5-小结与讨论">9.3.5 小结与讨论</a><a class="toc-l2" href="#9-4-早期帕金森病-同一个病-两套估计目标">9.4 早期帕金森病：同一个病，两套估计目标</a><a class="toc-l3" href="#9-4-1-背景">9.4.1 背景</a><a class="toc-l3" href="#9-4-2-mds-updrs-一个量表-四个部分">9.4.2 MDS-UPDRS：一个量表，四个部分</a><a class="toc-l3" href="#9-4-3-对症治疗-为什么它是个麻烦">9.4.3 对症治疗：为什么它是个麻烦</a><a class="toc-l3" href="#9-4-4-估计目标考量-连续型终点">9.4.4 估计目标考量（连续型终点）</a><a class="toc-l3" href="#9-4-5-统计分析-连续型终点">9.4.5 统计分析（连续型终点）</a><a class="toc-l3" href="#9-4-6-估计目标考量-tte-终点">9.4.6 估计目标考量（TTE 终点）</a><a class="toc-l3" href="#9-4-7-统计分析-tte-终点">9.4.7 统计分析（TTE 终点）</a><a class="toc-l3" href="#9-4-8-小结与讨论">9.4.8 小结与讨论</a><a class="toc-l2" href="#9-5-阿尔茨海默病-高退出率下的策略拼图">9.5 阿尔茨海默病：高退出率下的策略拼图</a><a class="toc-l3" href="#9-5-1-背景">9.5.1 背景</a><a class="toc-l3" href="#9-5-2-估计目标考量">9.5.2 估计目标考量</a><a class="toc-l3" href="#9-5-3-统计分析">9.5.3 统计分析</a><a class="toc-l3" href="#9-5-4-小结与讨论">9.5.4 小结与讨论</a><a class="toc-l2" href="#9-6-结束语">9.6 结束语</a><a class="toc-l2" href="#跨案例对照">跨案例对照</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　估计目标框架下的案例研究</div>
+      <h1>第 9 章　神经科疾病案例</h1>
+      <p class="subtitle">多发性硬化、偏头痛、帕金森病与阿尔茨海默病</p>
+    </div>
+
+    <blockquote>
+<p>原书第 9 章，印刷页 173–203。作者：Hans Ulrich Burger、Nikolaos Sfikas、Baldur Magnusson、Mette Krog Josiassen、Peter Quarg、Annabelle Monnet、Judith Anzures-Cabrera、Nima Shariati、Paul Delmar。</p>
+<p>第 8 讲的免疫学试验，伴发事件大多是「加了什么药」；这一讲的神经科试验，伴发事件变成了「病本身怎么走」。多发性硬化的复发、偏头痛的头痛日、帕金森病的对症治疗、阿尔茨海默病的认知下降——这些既是终点，又可能成为干扰终点的事件。更麻烦的是，神经科的终点大多是量表，主观、变异大、随访长、退出多。这一讲要看的，是<strong>当「事件」和「终点」是同一个疾病过程的两面时，估计目标该怎么写</strong>。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出神经科试验的两个结构性困难，以及它们如何影响估计目标的写法。</li>
+<li>复述 MS 试验的五要素，并解释为什么「因疗效不足停药」与「因其他原因停药」要用不同策略。</li>
+<li>说明表 9.1 五行的策略与理由，以及「先导伴发事件」的作用。</li>
+<li>解释 CDP 的确认评估缺失为什么是一个特殊情形，以及删失与填补为事件各自的代价。</li>
+<li>复述 EXPAND 的主要层估计目标五要素，并说明它与亚组分析的根本区别。</li>
+<li>写出四个主要层的定义，并用潜在结局表说明为什么「无复发层」不能直接识别。</li>
+<li>说明单调性假定在识别中起什么作用，以及它为什么无法检验。</li>
+<li>复述偏头痛试验的五要素，并解释急性期用药如何被「写进」偏头痛日的定义。</li>
+<li>手算 MMD，并说明「至少 15 个头痛日、其中至少 8 个偏头痛日」这条入组标准的作用。</li>
+<li>对比 PD 的两个估计目标（连续型与 TTE），说清对症治疗在两者中的不同身份。</li>
+<li>复述 AD 试验的五要素与表 9.4 的三行，并解释「行政原因停药」为什么用假设策略。</li>
+<li>指出本章至少五处不一致、引用缺口或表述问题，并说明发现之后怎么处理。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素</td>
+  <td>人群、变量、治疗、伴发事件、人群层面汇总</td>
+  <td>第 2 讲 2.4</td>
+</tr>
+<tr>
+  <td>五种策略</td>
+  <td>治疗、假设、复合、治疗期间、主要层</td>
+  <td>第 2 讲 2.5</td>
+</tr>
+<tr>
+  <td>主分析／敏感性／补充</td>
+  <td>敏感性针对同一估计目标换假定；补充换的是估计目标</td>
+  <td>第 2 讲 2.6；第 4 讲 4.3</td>
+</tr>
+<tr>
+  <td>事件发生时间终点</td>
+  <td>从起点到事件的时间；删失表示「至少到此时无事件」</td>
+  <td>第 7 讲 7.2；第 18 讲展开</td>
+</tr>
+<tr>
+  <td>风险比与比例风险</td>
+  <td>风险比是两组风险之比；比例风险假定它不随时间变化</td>
+  <td>第 7 讲 7.4.3（e）</td>
+</tr>
+<tr>
+  <td>随机缺失（MAR）</td>
+  <td>给定已观测信息后，缺失与未观测结局无关</td>
+  <td>第 7 讲 7.3.4.3</td>
+</tr>
+<tr>
+  <td>MMRM</td>
+  <td>重复测量混合效应模型，利用同一患者相继观测的相关性</td>
+  <td>第 7 讲 7.3.4.4；本讲 9.1</td>
+</tr>
+<tr>
+  <td>主要层</td>
+  <td>按「无论接受哪种治疗会怎样」定义的人群层</td>
+  <td>第 2 讲 2.5；第 19 讲展开</td>
+</tr>
+<tr>
+  <td>潜在结局</td>
+  <td>同一患者在每个治疗下各有一个结局，只能观察到一个</td>
+  <td>第 5 讲 5.1</td>
+</tr>
+<tr>
+  <td>单调性假定</td>
+  <td>一种治疗不会让事件发生得比对照更多</td>
+  <td>本讲 9.2.5.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果「主要层」这个词让你卡住：先记住一句话——<strong>亚组是按「实际发生了什么」分的，主要层是按「无论接受哪种治疗会怎样」分的。</strong> 前者可以在数据里直接看到，后者只能推断。第 19 讲会展开识别假定；本讲只需要理解这个区别为什么重要。</p>
+<hr />
+<h2 id="9-1-引言-神经科为什么难">9.1 引言：神经科为什么难</h2>
+<p>原书开篇给出两个结构性困难（印刷页 174）：</p>
+<ol>
+<li><strong>对疾病根本病因的生物学认识有限</strong>。有些适应症已被充分了解，有些则对病理生理学缺乏洞察；有时诊断只能依据症状评估。</li>
+<li><strong>缺乏稳健而客观的终点</strong>。神经科的许多终点基于临床医生或患者评定的问卷，主观成分很高，而在度量相关治疗效果方面又明显缺乏敏感性。</li>
+</ol>
+<p>这两个困难带来两个后果（印刷页 174）：</p>
+<ul>
+<li><strong>数据采集困难</strong>，尤其是在研究治疗中止之后，导致许多研究出现大量缺失数据；</li>
+<li><strong>随访期长</strong>，增加了观察到伴发事件、退出研究以及随之而来的缺失数据问题的风险。</li>
+</ul>
+<p>原书列出的高未满足需求领域包括：神经发育与精神障碍（抑郁、精神分裂症）、神经退行性疾病（帕金森病、阿尔茨海默病）、疼痛与偏头痛、神经免疫性疾病（多发性硬化），以及许多神经源性罕见病。</p>
+<p><strong>统计方法的现状</strong>（印刷页 174）：在许多神经系统疾病中，主要分析基于纵向连续型结局。十多年来，<strong>MMRM 一直是这类结局主要疗效分析的事实标准</strong>（Mallinckrodt et al., 2008）。MMRM 在 MAR 假定下隐含地处理缺失数据，但原书指出它的两个盲点：</p>
+<ul>
+<li>MAR 假定<strong>不区分</strong>缺失数据是在退出研究<strong>之前</strong>还是<strong>之后</strong>采集的；</li>
+<li>也<strong>不区分</strong>间断性缺失与单调性缺失。</li>
+</ul>
+<p>为使估计目标与缺失数据假定更好地对齐，多重填补等方​​法正被越来越多地采用。这些方法可以容纳更灵活的假定，包括<strong>退出后找回（retrieved dropout）模型</strong>，以及不仅基于 MAR、而且基于<strong>参照基准</strong>缺失数据假定的其他模型。原书把细节指向第 15 章（连续型终点）。</p>
+<p><strong>四个案例的组织方式</strong>（印刷页 174）：每个案例的考量不同，例如终点类型、短期随访的纵向数据、长期随访的纵向终点、TTE 终点。四个案例合起来，覆盖神经科许多适应症的实施概览。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>节</th>
+  <th>疾病</th>
+  <th>终点类型</th>
+  <th>这个案例要教的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>9.2</td>
+  <td>多发性硬化（MS）</td>
+  <td>TTE（至 CDP 的时间）</td>
+  <td>确认评估缺失；主要层估计目标</td>
+</tr>
+<tr>
+  <td>9.3</td>
+  <td>偏头痛</td>
+  <td>短期纵向连续（12 周 MMD）</td>
+  <td>急性期用药被写进终点定义；治疗策略 + 参照基准填补</td>
+</tr>
+<tr>
+  <td>9.4</td>
+  <td>早期帕金森病（PD）</td>
+  <td>连续（52 周）与 TTE（76 周）两套</td>
+  <td>同一个病、两种终点、对症治疗两种身份</td>
+</tr>
+<tr>
+  <td>9.5</td>
+  <td>阿尔茨海默病（AD）</td>
+  <td>长期纵向连续（78 周 CDR-SB）</td>
+  <td>高退出率；行政原因停药用假设策略；参照基准条件均值填补</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　这张表还可以按「伴发事件的来源」重排，会看出一个递进：</p>
+<ul>
+<li>MS 的伴发事件来自<strong>疾病活动本身</strong>（复发）和<strong>治疗调整</strong>（停药、换药）；</li>
+<li>偏头痛的伴发事件主要是<strong>急性期用药</strong>，而它被终点定义吸收掉了；</li>
+<li>PD 的伴发事件是<strong>对症治疗</strong>——它既可能掩盖疾病修饰效应，也可能本身被视为进展；</li>
+<li>AD 的伴发事件最多，包括<strong>对症治疗、停药、行政原因、疫情中断</strong>。</li>
+</ul>
+<p>换句话说，四个案例的难度不是随意的排列，而是<strong>伴发事件与终点之间的距离越来越近</strong>：MS 里复发是终点的竞争事件；偏头痛里急性期用药直接进入终点定义；PD 里对症治疗会改变量表分数；AD 里几乎每一种治疗变动都会影响认知评分。</p>
+</blockquote>
+<hr />
+<h2 id="9-2-多发性硬化-当终点需要一个-确认">9.2 多发性硬化：当终点需要一个「确认」</h2>
+<h3 id="9-2-1-背景">9.2.1 背景</h3>
+<p>MS 是一种慢性、免疫介导的中枢神经系统脱髓鞘和退行性疾病，最终导致严重残疾（印刷页 175）。它影响美国近 <strong>100 万人</strong>，全球超过 <strong>280 万人</strong>（Walton et al., 2020）。</p>
+<p>疾病分型（印刷页 175）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>特征</th>
+  <th>主要治疗目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>复发缓解型（RRMS）</td>
+  <td>确诊时约占成人患者的 <strong>85%</strong>；以复发为特征，每次复发后完全或部分恢复</td>
+  <td>历史上是预防复发；另有抑制亚临床活动、减缓残疾累积</td>
+</tr>
+<tr>
+  <td>继发进展型（SPMS）</td>
+  <td>大多数 RRMS 患者最终转为 SPMS；在复发之间或没有复发时逐渐加重</td>
+  <td>减缓已确认的残疾进展</td>
+</tr>
+<tr>
+  <td>原发进展型（PPMS）</td>
+  <td>残疾进展，复发率低</td>
+  <td>减缓已确认的残疾进展</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>EDSS 与 CDP</strong>（印刷页 175）：已确认的残疾进展（CDP）基于扩展残疾状态量表（EDSS）。EDSS 是一种等级量表，依据标准化的、由临床医生实施的神经系统检查评估神经功能缺损（Kurtzke, 1983）。它由<strong>七个功能评分</strong>和一个<strong>行走能力评分</strong>构成，合并后确定总分：</p>
+<ul>
+<li>范围 0（神经功能正常）至 10（因 MS 死亡）；</li>
+<li>在 1 到 10 之间以 <strong>0.5 为步长</strong>递增；</li>
+<li><strong>不存在 0.5 分</strong>。</li>
+</ul>
+<p>残疾进展由 EDSS 上具有临床意义的变化定义，<strong>并需由后续评估加以确认</strong>，才能构成一次 CDP 事件。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「确认」这一步是 MS 估计目标的关键，值得单独理解。没有确认，EDSS 的一次波动就会被当成进展；有了确认，进展必须是「持续」的。但确认也制造了一个新的问题：<strong>如果患者在初次进展之后退出，确认评估就缺失了</strong>。这时 CDP 的状态未知——他可能真的进展了，也可能只是一次波动。9.2.4 会专门处理这个情形，它是本章最难的一处技术细节。</p>
+</blockquote>
+<h3 id="9-2-2-试验目的与设计">9.2.2 试验目的与设计</h3>
+<p>原书先交代 RRMS 与进展型 MS 的终点分工（印刷页 176）：</p>
+<ul>
+<li>RRMS Ⅲ 期试验的主要临床终点常为<strong>年化复发率</strong>（EMA, 2011），即一组患者经历的复发次数均值，折算至一年；复发通常需要确认，例如依据 EDSS 的神经系统检查把患者报告的症状客观化。</li>
+<li>但 MS 的关键目标是<strong>减缓或阻止疾病进展并保护功能</strong>。因此在整个疾病谱上，关键临床终点是<strong>残疾的累积</strong>：在 RRMS 试验中残疾通常是次要终点（预防复发为主要），在进展型 MS 试验中残疾进展是主要终点。</li>
+</ul>
+<p>原书提到两种残疾机制：一是复发后恢复不完全、残余神经功能缺陷累积（复发相关恶化）；二是独立于复发活动的渐进性进展。本概述不展开，聚焦于<strong>减缓或阻止全因 CDP</strong>。</p>
+<p><strong>进展型 MS 试验的设计</strong>（印刷页 176）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计</td>
+  <td>随机、双盲，比较新疗法与标准疗法或安慰剂</td>
+</tr>
+<tr>
+  <td>主要终点</td>
+  <td>至 CDP 的时间</td>
+</tr>
+<tr>
+  <td>随访</td>
+  <td>至少 <strong>2 年</strong>（疾病随时间变化缓慢）</td>
+</tr>
+<tr>
+  <td>确认评估</td>
+  <td>首次观察到事件后 <strong>3 或 6 个月</strong></td>
+</tr>
+<tr>
+  <td>确认的目的</td>
+  <td>排除 EDSS 评估的变异性；把一过性恶化排除在进展定义之外</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　「3 或 6 个月」这两个选项不是随意给的。确认窗越短，越容易把波动误判为进展（假阳性高）；确认窗越长，越容易漏掉真实进展、也越容易因退出而缺失确认（假阴性高）。选择哪个窗口，会改变事件的<strong>定义</strong>，从而改变估计目标。这一点在 9.2.5 的 EXPAND 案例里会再出现：EXPAND 用的是<strong>三个月</strong>确认。</p>
+</blockquote>
+<h3 id="9-2-3-估计目标考量">9.2.3 估计目标考量</h3>
+<p>原书先复述五要素的一般含义（印刷页 177）：人群、变量、治疗条件、这三项未能涵盖的伴发事件、人群层面汇总。然后为进展型 MS Ⅲ 期试验提出一个针对 CDP 的估计目标。</p>
+<h4 id="a-人群-满足入排标准的进展型-ms">（a）人群：满足入排标准的进展型 MS</h4>
+<p>原书的一般原则（印刷页 177）：目标人群由满足方案纳入与排除标准的患者构成。<strong>确证性试验的入选资格标准应反映临床实践中所针对的人群，并足够宽泛</strong>，以评估潜在影响因素对治疗效果的影响（例如，有或无既往复发的进展型 MS 患者）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「足够宽泛」这四个字在 MS 里特别重要。如果只纳入「无既往复发」的患者，试验就无法回答「有复发史的患者是否也获益」；如果只纳入「有复发」的患者，又无法代表 PPMS。原书用「有或无既往复发」作为例子，实际上是在说：<strong>人群要素的宽窄本身就是估计目标的一部分</strong>，不是入排标准的附属品。</p>
+</blockquote>
+<h4 id="b-变量-至首次-cdp-的时间">（b）变量：至首次 CDP 的时间</h4>
+<p>原书（印刷页 177）：</p>
+<ul>
+<li>变量度量个体患者结局的某些方面，用以回应主要研究问题；</li>
+<li>至首次 CDP 的时间旨在回答「与对照相比，新疗法能否延迟随机化后至首次残疾进展的时间」；</li>
+<li><strong>参照点</strong>：随机化日期；</li>
+<li><strong>事件日期</strong>：初次残疾进展的日期，即<strong>首次观察到</strong>残疾进展的时间，<strong>不是</strong>确认评估的时间；</li>
+<li><strong>删失时间</strong>：未出现 CDP 的患者，删失于末次随访日期，具体取决于所选策略；</li>
+<li>若采用复合变量策略处理因疗效不佳或死亡导致的治疗退出，<strong>变量要素应体现这一点</strong>。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　「事件日期取初次观察，不取确认日期」这条规则，是 MS 试验里最容易被写错的一处。它背后的逻辑是：确认评估是为了<strong>判定</strong>事件是否真实，不是为了<strong>定位</strong>事件发生的时间。如果事件日期取确认日，那么确认窗越长，事件时间越晚，两组的事件时间都会被系统性地推后，风险比也会被扭曲。写 SAP 时要把这条写死，否则不同团队会做出不同结果。</p>
+</blockquote>
+<h4 id="c-治疗条件-研究药物或对照-可单药或联合">（c）治疗条件：研究药物或对照，可单药或联合</h4>
+<p>原书（印刷页 177）：治疗为研究药物或对照治疗。研究药物可作为单药或联合治疗；若为联合，需将其定义为治疗条件的一部分。<strong>预先设定的剂量调整或补救治疗方案可以作为治疗条件的一部分</strong>；这也包括在使用治疗策略时研究治疗退出的可能性以及开始另一种治疗的可能性。</p>
+<h4 id="d-伴发事件-表-9-1-的五种情形">（d）伴发事件：表 9.1 的五种情形</h4>
+<p>原书先说明原则（印刷页 177–178）：表 9.1 总结了以全因 CDP 为主要变量时可能出现的伴发事件与建议策略；这些策略<strong>应在试验规划阶段与卫生监管机构讨论</strong>，以确认监管可接受性。</p>
+<p>原书特别强调<strong>按原因区分</strong>（印刷页 178）：中止研究治疗与开始其他治疗是常见的伴发事件，并非 MS 特有。对这两类事件，<strong>按原因区分（因疗效不足，或因疗效不足以外的原因）是合理的</strong>，因为该事件对残疾结局（至首次 CDP 的时间）的影响可能不同。因自感疗效不足而停药的患者，其进展风险可能既高于未停药者，也高于因其他原因（如肝酶升高）停药者。</p>
+<p><strong>表 9.1　建议的估计目标策略</strong>（转录自印刷页 178）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>注释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>因疗效不足中止研究治疗</td>
+  <td>复合变量策略（推荐）或治疗策略（备选）</td>
+  <td>当患者有替代治疗选择时，复合终点可能准确反映临床实践</td>
+</tr>
+<tr>
+  <td>因疗效不足以外的原因中止研究治疗</td>
+  <td>治疗策略</td>
+  <td>认为 CDP 概率与该伴发事件无关</td>
+</tr>
+<tr>
+  <td>因疗效不足开始其他治疗</td>
+  <td>治疗策略（推荐）或复合变量策略（备选）</td>
+  <td>若目标人群中不存在已证实有效的治疗，治疗策略是合适的。因疗效不足中止研究治疗会先于此事件发生，可视为<strong>先导伴发事件</strong>，此时应遵循该处的策略</td>
+</tr>
+<tr>
+  <td>因疗效不足以外的原因开始其他治疗</td>
+  <td>治疗策略（推荐）或假设策略（备选）</td>
+  <td>因疗效不足以外的原因中止研究治疗很可能先于此事件发生，可遵循相应策略。使用治疗策略的假定是其他治疗对目标终点无强烈影响；若其他治疗对目标变量有强烈影响，假设估计目标旨在排除新开始治疗的影响</td>
+</tr>
+<tr>
+  <td>死亡</td>
+  <td>复合变量策略</td>
+  <td>MS 临床试验中死亡预期罕见。作为罕见伴发事件，也可忽略，因为它对试验结果解读的影响本来就很有限</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书随后给出三条一般性原则（印刷页 178）：</p>
+<ol>
+<li>对每一类伴发事件，都需要定义适当的策略，使人群层面汇总度量<strong>能够给出有意义的解读</strong>，并回答临床研究问题。</li>
+<li>有时某一事件存在不止一种可行策略，<strong>需要讨论</strong>；不同策略会<strong>改变治疗效应的临床解读</strong>。</li>
+<li>策略的选择还可能取决于<strong>各类伴发事件的发生频率</strong>；某些情况下，主分析用一种策略、补充分析用另一种策略是有益的。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　表 9.1 里有两个词值得单独解释：</p>
+<ul>
+<li><strong>「推荐」与「备选」</strong>：原书没有说「必须」，而是给了主次。这意味着策略选择不是纯技术判断，还取决于「目标人群里有没有已证实有效的治疗」「其他治疗对终点的影响有多强」这些临床与监管判断。</li>
+<li><strong>「先导伴发事件」</strong>：同一患者可能先停药、再开始其他治疗。表 9.1 的处理方式是：<strong>以最先发生的那件事为准</strong>，后续事件按它的策略走。这是一个简化，但它避免了「同一患者被两个策略同时处理」的混乱。9.2.4 会再展开。</li>
+</ul>
+</blockquote>
+<h4 id="e-人群层面汇总-风险比">（e）人群层面汇总：风险比</h4>
+<p>原书（印刷页 179）：人群层面汇总用于量化试验治疗相对于对照的效应。TTE 分析的总体治疗效应通常由<strong>风险比</strong>刻画。风险比在<strong>比例风险假定</strong>下，把治疗效应用单一数值量化：所谓比例风险，是指<strong>在所有时间点</strong>，试验治疗相对于对照都以<strong>恒定的倍数（或百分比）</strong>降低残疾进展的风险。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「恒定倍数」这个假定在 MS 里未必成立。疾病进展的风险随时间变化（早期低、后期高），治疗效果也可能在早期和后期不同。所以原书在 9.4.7 会建议「分段比例风险」作为敏感性分析。本讲在 9.2 只按原书转述，不额外展开；但读任何 TTE 试验时，都应先看 KM 曲线是否分开、是否交叉，再决定风险比是否是一个合适的汇总。</p>
+</blockquote>
+<h3 id="交互演示-ms-的伴发事件路由与先导事件">交互演示：MS 的伴发事件路由与先导事件</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9-A　同一患者身上发生多件事，谁说了算</p>
+    <p class="viz-sub">教学构造：条目据原书表 9.1 与 9.2.4 整理。点击左侧看每种情形下的先导伴发事件、策略与理由。最后一条是「确认评估缺失」的特殊情形，它不属于表 9.1 的任何一行。</p>
+  </div>
+  <div class="viz-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px 18px;align-items:start">
+      <div id="ms-list" style="display:flex;flex-direction:column;gap:5px"></div>
+      <div id="ms-detail" style="border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--surface-2);min-height:280px"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var ITEMS = [
+    {
+      ev: "因疗效不足停研究治疗，随后开始另一种治疗",
+      lead: "停药（疗效不足）",
+      strat: "复合变量策略（推荐）或治疗策略（备选）",
+      effect: "停药时点计为 CDP 事件（复合），或停药后继续随访（治疗策略）",
+      why: "停药的原因是「觉得药没用」，这本身提示进展风险升高。复合策略把停药时点当作事件，问的是「包括因无效停药在内的最差情形」；治疗策略则继续随访，问的是「不管停不停药，真实世界里的进展」。",
+      caveat: "后续「开始其他治疗」按先导事件的处理走，不单独再选策略。否则同一患者会被两套规则同时处理。"
+    },
+    {
+      ev: "因肝酶升高停研究治疗，随后开始另一种治疗",
+      lead: "停药（非疗效不足）",
+      strat: "治疗策略",
+      effect: "不构成 CDP 事件；继续随访至 CDP 或删失",
+      why: "肝酶升高是安全性问题，不是疗效问题。原书认为这类停药后的 CDP 概率与该事件无关，所以用治疗策略，保留停药后的随访数据。",
+      caveat: "如果后续「开始其他治疗」的原因是疗效不足，表 9.1 说「可遵循相应策略」——但先导事件仍是停药（非疗效不足）。这是表 9.1 注释里一个需要读细的地方。"
+    },
+    {
+      ev: "未停研究治疗，直接开始其他治疗（因疗效不足）",
+      lead: "开始其他治疗（疗效不足）",
+      strat: "治疗策略（推荐）或复合变量策略（备选）",
+      effect: "继续随访（治疗策略），或把开始治疗的时点计为事件（复合）",
+      why: "原书说，若目标人群中不存在已证实有效的治疗，治疗策略是合适的——因为「换药」本身就是临床现实。若已有有效治疗，复合策略更能反映「当前治疗失败」。",
+      caveat: "这一行的注释说「因疗效不足中止研究治疗会先于此事件发生」——但本行的前提是「未停药」。这是表 9.1 内部的一处张力，读的时候要留意。"
+    },
+    {
+      ev: "未停研究治疗，直接开始其他治疗（非因疗效不足）",
+      lead: "开始其他治疗（非疗效不足）",
+      strat: "治疗策略（推荐）或假设策略（备选）",
+      effect: "继续随访（治疗策略），或在开始治疗时删失（假设）",
+      why: "若其他治疗对 CDP 没有强烈影响，治疗策略即可；若其他治疗可能大幅改变残疾轨迹，假设策略把它的影响排除掉，问「假如没有这个新治疗会怎样」。",
+      caveat: "假设策略要删失，而删失要求「删失与结局独立」。如果开始新治疗本身与预后相关，这个假定就不成立。"
+    },
+    {
+      ev: "死亡",
+      lead: "死亡",
+      strat: "复合变量策略",
+      effect: "死亡时点计为 CDP 事件",
+      why: "死亡是最极端的残疾结局。复合策略把它写进变量定义。",
+      caveat: "原书补了一句：MS 试验中死亡罕见，作为罕见事件也可以忽略，因为它对结果解读的影响本来就很有限。这是「策略选择取决于事件频率」的一个例子。"
+    },
+    {
+      ev: "出现初次 CDP 后退出，确认评估缺失",
+      lead: "不适用——这是缺失数据，不是表 9.1 的伴发事件",
+      strat: "删失或填补为事件，二者择一，并同时报告",
+      effect: "删失：按未确认处理；填补：按已确认 CDP 处理",
+      why: "原书说这是「因疗效不足退出治疗」的特殊情形：初次进展已经充分记录了疗效不足，而确认缺失通常由退出导致。删失等于用「尚未进展或尚未出现初次进展的全部患者」代替缺失信息，可能低估；填补为事件又可能把本不会确认的 CDP 填成确认。",
+      caveat: "原书的经验法则：PPMS/SPMS 中各方一致认为填补为事件合理；RRMS 中确认率低得多，更倾向删失。无论哪种，两项分析都要呈现，并辅以多重填补敏感性分析或转折点分析。"
+    }
+  ];
+
+  function init() {
+    var list = document.getElementById("ms-list");
+    var detail = document.getElementById("ms-detail");
+    if (!list || !detail) return;
+    var buttons = [];
+
+    function render(i) {
+      var d = ITEMS[i];
+      detail.innerHTML =
+        '<p style="margin:0 0 10px;font-weight:650">' + d.ev + '</p>' +
+        '<p style="margin:0 0 7px"><span class="muted">先导事件：</span><strong>' + d.lead + '</strong></p>' +
+        '<p style="margin:0 0 7px"><span class="muted">策略：</span><strong>' + d.strat + '</strong></p>' +
+        '<p style="margin:0 0 7px"><span class="muted">对 CDP：</span>' + d.effect + '</p>' +
+        '<p style="margin:0 0 7px"><span class="muted">为什么：</span>' + d.why + '</p>' +
+        '<p style="margin:0;padding-top:8px;border-top:1px dashed var(--line);font-size:.9em"><span class="muted">注意：</span>' + d.caveat + '</p>';
+      buttons.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+    }
+
+    ITEMS.forEach(function (d, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = (i + 1) + "　" + d.ev;
+      b.style.textAlign = "left";
+      b.style.whiteSpace = "normal";
+      b.style.fontSize = ".78rem";
+      b.style.lineHeight = "1.45";
+      b.addEventListener("click", function () { render(i); });
+      list.appendChild(b);
+      buttons.push(b);
+    });
+    render(0);
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="9-2-4-统计分析">9.2.4 统计分析</h3>
+<p>原书先给方法（印刷页 179）：统计分析通常以 <strong>Kaplan–Meier 估计与 Cox 回归</strong>做估计，以<strong>对数秩检验与 Cox 回归</strong>做检验。只要患者<strong>仍留在试验中</strong>——即使已中止研究治疗或开始补救治疗——从而提供完整数据，这些标准分析就足以估计<strong>治疗策略估计目标</strong>。</p>
+<p>但患者也可能<strong>退出试验</strong>，此时无法获得进一步随访信息。原书指出：这类缺失数据之前往往发生了研究治疗中止或开始补救治疗等伴发事件，因此<strong>处理缺失数据应当遵循估计目标定义中的伴发事件策略</strong>；具体策略将决定分析的实施方式，包括缺失数据的处理。</p>
+<p><strong>不同策略对应不同方法</strong>（印刷页 179）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>统计实现</th>
+  <th>关键问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>标准 KM/Cox，前提是患者留在试验中</td>
+  <td>患者退出后无数据，标准分析失效</td>
+</tr>
+<tr>
+  <td>复合变量策略</td>
+  <td>把伴发事件的发生时间<strong>当作事件时间</strong></td>
+  <td>事件的定义变了，风险比的含义也变了</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>需要估计未来的 EDSS 评估</td>
+  <td>原书说「实践中很少这样做」</td>
+</tr>
+<tr>
+  <td>多重填补</td>
+  <td>作为删失与事件填补的替代</td>
+  <td>可作为有意义的敏感性分析</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书特别提醒（印刷页 179）：<strong>对 TTE 终点，只有在删失与结局相互独立时</strong>——即失访与患者的疾病状态无关时——把缺失信息作删失处理才是恰当的，<strong>而实际情况往往并非如此</strong>。</p>
+<p><strong>同一患者多个伴发事件</strong>（印刷页 179）：有时同一患者身上可能发生不同类型的伴发事件，分析会变得相当复杂。一种简化的做法是<strong>指定一个先导伴发事件</strong>（通常为患者体内最先发生的那一个），由它来决定其后所有数据的处理方式。</p>
+<p><strong>确认评估缺失的特殊情形</strong>（印刷页 179–180），这是本节最长、也最重要的一段：</p>
+<ul>
+<li>CDP 需要初次进展后 12 或 24 周（即 3 或 6 个月）的第二次评估确认；</li>
+<li>有时患者在初次事件后退出，<strong>CDP 状态未知</strong>；</li>
+<li>这是「因疗效不足退出治疗」的特殊情形：初次进展已经记录了疗效不足，确认缺失通常由退出导致；</li>
+<li><strong>删失可能不恰当</strong>：它实质上是用「尚未进展或尚未出现初次进展的全部患者」来代替缺失信息；</li>
+<li>但<strong>填补为事件也不简单</strong>：存在把「数据可得时本不会确认」的 CDP 填成已确认的风险；</li>
+<li>恰当的策略应<strong>权衡确认的可能性</strong>，依据是初始评估后仍留在试验中的患者；</li>
+<li>可以预计，<strong>退出者的确认可能性高于留在试验中者</strong>，但这类评估应谨慎；</li>
+<li><strong>经验法则</strong>：PPMS 或 SPMS 中，各方一致认为填补为事件合理；RRMS 中确认率低得多，更倾向删失；</li>
+<li><strong>无论哪种，两项分析都应呈现</strong>，并辅以多重填补敏感性分析或转折点分析。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　这一段之所以重要，是因为它展示了「删失」这个词的两副面孔。在标准生存分析里，删失是一个<strong>技术性</strong>操作：我们不知道事件何时发生，但知道至少到删失时点没发生。可是在「初次进展后退出」这个情形里，我们<strong>已经知道患者出现过初次进展</strong>——只是不知道它会不会被确认。此时删失等于假装「这个人可能根本没进展」，这与事实不符。原书用「用尚未进展或尚未出现初次进展的全部患者来代替缺失信息」来描述这个偏差，说得很准确。</p>
+<p>反过来，填补为事件也不是免费的：它假定「初次进展者如果留下来，一定会被确认」。如果确认率只有 60%，这个假定就把 40% 的波动当成了进展。所以原书要求<strong>两种分析都报告</strong>，并加敏感性分析——这不是骑墙，而是承认这个情形<strong>没有单一正确的答案</strong>。</p>
+</blockquote>
+<h3 id="9-2-5-案例研究-spms-中的主要层估计目标">9.2.5 案例研究：SPMS 中的主要层估计目标</h3>
+<p>原书用 EXPAND 试验做案例（印刷页 180），并说明它与前面的讨论不同：<strong>它是主要层估计目标的一次应用</strong>。</p>
+<h4 id="9-2-5-1-试验目的与设计">9.2.5.1 试验目的与设计</h4>
+<p>EXPAND（Kappos et al., 2018）是一项多中心、随机、双盲、平行组、安慰剂对照试验，治疗时长按个体不同（预计 23–42 个月）（印刷页 180）。主要目的是确证 <strong>siponimod</strong> 相对安慰剂在延迟<strong>三个月确认的残疾进展</strong>时间上的疗效。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>人群</td>
+  <td>SPMS，18–60 岁，EDSS 3–6.5</td>
+</tr>
+<tr>
+  <td>样本量</td>
+  <td><strong>1651</strong></td>
+</tr>
+<tr>
+  <td>随机化</td>
+  <td><strong>2:1</strong>（siponimod : 安慰剂）</td>
+</tr>
+<tr>
+  <td>主要终点</td>
+  <td>全因残疾进展（三个月确认）</td>
+</tr>
+<tr>
+  <td>结果</td>
+  <td>主要估计目标的风险比 <strong>0.79</strong>（95% CI 0.65–0.95）</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书解释为什么需要补充估计目标（印刷页 180）：主要终点是 SPMS 的全因残疾进展，它是「与复发无关的持续性残疾」与「复发后未完全恢复所累积的残疾」两者的结合。尽管复发在 SPMS 中相对少见，但<strong>约 13% 的患者在试验期间出现过复发</strong>，且复发期间 EDSS 评分会升高而不构成 CDP 的确认。因此，无论从科学角度（理解总体治疗效应）还是监管角度（支持说明书讨论），<strong>复发（伴发事件）是否影响研究药物的治疗效应</strong>都是值得关注的问题。为回答这个问题，定义了一个<strong>补充估计目标</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这里有一个容易读漏的因果链：复发会让 EDSS 升高，但<strong>复发期间的 EDSS 升高不算 CDP</strong>（因为它没有被「确认」为持续进展）。所以复发既可能「掩盖」真实的进展（把进展误判为复发波动），也可能「模拟」进展（复发后未完全恢复，EDSS 持续升高）。补充估计目标要问的是：<strong>把复发这件事拿掉之后，siponimod 对残疾进展的效应是多少？</strong> 这就是主要层策略的用武之地。</p>
+</blockquote>
+<h4 id="9-2-5-2-估计目标考量">9.2.5.2 估计目标考量</h4>
+<p>原书（印刷页 181）：补充估计目标试图量化 siponimod 对残疾进展的效应，<strong>并将其与其对复发的效应分开</strong>。首选做法是聚焦于<strong>在给定时间窗内极不可能出现复发的患者</strong>。更准确地说，该估计目标量化的是<strong>在给定时间段内不会复发的患者中的治疗效应，无论其被分配到何种治疗</strong>。这对应于 ICH（2019）中的<strong>主要层估计目标</strong>。其他估计目标的应用见 Magnusson et al.（2019）。</p>
+<p>五个要素（印刷页 181）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（a）人群</td>
+  <td>在特定时间内<strong>无论被分配至何种治疗组</strong>均未经历复发的 SPMS 患者（无复发主要层），例如随机分组后 12、18 或 24 个月内</td>
+</tr>
+<tr>
+  <td>（b）治疗</td>
+  <td>每日一次口服 siponimod 或安慰剂</td>
+</tr>
+<tr>
+  <td>（c）变量</td>
+  <td>在特定时间窗内出现<strong>三个月确认的残疾进展</strong></td>
+</tr>
+<tr>
+  <td>（d）伴发事件</td>
+  <td>特定时间窗内的复发采用<strong>主要层策略</strong>，体现在人群定义中；其他伴发事件本案例不讨论</td>
+</tr>
+<tr>
+  <td>（e）人群层面汇总</td>
+  <td>siponimod 与安慰剂组相比的<strong>危险度比</strong>（risk ratio）</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书给出这个估计目标合理性的两条依据（印刷页 181）：</p>
+<ol>
+<li>由主要层策略定义的每一层中的患者<strong>不受治疗分配的混杂影响</strong>，因此可以在无复发层中作出药物疗效的因果推断。</li>
+<li>由于每位患者<strong>只能观察到自己在一种治疗分配下的复发状态</strong>，各层中的患者<strong>无法被直接识别，需要加以推断</strong>。</li>
+</ol>
+<p><strong>主要层与亚组的根本区别</strong>（印刷页 181–182）：原书专门用一段说明这一点：</p>
+<blockquote>
+<p>主要层策略与亚组分析有本质区别。亚组分析是在随机分组之后根据复发是否发生来定义亚组，把患者分为经历过复发与未经历复发两组。亚组分析往往受混杂因素的影响，尤其在本例中，伴发事件（复发）本身可能受药物影响，因此在这类亚组分析中无法得出因果结论。主要层策略所定义的各层中的患者无法被直接识别，需要加以推断。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　用一个具体例子说明这个区别。假设 siponimod 能减少复发。那么「试验中未复发的患者」这个亚组里，siponimod 组的比例会更高——也就是说，<strong>这个亚组本身被治疗影响了</strong>。在 siponimod 组的未复发者中，有一部分是「本来就不会复发的人」，也有一部分是「本来会复发、但被药压住的人」；在安慰剂组的未复发者中，几乎只有「本来就不会复发的人」。两组的未复发者<strong>不是同一群人</strong>，直接比较他们的 CDP 就是拿苹果比橘子。</p>
+<p>主要层策略问的是另一个问题：<strong>「无论接受哪种治疗都不会复发的人」</strong>——这个人群在随机化之前就定义好了，不受治疗影响。代价是：我们看不到这个人群的全部成员，只能推断。这就是为什么它需要假定（下一节），而亚组分析不需要——亚组分析根本没有在回答因果问题。</p>
+</blockquote>
+<h4 id="9-2-5-3-统计分析">9.2.5.3 统计分析</h4>
+<p>原书先声明范围（印刷页 182）：鉴于统计方法的复杂性，只列出主要层估计目标统计分析的<strong>主要特征</strong>。</p>
+<p><strong>四个互斥的主要层</strong>（印刷页 182）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层</th>
+  <th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>无复发层（non-relapsing）</td>
+  <td>无论被分配至何种治疗都<strong>不会</strong>出现复发</td>
+</tr>
+<tr>
+  <td>必然复发层（definite-relapsing）</td>
+  <td>无论被分配至何种治疗<strong>都会</strong>出现复发</td>
+</tr>
+<tr>
+  <td>受益层（benefiting）</td>
+  <td>若分配至安慰剂<strong>会</strong>复发，若分配至 siponimod <strong>不会</strong>复发</td>
+</tr>
+<tr>
+  <td>受损层（harmed）</td>
+  <td>若分配至安慰剂<strong>不会</strong>复发，若分配至 siponimod <strong>会</strong>复发</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书强调（印刷页 182）：每位患者都有一对潜在结局，但<strong>只能观察到与实际治疗分配相对应的那一个</strong>；因此各层中的患者无法被直接识别，需要推断。在随机试验中，<strong>潜在结局与治疗分配独立</strong>，所以可以在无复发层中作出因果推断。</p>
+<p><strong>单调性假定</strong>（印刷页 182）：主要层分析的一个常用假定是<strong>单调性（monotonicity）</strong>：</p>
+<blockquote>
+<p>若分配到安慰剂的患者没有复发，那么即使该患者被分配到活性治疗组，他同样不会复发。</p>
+</blockquote>
+<p>接受单调性后，可以把一部分患者<strong>确切地归入某一个主要层</strong>。例如：分配到安慰剂组且未出现复发的患者<strong>必然属于无复发层</strong>。</p>
+<p><strong>识别到了哪一步</strong>（印刷页 182）：</p>
+<ul>
+<li>仅依靠<strong>随机化 + 单调性</strong>，可以<strong>完全识别估计目标的分母</strong>——无复发层中<strong>安慰剂组</strong>的 CDP 概率。对于安慰剂组患者，其 CDP 概率用「未复发但出现确认残疾进展」的患者数据来估计。</li>
+<li>但估计目标的<strong>分子</strong>——无复发层中 <strong>siponimod 组</strong>的 CDP 概率——<strong>没有进一步假定则不可识别</strong>。原因是：未复发的患者既可能属于无复发主要层，也可能属于受益主要层，两者混在一起，无法拆分。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　「分母」「分子」这两个词在这里是按<strong>风险比</strong>说的：分母是安慰剂组的风险，分子是 siponimod 组的风险。所以「识别分母」= 识别安慰剂组的无复发层 CDP 概率；「识别分子」= 识别 siponimod 组的同一概率。原书说安慰剂组用「未复发但出现确认残疾进展」的患者数据来估计——这句话只描述了<strong>分子</strong>（该比例中的事件数），完整的分母是「所有未复发的安慰剂组患者」。这是原书一处压缩表述，读的时候要自己补全。</p>
+</blockquote>
+<p><strong>贝叶斯分析</strong>（印刷页 182–183）：因此采用<strong>贝叶斯框架</strong>对目标估计做推断。原书列出的模型特征：</p>
+<ul>
+<li>似然分解为<strong>残疾进展模型</strong>、<strong>复发模型</strong>，以及所有模型参数的<strong>联合先验</strong>；</li>
+<li>单调性假定通过<strong>对受损主要层存在性设置强信息先验</strong>的方式内建到模型中；</li>
+<li>通过把该先验<strong>逐步放松为各主要层的共同先验</strong>，评估对单调性假定的敏感性；</li>
+<li>所有模型参数的先验分布基于<strong>临床考量</strong>构造，以便把抽样集中在参数空间的合理区域；</li>
+<li>在处理缺失数据的框架下纳入<strong>关键协变量</strong>；</li>
+<li>推断针对随机分组后 <strong>12、18、24 个月</strong>三个时间窗进行；</li>
+<li>更多细节见 Magnusson et al.（2019）。</li>
+</ul>
+<h4 id="9-2-5-4-小结与讨论">9.2.5.4 小结与讨论</h4>
+<p>原书（印刷页 183）：</p>
+<ul>
+<li>主要层策略在 ICH（2019）中已有讨论，且<strong>与人群要素相关</strong>；</li>
+<li>使用主要层策略来估计目标的<strong>经验还很有限</strong>，尤其是在统计分析方法方面；</li>
+<li>更多细节见本书第 19 章；</li>
+<li>本案例中，主要层估计目标的做法<strong>得到了监管机构的积极评价</strong>，意见与问题集中在<strong>医学依据、假定和建模决策</strong>上；</li>
+<li>这项工作既有助于更好地理解 siponimod 在无复发患者中的疗效，也展示了主要层估计目标在随机确证性试验情境中的潜在价值。</li>
+</ul>
+<h3 id="交互演示-四个主要层与单调性">交互演示：四个主要层与单调性</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9-B　主要层是一张潜在结局表，不是一个亚组</p>
+    <p class="viz-sub">教学构造：四层定义据原书 9.2.5.3（印刷页 182）。拖动四个滑块改变各层人数，勾选「单调性」把受损层设为 0，观察两组「未复发」人数如何被拆开或混在一起。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls" style="flex-wrap:wrap">
+      <div class="ctl"><label for="ps-a">无复发层 A <output id="ps-a-out">600</output></label><input type="range" id="ps-a" min="0" max="1000" step="10" value="600"></div>
+      <div class="ctl"><label for="ps-b">受益层 B <output id="ps-b-out">150</output></label><input type="range" id="ps-b" min="0" max="1000" step="10" value="150"></div>
+      <div class="ctl"><label for="ps-c">受损层 C <output id="ps-c-out">50</output></label><input type="range" id="ps-c" min="0" max="1000" step="10" value="50"></div>
+      <div class="ctl"><label for="ps-d">必然复发层 D <output id="ps-d-out">200</output></label><input type="range" id="ps-d" min="0" max="1000" step="10" value="200"></div>
+      <div class="ctl" style="justify-content:flex-end"><label style="display:flex;align-items:center;gap:6px;font-weight:500"><input type="checkbox" id="ps-mono"> 单调性（C = 0）</label></div>
+    </div>
+    <div id="ps-table" style="margin:10px 0"></div>
+    <div class="viz-readout" id="ps-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>无复发层：可直接识别（仅安慰剂组）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>受益层：与无复发层混在一起</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>受损层：单调性下不存在</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var ids = ["ps-a", "ps-b", "ps-c", "ps-d"];
+    var outs = {};
+    var ins = {};
+    var mono = document.getElementById("ps-mono");
+    var table = document.getElementById("ps-table");
+    var out = document.getElementById("ps-out");
+    if (!mono || !table || !out) return;
+    ids.forEach(function (id) {
+      ins[id] = document.getElementById(id);
+      outs[id] = document.getElementById(id + "-out");
+    });
+
+    function val(id) { return +ins[id].value; }
+
+    function draw() {
+      if (mono.checked) {
+        // 单调性下受损层不存在：把原本属于 C 的人并入 A，总人数保持不变
+        var cNow = +ins["ps-c"].value;
+        if (cNow > 0) {
+          ins["ps-a"].value = String(Math.min(1000, +ins["ps-a"].value + cNow));
+          ins["ps-c"].value = "0";
+        }
+        ins["ps-c"].disabled = true;
+      } else {
+        ins["ps-c"].disabled = false;
+      }
+      var A = val("ps-a"), B = val("ps-b"), C = val("ps-c"), D = val("ps-d");
+      outs["ps-a"].textContent = A;
+      outs["ps-b"].textContent = B;
+      outs["ps-c"].textContent = C;
+      outs["ps-d"].textContent = D;
+
+      var pNo = A + C, pYes = B + D, sNo = A + B, sYes = C + D;
+      var total = A + B + C + D;
+
+      table.innerHTML =
+        '<div class="table-wrap" style="margin:0"><table>' +
+        '<thead><tr><th>潜在结局</th><th>siponimod 未复发</th><th>siponimod 复发</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td><strong>安慰剂未复发</strong></td><td>无复发层 <strong>' + A + '</strong></td><td>受损层 <strong>' + C + '</strong></td></tr>' +
+        '<tr><td><strong>安慰剂复发</strong></td><td>受益层 <strong>' + B + '</strong></td><td>必然复发层 <strong>' + D + '</strong></td></tr>' +
+        '</tbody></table></div>';
+
+      var html =
+        '<span class="k">总人数</span><b>' + total + '</b>' +
+        '<span class="k" style="margin-left:14px">安慰剂组观察到未复发</span><b>' + pNo + '</b>' +
+        '<span class="k" style="margin-left:14px">siponimod 组观察到未复发</span><b>' + sNo + '</b>' +
+        '<div style="margin-top:7px">安慰剂组未复发者 = A + C = ' + A + ' + ' + C + ' = <b>' + pNo + '</b>；siponimod 组未复发者 = A + B = ' + A + ' + ' + B + ' = <b>' + sNo + '</b>。</div>';
+      if (mono.checked) {
+        html += '<div style="margin-top:5px">单调性下 C = 0，所以<b>安慰剂组未复发者恰好就是无复发层</b>（' + A + ' 人）——分母可识别。但 siponimod 组未复发者仍是 A + B（' + sNo + ' 人），<b>无复发层与受益层混在一起，分子不可识别</b>。</div>';
+      } else {
+        html += '<div style="margin-top:5px">C > 0 时，<b>连安慰剂组未复发者也是混合的</b>（无复发层 + 受损层），分母也不可识别。单调性不是「更保守」，而是让分母先站得住。</div>';
+      }
+      out.innerHTML = html;
+    }
+
+    ids.forEach(function (id) { ins[id].addEventListener("input", draw); });
+    mono.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h3 id="9-2-6-小结与讨论">9.2.6 小结与讨论</h3>
+<p>原书的小结（印刷页 184）有三层：</p>
+<ol>
+<li>本节讨论进展型 MS Ⅲ 期试验的估计目标考量与统计分析，重点是以 CDP 作为主要终点，<strong>强调定义清晰估计目标的重要性</strong>。</li>
+<li>关键伴发事件，例如<strong>因疗效不足开始其他治疗</strong>，若目标人群中已存在证实有效的治疗，可用<strong>治疗策略</strong>；否则可考虑<strong>复合变量策略</strong>。SPMS 示例探讨了在<strong>补充估计目标</strong>中应用<strong>主要层策略</strong>，以回答残疾进展的来源以及复发影响这一问题。</li>
+<li>统计方法采用 KM 估计与 Cox 回归，缺失数据处理与估计目标策略保持一致；包括多重填补在内的敏感性分析对应对潜在偏倚至关重要。<strong>确认残疾进展的挑战</strong>，尤其是患者在出现初始事件后退出试验的情形，被特别强调。</li>
+</ol>
+<blockquote>
+<p><strong>作者观点</strong>　注意第 2 点的条件句：「若目标人群中已存在证实有效的治疗，则可用治疗策略；否则考虑复合变量策略。」这个条件的实际含义是：<strong>「换药」这个动作在临床上的分量，取决于当时有没有药可换。</strong> 如果目标人群里已有证实有效的治疗，患者停药换药是常规临床决策，治疗策略保留换药后的随访，问的是「在真实治疗格局下的效应」；如果尚无有效治疗，「换药」往往意味着尝试未经验证的方案、或干脆无药可用，这本身就是治疗失败的信号，复合策略把换药时点计为事件更贴近临床。<strong>策略选择会随治疗格局变化</strong>，这不是方法学的不稳定，而是估计目标本来就依赖于临床情境。</p>
+<p>需要说明：本讲义没有逐一核验 PPMS/SPMS 在各时期的获批治疗清单，上述解释只按原书给出的条件句展开，不作为监管事实引用。</p>
+</blockquote>
+<hr />
+<h2 id="9-3-偏头痛预防-当伴发事件被写进终点定义">9.3 偏头痛预防：当伴发事件被写进终点定义</h2>
+<h3 id="9-3-1-背景">9.3.1 背景</h3>
+<p>偏头痛的特征是持续 <strong>4–72 小时</strong>的反复发作性头痛，常伴恶心、呕吐、畏光与恐声（印刷页 184）。许多头痛之前有非特异前驱症状、紧接发作的感觉先兆（aura），以及可持续数天的发作后阶段。一个头痛日是否算「偏头痛日」，取决于它是否满足国际头痛学会（IHS）规定的一组症状要求（Tassorelli et al., 2018；Headache Classification Committee of the International Headache Society, 2018；Abu-Arafeh et al., 2019）。</p>
+<p>按每月偏头痛天数分类（印刷页 184–185）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>定义</th>
+  <th>在预防试验中的用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>发作性偏头痛</td>
+  <td>每月头痛日 <strong>少于 15 天</strong></td>
+  <td>预防试验常以「每月至少 <strong>4 个偏头痛日</strong>」为门槛，反映需要预防治疗的患者</td>
+</tr>
+<tr>
+  <td>慢性偏头痛</td>
+  <td>每月头痛日 <strong>≥15 天</strong>，其中至少 <strong>8 天</strong>为典型偏头痛</td>
+  <td>本章估计目标针对的人群</td>
+</tr>
+</tbody>
+</table></div>
+<p>急性期治疗用非甾体抗炎药和/或偏头痛特异性终止药物（曲普坦类；较少用麦角胺类）。平均每周发作一次以上的患者，往往需要在急性期药物之外加用预防性治疗。预防的目的是降低发作频率、痛苦与相关失能（印刷页 185）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　偏头痛试验的终点是一个<strong>计数</strong>：28 天里有几天是偏头痛日。这个计数看起来客观，其实每一步都依赖定义：什么算「头痛日」、什么算「偏头痛日」、用药后缓解的那天算不算。9.3.3 会看到，原书把最后这一问的处理方式直接写进了变量定义——这是本章最优雅的一处设计。</p>
+</blockquote>
+<h3 id="9-3-2-试验目的与设计">9.3.2 试验目的与设计</h3>
+<p>原书给出的典型设计（印刷页 185）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>主要治疗目标</td>
+  <td>较基线降低 3 或 6 个月期间的每月偏头痛频率</td>
+</tr>
+<tr>
+  <td>设计</td>
+  <td>双盲、安慰剂对照、平行组</td>
+</tr>
+<tr>
+  <td>治疗时长</td>
+  <td>3–6 个月（监管要求至少 3 个月；EMA, 2007；FDA, 2018）</td>
+</tr>
+<tr>
+  <td>人群</td>
+  <td>慢性偏头痛（Tassorelli et al., 2018 的定义）</td>
+</tr>
+<tr>
+  <td>数据采集</td>
+  <td>电子日记（eDiary），每日记录头痛及是否符合偏头痛</td>
+</tr>
+<tr>
+  <td>基线期</td>
+  <td>前瞻性，至少 <strong>4 周</strong></td>
+</tr>
+<tr>
+  <td>入组门槛</td>
+  <td>每 4 周至少 <strong>15 个头痛日</strong>，其中至少 <strong>8 天</strong>为偏头痛</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MMD 的计算</strong>（印刷页 185）：每月偏头痛天数（MMD）按 <strong>4 周（28 天）<strong>区间计算，用的是 eDiary 里这 4 周的头痛与症状数据。最常用的主要终点是 MMD 较基线的变化值：基线前 4 周的 MMD，与基线后</strong>第 1–12 周</strong>或<strong>第 9–12 周</strong>的 MMD 相比。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这里有一处原书没有交代清楚的换算：MMD 被定义为「28 天区间内的天数」，但终点用的是「第 1–12 周」（84 天）或「第 9–12 周」（28 天）。第 9–12 周恰好是一个 28 天区间，没有歧义；第 1–12 周是三个 28 天区间，究竟是取三个区间 MMD 的均值，还是把 84 天的总天数折算成每 28 天，原书没说。两种算法在缺失日记不等时会给不同结果。写 SAP 时必须把这条写死，否则同一个终点会有两个版本。</p>
+</blockquote>
+<h3 id="9-3-3-估计目标考量">9.3.3 估计目标考量</h3>
+<p>原书为Ⅲ期偏头痛预防试验提出的估计目标（印刷页 185）：证明研究药物在慢性偏头痛患者中优于安慰剂，<strong>无论是否合并使用其他预防性药物</strong>；主要关注的效应是 <strong>MMD 较基线的变化值（第 1–12 周）</strong>，<strong>不论研究治疗是否因不良事件、疗效不足或其他原因而中止</strong>。</p>
+<h4 id="a-人群-诊断为慢性偏头痛的成人">（a）人群：诊断为慢性偏头痛的成人</h4>
+<p>原书只有一句（印刷页 185）：人群要素包括诊断为慢性偏头痛的成年患者。</p>
+<h4 id="b-变量-mmd-较基线的变化">（b）变量：MMD 较基线的变化</h4>
+<p>原书（印刷页 186）：主要变量是 MMD 较基线的变化值（第 1–12 周，或第 9–12 周）。MMD 定义为参与者在 <strong>28 天区间</strong>内按 IHS 标准记录偏头痛的天数，<strong>包括因头痛使用急性期偏头痛药物的天数</strong>。</p>
+<p>关键在最后半句。IHS 对偏头痛日的定义本身就写明：某日头痛若经<strong>曲普坦、麦角胺或其他偏头痛特异性急性期药物成功治疗</strong>，该日<strong>仍应计为偏头痛日</strong>（Tassorelli et al., 2018）。原书由此得出结论（印刷页 186）：</p>
+<blockquote>
+<p>因此，该指南的终点定义在<strong>个体-日层面</strong>将服用急性期偏头痛药物纳入偏头痛的定义，从而处理了急性期偏头痛药物使用这一潜在伴发事件。</p>
+</blockquote>
+<p><strong>表 9.2　建议的估计目标策略</strong>（转录自印刷页 186）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>注释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>使用急性期药物</td>
+  <td>（隐含）假设策略</td>
+  <td>Tassorelli 等（2018）对偏头痛日的定义包含如何解读急性期药物用于偏头痛，因此已内建于 MMD 的定义（见变量要素）</td>
+</tr>
+<tr>
+  <td>使用其他预防性偏头痛药物</td>
+  <td>治疗策略</td>
+  <td>关注有无使用其他预防性药物时的治疗效应（见治疗条件要素）</td>
+</tr>
+<tr>
+  <td>研究治疗中止（因不良事件、疗效不足或其他原因）</td>
+  <td>治疗策略</td>
+  <td>在人群层面评估效应是有意义的，支持使用治疗策略（见治疗条件要素）</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书对三行的解释（印刷页 186）：</p>
+<ul>
+<li><strong>急性期药物</strong>：已经通过偏头痛日的定义<strong>隐含地</strong>处理，包含在终点定义之中，见变量要素。</li>
+<li><strong>其他预防性药物</strong>：用<strong>治疗策略</strong>，即无论是否使用其他预防性药物都评估疗效。</li>
+<li><strong>研究治疗中止</strong>：同样用<strong>治疗策略</strong>，并且已被<strong>治疗条件要素</strong>涵盖——治疗条件写的是「不论研究治疗是否因不良事件、疗效不足或其他原因而中止」。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　表 9.2 第一行是本章最值得停下来想的一处。它说急性期用药用的是「（隐含）假设策略」，但正文又说这件事「已包含在终点定义之中」。这两句话怎么统一？</p>
+<p>关键在于：<strong>一个伴发事件可以被变量定义吸收，从而根本不需要在分析阶段再处理</strong>。如果一位患者头痛发作了，吃了曲普坦，两小时后好了——按 IHS 规则，这一天<strong>仍然算偏头痛日</strong>。这等价于在每一天的层面问：「假如没有吃这个药，今天会不会是一个偏头痛日？」答案是会。所以它读起来像一个<strong>假设</strong>（假设没有用药），但实现方式不是删失、不是填补，而是<strong>在数数的时候就把这一天数进去</strong>。</p>
+<p>这也解释了它和 MS 的差别。MS 里「开始其他治疗」会改变残疾轨迹，所以必须作为伴发事件处理；偏头痛里「吃急性期药」治的是<strong>正在被计数的这次发作</strong>，发作本身已经发生了，所以把它计进去才是对的。<strong>事件和终点的关系不同，处理方式就不同。</strong></p>
+</blockquote>
+<h4 id="c-治疗条件-研究药物或安慰剂-不论是否合用其他预防药">（c）治疗条件：研究药物或安慰剂，不论是否合用其他预防药</h4>
+<p>原书（印刷页 186）：治疗条件包括研究药物或安慰剂，<strong>无论是否合并使用其他预防性偏头痛药物</strong>，且<strong>不论研究治疗是否因不良事件、疗效不足或其他原因而中止</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　治疗条件里写「不论是否中止」，等于把停药这件事从「伴发事件」挪到了「治疗条件」。这是 ICH E9(R1) 允许的一种写法：如果某个事件的处理方式已经能被治疗条件完整描述，就不必在伴发事件里重复。表 9.2 第三行的注释说的正是这一点——「支持使用治疗策略（见治疗条件要素）」。</p>
+</blockquote>
+<h4 id="d-伴发事件-表-9-2-的三行">（d）伴发事件：表 9.2 的三行</h4>
+<p>原书在表 9.2 之后补了一条<strong>操作性要求</strong>（印刷页 187）：</p>
+<blockquote>
+<p>偏头痛预防试验的方案应鼓励<strong>持续收集 eDiary 数据</strong>，即使患者已中止研究治疗（除非患者决定撤回知情同意）。中止研究治疗后收集的数据，可为基于治疗策略的估计提供支持。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　这句话是治疗策略的<strong>前提</strong>，不是可选项。治疗策略问的是「不管停不停药，真实世界里的效应是多少」；如果停药后就不再收集数据，这个问题就答不了——你手上只有停药前的数据，停药后的那段只能靠假定去补。<strong>策略选择会反过来约束数据采集</strong>，这是估计目标框架最实际的一条要求。</p>
+</blockquote>
+<h4 id="e-人群层面汇总-均值差">（e）人群层面汇总：均值差</h4>
+<p>原书（印刷页 187）：人群层面汇总是第 1–12 周或第 9–12 周 MMD 基线变化值的<strong>组间治疗均值之差</strong>。</p>
+<h3 id="交互演示-28-天日记里的-mmd">交互演示：28 天日记里的 MMD</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 9-C　28 天日记：MMD 是怎么数出来的</p>
+    <p class="viz-sub">教学构造：两组日记格都是自造数据，不对应任何真实试验。基线两组相同：18 个偏头痛日，其中 6 天用了急性期药 → IHS 口径 18 天、旧口径 12 天。默认的治疗期数据里，试验组 10 个偏头痛日（1 天用药）、安慰剂组 15 个（6 天用药）：IHS 口径组间差 <strong>−5 天</strong>，旧口径把用药日抹掉后变成 <strong>0 天</strong>——效应被抹平。点击任意一天可在四种状态间循环。</p>
+  </div>
+  <div class="viz-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+      <div>
+        <p style="margin:0 0 6px;font-weight:650">试验组（第 1–12 周）</p>
+        <div id="mmd-grid-a" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px"></div>
+      </div>
+      <div>
+        <p style="margin:0 0 6px;font-weight:650">安慰剂组（第 1–12 周）</p>
+        <div id="mmd-grid-b" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px"></div>
+      </div>
+    </div>
+    <div class="viz-controls" style="margin-top:10px">
+      <button type="button" class="btn" id="mmd-reset">重置为示例</button>
+    </div>
+    <div id="mmd-table" style="margin:8px 0"></div>
+    <div class="viz-readout" id="mmd-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--surface-2);border:1px solid var(--line)"></span>无头痛</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4);opacity:.45"></span>头痛（非偏头痛）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>偏头痛（未用急性期药）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>偏头痛（用了急性期药）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  // 试验组：10 个偏头痛日，其中 1 天用了急性期药；另 4 个非偏头痛头痛日
+  var A0 = [0,2,0,3,0,2,0,1,2,0,2,0,1,2,0,0,2,0,1,2,0,0,2,1,0,2,0,0];
+  // 安慰剂组：15 个偏头痛日，其中 6 天用了急性期药；另 4 个非偏头痛头痛日
+  var B0 = [2,3,0,2,1,3,2,0,2,3,0,2,1,2,3,0,2,3,0,2,1,0,3,0,2,1,0,0];
+  var BASE_IHS = 18, BASE_NAIVE = 12;
+  var LABELS = ["无头痛", "头痛（非偏头痛）", "偏头痛（未用药）", "偏头痛（用了急性期药）"];
+
+  function styleFor(s) {
+    if (s === 0) return "background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);";
+    if (s === 1) return "background:var(--series-4);color:var(--ink);border:1px solid var(--line);opacity:.45;";
+    if (s === 2) return "background:var(--series-1);color:#fff;border:1px solid var(--series-1);";
+    return "background:var(--series-2);color:#fff;border:1px solid var(--series-2);";
+  }
+
+  function init() {
+    var gridA = document.getElementById("mmd-grid-a");
+    var gridB = document.getElementById("mmd-grid-b");
+    var table = document.getElementById("mmd-table");
+    var out = document.getElementById("mmd-out");
+    var reset = document.getElementById("mmd-reset");
+    if (!gridA || !gridB || !table || !out) return;
+    var A = A0.slice(), B = B0.slice();
+
+    function counts(states) {
+      var ihs = 0, naive = 0, med = 0;
+      states.forEach(function (s) {
+        if (s === 2) { ihs++; naive++; }
+        else if (s === 3) { ihs++; med++; }
+      });
+      return { ihs: ihs, naive: naive, med: med };
+    }
+
+    function paint(host, states) {
+      host.innerHTML = "";
+      states.forEach(function (s, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = String(i + 1);
+        b.style.cssText = "aspect-ratio:1;border-radius:5px;font-size:.7rem;font-weight:600;cursor:pointer;padding:0;" + styleFor(s);
+        b.title = "第 " + (i + 1) + " 天：" + LABELS[s] + "（点击切换）";
+        b.addEventListener("click", function () {
+          states[i] = (states[i] + 1) % 4;
+          draw();
+        });
+        host.appendChild(b);
+      });
+    }
+
+    function draw() {
+      paint(gridA, A);
+      paint(gridB, B);
+      var a = counts(A), b = counts(B);
+      table.innerHTML =
+        '<div class="table-wrap" style="margin:0"><table>' +
+        '<thead><tr><th>口径</th><th>试验组 MMD</th><th>安慰剂组 MMD</th><th>组间差</th></tr></thead><tbody>' +
+        '<tr><td>IHS（含急性期用药日）</td><td>' + a.ihs + '</td><td>' + b.ihs + '</td><td><strong>' + (a.ihs - b.ihs) + '</strong></td></tr>' +
+        '<tr><td>旧口径（只数未用药日）</td><td>' + a.naive + '</td><td>' + b.naive + '</td><td><strong>' + (a.naive - b.naive) + '</strong></td></tr>' +
+        '</tbody></table></div>';
+
+      var dIhs = a.ihs - b.ihs, dNaive = a.naive - b.naive;
+      out.innerHTML =
+        '<span class="k">试验组</span>IHS <b>' + a.ihs + '</b> 天（较基线 ' + (a.ihs - BASE_IHS) + '），旧口径 <b>' + a.naive + '</b> 天（较基线 ' + (a.naive - BASE_NAIVE) + '）' +
+        '<span class="k" style="margin-left:12px">安慰剂组</span>IHS <b>' + b.ihs + '</b> 天（较基线 ' + (b.ihs - BASE_IHS) + '），旧口径 <b>' + b.naive + '</b> 天（较基线 ' + (b.naive - BASE_NAIVE) + '）' +
+        '<div style="margin-top:7px">组间差：IHS 口径 <b>' + dIhs + '</b> 天，旧口径 <b>' + dNaive + '</b> 天。' +
+        '同一份日记，定义一换，效应就变了。差别的来源是<b>被急性期药物「救回来」的那几天</b>：这些天在 IHS 口径下仍算偏头痛日，在旧口径下被抹掉。旧口径的组间差恰好等于 IHS 组间差 <b>减去两组用药日数之差</b>：' +
+        '−5 −（试验组用药 ' + a.med + ' − 安慰剂组用药 ' + b.med + '）= <b>' + dNaive + '</b>。安慰剂组用药更多，被抹掉的天数也更多，差距因此被拉向 0。把试验组的未用药日点成用药日，抹掉的方向就反过来了。</div>';
+    }
+
+    reset.addEventListener("click", function () {
+      A = A0.slice(); B = B0.slice(); draw();
+    });
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>教学补充</strong>　把图 9-C 的两个数字并排看，会得到一个关键结论：<strong>「只数未用药的偏头痛日」这个看起来更「干净」的口径，量的其实是「未用药的偏头痛日」，而不是「偏头痛日」。</strong></p>
+<p>差在哪？被抹掉的每一天，都是「发作了、但吃药后缓解」的日子。IHS 把这类日子计为偏头痛日，理由是：<strong>这一天确实发生了偏头痛，用药只是改变了它的时长与强度，没有改变它发生的事实。</strong></p>
+<p>旧口径的偏倚方向取决于两组用药日的差。默认数据里安慰剂组用药日更多（6 天 vs 1 天），旧口径从安慰剂组抹掉更多，IHS 口径下 −5 天的差距被抹成 0——<strong>一个真实的预防效应，在旧口径下完全消失</strong>。把试验组的未用药日逐日点成用药日，抹掉的方向就反过来，效应会被夸大。<strong>换句话说，旧口径把「用药行为」混进了疗效估计</strong>——而用药行为在两组间不可比。IHS 的口径消除了这个通道。</p>
+<p>这也说明「变量要素」不是文字工作。一个括号里的定义，能改变效应量的方向或大小，甚至能让效应归零。</p>
+</blockquote>
+<h3 id="9-3-4-统计分析">9.3.4 统计分析</h3>
+<p>原书先讲治疗策略对数据的要求（印刷页 187）：由于采用治疗策略，申办方需<strong>承诺减少缺失数据</strong>，并尽最大努力在任何伴发事件发生后仍收集所有临床结局数据。理想情况下，治疗退出后的临床结局数据也应已收集，从而可用于估计治疗效应。</p>
+<p><strong>主分析模型</strong>（印刷页 187）：MMRM，固定效应包括基线 MMD、月份、治疗组、国家，以及<strong>月份×基线 MMD</strong>、<strong>月份×治疗组</strong>两个交互项。原书说：在数据无缺失或缺失极少时，MMRM 应给出无偏估计，因为此时 MAR 假定是合理的。</p>
+<p><strong>缺失数据的现实</strong>（印刷页 187）：</p>
+<ul>
+<li>多数试验中，部分患者在中止研究治疗后没有继续收集数据；</li>
+<li>若大部分患者有治疗后数据，可以考虑用相似患者的非缺失数据来填补（Wang et al., 2023）；</li>
+<li>但原书根据经验指出：<strong>只有少数比例的患者在中止治疗后仍有数据</strong>，加上偏头痛预防试验中停药比例本身可能有限，往往<strong>无法</strong>依据停药后观测到的数据进行填补；</li>
+<li>因此，不依赖所有患者观测数据的方法可能是最现实的选择，但它需要<strong>更多假定</strong>，并应辅以<strong>适当的敏感性分析</strong>。</li>
+</ul>
+<p><strong>参照基准多重填补</strong>（印刷页 187）：一个选项是参照基准多重填补。为保守起见，可以假定：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>患者</th>
+  <th>假定</th>
+  <th>名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>从活性治疗组中止</td>
+  <td>遵循与仍接受安慰剂者相似的轨迹</td>
+  <td>跃至参照组（jump-to-reference）</td>
+</tr>
+<tr>
+  <td>从安慰剂组中止</td>
+  <td>延续与仍留在安慰剂组者相似的轨迹</td>
+  <td>MAR</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书说，在此类假定下用多重填补处理治疗后缺失数据的患者。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这里有一处<strong>估计目标与估计量的错位</strong>，值得单独指出。9.3.3 说主要估计目标用的是<strong>治疗策略</strong>：不管停不停药，都按实际发生的情况估计。但 9.3.4 提出的 jump-to-reference 填补，是把活性组停药者的轨迹<strong>替换成安慰剂组的轨迹</strong>——这问的是「假如这些患者一直吃安慰剂会怎样」，属于<strong>假设</strong>性质的估计，不是治疗策略。</p>
+<p>原书把它放在治疗策略的框架下，并加了「为保守起见」的限定，读起来像是一个敏感性分析。严格说，如果要用它作为主估计量，估计目标里的策略描述应当相应改为假设策略，或者明确写成「治疗策略估计目标的一个保守敏感性分析」。<strong>估计量的假定必须与估计目标的策略对齐</strong>，这是 ICH E9(R1) 的核心要求，也是这一节最容易被忽略的一处。</p>
+</blockquote>
+<h3 id="9-3-5-小结与讨论">9.3.5 小结与讨论</h3>
+<p>原书的小结（印刷页 188）分两层：</p>
+<ol>
+<li>估计目标聚焦于<strong>12 周内 MMD 较基线的变化值</strong>，人群为<strong>慢性偏头痛成人</strong>；急性期与预防性药物的使用、研究治疗中止等伴发事件，用<strong>治疗策略</strong>等方法处理，在人群层面评估效应。</li>
+<li>缺失数据方面，强调<strong>减少其发生</strong>，并提出 MMRM（假定 MAR）；由于停药后数据收集可能不完整，建议<strong>参照基准多重填补</strong>，对安慰剂组与活性组的中止者分别假定不同轨迹；还应以敏感性分析评估稳健性。</li>
+</ol>
+<blockquote>
+<p><strong>作者观点</strong>　这一节的写法很有代表性：先定策略（治疗策略），再由此推出对数据采集的要求（停药后继续记 eDiary），最后才谈模型（MMRM 或参照基准填补）。<strong>顺序不能反过来</strong>——如果先选模型再补策略，就会得到 9.3.4 那种「策略说治疗、填补做假设」的错位。</p>
+</blockquote>
+<hr />
+<h2 id="9-4-早期帕金森病-同一个病-两套估计目标">9.4 早期帕金森病：同一个病，两套估计目标</h2>
+<p>原书在这一节提出<strong>两个</strong>估计目标，用两种不同的终点类型（印刷页 188）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>估计目标</th>
+  <th>终点类型</th>
+  <th>适用分期</th>
+  <th>对症治疗的身份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第一套</td>
+  <td>连续型（第 52 周 MDS-UPDRS 较基线变化）</td>
+  <td><strong>仅Ⅱ期</strong></td>
+  <td>伴发事件，用<strong>假设策略</strong></td>
+</tr>
+<tr>
+  <td>第二套</td>
+  <td>事件发生时间（至进展/停药/死亡）</td>
+  <td>Ⅱ期或Ⅲ期</td>
+  <td>治疗条件的一部分（<strong>按需</strong>使用），变更用<strong>治疗策略</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>原书明确说：<strong>对症治疗的使用是这两个估计目标之间的重要差异</strong>（印刷页 188）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这句话是全章的枢纽。同一个疾病、同一个量表，为什么对症治疗在一个估计目标里是「要拿掉的东西」，在另一个里是「本来就该有」？因为两个估计目标问的<strong>临床问题不同</strong>：</p>
+<ul>
+<li>Ⅱ期问的是「这个药本身有没有疾病修饰作用」——要看到药的纯粹效应，就必须把对症治疗这个「掩盖因素」排除掉。</li>
+<li>Ⅲ期问的是「在真实临床实践中，患者一边吃对症药一边吃这个药，能不能延缓进展」——对症治疗本来就在，排除它反而脱离了实际。</li>
+</ul>
+<p>这不是「Ⅱ期粗糙、Ⅲ期精细」的递进，而是<strong>两个不同的因果问题</strong>。9.4.4 与 9.4.6 会分别写出五要素。</p>
+</blockquote>
+<h3 id="9-4-1-背景">9.4.1 背景</h3>
+<p>PD 是一种慢性、缓慢进展、目前无法治愈的神经退行性疾病（印刷页 188）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数字</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>全球患者</td>
+  <td>超过 <strong>1000 万</strong>（Parkinson's Disease Foundation, 2019）</td>
+</tr>
+<tr>
+  <td>欧洲患病</td>
+  <td>2016 年约 <strong>143 万</strong>（GBD, 2016）</td>
+</tr>
+<tr>
+  <td>美国新发</td>
+  <td>每年近 <strong>9 万</strong>例</td>
+</tr>
+<tr>
+  <td>发病年龄</td>
+  <td>全球 <strong>4%</strong> 在 50 岁前确诊；≥60 岁人群约 <strong>1%</strong>、≥80 岁约 <strong>4%</strong> 患病</td>
+</tr>
+<tr>
+  <td>死亡率</td>
+  <td>发病头十年不升高，此后上升，最终较一般人群<strong>翻倍</strong>（Pinter et al., 2015）</td>
+</tr>
+</tbody>
+</table></div>
+<p>临床表现（印刷页 189）：运动迟缓、肌强直、静止性震颤、姿势不稳，以及大量致残性非运动症状。核心症状通常始于身体一侧，随时间累及另一侧（Fahn, 2008）。从早期到晚期，以出现<strong>运动并发症和波动</strong>为标志（Luquin et al., 2017）。</p>
+<p><strong>早期 PD 试验的典型入组</strong>（印刷页 189）：</p>
+<ul>
+<li>入组前 <strong>36 个月内</strong>诊断为特发性 PD；</li>
+<li>有运动迟缓，且至少一项其他核心体征（静止性震颤或肌强直）；</li>
+<li>Hoehn–Yahr <strong>Ⅰ 或Ⅱ期</strong>；</li>
+<li><strong>未接受过药物治疗</strong>，或仅用<strong>不伴运动并发症的对症治疗单药</strong>。</li>
+</ul>
+<p>原书补了一句现实约束（印刷页 189）：目前没有客观临床检验支持确诊（Postuma et al., 2016），<strong>早期误诊很常见</strong>（Poewe &amp; Wenning, 2002；Atik et al., 2016）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「误诊常见」这一句不只是背景。它意味着<strong>人群要素里写的是「特发性 PD」，实际入组的却混进了一部分非 PD 患者</strong>。这类错分不会因样本量增大而消失，只会让效应向零稀释。读 PD 试验时，如果人群定义只写「按临床标准诊断」，应当追问：有没有用影像或随访复核？诊断错误率是多少？——这些都会影响估计目标的<strong>可解释性</strong>，而不只是精度。</p>
+</blockquote>
+<h3 id="9-4-2-mds-updrs-一个量表-四个部分">9.4.2 MDS-UPDRS：一个量表，四个部分</h3>
+<p>MDS 发布的 UPDRS 修订版（MDS-UPDRS）是 PD 使用最广泛的临床评定量表（Goetz et al., 2008；印刷页 189）。四个部分（印刷页 189）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>评估内容</th>
+  <th>施测者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ⅰ</td>
+  <td>日常生活的非运动体验</td>
+  <td>原书未说明</td>
+</tr>
+<tr>
+  <td>Ⅱ</td>
+  <td>日常生活的运动体验</td>
+  <td><strong>患者</strong></td>
+</tr>
+<tr>
+  <td>Ⅲ</td>
+  <td>PD 运动体征</td>
+  <td><strong>评定者</strong></td>
+</tr>
+<tr>
+  <td>Ⅳ</td>
+  <td>运动并发症</td>
+  <td>仅当患者服用左旋多巴时</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>计分结构</strong>（印刷页 189–190）：</p>
+<ul>
+<li>共 <strong>65 个条目</strong>，每条 <strong>0–4</strong> 分（0 正常、1 轻微、2 轻度、3 中度、4 重度）；</li>
+<li><strong>总分 260 分</strong>（原书只给总数，未逐部分相加）；</li>
+<li>第一部分：两个各含 6 题的部分（复杂行为），另加 7 题（日常生活非运动体验）；</li>
+<li>第二部分：<strong>13 个条目，0–52 分</strong>；</li>
+<li>第三部分：<strong>18 个条目上的 33 个评分，0–132 分</strong>；</li>
+<li>第四部分：<strong>6 个条目，0–24 分</strong>；</li>
+<li>分数越高，损害越重。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充（算术核对）</strong>　把原书给出的分部分上限相加：52 + 132 + 24 = <strong>208</strong>，再加第一部分的 19 题 × 4 = 76，得 <strong>284</strong>，与「总分 260 分」不符。这不是本讲义算错，而是原书这一段内部对不上。可能的原因包括：第一部分实际计分条目数与列出的题数不同、总分并非四个部分简单相加、或 260 是旧版 UPDRS 的数字。<strong>教程不替原书裁定</strong>；引用总分时应以具体版本的量表手册为准，不要用这段文字反推。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　第三部分「18 个条目上的 33 个评分」这个说法值得解释（以下为教程补充，原书未展开）：MDS-UPDRS 第三部分里，有些条目按<strong>左右两侧分别评分</strong>（如静止性震颤、肌强直、指鼻试验），所以条目数（18）与评分数（33）不等。0–132 = 33 × 4。这个细节在估计目标里很重要：如果变量只写「MDS-UPDRS 评分」，读者无法判断是总分还是第三部分；<strong>总分含患者自评（Ⅰ、Ⅱ），第三部分只有评定者评分</strong>，两者的测量误差结构完全不同。</p>
+</blockquote>
+<p>原书接着说（印刷页 190）：MDS-UPDRS 目前是 PD 临床试验的标准终点。在纵向试验中，它被用作<strong>疾病进展的指标</strong>——即以量表测得的恶化。这个定义提供了 TTE 终点的可能：关注患者达到量表上<strong>某种程度恶化</strong>所需的时间。</p>
+<h3 id="9-4-3-对症治疗-为什么它是个麻烦">9.4.3 对症治疗：为什么它是个麻烦</h3>
+<p>现有 PD 治疗主要针对运动症状（印刷页 190）：多巴胺替代（左旋多巴）、多巴胺受体激动剂（麦角类与非麦角类）、COMT 抑制剂（恩他卡朋、托卡朋）、单胺氧化酶 B 抑制剂。这些对症治疗<strong>能改善 MDS-UPDRS 第二、三部分的评分</strong>（Holden et al., 2018）。</p>
+<p>原书指出问题所在（印刷页 190）：</p>
+<ul>
+<li>对症治疗的使用，在评估「新药能否减缓或阻止疾病进展」的试验中<strong>尤为棘手</strong>；</li>
+<li>它同时增加两方面的复杂性：<strong>能否检出效应</strong>，以及<strong>效应的意义</strong>；</li>
+<li>早期 PD 新药研发受制于「在真实人群中开展试验」的困难——真实人群里患者正在接受标准治疗；</li>
+<li>大多数试验在<strong>未接受过治疗</strong>的患者中进行；</li>
+<li>即便在这个早期人群里（患者常在诊断后不久就开始治疗），仍需两套策略：<strong>防止患者启动对症治疗</strong>的试验策略，以及<strong>减轻治疗改变对运动终点影响</strong>的分析策略。</li>
+</ul>
+<p>原书的结论（印刷页 190）：因此有必要识别一个能考虑「启动或更改对症治疗」这一伴发事件的结局。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「防止患者启动对症治疗」这句话里有伦理张力：如果患者症状加重，不让用对症药是否可接受？原书的措辞是「strategies need to be developed」——它描述的是试验设计的现实，不是在主张可以剥夺治疗。实际做法通常是在方案里规定：达到某个症状阈值就必须启动对症治疗，而一旦启动，该患者按假设策略处理（数据在启动后不再使用）。<strong>这既是保护患者，也是让估计目标保持干净</strong>——两件事在这里恰好同向。</p>
+</blockquote>
+<h3 id="9-4-4-估计目标考量-连续型终点">9.4.4 估计目标考量（连续型终点）</h3>
+<p>原书先交代临床背景（印刷页 191）：</p>
+<ul>
+<li>假定试验治疗具有<strong>疾病修饰</strong>作用；</li>
+<li>申办方关注的是在<strong>对症治疗不存在</strong>的情境下评估新治疗的效应；</li>
+<li>并假定试验治疗的效应<strong>不受给药时长影响</strong>；</li>
+<li>这是Ⅱ期概念验证试验中通常估计的治疗效应。</li>
+</ul>
+<p><strong>临床问题</strong>（印刷页 191）：对<strong>未接受过任何对症治疗</strong>的 PD 患者，假定其按指示服用所分配的治疗且<strong>不启动对症治疗</strong>，试验治疗较安慰剂在第 52 周对疾病进展的预期效应如何。</p>
+<h4 id="a-人群-hoehn-yahr-ⅰ-ⅱ期-未接受对症治疗">（a）人群：Hoehn–Yahr Ⅰ–Ⅱ期、未接受对症治疗</h4>
+<p>原书（印刷页 191）：目标人群为以 Hoehn–Yahr 量表衡量的早期 PD 患者（Ⅰ期和Ⅱ期），且未接受对症治疗。</p>
+<h4 id="b-变量-第-52-周-mds-updrs-较基线的变化">（b）变量：第 52 周 MDS-UPDRS 较基线的变化</h4>
+<p>原书只有一句（印刷页 191）：关注的变量是第 52 周 MDS-UPDRS 评分较基线的变化值。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这一句在 PDF 里紧跟在（a）之后、<strong>没有单独的「(b) Variable」标题</strong>（印刷页 191 的排版如此），中文译本也因此漏掉了这个标题——译本里（a）之后直接就是「关注的变量是……」。引用时若按「五个要素」逐条对应，会数出只有四个标题。这是排版与翻译共同造成的一处小缺陷，内容本身没有缺失。</p>
+<p>另外，「MDS-UPDRS 评分」在这里没有指明是总分还是某个部分。结合 9.4.3 说的「对症治疗改善第二、三部分」，以及 9.4.2 的计分结构，<strong>如果变量用总分，对症治疗的影响会被患者自评部分稀释；如果用第三部分，评定者评分对对症治疗更敏感</strong>。原书没有点明，这是写 SAP 时必须自己补的一处。</p>
+</blockquote>
+<h4 id="c-治疗条件-试验治疗或安慰剂-假定不启动对症治疗">（c）治疗条件：试验治疗或安慰剂，假定不启动对症治疗</h4>
+<p>原书（印刷页 191）：治疗条件包括试验治疗或安慰剂，<strong>假定患者按指示服用所分配的治疗且不启动对症治疗</strong>。安慰剂作为对照，是因为<strong>市场上尚无获批的疾病修饰治疗</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　把「不启动对症治疗」写进<strong>治疗条件</strong>而不是只写在伴发事件里，是一个有意的选择。它让「理想情境」成为治疗定义的一部分：这个估计目标问的本来就是「在一个没有对症治疗的世界里」。相应地，（d）里的假设策略只是把这个假定<strong>落实到数据上</strong>（启动后的数据不用），而不是另外提出一个新假定。</p>
+</blockquote>
+<h4 id="d-伴发事件-两个-都用假设策略">（d）伴发事件：两个，都用假设策略</h4>
+<p>原书（印刷页 191）：两个主要伴发事件是<strong>启动对症治疗</strong>与<strong>因任何原因中止研究治疗</strong>。两者都采用<strong>假设策略</strong>，以与临床问题对齐（见治疗条件）。假设策略下，<strong>伴发事件开始之后产生的所有数据均被忽略</strong>，假定该事件不存在。</p>
+<p>原书补充（印刷页 191）：</p>
+<ul>
+<li>选择假设策略，是因为它估计的是<strong>理想情境</strong>下的效应：患者按处方用药、不启动对症治疗；</li>
+<li>其他治疗效应可通过<strong>补充估计目标</strong>来估计，对治疗中止和/或启动对症治疗采用<strong>治疗策略</strong>；</li>
+<li>这些效应可用<strong>退出模型</strong>与<strong>参照基准填补</strong>方法估计（Noci et al., 2022；Wolbers et al., 2022）；</li>
+<li>理论上可以按停药原因分别设定策略，但<strong>这样处理这一伴发事件并非临床问题所在</strong>；</li>
+<li>尽管如此，这些原因<strong>应当被收集和理解</strong>，以服务于后续Ⅲ期试验。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　最后一句很实际：Ⅱ期不按原因分层处理，但<strong>必须记录原因</strong>。原因是这些信息会决定Ⅲ期的策略选择——如果Ⅱ期发现大量患者因疗效不足而停药，Ⅲ期就更有理由对「因疗效不足停药」用复合策略；如果主要是行政原因或不良事件，治疗策略更合适。<strong>Ⅱ期的伴发事件日志，是Ⅲ期估计目标设计的输入。</strong></p>
+</blockquote>
+<h4 id="e-人群层面汇总-给定基线协变量下的均值差">（e）人群层面汇总：给定基线协变量下的均值差</h4>
+<p>原书（印刷页 191）：主要汇总量是试验治疗与安慰剂之间的<strong>均值差</strong>，<strong>以基线特征为条件</strong>（conditional on baseline attributes）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「conditional on baseline attributes」这几个字把估计目标指向了<strong>条件</strong>估计目标，而不是边际估计目标。这在第 20 讲（协变量校正）会展开：条件均值差与边际均值差在<strong>非线性模型</strong>下不相等，在<strong>线性模型</strong>下相等。连续型终点用 MMRM（线性），所以两者数值上通常一致；但如果换成比值比之类的非线性汇总，这个措辞就必须非常小心。原书在这里用了条件措辞，与 9.4.5 的 MMRM 是自洽的。</p>
+</blockquote>
+<h3 id="9-4-5-统计分析-连续型终点">9.4.5 统计分析（连续型终点）</h3>
+<p>原书先讲实施难点（印刷页 192）：忽略对症治疗启动后数据的假设估计目标，落地<strong>并不直接</strong>，实施与分析阶段需要考虑若干要点与假定。</p>
+<p><strong>实施要求</strong>（印刷页 192）：</p>
+<ul>
+<li>每次伴发事件的<strong>发生日期</strong>必须在电子病例报告表（eCRF）中<strong>清晰记录</strong>；</li>
+<li>MDS-UPDRS 评分应采集<strong>从基线到对症治疗开始或治疗中止</strong>时点。</li>
+</ul>
+<p><strong>主估计量：MMRM</strong>（印刷页 192）：</p>
+<ul>
+<li>按 Mallinckrodt et al.（2008），模型利用同一患者<strong>相继观测之间的相关性</strong>；</li>
+<li>这使得<strong>经历过伴发事件的患者</strong>的数据也能为<strong>终点时间点</strong>的效应估计作出贡献；</li>
+<li>MMRM 建立在 <strong>MAR</strong> 假定上：给定已观测的 MDS-UPDRS 值，缺失数据与未观测值独立；</li>
+<li>原书明确：利用 MAR 来处理<strong>因中间访视缺失</strong>造成的缺失数据。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　这里有一处容易被误读的地方。假设策略说「启动对症治疗后的数据<strong>全部忽略</strong>」，那这些数据为什么还能「为终点时间点的效应估计作出贡献」？答案在<strong>缺失的两种来源</strong>：</p>
+<ul>
+<li><strong>伴发事件导致的缺失</strong>（启动对症治疗后的访视）——按假设策略，这些数据<strong>不用</strong>；</li>
+<li><strong>中间访视缺失</strong>（患者漏了一次访视，但没有发生伴发事件）——这些是 MAR 意义上的缺失，<strong>可以用</strong>。</li>
+</ul>
+<p>MMRM 在实现上把两类都当作缺失，用同一套 MAR 机制去借信息。这在<strong>第一类</strong>上就与假设策略不完全一致：MAR 会借用<strong>同一治疗组内</strong>其他患者（以及该患者自己的其他时点）的信息，而假设策略的本意是「这些人的这部分轨迹不存在」。原书没有展开这个张力，但它是 9.4.4 与 9.4.5 之间最需要读者自己补上的一环。第 15 讲会详细处理。</p>
+</blockquote>
+<h3 id="9-4-6-估计目标考量-tte-终点">9.4.6 估计目标考量（TTE 终点）</h3>
+<p>原书先解释为什么要有第二套（印刷页 192–193）：</p>
+<ul>
+<li>MDS-UPDRS 的<strong>某个进展速率</strong>可以作为阈值，用来定义<strong>有临床意义的恶化</strong>，并就患者体验提供充分信息（Trundell et al., 2025；Horvath et al., 2015）；</li>
+<li>申办方可能想评估这样一种效应：患者<strong>同时接受对症治疗与试验治疗</strong>；</li>
+<li>这是可在Ⅱ期或Ⅲ期估计的效应。</li>
+</ul>
+<p><strong>TTE 终点的优势</strong>（印刷页 193）：试验治疗效应可能被<strong>准确测量</strong>，不受<strong>加强对症治疗背景治疗</strong>可能带来的<strong>掩盖效应</strong>影响——因为<strong>大多数患者在加强对症治疗之前就已经历疾病进展</strong>（Trundell et al., 2025）。并且，这类试验的目标人群<strong>允许纳入已经开始对症治疗的患者</strong>。</p>
+<p><strong>临床问题</strong>（印刷页 193）：对<strong>已在接受对症治疗</strong>的 PD 患者，治疗 <strong>76 周</strong>后，试验治疗较安慰剂对<strong>经历进展事件的可能性</strong>的预期效应如何。</p>
+<h4 id="a-人群-已稳定接受对症治疗的早期-pd">（a）人群：已稳定接受对症治疗的早期 PD</h4>
+<p>原书（印刷页 193）：目标人群包括<strong>已稳定接受对症治疗方案</strong>的早期 PD 患者。</p>
+<h4 id="b-变量-至进展-停药或死亡的时间">（b）变量：至进展、停药或死亡的时间</h4>
+<p>原书（印刷页 193）：变量是<strong>至进展事件、研究治疗中止或死亡的时间</strong>。进展事件定义为 MDS-UPDRS 评分较基线出现<strong>一定程度的恶化</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意变量里已经写了「研究治疗中止或死亡」——这意味着<strong>复合策略在变量要素里就体现出来了</strong>。这与 9.2.3（b）的做法一致：采用复合策略时，变量必须把伴发事件写成事件的一部分，否则（d）里的策略与（b）里的变量会对不上。</p>
+</blockquote>
+<h4 id="c-治疗条件-试验治疗或安慰剂-按需使用对症治疗">（c）治疗条件：试验治疗或安慰剂，按需使用对症治疗</h4>
+<p>原书（印刷页 193）：治疗条件包括试验治疗或安慰剂，<strong>并按需接受对症治疗</strong>。安慰剂作为对照，因为尚无获批的疾病修饰治疗。</p>
+<h4 id="d-伴发事件-表-9-3-的三行">（d）伴发事件：表 9.3 的三行</h4>
+<p>原书（印刷页 193）：本试验考虑的伴发事件是<strong>对症药物变更</strong>、<strong>治疗中止</strong>、<strong>死亡</strong>。</p>
+<p><strong>表 9.3　建议的估计目标策略</strong>（转录自印刷页 193）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>注释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对症药物变更</td>
+  <td>治疗策略</td>
+  <td>不论对症治疗如何变更，即将发生的疾病进展事件仍被计入</td>
+</tr>
+<tr>
+  <td>研究治疗中止</td>
+  <td>复合变量策略</td>
+  <td>因以下原因中止研究治疗，在<strong>中止时点</strong>计为进展事件：① 疗效不足、安全性或耐受性原因（包括因不良事件中止）；② 使用或启动方案禁用药物；③ 未给出有信息的原因</td>
+</tr>
+<tr>
+  <td>死亡</td>
+  <td>复合变量策略</td>
+  <td>死亡计为进展事件</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书对两行的理由（印刷页 193–194）：</p>
+<ul>
+<li><strong>对症药物变更用治疗策略</strong>：变更对症治疗<strong>未必被视为有意义的进展事件</strong>，所以伴发事件之后的结局仍然值得关注，进展事件照常计入；</li>
+<li><strong>治疗中止或死亡用复合策略</strong>：它们被视为<strong>不利事件</strong>，因此在发生当下计为进展事件。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　表 9.3 第二行的三个子项值得逐个看：</p>
+<ul>
+<li><strong>疗效不足 / 安全性 / 耐受性</strong>：这是「治疗失败」的三种面貌。把它们都计为进展，等于说「不管什么原因，只要你停了这个药，就算你没走到进展终点，也按进展算」。</li>
+<li><strong>方案禁用药物</strong>：这一项的性质与前一项略有不同——它不是「治疗没效」，而是「患者做了方案不允许的事」。把它计为事件，是把<strong>依从性失败</strong>也算进终点。</li>
+<li><strong>未给出有信息的原因</strong>：这一项是<strong>默认规则</strong>。没有原因时按最不利处理，避免「原因不明就当作没发生」的乐观偏差。</li>
+</ul>
+<p>这三项合起来，让复合终点变成「<strong>任何形式的治疗失败</strong>」。这与 MS 表 9.1 的第一行（因疗效不足停药 → 复合）逻辑一致，但 PD 这里把范围扩得更宽：连「因安全性停药」也算。<strong>范围越宽，估计目标离「疾病进展」越远，离「治疗持续性」越近</strong>——这是复合策略永远的代价。</p>
+</blockquote>
+<h4 id="e-人群层面汇总-风险比-pd-tte">（e）人群层面汇总：风险比（PD TTE）</h4>
+<p>原书（印刷页 194）：TTE 分析的整体效应由<strong>试验治疗与对照之间的风险比</strong>度量，以刻画在<strong>比例风险假定</strong>下（Cox, 1972），试验治疗相对于对照在<strong>所有时间点</strong>以<strong>固定倍数（或百分比）</strong>减缓疾病进展的程度。</p>
+<h3 id="9-4-7-统计分析-tte-终点">9.4.7 统计分析（TTE 终点）</h3>
+<p>原书先声明实施不易（印刷页 194）：9.4.6 的策略落地<strong>并不直接</strong>，团队应在分析阶段针对主估计量考虑以下要点。</p>
+<p><strong>主估计量</strong>（印刷页 194）：</p>
+<ul>
+<li>风险比在比例风险假定下把效应量化为单一数值；</li>
+<li>本例采用<strong>分层 Cox 回归</strong>，在比例风险假定下估计；</li>
+<li>实践中该假定<strong>通常合理</strong>，但仍需<strong>敏感性分析</strong>（例如<strong>分段比例风险</strong>）来了解偏离的影响；</li>
+<li>面向至进展事件的分析集需要<strong>对齐资料收集</strong>：记录从随机化起，直至累积到分析检验效能所需的<strong>足够事件数</strong>的时间。</li>
+</ul>
+<p><strong>缺失数据的两种处理</strong>（印刷页 194）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>缺失 1–2 次连续访视，且缺失原因与试验无关</td>
+  <td>直接<strong>忽略</strong>这些访视的缺失，转而关注后续访视的测量值，随访至进展事件或删失的最早发生</td>
+</tr>
+<tr>
+  <td>退出试验，或缺失<strong>超过 2 次</strong>连续访视</td>
+  <td>在<strong>退出研究时删失</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>原书引 ICH（2019）补充（印刷页 194）：申办方需承诺<strong>尽力查明访视缺失的原因</strong>，因为它可能携带信息，并可能需将某些原因<strong>视为伴发事件</strong>。</p>
+<p><strong>其他实施要素</strong>（印刷页 194）：主要分析中各事件的<strong>发生日期</strong>，以及<strong>伴发事件的日期</strong>，都应清晰记录以供分析使用。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「缺失 1–2 次可以忽略、超过 2 次就删失」是一条<strong>操作性规则</strong>，不是统计原理。它的合理性依赖于一个假定：短期漏访不影响后续测量的可比性，而长期缺席意味着患者的状态已经不可代表。但这条规则有一个明显的问题：<strong>「缺失原因与试验无关」这句话无法在数据里验证</strong>。如果患者漏访恰恰是因为病情加重（去看了别的医生），那这条规则就把最差的患者当成了「暂时没来」，偏倚方向是可预料的。</p>
+<p>原书引 ICH（2019）要求查明原因，正是为了给这条规则补上可核查的依据。读到这里应当记住：<strong>删失规则越具体，越要问它的假定是什么、能不能被数据检验。</strong></p>
+</blockquote>
+<h3 id="9-4-8-小结与讨论">9.4.8 小结与讨论</h3>
+<p>原书的小结（印刷页 195）：</p>
+<ul>
+<li><strong>Ⅱ期、连续型终点</strong>：用<strong>假设策略</strong>评估「不存在对症治疗时」试验治疗对疾病进展的效应，变量为 MDS-UPDRS 较基线的变化值；</li>
+<li><strong>Ⅲ期、TTE 终点</strong>：对症药物变更用<strong>治疗策略</strong>以反映临床实践；研究治疗中止与死亡因被视为<strong>不利事件</strong>，用<strong>复合变量策略</strong>；</li>
+<li>统计方法：连续型用 <strong>MMRM</strong>，TTE 用<strong>分层 Cox 回归</strong>，必要时辅以敏感性分析。</li>
+</ul>
+<blockquote>
+<p><strong>作者观点</strong>　两套估计目标的对照，可以总结成一句话：<strong>Ⅱ期问「药本身有没有用」，Ⅲ期问「在真实用药背景下有没有用」。</strong> 前者要排除对症治疗，后者要包含它。这不是保守与激进的差别，而是<strong>两个不同的因果问题</strong>——也正因如此，它们各自需要自己的五要素，不能互相替代。</p>
+</blockquote>
+<hr />
+<h2 id="9-5-阿尔茨海默病-高退出率下的策略拼图">9.5 阿尔茨海默病：高退出率下的策略拼图</h2>
+<h3 id="9-5-1-背景">9.5.1 背景</h3>
+<p>AD 的临床特征是认知与执行能力的进行性受损，导致功能下降与独立性逐渐丧失（Mesterton et al., 2010；印刷页 195）。原书列出的关键背景：</p>
+<ul>
+<li><strong>个体间变异大</strong>，生存取决于诸多因素，包括发病年龄；</li>
+<li>早期可见记忆、语言、视空间功能的轻度受损；随病情进展，照护者负担显著增加；</li>
+<li>疾病分期：<strong>临床前期</strong>（无临床表现）→ <strong>前驱期／轻度认知损害</strong> → <strong>轻度 → 中度 → 重度</strong>。</li>
+</ul>
+<p><strong>治疗格局</strong>（印刷页 195–196）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类别</th>
+  <th>代表</th>
+  <th>对疾病进程的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对症治疗</td>
+  <td>胆碱酯酶抑制剂、NMDA 受体拮抗剂</td>
+  <td>可能<strong>暂时</strong>改善部分症状，<strong>不改变</strong>疾病进展（Cummings et al., 2016）</td>
+</tr>
+<tr>
+  <td>疾病修饰（新）</td>
+  <td>lecanemab（Van Dyck et al., 2023）、donanemab（Sims et al., 2023）</td>
+  <td>靶向特定形式的 amyloid-β，在确证性Ⅲ期试验中显示显著临床获益</td>
+</tr>
+<tr>
+  <td>症状特异性</td>
+  <td>布瑞哌唑（brexpiprazole，针对激越）</td>
+  <td>针对特定症状，近期获批</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>缺失数据的规模</strong>（印刷页 196）——这是 AD 一节的核心背景：</p>
+<ul>
+<li>目标人群<strong>高龄且体弱</strong>，往往需要照护伙伴投入大量时间；</li>
+<li>早期症状性阶段的Ⅲ期试验通常长达 <strong>2 年</strong>，退出率与缺失比例 <strong>20%–25%</strong>；</li>
+<li>临床前期试验往往更长，常持续 <strong>4 年或更久</strong>。</li>
+</ul>
+<p>原书由此说：在这一背景下，估计目标框架<strong>尤为宝贵</strong>，它推动必要的审慎思考，以恰当且高效的方式处理设计、分析策略与报告。</p>
+<blockquote>
+<p><strong>教学补充</strong>　把 20%–25% 这个数字放在 MS（随访 2 年、事件罕见）和偏头痛（12 周、日记）旁边看，会看出神经科三个案例的难度梯度：</p>
+<ul>
+<li>偏头痛：随访短、缺失少，主要矛盾是<strong>终点定义</strong>；</li>
+<li>MS：随访长、事件少，主要矛盾是<strong>确认评估的缺失</strong>；</li>
+<li>AD：随访最长、缺失最多，主要矛盾是<strong>缺失数据假定与策略的对齐</strong>。</li>
+</ul>
+<p>这也解释了为什么 AD 一节几乎一半的篇幅在讲填补方法，而不是在讲终点本身。</p>
+</blockquote>
+<h3 id="9-5-2-估计目标考量">9.5.2 估计目标考量</h3>
+<p>原书先指向监管指南（印刷页 196）：EMA（2018）与 FDA（2024）都对试验设计与分析给出了有价值的见解，包括估计目标的重要方面，另见本书第 12 章 12.3 节。</p>
+<p><strong>案例设定</strong>（印刷页 196）：</p>
+<ul>
+<li>一项Ⅲ期确证性试验；</li>
+<li>开展于 <strong>COVID-19 大流行期间</strong>；</li>
+<li>且<strong>尚无任何 AD 疾病修饰治疗可用</strong>；</li>
+<li>目的：在早期症状性 AD 人群中评价一种新的在研疾病修饰治疗，<strong>不论是否使用或开始对症治疗</strong>（另见 Donohue et al., 2020）。</li>
+</ul>
+<p><strong>临床问题</strong>（印刷页 196）：评价在研治疗对<strong>至 78 周</strong>疾病进展的影响，<strong>不考虑大流行对临床试验运行的任何重大影响</strong>，且<strong>不论是否使用或开始 AD 对症治疗</strong>。</p>
+<h4 id="a-人群-淀粉样蛋白阳性-确诊的-mci-或轻度-ad">（a）人群：淀粉样蛋白阳性、确诊的 MCI 或轻度 AD</h4>
+<p>原书（印刷页 196–197）：</p>
+<ul>
+<li>示例中为<strong>经确认的 amyloid-β 阳性、轻度认知损害（MCI）或轻度 AD</strong> 人群；</li>
+<li>人群要素应<strong>指明疾病阶段</strong>，并对潜在生理过程附以<strong>生物标志物确认</strong>；</li>
+<li>临床界存在多种<strong>相互重叠</strong>的疾病分期范式，都可用于定义人群要素；</li>
+<li>临床试验通常对受试人群施加具体的纳入/排除限制，但<strong>人群要素应描述总体目标人群，而非某一次试验的具体入排标准</strong>；</li>
+<li>纳入传统上<strong>代表性不足的少数群体</strong>也是试验设计与实施的关键维度；</li>
+<li>对这一要素作出清晰而有意识的界定，可为讨论<strong>可推广性</strong>奠定基础。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　「人群要素描述总体目标人群，而不是某一次试验的入排标准」这句话，是整本书里对人群要素最锋利的一条要求。它区分了两件事：</p>
+<ul>
+<li><strong>入排标准</strong>是操作工具——为了在可控条件下安全地做试验，比如排除严重合并症；</li>
+<li><strong>人群要素</strong>是估计目标的一部分——它决定结果能推给谁。</li>
+</ul>
+<p>把两者混为一谈的后果是：试验做完了，没人说得清结果适用于哪些患者。AD 这里尤其明显——如果人群只写「MCI 或轻度 AD」，但入排把 amyloid 阴性的人排除了，那结果只能推给 amyloid 阳性者；<strong>这一点必须写在人群要素里，而不是藏在入排表里</strong>。</p>
+</blockquote>
+<h4 id="b-变量-cdr-sb-从基线至第-78-周的变化">（b）变量：CDR-SB 从基线至第 78 周的变化</h4>
+<p>原书（印刷页 197）：</p>
+<ul>
+<li>变量是<strong>临床痴呆评定量表盒子总分（CDR-SB）从基线至第 78 周的变化值</strong>；</li>
+<li>AD 试验的主要终点通常基于<strong>心理测量工具或量表</strong>；</li>
+<li>CDR-SB 近期被广泛用作<strong>早期症状性阶段</strong>试验的主要终点；也有用 <strong>iADRS</strong>（阿尔茨海默病整合量表）的；</li>
+<li>必须<strong>指明量表名称与度量方式</strong>（如总分）；若同一量表存在不同版本，变量要素应<strong>尽可能具体</strong>；</li>
+<li>多数量表已用<strong>数字化设备（平板）<strong>施测；指明评估在</strong>家中</strong>还是<strong>临床中心</strong>完成可能是有用的；</li>
+<li>基线变化值类变量必须<strong>指明时间点</strong>（如第 78 周）。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　这一段的每一条都在回答同一个问题：<strong>两个说「CDR-SB 变化」的人，可能在说两件不同的事。</strong> 量表版本、总分口径、施测地点、施测设备、时间点——任何一项不同，变量就不同，估计目标就不同。这在 AD 里不是吹毛求疵：CDR-SB 的评分依赖<strong>知情者访谈</strong>，在家电话访谈与在中心面对面访谈的信度不同；平板自评与纸笔也不同。</p>
+<p>一个实用的检验：把变量要素交给一个没参加方案讨论的统计师，让他照着写分析代码。如果他不需要问你任何问题就能写出来，变量要素才算合格。</p>
+</blockquote>
+<h4 id="c-治疗条件-研究治疗或对照-不论是否使用对症治疗">（c）治疗条件：研究治疗或对照，不论是否使用对症治疗</h4>
+<p>原书（印刷页 197）：治疗条件为研究治疗或对照，<strong>不论是否使用或开始 AD 对症治疗</strong>。原书还列出了一串应当写进治疗条件的内容：</p>
+<ul>
+<li>试验药物的<strong>剂量、疗程、给药频率</strong>；</li>
+<li>为管理安全性而<strong>预先设定</strong>的剂量暂停或中止（例如因不良事件、或淀粉样蛋白相关影像学异常〔ARIA〕等安全性事件、或疗效事件而暂停给药）；</li>
+<li><strong>达到预先设定的生物标志物目标后停药</strong>；</li>
+<li><strong>对照治疗</strong>，按与试验药物相对等的详细程度描述；</li>
+<li><strong>对 AD 使用的任何其他治疗</strong>，包括对症治疗，或用另一种疾病修饰疗法进行的<strong>补救治疗</strong>。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　「达到生物标志物目标后停药」这一条很特别：它意味着<strong>停药本身是方案设计的一部分</strong>，不是失败、不是伴发事件，而是治疗条件。这类设计在抗淀粉样蛋白药物里真实存在（斑块清除后停药）。把它写进治疗条件，等于说「这个估计目标问的是『按方案停药』的效应」，而不是「一直吃药的效应」。<strong>方案规定的停药与患者决定的停药，在估计目标里是两件完全不同的事</strong>——前者属于治疗条件，后者才是伴发事件。</p>
+</blockquote>
+<h4 id="d-伴发事件-表-9-4-的三行-外加疫情">（d）伴发事件：表 9.4 的三行，外加疫情</h4>
+<p>原书先给一条前瞻性判断（印刷页 197）：</p>
+<blockquote>
+<p>疾病修饰治疗与对症治疗的效果不同。<strong>开始接受 AD 疾病修饰治疗不久将成为 AD 临床试验中需要考虑的一项重要伴发事件。</strong></p>
+</blockquote>
+<p>接着交代本案例的特殊背景（印刷页 197）：试验开展于疫情期间、且尚无疾病修饰治疗可用，因此<strong>因 COVID-19 导致的临时性研究药物暂停</strong>是相关的。原书说：这一伴发事件虽不适用于大流行之外的情境，但它<strong>展示了估计目标框架在应对试验实施期间意外情况方面的价值</strong>；更多细节见第 23 章。</p>
+<p>原书还指出（印刷页 197）：AD 对症治疗的<strong>开始或变更</strong>可以在治疗条件要素中覆盖，<strong>也可以与其他伴发事件并列列出</strong>。</p>
+<p><strong>按原因分策略</strong>（印刷页 197–198）：</p>
+<ul>
+<li>因<strong>疗效不足、疾病进展、安全性顾虑、耐受性问题</strong>而中止研究药物 → <strong>治疗策略</strong>；</li>
+<li>因<strong>行政原因</strong>（administrative reasons）中止研究药物 → <strong>假设策略</strong>，因为这类事件<strong>是临床试验情境所特有的</strong>，在临床实践中不会发生；把这些事件视为未曾发生来估计效应可能是恰当的。</li>
+</ul>
+<p><strong>表 9.4　建议的估计目标策略</strong>（转录自印刷页 198）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>策略</th>
+  <th>注释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>因疗效不足、疾病进展、安全性或耐受性中止研究药物</td>
+  <td>治疗策略</td>
+  <td>这些伴发事件代表与患者健康状况或病情、或干预效应相关的事件，在临床实践中是相关的</td>
+</tr>
+<tr>
+  <td>因行政原因中止研究药物</td>
+  <td>假设策略</td>
+  <td>这些伴发事件代表临床试验情境所特有的、在临床实践中不相关的事件</td>
+</tr>
+<tr>
+  <td>开始 AD 对症治疗</td>
+  <td>治疗策略</td>
+  <td>试验目的是估计治疗效应，不论患者是否在使用 AD 对症治疗</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　「行政原因」这个词需要展开，否则读者容易把它当成「随便什么原因」。在 AD 试验里，它通常指：<strong>申办方终止研究、研究中心关闭、药物供应中断、方案修订导致患者不再符合、疫情期间的访视无法进行</strong>——这些事件的共同点是<strong>它们与患者的疾病状态无关，只与试验这个人为系统有关</strong>。</p>
+<p>这正是假设策略的判据：<strong>如果这个事件在真实临床实践里根本不会发生，那就把它拿掉，问「假如没有它」的效应。</strong> 反过来，如果事件在临床实践中也会发生（比如患者因为副作用停药），那它就不是行政原因，不能用假设策略。</p>
+<p>这条判据也可以用来检验表 9.4 第一行：因安全性停药<strong>在临床实践中确实会发生</strong>，所以用治疗策略（保留停药后的数据），而不是假设策略。两行的分野不在「是不是坏事」，而在「是不是试验人造的」。</p>
+</blockquote>
+<h4 id="e-人群层面汇总-均值差-以及-相对降低">（e）人群层面汇总：均值差，以及「相对降低」</h4>
+<p>原书（印刷页 198）：</p>
+<ul>
+<li>汇总是<strong>两组变量均值之差</strong>；</li>
+<li><strong>基线至某时间点的均值变化之差</strong>是 AD 领域最常见、事实上（de facto）已成标准的做法；</li>
+<li>该领域已形成按<strong>百分比相对降低</strong>报告的习惯；</li>
+<li>这一点可以在<strong>估计目标要素定义中提及</strong>，也可以在 <strong>SAP 中预先设定</strong>，使效应表达为「<strong>安慰剂组恶化程度的相对降低</strong>」；</li>
+<li>定义：<strong>基线变化值均值之差 ÷ 对照组的基线变化值</strong>。</li>
+</ul>
+<p>原书还说（印刷页 198）：也可考虑其他汇总，如<strong>进展速率汇总之差</strong>，或在某些情境下改用 <strong>TTE 终点</strong>。在<strong>临床前期</strong>，临床症状的<strong>出现</strong>是一个重要事件；在<strong>症状性阶段</strong>，由于疾病进程的连续性与异质性，界定一个有意义的事件<strong>颇具挑战</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「相对降低」这个汇总有一个常被忽略的性质：<strong>它的分母是对照组的基线变化，是估计出来的随机变量，不是常数。</strong> 所以它的置信区间不能简单地把均值差的区间除以一个固定数——必须用 delta 法或 bootstrap。原书没有展开这一点，但写 SAP 时会遇到。</p>
+<p>更根本的问题是：<strong>相对降低会随对照组恶化程度变化</strong>。同一个绝对差值 0.3 分，若对照组恶化 1.2 分，相对降低是 25%；若对照组恶化 3.0 分，相对降低只有 10%。这意味着<strong>跨试验比较「相对降低」时，必须同时看对照组的绝对恶化</strong>，否则会得出错误结论。原书把它称为「该领域的习惯」，读者应当知道这个习惯的代价。</p>
+</blockquote>
+<h3 id="9-5-3-统计分析">9.5.3 统计分析</h3>
+<p>原书先讲框架的价值（印刷页 198）：推动估计目标框架发展的主要动因之一，就是使<strong>估计方法（estimator）与估计目标（target of estimation）对齐</strong>。</p>
+<p><strong>AD 的特殊困难</strong>（印刷页 198–199）：</p>
+<ul>
+<li>在高退出率的 AD 试验中，<strong>伴发事件之后出现缺失数据</strong>并不少见；</li>
+<li>以<strong>假设策略</strong>处理的伴发事件所占比例——其做法是伴发事件之后收集的任何数据一律不予使用——<strong>也可能不可忽视</strong>。</li>
+</ul>
+<p><strong>缺失数据假定的四条要求</strong>（印刷页 199）：</p>
+<ol>
+<li>应当与<strong>各伴发事件的策略</strong>保持一致；</li>
+<li>应当合理地建立在<strong>当前对药物作用机制的认识</strong>之上；</li>
+<li>应当<strong>适度保守</strong>，以给出最贴近真实的治疗效应；</li>
+<li>应当符合<strong>监管的一贯要求</strong>。</li>
+</ol>
+<p>原书强调（印刷页 199）：缺失数据的假定<strong>就其性质而言无法验证</strong>，因此<strong>敏感性分析</strong>对于量化其影响至关重要。估计目标框架帮助区分两类分析：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>变的是什么</th>
+  <th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>敏感性分析</strong></td>
+  <td>同一估计目标，换<strong>估计方法或假定</strong></td>
+  <td>变动缺失数据填补算法中的参数</td>
+</tr>
+<tr>
+  <td><strong>补充分析</strong></td>
+  <td>换<strong>估计目标</strong></td>
+  <td>改变某个伴发事件的策略</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MMRM 的地位与局限</strong>（印刷页 199）：</p>
+<ul>
+<li>MMRM 一直是 AD 纵向连续型数据分析的<strong>标准</strong>；</li>
+<li>它能给出治疗效应的<strong>无偏估计</strong>，但<strong>只在全部缺失数据满足 MAR 时</strong>；</li>
+<li>对<strong>某些伴发事件</strong>，MAR 假定<strong>可能不成立</strong>，也会<strong>与估计目标错位</strong>；</li>
+<li>这会引入偏倚，因此应当考虑其他方法；</li>
+<li>例子：<strong>参照基准条件均值填补</strong>（R 的 <code>rbmi</code> 包实现）被用于报告 <strong>GRADUATE 试验</strong>的结果（Bateman et al., 2023）。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　「MMRM 无偏」这句话有一个必须补上的限定：<strong>无偏是相对于「MAR 下的那个估计目标」而言的</strong>。如果估计目标写的是「不论是否使用对症治疗」（治疗策略），而缺失机制在停药后变成「因为病情加重才退出」（MNAR），那 MMRM 估计的就不是你要的那个量。原书用「错位」（misaligned）这个词很准确——<strong>不是模型错了，是模型回答的问题与估计目标不是同一个</strong>。</p>
+<p>参照基准条件均值填补的做法是：对每个缺失值，用<strong>参照组（通常是安慰剂组）</strong>中具有相同协变量与既往观测的患者的数据来填补，而不是用本组患者自己的趋势外推。这等价于假定「活性组退出者的后续轨迹与安慰剂组同类患者相同」——正是 9.3.4 里 jump-to-reference 的同一个思想。<strong>它在两个案例里出现，不是巧合</strong>：当退出与预后相关时，这是最常用的保守假定。</p>
+</blockquote>
+<h3 id="9-5-4-小结与讨论">9.5.4 小结与讨论</h3>
+<p>原书的小结（印刷页 199）：</p>
+<ul>
+<li>估计目标框架有助于应对<strong>高退出率与缺失数据</strong>；</li>
+<li>关键要素：人群为 <strong>MCI 或轻度 AD</strong>；治疗条件为<strong>不论是否使用对症治疗</strong>；主变量为 <strong>CDR-SB 较基线的变化</strong>；</li>
+<li>对症治疗启动、因疗效不足／疾病进展／安全性而停药等伴发事件，用<strong>治疗策略</strong>以反映临床实践；</li>
+<li>假定 MAR 的 MMRM <strong>可能不成立</strong>，建议改用<strong>参照基准条件均值填补</strong>等替代方法。</li>
+</ul>
+<blockquote>
+<p><strong>作者观点</strong>　注意小结只提了治疗策略那几行，<strong>没有提行政原因的假设策略</strong>。这不是遗漏，而是小结在讲「主线」：AD 试验的主要伴发事件（对症治疗、因病情停药）都走治疗策略，行政原因是少数。但读者若只看小结，会以为表 9.4 只有一行策略——<strong>小结不能替代表格</strong>，这是读任何一章都适用的提醒。</p>
+</blockquote>
+<hr />
+<h2 id="9-6-结束语">9.6 结束语</h2>
+<p>原书的结束语（印刷页 199–200）分四层：</p>
+<ol>
+<li>神经科临床试验面临重大挑战，需要在<strong>设计阶段</strong>审慎思考。能跨适应症指导设计的原则<strong>为数甚少</strong>；许多神经科适应症<strong>对生物学的认识有限</strong>，加上<strong>缺失数据量大</strong>，使试验更为复杂。</li>
+<li>估计目标框架在这种情形下<strong>尤为宝贵</strong>：它促使人们思考周全，往往给出<strong>更清晰、更透明的前进路径</strong>——四个案例都说明了这一点。</li>
+<li>神经科内部的<strong>异质性极大</strong>，不存在<strong>放之四海而皆准</strong>的解决方案。但只要<strong>临床情境与研究问题</strong>得到充分理解，框架就能推动那些在最终确定设计之前<strong>必须开展</strong>的讨论，从而给出<strong>切合实际且合理</strong>的解决方案。</li>
+<li>四个案例都遇到<strong>大量伴发事件与缺失数据</strong>，因此「如何处置伴发事件」成为神经科试验设计中最棘手的问题之一并不奇怪。<strong>治疗策略往往既合理又通常为监管方所接受</strong>，但也存在其他策略更可取的情形：有些情形下<strong>复合变量策略</strong>更恰当；有些情形下建议<strong>假设策略</strong>；还讨论过一种情形——取决于研究问题——<strong>主要层策略</strong>才是最合适的。</li>
+</ol>
+<p>原书最后一句（印刷页 200）：设计挑战及其解决方案的这种多样性——其中有些意义深远、有些或许价值有限——恰恰凸显了神经科的复杂性；也正是这种复杂性，使神经科如此引人入胜，使估计目标框架的应用如此宝贵。</p>
+<blockquote>
+<p><strong>教学补充</strong>　结束语的第 4 点其实是本章的<strong>策略地图</strong>。把四个案例的策略按出现顺序排一下：</p>
+<div class="table-wrap"><table><thead><tr><th>案例</th><th>治疗策略</th><th>复合策略</th><th>假设策略</th><th>主要层策略</th></tr></thead><tbody><tr><td>MS（CDP）</td><td>✓ 主力</td><td>✓ 因疗效不足停药、死亡</td><td>✓ 备选</td><td>—</td></tr><tr><td>MS（SPMS 补充）</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>偏头痛</td><td>✓ 主力</td><td>—</td><td>✓（隐含，被终点定义吸收）</td><td>—</td></tr><tr><td>PD 连续型</td><td>—</td><td>—</td><td>✓ 主力</td><td>—</td></tr><tr><td>PD TTE</td><td>✓ 对症药物变更</td><td>✓ 停药、死亡</td><td>—</td><td>—</td></tr><tr><td>AD</td><td>✓ 主力</td><td>—</td><td>✓ 行政原因</td><td>—</td></tr></tbody></table></div>
+<p>治疗策略出现了 4 次，是默认选项；但<strong>每一次用它，原书都给了理由</strong>（目标人群有无有效治疗、事件是否反映临床实践、是否在人群层面有意义）。这正是本章想教的：<strong>默认不等于自动</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="跨案例对照">跨案例对照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>维度</th>
+  <th>MS（CDP）</th>
+  <th>偏头痛</th>
+  <th>PD 连续型</th>
+  <th>PD TTE</th>
+  <th>AD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>终点类型</td>
+  <td>TTE</td>
+  <td>短期纵向连续</td>
+  <td>纵向连续</td>
+  <td>TTE</td>
+  <td>长期纵向连续</td>
+</tr>
+<tr>
+  <td>随访长度</td>
+  <td>≥2 年</td>
+  <td>12 周（治疗 3–6 个月）</td>
+  <td>52 周</td>
+  <td>76 周</td>
+  <td>78 周（试验常达 2 年）</td>
+</tr>
+<tr>
+  <td>主变量</td>
+  <td>至首次 CDP 的时间</td>
+  <td>MMD 较基线变化（第 1–12 周）</td>
+  <td>MDS-UPDRS 较基线变化（第 52 周）</td>
+  <td>至进展／停药／死亡的时间</td>
+  <td>CDR-SB 较基线变化（第 78 周）</td>
+</tr>
+<tr>
+  <td>主汇总</td>
+  <td>风险比</td>
+  <td>均值差</td>
+  <td>均值差（条件于基线）</td>
+  <td>风险比</td>
+  <td>均值差（可报相对降低）</td>
+</tr>
+<tr>
+  <td>核心伴发事件</td>
+  <td>停药、换药、死亡</td>
+  <td>急性期用药、其他预防药、停药</td>
+  <td>启动对症治疗、停药</td>
+  <td>对症药物变更、停药、死亡</td>
+  <td>对症治疗、停药、行政原因、疫情</td>
+</tr>
+<tr>
+  <td>主策略</td>
+  <td>治疗 + 复合</td>
+  <td>治疗（+ 隐含假设）</td>
+  <td>假设</td>
+  <td>治疗 + 复合</td>
+  <td>治疗 + 假设</td>
+</tr>
+<tr>
+  <td>最难的一处</td>
+  <td>确认评估缺失</td>
+  <td>急性期用药进入终点定义</td>
+  <td>假设策略与 MMRM 的 MAR 张力</td>
+  <td>复合终点把「依从性失败」也算进去</td>
+  <td>缺失假定与策略的对齐</td>
+</tr>
+<tr>
+  <td>统计方法</td>
+  <td>KM + Cox</td>
+  <td>MMRM；参照基准 MI</td>
+  <td>MMRM</td>
+  <td>分层 Cox</td>
+  <td>MMRM；rbmi 参照基准条件均值填补</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　这张表可以横向读，也可以纵向读。纵向读会发现一件事：<strong>「最难的一处」几乎都出现在「策略与估计量的接缝上」</strong>，而不是出现在终点本身。MS 的确认缺失、PD 的 MAR 张力、AD 的假定对齐——都是同一个问题的不同面貌：<strong>你写的策略，你的模型真的在实现它吗？</strong></p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 9.1　复述 MS 的五要素</div>
+<p>不看讲义，写出进展型 MS Ⅲ期试验以 CDP 为主要终点时，主要估计目标的五个要素。然后回答：为什么「事件日期」取首次观察到进展的日期，而不是确认评估的日期？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>五要素</strong>：（a）满足入排标准的进展型 MS 患者，入排应足够宽泛（如有或无既往复发）；（b）至首次 CDP 的时间，参照点为随机化，事件日期为初次残疾进展的日期，未出现 CDP 者删失于末次随访；若对因疗效不足停药采用复合策略，变量须体现；（c）研究药物或对照，可单药或联合，预先设定的剂量调整或补救方案可属于治疗条件；（d）表 9.1 的五类伴发事件，按原因区分；（e）风险比。</p>
+<p><strong>事件日期为何取首次观察</strong>：确认评估的作用是<strong>判定</strong>事件是否真实，不是<strong>定位</strong>事件发生的时间。若事件日期取确认日，确认窗越长，两组的事件时间都被系统性推后，风险比会被扭曲；而且不同试验若用 3 个月或 6 个月确认，事件时间就不可比。取首次观察日，确认窗只影响「算不算事件」，不影响「事件何时发生」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.2　表 9.1 的两行看似矛盾</div>
+<p>表 9.1 第三行（因疗效不足开始其他治疗）的注释说「因疗效不足中止研究治疗会先于此事件发生，可视为先导伴发事件」；但这一行的前提是患者<strong>未停</strong>研究治疗。请解释这句话到底在说什么，以及它是否构成表内矛盾。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>它在说什么</strong>：注释是在描述一个<strong>一般情形</strong>——临床上「开始其他治疗」往往发生在「停研究治疗」之后，所以如果两件事都发生了，应当以先发生的停药为准。它提醒分析者：不要看到「开始其他治疗」就套用本行的策略，要先看有没有更早的伴发事件。</p>
+<p><strong>是否矛盾</strong>：措辞上确实有张力。本行的适用前提是「未停药而直接开始其他治疗」，注释却假设「停药先发生」。合理的读法是：注释针对的是<strong>同一患者身上两类事件都出现</strong>的情形，此时本行不适用；本行只适用于<strong>确实没有停药</strong>的患者。原书没有把这层条件写明，属于表述不严，不是逻辑矛盾。</p>
+<p><strong>怎么处理</strong>：写 SAP 时应当明确「先导事件判定规则」——按事件发生日期排序，取最早的一个；并给出两类事件同日发生时的裁决规则。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.3　确认评估缺失：删失还是填补为事件</div>
+<p>一位 PPMS 患者在第 40 周首次达到 CDP 的 EDSS 阈值，第 52 周的确认评估缺失（患者退出）。请分别写出「删失」与「填补为事件」两种处理下，这位患者对风险比估计的贡献，并说明原书为什么说「两种分析都应呈现」。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>删失</strong>：患者在第 40 周删失，视为「至第 40 周未发生 CDP」。他贡献了一段随访时间，但没有贡献事件。风险比的分母（风险集）里包含他，分子（事件数）里不包含。</p>
+<p><strong>填补为事件</strong>：患者在第 40 周发生事件（事件日期仍取首次观察日，不是第 52 周）。他同时贡献随访时间与事件。</p>
+<p><strong>为什么两者都呈现</strong>：删失假定「若留下来，很可能不会确认」——这在 PPMS 里偏保守（PPMS 确认率高，删失会低估事件数）；填补为事件假定「若留下来，一定会确认」——这在 RRMS 里偏激进（RRMS 确认率低，会把波动当进展）。两种假定方向相反，真实值落在两者之间。只报一种，等于单方面选择了一个无法验证的假定；两种都报，读者能看到结论对这个假定的敏感程度。原书还要求辅以多重填补敏感性分析或转折点分析，是为了进一步量化「需要多强的 MNAR 才能翻转结论」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.4　主要层不是亚组</div>
+<p>用 EXPAND 的例子说明：为什么「试验中未复发的患者」这个亚组不能用来回答「siponimod 在无复发患者中的疗效」，而主要层可以。请写出至少两个具体的偏倚来源。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>核心区别</strong>：亚组按<strong>随机化后实际是否复发</strong>划分，这个划分本身受治疗影响；主要层按<strong>两种治疗下分别会不会复发</strong>划分，在随机化前就定义好了，不受治疗影响。</p>
+<p><strong>偏倚来源一：组间不可比</strong>。若 siponimod 减少复发，siponimod 组的「未复发者」里混有一批「本来会复发、被药压住的人」，而安慰剂组的「未复发者」里几乎没有这种人。两组未复发者的预后本就不同，直接比较 CDP 会把「药物压住复发」的功劳算成「药物延缓残疾」。</p>
+<p><strong>偏倚来源二：选择效应</strong>。「未复发」是一个<strong>随机化后</strong>的条件，等价于对两组施加了不同的筛选。这在因果推断里叫「对撞因子（collider）上的条件化」——复发同时受治疗与患者特质影响，按它分层会打开治疗与特质之间的非因果通路。</p>
+<p><strong>主要层为什么可以</strong>：主要层的定义不依赖实际分配，因此层内治疗分配仍近似随机（在随机试验中，潜在结局与分配独立），可以作因果推断。代价是层成员<strong>不可直接识别</strong>，需要假定与模型。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.5　单调性买到了什么，没买到什么</div>
+<p>在 EXPAND 的主要层分析中，单调性假定让分析者「完全识别分母」，但「分子仍不可识别」。请用四个层的记号解释这两句话，并说明为什么不能靠再加一个假定把分子也识别出来。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>记号</strong>：设 A = 无复发层（两种治疗下都不复发），B = 受益层（安慰剂下复发、siponimod 下不复发），C = 受损层（安慰剂下不复发、siponimod 下复发），D = 必然复发层（两种治疗下都复发）。</p>
+<p><strong>分母</strong>：安慰剂组的无复发层 CDP 概率。观察到「安慰剂组未复发」的人 = A + C。单调性令 C = 0，于是观察到未复发的人<strong>恰好就是 A</strong>，分母可识别。</p>
+<p><strong>分子</strong>：siponimod 组的无复发层 CDP 概率。观察到「siponimod 组未复发」的人 = A + B。单调性对 B 没有任何约束，所以这批人里 A 与 B 混在一起，无法拆分。要拆开，需要知道 B 的比例，而这个比例没有任何数据可以直接提供——B 层的人在 siponimod 组里表现为「未复发」，在安慰剂组里表现为「复发」，但每个人只能被观察到一种。</p>
+<p><strong>为什么加假定也难</strong>：任何能识别 B 的假定，本质上都是在说「未复发的 siponimod 组患者中，有多大比例本来会复发」。这不是数据能回答的问题，只能来自外部信息或强模型假定（如 EXPAND 用的贝叶斯先验）。而且这类假定<strong>无法检验</strong>，只能做敏感性分析。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.6　MMD 的两种算法</div>
+<p>某试验的 eDiary 在 84 天里缺失了 12 天。请写出「第 1–12 周 MMD」的两种可能算法，并说明在什么情况下两者会给出不同结果。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>算法一（区间均值）</strong>：把 84 天切成三个 28 天区间，分别算 MMD，再取三个数的平均。缺失的那 12 天会落在某个区间里，使该区间的分母不足 28。</p>
+<p><strong>算法二（率折算）</strong>：用实际有记录的天数作分母，算每日偏头痛率，再乘 28。即 MMD = (偏头痛日数 ÷ 有记录天数) × 28。</p>
+<p><strong>何时不同</strong>：只要缺失不是随机分布，两者就不同。若患者在偏头痛发作期间更可能漏记（真实世界常见），有记录的日子里偏头痛比例偏低：算法二在「有记录日」上条件化，会<strong>低估</strong>；算法一里，完全缺失的那个区间无法计算，若按可观测区间取平均，也会低估，但低估程度不同（区间均值对各区间等权，率折算按天数加权）。若缺失完全随机，两者接近但不完全相等。</p>
+<p><strong>还有第三种</strong>：把缺失日按「偏头痛日」或「非偏头痛日」直接填补。这等于预设了缺失机制，通常作为敏感性分析，不作主分析。</p>
+<p><strong>结论</strong>：这不是细节，而是<strong>变量定义的一部分</strong>。原书没有规定，SAP 必须写死，并且要在敏感性分析里换一种算法验证稳健性。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.7　急性期用药为什么可以被「吸收」</div>
+<p>表 9.2 把「使用急性期药物」标为「（隐含）假设策略」，但正文说它「已包含在终点定义之中」。请解释这两句话如何统一，并说明为什么 MS 的「开始其他治疗」不能被同样处理。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>如何统一</strong>：IHS 规定，某日头痛若经曲普坦等急性期药物<strong>成功治疗</strong>，该日<strong>仍计为偏头痛日</strong>。这等价于在每一天的层面问「假如没有用药，今天是不是偏头痛日」——答案是该日仍然算。所以它在<strong>语义上</strong>是假设（假设没有用药），在<strong>实现上</strong>是变量定义的一部分（数数时照样数进去），不需要删失或填补。</p>
+<p><strong>为什么 MS 不能照搬</strong>：MS 的「开始其他治疗」改变的是<strong>此后长期的残疾轨迹</strong>，不是「当天算不算一次进展」。一次进展事件一旦发生就已经发生了，后续用药不能把它抹掉；但后续用药会影响<strong>未来</strong>的进展风险。所以它必须作为伴发事件，在事件层面选择策略（治疗策略继续随访，或复合策略把换药时点计为事件）。</p>
+<p><strong>一般原则</strong>：一个伴发事件能否被变量定义吸收，取决于它是否<strong>只影响「这一次测量算多少」，而不影响「未来还会不会发生」</strong>。前者可以吸收，后者必须作为伴发事件处理。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.8　PD 的两套估计目标能否合并</div>
+<p>有人说：「Ⅱ期用连续型终点、假设策略，Ⅲ期用 TTE、治疗策略，只是精度不同，本质是同一个问题。」请反驳这句话，并说明如果强行用Ⅱ期的估计目标去做Ⅲ期，会得到什么。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>反驳</strong>：两个估计目标的<strong>人群不同</strong>（未接受对症治疗 vs 已稳定接受对症治疗）、<strong>变量不同</strong>（52 周量表变化 vs 至进展/停药/死亡的时间）、<strong>伴发事件策略不同</strong>（假设 vs 治疗+复合）。五要素里有三要素不同，它们回答的是两个不同的因果问题，不是同一个问题的两种精度。</p>
+<p><strong>强行用Ⅱ期目标做Ⅲ期会怎样</strong>：（1）人群对不上——Ⅲ期要纳入已在用对症药的患者，而Ⅱ期目标的人群是「未接受对症治疗」，这批人被排除在外，结果无法推广到真实患者；（2）一旦患者启动或变更对症治疗，数据就要按假设策略丢弃，在长期随访中会丢弃大量数据，估计量依赖强假定；（3）无法回答监管关心的「在真实用药背景下是否获益」。反过来，用Ⅲ期目标做Ⅱ期，则会把对症治疗的掩盖效应混进疗效，看不出药物本身是否有疾病修饰作用。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.9　表 9.3 的复合终点有多宽</div>
+<p>表 9.3 把「使用或启动方案禁用药物」也计为进展事件。请回答：（1）这与「因疗效不足停药」在性质上有什么不同？（2）把两者合并进同一个复合终点，会让估计目标变成什么？（3）如果你要在 SAP 里改进这一点，会怎么做？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>（1）性质不同</strong>：「因疗效不足停药」是<strong>治疗失败的临床判断</strong>——医生或患者认为药没用了；「使用方案禁用药物」是<strong>方案依从性事件</strong>——患者做了方案不允许的事，可能出于各种原因（合并症、自行加药、误服）。前者与疾病进展相关，后者未必。</p>
+<p><strong>（2）估计目标变成什么</strong>：复合终点从「至疾病进展的时间」变成了「至<strong>任何形式的治疗失败或方案偏离</strong>的时间」。它更接近「治疗持续性」，而不是「疾病进展」。这会稀释真正的疾病修饰效应：一个药物可能对进展有效，但若两组方案偏离率相近，效应就被稀释；反之若某组更容易用禁用药物，效应会被夸大。</p>
+<p><strong>（3）改进</strong>：把「方案禁用药物」单列，作为<strong>单独的伴发事件</strong>，用假设策略（或按原因细分）；或者保留在复合终点里，但在敏感性分析中把它拿掉，报告两个版本。关键是在 SAP 里<strong>明确写出每一类事件对终点的贡献</strong>，让读者能判断效应来自哪里。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 9.10　找出本章的不一致</div>
+<p>本章至少有五处内部不一致、表述压缩或引用缺口。请指出其中三处，并说明发现之后应当怎么处理（不是「忽略」，而是具体动作）。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>可接受的答案包括（答出三处即可，但要说清处理动作）：</p>
+<p><strong>① 表 9.2 的「隐含假设策略」与正文「已包含在终点定义中」</strong>：两句话措辞不同。处理：在 SAP 里明确写「急性期用药不作为独立伴发事件，其影响已由 IHS 偏头痛日定义吸收」，不要用「假设策略」这个词，以免读者以为要做删失。</p>
+<p><strong>② 9.3.4 的 jump-to-reference 与 9.3.3 的治疗策略错位</strong>：主估计目标写治疗策略，填补方法却做假设性质的替换。处理：把该填补明确标为「敏感性分析」，或修改估计目标的策略描述。</p>
+<p><strong>③ 9.4.4 缺「(b) Variable」标题</strong>：PDF 印刷页 191 上（a）之后直接是变量正文，中文译本也漏了标题。处理：引用时按内容补上（b），并在讲义里注明这是排版问题，不是原书少了一个要素。</p>
+<p><strong>④ 9.4.4 变量只写「MDS-UPDRS 评分」，未指明总分还是分部分</strong>：而 9.4.3 明确说对症治疗影响第二、三部分。处理：在 SAP 中指定具体部分，并在敏感性分析中换用其他部分。</p>
+<p><strong>⑤ 9.5.4 小结只提治疗策略，漏掉表 9.4 的假设策略行</strong>：小结与表格不一致。处理：以表格为准，小结作为导读。</p>
+<p><strong>⑥ 9.5.2 说「开始 AD 疾病修饰治疗不久将成为重要伴发事件」，但案例设定是「尚无疾病修饰治疗可用」</strong>：这是前瞻性判断与案例设定的时间差，不是矛盾，但读者容易混淆。处理：在讲义中明确区分「案例情境」与「未来趋势」。</p>
+<p><strong>⑦ 9.4.2 的 MDS-UPDRS 分数对不上</strong>：52 + 132 + 24 = 208，再加第一部分 19 题 × 4 = 76 得 284，而原书写「总分 260 分」。处理：引用总分时以具体版本量表手册为准，不用这段文字反推；讲义已在 9.4.2 标注。</p>
+<p><strong>⑧ 9.2.5.3 的「分母／分子」表述压缩</strong>：原书说安慰剂组「用未复发但出现 CDP 的患者数据来估计」概率，只描述了分子的事件数，完整分母是「所有未复发的安慰剂组患者」。处理：在讲义中补全，并提醒读者不要照抄这句话进 SAP。</p>
+<p><strong>处理的一般原则</strong>：不一致不等于原书错，很多时候是<strong>表述压缩</strong>或<strong>排版问题</strong>。正确动作是：在讲义或 SAP 中<strong>写明采用哪一种读法、理由是什么</strong>，而不是默默选一个。若涉及监管递交，应当把读法拿去与监管沟通。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>伴发事件</td>
+  <td>intercurrent event</td>
+  <td>本教程统一用「伴发事件」；第 9 章译本用「伴随事件」79 次</td>
+</tr>
+<tr>
+  <td>已确认的残疾进展</td>
+  <td>confirmed disability progression (CDP)</td>
+  <td>需后续评估确认的 EDSS 恶化</td>
+</tr>
+<tr>
+  <td>扩展残疾状态量表</td>
+  <td>Expanded Disability Status Scale (EDSS)</td>
+  <td>0–10，步长 0.5，无 0.5 分</td>
+</tr>
+<tr>
+  <td>复发缓解型 MS</td>
+  <td>relapsing–remitting MS (RRMS)</td>
+  <td>确诊时约占成人患者 85%</td>
+</tr>
+<tr>
+  <td>继发进展型 MS</td>
+  <td>secondary progressive MS (SPMS)</td>
+  <td>多数 RRMS 最终转为 SPMS</td>
+</tr>
+<tr>
+  <td>原发进展型 MS</td>
+  <td>primary progressive MS (PPMS)</td>
+  <td>残疾进展、复发率低</td>
+</tr>
+<tr>
+  <td>主要层（策略）</td>
+  <td>principal stratum (strategy)</td>
+  <td>按「无论接受哪种治疗会怎样」划分人群</td>
+</tr>
+<tr>
+  <td>单调性假定</td>
+  <td>monotonicity assumption</td>
+  <td>安慰剂下不复发者，活性治疗下也不复发</td>
+</tr>
+<tr>
+  <td>无复发层</td>
+  <td>non-relapsing stratum</td>
+  <td>两种治疗下都不复发</td>
+</tr>
+<tr>
+  <td>受益层</td>
+  <td>benefiting stratum</td>
+  <td>安慰剂下复发、活性治疗下不复发</td>
+</tr>
+<tr>
+  <td>受损层</td>
+  <td>harmed stratum</td>
+  <td>安慰剂下不复发、活性治疗下复发</td>
+</tr>
+<tr>
+  <td>必然复发层</td>
+  <td>definite-relapsing stratum</td>
+  <td>两种治疗下都复发</td>
+</tr>
+<tr>
+  <td>每月偏头痛天数</td>
+  <td>monthly migraine days (MMD)</td>
+  <td>28 天区间内按 IHS 标准计的偏头痛日</td>
+</tr>
+<tr>
+  <td>慢性偏头痛</td>
+  <td>chronic migraine</td>
+  <td>≥15 个头痛日/月，其中 ≥8 天为偏头痛</td>
+</tr>
+<tr>
+  <td>发作性偏头痛</td>
+  <td>episodic migraine</td>
+  <td>&lt;15 个头痛日/月</td>
+</tr>
+<tr>
+  <td>国际头痛学会</td>
+  <td>International Headache Society (IHS)</td>
+  <td>偏头痛日定义的来源</td>
+</tr>
+<tr>
+  <td>电子日记</td>
+  <td>electronic diary (eDiary)</td>
+  <td>每日记录头痛与症状</td>
+</tr>
+<tr>
+  <td>统一帕金森病评定量表</td>
+  <td>Unified Parkinson's Disease Rating Scale (UPDRS)</td>
+  <td>MDS 修订版为 MDS-UPDRS</td>
+</tr>
+<tr>
+  <td>国际运动障碍学会</td>
+  <td>Movement Disorder Society (MDS)</td>
+  <td>MDS-UPDRS 的发布者</td>
+</tr>
+<tr>
+  <td>疾病修饰</td>
+  <td>disease-modifying</td>
+  <td>改变疾病进程，而非仅缓解症状</td>
+</tr>
+<tr>
+  <td>对症治疗</td>
+  <td>symptomatic treatment</td>
+  <td>PD 中主要为多巴胺替代等</td>
+</tr>
+<tr>
+  <td>临床痴呆评定量表盒子总分</td>
+  <td>Clinical Dementia Rating–Sum of Boxes (CDR-SB)</td>
+  <td>AD 试验常用主要终点</td>
+</tr>
+<tr>
+  <td>阿尔茨海默病整合量表</td>
+  <td>integrated Alzheimer's Disease Rating Scale (iADRS)</td>
+  <td>CDR-SB 之外的另一选择</td>
+</tr>
+<tr>
+  <td>淀粉样蛋白相关影像学异常</td>
+  <td>amyloid-related imaging abnormalities (ARIA)</td>
+  <td>抗 amyloid 治疗的安全性事件</td>
+</tr>
+<tr>
+  <td>参照基准填补</td>
+  <td>reference-based imputation</td>
+  <td>用参照组患者的数据填补</td>
+</tr>
+<tr>
+  <td>跃至参照组</td>
+  <td>jump-to-reference</td>
+  <td>活性组退出者按安慰剂组轨迹填补</td>
+</tr>
+<tr>
+  <td>参照基准条件均值填补</td>
+  <td>reference-based conditional mean imputation</td>
+  <td>GRADUATE 试验所用；R 包 <code>rbmi</code></td>
+</tr>
+<tr>
+  <td>行政原因</td>
+  <td>administrative reasons</td>
+  <td>试验情境特有、临床实践不发生的停药原因</td>
+</tr>
+<tr>
+  <td>先导伴发事件</td>
+  <td>lead intercurrent event</td>
+  <td>同一患者多个事件中最早发生的那个</td>
+</tr>
+<tr>
+  <td>危险度比</td>
+  <td>risk ratio</td>
+  <td>9.2.5.2（e）的用法；与风险比（hazard ratio）不同</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把「主要层」当成「亚组」。</strong> 错在：亚组按随机化后实际发生的事件划分，受治疗影响；主要层按两种治疗下的潜在结局划分，不受治疗影响。正确做法：看到「未复发患者中的疗效」这种说法，先问它是按实际复发分的，还是按潜在复发分的。</li>
+<li><strong>把「事件日期」写成「确认日期」。</strong> 错在：确认窗会系统性推后事件时间，扭曲风险比。正确做法：事件日期取首次观察到进展的日期，确认只决定「算不算」。</li>
+<li><strong>以为删失总是中性的。</strong> 错在：删失要求「删失与结局独立」，而退出往往与病情相关。正确做法：说明删失假定的依据，并做敏感性分析。</li>
+<li><strong>把「假设策略」理解成「删失」。</strong> 错在：假设策略是「假定事件不存在」，实现上可能是忽略事件后数据、也可能是填补；删失只是其中一种实现，且需要独立性假定。正确做法：先写清策略，再选实现。</li>
+<li><strong>以为 MMRM 永远与治疗策略对齐。</strong> 错在：MMRM 用 MAR 借信息，会把伴发事件后的数据也借进来，与「忽略事件后数据」的假设策略冲突。正确做法：检查模型实际用了哪些数据。</li>
+<li><strong>把「相对降低」当常数除法。</strong> 错在：分母是对照组的估计量，是随机变量。正确做法：用 delta 法或 bootstrap 求区间。</li>
+<li><strong>把「行政原因」理解成「任何非疗效原因」。</strong> 错在：行政原因特指试验人造系统造成的事件（中心关闭、供应中断等），不包括安全性停药。正确做法：按「临床实践中是否会发生」判断。</li>
+<li><strong>以为复合终点越宽越好。</strong> 错在：把依从性事件也计为进展，会让终点偏离「疾病进展」，靠近「治疗持续性」。正确做法：逐项列出复合终点的组成，并报告去掉某一项后的敏感性分析。</li>
+<li><strong>把「MDS-UPDRS 评分」当成一个明确的变量。</strong> 错在：总分、第二部分、第三部分的测量误差与对症治疗敏感性都不同。正确做法：在变量要素里写清部分与计分方式。</li>
+<li><strong>忽略「人群要素 ≠ 入排标准」。</strong> 错在：入排是操作工具，人群要素是可推广性的依据。正确做法：人群要素写总体目标人群，入排另列。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出神经科试验的两个结构性困难，以及它们各自如何影响估计目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 MS 主要估计目标的五要素，并解释「事件日期取首次观察」的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能默写表 9.1 的五类伴发事件与对应策略。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「先导伴发事件」的作用，并指出表 9.1 第三行注释的张力。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明确认评估缺失为什么既不适合简单删失、也不适合简单填补。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 EXPAND 的设计要点（1651 例、2:1、HR 0.79、95% CI 0.65–0.95）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出四个主要层的定义，并用潜在结局表说明识别到了哪一步。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释单调性为什么只识别分母、不识别分子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说清主要层与亚组的两条偏倚来源。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述偏头痛试验的五要素，并解释急性期用药如何被终点定义吸收。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能手算一个 28 天日记的 MMD，并说明两种算法的差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「只数未用药日」的口径为什么把用药行为混进了疗效，以及偏倚方向取决于什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能对比 PD 两套估计目标在人群、变量、策略上的差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释假设策略与 MMRM 的 MAR 之间的张力。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能默写表 9.3 的三行，并说明复合终点包含「方案禁用药物」的代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 AD 试验的五要素与表 9.4 的三行。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「行政原因」为什么用假设策略，以及它与安全性停药的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明参照基准条件均值填补的基本思想，以及它在偏头痛与 AD 两节的出现。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分敏感性分析与补充分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出本章至少五处不一致，并说明处理动作。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把四个案例的策略整理成一张表，并说明治疗策略为什么是默认选项。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「策略与估计量的接缝」为什么是本章最难的地方。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="10-cardio-resp.html">第 10 章　心血管、呼吸、感染与疫苗案例</a> —— 从神经科的量表与缺失数据，转向事件驱动的心血管结局试验、哮喘的急性发作，以及疫苗试验里「病例定义本身就是估计目标」的问题。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="08-immunology.html"><span>上一章</span>8 · 免疫与炎症</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="10-cardio-resp.html"><span>下一章</span>10 · 心呼感染与疫苗</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,2821 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章　竞争风险 · 生存数据分析教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/survival.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存数据分析<small>Modelling Survival Data in Medical Research</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第五部分　特殊结局 · 第 12 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#12-1-竞争风险">12.1 竞争风险</a><a class="toc-l3" href="#12-1-1-一个终点排除另一个终点">12.1.1 一个终点排除另一个终点</a><a class="toc-l3" href="#12-1-2-例-12-1-肝移植受者">12.1.2 例 12.1　肝移植受者</a><a class="toc-l3" href="#12-1-3-四个不同的问法">12.1.3 四个不同的问法</a><a class="toc-l2" href="#12-2-用-km-概括竞争风险数据为什么错">12.2 用 KM 概括竞争风险数据为什么错</a><a class="toc-l3" href="#12-2-1-病因特异性生存数据">12.2.1 病因特异性生存数据</a><a class="toc-l3" href="#12-2-2-例-12-2-八例肝移植">12.2.2 例 12.2　八例肝移植</a><a class="toc-l3" href="#12-2-3-km-到底在估计什么">12.2.3 KM 到底在估计什么</a><a class="toc-l3" href="#12-2-4-一个更大的数值对照">12.2.4 一个更大的数值对照</a><a class="toc-l2" href="#这张表是本讲的-quot-为什么必须换方法-quot-的最强动机-下一节建立正确的工具">这张表是本讲的&quot;为什么必须换方法&quot;的最强动机。下一节建立正确的工具。</a><a class="toc-l2" href="#12-3-风险函数与累积发病率函数">12.3 风险函数与累积发病率函数</a><a class="toc-l3" href="#12-3-1-病因特异性风险">12.3.1 病因特异性风险</a><a class="toc-l3" href="#12-3-2-潜变量表述与不可识别性">12.3.2 潜变量表述与不可识别性</a><a class="toc-l3" href="#12-3-3-累积发病率函数">12.3.3 累积发病率函数</a><a class="toc-l3" href="#12-3-4-aalen-johansen-估计">12.3.4 Aalen–Johansen 估计</a><a class="toc-l3" href="#12-3-5-例-12-3-手算表-12-4">12.3.5 例 12.3　手算表 12.4</a><a class="toc-l3" href="#12-3-6-方差与置信区间">12.3.6 方差与置信区间</a><a class="toc-l3" href="#12-3-7-例-12-4-四因累积发病率">12.3.7 例 12.4　四因累积发病率</a><a class="toc-l3" href="#12-3-8-三个派生量">12.3.8 三个派生量</a><a class="toc-l3" href="#12-3-9-组间比较-gray-检验">12.3.9 组间比较：Gray 检验</a><a class="toc-l2" href="#12-4-对病因特异性风险建模">12.4 对病因特异性风险建模</a><a class="toc-l3" href="#12-4-1-模型与解释">12.4.1 模型与解释</a><a class="toc-l3" href="#12-4-2-为什么不能从-h_j-推-f_j">12.4.2 为什么不能从 $h_j$ 推 $F_j$</a><a class="toc-l3" href="#12-4-3-偏似然按病因分解">12.4.3 偏似然按病因分解</a><a class="toc-l3" href="#12-4-4-全似然也按病因分解">12.4.4 全似然也按病因分解</a><a class="toc-l3" href="#12-4-5-例-12-5-肝移植的病因特异性模型">12.4.5 例 12.5　肝移植的病因特异性模型</a><a class="toc-l3" href="#12-4-6-参数化累积发病率-为什么罕用">12.4.6 参数化累积发病率：为什么罕用</a><a class="toc-l2" href="#12-5-对累积发病率建模-fine-gray">12.5 对累积发病率建模：Fine–Gray</a><a class="toc-l3" href="#12-5-1-从-quot-谁还在风险集里-quot-说起">12.5.1 从&quot;谁还在风险集里&quot;说起</a><a class="toc-l3" href="#12-5-2-亚分布风险">12.5.2 亚分布风险</a><a class="toc-l3" href="#12-5-3-fine-gray-模型">12.5.3 Fine–Gray 模型</a><a class="toc-l3" href="#12-5-4-权重-w_-hl-怎么读">12.5.4 权重 $w_{hl}$ 怎么读</a><a class="toc-l3" href="#12-5-5-手算-四例玩具数据">12.5.5 手算：四例玩具数据</a><a class="toc-l3" href="#12-5-6-基线累积亚分布风险与-f_j-的还原">12.5.6 基线累积亚分布风险与 $F_j$ 的还原</a><a class="toc-l3" href="#12-5-7-例-12-6-肝移植的亚分布模型">12.5.7 例 12.6　肝移植的亚分布模型</a><a class="toc-l3" href="#12-5-8-例-12-7-小鼠数据-方向相反的经典案例">12.5.8 例 12.7　小鼠数据：方向相反的经典案例</a><a class="toc-l3" href="#12-5-9-什么时候用哪个">12.5.9 什么时候用哪个</a><a class="toc-l3" href="#12-5-10-一张图看清两条路线">12.5.10 一张图看清两条路线</a><a class="toc-l2" href="#12-6-模型检验">12.6 模型检验</a><a class="toc-l3" href="#12-6-1-哪些工具可以直接搬过来">12.6.1 哪些工具可以直接搬过来</a><a class="toc-l3" href="#12-6-2-例-12-7-续-亚分布风险的-ph-检验">12.6.2 例 12.7（续）：亚分布风险的 PH 检验</a><a class="toc-l3" href="#12-6-3-本讲的复现-时变-fine-gray">12.6.3 本讲的复现：时变 Fine–Gray</a><a class="toc-l3" href="#12-6-4-检验亚分布-ph-的两条可视化路径">12.6.4 检验亚分布 PH 的两条可视化路径</a><a class="toc-l3" href="#12-6-5-一个附带的观察-四个异常短的死亡时间">12.6.5 一个附带的观察：四个异常短的死亡时间</a><a class="toc-l2" href="#12-7-延伸阅读-原书-12-7-节">12.7 延伸阅读（原书 12.7 节）</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语对照">英汉术语对照</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习验收清单">复习验收清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第五部分　特殊结局</div>
+      <h1>第 12 章　竞争风险</h1>
+      <p class="subtitle">病因特异性风险、累积发病率与 Fine-Gray</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说清<strong>竞争风险</strong>（competing risks）的定义：一个终点的发生<strong>排除</strong>了其他终点，并给出至少三个临床场景（癌症试验中的心血管死亡、骨髓移植后的复发与移植物抗宿主病、小鼠的三种死因）；</li>
+<li>把竞争风险数据写成 $(t_i,c_i)$，$c_i=0$ 表示删失、$c_i=j$ 表示死于第 $j$ 种原因，并说明为什么&quot;病因特异性生存函数&quot;这个概念本身就有歧义；</li>
+<li>复述例 12.2：把其他病因当删失做 KM，370 天时排斥与血栓的&quot;生存率&quot;分别是 0 与 0.357，于是&quot;发生率&quot;是 1.000 与 0.643，两者相加 1.643 &gt; 1——<strong>荒谬</strong>；</li>
+<li>解释 KM 在竞争风险下估计的到底是什么：<strong>&quot;如果其他病因被完全移除&quot;</strong> 的生存函数，因此它系统性<strong>高估</strong>累积发病率；</li>
+<li>写出病因特异性风险 (12.1) 与 (12.2) $h_j(t)=f_j(t)/S(t)$，说明总风险 $h(t)=\sum_j h_j(t)$、总生存 (12.3) $S(t)=\exp\{-\sum_j H_j(t)\}$；</li>
+<li>说明潜变量表述 $(T_1,\dots,T_m)$ 的<strong>不可识别性</strong>：联合分布无法由观测数据唯一确定，&quot;各病因独立&quot;这个假定<strong>无法检验</strong>；</li>
+<li>定义<strong>累积发病率函数</strong>（亚分布函数）$F_j(t)=\P(T&lt;t,C=j)$，写出 (12.4) $F_j(t)=\int_0^t h_j(u)S(u)\,\mathrm{d}u$，并解释它为什么<strong>不是</strong>一个真正的分布函数（$F_j(\infty)=\pi_j&lt;1$）；</li>
+<li>用 <strong>Aalen–Johansen 估计</strong> (12.5) $\hat F_j(t)=\sum_{t_i\le t}\delta_{ij}\hat S(t_{i-1})/n_i$ 手算表 12.4 的九行，并验证 370 天时 $F_1=F_2=0.5$、$\hat S(370)=0$；</li>
+<li>写出累积发病率估计的方差公式，说明它退化为 Greenwood 公式的条件，以及最后一个事件时刻 $n_i=\delta_i$ 时公式失效这一技术细节；</li>
+<li>证明病因特异性风险的<strong>偏似然 (12.6) 与全似然 (12.9) 都按病因分解</strong>，因此可以对每个病因分别拟合 Cox 或 Weibull 模型；</li>
+<li>说清为什么<strong>不能</strong>从病因特异性风险反推累积发病率，并解释 (12.7) 中&quot;参数化 $F_j$&quot;的似然为什么形式复杂、实践中罕用；</li>
+<li>写出亚分布风险 (12.10) 与 Fine–Gray 模型 (12.11)，解释加权偏似然 (12.12) 中 IPCW 权重 $w_{hl}=\hat S_c(t_{(h)})/\hat S_c(\min\{t_{(h)},t_l\})$ 的含义，并用 4 例玩具数据手算权重；</li>
+<li>复述例 12.7：小鼠数据中&quot;其他原因&quot;的病因特异性 HR 为 0.31（$P&lt;0.001$），而亚分布 HR 为 1.01（$P=0.98$）——<strong>方向相反</strong>，并用累积发病率曲线解释这个反转；</li>
+<li>用 Schoenfeld 残差图与时变项 $x\log t$ 检验亚分布风险的 PH 假定，读懂图 12.5 的&quot;早期保护、后期有害&quot;。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li>第 1 讲：风险函数、累积风险、$S(t)=\exp\{-H(t)\}$、删失机制；</li>
+<li>第 2 讲：Kaplan–Meier、Nelson–Aalen、Greenwood 公式、log-rank；</li>
+<li>第 3 讲：Cox 模型、偏似然、风险集、Breslow 基线、$S_i(t)=\{S_0(t)\}^{\exp(\beta'x_i)}$；</li>
+<li>第 4 讲：Schoenfeld 残差、比例风险检验、$x\log t$ 型的时变检验；</li>
+<li>第 8 讲：计数过程格式 $(Start,Stop]$、时变变量——Fine–Gray 的软件实现依赖它；</li>
+<li>第 11 讲：非比例风险、分段 Cox、时变系数——本章 12.6 会直接复用；</li>
+<li>基础：多元微积分（求导、积分换元）、极大似然、指示变量运算。</li>
+</ul>
+<blockquote>
+<p><strong>一句话路线图</strong>：12.1 定义问题；12.2 说明为什么&quot;老办法&quot;（KM）在这里会错；12.3 建立两套正确的描述工具——<strong>病因特异性风险</strong> $h_j(t)$ 与<strong>累积发病率</strong> $F_j(t)$；12.4 对 $h_j(t)$ 建模（Cox / Weibull，按病因拆开拟合）；12.5 对 $F_j(t)$ 直接建模（Fine–Gray）；12.6 讲模型检验；12.7 是延伸阅读。</p>
+</blockquote>
+<blockquote>
+<p><strong>本章的贯穿问题</strong>：前十一讲都假定&quot;事件&quot;只有一种。一旦事件有 $m$ 种互斥的原因，<strong>&quot;生存函数&quot;就不再是唯一正确的概括</strong>。Collett 全章围绕一个二分法展开：你要回答的是&quot;<strong>这个原因的发生机制</strong>&quot;（用病因特异性风险），还是&quot;<strong>病人最终会怎样</strong>&quot;（用累积发病率）？这两个问题需要两套模型，而且它们的系数可以<strong>方向相反</strong>——例 12.7 就是最著名的例子。</p>
+</blockquote>
+<hr />
+<h2 id="12-1-竞争风险">12.1 竞争风险</h2>
+<h3 id="12-1-1-一个终点排除另一个终点">12.1.1 一个终点排除另一个终点</h3>
+<p>Collett 的开场例子很朴素：一项比较前列腺癌疗法的研究，患者可能死于卒中、心肌梗死，也可能死于癌症本身。<strong>死于其中任何一种，就排除了死于其余任何一种的可能</strong>。这就是竞争风险。</p>
+<p>定义可以写得更一般：当个体可能经历若干互斥终点中的某一个，而任一终点的发生会<strong>阻碍或消除</strong>其他终点发生的可能时，这些终点互为竞争风险。</p>
+<p>三个典型场景，值得记住它们的结构差异：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>场景</th>
+  <th>关注的事件</th>
+  <th>竞争事件</th>
+  <th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>前列腺癌试验</td>
+  <td>癌症死亡</td>
+  <td>卒中、心梗</td>
+  <td>竞争事件与治疗可能无关，但会&quot;抢走&quot;观察对象</td>
+</tr>
+<tr>
+  <td>骨髓移植</td>
+  <td>复发</td>
+  <td>移植物抗宿主病、出院、死亡</td>
+  <td>多个终点都有人关心，需要分别建模</td>
+</tr>
+<tr>
+  <td>小鼠辐射实验（例 12.7）</td>
+  <td>胸腺淋巴瘤</td>
+  <td>网状细胞肉瘤、其他原因</td>
+  <td>三种死因<strong>都</strong>是研究兴趣，且<strong>无删失</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>注意第三行：竞争风险不一定有&quot;主次&quot;之分。当每个病因都值得研究时，你要拟合 $m$ 个模型，而不是一个模型加一个&quot;竞争&quot;标签。</p>
+<h3 id="12-1-2-例-12-1-肝移植受者">12.1.2 例 12.1　肝移植受者</h3>
+<p>数据来自 1761 名成人肝移植受者（2000 年 1 月至 2010 年 12 月首次择期移植，遗体供肝，随访至 2012 年底）。原发肝病限定为三种：原发性胆汁性胆管炎（PBC）、原发性硬化性胆管炎（PSC）、酒精性肝病（ALD）。</p>
+<p>移植物失败的原因分四类：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>代码</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>移植物功能正常（删失）</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>排斥（rejection）</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>血栓形成（thrombosis）</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>复发性疾病（recurrent disease）</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>其他（other）</td>
+</tr>
+</tbody>
+</table></div>
+<p>关键的数字结构：<strong>只有 261 例（15%）发生移植物失败</strong>，另有 211 例在移植物功能正常时死亡——这 211 人的失败时间按<strong>死亡时刻删失</strong>处理。移植太成功，所以数据呈现<strong>重度删失</strong>。</p>
+<p>表 12.1 给出前 20 例。请注意第 4 例：27 天，状态 0——随访 27 天时移植物仍正常，之后失访或研究结束。这类观测在竞争风险分析里就是普通的右删失。</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">患者</th>
+  <th style="text-align:right">年龄</th>
+  <th style="text-align:right">性别</th>
+  <th style="text-align:left">原发疾病</th>
+  <th style="text-align:right">时间（天）</th>
+  <th style="text-align:right">状态</th>
+  <th style="text-align:right">失败原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">55</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">2906</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">63</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">4714</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">67</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">4673</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">58</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">27</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">59</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">4720</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">35</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">4624</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">7</td>
+  <td style="text-align:right">51</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">18</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">61</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">PSC</td>
+  <td style="text-align:right">294</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td style="text-align:right">9</td>
+  <td style="text-align:right">51</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">4673</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">59</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">51</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">53</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">PSC</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td style="text-align:right">12</td>
+  <td style="text-align:right">56</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">4592</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">13</td>
+  <td style="text-align:right">55</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">4679</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">14</td>
+  <td style="text-align:right">44</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">1487</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">61</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">427</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td style="text-align:right">16</td>
+  <td style="text-align:right">59</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">4604</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">17</td>
+  <td style="text-align:right">52</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">PSC</td>
+  <td style="text-align:right">4083</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td style="text-align:right">18</td>
+  <td style="text-align:right">61</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">PSC</td>
+  <td style="text-align:right">559</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td style="text-align:right">19</td>
+  <td style="text-align:right">57</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:left">PSC</td>
+  <td style="text-align:right">4708</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">49</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">957</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<blockquote>
+<p><strong>数据来源说明</strong>：表中 20 行与 <code>data/liver.csv</code> 完全对应。全书 1761 例的个体记录未公开，所以本讲<strong>无法</strong>复现表 12.5 与表 12.6 的 HR——这两张表只能讲解结构，不能核对数值。凡是涉及它们的地方，本讲都会明确标注。</p>
+</blockquote>
+<h3 id="12-1-3-四个不同的问法">12.1.3 四个不同的问法</h3>
+<p>这是全章最重要的一张概念表。同一份竞争风险数据，至少有四个合法的问题，对应四个不同的量：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>问题</th>
+  <th>数学对象</th>
+  <th>典型模型</th>
+  <th>回答的是</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>在<strong>还活着、尚未发生任何事件</strong>的人里，原因 $j$ 的瞬时发生率是多少？</td>
+  <td>病因特异性风险 $h_j(t)$</td>
+  <td>Cox / Weibull（按病因分别拟合）</td>
+  <td><strong>机制</strong>：协变量如何影响&quot;因 $j$ 而死&quot;的力</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>到 $t$ 为止，<strong>有多大比例</strong>的人已经死于原因 $j$？</td>
+  <td>累积发病率 $F_j(t)$</td>
+  <td>Aalen–Johansen（非参数）；Fine–Gray（半参数）</td>
+  <td><strong>结局</strong>：病人在 $t$ 内死于 $j$ 的绝对概率</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>在<strong>尚未死于原因 $j$</strong> 的人里（包括已死于其他原因者），原因 $j$ 的瞬时发生率是多少？</td>
+  <td>亚分布风险 $\lambda_j(t)$</td>
+  <td>Fine–Gray (12.11)</td>
+  <td><strong>桥梁</strong>：一个与 $F_j$ 一一对应、又能放进 Cox 框架的量</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>不管什么原因，到 $t$ 为止<strong>还没死</strong>的比例是多少？</td>
+  <td>总生存 $S(t)$</td>
+  <td>标准 KM</td>
+  <td><strong>总体</strong>：把病因合并后的生存</td>
+</tr>
+</tbody>
+</table></div>
+<p>四者的关系是：</p>
+<div class="formula">$$
+h(t)=\sum_{j=1}^m h_j(t),\qquad
+S(t)=\exp\Big\{-\sum_{j=1}^m H_j(t)\Big\},\qquad
+F_j(t)=\int_0^t h_j(u)S(u)\,\mathrm{d}u .
+$$</div>
+<p>第 2 行与第 3 行的差别，是本讲后半程的全部内容。</p>
+<blockquote>
+<p><strong>教学补充（为什么叫&quot;亚分布&quot;）</strong>：$F_j(t)$ 满足 $F_j(0)=0$、单调不减、右连续，但 $F_j(\infty)=\pi_j&lt;1$。它差一个&quot;总质量 1&quot;才成为分布函数，所以叫<strong>亚分布函数</strong>（subdistribution function）。这个&quot;差一点&quot;不是技术瑕疵，而是竞争风险的本质：有一部分人永远不会死于原因 $j$，因为他们先死于别的原因。</p>
+</blockquote>
+<hr />
+<h2 id="12-2-用-km-概括竞争风险数据为什么错">12.2 用 KM 概括竞争风险数据为什么错</h2>
+<h3 id="12-2-1-病因特异性生存数据">12.2.1 病因特异性生存数据</h3>
+<p>一个自然的想法是：<strong>对每个病因分别做 KM</strong>。做法是——关注病因 $j$ 时，把 $j$ 的死亡记为事件，把其他病因的死亡<strong>当作删失</strong>。</p>
+<p>这个做法有它的道理：如果一个人确实死于病因 $j$，那么其他病因确实不可能在<strong>更早</strong>的时候发生；它们只可能在 $t_i$ <strong>之后</strong>发生（如果 $j$ 没有先发生的话）。所以把其他病因当删失，至少在&quot;时间顺序&quot;上不算错。</p>
+<p>以这种形式整理出来的数据叫<strong>病因特异性生存数据</strong>（cause-specific survival data）。</p>
+<p>问题出在<strong>删失假设</strong>上。标准 KM 要求&quot;删失与事件独立&quot;。把竞争事件当删失，等于假定：<strong>一个死于血栓的人，如果血栓没有发生，他此后死于排斥的风险与仍存活的人相同</strong>。这个假定通常不成立——死于血栓的人往往整体状况更差，他此后死于排斥的风险也会更高。更糟的是，这个假定<strong>无法用观测数据检验</strong>（12.3.2 节会说明原因）。</p>
+<h3 id="12-2-2-例-12-2-八例肝移植">12.2.2 例 12.2　八例肝移植</h3>
+<p>Collett 从例 12.1 的数据里取出 8 例，做成一个可以手算的例子。表 12.2：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">患者</th>
+  <th style="text-align:right">生存时间（天）</th>
+  <th style="text-align:left">失败原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">18</td>
+  <td style="text-align:left">排斥</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">27</td>
+  <td style="text-align:left">血栓</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">63</td>
+  <td style="text-align:left">血栓</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">80</td>
+  <td style="text-align:left">排斥</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">143</td>
+  <td style="text-align:left">血栓</td>
+</tr>
+<tr>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">255</td>
+  <td style="text-align:left">血栓</td>
+</tr>
+<tr>
+  <td style="text-align:right">7</td>
+  <td style="text-align:right">294</td>
+  <td style="text-align:left">排斥</td>
+</tr>
+<tr>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">370</td>
+  <td style="text-align:left">排斥</td>
+</tr>
+</tbody>
+</table></div>
+<p>对排斥做 KM 时，数据写成（星号表示删失）：</p>
+<div class="formula">$$
+18,\ 27^*,\ 63^*,\ 80,\ 143^*,\ 255^*,\ 294,\ 370
+$$</div>
+<p>对血栓做 KM 时：</p>
+<div class="formula">$$
+18^*,\ 27,\ 63,\ 80^*,\ 143,\ 255,\ 294^*,\ 370^*
+$$</div>
+<p>分别计算，得到表 12.3：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">排斥：时间区间</th>
+  <th style="text-align:right">$\hat S(t)$</th>
+  <th style="text-align:left">血栓：时间区间</th>
+  <th style="text-align:right">$\hat S(t)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">0–</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:left">0–</td>
+  <td style="text-align:right">1.000</td>
+</tr>
+<tr>
+  <td style="text-align:left">18–</td>
+  <td style="text-align:right">0.875</td>
+  <td style="text-align:left">27–</td>
+  <td style="text-align:right">0.857</td>
+</tr>
+<tr>
+  <td style="text-align:left">80–</td>
+  <td style="text-align:right">0.700</td>
+  <td style="text-align:left">63–</td>
+  <td style="text-align:right">0.714</td>
+</tr>
+<tr>
+  <td style="text-align:left">294–</td>
+  <td style="text-align:right">0.350</td>
+  <td style="text-align:left">143–</td>
+  <td style="text-align:right">0.536</td>
+</tr>
+<tr>
+  <td style="text-align:left">370–</td>
+  <td style="text-align:right">0.000</td>
+  <td style="text-align:left">255–</td>
+  <td style="text-align:right">0.357</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p>现在做两件简单的算术：</p>
+<ol>
+<li><strong>370 天内因排斥失败的概率</strong>：$1-\hat S_1(370)=1-0=1.000$。</li>
+<li><strong>370 天内因血栓失败的概率</strong>：$1-\hat S_2(370)=1-0.357=0.643$。</li>
+</ol>
+<p>但事实是：8 个人里 4 个死于排斥、4 个死于血栓，<strong>各占一半</strong>。所以两个概率都应该是 <strong>0.5</strong>。</p>
+<p>更荒唐的是：这两个&quot;概率&quot;相加等于 $1.000+0.643=1.643&gt;1$。而&quot;到 370 天为止，8 个人全都失败了&quot;意味着两个原因的发生概率之和应当<strong>恰好等于 1</strong>。</p>
+<h3 id="12-2-3-km-到底在估计什么">12.2.3 KM 到底在估计什么</h3>
+<p>Collett 给了一个精确的回答：</p>
+<blockquote>
+<p>第 $j$ 个病因的 KM 估计，是<strong>在病因 $j$ 是唯一死因、即所有其他风险都被移除</strong>的条件下，个体存活超过 $t$ 的概率。</p>
+</blockquote>
+<p>用反事实的语言说：$\hat S_j^{KM}(t)$ 估计的是 $S_j^\dagger(t)=\exp\{-H_j(t)\}$——&quot;如果世界上只有原因 $j$，活过 $t$ 的概率&quot;。</p>
+<p>这个量在数学上是良定义的，但在临床上<strong>几乎从不是我们想要的</strong>。因为：</p>
+<ul>
+<li>它假定每个人<strong>最终都会</strong>死于原因 $j$（$S_j^\dagger(\infty)=0$）；</li>
+<li>它把竞争事件&quot;变没了&quot;，而不是&quot;当回事&quot;；</li>
+<li>它的补集 $1-S_j^\dagger(t)$ <strong>系统性高估</strong>真实的累积发病率。</li>
+</ul>
+<p>高估的幅度取决于竞争风险的强度。极端情形就是例 12.2：两种病因各占一半，KM 的补集一个到 1、一个到 0.643，而真相是 0.5 与 0.5。</p>
+<blockquote>
+<p><strong>一句话记住</strong>：KM 的补集回答的是&quot;<strong>如果没有别的死因</strong>&quot;；累积发病率回答的是&quot;<strong>在有别的死因的现实世界里</strong>&quot;。前者是反事实，后者是事实。</p>
+</blockquote>
+<h3 id="12-2-4-一个更大的数值对照">12.2.4 一个更大的数值对照</h3>
+<p>例 12.2 只有 8 个人，看起来像&quot;小样本的偶然&quot;。其实不是。用第 12.6 节的小鼠数据（181 只，无删失）算一下，高估非常稳定：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">组</th>
+  <th style="text-align:right">病因</th>
+  <th style="text-align:right">真实累积发病率 $F_j(\infty)$</th>
+  <th style="text-align:right">$1-\hat S_j^{KM}(\infty)$</th>
+  <th style="text-align:right">高估倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">标准环境（$n=99$）</td>
+  <td style="text-align:right">胸腺淋巴瘤</td>
+  <td style="text-align:right">0.222</td>
+  <td style="text-align:right">0.257</td>
+  <td style="text-align:right">1.16</td>
+</tr>
+<tr>
+  <td style="text-align:left">标准环境</td>
+  <td style="text-align:right">网状细胞肉瘤</td>
+  <td style="text-align:right">0.384</td>
+  <td style="text-align:right">0.938</td>
+  <td style="text-align:right">2.44</td>
+</tr>
+<tr>
+  <td style="text-align:left">标准环境</td>
+  <td style="text-align:right">其他原因</td>
+  <td style="text-align:right">0.394</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">2.54</td>
+</tr>
+<tr>
+  <td style="text-align:left">无菌环境（$n=82$）</td>
+  <td style="text-align:right">胸腺淋巴瘤</td>
+  <td style="text-align:right">0.354</td>
+  <td style="text-align:right">0.398</td>
+  <td style="text-align:right">1.12</td>
+</tr>
+<tr>
+  <td style="text-align:left">无菌环境</td>
+  <td style="text-align:right">网状细胞肉瘤</td>
+  <td style="text-align:right">0.183</td>
+  <td style="text-align:right">0.577</td>
+  <td style="text-align:right">3.16</td>
+</tr>
+<tr>
+  <td style="text-align:left">无菌环境</td>
+  <td style="text-align:right">其他原因</td>
+  <td style="text-align:right">0.463</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">2.16</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p>竞争越强，高估越离谱。网状细胞肉瘤在无菌环境里只占 18.3%，KM 却给出 57.7%——<strong>三倍</strong>。</p>
+<h2 id="这张表是本讲的-quot-为什么必须换方法-quot-的最强动机-下一节建立正确的工具">这张表是本讲的&quot;为什么必须换方法&quot;的最强动机。下一节建立正确的工具。</h2>
+<h2 id="12-3-风险函数与累积发病率函数">12.3 风险函数与累积发病率函数</h2>
+<h3 id="12-3-1-病因特异性风险">12.3.1 病因特异性风险</h3>
+<p>第 $j$ 个病因的<strong>病因特异性风险函数</strong>（cause-specific hazard function）定义为</p>
+<div class="formula">$$
+h_j(t)=\lim_{\delta t\to0}\frac{\P(t\le T\le t+\delta t,\ C=j\mid T\ge t)}{\delta t},
+\qquad j=1,2,\dots,m. \tag{12.1}
+$$</div>
+<p>读法：<strong>在所有活到 $t$ 且尚未发生任何事件的人里</strong>，在下一个瞬间死于原因 $j$ 的速率。</p>
+<p>分母是 $T\ge t$——<strong>所有</strong>存活者，不管他们将来会死于什么。这一点是它与亚分布风险（12.5 节）唯一的、也是全部的区别。</p>
+<p>仿照第 1 讲推导 $h(t)=f(t)/S(t)$ 的办法：</p>
+<div class="formula">$$
+h_j(t)=\lim_{\delta t\to0}\frac{\P(t\le T\le t+\delta t,\ C=j)}{\delta t\,\P(T\ge t)}
+=\frac{f_j(t)}{S(t)}, \tag{12.2}
+$$</div>
+<p>其中 $f_j(t)$ 是<strong>病因特异性密度</strong>——$f_j(t)\,\mathrm{d}t\approx\P(t\le T&lt;t+\mathrm{d}t,\ C=j)$，$S(t)=\P(T\ge t)$ 是<strong>总</strong>生存函数（不区分病因）。</p>
+<p><strong>总风险等于各病因风险之和</strong>。因为&quot;发生某个事件&quot;是 $m$ 个互斥事件之并：</p>
+<div class="formula">$$
+\P(t\le T\le t+\delta t\mid T\ge t)
+=\sum_{j=1}^m\P(t\le T\le t+\delta t,\ C=j\mid T\ge t),
+$$</div>
+<p>两边除以 $\delta t$ 取极限，得</p>
+<div class="formula">$$
+h(t)=\sum_{j=1}^m h_j(t),\qquad H(t)=\sum_{j=1}^m H_j(t). \tag{12.3 前}
+$$</div>
+<p>于是总生存函数是</p>
+<div class="formula">$$
+S(t)=\exp\Big\{-\sum_{j=1}^m H_j(t)\Big\}. \tag{12.3}
+$$</div>
+<p><strong>一个容易误读的分解</strong>。由 (12.3) 可以写</p>
+<div class="formula">$$
+S(t)=\prod_{j=1}^m \exp\{-H_j(t)\}=\prod_{j=1}^m S_j^\dagger(t).
+$$</div>
+<p>但 $S_j^\dagger(t)=\exp\{-H_j(t)\}$ <strong>不是</strong>一个可观测的生存函数。原因很简单：我们永远不知道一个在 $t$ 之后才死的人，究竟会死于哪一种原因。$S_j^\dagger$ 是&quot;把其他病因全部移除&quot;的反事实量——正是 12.2.3 节里 KM 在估计的那个东西。</p>
+<h3 id="12-3-2-潜变量表述与不可识别性">12.3.2 潜变量表述与不可识别性</h3>
+<p>竞争风险也可以用 $m$ 个随机变量 $T_1,\dots,T_m$ 来表述：$T_j$ 是&quot;如果原因 $j$ 是唯一死因&quot;时的失效时间。这些变量<strong>无法直接观测</strong>，因为只有一个事件会发生，所以称为<strong>潜随机变量</strong>（latent random variables）。</p>
+<p>实际观测到的是</p>
+<div class="formula">$$
+T=\min(T_1,T_2,\dots,T_m),\qquad C=\arg\min_j T_j .
+$$</div>
+<p><strong>如果</strong>各 $T_j$ 相互独立，那么 (12.2) 的 $h_j(t)$ 就等于 $T_j$ 的边缘风险</p>
+<div class="formula">$$
+\lim_{\delta t\to0}\frac{\P(t\le T_j\le t+\delta t\mid T_j\ge t)}{\delta t}.
+$$</div>
+<p>这个结论很漂亮，但 Collett 紧接着给了一个冷水：</p>
+<blockquote>
+<p>遗憾的是，与各不同病因发生时间相联系的随机变量的联合分布 $(T_1,\dots,T_m)$ <strong>无法唯一确定</strong>，也不可能利用竞争风险数据来检验不同病因相互独立这一假设。</p>
+</blockquote>
+<p>为什么？因为观测数据只告诉我们 $(T,C)$ 的联合分布，也就是</p>
+<div class="formula">$$
+\P(T&gt;t,\ C=j)=\int_t^\infty f_j(u)\,\mathrm{d}u,
+$$</div>
+<p>即 $m$ 个<strong>边际</strong>子密度。要从这些边际反推 $m$ 维联合分布，信息量差得太远——同一个 $(T,C)$ 分布可以由<strong>无穷多组</strong>不同的 $(T_1,\dots,T_m)$ 联合分布产生。这就是<strong>不可识别性</strong>（non-identifiability）。</p>
+<blockquote>
+<p><strong>教学补充（把&quot;不可识别&quot;说准确）</strong>：观测数据的似然只通过 $(t_i,c_i)$ 进入，而它<strong>只依赖病因特异性风险</strong> $h_j(t)$——因为 $f_j=h_jS$、$S=\exp(-\sum_j H_j)$。潜变量的联合分布 $(T_1,\dots,T_m)$ 比这丰富得多：给定同一组 $h_j(t)$，可以构造无穷多个不同的联合分布，它们在观测层面<strong>完全等价</strong>。独立性只是其中一个特例，它恰好使 $h_j$ 等于 $T_j$ 的边缘风险；一旦放弃独立，$h_j$ 就不再是任何单个 $T_j$ 的边缘风险。换句话说——<strong>独立性不是数据告诉我们的，是我们额外假定的</strong>，而这个假定没有任何观测层面的含义可供检验。</p>
+</blockquote>
+<p>正因为如此，Collett 明确说：&quot;竞争风险的这种表述方式不再进一步讨论。&quot;本章此后<strong>只</strong>用 $(T,C)$ 的可观测结构，不碰潜变量。</p>
+<p>这个决定有重要的实践后果：<strong>不要试图从数据里&quot;检验&quot;竞争事件是否独立</strong>。软件不会给你这个检验，因为它在数学上不存在。</p>
+<h3 id="12-3-3-累积发病率函数">12.3.3 累积发病率函数</h3>
+<p>在竞争风险数据里，一个人死亡之前，我们并不知道他会死于哪种原因。所以&quot;某病因的生存函数&quot;是一个别扭的概念。更有用的概括是<strong>累积发病率函数</strong>（cause-specific cumulative incidence function）：</p>
+<div class="formula">$$
+F_j(t)=\P(T&lt;t,\ C=j),\qquad j=1,2,\dots,m.
+$$</div>
+<p>读法：<strong>到 $t$ 为止，因原因 $j$ 死亡的概率</strong>。它是一个<strong>绝对风险</strong>，直接回答病人和医生最关心的问题。</p>
+<p><strong>它的上界不是 1</strong>。当 $t\to\infty$，</p>
+<div class="formula">$$
+F_j(\infty)=\P(T&lt;\infty,\ C=j)=\P(C=j)=\pi_j,
+$$</div>
+<p>$\pi_j$ 是原因 $j$ 最终发生的概率。所以 $F_j$ 只&quot;吃下&quot;总概率的一部分。也正因为如此，$F_j$ <strong>不是</strong>一个真正的分布函数，而被称为<strong>亚分布函数</strong>。</p>
+<p><strong>与风险函数的关系</strong>。由 (12.2)，$f_j(t)=h_j(t)S(t)$，两边从 0 积分到 $t$：</p>
+<div class="formula">$$
+\boxed{\ F_j(t)=\int_0^t h_j(u)\,S(u)\,\mathrm{d}u\ } \tag{12.4}
+$$</div>
+<p>这个式子是全章的核心恒等式，值得逐项读：</p>
+<ul>
+<li>$h_j(u)$：在 $u$ 时刻<strong>还活着的人</strong>里，因 $j$ 而死的瞬时速率；</li>
+<li>$S(u)$：能活到 $u$ 的概率——<strong>所有</strong>病因共同决定的&quot;入场券&quot;；</li>
+<li>乘积再积分：把每个瞬间的&quot;能活到那儿的比例 × 那儿的病因 $j$ 风险&quot;累加起来。</li>
+</ul>
+<p><strong>关键推论</strong>：$F_j(t)$ 依赖<strong>所有</strong> $h_1,\dots,h_m$，不只是 $h_j$。改变 $h_k$（$k\ne j$）会通过 $S(u)$ 改变 $F_j(t)$。这就是为什么<strong>不能</strong>从病因特异性风险反推累积发病率——12.4.1 节会再强调一次。</p>
+<h3 id="12-3-4-aalen-johansen-估计">12.3.4 Aalen–Johansen 估计</h3>
+<p>把 (12.4) 离散化。在事件时刻 $t_i$，用 Nelson–Aalen 估计 $h_j$、用 KM 估计 $S$：</p>
+<div class="formula">$$
+\hat h_j(t_i)\,\mathrm{d}t \approx \frac{\delta_{ij}}{n_i},\qquad \hat S(t_i-)\approx \hat S(t_{i-1}),
+$$</div>
+<p>其中 $n_i$ 是 $t_i$ 之前<strong>存活且未删失</strong>的人数，$\delta_{ij}=1$ 若第 $i$ 个个体死于原因 $j$、否则为 0。代入 (12.4) 的黎曼和：</p>
+<div class="formula">$$
+\boxed{\ \hat F_j(t)=\sum_{i:\,t_i\le t}\frac{\delta_{ij}}{n_i}\,\hat S(t_{i-1})\ } \tag{12.5}
+$$</div>
+<p>这就是 <strong>Aalen–Johansen 估计</strong>。注意三点：</p>
+<ol>
+<li><strong>求和遍历所有事件时刻</strong>，不管事件是哪种原因。$\delta_{ij}$ 只在该时刻确实是原因 $j$ 时取 1，否则那一项为 0——但 $n_i$ 与 $\hat S(t_{i-1})$ 仍然被所有病因&quot;用过&quot;。</li>
+<li>$\hat S(t_{i-1})$ 是<strong>忽略病因</strong>的总 KM 估计。它把每种原因的死亡都算作事件。</li>
+<li>$\delta_{ij}/n_i$ 是原因 $j$ 的 <strong>Nelson–Aalen 增量</strong>（第 2 讲 2.3.3 节）。</li>
+</ol>
+<p><strong>当 $m=1$ 时</strong>，$\delta_{i1}\equiv\delta_i$，且 $\hat S(t_{i-1})-\hat S(t_i)=\hat S(t_{i-1})\delta_i/n_i$，望远镜求和给出</p>
+<div class="formula">$$
+\hat F_1(t)=\sum_{i:t_i\le t}\big[\hat S(t_{i-1})-\hat S(t_i)\big]=1-\hat S(t),
+$$</div>
+<p>回到熟悉的 KM 补集。所以 Aalen–Johansen 是 KM 在竞争风险下的<strong>正确推广</strong>。</p>
+<h3 id="12-3-5-例-12-3-手算表-12-4">12.3.5 例 12.3　手算表 12.4</h3>
+<p>对例 12.2 的 8 例数据，按 (12.5) 逐行计算。$\hat S(t_{i-1})$ 来自<strong>忽略病因</strong>的总 KM（8 个事件，每步乘以 $(n_i-1)/n_i$）。</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">时间区间</th>
+  <th style="text-align:right">$n_i$</th>
+  <th style="text-align:right">$\delta_{i1}$</th>
+  <th style="text-align:right">$\delta_{i2}$</th>
+  <th style="text-align:right">$\hat S(t_{i-1})$</th>
+  <th style="text-align:right">$\hat F_1(t)$</th>
+  <th style="text-align:right">$\hat F_2(t)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">0–</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">0.000</td>
+  <td style="text-align:right">0.000</td>
+</tr>
+<tr>
+  <td style="text-align:left">18–</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">0.125</td>
+  <td style="text-align:right">0.000</td>
+</tr>
+<tr>
+  <td style="text-align:left">27–</td>
+  <td style="text-align:right">7</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.875</td>
+  <td style="text-align:right">0.125</td>
+  <td style="text-align:right">0.125</td>
+</tr>
+<tr>
+  <td style="text-align:left">63–</td>
+  <td style="text-align:right">6</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.750</td>
+  <td style="text-align:right">0.125</td>
+  <td style="text-align:right">0.250</td>
+</tr>
+<tr>
+  <td style="text-align:left">80–</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0.625</td>
+  <td style="text-align:right">0.250</td>
+  <td style="text-align:right">0.250</td>
+</tr>
+<tr>
+  <td style="text-align:left">143–</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.500</td>
+  <td style="text-align:right">0.250</td>
+  <td style="text-align:right">0.375</td>
+</tr>
+<tr>
+  <td style="text-align:left">255–</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.375</td>
+  <td style="text-align:right">0.250</td>
+  <td style="text-align:right">0.500</td>
+</tr>
+<tr>
+  <td style="text-align:left">294–</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0.250</td>
+  <td style="text-align:right">0.375</td>
+  <td style="text-align:right">0.500</td>
+</tr>
+<tr>
+  <td style="text-align:left">370–</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0.125</td>
+  <td style="text-align:right">0.500</td>
+  <td style="text-align:right">0.500</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p>逐步核对前两行：</p>
+<ul>
+<li>$t=18$：$n=8$，$\delta_{11}=1$，$\hat S(0)=1$。增量 $=1\times1/8=0.125$。$\hat F_1=0.125$。之后 $\hat S(18)=7/8=0.875$。</li>
+<li>$t=27$：$n=7$，$\delta_{22}=1$，$\hat S(18)=0.875$。增量 $=0.875/7=0.125$。$\hat F_2=0.125$。之后 $\hat S(27)=0.875\times6/7=0.750$。</li>
+</ul>
+<p>最后一行：370 天时 $\hat F_1=\hat F_2=0.5$，<strong>正如所要求</strong>。而且</p>
+<div class="formula">$$
+\hat S(370)=1-\sum_{j=1}^2\hat F_j(370)=1-(0.5+0.5)=0,
+$$</div>
+<p>也对——8 个人全部失败。</p>
+<p><strong>与表 12.3 对照</strong>：KM 给出 1.000 与 0.643，Aalen–Johansen 给出 0.500 与 0.500。后者才与&quot;四四开&quot;的事实相符。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">教程图 12.1　同一份八例数据：KM 的补集 vs 累积发病率</p>
+    <p class="viz-sub">上图把另一种病因当删失做 KM，取补集 $1-\hat S_j(t)$；下图是 Aalen–Johansen 的 $\hat F_j(t)$。拖动滑杆沿时间轴走，看两条曲线在 370 天分别停在哪里，以及两者之和是否超过 1。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl" style="min-width:320px">
+        <label for="l8-t">时间 $t$（天）</label>
+        <input type="range" id="l8-t" min="0" max="370" step="1" value="370">
+        <output id="l8-t-val">370 天</output>
+      </div>
+      <div class="ctl">
+        <label for="l8-view">显示</label>
+        <select id="l8-view">
+          <option value="both" selected>两图对照</option>
+          <option value="km">只看 KM 补集</option>
+          <option value="cif">只看累积发病率</option>
+        </select>
+      </div>
+    </div>
+    <div id="l8-chart"></div>
+    <div class="viz-legend" style="margin-top:8px">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>排斥（原因 1）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>血栓（原因 2）</span>
+      <span class="item"><span class="swatch dash" style="color:var(--ink-3)"></span>当前时刻 t</span>
+    </div>
+    <div class="viz-readout" id="l8-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("l8-chart");
+    if (!host) return;
+    var D = window.SurvData && window.SurvData.ch12;
+    if (!D) return;
+    var slider = document.getElementById("l8-t");
+    var sliderOut = document.getElementById("l8-t-val");
+    var sel = document.getElementById("l8-view");
+    var readout = document.getElementById("l8-readout");
+
+    // 由数据实时重算，避免依赖预存值
+    var T = D.liver8.map(function (r) { return r.time; });
+    var C = D.liver8.map(function (r) { return r.cause; });
+    var times = D.liver8t;
+
+    function kmComplement(j) {
+      // 事件 = 原因 j；其余（含其他原因）都当删失
+      var pts = [[0, 0]];
+      var atRisk = T.length, surv = 1;
+      for (var k = 0; k < times.length; k++) {
+        var t = times[k], d = 0, c = 0;
+        for (var i = 0; i < T.length; i++) {
+          if (T[i] !== t) continue;
+          if (C[i] === j) d++; else c++;
+        }
+        if (d > 0) { surv *= (atRisk - d) / atRisk; pts.push([t, 1 - surv]); }
+        atRisk -= d + c;
+      }
+      return pts;
+    }
+
+    function aj(j) {
+      var pts = [[0, 0]];
+      var atRisk = T.length, S = 1, F = 0;
+      for (var k = 0; k < times.length; k++) {
+        var t = times[k], dj = 0, dall = 0, c = 0;
+        for (var i = 0; i < T.length; i++) {
+          if (T[i] !== t) continue;
+          if (C[i] === j) dj++;
+          if (C[i] > 0) dall++; else c++;
+        }
+        if (dall > 0) {
+          F += S * dj / atRisk;
+          S *= 1 - dall / atRisk;
+          pts.push([t, F]);
+        }
+        atRisk -= dall + c;
+      }
+      return pts;
+    }
+
+    function valueAt(pts, t) {
+      var v = 0;
+      for (var i = 0; i < pts.length; i++) if (pts[i][0] <= t) v = pts[i][1];
+      return v;
+    }
+
+    function stepPath(pts, tMax) {
+      // 补到 tMax，保持阶梯
+      var out = pts.slice();
+      var last = pts[pts.length - 1];
+      if (last[0] < tMax) out.push([tMax, last[1]]);
+      return out;
+    }
+
+    function draw() {
+      var t = +slider.value;
+      sliderOut.textContent = t + " 天";
+      host.innerHTML = "";
+
+      var mode = sel.value;
+      var showKM = mode !== "cif", showCIF = mode !== "km";
+      var wrap = document.createElement("div");
+      wrap.style.display = "grid";
+      wrap.style.gridTemplateColumns = "1fr";
+      wrap.style.gap = "10px";
+      host.appendChild(wrap);
+
+      function panel(kind) {
+        var box = document.createElement("div");
+        wrap.appendChild(box);
+        var title = document.createElement("div");
+        title.style.cssText = "font-size:.8rem;font-weight:650;color:var(--ink-2);margin:0 0 4px 6px";
+        title.textContent = kind === "km" ? "① 1 − KM（把另一病因当删失）" : "② Aalen–Johansen 累积发病率";
+        box.appendChild(title);
+        var plot = document.createElement("div");
+        box.appendChild(plot);
+
+        var c = new Surv.Chart(plot, {
+          height: 240, xLabel: "移植后天数", yLabel: kind === "km" ? "1 − Ŝ_j(t)" : "F̂_j(t)",
+          yDomain: [0, 1.05], xDomain: [0, 380], xTicks: 6, yTicks: 5,
+          yFormat: function (v) { return v.toFixed(2); }
+        });
+        c.setScales([0, 380], [0, 1.05]).axes();
+
+        var a = kind === "km" ? kmComplement(1) : aj(1);
+        var b = kind === "km" ? kmComplement(2) : aj(2);
+        c.step(stepPath(a, 380), { color: "var(--series-1)", width: 2.4 });
+        c.step(stepPath(b, 380), { color: "var(--series-2)", width: 2.4, dash: "6 4" });
+        c.vline(t, { color: "var(--ink-3)", dash: "3 3" });
+        var va = valueAt(a, t), vb = valueAt(b, t);
+        c.dots([[t, va]], { color: "var(--series-1)", r: 4.5 });
+        c.dots([[t, vb]], { color: "var(--series-2)", r: 4.5 });
+
+        return { c: c, va: va, vb: vb };
+      }
+
+      var r1 = null, r2 = null;
+      if (showKM) r1 = panel("km");
+      if (showCIF) r2 = panel("cif");
+
+      var kmA = valueAt(kmComplement(1), t), kmB = valueAt(kmComplement(2), t);
+      var ajA = valueAt(aj(1), t), ajB = valueAt(aj(2), t);
+      var line1 = '<div>t = <b>' + t + '</b> 天：KM 补集 排斥 <b>' + kmA.toFixed(3) +
+        '</b>、血栓 <b>' + kmB.toFixed(3) + '</b>，和 = <b>' + (kmA + kmB).toFixed(3) + '</b>' +
+        (kmA + kmB > 1.001 ? '（> 1，荒谬）' : '') + '。</div>';
+      var line2 = '<div>同一时刻的累积发病率：排斥 <b>' + ajA.toFixed(3) + '</b>、血栓 <b>' +
+        ajB.toFixed(3) + '</b>，和 = <b>' + (ajA + ajB).toFixed(3) +
+        '</b>（恒 ≤ 1，且 370 天时恰为 1）。</div>';
+      readout.innerHTML = line1 + line2;
+    }
+
+    slider.addEventListener("input", draw);
+    sel.addEventListener("change", draw);
+    draw();
+    host.closest("[data-viz]").__redraw = draw;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<h3 id="12-3-6-方差与置信区间">12.3.6 方差与置信区间</h3>
+<p>Collett 给出 $\hat F_j(t)$ 的方差（原书 (12.5) 之后）：</p>
+<div class="formula">$$
+\begin{aligned}
+\var\{\hat F_j(t)\}={}&amp;\sum_{i:\,t_i\le t}\Bigg[\{\hat F_j(t)-\hat F_j(t_i)\}^2\frac{\delta_i}{n_i(n_i-\delta_i)}
++\hat S(t_{i-1})^2\frac{\delta_{ij}(n_i-\delta_{ij})}{n_i^3}\Bigg]\\
+&amp;-2\sum_{i:\,t_i\le t}\{\hat F_j(t)-\hat F_j(t_i)\}\,\hat S(t_{i-1})\frac{\delta_{ij}}{n_i^2},
+\end{aligned}
+$$</div>
+<p>其中 $\delta_i=\sum_j\delta_{ij}$ 是 $t_i$ 时刻的<strong>总</strong>事件数。</p>
+<p>这个公式看着吓人，结构其实清楚：</p>
+<ul>
+<li><strong>第一项</strong>：$\hat F_j(t_i)$ 之前的累积不确定性，按&quot;还剩多少要累积&quot;（$\hat F_j(t)-\hat F_j(t_i)$）加权——与 RMST 的 $A_j$ 是同一个思想（第 11 讲 11.3.1 节）；</li>
+<li><strong>第二项</strong>：$t_i$ 时刻本身的不确定性，即 Nelson–Aalen 增量的方差 $\delta_{ij}(n_i-\delta_{ij})/n_i^3$，乘上 $\hat S^2$；</li>
+<li><strong>第三项</strong>：前面两项的<strong>协方差</strong>修正，带负号。</li>
+</ul>
+<p><strong>退化为 Greenwood</strong>。当 $m=1$ 时，$\hat S(t_{i-1})=n_i(n_i-\delta_i)^{-1}\hat S(t_i)$，上式开方后正好化为 KM 的 Greenwood 公式（第 2 讲式 2.12）。这是&quot;公式对不对&quot;的一个自检。</p>
+<p><strong>技术细节（重要）</strong>：公式里出现 $n_i-\delta_i$ 与 $n_i^3$。如果<strong>最后一个</strong>事件时刻有 $n_i=\delta_i$（所有还在风险集里的人都失败了），分母为零，方差<strong>无定义</strong>。例 12.2 的 370 天正是这种情形——8 个人全失败。所以：</p>
+<ul>
+<li>370 天处<strong>不能</strong>用这个公式算标准误；</li>
+<li>实践中通常报告到最后一个事件<strong>之前</strong>的时刻，或用 bootstrap；</li>
+<li>软件（如 <code>survfit</code> 的多状态模式）会给出 <code>NA</code> 或干脆不报。</li>
+</ul>
+<blockquote>
+<p><strong>复现说明</strong>：本讲用 R 独立实现了这个方差公式，在 80 天处得 $\mathrm{se}\{\hat F_1\}=0.153$、294 天处 $0.171$、$\mathrm{se}\{\hat F_2(294)\}=0.177$；370 天处如预期返回 <code>NaN</code>（$n_i=\delta_i=1$）。原书没有印出这组标准误，所以这里只作一致性检查，不与书中数字对照。</p>
+</blockquote>
+<h3 id="12-3-7-例-12-4-四因累积发病率">12.3.7 例 12.4　四因累积发病率</h3>
+<p>图 12.1 是 1761 例肝移植受者四种失败原因的累积发病率曲线。要点：</p>
+<ul>
+<li><strong>&quot;其他原因&quot;最高</strong>，12 年时约 0.102；</li>
+<li>复发性疾病约 0.060；</li>
+<li>血栓约 0.055；</li>
+<li>排斥最低，约 0.025。</li>
+</ul>
+<p>四条曲线之和在 12 年时约 $0.025+0.055+0.060+0.102=0.242$，对应 $\hat S(12\text{ 年})\approx0.758$——与&quot;261/1761 ≈ 15% 失败、其余删失&quot;的量级一致（失败只是一部分，死亡也删失）。</p>
+<p>图 12.2 按原发疾病分层，比较血栓的累积发病率：PBC 与 PSC 相近且高于 ALD。Collett 明确说&quot;需要更正式的分析才能判断差异是否显著&quot;，并把这件事交给 12.4、12.5 的模型。</p>
+<blockquote>
+<p><strong>两图的数值无法复现</strong>：全书数据未公开，本讲没有 1761 例的记录。图中的数字（0.025 / 0.055 / 0.060 / 0.102）直接引自原书，仅用于说明量级。</p>
+</blockquote>
+<h3 id="12-3-8-三个派生量">12.3.8 三个派生量</h3>
+<p>由 $F_j(t)$ 可以立刻得到两个条件概率（原书 12.3.3 节）：</p>
+<div class="formula">$$
+\P(T&lt;t\mid C=j)=\frac{F_j(t)}{\pi_j},
+\qquad
+\P(C=j\mid T&lt;t)=\frac{F_j(t)}{F(t)},\quad F(t)=1-S(t).
+$$</div>
+<p>第一个读作：&quot;<strong>在最终死于原因 $j$ 的人里</strong>，有多大比例在 $t$ 之前死亡？&quot;——这是该病因的<strong>条件</strong>时间分布。</p>
+<p>第二个读作：&quot;<strong>在 $t$ 之前死亡的人里</strong>，有多大比例是死于原因 $j$？&quot;——这是该时点的<strong>死因构成</strong>。</p>
+<p>两者都由 $\hat F_j(t)$ 直接算出，不需要额外估计。临床上第二个更常用：它回答&quot;这个中心今年的死亡，有多少是排斥造成的&quot;。</p>
+<h3 id="12-3-9-组间比较-gray-检验">12.3.9 组间比较：Gray 检验</h3>
+<p>累积发病率曲线可以用类似 log-rank 的检验比较，最常用的是 <strong>Gray 检验</strong>（Gray, 1988），另有 Pepe–Mori (1993) 的方法。</p>
+<p>Collett 没有展开，理由是&quot;建模方法提供了替代方案&quot;。这个取舍值得理解：</p>
+<ul>
+<li>Gray 检验比较的是<strong>亚分布风险</strong>，原假设是&quot;各组 $F_j(t)$ 相同&quot;；</li>
+<li>它<strong>不是</strong> log-rank 的简单套用——log-rank 比较的是病因特异性风险；</li>
+<li>两者可以给出不同结论，因为 $F_j$ 依赖所有病因（12.3.3 节）。</li>
+</ul>
+<p><strong>实践建议</strong>：如果只想看&quot;两组累积发病率是否不同&quot;，Gray 检验够用；如果要<strong>校正协变量</strong>、要<strong>估计效应大小</strong>，直接上 Fine–Gray（12.5 节）。本讲的 R 脚本用 <code>survival::finegray()</code> 实现后者，因为本机没有 <code>cmprsk</code>。</p>
+<blockquote>
+<p><strong>软件提示</strong>：<code>cmprsk::cuminc()</code> 给 Gray 检验，<code>cmprsk::crr()</code> 给 Fine–Gray；<code>survival::finegray()</code> + <code>coxph()</code> 是等价路线，且与 <code>coxph</code> 的残差、<code>cox.zph</code> 等工具无缝衔接。本讲选后者，因为后续的模型检验（12.6 节）要用 <code>cox.zph</code>。</p>
+</blockquote>
+<hr />
+<h2 id="12-4-对病因特异性风险建模">12.4 对病因特异性风险建模</h2>
+<h3 id="12-4-1-模型与解释">12.4.1 模型与解释</h3>
+<p>对第 $i$ 个个体、第 $j$ 个病因，设</p>
+<div class="formula">$$
+h_{ij}(t)=\exp(\beta_j'x_i)\,h_{0j}(t),\qquad j=1,\dots,m. \tag{12.4 后}
+$$</div>
+<p>每个病因有<strong>自己的</strong>系数 $\beta_j$ 与<strong>自己的</strong>基线 $h_{0j}(t)$。这不是一个模型，是 $m$ 个模型。</p>
+<p><strong>怎么拟合</strong>：对每个病因 $j$ 生成一份病因特异性数据——$j$ 的死亡记为事件，其他病因的死亡记为删失——然后对这份数据拟合普通的 Cox 或 Weibull 模型。12.4.3 节会证明这样做在似然上是<strong>严格等价</strong>的，不是近似。</p>
+<p><strong>系数怎么解释</strong>。$\exp(\beta_{jk})$ 是&quot;协变量 $x_k$ 增加一个单位时，<strong>因原因 $j$ 而死的瞬时风险</strong>的比值&quot;——但这句话有一个重要的限定：</p>
+<blockquote>
+<p>这些 HR 对应的是<strong>其他死因被移除或假定不发生</strong>的情形。</p>
+</blockquote>
+<p>为什么？因为把竞争事件当删失，等价于假定这些人&quot;如果没死于竞争事件，就会继续以原来的风险暴露于原因 $j$&quot;。这是一个<strong>反事实</strong>的假定。它的后果是：$h_j$ 可能被<strong>高估</strong>（Collett 的原话），而且高估的幅度依赖竞争事件的强度。</p>
+<p><strong>两个无法回避的问题</strong>：</p>
+<ol>
+<li><strong>独立删失假定</strong>。把竞争事件当删失，要求&quot;竞争事件的发生与原因 $j$ 的风险独立&quot;。若两者相关（例如病情重的人既更容易死于感染、也更容易死于排斥），这个假定不成立。</li>
+<li><strong>不可检验</strong>。如 12.3.2 节所述，竞争风险数据无法检验这个独立性。</li>
+</ol>
+<p>Collett 的判断是：<strong>尽管有这些缺陷，当研究兴趣集中在&quot;协变量如何直接影响某个病因的风险、而不考虑其他病因&quot;时，这个方法仍然合理</strong>。这句话值得反复读——它划定了病因特异性模型的适用边界。</p>
+<h3 id="12-4-2-为什么不能从-h_j-推-f_j">12.4.2 为什么不能从 $h_j$ 推 $F_j$</h3>
+<p>在单一终点（$m=1$）时，$S(t)=\exp\{-H(t)\}$，所以对 $h$ 建模就等于对 $S$ 建模，进而对 $F=1-S$ 建模。<strong>竞争风险下这条链断了</strong>。</p>
+<p>由 (12.5)，</p>
+<div class="formula">$$
+F_j(t)=\int_0^t h_j(u)\exp\Big\{-\sum_{k=1}^m H_k(u)\Big\}\,\mathrm{d}u .
+$$</div>
+<p>$F_j$ 依赖<strong>所有</strong> $H_k$，$k\ne j$ 也在里面。所以：</p>
+<ul>
+<li>即使你知道 $x$ 如何影响 $h_j$，你<strong>仍然不知道</strong>它如何影响 $F_j$——因为 $x$ 也会影响其他 $h_k$，从而通过 $S(u)$ 改变 $F_j$；</li>
+<li>两个协变量可以有<strong>相同的病因特异性 HR</strong>，却有不同的亚分布效应；</li>
+<li>反过来，<strong>方向相反</strong>也是可能的——例 12.7 就是。</li>
+</ul>
+<p>如果研究问题是&quot;$x$ 如何影响<strong>累积发病率</strong>&quot;，就必须<strong>直接对 $F_j$ 建模</strong>。这是 12.5 节 Fine–Gray 的出发点。</p>
+<h3 id="12-4-3-偏似然按病因分解">12.4.3 偏似然按病因分解</h3>
+<p>Collett 给了一个漂亮的代数论证：病因特异性 Cox 模型的偏似然<strong>可以拆成 $m$ 个独立的偏似然</strong>。</p>
+<p>考虑第 $i$ 个个体在第 $i$ 个有序死亡时刻 $t_i$ 死于原因 $j$ 的概率，条件是在 $t_i$ 的风险集中<strong>有人</strong>死于原因 $j$：</p>
+<div class="formula">$$
+\frac{\exp(\beta_j'x_i)}{\sum_{l\in R(t_i)}\exp(\beta_j'x_l)}, \tag{12.6}
+$$</div>
+<p>其中 $R(t_i)$ 是 $t_i$ 之前存活且未删失的人。</p>
+<p><strong>关键观察</strong>：这个条件概率的分母<strong>只包含原因 $j$ 的项</strong>。为什么？因为我们条件在&quot;有人死于原因 $j$&quot;上——竞争事件在给定这个条件后不提供关于 $\beta_j$ 的信息。</p>
+<p>把 $n$ 个个体、$m$ 个病因合起来写：</p>
+<div class="formula">$$
+L_p=\prod_{i=1}^n\prod_{j=1}^m\left\{\frac{\exp(\beta_j'x_i)}{\sum_{l\in R(t_i)}\exp(\beta_j'x_l)}\right\}^{\delta_{ij}}
+=\prod_{j=1}^m\underbrace{\prod_{i=1}^n\left\{\frac{\exp(\beta_j'x_i)}{\sum_{l\in R(t_i)}\exp(\beta_j'x_l)}\right\}^{\delta_{ij}}}_{\text{第 }j\text{ 个病因的偏似然}} .
+$$</div>
+<p><strong>乘积按 $j$ 分解</strong>，每个因子只含 $\beta_j$。所以最大化 $L_p$ 等价于<strong>分别</strong>最大化 $m$ 个偏似然——每个对应一份病因特异性数据。</p>
+<p>这就是&quot;可以分开拟合&quot;的<strong>代数理由</strong>，而不是&quot;软件恰好支持&quot;。</p>
+<blockquote>
+<p><strong>注意分母里的风险集</strong>：$R(t_i)$ 是<strong>所有</strong>在 $t_i$ 仍存活的人，不管他们将来死于什么。这与 Fine–Gray 的风险集（12.5.3 节）不同——后者把已死于竞争原因的人也<strong>放回去</strong>，只是加了权重。这个差别是两种模型的根本区别。</p>
+</blockquote>
+<h3 id="12-4-4-全似然也按病因分解">12.4.4 全似然也按病因分解</h3>
+<p>对参数模型（$h_{0j}$ 完全指定），同样的分解成立。</p>
+<p>设第 $i$ 个个体在 $t_i$ 死于原因 $c_i$，其似然贡献是 $f_{c_i}(t_i)$；删失（$c_i=0$）的贡献是 $S(t_i)$。记 $\delta_i=1$ 若非删失，则</p>
+<div class="formula">$$
+L=\prod_{i=1}^n f_{c_i}(t_i)^{\delta_i}S(t_i)^{1-\delta_i}. \tag{12.7}
+$$</div>
+<p>用 (12.2) 的 $f_{c_i}(t)=h_{c_i}(t)S(t)$：</p>
+<div class="formula">$$
+L=\prod_{i=1}^n\{h_{c_i}(t_i)\}^{\delta_i}S(t_i). \tag{12.8}
+$$</div>
+<p>再用 (12.3) 的 $S(t_i)=\prod_j\exp\{-H_j(t_i)\}$，并引入 $\delta_{ij}=\mathbb{1}(c_i=j)$：</p>
+<div class="formula">$$
+L=\prod_{i=1}^n\prod_{j=1}^m h_j(t_i)^{\delta_{ij}}\exp\{-H_j(t_i)\}. \tag{12.9}
+$$</div>
+<p><strong>这一步是全部的魔法</strong>：$\prod_j$ 与 $\prod_i$ 可以交换顺序，于是</p>
+<div class="formula">$$
+L=\prod_{j=1}^m\underbrace{\prod_{i=1}^n h_j(t_i)^{\delta_{ij}}\exp\{-H_j(t_i)\}}_{\text{第 }j\text{ 个病因的似然}} .
+$$</div>
+<p>括号里的因子，正好是&quot;把其他病因当删失&quot;时第 $j$ 个病因的似然（与 (12.8) 同形）。所以参数模型也可以<strong>分开拟合</strong>。</p>
+<blockquote>
+<p><strong>复现说明</strong>：本讲用小鼠数据（$n=181$，无删失）做了数值验证。对三个病因分别拟合指数模型（$h_j$ 为常数），得 $\hat\lambda=(0.00226,\,0.00298,\,0.00431)$；把三参数放在一起做联合极大似然，得到<strong>完全相同</strong>的三个值。这验证了 (12.9) 的分解——如果分解不成立，联合拟合与分别拟合会有差异。</p>
+</blockquote>
+<h3 id="12-4-5-例-12-5-肝移植的病因特异性模型">12.4.5 例 12.5　肝移植的病因特异性模型</h3>
+<p>Collett 对 1761 例数据拟合了四个病因特异性 Cox 模型，协变量为年龄（线性）、性别、原发疾病。表 12.5 摘录：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">变量</th>
+  <th style="text-align:right">排斥</th>
+  <th style="text-align:right">血栓</th>
+  <th style="text-align:right">复发性疾病</th>
+  <th style="text-align:right">其他</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">年龄（每岁）</td>
+  <td style="text-align:right">0.97 (0.93, 1.00)</td>
+  <td style="text-align:right">0.98 (0.96, 1.00)</td>
+  <td style="text-align:right">0.98 (0.95, 1.01)</td>
+  <td style="text-align:right"><strong>1.03</strong> (1.01, 1.05)</td>
+</tr>
+<tr>
+  <td style="text-align:left">男性</td>
+  <td style="text-align:right">0.60 (0.26, 1.37)</td>
+  <td style="text-align:right">1.07 (0.61, 1.90)</td>
+  <td style="text-align:right">0.89 (0.44, 1.80)</td>
+  <td style="text-align:right">0.92 (0.59, 1.43)</td>
+</tr>
+<tr>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">0.68 (0.24, 1.91)</td>
+  <td style="text-align:right">1.80 (0.94, 3.46)</td>
+  <td style="text-align:right"><strong>0.34</strong> (0.12, 1.01)</td>
+  <td style="text-align:right">0.66 (0.38, 1.13)</td>
+</tr>
+<tr>
+  <td style="text-align:left">PSC</td>
+  <td style="text-align:right">1.14 (0.46, 2.84)</td>
+  <td style="text-align:right">1.61 (0.89, 2.92)</td>
+  <td style="text-align:right">1.76 (0.90, 3.44)</td>
+  <td style="text-align:right">1.34 (0.86, 2.08)</td>
+</tr>
+<tr>
+  <td style="text-align:left">ALD</td>
+  <td style="text-align:right">1.00</td>
+  <td style="text-align:right">1.00</td>
+  <td style="text-align:right">1.00</td>
+  <td style="text-align:right">1.00</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p>读法：</p>
+<ul>
+<li><strong>年龄</strong>：对排斥与血栓是<strong>保护</strong>（HR &lt; 1，但 CI 都贴着 1），对&quot;其他原因&quot;是<strong>危险</strong>（HR 1.03，CI 1.01–1.05，显著）。这个方向的分化很典型——老年患者的排斥风险低（免疫反应弱），但死于其他原因的风险高。</li>
+<li><strong>性别</strong>：四个病因的 CI 全部跨 1，没有证据。</li>
+<li><strong>PBC vs ALD</strong>：复发性疾病的 HR 0.34（CI 0.12–1.01，<strong>边界</strong>），血栓的 HR 1.80（CI 0.94–3.46，<strong>边界</strong>）。Collett 的措辞是&quot;PBC 患者复发性疾病的风险更低，且有<strong>提示</strong>（suggestion）PBC 患者血栓的发病率更高&quot;——注意他用的是&quot;提示&quot;，不是&quot;证明&quot;。</li>
+</ul>
+<blockquote>
+<p><strong>无法复现</strong>：全书 1761 例数据未公开，本讲只有表 12.1 的 20 例。对这 20 例拟合同样的模型，事件数只有 2/1/2/2，<strong>无法估计 4 个协变量</strong>。本讲的 R 脚本会运行并明确打印&quot;事件数不足，跳过&quot;。表 12.5 的数字直接引自原书，仅作讲解。</p>
+</blockquote>
+<h3 id="12-4-6-参数化累积发病率-为什么罕用">12.4.6 参数化累积发病率：为什么罕用</h3>
+<p>一个诱人的想法是：既然 $F_j(t)=\P(T&lt;t,C=j)$，为什么不直接假定 $F_j$ 有某种参数形式？</p>
+<p>Collett 用最简单的指数情形演示了后果。设病因 $j$ 的生存时间（条件于 $C=j$）服从均值 $\theta_j^{-1}$ 的指数分布：</p>
+<div class="formula">$$
+\P(T&lt;t\mid C=j)=1-e^{-\theta_jt},
+$$</div>
+<p>于是</p>
+<div class="formula">$$
+F_j(t)=\P(T&lt;t\mid C=j)\P(C=j)=\pi_j(1-e^{-\theta_jt}).
+$$</div>
+<p>当 $t\to\infty$ 时 $F_j\to\pi_j$，符合要求。密度是 $f_j(t)=\pi_j\theta_je^{-\theta_jt}$。代入 (12.2)：</p>
+<div class="formula">$$
+\lambda_j(t)=\frac{\pi_j\theta_je^{-\theta_jt}}{\prod_{k}\{1-\pi_k(1-e^{-\theta_kt})\}} .
+$$</div>
+<p><strong>这个&quot;病因特异性风险&quot;不是常数</strong>，尽管条件分布是指数的。原因在分母：$S(t)=\prod_k\{1-F_k(t)\}$ 随时间下降，把分子&quot;除&quot;上去了。</p>
+<p>后果是：对 $F_j$ 参数化，等于对 $h_j$ 施加了一个<strong>非常复杂、难以解释</strong>的参数约束。似然 (12.7) 需要数值优化，而且模型参数（$\pi_j,\theta_j$）与临床关心的效应（HR）没有直接对应。</p>
+<p>Collett 的结论很干脆：</p>
+<blockquote>
+<p>即使在各病因生存时间服从指数分布的情形下，相应的似然函数形式也很复杂，需要用数值方法求解……因此，<strong>累积发病率的参数模型在实践中很少使用</strong>。</p>
+</blockquote>
+<p><strong>正确的路线</strong>有两条：</p>
+<ol>
+<li>对 $h_j$ 参数化（Weibull、分段指数等），分别拟合，然后用 (12.5) 或数值积分算 $F_j$；</li>
+<li>用 Fine–Gray 直接对<strong>亚分布风险</strong>建模（12.5 节）——这是半参数的，且系数直接对应 $F_j$ 的效应。</li>
+</ol>
+<hr />
+<h2 id="12-5-对累积发病率建模-fine-gray">12.5 对累积发病率建模：Fine–Gray</h2>
+<h3 id="12-5-1-从-quot-谁还在风险集里-quot-说起">12.5.1 从&quot;谁还在风险集里&quot;说起</h3>
+<p>标准 Cox 的风险集是&quot;<strong>还活着、尚未发生任何事件</strong>的人&quot;。竞争风险下，一个人一旦死于其他原因，就退出了这个集合。</p>
+<p>但如果我们关心的是 $F_j(t)$——&quot;到 $t$ 为止因 $j$ 死亡的比例&quot;——那么一个已经死于血栓的人<strong>仍然&quot;占据&quot;着一个将来可能死于排斥的位置</strong>（只是这个位置已经不可能实现了）。Fine–Gray 的核心思想是：<strong>把这些人留在风险集里，但给他们越来越小的权重</strong>。</p>
+<h3 id="12-5-2-亚分布风险">12.5.2 亚分布风险</h3>
+<p>定义<strong>亚分布风险函数</strong>（subdistribution hazard function，简称 subhazard）：</p>
+<div class="formula">$$
+\lambda_j(t)=-\frac{\mathrm{d}}{\mathrm{d}t}\log\{1-F_j(t)\}
+=\frac{1}{1-F_j(t)}\frac{\mathrm{d}F_j(t)}{\mathrm{d}t}. \tag{12.10}
+$$</div>
+<p>这个定义与第 1 讲的 $h(t)=-\frac{\mathrm{d}}{\mathrm{d}t}\log S(t)$ 完全同构，只是把 $S$ 换成 $1-F_j$。</p>
+<p><strong>$1-F_j(t)$ 是什么</strong>？是&quot;到 $t$ 为止<strong>尚未</strong>死于原因 $j$ 的概率&quot;。它包括两部分人：</p>
+<ul>
+<li>还活着、尚未发生任何事件的人；</li>
+<li>已经死于<strong>其他</strong>原因的人。</li>
+</ul>
+<p>第二类人被<strong>算作&quot;仍在风险集里&quot;</strong>——这就是 Fine–Gray 与 Cox 的根本区别。</p>
+<p>把 (12.10) 写成极限形式：</p>
+<div class="formula">$$
+\lambda_j(t)=\lim_{\delta t\to0}\frac{\P(t\le T\le t+\delta t,\ C=j\mid T\ge t\ \text{或}\ \{T\le t,\ C\ne j\})}{\delta t}.
+$$</div>
+<p>条件里多了一句&quot;<strong>或已死于其他原因</strong>&quot;。这是全章最容易被忽略、也最容易被误解的一句话。</p>
+<blockquote>
+<p><strong>教学补充（一个常见的误读）</strong>：有人把亚分布风险解释成&quot;如果这个人没死于竞争事件，他死于 $j$ 的风险&quot;。<strong>这是错的</strong>。那种解释对应的是病因特异性风险（在反事实世界里移除竞争事件）。亚分布风险的定义<strong>不涉及反事实</strong>：它就是把已经死于其他原因的人<strong>形式上留在分母里</strong>。代价是这个风险函数<strong>没有直接的生物学解释</strong>——Collett 自己说&quot;亚分布风险函数难以解释&quot;。它的价值在于<strong>与 $F_j$ 一一对应</strong>：由 (12.10) 可解出</p>
+</blockquote>
+<div class="formula">$$F_j(t)=1-\exp\{-\Lambda_j(t)\},$$</div>
+<blockquote>
+<p>所以对 $\lambda_j$ 建模就是对 $F_j$ 建模。</p>
+</blockquote>
+<h3 id="12-5-3-fine-gray-模型">12.5.3 Fine–Gray 模型</h3>
+<p>对亚分布风险假定 Cox 形式：</p>
+<div class="formula">$$
+\lambda_{ij}(t)=\exp(\beta_j'x_i)\,\lambda_{0j}(t), \tag{12.11}
+$$</div>
+<p>其中 $\lambda_{0j}(t)$ 是基线亚分布风险。<strong>亚分布风险之间假定成比例</strong>——这是 Fine–Gray 的 PH 假定。</p>
+<p><strong>加权偏似然</strong>：</p>
+<div class="formula">$$
+\prod_{h=1}^{r_j}\frac{\exp(\beta_j'x_h)}{\sum_{l\in R(t_{(h)})}w_{hl}\exp(\beta_j'x_l)}, \tag{12.12}
+$$</div>
+<p>其中：</p>
+<ul>
+<li>乘积遍历<strong>死于原因 $j$</strong> 的 $r_j$ 个个体，$t_{(1)}&lt;\dots&lt;t_{(r_j)}$ 是他们的死亡时刻；</li>
+<li>$R(t_{(h)})$ 是&quot;<strong>扩展的</strong>风险集&quot;：所有在 $t_{(h)}$ 之前未发生事件的人（$t_l\ge t_{(h)}$）<strong>加上</strong>所有在 $t_{(h)}$ 之前已死于竞争原因的人（$t_l&lt;t_{(h)}$，$c_l\ne j$）；</li>
+<li>权重</li>
+</ul>
+<div class="formula">$$
+w_{hl}=\frac{\hat S_c(t_{(h)})}{\hat S_c(\min\{t_{(h)},t_l\})},
+$$</div>
+<p>$\hat S_c$ 是<strong>删失时间</strong>的 KM 估计。</p>
+<h3 id="12-5-4-权重-w_-hl-怎么读">12.5.4 权重 $w_{hl}$ 怎么读</h3>
+<p>先看 $\hat S_c$ 怎么算。Collett 的描述是：</p>
+<blockquote>
+<p>把数据集中<strong>所有类型的事件时间都视为删失时间</strong>，同样把<strong>所有删失时间都视为事件时间</strong>，再由所得数据计算 KM。</p>
+</blockquote>
+<p>这叫<strong>反向 KM</strong>（reverse Kaplan–Meier）。它估计的是&quot;<strong>仍然在观察中</strong>&quot;的概率——也就是删失分布的生存函数。第 11 讲的 R 脚本里已经用过这个技巧。</p>
+<p>现在看权重：</p>
+<p><strong>情形 A：$t_l\ge t_{(h)}$（此人在 $t_{(h)}$ 时仍活着）</strong>。此时 $\min\{t_{(h)},t_l\}=t_{(h)}$，分子分母相同，$w_{hl}=1$。这些人按原样进入风险集。</p>
+<p><strong>情形 B：$t_l&lt;t_{(h)}$ 且 $c_l\ne j$（此人在 $t_{(h)}$ 之前已死于竞争原因）</strong>。此时 $\min\{t_{(h)},t_l\}=t_l$，</p>
+<div class="formula">$$
+w_{hl}=\frac{\hat S_c(t_{(h)})}{\hat S_c(t_l)}&lt;1 .
+$$</div>
+<p>这个比值的意思是：<strong>&quot;活到 $t_{(h)}$ 仍在观察中&quot;的概率 / &quot;活到 $t_l$ 仍在观察中&quot;的概率</strong>。它衡量的是&quot;这个人在 $t_l$ 之后<strong>本应还能被观察到 $t_{(h)}$</strong> 的概率&quot;。</p>
+<p><strong>情形 C：$t_l&lt;t_{(h)}$ 且 $c_l=j$</strong>。不可能——$t_l$ 是原因 $j$ 的死亡时刻，而 $t_{(h)}$ 遍历的是同一组时刻，若 $t_l&lt;t_{(h)}$ 则此人已在更早的 $j$ 事件里出现过。</p>
+<p><strong>权重的两个性质</strong>：</p>
+<ol>
+<li><strong>随时间衰减</strong>。$t_{(h)}$ 越晚，$\hat S_c(t_{(h)})$ 越小，$w_{hl}$ 越小。所以&quot;早期死于竞争原因的人，对晚期结果的影响越来越小&quot;。这符合直觉——一个 1 年时死于血栓的人，对 10 年时的排斥风险不该有太大发言权。</li>
+<li><strong>$w_{hl}=1$ 当且仅当 $t_l\ge t_{(h)}$</strong>。所有仍活着的人权重都是 1，只有&quot;已死&quot;的人被降权。</li>
+</ol>
+<blockquote>
+<p><strong>为什么叫 IPCW</strong>：$w_{hl}$ 是<strong>逆概率删失加权</strong>（inverse probability of censoring weighting）的一种。$\hat S_c(t_{(h)})/\hat S_c(t_l)=\P(\text{观察到 }t_{(h)}\mid\text{观察到 }t_l)$ 的倒数形式，把&quot;因竞争事件而缺失&quot;的信息用概率重新加权回来。</p>
+</blockquote>
+<h3 id="12-5-5-手算-四例玩具数据">12.5.5 手算：四例玩具数据</h3>
+<p>用一个最小例子把权重算一遍。四个病人：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$i$</th>
+  <th style="text-align:right">$t_i$</th>
+  <th style="text-align:left">$c_i$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:left">1（关注的原因）</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:left">2（竞争原因）</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">30</td>
+  <td style="text-align:left">0（删失）</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">40</td>
+  <td style="text-align:left">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第一步：反向 KM</strong>。把&quot;删失&quot;（$c=0$）当事件、&quot;事件&quot;当删失：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">时间</th>
+  <th style="text-align:right">风险集</th>
+  <th style="text-align:right">删失数</th>
+  <th style="text-align:right">$\hat S_c$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">$1\times\frac{1}{2}=0.5$</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以 $\hat S_c(t)=1$（$t&lt;30$），$0.5$（$t\ge30$）。</p>
+<p><strong>第二步：展开成计数过程格式</strong>。关注原因是 1，事件时刻为 $t_{(1)}=10$、$t_{(2)}=40$。已死于竞争原因的病人 2 被&quot;延长&quot;到所有事件时刻之后，并在删失分布发生变化处切开：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$i$</th>
+  <th>区间</th>
+  <th style="text-align:center">事件指示</th>
+  <th style="text-align:right">权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td>(0, 10]</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>(0, 30]</td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>(30, 40]</td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:right">$\hat S_c(40)/\hat S_c(20)=0.5/1=0.5$</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td>(0, 30]</td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td>(0, 40]</td>
+  <td style="text-align:center">1</td>
+  <td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这个 0.5 就是&quot;衰减&quot;</strong>：病人 2 在 20 天死于竞争原因，但到 30 天时只剩一半人还在观察中，所以他对 40 天那个事件时刻的&quot;代表性&quot;只剩一半。</p>
+<p><strong>权重什么时候等于 1？</strong> 换一组数据，把删失挪到竞争事件<strong>之前</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$i$</th>
+  <th style="text-align:right">$t_i$</th>
+  <th style="text-align:left">$c_i$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:left">1</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:left">0（删失）</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">25</td>
+  <td style="text-align:left">2（竞争）</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">40</td>
+  <td style="text-align:left">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>反向 KM：$t=15$ 删失，风险集 3，$\hat S_c(15)=2/3$；此后不再有删失，所以 $\hat S_c(t)=2/3$ 对 $t\ge15$。病人 3 在 $t_{(2)}=40$ 的权重是</p>
+<div class="formula">$$
+w=\frac{\hat S_c(40)}{\hat S_c(25)}=\frac{2/3}{2/3}=1 .
+$$</div>
+<p><strong>关键区别</strong>：这里删失的&quot;下跳&quot;发生在竞争死亡<strong>之前</strong>，分子分母同时包含它，比值抵消。只有当删失下跳落在&quot;竞争死亡时刻&quot;与&quot;所考察的事件时刻&quot;<strong>之间</strong>时，权重才小于 1。</p>
+<p>再看第三组，把删失挪到竞争事件之后：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$i$</th>
+  <th style="text-align:right">$t_i$</th>
+  <th style="text-align:left">$c_i$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:left">1</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:left">2（竞争）</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">25</td>
+  <td style="text-align:left">0（删失）</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">40</td>
+  <td style="text-align:left">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>反向 KM：$t=25$ 删失，风险集 2，$\hat S_c(25)=1/2$。病人 2 在 $t_{(2)}=40$ 的权重</p>
+<div class="formula">$$
+w_{2}=\frac{\hat S_c(40)}{\hat S_c(15)}=\frac{1/2}{1}=0.5 ,
+$$</div>
+<p>与第一组相同。</p>
+<blockquote>
+<p><strong>复现说明</strong>：上面三组数据都用 <code>survival::finegray()</code> 实际跑过，输出的 <code>fgstart / fgstop / fgstatus / fgwt</code> 与手算一致。第一组病人 2 的两行确实是 <code>(0,30]</code> 权重 1 与 <code>(30,40]</code> 权重 0.5；第二组权重全为 1；第三组病人 2 为 <code>(0,25]</code> 权重 1 与 <code>(25,40]</code> 权重 0.5。<strong>权重不是&quot;只要死于竞争原因就降权&quot;，而是由删失分布下跳的位置决定</strong>。</p>
+</blockquote>
+<h3 id="12-5-6-基线累积亚分布风险与-f_j-的还原">12.5.6 基线累积亚分布风险与 $F_j$ 的还原</h3>
+<p>由 (12.10)，</p>
+<div class="formula">$$
+F_{ij}(t)=1-\exp\{-\Lambda_{ij}(t)\},\qquad
+\Lambda_{ij}(t)=\exp(\beta_j'x_i)\,\Lambda_{0j}(t).
+$$</div>
+<p>基线用<strong>加权</strong> Nelson–Aalen 估计：</p>
+<div class="formula">$$
+\hat\Lambda_{0j}(t)=\sum_{t_{(h)}\le t}\frac{d_h}{\sum_{l\in R(t_{(h)})}w_{hl}\exp(\hat\beta_j'x_l)} ,
+$$</div>
+<p>$d_h$ 是 $t_{(h)}$ 处的原因 $j$ 死亡数。注意分母是<strong>加权</strong>风险集之和——这是与普通 Nelson–Aalen 的唯一区别。</p>
+<p>于是</p>
+<div class="formula">$$
+F_{ij}(t)=1-\{1-F_{0j}(t)\}^{\exp(\beta_j'x_i)},\qquad F_{0j}(t)=1-\exp\{-\Lambda_{0j}(t)\}.
+$$</div>
+<p><strong>这个式子说明 Fine–Gray 直接对 $F_j$ 建模</strong>：基线 $F_{0j}$ 加上一个&quot;幂变换&quot;，形式与 Cox 的 $S_i=\{S_0\}^{\exp(\beta'x)}$ 完全平行。Collett 特意强调这一点：&quot;这强调指出，此处直接建模的量正是人们所直接关心的量。&quot;</p>
+<h3 id="12-5-7-例-12-6-肝移植的亚分布模型">12.5.7 例 12.6　肝移植的亚分布模型</h3>
+<p>表 12.6 是 Fine–Gray 的结果。与表 12.5（病因特异性）对照：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">变量</th>
+  <th style="text-align:right">排斥 CS / SD</th>
+  <th style="text-align:right">血栓 CS / SD</th>
+  <th style="text-align:right">复发 CS / SD</th>
+  <th style="text-align:right">其他 CS / SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">年龄</td>
+  <td style="text-align:right">0.97 / 0.97</td>
+  <td style="text-align:right">0.98 / 0.98</td>
+  <td style="text-align:right">0.98 / 0.98</td>
+  <td style="text-align:right">1.03 / 1.03</td>
+</tr>
+<tr>
+  <td style="text-align:left">男性</td>
+  <td style="text-align:right">0.60 / 0.60</td>
+  <td style="text-align:right">1.07 / 1.08</td>
+  <td style="text-align:right">0.89 / 0.89</td>
+  <td style="text-align:right">0.92 / 0.90</td>
+</tr>
+<tr>
+  <td style="text-align:left">PBC</td>
+  <td style="text-align:right">0.68 / 0.69</td>
+  <td style="text-align:right">1.80 / <strong>1.83</strong></td>
+  <td style="text-align:right">0.34 / 0.35</td>
+  <td style="text-align:right">0.66 / 0.67</td>
+</tr>
+<tr>
+  <td style="text-align:left">PSC</td>
+  <td style="text-align:right">1.14 / 1.10</td>
+  <td style="text-align:right">1.61 / 1.59</td>
+  <td style="text-align:right">1.76 / 1.68</td>
+  <td style="text-align:right">1.34 / 1.34</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p><strong>两组数字几乎一样</strong>。Collett 的解释是：&quot;这表明移植物衰竭的各竞争病因之间<strong>关联很小</strong>。&quot;</p>
+<p>这是一个重要的诊断性观察：<strong>当病因特异性 HR ≈ 亚分布 HR 时，说明竞争风险很弱</strong>（各病因近似独立，$S(u)$ 的&quot;抢人&quot;效应不明显）。反过来，<strong>当两者差距大时，竞争风险很强</strong>——下一节的小鼠数据就是。</p>
+<h3 id="12-5-8-例-12-7-小鼠数据-方向相反的经典案例">12.5.8 例 12.7　小鼠数据：方向相反的经典案例</h3>
+<p>数据：181 只 RFM 系雄性小鼠，5–6 周龄时接受 300 rad 辐射，一组标准环境（$n=99$）、一组无菌环境（$n=82$），随访至死亡并尸检确定死因。<strong>无删失</strong>。三种死因：胸腺淋巴瘤、网状细胞肉瘤、其他原因。</p>
+<p>事件数：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">死因</th>
+  <th style="text-align:right">标准环境</th>
+  <th style="text-align:right">无菌环境</th>
+  <th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">胸腺淋巴瘤</td>
+  <td style="text-align:right">22</td>
+  <td style="text-align:right">29</td>
+  <td style="text-align:right">51</td>
+</tr>
+<tr>
+  <td style="text-align:left">网状细胞肉瘤</td>
+  <td style="text-align:right">38</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">53</td>
+</tr>
+<tr>
+  <td style="text-align:left">其他原因</td>
+  <td style="text-align:right">39</td>
+  <td style="text-align:right">38</td>
+  <td style="text-align:right">77</td>
+</tr>
+<tr>
+  <td style="text-align:left"><strong>合计</strong></td>
+  <td style="text-align:right"><strong>99</strong></td>
+  <td style="text-align:right"><strong>82</strong></td>
+  <td style="text-align:right"><strong>181</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p><strong>表 12.8：病因特异性 Cox</strong></p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">死因</th>
+  <th style="text-align:right">HR（无菌 vs 标准）</th>
+  <th style="text-align:center">95% CI</th>
+  <th style="text-align:right">$P$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">胸腺淋巴瘤</td>
+  <td style="text-align:right">1.36</td>
+  <td style="text-align:center">(0.78, 2.38)</td>
+  <td style="text-align:right">0.28</td>
+</tr>
+<tr>
+  <td style="text-align:left">网状细胞肉瘤</td>
+  <td style="text-align:right">0.13</td>
+  <td style="text-align:center">(0.07, 0.26)</td>
+  <td style="text-align:right">&lt; 0.001</td>
+</tr>
+<tr>
+  <td style="text-align:left">其他原因</td>
+  <td style="text-align:right">0.31</td>
+  <td style="text-align:center">(0.17, 0.55)</td>
+  <td style="text-align:right">&lt; 0.001</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p><strong>表 12.9：Fine–Gray 亚分布模型</strong></p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">死因</th>
+  <th style="text-align:right">亚分布 HR（无菌 vs 标准）</th>
+  <th style="text-align:center">95% CI</th>
+  <th style="text-align:right">$P$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">胸腺淋巴瘤</td>
+  <td style="text-align:right">1.68</td>
+  <td style="text-align:center">(0.97, 2.92)</td>
+  <td style="text-align:right">0.066</td>
+</tr>
+<tr>
+  <td style="text-align:left">网状细胞肉瘤</td>
+  <td style="text-align:right">0.39</td>
+  <td style="text-align:center">(0.22, 0.70)</td>
+  <td style="text-align:right">0.002</td>
+</tr>
+<tr>
+  <td style="text-align:left">其他原因</td>
+  <td style="text-align:right"><strong>1.01</strong></td>
+  <td style="text-align:center">(0.64, 1.57)</td>
+  <td style="text-align:right"><strong>0.98</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p><strong>对比&quot;其他原因&quot;这一行</strong>：</p>
+<ul>
+<li>病因特异性：HR = 0.31，$P&lt;0.001$，<strong>无菌环境显著降低</strong>其他原因死亡的风险；</li>
+<li>亚分布：HR = 1.01，$P=0.98$，<strong>完全没有效应</strong>。</li>
+</ul>
+<p><strong>同一个数据、同一个变量、同一个病因，两个模型给出相反的结论。</strong> 这不是数值错误，而是两个模型在回答不同的问题。</p>
+<p><strong>怎么理解</strong>？Collett 的解释是关键：</p>
+<blockquote>
+<p>对于其他原因死亡，在事件相对较少的早期，标准环境的发病率高于无菌环境。在事件较多的晚期，两条发病率曲线靠得更近，而在 800 天之后，无菌环境的发病率<strong>更高</strong>。</p>
+</blockquote>
+<p>也就是说：</p>
+<ul>
+<li><strong>早期</strong>（事件少）：无菌环境的其他原因死亡<strong>少</strong>——这就是病因特异性 HR 0.31 反映的&quot;瞬时风险低&quot;；</li>
+<li><strong>晚期</strong>（事件多）：无菌环境的其他原因死亡<strong>多</strong>——累积起来把总比例拉平了；</li>
+<li>结果：<strong>累积发病率</strong>在两组几乎相同（1.01），但<strong>瞬时风险</strong>在早期差很多（0.31）。</li>
+</ul>
+<p><strong>这不是矛盾，是&quot;率&quot;与&quot;比例&quot;的区别</strong>。一个简单的类比：A 城每天下雨的概率是 B 城的 1/3，但 A 城下了 300 天、B 城只下了 100 天——因为 A 城的&quot;雨季&quot;更长。累积量可以相同，瞬时率可以差很多。</p>
+<h3 id="12-5-9-什么时候用哪个">12.5.9 什么时候用哪个</h3>
+<p>这张表是全章的实践总结：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>用哪个模型</th>
+  <th>系数解释</th>
+  <th>风险集</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协变量如何影响<strong>发病机制</strong>（瞬时风险）</td>
+  <td>病因特异性 Cox / Weibull</td>
+  <td>在&quot;其他病因被移除&quot;的反事实下，原因 $j$ 的风险比</td>
+  <td>只含仍存活者</td>
+</tr>
+<tr>
+  <td>协变量如何影响<strong>最终结局</strong>（绝对风险）</td>
+  <td>Fine–Gray</td>
+  <td>亚分布风险比；方向与 $F_j$ 的效应一致</td>
+  <td>含已死于竞争原因者（加权）</td>
+</tr>
+<tr>
+  <td>只想描述&quot;到 $t$ 为止有多少人死于 $j$&quot;</td>
+  <td>Aalen–Johansen</td>
+  <td>无需模型</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>比较两组 $F_j$ 是否相同</td>
+  <td>Gray 检验</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一个经验法则</strong>：</p>
+<ul>
+<li>如果竞争风险<strong>弱</strong>（各病因近似独立、$\pi_j$ 接近 1），两个模型给出的 HR 接近，用哪个都行——Collett 的肝移植数据就是这种情形；</li>
+<li>如果竞争风险<strong>强</strong>（某个病因的 $\pi_j$ 明显小于 1），两者会分道扬镳，<strong>必须</strong>根据问题选模型；</li>
+<li>报告时<strong>两个都给</strong>是最稳妥的做法：病因特异性 HR 说明机制，亚分布 HR 说明结局。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充（为什么不能&quot;两个都显著才算数&quot;）</strong>：这两个模型的原假设不同（$h_j$ 无效应 vs $F_j$ 无效应），所以&quot;两个都显著&quot;不是金标准。正确的做法是<strong>先确定问题</strong>：如果临床决策关心&quot;五年内有多少人会因排斥失去移植物&quot;，就该看 Fine–Gray；如果关心&quot;某种免疫抑制机制是否降低排斥的瞬时风险&quot;，就该看病因特异性模型。</p>
+<h3 id="12-5-10-一张图看清两条路线">12.5.10 一张图看清两条路线</h3>
+</blockquote>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">教程图 12.2　小鼠数据：累积发病率曲线与两种风险比</p>
+    <p class="viz-sub">上图是三种死因的累积发病率，实线为标准环境、虚线为无菌环境。下图把病因特异性 HR（蓝）与亚分布 HR（橙）画在同一张森林图上。选“其他原因”，看两条区间一个远离 1、一个跨过 1。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="mice-cause">死因</label>
+        <select id="mice-cause">
+          <option value="0" selected>三种一起看</option>
+          <option value="1">胸腺淋巴瘤</option>
+          <option value="2">网状细胞肉瘤</option>
+          <option value="3">其他原因</option>
+        </select>
+      </div>
+      <div class="ctl" style="min-width:280px">
+        <label for="mice-t">时间 t（天）</label>
+        <input type="range" id="mice-t" min="0" max="1019" step="1" value="800">
+        <output id="mice-t-val">800 天</output>
+      </div>
+    </div>
+    <div id="mice-chart"></div>
+    <div class="viz-readout" id="mice-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("mice-chart");
+    if (!host) return;
+    var D = window.SurvData && window.SurvData.ch12;
+    if (!D) return;
+    var sel = document.getElementById("mice-cause");
+    var slider = document.getElementById("mice-t");
+    var sliderOut = document.getElementById("mice-t-val");
+    var readout = document.getElementById("mice-readout");
+
+    var CAUSE = ["胸腺淋巴瘤", "网状细胞肉瘤", "其他原因"];
+    var COLS = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
+    var taus = D.miceTaus;
+
+    function cifCurve(std, j) {
+      var arr = std ? D.miceCifStd[j] : D.miceCifGerm[j];
+      var pts = [[0, 0]];
+      for (var i = 0; i < taus.length; i++) pts.push([taus[i], arr[i]]);
+      return pts;
+    }
+    function valueAt(pts, t) {
+      var v = 0;
+      for (var i = 0; i < pts.length; i++) if (pts[i][0] <= t) v = pts[i][1];
+      return v;
+    }
+
+    function draw() {
+      host.innerHTML = "";
+      var pick = +sel.value;
+      var t = +slider.value;
+      sliderOut.textContent = t + " 天";
+
+      /* ---------- 上：CIF 曲线（整幅宽） ---------- */
+      var top = document.createElement("div");
+      host.appendChild(top);
+      var c = new Surv.Chart(top, {
+        height: 330, xLabel: "生存时间（天）", yLabel: "累积发病率",
+        yDomain: [0, 0.56], xDomain: [0, 1020], xTicks: 7, yTicks: 5,
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      c.setScales([0, 1020], [0, 0.56]).axes();
+
+      var shows = pick === 0 ? [0, 1, 2] : [pick - 1];
+      shows.forEach(function (j) {
+        var col = pick === 0 ? COLS[j] : "var(--series-1)";
+        c.step(cifCurve(true, j), { color: col, width: 2.3 });
+        c.step(cifCurve(false, j), { color: col, width: 2.3, dash: "6 4" });
+      });
+      c.vline(t, { color: "var(--ink-3)", dash: "3 3" });
+
+      // 图例放到图下方的 HTML 里，避免与曲线重叠
+      var lgTop = document.createElement("div");
+      lgTop.className = "viz-legend";
+      lgTop.style.marginTop = "2px";
+      var items = [];
+      if (pick === 0) {
+        [0, 1, 2].forEach(function (j) {
+          items.push('<span class="item"><span class="swatch" style="background:' + COLS[j] + '"></span>' + CAUSE[j] + '</span>');
+        });
+      } else {
+        items.push('<span class="item"><span class="swatch" style="background:var(--series-1)"></span>' + CAUSE[pick - 1] + '</span>');
+      }
+      items.push('<span class="item"><span class="swatch" style="background:var(--ink-3)"></span>实线 = 标准环境</span>');
+      items.push('<span class="item"><span class="swatch dash" style="color:var(--ink-3)"></span>虚线 = 无菌环境</span>');
+      lgTop.innerHTML = items.join("");
+      host.appendChild(lgTop);
+
+      /* ---------- 下：森林图（整幅宽，分类 y 轴） ---------- */
+      var bot = document.createElement("div");
+      bot.style.marginTop = "16px";
+      host.appendChild(bot);
+      var rows = pick === 0 ? [0, 1, 2] : [pick - 1];
+      var lo = Math.log(0.05), hi = Math.log(4.2);
+      var c2 = new Surv.Chart(bot, {
+        height: 60 + rows.length * 62, xLabel: "风险比（对数刻度，横线为 95% CI）",
+        yDomain: [0, rows.length], xDomain: [lo, hi], xTicks: 7,
+        xFormat: function (v) { var e = Math.exp(v); return e < 1 ? e.toFixed(2) : e.toFixed(1); },
+        yFormat: function () { return ""; }
+      });
+      c2.setScales([lo, hi], [0, rows.length]);
+      c2.m.left = 128;
+      c2.setScales([lo, hi], [0, rows.length]);
+      c2.axes();
+      c2.vline(0, { color: "var(--line-strong)", dash: "4 4" });
+
+      rows.forEach(function (j, row) {
+        var cs = D.cs[j], fg = D.fg[j];
+        var yc = rows.length - row - 0.5;
+        var yy1 = yc + 0.14, yy2 = yc - 0.14;
+
+        // 行标签
+        var tx = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        tx.setAttribute("x", 118);
+        tx.setAttribute("y", c2.y(yc) + 4);
+        tx.setAttribute("text-anchor", "end");
+        tx.setAttribute("fill", "var(--ink-2)");
+        tx.setAttribute("font-size", "12");
+        tx.textContent = CAUSE[j];
+        c2.svg.appendChild(tx);
+
+        function bar(est, l, h, yy, col) {
+          c2.line([[Math.log(l), yy], [Math.log(h), yy]], { color: col, width: 2 });
+          c2.line([[Math.log(l), yy - 0.05], [Math.log(l), yy + 0.05]], { color: col, width: 2 });
+          c2.line([[Math.log(h), yy - 0.05], [Math.log(h), yy + 0.05]], { color: col, width: 2 });
+          c2.dots([[Math.log(est), yy]], { color: col, r: 4.2 });
+          c2.label(Math.log(h), yy, est.toFixed(2), { dx: 8, dy: 4, color: "var(--ink-2)" });
+        }
+        bar(cs.hr[0], cs.lo[0], cs.hi[0], yy1, "var(--series-1)");
+        bar(fg.hr[0], fg.lo[0], fg.hi[0], yy2, "var(--series-2)");
+      });
+
+      // 图例：放在森林图上方一行
+      var lg = document.createElement("div");
+      lg.className = "viz-legend";
+      lg.style.marginTop = "4px";
+      lg.innerHTML = '<span class="item"><span class="swatch" style="background:var(--series-1)"></span>病因特异性 HR（其他病因视为删失）</span>' +
+        '<span class="item"><span class="swatch" style="background:var(--series-2)"></span>亚分布 HR（Fine–Gray）</span>';
+      bot.appendChild(lg);
+
+      /* ---------- 读数 ---------- */
+      var parts = [];
+      if (pick) {
+        var j = pick - 1;
+        var s = valueAt(cifCurve(true, j), t), g = valueAt(cifCurve(false, j), t);
+        parts.push('<div>t = <b>' + t + '</b> 天，' + CAUSE[j] + '：标准 <b>' + s.toFixed(3) +
+          '</b>，无菌 <b>' + g.toFixed(3) + '</b>，差 ' + (g - s).toFixed(3) + '。</div>');
+        var cs = D.cs[j], fg = D.fg[j];
+        parts.push('<div>病因特异性 HR <b>' + cs.hr[0].toFixed(2) + '</b>（' +
+          cs.lo[0].toFixed(2) + '–' + cs.hi[0].toFixed(2) + '）；亚分布 HR <b>' +
+          fg.hr[0].toFixed(2) + '</b>（' + fg.lo[0].toFixed(2) + '–' + fg.hi[0].toFixed(2) + '）。</div>');
+        if (j === 2) {
+          parts.push('<div>同一病因、同一数据：一个说“显著降低”，一个说“没有效应”。</div>');
+        }
+      } else {
+        var vals = [0, 1, 2].map(function (j) {
+          return CAUSE[j] + ' ' + valueAt(cifCurve(true, j), t).toFixed(3) + ' / ' +
+            valueAt(cifCurve(false, j), t).toFixed(3);
+        });
+        parts.push('<div>t = <b>' + t + '</b> 天（标准 / 无菌）：' + vals.join('；') + '。</div>');
+      }
+      readout.innerHTML = parts.join("");
+    }
+
+    sel.addEventListener("change", draw);
+    slider.addEventListener("input", draw);
+    draw();
+    host.closest("[data-viz]").__redraw = draw;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<hr />
+<h2 id="12-6-模型检验">12.6 模型检验</h2>
+<h3 id="12-6-1-哪些工具可以直接搬过来">12.6.1 哪些工具可以直接搬过来</h3>
+<p>第 4 讲（Cox 模型检验）与第 7 讲（参数模型检验）的大部分诊断工具，可以<strong>直接</strong>用在竞争风险的病因特异性模型上——因为那些模型本身就是对一份&quot;普通&quot;生存数据（其他病因已删失）拟合的 Cox 或 Weibull。</p>
+<p>具体可用的：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>检验目标</th>
+  <th>工具</th>
+  <th>用在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>协变量的函数形式</td>
+  <td>鞅残差图</td>
+  <td>病因特异性模型、Fine–Gray</td>
+</tr>
+<tr>
+  <td>比例风险</td>
+  <td>缩放 Schoenfeld 残差图、<code>cox.zph</code></td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>时变效应</td>
+  <td>加入 $x\log t$ 或 $x\cdot g(t)$</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>参数模型的拟合优度</td>
+  <td>观测 vs 模型预测的生存/CIF 比较（第 7 讲 7.3 节）</td>
+  <td>参数化的 $F_j$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>对 Fine–Gray 也适用</strong>——这是 <code>survival::finegray()</code> 路线相对于 <code>cmprsk::crr()</code> 的一大优势：前者产出的是一份标准的计数过程数据，<code>coxph</code> 的全部诊断工具都能用。</p>
+<h3 id="12-6-2-例-12-7-续-亚分布风险的-ph-检验">12.6.2 例 12.7（续）：亚分布风险的 PH 检验</h3>
+<p>Collett 对小鼠数据的三个 Fine–Gray 模型逐一检验。<strong>&quot;其他原因&quot;这一病因</strong>的检验结果最有戏剧性。</p>
+<p><strong>第一步：缩放 Schoenfeld 残差图（图 12.4）</strong>。横轴是生存时间（对数刻度），纵轴是标准化后的残差，加一条平滑曲线。如果 PH 成立，平滑曲线应该<strong>水平</strong>。图 12.4 里这条线明显向上倾斜——早期残差在 $-1.8$ 附近、晚期到 $+2.3$，<strong>强烈提示环境效应随时间变化</strong>。</p>
+<p><strong>第二步：加入时变项 $x\log t$</strong>。模型变成</p>
+<div class="formula">$$
+\lambda_{ij}(t)=\exp\{\beta_j x_i+\beta_{j1}x_i\log t\}\,\lambda_{0j}(t). \tag{12.13 后}
+$$</div>
+<p>对三个病因分别做似然比检验：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">死因</th>
+  <th style="text-align:right">$-2\log\hat L$ 的变化</th>
+  <th style="text-align:right">自由度</th>
+  <th style="text-align:right">$P$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">胸腺淋巴瘤</td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.16</td>
+</tr>
+<tr>
+  <td style="text-align:left">网状细胞肉瘤</td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.016</td>
+</tr>
+<tr>
+  <td style="text-align:left">其他原因</td>
+  <td style="text-align:right">—</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">&lt; 0.001</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p>（原书只报了 $P$ 值，没有印出具体的似然比统计量。上表如实照录。）</p>
+<p><strong>结论</strong>：胸腺淋巴瘤的亚分布 PH 假定<strong>可以接受</strong>；网状细胞肉瘤<strong>有问题</strong>；其他原因<strong>严重违反</strong>。</p>
+<p><strong>第三步：把时变 HR 画出来（图 12.5）</strong>。对&quot;其他原因&quot;，时变亚分布 HR 是</p>
+<div class="formula">$$
+\exp\{\beta_3+\beta_{31}\log t\},
+$$</div>
+<p>随 $\log t$ 变化。Collett 的描述是：</p>
+<blockquote>
+<p>生存时间小于 240 天时，风险比显著小于 1.0；生存时间大于 650 天时，显著大于 1.0。</p>
+</blockquote>
+<p>也就是说：<strong>无菌环境在早期保护、在晚期有害</strong>。图 12.5 的形状是一条从左下到右上的曲线，两条虚线是 95% 置信带，在 $\log t\approx5.5$ 附近跨过 1。</p>
+<p><strong>这解释了表 12.9 的 1.01</strong>：整个随访期平均下来，早期保护与晚期有害<strong>正好抵消</strong>。一个&quot;没有效应&quot;的估计，掩盖了两个方向相反的强效应。</p>
+<h3 id="12-6-3-本讲的复现-时变-fine-gray">12.6.3 本讲的复现：时变 Fine–Gray</h3>
+<p>Collett 没有给出 $\beta_3,\beta_{31}$ 的具体数值。本讲用 R 重新拟合了 (12.13 后) 的时变模型，得到：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">死因</th>
+  <th style="text-align:right">$\hat\beta_{j0}$</th>
+  <th style="text-align:right">$\hat\beta_{j1}$</th>
+  <th style="text-align:right">HR = 1 的时点</th>
+  <th style="text-align:right">LR 检验 $P$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">胸腺淋巴瘤</td>
+  <td style="text-align:right">−5.397</td>
+  <td style="text-align:right">1.045</td>
+  <td style="text-align:right">175 天</td>
+  <td style="text-align:right">0.16</td>
+</tr>
+<tr>
+  <td style="text-align:left">网状细胞肉瘤</td>
+  <td style="text-align:right">−35.217</td>
+  <td style="text-align:right">5.290</td>
+  <td style="text-align:right">778 天</td>
+  <td style="text-align:right">0.016</td>
+</tr>
+<tr>
+  <td style="text-align:left">其他原因</td>
+  <td style="text-align:right">−17.487</td>
+  <td style="text-align:right">2.779</td>
+  <td style="text-align:right"><strong>540 天</strong></td>
+  <td style="text-align:right"><strong>&lt; 0.001</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p>三个 $P$ 值与书中完全一致（0.16 / 0.016 / &lt;0.001），这验证了模型的设定。</p>
+<p><strong>&quot;其他原因&quot;的时变 HR</strong>（<strong>稳健（sandwich）方差</strong>，理由见下）：</p>
+<div class="table-wrap">
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:left">$t$（天）</th>
+  <th style="text-align:right">100</th>
+  <th style="text-align:right">150</th>
+  <th style="text-align:right">200</th>
+  <th style="text-align:right">232</th>
+  <th style="text-align:right">240</th>
+  <th style="text-align:right">300</th>
+  <th style="text-align:right">410</th>
+  <th style="text-align:right">540</th>
+  <th style="text-align:right">642</th>
+  <th style="text-align:right">650</th>
+  <th style="text-align:right">700</th>
+  <th style="text-align:right">800</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left">HR</td>
+  <td style="text-align:right">0.009</td>
+  <td style="text-align:right">0.028</td>
+  <td style="text-align:right">0.063</td>
+  <td style="text-align:right">0.095</td>
+  <td style="text-align:right">0.105</td>
+  <td style="text-align:right">0.195</td>
+  <td style="text-align:right">0.464</td>
+  <td style="text-align:right">1.00</td>
+  <td style="text-align:right">1.61</td>
+  <td style="text-align:right">1.67</td>
+  <td style="text-align:right">2.05</td>
+  <td style="text-align:right">2.98</td>
+</tr>
+<tr>
+  <td style="text-align:left">95% CI 下限</td>
+  <td style="text-align:right">0.000</td>
+  <td style="text-align:right">0.001</td>
+  <td style="text-align:right">0.004</td>
+  <td style="text-align:right">0.009</td>
+  <td style="text-align:right">0.011</td>
+  <td style="text-align:right">0.033</td>
+  <td style="text-align:right">0.150</td>
+  <td style="text-align:right">0.533</td>
+  <td style="text-align:right">0.999</td>
+  <td style="text-align:right">1.034</td>
+  <td style="text-align:right">1.232</td>
+  <td style="text-align:right">1.515</td>
+</tr>
+<tr>
+  <td style="text-align:left">95% CI 上限</td>
+  <td style="text-align:right">0.621</td>
+  <td style="text-align:right">0.779</td>
+  <td style="text-align:right">0.917</td>
+  <td style="text-align:right">0.999</td>
+  <td style="text-align:right">1.019</td>
+  <td style="text-align:right">1.166</td>
+  <td style="text-align:right">1.437</td>
+  <td style="text-align:right">1.871</td>
+  <td style="text-align:right">2.608</td>
+  <td style="text-align:right">2.699</td>
+  <td style="text-align:right">3.420</td>
+  <td style="text-align:right">5.842</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<p><strong>与书中的定性结论对照</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>结论</th>
+  <th>书中</th>
+  <th>本讲复现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>HR 显著 &lt; 1 的时点</td>
+  <td>$t&lt;240$ 天</td>
+  <td>$t&lt;232$ 天</td>
+</tr>
+<tr>
+  <td>HR 显著 &gt; 1 的时点</td>
+  <td>$t&gt;650$ 天</td>
+  <td>$t&gt;642$ 天</td>
+</tr>
+<tr>
+  <td>HR = 1 的时点</td>
+  <td>未报</td>
+  <td>540 天</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两个可对照的边界都对上了</strong>（232 vs 240、642 vs 650，差都在 1.5% 以内；540 天书中未报，无法对照）。这不是巧合——它反过来提示：<strong>Collett 用的很可能也是稳健方差</strong>。</p>
+<p><strong>为什么必须是稳健方差</strong>。Fine–Gray 的偏似然 (12.12) 用了 IPCW 权重，这些权重本身是<strong>估计出来的</strong>（来自反向 KM），所以普通 Cox 的模型型方差（observed information）会<strong>低估</strong>不确定性。必须用<strong>三明治（sandwich）方差</strong>——即 <code>coxph(..., robust=TRUE)</code> 或 <code>cmprsk::crr</code> 的默认行为。</p>
+<p>本讲做了一个对照：用模型型方差（<code>robust=FALSE</code>）时，边界变成 $t&lt;410$ 与 $t&gt;660$；用稳健方差时变成 $t&lt;232$ 与 $t&gt;642$。后者与书中吻合。<strong>这也解释了一个常见的坑</strong>：用 <code>coxph</code> 拟合 Fine–Gray 数据却忘了 <code>robust=TRUE</code>，方差估计就是错的——本例中它在早期<strong>偏窄</strong>（$t=240$ 处 se 0.74 vs 1.16）、晚期反而略宽（$t=650$ 处 0.28 vs 0.24），<strong>没有一致的方向</strong>，因此不能靠“保守一点”蒙混过去。</p>
+<blockquote>
+<p><strong>诚实声明</strong>：书中没有印出 $\hat\beta$ 与 $\mathrm{se}$，所以无法逐位核对。本讲能对上的是三个时点边界，且对上的前提是选对方差类型。这属于&quot;结论与关键数值一致、细节无法逐项验证&quot;。</p>
+</blockquote>
+<h3 id="12-6-4-检验亚分布-ph-的两条可视化路径">12.6.4 检验亚分布 PH 的两条可视化路径</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">教程图 12.3　亚分布 PH 的两种诊断：残差图与时变 HR</p>
+    <p class="viz-sub">上：缩放 Schoenfeld 残差对生存时间（图 12.4 的复刻），橙线是平滑趋势。下：加入 $x\log t$ 后的时变亚分布 HR 与 95% 置信带（图 12.5 的复刻，稳健方差）。切换死因，看哪一条"该平不平"、哪一条置信带跨过 1。纵轴为对数刻度，早期置信带下界低于图底，已截断。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="diag-cause">死因</label>
+        <select id="diag-cause">
+          <option value="1" selected>胸腺淋巴瘤（P = 0.16）</option>
+          <option value="2">网状细胞肉瘤（P = 0.016）</option>
+          <option value="3">其他原因（P &lt; 0.001）</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="diag-var">方差</label>
+        <select id="diag-var">
+          <option value="robust" selected>稳健（sandwich）</option>
+          <option value="model">模型型（observed information）</option>
+        </select>
+      </div>
+    </div>
+    <div id="diag-chart"></div>
+    <div class="viz-readout" id="diag-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("diag-chart");
+    if (!host) return;
+    var D = window.SurvData && window.SurvData.ch12;
+    if (!D) return;
+    var selC = document.getElementById("diag-cause");
+    var selV = document.getElementById("diag-var");
+    var readout = document.getElementById("diag-readout");
+
+    var NAME = ["胸腺淋巴瘤", "网状细胞肉瘤", "其他原因"];
+    var PVAL = ["0.16", "0.016", "< 0.001"];
+
+    /* 局部线性平滑（lowess 的简化版）：对每个点用最近的 k 个点做三次权加权线性拟合 */
+    function smooth(x, y, frac) {
+      var n = x.length, out = new Array(n);
+      var k = Math.max(4, Math.round(n * frac));
+      for (var i = 0; i < n; i++) {
+        var d = [];
+        for (var j = 0; j < n; j++) d.push([Math.abs(x[j] - x[i]), j]);
+        d.sort(function (a, b) { return a[0] - b[0]; });
+        var h = Math.max(1e-9, d[k - 1][0]);
+        var sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+        for (var q = 0; q < k; q++) {
+          var jj = d[q][1];
+          var u = Math.min(1, Math.abs(x[jj] - x[i]) / h);
+          var w = Math.pow(1 - u * u * u, 3);
+          sw += w; sx += w * x[jj]; sy += w * y[jj];
+          sxx += w * x[jj] * x[jj]; sxy += w * x[jj] * y[jj];
+        }
+        var den = sw * sxx - sx * sx;
+        if (Math.abs(den) < 1e-12) { out[i] = sy / sw; continue; }
+        var b = (sw * sxy - sx * sy) / den;
+        var a = (sy - b * sx) / sw;
+        out[i] = a + b * x[i];
+      }
+      return out;
+    }
+
+    function draw() {
+      host.innerHTML = "";
+      var j = +selC.value;
+      var useRobust = selV.value === "robust";
+
+      var wrap = document.createElement("div");
+      wrap.style.display = "grid";
+      wrap.style.gridTemplateColumns = "1fr";
+      wrap.style.gap = "8px";
+      host.appendChild(wrap);
+
+      /* ---------- 上：Schoenfeld ---------- */
+      var left = document.createElement("div");
+      wrap.appendChild(left);
+      var sch = D.schoen[j - 1];
+      var lx = sch.t.map(Math.log);
+      var c1 = new Surv.Chart(left, {
+        height: 230, xLabel: "log(生存时间)", yLabel: "缩放 Schoenfeld 残差",
+        yDomain: [-3.2, 3.2], xDomain: [Math.log(35), Math.log(1030)], xTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      c1.setScales([Math.log(35), Math.log(1030)], [-3.2, 3.2]).axes();
+      c1.hline(0, { color: "var(--line-strong)", dash: "3 3" });
+      c1.dots(lx.map(function (v, i) { return [v, sch.z[i]]; }),
+              { color: "var(--series-1)", r: 2.6, ring: false });
+      var fit = smooth(lx, sch.z, 0.6);
+      var ord = lx.map(function (v, i) { return [v, fit[i]]; })
+                  .sort(function (a, b) { return a[0] - b[0]; });
+      c1.line(ord, { color: "var(--series-2)", width: 2.6 });
+
+      /* ---------- 下：时变 HR（对数纵轴） ---------- */
+      var right = document.createElement("div");
+      wrap.appendChild(right);
+      var tv = (useRobust ? D.tvRobust : D.tv)[j - 1];
+      var yLo = Math.log(2e-4), yHi = Math.log(12);
+      var c2 = new Surv.Chart(right, {
+        height: 240, xLabel: "log(生存时间)", yLabel: "亚分布风险比（对数刻度）",
+        yDomain: [yLo, yHi], xDomain: [Math.log(35), Math.log(1030)], xTicks: 5,
+        yTickValues: [Math.log(1e-3), Math.log(1e-2), Math.log(1e-1), Math.log(1), Math.log(10)],
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) {
+          var e = Math.exp(v);
+          if (e < 0.01) return e.toFixed(3);
+          return e < 1 ? e.toFixed(2) : e.toFixed(0);
+        }
+      });
+      c2.setScales([Math.log(35), Math.log(1030)], [yLo, yHi]).axes();
+      c2.hline(0, { color: "var(--line-strong)", dash: "3 3", label: "HR = 1" });
+      c2.label(Math.log(38), yHi - 0.35, NAME[j - 1], { color: "var(--ink-2)" });
+
+      var mid = [], up = [], lo = [];
+      for (var s0 = Math.log(35); s0 <= Math.log(1030); s0 += 0.005) {
+        var lhr = tv.b0 + tv.b1 * s0;
+        var se = Math.sqrt(tv.V11 + s0 * s0 * tv.V22 + 2 * s0 * tv.V12);
+        mid.push([s0, Math.max(yLo, Math.min(yHi, lhr))]);
+        up.push([s0, Math.max(yLo, Math.min(yHi, lhr + 1.96 * se))]);
+        lo.push([s0, Math.max(yLo, Math.min(yHi, lhr - 1.96 * se))]);
+      }
+      c2.band(up, lo, { color: "var(--series-1)", opacity: 0.16 });
+      c2.line(up, { color: "var(--series-1)", width: 1.2, dash: "4 3" });
+      c2.line(lo, { color: "var(--series-1)", width: 1.2, dash: "4 3" });
+      c2.line(mid, { color: "var(--series-2)", width: 2.6 });
+
+      var cross = Math.exp(-tv.b0 / tv.b1);
+      if (cross > 35 && cross < 1030) {
+        c2.vline(Math.log(cross), { color: "var(--ink-3)", dash: "3 3" });
+        c2.label(Math.log(cross), yHi - 0.35, cross.toFixed(0) + " 天", { dx: 5, color: "var(--ink-2)" });
+      }
+
+      /* ---------- 图例 ---------- */
+      var lg = document.createElement("div");
+      lg.className = "viz-legend";
+      lg.style.marginTop = "10px";
+      lg.innerHTML =
+        '<span class="item"><span class="swatch dot" style="background:var(--series-1)"></span>缩放残差</span>' +
+        '<span class="item"><span class="swatch" style="background:var(--series-2)"></span>平滑趋势 / 时变 HR</span>' +
+        '<span class="item"><span class="swatch dash" style="color:var(--series-1)"></span>95% 置信带</span>';
+      host.appendChild(lg);
+
+      /* ---------- 读数 ---------- */
+      var parts = [];
+      parts.push('<div>' + NAME[j - 1] + '：亚分布 PH 的似然比检验 P ' +
+        (PVAL[j - 1].indexOf('<') === 0 ? '' : '= ') + PVAL[j - 1] + '。' +
+        (j === 1 ? '残差趋势接近水平，PH 假定可接受。' :
+         j === 2 ? '残差有明显趋势，PH 假定有问题。' :
+                   '残差强烈倾斜，PH 假定严重违反。') + '</div>');
+      parts.push('<div>时变 HR 在 <b>' + cross.toFixed(0) + '</b> 天等于 1；' +
+        (cross > 400 ? '早期保护、后期有害。' : '早期有害、后期保护。') +
+        ' 方差：' + (useRobust ? '稳健' : '模型型') + '。</div>');
+      if (j === 3) {
+        parts.push('<div>换成“模型型”方差，置信带会在早期明显变窄——t = 240 处从“不显著”变成“显著”。</div>');
+      }
+      readout.innerHTML = parts.join("");
+    }
+
+    selC.addEventListener("change", draw);
+    selV.addEventListener("change", draw);
+    draw();
+    host.closest("[data-viz]").__redraw = draw;
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>看图要点</strong>：上图的平滑线如果从左到右有明显斜率，就是 PH 违反的信号；下图是它的&quot;翻译&quot;——把斜率转成随 $t$ 变化的 HR。两张图讲的是同一件事，只是上图是<strong>诊断</strong>、下图是<strong>效应展示</strong>。</p>
+</blockquote>
+<h3 id="12-6-5-一个附带的观察-四个异常短的死亡时间">12.6.5 一个附带的观察：四个异常短的死亡时间</h3>
+<p>Collett 提到：标准环境组有<strong>四个异常短</strong>的&quot;其他原因&quot;死亡时间。查数据：40、42、51、62 天——确实远低于该组其他&quot;其他原因&quot;死亡的中位数。</p>
+<p>他的判断是：&quot;这些观测对结果<strong>影响很小</strong>。&quot;这句话值得注意：它不是说&quot;可以删掉&quot;，而是说&quot;已经检查过，删不删都一样&quot;。<strong>影响分析（influence analysis）</strong>是模型检验的标准步骤，第 4 讲讲过删除残差与 DFBETA；在竞争风险里，对每个病因分别做即可。</p>
+<hr />
+<h2 id="12-7-延伸阅读-原书-12-7-节">12.7 延伸阅读（原书 12.7 节）</h2>
+<p>Collett 列的文献可以分成五组：</p>
+<p><strong>教科书与综述</strong></p>
+<ul>
+<li>David &amp; Moeschberger (1978)：最早的竞争风险专著，含 17 世纪以来的历史综述；</li>
+<li>Moeschberger &amp; Klein (1995)：较新的综述；</li>
+<li>Pintilie (2006)、Crowder (2012)、Beyersmann, Allignol &amp; Schumacher (2012)：三本带 R 代码的书；</li>
+<li>Crowder (2001)：更数学化的处理；</li>
+<li>Kalbfleisch &amp; Prentice (2002)、Lawless (2002)、Kleinbaum &amp; Klein (2012)：生存分析通用教材中的竞争风险章节。</li>
+</ul>
+<p><strong>教程论文</strong></p>
+<ul>
+<li>Putter, Fiocco &amp; Geskus (2007)：<strong>最推荐的入门</strong>，把&quot;病因特异性&quot;与&quot;亚分布&quot;两条路线的差别讲得最清楚；</li>
+<li>Pintilie (2007a)：另一篇实用教程。</li>
+</ul>
+<p><strong>术语之争</strong></p>
+<ul>
+<li>Wolbers &amp; Koller (2007)、Latouche, Beyersmann &amp; Fine (2007) 对 Pintilie (2007a) 的术语提出批评，Pintilie (2007b) 回应。Collett 的原话是&quot;这一领域的术语出了名地不一致&quot;（nomenclature is notoriously inconsistent）。</li>
+</ul>
+<p><strong>方差与检验</strong></p>
+<ul>
+<li>Aalen (1978a)、Marubini &amp; Valsecchi (1995)、Lin (1997)：$\hat F_j(t)$ 的方差；</li>
+<li>Gray (1988)、Pepe &amp; Mori (1993)：累积发病率的组间比较。</li>
+</ul>
+<p><strong>模型</strong></p>
+<ul>
+<li>Kalbfleisch &amp; Prentice (2002)、Maller &amp; Zhao (2002)：病因特异性风险的参数模型；</li>
+<li>Hinchliffe &amp; Lambert (2013)：竞争风险的灵活参数模型；</li>
+<li>Fine &amp; Gray (1999)：<strong>原始论文</strong>；</li>
+<li>Sun et al. (2006)：加性模型扩展；</li>
+<li>Jeong &amp; Fine (2007)：参数化扩展。</li>
+</ul>
+<p><strong>给统计师的阅读建议</strong>：</p>
+<ol>
+<li>先读 Putter et al. (2007)。它用同一个数据集把 CSH 与 SDH 两条路线并排跑一遍，是理解本章二分法的最快路径。</li>
+<li>再读 Fine &amp; Gray (1999) 原文。注意它的<strong>风险集定义</strong>与 IPCW 权重的推导——这是最容易被二手文献简化掉的部分。</li>
+<li>术语部分值得花十分钟：不同软件（<code>cmprsk</code>、<code>survival</code>、<code>mstate</code>、<code>cmprsk2</code>）对同一个量的叫法不同，读文档时要对号入座。</li>
+<li>如果要做预测建模，Wolbers et al. (2009) 与 Tai et al. (2001) 值得一读——它们比较了四种竞争风险预测方法。</li>
+</ol>
+<blockquote>
+<p><strong>本讲的软件选择说明</strong>：本讲用 <code>survival::finegray()</code> 而不是 <code>cmprsk::crr()</code>，原因有三：(1) 本机没有装 <code>cmprsk</code>；(2) <code>finegray</code> 产出的计数过程数据可以直接喂给 <code>coxph</code>，从而复用 <code>cox.zph</code>、<code>residuals</code> 等全部诊断工具；(3) 两者的点估计在数值上一致（Fine–Gray 偏似然相同）。差异主要在方差估计的默认选项上，需要看文档确认。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<blockquote>
+<p>标注&quot;书中&quot;的题目答案可在原书对应例题中找到；标注&quot;补充&quot;的是教学扩展，答案需要自己推导或计算。</p>
+</blockquote>
+<div class="exercise">
+<div class="ex-num">练习 12.1　书中，12.2 节</div>
+<div>
+例 12.2 中，对排斥做 KM 得到 370 天的"生存率"为 0，对血栓得到 0.357。为什么这两个数字不能直接解读为"370 天内因排斥失败的概率是 1.000、因血栓是 0.643"？
+</div>
+<details><summary>展开答案</summary>
+<div>
+因为 KM 把<strong>另一种病因的死亡当成了删失</strong>，而删失假定"删失者此后仍以相同风险暴露于所关注的事件"。在 8 例数据里，4 人死于排斥、4 人死于血栓；对排斥做 KM 时，那 4 个死于血栓的人被当作"删失"，于是算法认为"如果没有血栓，这 4 个人最终也会死于排斥"——所以 $\hat S_1(370)=0$。
+
+<p><strong>但这是反事实</strong>。现实中这 4 个人已经死于血栓，不可能再死于排斥。所以他们占的 4/8 = 0.5 应当<strong>留在血栓那一栏</strong>，而不是被&quot;转移&quot;给排斥。</p>
+<p>正确的量是累积发病率：$F_1(370)=F_2(370)=0.5$，两者之和为 1——与&quot;8 人全部失败&quot;一致。</p>
+<p><strong>一句话</strong>：KM 的补集是&quot;<strong>如果没有别的死因</strong>&quot;；累积发病率是&quot;<strong>在有别的死因的现实里</strong>&quot;。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.2　书中，12.3 节</div>
+<div>
+从 (12.2) 出发，证明 $F_j(t)=\int_0^t h_j(u)S(u)\,\mathrm{d}u$，并说明为什么这个式子意味着"改变 $h_k$（$k\ne j$）会改变 $F_j$"。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>推导</strong>：由定义 $F_j(t)=\P(T&lt;t,C=j)=\int_0^t f_j(u)\,\mathrm{d}u$。由 (12.2)，$f_j(u)=h_j(u)S(u)$。代入即得
+
+<div class="formula">$$F_j(t)=\int_0^t h_j(u)S(u)\,\mathrm{d}u.$$</div>
+<p><strong>为什么 $k\ne j$ 也会影响</strong>：由 (12.3)，$S(u)=\exp\{-\sum_{k=1}^m H_k(u)\}$。所以</p>
+<div class="formula">$$F_j(t)=\int_0^t h_j(u)\exp\Big\{-\sum_{k=1}^m H_k(u)\Big\}\,\mathrm{d}u .$$</div>
+<p>被积函数里出现了<strong>所有</strong> $H_k$。若 $h_k$ 增大（$k\ne j$），$H_k$ 增大，$S(u)$ 减小，被积函数整体变小，$F_j(t)$ 也随之变小。</p>
+<p><strong>临床含义</strong>：如果一种新药降低了心血管死亡（$h_k$），那么即使它对癌症死亡（$h_j$）毫无作用，癌症的累积发病率也会<strong>上升</strong>——因为更多人活到了会得癌症的年龄。这就是竞争风险的&quot;此消彼长&quot;。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.3　书中，例 12.3</div>
+<div>
+用表 12.4 的九行数据，验证 $t=143$ 与 $t=294$ 两行的 $\hat F_1$、$\hat F_2$ 与 $\hat S(t_{i-1})$。要求写出每一步的乘法。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>$t=143$（第 6 行）</strong>：$n=4$，$\delta_{i1}=0$、$\delta_{i2}=1$。
+
+<p>先确认 $\hat S(t_{i-1})=\hat S(80)=0.500$ 是怎么来的。8 个事件、无删失，风险集依次 8,7,6,5,4,3,2,1，每个事件乘 $(n-1)/n$：</p>
+<div class="formula">$$\hat S(18)=\tfrac78=0.875,\quad
+\hat S(27)=\tfrac67\times0.875=0.750,\quad
+\hat S(63)=\tfrac56\times0.750=0.625,$$</div>
+<div class="formula">$$\hat S(80)=\tfrac45\times0.625=0.500,\quad
+\hat S(143)=\tfrac34\times0.500=0.375 .$$</div>
+<p>表 12.4 的 $\hat S(t_{i-1})$ 列：80 行 0.625（= $\hat S(63)$）、143 行 0.500（= $\hat S(80)$）、255 行 0.375、294 行 0.250、370 行 0.125——每一步都等于<strong>上一个</strong>事件时刻更新后的值。这就是 $\hat S(t_{i-1})$ 的定义。</p>
+<p><strong>回到计算</strong>：</p>
+<ul>
+<li>$t=143$：$\hat F_2$ 增量 $=0.500\times1/4=0.125$，$\hat F_2=0.250+0.125=0.375$ ✓</li>
+<li>$t=294$：$\hat F_1$ 增量 $=0.250\times1/2=0.125$，$\hat F_1=0.250+0.125=0.375$ ✓</li>
+</ul>
+<p><strong>教训</strong>：手算 Aalen–Johansen 时，$\hat S(t_{i-1})$ 是&quot;<strong>上一个事件时刻更新之后</strong>&quot;的值，不是&quot;本时刻更新之后&quot;。差一个事件时刻就会全盘错位。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.4　补充</div>
+<div>
+某研究有两种竞争事件，$n=3$：$(t,c)=(10,1),(20,2),(30,1)$，无删失。手算 $\hat F_1(30)$、$\hat F_2(30)$ 与 $\hat S(30)$，并验证 $\hat F_1+\hat F_2=1$。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>逐步计算</strong>：
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$t$</th>
+  <th style="text-align:right">$n_i$</th>
+  <th style="text-align:right">$\delta_{i1}$</th>
+  <th style="text-align:right">$\delta_{i2}$</th>
+  <th style="text-align:right">$\hat S(t_{i-1})$</th>
+  <th style="text-align:right">$\hat F_1$</th>
+  <th style="text-align:right">$\hat F_2$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">0.333</td>
+  <td style="text-align:right">0.000</td>
+</tr>
+<tr>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.667</td>
+  <td style="text-align:right">0.333</td>
+  <td style="text-align:right">0.333</td>
+</tr>
+<tr>
+  <td style="text-align:right">30</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0.333</td>
+  <td style="text-align:right">0.667</td>
+  <td style="text-align:right">0.333</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核对</strong>：</p>
+<ul>
+<li>$t=10$：$1\times1/3=0.333$；$\hat S(10)=2/3=0.667$。</li>
+<li>$t=20$：$0.667\times1/2=0.333$；$\hat S(20)=0.667\times1/2=0.333$。</li>
+<li>$t=30$：$0.333\times1/1=0.333$；$\hat F_1=0.333+0.333=0.667$。</li>
+</ul>
+<p>$\hat F_1(30)+\hat F_2(30)=0.667+0.333=1.000$ ✓，$\hat S(30)=1-1=0$ ✓。</p>
+<p><strong>注意</strong>：$t=30$ 时 $n_i=1=\delta_i$，方差公式的分母 $n_i(n_i-\delta_i)=0$，所以该点的标准误<strong>无定义</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.5　书中，12.4 节</div>
+<div>
+证明病因特异性 Cox 模型的偏似然 (12.6) 可以按病因分解，并指出证明中哪一步用到了"条件在有人死于原因 $j$ 上"。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>分解</strong>：
+
+<div class="formula">$$L_p=\prod_{i=1}^n\prod_{j=1}^m\left\{\frac{\exp(\beta_j'x_i)}{\sum_{l\in R(t_i)}\exp(\beta_j'x_l)}\right\}^{\delta_{ij}}
+=\prod_{j=1}^m\prod_{i=1}^n\left\{\frac{\exp(\beta_j'x_i)}{\sum_{l\in R(t_i)}\exp(\beta_j'x_l)}\right\}^{\delta_{ij}}.$$</div>
+<p>最后一步只是<strong>交换两个乘积的顺序</strong>——有限乘积可交换，无需任何假定。</p>
+<p><strong>关键的一步在前面</strong>：单个因子 (12.6) 的分母<strong>只含 $\beta_j$</strong>。为什么？因为我们条件在&quot;$t_i$ 时刻<strong>有人</strong>死于原因 $j$&quot;上。给定这个条件，竞争事件在 $t_i$ 的发生方式不影响 $\beta_j$ 的似然。用公式写：</p>
+<div class="formula">$$\P(\text{第 }i\text{ 人死于 }j\mid\text{有人死于 }j,\ \text{风险集})
+=\frac{\exp(\beta_j'x_i)}{\sum_{l\in R(t_i)}\exp(\beta_j'x_l)}.$$</div>
+<p>若条件改成&quot;有人死亡&quot;（不分原因），分母会变成 $\sum_j\sum_l\exp(\beta_j'x_l)$，就<strong>不能</strong>分解了。</p>
+<p><strong>结论</strong>：分解成立的前提是&quot;按病因分别条件化&quot;，而这正是竞争风险数据结构允许的——每个事件时刻只有一个病因发生，所以&quot;有人死于 $j$&quot;与&quot;有人死于 $k$&quot;是互斥的条件事件。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.6　书中，12.5 节</div>
+<div>
+用 12.5.5 节第一组数据 $(10,1),(20,2),(30,0),(40,1)$，手算 $t_{(2)}=40$ 处病人 2 的权重 $w_{2}$，并解释为什么它等于 0.5。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>反向 KM</strong>：把删失（$c=0$）当事件。
+
+<ul>
+<li>$t=10,20$：无删失，$\hat S_c=1$；</li>
+<li>$t=30$：风险集 2（病人 3、4），删失 1，$\hat S_c(30)=1\times(2-1)/2=0.5$；</li>
+<li>$t=40$：无删失，$\hat S_c(40)=0.5$。</li>
+</ul>
+<p><strong>权重</strong>：病人 2 在 $t_l=20$ 死于竞争原因，考察的事件时刻 $t_{(2)}=40$：</p>
+<div class="formula">$$w_2=\frac{\hat S_c(40)}{\hat S_c(\min\{40,20\})}=\frac{\hat S_c(40)}{\hat S_c(20)}=\frac{0.5}{1}=0.5 .$$</div>
+<p><strong>解释</strong>：分子是&quot;活到 40 天仍在观察中&quot;的概率，分母是&quot;活到 20 天仍在观察中&quot;的概率。比值 0.5 表示：<strong>在 20 天时还在观察的人里，只有一半能一直观察到 40 天</strong>（另一半在 30 天删失了）。所以病人 2 对 40 天那个事件时刻的&quot;代表性&quot;只有一半。</p>
+<p><strong>补充</strong>：病人 2 在 <code>finegray</code> 的输出里被拆成两行：<code>(0,30]</code> 权重 1、<code>(30,40]</code> 权重 0.5。为什么在 30 切开而不是 20？因为权重的<strong>变化</strong>发生在删失分布下跳的时刻（30），不是竞争死亡时刻（20）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.7　书中，例 12.7</div>
+<div>
+小鼠数据中，"其他原因"的病因特异性 HR 为 0.31（$P&lt;0.001$），亚分布 HR 为 1.01（$P=0.98$）。用 12.5.8 节的累积发病率曲线解释这个"矛盾"。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>两个模型回答不同的问题</strong>：
+
+<ul>
+<li>病因特异性 HR 0.31：在<strong>任一时刻</strong>，无菌环境的小鼠因&quot;其他原因&quot;死亡的<strong>瞬时风险</strong>只有标准环境的 31%；</li>
+<li>亚分布 HR 1.01：到随访结束时，两组的<strong>累积发病率</strong>几乎相同。</li>
+</ul>
+<p><strong>怎么会这样</strong>？看曲线的时间结构：</p>
+<ol>
+<li><strong>早期</strong>（$t&lt;400$ 天）：事件很少。标准环境的其他原因死亡略多，无菌环境几乎没有。此时病因特异性 HR 很低（0.31），反映的是&quot;瞬时率&quot;的差异。</li>
+<li><strong>中期</strong>（400–800 天）：两组事件都增多，曲线靠近。</li>
+<li><strong>晚期</strong>（$t&gt;800$ 天）：无菌环境的累积发病率<strong>反超</strong>。</li>
+</ol>
+<p><strong>关键</strong>：无菌环境的小鼠活得更久（因为网状细胞肉瘤的风险低得多，HR 0.13），所以它们有更多时间死于&quot;其他原因&quot;。<strong>瞬时率低，但暴露时间长</strong>，两个效应抵消，累积比例打平。</p>
+<p><strong>一句话</strong>：0.31 说的是&quot;<strong>死得多快</strong>&quot;，1.01 说的是&quot;<strong>最后死了多少</strong>&quot;。前者是率，后者是比例。率低但活得久，比例可以一样。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.8　补充</div>
+<div>
+设只有两种竞争事件，$h_1(t)=\lambda_1$、$h_2(t)=\lambda_2$ 都是常数。求 $F_1(t)$、$F_2(t)$ 与 $\pi_1$，并验证 $F_1(\infty)=\pi_1$。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>总风险</strong>：$h=\lambda_1+\lambda_2$，$S(t)=e^{-(\lambda_1+\lambda_2)t}$。
+
+<p><strong>累积发病率</strong>：</p>
+<div class="formula">$$F_1(t)=\int_0^t\lambda_1e^{-(\lambda_1+\lambda_2)u}\,\mathrm{d}u
+=\frac{\lambda_1}{\lambda_1+\lambda_2}\Big[1-e^{-(\lambda_1+\lambda_2)t}\Big].$$</div>
+<p>同理</p>
+<div class="formula">$$F_2(t)=\frac{\lambda_2}{\lambda_1+\lambda_2}\Big[1-e^{-(\lambda_1+\lambda_2)t}\Big].$$</div>
+<p><strong>极限</strong>：$t\to\infty$ 时 $e^{-\cdots}\to0$，</p>
+<div class="formula">$$F_1(\infty)=\frac{\lambda_1}{\lambda_1+\lambda_2}=\pi_1,\qquad F_2(\infty)=\frac{\lambda_2}{\lambda_1+\lambda_2}=\pi_2 .$$</div>
+<p><strong>验证</strong>：$\pi_1+\pi_2=1$ ✓，且 $F_1(t)+F_2(t)=1-e^{-(\lambda_1+\lambda_2)t}=1-S(t)$ ✓。</p>
+<p><strong>注意</strong>：$\pi_1$ 只依赖两个率的<strong>比值</strong>，不依赖它们的绝对大小。所以&quot;累积发病率&quot;是一个<strong>相对</strong>量——两个率同时翻倍，$\pi_1$ 不变，但 $F_1(t)$ 到达 $\pi_1$ 的速度加快。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.9　补充</div>
+<div>
+为什么 Fine–Gray 的方差必须用稳健（sandwich）估计？如果误用模型型方差，会有什么后果？用 12.6.3 节的数值说明。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>原因</strong>：Fine–Gray 的偏似然 (12.12) 里的权重 $w_{hl}$ 依赖 $\hat S_c$，而 $\hat S_c$ 是<strong>从数据估计出来的</strong>。普通 Cox 的模型型方差假定"权重是已知常数"，因此<strong>漏掉了估计权重带来的额外变异</strong>。三明治方差把这一层不确定性也算进去。
+
+<p><strong>数值后果</strong>（&quot;其他原因&quot;，$t=240$）：</p>
+<ul>
+<li>模型型 se = 0.738，95% CI 上限 $=1.019$（跨 1，不显著）；</li>
+<li>稳健 se = 1.160，95% CI 上限 $=0.917$（不跨 1，<strong>显著</strong>）。</li>
+</ul>
+<p><strong>方向不一致</strong>：在 $t=650$ 处反过来——模型型 se = 0.281、稳健 se = 0.245，稳健区间<strong>更窄</strong>。所以不能说&quot;模型型方差总是偏窄&quot;或&quot;总是保守&quot;。它会<strong>同时</strong>扭曲早期与晚期的推断，且方向相反。</p>
+<p><strong>实践</strong>：用 <code>coxph</code> 拟合 <code>finegray</code> 数据时<strong>必须</strong>加 <code>robust=TRUE</code>；用 <code>cmprsk::crr</code> 时默认就是稳健方差，不用管。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 12.10　补充</div>
+<div>
+一个研究者说："我的数据里竞争风险很弱，所以病因特异性 HR 和亚分布 HR 差不多，用哪个都行。"这个说法在什么条件下成立？举一个它<strong>不成立</strong>的反例。
+</div>
+<details><summary>展开答案</summary>
+<div>
+<strong>成立的条件</strong>：当所关注的病因的"最终概率" $\pi_j$ 接近 1 时，$S(u)\approx\exp\{-H_j(u)\}$，于是
+
+<div class="formula">$$F_j(t)=\int_0^t h_j(u)S(u)\,\mathrm{d}u\approx\int_0^t h_j(u)e^{-H_j(u)}\,\mathrm{d}u=1-e^{-H_j(t)},$$</div>
+<p>此时 $F_j$ 与 $h_j$ 一一对应，两个模型的 HR 近似相等。Collett 的肝移植数据（表 12.5 vs 12.6）就是这种情形——四个病因的 HR 几乎逐位相同。</p>
+<p><strong>不成立的反例</strong>：小鼠数据的&quot;其他原因&quot;。该病因的 $\pi_3$ 只有 0.394（标准）与 0.463（无菌），远小于 1；竞争事件（网状细胞肉瘤）很强，而且<strong>治疗恰好大幅改变了竞争事件的风险</strong>（HR 0.13）。结果是病因特异性 HR 0.31 与亚分布 HR 1.01 完全相反。</p>
+<p><strong>判断标准</strong>：不要看&quot;竞争事件多不多&quot;，要看&quot;<strong>协变量是否同时影响竞争事件</strong>&quot;。如果治疗只影响关注的事件、不影响竞争事件，两个 HR 仍然接近；如果治疗强烈影响竞争事件（如本例），两个 HR 就会分道扬镳——<strong>即使竞争事件本身的绝对数量不多</strong>。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语对照">英汉术语对照</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>competing risks</td>
+  <td>竞争风险</td>
+  <td>一个终点的发生排除其他终点</td>
+</tr>
+<tr>
+  <td>competing event</td>
+  <td>竞争事件</td>
+  <td>阻碍关注事件发生的事件</td>
+</tr>
+<tr>
+  <td>cause-specific hazard</td>
+  <td>病因特异性风险</td>
+  <td>(12.1)，分母是&quot;仍存活者&quot;</td>
+</tr>
+<tr>
+  <td>cause-specific survival data</td>
+  <td>病因特异性生存数据</td>
+  <td>其他病因当删失</td>
+</tr>
+<tr>
+  <td>cause-specific density</td>
+  <td>病因特异性密度</td>
+  <td>$f_j(t)=h_j(t)S(t)$</td>
+</tr>
+<tr>
+  <td>overall hazard</td>
+  <td>总风险</td>
+  <td>$h(t)=\sum_j h_j(t)$</td>
+</tr>
+<tr>
+  <td>cumulative incidence function (CIF)</td>
+  <td>累积发病率函数</td>
+  <td>$F_j(t)=\P(T&lt;t,C=j)$</td>
+</tr>
+<tr>
+  <td>subdistribution function</td>
+  <td>亚分布函数</td>
+  <td>CIF 的别名，强调 $F_j(\infty)&lt;1$</td>
+</tr>
+<tr>
+  <td>subdistribution hazard / subhazard</td>
+  <td>亚分布风险 / 亚风险</td>
+  <td>(12.10)，分母含已死于竞争原因者</td>
+</tr>
+<tr>
+  <td>Aalen–Johansen estimator</td>
+  <td>Aalen–Johansen 估计</td>
+  <td>(12.5)</td>
+</tr>
+<tr>
+  <td>latent random variable</td>
+  <td>潜随机变量</td>
+  <td>$T_j$，不可观测</td>
+</tr>
+<tr>
+  <td>non-identifiability</td>
+  <td>不可识别性</td>
+  <td>联合分布无法由数据确定</td>
+</tr>
+<tr>
+  <td>independent censoring</td>
+  <td>独立删失</td>
+  <td>竞争风险下无法检验</td>
+</tr>
+<tr>
+  <td>Fine–Gray model</td>
+  <td>Fine–Gray 模型</td>
+  <td>(12.11)–(12.12)</td>
+</tr>
+<tr>
+  <td>inverse probability of censoring weighting (IPCW)</td>
+  <td>逆概率删失加权</td>
+  <td>权重 $w_{hl}$</td>
+</tr>
+<tr>
+  <td>reverse Kaplan–Meier</td>
+  <td>反向 KM</td>
+  <td>把事件当删失、删失当事件</td>
+</tr>
+<tr>
+  <td>subhazard ratio (sHR)</td>
+  <td>亚分布风险比</td>
+  <td>Fine–Gray 的系数</td>
+</tr>
+<tr>
+  <td>baseline cumulative subdistribution hazard</td>
+  <td>基线累积亚分布风险</td>
+  <td>$\Lambda_{0j}(t)$</td>
+</tr>
+<tr>
+  <td>Gray's test</td>
+  <td>Gray 检验</td>
+  <td>比较 CIF 的组间差异</td>
+</tr>
+<tr>
+  <td>Pepe–Mori test</td>
+  <td>Pepe–Mori 检验</td>
+  <td>另一种 CIF 比较方法</td>
+</tr>
+<tr>
+  <td>proportional subhazards</td>
+  <td>比例亚分布风险</td>
+  <td>Fine–Gray 的 PH 假定</td>
+</tr>
+<tr>
+  <td>sandwich variance</td>
+  <td>三明治方差</td>
+  <td>稳健方差，Fine–Gray 必需</td>
+</tr>
+<tr>
+  <td>event of interest</td>
+  <td>关注事件</td>
+  <td>与竞争事件相对</td>
+</tr>
+<tr>
+  <td>ultimate probability</td>
+  <td>最终概率</td>
+  <td>$\pi_j=F_j(\infty)$</td>
+</tr>
+<tr>
+  <td>cause-specific mortality fraction</td>
+  <td>病因特异性死亡比例</td>
+  <td>$\P(C=j\mid T&lt;t)$</td>
+</tr>
+<tr>
+  <td>counting process format</td>
+  <td>计数过程格式</td>
+  <td>Fine–Gray 的数据结构</td>
+</tr>
+<tr>
+  <td>cumulative subdistribution hazard</td>
+  <td>累积亚分布风险</td>
+  <td>$\Lambda_j(t)=-\log\{1-F_j(t)\}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><p><strong>把 KM 的补集当累积发病率</strong>。这是本章的头号错误。KM 估计的是&quot;其他病因被移除&quot;的反事实生存函数，系统性高估 CIF。例 12.2 中 1.000 / 0.643 与真相 0.5 / 0.5 的对比就是最好的反例。</p>
+</li>
+<li><p><strong>把各病因的 KM 补集相加</strong>。相加会超过 1（例 12.2 得 1.643）。正确的量是 $\sum_j\hat F_j(t)=1-\hat S(t)\le1$。</p>
+</li>
+<li><p><strong>以为&quot;竞争风险独立&quot;可以检验</strong>。它<strong>不可识别</strong>，任何软件都不会给出这个检验。独立性是一个<strong>假定</strong>，不是数据的结果。</p>
+</li>
+<li><p><strong>把亚分布风险解释成&quot;移除竞争事件后的风险&quot;</strong>。那是病因特异性风险。亚分布风险的定义<strong>不涉及反事实</strong>，它只是把已死于竞争原因的人留在分母里。代价是它<strong>没有直接的生物学解释</strong>。</p>
+</li>
+<li><p><strong>把亚分布 HR 与病因特异性 HR 混为一谈</strong>。两者可以方向相反（例 12.7）。报告时必须说清是哪一个。</p>
+</li>
+<li><p><strong>用 <code>coxph</code> 拟合 Fine–Gray 数据却忘了 <code>robust=TRUE</code></strong>。方差会错，而且方向不一致（早期偏窄、晚期可能偏宽）。本例中它直接把 $t=240$ 处从&quot;显著&quot;变成&quot;不显著&quot;。</p>
+</li>
+<li><p><strong>以为&quot;竞争风险弱&quot;就可以随便选模型</strong>。真正的判断标准是&quot;<strong>协变量是否同时影响竞争事件</strong>&quot;，不是竞争事件的绝对数量。见练习 12.10。</p>
+</li>
+<li><p><strong>手算 Aalen–Johansen 时用错 $\hat S(t_{i-1})$</strong>。要用&quot;<strong>上一个</strong>事件时刻更新之后&quot;的值，不是本时刻更新之后。差一个时刻会全盘错位（练习 12.3）。</p>
+</li>
+<li><p><strong>在最后一个事件时刻算方差</strong>。$n_i=\delta_i$ 时分母为零，方差无定义。例 12.2 的 370 天就是这种情形。</p>
+</li>
+<li><p><strong>把 $\hat F_j(t)$ 的置信区间用 $\pm1.96\,\mathrm{se}$ 直接算</strong>。CIF 被限制在 $[0,1]$，边界处对称区间会越界。应使用 log-log 变换（与 KM 的置信区间同理，第 2 讲 2.2.3 节）。</p>
+</li>
+<li><p><strong>参数化 $F_j$ 而不是 $h_j$</strong>。Collett 明确说&quot;累积发病率的参数模型在实践中很少使用&quot;——因为即使指数条件分布，$h_j$ 也会变成复杂的非指数形式。正确路线是参数化 $h_j$，再数值积分得 $F_j$；或用 Fine–Gray。</p>
+</li>
+<li><p><strong>把 Fine–Gray 的基线 $F_{0j}$ 当&quot;总体 CIF&quot;</strong>。它是<strong>协变量全为 0 时</strong>的 CIF，不是样本平均。要得到边际 CIF，需要按协变量分布做标准化（类似第 11 讲 RAFR 的思路）。</p>
+</li>
+<li><p><strong>忽略&quot;死于其他原因&quot;的删失处理</strong>。肝移植数据里，211 例在移植物功能正常时死亡，他们的失败时间按<strong>死亡时刻删失</strong>——这是<strong>竞争风险</strong>，不是普通删失。若把他们当普通删失，会低估失败风险。</p>
+</li>
+<li><p><strong>把 Gray 检验当 log-rank 用</strong>。Gray 检验比较的是<strong>亚分布风险</strong>（即 CIF），log-rank 比较的是<strong>病因特异性风险</strong>。两者可以给出不同结论。</p>
+</li>
+<li><p><strong>忘记 Fine–Gray 也需要 PH 假定</strong>。亚分布风险之间要成比例。例 12.7 的&quot;其他原因&quot;就严重违反了（12.6 节），此时单一 sHR 是误导性的汇总。</p>
+</li>
+<li><p><strong>用 Aalen–Johansen 曲线外推到最长随访之后</strong>。$t$ 超过最后一个观测时间后 $\hat F_j$ 不再变化，但那不是&quot;真实值&quot;，只是&quot;没有数据&quot;。</p>
+</li>
+<li><p><strong>把 $\hat F_j(\infty)$ 当&quot;最终会有多少人死于 $j$&quot;</strong>。它估计的是&quot;在<strong>当前随访长度和删失模式</strong>下观察到的比例&quot;。若删失很重，$\hat F_j(\infty)$ 会低估真实的 $\pi_j$。</p>
+</li>
+<li><p><strong>在竞争风险下用普通 log-rank 比较总生存</strong>。这回答的是&quot;总体生存是否不同&quot;，不是&quot;某病因的发病率是否不同&quot;。两个问题需要不同的检验。</p>
+</li>
+</ol>
+<hr />
+<h2 id="复习验收清单">复习验收清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用自己的话定义竞争风险，并给出三个临床场景；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述例 12.2 的 KM 结果（1.000 / 0.643）并说明为什么它荒谬；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 KM 在竞争风险下估计的是&quot;其他病因被移除&quot;的反事实生存函数；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 (12.1)、(12.2)、(12.3)，并说明 $h=\sum h_j$、$S=\exp(-\sum H_j)$；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明潜变量表述的不可识别性，以及&quot;独立性无法检验&quot;；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $F_j(t)=\int_0^t h_j(u)S(u)\,\mathrm{d}u$ 并推导它；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用 (12.5) 手算表 12.4 的九行，并验证 370 天时 $F_1=F_2=0.5$；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 CIF 的方差公式，并说明它在最后一个事件时刻失效；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明病因特异性偏似然 (12.6) 与全似然 (12.9) 都按病因分解；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么不能从 $h_j$ 推 $F_j$；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明参数化 $F_j$ 为什么罕用；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出亚分布风险 (12.10) 与 Fine–Gray 模型 (12.11)–(12.12)；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能手算 4 例玩具数据的 IPCW 权重，并解释权重何时等于 1；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述例 12.7 的 0.31 vs 1.01，并用 CIF 曲线解释；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Fine–Gray 必须用稳健方差，并解释原因；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能读懂 Schoenfeld 残差图与时变 HR 图，说明它们如何对应；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能根据研究问题选择病因特异性模型或 Fine–Gray，并说明各自的适用边界；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能识别本章至少 12 个易错点。</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>下一讲</strong>：第 13 章把&quot;一次事件&quot;扩展成&quot;多次事件&quot;。竞争风险处理的是&quot;<strong>哪一种</strong>终点先发生&quot;，多重事件处理的是&quot;<strong>同一个</strong>终点反复发生&quot;——两者的数学工具（计数过程、强度函数）相通，但风险集的定义完全不同。本章的 Aalen–Johansen 与 IPCW 思想会在第 13 章的多状态模型里再次出现。</p>
+</blockquote>
+<p class="muted">本讲依据 Collett《Modelling Survival Data in Medical Research》(4th ed.) 第 12 章编写。表 12.3、12.4、12.8、12.9 与图 12.4、12.5 的数值已用 R 4.6.0 / survival 3.8.6 复算；表 12.1 的 20 例数据完整收录于 <code>data/liver.csv</code>。1761 例肝移植数据与表 12.5、12.6 无法复现，文中已逐处标注。复现细节见 <code>code/chapter-12.R</code> 与 README。</p>
+
+
+
+    <nav class="pager">
+      <a class="pn prev" href="11-nph.html"><span>上一章</span>11 · 非比例风险</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="13-multiple.html"><span>下一章</span>13 · 多重事件</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Collett《Modelling Survival Data in Medical Research》(4th ed., CRC Press, 2023) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。数据示例用于教学，不构成临床建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图基于原书数据集在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章　估计目标与因果推断 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　估计目标框架导论 · 第 05 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#5-1-什么是因果推断">5.1 什么是因果推断</a><a class="toc-l3" href="#5-1-1-潜在结局框架">5.1.1 潜在结局框架</a><a class="toc-l3" href="#5-1-2-因果效应-同一个人的两个世界">5.1.2 因果效应：同一个人的两个世界</a><a class="toc-l3" href="#5-1-3-三个识别假定">5.1.3 三个识别假定</a><a class="toc-l3" href="#5-1-4-因果有向无环图">5.1.4 因果有向无环图</a><a class="toc-l3" href="#5-1-5-三种估计技术">5.1.5 三种估计技术</a><a class="toc-l2" href="#5-2-因果推断在药物研发中扮演什么角色">5.2 因果推断在药物研发中扮演什么角色</a><a class="toc-l3" href="#5-2-1-随机对照试验-为什么随机化这么关键">5.2.1 随机对照试验：为什么随机化这么关键</a><a class="toc-l3" href="#交互演示-混杂是怎么把关联与因果拉开的">交互演示：混杂是怎么把关联与因果拉开的</a><a class="toc-l3" href="#5-2-2-非随机化试验-目标试验框架">5.2.2 非随机化试验：目标试验框架</a><a class="toc-l3" href="#5-2-3-单组试验">5.2.3 单组试验</a><a class="toc-l3" href="#5-2-4-药物研发中关心的因果效应">5.2.4 药物研发中关心的因果效应</a><a class="toc-l2" href="#5-3-因果推断与-ich-e9-r1-如何相互作用">5.3 因果推断与 ICH E9(R1) 如何相互作用</a><a class="toc-l3" href="#5-3-1-治疗效应的定义">5.3.1 治疗效应的定义</a><a class="toc-l3" href="#5-3-2-估计目标定义与统计假定的分离">5.3.2 估计目标定义与统计假定的分离</a><a class="toc-l3" href="#5-3-3-伴发事件与假设策略-把它看成时变治疗">5.3.3 伴发事件与假设策略：把它看成时变治疗</a><a class="toc-l3" href="#5-3-4-明确界定干预的重要性">5.3.4 明确界定干预的重要性</a><a class="toc-l3" href="#5-3-5-主要层策略">5.3.5 主要层策略</a><a class="toc-l3" href="#5-3-6-假定与敏感性分析的重要性">5.3.6 假定与敏感性分析的重要性</a><a class="toc-l2" href="#5-4-结束语">5.4 结束语</a><a class="toc-l2" href="#案例-用潜在结局重写一个伴发事件问题">案例　用潜在结局重写一个伴发事件问题</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　估计目标框架导论</div>
+      <h1>第 5 章　估计目标与因果推断</h1>
+      <p class="subtitle">潜在结局、识别假定，以及估计目标为何必须是因果量</p>
+    </div>
+
+    <blockquote>
+<p>原书第 5 章，印刷页 69–89。作者：Mouna Akacha、Jonathan Bartlett、Bjorn Bornkamp、Tianmeng Lyu、Hege Michiels、Kaspar Rufibach。</p>
+<p>这一章回答一个前面几章一直回避的问题：<strong>估计目标凭什么是一个因果量？</strong> 答案在潜在结局框架里。而一旦承认这一点，很多操作细节（为什么一致性假定要求治疗定义清晰、为什么假设策略在某些情形下定义不清）就有了统一的解释。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出因果推断的定义，并解释「关联不等于因果」在吸烟–肺癌例子里的具体含义。</li>
+<li>写出潜在结局记号 $Y_i(1)$、$Y_i(0)$，并说明为什么同一位患者只能观察到一个。</li>
+<li>区分因果效应与关联效应，并说出两者在什么条件下可能不同。</li>
+<li>复述 SUTVA 的两个组成部分（一致性、无干扰），并各举一个可能被违背的例子。</li>
+<li>写出可交换性与正性假定，并说明它们在 RCT 与观察性研究中各自的地位。</li>
+<li>说明因果有向无环图（DAG）能做什么、不能做什么，以及「没画的箭头也是假定」是什么意思。</li>
+<li>说出逆概率加权、标准化（g 计算）、双重稳健估计三者的基本思路与区别。</li>
+<li>用三步推导说明随机化为什么让 ATE 的估计变简单。</li>
+<li>说出目标试验框架的两个步骤，以及它与 ICH E9(R1) 的关系。</li>
+<li>解释 ITT 原则为什么不是估计目标，而是分析集层面的原则。</li>
+<li>说明为什么按方案集（PPS）分析通常不估计因果效应。</li>
+<li>说出把伴发事件视为时变治疗能带来什么好处。</li>
+<li>解释「无操纵则无因果」的争论，以及它为什么与假设策略的定义清晰性有关。</li>
+<li>说明主要层策略在因果框架里的位置，以及它受到的主要批评。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素与五策略</td>
+  <td>尤其是假设策略与主要层策略</td>
+  <td>第 2 讲 2.4–2.5</td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>治疗开始后、影响结局存在或解读的事件</td>
+  <td>第 2 讲 2.2</td>
+</tr>
+<tr>
+  <td>估计目标 vs 估计量</td>
+  <td>「估什么」与「怎么估」</td>
+  <td>第 2 讲 2.6</td>
+</tr>
+<tr>
+  <td>分析集</td>
+  <td>用于分析的患者集合</td>
+  <td>第 3 讲 3.8</td>
+</tr>
+<tr>
+  <td>缺失数据三类</td>
+  <td>未使用／缺失／本不存在</td>
+  <td>第 3 讲 3.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>数学先修（只需这些）：</p>
+<ul>
+<li>期望的线性：$E(aX+bY)=aE(X)+bE(Y)$。</li>
+<li>全期望公式：$E(Y)=E_X\big(E(Y\mid X)\big)$。</li>
+<li>条件独立记号：$A \perp B \mid C$ 读作「给定 $C$ 时 $A$ 与 $B$ 独立」。</li>
+</ul>
+<p>如果「潜在结局」这个词你不熟：它就是「如果这位患者接受治疗，他的结局会是什么；如果他接受对照，结局又会是什么」这两个假想值。本讲从头讲。</p>
+<hr />
+<h2 id="5-1-什么是因果推断">5.1 什么是因果推断</h2>
+<p>原书给的定义（印刷页 70，引 Hill &amp; Stuart, 2015）：</p>
+<blockquote>
+<p>因果推断是研究<strong>使研究者能够从实验和数据中得出因果结论所必需的假定、试验设计与估计策略</strong>的科学学科。</p>
+</blockquote>
+<p>定义里的三个词值得注意：<strong>假定、设计、估计策略</strong>。它不是一套公式，而是三件事的组合——你需要假定什么、怎么设计才能让假定可信、以及用什么方法把数据变成估计值。</p>
+<p><strong>关联不等于因果：吸烟与肺癌。</strong> 原书用了一个经典案例（印刷页 70）。20 世纪 50 年代，Doll 与 Hill（1950）报告了吸烟与肺癌之间的相关。当时这个问题并不清楚，Fisher（1958）提出质疑：</p>
+<blockquote>
+<p>与吸烟习惯相伴发现的、与肺癌之间那种耐人寻味的关联，在我们一些人看来，并不那样容易支持如下简单结论：到达支气管表面的燃烧产物会诱发——尽管间隔很久——癌症的发生。</p>
+</blockquote>
+<p>原书点出了 Fisher 质疑的实质：<strong>另一种解释是吸烟与肺癌可能存在共同的病因</strong>。如果存在这样一个共同原因，那么即使吸烟与肺癌之间没有因果关系，观察到的关联仍然会出现。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这就是混杂（confounding）的雏形。你在数据里看到 A 与 B 一起出现，可能有三故事：A 导致 B、B 导致 A、C 同时导致 A 和 B。观察性数据本身分不清这三者；要分清，必须引入假定或设计。这正是本章后面三个识别假定要解决的问题。</p>
+</blockquote>
+<h3 id="5-1-1-潜在结局框架">5.1.1 潜在结局框架</h3>
+<p>原书说（印刷页 70）：潜在结局框架（Neyman, 1923；Rubin, 1978）使我们能够<strong>形式化地定义因果效应</strong>。最先完成这一形式化的是 Neyman，他在硕士论文里提出了今天所称的潜在结局框架。</p>
+<p>框架的设定很简单：进入试验时（无论是否随机化），每位患者都有<strong>两个</strong>潜在结局。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>记号</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$Y$</td>
+  <td>结局</td>
+</tr>
+<tr>
+  <td>$Z$</td>
+  <td>干预（治疗分配）</td>
+</tr>
+<tr>
+  <td>$Y_i(1)$</td>
+  <td>患者 $i$ 接受治疗时的潜在结局</td>
+</tr>
+<tr>
+  <td>$Y_i(0)$</td>
+  <td>患者 $i$ 接受对照时的潜在结局</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书还交代了历史脉络：Neyman 考虑的是只有治疗分配随机的<strong>基于随机化的推断</strong>；Rubin 随后把潜在结局的思想推广到基于随机化的推断<strong>以及治疗分配随机化之外</strong>的情形。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这个历史细节有一个现实含义：潜在结局框架不是「为观察性研究发明的」，它最初就长在随机化试验里。所以后面看到「RCT 让三个假定自动成立」时，不要觉得意外——这套语言本来就是从那里来的。</p>
+</blockquote>
+<h3 id="5-1-2-因果效应-同一个人的两个世界">5.1.2 因果效应：同一个人的两个世界</h3>
+<p>原书说（印刷页 71）：潜在结局或反事实结局需要通过一个<strong>思想实验</strong>来考察——若同一患者被分配到不同的治疗选择，结局会是如何。</p>
+<p>在吸烟例子里：</p>
+<ul>
+<li>$Y_i(1)$：若受试者 $i$ 吸烟，他是否会患肺癌；</li>
+<li>$Y_i(0)$：同一受试者若不吸烟，他是否会患肺癌。</li>
+</ul>
+<p><strong>个体因果效应</strong>的定义是：若 $Y_i(1)\neq Y_i(0)$，则吸烟对患者 $i$ 具有因果效应。</p>
+<p>但原书紧接着说了那个根本困难：<strong>在实务中，我们只能观察到两个潜在结局中的一个，而无法同时观察到两者。</strong> 一个人不可能既吸烟又不吸烟。</p>
+<p><strong>人群层面的因果效应</strong>定义为潜在结局的泛函之对比。例如治疗 $Z$ 对结局 $Y$ 的平均因果效应：</p>
+<div class="formula">$$\mathrm{ATE}=E\big[Y(1)-Y(0)\big]$$</div>
+<p><strong>因果 vs 关联。</strong> 原书给了一个非常清楚的对照（印刷页 71）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>问的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>因果</strong></td>
+  <td>「若<strong>所有</strong>患者都接受治疗，其治疗效应与<strong>所有</strong>患者都接受对照相比如何？」</td>
+</tr>
+<tr>
+  <td><strong>关联</strong></td>
+  <td>「<strong>正在</strong>治疗的患者其结局与<strong>正在</strong>接受对照的患者其结局相比如何？」</td>
+</tr>
+</tbody>
+</table></div>
+<p>用记号写：</p>
+<ul>
+<li>因果：$E[Y(1)]$ vs $E[Y(0)]$；</li>
+<li>关联：$E(Y\mid Z=1)$ vs $E(Y\mid Z=0)$。</li>
+</ul>
+<p>原书的结论是：<strong>因果与关联的定义并不相同，平均因果效应也可能不等于关联对比。</strong> 在观察性研究中这一点尤其成立，因为存在治疗–结局混杂，治疗组与对照组患者未必可比。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这两行问句的差别，全在「所有」与「正在」两个词上。因果问的是「如果所有人都被分配到治疗」——这是一个反事实的世界；关联问的是「实际被分配到治疗的那群人」——这是数据里的那群人。如果分配是随机的，这两个世界在期望上重合；如果不是，它们就分开了。5.2.1 节的四行推导，本质上就是在证明「随机化让这两个世界重合」。</p>
+</blockquote>
+<h3 id="5-1-3-三个识别假定">5.1.3 三个识别假定</h3>
+<p>原书说（印刷页 71）：因果推断的主要挑战在于，我们永远不会同时观察到同一患者的两个潜在结局，因此<strong>必须对缺失的那个潜在结局作出假定</strong>。下面三个是最常用的识别假定。</p>
+<h4 id="假定-5-1-个体处理稳定性假设-sutva">假定 5.1　个体处理稳定性假设（SUTVA）</h4>
+<p>原书把它拆成两部分（印刷页 71）：</p>
+<p><strong>1. 一致性</strong>：对每位患者 $i$，若 $Z_i=z$，则 $Y_i=Y_i(z)$。</p>
+<p><strong>2. 无干扰</strong>：患者 $i$ 的结局不依赖于患者 $j$ 所接受的治疗（$i\neq j$）。</p>
+<p>原书对两部分的解释：</p>
+<ul>
+<li><strong>一致性</strong>：观察到的结局等于所接受治疗下的潜在结局。<strong>该假定要求治疗有明确界定。</strong> 如果治疗可能存在不同版本——例如同样是「心脏移植」，不同医生可能采用不同手术技术——一致性就可能被违背。</li>
+<li><strong>无干扰</strong>：可能被违背的情形例如疫苗研究——某名患者的感染结局可能取决于其他人是否接种了疫苗。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　一致性这条看似技术性，其实是整个估计目标框架的地基。第 2 章说「治疗要素要写清剂量、频率、途径、持续时间」，第 3 章说「治疗定义要精确」，第 4 章说「标签要定义」——这些要求都在服务同一件事：<strong>让「治疗」只有一个版本，否则 $Y_i(z)$ 没有唯一含义，因果效应也就无从定义。</strong> 第 5.3.4 节会把这条推到极致。</p>
+</blockquote>
+<h4 id="假定-5-2-可交换性">假定 5.2　可交换性</h4>
+<p>原书表述（印刷页 72）：</p>
+<blockquote>
+<p>在给定混杂因素 $X$ 的条件下，潜在结局与治疗分配相互独立；即对任意 $z$，$Y(z)\perp Z\mid X$。</p>
+</blockquote>
+<p>原书给了两个补充：</p>
+<ul>
+<li>若 $X$ 同时影响治疗分配 $Z$ 与潜在结局 $Y(z)$，则 $X$ 称为 $Z$ 与 $Y(z)$ 的<strong>混杂因素</strong>。</li>
+<li>若所有影响 $Z$ 与 $Y(z)$ 的混杂因素都已识别并被观测到，则可交换性成立，即<strong>不存在未测量的混杂</strong>。</li>
+</ul>
+<p>两者在不同设计下的地位：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>可交换性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RCT</td>
+  <td>治疗分配完全随机，或依赖已知协变量（如分层随机化），<strong>可以预期成立</strong></td>
+</tr>
+<tr>
+  <td>观察性研究</td>
+  <td>需要据以条件化的混杂因素是<strong>未知的</strong>，必须谨慎识别；而且<strong>无法从观测数据中得到验证</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="假定-5-3-正性">假定 5.3　正性</h4>
+<p>原书表述（印刷页 72）：</p>
+<blockquote>
+<p>在以所选协变量 $X$ 为条件的情况下，接受每一种治疗的概率为正；即对所有 $z$ 和 $x$，$0&lt;P(Z=z\mid X=x)&lt;1$。</p>
+</blockquote>
+<p>原书说：这一假定在随机化下可以预期成立，但在观察性研究中<strong>并无保证</strong>。它给的例子很直观：在吸烟例子里，正性可能被违背，因为<strong>注重健康的患者通常不吸烟</strong>——也就是说，在某些协变量层里，几乎没有人吸烟，「吸烟组」在这一层里不存在。</p>
+<blockquote>
+<p><strong>教学补充</strong>　三个假定各自防的是不同的失败模式，值得对照记：</p>
+<ul>
+<li><strong>一致性</strong>防的是「治疗定义不清」——同一个名字下有好几个版本。</li>
+<li><strong>可交换性</strong>防的是「组间本来就不一样」——混杂。</li>
+<li><strong>正性</strong>防的是「某一层里根本没有某种治疗」——数据里没有可比对象。</li>
+</ul>
+<p>三者缺一，$E[Y(1)-Y(0)]$ 就无法从观测数据里识别出来。</p>
+</blockquote>
+<h3 id="5-1-4-因果有向无环图">5.1.4 因果有向无环图</h3>
+<p>原书说（印刷页 73）：为评估上述假定的合理性，可以使用<strong>因果有向无环图</strong>（DAG），因为它给出了所假定的数据生成机制的<strong>图形化表示</strong>。</p>
+<p>原书对 DAG 的三个性质说得很清楚：</p>
+<ol>
+<li><strong>非参数</strong>：不对变量之间的函数关系或变量的分布施加假定；</li>
+<li>使我们能够以因果假定的形式<strong>纳入专家知识</strong>；</li>
+<li><strong>没画出的箭头同样意味着重要的假定</strong>。</li>
+</ol>
+<p>第 3 条是 DAG 最容易被误解的地方。原书用图 5.1 演示（印刷页 73）：</p>
+<ul>
+<li><strong>图 5.1(a)</strong>：吸烟 → 肺癌。这是「吸烟导致肺癌」的选择。</li>
+<li><strong>图 5.1(b)</strong>：吸烟 ← $X$ → 肺癌。这是另一种解释——存在同时导致两者的共同病因 $X$，正是它引起了观察到的关联。</li>
+</ul>
+<p>原书特意补了一句：在图 5.1(a) 中，我们<strong>假定吸烟与肺癌之间不存在共同病因</strong>。也就是说，那个「没画出来的 $X$」不是遗漏，而是一个明确的假定。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这正是 DAG 在估计目标工作里的用处：它把「我们假定了什么」变成可以指着看的东西。当有人说「这个分析已经校正了混杂」，你可以问：图里哪些箭头画了、哪些没画？没画的那些，就是你没校正、但假定不存在的路径。</p>
+</blockquote>
+<h3 id="5-1-5-三种估计技术">5.1.5 三种估计技术</h3>
+<p>原书用一段话过了三种从观察性数据估计因果效应的技术（印刷页 73–74）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>基本思路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>逆概率加权</strong>（IPW；Horvitz &amp; Thompson, 1952）</td>
+  <td>构造一个伪人群，其中每位患者既以治疗组身份出现、也以对照组身份出现；每个观测结局按「给定协变量下观察到其实际治疗的概率」的倒数加权。这样模拟了治疗分配随机的情形</td>
+</tr>
+<tr>
+  <td><strong>标准化</strong>（Robins, 1986），又称 <strong>g 计算</strong></td>
+  <td>对<strong>给定治疗与混杂因素时的结局</strong>建模，而不是对给定混杂因素时的治疗建模</td>
+</tr>
+<tr>
+  <td><strong>双重稳健估计</strong>（Scharfstein et al., 1999；Robins, 2000）</td>
+  <td>同时依赖一个治疗模型和一个结局模型；<strong>只要其中一个（但非两个）被误设，仍保证相合</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>原书还补了一句双重稳健的性质：当两个模型都正确设定时，在治疗模型正确设定的前提下，它在所有相合且渐近正态的估计量中<strong>渐近方差最小</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　三种方法的区别可以用一句话概括：IPW 给<strong>人</strong>加权，标准化给<strong>结局</strong>建模，双重稳健两者都做。它们都依赖 5.1.3 的三个识别假定——技术只负责「在假定成立时怎么算」，不负责「假定是否成立」。</p>
+</blockquote>
+<p>原书最后交代了因果方法在临床试验里的历史（印刷页 74）：最初用于处理<strong>不依从</strong>（Robins, 1998；Rubin, 1998）；近来扩展到不依从之外、涉及其他伴发事件的情形，例如<strong>竞争事件</strong>（Schmidli et al., 2023；Young et al., 2020）。</p>
+<hr />
+<h2 id="5-2-因果推断在药物研发中扮演什么角色">5.2 因果推断在药物研发中扮演什么角色</h2>
+<h3 id="5-2-1-随机对照试验-为什么随机化这么关键">5.2.1 随机对照试验：为什么随机化这么关键</h3>
+<p>原书先摆监管立场（印刷页 74）：</p>
+<ul>
+<li><strong>EMA</strong> 的罕见病指南强调，为监管审批提交的孤儿药与儿科适应证证据<strong>大多基于 RCT</strong>，只有在完全无法避免时才应考虑偏离。</li>
+<li><strong>EMA</strong> 关于单组试验的思考文件开篇即说：RCT 是为新疗法疗效提供确证性证据的<strong>标准设计</strong>。</li>
+<li><strong>FDA</strong> 通常认为，采用安慰剂对照或阳性对照设计的<strong>随机优效性试验</strong>是有效性证据最有力的来源。</li>
+</ul>
+<p>原书接着问：为什么随机化对药物获批如此关键？答案是：<strong>随机化使研究者能够以很少的假定作出关于疗效的因果论断。</strong></p>
+<h4 id="四步推导">四步推导</h4>
+<p>原书给了一个完整的推导（印刷页 74–75），说明在随机化下 ATE 如何被识别。设我们关心</p>
+<div class="formula">$$\mathrm{ATE}=E\big(Y(1)-Y(0)\big)$$</div>
+<p>推导分四步，每一步标注所用的性质：</p>
+<div class="formula">$$
+\begin{aligned}
+\mathrm{ATE}
+&amp;=E\big(Y(1)\big)-E\big(Y(0)\big) &amp;&amp; \text{期望的线性}\\[2pt]
+&amp;=E_X\Big(E\big(Y(1)\mid X\big)\Big)-E_X\Big(E\big(Y(0)\mid X\big)\Big) &amp;&amp; \text{全期望公式}\\[2pt]
+&amp;=E_X\Big(E\big(Y(1)\mid Z=1,X\big)\Big)-E_X\Big(E\big(Y(0)\mid Z=0,X\big)\Big) &amp;&amp; \text{可交换性}\\[2pt]
+&amp;=E_X\Big(E\big(Y\mid Z=1,X\big)\Big)-E_X\Big(E\big(Y\mid Z=0,X\big)\Big) &amp;&amp; \text{一致性}
+\end{aligned}
+$$</div>
+<p>最后一行只含<strong>观测数据</strong>：$Y$、$Z$、$X$ 都是能收集到的。这就是「识别」的含义——因果量被写成了观测数据的函数。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这个推导值得逐行读，因为每一行都对应一个假定：</p>
+<ul>
+<li>第一行只用了期望的线性，没有假定；</li>
+<li>第二行只用了全期望公式，没有假定；</li>
+<li><strong>第三行用了可交换性</strong>——把 $E(Y(1)\mid X)$ 换成 $E(Y(1)\mid Z=1,X)$，这一步只有在「给定 $X$ 时治疗分配与潜在结局独立」时才成立；</li>
+<li><strong>第四行用了一致性</strong>——把 $Y(1)$ 换成实际观察到的 $Y$。</li>
+</ul>
+<p>换句话说，<strong>随机化买的不是「算法」，而是第三行那一步</strong>。它让「接受治疗的人」和「所有人」在期望上可比。</p>
+</blockquote>
+<h3 id="交互演示-混杂是怎么把关联与因果拉开的">交互演示：混杂是怎么把关联与因果拉开的</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 5-A　混杂、随机化与两个估计量</p>
+    <p class="viz-sub">教学构造的模拟数据，不来自原书。拖动滑杆改变「病情严重者更可能接受治疗」的强度：0 表示无混杂（近似随机化），越大表示混杂越强。观察关联差如何偏离真实的因果差。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="conf">混杂强度 <output id="conf-out">0.6</output></label>
+        <input type="range" id="conf" min="0" max="1" step="0.05" value="0.6">
+      </div>
+    </div>
+    <div id="fig5a"></div>
+    <div class="viz-readout" id="readout5a"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig5a");
+    var readout = document.getElementById("readout5a");
+    var slider = document.getElementById("conf");
+    var out = document.getElementById("conf-out");
+    if (!host || !slider) return;
+
+    // 可复现随机数
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function randn(rng) {
+      var u = 1 - rng(), v = rng();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    var N = 4000;
+    var TRUE_EFFECT = -5.0; // 教学构造：真实因果效应（结局越低越好）
+
+    function simulate(conf) {
+      var rng = mulberry32(20251019);
+      var ys = [], zs = [], xs = [];
+      for (var i = 0; i < N; i++) {
+        var x = randn(rng);                 // 基线严重程度（标准化）
+        // 混杂：x 越大越可能接受治疗
+        var p = 1 / (1 + Math.exp(-(conf * 2.2 * x)));
+        var z = rng() < p ? 1 : 0;
+        // 结局：真实治疗效应 + 严重程度的主效应
+        var y = TRUE_EFFECT * z + 3.0 * x + randn(rng) * 1.0;
+        xs.push(x); zs.push(z); ys.push(y);
+      }
+
+      function mean(a) { return a.reduce(function (s, v) { return s + v; }, 0) / a.length; }
+      var y1 = [], y0 = [], x1 = [], x0 = [];
+      for (var j = 0; j < N; j++) {
+        if (zs[j] === 1) { y1.push(ys[j]); x1.push(xs[j]); }
+        else { y0.push(ys[j]); x0.push(xs[j]); }
+      }
+      var naive = mean(y1) - mean(y0);
+
+      // 标准化（g 计算）：按组内线性回归后对全样本 X 取平均
+      function olsSlope(xv, yv) {
+        var mx = mean(xv), my = mean(yv), num = 0, den = 0;
+        for (var k = 0; k < xv.length; k++) { num += (xv[k] - mx) * (yv[k] - my); den += (xv[k] - mx) * (xv[k] - mx); }
+        return den === 0 ? 0 : num / den;
+      }
+      var b1 = olsSlope(x1, y1), b0 = olsSlope(x0, y0);
+      var a1 = mean(y1) - b1 * mean(x1);
+      var a0 = mean(y0) - b0 * mean(x0);
+      var allX = xs;
+      var std1 = a1 + b1 * mean(allX);
+      var std0 = a0 + b0 * mean(allX);
+      var standardized = std1 - std0;
+
+      return {
+        naive: naive,
+        standardized: standardized,
+        trueEffect: TRUE_EFFECT,
+        n1: y1.length, n0: y0.length,
+        meanX1: mean(x1), meanX0: mean(x0)
+      };
+    }
+
+    function render() {
+      var conf = +slider.value;
+      out.textContent = conf.toFixed(2);
+      var d = simulate(conf);
+
+      var vals = [d.trueEffect, d.naive, d.standardized];
+      var lo = Math.min.apply(null, vals) - 1.2;
+      var hi = Math.max.apply(null, vals) + 1.2;
+      var W = 620, H = 190, L = 70, R = 30, T = 24, B = 46;
+      var x = function (v) { return L + (v - lo) / (hi - lo) * (W - L - R); };
+      var rows = [
+        ["真实因果效应", d.trueEffect, "var(--series-3)"],
+        ["关联差（朴素）", d.naive, "var(--danger)"],
+        ["标准化估计", d.standardized, "var(--accent)"]
+      ];
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:620px">';
+      // zero line
+      svg += '<line x1="' + x(0) + '" y1="' + (T - 6) + '" x2="' + x(0) + '" y2="' + (H - B + 4) +
+             '" stroke="var(--line)" stroke-dasharray="3 3"></line>';
+      svg += '<text x="' + x(0) + '" y="' + (H - B + 18) + '" font-size="10" text-anchor="middle" fill="var(--ink-3)">0</text>';
+      rows.forEach(function (r, i) {
+        var y = T + i * 42;
+        svg += '<text x="' + (L - 8) + '" y="' + (y + 15) + '" font-size="12" text-anchor="end" fill="var(--ink-2)">' + r[0] + '</text>';
+        svg += '<rect x="' + Math.min(x(0), x(r[1])) + '" y="' + y + '" width="' + Math.abs(x(r[1]) - x(0)) +
+               '" height="22" rx="3" fill="' + r[2] + '" opacity="0.88"></rect>';
+        svg += '<text x="' + (x(r[1]) + (r[1] < 0 ? -6 : 6)) + '" y="' + (y + 16) +
+               '" font-size="12" font-weight="600" text-anchor="' + (r[1] < 0 ? "end" : "start") +
+               '" fill="' + r[2] + '">' + r[1].toFixed(2) + '</text>';
+      });
+      svg += '</svg>';
+      host.innerHTML = svg;
+
+      var bias = d.naive - d.trueEffect;
+      readout.innerHTML =
+        "治疗组基线严重程度均值 <strong>" + d.meanX1.toFixed(2) + "</strong>，对照组 <strong>" + d.meanX0.toFixed(2) + "</strong>。" +
+        "关联差 <strong>" + d.naive.toFixed(2) + "</strong>，真实因果效应 <strong>" + d.trueEffect.toFixed(2) + "</strong>，" +
+        "偏倚 <strong>" + (bias >= 0 ? "+" : "") + bias.toFixed(2) + "</strong>；" +
+        "标准化后 <strong>" + d.standardized.toFixed(2) + "</strong>。" +
+        (conf < 0.05
+          ? " 混杂为 0 时，关联差与因果效应几乎重合——这正是随机化的效果。"
+          : " 混杂越强，治疗组病情越重，朴素比较就越低估治疗的效果。");
+    }
+
+    slider.addEventListener("input", render);
+    render();
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>原书随后说（印刷页 75）：在 RCT 中把定义清晰的干预随机分配给两组患者，好处是<strong>一致性、正性与可交换性通常都成立，即使不再对基线协变量作条件化</strong>。于是 ATE 的估计就变得直接了当。</p>
+<p>所以因果推断在药物研发中的一个关键作用是：<strong>它为随机化临床试验提供了严格的论证。</strong></p>
+<p>但原书强调，用处不止于此（印刷页 75）：</p>
+<blockquote>
+<p>因果推断会把作出因果论断所必需的假定<strong>显性化</strong>。这些假定随后就能在试验团队内部、在申办方与监管方之间、以及在任何其他干系人之间被<strong>透明地讨论</strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　这句话是本章的枢纽。因果推断的价值不只是「多一套方法」，而是「把假定摆到桌面上」。一个不做因果思考的分析，它的假定往往藏在模型里、没人讨论；一旦用潜在结局写出来，假定就变成了可以争论的句子。</p>
+</blockquote>
+<h3 id="5-2-2-非随机化试验-目标试验框架">5.2.2 非随机化试验：目标试验框架</h3>
+<p>原书说（印刷页 75）：药物研发中存在一些<strong>仍希望作因果论断、但随机化不可行或不符合伦理</strong>的情形，例如：</p>
+<ul>
+<li>标准治疗完全无效（如终末期肿瘤患者）；</li>
+<li>希望从 RCT 之外已收集的数据（观察性研究、真实世界数据）得出结论。</li>
+</ul>
+<p>这正是<strong>目标试验框架</strong>（Hernán &amp; Robins, 2016；Hernán et al., 2022）最初提出时的设定。</p>
+<p>框架分两步：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>步骤</th>
+  <th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>第一步</td>
+  <td>在一个<strong>假想 RCT 的方案</strong>中，恰当地表述并记录感兴趣的因果问题；方案必须规定界定该因果估计目标的关键要素：入选资格标准、治疗策略、治疗分配、随访的起点与终点、结局、因果对比</td>
+</tr>
+<tr>
+  <td>第二步</td>
+  <td>用观察性（或真实世界）数据<strong>模拟</strong>该方案的各个组成部分：找出符合资格的个体；将其分配至与其数据相容的治疗策略；从分配之时（<strong>零时点</strong>）起随访至结局出现或随访结束；按目标试验的规定开展分析</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书补了一句关键操作：<strong>为模拟随机的治疗分配，通常需要校正基线混杂因素。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>　目标试验框架的精妙之处在于「先写方案，再找数据」。它强迫你把「理想中应该怎么做这个试验」写清楚，然后才问「现有数据能不能模拟它」。这和第 3 章的七步流程是同一种思路：<strong>先把问题定清楚，再谈怎么回答。</strong></p>
+</blockquote>
+<h3 id="5-2-3-单组试验">5.2.3 单组试验</h3>
+<p>原书说（印刷页 76）：如果随机化不可行或不符合伦理，人们往往考虑<strong>单组试验</strong>；因果推断提供了一个框架，用来呈现作出因果论断所必需的假定（综述见 Rippin et al., 2022）。</p>
+<p>原书给的例子是 Hampson 等（2023）：用真实世界数据为<strong>复发难治性滤泡性淋巴瘤</strong>的单组试验提供外部背景。</p>
+<p>这个例子的推理链条值得完整看一遍：</p>
+<ol>
+<li><strong>起点是临床问题</strong>：「评价 tisagenlecleucel 相对于现行标准治疗的疗效，以完全缓解、总生存以及无进展生存作为测量指标」。</li>
+<li><strong>把目标试验与 ICH E9(R1) 估计目标框架结合</strong>，后者主要贡献了<strong>伴发事件</strong>这一概念。</li>
+<li><strong>合并后表述出的因果效应</strong>：「在符合该单组试验入选标准与排除标准的患者中，处方 tisagenlecleucel 与标准治疗相比的因果效应是什么？」</li>
+</ol>
+<p>原书指出：这个因果效应对应的是<strong>接受治疗者的平均处理效应（ATT）</strong>，与前面定义的 ATE 不同。</p>
+<p>用伴发事件补充目标 RCT 的因果问题并加以模拟，原书列了四点好处：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>好处</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（i）</td>
+  <td>明确所估计的是哪个因果效应（此处是 ATT）</td>
+</tr>
+<tr>
+  <td>（ii）</td>
+  <td>理解入选标准与排除标准之间的差异</td>
+</tr>
+<tr>
+  <td>（iii）</td>
+  <td>列出伴发事件（此处为新的抗肿瘤治疗）并界定如何处理</td>
+</tr>
+<tr>
+  <td>（iv）</td>
+  <td>决定以哪个日期作为<strong>索引日期</strong>（患者进入被模拟试验的日期）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　ATT 与 ATE 的区别值得停一下。ATE 问「如果所有人都接受治疗 vs 所有人都不接受」；ATT 问「实际接受治疗的那群人，接受治疗 vs 不接受」。单组试验天然只能估后者，因为数据里只有接受治疗的人。<strong>明确说出「我估的是 ATT」，本身就是一种透明度的提升</strong>——这正是原书说的好处（i）。</p>
+</blockquote>
+<h3 id="5-2-4-药物研发中关心的因果效应">5.2.4 药物研发中关心的因果效应</h3>
+<p>原书说（印刷页 76–77）：我们通常关心<strong>最初随机分配的治疗</strong>对某一结局的效应，同时要考虑伴发事件，例如治疗中止、开始补救治疗、治疗转换。</p>
+<p>原书引 Hernán 等（2013）的一个关键论点：</p>
+<blockquote>
+<p>随机试验只被期望<strong>不存在基线混杂</strong>，但<strong>随机化后的混杂与选择偏倚并不在此列</strong>。这里的选择偏倚指各治疗组之间随访模式可能不同。</p>
+</blockquote>
+<h4 id="itt-不是估计目标">ITT 不是估计目标</h4>
+<p>这是本章一个很重要的澄清（印刷页 77）。原书说：</p>
+<ul>
+<li>最初的 ICH E9 指南（1998）建议采用<strong>意向治疗（ITT）原则</strong>，其含义是：(i) 所有随机化患者都应纳入分析；(ii) 治疗策略的效应最好基于<strong>治疗意图</strong>（计划的治疗方案）而非实际给予的治疗来评价。</li>
+<li>但 <strong>ITT 原则不是估计目标，而是一条原则</strong>，它指的是 ICH E9(R1) 如今所称的<strong>分析集</strong>。</li>
+<li>分析集涉及「临床试验中招募的患者（从人群中抽取的样本）应当被纳入分析」，因而<strong>完全属于估计层面的问题</strong>。</li>
+<li>ICH E9(R1) 把这一点称为<strong>全分析集</strong>，定义为尽可能接近包含所有随机化患者。</li>
+</ul>
+<p>原书接着指出旧指南的不足（印刷页 77）：ICH E9 说实施 ITT 需要所有随机化患者的<strong>完全随访</strong>；若数据不可得，建议用<strong>填补</strong>。但多年来的实践表明这一指导<strong>不够清晰</strong>：</p>
+<blockquote>
+<p>填补是由假定驱动的，而要评估这些假定的效度，就必须先明确自己所针对的是<strong>哪个估计目标</strong>。</p>
+</blockquote>
+<p>原书还补了一层：治疗中止、开始补救治疗、治疗转换这类临床事件<strong>本身就带有信息</strong>；在疗效分析中如何处理它们，<strong>已经超出单纯的缺失数据处理问题</strong>。</p>
+<p>Hernán 等（2013）的说法是：</p>
+<blockquote>
+<p>最初以随机对照试验开展的研究，实际上可能变成一项观察性研究，因而需要用与意向治疗分析互补、但又超出意向治疗分析的分析。</p>
+</blockquote>
+<p>原书说，这些分析往往根植于因果推断。</p>
+<h4 id="五种策略都能嵌入因果框架">五种策略都能嵌入因果框架</h4>
+<p>原书说（印刷页 77）：在 ICH E9(R1) 中，这类基线后事件被称为<strong>伴发事件</strong>，并提出了五种策略。正如 Lipkovich 等（2020）所讨论的，<strong>借助潜在结局，这五种策略都可以嵌入因果框架</strong>。</p>
+<p>原书还给了一个判断：<strong>五种策略中，治疗策略在精神上与 ITT 原则最为接近。</strong> 两者之间的细微差别由 Fletcher 等（2022）讨论。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「治疗策略最接近 ITT」这句话容易误读。ITT 讲的是「纳入谁」（分析集），治疗策略讲的是「伴发事件怎么处理」（估计目标要素）。两者在精神上接近，是因为它们都主张「不要因为患者没按计划走就把他排除掉」；但它们在框架里处在不同层级。把 ITT 当成估计目标，正是原书要纠正的混淆。</p>
+</blockquote>
+<h4 id="按方案集-pps-分析为什么不估计因果效应">按方案集（PPS）分析为什么不估计因果效应</h4>
+<p>原书给了一个很有说服力的论证（印刷页 77–78）。传统上，人们希望估计「最能反映方案背后科学模型的治疗效应」，做法是在治疗组与对照组中<strong>依从方案的亚组</strong>之间比较结局。</p>
+<p>但从潜在结局看：</p>
+<ul>
+<li><strong>方案依从性是一个基线后变量</strong>；</li>
+<li>因此每位患者在治疗组和在对照组上<strong>依从方案的潜在结局可能各不相同</strong>；</li>
+<li>于是这个分析<strong>并不估计因果效应</strong>，除非作出一个很强的假定——<strong>方案依从性的潜在结局与所分配的治疗相互独立</strong>。</li>
+</ul>
+<p>原书说，这一点也反映在 ICH E9(R1) 中：指南指出，<strong>也许无法构造出一个相关的估计目标，使对 PPS 的分析与之保持一致</strong>；并且此后「也可能构造出与分析方法相一致的估计目标，从而更好地回应通常与 PPS 分析相关联的那个目的」；若确实如此，<strong>对 PPS 进行分析未必能增添新的见解</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这段推理的关键一步是「依从性本身是治疗后变量」。一旦承认这一点，PPS 的问题就清楚了：你按一个<strong>治疗后</strong>的特征去分组，等于在治疗组和对照组里做了<strong>不同的筛选</strong>。两组的「依从者」不是同一群人，比较他们就不是在比较治疗。这与第 5.3.5 节批评「朴素比较抗药抗体阳性者」是同一个逻辑。</p>
+</blockquote>
+<p>原书还提到：PPS 分析在<strong>疫苗试验</strong>背景下的作用，以及它与因果推断技术的相互关系，Michiels 等（2022）作了考察。</p>
+<h4 id="临床试验中断">临床试验中断</h4>
+<p>原书说（印刷页 78）：COVID-19 大流行及封禁措施引发了多种伴发事件，例如因药物供应问题导致的治疗中止。在考虑这类事件与原研究问题的相互作用时，<strong>估计目标框架与因果推断思维显示出极大价值</strong>（Akacha et al., 2020；Meyer et al., 2020；Van Lancker et al., 2023）。</p>
+<p>原书举了一个具体情形：<strong>在不存在 COVID-19 造成的物资与调度困难的条件下估计治疗效应</strong>，可能具有相关性。这个假设性估计目标<strong>可能需要因果推断文献中的假定或分析技术</strong>。更多细节见第 23 章。</p>
+<h4 id="主要分层">主要分层</h4>
+<p>原书说（印刷页 78–79）：另一种已进入药物研发的因果效应建立在<strong>主要分层</strong>之上，它对应 ICH E9(R1) 五种策略之一。</p>
+<p>原书列了 RCT 中一类常见问题：比较由<strong>基线后变量</strong>界定的亚群体。这类变量可以是：</p>
+<ul>
+<li>不良事件的发生；</li>
+<li>剂量的降低；</li>
+<li>某一生物标志物的数值高于某个阈值；</li>
+<li>暴露量低于某个阈值。</li>
+</ul>
+<p>按 ICH E9(R1) 的框架，这些都可视为<strong>伴发事件</strong>——定义是「在治疗开始之后发生、并且影响与感兴趣的临床问题相关联的测量的解读或测量的存在」的那些事件。</p>
+<p>处理方式之一是<strong>主要分层</strong>：<strong>分层依据伴发事件的潜在结局来界定</strong>；感兴趣的治疗效应在其中某一层或若干层的组合中定义。</p>
+<p>原书给的例子很典型（靶向肿瘤试验中的抗药物抗体）：</p>
+<blockquote>
+<p>在治疗组中产生抗药物抗体的患者是否仍能从治疗中获益？</p>
+</blockquote>
+<p>原书说，这个例子的更多细节见 Kong 等（2023）；已有各种基于不同假定的估计方法（如 Lipkovich et al., 2022），5.3 节会进一步讨论。Bornkamp 等（2021）讨论了主要分层在药物研发中的潜在作用；Bornkamp 与 Bermann（2020）给了一个「生物标志物超过阈值」的说明性例子；Qu 等（2020）考察了对依从者的效应。主要分层的更多细节见第 19 章。</p>
+<hr />
+<h2 id="5-3-因果推断与-ich-e9-r1-如何相互作用">5.3 因果推断与 ICH E9(R1) 如何相互作用</h2>
+<p>原书在 5.3 节开头就说了一句很值得玩味的话（印刷页 79）：</p>
+<blockquote>
+<p>表面上看，ICH E9(R1) 指南并未提及或使用因果推断文献中的概念与方法，<strong>事实上「causal（因果）」一词从未在指南中出现</strong>。</p>
+</blockquote>
+<p>但正如 Scharfstein（2019）所指出的，<strong>因果推断的概念显然贯穿整份指南</strong>。原书给了两条证据：</p>
+<ol>
+<li>五种伴发事件策略所对应的估计目标<strong>都可以用潜在结局的记号写出</strong>（Lipkovich et al., 2020）；</li>
+<li>Drury 等（2024）强调，估计目标框架与因果推断是<strong>互补的范式，而非彼此竞争的范式</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　「causal 一词从未出现」这件事本身就是本章的一个论点：一个框架可以在不使用某个领域术语的情况下，采用那个领域的核心思想。反过来说，判断一份文件是否「用了因果思维」，不能只看它有没有写「因果」二字，而要看它有没有把「同一位患者在另一种治疗下会怎样」这个问题写清楚。</p>
+</blockquote>
+<h3 id="5-3-1-治疗效应的定义">5.3.1 治疗效应的定义</h3>
+<p>原书引 ICH E9(R1) A.3 节（印刷页 80）：</p>
+<blockquote>
+<p>药物开发与上市许可的核心问题，是确立治疗效应的存在并估计其大小：<strong>也就是治疗的结局与同一批受试者在另一种治疗下本会发生的结局相比如何。</strong></p>
+</blockquote>
+<p>原书说，这与因果推断文献中的定义非常接近。它引 Hernán 与 Robins（2020）技术要点 1.1：</p>
+<blockquote>
+<p>由反事实结局均值之间的对比所定义的平均因果效应，是最常用的人群因果效应。……一般而言，人群因果效应可以定义为在不同行动或不同治疗取值下，反事实结局的边际分布的任意泛函之间的对比。</p>
+</blockquote>
+<p>原书随后给了一个技术性的提醒（印刷页 80）：</p>
+<blockquote>
+<p>这一定义意味着，某些回归模型中的治疗效应模型参数<strong>未必是因果效应</strong>（或只有在某些额外假定下才是）。</p>
+</blockquote>
+<p>相关讨论可参见 Daniel 等（2021），他们讨论了<strong>边际治疗效应度量与条件治疗效应度量</strong>，以及与之密切相关的<strong>效应度量可合并性（collapsibility）</strong>概念。</p>
+<p>原书的结论是：尽管两者对治疗效应的定义如此相似，<strong>ICH E9(R1) 并未深入这些技术细节，甚至没有使用「因果效应」一词</strong>；因此，即便指南的定义可能被读作对治疗效应施加了某种限定，<strong>这一结论似乎也不是指南的本意</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「回归系数未必是因果效应」这句话值得单独记。在线性模型里，校正协变量后的系数通常可以解释为条件效应；但在非线性模型（如 logistic 回归的比值比）里，校正前后的系数不可直接比较——这就是可合并性问题。第 20 章会专门讲这件事。本讲只需要知道：<strong>「模型里的治疗项」与「因果效应」不是同义词，需要额外论证。</strong></p>
+</blockquote>
+<h3 id="5-3-2-估计目标定义与统计假定的分离">5.3.2 估计目标定义与统计假定的分离</h3>
+<p>原书说（印刷页 80）：ICH E9(R1) 倡导的框架是——<strong>先给出估计目标的定义，随后再规定统计估计方法及其假定</strong>。</p>
+<p>原书指出，这种分离与因果推断文献一致，尤其是：</p>
+<ul>
+<li>van der Laan 与 Rose（2011）的<strong>目标学习</strong>路线图；</li>
+<li>更近期的<strong>少假定推断</strong>（assumption-lean inference；Vansteelandt &amp; Dukes, 2022）。</li>
+</ul>
+<p>在这一文献脉络里，主张分离的理由是：</p>
+<blockquote>
+<p>我们应当<strong>在不援引统计假定的情况下</strong>来界定科学问题或感兴趣的量，尤其因为这些假定往往<strong>无法确知是否成立</strong>。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　这条理由与第 2 章「估计目标是估什么，不是怎么估」是同一件事的两种说法。第 2 章从<strong>写作规范</strong>的角度说（估计目标定义不应包含数据处理程序）；这一节从<strong>认识论</strong>的角度说（科学问题应当独立于可能不成立的假定）。两者指向同一个操作：先把问题写死，再谈方法。</p>
+</blockquote>
+<h3 id="5-3-3-伴发事件与假设策略-把它看成时变治疗">5.3.3 伴发事件与假设策略：把它看成时变治疗</h3>
+<p>这一节是本章最有技术启发的部分（印刷页 81）。</p>
+<p>原书先承认一个事实：<strong>查阅现代因果推断文献，并不会发现与伴发事件明确对应的概念。</strong> 但可以建立联系：</p>
+<blockquote>
+<p>如果把伴发事件看作一种<strong>时变治疗</strong>（time-varying treatment），就能建立两者之间的联系；同时要注意，这种「治疗」与最初随机分配的治疗是<strong>不同</strong>的。</p>
+</blockquote>
+<p>原书给的例子很具体：一项糖尿病试验，若随访期间某患者血糖控制变得足够差，则该患者接受<strong>胰岛素补救治疗</strong>。</p>
+<p>在这个例子里：</p>
+<ul>
+<li>可以设想一个<strong>假设策略</strong>估计目标，它问的是「假如胰岛素补救治疗不可用，结果本会如何」；</li>
+<li>此时「随访期间接受补救用药」可视为一种<strong>时变治疗</strong>；</li>
+<li>该假设策略估计目标就可以写成：<strong>「若在该时变治疗于所有随访时间点都被设定为零时（即对补救用药进行干预，使其在试验中不可获得），A 对比 B 的效应」</strong>。</li>
+</ul>
+<p>原书还建立了与<strong>因果中介分析</strong>的联系（印刷页 81）：</p>
+<blockquote>
+<p>这样的假设策略估计目标对应于<strong>控制直接效应</strong>（controlled direct effect；Pearl, 2001a, b），其中是否接受补救用药充当了随机分配治疗对最终结局之效应的<strong>中介变量</strong>。</p>
+</blockquote>
+<p>这个联系带来两个实际好处：</p>
+<ol>
+<li><strong>可以借用因果推断文献中关于此类效应的可识别性与估计的进展</strong>（Olarte Parra et al., 2023）；</li>
+<li>特别是，<strong>使得在估计过程中使用伴发事件发生之后的数据成为可能</strong>——而现有做法通常并不这样做，由此<strong>可能带来效率的提升</strong>（Lasch et al., 2023）。</li>
+</ol>
+<blockquote>
+<p><strong>教学补充</strong>　第 2 点值得展开。按常规理解，假设策略意味着「事件之后的数据不用」；但如果把它看成时变治疗，就可以用中介分析的方法，<strong>用事件之后的数据去估计「如果没有这个时变治疗会怎样」</strong>。这不是推翻假设策略，而是给它多了一条估计路径——而且这条路径可能更有效率。这是「换一种语言看同一个问题」带来的实际收益。</p>
+</blockquote>
+<h3 id="5-3-4-明确界定干预的重要性">5.3.4 明确界定干预的重要性</h3>
+<p>这一节讨论一个哲学性但很实际的问题（印刷页 81–82）。</p>
+<p>原书说：因果推断研究者之间长期存在一场争论——<strong>因果效应的概念是否只能归属于干预</strong>。这可以追溯到 Holland（1986）的格言：</p>
+<blockquote>
+<p><strong>无操纵则无因果</strong>（no causation without manipulation）。</p>
+</blockquote>
+<p>Holland 以<strong>种族和性别</strong>为例，说明它们属于无法操纵的特征，因此不能成为原因。</p>
+<p>原书说，这一观点也体现在 SUTVA／一致性假定之中——<strong>潜在结局必须是明确定义的</strong>。</p>
+<p>反方观点：Bollen 与 Pearl（2013）不同意这句格言，认为它<strong>过于狭窄</strong>——它只适用于人为干预，而把「月亮是否引起潮汐」这类因果问题排除在外。</p>
+<p>Hernán（2005）则走得更远：<strong>要使某个暴露或治疗的效应具有明确定义，就必须清楚界定该暴露或治疗究竟将如何被操纵。</strong></p>
+<p>原书用<strong>瘦体重与脂肪质量之比</strong>的例子说明这一点（印刷页 81–82）：</p>
+<ul>
+<li>用观察性数据估计「瘦脂比对老年人功能结局的影响」；</li>
+<li>适当校正混杂后，对比的是瘦脂比高者与低者的结局；</li>
+<li>但这个估计值<strong>并不对应于一个明确定义的因果效应</strong>，因为我们没有考虑那些能改变瘦脂比的可能干预；</li>
+<li>可行的干预有多种（即便不合伦理）：<strong>剧烈运动、饥饿、手术</strong>；</li>
+<li>每一种都可能改变瘦脂比，但它们对功能结局的作用<strong>大概截然不同</strong>；</li>
+<li>所以实际上存在的是一组随瘦脂比不同而不同的可能因果效应，<strong>无法确定观察性研究的估计值对应其中哪一个</strong>。</li>
+</ul>
+<h4 id="这与估计目标有什么关系">这与估计目标有什么关系</h4>
+<p>原书说，初看这问题与设计好的随机化试验关系不大——试验方案对治疗的定义与给药方式都有确切细节。<strong>但一旦考虑如何处理伴发事件，这段讨论就变得相关了。</strong></p>
+<p><strong>假设策略的例子</strong>（印刷页 82）：</p>
+<ul>
+<li>在胰岛素补救的例子中，可以设想「不允许患者获得胰岛素补救治疗」的试验。这种试验不合伦理、不会真做，但<strong>原理上可以设想</strong>。</li>
+<li>再考虑「因不良事件而中止随机治疗」。若对这项伴发事件用假设策略，问的是「假如我们<strong>设法迫使</strong>患者尽管出现不良事件仍继续接受随机治疗，结果本会如何」。</li>
+<li>原书说：且不论这个估计目标对干系人是否相关，<strong>这样的效应是否具备明确定义就已不太清楚</strong>——「在医学上存在禁忌的情况下，我们凭什么迫使患者继续服药，又凭什么说服医生参与其中？」</li>
+<li>可以想象各种不合伦理的做法来实现这一点，但与瘦脂比的例子类似，<strong>不同做法可能导致结局的实质性差异</strong>。</li>
+<li>因此可以说，在「患者在整个随访期间都留在随机分配治疗上」这一假设情形下比较 A 与 B 的估计目标，<strong>其定义是不明确的</strong>。</li>
+</ul>
+<p><strong>治疗策略的例子</strong>（印刷页 82–83）：</p>
+<ul>
+<li>Hernán 与 Scharfstein（2018）在对 2017 年 ICH E9(R1) 草案的建设性批评中指出，治疗策略还应就<strong>研究者与患者应当如何对伴发事件作出反应</strong>作出精确规定。</li>
+<li>例如治疗条件「服用治疗 A」可能指：<ul>
+<li>「开始服用治疗 A 并一直持续到随访结束（例如不论是否发生不良事件）」；</li>
+<li>或「开始服用治疗 A 并服用至随访结束，<strong>除非发生不良事件，在这种情况下改服治疗 C</strong>」；</li>
+<li>或其他含义。</li>
+</ul>
+</li>
+<li>因此他们主张：<strong>如果伴发事件的发生会或可能改变患者所接受的治疗，就应把伴发事件的可能发生纳入治疗方案的定义之中。</strong></li>
+</ul>
+<p>原书接着说：2019 年最终版 ICH E9(R1) 把「治疗」引入为估计目标的一个<strong>新要素</strong>，而治疗策略背后的思想是——<strong>随后的治疗中止以及中止后可能服用替代药物，都可以成为这一治疗要素的组成部分</strong>（因为它们反映了患者使用该药的真实经历）。</p>
+<p>但原书也承认一个现实困难（印刷页 83）：</p>
+<blockquote>
+<p>预先精确规定研究者或患者应当如何对治疗中止这类事件作出反应、或者将会开具何种后续用药，<strong>未必总是可行</strong>。就某些疾病而言，不同地区的医疗实践可能不同——例如在某一地区可能会开具某种高效补救用药，而在其他地区则不会。<strong>这就构成对 SUTVA／一致性假定的违背。</strong></p>
+</blockquote>
+<p>原书最后给了一个平衡的判断：在另一些情形下，补救用药上的这种具体差异<strong>对结局不会有重要影响</strong>。但 SUTVA／一致性假定是一个重要提醒：<strong>估计目标中治疗这一要素应当经过审慎界定。</strong></p>
+<blockquote>
+<p><strong>教学补充</strong>　这一节把「策略选择」从技术问题变成了<strong>定义是否成立</strong>的问题。判断标准可以总结成一句话：<strong>你能不能把这个策略描述成一个说得通的干预？</strong></p>
+<ul>
+<li>假设策略：如果能设想「怎么阻止这个事件」且不同阻止方式不会导致不同结局，定义就清楚；如果不同阻止方式会导致不同结局（如强迫继续服药），定义就模糊。</li>
+<li>治疗策略：如果能说清「事件发生后怎么办」（换什么药、停多久），定义就清楚；如果不同地区做法不同，就违背一致性。</li>
+</ul>
+<p>这条标准比「哪种策略更常用」有用得多。</p>
+</blockquote>
+<h3 id="5-3-5-主要层策略">5.3.5 主要层策略</h3>
+<p>原书说（印刷页 83）：ICH E9(R1) 与因果推断文献<strong>最明显相通之处</strong>，在于讨论用主要层策略处理伴发事件。</p>
+<p>主要层的定义方式（原书表述）：</p>
+<blockquote>
+<p>估计目标定义在人群的一个子集上，该子集由<strong>伴发事件在不同随机分配治疗下的潜在结局的取值</strong>所确定。</p>
+</blockquote>
+<p>原书补了一句：尽管 ICH E9(R1) 在描述时<strong>并未正式使用潜在结局的术语或记号</strong>。</p>
+<p>从药物研发角度，已有论证指出若干相关问题（往往是<strong>事后提出的</strong>）可识别为主要层类型（Bornkamp et al., 2021）。Akacha 等（2017）提出：从患者、医生、监管方与支付方的视角看，最受关注的是一种<strong>三方估计目标方法</strong>，其中三个估计目标有一个属于主要层类型。</p>
+<h4 id="批评">批评</h4>
+<p>原书说，因果推断学界对主要层估计目标的<strong>实用价值似乎意见不一</strong>（印刷页 83–84）。Scharfstein（2019）与 Stensrud、Dukes（2022）的批评有两点：</p>
+<ol>
+<li><strong>对某一位给定患者而言，在基线时并不能确定其是否属于该效应所涉及的主要层患者。</strong></li>
+<li>主要层效应的估计<strong>依赖于无法从观测数据中验证的假定</strong>，特别是在需要<strong>跨世界假定</strong>（cross-world assumptions）时——而这类假定在因果推断学界存在争议（另见 Richardson &amp; Robins, 2013）。</li>
+</ol>
+<p>原书补了一句：即便考虑到有时可以<strong>基于基线协变量对主要层归属建模</strong>（从而在基线时预测单个患者某些伴发事件发生与否的似然），或者已针对这些假定做了敏感性分析，<strong>上述几点仍然是重要的告诫</strong>。</p>
+<h4 id="为什么仍然值得用">为什么仍然值得用</h4>
+<p>原书说（印刷页 84）：尽管有这些顾虑，主要层估计目标<strong>仍然受到关注</strong>。原因是：在许多情形下，对这类问题只是<strong>朴素地进行事后分析</strong>，而采用主要层与潜在结局的视角<strong>可能带来更为合理的分析</strong>。</p>
+<p>原书用<strong>抗药物抗体</strong>的例子说明「朴素比较为什么不行」（印刷页 84）：</p>
+<ul>
+<li>抗药物抗体可能与药物结合，因此「抗体的出现是否影响疗效或安全性」是一个重要问题；</li>
+<li>抗体的存在是<strong>基线后事件</strong>，有时可能<strong>只出现在试验治疗组</strong>；</li>
+<li>朴素的比较有两种：<ul>
+<li>试验组中出现抗体的患者 vs 对照组<strong>全部</strong>患者；</li>
+<li>或试验组中未出现抗体的患者 vs 对照组全部患者。</li>
+</ul>
+</li>
+<li>原书说，这种比较<strong>一般不具有因果解释</strong>。理由可以从一个事实看出：<strong>在试验组上对基线后事件作了条件化（取子集），而对照组上并没有这种条件化或取子集操作。</strong></li>
+<li>在治疗中形成与未形成抗体的两组人群，<strong>其基线特征可能不同</strong>，因此不能给出治疗效应的因果结论。</li>
+</ul>
+<p>更多细节见 Kong 等（2023），实例见 Peters 等（2022）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这段批评的要点可以压缩成一句话：<strong>你在治疗组里按一个治疗后特征筛了人，在对照组里没筛，两组的可比性就被破坏了。</strong> 这与 5.2.4 节批评 PPS 是同一个结构。主要层策略的价值在于：它<strong>明确承认</strong>这种筛选的存在，并用潜在结局把「谁属于哪一层」定义清楚，从而让假定变得可见——而不是假装朴素比较没有筛选。</p>
+</blockquote>
+<h3 id="5-3-6-假定与敏感性分析的重要性">5.3.6 假定与敏感性分析的重要性</h3>
+<p>原书说（印刷页 84）：ICH E9(R1) 很少谈具体统计方法与假定，但在 A.2 节给出了一个框架——除主估计量外，还考虑<strong>一系列敏感性估计量</strong>（详见第 1、2 章）。后者<strong>以同一个估计目标为目标</strong>，但考察主估计量对其一个或多个统计假定的敏感性。</p>
+<p>原书说，这与因果推断文献的一贯强调一致：<strong>把从观测数据识别估计目标所需的假定明确写出来，并发展允许评估统计推断对关键假定敏感性的方法。</strong></p>
+<p>原书给了两个具体做法：</p>
+<ul>
+<li>使用<strong>因果图</strong>以及有关潜在结局的假定，可以帮助试验的相关各方理解所作的假定是否合理，从而理解由此得到的治疗效应估计值是否可以依赖（Olarte Parra et al., 2023）。</li>
+<li>就敏感性分析而言：在药物试验中，针对<strong>非随机缺失</strong>的敏感性分析如今已普遍开展；但据原书作者所知，<strong>来自因果推断的敏感性分析方法</strong>（例如 Brumback et al., 2004）<strong>至今使用得较少</strong>。原书预计，未来从事试验分析的人员会更多地采用这类方法。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　最后这句是一个<strong>诚实的现状判断</strong>，值得照录：因果推断的敏感性分析方法在药物试验里还不常用。这不是说它们不好，而是说实践还没跟上。读到这类方法时，可以问两个问题：它压力检验的是哪个假定？这个假定在当前的试验里是否可能被违背？</p>
+</blockquote>
+<hr />
+<h2 id="5-4-结束语">5.4 结束语</h2>
+<p>原书的收尾（印刷页 85–86）分几层。</p>
+<p><strong>第一层：结论。</strong> 因果思维与因果推断在全球药物研发中发挥重要作用。原书说：</p>
+<blockquote>
+<p>我们相信，药物研发的最终目标是回答关于治疗所期望与不期望效应的<strong>因果问题</strong>。患者和医疗服务提供者想知道：接受某种治疗与不接受该治疗相比，是否会影响其健康状况；他们还想知道这种效应的大小。用潜在结局框架来表述这类问题，显得自然且直观。</p>
+</blockquote>
+<p><strong>第二层：与监管的连接。</strong> 在全球药物研发中，我们参照 ICH E9(R1) 定义所关心的治疗效应；5.3.1 节详细讨论了两者定义的相似性。原书还提到，<strong>FDA 关于协变量校正的指南（FDA, 2023）也提到因果推断方法</strong>，凸显了因果推断方法学在监管情境中的相关性。</p>
+<p><strong>第三层：因果推断提供什么。</strong> 原书列了三条：</p>
+<ul>
+<li>一套用以<strong>精确定义科学问题</strong>的语言；</li>
+<li>对<strong>所需假定</strong>的清晰认识；</li>
+<li><strong>估计效应</strong>的统计方法。</li>
+</ul>
+<p><strong>第四层：它能做什么。</strong> 原书列了七条：</p>
+<ul>
+<li>为既有方法的效度提供更清晰的认识；</li>
+<li>对既有方法的效度提出问题；</li>
+<li>帮助处理伴发事件；</li>
+<li>使估计目标不限于治疗策略效应；</li>
+<li>就如何估计治疗策略效应给出清晰思路；</li>
+<li>指导采用恰当的方法利用试验外部数据；</li>
+<li>支持对观察性数据开展有原则的分析。</li>
+</ul>
+<p><strong>第五层：坦率的保留。</strong> 原书说，我们对因果推断在药物研发中潜在影响的认识和评估<strong>才刚刚开始</strong>；还需要更多经验；<strong>在不远的将来，我们不太可能看到关于相关因果估计目标、可识别的合理假定或恰当估计方法的通用建议</strong>。</p>
+<p>原书给了一个具体的例子说明这种不成熟：<strong>ICH E9(R1) 并未明确提及识别假定</strong>；而且指南大体上只区分<strong>两项任务</strong>（定义估计目标、规定统计分析），而因果推断中常常区分<strong>三项任务</strong>。Stensrud 与 Dukes（2022）认为区分以下三项很有帮助：</p>
+<ol>
+<li>把研究问题转译为<strong>形式化的因果估计目标</strong>；</li>
+<li>评估该因果估计目标<strong>可识别的条件</strong>；</li>
+<li>从观测数据<strong>估计</strong>该因果估计目标。</li>
+</ol>
+<p><strong>第六层：两个阻碍因素。</strong> 原书说，因果推断在药物研发中逐渐被采用，但有两个潜在阻碍：</p>
+<ol>
+<li><strong>因果推断社区内部存在不同的思想流派</strong>，在若干基础问题上存在分歧（例如「因果效应的定义是什么？」「哪一类假定是可以接受的？」）；而且<strong>目前还没有一个统领全局的因果推断框架</strong>。原书举了两个并行框架：Hernán 与 Robins（2016）的目标试验框架，以及 Petersen 与 van der Laan（2014）的另一种形式化框架（侧重把因果建模与统计估计整合起来，而不是模仿 RCT）。这两个框架之间的一致性、以及它们与 ICH E9(R1) 的相互作用，<strong>尚不完全清楚</strong>。</li>
+<li><strong>对临床试验分析中不可检验假定的迟疑态度。</strong> 原书引 Hernán 等（2013）的话：</li>
+</ol>
+<blockquote>
+<p>采用这些互补方法的一个关键障碍，是普遍不愿接受这样一个事实：要克服意向治疗（ITT）分析的局限，就必须借助<strong>不可检验的假定</strong>。要接纳这些更精细的分析，就需要为随机化试验的设计与实施提供一个新框架。</p>
+</blockquote>
+<p>原书说：尽管可以把 ICH E9(R1) 视为这样的框架，但<strong>普遍依赖不可检验假定所带来的迟疑态度依然存在</strong>。</p>
+<p><strong>第七层：展望。</strong> 原书说，本章的示例只展示了因果思维能作出重大贡献的应用领域中很小的一部分。相关领域不仅包括<strong>药物发现</strong>（Cai et al., 2022）与<strong>药物计量学</strong>（Rogers et al., 2023），还包括围绕<strong>临床试验多样性</strong>的考量——其中<strong>可推广性</strong>（generalizability）与<strong>可迁移性</strong>（transportability）的因果推断概念（Dahabreh et al., 2020）可能发挥重要作用。</p>
+<p>原书最后说：</p>
+<blockquote>
+<p>临床试验专家群体与因果推断研究者群体需要<strong>更紧密地协作</strong>，理解彼此的视角、术语与约束。在这一背景下，试验设计与监管要求所扮演的角色需要审慎考量。我们有义务为患者与医疗服务提供者回答关于所涉治疗的因果问题，并通过药品说明书清晰地传达这些答案。</p>
+</blockquote>
+<hr />
+<h2 id="案例-用潜在结局重写一个伴发事件问题">案例　用潜在结局重写一个伴发事件问题</h2>
+<p>这个案例是<strong>教学构造</strong>：把原书 5.3.3 的胰岛素补救例子与 5.3.4 的「定义清晰性」讨论拼在一起，演示怎么用潜在结局语言检查一个估计目标是否成立。不涉及数值。</p>
+<p><strong>设定</strong>：糖尿病试验，随机分配 $Z\in\{A,B\}$；主要终点是第 24 周 HbA1c 变化 $Y$；伴发事件 $E$ = 随访期间开始胰岛素补救治疗。</p>
+<p><strong>第一步：写出两种策略下的估计目标</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>用潜在结局写</th>
+  <th>自然语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>$E\big[Y(\text{按方案允许补救})\big]$ 的组间对比</td>
+  <td>在允许补救用药的真实条件下，A vs B 的效应</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>$E\big[Y(\text{若补救在所有随访时点被设为零})\big]$ 的组间对比</td>
+  <td>假如补救用药不可获得，A vs B 的效应</td>
+</tr>
+<tr>
+  <td>复合变量</td>
+  <td>把 $E$ 纳入 $Y$ 的定义（例如发生 $E$ 记为失败）</td>
+  <td>把补救用药算作结局的一部分</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第二步：检查一致性——「治疗」有唯一版本吗</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>需要说清什么</th>
+  <th>说不清会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>事件发生后怎么办：换什么药、停多久、是否允许剂量调整</td>
+  <td>不同地区做法不同 → 违背一致性 → $Y(z)$ 不唯一</td>
+</tr>
+<tr>
+  <td>假设策略</td>
+  <td>「补救不可获得」具体指什么：完全禁止？还是允许但不可及？</td>
+  <td>不同阻止方式导致不同结局 → 估计目标定义不清</td>
+</tr>
+<tr>
+  <td>复合变量</td>
+  <td>事件如何计入变量：记为失败？记为最差值？</td>
+  <td>不同计法给出不同变量 → 换了问题</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第三步：检查正性——数据里有可比对象吗</strong></p>
+<ul>
+<li>若某个中心从不使用胰岛素补救，「补救可用」这一层在该中心不存在；</li>
+<li>若某类患者（如肾功能不全）几乎从不接受补救，该层里也没有可比对象；</li>
+<li>这两种情况都会让「治疗策略」下的估计在某些层里无数据支撑。</li>
+</ul>
+<p><strong>第四步：检查可交换性——需要假定什么</strong></p>
+<ul>
+<li>在 RCT 里，基线可交换性由随机化保证；</li>
+<li>但<strong>伴发事件之后</strong>的数据可能受<strong>随机化后混杂</strong>影响（例如开始补救用药的人本身病情更重）；</li>
+<li>治疗策略要用这些数据，就必须对随机化后混杂作出假定或校正；</li>
+<li>假设策略若使用事件后数据（5.3.3 的中介思路），同样需要相应假定。</li>
+</ul>
+<p><strong>这张案例要你看什么</strong></p>
+<ol>
+<li><strong>策略不是标签，是定义。</strong> 写「用假设策略」不等于说清了估计目标；还要说清「怎么假设」。</li>
+<li><strong>一致性是最容易被忽略的假定</strong>，因为它不像可交换性那样有明确的技术名称，却直接决定 $Y(z)$ 有没有唯一含义。</li>
+<li><strong>三种策略对数据的要求不同</strong>，因此对假定的要求也不同。治疗策略要处理随机化后混杂；假设策略要处理「假设情境是否可实现」；复合变量要处理「事件如何计分」。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 5.1　关联与因果</div>
+<p>用吸烟与肺癌的例子，分别写出「关联」与「因果」两个问题。如果吸烟者与不吸烟者在年龄分布上不同，哪一个问题会受影响？为什么？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>因果问题</strong>：「若所有人都吸烟，肺癌发生率与所有人都不吸烟相比如何？」记号是 $E[Y(1)]$ vs $E[Y(0)]$。</p>
+<p><strong>关联问题</strong>：「实际吸烟的人肺癌发生率与实际不吸烟的人相比如何？」记号是 $E(Y\mid Z=1)$ vs $E(Y\mid Z=0)$。</p>
+<p><strong>年龄分布不同会影响关联问题</strong>，因为关联对比直接比较两个实际人群，而这两个人群在年龄上不可比。因果问题问的是「所有人」在两个反事实世界里的对比，理论上不受实际人群构成影响——但它要从数据里识别出来，就必须借助可交换性假定；如果年龄是混杂因素且未校正，识别就会失败。</p>
+<p>原书引 Fisher 的质疑，本质上是说：观察到的关联可以由「共同病因」解释。这正是关联不能直接当因果的原因。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.2　三个假定各防什么</div>
+<p>SUTVA（一致性 + 无干扰）、可交换性、正性，各自防的是哪种失败模式？请为每个假定举一个临床试验中的具体违背场景。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>一致性</strong>防「治疗定义不清」。场景：同一个「心脏移植」，不同医生用不同手术技术；或同一个「X 药 10 mg」，不同中心允许不同的剂量调整规则。此时 $Y_i(z)$ 不唯一，观察到的结局未必等于「接受 z」的潜在结局。</p>
+<p><strong>无干扰</strong>防「一个人的结局受别人治疗影响」。场景：疫苗试验中，某人的感染风险取决于周围人是否接种（群体免疫）；或同一病区里，接受新药的患者与接受对照的患者互相影响（如共用护理资源）。</p>
+<p><strong>可交换性</strong>防「组间本来就不一样」（混杂）。场景：观察性研究里，用新药的人病情更重；或 RCT 中虽基线随机，但伴发事件之后开始补救用药的人病情更重——这时事件后的数据存在随机化后混杂。</p>
+<p><strong>正性</strong>防「某一层里没有可比对象」。场景：某中心从不使用胰岛素补救，则「补救可用」这一层在该中心不存在；或某类患者几乎从不吸烟，则吸烟组在该层里没有数据。</p>
+<p>四个假定合起来，才保证 $E[Y(1)-Y(0)]$ 能从观测数据识别出来。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.3　三步推导</div>
+<p>原书用四行等式证明随机化下 ATE 可识别。请指出哪一行用了可交换性、哪一行用了一致性，并说明如果去掉可交换性，推导会在哪里断掉。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>四行分别是：</p>
+<ol>
+<li>$E(Y(1))-E(Y(0))$：只用期望的线性；</li>
+<li>$E_X(E(Y(1)\mid X))-E_X(E(Y(0)\mid X))$：只用全期望公式；</li>
+<li>$E_X(E(Y(1)\mid Z=1,X))-E_X(E(Y(0)\mid Z=0,X))$：<strong>用了可交换性</strong>——把「给定 X 下 Y(1) 的期望」换成「给定 X 且 Z=1 下 Y(1) 的期望」；</li>
+<li>$E_X(E(Y\mid Z=1,X))-E_X(E(Y\mid Z=0,X))$：<strong>用了一致性</strong>——把 Y(1) 换成实际观察到的 Y。</li>
+</ol>
+<p><strong>去掉可交换性</strong>：第 2 行到第 3 行断掉。因为 $E(Y(1)\mid X)$ 与 $E(Y(1)\mid Z=1,X)$ 一般不等——接受治疗的人与所有人的潜在结局分布不同。这时第 3 行写不出来，后面的观测数据表达式也就得不到。</p>
+<p>换句话说，<strong>随机化买的正是第 3 行那一步</strong>。它不改变数据，只改变「谁接受治疗」与「潜在结局」之间的关系。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.4　DAG 里没画的箭头</div>
+<p>图 5.1(a) 只画了「吸烟 → 肺癌」。原书说「没画出的箭头同样意味着重要的假定」。请说明这句话的含义，并写出图 5.1(a) 隐含的两个假定。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>含义</strong>：DAG 是「所假定的数据生成机制」的图形表示。图中没有箭头，就意味着假定了「这两者之间没有直接的因果路径」。所以一张图不仅表达了画出来的东西，也表达了<strong>没画出来的东西</strong>——后者同样是假定，而且往往更容易被忽略。</p>
+<p><strong>图 5.1(a) 隐含的两个假定</strong>：</p>
+<ol>
+<li><strong>吸烟与肺癌之间不存在共同病因</strong>（没有 $X$ 同时指向两者）——原书明确点出了这一条；</li>
+<li>不存在「肺癌 → 吸烟」的反向路径（例如患病后戒烟），否则会形成循环或反向因果。</li>
+</ol>
+<p>图 5.1(b) 则相反：它假定存在共同病因 $X$，且吸烟对肺癌没有直接路径。两图是互斥的解释，观察到的关联在两种机制下都能出现——这正是「关联不等于因果」的图形版。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.5　三种估计技术</div>
+<p>逆概率加权、标准化、双重稳健估计，各自「对什么建模」？为什么双重稳健被称为「双重」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>逆概率加权（IPW）</strong>：对<strong>治疗分配</strong>建模——估计「给定协变量下接受实际治疗的概率」，取其倒数作为权重。它构造一个伪人群，使每位患者既代表治疗组也代表对照组。</p>
+<p><strong>标准化（g 计算）</strong>：对<strong>结局</strong>建模——给定治疗与混杂因素时结局的分布；然后对混杂因素分布取平均，得到标准化后的结局。</p>
+<p><strong>双重稳健</strong>：同时依赖一个治疗模型和一个结局模型。</p>
+<p><strong>为什么叫「双重」</strong>：因为它有<strong>两次机会</strong>——只要治疗模型与结局模型中<strong>有一个（但非两个）</strong>被正确设定，估计仍相合。这不是「两个都错也行」，而是「错一个还能救」。原书还补了一句：当两个模型都正确时，在治疗模型正确的前提下，它在所有相合且渐近正态的估计量中渐近方差最小。</p>
+<p>三者的共同点：都依赖 5.1.3 的三个识别假定。技术只负责「假定成立时怎么算」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.6　ITT 为什么不是估计目标</div>
+<p>ICH E9 的 ITT 原则包含「所有随机化患者都应纳入分析」。为什么原书说它「不是估计目标，而是一条原则，指的就是分析集」？这个区分有什么实际后果？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>为什么不是估计目标</strong>：估计目标由五要素构成，回答「估什么」；而「所有随机化患者都应纳入分析」回答的是「用谁」，属于<strong>分析集</strong>层面的规定。它没有说明变量是什么、伴发事件怎么处理、汇总度量是什么——所以它本身不构成一个完整的估计目标。</p>
+<p><strong>实际后果</strong>：如果把它当估计目标，就会以为「纳入了所有随机化患者」就等于「问题定义清楚了」。但实际上，同样是「所有随机化患者」，对停药后的数据用治疗策略还是假设策略，会得到两个完全不同的估计目标与估计值。原书说，ICH E9(R1) 把 ITT 所指的那一层称为<strong>全分析集</strong>，定义为尽可能接近包含所有随机化患者。</p>
+<p>更进一步的后果：ICH E9 说 ITT 需要完全随访、缺失要填补；但填补由假定驱动，而评估假定是否有效，必须先明确估计目标。所以「ITT + 填补」这套旧做法，缺的正是估计目标这一层。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.7　PPS 为什么不估计因果效应</div>
+<p>按方案集（PPS）分析比较的是「治疗组中依从方案者」与「对照组中依从方案者」。请用「依从性是基线后变量」这一点，说明为什么这个比较通常不是因果效应。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>关键</strong>：方案依从性是在治疗开始<strong>之后</strong>才确定的，因此它是一个<strong>基线后变量</strong>。每位患者在「被分到治疗组」与「被分到对照组」两种情形下，依从方案的潜在结局可能不同。</p>
+<p><strong>后果</strong>：在治疗组里筛出「依从者」，在对照组里也筛出「依从者」，这两群「依从者」并不是同一群人——他们在两种分配下的潜在依从行为不同。于是比较他们的结局，就不是在比较「接受治疗 vs 接受对照」，而是在比较两个经过<strong>不同筛选</strong>的子群。</p>
+<p>原书说，除非作出一个很强的假定——<strong>方案依从性的潜在结局与所分配的治疗相互独立</strong>——否则这个分析不估计因果效应。ICH E9(R1) 也指出，也许无法构造出一个相关的估计目标使 PPS 分析与之保持一致。</p>
+<p>这与 5.3.5 节批评「朴素比较抗药抗体阳性者」是同一个结构：<strong>按治疗后特征筛选，破坏了组间可比性。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.8　伴发事件作为时变治疗</div>
+<p>把「开始胰岛素补救」看成时变治疗，假设策略的估计目标可以怎么写？这个视角带来什么实际好处？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>写法</strong>：假设策略估计目标可以写成「若该时变治疗在所有随访时间点都被设定为零（即对补救用药进行干预，使其在试验中不可获得），A 对比 B 的效应」。</p>
+<p><strong>好处一：借用现成方法</strong>。因果推断文献里已有关于这类效应（时变治疗下的干预效应）的可识别性与估计的进展（Olarte Parra et al., 2023），可以直接借用。</p>
+<p><strong>好处二：可能用上事件后的数据</strong>。原书特别指出，这个视角使得在估计过程中<strong>使用伴发事件发生之后的数据</strong>成为可能——而现有做法通常并不这样做——由此<strong>可能带来效率的提升</strong>（Lasch et al., 2023）。</p>
+<p><strong>与中介分析的联系</strong>：这种假设策略估计目标对应于<strong>控制直接效应</strong>（Pearl, 2001a, b），其中「是否接受补救用药」充当了随机分配治疗对最终结局之效应的<strong>中介变量</strong>。</p>
+<p>注意：这不是推翻「假设策略下事件后数据不用」的常规做法，而是提供了另一条估计路径。两条路径的假定不同，可以互为敏感性分析。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.9　假设策略什么时候定义不清</div>
+<p>原书说，对「因不良事件中止治疗」用假设策略，问「假如迫使患者继续服药会怎样」，这个估计目标「定义不明确」。请说明理由，并对比「禁止胰岛素补救」为什么定义更清楚。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>为什么「迫使继续服药」定义不清</strong>：要实现这个假设情境，必须回答「怎么迫使」。在医学禁忌的情况下，强迫患者继续服药不合伦理；而且可以想象出各种不同的强迫方式（加用止吐药？减量？严密监测？），<strong>不同方式可能导致结局的实质性差异</strong>。于是「迫使患者继续服药」这个干预没有一个唯一版本，$Y(z)$ 也就没有唯一含义。</p>
+<p><strong>为什么「禁止胰岛素补救」更清楚</strong>：它对应一个相对明确的干预——在试验中不提供胰岛素补救。虽然这个试验不合伦理、不会真做，但「不提供」这个操作本身是单一的、可描述的。原书说它「在原理上可以设想」。</p>
+<p><strong>判断标准</strong>：能不能把这个策略描述成一个<strong>说得通的、版本唯一的干预</strong>。如果能，定义就清楚；如果不同实现方式会导致不同结局，定义就模糊。这与 Hernán（2005）瘦脂比的例子是同一个论证：多种干预都能改变瘦脂比，但它们对结局的作用不同，所以「瘦脂比的效应」没有唯一含义。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 5.10　主要层的两难</div>
+<p>主要层策略受到两点批评：基线时无法确定患者属于哪一层；估计依赖不可验证的假定（尤其跨世界假定）。既然如此，为什么原书说它「仍然受到关注」？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>因为替代方案更糟</strong>。原书说，在许多情形下，对这类问题只是<strong>朴素地进行事后分析</strong>——例如把「治疗组中出现抗药抗体的患者」与「对照组全部患者」直接比较。这种比较一般不具有因果解释，因为治疗组按基线后事件取了子集，对照组没有。</p>
+<p>主要层策略的价值在于：它<strong>明确承认</strong>这种筛选的存在，并用潜在结局把「谁属于哪一层」定义清楚，从而使假定变得可见、可讨论、可做敏感性分析。相比之下，朴素分析把筛选藏了起来，读者看不出问题。</p>
+<p><strong>两点批评仍然成立</strong>：基线时无法确定层归属，意味着医生不能据此给个体患者作决定；跨世界假定不可验证，意味着结论依赖一个无法用数据检验的假设。原书说，即便可以基于基线协变量对层归属建模、或做了敏感性分析，这些仍是「重要的告诫」。</p>
+<p>所以合理的态度是：<strong>用主要层，但把假定写出来、把局限性说清楚</strong>，而不是把它当成一个没有假设的万能方法。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>因果推断</td>
+  <td>causal inference</td>
+  <td>研究因果结论所需假定、设计与估计策略的学科</td>
+</tr>
+<tr>
+  <td>潜在结局／反事实结局</td>
+  <td>potential outcome / counterfactual outcome</td>
+  <td>同一患者在另一种治疗下会出现的结局</td>
+</tr>
+<tr>
+  <td>平均因果效应</td>
+  <td>average treatment effect (ATE)</td>
+  <td>$E[Y(1)-Y(0)]$</td>
+</tr>
+<tr>
+  <td>接受治疗者的平均处理效应</td>
+  <td>average treatment effect on the treated (ATT)</td>
+  <td>实际接受治疗那群人的效应</td>
+</tr>
+<tr>
+  <td>关联效应</td>
+  <td>association effect</td>
+  <td>以实际接受治疗为条件的结局对比</td>
+</tr>
+<tr>
+  <td>个体处理稳定性假设</td>
+  <td>stable unit treatment value assumption (SUTVA)</td>
+  <td>含一致性与无干扰两部分</td>
+</tr>
+<tr>
+  <td>一致性</td>
+  <td>consistency</td>
+  <td>观察结局等于所接受治疗下的潜在结局</td>
+</tr>
+<tr>
+  <td>无干扰</td>
+  <td>no interference</td>
+  <td>一人结局不受他人治疗影响</td>
+</tr>
+<tr>
+  <td>可交换性</td>
+  <td>exchangeability</td>
+  <td>给定混杂因素后，潜在结局与治疗分配独立</td>
+</tr>
+<tr>
+  <td>混杂因素</td>
+  <td>confounder</td>
+  <td>同时影响治疗分配与潜在结局的变量</td>
+</tr>
+<tr>
+  <td>正性</td>
+  <td>positivity</td>
+  <td>每种治疗在每个协变量层都有正概率</td>
+</tr>
+<tr>
+  <td>未测量的混杂</td>
+  <td>unmeasured confounding</td>
+  <td>未识别或未观测的混杂</td>
+</tr>
+<tr>
+  <td>因果有向无环图</td>
+  <td>causal directed acyclic graph (DAG)</td>
+  <td>数据生成机制的图形表示</td>
+</tr>
+<tr>
+  <td>逆概率加权</td>
+  <td>inverse probability weighting (IPW)</td>
+  <td>按治疗概率倒数加权</td>
+</tr>
+<tr>
+  <td>标准化／g 计算</td>
+  <td>standardization / g-computation</td>
+  <td>对结局建模后标准化</td>
+</tr>
+<tr>
+  <td>双重稳健估计</td>
+  <td>doubly robust estimation</td>
+  <td>治疗模型或结局模型之一正确即相合</td>
+</tr>
+<tr>
+  <td>目标试验框架</td>
+  <td>target trial framework</td>
+  <td>先写假想 RCT 方案，再用观察数据模拟</td>
+</tr>
+<tr>
+  <td>零时点</td>
+  <td>time zero</td>
+  <td>模拟试验中随访的起点</td>
+</tr>
+<tr>
+  <td>意向治疗</td>
+  <td>intention-to-treat (ITT)</td>
+  <td>原则，指分析集层面</td>
+</tr>
+<tr>
+  <td>全分析集</td>
+  <td>full analysis set</td>
+  <td>尽可能接近所有随机化患者</td>
+</tr>
+<tr>
+  <td>按方案集</td>
+  <td>per-protocol set (PPS)</td>
+  <td>依从方案者的子集</td>
+</tr>
+<tr>
+  <td>时变治疗</td>
+  <td>time-varying treatment</td>
+  <td>随访中变化的治疗，如补救用药</td>
+</tr>
+<tr>
+  <td>控制直接效应</td>
+  <td>controlled direct effect</td>
+  <td>中介分析中的一种效应</td>
+</tr>
+<tr>
+  <td>中介变量</td>
+  <td>mediator</td>
+  <td>位于治疗与结局之间、传递效应的变量</td>
+</tr>
+<tr>
+  <td>无操纵则无因果</td>
+  <td>no causation without manipulation</td>
+  <td>Holland 的格言</td>
+</tr>
+<tr>
+  <td>跨世界假定</td>
+  <td>cross-world assumption</td>
+  <td>涉及同一患者在不同治疗下潜在结局的假定</td>
+</tr>
+<tr>
+  <td>主要层</td>
+  <td>principal stratum</td>
+  <td>按伴发事件潜在结局划分的亚群</td>
+</tr>
+<tr>
+  <td>可推广性</td>
+  <td>generalizability</td>
+  <td>结论推广到其他人群</td>
+</tr>
+<tr>
+  <td>可迁移性</td>
+  <td>transportability</td>
+  <td>结论迁移到不同目标人群</td>
+</tr>
+<tr>
+  <td>少假定推断</td>
+  <td>assumption-lean inference</td>
+  <td>尽量少依赖模型假定的推断路线</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把关联当因果。</strong> 观察到的组间差异可能由共同病因造成；要作因果论断，必须引入假定或设计。</li>
+<li><strong>以为潜在结局是「两种可能的结果」。</strong> 它是同一位患者在两种治疗下的两个反事实值，现实中只能观察到一个。</li>
+<li><strong>把 ITT 当成估计目标。</strong> ITT 讲的是「纳入谁」（分析集），不是「估什么」。同样的全分析集可以对应多个不同估计目标。</li>
+<li><strong>以为随机化解决了所有混杂。</strong> 随机化只保证<strong>基线</strong>可交换；随机化后的混杂与选择偏倚仍可能存在。</li>
+<li><strong>忽略一致性。</strong> 治疗定义不清（多版本）会让 $Y(z)$ 无唯一含义；这是最容易被跳过、后果又最根本的假定。</li>
+<li><strong>以为正性只是技术条件。</strong> 某一层里没有某种治疗，就等于那一层没有可比对象；这在观察性研究与分层分析里很常见。</li>
+<li><strong>把 DAG 当成「画出来的就是全部」。</strong> 没画的箭头同样是假定，而且往往更容易被忽略。</li>
+<li><strong>以为 PPS 分析天然是因果效应。</strong> 依从性是基线后变量；按它筛选会破坏组间可比性。</li>
+<li><strong>把假设策略当成「数据不要了」。</strong> 把它看成时变治疗，可以用事件后的数据估计，可能提高效率。</li>
+<li><strong>以为「假设策略」总是定义清楚。</strong> 若「怎么阻止事件」没有唯一版本（如强迫继续服药），估计目标本身就模糊。</li>
+<li><strong>把主要层当成无假定方法。</strong> 它依赖不可验证的假定（尤其跨世界假定）；价值在于让假定可见，而不是消除假定。</li>
+<li><strong>把「治疗策略最接近 ITT」理解为两者等价。</strong> 它们在框架里处于不同层级。</li>
+<li><strong>忽略「回归系数未必是因果效应」。</strong> 非线性模型里，校正前后的效应度量可能不可直接比较（可合并性问题）。</li>
+<li><strong>以为因果推断在药物研发中已成熟。</strong> 原书明确说认识与评估「才刚刚开始」，短期内不会有通用建议。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出因果推断的定义中的三个关键词（假定、设计、估计策略）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用吸烟–肺癌例子解释「关联不等于因果」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 $Y_i(1)$、$Y_i(0)$ 并说明为什么只能观察到一个。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 ATE 与 ATT，并各举一个适用场景。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 SUTVA 的两部分，并各举一个违背场景。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出可交换性与正性假定，并说明它们在 RCT 与观察性研究中的差别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 DAG 的三个性质，以及「没画的箭头也是假定」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 IPW、标准化、双重稳健各自对什么建模。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 ATE 可识别的四行推导，并指出每行用了什么。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出目标试验框架的两个步骤与关键要素。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 ITT 为什么是分析集层面的原则，而不是估计目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用「依从性是基线后变量」说明 PPS 为什么不估计因果效应。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明五种策略为什么都能嵌入潜在结局框架。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释把伴发事件视为时变治疗的两个好处。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明假设策略在什么情况下定义不清，并举出胰岛素补救与强迫服药的对比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出治疗策略在什么情况下违背一致性（地区实践差异）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出主要层的定义方式与两点批评。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么朴素比较抗药抗体阳性者没有因果解释。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出因果推断提供的三样东西（语言、假定、方法）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述原书对因果推断现状的保留态度。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="06-initiatives.html">第 6 章　ICH E9(R1) 发布以来的全球进展</a> —— 本章讲的是「估计目标为什么是因果量」；下一章回到实践，看这份指南发布之后，各监管机构、学术组织与工业界分别做了什么、产出了什么，以及还有哪些问题没有解决。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="04-documentation.html"><span>上一章</span>4 · 记录与报告</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="06-initiatives.html"><span>下一章</span>6 · 全球进展</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

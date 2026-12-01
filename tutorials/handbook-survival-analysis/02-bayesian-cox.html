@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章　Cox 模型的贝叶斯分析 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">I · 右删失数据的回归模型 · 第 02 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#2-1-引言-贝叶斯-cox-要为哪些未知量建模">2.1 引言：贝叶斯 Cox 要为哪些未知量建模</a><a class="toc-l3" href="#保留-ph-结构-同时对基线表达不确定性">保留 PH 结构，同时对基线表达不确定性</a><a class="toc-l3" href="#连续观测与分组观测-先决定似然-再决定先验">连续观测与分组观测：先决定似然，再决定先验</a><a class="toc-l2" href="#2-2-完全参数模型-先用能手算的模型建立直觉">2.2 完全参数模型：先用能手算的模型建立直觉</a><a class="toc-l3" href="#指数模型与-gamma-共轭更新">指数模型与 Gamma 共轭更新</a><a class="toc-l3" href="#后验预测不是把后验均值塞回模型">后验预测不是把后验均值塞回模型</a><a class="toc-l3" href="#指数回归和-weibull-什么变成了参数限制">指数回归和 Weibull：什么变成了参数限制</a><a class="toc-l2" href="#2-3-半参数模型-基线先验的八个专题">2.3 半参数模型：基线先验的八个专题</a><a class="toc-l3" href="#2-3-1-分段常数风险-以暴露时长组织计算">2.3.1 分段常数风险：以暴露时长组织计算</a><a class="toc-l3" href="#2-3-2-gamma-过程-对整条累积风险指定分布">2.3.2 Gamma 过程：对整条累积风险指定分布</a><a class="toc-l3" href="#2-3-3-连续数据似然与-gamma-过程的边际化">2.3.3 连续数据似然与 Gamma 过程的边际化</a><a class="toc-l3" href="#2-3-4-与部分似然的联系-一条能手推的有限网格桥梁">2.3.4 与部分似然的联系：一条能手推的有限网格桥梁</a><a class="toc-l3" href="#2-3-5-直接在风险率上建-gamma-过程">2.3.5 直接在风险率上建 Gamma 过程</a><a class="toc-l3" href="#2-3-6-beta-过程-当随机对象是条件事件概率">2.3.6 Beta 过程：当随机对象是条件事件概率</a><a class="toc-l3" href="#2-3-7-相关先验过程-平滑就是让相邻区间借信息">2.3.7 相关先验过程：平滑就是让相邻区间借信息</a><a class="toc-l3" href="#2-3-8-dirichlet-过程-对概率分布本身建先验">2.3.8 Dirichlet 过程：对概率分布本身建先验</a><a class="toc-l2" href="#2-4-先验获取-固定权重幂先验">2.4 先验获取：固定权重幂先验</a><a class="toc-l3" href="#借入历史数据究竟借了什么">借入历史数据究竟借了什么</a><a class="toc-l3" href="#固定权重与随机权重不是同一模型">固定权重与随机权重不是同一模型</a><a class="toc-l2" href="#2-5-其他主题-本章方法怎样连接全书">2.5 其他主题：本章方法怎样连接全书</a><a class="toc-l2" href="#2-6-原书案例-用-e1684-借入-e1690">2.6 原书案例：用 E1684 借入 E1690</a><a class="toc-l3" href="#问题-模型与基线">问题、模型与基线</a><a class="toc-l3" href="#dic-如何比较模型">DIC 如何比较模型</a><a class="toc-l3" href="#系数-区间与借入后的结论">系数、区间与借入后的结论</a><a class="toc-l2" href="#2-7-讨论-模型比较与后验计算">2.7 讨论：模型比较与后验计算</a><a class="toc-l2" href="#完整教学案例-亲自看到借入会改变方向">完整教学案例：亲自看到借入会改变方向</a><a class="toc-l3" href="#数据与可复算的后验">数据与可复算的后验</a><a class="toc-l3" href="#r-代码与预测">R 代码与预测</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#对照阅读与下一章">对照阅读与下一章</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">I · 右删失数据的回归模型</div>
+      <h1>第 2 章　Cox 模型的贝叶斯分析</h1>
+      <p class="subtitle">基线过程、历史信息借用与后验预测：为每一层不确定性指定模型。</p>
+    </div>
+
+    <div class="source-note">Joseph G. Ibrahim、Ming-Hui Chen、Danjie Zhang 与 Debajyoti Sinha；原书第 2 章，印刷第 27–48 页，对应本地 PDF 第 42–63 个文件页。本讲按 2.1–2.7 展开，包括 2.3 的八类基线建模专题。原书结果、教学推导和构造数据分别注明。</div>
+
+<h2 id="学习目标">学习目标</h2>
+<ol>
+<li>从右删失与分组观测机制分别写出似然，说明两者为何不能随意互换。</li>
+<li>完成指数–Gamma 共轭更新，并区分后验参数不确定性和未来事件时间的不确定性。</li>
+<li>解释 Weibull 的形状、PH 参数化和完全参数模型的外推限制。</li>
+<li>从暴露时长推导分段指数模型及基线参数的条件后验。</li>
+<li>区分给累积风险增量、风险率增量、区间事件概率指定先验的后果。</li>
+<li>说明 Gamma、Beta、相关先验过程与 Dirichlet 过程各自随机化什么对象。</li>
+<li>解释部分似然与某些贝叶斯极限的联系，避免把它说成任意先验下的完整后验。</li>
+<li>写出固定权重幂先验，讨论历史研究可比性、先验冲突与敏感性分析。</li>
+<li>正确解读黑色素瘤案例的 DIC、后验标准差及 HPD 区间。</li>
+<li>完成可复核的贝叶斯教学分析，准确报告数值积分、后验模拟或 MCMC 的执行情况。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>先复习<a href="01-cox.html">第 1 章</a>的删失似然、风险集、Breslow 和绝对生存预测。贝叶斯更新是 $p(\theta\mid D)\propto L(D\mid\theta)\pi(\theta)$：似然并不替你指定先验，先验也不能修复错误的观测机制。边际化是对其他未知量积分，条件化则是把它们固定，二者不是同一种操作。</p>
+<p><strong>本讲统一约定</strong>：$U_i=\min(T_i^*,C_i)$，$\delta_i=1$ 表示观察到事件。原书 $\nu_i$ 虽被文字称作 censoring indicator，但根据式 (2.2) 的指数，实际采用「1=事件」。Gamma 一律使用 <strong>shape–rate</strong>：$Ga(a,b)$ 的均值为 $a/b$、方差为 $a/b^2$、密度正比于 $\lambda^{a-1}e^{-b\lambda}$。基线风险率写 $\lambda_0$，累计风险写 $\Lambda_0$，区间事件概率另写 $q_j$。</p>
+<h2 id="2-1-引言-贝叶斯-cox-要为哪些未知量建模">2.1 引言：贝叶斯 Cox 要为哪些未知量建模</h2>
+<h3 id="保留-ph-结构-同时对基线表达不确定性">保留 PH 结构，同时对基线表达不确定性</h3>
+<p>原书式 (2.1) 是熟悉的 $\lambda(t\mid x)=\lambda_0(t)e^{x^\top\beta}$。频率学部分似然首先估计 $\beta$；完整贝叶斯分析通常要给 $\beta$ 和基线函数联合指定先验，再得到联合后验：</p>
+<div class="formula">$$
+p(\beta,\Lambda_0\mid D)\propto L(D\mid\beta,\Lambda_0)\pi(\beta,\Lambda_0).
+$$</div>
+<p>若想知道某人的第 5 年生存，必须把两部分联合不确定性带入 $S(5\mid x)=\exp\{-\Lambda_0(5)e^{x^\top\beta}\}$。只给 $\beta$ 一个先验，再把基线固定为点估计，是另一种近似分析，不能声称已得到所有未知量的完整后验。</p>
+<p>贝叶斯不会自动放松 PH、独立删失或数据质量条件。它新增的是在指定模型与先验下的概率推断方式；模型错了，后验也可能在错误答案附近越来越集中。</p>
+<h3 id="连续观测与分组观测-先决定似然-再决定先验">连续观测与分组观测：先决定似然，再决定先验</h3>
+<p>若精确观察到事件时间，忽略可分离的独立删失机制后，原书式 (2.2) 为：</p>
+<div class="formula">$$
+L(\theta;D)=\prod_i f(U_i\mid x_i;\theta)^{\delta_i}S(U_i\mid x_i;\theta)^{1-\delta_i}.
+$$</div>
+<p>若只知事件落在 $(l_i,r_i]$，该人的贡献是 $S(l_i\mid x_i)-S(r_i\mid x_i)$；右删失在 $c_i$ 的贡献是 $S(c_i\mid x_i)$。不能用区间中点假装精确时间，还声称使用了与原书相同的分组似然。窄网格下连续时间近似可能合理，但取决于风险变化尺度与记录精度。</p>
+<p><strong>教学推导：共同检查网格的一段。</strong> 若所有在该段起点的风险者被观察到段末，基线累计风险增加 $a_j$，$D_j$ 是段内发生者，$R_j$ 是段初风险集，则条件贡献是：</p>
+<div class="formula">$$
+L_j=\prod_{i\in R_j\setminus D_j}e^{-a_je^{\eta_i}}
+\prod_{i\in D_j}\left(1-e^{-a_je^{\eta_i}}\right),\qquad\eta_i=x_i^\top\beta.
+$$</div>
+<p>多个指定的个体都发生事件，必须逐个相乘。原书印刷第 29 页式 (2.4) 后的 $G_j$ 把失败集合写成一个 $1-\exp\{-a_j\sum_{i\in D_j}e^{\eta_i}\}$；这在多人失败时表示的事件不同。本讲使用其第 32 页式 (2.13) 的逐人乘积形式。例如两人各有 0.2 的段内事件概率，两人都失败概率为 0.04，而不是至少一人失败概率 0.36。</p>
+<p>若有人在段中删失，暴露和区间可知性还要按实际机制处理。上面的简单段末二项结构不能无条件覆盖任意区间删失。</p>
+<h2 id="2-2-完全参数模型-先用能手算的模型建立直觉">2.2 完全参数模型：先用能手算的模型建立直觉</h2>
+<h3 id="指数模型与-gamma-共轭更新">指数模型与 Gamma 共轭更新</h3>
+<p>设事件时间指数分布，$S(t\mid\lambda)=e^{-\lambda t}$。令 $d=\sum_i\delta_i$、$E=\sum_iU_i$ 为事件数和总观察人时，则：</p>
+<div class="formula">$$
+L(\lambda)\propto\lambda^d e^{-\lambda E}.\tag{2.5}
+$$</div>
+<p>删失者没有额外事件因子，但仍贡献人时。给定 $\lambda\sim Ga(a,b)$，乘起来可识别后验核：</p>
+<div class="formula">$$
+\lambda\mid D\sim Ga(a+d,b+E),\quad
+E(\lambda\mid D)=\frac{a+d}{b+E},\quad
+\operatorname{Var}(\lambda\mid D)=\frac{a+d}{(b+E)^2}.\tag{2.6}
+$$</div>
+<p>若先验均值 $m=a/b$，后验均值可写成 $\frac{b}{b+E}m+\frac{E}{b+E}(d/E)$。在这个特定模型里，$b$ 具有等价人时的解释，$a$ 像等价事件量；它们不是可以在所有复杂模型中照搬的统一「有效样本量」。</p>
+<p>沿用第 1 章 8 人教学数据，$E=45$ 人年、$d=5$，取 $Ga(2,10)$ 先验，后验是 $Ga(7,55)$。实际 R 计算：均值 <strong>0.127273/年</strong>，方差 0.00231405，95% 等尾可信区间 <strong>(0.051170, 0.237445)/年</strong>。这是在指数模型和该先验给定下对未知速率的后验区间。</p>
+<p><div class="viz" id="c2-gamma" data-viz><div class="viz-head"><p class="viz-title">交互 2.1 · 先验信息量如何改变后验？</p><p class="viz-sub">8 人教学数据，5 个事件、45 人年。固定先验均值为 0.2/年，调整等价先验人时 b，先验为 Gamma(0.2b,b)，所有参数均采用 rate。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c2-strength">先验人时 b <output id="c2-strength-out">10</output></label><input type="range" id="c2-strength" min="5" max="100" step="5" value="10"></div></div><div id="c2-gamma-plot"></div><div class="viz-readout" id="c2-gamma-readout" aria-live="polite"></div><div class="viz-legend"><span>蓝实线：先验密度</span><span>橙虚线：后验密度</span></div></div></div>
+</p>
+<h3 id="后验预测不是把后验均值塞回模型">后验预测不是把后验均值塞回模型</h3>
+<p>未来事件时间应积分参数不确定性。记 $A=a+d$、$B=b+E$：</p>
+<div class="formula">$$
+P(T_{new}&gt;t\mid D)=E(e^{-\lambda t}\mid D)=\left(\frac B{B+t}\right)^A,
+$$</div>
+<div class="formula">$$
+p(t_{new}\mid D)=\frac{AB^A}{(B+t_{new})^{A+1}},\quad t_{new}&gt;0.\tag{2.8}
+$$</div>
+<p>推导使用 Gamma 积分 $\int_0^\infty\lambda^{A-1}e^{-B\lambda}d\lambda=\Gamma(A)/B^A$。这里预测生存的尾部比固定指数模型更重，反映速率未知；给定某一个 $\lambda$ 后，个体事件时间仍有随机性。</p>
+<p>本例第 5 年后验预测生存为 $(55/60)^7=0.543851$；把后验均值代入得到 $e^{-5(7/55)}=0.529213$。因指数函数凸，二者不必相等。参数的可信区间、平均生存概率的可信区间和未来个体寿命的预测区间也不是同一个量。已经活到 $s$ 的人的预测，须条件于这条额外信息，不能直接沿用从零开始的无条件预测。</p>
+<h3 id="指数回归和-weibull-什么变成了参数限制">指数回归和 Weibull：什么变成了参数限制</h3>
+<p>指数回归令 $\lambda_i=e^{z_i^\top\beta}$，$z$ 可包含截距，因为此处没有另一个任意基线与它争夺尺度。对数似然是 $\sum_i\delta_i z_i^\top\beta-\sum_iU_ie^{z_i^\top\beta}$。正态先验通常不再共轭，需要数值积分、优化近似或 MCMC。</p>
+<p>原书 Weibull 参数化是：</p>
+<div class="formula">$$
+S(t\mid\alpha,\mu)=\exp\{-e^\mu t^\alpha\},\qquad
+\lambda(t)=\alpha e^\mu t^{\alpha-1},\quad\alpha&gt;0.\tag{2.11}
+$$</div>
+<p>$\alpha=1$ 是指数，$\alpha&gt;1$ 风险随时间上升，$\alpha&lt;1$ 下降；它不能表示任意的先升后降风险。PH 回归用 $\mu_i=z_i^\top\beta$，共同形状下 HR 为 $e^{\Delta z^\top\beta}$。若形状已知，对 $e^\mu$ 可用 Gamma 共轭；若形状未知且给它独立 Gamma 先验、给 $\mu$ 正态先验，联合后验一般没有简单封闭分布。具体条件分布的对数凹性还依赖超参数与数据，不能把「可 Gibbs」误解为所有条件分布都能直接用标准随机数抽取。</p>
+<p>对数正态等完全参数模型的构造逻辑相同：写删失似然，指定参数先验，再计算后验。但对数正态一般不满足 PH。模型在已观察区间看起来接近，也可能给出截然不同的长期尾部。外推必须把分布选择和参数不确定性分开讨论。</p>
+<h2 id="2-3-半参数模型-基线先验的八个专题">2.3 半参数模型：基线先验的八个专题</h2>
+<h3 id="2-3-1-分段常数风险-以暴露时长组织计算">2.3.1 分段常数风险：以暴露时长组织计算</h3>
+<p>把时间分成 $I_j=(s_{j-1},s_j]$，令 $\lambda_0(t)=\lambda_j$。这是<strong>连续事件时间、分段常数风险率</strong>模型，不是因为分段就变成了只能在检查点发生事件的离散结局模型。固定有限 $J$ 时它也是一个有限维参数模型；原书把它作为灵活基线的半参数近似使用。</p>
+<p>定义人在每一段贡献的观察时长：</p>
+<div class="formula">$$
+u_{ij}=\max\{0,\min(U_i,s_j)-s_{j-1}\},\quad
+d_j=\sum_i\delta_i I(U_i\in I_j),\quad
+E_j(\beta)=\sum_i u_{ij}e^{x_i^\top\beta}.
+$$</div>
+<p>则原书式 (2.12) 可重排为更适合编程检查的形式：</p>
+<div class="formula">$$
+L(\beta,\lambda)\propto\exp\left(\sum_i\delta_i x_i^\top\beta\right)
+\prod_j\lambda_j^{d_j}e^{-\lambda_jE_j(\beta)}.
+$$</div>
+<p>独立 $Ga(a_j,b_j)$ 先验给出：</p>
+<div class="formula">$$
+\lambda_j\mid\beta,D\sim Ga\{a_j+d_j,b_j+E_j(\beta)\}.
+$$</div>
+<p><strong>条件</strong>于 $\beta$ 时各段独立；把共享的 $\beta$ 积掉后，基线段之间不必后验独立。$\beta$ 的条件对数后验包含事件的线性项、暴露加权的负指数项及先验项，通常不是正态分布。</p>
+<p>增加 $J$ 可以表达更复杂基线，也会增加弱信息区间。切点、先验和数据支持共同决定粗糙度，不能无限细分以后仍给每段同一个强度先验而说模型没变。若观测本来就是分组数据，仍须使用 2.1 的概率差似然；在 PH 回归下它一般不会保留上面的 Gamma 共轭结构。</p>
+<h3 id="2-3-2-gamma-过程-对整条累积风险指定分布">2.3.2 Gamma 过程：对整条累积风险指定分布</h3>
+<p>令 $\Lambda_0\sim GP\{c\Lambda^*,c\}$ 表示任意不相交区间上的增量独立，并且：</p>
+<div class="formula">$$
+\Lambda_0(t)-\Lambda_0(s)\sim Ga\{c[\Lambda^*(t)-\Lambda^*(s)],c\}.
+$$</div>
+<p>因此均值为 $\Delta\Lambda^*$，方差为 $\Delta\Lambda^*/c$。$\Lambda^*$ 是对基线累计风险的先验中心，$c$ 控制围绕中心的精度。中心为 Weibull 曲线，不意味着随机得到的每条基线都必须是 Weibull；过程允许其偏离。</p>
+<p>原书第 33 页把 Gamma 的第二参数文字称作 scale，但其核、均值及前面的共轭更新对应 <strong>rate</strong>。若误用 scale，均值会从 $\Delta\Lambda^*$ 变成 $c^2\Delta\Lambda^*$，信息量的方向也会错。本讲始终以明确密度和均值确定参数化。</p>
+<p>Gamma 过程的累积风险路径非递减，其增量可大于 1；它不应当被当成限制在 $[0,1]$ 的区间事件概率。独立的是给定过程超参数后的增量，不是说临床患者或所有后验参数都互不相关。</p>
+<h3 id="2-3-3-连续数据似然与-gamma-过程的边际化">2.3.3 连续数据似然与 Gamma 过程的边际化</h3>
+<p>关键计算是 Gamma 的 Laplace 变换。若 $a\sim Ga(c\Delta\Lambda^*,c)$，给定该段总相对风险权重 $V$：</p>
+<div class="formula">$$
+E(e^{-Va})=\left(\frac c{c+V}\right)^{c\Delta\Lambda^*}.
+$$</div>
+<p>将按时间排序的风险集所对应各段相乘，可得到原书式 (2.16) 的联合生存结构；对事件时间求导形成相应边际似然。原书这一连续时间推导假设观察时刻互不相同，存在并列时须使用对应的观测模型，不能把同一组排序公式原样重复。</p>
+<p>也可先在有限网格上近似过程，显式记录每段的累计风险增量并积分。这能让计算透明，但网格细化、超参数缩放和使用的似然需一起说明。先验路径有跳跃时，还要区分「以指数定义累计强度」与下面的乘积极限风险测度。</p>
+<h3 id="2-3-4-与部分似然的联系-一条能手推的有限网格桥梁">2.3.4 与部分似然的联系：一条能手推的有限网格桥梁</h3>
+<p><strong>原书观点</strong>：在适当构造和极限条件下，消去基线的贝叶斯边际分析与 Cox 部分似然联系紧密。这不表示任意 Gamma 先验、任何分组方式都精确等于 Cox。</p>
+<p><strong>教学推导</strong>：在事件时点的乘法强度跳跃似然中，令 $a_j$ 的核为 $a_j^{d_j}e^{-R_j(\beta)a_j}$，$R_j(\beta)=\sum_{i\in R(t_j)}e^{x_i^\top\beta}$。取独立 $a_j\sim Ga(\varepsilon_j,c)$，积分得到与 $\beta$ 有关的因子：</p>
+<div class="formula">$$
+\exp\left(\sum_{i\in D_j}x_i^\top\beta\right)
+\frac{\Gamma(d_j+\varepsilon_j)}{\{R_j(\beta)+c\}^{d_j+\varepsilon_j}}.
+$$</div>
+<p>在控制适当正规化、$\varepsilon_j,c\downarrow0$ 的有限网格极限，正事件时点得到 $\exp(\sum\eta_i)/R_j(\beta)^{d_j}$，即无并列时 Cox、Breslow 处理时相应的部分似然因子。还需乘上 $\pi(\beta)$ 才形成其贝叶斯更新。</p>
+<p>这是一条解释桥梁，不是对所有无限维随机过程极限交换的证明。弱化精度到零可能产生不正规极限，必须检查后验是否可积；原书式 (2.17) 的近似推理不能当作可以无条件套用的恒等式。反过来，$c\to\infty$ 使增量方差趋零，基线集中在先验中心，此时更接近基线已知的 PH 分析，并非更「无信息」。</p>
+<h3 id="2-3-5-直接在风险率上建-gamma-过程">2.3.5 直接在风险率上建 Gamma 过程</h3>
+<p>若令 $\Delta_j=\lambda_0(s_j)-\lambda_0(s_{j-1})$ 为正的 Gamma 增量，风险率本身被限制为非递减。在分段近似下：</p>
+<div class="formula">$$
+\lambda_0(t)=\sum_{j:s_{j-1}&lt;t}\Delta_j,\quad
+\Lambda_0(t)=\sum_j\Delta_j(t-s_{j-1})_+,\quad (v)_+=\max(v,0).
+$$</div>
+<p>这就是原书式 (2.19) 的结构。<strong>它与给累积风险增量 Gamma 先验不同</strong>：后者只要求累计风险非递减，允许风险率先升后降；这里额外限制风险率也递增。若事件风险早高晚低，这个限制可能不合适，不能只因先验分布同名便互换。</p>
+<p>作者还将精确时间归并为区间，用事件者贡献 $S(s_{j-1})-S(s_j)$、段末删失者贡献 $S(s_j)$ 构造似然。这里同时含风险率阶梯近似与观测时间分组近似，两者的误差来源不同。</p>
+<h3 id="2-3-6-beta-过程-当随机对象是条件事件概率">2.3.6 Beta 过程：当随机对象是条件事件概率</h3>
+<p>连续分布时 $-\log S$ 与积分风险一致；有原子跳跃时，应定义风险测度的跳跃 $q_j=P(T=s_j\mid T\ge s_j)$，相应乘积极限生存为 $S(s_j)=\prod_{k\le j}(1-q_k)$。一般表达的分母采用 $S(u-)$，即跳跃前仍处于风险的概率。</p>
+<p>因此 $\sum q_j$ 不再严格等于 $-\log S$。原书式 (2.22) 的分母未明确左极限，本讲用跳跃前概率避免把事件后生存放进分母。若每段 $q=0.2$，五段后生存是 $0.8^5=0.32768$，而 $e^{-5\times0.2}=0.367879$。</p>
+<p><div class="viz" id="c2-jump" data-viz><div class="viz-head"><p class="viz-title">交互 2.2 · 风险跳跃是概率，还是连续强度增量？</p><p class="viz-sub">五段相同条件事件概率的教学构造。蓝实线为正确乘积，橙虚线为把概率直接当强度增量后的指数近似；跳跃变小时二者接近。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c2-q">每段条件事件概率 q <output id="c2-q-out">0.20</output></label><input id="c2-q" type="range" min="0.01" max="0.8" step="0.01" value="0.2"></div></div><div id="c2-jump-plot"></div><div class="viz-readout" id="c2-jump-readout" aria-live="polite"></div></div></div>
+</p>
+<p><strong>不含协变量的离散 Beta 更新</strong>：给 $q_j\sim Beta(c_jm_j,c_j(1-m_j))$ 独立先验，若该段有 $r_j$ 人完整接受观察、$d_j$ 个事件，则：</p>
+<div class="formula">$$
+q_j\mid D\sim Beta\{c_jm_j+d_j,c_j(1-m_j)+r_j-d_j\}.\tag{2.26}
+$$</div>
+<p>回归 PH 在网格上的段内概率则是 $1-(1-q_j)^{e^{x^\top\beta}}$，生存为 $\prod_j(1-q_j)^{e^{x^\top\beta}}$。给一般协变量后，事件贡献不再是简单 $q_j^{d_j}$，不能继续宣称独立 Beta 共轭。有限区间上的 Beta 先验是所用连续 Beta 过程的近似表示；若跨越多个区间才检查一次，观测只知道事件发生在哪几个段的并集，后验还会耦合。</p>
+<h3 id="2-3-7-相关先验过程-平滑就是让相邻区间借信息">2.3.7 相关先验过程：平滑就是让相邻区间借信息</h3>
+<p>独立增量先验简单，但相邻风险率常有共同信息。原书介绍三种构造：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>构造</th>
+  <th>示意表达</th>
+  <th>隐含的平滑方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>log 风险随机游走</td>
+  <td>$\log\lambda_j=\log\lambda_{j-1}+\epsilon_j$，$E\epsilon_j=0$</td>
+  <td>邻段 log 风险差受方差约束</td>
+</tr>
+<tr>
+  <td>Gamma Markov 结构</td>
+  <td>$\lambda_j\mid\lambda_{j-1}\sim Ga(\alpha,\alpha/\lambda_{j-1})$ 的等形状特例</td>
+  <td>条件均值跟随前段，条件方差随风险水平变化</td>
+</tr>
+<tr>
+  <td>潜在 Poisson–Gamma 链</td>
+  <td>$u_j\mid\lambda_j,v_j\sim Poi(v_j\lambda_j)$，$\lambda_{j+1}\mid u_j,v_j\sim Ga(\alpha_{j+1}+u_j,\gamma_{j+1}+v_j)$</td>
+  <td>用潜在共享量连接相邻风险率</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一种在协方差层次上决定平滑；第二种需同时给初始分布；第三种还对 $v_j$ 给分布，组成完整层次模型。它们不是事后把一条拟合曲线画得平滑，而是改变先验联合分布，从而改变后验。平滑方差过小会掩盖真正的突变，过大又几乎不借信息；应检查切点与相关强度的敏感性。</p>
+<h3 id="2-3-8-dirichlet-过程-对概率分布本身建先验">2.3.8 Dirichlet 过程：对概率分布本身建先验</h3>
+<p>令 $F\sim DP(cF_0)$。对任意有限分割 $B_1,\ldots,B_K$：</p>
+<div class="formula">$$
+\{F(B_1),\ldots,F(B_K)\}\sim Dirichlet\{cF_0(B_1),\ldots,cF_0(B_K)\}.
+$$</div>
+<p>$F_0$ 是先验平均分布，$c$ 是总质量/精度，$E\{F(B)\}=F_0(B)$、$Var\{F(B)\}=F_0(B)[1-F_0(B)]/(c+1)$。$cF_0$ 是有限基测度，不需要本身归一为概率 1。</p>
+<p>完全观测下的共轭更新是 $F\mid T_1,\ldots,T_n\sim DP(cF_0+\sum_i\delta_{T_i})$，其中 $\delta_{T_i}$ 是点质量，不是本讲的事件指示。右删失只知道 $T_i&gt;C_i$，<strong>不能把 $C_i$ 当作一个观察到的事件点加进去</strong>。可引入满足约束的潜在事件时间，在条件更新后再积分；原书介绍的删失下 Bayes 生存估计也是对这一部分信息作处理。</p>
+<p>作为能手算的特例，若无删失，$E\{S(t)\mid D\}=[c\{1-F_0(t)\}+\sum_iI(T_i&gt;t)]/(c+n)$。有删失时必须换用对应后验，不能保留这个简单式。原书将 KM 与某些弱先验极限联系起来；这不表示任意指定一个 $F_0$ 就能把后验变为 KM。</p>
+<p><strong>Dirichlet 过程混合</strong>令 $T_i\mid\theta_i\sim f(\cdot\mid\theta_i)$，$\theta_i\mid G\sim G$，$G\sim DP(cG_0)$，再对 $c$ 和 $G_0$ 参数赋先验。直接 DP 的随机分布通常离散；用连续核混合后可得到平滑事件时间密度。$c\to\infty$ 时随机混合分布集中于 $G_0$，但最终事件分布仍是 $\int f(t\mid\theta)dG_0(\theta)$，不一定退化为单一参数值的一个分布。</p>
+<h2 id="2-4-先验获取-固定权重幂先验">2.4 先验获取：固定权重幂先验</h2>
+<h3 id="借入历史数据究竟借了什么">借入历史数据究竟借了什么</h3>
+<p>原书式 (2.29) 为：</p>
+<div class="formula">$$
+\pi(\theta\mid D_0,w)\propto L(D_0\mid\theta)^w\pi_0(\theta),\quad0\le w\le1.\tag{2.29}
+$$</div>
+<p>当前后验再乘 $L(D\mid\theta)$。$w=0$ 不借历史信息，$w=1$ 在共享参数模型下完整借入，$w=0.5$ 把历史对数似然折半。它不是抽取一半历史患者，也不是只有治疗效应借入而基线不借入；究竟哪些参数共享要看 $\theta$ 的定义。</p>
+<p>对分段指数模型，历史事件数 $d_{0j}$ 与加权暴露 $E_{0j}(\beta)$ 同时折扣：</p>
+<div class="formula">$$
+\lambda_j\mid\beta,D,D_0,w\sim
+Ga\{a_j+d_j+wd_{0j},\ b_j+E_j(\beta)+wE_{0j}(\beta)\}.
+$$</div>
+<p>只缩小历史事件数、不缩小其暴露，会人为降低历史风险；把两研究用不同单位的时间直接相加也会出错。历史人群、终点、入组年代、删失机制、治疗背景和协变量编码都必须比较。权重只是减弱影响，不能让不可比资料变得可交换。</p>
+<h3 id="固定权重与随机权重不是同一模型">固定权重与随机权重不是同一模型</h3>
+<p>本章原书将 $w$ 视为固定，并以 DIC 比较候选值。若要给 $w$ 本身设先验，还需处理依赖 $w$ 的正规化常数 $C(w)=\int L(D_0\mid\theta)^w\pi_0(\theta)d\theta$；不能在联合更新 $w$ 时当它是常数丢掉。否则结果依赖历史似然的任意比例尺度。</p>
+<p>历史似然通常使后验更集中，却也可能把它拉向与当前研究冲突的方向。检查内容应包括：不借入、适度借入和全借入的结果；基线与治疗效应的共享限制；切点改变；先验预测；历史与当前资料是否冲突。不要只展示得到期望结论的权重。</p>
+<h2 id="2-5-其他主题-本章方法怎样连接全书">2.5 其他主题：本章方法怎样连接全书</h2>
+<p>作者在本节给出拓展文献，而非逐一推导。脆弱性模型把未观察异质性或组内相关加入风险；联合模型把纵向标志物与事件过程联系起来；空间模型给地域相关设层次先验；缺失协变量模型需说明缺失机制并共同估计。这些结构会改变似然或先验的依赖关系，不能通过给普通 Cox 系数一个更宽先验代替。</p>
+<p>对应全书：贝叶斯模型选择见第 14 章，贝叶斯脆弱性见第 23 章，纵向–生存联合模型见第 26 章。参数抽样、模型失配检查和预测验证也要分开：一条链已经稳定，只表示计算可能接近所指定的后验，不证明所指定模型适合临床问题。</p>
+<h2 id="2-6-原书案例-用-e1684-借入-e1690">2.6 原书案例：用 E1684 借入 E1690</h2>
+<h3 id="问题-模型与基线">问题、模型与基线</h3>
+<p><strong>原书报告</strong>：E1684 为历史资料 285 人，E1690 为当前资料 427 人；比较 IFN 与 OBS，终点是随机化后到进展或死亡的无复发生存。治疗编码 0=OBS、1=IFN；性别 0=男、1=女；年龄按合并资料的均值与标准差标准化。这里讨论原书的历史试验分析，不作当前治疗推荐。</p>
+<p>作者使用 $J=5$ 的分段常数基线、固定权重幂先验。最初回归先验方差 10000、各段 $Ga(0.001,0.001)$。这些是作者的具体选择，不应不经检查称作在所有量纲和模型下都「无信息」；Gamma 很小形状的质量会堆在零附近，回归超宽先验也可能给极端 HR 很大概率。</p>
+<h3 id="dic-如何比较模型">DIC 如何比较模型</h3>
+<p>在当前研究的似然上定义 $Dev(\theta)=-2\log L(D\mid\theta)$：</p>
+<div class="formula">$$
+p_D=E\{Dev(\theta)\mid D,D_0,w\}-Dev\{E(\theta\mid D,D_0,w)\},
+$$</div>
+<div class="formula">$$
+DIC=Dev(\bar\theta)+2p_D=\overline{Dev}+p_D.
+$$</div>
+<p>较低值表示该准则下较好的拟合–复杂度平衡，不能解释为模型为真的概率。有效参数个数 $p_D$ 不一定等于名义参数数，且取决于参数化与偏差定义。跨模型比较应基于相同当前观测资料；不要一项用当前似然，另一项把历史伪数据也当作相同的目标资料。</p>
+<p><figure class="original-figure"><img src="assets/figures/page_55_chart_7.jpg" alt="原书图2.1：不同基线分段与历史权重的DIC"><figcaption>原书图 2.1，印刷第 41 页。J=1 的形状较受限；J=5 和 J=10 的曲线显示中等借入下的最低 DIC。比较时留意不同曲线的纵轴位置与原图标记。</figcaption></figure>
+</p>
+<p>原书在 $J=5$ 时报告 $w=0,0.5,1$ 的 DIC 为 <strong>1042.68、1040.42、1041.39</strong>。0.5 最低，但相差约 1–2 并不是无可争议的模型胜负。作者还提到 LPML 可作另一种评价；它基于逐例条件预测密度的对数和，评价口径与 DIC 不同，不保证任何资料都会选出相同权重。</p>
+<h3 id="系数-区间与借入后的结论">系数、区间与借入后的结论</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th style="text-align:right">治疗 $\beta$</th>
+  <th style="text-align:right">SE / 后验 SD</th>
+  <th>95% 区间（log HR）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>仅 E1690，部分似然</td>
+  <td style="text-align:right">−0.213</td>
+  <td style="text-align:right">0.130</td>
+  <td>CI (−0.468, 0.042)</td>
+</tr>
+<tr>
+  <td>贝叶斯，$w=0$</td>
+  <td style="text-align:right">−0.218</td>
+  <td style="text-align:right">0.128</td>
+  <td>HPD (−0.465, 0.029)</td>
+</tr>
+<tr>
+  <td>贝叶斯，$w=0.5$</td>
+  <td style="text-align:right">−0.269</td>
+  <td style="text-align:right">0.107</td>
+  <td>HPD (−0.479, −0.063)</td>
+</tr>
+<tr>
+  <td>贝叶斯，$w=1$</td>
+  <td style="text-align:right">−0.294</td>
+  <td style="text-align:right">0.095</td>
+  <td>HPD (−0.478, −0.108)</td>
+</tr>
+</tbody>
+</table></div>
+<p>作者据此指出，中等或完全借入后 IFN 与较低事件风险关联的后验证据增强。其条件是共同模型、所选先验和历史可比性。仅当前研究区间跨零不等于证明无效；借入后区间不跨零也不等于两个研究已经独立重复证明同一结论。</p>
+<p>后验 SD 度量参数后验离散，SE 度量频率学估计量的不确定性来源，含义不同。HPD 区间在给定后验密度尺度上包含高密度区域；对 $w=0.5$ 的 log HR 区间取指数得到约 (0.6194,0.9389)，它是一个概率质量为 95% 的变换后可信区间，<strong>不保证仍是 HR 尺度上的 HPD 区间</strong>。$e^{E(\beta\mid D)}$ 也不等于 $E(e^\beta\mid D)$。</p>
+<p>原书表 2.2 同时显示五段基线风险的后验均值：$w=0$ 时约为 0.509、0.641、0.562、0.314、0.112，$w=0.5$ 时为 0.607、0.729、0.546、0.331、0.111。这表明借入同时影响了基线形状，不能把所有变化只归于治疗系数。表中 $w=0.5$ 性别 HPD 与 $w=0$ 完全重复，正文不据此反推未给出的患者级计算结果。</p>
+<h2 id="2-7-讨论-模型比较与后验计算">2.7 讨论：模型比较与后验计算</h2>
+<p>原书在讨论中回顾参数、半参数基线及历史信息先验，并将 DIC 与 LPML 作为可选择的评价准则。作者依据当时经验预期二者选择可能相近；这不是对所有数据、所有预测目标的保证。</p>
+<p><strong>原书计算口径</strong>：黑色素瘤分析在 2000 次 burn-in 后保留 20000 次 Gibbs 迭代，使用 Monte Carlo 方法构造 HPD 区间，并比较了当时 FORTRAN 与 SAS 实现。那些运行时间及软件功能描述是出版时背景，不是当前性能基准。本讲没有运行作者的 Gibbs 程序，不以本讲的一维积分抽样冒充其迭代。</p>
+<p><strong>教学补充</strong>：实际 MCMC 分析应检查多链混合、自相关、有效样本量及目标汇总的 Monte Carlo 误差；仅丢弃固定次数的 burn-in 不证明收敛。计算精确也不证明先验或共享参数假设合理。后验预测、先验敏感性和历史冲突检查回答的是另外的问题。</p>
+<h2 id="完整教学案例-亲自看到借入会改变方向">完整教学案例：亲自看到借入会改变方向</h2>
+<h3 id="数据与可复算的后验">数据与可复算的后验</h3>
+<p><strong>教学构造，与 ECOG 患者资料无关。</strong> 当前资料沿用 8 人表，历史资料另有 12 人，二元变量 $x$ 是一般暴露标记。切点为 5 年，当前两段事件数为 (3,2)、暴露为 (34,11) 人年。各段基线先验 $Ga(1,5)$，$\beta\sim N(0,1.5^2)$，共同 PH 模型用固定 $w$ 折扣历史资料。</p>
+<p>积分掉 $\lambda_1,\lambda_2$ 后，回归参数的一维对数后验（略去与 $\beta$ 无关的项）为：</p>
+<div class="formula">$$
+\log p(\beta\mid\cdot)=\beta\left(\sum_i\delta_i x_i+w\sum_i\delta_{0i}x_{0i}\right)
+-\sum_{j=1}^2 A_j\log B_j(\beta)-\frac{\beta^2}{2(1.5)^2}+const,
+$$</div>
+<p>其中 $A_j=1+d_j+wd_{0j}$，$B_j=5+E_j(\beta)+wE_{0j}(\beta)$。在 $[-7,7]$ 的细网格上计算并正规化，用累积权重读出等尾分位数；再按条件 Gamma 抽取基线，得到联合后验预测。它是数值积分加条件独立抽样，<strong>不是 MCMC</strong>，不需要伪造链收敛诊断。</p>
+<p><div class="viz" id="c2-borrow" data-viz><div class="viz-head"><p class="viz-title">交互 2.3 · 借入越多，方向就越可信吗？</p><p class="viz-sub">8 人当前 + 12 人历史教学数据，历史资料的暴露效应与当前信息有冲突。蓝实线是不借入的 β 后验，橙虚线是所选 w 下的后验；曲线由同一积分公式计算。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c2-w">历史权重 w <output id="c2-w-out">0.50</output></label><input id="c2-w" type="range" min="0" max="1" step="0.05" value="0.5"></div></div><div id="c2-borrow-plot"></div><div class="viz-readout" id="c2-borrow-readout" aria-live="polite"></div></div></div>
+</p>
+<p>实际运行结果如下。区间是 <strong>95% 等尾</strong>，不是 HPD；HR 中位数由 $\beta$ 中位数取指数：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$w$</th>
+  <th style="text-align:right">$\beta$ 后验均值</th>
+  <th style="text-align:right">HR 中位数</th>
+  <th>95% HR 区间</th>
+  <th style="text-align:right">$P(HR&lt;1\mid D,D_0,w)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0.218372</td>
+  <td style="text-align:right">1.256085</td>
+  <td>0.290544–5.022863</td>
+  <td style="text-align:right">0.373582</td>
+</tr>
+<tr>
+  <td style="text-align:right">0.5</td>
+  <td style="text-align:right">−0.604218</td>
+  <td style="text-align:right">0.554327</td>
+  <td>0.156609–1.757689</td>
+  <td style="text-align:right">0.839886</td>
+</tr>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">−1.014561</td>
+  <td style="text-align:right">0.368616</td>
+  <td>0.116251–1.034585</td>
+  <td style="text-align:right">0.970869</td>
+</tr>
+</tbody>
+</table></div>
+<p>更高的历史权重既改变中心也增加「HR&lt;1」的后验概率，但这是<strong>在所设共享模型中借来的证据</strong>，不是当前数据自己变多了。若两研究不适合共享效应，越来越窄的后验可能只是越来越确信一个不合适的折中。</p>
+<h3 id="r-代码与预测">R 代码与预测</h3>
+<p><a href="code/chapter-02.R">完整 R 脚本</a> · <a href="data/ch02-teaching-history.csv">历史教学数据</a> · <a href="data/ch02-posterior-summary.csv">后验汇总</a>。脚本在 R 4.6.0 实际运行，使用 base R；包括共轭解、基线条件抽样及两种网格精度核对。网格步长从 0.002 改成 0.001 时，$w=0.5$ 的后验均值差小于 $10^{-6}$。</p>
+<pre><code class="language-r"># 共轭例：Gamma 使用 rate。
+a &lt;- 2; b &lt;- 10; events &lt;- 5; exposure &lt;- 45
+c(mean=(a+events)/(b+exposure),
+  pred_S5=((b+exposure)/(b+exposure+5))^(a+events))
+qgamma(c(.025,.975),shape=a+events,rate=b+exposure)
+
+# 分段模型的条件更新示意：须用当前与历史的完整区间暴露。
+# lambda_j | beta, D, D0, w ~ Gamma(A_j, B_j(beta))
+# 一维 beta 后验的数值积分和联合抽样见完整脚本。
+</code></pre>
+<p>每个联合抽样下先算该参数配置的 $S(5\mid x)$，然后平均或取分位数；不可先分别平均 $\beta$ 与 $\lambda$ 再回代。脚本 30000 次条件抽样给出：$w=0.5$ 时第 5 年后验平均生存约为 $x=0$ 的 0.5446 与 $x=1$ 的 0.7031。后四位含 Monte Carlo 波动，不应当作解析真值。</p>
+<p><strong>可用于报告的表达</strong>：「在独立删失、两段基线风险和共同回归效应假设下，借入权重 0.5 的 HR 后验中位数为 0.554，95% 等尾可信区间 0.157–1.758。后验对借入权重敏感；不借入时中位数为 1.256。资料存在冲突线索，应说明历史可比性的依据，保留权重敏感性结果。」</p>
+<h2 id="练习">练习</h2>
+<p><div class="exercise"><div class="ex-num">练习 2.1 · 共轭更新与删失人时</div><p>先验 Gamma(2,10)，5 个事件、45 人年。求后验、均值与第5年后验预测生存。若只计事件者的人时，会怎样？</p><details><summary>展开答案</summary><div><p>后验Gamma(7,55)，均值7/55=0.127273/年，预测生存(55/60)^7=0.543851。删失者也对在观察时间内无事件提供信息；丢掉其人时会低估总暴露，通常把指数风险率推高。这不是删失指示定义的可选差别。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2.2 · 参数化错误</div><p>某程序把Gamma(cΔΛ*,c)中的第二参数当scale。它的均值变成什么？为什么不能仅看“Gamma过程”这个名字？</p><details><summary>展开答案</summary><div><p>shape乘scale得到c²ΔΛ*，而本讲rate约定下均值是ΔΛ*。随着c增加，先验中心也错误改变。必须检查密度、均值和软件rate/scale命名；过程名称不能确定参数约定。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2.3 · 分组事件的似然</div><p>同一段内两个指定个体各有0.2的条件事件概率，二者都观察到失败。贡献是0.04还是0.36？</p><details><summary>展开答案</summary><div><p>在给定参数、个体条件独立时是0.2×0.2=0.04。1−0.8²=0.36表示至少一人失败，与观察到两人的具体失败状态不同。原书对应分组表达应采用逐人乘积；若有共享随机效应，还要先条件化再积分。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2.4 · 三种随机对象</div><p>给累计风险增量Gamma先验、给风险率正增量Gamma先验、给段内事件概率Beta先验，各自限制什么？</p><details><summary>展开答案</summary><div><p>第一种保证累计风险非递减，不要求风险率非递减；第二种正增量约束风险率本身也非递减；第三种保证条件事件概率在0到1之间，生存按1−q连乘。后两者不能只改符号就当作第一种，单位和生存计算均不同。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2.5 · Beta共轭的边界</div><p>无协变量时q~Beta(2,8)，10名完整观察者中3次事件。后验是什么？加PH协变量以后是否仍自动如此？</p><details><summary>展开答案</summary><div><p>后验Beta(5,15)，均值0.25。一般PH协变量下，事件概率为1−(1−q)^exp(xβ)，不再是普通二项的q因子，因此不能继续直接加所有人事件数获得同样共轭式。跨段区间删失也会破坏这个简单结构。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2.6 · 固定与随机幂权重</div><p>w=0.5是否等于随机保留一半历史患者？如果w设为随机，能否忽略幂先验的正规化常数？</p><details><summary>展开答案</summary><div><p>不是。它把完整历史对数似然乘0.5，事件与暴露共同折扣。随机w时正规化常数C(w)依赖w，不能当固定常数略去，否则联合后验改变，甚至依赖似然任意比例尺度。固定w的比较和估计w是不同模型。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2.7 · 可信区间、HPD和变换</div><p>β的95%HPD区间取指数，是否必然是HR的95%HPD区间？e的后验平均β次方是否是HR后验均值？</p><details><summary>展开答案</summary><div><p>都不是必然。单调变换保留该区间的后验概率质量，但密度排序因Jacobian改变，HPD性质未必保留。指数非线性导致exp(Eβ)一般不等于E(expβ)。等尾分位数则可通过单调变换直接映射。</p></div></details></div>
+<div class="exercise"><div class="ex-num">练习 2.8 · 更窄未必更可信</div><p>历史权重增加时区间变窄并越过无效值。报告中至少需要再交代哪三类条件？</p><details><summary>展开答案</summary><div><p>至少交代历史与当前研究的人群/终点/时间尺度可比性，哪些基线和效应参数被共享，权重及基线切点/先验的敏感性；还需说明删失假设、后验计算精度与验证。窄区间仅是在这些条件下的集中程度，不是自动完成独立确认或因果识别。</p></div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>应记住的区别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>先验获取</td>
+  <td>prior elicitation</td>
+  <td>从可解释知识到分布，而非随意选一个宽先验</td>
+</tr>
+<tr>
+  <td>共轭先验</td>
+  <td>conjugate prior</td>
+  <td>更新后属于同一分布族</td>
+</tr>
+<tr>
+  <td>后验预测</td>
+  <td>posterior predictive</td>
+  <td>积分参数不确定性后预测新观测</td>
+</tr>
+<tr>
+  <td>不正规先验</td>
+  <td>improper prior</td>
+  <td>总质量不有限，不等于必然无信息</td>
+</tr>
+<tr>
+  <td>速率参数</td>
+  <td>rate parameter</td>
+  <td>Gamma第二参数进入负指数</td>
+</tr>
+<tr>
+  <td>尺度参数</td>
+  <td>scale parameter</td>
+  <td>Gamma中与rate互为倒数</td>
+</tr>
+<tr>
+  <td>分段指数模型</td>
+  <td>piecewise exponential model</td>
+  <td>风险率分段恒定、事件时间仍可连续</td>
+</tr>
+<tr>
+  <td>Gamma 过程</td>
+  <td>gamma process</td>
+  <td>给增量指定一致的分布族</td>
+</tr>
+<tr>
+  <td>Beta 过程</td>
+  <td>beta process</td>
+  <td>与限制在0–1的风险跳跃联系</td>
+</tr>
+<tr>
+  <td>相关先验过程</td>
+  <td>correlated prior process</td>
+  <td>邻段通过联合先验借信息</td>
+</tr>
+<tr>
+  <td>Dirichlet 过程</td>
+  <td>Dirichlet process</td>
+  <td>概率分布上的随机测度先验</td>
+</tr>
+<tr>
+  <td>基测度</td>
+  <td>base measure</td>
+  <td>过程的先验中心与总质量结构</td>
+</tr>
+<tr>
+  <td>幂先验</td>
+  <td>power prior</td>
+  <td>历史似然按幂折扣</td>
+</tr>
+<tr>
+  <td>最高后验密度区间</td>
+  <td>HPD interval</td>
+  <td>对密度尺度敏感的可信区域</td>
+</tr>
+<tr>
+  <td>偏差信息准则</td>
+  <td>DIC</td>
+  <td>后验偏差与有效复杂度的比较准则</td>
+</tr>
+<tr>
+  <td>对数伪边际似然</td>
+  <td>LPML</td>
+  <td>由逐例条件预测贡献构成</td>
+</tr>
+<tr>
+  <td>Monte Carlo 标准误</td>
+  <td>Monte Carlo standard error</td>
+  <td>计算误差，不是参数后验SD</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把先验放在了错的量上。</strong> 风险率、累计强度、条件事件概率有不同单位和限制，先确定对象再更新。</li>
+<li><strong>贝叶斯模型不需要删失假设。</strong> 仍需在似然里处理观测机制，非信息先验不能让信息性删失消失。</li>
+<li><strong>Beta、Gamma 都能共轭，所以任何回归都共轭。</strong> 简单无协变量更新不能直接推广到PH协变量或跨段区间删失。</li>
+<li><strong>随机过程中心是某分布，因此所有路径都等于该分布。</strong> 中心是先验平均，精度才控制偏离程度。</li>
+<li><strong>历史权重越大，越接近真相。</strong> 可能更接近不可比历史人群的参数，需冲突与敏感性检查。</li>
+<li><strong>DIC最小就完成模型验证。</strong> 它不是临床可比性证明，也不是外部预测验证。</li>
+<li><strong>可信区间与置信区间的解释可以互换。</strong> 后验概率条件于模型、先验和所见数据；频率区间讨论重复抽样覆盖。</li>
+<li><strong>积分抽样也要展示MCMC链。</strong> 本例是一维数值积分和条件独立抽样，不把模拟次数冒充有效样本量或迭代链。</li>
+</ul>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从事件与删失分别写出似然贡献。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用两个失败者反例检查分组似然。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能声明Gamma的rate约定并复算均值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能手推指数–Gamma更新及后验预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明Weibull形状和PH参数含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能由区间人时写出分段指数似然。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分给定β的独立与边际后验独立。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释Gamma过程中心与精度。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出部分似然极限的条件和不正规风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能辨别风险率正增量带来的单调性限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分乘积极限与累计强度指数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出Beta共轭与DP共轭在删失下的边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能描述相关先验如何平滑及可能的代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能给出幂先验中事件与暴露共同折扣的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明随机权重为什么需要正规化常数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释原书ECOG表格中的四种分析口径。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能分清等尾区间、HPD、后验SD和计算误差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能在报告里保留历史可比性与权重敏感性。</li>
+</ul>
+<h2 id="对照阅读与下一章">对照阅读与下一章</h2>
+<p><a href="../../books-unavailable.html">原书中英对照</a> · <a href="../../books-unavailable.html">本地 PDF</a>。2.1 印刷第 27–29 页；2.2 第 29–32 页；2.3 第 32–39 页；2.4–2.5 第 39–40 页；案例与讨论第 40–43 页；参考文献第 44–48 页。关键公式与表 2.1/2.2 以 PDF 为对照。教学脚本没有重新拟合 ECOG 原始资料。</p>
+<p>下一章：<a href="03-alternatives.html">Cox 模型的替代模型</a>。从「在同一 PH 框架下换推断方式」，转向「研究问题需要不同效应尺度或非 PH 结构」：风险差、时间比与条件分位数。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="01-cox.html"><span>上一章</span>01 · Cox 回归模型</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="03-alternatives.html"><span>下一章</span>03 · Cox 模型的替代模型</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

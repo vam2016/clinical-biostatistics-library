@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床试验估计目标 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">J. Wei · L. Meng · F. Bretz · F. Chen · J. Wang (eds.) · Springer 2025</div>
+    <h1>临床试验估计目标<br>交互式学习教程</h1>
+    <p class="subtitle">从「我们要估计什么」这一句话出发，把 ICH E9(R1) 框架拆成五要素、五策略，
+      再落到各治疗领域的案例、监管指南与按终点类型的估计方法。
+      规划 24 讲覆盖原书 23 章正文，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">23<span class="unit"> / 24</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">23 <span class="unit">+ Index</span></div></div>
+    <div class="stat"><div class="label">交互图表</div><div class="value" id="viz-count">51</div></div>
+    <div class="stat"><div class="label">练习与自测</div><div class="value" id="ex-count">230</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 复习清单</strong>。
+    建议按顺序读；第 7–10 章的案例可以按治疗领域跳读。</p>
+    <p style="margin-bottom:0">这本书不是统计学教科书，而是实务指南。它的核心主张只有一句：
+    <strong>先把「要估计什么」说清楚，再谈「怎么估」</strong>。教程的每一讲都围绕这条线展开。
+    交互图里的数据，凡标「原书」的都逐格转录自 PDF，凡标「教学构造」的都是教程自造，不可引用为证据。</p>
+  </div>
+
+  <h2>学习路线</h2>
+
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">全书结构、三条学习路径、每讲产出标准，以及这套教程的核验方式</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一部分　估计目标框架导论</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-aligning.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">使试验规划、设计、实施、分析与解读保持一致</div>
+      <div class="road-desc">达格列净案例：同一个试验，申办方与 FDA 回答的其实是两个不同的问题</div></div>
+    </a>
+    <a class="road-row" href="02-estimands.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">估计目标、估计量与估计值</div>
+      <div class="road-desc">五要素、五种策略、图 2.1 的 4 例数据，以及主分析／敏感性／补充分析的分工</div></div>
+    </a>
+    <a class="road-row" href="03-implementation.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">通过多学科协作落实估计目标思维流程</div>
+      <div class="road-desc">从试验目标到分析方法的七步流程，以及每一步该由谁参与</div></div>
+    </a>
+    <a class="road-row" href="04-documentation.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">估计目标的记录与结果报告</div>
+      <div class="road-desc">方案、SAP、分析数据集、CSR 与申报资料里该怎么写</div></div>
+    </a>
+    <a class="road-row" href="05-causal.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">估计目标与因果推断</div>
+      <div class="road-desc">潜在结局、识别假定，以及为什么估计目标必须是因果量</div></div>
+    </a>
+    <a class="road-row" href="06-initiatives.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">ICH E9(R1) 发布以来的全球进展</div>
+      <div class="road-desc">七个工作组的背景、活动、协作方式与产出，以及这张地图该怎么查</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二部分　估计目标框架下的案例研究</h3>
+  <div class="roadmap">
+    <a class="road-row" href="07-oncology.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">肿瘤与血液疾病案例</div>
+      <div class="road-desc">S-TRAC、PRO 假想试验、CAR-T 与 GALLIUM：伴发事件策略、删失规则与治疗转换</div></div>
+    </a>
+    <a class="road-row" href="08-immunology.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">免疫与炎症疾病案例</div>
+      <div class="road-desc">GPP、RA 生物类似药等效性、AD 的 PP-NRS、PREVENT 的两套估计目标</div></div>
+    </a>
+    <a class="road-row" href="09-neuroscience.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">神经科疾病案例</div>
+      <div class="road-desc">MS 的确认评估缺失与主要层、MMD 的定义、PD 的两套估计目标、AD 的参照基准填补</div></div>
+    </a>
+    <a class="road-row" href="10-cardio-resp.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">心血管、呼吸、感染与疫苗案例</div>
+      <div class="road-desc">KCCQ 与死亡的复合、Hodges–Lehmann 中位数差、哮喘四种伴发事件全用治疗策略、临床应答随病前需氧而变、批间一致性与 LOCF 的稀释</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第三部分　监管指南与估计目标框架的关系</h3>
+  <div class="roadmap">
+    <a class="road-row" href="11-ich.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">ICH 指南</div>
+      <div class="road-desc">E8(R1) 把伴发事件提到设计层、M11 的五个必写节与样本量一致性、E20 的候选估计目标预设与 Ⅰ 类错误、E3/E10/E17 的接口</div></div>
+    </a>
+    <a class="road-row" href="12-ema.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">EMA 指南</div>
+      <div class="road-desc">糖尿病三终点两套策略、阿尔茨海默病按阶段分层、NASH/PBC/PSC 对补救用药的不同处理、复发事件的暴露加权与患者加权、痛风的策略缺口</div></div>
+    </a>
+    <a class="road-row" href="13-fda.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">FDA 指南</div>
+      <div class="road-desc">AML 的后续治疗用治疗策略并劝退假设策略、表 13.2 的「复合或治疗」为何不能照抄、COVID-19 的五级分类与兜底条款、边际 OR 与条件 OR 的差别</div></div>
+    </a>
+    <a class="road-row" href="14-nmpa.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">NMPA 指南</div>
+      <div class="road-desc">治疗中止按意图分两种策略、treat-through 与随机退出的人群差别、表 14.2 两行 Not available 的含义、儿科外推不要求估计目标一致</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第四部分　估计目标框架下的统计分析</h3>
+  <div class="roadmap">
+    <a class="road-row" href="15-continuous.html">
+      <div class="road-num">15</div>
+      <div><div class="road-title">连续型终点</div>
+      <div class="road-desc">RDO 与参照基准填补（CR／J2R／CIR）的分工、事件赋值 τ 怎么让均数差翻转符号、截尾均值隐含偏向事件少的组、无症状阿尔茨海默病的四个估计目标</div></div>
+    </a>
+    <a class="road-row" href="16-binary.html">
+      <div class="road-num">16</div>
+      <div><div class="road-title">二元终点</div>
+      <div class="road-desc">风险差、相对危险度、比值比各自是什么量；可折叠性为什么让 OR 落在两个亚组之外；转折点矩阵的 88 个格子怎么读；PREMIER 案例里三种策略如何并存</div></div>
+    </a>
+    <a class="road-row" href="17-recurrent.html">
+      <div class="road-num">17</div>
+      <div><div class="road-title">复发事件</div>
+      <div class="road-desc">累计计数比什么时候等于率比；治疗期间策略下暴露时间修好了什么、没修好什么；表 17.3 的三种假设策略方法为什么只有一个区间跨 1；死亡为什么不能用治疗策略</div></div>
+    </a>
+    <a class="road-row" href="18-tte.html">
+      <div class="road-num">18</div>
+      <div><div class="road-title">事件发生时间（TTE）终点</div>
+      <div class="road-desc">删失不是伴发事件；PH 下 HR 为什么是因果量、NPH 下为什么不是；曲线交叉时 HR 与 RMST 为什么给出相反印象；csHR 0.70 的药 sHR 怎么会上到 1.13</div></div>
+    </a>
+    <a class="road-row" href="19-principal-stratification.html">
+      <div class="road-num">19</div>
+      <div><div class="road-title">主要分层</div>
+      <div class="road-desc">主要层是反事实人群；单调性只钉住层比例、不钉住层内效应；「只看完成者」如何在治疗完全无效时造出 1.50 的疗效；IV 的分母为什么是最脆弱的一环</div></div>
+    </a>
+    <a class="road-row" href="20-covariate.html">
+      <div class="road-num">20</div>
+      <div><div class="road-title">协变量校正</div>
+      <div class="road-desc">校正属于「怎么估」而不是「估什么」；分层随机化后为什么还要校正；ANCOVA 误设为什么仍一致；条件 OR 恒为 0.5 时边际 OR 怎么漂到 0.58</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第五部分　在多样化临床试验场景中运用估计目标框架</h3>
+  <div class="roadmap">
+    <a class="road-row" href="21-integrated-evidence.html">
+      <div class="road-num">21</div>
+      <div><div class="road-title">整合证据规划</div>
+      <div class="road-desc">安全性用「治疗期间」还是「在研」不是算法之争而是估计目标之争；真值 HR=1 时治疗期间分析能报出 1.16；时间零点定错，凭空多出 3.5 个月生存</div></div>
+    </a>
+    <a class="road-row" href="22-designs.html">
+      <div class="road-num">22</div>
+      <div><div class="road-title">各类试验设计</div>
+      <div class="road-desc">95-95 界值在对照反应下降时会放走全部效应；期中选臂的赢家诅咒；区域样本不等于区域人群；「转换即删失」在什么条件下偏、偏向哪边</div></div>
+    </a>
+    <a class="road-row" href="23-disruptions.html">
+      <div class="road-num">23</div>
+      <div><div class="road-title">运用框架应对试验中断</div>
+      <div class="road-desc">「不调整」等于选了治疗策略；缺失比例不携带偏倚信息；总生存 HR 被竞争死因拉向 1；按漏服剂量拆事件会造出一族估计目标</div></div>
+    </a>
+  </div>
+
+  <h2>原书数据</h2>
+  <p>原书没有公开各案例的个体记录。教程中唯一逐格转录的原书数据是第 2 章图 2.1 的四位受试者：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>受试者</th><th>治疗</th><th>第 8 周</th><th>第 16 周</th><th>第 24 周</th><th>补救用药</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>A</td><td>−8</td><td>−16</td><td>−23</td><td>无</td></tr>
+      <tr><td>A2</td><td>A</td><td>−9</td><td>−15</td><td>−19</td><td>无</td></tr>
+      <tr><td>B1</td><td>B</td><td>−3</td><td>−11</td><td>−16</td><td>第 8 周后</td></tr>
+      <tr><td>B2</td><td>B</td><td>−5</td><td>−7</td><td>−14</td><td>第 16 周后</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:.86rem">单位 mmol/mol，数值为相对基线的变化。转录自原书图 2.1（印刷页 20）。
+  同章正文（印刷页 19）称 A1 第 24 周为 −21，与图中 −23 不一致；教程以图为准，见第 2 讲。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+    <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+    中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("sa-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("sa-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

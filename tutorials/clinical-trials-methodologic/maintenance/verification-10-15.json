@@ -1,0 +1,529 @@
+{
+  "prepared_on": "2026-10-18",
+  "edition": "4th (2024)",
+  "scope": "Chapters 10–15, explicit user-authorized continuation, native HTML teaching courses",
+  "counts": {
+    "chapters": 6,
+    "interactive_labs": 24,
+    "original_image_files_including_panels": 17,
+    "exercises_with_explanations": 50,
+    "display_math_expressions": 38,
+    "R_scripts_actually_executed": 6
+  },
+  "reading": {
+    "chinese": "Complete chapter-by-chapter reading, including recovered truncated text portions",
+    "english": "Targeted verification of significant claims, formulas and figures; not a new full English read",
+    "pdf": "28 selected PDF file pages rendered and visually inspected; no complete chapter-by-chapter PDF read claimed",
+    "pdf_file_page_order_1_based": {
+      "10": [
+        281,
+        289,
+        292
+      ],
+      "11": [
+        307,
+        316,
+        323,
+        324
+      ],
+      "12": [
+        338,
+        348,
+        353,
+        365,
+        368,
+        370
+      ],
+      "13": [
+        386,
+        390,
+        394,
+        395,
+        400
+      ],
+      "14": [
+        409,
+        410,
+        411,
+        413,
+        418
+      ],
+      "15": [
+        422,
+        425,
+        428,
+        430,
+        433
+      ]
+    },
+    "details": "sources-10-15.html"
+  },
+  "browser": {
+    "engine": "Local Google Chrome via Playwright",
+    "offline": true,
+    "isolated_notes_test_contexts": true,
+    "viewports": [
+      1440,
+      390,
+      320
+    ],
+    "chapter_viewport_combinations": 18,
+    "boundary_cases": 276,
+    "boundary_graph_labels_rechecked_after_formatting": true,
+    "numerical_comparisons": 21,
+    "notes_reload_export": "passed at all chapter/viewport combinations",
+    "quiz_feedback": "all 50 unselected/wrong/correct at all three widths",
+    "keyboard_reset": "passed",
+    "print_events": "expand/restore passed; no exported-print layout certification",
+    "previous_chapters_1_to_9_mobile_smoke": "passed",
+    "navigation_pages_checked": 18,
+    "external_resource_requests": [],
+    "script_errors": [],
+    "passed": true,
+    "limitations": "Chrome only. No exhaustive assistive-device testing. Long formulas and wide tables scroll inside their own containers."
+  },
+  "formula_final_check": {
+    "passed": true,
+    "runs": [
+      {
+        "n": "10",
+        "width": 1440,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 0
+      },
+      {
+        "n": "11",
+        "width": 1440,
+        "overflow": false,
+        "errors": 0,
+        "math": 6,
+        "wide": 0
+      },
+      {
+        "n": "12",
+        "width": 1440,
+        "overflow": false,
+        "errors": 0,
+        "math": 10,
+        "wide": 0
+      },
+      {
+        "n": "13",
+        "width": 1440,
+        "overflow": false,
+        "errors": 0,
+        "math": 7,
+        "wide": 0
+      },
+      {
+        "n": "14",
+        "width": 1440,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 0
+      },
+      {
+        "n": "15",
+        "width": 1440,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 0
+      },
+      {
+        "n": "10",
+        "width": 390,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 5,
+        "keyboardScroll": true
+      },
+      {
+        "n": "11",
+        "width": 390,
+        "overflow": false,
+        "errors": 0,
+        "math": 6,
+        "wide": 6,
+        "keyboardScroll": true
+      },
+      {
+        "n": "12",
+        "width": 390,
+        "overflow": false,
+        "errors": 0,
+        "math": 10,
+        "wide": 8,
+        "keyboardScroll": true
+      },
+      {
+        "n": "13",
+        "width": 390,
+        "overflow": false,
+        "errors": 0,
+        "math": 7,
+        "wide": 5,
+        "keyboardScroll": true
+      },
+      {
+        "n": "14",
+        "width": 390,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 4,
+        "keyboardScroll": true
+      },
+      {
+        "n": "15",
+        "width": 390,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 3,
+        "keyboardScroll": true
+      },
+      {
+        "n": "10",
+        "width": 320,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 5,
+        "keyboardScroll": true
+      },
+      {
+        "n": "11",
+        "width": 320,
+        "overflow": false,
+        "errors": 0,
+        "math": 6,
+        "wide": 6,
+        "keyboardScroll": true
+      },
+      {
+        "n": "12",
+        "width": 320,
+        "overflow": false,
+        "errors": 0,
+        "math": 10,
+        "wide": 8,
+        "keyboardScroll": true
+      },
+      {
+        "n": "13",
+        "width": 320,
+        "overflow": false,
+        "errors": 0,
+        "math": 7,
+        "wide": 6,
+        "keyboardScroll": true
+      },
+      {
+        "n": "14",
+        "width": 320,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 5,
+        "keyboardScroll": true
+      },
+      {
+        "n": "15",
+        "width": 320,
+        "overflow": false,
+        "errors": 0,
+        "math": 5,
+        "wide": 4,
+        "keyboardScroll": true
+      }
+    ]
+  },
+  "numerical_verification": {
+    "reference": "R 4.6.0 (2026-04-24), actually executed base R scripts",
+    "absolute_tolerance": 1e-08,
+    "comparisons": [
+      {
+        "key": "normal3",
+        "value": 0.99865010196837,
+        "reference": 0.99865010196837,
+        "difference": 0,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "tail2",
+        "value": 0.31023471092951294,
+        "reference": 0.310234710929513,
+        "difference": 5.551115123125783e-17,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "tailSmall",
+        "value": 3.767136467892479e-07,
+        "reference": 3.76713646955906e-07,
+        "difference": 1.6665807341613827e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "entropy",
+        "value": 0.9502705392332347,
+        "reference": 0.950270539233235,
+        "difference": 3.3306690738754696e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "ent_mean",
+        "value": 0.6585778208838791,
+        "reference": 0.658577820883879,
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "ent_bias",
+        "value": -0.034569359676066225,
+        "reference": -0.0345693596760668,
+        "difference": 5.759281940243e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "ent_variance",
+        "value": 0.0024103748242021994,
+        "reference": 0.00241037482420259,
+        "difference": 3.907464629637758e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "ent_mse",
+        "value": 0.06113025462991629,
+        "reference": 0.0611302546299163,
+        "difference": 1.3877787807814457e-17,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "up30",
+        "value": 0.49426299999999984,
+        "reference": 0.494263,
+        "difference": 1.6653345369377348e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "dose",
+        "value": 45.87836899354661,
+        "reference": 45.8783689935466,
+        "difference": 7.105427357601002e-15,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "ewoc",
+        "value": 50.68966910633141,
+        "reference": 50.6896691063314,
+        "difference": 7.105427357601002e-15,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "pava1",
+        "value": 0.23000000000000004,
+        "reference": 0.23,
+        "difference": 2.7755575615628914e-17,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "pava5",
+        "value": 0.37333333333333335,
+        "reference": 0.373333333333333,
+        "difference": 3.3306690738754696e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "two025",
+        "value": 0.041558910780716385,
+        "reference": 0.0415589107700145,
+        "difference": 1.0701883823571734e-11,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "two0125",
+        "value": 0.02140405923223565,
+        "reference": 0.0214040592172757,
+        "difference": 1.4959949945492212e-11,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "select14",
+        "value": 0.9070616338170621,
+        "reference": 0.907061633817062,
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "gehan",
+        "value": 0.043980465111040035,
+        "reference": 0.04398046511104,
+        "difference": 3.469446951953614e-17,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "purity",
+        "value": 0.8767123287671234,
+        "reference": 0.876712328767123,
+        "difference": 3.3306690738754696e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "enrichW",
+        "value": 4.166666666666666,
+        "reference": 4.16666666666667,
+        "difference": 3.552713678800501e-15,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "allocVar",
+        "value": 0.015,
+        "reference": 0.015,
+        "difference": 0,
+        "tolerance": 1e-08,
+        "passed": true
+      },
+      {
+        "key": "winner",
+        "value": 0.11283791670955128,
+        "reference": 0.112837916709551,
+        "difference": 2.7755575615628914e-16,
+        "tolerance": 1e-08,
+        "passed": true
+      }
+    ],
+    "random_simulations": {
+      "chapter12_parameter_sensitivity": {
+        "seed": 20261018,
+        "iterations": 10000,
+        "scope": "Prior parameter sampling only; not full envelope fitting or a clinical design validation"
+      },
+      "chapter12_local_3plus3": {
+        "seed": 20261019,
+        "iterations": 100000,
+        "up_rate": 0.49554,
+        "MCSE": 0.001581076,
+        "analytic": 0.494263,
+        "scope": "Two independent three-person cohorts at one fixed toxicity probability; not whole trial"
+      },
+      "chapter15_two_looks": {
+        "seed": 20261020,
+        "iterations": 100000,
+        "unadjusted": {
+          "rate": 0.04169,
+          "MCSE": 0.0006320755
+        },
+        "bonferroni": {
+          "rate": 0.02163,
+          "MCSE": 0.0004600233
+        },
+        "final_only": {
+          "rate": 0.02491,
+          "MCSE": 0.0004928437
+        }
+      },
+      "chapter15_winner": {
+        "seed": 20261021,
+        "iterations": 100000,
+        "mean": 0.1128767654,
+        "analytic": 0.1128379167,
+        "MCSE": 0.0005215133,
+        "scope": "Two independent normal zero-effect estimates, SE=.2; not shared-control trial"
+      }
+    }
+  },
+  "preservation": {
+    "earlier_courses": [
+      {
+        "chapter": 1,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 2,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 3,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 4,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 5,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 6,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 7,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 8,
+        "only_documented_navigation_changes": true
+      },
+      {
+        "chapter": 9,
+        "only_documented_navigation_changes": true
+      }
+    ],
+    "documented_change": "Navigation 1–9; chapter9 forward continuation sentence/footer. Earlier teaching and notes unchanged.",
+    "protected_source_files": "Checked against pre-run SHA256 snapshot",
+    "legacy_lessons_and_drafts": "Unchanged",
+    "learner_evidence": "Only material_ready; no study dates, user answers, weakness or mastery created",
+    "chapter16_and_later": "Not generated"
+  },
+  "source_details": "sources-10-15.html",
+  "file_sha256": {
+    "chapter-10.html": "67ffd29fa378b55a88cdbaee75e9d8075d7f30249bfbe606495ef93ac5a53f26",
+    "chapter-11.html": "d5c1ebe5a213c93a89e2190525a30da91c7fe0eb013a6e9b00e69b250518caeb",
+    "chapter-12.html": "0594baf1b0c09f0832e9f91a53a3d99266936f0510056d57cbfdbbff5ef295ba",
+    "chapter-13.html": "bccca0f0076813e5e396861951e07671edefbad7da271a1cc726552643923be3",
+    "chapter-14.html": "99113a4aa452bd8680e248a564f7321c66eefe9b260da674f793e5ca5b9c3f6f",
+    "chapter-15.html": "ccb320b510a09887d10d0847ebbf9fd342c407b8013bcf0802474a187251c6b2",
+    "sources-10-15.html": "b05be7c591e7d6c238a4b13ba112763e7c733e96669f0a40e511fad0d4537caf",
+    "assets/learning-10-15.js": "9b6ddb7b6bd8027427b3e43e72de528760e3de98411d0b8a65706a86b4241554",
+    "code/chapter-11-course.R": "746b80cbd2aa623f26d02ab48f895c6934be44a176440a16c7e625c05ec26c12",
+    "code/chapter-10-course.R": "68dc1873df9f30132bbd15cc3339168975c07ed28694ee55fbcb7bf343f6d88e",
+    "code/chapter-12-course.R": "1c17f21bce1a7b83027b258b42c471f60af216e342e08065b076aff6cd1e26ce",
+    "code/chapter-13-course.R": "cf98def334e9867ae8ace3d2d71fb314e054f97cd0ea3150afdf547d634107d1",
+    "code/chapter-15-course.R": "daff427cfea2e1141aa2b7addb0192b95d82acc577f55017fb0b464d9ba6f575",
+    "code/chapter-14-course.R": "b3e332d24107e04c0cb0afa40f924530440cc896be39ed28ea66265164d25b80"
+  },
+  "static_check": {
+    "checked_html": 23,
+    "protected_changes": [],
+    "legacy_lesson_changes": [],
+    "learner_status_unfabricated": true,
+    "issues": [],
+    "original_figure_copies_verified": 48
+  }
+}

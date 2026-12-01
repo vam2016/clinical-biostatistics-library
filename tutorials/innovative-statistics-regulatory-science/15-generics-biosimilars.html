@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 章　仿制药与生物类似药 · 监管科学中的创新统计学</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/regstats.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">IS</span>
+    <span class="brand-text">监管科学中的创新统计学<small>Innovative Statistics in Regulatory Science — Shein-Chung Chow (2020)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">产品与设计专题 · 第 15 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#15-1-引言-两条审批路径-两种-相同">15.1 引言：两条审批路径，两种「相同」</a><a class="toc-l2" href="#15-2-根本差异-为什么-仿制-这个词不适用">15.2 根本差异：为什么「仿制」这个词不适用</a><a class="toc-l2" href="#15-3-仿制药的定量评价-平均生物等效">15.3 仿制药的定量评价：平均生物等效</a><a class="toc-l3" href="#15-3-1-研究设计-为什么标准是-2-2-交叉">15.3.1 研究设计：为什么标准是 2×2 交叉</a><a class="toc-l3" href="#15-3-2-统计方法-区间假设与-90-置信区间">15.3.2 统计方法：区间假设与 90% 置信区间</a><a class="toc-l3" href="#15-3-3-其他生物等效判据-从-abe-到-pbe-ibe-sabe-scdi">15.3.3 其他生物等效判据：从 ABE 到 PBE/IBE、SABE、SCDI</a><a class="toc-l2" href="#15-4-生物类似药的定量评价">15.4 生物类似药的定量评价</a><a class="toc-l3" href="#15-4-1-监管要求-从-bpci-act-到-fda-指南">15.4.1 监管要求：从 BPCI Act 到 FDA 指南</a><a class="toc-l3" href="#15-4-2-生物类似性">15.4.2 生物类似性</a><a class="toc-l3" href="#15-4-3-可互换性">15.4.3 可互换性</a><a class="toc-l3" href="#15-4-4-备注">15.4.4 备注</a><a class="toc-l2" href="#15-5-生物等效-生物类似性评估的一般方法">15.5 生物等效/生物类似性评估的一般方法</a><a class="toc-l3" href="#15-5-1-生物等效-生物类似性指数的构造">15.5.1 生物等效/生物类似性指数的构造</a><a class="toc-l3" href="#15-5-2-备注-图-15-1-与贝叶斯方法">15.5.2 备注：图 15.1 与贝叶斯方法</a><a class="toc-l2" href="#15-6-生物类似药的科学因素与实践问题">15.6 生物类似药的科学因素与实践问题</a><a class="toc-l3" href="#15-6-1-基本生物类似性假定">15.6.1 基本生物类似性假定</a><a class="toc-l3" href="#15-6-2-终点选择">15.6.2 终点选择</a><a class="toc-l3" href="#15-6-3-多相似才算相似">15.6.3 多相似才算相似？</a><a class="toc-l3" href="#15-6-4-分析相似性评估的指南">15.6.4 分析相似性评估的指南</a><a class="toc-l3" href="#15-6-5-实践问题">15.6.5 实践问题</a><a class="toc-l2" href="#15-7-结语">15.7 结语</a><a class="toc-l2" href="#案例-15-1-审查一份生物类似药的统计部分-教学构造">案例 15.1　审查一份生物类似药的统计部分（教学构造）</a><a class="toc-l3" href="#审查要点">审查要点</a><a class="toc-l2" href="#图-15-1-平均生物等效-90-置信区间与-tost-教学构造">图 15.1　平均生物等效：90% 置信区间与 TOST（教学构造）</a><a class="toc-l2" href="#图-15-3-生物类似性指数-r-r-基线与-p₀-教学构造">图 15.3　生物类似性指数、R-R 基线与 p₀（教学构造）</a><a class="toc-l3" href="#练习-1-90-ci-与-tost">练习 1　90% CI 与 TOST</a><a class="toc-l3" href="#练习-2-2-2-交叉为什么估不出个体内方差">练习 2　2×2 交叉为什么估不出个体内方差</a><a class="toc-l3" href="#练习-3-pbe-与-ibe">练习 3　PBE 与 IBE</a><a class="toc-l3" href="#练习-4-15-2-的算术与-sabe-特例">练习 4　(15.2) 的算术与 SABE 特例</a><a class="toc-l3" href="#练习-5-scdi-的恒等式与-近似">练习 5　SCDI 的恒等式与「近似」</a><a class="toc-l3" href="#练习-6-h₀₁-h₀₂-的写法">练习 6　H₀₁/H₀₂ 的写法</a><a class="toc-l3" href="#练习-7-r-r-基线与-p₀">练习 7　R-R 基线与 p₀</a><a class="toc-l3" href="#练习-8-全局指数与下界">练习 8　全局指数与下界</a><a class="toc-l3" href="#练习-9-qr-方法的覆盖率">练习 9　QR 方法的覆盖率</a><a class="toc-l3" href="#练习-10-结构化审查">练习 10　结构化审查</a><a class="toc-l2" href="#自检">自检</a><a class="toc-l3" href="#自检-1-判断对错">自检 1　判断对错</a><a class="toc-l3" href="#自检-2-补全设计序列">自检 2　补全设计序列</a><a class="toc-l3" href="#自检-3-读指数表">自检 3　读指数表</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录-第-206-225-条">原书问题记录（第 206–225 条）</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#附-code-chapter-15-r-实跑输出-r-4-6-0-exit-0">附：code/chapter-15.R 实跑输出（R 4.6.0，exit 0）</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">产品与设计专题</div>
+      <h1>第 15 章　仿制药与生物类似药</h1>
+      <p class="subtitle">仿制药与生物类似药的根本差异（表 15.1）；ABE 的 90% CI/TOST、PBE/IBE、SABE、SCDI；生物类似性与可互换性；复现概率指数与 R-R 基线 p₀=80%×P_RR；QR 方法与实践问题</p>
+    </div>
+
+    <blockquote>
+<p>第 14 章讲的是同一个分子在<strong>剂量</strong>上怎么选；第 15 章换了一个对象：<strong>当「同一个分子」这个前提本身不成立时，怎样用统计证据说明两个产品可以互相替代？</strong></p>
+<p>本章印刷 387–410 / PDF 410–433（印刷 410、PDF 433 为章末空白页），译本 <code>chapter22.html</code>。原书本章有 <strong>Table 15.1、Figure 15.1</strong> 与编号公式 <strong>(15.1)–(15.7)</strong>。本讲做 3 幅教学图（均非原书图片）：图 15.1 把平均生物等效的 90% CI 与 TOST 放在同一张图上；图 15.2 重绘原书 Figure 15.1 的「变异–复现概率」概念（书里没有给计算细节，本图用明确的教学模型，数值不能与原图逐点对齐）；图 15.3 演示生物类似性指数、R-R 基线与 \(p_0=80\%\times P_{RR}\)。原书没有随书程序；<code>code/chapter-15.R</code> 是教学实现，不是原书代码/SAS 输出。</p>
+<p>一句话主线：<strong>仿制药的「相同」可以用平均生物等效来代理；生物类似药的「相似」不能。</strong> 小分子仿制药只需证明平均暴露相同；生物制品由活细胞制造，结构异质、对环境和工艺敏感、有免疫原性，因此「生物类似」不自动等于「可互换」。本章的统计难点不是算一个区间，而是<strong>把「相似到什么程度」变成一个可预先规定、可复核、能外推到临床的判据</strong>。</p>
+</blockquote>
+<p><strong>建议分三遍读</strong>：第一遍读 15.1–15.2（仿制药路径、根本差异、表 15.1）；第二遍读 15.3（ABE、TOST/90% CI、PBE/IBE、SABE、SCDI）；第三遍读 15.4–15.6（生物类似药的定义、可互换性、复现概率指数、QR 方法与实践问题）。本章的概念密度低于第 14 章，但<strong>监管含义更重</strong>：一个「通过」可能意味着药房可以在不通知处方医生的情况下换药，统计判据与法律后果直接相连。</p>
+<p><strong>数据说明</strong>：原书没有公开的受试者级数据；Table 15.1 是定性对照表，Figure 15.1 是模拟曲线但没有给计算细节。本讲的数值例子、模拟与交互图读数均为<strong>教学构造</strong>，不是原书数据，也不构成监管建议。文中公式以英文 PDF（印刷 387–410 / PDF 410–433）为准；译本 <code>chapter22.html</code> 用于对照中文表述。涉及 FDA/EMA 指南的年份与名称按书中陈述记录；指南现行状态需以官方一手资料为准（书中部分指南已被撤回或更新，见 15.6.4）。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>说明 Hatch-Waxman Act 下仿制药的 ANDA 路径，以及平均生物等效（ABE）为什么可以作为疗效的替代终点；</li>
+<li>复述 Fundamental Bioequivalence Assumption 的内容与适用边界；</li>
+<li>用 Table 15.1 的维度说明小分子化学药与生物制品在结构、制造、稳定性、免疫原性、给药与处方场景上的根本差异；</li>
+<li>写出 ABE 的区间假设 (15.1)，说明 TOST 与 90% 置信区间在什么条件下操作等价、在什么情形下不等价；</li>
+<li>说明 2×2 交叉设计的局限，以及 Balaam、双序列三周期、四序列四周期、Williams、重复 2×2、额外参照设计各自能估什么；</li>
+<li>写出 PBE/IBE 的聚合判据 (15.2)，说明 PBE 对应 prescribability、IBE 对应 switchability，以及为什么 2003 年 FDA 指南不要求它们；</li>
+<li>说明 SABE 的动机与它和 (15.2) 的关系（\(\sigma_D^2=0\) 的特例），并指出书里没有写出这个退化条件；</li>
+<li>复述 SCDI 的三步构造，核对第 3 步的恒等式与「近似」，说明为什么该近似在 \(\delta=0\) 处失败；</li>
+<li>指出 SCDI 的两个假设 \(H_{01}/H_{02}\) 的零假设与备择假设写成了同一个方向；</li>
+<li>说明生物类似药的定义、BPCI Act 的时间线、FDA 三步走（分析、PK/PD、临床）与「生物类似 ≠ 可互换」；</li>
+<li>区分 switching 与 alternating，写出 Balaam 4×2、双序列三周期、修正 Balaam 与 FDA 推荐序列各自对应哪种问题；</li>
+<li>写出复现概率 (15.3)、生物类似性指数的三步、R-R 研究 (15.5)/(15.6) 与 \(p_0=80\%\times P_{RR}\)；</li>
+<li>计算全局生物类似性指数 \(P=\sum w_iP_i\) 与其下界，并说明权重、域间相关、多重性未定义的风险；</li>
+<li>说明 2017 年分析相似性指南的等价检验与 QR 方法、2018 年撤回、2019 年比较分析指南的变化，以及 QR 方法依赖「均值与标准差相似」的假设；</li>
+<li>对一份生物类似药注册资料的统计部分做结构化审查：终点、设计、判据、\(p_0\)、可互换性声明与临床外推。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>生物等效与 TOST</td>
+  <td>第 2、3 章</td>
+  <td>90% CI 完全落入 (80%, 125%) 与两侧 5% 的 TOST 操作等价</td>
+</tr>
+<tr>
+  <td>置信区间与检验的对偶</td>
+  <td>第 3 章</td>
+  <td>单侧检验对应单侧区间，双侧检验对应双侧区间；水平与方向要写清</td>
+</tr>
+<tr>
+  <td>交叉设计</td>
+  <td>第 3 章 Appendix</td>
+  <td>2×2 交叉的序列、周期、洗脱与携带效应</td>
+</tr>
+<tr>
+  <td>方差分量</td>
+  <td>第 6、11 章</td>
+  <td>个体间、个体内、个体×产品交互；交叉设计才能独立估个体内方差</td>
+</tr>
+<tr>
+  <td>可重复性与复现概率</td>
+  <td>第 9 章</td>
+  <td>显著一次不等于可重复；复现概率是「再做一次仍显著」的概率</td>
+</tr>
+<tr>
+  <td>贝叶斯后验</td>
+  <td>第 9、11 章</td>
+  <td>先验 × 似然 → 后验；后验均值是参数的平均，不是未来试验的预测概率</td>
+</tr>
+<tr>
+  <td>相似性/一致性评价</td>
+  <td>第 2、11 章</td>
+  <td>生物类似性指数、一致性指数、敏感度指数是不同层面的工具</td>
+</tr>
+<tr>
+  <td>外推</td>
+  <td>第 10 章</td>
+  <td>从源人群到目标人群、从一种适应症到另一种，需要可验证的桥梁</td>
+</tr>
+<tr>
+  <td>多重性</td>
+  <td>第 7 章</td>
+  <td>多个域、多个 CQA、多个终点都要控制错误率</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>术语约定</strong>：本章的 <strong>generic drug</strong> 译作「仿制药」；<strong>biosimilar / follow-on biologic / subsequent entry biologic</strong> 分别译作「生物类似药 / 后续生物制品 / 后续进入生物制品」；<strong>reference product</strong> 译作「参照产品/原研产品」；<strong>test product</strong> 译作「试验产品」；<strong>average bioequivalence (ABE)</strong> 译作「平均生物等效」；<strong>population bioequivalence (PBE)</strong> 译作「群体生物等效」；<strong>individual bioequivalence (IBE)</strong> 译作「个体生物等效」；<strong>prescribability / switchability</strong> 译作「可处方性 / 可换药性」；<strong>interchangeability</strong> 译作「可互换性」；<strong>switching / alternating</strong> 译作「换药 / 交替用药」；<strong>bioequivalence/biosimilarity index</strong> 译作「生物等效/生物类似性指数」；<strong>quality range (QR)</strong> 译作「质量范围」；<strong>critical quality attribute (CQA)</strong> 译作「关键质量属性」。书里的 <strong>similar</strong> 有时指「统计上相似」，有时指「临床上高度相似」，读的时候要看清是哪一个层面。</p>
+<h2 id="15-1-引言-两条审批路径-两种-相同">15.1 引言：两条审批路径，两种「相同」</h2>
+<p>（印刷 387–388 / PDF 410–411）</p>
+<p>在美国，传统化学（小分子）原研药专利到期后，制药公司或仿制药公司可以提交<strong>简略新药申请</strong>（abbreviated new drug application, ANDA），申请仿制版本的批准。1984 年，FDA 通过 <strong>Drug Price Competition and Patent Term Restoration Act</strong>（又称 <strong>Hatch-Waxman Act</strong>）获得批准仿制药的授权。对小分子仿制药，FDA 要求提供<strong>平均生物利用度</strong>（average bioavailability）的证据，即药物吸收的<strong>速率与程度</strong>；常用指标是血/血浆浓度-时间曲线下面积（AUC）与峰浓度（\(C_{\max}\)）。</p>
+<p>把生物等效当作疗效的<strong>替代终点</strong>，依据的是 <strong>Fundamental Bioequivalence Assumption</strong>（基本生物等效假定）：</p>
+<blockquote>
+<p>若两个产品在平均生物利用度上被证明生物等效，则假定它们达到相同的治疗效果，即治疗等效，因而可以互换使用。</p>
+</blockquote>
+<p>在这个假定下，监管要求、研究设计、判据与统计方法已经成熟（Schuirmann 1987；EMEA 2001；FDA 2001, 2003a, 2003b；WHO 2005；Chow and Liu 2008）。</p>
+<p>生物制品的仿制版本则不同。书中把这类产品称为 <strong>similar biological drug products（SBDP）</strong>，并明确说它们<strong>不是</strong>仿制药：仿制药与原研药含有相同的活性成分，而 SBDP 由活细胞制成，与原研产品并不相同。不同监管机构用了不同名字：</p>
+<ul>
+<li>欧盟 EMA：<strong>biosimilars</strong>（生物类似药）；</li>
+<li>美国 FDA：<strong>follow-on biologics（FOB）</strong>；</li>
+<li>加拿大：<strong>subsequent entered biologics（SEB）</strong>（书里的写法；规范术语是 subsequent entry biologics，监管机构是 Health Canada，不是 Public Health Agency，见问题 216）。</li>
+</ul>
+<p>书里提醒：生物类似药上市的价格优势，可能被「分子不是原研药的精确复制品」所带来的副作用风险抵消；这也是生物类似药审评比仿制药更强调<strong>分析相似性、免疫原性与临床相似性</strong>的原因。</p>
+<p><strong>本章路线</strong>：15.2 讲小分子与生物制品的根本差异；15.3 讲仿制药的定量评价（ABE、PBE/IBE、SABE、SCDI）；15.4 讲生物类似药的定量评价（生物类似性、可互换性）；15.5 提出基于<strong>复现概率</strong>的生物等效/生物类似性指数；15.6 讨论科学因素与实践问题；15.7 结语。</p>
+<h2 id="15-2-根本差异-为什么-仿制-这个词不适用">15.2 根本差异：为什么「仿制」这个词不适用</h2>
+<p>（印刷 388–389 / PDF 411–412）</p>
+<p>生物类似药或后续生物制品与传统化学仿制药存在根本差异。传统仿制药含有相同活性成分，而生物制品的仿制版本由活细胞制成。与经典仿制药不同，生物类似药与其原研产品并不相同，因此不应采用适用于仿制药的同一程序上市。这反映了生物类似药在生产、安全性与疗效控制上的复杂性（Chirino and Mire-Sluis 2004；Schellekens 2004；Crommelin et al. 2005；Roger and Mikhail 2007）。</p>
+<p>原书用 <strong>Table 15.1</strong> 汇总根本差异。下表逐行转录（英文原文 + 中文；化学列 7 项、生物列 9 项，书里的排版并不是严格一一对应，见问题 206）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>化学药（Chemical Drugs）</th>
+  <th>生物制品（Biologic Drugs）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Made by chemical synthesis（化学合成）</td>
+  <td>Made by living cells（活细胞制造）</td>
+</tr>
+<tr>
+  <td>Defined structure（结构明确）</td>
+  <td>Heterogeneous structure（结构异质）</td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>Mixtures of related molecules（相关分子的混合物）</td>
+</tr>
+<tr>
+  <td>Easy to characterize（易于表征）</td>
+  <td>Difficult to characterize（难以表征）</td>
+</tr>
+<tr>
+  <td>Relatively stable（相对稳定）</td>
+  <td>Variable（有变异性）</td>
+</tr>
+<tr>
+  <td>—</td>
+  <td>Sensitive to environmental conditions such as light and temperature（对光、温度等环境条件敏感）</td>
+</tr>
+<tr>
+  <td>No issue of immunogenicity（无免疫原性问题）</td>
+  <td>Issue of immunogenicity（有免疫原性问题）</td>
+</tr>
+<tr>
+  <td>Usually taken orally（通常口服）</td>
+  <td>Usually injected（通常注射）</td>
+</tr>
+<tr>
+  <td>Often prescribed by a general practitioner（常由全科医生处方）</td>
+  <td>Usually prescribed by specialists（通常由专科医生处方）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么这些差异会改变统计判据？</strong></p>
+<ol>
+<li><strong>结构异质</strong>意味着「同一个活性成分」不再是一个单点，而是一个<strong>分布</strong>。两个生物制品即使均值相同，分布的形状、尾部、糖基化等也可能不同；只看均值会丢掉这些信息。</li>
+<li><strong>制造工艺敏感</strong>意味着工艺改变（包括原研药批准后的变更）可能改变结构，进而改变疗效、安全性与免疫原性。生物类似药的比较对象不是一个固定不变的参照，而是一个随时间可能漂移的参照（15.6.5.3）。</li>
+<li><strong>免疫原性</strong>是一个<strong>低发生率、长潜伏、可能不可逆</strong>的终点。传统 ABE 的样本量通常不足以排除罕见的免疫原性差异；这也是生物类似药需要临床与上市后监测的原因。</li>
+<li><strong>给药与处方场景</strong>不同：生物制品多由专科医生处方、注射给药，换药往往发生在专科场景；但「可互换性」一旦成立，药房可以在不通知处方医生的情况下替换，风险与责任随之改变。</li>
+</ol>
+<p><strong>教学评注</strong>：表 15.1 是定性对照，不能直接变成统计假设。它真正的作用是提醒：<strong>小分子仿制药的「平均等效」是一个有强科学依据的代理终点；生物类似药的「相似」没有同样强的代理终点</strong>。因此本章后半部分反复回到三个问题：用什么终点？相似到什么程度？换药/交替的风险如何评估？</p>
+<h2 id="15-3-仿制药的定量评价-平均生物等效">15.3 仿制药的定量评价：平均生物等效</h2>
+<p>（印刷 389–395 / PDF 412–418）</p>
+<p>对小分子仿制药，FDA 要求通过生物等效研究提供<strong>平均生物等效</strong>的证据：主要 PK 参数（AUC、\(C_{\max}\)）的几何均值比的 90% 置信区间完全落在生物等效界值 \((80\%,125\%)\) 内。区间基于<strong>对数变换</strong>后的数据计算。下面按书里的顺序讲设计、统计方法与「其他判据」。</p>
+<h3 id="15-3-1-研究设计-为什么标准是-2-2-交叉">15.3.1 研究设计：为什么标准是 2×2 交叉</h3>
+<p>（印刷 390–391 / PDF 413–414）</p>
+<p>1977 年《联邦公报》[Vol. 42, No. 5, Sec. 320.26(b) and Sec. 320.27(b)] 指出：生物利用度研究（单剂量或多剂量）应采用<strong>交叉设计</strong>，除非有正当科学理由采用平行或其他设计。实践中最常用的是<strong>两序列、两周期（2×2）交叉设计</strong>，记作 \((TR,RT)\)：序列 1 的受试者先接受试验产品 \(T\)，经过足够长的洗脱期后接受参照产品 \(R\)；序列 2 相反。\(T\) 与 \(R\) 分别代表试验产品与参照产品。</p>
+<p>2×2 交叉的优点是每个受试者都接受两种产品，个体间变异被<strong>配对</strong>掉，因此能用较小的样本量估计平均差。但它有一个关键局限：</p>
+<blockquote>
+<p><strong>每个受试者对每种产品只接受一次，因此不能独立估计个体内方差（intra-subject variability）。</strong></p>
+</blockquote>
+<p>为了估计个体内方差、个体×产品交互方差，书里列出以下高阶交叉设计：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>序列</th>
+  <th>每序列周期数</th>
+  <th>能额外估计什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2×2 标准交叉</td>
+  <td>\((TR,RT)\)</td>
+  <td>2</td>
+  <td>平均差、个体间方差；不能独立估个体内方差</td>
+</tr>
+<tr>
+  <td>Balaam 设计</td>
+  <td>\((TT,RR,RT,TR)\)</td>
+  <td>2（四序列）</td>
+  <td>同一产品重复一次，可估个体内方差与部分交互</td>
+</tr>
+<tr>
+  <td>两序列三周期双设计（dual）</td>
+  <td>\((TRR,RTT)\)</td>
+  <td>3</td>
+  <td>每产品各重复一次，可估个体内方差</td>
+</tr>
+<tr>
+  <td>四序列四周期</td>
+  <td>\((TTRR,RRTT,TRTR,RTTR)\)</td>
+  <td>4</td>
+  <td>更完整的方差分量与携带效应检查</td>
+</tr>
+<tr>
+  <td>重复 2×2</td>
+  <td>\((TRTR,RTRT)\)</td>
+  <td>4</td>
+  <td>个体内方差、个体×产品交互；PBE/IBE 常用</td>
+</tr>
+<tr>
+  <td>额外参照设计</td>
+  <td>\((TRR,RTR)\)</td>
+  <td>3</td>
+  <td>参照产品重复，适合估 \(\sigma_{WR}^2\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>比较<strong>两个以上</strong>产品时，常用 <strong>Williams 设计</strong>：三个产品用 6×3 Williams 设计，四个产品用 4×4 Williams 设计。Williams 设计是<strong>方差稳定</strong>设计，构造与优良性质见 Chow and Liu (2008)。</p>
+<p>除了平均生物等效（ABE），还有：</p>
+<ul>
+<li><strong>群体生物等效（PBE）</strong>：针对<strong>可处方性</strong>（prescribability），比较两个产品的<strong>边际分布</strong>；</li>
+<li><strong>个体生物等效（IBE）</strong>：针对<strong>可换药性</strong>（switchability），比较同一个体换药后的反应。</li>
+</ul>
+<p>评估 PBE/IBE 时，FDA 建议采用<strong>重复设计</strong>，以便独立估计个体内、个体间与个体×产品交互方差。常用的是重复 2×2 \((TRTR,RTRT)\)；某些情形也可用不完全区组或额外参照设计，如 \((TRR,RTR)\)（Chow et al. 2002b）。</p>
+<p><strong>教学评注</strong>：设计的选择不是「越复杂越好」，而是由<strong>要估的方差分量</strong>决定。若只做 ABE，2×2 足够；若要做 PBE/IBE 或可互换性，2×2 在结构上就估不出个体内方差，必须用重复设计。生物类似药常因半衰期长而只能用平行设计，代价正是<strong>估不出个体内方差与交互方差</strong>——这是 15.4 与 15.6 反复出现的难点。</p>
+<h3 id="15-3-2-统计方法-区间假设与-90-置信区间">15.3.2 统计方法：区间假设与 90% 置信区间</h3>
+<p>（印刷 391 / PDF 414）</p>
+<p>如第 3 章所述，FDA 推荐用<strong>双单侧检验</strong>（two one-sided tests, TOST）检验平均生物等效的区间假设。ABE 也可用置信区间法评估：若试验产品与参照产品的平均生物利用度之比，在对数变换后，其 <strong>90% 置信区间</strong>完全落在 \((80\%,125\%)\) 内，则声称 ABE。书里指出：在许多情形下，<strong>每侧 5% 的 TOST 与 90% 置信区间法在操作上等价</strong>，尽管两者概念不同。</p>
+<p>区间假设写作</p>
+<div class="formula">\[
+H_0:\ \text{生物不等效（bioinequivalence）}
+\quad\text{vs.}\quad
+H_a:\ \text{生物等效（bioequivalence）}.
+\tag{15.1}
+\]</div>
+<p>这组假设通常分解为两组单侧假设：第一组检验试验产品的平均生物利用度<strong>不低于</strong>下限，第二组检验它<strong>不高于</strong>上限。在两组单侧假设下，Schuirmann 的双单侧检验（Schuirmann 1987）是最常用的方法；书里指出它是一个 <strong>size-\(\alpha\) 检验</strong>（Chow and Shao 2002b）。</p>
+<p>书里还列出其他可选方法：Westlake 对称置信区间、基于 Fieller 定理的置信区间、Chow–Shao 联合置信域、贝叶斯方法，以及非参数方法（Wilcoxon–Mann–Whitney 双单侧检验、基于 Hodges–Lehmann 估计量的无分布置信区间、bootstrap 置信区间）（Chow and Liu 2008）。</p>
+<p><strong>但书里紧接着给出一个重要的限制</strong>：区间假设检验与置信区间法的概念<strong>很不相同</strong>，只是在某些条件下操作等价。对<strong>二分类反应</strong>，TOST 与置信区间法<strong>不等价</strong>。因此，使用官方方法 TOST 以外的统计方法评估生物等效时，要小心假阳性与假阴性率。</p>
+<p><strong>教学补充：为什么 90% CI 与两侧 5% 的 TOST 等价？</strong></p>
+<p>设对数尺度上的差为 \(\delta=\mu_T-\mu_R\)，估计为 \(\hat\delta\)，标准误为 \(s\)。90% 双侧置信区间为</p>
+<div class="formula">\[
+\left[\hat\delta-1.645s,\ \hat\delta+1.645s\right].
+\]</div>
+<p>它完全落在 \([\log 0.8,\log 1.25]\) 内，等价于</p>
+<div class="formula">\[
+\hat\delta-1.645s&gt;\log 0.8
+\quad\text{且}\quad
+\hat\delta+1.645s&lt;\log 1.25,
+\]</div>
+<p>即</p>
+<div class="formula">\[
+\frac{\hat\delta-\log 0.8}{s}&gt;1.645
+\quad\text{且}\quad
+\frac{\log 1.25-\hat\delta}{s}&gt;1.645.
+\]</div>
+<p>这两个不等式正是两个单侧检验在 5% 水平下拒绝的條件。因此，<strong>\(\max(p_1,p_2)\le.05\) 与 90% CI 完全落入界值</strong>是同一件事。注意这里用的是<strong>每侧 5%</strong>，不是「双侧 5%」；对应的区间是 90%，不是 95%。第 3 章讨论过的新药 95% 区间与仿制药 90% 区间的差异，源头就在这里。</p>
+<p><code>code/chapter-15.R</code> 第 1 节用 GMR \(=.85,.90,\dots,1.15\)、CV \(=.30\)、每组 \(n=24\) 做了数值对照：GMR \(=.85\) 时 90% CI 为 \((.7702,.9380)\)、TOST \(p=.1558\)，不通过；GMR \(=.95\) 时 CI 为 \((.8608,1.0484)\)、\(p=.0021\)，通过；GMR \(=1.15\) 时 CI 为 \((1.0421,1.2691)\)、\(p=.0820\)，不通过。CI 是否越界与 \(p\) 是否超过 .05 逐行一致。</p>
+<p><strong>教学评注</strong>：书里说 TOST 是「size-\(\alpha\) 检验」，这里的 \(\alpha\) 是<strong>每一侧</strong>的 5%，不是整个检验的 5%。把 TOST 的 \(p\) 值报成一个「总体 p 值」时，要说明它是 \(\max(p_1,p_2)\)，不是两次检验的简单相加。</p>
+<h3 id="15-3-3-其他生物等效判据-从-abe-到-pbe-ibe-sabe-scdi">15.3.3 其他生物等效判据：从 ABE 到 PBE/IBE、SABE、SCDI</h3>
+<p>（印刷 392–395 / PDF 415–418）</p>
+<p>ABE 用于仿制药审批已有多年，但书里列出它的局限：</p>
+<ol>
+<li>只关注<strong>群体平均</strong>；</li>
+<li>忽略指标的<strong>分布</strong>；</li>
+<li>不提供个体内方差的独立估计，忽略<strong>个体×处方交互</strong>；</li>
+<li>「一刀切」的界值受到批评：应根据参照产品的个体内变异与治疗窗<strong>灵活调整</strong>；</li>
+<li>不回答<strong>药物可互换性</strong>问题；</li>
+<li>可能<strong>惩罚低变异</strong>的产品。</li>
+</ol>
+<p>前三条是结构性的，后三条是政策性的。下面依次看 PBE/IBE、SABE 与 SCDI。</p>
+<h4 id="15-3-3-1-群体生物等效与个体生物等效-pbe-ibe">15.3.3.1 群体生物等效与个体生物等效（PBE/IBE）</h4>
+<p>（印刷 392 / PDF 415）</p>
+<p>1990 年代初到 2000 年代初，随着仿制药越来越多，人们开始担心：仿制药<strong>互换使用</strong>时是否仍然安全有效？为回答这个问题，提出了一个<strong>聚合判据</strong>，同时考虑试验产品与参照产品的个体间、个体内变异，以及个体×药物交互变异。判据分为：</p>
+<ul>
+<li><strong>PBE</strong>：针对<strong>可处方性</strong>（prescribability）；</li>
+<li><strong>IBE</strong>：针对<strong>可换药性</strong>（switchability）。</li>
+</ul>
+<p>但书里指出，这些聚合判据有不良性质（Chow 1999）：复杂判据中可能出现<strong>掩蔽（masking）与抵消（cancellation）效应</strong>——均值差与方差差可能互相抵消，使得一个方面很差的产品仍然「通过」。因此，2003 年 FDA 指南<strong>不要求</strong>用 PBE/IBE 做仿制药审批的 BE 评估。</p>
+<p>书里给出的 IBE 判据是</p>
+<div class="formula">\[
+\frac{(\mu_T-\mu_R)^2+\sigma_D^2+(\sigma_{WT}^2-\sigma_{WR}^2)}
+{\max(\sigma_{WR}^2,\sigma_{W0}^2)}
+\le \theta_I,
+\tag{15.2}
+\]</div>
+<p>其中 \(\sigma_{WT}^2\)、\(\sigma_{WR}^2\) 分别是试验产品与参照产品的个体内方差，\(\sigma_D^2\) 是个体×药物交互方差分量，\(\sigma_{W0}^2\) 是可调整的常数（用于控制通过 IBE 的概率），\(\theta_I\) 是 IBE 的界值。</p>
+<p><strong>逐项读 (15.2)</strong>：</p>
+<ul>
+<li>分子第一项是<strong>均值差平方</strong>，惩罚平均不相等；</li>
+<li>第二项是<strong>交互方差</strong>，惩罚同一个体换药后的反应差异；</li>
+<li>第三项是<strong>个体内方差之差</strong>，惩罚试验产品比参照产品更不稳定；</li>
+<li>分母是<strong>参照产品的个体内方差</strong>（或常数 \(\sigma_{W0}^2\)，取较大者），起<strong>标准化</strong>作用；</li>
+<li>判据是「聚合」的：一个方面变差可以被另一个方面变好抵消。这正是掩蔽效应的来源，也是 2003 年指南不要求它的原因。</li>
+</ul>
+<h4 id="15-3-3-2-标度平均生物等效-sabe">15.3.3.2 标度平均生物等效（SABE）</h4>
+<p>（印刷 392–393 / PDF 415–416）</p>
+<p>为了回应「ABE 可能惩罚低变异产品」的问题，Haidar et al. (2008) 提出了<strong>标度平均生物等效</strong>（scaled average bioequivalence, SABE）判据，用于<strong>高变异药物</strong>，也适用于<strong>窄治疗指数（NTI）<strong>药物。书里说：SABE 实际上是</strong>按参照产品标准差调整的 ABE 判据</strong>，因此它是 (15.2) 的一个<strong>特例</strong>。</p>
+<p><strong>核对</strong>：若在 (15.2) 中令 \(\sigma_D^2=0\)，得到</p>
+<div class="formula">\[
+\frac{(\mu_T-\mu_R)^2+(\sigma_{WT}^2-\sigma_{WR}^2)}
+{\max(\sigma_{WR}^2,\sigma_{W0}^2)}
+\le \theta_I,
+\]</div>
+<p>这正是 SABE 的常见形式。书里没有写出这个退化条件（问题 207）；读者需要自己补上，否则「SABE 是 (15.2) 的特例」这句话无法验证。</p>
+<p><code>code/chapter-15.R</code> 第 2 节用 \(\delta=.05\)、\(\sigma_{WT}^2=.06\)、\(\sigma_{WR}^2=.04\)、\(\sigma_{W0}^2=.05\)、\(\theta_I=2.5\) 算了一遍：\(\sigma_D^2=0\) 时 LHS \(=.45\)，\(\sigma_D^2=.10\) 时 LHS \(=2.45\)，\(\sigma_D^2=.15\) 时 LHS \(=3.45\) 超过 2.5。SABE 对应 \(\sigma_D^2=0\) 的那一行。</p>
+<h4 id="15-3-3-3-药物可互换性的标度判据-scdi">15.3.3.3 药物可互换性的标度判据（SCDI）</h4>
+<p>（印刷 393–395 / PDF 416–418）</p>
+<p>Chow et al. (2015) 提出<strong>药物可互换性的标度判据</strong>（scaled criterion for drug interchangeability, SCDI），它基于 (15.2) 的前两个分量：</p>
+<ol>
+<li>按参照产品个体内变异调整的 ABE（即 SABE）；</li>
+<li>对个体×产品变异 \(\sigma_D^2\) 的校正。</li>
+</ol>
+<p>书里的推导分三步。</p>
+<p><strong>Step 1：未标度的 ABE 判据。</strong> 令 \(BEL=1.25\)，生物等效要求</p>
+<div class="formula">\[
+\frac{1}{BEL}\le GMR\le BEL.
+\]</div>
+<p>取对数：</p>
+<div class="formula">\[
+-\log(BEL)\le \log(GMR)\le \log(BEL),
+\]</div>
+<p>即</p>
+<div class="formula">\[
+-\log(BEL)\le \mu_T-\mu_R\le \log(BEL),
+\]</div>
+<p>其中 \(\mu_T,\mu_R\) 是对数均值。</p>
+<p><strong>Step 2：标度 ABE（SABE）判据。</strong> 把对数均值差按个体内变异标度：</p>
+<div class="formula">\[
+-\log(BEL_S)\le \frac{\mu_T-\mu_R}{\sigma_W}\le \log(BEL_S),
+\]</div>
+<p>或等价地</p>
+<div class="formula">\[
+-\log(BEL_S)\sigma_W\le \mu_T-\mu_R\le \log(BEL_S)\sigma_W,
+\]</div>
+<p>其中 \(\sigma_W^2\) 是个体内变异；实践中常用参照产品的 \(\sigma_{WR}^2\)。书里的 \(BEL_S\) 下标 \(S\) 没有定义；按下一行反推，它应等于 \(BEL\)（或表示「scaled」的同一个界值），否则两行不等价（问题 211）。</p>
+<p><strong>Step 3：构造 SCDI。</strong> 考虑 (15.2) 的前两个分量，书里给出恒等式</p>
+<div class="formula">\[
+\frac{(\mu_T-\mu_R)^2+\sigma_D^2}{\sigma_W^2}
+=
+\frac{(\delta+\sigma_D)^2-2\delta\sigma_D}{\sigma_W^2},
+\]</div>
+<p>其中 \(\delta=\mu_T-\mu_R\)。这一步是<strong>精确的</strong>：展开 \((\delta+\sigma_D)^2-2\delta\sigma_D=\delta^2+\sigma_D^2\)。</p>
+<p>接着书里写：「当 \(\delta=0\) 且 \(\sigma_D\to0\) 时，</p>
+<div class="formula">\[
+\frac{(\delta+\sigma_D)^2}{\sigma_W^2}\approx \frac{2\delta\sigma_D}{\sigma_W^2}.
+\]</div>
+<p>」</p>
+<p><strong>这个「近似」不成立。</strong> 在 \(\delta=0\) 处，左边是 \(\sigma_D^2/\sigma_W^2&gt;0\)，右边恒为 0；两者相差 100%。它不是「小量近似」，而是把一个正项整个丢掉。<code>code/chapter-15.R</code> 第 3 节把数值列出来：\(\delta=0,\sigma_D=.1,\sigma_W=.3\) 时精确值 \(.1111\)、书里右边 0；\(\delta=.1,\sigma_D=.1\) 时两者都为 \(.2222\)（巧合相等）；\(\delta=.2,\sigma_D=.1\) 时精确 \(.5556\)、右边 \(.4444\)。也就是说，这个「近似」只在 \(\delta=\sigma_D\) 附近偶然接近，一般情形没有保证（问题 208）。</p>
+<p>书里随后把 SCDI 写成</p>
+<div class="formula">\[
+-\log(BEL_S)\le
+\left(\frac{\mu_T-\mu_R}{\sigma_W}\right)
+\left(\frac{2\sigma_D}{\sigma_W}\right)
+\le \log(BEL_S),
+\]</div>
+<p>并定义</p>
+<div class="formula">\[
+f=\frac{\sigma_W}{2\sigma_D}
+\]</div>
+<p>为「药物可互换性的校正因子」，最终判据为</p>
+<div class="formula">\[
+-\log(BEL_S)f\sigma_W
+\le \mu_T-\mu_R\le
+\log(BEL_S)f\sigma_W.
+\]</div>
+<p><strong>逐项核对</strong>：</p>
+<ul>
+<li>从中间的乘法形式到最终的加法形式，代数上是<strong>一致</strong>的：两边乘以 \(f\sigma_W=\sigma_W^2/(2\sigma_D)\) 即可。</li>
+<li>但由此得到的允许均值差上限是</li>
+</ul>
+<div class="formula">\[
+  \log(BEL_S)\frac{\sigma_W^2}{2\sigma_D}.
+  \]</div>
+<p>当 \(\sigma_D\to0\) 时上限 \(\to\infty\)；当 \(\sigma_D\) 增大时上限反而<strong>缩小</strong>。</p>
+<ul>
+<li>更严重的是：当 \(\delta=0\) 时，中间的判据变成 \(0\le\log(BEL_S)\)，<strong>无论 \(\sigma_D\) 多大都通过</strong>。这与 (15.2) 的 IBE 逻辑相反——在 IBE 中，\(\sigma_D^2\) 在分子上，\(\sigma_D\) 越大越难通过；而 SCDI 的最终形式只在<strong>均值差</strong>上做乘法，\(\sigma_D\) 只改变界值的宽窄，不再作为被检验的变异分量。</li>
+<li>当 \(\sigma_D=0\) 时，SCDI 的上限为无穷，而 SABE 仍要求 \(|\mu_T-\mu_R|\le\log(1.25)\sigma_W\)。因此 SCDI <strong>不能退化为 SABE</strong>，与书里「基于前两个分量」的说法不一致。</li>
+</ul>
+<p><strong>结论</strong>：SCDI 的代数变形本身没有算错，但它的<strong>统计构造</strong>有问题：它没有把 \(\sigma_D^2\) 作为惩罚项放进判据，而是把 \(\delta\) 乘上一个与 \(\sigma_D\) 成反比的因子；结果是在均值相同的情况下完全不惩罚交互变异，在交互变异为 0 时反而允许任意大的均值差。书里也承认「统计性质与有限样本表现需要进一步研究」，但没有指出上述方向性问题（问题 209）。</p>
+<p><strong>SCDI 前的两个假设。</strong> 书里建议在使用 SCDI 前先检验监管常数是否适用：</p>
+<div class="formula">\[
+H_{01}:\sigma_{WR}\le\sigma_{W0}
+\quad\text{vs.}\quad
+H_{a1}:\sigma_{WR}\le\sigma_{W0},
+\]</div>
+<p>以及</p>
+<div class="formula">\[
+H_{02}:\sigma_D\le\sigma_{D0}
+\quad\text{vs.}\quad
+H_{a2}:\sigma_D\le\sigma_{D0}.
+\]</div>
+<p><strong>零假设与备择假设写成了同一个方向</strong>，检验没有定义。按上下文「若不能拒绝 \(H_{01}\) 或 \(H_{02}\)，就沿用监管常数；否则用估计值」，备择假设应为 \(\sigma_{WR}&gt;\sigma_{W0}\) 与 \(\sigma_D&gt;\sigma_{D0}\)（问题 210）。另外，「用估计值代替监管常数」后的 SCDI 的统计性质，书里明确说<strong>尚未建立</strong>。</p>
+<h4 id="15-3-3-4-备注">15.3.3.4 备注</h4>
+<p>（印刷 394–395 / PDF 417–418）</p>
+<p>书里总结：SCDI 是在「一刀切」判据的基础上，同时按参照产品个体内变异与个体×产品交互变异调整；与 SABE 相比，SCDI 的界值可能更宽或更窄，取决于校正因子 \(f\)。SCDI 依赖监管常数 \(\sigma_{WR}\) 与 \(\sigma_D\) 的选择；实践中观察到的变异可能远离这些常数，因此建议先检验 \(H_{01}/H_{02}\)（但如上所述，这两个假设的写法有误）。若拒绝原假设，则用 \(\sigma_{WR}\) 和/或 \(\sigma_D\) 的估计值代入 SCDI；书里承认这种代入后的统计性质与有限样本表现<strong>尚未充分建立</strong>。</p>
+<p><strong>教学评注</strong>：这一段是本章最需要「带着笔读」的地方。书里从 IBE 判据出发，想做一个人人能算的线性化判据；方向是对的，但代数上的「近似」与最终的乘法形式把 \(\sigma_D\) 的作用弄反了。读的时候要区分三件事：<strong>动机</strong>（可互换性需要同时看均值与交互变异）、<strong>代数</strong>（恒等式与不等式变形）、<strong>统计性质</strong>（判据的大小、功效、方向）。三者不能互相替代。</p>
+<h2 id="15-4-生物类似药的定量评价">15.4 生物类似药的定量评价</h2>
+<p>（印刷 395–400 / PDF 418–423）</p>
+<p>如前面所说，生物等效的评估依赖<strong>基本生物等效假定</strong>。由于小分子与生物制品存在根本差异，这个假定与成熟的标准方法<strong>不能直接照搬</strong>到生物类似性的评估上。</p>
+<h3 id="15-4-1-监管要求-从-bpci-act-到-fda-指南">15.4.1 监管要求：从 BPCI Act 到 FDA 指南</h3>
+<p>（印刷 395–396 / PDF 418–419）</p>
+<p>2010 年 3 月 23 日，<strong>Biologics Price Competition and Innovation (BPCI) Act</strong> 写入法律，授予 FDA 批准类似生物制品的权力。为征求 BPCI Act 实施中具体问题的意见，FDA 于 2010 年 11 月 2–3 日在马里兰州 Silver Spring 举行了为期两天的公开听证会，讨论生物类似药与可互换性生物制品的审批路径。听证会上提出并讨论了若干科学因素：生物类似性的判据、评估生物类似性的研究设计与分析方法、制造工艺质量属性与免疫原性的可比性检验（Chow et al. 2010）。这些问题主要聚焦于生物类似性的评估；可互换性（换药与交替）的概念也被提及和讨论。</p>
+<p>这些讨论促成了指南的制定。2012 年 2 月 9 日，FDA 发布<strong>三份草案指南</strong>征求意见：</p>
+<ol>
+<li><em>Scientific Considerations in Demonstrating Biosimilarity to a Reference Product</em>；</li>
+<li><em>Quality Considerations in Demonstrating Biosimilarity to a Reference Protein Product</em>；</li>
+<li><em>Biosimilars: Questions and Answers Regarding Implementation of the Biologics Price Competition and Innovation (BPCI) Act of 2009</em>（FDA 2012a, 2012b, 2012c）。</li>
+</ol>
+<p>2012 年 5 月 11 日，FDA 又举行了一次公开听证会讨论这些草案。三份指南于 <strong>2015 年定稿</strong>。</p>
+<p>在「科学考量」指南中，FDA 建议采用<strong>阶梯式方法</strong>（stepwise approach）构建<strong>证据总体</strong>（totality-of-the-evidence），以证明候选生物类似药（试验产品）与原研生物制品（参照产品）之间的生物类似性。阶梯从<strong>分析研究</strong>开始，对关键质量属性做结构与功能表征，随后评估<strong>药代动力学/药效学（PK/PD）相似性</strong>，最后证明<strong>临床相似性</strong>，包括免疫原性与安全性/疗效评估。</p>
+<p>根据 BPCI Act（属于 Affordable Care Act 的一部分），生物类似性的定量评价包括<strong>生物类似性</strong>与<strong>药物可互换性</strong>两个概念，下面分别介绍。</p>
+<h3 id="15-4-2-生物类似性">15.4.2 生物类似性</h3>
+<p>（印刷 396–398 / PDF 419–421）</p>
+<p>BPCI Act 把<strong>生物类似产品</strong>定义为：与参照产品<strong>高度相似</strong>（highly similar），尽管在临床非活性成分上可能有微小差异，但在安全性、纯度与效力上<strong>没有临床意义上的差异</strong>。据此，一个生物制品若在安全性、纯度（质量）与疗效上与参照产品高度相似，就被视为生物类似。</p>
+<p>但 BPCI Act <strong>几乎没有讨论</strong>：什么程度才算「高度相似」？这正是本章反复追问的问题。</p>
+<h4 id="15-4-2-1-基本原则">15.4.2.1 基本原则</h4>
+<p>（印刷 396–397 / PDF 419–420）</p>
+<p>BPCI Act 似乎暗示：生物类似产品应在<strong>所有</strong>优良药物特性（身份、强度、质量、纯度、安全性、稳定性）上都与参照产品高度相似。但实践中，<strong>在单一研究中证明所有方面都高度相似几乎不可能</strong>。因此，为确保产品在这些特性上高度相似，可能需要<strong>多项不同的生物类似性研究</strong>：</p>
+<ul>
+<li>若安全性与疗效是关键，就必须做<strong>临床试验</strong>，证明安全性与疗效上没有临床意义上的差异；</li>
+<li>要确保质量高度相似，必须建立参照产品的<strong>分析方法开发/验证</strong>、<strong>工艺控制/验证</strong>与<strong>产品规格</strong>；</li>
+<li>还必须做<strong>制造工艺可比性</strong>的检验；</li>
+<li>若替代终点（PK、PD 或基因组标志物）能预测主要疗效/安全性临床终点，可用 PK/PD 或基因组研究来评估生物类似性。</li>
+</ul>
+<p>书里强调：现行监管要求是<strong>个案处理</strong>（case-by-case）的，遵循的基本原则反映：</p>
+<ol>
+<li>产品的物理化学与生物学表征程度；</li>
+<li>制造工艺变化可能带来的质量与结构变化（及其非预期结果）；</li>
+<li>对该类产品的临床/监管经验；</li>
+<li>生物可比性需要考虑的若干因素。</li>
+</ol>
+<h4 id="15-4-2-2-生物类似性的判据">15.4.2.2 生物类似性的判据</h4>
+<p>（印刷 397 / PDF 420）</p>
+<p>用于比较药物产品的判据，在监管指南或文献中已有若干：生物等效判据、相似性判据（如溶出曲线比较）、一致性判据（如制造工艺之间的比较）。书里把这些判据按三个维度分类：</p>
+<ol>
+<li><strong>绝对变化 vs 相对变化</strong>（absolute change vs relative change）；</li>
+<li><strong>聚合 vs 非聚合</strong>（aggregated vs disaggregated）；</li>
+<li><strong>基于矩 vs 基于概率</strong>（moment-based vs probability-based）。</li>
+</ol>
+<p><strong>聚合 vs 非聚合。</strong> 可以分别比较平均值与变异性，也可以同时比较，由此产生<strong>非聚合判据</strong>与<strong>聚合判据</strong>：</p>
+<ul>
+<li><strong>非聚合判据</strong>给出<strong>不同层次</strong>的生物类似性：同时通过均值与变异性的研究，比只通过均值的研究<strong>证据更强</strong>；</li>
+<li><strong>聚合判据</strong>把均值与变异性合成一个数，但由于<strong>抵消（offset）或掩蔽（masked）效应</strong>，聚合判据是否提供更强证据<strong>并不清楚</strong>。书里建议进一步研究聚合判据的统计检验程序，并与非聚合判据比较。</li>
+</ul>
+<p><strong>基于矩 vs 基于概率。</strong> Chow et al. (2010) 在平行组设计下比较了基于矩的判据与基于概率的判据。结果是：<strong>基于概率的判据更严格</strong>，而且对变异性的任何微小变化都<strong>敏感</strong>。因此，若希望生物类似性达到一定的精确度与可靠性，就应当使用基于概率的判据。</p>
+<p><strong>教学评注</strong>：这个结论与第 2 章的生物类似性指数、第 11 章的一致性评价互相呼应：<strong>「通过/不通过」的二值判据会丢掉「有多接近」的信息；基于概率的判据把这一点补回来，代价是计算与解释更复杂。</strong></p>
+<h4 id="15-4-2-3-研究设计">15.4.2.3 研究设计</h4>
+<p>（印刷 397 / PDF 420）</p>
+<p>如前面所述，生物等效评估常用<strong>交叉设计</strong>：每个受试者都接受每种产品，因此可以估计个体内方差（近似），用于回答可换药性与可互换性问题。<strong>平行组设计</strong>中每个受试者只接受一种产品，因此只能估计<strong>总方差</strong>（个体间 + 个体内），估不出方差分量。</p>
+<p>对<strong>半衰期长</strong>的后续生物制品，交叉研究<strong>效率低且不符合伦理</strong>，此时必须用<strong>平行组</strong>设计。但平行组设计<strong>不提供个体内变异的估计</strong>（因为没有 \(R\) 对 \(R\) 的重复）。这是生物类似药评价的一个结构性困难。</p>
+<h4 id="15-4-2-4-统计方法">15.4.2.4 统计方法</h4>
+<p>（印刷 398 / PDF 421）</p>
+<p>与平均生物等效类似，FDA 推荐用 <strong>Schuirmann 的双单侧检验（TOST）<strong>评估生物类似性，尽管这个方法与置信区间法常被</strong>混用</strong>。另一方面，若采用类似群体/个体生物等效的判据，可以用 <strong>95% 置信上界</strong>，基于 PBE/IBE 的<strong>线性化判据</strong>评估生物类似性。</p>
+<p>书里提醒：关于「何时用 90% CI、何时用 95% CI」的澄清见第 3 章。<strong>教学补记</strong>：第 3 章的核心结论是——新药的有效性通常用 95% 双侧区间；仿制药的生物等效用 90% 双侧区间（对应两侧 5% 的 TOST）；PBE/IBE 的线性化判据用 95% 上界（单侧）。三者对应不同的假设与方向，<strong>不能只看区间水平就判断宽松/严格</strong>，要看区间覆盖的是什么量、判定方向是单侧还是双侧。</p>
+<h3 id="15-4-3-可互换性">15.4.3 可互换性</h3>
+<p>（印刷 398–399 / PDF 421–422）</p>
+<p>《公共卫生法》第 351(k)(3) 条的 (b)(3) 修正案规定：<strong>可互换</strong>（interchangeable / interchangeability）指一个生物制品满足 (k)(4) 条所述标准，即<strong>该生物制品可以在处方医生不介入的情况下替代参照产品</strong>。下面给出可互换性的定义与基本概念（换药与交替）。</p>
+<h4 id="15-4-3-1-定义与基本概念">15.4.3.1 定义与基本概念</h4>
+<p>（印刷 398–399 / PDF 421–422）</p>
+<p>第 351(k)(3) 条的 (a)(2) 修正案规定：一个生物制品与参照产品<strong>可互换</strong>，当且仅当</p>
+<ol>
+<li>该生物制品与参照产品<strong>生物类似</strong>；且</li>
+<li>对<strong>任何给定患者</strong>，预期产生<strong>相同的临床结果</strong>；</li>
+<li>对需要多次给药的患者，在生物制品与参照产品之间<strong>交替或换药</strong>的安全性或疗效减退风险，<strong>不高于</strong>单独使用参照产品而不交替/换药的风险。</li>
+</ol>
+<p>因此，<strong>生物类似性与可互换性有明确区别</strong>：生物类似性<strong>不蕴含</strong>可互换性；可互换性的要求<strong>严格得多</strong>。直观地说，若试验产品被判为可互换，它就可以在<strong>不通知</strong>（更不用说征得同意）处方医生的情况下被替代，甚至交替使用。但可互换性意味着「对任何给定患者都预期产生相同临床结果」，可以解读为「对<strong>每一个</strong>患者都如此」。可以想象，若患者换药后出现不良反应，可能引发诉讼。</p>
+<p>书里提醒：FDA 宣布两个产品生物类似时，<strong>不能假定</strong>它们可互换。因此，标签应说明后续生物制品的可互换性<strong>是否已经建立</strong>。但在某些情形下，支付方与医生即使在可互换性未建立时也会换药。</p>
+<h4 id="15-4-3-2-换药与交替">15.4.3.2 换药与交替</h4>
+<p>（印刷 399 / PDF 422）</p>
+<p>与药物可互换性（按 prescribability 与 switchability 区分，Chow and Liu 2008）不同，FDA 对生物类似药的可互换性有<strong>略微不同</strong>的理解：可互换性包括原研生物制品 \(R\) 与其后续生物制品 \(T\) 之间的<strong>换药（switching）<strong>与</strong>交替（alternating）</strong>。</p>
+<p><strong>换药（switching）<strong>指</strong>单次</strong>切换，不仅包括「\(R\to T\)」或「\(T\to R\)」（狭义的可换药性），还包括「\(T\to T\)」与「\(R\to R\)」（广义的可换药性）。因此，要评估换药，需要在有效的换药设计下，按某种生物类似性判据评估「\(R\to T\)」「\(T\to R\)」「\(T\to T\)」与「\(R\to R\)」的生物类似性。</p>
+<p><strong>交替（alternating）<strong>指</strong>多次</strong>切换：或是从 \(T\) 切到 \(R\) 再切回 \(T\)（「\(T\to R\to T\)」），或是从 \(R\) 切到 \(T\) 再切回 \(R\)（「\(R\to T\to R\)」）。因此，要回答交替问题，需要比较「\(T\to R\)」「\(R\to T\)」与「\(R\to T\)」「\(T\to R\)」之间的差异。</p>
+<h4 id="15-4-3-3-研究设计">15.4.3.3 研究设计</h4>
+<p>（印刷 399 / PDF 422）</p>
+<p>化学仿制药的生物等效常用标准 2×2 交叉，<strong>半衰期较长</strong>的产品除外。由于大多数生物类似药半衰期较长，书里建议采用<strong>平行组设计</strong>。但平行组设计不提供个体间/个体内变异与个体×产品交互方差的独立估计，因此<strong>在平行组设计下评估生物类似药是一大挑战</strong>。</p>
+<p>为了评估「\(R\to T\)」「\(T\to R\)」「\(T\to T\)」「\(R\to R\)」的生物类似性，可以用 <strong>Balaam 4×2 交叉设计</strong>，即 \((TT,RR,TR,RT)\)。为回答<strong>交替</strong>问题，可用<strong>两序列三周期双设计</strong>，即 \((TRT,RTR)\)。为同时回答换药与交替，书里推荐<strong>修正 Balaam 交叉设计</strong>，即 \((TT,RR,TRT,RTR)\)。</p>
+<p>对<strong>换药设计</strong>，FDA 推荐 \((RT,RR)\)（单次换药）与 \((RTR,RRR)\)、\((RTRT,RRRR)\)（多次换药）。但 Chow and Lee (2009) 建议考虑<strong>完整的 n-of-1 设计</strong>，因为 FDA 推荐的换药设计是完整 n-of-1 试验设计的<strong>部分设计</strong>。</p>
+<p><strong>教学评注</strong>：这一段把设计问题与法律后果连在一起。<strong>「可互换」不是统计显著性的同义词</strong>，而是「对每个患者预期相同临床结果」这一近乎全称的陈述。任何设计都只能给出<strong>群体层面</strong>的证据；从群体证据推向「每个患者」，需要额外的假设（如个体×产品交互方差可以忽略）。这正是 15.6.5.2 说「可互换性判据应基于 \(\sigma_D^2\) 还是应调整 \(\sigma_{WR}\)」仍不清楚的原因。</p>
+<h3 id="15-4-4-备注">15.4.4 备注</h3>
+<p>（印刷 400 / PDF 423）</p>
+<p>对小分子产品，生物等效一般反映<strong>治疗等效</strong>；可处方性、换药与交替通常被认为是合理的。但对生物制品：</p>
+<ul>
+<li>变异往往<strong>更大</strong>（非 PK 因素也可能对条件的微小变化敏感）；</li>
+<li>因此往往只能用<strong>平行组设计</strong>，而非交叉动力学研究；</li>
+<li>而且<strong>生物类似性常常并不反映治疗可比性</strong>。</li>
+</ul>
+<p>所以，换药与交替<strong>只能在十分谨慎的前提下</strong>进行。</p>
+<p><strong>教学评注</strong>：「生物类似性不反映治疗可比性」是本章最重的一句话。它意味着：即使分析、PK/PD 与临床相似性都通过，也不能直接推出「换药后每个患者的疗效与安全性不变」。这正是可互换性需要<strong>独立判据与独立研究</strong>的原因，也是本章 15.5 提出「与 R-R 比较」的动机。</p>
+<h2 id="15-5-生物等效-生物类似性评估的一般方法">15.5 生物等效/生物类似性评估的一般方法</h2>
+<p>（印刷 400–404 / PDF 423–427）</p>
+<p>生物类似药与可互换性的概念，与小分子仿制药的生物等效与药物可互换性<strong>很不一样</strong>。由于 15.2 所述的根本差异，标准方法能否直接用于生物类似性与可互换性评估，是<strong>有争议的</strong>。在监管机构、产业界与学术界仍在讨论适当判据与标准时，书里提出一个<strong>一般方法</strong>：</p>
+<blockquote>
+<p>通过比较「<strong>试验产品 vs 参照产品</strong>」与「<strong>参照产品 vs 参照产品</strong>」之间的<strong>相对差异</strong>，基于<strong>复现概率</strong>（reproducibility probability）的概念来评估生物类似性与可互换性。</p>
+</blockquote>
+<p>这里的逻辑是：如果试验产品与参照产品的相似程度，<strong>不亚于</strong>参照产品与自身（R-R）的相似程度，那么「相似」就有了一个<strong>内部基线</strong>，而不是一个凭空的绝对界值。</p>
+<h3 id="15-5-1-生物等效-生物类似性指数的构造">15.5.1 生物等效/生物类似性指数的构造</h3>
+<p>（印刷 400–402 / PDF 423–425）</p>
+<p>Shao and Chow (2002) 提出用<strong>复现概率</strong>作为指标，判断第一次临床试验结果<strong>很强显著</strong>时，是否还需要第二次试验。设零假设 \(H_0\) 在且仅在 \(|T|&gt;c\) 时被拒绝，其中 \(c\) 是已知正常数，\(T\) 是检验统计量。则当 \(H_a\) 为真时，观测到显著临床结果的复现概率为</p>
+<div class="formula">\[
+p=P(|T|&gt;c\mid H_a)=P(|T|&gt;c\mid \hat\theta),
+\tag{15.3}
+\]</div>
+<p>其中 \(\hat\theta\) 是 \(\theta\) 的估计，\(\theta\) 是未知参数或参数向量。</p>
+<p>沿着同样的思路，复现概率也可以用来评估试验产品与参照产品之间的生物类似性与可互换性，<strong>只要预先指定判据</strong>。书里以 Chow et al. (2011) 的生物类似性指数为例，按以下步骤构造：</p>
+<p><strong>Step 1.</strong> 按给定的生物等效/生物类似性判据，评估试验产品与参照产品的<strong>平均</strong>生物等效/生物类似性。为说明方便，采用生物等效判据：若给定研究终点的均值比在<strong>对数变换</strong>后的 90% 置信区间完全落在 \((80\%,125\%)\) 内（含端点），则声称生物等效/生物类似。</p>
+<p><strong>Step 2.</strong> 一旦产品在 Step 1 通过，就根据<strong>观测到的比值（或观测均值差）与变异性</strong>计算复现概率。这个计算出的复现概率称为<strong>生物等效/生物类似性指数</strong>。</p>
+<p><strong>Step 3.</strong> 若以下零假设被拒绝，则声称生物等效/生物类似：</p>
+<div class="formula">\[
+H_0:\ P\le p_0
+\quad\text{vs.}\quad
+H_a:\ P&gt;p_0.
+\tag{15.4}
+\]</div>
+<p>类似地可以用置信区间法：若复现概率的<strong>95% 置信下界</strong>大于预先指定的数 \(p_0\)，则声称生物等效/生物类似。实践中，\(p_0\) 可以由<strong>参照产品与自身比较</strong>的研究（称为 <strong>R-R 研究</strong>）的复现概率估计得到。</p>
+<p>在 R-R 研究中，定义</p>
+<div class="formula">\[
+P_{TR}=P\left(
+\begin{array}{l}
+\text{在第一次试验已按 ABE 判据建立平均生物类似性}\\
+\text{的前提下，未来试验中试验产品与参照产品仍结论为平均生物类似}
+\end{array}
+\right),
+\tag{15.5}
+\]</div>
+<p>以及</p>
+<div class="formula">\[
+P_{RR}=P\left(
+\begin{array}{l}
+\text{在第一次试验已按 ABE 判据建立平均生物类似性}\\
+\text{的前提下，未来试验中两个相同的参照产品仍结论为平均生物类似}
+\end{array}
+\right).
+\tag{15.6}
+\]</div>
+<p>由于生物等效/生物类似性指数的思想是：<strong>仿制药/生物类似药与参照产品的复现概率，应当高于参照产品与自身的复现概率</strong>。因此，可接受的复现概率 \(p_0\) 可以由 R-R 研究得到。例如，若 R-R 研究给出的复现概率为 90%，即 \(P_{RR}=90\%\)，则生物等效/生物类似性研究的复现概率判据可以取 90% 的 80%，即</p>
+<div class="formula">\[
+p_0=80\%\times P_{RR}=80\%\times 90\%=72\%.
+\]</div>
+<p>书里列出这个指数的优点：</p>
+<ol>
+<li>对所选研究终点、生物等效/生物类似性判据与研究设计<strong>稳健</strong>；</li>
+<li>把<strong>变异性</strong>纳入考虑（这是平均生物等效受到的主要批评之一）；</li>
+<li>允许定义与评估<strong>相似程度</strong>（部分回答了「多相似才算相似」）；</li>
+<li>能反映<strong>方差异质性</strong>的敏感性。</li>
+</ol>
+<p>最重要的是，Chow et al. (2011) 的生物等效/生物类似性指数可以应用到生物制品的<strong>不同功能域</strong>：优良药物特性、安全性（如免疫原性）、纯度与效力（如 BPCI Act 所述）、PK/PD、生物活性、生物标志物（如基因组标志物）、制造工艺等，用于评估<strong>全局生物类似性</strong>。跨域的<strong>总体生物类似性指数</strong>可按以下步骤得到：</p>
+<p><strong>Step 1.</strong> 对第 \(i\) 个域，得到复现概率 \(P_i\)，\(i=1,\dots,K\)。</p>
+<p><strong>Step 2.</strong> 定义全局生物类似性指数</p>
+<div class="formula">\[
+P=\sum_{i=1}^{K} w_i P_i,
+\]</div>
+<p>其中 \(w_i\) 是第 \(i\) 个域的权重。</p>
+<p><strong>Step 3.</strong> 若复现概率 \(P\) 的<strong>95% 置信下界</strong>大于预先指定的可接受复现概率 \(p_0\)，则声称全局生物类似性，其中 \(p_0\) 是预先指定的可接受复现概率。</p>
+<p><code>code/chapter-15.R</code> 第 7 节用 \(P_i=(.88,.92,.85,.90)\)、\(w=(.30,.20,.30,.20)\)、各域标准误 \((.03,.02,.04,.03)\) 算了一个教学例子：\(P=.8830\)，标准误 \(=.0166\)，单侧 95% 下界 \(=.8556\)，大于 \(p_0=.72\)，通过。这个例子只说明加权与下界的算法，<strong>不是原书数据</strong>。</p>
+<h3 id="15-5-2-备注-图-15-1-与贝叶斯方法">15.5.2 备注：图 15.1 与贝叶斯方法</h3>
+<p>（印刷 403–404 / PDF 426–427）</p>
+<p>Hsieh et al. (2010) 在 R-R 研究下研究了生物类似性指数的表现，以建立基于当前平均生物等效判据的生物类似性评估基线。结果表明：<strong>生物类似性指数对参照产品的变异性敏感；变异越大，指数越低。</strong></p>
+<p>书里用 <strong>Figure 15.1</strong> 给出复现概率曲线：2×2 交叉设计，样本量 \(n_1=n_2=10,20,30,40,50,60\)，显著性水平 0.05，\((\theta_L,\theta_U)=(80\%,125\%)\)，\(\sigma_d=0.2\) 与 0.3，其中 \(\sigma_d\) 是每个受试者<strong>周期间差异</strong>的标准差。图的两块面板分别是 \(\sigma_d=0.2\) 与 \(0.3\)；横轴是 \(\mu_1/\mu_2\)（原始尺度），纵轴是复现概率；曲线在比值 1 处达到峰值，向 0.8 与 1.25 两端下降；\(\sigma_d\) 越大、样本量越小，曲线越低。</p>
+<p><strong>关于图 15.1 的核对</strong>：</p>
+<ul>
+<li>原图只标了少数曲线的 \(n\)（如 \(n_1=n_2=10\)、20），其余曲线重叠，难以逐条辨认；</li>
+<li>书里没有给复现概率的<strong>计算公式、模拟设置、随机种子</strong>，也没有说明「0.05 水平」是每侧 5% 还是双侧 5%；若按 TOST 每侧 5%，对应的是 90% CI；若按双侧 5%，对应 95% CI。这个区别会改变曲线；</li>
+<li>图中 \(\sigma_d\) 定义为「周期间差异的标准差」，而在 2×2 交叉中，周期间差异的方差等于 \(2\sigma_W^2\)（若个体内方差为 \(\sigma_W^2\)）；书里没有说明它如何进入标准误，也没有说明 \(n_1,n_2\) 是每序列还是总样本。</li>
+</ul>
+<p>因此，<strong>本讲不复制原图，也不声称能逐点复现</strong>。图 15.2 是一个<strong>概念重绘</strong>：用明确的教学模型（TOST 功效，标准误取 \(\sigma_d/\sqrt{2n}\)）展示「比值偏离 1、\(\sigma_d\) 增大、每组样本量减小 → 达到 ABE 的概率下降」这一趋势；数值与原图<strong>不可逐点比较</strong>（问题 214–215）。</p>
+<p>在实践上，评估生物类似性指数还有其他方法（Hsieh et al. 2010；Yang et al. 2010），包括<strong>最大似然方法</strong>与<strong>贝叶斯方法</strong>。对贝叶斯方法，设 \(p(\theta)\) 是功效函数，\(\theta\) 是未知参数或参数向量；在贝叶斯框架下 \(\theta\) 是随机的，先验分布已知。复现概率可以看作<strong>功效函数在未来试验上的后验均值</strong>：</p>
+<div class="formula">\[
+\int p(\theta)\pi(\theta\mid x)\,d\theta,
+\tag{15.7}
+\]</div>
+<p>其中 \(\pi(\theta\mid x)\) 是给定前一次（或多次）试验观测数据 \(x\) 后 \(\theta\) 的后验密度。书里提醒：生物类似性指数的估计可能<strong>没有显式形式</strong>；因此其统计性质可能未知，有限样本表现只能用<strong>临床试验模拟</strong>评估。</p>
+<p>作为跨域全局生物类似性的另一种度量，可以考虑</p>
+<div class="formula">\[
+rd=\sum_{i=1}^{K} w_i\,rd_i,
+\qquad
+rd_i=\frac{P_{TRi}}{P_{RRi}},
+\]</div>
+<p>它是「试验产品与参照产品的相似性」相对于「参照产品与自身相似性」的<strong>相对度量</strong>。基于 \(rd_i\)，\(i=1,\dots,K\)，可以做<strong>轮廓分析</strong>（profile analysis），如 2003 年 FDA 关于鼻气雾剂/鼻喷雾剂生物利用度与生物等效的指南（FDA 2003b）所述。但书里指出：基于 \(rd_i\) 的轮廓分析的统计性质<strong>尚未充分研究</strong>，需要进一步工作。</p>
+<p><strong>教学评注：复现概率 ≠ 后验概率 ≠ 保证概率。</strong></p>
+<p>书里把 (15.7) 称为「复现概率的后验均值」，但严格说，<strong>功效函数的后验均值</strong>是<strong>保证概率（assurance）</strong>：它是在参数不确定性下对「未来试验成功」的<strong>期望</strong>，而不是「给定当前显著结果，未来试验仍显著」的条件概率。两者在平坦先验、大样本下可能接近，但概念不同。第 9 章已讨论过复现概率与功效的区别；第 11 章的贝叶斯方法也出现过类似混淆。读到这里要停下来分清：</p>
+<ul>
+<li><strong>功效</strong>：固定真实参数，未来试验成功的概率；</li>
+<li><strong>复现概率</strong>：给定当前数据与检验统计量，未来试验仍显著的概率；</li>
+<li><strong>保证概率</strong>：对参数按后验分布积分后的平均功效；</li>
+<li><strong>后验概率</strong>：给定数据，参数落在某区域的概率。</li>
+</ul>
+<p>四者不是同一个量，书里有时混用（问题 221）。</p>
+<h2 id="15-6-生物类似药的科学因素与实践问题">15.6 生物类似药的科学因素与实践问题</h2>
+<p>（印刷 404–409 / PDF 427–432）</p>
+<p>BPCI Act 通过后，为征求实施中的具体问题与挑战，FDA 于 2010 年 11 月 2–3 日在马里兰州 Silver Spring 举行了「生物类似药与可互换性生物制品审批路径」公开听证会。下面简要描述其中的科学因素与实践问题。</p>
+<h3 id="15-6-1-基本生物类似性假定">15.6.1 基本生物类似性假定</h3>
+<p>（印刷 404 / PDF 427）</p>
+<p>类比于生物等效的基本假定，Chow et al. (2010) 对后续生物制品提出以下 <strong>Fundamental Biosimilarity Assumption</strong>（基本生物类似性假定）：</p>
+<blockquote>
+<p>当生物类似产品根据某些<strong>定义良好的产品特性</strong>被声称与原研产品生物类似，并且这些特性被验证为<strong>安全性与疗效的可靠预测因子</strong>时，该生物类似产品被视为治疗等效。</p>
+</blockquote>
+<p>对小分子仿制药，定义良好的产品特性是浓度-时间曲线<strong>早期、峰值与总暴露</strong>的测量；基本生物等效假定允许我们假定「暴露测量等效 ⇒ 治疗等效」。但对生物类似药，由于产品复杂，必须<strong>验证</strong>某些产品特性确实是安全性与疗效的可靠预测因子。由此，生物类似药与原研产品之间等效性评估的<strong>设计与分析</strong>，与化学仿制药<strong>有实质不同</strong>。</p>
+<p><strong>教学评注</strong>：这是本章的「第一性原理」。小分子仿制药的代理终点（AUC、\(C_{\max}\)）之所以能用，是因为几十年的科学证据支持「暴露等效 ⇒ 疗效等效」。生物类似药没有这样一个被广泛验证的单一代理终点；每一步（分析、PK/PD、临床）都在<strong>建立</strong>而不是<strong>假定</strong>这种预测关系。统计判据只有嵌在这个证据链里才有意义。</p>
+<h3 id="15-6-2-终点选择">15.6.2 终点选择</h3>
+<p>（印刷 405 / PDF 428）</p>
+<p>评估后续生物制品的生物类似性时，常问两个问题：</p>
+<ol>
+<li>应当用什么终点评估生物类似性？</li>
+<li>是否<strong>总是</strong>需要做临床试验？</li>
+</ol>
+<p>回到 BPCI Act 的定义：一个被证明与 FDA 许可的生物制品高度相似的生物制品，可以<strong>依赖</strong>参照产品在安全性、纯度（质量）与效力（疗效）方面的某些现有科学知识。因此：</p>
+<ul>
+<li>若要证明生物类似药的安全性与疗效与参照产品高度相似，<strong>可能需要临床试验</strong>；</li>
+<li>在某些情形下，若有<strong>充分证据</strong>表明替代终点或生物标志物能预测临床结局，<strong>临床试验可以豁免</strong>；</li>
+<li>但评估<strong>药物可互换性</strong>时，<strong>需要临床试验</strong>，以证明生物类似药与参照产品在<strong>所研究患者群体的任何给定患者</strong>中安全性与疗效相似。</li>
+</ul>
+<p><strong>教学评注</strong>：注意「可能」与「需要」的差别。生物类似性可以靠阶梯式证据链；可互换性则要求「任何给定患者」的临床结果相同，因而需要<strong>换药/交替设计</strong>的临床研究。这是 15.4.3 与 15.6.5.2 的监管核心。</p>
+<h3 id="15-6-3-多相似才算相似">15.6.3 多相似才算相似？</h3>
+<p>（印刷 405 / PDF 428）</p>
+<p>当前的生物等效/生物类似性判据可以判断一个生物类似产品是否<strong>相似</strong>于参照产品，但<strong>不提供相似程度的信息</strong>。BPCI Act 把生物类似产品定义为「高度相似」，但几乎没有讨论「高度相似」隐含的<strong>相似程度</strong>。此外，申办方还关心：「如果生物类似产品实际上<strong>优于</strong>参照产品怎么办？」书里给了一个简单回答：</p>
+<blockquote>
+<p><strong>优效不是生物类似（superiority is not biosimilarity）。</strong></p>
+</blockquote>
+<p><strong>教学评注</strong>：这句话值得记住。生物类似性的目标是「与参照产品一样」，不是「比参照产品更好」。一个在疗效上优于参照产品的产品，可能因为安全性、免疫原性或质量属性不同而不符合生物类似性的定义；它需要走<strong>新药</strong>路径，而不是生物类似药路径。</p>
+<h3 id="15-6-4-分析相似性评估的指南">15.6.4 分析相似性评估的指南</h3>
+<p>（印刷 405–406 / PDF 428–429）</p>
+<p>2017 年 9 月 27 日，FDA 发布<strong>分析相似性评估</strong>草案指南征求意见（FDA 2017b）。草案建议：</p>
+<ul>
+<li>对与临床结局相关、<strong>风险排名高</strong>的关键质量属性（CQA），使用<strong>等价检验</strong>（equivalence tests）评估候选生物类似药与参照产品的分析相似性；</li>
+<li>对与临床结局相关、<strong>风险排名中低</strong>的 CQA，建议考虑<strong>质量范围（quality range, QR）</strong>方法。</li>
+</ul>
+<p>书里指出，等价检验受到许多作者批评，因为它的相似性界值固定为 <strong>\(1.5\sigma_R\)</strong>（\(\sigma_R\) 是参照产品的标准差），<strong>不灵活</strong>（Chow et al. 2016）；而 QR 方法被认为<strong>不充分</strong>，因为它依赖一个主要假设：候选生物类似药与参照产品有<strong>相似的均值与标准差</strong>——这在实践中<strong>从来不是真的</strong>。</p>
+<p>这份草案于 <strong>2018 年 6 月被撤回</strong>，尽管等价检验（用于高风险 CQA）与 QR 方法（用于中低风险 CQA）仍在一些生物类似药注册申报中用于分析相似性评估。</p>
+<p>最近，FDA 又发布了<strong>比较分析评估</strong>的新草案指南（FDA 2019）。草案建议使用 <strong>QR 方法</strong>做比较分析评估。指南指出，QR 方法的目的是<strong>验证</strong>「候选生物类似药与参照产品有相似均值与相似标准差」这一假设。指南还指出：当一个质量属性的生物类似药<strong>批值</strong>中有足够比例（如 <strong>90%</strong>）落在该属性的质量范围内时，通常支持分析相似性。但书里提醒：这句话可能被<strong>非统计审评员误解</strong>为「比较分析评估最终等同于分析相似性评估」。</p>
+<p>Chow et al. (2016) 指出：QR 方法是为<strong>质量控制/质量保证</strong>设计的——我们预期约 <strong>95%（99%）</strong> 的<strong>试验批</strong>结果会落在由参照批均值<strong>上下各 2（3）个标准差</strong>构成的质量范围内。QR 方法只在「试验产品与参照产品有相似<strong>总体均值</strong>与相似<strong>总体标准差</strong>（即高度相似、可视为来自同一总体）」的假设下<strong>有效</strong>。</p>
+<p><code>code/chapter-15.R</code> 第 8 节算了覆盖率：若两产品同分布，\(k=2\) 的 QR 覆盖 \(95.45\%\)、\(k=3\) 覆盖 \(99.73\%\)；若均值移动 \(0.5\sigma\)，\(k=2\) 覆盖降到 \(92.70\%\)；若标准差放大 1.5 倍，\(k=2\) 覆盖降到 \(81.76\%\)。也就是说，<strong>QR 的 95%/99% 覆盖率恰恰以「均值与标准差相似」为前提</strong>；一旦前提不成立，覆盖率就下降，而 QR 方法本身无法检测这一点（问题 222）。</p>
+<h3 id="15-6-5-实践问题">15.6.5 实践问题</h3>
+<p>（印刷 406–409 / PDF 429–432）</p>
+<p>由于后续生物制品有许多与患者反应相关的关键（质量）属性，对每个关键属性，都需要在有效的研究设计与给定的相似性判据下开发<strong>有效的统计方法</strong>。书里列出以下领域（不限于）：</p>
+<h4 id="15-6-5-1-生物类似性判据-按均值-变异性或分布">15.6.5.1 生物类似性判据（按均值、变异性或分布）</h4>
+<p>（印刷 406–407 / PDF 429–430）</p>
+<p>建议建立<strong>非聚合判据</strong>，分别按均值、变异性和/或分布回答「多相似才算相似」。换言之：</p>
+<ul>
+<li>先证明<strong>均值相似</strong>，可以建立「一般相似」（generally similar）；</li>
+<li>再证明<strong>变异性或分布相似</strong>，才能建立「高度相似」（highly similar）。</li>
+</ul>
+<p><strong>教学评注</strong>：这与 15.4.2.2 的「非聚合 vs 聚合」相呼应。非聚合判据把「相似」拆成可解释的层次，代价是<strong>多重性</strong>：每个层次、每个属性都要控制错误率；书里没有给出整体的错误率控制方案。</p>
+<h4 id="15-6-5-2-可互换性判据">15.6.5.2 可互换性判据</h4>
+<p>（印刷 407 / PDF 430）</p>
+<p>实践中认识到，药物可互换性与<strong>个体×药物交互变异</strong>有关。但<strong>尚不清楚</strong>：可互换性判据应基于个体×药物交互变异，还是基于<strong>按参照药物个体内变异调整后</strong>的个体×药物交互变异。</p>
+<p><strong>教学评注</strong>：这是 15.4.3 的统计学核心。若只看 \(\sigma_D^2\)，一个 \(\sigma_D\) 很小但 \(\sigma_{WR}\) 很大的产品可能被误判为可互换；若按 \(\sigma_{WR}\) 调整，又可能把参照产品的噪声转嫁给试验产品。书里没有给出答案，只把它列为开放问题。</p>
+<h4 id="15-6-5-3-参照产品变更">15.6.5.3 参照产品变更</h4>
+<p>（印刷 407 / PDF 430）</p>
+<p>实践中，参照产品的平均反应<strong>随时间漂移</strong>并不罕见。漂移可能来自：</p>
+<ol>
+<li>制造工艺的微小变化；</li>
+<li>采用新的/更先进的技术；</li>
+<li>某些未知因素。</li>
+</ol>
+<p>在生物类似药注册审评中，参照产品漂移是<strong>大问题</strong>：漂移前后的产品可能不相似。此时，用哪些批次（漂移前、漂移后、还是全部合并）做生物类似性评估，是审评员面临的<strong>主要挑战</strong>。书里进一步问：显著的参照产品变更是否应被视为<strong>重大违规</strong>（如「483 observation」），并采取质量控制/质量保证行动？由于参照产品随时间的变化会影响生物类似性评估，「<strong>如何检测潜在的参照产品变更</strong>」已成为审评与批准过程中的重要问题。FDA 目前正在基于仿制药的 <strong>SUPAC</strong>（scale-up and post-approval change）指南，制定针对参照产品变更的专门指南。</p>
+<p><strong>教学评注</strong>：「483 observation」是 FDA 现场检查的观察表编号，不是统计判据；把它用作「重大违规」的例子，措辞偏松（问题 223）。统计上更重要的是：参照产品漂移会改变比较的<strong>基准</strong>，使「相似」成为一个<strong>移动目标</strong>；任何生物类似性判据都需要说明它相对于哪个参照批次/时间段。</p>
+<h4 id="15-6-5-4-外推">15.6.5.4 外推</h4>
+<p>（印刷 407 / PDF 430）</p>
+<p>对给定适应症与 CQA，外推的有效性取决于 <strong>CQA 与 PK/临床结局之间是否存在明确的关系</strong>（线性或非线性）。没有这种明确关系时，某个 CQA 的显著差异（如 Tier 1 中与 PK/临床结局最相关的 CQA）<strong>可能或可能不</strong>转化为临床结局的临床有意义差异。实践中，即使 PK 特征或作用机制（MOA）相似，Tier 1 CQA 的显著差异也可能<strong>因适应症而异</strong>。因此，<strong>在没有收集任何临床数据的情况下跨适应症外推</strong>，是一个很大的担忧。此时，Lu et al. (2017) 提出的<strong>敏感度指数</strong>评估方法可能有帮助。</p>
+<p><strong>教学评注</strong>：这与第 10 章的外推、第 11 章的一致性评价是同一条线索：外推不是「默认可以」，而是需要<strong>可验证的桥梁</strong>。生物类似药的外推尤其危险，因为 CQA 与临床结局的关系往往没有在不同适应症中建立。</p>
+<h4 id="15-6-5-5-非医疗换药">15.6.5.5 非医疗换药</h4>
+<p>（印刷 408 / PDF 431）</p>
+<p><strong>非医疗换药</strong>（non-medical switch）指基于与临床/医疗考虑无关的因素（如价格），从参照产品（较贵）换到已批准的生物类似药（较便宜）。评估非医疗换药的典型方法有：</p>
+<ol>
+<li><strong>观察性研究</strong>；</li>
+<li><strong>有限临床试验</strong>。</li>
+</ol>
+<p>但存在两类担忧：</p>
+<ol>
+<li>收集数据的<strong>有效性、质量与完整性</strong>；</li>
+<li>用于评估非医疗换药安全性/疗效的研究<strong>设计与分析的科学有效性</strong>（Chow 2018）。</li>
+</ol>
+<p>近年来，已有若干观察性研究与一项全国性临床研究（<strong>NOR-SWITCH</strong>）评估从参照产品非医疗换药到已批准生物类似药的风险（Løvik Goll 2016）。但书里称：这些研究的结论<strong>有偏</strong>，可能有些误导，原因是数据收集的设计与分析存在科学/统计缺陷。Chow (2018) 推荐了一些有效的研究设计与适当的统计方法，以更准确、可靠地评估生物类似药与参照产品之间医疗/非医疗换药的潜在风险；结果可以推广到多个生物类似药与一个参照产品之间的换药风险。</p>
+<p><strong>教学评注</strong>：NOR-SWITCH 是一项<strong>随机、非劣效</strong>试验，不是纯粹的观察性研究；书里把它与观察性研究并列，并笼统地说「结论有偏」，没有给出具体的偏倚来源与量化（问题 224）。读的时候要区分：<strong>非医疗换药是政策问题</strong>（谁来决定换药），<strong>换药风险是科学问题</strong>（换药后疗效/安全性是否改变）；两者不能用一个「有偏/无偏」的标签概括。</p>
+<h4 id="15-6-5-6-生物类似性评估的桥接研究">15.6.5.6 生物类似性评估的桥接研究</h4>
+<p>（印刷 408 / PDF 431）</p>
+<p>由于大多数生物类似药研究采用<strong>平行设计</strong>而非重复交叉设计，<strong>无法独立估计</strong>个体内变异与个体×药物交互变异。此时可以考虑<strong>桥接研究</strong>。</p>
+<p>其他实践问题包括：</p>
+<ol>
+<li>用<strong>百分位方法</strong>评估变异性；</li>
+<li>生物活性的可比性；</li>
+<li>免疫原性评估；</li>
+<li>制造工艺的一致性（ICH 1996b, 1999, 2005b）；</li>
+<li>多批次和/或多实验室的稳定性检验（ICH 1996c）；</li>
+<li><strong>序贯检验</strong>与<strong>多重检验</strong>程序的潜在使用；</li>
+<li>用替代终点或生物标志物（如基因组数据）评估生物类似性（Chow et al. 2004）。</li>
+</ol>
+<p>书里最后说：为解决 FDA 公开听证会、公开会议与审评过程中识别的上述科学因素与实践问题，仍需进一步研究。</p>
+<h2 id="15-7-结语">15.7 结语</h2>
+<p>（印刷 409 / PDF 432）</p>
+<p>书里的结论可以压缩成四句：</p>
+<ol>
+<li>若主要 PK 参数的均值比的 90% 置信区间完全落在 \((80\%,125\%)\) 内，则声称试验产品与参照产品<strong>生物等效</strong>。这个「一刀切」判据只关注<strong>平均生物利用度</strong>，忽略变异性的异质性；因此，用它评估后续生物制品的<strong>生物类似性</strong>，在科学/统计上<strong>没有充分依据</strong>。</li>
+<li>生物类似药已知具有变异性、对环境条件的微小变化敏感，因此应开发能考虑<strong>变异性异质性</strong>的适当判据（Chow and Liu 2010；Chow et al. 2010；Hsieh et al. 2010）。</li>
+<li>FDA 公开听证会上常问的两个问题是：「<strong>多相似才算相似？</strong>」以及「<strong>相似程度应如何测量并转化为临床结局（安全性/疗效）？</strong>」这两个问题与生物类似药/后续生物制品的<strong>药物可互换性</strong>密切相关。</li>
+<li>化学仿制药常用交叉设计（半衰期长的除外）；生物类似药半衰期通常较长，建议用<strong>平行组设计</strong>，但平行组设计不能独立估计个体间/个体内变异与个体×产品交互方差，这是生物类似药评估的<strong>主要挑战</strong>。</li>
+</ol>
+<p>书里还提到：EMA 已根据概念文件发布了若干<strong>产品特异性指南</strong>（EMEA 2003a, 2003b, 2005a–2005g），但因为没有评估生物类似药的<strong>客观标准</strong>（取决于产品性质）而受到批评。产品特异性标准似乎意味着应采用<strong>灵活的</strong>生物类似性判据，并按参照产品的<strong>变异性</strong>和/或<strong>治疗指数</strong>调整。总之，生物类似性与可互换性的评估存在许多不确定性；在不确定下开发有效、稳健的临床/统计方法，是临床科学家与生物统计学家的一大挑战。书里提出的基于<strong>生物等效/生物类似性指数</strong>（由复现概率导出）的一般方法可能有用，但其统计性质仍需进一步研究。</p>
+<p><strong>教学评注（本章的五条底线）</strong>：</p>
+<ol>
+<li><strong>生物类似 ≠ 仿制</strong>：结构、工艺、免疫原性都不同，不能直接套 ABE。</li>
+<li><strong>生物类似 ≠ 可互换</strong>：可互换要求「任何给定患者」的相同临床结果与不更高的换药风险，需要独立研究。</li>
+<li><strong>平均等效 ≠ 分布相似</strong>：ABE 只看均值；PBE/IBE/SABE 试图补上变异性，但各有假设与缺陷。</li>
+<li><strong>指数 ≠ 判据</strong>：复现概率、生物类似性指数是<strong>度量</strong>，不是监管判据；判据需要预先规定的 \(p_0\)、权重、错误率控制与外推规则。</li>
+<li><strong>统计显著 ≠ 临床可替代</strong>：任何判据都要回到「换药后每个患者的风险」这一监管问题。</li>
+</ol>
+<h2 id="案例-15-1-审查一份生物类似药的统计部分-教学构造">案例 15.1　审查一份生物类似药的统计部分（教学构造）</h2>
+<blockquote>
+<p><strong>说明</strong>：以下公司与产品均为虚构，数据为教学构造，不对应任何真实申报。</p>
+</blockquote>
+<p><strong>背景</strong>：某公司开发候选生物类似药 ABC-01，声称与参照产品 R 生物类似，并进一步声称可互换。申报资料包括：</p>
+<ol>
+<li><strong>分析相似性</strong>：12 批 ABC-01 与 10 批 R，对 8 个 CQA 做比较；高风险 CQA 用等价检验，界值 \(1.5\sigma_R\)；中低风险 CQA 用 QR 方法，声称「90% 的 ABC-01 批值落在 R 的均值 \(\pm2SD\) 内」。</li>
+<li><strong>PK 相似性</strong>：48 名健康受试者的 2×2 交叉研究，AUC 与 \(C_{\max}\) 的几何均值比的 90% CI 分别为 \((0.87,1.08)\) 与 \((0.85,1.12)\)，均落在 \((0.80,1.25)\) 内。</li>
+<li><strong>临床相似性</strong>：300 例患者的平行组研究，主要终点为 24 周疗效，95% CI 落在预设的等效界值内。</li>
+<li><strong>可互换性</strong>：申办方称，「PK 与临床均已证明生物类似，因此可互换」，并引用 2×2 交叉研究的个体内变异估计。</li>
+<li><strong>外推</strong>：申报方希望外推到另外两个适应症，但没有提供这两个适应症的临床数据，理由是「PK 与 MOA 相同」。</li>
+</ol>
+<p><strong>问题</strong>：请从统计与监管角度审查上述资料，指出至少 8 个问题，并给出修改建议。</p>
+<h3 id="审查要点">审查要点</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>问题</th>
+  <th>为什么是问题</th>
+  <th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>用 ABE 的 90% CI 作为生物类似性的<strong>唯一</strong>判据</td>
+  <td>ABE 只看均值；生物类似性还要求变异性/分布相似；书里明确说一刀切判据对生物类似药「没有充分依据」</td>
+  <td>增加非聚合的变异性/分布判据；预先规定「一般相似」与「高度相似」的层次</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>分析相似性用 \(1.5\sigma_R\) 固定界值</td>
+  <td>书里指出等价检验的固定界值<strong>不灵活</strong>；不同 CQA 的治疗窗不同</td>
+  <td>按 CQA 风险等级与治疗窗预设界值；做敏感性分析</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>QR 方法声称 90% 批值落在 \(\pm2SD\) 内</td>
+  <td>QR 的 95%/99% 覆盖率以「均值与标准差相似」为前提；90% 落在 \(\pm2SD\) 内本身不能证明前提</td>
+  <td>报告均值差与 SD 比的区间；检验「相似均值/相似 SD」；不要用覆盖率代替相似性检验</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>可互换性仅由 PK + 临床生物类似性推出</td>
+  <td>生物类似<strong>不蕴含</strong>可互换；可互换要求「任何给定患者」相同临床结果与不更高的换药风险</td>
+  <td>设计换药/交替研究：\((RT,RR)\)、\((RTR,RRR)\)、\((RTRT,RRRR)\) 或修正 Balaam；预先规定判据</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>用 2×2 交叉估计个体内变异</td>
+  <td>2×2 中每个受试者对每种产品只接受一次，<strong>不能独立估计</strong>个体内方差</td>
+  <td>用重复设计（TRTR/RTRT）或平行组 + 桥接；说明方差分量的可估性</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>平行组临床研究无法估个体×产品交互</td>
+  <td>可互换性与 \(\sigma_D^2\) 有关；平行组估不出 \(\sigma_D^2\)</td>
+  <td>增加重复设计或换药子研究；或明确承认无法评估 \(\sigma_D^2\)</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>外推没有临床数据</td>
+  <td>外推需要 CQA 与临床结局的<strong>可验证关系</strong>；Tier 1 CQA 的差异可能因适应症而异</td>
+  <td>提供两个适应症的桥接/临床数据；用敏感度指数评估外推稳健性</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>没有预先规定 \(p_0\)、权重与多重性</td>
+  <td>生物类似性指数、全局指数、多个 CQA 都需要预先规定的判据与错误率控制</td>
+  <td>在 SAP 中写死 \(p_0=80\%\times P_{RR}\)、域权重、CQA 层级与多重性策略</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>把「通过」当成「每个患者都一样」</td>
+  <td>统计判据是群体层面的；可互换性是近乎全称的临床陈述</td>
+  <td>在标签与说明中区分「生物类似」与「可互换」；不夸大外推</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>没有报告参照产品漂移</td>
+  <td>参照产品可能随时间变化；用哪些批次比较会影响结论</td>
+  <td>说明批次选择、漂移检测与敏感性分析</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>示范回答（节选）</strong>：</p>
+<blockquote>
+<p>这份资料最多支持「ABC-01 与 R 在平均暴露与所研究临床终点上相似」，<strong>不支持</strong>「可互换」。主要缺陷有：把 ABE 的 90% CI 当作生物类似性的全部；QR 方法的前提未检验；2×2 交叉与平行组都估不出可互换性所需的方差分量；没有换药/交替设计；外推没有临床桥梁；\(p_0\)、权重与多重性未预设。建议补充重复设计/换药研究，预先规定非聚合判据与 \(p_0\)，并对参照产品漂移与适应症外推做敏感性分析。</p>
+</blockquote>
+<p><strong>教学评注</strong>：真实审评中，问题不会这么整齐地排成 10 条；但它们都可以归入本章的五条底线：生物类似 ≠ 仿制、生物类似 ≠ 可互换、平均等效 ≠ 分布相似、指数 ≠ 判据、统计显著 ≠ 临床可替代。</p>
+<h2 id="图-15-1-平均生物等效-90-置信区间与-tost-教学构造">图 15.1　平均生物等效：90% 置信区间与 TOST（教学构造）</h2>
+<div class="viz" data-viz id="viz-15-abe">
+  <div class="viz-head">
+    <p class="viz-title">图 15.1　ABE 判定：90% CI 与两侧 5% 的 TOST（教学构造）</p>
+    <p class="viz-sub">对数尺度上的 GMR 与 90% 置信区间；绿色带为 (0.80, 1.25) 生物等效界值。切换 GMR、个体内 CV 与每组序列样本量 n，看点估计、区间与 TOST p 值如何变化。数据为教学构造，不是原书数据；本图不是原书图片。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v15a-gmr">GMR</label>
+        <select id="v15a-gmr">
+          <option value="0.85">0.85</option>
+          <option value="0.90">0.90</option>
+          <option value="0.95" selected>0.95</option>
+          <option value="1.00">1.00</option>
+          <option value="1.05">1.05</option>
+          <option value="1.10">1.10</option>
+          <option value="1.15">1.15</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="v15a-cv">个体内 CV</label>
+        <select id="v15a-cv">
+          <option value="0.15">0.15</option>
+          <option value="0.25">0.25</option>
+          <option value="0.30" selected>0.30</option>
+          <option value="0.40">0.40</option>
+          <option value="0.50">0.50</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="v15a-n">每序列 n</label>
+        <select id="v15a-n">
+          <option value="12">12</option>
+          <option value="24" selected>24</option>
+          <option value="36">36</option>
+          <option value="48">48</option>
+        </select>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v15a-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v15a-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v15a-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var gmrIn = document.getElementById("v15a-gmr");
+    var cvIn = document.getElementById("v15a-cv");
+    var nIn = document.getElementById("v15a-n");
+    var read = document.getElementById("v15a-readout");
+    function erf(x) {
+      var s = x < 0 ? -1 : 1; x = Math.abs(x);
+      var t = 1 / (1 + 0.3275911 * x);
+      var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+      return s * y;
+    }
+    function ncdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+    function draw() {
+      var gmr = parseFloat(gmrIn.value);
+      var cv = parseFloat(cvIn.value);
+      var n = parseInt(nIn.value, 10);
+      var sw = Math.sqrt(Math.log(1 + cv * cv));
+      var se = sw / Math.sqrt(n);
+      var est = Math.log(gmr);
+      var z = 1.6448536269514722;
+      var lo = Math.exp(est - z * se);
+      var hi = Math.exp(est + z * se);
+      var logL = Math.log(0.8), logU = Math.log(1.25);
+      var pLow = 1 - ncdf((est - logL) / se);
+      var pHigh = 1 - ncdf((logU - est) / se);
+      var pTost = Math.max(pLow, pHigh);
+      var pass = lo >= 0.8 && hi <= 1.25;
+      var chart = new P.Chart(host, {
+        height: 330, margin: { top: 30, right: 26, bottom: 54, left: 74 },
+        xDomain: [Math.log(0.70), Math.log(1.35)],
+        yDomain: [0, 1],
+        xTickValues: [0.70, 0.80, 0.90, 1.00, 1.10, 1.25, 1.35].map(Math.log),
+        xFormat: function (v) { return Math.exp(v).toFixed(2); },
+        yTicks: 2,
+        yFormat: function () { return ""; },
+        xLabel: "GMR（几何均值比，对数轴）"
+      });
+      chart.setScales().axes();
+      chart.rect(Math.log(0.8), 0, Math.log(1.25) - Math.log(0.8), 1, {
+        color: "var(--series-3)", opacity: 0.09, radius: 0
+      });
+      chart.vline(Math.log(0.8), { color: "var(--ink-3)", dash: "5 4", label: "0.80" });
+      chart.vline(Math.log(1.25), { color: "var(--ink-3)", dash: "5 4", label: "1.25" });
+      var llo = Math.log(lo), lhi = Math.log(hi), lg = Math.log(gmr);
+      chart.line([[llo, 0.5], [lhi, 0.5]], {
+        color: pass ? "var(--series-1)" : "var(--series-2)", width: 4
+      });
+      chart.dots([[llo, 0.5], [lhi, 0.5]], {
+        color: pass ? "var(--series-1)" : "var(--series-2)", r: 4.5
+      });
+      chart.dots([[lg, 0.5]], {
+        color: pass ? "var(--series-1)" : "var(--series-2)", r: 6, ring: "var(--surface-1)"
+      });
+      chart.text(chart.x(llo), chart.y(0.5) + 24, lo.toFixed(3), {
+        size: 11, anchor: "middle", color: "var(--ink-2)", mono: true
+      });
+      chart.text(chart.x(lhi), chart.y(0.5) + 24, hi.toFixed(3), {
+        size: 11, anchor: "middle", color: "var(--ink-2)", mono: true
+      });
+      chart.text(chart.x(lg), chart.y(0.5) - 18, "GMR " + gmr.toFixed(2), {
+        size: 11.5, anchor: "middle", color: pass ? "var(--series-1)" : "var(--series-2)", weight: 600
+      });
+      read.innerHTML = "<b>当前</b>：GMR=" + gmr.toFixed(2) + "，CV=" + cv.toFixed(2) +
+        "，每组 n=" + n + "（2×2 共 " + (2 * n) + " 人）；σ<sub>w</sub>=√log(1+CV²)=" + sw.toFixed(4) +
+        "，SE=σ<sub>w</sub>/√n=" + se.toFixed(4) + "。<br>" +
+        "<b>90% CI</b>：(" + lo.toFixed(4) + ", " + hi.toFixed(4) + ")；界值 (0.80, 1.25)。<br>" +
+        "<b>TOST</b>：p<sub>lower</sub>=" + pLow.toFixed(5) + "（对 0.80），p<sub>upper</sub>=" +
+        pHigh.toFixed(5) + "（对 1.25），max=" + pTost.toFixed(5) +
+        "；<b>" + (pass ? "通过 ABE" : "不通过 ABE") + "</b>。<br>" +
+        "<span class='muted'>读法：90% CI 完全落入界值 ⇔ 两个单侧检验都在 5% 水平拒绝。这里每侧 5%，对应 90% 区间，不是 95%。CV 越大或 n 越小，区间越宽；GMR 越靠近界值，越容易越界。教学构造，不是原书数据。</span>";
+      host.__redraw = draw;
+    }
+    gmrIn.addEventListener("change", draw);
+    cvIn.addEventListener("change", draw);
+    nIn.addEventListener("change", draw);
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+## 图 15.2　变异与达到 ABE 的概率（原书 Figure 15.1 的概念重绘）
+
+<div class="viz" data-viz id="viz-15-repro">
+  <div class="viz-head">
+    <p class="viz-title">图 15.2　GMR 偏离 1 与变异增大时的 ABE 通过概率（原书 Figure 15.1 的概念重绘）</p>
+    <p class="viz-sub">横轴为几何均值比 GMR（0.80–1.25），纵轴为「一次试验达到 ABE」的概率；两条曲线为个体内 SD σ<sub>d</sub>=0.2 与 0.3，n 为每序列样本量。趋势与原书 Figure 15.1 一致（比值偏离 1、变异增大、n 减小 → 概率下降），但计算模型是 TOST 功效，原书没有给计算细节，<strong>数值不可与原图逐点比较</strong>。不是原书图片。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v15b-n">每序列 n</label>
+        <select id="v15b-n">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="30" selected>30</option>
+          <option value="40">40</option>
+          <option value="50">50</option>
+          <option value="60">60</option>
+        </select>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v15b-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v15b-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v15b-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var nIn = document.getElementById("v15b-n");
+    var read = document.getElementById("v15b-readout");
+    function erf(x) {
+      var s = x < 0 ? -1 : 1; x = Math.abs(x);
+      var t = 1 / (1 + 0.3275911 * x);
+      var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+      return s * y;
+    }
+    function ncdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+    function tostPower(r, sdd, n) {
+      var se = sdd / Math.sqrt(2 * n);
+      var est = Math.log(r);
+      var z = 1.6448536269514722;
+      return ncdf((est - Math.log(0.8)) / se - z) +
+             ncdf((Math.log(1.25) - est) / se - z) - 1;
+    }
+    function draw() {
+      var n = parseInt(nIn.value, 10);
+      var chart = new P.Chart(host, {
+        height: 350, margin: { top: 26, right: 26, bottom: 54, left: 74 },
+        xDomain: [0.80, 1.25], yDomain: [0, 1.02],
+        xTickValues: [0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.25],
+        xFormat: function (v) { return v.toFixed(2); },
+        yTicks: 5,
+        yFormat: function (v) { return (100 * v).toFixed(0) + "%"; },
+        yLabel: "达到 ABE 的概率",
+        xLabel: "GMR（原始尺度）"
+      });
+      chart.setScales().axes();
+      var series = [
+        { sdd: 0.2, color: "var(--series-1)", name: "σd = 0.2" },
+        { sdd: 0.3, color: "var(--series-2)", name: "σd = 0.3" }
+      ];
+      for (var s = 0; s < series.length; s++) {
+        var pts = [];
+        for (var i = 0; i <= 90; i++) {
+          var r = 0.80 + (0.45 * i) / 90;
+          var pw = tostPower(r, series[s].sdd, n);
+          pts.push([r, Math.max(0, Math.min(1, pw))]);
+        }
+        chart.line(pts, { color: series[s].color, width: 2.4 });
+      }
+      chart.vline(1, { color: "var(--ink-3)", dash: "4 5", label: "GMR=1" });
+      var r09a = tostPower(0.90, 0.2, n), r10a = tostPower(1.00, 0.2, n), r09b = tostPower(0.90, 0.3, n), r10b = tostPower(1.00, 0.3, n);
+      read.innerHTML = "<b>当前 n=" + n + "/序列</b>：GMR=0.90 时 σd=.2 概率 " +
+        (100 * r09a).toFixed(1) + "%、σd=.3 概率 " + (100 * r09b).toFixed(1) +
+        "%；GMR=1.00 时 " + (100 * r10a).toFixed(1) + "% 与 " + (100 * r10b).toFixed(1) + "%。<br>" +
+        "<span class='muted'>读法：曲线在 GMR=1 处最高，向 0.80 与 1.25 两端下降；σd 越大、n 越小，曲线整体越低。原书 Figure 15.1 的纵轴是「复现概率」，本图用「一次试验的 TOST 功效」作为教学代理；两者概念不同，峰值高度不可直接对照（问题 214–215）。教学构造，不是原书数据。</span>";
+      host.__redraw = draw;
+    }
+    nIn.addEventListener("change", draw);
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+
+<h2 id="图-15-3-生物类似性指数-r-r-基线与-p₀-教学构造">图 15.3　生物类似性指数、R-R 基线与 p₀（教学构造）</h2>
+<div class="viz" data-viz id="viz-15-index">
+  <div class="viz-head">
+    <p class="viz-title">图 15.3　生物类似性指数 P、R-R 基线 P<sub>RR</sub> 与判据 p₀（教学构造）</p>
+    <p class="viz-sub">三个域（分析、PK、临床）的复现概率 P<sub>i</sub>、权重 w<sub>i</sub> 与全局指数 P=Σw<sub>i</sub>P<sub>i</sub>；p₀=80%×P<sub>RR</sub>。切换 P<sub>RR</sub> 与各域 P<sub>i</sub>，看全局指数与 95% 下界是否越过 p₀。数据为教学构造，不是原书数据；不是原书图片。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl"><label for="v15c-prr">R-R 基线 P<sub>RR</sub></label>
+        <select id="v15c-prr">
+          <option value="0.85">0.85</option>
+          <option value="0.90" selected>0.90</option>
+          <option value="0.95">0.95</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="v15c-pk">PK 域 P<sub>PK</sub></label>
+        <select id="v15c-pk">
+          <option value="0.82">0.82</option>
+          <option value="0.88" selected>0.88</option>
+          <option value="0.93">0.93</option>
+        </select>
+      </div>
+      <div class="ctl"><label for="v15c-cl">临床域 P<sub>CL</sub></label>
+        <select id="v15c-cl">
+          <option value="0.78">0.78</option>
+          <option value="0.86" selected>0.86</option>
+          <option value="0.91">0.91</option>
+        </select>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v15c-fig" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v15c-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v15c-fig");
+    if (!host || !window.RegStats) return;
+    var P = window.RegStats;
+    var prrIn = document.getElementById("v15c-prr");
+    var pkIn = document.getElementById("v15c-pk");
+    var clIn = document.getElementById("v15c-cl");
+    var read = document.getElementById("v15c-readout");
+    function draw() {
+      var prr = parseFloat(prrIn.value);
+      var pk = parseFloat(pkIn.value);
+      var cl = parseFloat(clIn.value);
+      var p0 = 0.8 * prr;
+      var names = ["分析", "PK", "临床"];
+      var Pi = [0.90, pk, cl];
+      var wi = [0.40, 0.30, 0.30];
+      var sei = [0.020, 0.030, 0.040];
+      var Pg = 0, varP = 0;
+      for (var i = 0; i < 3; i++) { Pg += wi[i] * Pi[i]; varP += Math.pow(wi[i] * sei[i], 2); }
+      var se = Math.sqrt(varP);
+      var lb = Pg - 1.6448536269514722 * se;
+      var pass = lb > p0;
+      var chart = new P.Chart(host, {
+        height: 320, margin: { top: 26, right: 26, bottom: 50, left: 74 },
+        xDomain: [0, 3], yDomain: [0, 1.02],
+        xTickValues: [0.5, 1.5, 2.5],
+        xFormat: function (v) { return names[Math.round(v - 0.5)]; },
+        yTicks: 5,
+        yFormat: function (v) { return (100 * v).toFixed(0) + "%"; },
+        yLabel: "复现概率",
+        xLabel: "域"
+      });
+      chart.setScales().axes();
+      var cols = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
+      for (var j = 0; j < 3; j++) {
+        var x = j + 0.5;
+        chart.rect(x - 0.16, 0, 0.32, Pi[j], {
+          color: cols[j], opacity: 0.9, radius: 4,
+          stroke: "var(--surface-1)", strokeWidth: 2
+        });
+        chart.text(chart.x(x), chart.y(Pi[j]) - 8, (100 * Pi[j]).toFixed(0) + "%", {
+          size: 11, anchor: "middle", color: "var(--ink-2)", weight: 600
+        });
+      }
+      chart.hline(Pg, { color: "var(--series-4)", dash: "5 4", label: "全局 P=" + (100 * Pg).toFixed(1) + "%" });
+      chart.hline(p0, { color: "var(--ink-3)", dash: "2 4", label: "p₀=" + (100 * p0).toFixed(1) + "%" });
+      read.innerHTML = "<b>当前</b>：P<sub>RR</sub>=" + prr.toFixed(2) + " → p₀=80%×P<sub>RR</sub>=" +
+        (100 * p0).toFixed(1) + "%；各域 P=(.90, " + pk.toFixed(2) + ", " + cl.toFixed(2) +
+        ")，权重 (.40, .30, .30)。<br>" +
+        "<b>全局指数</b> P=" + (100 * Pg).toFixed(2) + "%；SE=" + (100 * se).toFixed(2) +
+        " 个百分点；单侧 95% 下界=" + (100 * lb).toFixed(2) + "%。<br>" +
+        "<b>判定</b>：" + (pass ? "下界大于 p₀，声称全局生物类似" : "下界不大于 p₀，不能声称全局生物类似") +
+        "（注意：这不是原书的判据，只是把三步算法画出来）。<br>" +
+        "<span class='muted'>读法：p₀ 随 R-R 基线移动；全局指数是加权平均，权重越大、该域的标准误对下界影响越大。书里没有规定权重、域间相关与多重性，也没有给 P<sub>RR</sub> 的估计方法。教学构造，不是原书数据。</span>";
+      host.__redraw = draw;
+    }
+    prrIn.addEventListener("change", draw);
+    pkIn.addEventListener("change", draw);
+    clIn.addEventListener("change", draw);
+    draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+## 练习
+
+<h3 id="练习-1-90-ci-与-tost">练习 1　90% CI 与 TOST</h3>
+<p>设对数尺度上的 GMR \(=.92\)，个体内 CV \(=.25\)，2×2 交叉每组序列 \(n=24\)。用正态近似计算 90% 置信区间与 TOST 的 \(p\) 值，判断是否通过 ABE。若把 CV 改成 .40，结论会变吗？</p>
+<details><summary>答案</summary>
+
+<p>\(\sigma_w=\sqrt{\log(1+.25^2)}=\sqrt{.06062}=.2462\)，\(SE=\sigma_w/\sqrt{24}=.05026\)。\(\log(.92)=-.08338\)，\(1.645\times.05026=.08268\)，90% CI 为 \(\exp(-.16606,-.00070)=(.8470,.9993)\)，完全落入 \((.80,1.25)\)。\(p_{\text{lower}}=1-\Phi((-.08338+\log .8)/.05026)=1-\Phi(2.781)=.0027\)，\(p_{\text{upper}}\approx0\)，\(\max=.0027&lt;.05\)，通过。CV 改为 .40 时 \(\sigma_w=.3853\)、\(SE=.07865\)，CI 为 \(\exp(-.2127,.04594)=(.8084,1.0470)\)，仍通过，但下界已接近 .80；CV 再大或 n 再小就会不通过。</p>
+</details>
+
+<h3 id="练习-2-2-2-交叉为什么估不出个体内方差">练习 2　2×2 交叉为什么估不出个体内方差</h3>
+<p>解释「2×2 交叉中每个受试者对每种产品只接受一次」与「不能独立估计个体内方差」之间的逻辑关系。列出三种能提供独立个体内方差估计的设计。</p>
+<details><summary>答案</summary>
+
+<p>个体内方差要求<strong>同一受试者在相同产品上重复测量</strong>；2×2 中受试者 1 在周期 1 用 T、周期 2 用 R，受试者 2 相反，每个受试者对每种产品只有一个观测，个体内变异与周期/携带效应混在一起，无法单独分离。能提供独立估计的设计：重复 2×2 \((TRTR,RTRT)\)、两序列三周期双设计 \((TRR,RTT)\)、Balaam \((TT,RR,RT,TR)\) 或四序列四周期 \((TTRR,RRTT,TRTR,RTTR)\)。额外参照设计 \((TRR,RTR)\) 也能估参照产品的个体内方差。</p>
+</details>
+
+<h3 id="练习-3-pbe-与-ibe">练习 3　PBE 与 IBE</h3>
+<p>说明 PBE 与 IBE 各自回答什么问题、对应哪个监管概念。为什么 2003 年 FDA 指南不要求它们？</p>
+<details><summary>答案</summary>
+
+<p>PBE 比较两个产品的<strong>边际分布</strong>，回答「一个医生首次给患者开这个产品时，疗效/安全性是否与参照产品一样」，对应 <strong>prescribability（可处方性）</strong>。IBE 比较<strong>同一个体换药前后</strong>的反应，回答「已经用参照产品的患者换到试验产品后，反应是否改变」，对应 <strong>switchability（可换药性）</strong>。2003 年 FDA 指南不要求它们，是因为聚合判据存在<strong>掩蔽与抵消效应</strong>：均值差与方差差可能互相补偿，使一个方面很差的产品仍然通过；加上估计复杂、样本量大，收益不足以抵消风险。</p>
+</details>
+
+<h3 id="练习-4-15-2-的算术与-sabe-特例">练习 4　(15.2) 的算术与 SABE 特例</h3>
+<p>设 \(\mu_T-\mu_R=.04\)，\(\sigma_D^2=.03\)，\(\sigma_{WT}^2=.05\)，\(\sigma_{WR}^2=.04\)，\(\sigma_{W0}^2=.04\)，\(\theta_I=2.5\)。计算 (15.2) 的左边，判断是否通过。若 \(\sigma_D^2=.09\) 呢？SABE 对应哪个退化情形？</p>
+<details><summary>答案</summary>
+
+<p>\(\sigma_D^2=.03\)：LHS \(=(.04^2+.03+(.05-.04))/\max(.04,.04)=(.0016+.03+.01)/.04=.0416/.04=1.04\le2.5\)，通过。\(\sigma_D^2=.09\)：LHS \(=(.0016+.09+.01)/.04=2.54&gt;2.5\)，不通过。SABE 是 \(\sigma_D^2=0\) 的特例：LHS \(=(.0016+0+.01)/.04=.29\)。书里没有写出这个退化条件。</p>
+</details>
+
+<h3 id="练习-5-scdi-的恒等式与-近似">练习 5　SCDI 的恒等式与「近似」</h3>
+<p>用 \(\delta=0\)、\(\sigma_D=.1\)、\(\sigma_W=.3\) 核对 SCDI 第 3 步的「近似」。再用书里的最终判据计算允许的 \(|\mu_T-\mu_R|\) 上限；当 \(\sigma_D=.01\) 时上限是多少？这说明什么？</p>
+<details><summary>答案</summary>
+
+<p>精确值 \((\delta^2+\sigma_D^2)/\sigma_W^2=(0+.01)/.09=.1111\)；书里的 RHS \(2\delta\sigma_D/\sigma_W^2=0\)。两者相差 100%，所以「近似」不成立。最终上限 \(=\log(1.25)\sigma_W^2/(2\sigma_D)=.2231\times.09/(.2)=.1004\)；当 \(\sigma_D=.01\) 时上限 \(=.2231\times.09/.02=1.0041\)。\(\sigma_D\to0\) 时上限 \(\to\infty\)：没有交互变异反而允许任意大的均值差，这与 SABE/IBE 的逻辑相反。</p>
+</details>
+
+<h3 id="练习-6-h₀₁-h₀₂-的写法">练习 6　H₀₁/H₀₂ 的写法</h3>
+<p>书里写 \(H_{01}:\sigma_{WR}\le\sigma_{W0}\) vs \(H_{a1}:\sigma_{WR}\le\sigma_{W0}\)。指出问题并改正。若要用假设检验判断「观察到的变异是否超过监管常数」，检验统计量应是什么？</p>
+<details><summary>答案</summary>
+
+<p>零假设与备择假设完全相同，检验没有定义。应改为 \(H_{01}:\sigma_{WR}\le\sigma_{W0}\) vs \(H_{a1}:\sigma_{WR}&gt;\sigma_{W0}\)；\(H_{02}:\sigma_D\le\sigma_{D0}\) vs \(H_{a2}:\sigma_D&gt;\sigma_{D0}\)。若假设正态，可用卡方检验：\((n-1)s^2/\sigma_0^2\sim\chi^2_{n-1}\)（单侧上尾）；\(\sigma_D\) 的检验需要重复设计下的方差分量估计，分布近似更复杂。注意「不能拒绝」不等于「变异等于常数」，只说明没有足够证据说它更大。</p>
+</details>
+
+<h3 id="练习-7-r-r-基线与-p₀">练习 7　R-R 基线与 p₀</h3>
+<p>设 R-R 研究的复现概率 \(P_{RR}=.88\)。按书里的规则，\(p_0\) 是多少？若试验产品的指数为 .86，能否声称生物类似？还需要什么信息？</p>
+<details><summary>答案</summary>
+
+<p>\(p_0=80\%\times.88=.704\)。点估计 .86 大于 .704，但不能只看点估计；书里要求<strong>95% 置信下界</strong>大于 \(p_0\)。还需要指数估计的标准误/下界、\(P_{RR}\) 的估计不确定性，以及预先规定的判据。若下界低于 .704，不能声称。</p>
+</details>
+
+<h3 id="练习-8-全局指数与下界">练习 8　全局指数与下界</h3>
+<p>设三个域的 \(P_i=(.88,.92,.85)\)，权重 \(w=(.4,.3,.3)\)，标准误 \(s_i=(.02,.03,.04)\)。计算全局指数 \(P\)、标准误与单侧 95% 下界，并与 \(p_0=.72\) 比较。</p>
+<details><summary>答案</summary>
+
+<p>\(P=.4\times.88+.3\times.92+.3\times.85=.352+.276+.255=.883\)。\(SE=\sqrt{(.4\times.02)^2+(.3\times.03)^2+(.3\times.04)^2}=\sqrt{.000064+.000081+.000144}=\sqrt{.000289}=.0170\)。单侧 95% 下界 \(=.883-1.645\times.0170=.883-.0280=.855\)，大于 .72，按这个教学例子可以声称全局生物类似。注意权重、域间相关与多重性都是<strong>假设</strong>，书里没有规定。</p>
+</details>
+
+<h3 id="练习-9-qr-方法的覆盖率">练习 9　QR 方法的覆盖率</h3>
+<p>设参照批均值 \(\mu_R=100\)、标准差 \(\sigma_R=10\)，QR 为 \(100\pm2\sigma_R=[80,120]\)。若试验批与参照批同分布，覆盖率是多少？若试验批均值是 105、标准差仍是 10 呢？若标准差是 15 呢？这对「90% 批值落在 QR 内」的判据意味着什么？</p>
+<details><summary>答案</summary>
+
+<p>同分布：\(P(80\le X\le120)=2\Phi(2)-1=.9545\)。均值 105：\(P(80\le X\le120)=\Phi(1.5)-\Phi(-2.5)=.9332-.0062=.9270\)。标准差 15：\(P(80\le X\le120)=\Phi(1.333)-\Phi(-1.333)=.9088-.0912=.8176\)。三者都低于或接近 95%，而 QR 的 95%/99% 覆盖率以「均值与标准差相似」为前提；「90% 批值落在 QR 内」不能证明这个前提，尤其在批间变异大或均值漂移时。</p>
+</details>
+
+<h3 id="练习-10-结构化审查">练习 10　结构化审查</h3>
+<p>用案例 15.1 的资料，写一份不超过 500 字的审查意见，至少指出 8 个问题，并按「设计、判据、推断、外推」四类组织。</p>
+<details><summary>答案</summary>
+
+<p>要点：设计——2×2 交叉不能独立估个体内方差；平行组临床不能估 \(\sigma_D^2\)；没有换药/交替设计。判据——ABE 的 90% CI 只看均值；QR 的 \(1.5\sigma_R\) 固定界值与 90% 覆盖率前提未检验；\(p_0\)、权重、多重性未预设。推断——把「生物类似」推成「可互换」；用 PK 的个体内变异代替可互换性判据；没有报告参照产品漂移与批次选择。外推——没有两个适应症的临床/桥接数据，PK/MOA 相同不足以保证 CQA–临床关系。建议：补充重复设计/换药研究；预先规定非聚合判据、\(p_0=80\%\times P_{RR}\)、CQA 层级与多重性；报告参照批漂移与敏感性分析；标签区分「生物类似」与「可互换」。</p>
+</details>
+
+<h2 id="自检">自检</h2>
+<h3 id="自检-1-判断对错">自检 1　判断对错</h3>
+<p>判断下列说法，并说明理由：</p>
+<ol>
+<li>生物类似药就是仿制药，只是分子大一点。</li>
+<li>若 90% CI 落在 \((80\%,125\%)\) 内，就证明两个产品可以互换。</li>
+<li>TOST 的「5%」是每一侧 5%，对应 90% 双侧区间。</li>
+<li>生物类似性成立，自动意味着可互换性成立。</li>
+<li>QR 方法的 95% 覆盖率不需要「均值与标准差相似」的假设。</li>
+<li>复现概率、保证概率与后验概率是同一个量。</li>
+</ol>
+<details><summary>答案</summary>
+
+<ol>
+<li>错。生物制品由活细胞制造，结构异质、工艺敏感、有免疫原性；SBDP 不是仿制药，不能套 ANDA/ABE 路径。</li>
+<li>错。90% CI 只支持<strong>平均生物等效</strong>；可互换要求「任何给定患者」相同临床结果与不更高的换药风险，需要换药/交替研究与独立判据。</li>
+<li>对。每侧 5% 的两个单侧检验与 90% 双侧 CI 操作等价；不是「双侧 5%」。</li>
+<li>错。书里明确说生物类似性不蕴含可互换性；后者严格得多。</li>
+<li>错。QR 的 95%/99% 覆盖率以两产品同分布（均值与标准差相似）为前提；均值漂移或 SD 放大都会降低覆盖率。</li>
+<li>错。功效是固定参数下未来试验成功的概率；复现概率是给定当前数据仍显著的概率；保证概率是对后验分布积分后的平均功效；后验概率是参数落在某区域的概率。</li>
+</ol>
+</details>
+
+<h3 id="自检-2-补全设计序列">自检 2　补全设计序列</h3>
+<p>写出下列设计的序列，并说明它主要回答什么问题：</p>
+<ol>
+<li>标准 2×2 交叉；</li>
+<li>Balaam 4×2；</li>
+<li>两序列三周期双设计；</li>
+<li>修正 Balaam；</li>
+<li>FDA 单次换药设计。</li>
+</ol>
+<details><summary>答案</summary>
+
+<ol>
+<li>\((TR,RT)\)：平均生物等效；不能独立估个体内方差。</li>
+<li>\((TT,RR,RT,TR)\)：换药/交替与方差分量；可估 \(R\to T\)、\(T\to R\)、\(T\to T\)、\(R\to R\)。</li>
+<li>\((TRT,RTR)\)：交替（多次切换）。</li>
+<li>\((TT,RR,TRT,RTR)\)：同时回答换药与交替。</li>
+<li>\((RT,RR)\)（单次换药）；多次换药为 \((RTR,RRR)\)、\((RTRT,RRRR)\)。</li>
+</ol>
+</details>
+
+<h3 id="自检-3-读指数表">自检 3　读指数表</h3>
+<p>某生物类似药申报给出三个域的复现概率：分析 .92、PK .88、临床 .84；权重 .4/.3/.3；标准误 .02/.03/.05；\(P_{RR}=.90\)。计算 \(p_0\)、全局指数与单侧 95% 下界，并判断是否通过。若临床域的权重改为 .5、分析改为 .2，结论会变吗？</p>
+<details><summary>答案</summary>
+
+<p>\(p_0=.8\times.90=.72\)。原权重：\(P=.4\times.92+.3\times.88+.3\times.84=.368+.264+.252=.884\)；\(SE=\sqrt{(.4\times.02)^2+(.3\times.03)^2+(.3\times.05)^2}=\sqrt{.000064+.000081+.000225}=\sqrt{.00037}=.01924\)；下界 \(=.884-1.645\times.01924=.884-.03165=.852\)，大于 .72，通过。改权重：\(P=.2\times.92+.3\times.88+.5\times.84=.184+.264+.42=.868\)；\(SE=\sqrt{(.2\times.02)^2+(.3\times.03)^2+(.5\times.05)^2}=\sqrt{.000016+.000081+.000625}=\sqrt{.000722}=.02687\)；下界 \(=.868-.0442=.824\)，仍大于 .72，通过，但余量变小。说明<strong>权重会改变结论的稳健性</strong>，必须预先规定。</p>
+</details>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>abbreviated new drug application (ANDA)</td>
+  <td>简略新药申请</td>
+  <td>小分子仿制药路径</td>
+</tr>
+<tr>
+  <td>Hatch-Waxman Act</td>
+  <td>《药品价格竞争与专利期补偿法》</td>
+  <td>1984 年</td>
+</tr>
+<tr>
+  <td>average bioavailability</td>
+  <td>平均生物利用度</td>
+  <td>吸收速率与程度</td>
+</tr>
+<tr>
+  <td>area under the curve (AUC)</td>
+  <td>曲线下面积</td>
+  <td>PK 暴露指标</td>
+</tr>
+<tr>
+  <td>Cmax</td>
+  <td>峰浓度</td>
+  <td>PK 暴露指标</td>
+</tr>
+<tr>
+  <td>Fundamental Bioequivalence Assumption</td>
+  <td>基本生物等效假定</td>
+  <td>平均暴露等效 ⇒ 治疗等效</td>
+</tr>
+<tr>
+  <td>bioequivalence (BE)</td>
+  <td>生物等效</td>
+  <td>90% CI 在 (80%,125%)</td>
+</tr>
+<tr>
+  <td>average bioequivalence (ABE)</td>
+  <td>平均生物等效</td>
+  <td>只看均值</td>
+</tr>
+<tr>
+  <td>population bioequivalence (PBE)</td>
+  <td>群体生物等效</td>
+  <td>可处方性</td>
+</tr>
+<tr>
+  <td>individual bioequivalence (IBE)</td>
+  <td>个体生物等效</td>
+  <td>可换药性</td>
+</tr>
+<tr>
+  <td>prescribability</td>
+  <td>可处方性</td>
+  <td>首次处方</td>
+</tr>
+<tr>
+  <td>switchability</td>
+  <td>可换药性</td>
+  <td>同一个体换药</td>
+</tr>
+<tr>
+  <td>intra-subject variability</td>
+  <td>个体内变异</td>
+  <td>交叉设计才能独立估</td>
+</tr>
+<tr>
+  <td>inter-subject variability</td>
+  <td>个体间变异</td>
+  <td>平行组可估</td>
+</tr>
+<tr>
+  <td>subject-by-product interaction</td>
+  <td>个体×产品交互</td>
+  <td>\(\sigma_D^2\)</td>
+</tr>
+<tr>
+  <td>aggregated criterion</td>
+  <td>聚合判据</td>
+  <td>均值与方差合成</td>
+</tr>
+<tr>
+  <td>disaggregated criterion</td>
+  <td>非聚合判据</td>
+  <td>分别比较</td>
+</tr>
+<tr>
+  <td>masking effect</td>
+  <td>掩蔽效应</td>
+  <td>聚合判据的缺陷</td>
+</tr>
+<tr>
+  <td>cancellation effect</td>
+  <td>抵消效应</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>scaled average bioequivalence (SABE)</td>
+  <td>标度平均生物等效</td>
+  <td>按参照 SD 调整</td>
+</tr>
+<tr>
+  <td>scaled criterion for drug interchangeability (SCDI)</td>
+  <td>药物可互换性标度判据</td>
+  <td>本章有争议的构造</td>
+</tr>
+<tr>
+  <td>biosimilar</td>
+  <td>生物类似药</td>
+  <td>EMA 用语</td>
+</tr>
+<tr>
+  <td>follow-on biologic (FOB)</td>
+  <td>后续生物制品</td>
+  <td>FDA 用语</td>
+</tr>
+<tr>
+  <td>subsequent entry biologic (SEB)</td>
+  <td>后续进入生物制品</td>
+  <td>加拿大用语（书里写 PHA）</td>
+</tr>
+<tr>
+  <td>reference product</td>
+  <td>参照产品/原研产品</td>
+  <td>\(R\)</td>
+</tr>
+<tr>
+  <td>test product</td>
+  <td>试验产品</td>
+  <td>\(T\)</td>
+</tr>
+<tr>
+  <td>BPCI Act</td>
+  <td>《生物制品价格竞争与创新法》</td>
+  <td>2010 年</td>
+</tr>
+<tr>
+  <td>totality-of-the-evidence</td>
+  <td>证据总体</td>
+  <td>三步走</td>
+</tr>
+<tr>
+  <td>critical quality attribute (CQA)</td>
+  <td>关键质量属性</td>
+  <td>分析相似性</td>
+</tr>
+<tr>
+  <td>quality range (QR)</td>
+  <td>质量范围</td>
+  <td>均值±kSD</td>
+</tr>
+<tr>
+  <td>analytical similarity</td>
+  <td>分析相似性</td>
+  <td>结构/功能</td>
+</tr>
+<tr>
+  <td>interchangeability</td>
+  <td>可互换性</td>
+  <td>药房可替代</td>
+</tr>
+<tr>
+  <td>switching</td>
+  <td>换药</td>
+  <td>单次切换</td>
+</tr>
+<tr>
+  <td>alternating</td>
+  <td>交替用药</td>
+  <td>多次切换</td>
+</tr>
+<tr>
+  <td>n-of-1 design</td>
+  <td>单病例设计</td>
+  <td>完整换药设计</td>
+</tr>
+<tr>
+  <td>reproducibility probability</td>
+  <td>复现概率</td>
+  <td>再做一次仍显著</td>
+</tr>
+<tr>
+  <td>biosimilarity index</td>
+  <td>生物类似性指数</td>
+  <td>复现概率的度量</td>
+</tr>
+<tr>
+  <td>R-R study</td>
+  <td>参照-参照研究</td>
+  <td>内部基线</td>
+</tr>
+<tr>
+  <td>assurance</td>
+  <td>保证概率</td>
+  <td>功效的后验平均</td>
+</tr>
+<tr>
+  <td>extrapolation</td>
+  <td>外推</td>
+  <td>跨适应症</td>
+</tr>
+<tr>
+  <td>sensitivity index</td>
+  <td>敏感度指数</td>
+  <td>外推稳健性</td>
+</tr>
+<tr>
+  <td>non-medical switch</td>
+  <td>非医疗换药</td>
+  <td>价格驱动</td>
+</tr>
+<tr>
+  <td>bridging study</td>
+  <td>桥接研究</td>
+  <td>平行设计的补充</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把生物类似药当仿制药</strong>。生物制品不是相同活性成分的复制品；不能直接套 ANDA/ABE。</li>
+<li><strong>把 90% CI 当成 95% CI</strong>。仿制药 ABE 用 90% 双侧区间，对应每侧 5% 的 TOST；新药有效性通常用 95%。</li>
+<li><strong>把 TOST 的 p 值当总体 p 值</strong>。TOST 的 p 是 \(\max(p_1,p_2)\)，不是两次检验相加。</li>
+<li><strong>在二分类终点上假设 TOST 与 CI 等价</strong>。书里明确说二分类时不等价。</li>
+<li><strong>用 2×2 交叉估个体内方差</strong>。每个受试者对每种产品只接受一次，估不出。</li>
+<li><strong>把 PBE 与 IBE 混为一谈</strong>。PBE 是可处方性，IBE 是可换药性。</li>
+<li><strong>把聚合判据当更严格的判据</strong>。聚合判据可能有掩蔽/抵消，未必更强。</li>
+<li><strong>把 SABE 当独立于 (15.2) 的新判据</strong>。它是 \(\sigma_D^2=0\) 的特例，但书里没写。</li>
+<li><strong>照抄 SCDI 的「近似」</strong>。\(\delta=0\) 时精确值是 \(\sigma_D^2/\sigma_W^2\)，不是 0。</li>
+<li><strong>照抄 SCDI 的最终判据</strong>。它在 \(\delta=0\) 时无条件通过，\(\sigma_D=0\) 时允许无限均值差。</li>
+<li><strong>忽略 H₀₁/H₀₂ 的写法错误</strong>。零假设与备择假设不能同向。</li>
+<li><strong>把生物类似性当可互换性</strong>。书里反复强调两者不同。</li>
+<li><strong>把「优效」当「更相似」</strong>。优效不是生物类似。</li>
+<li><strong>用单一研究证明所有质量属性相似</strong>。需要阶梯式证据总体。</li>
+<li><strong>在平行组设计上声称可换药性</strong>。平行组估不出 \(\sigma_D^2\)。</li>
+<li><strong>把 \(P_{RR}=90\%\) 直接当 \(p_0\)</strong>。书里的规则是 \(p_0=80\%\times P_{RR}=72\%\)。</li>
+<li><strong>忽略 \(P_{RR}\) 本身的不确定性</strong>。R-R 研究也是估计，样本量有限。</li>
+<li><strong>把复现概率、保证概率、后验概率混用</strong>。四者概念不同。</li>
+<li><strong>把全局指数当单一判据</strong>。权重、域间相关、多重性都没有规定。</li>
+<li><strong>把 QR 的 90% 覆盖率当相似性证明</strong>。QR 以均值/SD 相似为前提。</li>
+<li><strong>忽略参照产品漂移</strong>。参照不是固定基准，批次选择会改变结论。</li>
+<li><strong>把 NOR-SWITCH 简单称为「有偏的观察性研究」</strong>。它是随机非劣效试验；批评需要具体偏倚来源。</li>
+</ol>
+<h2 id="原书问题记录-第-206-225-条">原书问题记录（第 206–225 条）</h2>
+<ol start="206">
+<li><strong>表 15.1 两列行数不一致</strong>：PDF 412 / 印刷 389 的化学列 7 项、生物列 9 项；「Mixtures of related molecules」在化学列没有对应项，「Heterogeneous structure」与「Mixtures of related molecules」共占一行位置，「Variable」与「Sensitive to environmental conditions」也共占一行。表的排版是自然段对齐，不是严格的逐行对照。</li>
+<li><strong>SABE 是 (15.2) 的特例，但退化条件没写</strong>：PDF 415 / 印刷 392 说 SABE 是按参照产品标准差调整的 ABE、是 (15.2) 的特例；只有令 \(\sigma_D^2=0\) 才得到 SABE 的常见形式，书里没有写出这个条件。</li>
+<li><strong>SCDI 第 3 步的「近似」不成立</strong>：PDF 417 / 印刷 394 先给出精确恒等式 \((\delta^2+\sigma_D^2)/\sigma_W^2=[(\delta+\sigma_D)^2-2\delta\sigma_D]/\sigma_W^2\)，随后写「当 \(\delta=0\) 且 \(\sigma_D\to0\) 时，\((\delta+\sigma_D)^2/\sigma_W^2\approx2\delta\sigma_D/\sigma_W^2\)」。在 \(\delta=0\) 处左边是 \(\sigma_D^2/\sigma_W^2&gt;0\)、右边是 0，相差 100%；这不是小量近似。</li>
+<li><strong>SCDI 最终判据的方向与逻辑有问题</strong>：PDF 417 / 印刷 394 的最终判据为 \(-\log(BEL_S)f\sigma_W\le\mu_T-\mu_R\le\log(BEL_S)f\sigma_W\)，\(f=\sigma_W/(2\sigma_D)\)。当 \(\delta=0\) 时无条件通过，\(\sigma_D\) 再大也不惩罚；当 \(\sigma_D\to0\) 时允许的均值差上限 \(\to\infty\)，不能退化为 SABE。\(\sigma_D\) 只改变界值宽窄，没有作为被检验的变异分量进入判据，与「基于 (15.2) 前两个分量」的说法不一致。</li>
+<li><strong>H₀₁/H₀₂ 的零假设与备择假设同向</strong>：PDF 417 / 印刷 394 写 \(H_{01}:\sigma_{WR}\le\sigma_{W0}\) vs \(H_{a1}:\sigma_{WR}\le\sigma_{W0}\)，以及 \(H_{02}:\sigma_D\le\sigma_{D0}\) vs \(H_{a2}:\sigma_D\le\sigma_{D0}\)。两组假设完全相同，检验没有定义；按上下文，备择假设应为 \(&gt;\)。</li>
+<li><strong>\(BEL_S\) 的下标 S 未定义</strong>：PDF 416 / 印刷 393 的 Step 2 写 \(-\log(BEL_S)\le(\mu_T-\mu_R)/\sigma_W\le\log(BEL_S)\)，下一行又写 \(-\log(BEL_S)\sigma_W\le\mu_T-\mu_R\le\log(BEL_S)\sigma_W\)。按下一行反推 \(BEL_S\) 应等于 \(BEL\)；否则两行不等价，缩放的方向与尺度都说不清。</li>
+<li><strong>(15.4) 的检验缺少统计量，95% 下界的水平也不明确</strong>：PDF 424 / 印刷 401 写 \(H_0:P\le p_0\) vs \(H_a:P&gt;p_0\)，但没有给 \(P\) 的估计量、标准误与分布；随后说「复现概率的 95% 置信下界大于 \(p_0\)」——这里的 95% 是单侧还是双侧没有说明，与前文 90%/95% 的用法也不统一。</li>
+<li><strong>\(p_0=80\%\times P_{RR}\) 的 80% 没有依据</strong>：PDF 425 / 印刷 402 以 \(P_{RR}=90\%\) 为例给 \(p_0=72\%\)，但为什么取 80% 而不是 90%、85% 或按样本量/变异调整，书里没有说明；\(P_{RR}\) 自身的估计不确定性也被忽略。</li>
+<li><strong>Figure 15.1 的「0.05 水平」含义不清</strong>：PDF 426 / 印刷 403 说曲线在「0.05 level of significance」下计算；若指 TOST 每侧 5%，对应 90% CI；若指双侧 5%，对应 95% CI。两者会改变曲线，书里没有说明。</li>
+<li><strong>Figure 15.1 的复现概率计算不可复现</strong>：PDF 426 / 印刷 403 只给 \(n_1=n_2=10,\dots,60\)、\(\sigma_d=.2/.3\)、界值 (80%,125%)，没有给复现概率的公式、模拟设置、随机种子、\(n\) 是每序列还是总样本、\(\sigma_d\) 如何进入标准误；图只标了少数 \(n\) 的曲线，其余重叠难辨。本讲因此只做概念重绘，不声称逐点复现。</li>
+<li><strong>SEB 的名称与监管机构</strong>：PDF 410 / 印刷 387 写「subsequent entered biologics (SEB) by the Public Health Agency (PHA) of Canada」；规范术语是 subsequent entry biologics，监管机构是 Health Canada（Public Health Agency of Canada 是另一个机构）。</li>
+<li><strong>「Public Health Act」应为 Public Health Service Act</strong>：PDF 421 / 印刷 398 两次写「Public Health Act」；美国法律是 Public Health Service Act（PHS Act），第 351(k) 条属于该法。</li>
+<li><strong>换药/交替的句子循环重复</strong>：PDF 422 / 印刷 399 说「the difference between 'the switch from T to R' or 'the switch from R to T' and 'the switch from R to T' or 'the switch from T to R' needs to be assessed」；前后两组是同一组切换，句子没有定义要比较的对象，疑为漏写「单次切换 vs 交替序列」。</li>
+<li><strong>平行组「只能估总方差」的说法过简</strong>：PDF 420 / 印刷 397 说平行组「只能估计总方差（个体间与个体内），不能估计方差分量」；若平行组内对同一受试者重复测量，个体内方差仍可估，真正估不出的是个体×产品交互与个体内方差在产品间的分解。书里没有区分「重复测量的平行组」与「单次测量的平行组」。</li>
+<li><strong>「FDA 推荐 TOST 评估生物类似性」表述过强</strong>：PDF 421 / 印刷 398 说 FDA 推荐用 TOST 评估生物类似性；2015 年科学考量指南要求的是按风险预设等效界值的比较，TOST 是可选实现之一，不是唯一推荐。书里没有给具体指南条款。</li>
+<li><strong>把功效函数的后验均值称为复现概率</strong>：PDF 426 / 印刷 403 的 (15.7) \(\int p(\theta)\pi(\theta\mid x)d\theta\) 是<strong>保证概率/平均功效</strong>，不是「给定当前显著结果，未来试验仍显著」的复现概率；书里把两者混用，也没有说明先验如何选取。</li>
+<li><strong>QR 方法的覆盖率表述自相矛盾</strong>：PDF 429 / 印刷 406 说 QR 由参照批均值上下 2（3）个 SD 构成，预期约 95%（99%）的<strong>试验批</strong>结果落在其中；但试验批与参照批同分布正是需要证明的假设。用「90% 试验批值落在 QR 内」支持分析相似性，等于用结论当前提；均值漂移 0.5σ 或 SD 放大 1.5 倍就会让覆盖率明显低于 95%/99%。</li>
+<li><strong>「483 observation」的用法</strong>：PDF 430 / 印刷 407 把显著的参照产品变更称为「major violation (e.g., 483 observation)」；FDA Form 483 是现场检查观察表，不是统计违规判据，措辞不准确。</li>
+<li><strong>NOR-SWITCH 的定性缺少依据</strong>：PDF 431 / 印刷 408 把 NOR-SWITCH 与观察性研究并列，并笼统说其结论「有偏」；NOR-SWITCH 是随机、非劣效试验，书里没有给出具体偏倚来源、方向或量化，引用也写作「Løvik Goll, 2016」（缺 et al. 与完整文献信息）。</li>
+<li><strong>语法与拼写</strong>：PDF 415 / 印刷 392「an aggregated criterion which take into consideration」应为 takes；PDF 416 / 印刷 393「is adjust for」应为 is adjusted for；PDF 423 / 印刷 400「we would like to propose the a general approach」多一个 the；PDF 424–425 / 印刷 401–402 多处把 biosimilarity 拼成 biosimiliarity。</li>
+</ol>
+<h2 id="复习清单">复习清单</h2>
+<p>完成这一讲后，逐项自问：</p>
+<ol>
+<li>我能否用一句话说明 ANDA、Hatch-Waxman Act 与 ABE 的关系？</li>
+<li>我能否复述 Fundamental Bioequivalence Assumption，并说出它的适用边界？</li>
+<li>我能否不看表说出小分子与生物制品在结构、制造、稳定性、免疫原性、给药、处方场景上的差异？</li>
+<li>我能否写出 ABE 的区间假设 (15.1)，并解释两组单侧假设的方向？</li>
+<li>我能否推导「90% CI 完全落入界值 ⇔ 两侧 5% 的 TOST」？</li>
+<li>我能否说明 TOST 的 p 值是 \(\max(p_1,p_2)\)，不是总体 p 值？</li>
+<li>我能否说出 2×2 交叉的局限，并列出三种能估个体内方差的设计？</li>
+<li>我能否解释 PBE 与 IBE 分别对应 prescribability 与 switchability？</li>
+<li>我能否写出 (15.2)，并逐项解释分子、分母与 \(\theta_I\)？</li>
+<li>我能否说明为什么 2003 年 FDA 指南不要求 PBE/IBE？</li>
+<li>我能否说明 SABE 的动机，并写出它与 (15.2) 的退化关系？</li>
+<li>我能否复述 SCDI 的三步构造？</li>
+<li>我能否指出 SCDI 第 3 步的「近似」在 \(\delta=0\) 处失败？</li>
+<li>我能否说明 SCDI 最终判据在 \(\delta=0\) 与 \(\sigma_D\to0\) 时的两个反例？</li>
+<li>我能否写出 H₀₁/H₀₂ 的正确方向，并说明为什么书里的写法没有定义？</li>
+<li>我能否说明 BPCI Act 的时间线与 FDA 三步走？</li>
+<li>我能否解释「生物类似 ≠ 可互换」，并说出可互换性的三个条件？</li>
+<li>我能否区分 switching 与 alternating，并写出对应的设计序列？</li>
+<li>我能否说明 Balaam、双序列三周期、修正 Balaam、FDA 换药设计各自回答什么问题？</li>
+<li>我能否写出复现概率 (15.3)、生物类似性指数的三步与 R-R 基线 (15.5)/(15.6)？</li>
+<li>我能否计算 \(p_0=80\%\times P_{RR}\)，并说明 80% 没有依据？</li>
+<li>我能否计算全局指数 \(P=\sum w_iP_i\) 与 95% 下界？</li>
+<li>我能否说明 QR 方法的假设与覆盖率算术？</li>
+<li>我能否说明 2017 年指南、2018 年撤回与 2019 年指南的变化？</li>
+<li>我能否解释参照产品漂移、外推与非医疗换药的风险？</li>
+<li>我能否对一份生物类似药申报做结构化审查，并按设计/判据/推断/外推分类？</li>
+</ol>
+<h2 id="附-code-chapter-15-r-实跑输出-r-4-6-0-exit-0">附：<code>code/chapter-15.R</code> 实跑输出（R 4.6.0，exit 0）</h2>
+<pre><code class="language-text">R version: R version 4.6.0 (2026-04-24) 
+
+== 1. ABE：90% CI 与 TOST ==
+GMR=0.85, CV=.30, n=24/组：90% CI (0.7702, 0.9380)，TOST p=0.15584，不通过
+GMR=0.90, CV=.30, n=24/组：90% CI (0.8155, 0.9932)，TOST p=0.02467，通过
+GMR=0.95, CV=.30, n=24/组：90% CI (0.8608, 1.0484)，TOST p=0.00207，通过
+GMR=1.00, CV=.30, n=24/组：90% CI (0.9061, 1.1036)，TOST p=0.00010，通过
+GMR=1.05, CV=.30, n=24/组：90% CI (0.9514, 1.1588)，TOST p=0.00181，通过
+GMR=1.10, CV=.30, n=24/组：90% CI (0.9968, 1.2139)，TOST p=0.01645，通过
+GMR=1.15, CV=.30, n=24/组：90% CI (1.0421, 1.2691)，TOST p=0.08204，不通过
+结论：90% CI 完全落入 (0.80, 1.25) 与 max(p1,p2)&lt;=.05 是同一判定的两种写法。
+
+== 1b. CV 与样本量的影响（GMR=.95） ==
+CV=0.15, n=12：CI (0.8850, 1.0197)，p=0.0000
+CV=0.15, n=24：CI (0.9036, 0.9988)，p=0.0000
+CV=0.15, n=48：CI (0.9169, 0.9842)，p=0.0000
+CV=0.25, n=12：CI (0.8452, 1.0678)，p=0.0078
+CV=0.25, n=24：CI (0.8746, 1.0319)，p=0.0003
+CV=0.25, n=48：CI (0.8961, 1.0072)，p=0.0000
+CV=0.35, n=12：CI (0.8084, 1.1164)，p=0.0400
+CV=0.35, n=24：CI (0.8475, 1.0649)，p=0.0066
+CV=0.35, n=48：CI (0.8763, 1.0298)，p=0.0002
+CV=0.50, n=12：CI (0.7591, 1.1889)，p=0.1038
+CV=0.50, n=24：CI (0.8107, 1.1133)，p=0.0374
+CV=0.50, n=48：CI (0.8492, 1.0627)，p=0.0059
+
+== 2. IBE 判据 (15.2) ==
+σD²=0.00：LHS=0.4500，θI=2.5，通过
+σD²=0.05：LHS=1.4500，θI=2.5，通过
+σD²=0.10：LHS=2.4500，θI=2.5，通过
+σD²=0.15：LHS=3.4500，θI=2.5，不通过
+SABE 是 (15.2) 在 σD²=0 时的特例：σD²=0 时 LHS=0.4500
+书里没有写出这个退化条件（问题 207）。
+
+== 3. SCDI 第 3 步：恒等式与近似 ==
+(δ+σD)²/σW² − 2δσD/σW² = (δ²+σD²)/σW² 恒成立；
+书里的做法是把 (δ+σD)²/σW² 近似成 2δσD/σW²，等价于把 (δ+σD)² 近似成 2δσD。
+δ=0.00, σD=0.01：精确 0.001111，书里 RHS 0.000000，差 0.001111
+δ=0.00, σD=0.10：精确 0.111111，书里 RHS 0.000000，差 0.111111
+δ=0.00, σD=0.30：精确 1.000000，书里 RHS 0.000000，差 1.000000
+δ=0.10, σD=0.01：精确 0.112222，书里 RHS 0.022222，差 0.090000
+δ=0.10, σD=0.10：精确 0.222222，书里 RHS 0.222222，差 0.000000
+δ=0.10, σD=0.30：精确 1.111111，书里 RHS 0.666667，差 0.444444
+δ=0.20, σD=0.01：精确 0.445556，书里 RHS 0.044444，差 0.401111
+δ=0.20, σD=0.10：精确 0.555556，书里 RHS 0.444444，差 0.111111
+δ=0.20, σD=0.30：精确 1.444444，书里 RHS 1.333333，差 0.111111
+δ=0 时精确值是 σD²/σW²&gt;0，RHS 恒为 0；近似在 δ=0 处最差（问题 208）。
+
+== 3b. 书里 SCDI 的最终界值方向 ==
+σW=.30, σD=0.01：允许的 |μT−μR| 上限=1.0041
+σW=.30, σD=0.05：允许的 |μT−μR| 上限=0.2008
+σW=.30, σD=0.10：允许的 |μT−μR| 上限=0.1004
+σW=.30, σD=0.30：允许的 |μT−μR| 上限=0.0335
+σD 越大，允许的均值差反而越小；σD→0 时界值→∞。
+这与 IBE 判据“σD 增大更难通过”的直觉方向相反（问题 209）。
+
+== 4. SCDI 前的两个假设 ==
+书里：H01: σWR ≤ σW0 vs Ha1: σWR ≤ σW0；H02: σD ≤ σD0 vs Ha2: σD ≤ σD0。
+零假设与备择假设完全相同，检验没有定义；Ha 应为 &gt;（问题 210）。
+
+== 5. 原书图 15.1 的教学重算（不能逐点对齐） ==
+σd=0.2：
+  n=10：r=.90 0.839；r=1.00 0.999；r=1.10 0.888
+  n=20：r=.90 0.981；r=1.00 1.000；r=1.10 0.992
+  n=30：r=.90 0.998；r=1.00 1.000；r=1.10 1.000
+  n=60：r=.90 1.000；r=1.00 1.000；r=1.10 1.000
+σd=0.3：
+  n=10：r=.90 0.544；r=1.00 0.907；r=1.10 0.602
+  n=20：r=.90 0.799；r=1.00 0.998；r=1.10 0.853
+  n=30：r=.90 0.919；r=1.00 1.000；r=1.10 0.951
+  n=60：r=.90 0.996；r=1.00 1.000；r=1.10 0.999
+按这个模型，r=1 时功效接近 1，曲线峰值不随 n 下降；原书图 15.1 的峰值
+在 n=10 时约 .55（左）/0.47（右），说明书里用的是另一种复现概率定义，
+但书没有给计算细节（问题 214–215）。
+
+== 6. R-R 基线与 p0 ==
+P_RR=0.85：p0=80%×P_RR=0.68
+P_RR=0.90：p0=80%×P_RR=0.72
+P_RR=0.95：p0=80%×P_RR=0.76
+书里的例子：P_RR=90%，p0=72%。80% 这个折扣因子没有给出依据（问题 213）。
+
+== 7. 全局指数 P=Σw_iP_i ==
+P_i = 0.88 0.92 0.85 0.9 ；w_i = 0.3 0.2 0.3 0.2 
+P=0.8830；SE=0.0166；单侧 95% 下界=0.8556；p0=.72 → 通过
+权重、域间相关与多重性都没有在书里规定（问题 227）。
+
+== 8. QR 方法：均值±kσ 的覆盖率 ==
+k=2：同分布 0.9545；均值移 .5σ 0.9270；SD 比 1.5 0.8176
+k=3：同分布 0.9973；均值移 .5σ 0.9936；SD 比 1.5 0.9545
+同分布时 k=2 覆盖 95.45%、k=3 覆盖 99.73%；均值移 .5σ 或 SD 放大 1.5 倍
+都会让覆盖率低于 95%/99%，而 QR 方法恰恰假设两者相似（问题 222）。
+
+== 9. 表 15.1 的两列行数 ==
+化学列 7 项；生物列 9 项；差 2 项。
+多出的 “Mixtures of related molecules” 在化学列没有对应项（问题 206）。
+
+== 完 ==
+</code></pre>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="14-dose-selection-criteria.html"><span>上一章</span>14 · 剂量选择</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="16-precision-medicine.html"><span>下一章</span>16 · 精准医学</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Shein-Chung Chow，
+      <em>Innovative Statistics in Regulatory Science</em>（Chapman &amp; Hall/CRC Biostatistics Series，2020）编写。
+      中文讲解、交互图与练习为教学增补。原书讨论的是监管审评与批准过程中使用的统计方法、证据标准与监管政策：
+      什么样的证据能被接受，假设检验与置信区间怎样对应，终点与界值怎么选，缺失/多重性/样本量怎样影响结论，
+      特殊产品（中医药、仿制药/生物类似药、精准医学、大数据、罕见病）走什么监管路径。
+      教程把<strong>作者观点、领域共识、监管要求与教学补充</strong>分开标注；原书没有受试者级数据，
+      模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

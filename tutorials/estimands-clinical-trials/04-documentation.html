@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章　估计目标的记录与结果报告 · 估计目标教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/estimands.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">E9(R1)</span>
+    <span class="brand-text">临床试验估计目标<small>Estimands in Clinical Trials: A Practical Guide</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　估计目标框架导论 · 第 04 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#4-1-为什么记录是独立的一步">4.1 为什么记录是独立的一步</a><a class="toc-l2" href="#4-2-贯穿全章的通用示例">4.2 贯穿全章的通用示例</a><a class="toc-l2" href="#4-3-把估计目标写进方案">4.3 把估计目标写进方案</a><a class="toc-l3" href="#4-3-1-在方案中记录估计目标">4.3.1 在方案中记录估计目标</a><a class="toc-l3" href="#4-3-2-估计目标对-sap-的影响">4.3.2 估计目标对 SAP 的影响</a><a class="toc-l3" href="#交互演示-一个终点-三份数据">交互演示：一个终点，三份数据</a><a class="toc-l3" href="#表-4-1-策略决定展示方式">表 4.1：策略决定展示方式</a><a class="toc-l3" href="#4-3-3-估计目标对分析数据集的影响-adam">4.3.3 估计目标对分析数据集的影响（ADaM）</a><a class="toc-l2" href="#4-4-估计目标对结果报告透明度的影响">4.4 估计目标对结果报告透明度的影响</a><a class="toc-l3" href="#4-4-1-在-csr-中报告结果">4.4.1 在 CSR 中报告结果</a><a class="toc-l3" href="#4-4-2-对申报资料的影响">4.4.2 对申报资料的影响</a><a class="toc-l3" href="#4-4-3-对发表及下游传播的影响">4.4.3 对发表及下游传播的影响</a><a class="toc-l2" href="#4-5-结束语">4.5 结束语</a><a class="toc-l2" href="#案例-一份糖尿病方案的记录骨架">案例　一份糖尿病方案的记录骨架</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　估计目标框架导论</div>
+      <h1>第 4 章　估计目标的记录与结果报告</h1>
+      <p class="subtitle">方案、SAP、分析数据集与 CSR 里该怎么写</p>
+    </div>
+
+    <blockquote>
+<p>原书第 4 章，印刷页 49–67。作者：Hongying Li、Melanie Wright、Christine Fletcher。</p>
+<p>第 3 章讲「怎么想清楚」；这一章讲「怎么把它写下来，并让人读得懂」。两者的关系可以用一句话概括：<strong>没有好的记录，前面所有的思考都会在评审时归零。</strong></p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出估计目标会落在方案的哪两个部分，以及 TransCelerate 通用方案模板（CPT）的安排。</li>
+<li>区分描述估计目标的两种形式——叙述式与结构化分条式——并说出各自的适用场景。</li>
+<li>按「临床问题 → 五要素 → 理由」的推荐顺序写出一条完整估计目标。</li>
+<li>说出估计目标对分析集界定带来的变化：为什么「只界定分析人群」已经不够。</li>
+<li>说出方案中必须记录的与主要分析有关的四项内容。</li>
+<li>解释敏感性分析在监管决策中的角色，以及为什么方案要预先设定它。</li>
+<li>说出 SAP 阶段应当前瞻性考虑的四件事。</li>
+<li>说明分析数据集（ADaM）层面需要记录什么，以及为什么「数据集文档」本身是交付物的一部分。</li>
+<li>复述表 4.1：五种策略各自对应什么样的伴发事件展示方式。</li>
+<li>说明 CSR 中报告伴发事件频率与时间的理由，以及「按估计目标而非按终点报告」的含义。</li>
+<li>说出标签约定（labeling conventions）的三种可选方案与使用时的风险。</li>
+<li>解释「同一终点、多个估计目标」为什么会成为常态，以及它对申报资料与说明书的影响。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>你需要知道的最小版本</th>
+  <th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>五要素</td>
+  <td>人群、变量、治疗条件、伴发事件、人群层面汇总</td>
+  <td>第 2 讲 2.4</td>
+</tr>
+<tr>
+  <td>五种策略</td>
+  <td>治疗、假设、复合变量、治疗期间、主要层</td>
+  <td>第 2 讲 2.5</td>
+</tr>
+<tr>
+  <td>主分析／敏感性／补充</td>
+  <td>同一个估计目标 vs 另一个估计目标</td>
+  <td>第 2 讲 2.6</td>
+</tr>
+<tr>
+  <td>七步流程</td>
+  <td>第 7 步是记录</td>
+  <td>第 3 讲 3.2、3.9</td>
+</tr>
+<tr>
+  <td>分析集</td>
+  <td>用于分析的患者集合</td>
+  <td>第 3 讲 3.8</td>
+</tr>
+<tr>
+  <td>复制参照／跃至参照</td>
+  <td>两种基于对照的填补思路</td>
+  <td>第 3 讲 3.8.1</td>
+</tr>
+<tr>
+  <td>CSR / SAP</td>
+  <td>临床研究报告 / 统计分析计划</td>
+  <td>常识；本讲会展开</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果「ADaM」这个词你不熟：它是 CDISC 的分析数据模型（Analysis Data Model），规定分析用数据集的结构。本讲不要求你会建 ADaM，只要求你知道<strong>估计目标会改变分析数据集长什么样</strong>。</p>
+<hr />
+<h2 id="4-1-为什么记录是独立的一步">4.1 为什么记录是独立的一步</h2>
+<p>原书开篇把问题摆得很直白（印刷页 49–50）：ICH E9(R1) 发布以来，大量讨论集中在<strong>怎么把估计目标写进方案和 SAP</strong>，但对<strong>怎么在 CSR 和发表文献里报告结果</strong>关注得少得多。这一章要补的正是后半段。</p>
+<p>原书的判断是：把估计目标纳入方案，不可避免地会影响方案的试验目标、试验设计、试验实施与统计学考量四个部分；本章聚焦前者的<strong>试验目标</strong>部分与<strong>统计学考量</strong>部分，以及它们对 SAP 的下游影响。</p>
+<blockquote>
+<p><strong>作者立场</strong>　这一章反复出现一个说法：<strong>记录本身不产生清晰度，好的记录才产生清晰度。</strong> 原书 4.5 节的收尾句是「只有具备良好的记录规范，为把估计目标框架纳入各项文件所付出的努力才能真正带来收益」。换句话说，前面几章想得再清楚，写不下来就等于没做。</p>
+</blockquote>
+<hr />
+<h2 id="4-2-贯穿全章的通用示例">4.2 贯穿全章的通用示例</h2>
+<p>原书用 EMA 的糖尿病指南（EMA, 2023a）构造了一个通用示例（印刷页 50），这样后面每一节都能拿同一个例子演示。</p>
+<p><strong>疾病与终点</strong>：2 型糖尿病；主要终点是 HbA1c 自基线的变化。</p>
+<p><strong>EMA 指南对估计目标的表述</strong>（原书引用）：</p>
+<blockquote>
+<p>主要目标应是基于从基线到试验结束时 HbA1c 的差异来估计治疗效应……即受试药物与对照治疗之间的差异……预期需要考虑的主要伴发事件包括治疗中止、附加用药和补救用药。</p>
+</blockquote>
+<p><strong>EMA 指南对策略的表述</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>伴发事件</th>
+  <th>EMA 指南的说法</th>
+  <th>对应策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗中止</td>
+  <td>由于预期患者在中止治疗后不再获益（如因不良事件），治疗效应应基于反映临床试验中实际观察到的依从性的观测或建模数据来估计</td>
+  <td>治疗策略</td>
+</tr>
+<tr>
+  <td>附加用药／补救用药</td>
+  <td>考虑到会引入影响 HbA1c 的其他药物，可以在假定未引入补救用药、也未使用影响 HbA1c 的其他药物下估计治疗效应</td>
+  <td>假设策略</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表值得记住，因为它说明一件事：<strong>监管指南本身已经在用策略的语言说话，只是没有用「策略」这个词。</strong> 第 3 章讲的是团队怎么自己走完七步；这一章的例子说明，很多时候策略的选择不是从零讨论，而是从既有指南的措辞里读出来的。</p>
+<blockquote>
+<p><strong>教学补充</strong>　注意 EMA 指南把「治疗中止」和「附加／补救用药」分成两段写，并给了两种不同的处理。这不是随意的：中止治疗反映的是「患者在真实世界里会停药」，所以要用治疗策略保留它；加用补救药则「污染」了 HbA1c 这个变量，所以要用假设策略把它拿掉。<strong>同一个试验里，两项伴发事件用两种策略，是完全正常的。</strong></p>
+</blockquote>
+<hr />
+<h2 id="4-3-把估计目标写进方案">4.3 把估计目标写进方案</h2>
+<h3 id="4-3-1-在方案中记录估计目标">4.3.1 在方案中记录估计目标</h3>
+<p>原书承认一个现实（印刷页 51）：<strong>在方案中记录估计目标尚无标准化方式。</strong> 但可以从已公开的模板与文献里找线索。</p>
+<p><strong>TransCelerate 通用方案模板（CPT，2024）</strong> 的安排是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方案位置</th>
+  <th>写什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>4.3 节　目标、终点与估计目标</td>
+  <td>与各个目标相对应的估计目标，写在目标与终点表下</td>
+</tr>
+<tr>
+  <td>第 9 节　统计学考量</td>
+  <td>与各个估计目标相对应的分析方法，写在独立小节里</td>
+</tr>
+<tr>
+  <td>其他部分</td>
+  <td>内容要与估计目标保持一致</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ICH M11</strong>（临床电子结构化协调方案模板）在 2018 年 11 月立项，草案已纳入估计目标框架（ICH, 2022）。原书预计最终版会成为所有临床试验的标准模板，相关讨论见第 11 章 11.3 节。</p>
+<p><strong>Lynggaard 等（2022）</strong> 的建议更具体（印刷页 52）：</p>
+<ul>
+<li>估计目标应<strong>尽早</strong>描述，放在试验设计或统计分析部分<strong>之前</strong>——因为估计目标的选择会影响设计、实施与分析。</li>
+<li>试验目标与估计目标关系密切，建议<strong>合置在一个专门部分</strong>，或放在<strong>相邻的两个部分</strong>。</li>
+<li>细节要足够，让不同干系人都能理解要估计什么；但<strong>不要多到把临床原则淹没</strong>。技术细节可以放到方案的其他位置（例如专门的伴发事件部分）。</li>
+<li>要为<strong>关键估计目标的选择提供理由</strong>，包括从临床／科学角度论证伴发事件策略的选择。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>　「尽早」这个建议有实际后果。如果估计目标写在统计分析部分，读者要读到方案的后半段才知道这个试验到底在估什么；而设计部分（对照选择、访视安排、补救用药规定）已经在前半段写死了。把估计目标前置，等于强迫团队在设计定稿前就回答「我们要估什么」。</p>
+</blockquote>
+<h4 id="4-3-1-1-描述估计目标-叙述式与结构化">4.3.1.1 描述估计目标：叙述式与结构化</h4>
+<p>原书引用 Lynggaard 等（2022）提出的两种形式（印刷页 52–53）。</p>
+<p><strong>叙述式</strong>：把估计目标连同五个要素写进一两句话。通用示例的写法是：</p>
+<blockquote>
+<p>主要估计目标是：在仅以饮食和运动控制的成人 2 型糖尿病患者中，X 药对比安慰剂的 HbA1c 自基线至第 24 周变化值的均数之差，其中包含因任何原因治疗中止的效应，并假定没有其他附加／补救用药可用。</p>
+</blockquote>
+<p><strong>结构化</strong>：分条列出五要素，再加一段理由。</p>
+<p>原书对两者的评价很中肯：</p>
+<ul>
+<li>叙述式<strong>可能更受非统计人士欢迎</strong>；</li>
+<li>但需要描述的伴发事件增多时，叙述式<strong>写起来和读起来都会越来越困难</strong>；</li>
+<li>结构化格式是<strong>很好的补充方式</strong>，其形式类似 TransCelerate CPT 的描述格式。</li>
+</ul>
+<p>原书推荐的完整结构是三步（印刷页 53）：</p>
+<ol>
+<li>先描述与临床目标相对应的<strong>临床问题</strong>；</li>
+<li>再界定估计目标的<strong>五个要素</strong>；</li>
+<li>最后解释<strong>选择该估计目标的理由</strong>。</li>
+</ol>
+<p>按这个结构，通用示例写成：</p>
+<blockquote>
+<p><strong>临床问题</strong>：对于仅以饮食和运动控制的成人 2 型糖尿病患者，处方 X 药对血糖控制预期有何影响（以 HbA1c 自基线至第 24 周的变化衡量），假定没有其他附加／补救用药、且不论是否中止治疗？</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>（a）人群</td>
+  <td>仅以饮食和运动控制的成人 2 型糖尿病患者</td>
+</tr>
+<tr>
+  <td>（b）变量（或终点）</td>
+  <td>HbA1c 自基线至第 24 周的变化值</td>
+</tr>
+<tr>
+  <td>（c）治疗</td>
+  <td>X 药与安慰剂，不论是否中止治疗，并假定没有其他补救用药可用</td>
+</tr>
+<tr>
+  <td>（d）伴发事件及策略</td>
+  <td>开始使用补救用药 → 假设策略（已体现在治疗要素中）；因任何原因中止治疗 → 治疗策略（已体现在治疗要素中）</td>
+</tr>
+<tr>
+  <td>（e）人群层面汇总</td>
+  <td>均值之差</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>理由</strong>：该估计目标与监管指南一致，并能回答临床问题。EMA 指南（CPMP/EWP/1090/00 Rev.2）的两段原文正是这一选择的依据。</p>
+</blockquote>
+<blockquote>
+<p><strong>一处原书内部不一致</strong>　正文（印刷页 53）把指南编号写作 <strong>CPMP/EWP/1090/00 Rev.2</strong>，但同一章参考文献（印刷页 67）列的是 <strong>CPMP/EWP/1080/00 Rev 2</strong>，中间一位数字不同。教程按正文引用，并在此记录差异；不替原书判定哪个正确（未查 EMA 原始文件）。</p>
+</blockquote>
+<blockquote>
+<p><strong>一处值得注意的细节</strong>　原书在（d）里给两项伴发事件都加了括号注「已体现在上述治疗要素中」。这与第 3 章 MDD 案例的做法一致：策略可以先写进治疗要素，再在（d）里列出来求清晰。原书在 4.3.1.2 节还补了一句——如果各要素已经在方案的目标、终点与估计目标部分写清楚了，<strong>统计分析部分就不必重复描述</strong>，只需补充界定估计目标时未涵盖的细节（例如策略对数据选择的影响、分析用哪些数据）。</p>
+</blockquote>
+<h4 id="4-3-1-2-对统计分析规划与记录的影响">4.3.1.2 对统计分析规划与记录的影响</h4>
+<p>这一小节是第 4 章最有技术含量、也最容易被低估的部分（印刷页 54）。它讲三件事：估计目标怎么改变「分析集」的含义、敏感性分析为什么要写进方案、以及方案里必须写死的四项。</p>
+<p><strong>估计目标改变了「分析集」的含义。</strong></p>
+<p>原书引 ICH（2021）指出：<strong>仅界定用于分析的试验参与人群已经不够，还必须指明与伴发事件相关、拟在分析中使用的数据点。</strong></p>
+<p>原书给了三种界定分析集的途径：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>途径</th>
+  <th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一</td>
+  <td>仍用传统方法界定分析人群（选择参与者），但在<strong>描述估计量时</strong>明确纳入分析的数据点</td>
+</tr>
+<tr>
+  <td>二</td>
+  <td>直接定义与特定估计目标相对应的<strong>分析数据集</strong>；分析集界定同时考虑两个维度——参与者选择 + 数据点（访视）选择</td>
+</tr>
+<tr>
+  <td>三</td>
+  <td>在<strong>参与者层面</strong>（分析人群）与<strong>数据点层面</strong>（数据点集）分别定义，再合并两者，完整规定纳入某次分析的数据点</td>
+</tr>
+</tbody>
+</table></div>
+<p>TransCelerate CPT 给出了三个例子，分别对应这三种途径；Lynggaard 等（2022）还描述了另一条路——在方案的统计部分设一个<strong>专门的伴发事件小节</strong>。</p>
+<p>原书对这个领域的状态说得很坦白：<strong>这是一个不断发展的领域</strong>，「全分析集」这类标准惯例仍在使用；只要在计划的统计分析中仔细规定拟用的数据点，就能达到清晰；随着 CDISC 的 ADaM 标准演进，分析集的界定方法未来也可能修订。</p>
+<blockquote>
+<p><strong>教学补充</strong>　为什么「只界定人群」不够？设想两个试验都写「分析集为所有随机化患者」，但一个把停药后的数据全用上、另一个把停药后的数据全丢掉。两条方案的分析集句子一模一样，实际分析的数据却完全不同。<strong>估计目标框架要求把「用谁」和「用哪些数据点」一起写清楚</strong>，否则「分析集」这个词就掩盖了真正的差异。</p>
+</blockquote>
+<p><strong>敏感性分析要在方案里预先设定。</strong></p>
+<p>原书强调 ICH E9(R1) 厘清了敏感性分析在监管决策中的角色（印刷页 54–55）。定义是：</p>
+<blockquote>
+<p>旨在考察由主要估计量作出的统计推断，对底层统计假定的偏离以及数据局限的稳健性。</p>
+</blockquote>
+<p>指南的建议（ICH, 2019, A.5.2.1）：</p>
+<blockquote>
+<p>应为对监管决策和产品信息中的说明书而言重要的<strong>所有</strong>估计目标的主要估计量规划敏感性分析。</p>
+</blockquote>
+<p>所以方案里不仅要有主要分析，还要预先设定一项或多项敏感性分析。次要估计目标如果重要（例如与潜在说明书声称相关），也应按同样方式预先设定主要分析与敏感性分析。</p>
+<p>原书还提到补充分析：它可以提供额外见解、加深对治疗效应的理解，但<strong>重要性低于主要分析和敏感性分析</strong>；是否需要在方案中预先设定，取决于具体情况（4.4.1.3 节会展开）。</p>
+<p><strong>方案里必须写死的四项。</strong></p>
+<p>原书列了一个清单（印刷页 55），认为方案要完整规定主要分析，就必须记录：</p>
+<ol>
+<li><strong>纳入分析的数据选择</strong>——伴发事件策略对数据选择（或排除）的影响；</li>
+<li><strong>主要分析方法学</strong>——包括支撑统计模型的任何假定；如果对某个伴发事件用了假设策略，要规定实现该假设情境的方法（例如多重填补）；</li>
+<li><strong>缺失数据的处理方式</strong>——包括所选方法固有的任何假定；</li>
+<li><strong>一项或多项敏感性分析</strong>——了解结果对主要分析底层假定的稳健性。</li>
+</ol>
+<p>原书随后给了一段<strong>方案文本示例</strong>（印刷页 55–56），用表格把这段文字与上面四项对应起来。这段示例很值得读，因为它展示了「方案里的话应该长什么样」：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方案小标题</th>
+  <th>示例文字（意译）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>主要分析方法</td>
+  <td>针对主要估计目标的主要分析将纳入自基线至开始补救用药（如适用）或至第 24 周访视所收集的 HbA1c 值；补救用药之后收集的 HbA1c 值将从分析中剔除</td>
+</tr>
+<tr>
+  <td>纳入分析的数据选择</td>
+  <td>补救用药之后的访视数据将被预测为「若未接受该药，反应本会恶化」；对随机分配至 X 药者采用复制参照，对随机分配至安慰剂者采用 MAR</td>
+</tr>
+<tr>
+  <td>针对假设情境的方法</td>
+  <td>（同上，用多重填补实现）</td>
+</tr>
+<tr>
+  <td>主要分析方法学</td>
+  <td>对每个填补数据集，用 MMRM 分析 HbA1c 自基线至各访视的变化；模型含治疗、访视、治疗×访视、访视×基线为固定效应，基线 HbA1c 为协变量；患者内访视间相关用非结构化协方差阵建模；估计第 24 周 X 药与安慰剂的校正均值差（及 95% CI），按 Rubin 规则合并</td>
+</tr>
+<tr>
+  <td>缺失数据的处理</td>
+  <td>曾中止治疗者若因提前退出而缺失，填补为病情恶化（对 X 药组用复制参照）；MMRM 在 MAR 下隐式填补缺失，因此安慰剂组缺失与因行政原因造成的间断缺失由分析模型隐式处理</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>① 治疗中止后出现缺失时，用跃至参照多重填补；② 对所有缺失（不论原因）用复制参照多重填补</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>教学补充</strong>　注意这段方案文字里<strong>没有重复五要素</strong>。它假定读者已经读过 4.3 节的目标、终点与估计目标表，这里只写「怎么做」。这正是原书那句话的落地：要素写清楚了，统计部分就不重复；统计部分补的是要素没覆盖的东西——数据选择、模型、缺失、敏感性。</p>
+</blockquote>
+<hr />
+<h3 id="4-3-2-估计目标对-sap-的影响">4.3.2 估计目标对 SAP 的影响</h3>
+<p>原书说（印刷页 56）：方案里要写清楚支撑主要与次要目标的、可能与监管决策相关的重要估计目标及其分析方法；其他估计目标（例如与探索性目标对应的）可以只在 SAP 里描述。<strong>SAP 则给出所有估计目标的主要、敏感性与补充分析的全部细节。</strong></p>
+<p>写 SAP 时就要想到「将来写 CSR 需要什么」。四个要点：</p>
+<ol>
+<li><strong>规划按治疗组展示伴发事件的数量与发生时间</strong>；</li>
+<li><strong>确保每个估计目标的主要分析与敏感性分析描述清晰</strong>（作了什么假定、检验了什么假定）；</li>
+<li><strong>考虑规划额外展示</strong>，说明纳入与剔除分析的数据、和／或缺失数据的程度；</li>
+<li><strong>酌情在表图框架（shell）中标识各表图对应哪个估计目标</strong>。</li>
+</ol>
+<p>第 1 条对应 ICH E9(R1) 的新要求：<strong>各治疗组中每类伴发事件的发生次数与时间应在 CSR 中报告</strong>，所以 SAP 必须规划这个汇总。原书补了一句：汇总方式可能取决于该估计目标所用的策略（见下面表 4.1），也可能取决于终点类型——对 TTE 终点，伴发事件的发生时间尤其关键，可能需要单独展示（例如首次心衰住院或死亡之前发生伴发事件的患者比例）。</p>
+<p>第 3 条对应一个很实用的图：展示 (i) 观察数据中有多少进入了分析、(ii) 因伴发事件被弃用的观察数据、(iii) 本应有用但未观察到、因而真正缺失的数据量。原书举了 Aroda 等（2019b）的图 3 作为例子。</p>
+<h3 id="交互演示-一个终点-三份数据">交互演示：一个终点，三份数据</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 4-A　同一批患者，三种策略下进入分析的数据</p>
+    <p class="viz-sub">教学构造：100 名受试者的示意数据，不来自原书。拖动滑杆改变「补救用药发生率」，看三种策略下「纳入／弃用／缺失」三类的比例如何变化。分解方式据原书 4.3.2 节第 3 条。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="rescue-rate">补救用药发生率 <output id="rescue-out">30%</output></label>
+        <input type="range" id="rescue-rate" min="0" max="60" step="5" value="30">
+      </div>
+    </div>
+    <div id="fig4a"></div>
+    <div class="viz-readout" id="readout4a"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig4a");
+    var readout = document.getElementById("readout4a");
+    var slider = document.getElementById("rescue-rate");
+    var out = document.getElementById("rescue-out");
+    if (!host || !slider) return;
+
+    var N = 100;
+    var WEEKS = 24;
+
+    function compute(rescuePct) {
+      // 教学构造：补救用药在第 4–20 周之间均匀发生
+      var nRescue = Math.round(N * rescuePct / 100);
+      var nWithdraw = 8;              // 退出试验（真正缺失）
+      var nAdmin = 4;                 // 行政原因漏访（真正缺失）
+      var nOnTreatment = N - nRescue - nWithdraw;
+      // 每名补救者的补救起始周，均匀铺开
+      var rescueStart = [];
+      for (var i = 0; i < nRescue; i++) {
+        rescueStart.push(4 + Math.round((i / Math.max(1, nRescue - 1)) * 16));
+      }
+      var avgRescueWeek = rescueStart.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, nRescue);
+
+      return {
+        N: N,
+        rescue: nRescue,
+        rescuePct: rescuePct,
+        withdraw: nWithdraw,
+        admin: nAdmin,
+        onTreatment: nOnTreatment,
+        avgRescueWeek: avgRescueWeek,
+        // 三种策略下的三类占比（以「患者×访视」为分母的近似）
+        policy: {
+          used: 1 - (nWithdraw + nAdmin) / N,
+          unused: 0,
+          missing: (nWithdraw + nAdmin) / N
+        },
+        hypothetical: {
+          // 补救后的访视被弃用；按平均补救周估算被弃用的时间比例
+          used: (1 - (nWithdraw + nAdmin) / N) * (1 - (nRescue / N) * ((WEEKS - avgRescueWeek) / WEEKS)),
+          unused: (1 - (nWithdraw + nAdmin) / N) * (nRescue / N) * ((WEEKS - avgRescueWeek) / WEEKS),
+          missing: (nWithdraw + nAdmin) / N
+        },
+        composite: {
+          used: 1,
+          unused: 0,
+          missing: 0,
+          nonResponder: nRescue / N
+        }
+      };
+    }
+
+    function bar(label, parts, y) {
+      var W = 620, H = 34, x0 = 130, w = W - x0 - 10;
+      var cols = ["var(--series-3)", "var(--series-4)", "var(--series-1)"];
+      var names = ["纳入分析", "因伴发事件弃用", "缺失"];
+      var svg = '<g transform="translate(0,' + y + ')">';
+      svg += '<text x="0" y="' + (H / 2 + 4) + '" font-size="12" fill="var(--ink-2)">' + label + '</text>';
+      var cx = x0;
+      parts.forEach(function (p, i) {
+        var pw = Math.max(0, p * w);
+        if (pw > 0.5) {
+          svg += '<rect x="' + cx + '" y="6" width="' + pw + '" height="' + (H - 12) +
+                 '" fill="' + cols[i] + '" opacity="' + (i === 2 ? 0.75 : 0.9) + '"></rect>';
+          if (pw > 52) {
+            svg += '<text x="' + (cx + pw / 2) + '" y="' + (H / 2 + 4) +
+                   '" font-size="11" text-anchor="middle" fill="#fff">' + Math.round(p * 100) + '%</text>';
+          }
+        }
+        cx += pw;
+      });
+      svg += '</g>';
+      return svg;
+    }
+
+    function render() {
+      var pct = +slider.value;
+      out.textContent = pct + "%";
+      var d = compute(pct);
+
+      var rows = [
+        ["治疗策略", [d.policy.used, d.policy.unused, d.policy.missing]],
+        ["假设策略", [d.hypothetical.used, d.hypothetical.unused, d.hypothetical.missing]],
+        ["复合变量", [d.composite.used, d.composite.unused, d.composite.missing]]
+      ];
+
+      var svg = '<svg viewBox="0 0 640 190" width="100%" style="max-width:640px">';
+      rows.forEach(function (r, i) { svg += bar(r[0], r[1], 12 + i * 46); });
+      // legend
+      var lg = ["纳入分析", "因伴发事件弃用", "缺失（真正缺失）"];
+      var lc = ["var(--series-3)", "var(--series-4)", "var(--series-1)"];
+      lg.forEach(function (t, i) {
+        var x = 130 + i * 165;
+        svg += '<rect x="' + x + '" y="158" width="11" height="11" rx="2" fill="' + lc[i] + '"></rect>';
+        svg += '<text x="' + (x + 16) + '" y="168" font-size="11" fill="var(--ink-3)">' + t + '</text>';
+      });
+      svg += '</svg>';
+      host.innerHTML = svg;
+
+      readout.innerHTML =
+        "<strong>补救用药 " + d.rescue + " 人</strong>（平均第 " + d.avgRescueWeek.toFixed(1) + " 周开始）、" +
+        "<strong>退出 " + d.withdraw + " 人</strong>、<strong>行政漏访 " + d.admin + " 人</strong>。" +
+        "治疗策略下全部补救后数据仍纳入，故「弃用」为 0；假设策略下这部分数据被排除，" +
+        "当前约 <strong>" + Math.round(d.hypothetical.unused * 100) + "%</strong> 的「患者×访视」被弃用；" +
+        "复合变量策略不弃用数据，而是把 " + d.rescue + " 人计为无应答。";
+    }
+
+    slider.addEventListener("input", render);
+    render();
+  }
+
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>教学补充</strong>　第 3 条那个三类分解图，是这一章最值得抄进自己 SAP 的东西。它把第 3 章讲的「使用了／未使用／缺失／本不存在」四类数据里的前三类，直接画成了读者能看懂的量。审阅者看到这张图，就能判断敏感性分析在压力检验什么。</p>
+</blockquote>
+<h3 id="表-4-1-策略决定展示方式">表 4.1：策略决定展示方式</h3>
+<p>这是本章唯一一张把「策略」和「报告」直接连起来的表（印刷页 58）。原书表 4.1 的内容：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>报告时的解读</th>
+  <th>展示示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>治疗策略</td>
+  <td>伴发事件的发生是治疗策略的一部分，因此要提供关于该事件的信息；事件发生的时间也可能重要</td>
+  <td>至少展示发生该事件的患者频率；此外可展示每名患者的事件频率（如泳者图），或考虑至事件发生的时间</td>
+</tr>
+<tr>
+  <td>复合变量</td>
+  <td>伴发事件成为终点的组成部分，因此被视为对结局评估有意义</td>
+  <td>展示至少发生一次伴发事件的患者数（%），作为终点各组成部分拆分的一部分</td>
+</tr>
+<tr>
+  <td>假设</td>
+  <td>希望评估「仿佛伴发事件没有发生」的治疗效应；所用方法往往导致事件后的观察数据被排除，因此报告中有必要说明受事件影响而被排除的数据程度</td>
+  <td>用图示展示受伴发事件影响的数据比例及事件发生时间</td>
+</tr>
+<tr>
+  <td>治疗期间</td>
+  <td>关注的是伴发事件之前的反应，事件界定了评估结局的时间段终点；因此报告事件的发生时间与终点所基于的时间段可能很重要</td>
+  <td>用图示展示每名患者直至伴发事件的终点评估时段（如泳者图）；按治疗组汇总评估时段（如暴露时间）</td>
+</tr>
+<tr>
+  <td>主要层</td>
+  <td>伴发事件的发生（或不发生）定义了目标人群</td>
+  <td>若采用活性导入设计，CONSORT 式流程图可能有帮助；否则按治疗组展示各层患者频率可能就够</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表的用法不是背，而是<strong>在写 SAP 时就对着它问：我这个策略，读者需要看到什么才能相信结果？</strong></p>
+<ul>
+<li>治疗策略：读者需要知道有多少人停药、什么时候停——因为这些人被算进去了。</li>
+<li>复合变量：读者需要知道有多少人因为伴发事件被记为无应答——因为这是变量定义的一部分。</li>
+<li>假设：读者需要知道有多少数据因为事件被排除——因为这是假定的代价。</li>
+<li>治疗期间：读者需要知道每个人被评估了多久——因为这是变量的定义域。</li>
+<li>主要层：读者需要知道各层有多少人——因为层就是人群。</li>
+</ul>
+<h3 id="4-3-3-估计目标对分析数据集的影响-adam">4.3.3 估计目标对分析数据集的影响（ADaM）</h3>
+<p>原书说（印刷页 57）：估计目标的引入，把关注点转向<strong>审慎地推导构成每个估计目标分析基础的那组数据</strong>。现在需要针对每个估计目标，确定「受试者」与「所收集数据」的哪种组合会进入 ADaM 数据集。</p>
+<p>原书给了几种实现方式：</p>
+<ul>
+<li>为伴发事件<strong>新建一个 ADaM 数据集</strong>，与分析人群标识结合使用，确定每名患者哪些数据构成估计基础（PhUSE 当前提议、CDISC 白皮书草案；另见第 6 章 6.6 节）；</li>
+<li>为每个估计目标在 ADaM 中<strong>定义一个单独的分析集</strong>，规定用于估计的受试者与数据；</li>
+<li>或两者结合。</li>
+</ul>
+<p>原书强调：<strong>必须有完整的文档随附这些数据集</strong>，使用户能理解其结构与内容，并能确定构成每个估计目标分析基础的那组数据。</p>
+<blockquote>
+<p><strong>作者立场</strong>　「数据集文档是交付物的一部分」这句话听起来像文书要求，实际是审评可行性的前提。审阅者拿到的是一堆数据集；如果没有文档说明「这个数据集对应哪个估计目标、为什么这些行被排除」，他无法复现你的分析，也就无法判断你的结论。</p>
+</blockquote>
+<hr />
+<h2 id="4-4-估计目标对结果报告透明度的影响">4.4 估计目标对结果报告透明度的影响</h2>
+<p>原书在进入 CSR 之前，先用<strong>表 4.2</strong>（印刷页 59）摆出一张「谁、在什么时候、看哪份文件」的图景：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>时点</th>
+  <th>文件</th>
+  <th>给谁看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>试验期间</td>
+  <td>期中分析、DMC 安全性审阅</td>
+  <td>DMC、内部决策者</td>
+</tr>
+<tr>
+  <td>试验读出</td>
+  <td>顶线结果、CSR、新闻稿、发表、临床试验登记库、研究者手册（IB）</td>
+  <td>申办方、研究者、外部临床专家、临床试验人员、投资人</td>
+</tr>
+<tr>
+  <td>注册申报</td>
+  <td>SCS、SCE、临床综述、简报材料</td>
+  <td>药监机构、顾问委员会、患者倡导组织</td>
+</tr>
+<tr>
+  <td>最终产品</td>
+  <td>处方信息、患者信息传单、通俗摘要</td>
+  <td>处方医生、患者</td>
+</tr>
+<tr>
+  <td>定价</td>
+  <td>HTA 申报资料</td>
+  <td>HTA 机构</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表的用处是给「一致性」一个具体含义：同一个估计目标要在五种时点、五类读者面前被反复描述，而每类读者的技术背景不同。原书由此提出本章的核心要求——<strong>在所有与临床试验相关的文件中一致地描述、清晰地记录治疗效应，并让这些不同的干系人都能理解</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>　这张表也解释了后面 4.4.2、4.4.3 两节的安排：CSR 是「试验读出」这一格里的主文件，写好了，往右可以延伸到注册申报（SCE／SCS／临床综述），往更右可以延伸到说明书与 HTA。反过来，如果 CSR 里估计目标和结果的对应关系没写清，后面每一格都会继承这个模糊。</p>
+</blockquote>
+<h3 id="4-4-1-在-csr-中报告结果">4.4.1 在 CSR 中报告结果</h3>
+<p>ICH 的要求与培训材料的补充。</p>
+<p>原书引 ICH E9(R1) A.6 节（印刷页 60）：应在临床试验报告中<strong>系统报告</strong>主要分析、敏感性分析和补充分析的结果，并指明每项分析是<strong>预先设定的</strong>、<strong>试验仍保持盲态时引入的</strong>，还是<strong>事后进行的</strong>；还应报告各治疗组中每类伴发事件的发生次数与时间的汇总。</p>
+<p>ICH E9(R1) 培训材料第 3 模块进一步指出：应<strong>参照估计目标</strong>系统呈现和讨论这三类分析的结果；并应<strong>基于敏感性分析的结果</strong>讨论统计推断的稳健性。</p>
+<blockquote>
+<p><strong>教学补充</strong>　「指明是预先设定、盲态下引入还是事后进行」这一条，是很多人会漏掉的。它把「结果是怎么来的」也变成了报告内容的一部分。一个事后分析本身不违规，但不说明它是事后做的，就等于让读者误以为它是预先设定的。</p>
+</blockquote>
+<h4 id="4-4-1-1-报告伴发事件的频率与时间">4.4.1.1 报告伴发事件的频率与时间</h4>
+<p>原书说（印刷页 60）：试验读出后，按治疗组了解伴发事件的频率（及潜在的时间）很重要，这应当是研究报告中<strong>前置纳入</strong>的关键输出。</p>
+<p>理由有三层：</p>
+<ol>
+<li>让审阅者判断哪些事件高频、哪些低频；</li>
+<li>从而理解不同策略的估计目标所对应结果之间的<strong>差异（或相似）</strong>；</li>
+<li>当定义了补充估计目标时，帮助团队与医学写作人员把重点放在「各治疗效应相对于该估计目标所针对的临床问题」上。</li>
+</ol>
+<h4 id="4-4-1-2-让估计目标-分析方法与结果对得上">4.4.1.2 让估计目标、分析方法与结果对得上</h4>
+<p>原书建议（印刷页 61）：在 CSR 的分析方法部分，清晰呈现<strong>估计目标、分析集与统计分析方法</strong>三者之间的关联，最好用<strong>表格化布局</strong>。</p>
+<p>关键的一条操作建议是：<strong>把「伴发事件策略影响的假定」（以及是否会忽略／排除观察数据）与「真正缺失数据情形下的假定」分开写。</strong> 这类描述要有足够细节，让统计师能理解方法。</p>
+<p>原书随后说，主要分析结果与敏感性分析结果可以用类似方式呈现；但在这种呈现中，<strong>敏感性分析的描述要让临床审阅者看懂「与主要分析相比变了什么」</strong>。原书用表 4.3 和表 4.4 演示（见下）。</p>
+<p>原书还提醒：<strong>已收集但被弃用、未纳入统计分析的数据点要记录</strong>；如果这些信息不适合放正文，可以考虑放统计附录。</p>
+<p><strong>表 4.3 与表 4.4：把假定摊开写。</strong> 这两张表是这一章最值得模仿的格式。</p>
+<p><strong>表 4.3</strong>（印刷页 62）把「假设情境的假定」与「缺失数据的假定」拆成两栏，再按分析（主要／敏感性 1／敏感性 2）逐行展开：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>分析</th>
+  <th>假设情境（补救用药）</th>
+  <th>缺失数据处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>主要</td>
+  <td>对试验组用复制参照；对安慰剂组用 MAR</td>
+  <td>因治疗中止后的缺失：对试验组在 MNAR 假定下用复制参照；对安慰剂组用 MAR；因行政原因的缺失：两组都用 MAR</td>
+</tr>
+<tr>
+  <td>敏感性 1</td>
+  <td>与主要相同</td>
+  <td>对试验组在 MNAR 假定下用<strong>跃至参照</strong>；对安慰剂组用 MAR</td>
+</tr>
+<tr>
+  <td>敏感性 2</td>
+  <td>与主要相同</td>
+  <td>对试验组在 MNAR 假定下用<strong>复制参照</strong>；对安慰剂组用 MAR</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表 4.4</strong>（印刷页 63–64）则把同样的结构用在<strong>结果</strong>上：每行一个分析，列出「补救用药后的假定」「缺失数据的假定」「均值差」「95% CI」「p 值」，数值位置用 xx.x 占位。</p>
+<blockquote>
+<p><strong>教学补充</strong>　表 4.3 和表 4.4 的设计逻辑值得单独说：它们让<strong>每一行只改一件事</strong>这个要求变得可见。敏感性 1 只改缺失假定（复制参照 → 跃至参照），敏感性 2 只改缺失假定（改成对所有缺失都用复制参照）；「假设情境」那一栏始终写「与主要相同」。读者一眼就能看出每个敏感性分析在压力检验什么。这与第 3 章「一次只压力检验一项假定」的要求是同一件事的表格化。</p>
+</blockquote>
+<h4 id="4-4-1-3-标签约定-同一终点-多个估计目标">4.4.1.3 标签约定：「同一终点、多个估计目标」</h4>
+<p>这一小节（4.4.1.3，印刷页 61、65）讲的是本章最有前瞻性的一个概念。</p>
+<p>原书指出：报告试验结果时，<strong>可能不止一个估计目标使用同一终点</strong>。过去试验结果常按终点报告，所有与主要终点相关的额外分析可能都被标为「敏感性分析」；但其中许多分析<strong>很可能针对的是另一个估计目标</strong>。</p>
+<p>原书举的引例是 PIONEER 1 试验（Aroda et al., 2019a）：它描述了两组结果，针对两个不同的估计目标，却使用同一终点。</p>
+<p>于是需要一种<strong>能在输出里识别出估计目标</strong>的传达方式。原书给了三种可选方案：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方案</th>
+  <th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>一</td>
+  <td>在表题或图题中<strong>完整写出</strong>估计目标</td>
+</tr>
+<tr>
+  <td>二</td>
+  <td>编制<strong>估计目标目录</strong>，对每个估计目标编号</td>
+</tr>
+<tr>
+  <td>三</td>
+  <td>开发一组<strong>有临床含义和定义的标签</strong>，用简写方式（如表题、图题）区分</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书说，这类方法能体现估计目标框架的精髓，向审阅者说明输出中如何处理伴发事件；PIONEER 1、AWARD-1（Frias et al., 2021）与每周一次 semaglutide 的肥胖试验（Wilding et al., 2021）都用了这种做法。</p>
+<p>但原书紧接着给了一个<strong>警告</strong>（印刷页 65）：</p>
+<blockquote>
+<p>撰写本章时，尚无标准的标签约定可供使用，且需要保持谨慎，因为<strong>不同作者拟定的读音相近的标签可能含义并不相同</strong>。</p>
+</blockquote>
+<p>所以标签约定必须<strong>清晰记录、随结果一并说明</strong>。</p>
+<p>原书用<strong>图 4.1</strong>（印刷页 64，标题「Structure of estimands and analyses」）把这一节的结构画了出来：</p>
+<ul>
+<li>左侧方框是<strong>主要估计目标</strong>：人群（仅以饮食和运动控制的成人 2 型糖尿病）、终点（HbA1c 自基线至第 24 周的变化）、治疗条件（X 药或安慰剂，不论是否中止治疗，<strong>且假定没有补救用药可用</strong>）；</li>
+<li>右侧方框是<strong>补充估计目标</strong>：前两项相同，治疗条件改为「X 药或安慰剂，不论是否中止治疗，<strong>并允许补救用药摄入</strong>」；</li>
+<li>两个方框各自向下连出三行：<strong>主要分析、敏感性分析 1、敏感性分析 2</strong>。</li>
+</ul>
+<p>这张图要说明的就是本节那句话：<strong>两个估计目标共用同一终点，但各自拥有一整套敏感性分析。</strong> 三个敏感性分析不是「三倍稳健性」，而是两个不同问题的各自稳健性检验。</p>
+<blockquote>
+<p><strong>教学补充</strong>　对照第 2 讲的判据看这张图会更清楚。左右两个框只差「补救用药」一项，所以它们是<strong>两个估计目标</strong>，不是「主要分析与敏感性分析」的关系；而每个框下面的三个分析，才是同一个估计目标内的主要／敏感性关系。原书把两套分析并列画出，等于在图上把「换估计目标」与「换假定」这两件事分开了。这正是这一节想纠正的旧习惯。</p>
+</blockquote>
+<blockquote>
+<p><strong>教学补充</strong>　这一节其实在纠正一个常见的旧习惯：把「所有额外分析」都叫「敏感性分析」。按第 2 章的判据，敏感性分析是<strong>同一个估计目标、只改假定</strong>；而很多被这样标注的分析，改的其实是估计目标（例如把伴发事件从假设策略换成复合策略）。把后者叫敏感性分析，会让读者以为「结论稳不稳」，而实际上回答的是「换一个问题，答案是什么」。</p>
+</blockquote>
+<hr />
+<h3 id="4-4-2-对申报资料的影响">4.4.2 对申报资料的影响</h3>
+<p><strong>申报资料（submission dossier）。</strong></p>
+<p>原书说（印刷页 65）：如果 CSR 按 4.4.1 节的建议做了，那么同样的沟通方式可以自然延续到<strong>临床有效性概要（SCE）</strong>、<strong>临床安全性概要（SCS）<strong>与</strong>临床综述（CO）</strong>；尤其是，针对不同估计目标理念的标签可以贯穿这些文件使用。</p>
+<p>原书还提出一个不太常见的想法：<strong>为安全性也设定估计目标</strong>。理由是，在某些情形下，设定估计目标有助于澄清对关键安全性风险的评估，并据此界定疗效获益（详见第 21 章 21.3 节）。</p>
+<p>原书给的糖尿病例子很具体：团队可能想刻画「<strong>仅由 X 药本身、不含补救用药摄入所带来的任何安全性影响</strong>」的安全性风险（即纯粹把新疗法与安慰剂对比）；或者反过来，想刻画「新疗法联合补救用药情形下」的安全性风险。两种都可能是关心的，设定安全性估计目标能让获益–风险权衡更清晰。</p>
+<h4 id="4-4-2-1-对处方信息的影响">4.4.2.1 对处方信息的影响</h4>
+<p>原书的最终目标说得很清楚（印刷页 66）：<strong>澄清新产品质量化的获益与风险的临床含义，并确保在处方信息中清晰描述。</strong></p>
+<p>如果估计目标让整个申报资料的结果沟通更清晰、且使用了面向一般读者都能理解的语言，那么结果向药品说明书的传递就会更顺畅。说明书专业人员可以帮忙找到<strong>反映估计目标本质要素的非技术用语</strong>，而不必使用估计目标术语。</p>
+<p>原书举了当时少见的公开例子：<strong>Rybelsus</strong>（口服 semaglutide 的商品名，即 PIONEER 1 试验中的药）针对 2 型糖尿病的说明书。该例中对试验期间的补救用药使用采用了<strong>治疗策略</strong>；关键结果表的<strong>脚注</strong>说明了试验期间接受补救用药的受试者比例，以澄清一个事实——<strong>安慰剂组需要补救用药的人远多于活性治疗组</strong>。</p>
+<p>原书还提到，EMA 已发布关于产品特性概要（SmPC）评估的指南草案，其中提及估计目标的影响（EMA, 2023b）。</p>
+<blockquote>
+<p><strong>教学补充</strong>　Rybelsus 这个例子的精妙之处在于：它没有在说明书里写「治疗策略」四个字，而是用一个脚注把「安慰剂组更多人用了补救药」这个事实摆出来。读者自己就能明白，这个疗效数字是在「允许补救用药」的条件下得到的。<strong>这就是「用非技术语言反映估计目标本质」的具体样子。</strong></p>
+</blockquote>
+<h3 id="4-4-3-对发表及下游传播的影响">4.4.3 对发表及下游传播的影响</h3>
+<p>原书说（印刷页 66）：已有少量发表例子明确提及所对应的估计目标（Aroda et al., 2019a；Frias et al., 2021；Wilding et al., 2021）。PIONEER 1 的例子中，用于区分不同估计目标结果的标签约定被<strong>一贯沿用到全部后续稿件</strong>，从而让跨发表的比较更清晰。</p>
+<hr />
+<h2 id="4-5-结束语">4.5 结束语</h2>
+<p>原书的收尾（印刷页 66）：</p>
+<blockquote>
+<p>ICH E9(R1) 的实施有助于提高试验全过程（从设计到结果报告）面向不同干系人的透明度。<strong>只有具备良好的记录规范，为把估计目标框架纳入各项文件所付出的努力才能真正带来收益。</strong></p>
+</blockquote>
+<p>本章的重点是三块：方案与 SAP 中估计目标记录的新要求、对分析数据集的影响、以及在 CSR／申报资料／发表文献中报告结果的新期望。原书最后说，这些实践仍在演进，预计很快会出现更多示例。</p>
+<hr />
+<h2 id="案例-一份糖尿病方案的记录骨架">案例　一份糖尿病方案的记录骨架</h2>
+<p>这个案例是<strong>教学整理</strong>：把原书 4.2 的通用示例与 4.3–4.5 各节的记录要求，拼成一份「如果我来写，会写成什么样」的骨架。所有内容均来自原书，未添加数值；表中 xx.x 是原书表 4.4 的占位符。</p>
+<p><strong>一、方案 4.3 节：目标、终点与估计目标</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>试验目标</td>
+  <td>评估 X 药对比安慰剂在仅以饮食和运动控制的成人 2 型糖尿病患者中改善血糖控制的优效性</td>
+</tr>
+<tr>
+  <td>临床问题</td>
+  <td>对于仅以饮食和运动控制的成人 2 型糖尿病患者，处方 X 药对血糖控制预期有何影响（以 HbA1c 自基线至第 24 周的变化衡量），假定没有其他附加／补救用药、且不论是否中止治疗？</td>
+</tr>
+<tr>
+  <td>估计目标（a）人群</td>
+  <td>仅以饮食和运动控制的成人 2 型糖尿病患者</td>
+</tr>
+<tr>
+  <td>（b）变量</td>
+  <td>HbA1c 自基线至第 24 周的变化值</td>
+</tr>
+<tr>
+  <td>（c）治疗</td>
+  <td>X 药与安慰剂，不论是否中止治疗，并假定没有其他补救用药可用</td>
+</tr>
+<tr>
+  <td>（d）伴发事件及策略</td>
+  <td>开始补救用药 → 假设策略；因任何原因中止治疗 → 治疗策略</td>
+</tr>
+<tr>
+  <td>（e）汇总</td>
+  <td>均值之差</td>
+</tr>
+<tr>
+  <td>理由</td>
+  <td>与 EMA 糖尿病指南一致；能回答临床问题</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>二、方案第 9 节：主要分析</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>记录项</th>
+  <th>写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>纳入分析的数据</td>
+  <td>基线至开始补救用药（如适用）或至第 24 周访视的 HbA1c；补救用药后的值剔除</td>
+</tr>
+<tr>
+  <td>假设情境的实现</td>
+  <td>多重填补 + 复制参照（X 药组）、MAR（安慰剂组）</td>
+</tr>
+<tr>
+  <td>主要分析方法</td>
+  <td>MMRM（每个填补数据集）；治疗、访视、治疗×访视、访视×基线为固定效应；基线 HbA1c 为协变量；非结构化协方差；第 24 周校正均值差 + 95% CI；Rubin 规则合并</td>
+</tr>
+<tr>
+  <td>缺失数据处理</td>
+  <td>中止后因退出产生的缺失：复制参照（X 药组）；MMRM 在 MAR 下隐式处理其余缺失</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>① 中止后缺失用跃至参照；② 所有缺失（不论原因）用复制参照</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三、SAP 的四个前瞻性安排</strong></p>
+<ol>
+<li>按治疗组展示伴发事件的数量与时间；</li>
+<li>每个估计目标的主要／敏感性分析描述清楚（作了什么假定、检验了什么假定）；</li>
+<li>规划「纳入／剔除／缺失」三类数据的展示；</li>
+<li>在 shell 表图中标识每个表图对应哪个估计目标。</li>
+</ol>
+<p><strong>四、CSR 的报告结构</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>前置输出</td>
+  <td>按治疗组的伴发事件频率与时间</td>
+</tr>
+<tr>
+  <td>方法部分</td>
+  <td>估计目标—分析集—分析方法对照表；假设情境假定与缺失假定分栏</td>
+</tr>
+<tr>
+  <td>结果部分</td>
+  <td>主要分析 + 敏感性分析，逐行标注「与主要相比改了什么」；数值列 xx.x / (xx.x, xx.x) / x.xxxxx</td>
+</tr>
+<tr>
+  <td>补充材料</td>
+  <td>已收集但被弃用的数据点（可放统计附录）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读这张骨架时注意三件事</strong>：</p>
+<ol>
+<li><strong>方案与 SAP 的分工不是「粗略 vs 详细」</strong>，而是「要素 vs 方法」。方案写清五要素与主要方法，SAP 写全所有估计目标的全部细节。</li>
+<li><strong>敏感性分析在方案里就要有</strong>，不能等到 SAP 甚至 CSR 才补。</li>
+<li><strong>报告的结构在写 SAP 时就已经决定了</strong>。第 4 条 SAP 考虑（在 shell 里标估计目标）看起来是排版问题，实际上决定了 CSR 能不能让读者对上号。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 4.1　两种写法</div>
+<p>叙述式与结构化两种估计目标描述，各自的优点和失效场景是什么？如果一个试验有三项伴发事件、其中两项用不同策略，你会选哪种？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>叙述式</strong>：优点是一两句话读完，非统计人士容易接受；缺点是伴发事件增多时，句子会变成一长串从句，写起来难、读起来更难。原书明确说这种形式「在需要描述的伴发事件增多时，撰写和阅读都会越来越困难」。</p>
+<p><strong>结构化</strong>：优点是五要素分条、策略一目了然、便于逐项核对；缺点是占篇幅，且不熟悉框架的人可能读不出要素之间的逻辑。</p>
+<p><strong>三项伴发事件、两种策略</strong>：选结构化（或至少以结构化为主）。因为叙述式要把「A 用治疗策略、B 用假设策略、C 用复合策略」塞进一句话，读者很难确认自己有没有读漏。原书推荐的做法是「结构化为主、叙述式为辅」——先给临床问题，再列五要素，最后写理由。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.2　为什么「只界定人群」不够</div>
+<p>两个试验的方案都写「分析集为所有随机化患者」，但一个用治疗策略处理停药、另一个用假设策略。它们的分析集句子一样，实际分析的数据一样吗？这说明估计目标对分析集提出了什么新要求？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>不一样。</strong>治疗策略下，停药之后的观测仍进入分析；假设策略下，停药之后的观测不进入分析（或需要按假设情境填补）。两条方案的「分析集」句子完全相同，实际用于估计的数据点却不同。</p>
+<p><strong>新要求</strong>：按 ICH（2021），仅界定参与人群已不够，还必须指明<strong>与伴发事件相关、拟在分析中使用的数据点</strong>。原书给了三种实现途径：① 传统人群界定 + 在估计量描述里写明数据点；② 直接定义与估计目标对应的分析数据集（参与者 × 数据点两个维度）；③ 参与者层面与数据点层面分别定义再合并。</p>
+<p>换句话说，「分析集」这个词现在要回答两个问题：<strong>用谁</strong>，以及<strong>用他们的哪些数据点</strong>。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.3　方案里必须写死的四项</div>
+<p>原书列出方案中与主要分析有关的四项记录内容。请复述这四项，并说明为什么「假设策略用什么方法实现」属于第二项而不是第一项。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>四项</strong>：① 纳入分析的数据选择（策略对数据选择或排除的影响）；② 主要分析方法学，包括统计模型的假定；如适用，实现假设情境的方法（如多重填补）；③ 缺失数据的处理方式，包括方法固有的假定；④ 一项或多项敏感性分析。</p>
+<p><strong>为什么归第二项</strong>：第一项回答的是「哪些数据点进、哪些不进」，是一个<strong>选择</strong>问题；第二项回答的是「进来的数据怎么变成估计值」，是一个<strong>方法</strong>问题。多重填补不是在选数据，而是在给定选择之后，用模型把「假设情境下本会发生什么」补出来。所以它属于方法学，而且原书特意在第二项里单独点了它一句。</p>
+<p>这个区分在写方案时很实用：如果只写「补救用药后的数据剔除」，读者知道哪些数据不用，但不知道剩下的数据怎么估；如果只写「用多重填补」，读者不知道填补的是哪些数据、为什么。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.4　表 4.1 的用法</div>
+<p>一个估计目标对「开始补救用药」用假设策略。按表 4.1，CSR 里应该展示什么？为什么不是简单地报告「有多少人用了补救药」就够？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>应展示</strong>：用图示展示<strong>受伴发事件影响的数据比例</strong>及<strong>事件发生的时间</strong>。</p>
+<p><strong>为什么不够</strong>：假设策略下，事件之后的数据被排除，所以读者真正需要判断的是「这个排除影响了多少数据、影响得早还是晚」。只报「30% 的人用了补救药」回答不了这个问题——如果这 30% 都是在第 23 周才开始用药，对第 24 周终点的实际影响很小；如果都在第 4 周开始，影响就很大。时间维度是表 4.1 特意标出的。</p>
+<p>对照其他策略看会更清楚：治疗策略下，事件是治疗的一部分，所以要报事件频率与时间；复合变量下，事件变成结局的一部分，所以要报「多少人因此被记为无应答」；治疗期间下，事件界定了评估时段的终点，所以要报每人的评估时长。<strong>每种策略改变的是「读者需要看到什么才能相信结果」，表 4.1 就是把这件事列成清单。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.5　表 4.3 的结构</div>
+<p>表 4.3 把「假设情境的假定」与「缺失数据的假定」分成两栏。这个拆分对应第 3 章的哪个区分？如果合成一栏会丢失什么信息？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>对应</strong>：第 3 章 3.8 节把数据分成「未使用」与「缺失」两类——前者是伴发事件之后、策略决定不用的数据；后者是本应有用但没收集到的数据。表 4.3 的两栏正是这两类数据各自的假定。</p>
+<p><strong>合成一栏会丢失</strong>：读者无法判断某个敏感性分析压力检验的是哪一类假定。例如表 4.3 里敏感性 1 只改「缺失数据」栏（复制参照 → 跃至参照），「假设情境」栏写「与主要相同」；敏感性 2 也只改缺失栏（改成对所有缺失都用复制参照）。如果合成一栏，就看不出「假设情境的假定始终没动」，也就无法确认这些敏感性分析确实做到了「一次只改一项」。</p>
+<p>这正是第 3 章「敏感性分析一次只压力检验一项假定」在报告层面的落地：<strong>表格结构本身就在证明这件事。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.6　同一终点、两个估计目标</div>
+<p>某试验把「第 24 周 HbA1c 变化」这个终点做了两份分析：一份对补救用药用假设策略，一份用治疗策略。旧写法把后者标为「敏感性分析」。按本章的观点，这个标注有什么问题？应该怎么改？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>问题</strong>：敏感性分析的定义是「针对<strong>同一个</strong>估计目标，考察主要估计量的推断对假定偏离的稳健性」。而把补救用药从假设策略换成治疗策略，改变的是<strong>估计目标本身</strong>（伴发事件的策略是五要素之一），不是假定。所以后者不是敏感性分析，而是<strong>另一个估计目标</strong>（很可能是补充估计目标）。</p>
+<p><strong>改法</strong>：按原书 4.4.1.3 的三种方案之一区分两者——① 在表题里完整写出估计目标；② 给估计目标编号并建目录；③ 用有临床含义的简写标签。无论选哪种，标签约定都要清晰记录、随结果说明。</p>
+<p>这个错误的实际后果是：读者看到「敏感性分析」四个字，会以为「结论稳不稳」；但实际上两份分析回答的是两个不同的问题。原书说这类分析「很可能针对的是另一个替代性的估计目标」，正是这个意思。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.7　SAP 的四个前瞻性考虑</div>
+<p>为什么「规划按治疗组展示伴发事件的数量与时间」要在 SAP 阶段就定，而不是等 CSR 写的时候再说？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>因为这类展示依赖<strong>分析数据集里有没有相应的变量</strong>。要按治疗组汇总伴发事件的数量与时间，ADaM 里就必须有事件类型、事件日期（以及每名患者可能多次事件的计数）。如果 SAP 阶段没规划，到 CSR 时才发现数据集里只有「是否发生」的 0/1 标志、没有日期，就补不出来了。</p>
+<p>同样的逻辑适用于另外三条：② 主要／敏感性分析的假定描述要在 SAP 里写清，否则 CSR 只能事后补；③ 「纳入／剔除／缺失」三类数据的展示需要数据集支持；④ shell 表图里标估计目标，需要估计目标编号或标签体系先定下来。</p>
+<p>原书把这四条放在 SAP 一节，用的话是「撰写 SAP 时，应前瞻性地考虑确保 CSR 清晰所需的内容」。<strong>SAP 不是 CSR 的草稿，而是 CSR 能否写清楚的前提。</strong></p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.8　标签约定的风险</div>
+<p>原书警告「不同作者拟定的读音相近的标签可能含义并不相同」。请构造一个具体例子说明这个风险，并给出防范办法。</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>例子</strong>：A 公司的标签「on-treatment」指「治疗期间策略」（只用到伴发事件之前的数据）；B 公司的标签「on treatment」实际指「治疗策略」（停药后的数据也算）。两个标签读音几乎一样，含义却是两种不同的策略。如果读者跨试验比较，会把两个不同的问题当成同一个。</p>
+<p>另一个常见混淆：把「复合」（composite）与「应答者分析」（responder analysis）混用——前者是策略名，后者是变量类型，两者可以同时出现，也可以分开出现。</p>
+<p><strong>防范办法</strong>：① 标签必须在文件里<strong>明确定义</strong>，并随结果一并说明（原书原话）；② 同一研发项目内使用<strong>一致的标签</strong>；③ 跨试验比较时，先核对标签定义，不要只看字面；④ 在没有标准约定时，宁可多写一句定义，也不要假设读者会按你的意思理解。</p>
+<p>原书说「撰写本章时，尚无标准的标签约定可供使用」，所以这个风险目前是真实存在的，不是理论担忧。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.9　Rybelsus 的脚注</div>
+<p>Rybelsus 说明书用脚注说明「安慰剂组需要补救用药的人远多于活性治疗组」，而没有写「本分析采用治疗策略」。这个做法好在哪里？它有没有代价？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>好在哪里</strong>：它用读者能懂的事实（两组补救用药比例不同）传达了估计目标的本质——这个疗效数字是在「允许补救用药」的条件下得到的，而且两组使用补救药的程度不同。读者不需要知道「治疗策略」这个词，也能理解数字的含义。这正是原书说的「用非技术语言反映估计目标的本质要素」。</p>
+<p><strong>代价</strong>：脚注能承载的信息有限。它说明了「两组补救用药比例不同」，但没有明说「补救用药之后的数据仍被纳入分析」。一个较真的读者可能仍不清楚这个数字到底对应哪种处理。此外，脚注容易被忽略——它不在正文里。</p>
+<p>所以这个做法适合说明书这种面向处方者的文件；在 CSR 和 SAP 里，仍然需要精确术语与完整定义。原书对两类文件的期待本来就不同：说明书求「一般读者能懂」，方案与 SAP 求「无歧义」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.10　安全性估计目标</div>
+<p>原书提出可以为安全性设定估计目标，并给了糖尿病试验的例子：刻画「仅由 X 药本身、不含补救用药影响」的安全性风险。这个估计目标与疗效估计目标是什么关系？为什么它有用？</p>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>关系</strong>：它和疗效估计目标是<strong>两个不同的估计目标</strong>，针对不同的问题。疗效估计目标问的是「在允许／不允许补救用药的条件下，X 药对血糖的效应」；安全性估计目标问的是「X 药本身（不含补救用药）带来什么安全性风险」。两者可以共享人群与治疗要素，但变量与伴发事件的处理不同。</p>
+<p><strong>为什么有用</strong>：如果不区分，安全性数据会把「X 药本身的副作用」与「补救用药的副作用」混在一起。假设补救用药本身有已知风险（例如低血糖），那么把两组的安全性事件合并看，可能高估或低估 X 药的风险。设定安全性估计目标，能让获益–风险权衡更清晰——原书说这「使新产品相对获益与风险的权衡更加清晰」。</p>
+<p>反过来也成立：团队也可能想刻画「X 药联合补救用药」的安全性风险，因为那才是真实世界的用法。两种都可以是合理的估计目标，关键是<strong>说清楚是哪一个</strong>。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>通用方案模板</td>
+  <td>common protocol template (CPT)</td>
+  <td>TransCelerate 发布的方案模板</td>
+</tr>
+<tr>
+  <td>临床电子结构化协调方案模板</td>
+  <td>Clinical Electronic Structured Harmonized Protocol</td>
+  <td>ICH M11 的产物</td>
+</tr>
+<tr>
+  <td>叙述式</td>
+  <td>prose</td>
+  <td>用一两句话写出估计目标及五要素</td>
+</tr>
+<tr>
+  <td>结构化形式</td>
+  <td>structured form</td>
+  <td>分条列出五要素</td>
+</tr>
+<tr>
+  <td>分析数据集</td>
+  <td>analysis dataset</td>
+  <td>用于分析的数据集，如 ADaM</td>
+</tr>
+<tr>
+  <td>分析数据模型</td>
+  <td>Analysis Data Model (ADaM)</td>
+  <td>CDISC 的分析数据集标准</td>
+</tr>
+<tr>
+  <td>全分析集</td>
+  <td>full analysis set</td>
+  <td>尽可能接近所有随机化患者的分析集</td>
+</tr>
+<tr>
+  <td>表图框架</td>
+  <td>shell tables/figures</td>
+  <td>预先设计的空表空图，用于规定呈现格式</td>
+</tr>
+<tr>
+  <td>泳者图</td>
+  <td>swimmer plot</td>
+  <td>按患者展示事件与时段的图</td>
+</tr>
+<tr>
+  <td>标签约定</td>
+  <td>labeling conventions</td>
+  <td>用简写标签区分不同估计目标的做法</td>
+</tr>
+<tr>
+  <td>临床研究报告</td>
+  <td>clinical study report (CSR)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>统计分析计划</td>
+  <td>statistical analysis plan (SAP)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>临床有效性概要</td>
+  <td>summary of clinical efficacy (SCE)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>临床安全性概要</td>
+  <td>summary of clinical safety (SCS)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>临床综述</td>
+  <td>clinical overview (CO)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>产品特性概要</td>
+  <td>summary of product characteristics (SmPC)</td>
+  <td>欧盟的说明书格式</td>
+</tr>
+<tr>
+  <td>数据监查委员会</td>
+  <td>data monitoring committee (DMC)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>卫生技术评估</td>
+  <td>health technology assessment (HTA)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>copy reference (CR)</td>
+  <td>一种基于对照的填补方法</td>
+</tr>
+<tr>
+  <td>跃至参照</td>
+  <td>jump to reference (J2R)</td>
+  <td>一种基于对照的填补方法</td>
+</tr>
+<tr>
+  <td>随机缺失</td>
+  <td>missing at random (MAR)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>非随机缺失</td>
+  <td>missing not at random (MNAR)</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>处方信息</td>
+  <td>prescribing information</td>
+  <td>美国语境下的说明书</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>以为记录是「最后补的文档」。</strong> 原书 4.5 节（结束语）说得很清楚：没有好的记录规范，前面的努力无法兑现。记录是流程的一部分，不是收尾工作。</li>
+<li><strong>只写「分析集为所有随机化患者」。</strong> 这只回答了「用谁」，没回答「用哪些数据点」。估计目标要求两者都写。</li>
+<li><strong>在统计分析部分重复五要素。</strong> 如果方案的目标、终点与估计目标部分已经写清，统计部分不必重复，只需补要素没覆盖的细节（数据选择、模型、缺失、敏感性）。</li>
+<li><strong>敏感性分析留到 SAP 或 CSR 才定。</strong> 方案就要预先设定，而且重要次要估计目标也要配敏感性分析。</li>
+<li><strong>把「所有额外分析」都叫敏感性分析。</strong> 改了估计目标（例如换策略）的分析是补充分析或另一个估计目标，不是敏感性分析。</li>
+<li><strong>敏感性分析一次改多项。</strong> 结果不同就无法归因；表 4.3 的结构正是为了让「只改一项」可见。</li>
+<li><strong>不报告伴发事件的频率与时间。</strong> 这是 ICH E9(R1) 的明确要求，也是读者理解不同策略结果差异的前提。</li>
+<li><strong>不说明分析是预先设定、盲态下引入还是事后进行。</strong> 这是 A.6 节的要求，漏掉会让读者误判结果的可信度。</li>
+<li><strong>已收集但被弃用的数据不记录。</strong> 应记录；放不下正文就放统计附录。</li>
+<li><strong>假设情境的假定与缺失数据的假定混在一起写。</strong> 两者对应不同类的数据（未使用 vs 缺失），混写会让读者无法判断敏感性分析在检验什么。</li>
+<li><strong>标签约定不定义就使用。</strong> 原书明确警告：读音相近的标签可能含义不同；目前没有标准约定。</li>
+<li><strong>以为「敏感性分析」这个词可以随便用。</strong> 它在新框架下有严格定义，误用会误导读者对稳健性的判断。</li>
+<li><strong>忽略安全性估计目标。</strong> 疗效与安全性可以是两个估计目标；不区分会让获益–风险权衡变模糊。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出估计目标落在方案哪两个部分，以及 CPT 与 ICH M11 的安排。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 Lynggaard 等关于「估计目标应尽早描述」的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能分别用叙述式和结构化形式写出一条估计目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出推荐的三步结构：临床问题 → 五要素 → 理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么「只界定分析人群」已经不够，并说出三种界定分析集的途径。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述方案中与主要分析有关的四项记录内容。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明敏感性分析的定义，以及为什么方案要预先设定它。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 SAP 阶段四个前瞻性考虑，并解释为什么它们不能等到 CSR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 ADaM 层面需要记录什么，以及为什么数据集文档是交付物的一部分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述表 4.1 中五种策略各自的展示方式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「纳入／剔除／缺失」三类数据分解图的价值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 ICH E9(R1) A.6 节对报告的三项要求（系统报告、标注时点、报告伴发事件）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明表 4.3 为什么要把两类假定分栏。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明表 4.4 如何让「一次只改一项」变得可见。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「同一终点、多个估计目标」为什么会成为常态。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出标签约定的三种方案与主要风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明申报资料中如何延续 CSR 的沟通方式。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能举例说明安全性估计目标的用处。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 Rybelsus 脚注做法的优点与局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出本章结束语的核心句：好的记录规范才能兑现框架的价值。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="05-causal.html">第 5 章　估计目标与因果推断</a> —— 本章讲的是「怎么把估计目标写清楚」；下一章往下挖一层，问「估计目标凭什么是一个因果量」：潜在结局、三个识别假定、随机化为什么能让因果推断变简单，以及五种策略在因果框架里各自长什么样。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="03-implementation.html"><span>上一章</span>3 · 思维流程与协作</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="05-causal.html"><span>下一章</span>5 · 因果推断</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 J. Wei, L. Meng, F. Bretz, F. Chen, J. Wang (eds.)，
+      <em>Estimands in Clinical Trials: A Practical Guide</em>（Springer, 2025）编写。
+      中文讲解、交互图与练习为教学增补，不代表原书或 ICH 官方立场；案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

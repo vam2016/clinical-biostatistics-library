@@ -1,0 +1,1715 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附录 I–II　对数秩检验与成组序贯软件 · 临床试验的统计监测</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/monitoring.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SM</span>
+    <span class="brand-text">临床试验的统计监测<small>Statistical Monitoring of Clinical Trials: A Unified Approach — Proschan · Lan · Wittes (2006)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">附录 · 第 13 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#13-1-两个附录的位置-一条主线-两种语言">13.1 两个附录的位置：一条主线，两种语言</a><a class="toc-l2" href="#13-2-寿命表与-kaplan-meier-先把删失算清楚">13.2 寿命表与 Kaplan–Meier：先把删失算清楚</a><a class="toc-l3" href="#寿命表-固定区间的条件概率">寿命表：固定区间的条件概率</a><a class="toc-l3" href="#kaplan-meier-让数据决定区间">Kaplan–Meier：让数据决定区间</a><a class="toc-l3" href="#删失-2-5-年不是死亡-是-至少-2-5-年">删失：2.5 年不是死亡，是“至少 2.5 年”</a><a class="toc-l2" href="#13-3-风险函数-指数分布与比例风险">13.3 风险函数、指数分布与比例风险</a><a class="toc-l3" href="#从条件概率到风险率">从条件概率到风险率</a><a class="toc-l3" href="#指数分布与无记忆性">指数分布与无记忆性</a><a class="toc-l3" href="#比例风险模型">比例风险模型</a><a class="toc-l3" href="#概率积分变换-把任何连续分布变成均匀分布">概率积分变换：把任何连续分布变成均匀分布</a><a class="toc-l3" href="#次序统计量的期望">次序统计量的期望</a><a class="toc-l2" href="#13-4-线性秩统计量-电子游戏里的得分与付款">13.4 线性秩统计量：电子游戏里的得分与付款</a><a class="toc-l3" href="#游戏规则">游戏规则</a><a class="toc-l3" href="#评分-得分函数-精确得分与近似得分">评分、得分函数、精确得分与近似得分</a><a class="toc-l3" href="#三种-更大-的定义">三种“更大”的定义</a><a class="toc-l3" href="#wilcoxon-与-savage">Wilcoxon 与 Savage</a><a class="toc-l3" href="#表-13-4-得分与付款">表 13.4：得分与付款</a><a class="toc-l2" href="#13-5-支付函数与得分函数-一枚硬币的两面">13.5 支付函数与得分函数：一枚硬币的两面</a><a class="toc-l3" href="#从-未来得分的平均值-到付款">从“未来得分的平均值”到付款</a><a class="toc-l3" href="#savage-付-1-美元-均分">Savage：付 1 美元，均分</a><a class="toc-l3" href="#wilcoxon-给每个幸存者-1-美元">Wilcoxon：给每个幸存者 1 美元</a><a class="toc-l2" href="#13-6-删失-becky-的母亲来电">13.6 删失：Becky 的母亲来电</a><a class="toc-l3" href="#254-是什么意思">254+ 是什么意思</a><a class="toc-l3" href="#表-13-5-删失后的得分">表 13.5：删失后的得分</a><a class="toc-l3" href="#删失时间的影响-gehan-更敏感">删失时间的影响：Gehan 更敏感</a><a class="toc-l2" href="#13-7-u-统计量-gehan-与加权-mantel-haenszel">13.7 U 统计量、Gehan 与加权 Mantel–Haenszel</a><a class="toc-l3" href="#mann-whitney-u">Mann–Whitney U</a><a class="toc-l3" href="#第-i-个死亡时刻的-2-times2-表">第 (i) 个死亡时刻的 (2\times2) 表</a><a class="toc-l3" href="#加权-mantel-haenszel">加权 Mantel–Haenszel</a><a class="toc-l2" href="#13-8-监测生存试验-布朗运动什么时候还能用">13.8 监测生存试验：布朗运动什么时候还能用</a><a class="toc-l3" href="#常用做法">常用做法</a><a class="toc-l3" href="#判据">判据</a><a class="toc-l3" href="#信息分数">信息分数</a><a class="toc-l2" href="#13-9-附录-ii-软件在试验前-中-后各算什么">13.9 附录 II：软件在试验前、中、后各算什么</a><a class="toc-l3" href="#13-9-1-试验前-漂移-效能与样本量">13.9.1 试验前：漂移、效能与样本量</a><a class="toc-l3" href="#13-9-2-试验中-实际信息分数">13.9.2 试验中：实际信息分数</a><a class="toc-l3" href="#13-9-3-上边界与下边界">13.9.3 上边界与下边界</a><a class="toc-l3" href="#13-9-4-试验后-p-值-漂移估计与置信区间">13.9.4 试验后：p 值、漂移估计与置信区间</a><a class="toc-l3" href="#13-9-5-其他功能-截断-双时间尺度-输出">13.9.5 其他功能：截断、双时间尺度、输出</a><a class="toc-l2" href="#13-10-把两个附录接回主线">13.10 把两个附录接回主线</a><a class="toc-l3" href="#一张表总结">一张表总结</a><a class="toc-l3" href="#两个附录的分工">两个附录的分工</a><a class="toc-l3" href="#一页工作流">一页工作流</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">附录</div>
+      <h1>附录 I–II　对数秩检验与成组序贯软件</h1>
+      <p class="subtitle">对数秩与线性秩检验的完整推导；成组序贯软件在试验前、中、后各算什么，输出怎么读</p>
+    </div>
+
+    <div class="meta">
+<p><strong>原书</strong>：附录 I，印刷页 221–238（PDF 234–251），17 页正文加 1 页留白；附录 II，印刷页 239–246（PDF 252–259），8 页。两个附录合计 26 页。</p>
+<p><strong>定位</strong>：附录 I 补生存分析的非参数检验基础——风险函数、Kaplan–Meier、得分函数、支付函数、删失、U 统计量与加权 Mantel–Haenszel；附录 II 是一份成组序贯软件的操作手册——试验前算漂移与样本量，试验中算实际信息分数下的边界，试验后算 p 值、漂移估计与置信区间。两件事看似无关，其实是一条链的两端：<strong>附录 I 说明生存统计量为什么能放进布朗运动框架；附录 II 说明这个框架怎样变成软件里的边界与区间。</strong></p>
+<p><strong>读法</strong>：13.2–13.3 补生存基础；13.4–13.7 是核心，讲清“得分—付款—删失—加权 Mantel–Haenszel”这条线；13.8 回到监测，回答“什么时候还能用布朗运动”；13.9 逐段解释软件输出；13.10 收束。时间有限时，先读 13.6–13.8 与 13.9.4；前者是生存监测的判据，后者是停止后推断的实操。</p>
+</div>
+
+<p>本讲区分三类内容：<strong>作者观点</strong>（生存检验是一族加权 Mantel–Haenszel 统计量；得分与付款是同一枚硬币的两面；Gehan 统计量的权重混入了删失分布，因此不适合用布朗运动监测；logrank 与 Peto–Prentice 可以）、<strong>领域共识</strong>（Kaplan–Meier、风险函数、比例风险模型、Mann–Whitney U、Mantel–Haenszel、Peto–Prentice、Kim 的中位数无偏估计）、<strong>教学补充</strong>（本教程对表 13.1、表 13.4、表 13.5、附录 II 全部数值的 R 复算；交互图 13.1；对原书公式 (13.6) 漏求和号、14.3 与 14.4 边界不一致等问题的记录）。原书公式编号为 (13.1)–(13.7) 与 (14.1)–(14.3)；本讲新增的 (13.8) 起为教学编号，引用时会注明。</p>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>从风险函数定义推出 (\lambda(t)=f(t)/S(t)=-d\log S(t)/dt)，写出累积风险与生存函数的关系。</li>
+<li>解释指数分布的无记忆性，并用概率积分变换把比例风险模型下的两条生存曲线同时变换为指数分布。</li>
+<li>计算寿命表与 Kaplan–Meier 估计，正确处理删失：删失者留在当前风险集，但不贡献死亡。</li>
+<li>解释评分、得分函数、精确得分与近似得分；写出 Wilcoxon 与 Savage 得分，并说明它们各自对什么样的备择更敏感。</li>
+<li>用电子游戏的“付款”语言复算表 13.4：无删失时 Savage 统计量 (0.27)、Wilcoxon 统计量 (0)，并解释为什么两个检验给出不同结论。</li>
+<li>在 Becky 于 254 秒删失时复算表 13.5：Savage（对数秩）统计量 (0.60)、Wilcoxon（Gehan）统计量 (1)；说清删失如何改变得分。</li>
+<li>写出加权 Mantel–Haenszel 统计量 (13.5)、标准化 (13.6) 与四种权重 (13.7)，并解释 Gehan 权重 (N_i) 为什么混入删失分布。</li>
+<li>说明生存试验何时可以用布朗运动监测：权重必须把生存分布与删失分布分开；logrank 与 Peto–Prentice 可以，Gehan 不可以。</li>
+<li>复算附录 II 的关键数字：漂移 (3.4376)、四条边界 (2.4977/2.4071/2.3208/2.2448)、实际信息分数下的边界 (2.6121/2.2746/2.3110)、分阶段 p 值 (.03719)、Kim 估计 (2.6655)、漂移置信区间 ((.2432,4.9763))。</li>
+<li>解释软件输出中的“标称 α”“累积越界概率”“增量 α”“实际查看次数”等术语，并指出 14.3 与 14.4 节边界数字不一致这一原书问题。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>生存分析基础</strong>：生存函数 (S(t)=\Pr(T&gt;t))、删失、风险集、Kaplan–Meier。若没学过，13.2 节从寿命表讲起。</li>
+<li><strong>布朗运动与信息分数</strong>：(B(t)\sim N(\theta t,t))，(Z(t)=B(t)/\sqrt t)，(t=I(\tau)/I(1))。第 2 章。</li>
+<li><strong>成组序贯边界与消耗函数</strong>：Pocock、O’Brien–Fleming、Lan–DeMets；总Ⅰ 类错误、名义水平、累积越界概率。第 4–5 章。</li>
+<li><strong>停止后推断</strong>：分阶段排序、naive 估计的偏倚、终止后置信区间。第 7 章。</li>
+<li><strong>两样本秩检验</strong>：秩、Mann–Whitney U、置换方差。若记不清，13.4 与 13.7 节会给出所用公式。</li>
+<li><strong>R</strong>：会跑 <code>mvtnorm::pmvnorm</code>、<code>uniroot</code>、<code>qnorm</code>、<code>pnorm</code>，能读懂简单的数值积分与递归边界搜索。</li>
+</ul>
+<hr />
+<h2 id="13-1-两个附录的位置-一条主线-两种语言">13.1 两个附录的位置：一条主线，两种语言</h2>
+<p>附录 I 的开头很朴素：先讲寿命表，再讲 Kaplan–Meier，再讲风险函数。读者可能会问：这些是标准生存分析教材的内容，为什么放在一本讲监测的书里？</p>
+<p>因为本书的监测框架要求一个统计量在信息时点上的联合分布是布朗运动。连续、二分类结局的 Z 分数很容易写成“求和—标准化”的形式；生存结局不是。生存数据有删失，删失分布未知，事件时间也不服从正态。附录 I 的任务，是证明<strong>某一类生存统计量</strong>——线性秩统计量，特别是对数秩与 Peto–Prentice——可以写成“每个死亡时刻的贡献之和”，而且这些贡献的权重只依赖生存分布，不依赖删失分布。只有做到这一点，才能把它的累积和当作布朗运动来监测。</p>
+<p>附录 II 则是另一端的语言：打开软件，输入查看次数、信息分数、消耗函数、漂移，读出边界、p 值、置信区间。它不推导，只操作。但操作背后每一步都对应前面章节的公式：漂移对应第 3 章的效能，边界对应第 4–5 章的消耗函数，p 值与区间对应第 7 章的分阶段排序。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>附录</th>
+  <th>节</th>
+  <th>主题</th>
+  <th>与正文的接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>I</td>
+  <td>13.1</td>
+  <td>风险函数、指数分布、比例风险、概率积分变换</td>
+  <td>第 2 章的布朗运动；第 6 章的生存监测</td>
+</tr>
+<tr>
+  <td>I</td>
+  <td>13.2</td>
+  <td>线性秩统计量、评分、得分函数、电子游戏</td>
+  <td>第 6 章的信息分数</td>
+</tr>
+<tr>
+  <td>I</td>
+  <td>13.3</td>
+  <td>支付函数与得分函数的对偶</td>
+  <td>第 2 章的“求和—估计—Z 分数”</td>
+</tr>
+<tr>
+  <td>I</td>
+  <td>13.4</td>
+  <td>删失数据的得分调整；对数秩与 Gehan</td>
+  <td>第 6 章的删失处理</td>
+</tr>
+<tr>
+  <td>I</td>
+  <td>13.5</td>
+  <td>Mann–Whitney U 与 Gehan</td>
+  <td>第 8 章的非参数检验</td>
+</tr>
+<tr>
+  <td>I</td>
+  <td>13.6</td>
+  <td>加权 Mantel–Haenszel、Peto–Prentice</td>
+  <td>第 4–5 章的边界</td>
+</tr>
+<tr>
+  <td>I</td>
+  <td>13.7</td>
+  <td>生存试验的监测；权重与删失的分离</td>
+  <td>第 6 章、第 2 章</td>
+</tr>
+<tr>
+  <td>II</td>
+  <td>14.1–14.2</td>
+  <td>软件；试验前的漂移、效能与样本量</td>
+  <td>第 3 章</td>
+</tr>
+<tr>
+  <td>II</td>
+  <td>14.3</td>
+  <td>试验中的实际信息分数与边界</td>
+  <td>第 4–5 章</td>
+</tr>
+<tr>
+  <td>II</td>
+  <td>14.4</td>
+  <td>试验后的 p 值、漂移估计、置信区间</td>
+  <td>第 7 章</td>
+</tr>
+<tr>
+  <td>II</td>
+  <td>14.5</td>
+  <td>边界截断、双时间尺度、输出</td>
+  <td>第 5 章</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box key">
+<div class="box-title">本讲的主线</div>
+<p>生存试验的监测统计量，必须能写成<strong>“每个事件时刻的贡献之和”</strong>，而且每个贡献的<strong>权重只依赖生存分布，不依赖删失分布</strong>。满足这两条，才能把累积和嵌入布朗运动，用消耗函数建立边界。对数秩的权重是常数 1，Peto–Prentice 的权重是 Kaplan–Meier 估计，二者都满足；Gehan 的权重是风险集人数 \(N_i\)，它估计的是 \(\min(T,C)\) 的生存函数，混入了删失分布，所以不满足。</p>
+</div>
+
+<blockquote>
+<p><strong>作者观点。</strong> 附录 I 不是“生存分析入门”，而是一场筛选：从众多生存检验里挑出能进入本书监测框架的那几个。作者并不说 Gehan 检验“错”，只说它不适合用布朗运动监测；这是适用范围的问题，不是数学对错的问题。</p>
+</blockquote>
+<hr />
+<h2 id="13-2-寿命表与-kaplan-meier-先把删失算清楚">13.2 寿命表与 Kaplan–Meier：先把删失算清楚</h2>
+<h3 id="寿命表-固定区间的条件概率">寿命表：固定区间的条件概率</h3>
+<p>假设 1000 名受试者同时进入试验，研究终点是死亡。把时间按月分成区间，表 13.1 记录每个区间开始时的存活人数 (N)、区间内死亡人数 (d)、条件死亡概率 (q=d/N)、条件存活概率 (p=1-q)，以及累积生存概率 (\hat S)。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>(t)（月）</th>
+  <th>(N)</th>
+  <th>(d)</th>
+  <th>(q=d/N)</th>
+  <th>(p=1-q)</th>
+  <th>(\hat S(t))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>1000</td>
+  <td>50</td>
+  <td>.0500</td>
+  <td>.9500</td>
+  <td>.950</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>950</td>
+  <td>38</td>
+  <td>.0400</td>
+  <td>.9600</td>
+  <td>.912</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>912</td>
+  <td>30</td>
+  <td>.0329</td>
+  <td>.9671</td>
+  <td>.882</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>882</td>
+  <td>…</td>
+  <td>…</td>
+  <td>…</td>
+  <td>…</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一月末：(q_1=50/1000=.05)，(p_1=.95)，(\hat S_1=.95)。第二月末：(q_2=38/950=.04)，(p_2=.96)，(\hat S_2=.95\times.96=.912)。第三月末：(q_3=30/912=.0329)，(p_3=.9671)，(\hat S_3=.912\times.9671=.882)。原书表 13.1 把第三行写成 .0329、.9671、.882；用未舍入值算是 .8820，末位差异是舍入。</p>
+<p>寿命表的逻辑是<strong>条件概率连乘</strong>：活过第一月、再活过第二月、再活过第三月。每个区间只使用该区间开始时还活着的人，因此不需要知道每个人具体何时死亡。</p>
+<h3 id="kaplan-meier-让数据决定区间">Kaplan–Meier：让数据决定区间</h3>
+<p>临床试验很少按固定月份分析；事件发生在什么时刻，区间就切在什么时刻。书中的五人例子：死亡时间（年）为 0.8、1.3、2.5、3.0、3.7。没有删失时，</p>
+<div class="formula">$$
+\begin{aligned}
+\hat S(t)&amp;=1, &amp;&amp; t&lt;0.8,\\
+&amp;=\frac45, &amp;&amp; 0.8\le t&lt;1.3,\\
+&amp;=\frac45\cdot\frac34=\frac35, &amp;&amp; 1.3\le t&lt;2.5.
+\end{aligned}
+$$</div>
+<p>依此类推。一般地，若在事件时刻 (t_i) 有 (d_i) 个死亡，事件前风险集大小为 (n_i)，则</p>
+<div class="formula">$$
+\hat S(t)=\prod_{t_i\le t}\left(1-\frac{d_i}{n_i}\right).
+\tag{13.8}
+$$</div>
+<p>这就是 Kaplan–Meier（乘积限）估计。它是生存函数的非参数极大似然估计（在非信息性删失下），也是附录 I 后面所有秩统计量的基础。</p>
+<h3 id="删失-2-5-年不是死亡-是-至少-2-5-年">删失：2.5 年不是死亡，是“至少 2.5 年”</h3>
+<p>现在把 2.5 这个点改成删失：只知道该患者至少活了 2.5 年，之后失访。估计变为：</p>
+<ul>
+<li>(t=0.8)：风险集 5，死亡 1，(\hat S=4/5)。</li>
+<li>(t=1.3)：风险集 4，死亡 1，(\hat S=(4/5)(3/4)=3/5)。</li>
+<li>(t=2.5)：风险集 3，死亡 0，(\hat S=(3/5)(3/3)=3/5)。删失者仍在风险集里，但不贡献死亡，所以曲线<strong>不下降</strong>。</li>
+<li>(t=3.0)：风险集 2（删失者已离开），死亡 1，(\hat S=(3/5)(1/2)=3/10)。</li>
+<li>(t=3.7)：风险集 1，死亡 1，(\hat S=(3/10)(0/1)=0)。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>时间（年）</th>
+  <th>事件</th>
+  <th>事件前风险集 (n_i)</th>
+  <th>(\hat S(t_i))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.8</td>
+  <td>死亡</td>
+  <td>5</td>
+  <td>.80</td>
+</tr>
+<tr>
+  <td>1.3</td>
+  <td>死亡</td>
+  <td>4</td>
+  <td>.60</td>
+</tr>
+<tr>
+  <td>2.5</td>
+  <td>删失</td>
+  <td>3</td>
+  <td>.60</td>
+</tr>
+<tr>
+  <td>3.0</td>
+  <td>死亡</td>
+  <td>2</td>
+  <td>.30</td>
+</tr>
+<tr>
+  <td>3.7</td>
+  <td>死亡</td>
+  <td>1</td>
+  <td>.00</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box pitfall">
+<div class="box-title">易错点：删失时刻曲线不下降</div>
+<p>Kaplan–Meier 曲线只在<strong>死亡</strong>时刻下降。删失时刻只是把该受试者从后续风险集中移除，当前生存概率不变。把 2.5 年的删失画成一次下降，是最常见的错误之一。</p>
+</div>
+
+<blockquote>
+<p><strong>教学补充。</strong> 若死亡与删失发生在同一时刻，惯例不一：有的把删失放在死亡之前（删失者不进入该时刻风险集），有的放在之后。本书的例子没有并列时间；实际分析必须在方案或 SAP 中预先规定。这个约定会影响 (n_i)，从而影响 (\hat S) 与 logrank 的数值，但不会改变大样本性质。</p>
+</blockquote>
+<hr />
+<h2 id="13-3-风险函数-指数分布与比例风险">13.3 风险函数、指数分布与比例风险</h2>
+<h3 id="从条件概率到风险率">从条件概率到风险率</h3>
+<p>寿命表的 (q) 是离散风险：在区间开始时活着的条件下，区间内死亡的概率。连续化：在 (t) 时刻活着的条件下，下一小段时间 (\Delta t) 内死亡的概率约为 (\lambda(t)\Delta t)。定义</p>
+<div class="formula">$$
+\lambda(t)=\lim_{\Delta t\to0}
+\frac{\Pr(t&lt;T\le t+\Delta t\mid T&gt;t)}{\Delta t}.
+\tag{13.1}
+$$</div>
+<p>把条件概率写成联合概率除以生存概率：</p>
+<div class="formula">\[
+\lambda(t)=\frac{f(t)}{S(t)}
+=\frac{dF(t)/dt}{S(t)}
+=-\frac{dS(t)/dt}{S(t)}
+=-\frac{d\log S(t)}{dt}.
+\]</div>
+<p>最后一个等式是关键：风险函数是生存函数对数的负导数。积分回去，令 (\Gamma(t)=\int_0^t\lambda(u),du) 为<strong>累积风险函数</strong>，则</p>
+<div class="formula">$$
+S(t)=\exp\{-\Gamma(t)\}.
+\tag{13.9}
+$$</div>
+<p>这条关系说明：知道风险函数就知道生存函数，反之亦然（在连续、(S(0)=1) 的条件下）。风险函数不是概率，它可以大于 1；它是“单位时间的失败强度”。</p>
+<h3 id="指数分布与无记忆性">指数分布与无记忆性</h3>
+<p>若 (\lambda(t)=\lambda) 为常数，则 (S(t)=e^{-\lambda t})，(F(t)=1-e^{-\lambda t})，(f(t)=\lambda e^{-\lambda t})，均值 (1/\lambda)。这就是指数分布 (T\sim\mathrm{Exp}(\lambda))。</p>
+<p>指数分布的无记忆性：</p>
+<blockquote>
+<p><strong>Result 13.1</strong>　若 (T\sim\mathrm{Exp}(\lambda))，则在给定 (T&gt;t) 的条件下，剩余寿命 (T-t) 仍服从 (\mathrm{Exp}(\lambda))。</p>
+</blockquote>
+<p>证明只需算条件生存概率：</p>
+<div class="formula">\[
+\Pr(T-t&gt;s\mid T&gt;t)
+=\frac{\Pr(T&gt;t+s)}{\Pr(T&gt;t)}
+=\frac{e^{-\lambda(t+s)}}{e^{-\lambda t}}
+=e^{-\lambda s}.
+\]</div>
+<p>书里说，指数分布在生存分析里的角色，类似于线性假设在物理和数学里的角色：严格成立的情形很少，但它是很好的局部近似，而且很多分布经过单调变换后可以变成指数。</p>
+<h3 id="比例风险模型">比例风险模型</h3>
+<p>比较试验组与对照组时，“降低死亡率”有很多含义。最强的一般假设是 (\lambda_E(t)\le\lambda_C(t)) 对所有 (t)；在这个宽泛的备择下，不存在一致最有效的检验。于是通常假设<strong>风险按固定比例降低</strong>：</p>
+<div class="formula">\[
+\frac{\lambda_E(t)}{\lambda_C(t)}=R \quad \text{对所有 } t\ge0.
+\]</div>
+<p>这就是<strong>比例风险模型</strong>（proportional hazards model, PHM）。治疗有益时 (R&lt;1)，有害时 (R&gt;1)。由 (S(t)=\exp{-\Gamma(t)})，</p>
+<div class="formula">$$
+S_E(t)=\exp\{-R\Gamma_C(t)\}=\{S_C(t)\}^{R}.
+\tag{13.10}
+$$</div>
+<p>若两条生存时间都服从指数分布，PHM 自动成立；反过来，若 PHM 成立，经过一个单调时间变换，两条生存时间都可以变成指数分布。这就是下一段的概率积分变换。</p>
+<h3 id="概率积分变换-把任何连续分布变成均匀分布">概率积分变换：把任何连续分布变成均匀分布</h3>
+<blockquote>
+<p><strong>Result 13.2</strong>　若 (X) 是分布函数为 (G) 的连续随机变量，则 (G(X)\sim U(0,1))。反之，若 (U\sim U(0,1))，则 (G^{-1}(U)\sim X)。</p>
+</blockquote>
+<p>这是概率积分变换（probability integral transform, PIT）。直观上，(G(X)) 是“这个观测在分布中的分位点”；连续分布的分位点在 ((0,1)) 上均匀。</p>
+<p>现在把 PHM 下的两条生存时间都变换。令 (G_\lambda(t)=1-e^{-\lambda t}) 为指数分布函数，其反函数 (G_\lambda^{-1}(w)=-\log(1-w)/\lambda)。对对照组，</p>
+<div class="formula">\[
+G_1^{-1}\{F_C(T_C)\}=-\log\{S_C(T_C)\}\sim\mathrm{Exp}(1).
+\]</div>
+<p>对试验组，利用 (S_E(T_E)={S_C(T_E)}^R)：</p>
+<div class="formula">$$
+\begin{aligned}
+G_1^{-1}\{F_C(T_E)\}
+&amp;=-\log\{S_C(T_E)\}\\
+&amp;=-\log\left[\{S_E(T_E)\}^{1/R}\right]\\
+&amp;=\frac{-\log\{S_E(T_E)\}}{R}\\
+&amp;=G_R^{-1}\{F_E(T_E)\},
+\end{aligned}
+\tag{13.11}
+$$</div>
+<p>而 (F_E(T_E)\sim U(0,1))，所以 (G_R^{-1}{F_E(T_E)}\sim\mathrm{Exp}(R))。换言之，<strong>经过同一个单调变换 (G_1^{-1}{F_C(\cdot)})，对照组变成 (\mathrm{Exp}(1))，试验组变成 (\mathrm{Exp}(R))。</strong></p>
+<p>这个结果为什么重要？因为许多生存统计量只依赖死亡的<strong>次序</strong>，不依赖死亡的实际时间。单调变换保序，所以秩不变；而变换后的指数分布有简单的次序统计量期望，可以推出 Savage 得分。</p>
+<h3 id="次序统计量的期望">次序统计量的期望</h3>
+<blockquote>
+<p><strong>Result 13.3</strong>　设 (U[N,i]) 是 (N) 个独立均匀变量的第 (i) 个次序统计量，(T[N,i]) 是 (N) 个独立 (\mathrm{Exp}(1)) 变量的第 (i) 个次序统计量。则</p>
+</blockquote>
+<div class="formula">\[
+&gt; \mathrm{E}\{U[N,i]\}=\frac{i}{N+1},\qquad
+&gt; \mathrm{E}\{T[N,i]\}=\frac1N+\frac1{N-1}+\cdots+\frac1{N-i+1}.
+&gt; \]</div>
+<p>证明是启发式的：(N) 个均匀次序统计量把单位区间分成 (N+1) 段，每段期望 (1/(N+1))，所以第 (i) 个的期望是 (i/(N+1))。指数情形利用无记忆性：最小值服从 (\mathrm{Exp}(N))，期望 (1/N)；去掉最小值后，剩余 (N-1) 个仍是无记忆的 (\mathrm{Exp}(1))，下一段期望 (1/(N-1))；依此类推。</p>
+<div class="box note">
+<div class="box-title">原书交叉引用错误</div>
+<p>附录 I 在证明 Result 13.3(b) 时写“指数分布的无记忆性（Result 13.2）”，但无记忆性是 <strong>Result 13.1</strong>；Result 13.2 是概率积分变换。这是交叉引用错误，印刷页 228（PDF 241）。</p>
+</div>
+
+<hr />
+<h2 id="13-4-线性秩统计量-电子游戏里的得分与付款">13.4 线性秩统计量：电子游戏里的得分与付款</h2>
+<h3 id="游戏规则">游戏规则</h3>
+<p>五个青少年，两个男生（Gordon、Bill）和三个女生（Pam、Becky、Mary），参加一场 (5=2+3) 轮的电子游戏。每人操纵一架飞机躲避导弹，存活时间越长，技术越好。每人付 1 美元入场；游戏是公平的，五美元最终全部分给玩家。</p>
+<p>表 13.2 的存活时间（秒）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>玩家</th>
+  <th>Pam</th>
+  <th>Gordon</th>
+  <th>Becky</th>
+  <th>Bill</th>
+  <th>Mary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>时间</td>
+  <td>67</td>
+  <td>121</td>
+  <td>254</td>
+  <td>517</td>
+  <td>795</td>
+</tr>
+</tbody>
+</table></div>
+<p>谁表现更好？Pam 最差，Gordon 次差，…，Mary 最好。但<strong>哪个队</strong>更好？女生队（Pam、Becky、Mary）还是男生队（Gordon、Bill）？答案取决于我们怎样给“好”赋分。</p>
+<p>假设赛前规定奖金（表 13.3）：第一名输家 0 美元，第二名 .45，第三名 .80，第四名 1.25，第五名 2.50；每人入场费 1 美元。净收益 = 奖金 − 入场费：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>玩家</th>
+  <th>Pam</th>
+  <th>Gordon</th>
+  <th>Becky</th>
+  <th>Bill</th>
+  <th>Mary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>奖金</td>
+  <td>0</td>
+  <td>.45</td>
+  <td>.80</td>
+  <td>1.25</td>
+  <td>2.50</td>
+</tr>
+<tr>
+  <td>入场费</td>
+  <td>1</td>
+  <td>1</td>
+  <td>1</td>
+  <td>1</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>净收益</td>
+  <td>−1.00</td>
+  <td>−.55</td>
+  <td>−.20</td>
+  <td>.25</td>
+  <td>1.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>女生队净收益 (=-1.00-.20+1.50=.30)；男生队 (=-.55+.25=-.30)。游戏公平，两边相反。结论：女生队更好。</p>
+<p>换一套奖金，结论可能不同。这就是线性秩统计量的核心：<strong>统计量是一组中心化得分的和</strong>，</p>
+<div class="formula">\[
+S=\sum_{\text{女生}} c[N,i],
+\]</div>
+<p>其中 (c[N,i]) 是第 (i) 个失败者的中心化得分（净收益）。(S&gt;0) 表示女生队赢。为了判断“显著”，标准化为</p>
+<div class="formula">\[
+Z=\frac{S}{\sqrt{V}},
+\]</div>
+<p>(V) 是 (S) 的方差或估计方差。乘以一个非零常数会改变 (S)，但不改变 (Z)。</p>
+<h3 id="评分-得分函数-精确得分与近似得分">评分、得分函数、精确得分与近似得分</h3>
+<p>把每个观测按 0 到 1 评分。若 (T[N,i]) 是第 (i) 个次序统计量，定义评分</p>
+<div class="formula">\[
+\hat F(T[N,i])=\frac{i}{N+1}.
+\]</div>
+<p>这个 (i/(N+1)) 而不是 (i/N)，是为了让评分落在 ((0,1)) 内，并与均匀次序统计量的期望一致（Result 13.3a）。</p>
+<p><strong>得分函数</strong> (\phi) 是 ((0,1)) 上的单调连续、平方可积函数。给定 (\phi)，有两种赋分：</p>
+<ul>
+<li><strong>近似得分</strong>：(b[N,i]=\phi{i/(N+1)})，即先算评分，再代入 (\phi)。</li>
+<li><strong>精确得分</strong>：(a[N,i]=\mathrm{E}{\phi(U[N,i])})，即先取次序统计量，再代入 (\phi) 求期望。</li>
+</ul>
+<p>精确得分是 (\phi(U[N,i])) 的期望，计算较繁；近似得分直接用评分代入。大样本下两者渐近等价；精确得分在特定备择下给出局部最有效秩检验。</p>
+<p>中心化得分 = 得分减去所有得分的平均，使其和为 0。</p>
+<h3 id="三种-更大-的定义">三种“更大”的定义</h3>
+<p>要比较两个分布 (F) 与 (G)，先要定义“(Y) 比 (X) 大”：</p>
+<ol>
+<li><strong>随机序</strong>：(\Pr(Y&gt;t)\ge\Pr(X&gt;t)) 对所有 (t)。最直观，但备择空间太宽，没有一致最有效检验。</li>
+<li><strong>位置平移</strong>：(Y) 与 (X+a) 同分布（(a&gt;0)）。正态等位置族常用，但生存时间非负，平移不一定合适。</li>
+<li><strong>Lehmann 备择</strong>：(1-G(t)={1-F(t)}^R)，(0&lt;R&lt;1)。这正是生存分析的比例风险模型：(S_Y=S_X^R)。</li>
+</ol>
+<p>若 (Y) 在平移或 Lehmann 意义下更大，则它在随机序意义下也更大；反之不成立。线性秩检验的功效，取决于得分函数是否匹配备择的方向。</p>
+<h3 id="wilcoxon-与-savage">Wilcoxon 与 Savage</h3>
+<p>两个最重要的得分函数：</p>
+<ul>
+<li><strong>Wilcoxon</strong>：(\phi(w)=w)。近似得分 (b[N,i]=i/(N+1))，与秩 (i) 成正比；中心化后就是 (-2,-1,0,1,2)（(N=5)）。它给中间秩较高权重，对<strong>位置平移</strong>（尤其是 logistic 分布）最有效。</li>
+<li><strong>Savage</strong>：(\phi(w)=-\log(1-w))。精确得分是指数次序统计量的期望：</li>
+</ul>
+<div class="formula">\[
+  a^*[N,i]=\frac1N+\frac1{N-1}+\cdots+\frac1{N-i+1}-1.
+  \tag{13.12}
+  \]</div>
+<p>近似得分 (b[N,i]=-\log{1-i/(N+1)}) 称为<strong>对数秩得分</strong>。Savage 得分给<strong>晚期事件</strong>更高权重，对 Lehmann 备择（比例风险）最有效。</p>
+<p>对 (N=5)，Savage 中心化得分为</p>
+<div class="formula">\[
+-0.800,\ -0.550,\ -0.217,\ +0.283,\ +1.283.
+\]</div>
+<p>最后一个（Mary，存活最久）得到最大的正分；第一个（Pam）得到最大的负分。女生队得分和：</p>
+<div class="formula">\[
+-0.800+(-0.217)+1.283=0.267.
+\]</div>
+<p>Wilcoxon 中心化得分为 (-2,-1,0,1,2)，女生队和：</p>
+<div class="formula">\[
+-2+0+2=0.
+\]</div>
+<p>所以<strong>Savage 判女生队赢，Wilcoxon 判平局</strong>。同一个游戏，同一组数据，两个检验给出不同结论——这不是矛盾，而是它们对“更好”的定义不同。</p>
+<h3 id="表-13-4-得分与付款">表 13.4：得分与付款</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>玩家</th>
+  <th>时间</th>
+  <th>组</th>
+  <th>Savage 得分</th>
+  <th>Savage 付款</th>
+  <th>Wilcoxon 得分</th>
+  <th>Wilcoxon 付款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Pam</td>
+  <td>67</td>
+  <td>女</td>
+  <td>−0.800</td>
+  <td>1</td>
+  <td>−2</td>
+  <td>5</td>
+</tr>
+<tr>
+  <td>Gordon</td>
+  <td>121</td>
+  <td>男</td>
+  <td>−0.550</td>
+  <td>1</td>
+  <td>−1</td>
+  <td>4</td>
+</tr>
+<tr>
+  <td>Becky</td>
+  <td>254</td>
+  <td>女</td>
+  <td>−0.217</td>
+  <td>1</td>
+  <td>0</td>
+  <td>3</td>
+</tr>
+<tr>
+  <td>Bill</td>
+  <td>517</td>
+  <td>男</td>
+  <td>+0.283</td>
+  <td>1</td>
+  <td>+1</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>Mary</td>
+  <td>795</td>
+  <td>女</td>
+  <td>+1.283</td>
+  <td>1</td>
+  <td>+2</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td><strong>女生队和</strong></td>
+  <td></td>
+  <td></td>
+  <td><strong>+0.267</strong></td>
+  <td></td>
+  <td><strong>0</strong></td>
+  <td></td>
+</tr>
+</tbody>
+</table></div>
+<p>“付款”是什么？下一节解释。这里先记住：<strong>Savage 方案下每个失败者付 1 美元，由所有仍在游戏中的玩家（包括刚被击落的本人）均分；Wilcoxon 方案下每个失败者给每个仍在游戏中的玩家（包括本人）1 美元。</strong>付款方案不同，净收益（得分）就不同。</p>
+<div class="box key">
+<div class="box-title">没有免费的午餐</div>
+<p>Wilcoxon 与 Savage 的差异，不是“哪个更正确”，而是“哪个备择更有功效”。若处理效应表现为比例风险（Lehmann），Savage/logrank 更有效；若表现为位置平移或早期差异，Wilcoxon 可能更有效。临床试验中常见的是比例风险，所以 logrank 成为默认；但这不是定理，而是对效应形状的判断。</p>
+</div>
+
+<hr />
+<h2 id="13-5-支付函数与得分函数-一枚硬币的两面">13.5 支付函数与得分函数：一枚硬币的两面</h2>
+<h3 id="从-未来得分的平均值-到付款">从“未来得分的平均值”到付款</h3>
+<p>电子游戏里，玩家不是预先缴费，而是在飞机被击落时付款。为了把付款与得分连起来，先做概率积分变换：因为 (F(T)) 均匀，可以把生存时间 (T) 换成 (F(T))，只考虑单位区间 ((0,1))。在这个尺度上，(T) 越接近 1，技术越好。</p>
+<p>设想 (N) 个玩家。在时刻 (t)，每个仍在游戏中的玩家拥有相同的钱，等于<strong>所有未来得分的平均值</strong>：</p>
+<div class="formula">$$
+\frac{1}{N_t}\sum_{i=1}^N \phi(T_{(i)})\,I\{T_{(i)}&gt;t\},
+\tag{13.2}
+$$</div>
+<p>其中 (N_t) 是时刻 (t) 仍在游戏中的玩家数。当 (N) 很大时，(N_t/N\to1-t)，上式趋于</p>
+<div class="formula">\[
+\frac{1}{1-t}\int_t^1\phi(u)\,du
+=\mathrm{E}\{\phi(T)\mid T&gt;t\}.
+\]</div>
+<p>一个玩家在时刻 (t) 被击落，付款 (p(t))，净收益为</p>
+<div class="formula">\[
+\phi(t)=\frac{1}{1-t}\int_t^1\phi(u)\,du-p(t).
+\]</div>
+<p>移项得<strong>付款函数</strong>：</p>
+<div class="formula">$$
+p(t)=\frac{1}{1-t}\int_t^1\phi(u)\,du-\phi(t).
+\tag{13.3}
+$$</div>
+<p>反过来，给定付款函数 (p(t))，也可以推出得分函数。第 (i) 个失败者付出 (p(t_i))，每个幸存者分到 ((N-i+1)^{-1}p(t_i))；到时刻 (t) 为止，一个幸存者从所有失败者那里收到的总额近似为</p>
+<div class="formula">\[
+\int_0^t\frac{p(u)}{1-u}\,du.
+\]</div>
+<p>这个总额必须等于 (p(t)+\phi(t))（他手里的钱加上他若现在出局要付的钱），所以</p>
+<div class="formula">$$
+\phi(t)=\int_0^t\frac{p(u)}{1-u}\,du-p(t).
+\tag{13.4}
+$$</div>
+<p>(13.3) 与 (13.4) 是一对互逆关系：<strong>给定得分函数可以算付款函数，给定付款函数也可以算得分函数。</strong></p>
+<h3 id="savage-付-1-美元-均分">Savage：付 1 美元，均分</h3>
+<p>取 (\phi(w)=-\log(1-w)-1)（减 1 使期望为 0）。代入 (13.3)：</p>
+<div class="formula">\[
+p(t)=\frac{1}{1-t}\int_t^1\{-\log(1-u)-1\}\,du-\{-\log(1-t)-1\}=1.
+\]</div>
+<p>所以 Savage 方案下，每个失败者付 1 美元，由所有仍在游戏中的玩家（包括本人）均分。这正是表 13.4 的“Savage 付款”列全为 1。</p>
+<p>反过来，若付款函数恒为 1，代入 (13.4) 得</p>
+<div class="formula">\[
+\phi(t)=\int_0^t\frac{1}{1-u}\,du-1=-\log(1-t)-1.
+\]</div>
+<h3 id="wilcoxon-给每个幸存者-1-美元">Wilcoxon：给每个幸存者 1 美元</h3>
+<p>取 (\phi(u)=2N(u-1/2))。代入 (13.3)：</p>
+<div class="formula">\[
+p(t)=\frac{1}{1-t}\int_t^1 2N(u-\tfrac12)\,du-2N(t-\tfrac12)=N(1-t).
+\]</div>
+<p>时刻 (t) 的幸存者约 (N(1-t)) 人，所以每个失败者给每个幸存者 1 美元。表 13.4 的 Wilcoxon 付款列是 (5,4,3,2,1)：Pam 出局时 5 人，付 5；Gordon 出局时 4 人，付 4；依此类推。</p>
+<div class="box note">
+<div class="box-title">付款与得分的尺度</div>
+<p>表 13.4 的 Wilcoxon 得分是 \(-2,-1,0,1,2\)，但付款列是 \(5,4,3,2,1\)。两者相差一个常数倍与中心化：得分是中心化秩，付款是“给每个幸存者 1 美元”的总支出。统计量只关心中心化得分的和，常数倍不影响 Z。Savage 的得分与付款列则恰好对应，因为它的付款恒为 1。</p>
+</div>
+
+<hr />
+<h2 id="13-6-删失-becky-的母亲来电">13.6 删失：Becky 的母亲来电</h2>
+<h3 id="254-是什么意思">254+ 是什么意思</h3>
+<p>现在给游戏加一个变故：Becky 的母亲在 (t=254) 打来电话，要求她立刻回家。电话打来时，Becky 的飞机还在飞。我们不知道她原本能活多久，只知道<strong>至少 254 秒</strong>。记作 (254+)。假设电话与游戏表现无关（母亲不知道飞机是否还在），这就是<strong>非信息性删失</strong>。</p>
+<p>删失改变了得分：Pam 与 Gordon 的名次不受影响，他们的中心化得分不变；Becky 在 254 秒离开，她应该拿到“当时还在游戏中的玩家”手里的钱，但<strong>不再付钱</strong>，因为她没有被击落。Bill 与 Mary 继续，Bill 出局时付钱，Mary 最后付给自己。</p>
+<p>用付款语言算一遍（Savage 方案）：</p>
+<ul>
+<li>(t=67)：Pam 出局，付 1，5 人均分，每人 (1/5)。Pam 净得 (1/5-1=-4/5)。</li>
+<li>(t=121)：Gordon 出局，付 1，4 人均分，每人 (1/4)。Gordon 净得 (1/5+1/4-1=-0.55)。</li>
+<li>(t=254)：Becky 离开，手里有 (1/5+1/4=0.45)，不付钱。她的净得是 (+0.45)。</li>
+<li>(t=517)：Bill 出局，付 1，Bill 与 Mary 均分，每人 (1/2)。Bill 净得 (1/5+1/4+1/2-1=-0.05)。</li>
+<li>(t=795)：Mary 出局，付 1 给自己。Mary 净得 (1/5+1/4+1/2+1-1=0.95)。</li>
+</ul>
+<p>女生队和：(-0.80+0.45+0.95=0.60)。这就是<strong>带删失的 Savage 统计量</strong>，也就是<strong>对数秩统计量</strong>。</p>
+<p>用 Wilcoxon 方案（每个失败者给每个幸存者 1 美元）：</p>
+<ul>
+<li>Pam 付 5：Pam (1-5=-4)，其余各 +1。</li>
+<li>Gordon 付 4：Gordon (1+1-4=-2)，Becky、Bill、Mary 各 +1（现在各 2）。</li>
+<li>Becky 离开，带 2，不付。</li>
+<li>Bill 付 2（Bill、Mary）：Bill (2+1-2=1)，Mary (2+1=3)。</li>
+<li>Mary 付 1 给自己：Mary (3+1-1=3)。</li>
+</ul>
+<p>女生队和：(-4+2+3=1)。这就是<strong>Gehan 统计量</strong>。</p>
+<h3 id="表-13-5-删失后的得分">表 13.5：删失后的得分</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>玩家</th>
+  <th>时间</th>
+  <th>组</th>
+  <th>Savage 得分</th>
+  <th>Savage 付款</th>
+  <th>Wilcoxon 得分</th>
+  <th>Wilcoxon 付款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Pam</td>
+  <td>67</td>
+  <td>女</td>
+  <td>−0.800</td>
+  <td>1</td>
+  <td>−4</td>
+  <td>5</td>
+</tr>
+<tr>
+  <td>Gordon</td>
+  <td>121</td>
+  <td>男</td>
+  <td>−0.550</td>
+  <td>1</td>
+  <td>−2</td>
+  <td>4</td>
+</tr>
+<tr>
+  <td>Becky</td>
+  <td>254+</td>
+  <td>女</td>
+  <td>+0.450</td>
+  <td>0</td>
+  <td>+2</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Bill</td>
+  <td>517</td>
+  <td>男</td>
+  <td>−0.050</td>
+  <td>1</td>
+  <td>+1</td>
+  <td>2</td>
+</tr>
+<tr>
+  <td>Mary</td>
+  <td>795</td>
+  <td>女</td>
+  <td>+0.950</td>
+  <td>1</td>
+  <td>+3</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td><strong>女生队和</strong></td>
+  <td></td>
+  <td></td>
+  <td><strong>+0.600</strong></td>
+  <td></td>
+  <td><strong>+1</strong></td>
+  <td></td>
+</tr>
+</tbody>
+</table></div>
+<p>把 Becky 从“254 秒死亡”改成“254 秒删失”，女生队的 Savage 统计量从 (0.267) 升到 (0.600)，Wilcoxon 从 (0) 升到 (1)。这并不奇怪：Becky 若在 254 秒死亡，她会给女生队贡献一个负分（她出局时女生队付钱）；删失让她带着钱离开、不付钱，对女生队有利。</p>
+<h3 id="删失时间的影响-gehan-更敏感">删失时间的影响：Gehan 更敏感</h3>
+<p>书里有一句关键的话：<strong>Gehan 统计量的调整在很大程度上取决于删失时间；Savage 统计量不取决于删失时间。</strong>更准确地说：</p>
+<ul>
+<li>在 Savage 方案下，每个失败者<strong>付 1 美元</strong>，这个付款额与何时删失无关；删失只改变分钱的人数，不改变付款额。</li>
+<li>在 Gehan/Wilcoxon 方案下，每个失败者给<strong>每个幸存者</strong> 1 美元，付款额等于当时风险集人数 (N_i)。删失会改变 (N_i)，所以付款额直接随删失时间变。</li>
+</ul>
+<p>书中的例子：若 Becky 的母亲在 120 秒而不是 254 秒来电，Gordon 出局时场上只剩 3 人（Gordon、Bill、Mary，包括 Gordon 自己），他净付给其他玩家 2 美元，而不是 3 美元。Savage 方案下，Gordon 总付仍是 1 美元，只是分钱的人少了。</p>
+<div class="box warn">
+<div class="box-title">但 logrank 也不是“对删失时间完全不变”</div>
+<p>删失会改变风险集，所以 logrank 的数值也会随删失时间变。用本讲的五人例子：无删失时 Savage 统计量 \(0.267\)；Becky 在 254 秒删失时 \(0.600\)；若 Becky 在 Bill 之后（例如 600 秒）删失，则 \(0.767\)。原书说“Savage 不取决于删失时间”，指的是<strong>每个失败者的付款额固定为 1</strong>，不是指统计量数值不变。真正的判据是：<strong>权重是否估计了删失分布</strong>。Savage/logrank 的权重是常数 1，不估计删失；Gehan 的权重 \(N_i\) 估计的是 \(\min(T,C)\) 的生存函数，混入了删失。</p>
+</div>
+
+<p><div class="viz" data-viz id="viz-13-censoring">
+  <div class="viz-head">
+    <p class="viz-title">交互图 13.1　Becky 的删失时间如何改变统计量</p>
+    <p class="viz-sub">五人电子游戏，Becky 的真实死亡时间未知，只在 $c$ 秒时删失。上图：Savage（对数秩）统计量；下图：Wilcoxon（Gehan）统计量。纵轴不同，看跳变位置与相对幅度。<strong>教学构造，按原书付款规则实时计算。</strong></p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v13-c">Becky 的删失时间 $c$（秒）</label>
+        <input id="v13-c" type="range" min="68" max="794" step="1" value="254">
+        <output id="v13-c-out">254</output>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:18px">
+      <div>
+        <p class="viz-mini-title">Savage / 对数秩统计量（女生队净收益）</p>
+        <div id="v13-savage" class="chart-scroll"></div>
+      </div>
+      <div>
+        <p class="viz-mini-title">Wilcoxon / Gehan 统计量（女生队净收益）</p>
+        <div id="v13-gehan" class="chart-scroll"></div>
+      </div>
+    </div>
+    <div class="viz-readout prose" id="v13-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Savage / 对数秩</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>Wilcoxon / Gehan</span>
+      <span class="item"><span class="swatch" style="background:var(--danger)"></span>当前 c</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const CEL = document.getElementById("v13-c");
+  const CO = document.getElementById("v13-c-out");
+  const READ = document.getElementById("v13-readout");
+  const TIMES = [67, 121, 254, 517, 795];
+  const GIRL = [true, false, true, false, true];
+
+  // Payment simulation.  scheme = "savage": each death pays 1, split
+  // equally among all present.  scheme = "wilcoxon": each death pays 1
+  // to every present player.  A censored player leaves with the balance
+  // and pays nothing.
+  function payment(c, scheme) {
+    const t = [TIMES[0], TIMES[1], c, TIMES[3], TIMES[4]];
+    const e = [1, 1, 0, 1, 1];
+    const order = [0, 1, 2, 3, 4].sort(function (a, b) {
+      return t[a] - t[b] || e[a] - e[b];
+    });
+    const bal = [0, 0, 0, 0, 0];
+    const alive = [true, true, true, true, true];
+    for (const i of order) {
+      if (!alive[i]) continue;
+      if (e[i] === 1) {
+        const present = [0, 1, 2, 3, 4].filter(function (j) { return alive[j]; });
+        const k = present.length;
+        if (scheme === "savage") {
+          for (const j of present) bal[j] += 1 / k;
+          bal[i] -= 1;
+        } else {
+          for (const j of present) bal[j] += 1;
+          bal[i] -= k;
+        }
+        alive[i] = false;
+      } else {
+        alive[i] = false;
+      }
+    }
+    return bal;
+  }
+
+  function stats(c) {
+    const s = payment(c, "savage");
+    const w = payment(c, "wilcoxon");
+    let sav = 0, geh = 0;
+    for (let i = 0; i < 5; i++) {
+      if (GIRL[i]) { sav += s[i]; geh += w[i]; }
+    }
+    return { sav: sav, geh: geh };
+  }
+
+  function series(key) {
+    const pts = [];
+    for (let c = 68; c <= 794; c++) pts.push([c, stats(c)[key]]);
+    return pts;
+  }
+
+  function drawSavage(c) {
+    const host = document.getElementById("v13-savage");
+    const cs = new Monitor.Chart(host, {
+      height: 230,
+      margin: { top: 18, right: 22, bottom: 42, left: 64 },
+      xLabel: "",
+      yLabel: "Savage",
+      xDomain: [68, 794], yDomain: [0.3, 0.9],
+      xTicks: 6, yTicks: 4,
+      xFormat: function (v) { return v.toFixed(0); },
+      yFormat: function (v) { return v.toFixed(2); },
+    });
+    cs.setScales([68, 794], [0.3, 0.9]).axes();
+    cs.vline(121, { color: "var(--line-strong)", dash: "2 5" });
+    cs.vline(517, { color: "var(--line-strong)", dash: "2 5" });
+    cs.step(series("sav"), { color: "var(--series-1)", width: 2.4 });
+    cs.vline(c, { color: "var(--danger)", dash: "4 4" });
+    cs.dots([[c, stats(c).sav]], { color: "var(--series-1)", r: 5 });
+  }
+
+  function drawGehan(c) {
+    const host = document.getElementById("v13-gehan");
+    const cs = new Monitor.Chart(host, {
+      height: 230,
+      margin: { top: 18, right: 22, bottom: 42, left: 64 },
+      xLabel: "Becky 的删失时间 c（秒）",
+      yLabel: "Gehan",
+      xDomain: [68, 794], yDomain: [0, 2.2],
+      xTicks: 6, yTicks: 4,
+      xFormat: function (v) { return v.toFixed(0); },
+      yFormat: function (v) { return v.toFixed(1); },
+    });
+    cs.setScales([68, 794], [0, 2.2]).axes();
+    cs.vline(121, { color: "var(--line-strong)", dash: "2 5" });
+    cs.vline(517, { color: "var(--line-strong)", dash: "2 5" });
+    cs.step(series("geh"), { color: "var(--series-3)", width: 2.4 });
+    cs.vline(c, { color: "var(--danger)", dash: "4 4" });
+    cs.dots([[c, stats(c).geh]], { color: "var(--series-3)", r: 5 });
+  }
+
+  function readout(c) {
+    const st = stats(c);
+    READ.innerHTML =
+      "<p><strong>当前</strong>：$c=" + c + "$ 秒。女生队净收益：Savage $" +
+      st.sav.toFixed(3) + "$，Wilcoxon/Gehan $" + st.geh.toFixed(2) + "$。</p>" +
+      "<p><strong>书中的例子</strong>：$c=254$ 时 Savage $0.600$、Gehan $1.00$（表 13.5）。" +
+      "把 $c$ 拖到 121 之前，Gehan 降到 0；拖到 517 之后，Gehan 升到 2。" +
+      "Savage 也变，但每次只跳约 $0.17$。</p>" +
+      "<p class=\"muted\">两条曲线都在 121 秒（Gordon 死亡）和 517 秒（Bill 死亡）处跳变；" +
+      "Gehan 的跳幅更大，因为它的付款额 $N_i$ 随风险集人数变化，而 Savage 每次死亡只付 1 美元。</p>";
+    if (window.renderMathIn) window.renderMathIn(READ);
+  }
+
+  function drawAll() {
+    const c = Number(CEL.value);
+    CO.textContent = String(c);
+    drawSavage(c);
+    drawGehan(c);
+    readout(c);
+  }
+
+  CEL.addEventListener("input", drawAll);
+  (window.__viz = window.__viz || []).push(drawAll);
+})();
+</script>
+</p>
+<p>图 13.1 的读法：</p>
+<ol>
+<li><strong>两条曲线都是阶梯函数。</strong> 统计量只在事件时刻跳变；在两个事件之间，删失时间怎么变，排序不变，统计量也不变。</li>
+<li><strong>Gehan 的跳幅更大。</strong> 从 (c&lt;121) 到 (121&lt;c&lt;517)，Savage 从 (0.433) 升到 (0.600)（(+0.167)），Gehan 从 (0) 升到 (1)；从 (121&lt;c&lt;517) 到 (c&gt;517)，Savage 升到 (0.767)（再 (+0.167)），Gehan 升到 (2)。Gehan 的每一次跳变都是 1，Savage 是 (1/6)。</li>
+<li><strong>这不是“Gehan 更差”的证明。</strong> 两个统计量的尺度不同，不能直接比跳幅。要看的是：Gehan 的权重 (N_i) 随删失变，Savage 的权重恒为 1。前者把删失分布带进了检验，后者没有。</li>
+<li><strong>书中的 254 秒落在中间区间。</strong> 把滑块拖到 254，读出的 (0.600) 与 (1.00) 正是表 13.5 的女生队和。</li>
+</ol>
+<hr />
+<h2 id="13-7-u-统计量-gehan-与加权-mantel-haenszel">13.7 U 统计量、Gehan 与加权 Mantel–Haenszel</h2>
+<h3 id="mann-whitney-u">Mann–Whitney U</h3>
+<p>Wilcoxon（1945）提出秩得分与 Wilcoxon 统计量；Mann 和 Whitney（1947）提出等价的 U 统计量。设 (m) 个 (X)、(n) 个 (Y)，所有观测连续、无并列。定义</p>
+<div class="formula">\[
+U(X&lt;Y)=\#\{(X,Y):X&lt;Y\}.
+\]</div>
+<p>共有 (mn) 对，(H_0) 下 (U) 的均值为 (mn/2)。中心化：</p>
+<div class="formula">\[
+U=U(X&lt;Y)-\frac{mn}{2}.
+\]</div>
+<p>若 (U(X&gt;Y)) 是 (X&gt;Y) 的对数，则 (U(X&lt;Y)+U(X&gt;Y)=mn)，且</p>
+<div class="formula">\[
+2U=U(X&lt;Y)-U(X&gt;Y).
+\]</div>
+<p>在电子游戏里，Wilcoxon 付款下女生队的净收益 = 男生付给女生的钱 − 女生付给男生的钱 = (U(X&lt;Y)-U(X&gt;Y)=2U)。所以 <strong>Wilcoxon 付款方案产生的统计量等于 (2U)</strong>。</p>
+<p>有删失时，若 (X) 与 (Y) 的先后次序无法判定，就不发生付款。这一“忽略无法判定对”的推广就是 <strong>Gehan 统计量 (G)</strong>。它看起来很自然，但下一段会说明它为什么不适合监测。</p>
+<h3 id="第-i-个死亡时刻的-2-times2-表">第 (i) 个死亡时刻的 (2\times2) 表</h3>
+<p>设 (X) 为男生，(Y) 为女生。在第 (i) 个死亡时刻 (T_{(i)}) 之前，有 (m_i) 个男生、(n_i) 个女生仍在风险集，(N_i=m_i+n_i)。令</p>
+<div class="formula">\[
+O_i=I\{T_{(i)}\text{ 是男生}\},\qquad E_i=\frac{m_i}{N_i}.
+\]</div>
+<p>(O_i) 是“这个死亡是不是男生”；(E_i) 是在“死亡与性别无关”的零假设下，男生死亡数的期望。Mantel–Haenszel 统计量是</p>
+<div class="formula">\[
+S_{\mathrm{MH}}(t)=\sum_{T_{(i)}\le t}(O_i-E_i).
+\]</div>
+<p>在电子游戏里，Savage 付款下，男生队在第 (i) 个死亡时刻付 (O_i)（若死的是男生，付 1；若死的是女生，付 0），并从失败者那里收到 (E_i=m_i/N_i)。所以 (O_i-E_i) 是<strong>女生队的净收益</strong>。把时间加起来，(S_{\mathrm{MH}}(\infty)) 就是前面算出的对数秩统计量。</p>
+<p>验证无删失的例子：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>死亡</th>
+  <th>死者</th>
+  <th>(m_i)（男生在风险集）</th>
+  <th>(N_i)</th>
+  <th>(O_i)</th>
+  <th>(E_i)</th>
+  <th>(O_i-E_i)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>67</td>
+  <td>Pam（女）</td>
+  <td>2</td>
+  <td>5</td>
+  <td>0</td>
+  <td>.4</td>
+  <td>−.4</td>
+</tr>
+<tr>
+  <td>121</td>
+  <td>Gordon（男）</td>
+  <td>2</td>
+  <td>4</td>
+  <td>1</td>
+  <td>.5</td>
+  <td>+.5</td>
+</tr>
+<tr>
+  <td>254</td>
+  <td>Becky（女）</td>
+  <td>1</td>
+  <td>3</td>
+  <td>0</td>
+  <td>.333</td>
+  <td>−.333</td>
+</tr>
+<tr>
+  <td>517</td>
+  <td>Bill（男）</td>
+  <td>1</td>
+  <td>2</td>
+  <td>1</td>
+  <td>.5</td>
+  <td>+.5</td>
+</tr>
+<tr>
+  <td>795</td>
+  <td>Mary（女）</td>
+  <td>0</td>
+  <td>1</td>
+  <td>0</td>
+  <td>0</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td><strong>和</strong></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><strong>+.267</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>这正是女生队的 Savage 得分和 (0.267)。</p>
+<p>Becky 在 254 秒删失时，254 这一行没有死亡，不贡献 (O-E)；风险集从 3 变成 2，后续 Bill 的 (E_i) 仍是 .5。和为</p>
+<div class="formula">\[
+-.4+.5+.5+0=+.600,
+\]</div>
+<p>与表 13.5 的 (0.600) 一致。</p>
+<h3 id="加权-mantel-haenszel">加权 Mantel–Haenszel</h3>
+<p>若第 (i) 个死亡时刻的付款不是 1，而是 (p_i)，则男生队付 (p_iO_i)，收到 (p_iE_i)，女生队净收益为</p>
+<div class="formula">$$
+S=\sum_{T_{(i)}}p_i(O_i-E_i).
+\tag{13.5}
+$$</div>
+<p>这就是<strong>加权 Mantel–Haenszel 统计量</strong>，(p_i) 是权重。Wilcoxon、Gehan、logrank、Peto–Prentice 都是它的特例。</p>
+<p>标准化：</p>
+<div class="formula">$$
+Z=\frac{\sum_{T_{(i)}}p_i(O_i-E_i)}
+{\sqrt{\sum_{T_{(i)}}p_i^2E_i(1-E_i)}}.
+\tag{13.6}
+$$</div>
+<div class="box warn">
+<div class="box-title">原书公式 (13.6) 漏了求和号</div>
+<p>印刷页 236（PDF 249）的 (13.6) 分母印成 \(\sqrt{p_i^2E_i(1-E_i)}\)，没有求和号；同页文字与标准形式都是 \(\sqrt{\sum p_i^2E_i(1-E_i)}\)。这是印刷错误。教程按带求和号的版本写；若照印刷版逐字实现，分母会少掉大部分方差，Z 会偏大。</p>
+</div>
+
+<p>四种权重：</p>
+<div class="formula">$$
+\begin{aligned}
+\text{Logrank}:&amp;\quad p_i=1,\\
+\text{Wilcoxon (no censoring)}:&amp;\quad p_i=N-i+1,\\
+\text{Gehan}:&amp;\quad p_i=N_i,\\
+\text{Peto–Prentice}:&amp;\quad p_i=\hat S(T_{(i)}),
+\end{aligned}
+\tag{13.7}
+$$</div>
+<p>其中 (\hat S(T_{(i)})) 是 Kaplan–Meier 估计。</p>
+<ul>
+<li><strong>Logrank</strong>：每个死亡付 1，均分。权重不随风险集变。</li>
+<li><strong>Wilcoxon（无删失）</strong>：无删失时，第 (i) 个死亡时的风险集人数是 (N-i+1)。权重与 (1-F(T_{(i)})) 成比例；除以 (N+1) 后就是该生存概率的估计。</li>
+<li><strong>Gehan</strong>：有删失时，付款在每个事件处减 1，在每个删失处也减 1；所以 (p_i=N_i) 与 (\min(T,C)) 的生存函数成比例（除以 (N) 后就是该估计），其中 (C) 是删失变量。它混入了删失分布。</li>
+<li><strong>Peto–Prentice</strong>：用 KM 估计 (\hat S(T_{(i)})) 替换 Gehan 的 (N_i)。KM 估计的是 (T) 的生存函数，不是 (\min(T,C)) 的，所以它又把删失分离出去。</li>
+</ul>
+<div class="box key">
+<div class="box-title">Gehan 的“自然”陷阱</div>
+<p>Gehan 是 Wilcoxon 最自然的删失推广：无法判定先后次序的对，就不付款。但“自然”不等于“适合监测”。它的权重 \(N_i\) 随删失变化，估计的是 \(\min(T,C)\) 的生存函数；如果删失分布不同，同样的生存差异会得到不同的 Gehan 统计量。Peto–Prentice 用 KM 权重修好了这一点。作者在 13.7 节把这条判据说得很清楚：<strong>权重必须把生存分布与删失分布分开。</strong></p>
+</div>
+
+<hr />
+<h2 id="13-8-监测生存试验-布朗运动什么时候还能用">13.8 监测生存试验：布朗运动什么时候还能用</h2>
+<h3 id="常用做法">常用做法</h3>
+<p>比较生存分布的临床试验，最常用的统计量来自加权 Mantel–Haenszel 族。最常用的是 logrank；有时也用其他权重。例如妇女健康倡议（WHI）使用加权 logrank，对随机化后早期发生的事件降权，因为研究者假设激素治疗的效应不会在开始后立刻充分显现。</p>
+<h3 id="判据">判据</h3>
+<p>作者给出了一条清晰的判据：</p>
+<blockquote>
+<p>选择权重时，要选能把生存分布与删失分布<strong>分开</strong>的方案，并以前者作为治疗效应推断的基础。只要遵循这条建议（例如 logrank 或 Peto–Prentice），就可以用布朗运动监测。若权重方案不能把删失分布与生存分布分开（例如 Gehan），就不能用布朗运动。</p>
+</blockquote>
+<p>为什么？布朗运动监测要求统计量在信息时点上的联合分布只由<strong>信息量</strong>（事件数）和<strong>漂移</strong>（治疗效应）决定，而不由删失分布决定。Logrank 的每个死亡贡献 (O_i-E_i)，其方差是超几何方差 (E_i(1-E_i))，只依赖风险集中的组人数；权重 (p_i=1) 不依赖删失。Peto–Prentice 的权重是 KM 估计，也只依赖生存分布。Gehan 的权重 (N_i) 依赖删失，所以它的方差与协方差里混入了删失分布；用标准的布朗运动边界，Ⅰ 类错误与功效都会算错。</p>
+<h3 id="信息分数">信息分数</h3>
+<p>生存试验的信息分数通常用<strong>事件数</strong>而不是日历时间：</p>
+<div class="formula">\[
+t=\frac{\text{已观察事件数}}{\text{计划事件数}}.
+\]</div>
+<p>这与第 6 章的做法一致。实际查看时，事件数可能落后于日历计划；边界要用<strong>实际信息分数</strong>重新计算，而不是照搬计划表。附录 II 的 14.3 节正是讲这件事。</p>
+<div class="box warn">
+<div class="box-title">三个常见误解</div>
+<p><strong>误解 1：logrank 对删失分布完全不变。</strong>不对。删失改变风险集，logrank 的数值会变；它不变的是“每个死亡的权重为 1”，不是统计量数值。</p>
+<p><strong>误解 2：只要用 logrank，删失就可以随意。</strong>不对。logrank 仍要求<strong>非信息性删失</strong>：删失时间不能携带预后信息。若病情恶化的人更容易失访，logrank 也会有偏。</p>
+<p><strong>误解 3：Gehan 不能用于任何分析。</strong>不对。Gehan 是一个合法的检验，只是它的权重混入删失分布，不适合用标准布朗运动边界监测。若用模拟或重抽样校准（教学补充），它仍可使用；但那就不是本书的框架了。</p>
+</div>
+
+<hr />
+<h2 id="13-9-附录-ii-软件在试验前-中-后各算什么">13.9 附录 II：软件在试验前、中、后各算什么</h2>
+<p>附录 II 以一款 2006 年的免费 Windows/DOS 软件为例，演示成组序贯试验的完整计算流程。原书还提到四个商业包：East（Cytel）、PEST（Reading 大学）、S+SeqTrial（Insightful）、PASS（NCSS）。这些软件的名称、版本与网址今天可能已经变化；本讲不复刻点击步骤，只讲<strong>每一步在算什么</strong>。你用什么软件都可以，只要输入与输出对得上。</p>
+<blockquote>
+<p><strong>教学补充。</strong> 原书使用的软件版本是 2.1，网址是 <code>www.medsch.wisc.edu/landemets/</code>。这是历史信息；今天不必安装它。R 的 <code>gsDesign</code>、<code>rpact</code> 或本教程的数值积分都能复算同样的量。</p>
+</blockquote>
+<h3 id="13-9-1-试验前-漂移-效能与样本量">13.9.1 试验前：漂移、效能与样本量</h3>
+<p>例子是一项比较两种饮食对胆固醇变化影响的试验，双侧 (\alpha=.05)，计划四次等间距查看，线性消耗函数，目标效能 90%。</p>
+<p>连续型结局、两样本 t 检验的漂移参数定义为</p>
+<div class="formula">$$
+\theta=\frac{\delta}{\sqrt{2\sigma^2/N}},
+\tag{14.1}
+$$</div>
+<p>其中 (\delta=\mu_T-\mu_C) 是两组均值差，(\sigma^2) 是结局方差，(N) 是<strong>每组</strong>样本量。(\theta) 是无量纲的“效应除以标准误”。</p>
+<p>无监测时，90% 效能需要 (\theta=1.96+1.28=3.24)。有监测时，边界更严，需要更大的漂移。软件算出 (\theta=3.4376)。样本量比：</p>
+<div class="formula">\[
+\left(\frac{3.4376}{3.24}\right)^2=1.126,
+\]</div>
+<p>即需要比无监测多 12.6% 的样本。这个数字是“监测的代价”：为了在四次查看中控制总Ⅰ 类错误，样本量要增加约八分之一。</p>
+<p>四条等间距查看的线性消耗边界：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>查看 (k)</th>
+  <th>信息分数 (t_k)</th>
+  <th>边界 (c_k)</th>
+  <th>标称上侧 (\alpha)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>.25</td>
+  <td>2.4977</td>
+  <td>.00625</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>.50</td>
+  <td>2.4071</td>
+  <td>.00804</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>.75</td>
+  <td>2.3208</td>
+  <td>.01015</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>1.00</td>
+  <td>2.2448</td>
+  <td>.01239</td>
+</tr>
+</tbody>
+</table></div>
+<p>“标称上侧 (\alpha)”是 (1-\Phi(c_k))，即把这次查看当成唯一一次检验时的单侧 p 值。它不是消耗函数花掉的 α；消耗函数花掉的是<strong>累积</strong> α。第三次查看的标称上侧 α 是 .01015，但到第三次为止的<strong>上侧</strong>累积 α 只有 .025×.75=.01875（双侧 .0375）；在漂移 3.4376 下，到第三次为止的累积退出概率是 .76854。最后一次累积退出概率是 .90，正好是目标效能。</p>
+<div class="box note">
+<div class="box-title">标称 α、累积 α、增量 α</div>
+<p><strong>标称 α</strong>：\(1-\Phi(c_k)\)，单次查看的尾概率。<strong>累积 α</strong>：到第 \(k\) 次查看为止，至少一次越界的概率（在 \(H_0\) 下）。<strong>增量 α</strong>：前 \(k-1\) 次都在界内、第 \(k\) 次越界的概率，即首次越界概率。三者不是一回事。软件输出里经常同时出现，读的时候要看清列名。</p>
+</div>
+
+<h3 id="13-9-2-试验中-实际信息分数">13.9.2 试验中：实际信息分数</h3>
+<p>试验开始后，第一次查看可能不在计划的 (t=.25)，而在 (t=.18)。边界要用实际信息分数重算。软件给出：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>查看</th>
+  <th>实际 (t)</th>
+  <th>边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>.18</td>
+  <td>2.6121</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>.60</td>
+  <td>2.2746</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>.80</td>
+  <td>2.3110</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一个边界 (2.6121) 可以手算：线性消耗在 (t=.18) 处花掉总 α 的 .18，双侧各 .0045；(c_1=\Phi^{-1}(1-.0045)=2.6121)。第二个边界 (2.2746) 要考虑第一个边界已经存在：在 (t=.60) 处累积花掉 .03（双侧各 .015），近似解</p>
+<div class="formula">\[
+\Pr\{Z(.18)&lt;2.6121,\ Z(.60)\ge c_2\}=.015-.0045=.0105
+\]</div>
+<p>（严格做法是用二元正态积分并计入下边界；常规 α 下下边界的影响可以忽略），得 (2.2746)。第三个边界 (2.3110) 同理，用累积 .04（双侧各 .02）。</p>
+<p>一个重要的性质：<strong>当前边界不依赖未来的查看计划。</strong>第一次查看在 (t=.18) 时，无论你计划以后在 .50、.75、1 看，还是只在 1 看，第一个边界都是 2.6121。因为第一个边界只由“到 (t=.18) 为止花掉多少 α”决定。软件说明书建议读者用两次查看（.18 与 1）复算，验证这一点。</p>
+<h3 id="13-9-3-上边界与下边界">13.9.3 上边界与下边界</h3>
+<p>软件有“双侧对称”与“双侧不对称”两种模式：</p>
+<ul>
+<li><strong>双侧对称</strong>：构造上边界时把下边界考虑在内；上下边界互相影响。</li>
+<li><strong>双侧不对称</strong>：上、下边界各自独立计算，各用各的 α。</li>
+</ul>
+<p>常规 α 下差别很小；原书用一个夸张的例子让差别可见：四次等间距、线性消耗，总 α=.40 的对称边界 vs 下、上各 .20 的不对称边界：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>模式</th>
+  <th>(c_1)</th>
+  <th>(c_2)</th>
+  <th>(c_3)</th>
+  <th>(c_4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>对称，α=.40</td>
+  <td>1.6449</td>
+  <td>1.4368</td>
+  <td>1.2533</td>
+  <td>1.0875</td>
+</tr>
+<tr>
+  <td>不对称，下 .20 / 上 .20</td>
+  <td>1.6449</td>
+  <td>1.4368</td>
+  <td>1.2540</td>
+  <td>1.0906</td>
+</tr>
+</tbody>
+</table></div>
+<p>前两个边界相同，后两个略大。对称边界略小，因为它在构造上边界时“知道”下边界会挡掉一些路径。常规 α=.05 时这个差别可以忽略，但概念上要清楚：<strong>上下边界是否分离，是一个设计选择，不是软件细节。</strong>第 5.2 节有进一步讨论。</p>
+<h3 id="13-9-4-试验后-p-值-漂移估计与置信区间">13.9.4 试验后：p 值、漂移估计与置信区间</h3>
+<p>假设试验在第三次查看停止，因为 (Z(.80)=2.66&gt;2.3110)。现在要算 p 值、漂移估计与置信区间。</p>
+<h4 id="分阶段-p-值">分阶段 p 值</h4>
+<p>按分阶段排序，双侧 p 值是</p>
+<div class="formula">\[
+\Pr\{|Z(.18)|\ge2.4376\ \cup\ |Z(.60)|\ge2.2746\ \cup\ |Z(.80)|\ge2.66\},
+\]</div>
+<p>在 (H_0) 下计算。软件给出 .03719。注意这个概率把“前两次越界就停止”的路径也并了进来；它比只看第三次的尾概率 (\Pr{|Z(.80)|\ge2.66}) 大。前两次用各自的边界，是因为那些路径上只要越界就会停止；第三次用观测值 2.66，是因为它正是实际停止的那一次。</p>
+<div class="box warn">
+<div class="box-title">原书不一致：2.6121 还是 2.4376？</div>
+<p>14.3 节在 \(t=.18\) 处给出的第一个边界是 <strong>2.6121</strong>；14.4 节计算 p 值与漂移估计时却用了 <strong>2.4376</strong>。用 2.4376 可以复现 .03719 与 2.6655；用 2.6121 则 p 值变为 .03227。原书没有解释为什么换数。教程保留两个数，不替它统一。实际做试验时，边界必须由同一个设计从头到尾一致地计算；若中途改边界，p 值与估计都要重新推导。</p>
+</div>
+
+<h4 id="漂移估计-naive-与-kim-校正">漂移估计：naive 与 Kim 校正</h4>
+<p>朴素的漂移估计是</p>
+<div class="formula">\[
+\hat\theta_{\text{naive}}=\frac{Z(.80)}{\sqrt{.80}}=\frac{2.66}{.8944}=2.974.
+\]</div>
+<p>它是有偏的：试验之所以在第三次查看停止，是因为 (Z) 越过了边界；停止规则偏向于选择“看起来很大”的 (Z)。Kim（1989）建议用<strong>中位数无偏</strong>估计：找 (\theta)，使得“结果至少与观测一样极端”的单侧概率等于 .50。用分阶段排序，这个条件是</p>
+<div class="formula">$$
+P_\theta\{Z(.18)\ge2.4376\ \cup\ Z(.60)\ge2.2746\ \cup\ Z(.80)\ge2.66\}=.50.
+\tag{14.2}
+$$</div>
+<p>软件解出 (\hat\theta=2.6655)，比 naive 的 2.974 小。直观上，naive 把“停止时的 (Z)”当成了固定样本的 (Z)，忽略了停止规则；Kim 估计把停止规则放回去，所以更小。</p>
+<p>把漂移换算为自然参数：</p>
+<div class="formula">\[
+\hat\delta=\hat\theta\sqrt{\frac{2\sigma^2}{N}}.
+\]</div>
+<p>若 (N=100)/组，合并标准差 (10.54) mg/dl，则</p>
+<div class="formula">\[
+\hat\delta=2.6655\sqrt{\frac{2(10.54)^2}{100}}=3.97\ \text{mg/dl}.
+\]</div>
+<p>用 naive 估计则得 (4.43) mg/dl。两者差约 .46 mg/dl，正是停止偏倚的量级。</p>
+<h4 id="置信区间">置信区间</h4>
+<p>软件给出漂移的 95% 置信区间 ((.2432,4.9763))。把它换算为 (\delta)：</p>
+<div class="formula">\[
+(.2432\times1.4906,\ 4.9763\times1.4906)=(.36,\ 7.42)\ \text{mg/dl}.
+\]</div>
+<p>若每组样本量是 200 而不是 100，区间变为 ((.26,5.25))。注意：<strong>漂移的置信区间不依赖样本量</strong>；样本量只在从 (\theta) 换算到 (\delta) 时起作用。因为 (\theta) 是无量纲的，(\delta=\theta\sqrt{2\sigma^2/N})，N 越大，同样的 (\theta) 区间对应的 (\delta) 区间越窄。</p>
+<p>这个区间比 naive 的固定样本区间宽。为什么？因为它要同时覆盖“试验可能在更早查看停止”的不确定性。第 7 章讲过，停止后的 naive 置信区间偏窄；附录 II 的区间是软件按分阶段排序反解出来的，已经把监测考虑进去。</p>
+<div class="box note">
+<div class="box-title">软件操作的一个坑：查看次数要填实际值</div>
+<p>算置信区间时，“Interim Analyses”要填<strong>实际发生的查看次数</strong>（本例 3），而不是计划次数（4）。因为“Standardized Statistic”框里的 2.66 是作用在<strong>最后一次实际查看</strong>上的；填 4 会把 2.66 当成第四次查看的统计量，区间就错了。这是全书唯一一处必须填实际次数而不是计划次数的地方。</p>
+</div>
+
+<h3 id="13-9-5-其他功能-截断-双时间尺度-输出">13.9.5 其他功能：截断、双时间尺度、输出</h3>
+<h4 id="边界截断">边界截断</h4>
+<p>O’Brien–Fleming 型边界在早期可能非常大。五次等间距查看的 OBF 型边界是</p>
+<div class="formula">\[
+4.8769,\ 3.3569,\ 2.6803,\ 2.2898,\ 2.0310.
+\]</div>
+<p>前两个边界大到实际上不可能越过。软件允许把它们截断在 3：</p>
+<div class="formula">\[
+3.0000,\ 3.0000,\ 2.8968,\ 2.3156,\ 2.0399.
+\]</div>
+<p>截断会提高前两次的越界概率；为了保持总 α=.05，软件提高了后三次的边界，使得到第三次、第四次、第五次为止的<strong>累积</strong> α 与未截断时相同：.00762、.02442、.05000。注意：截断后第一次查看的累积 α 变大了（从近乎 0 变成约 .0027），但第三次及以后的累积 α 被拉回原值。这不是“免费”的；它把 α 从早期挪到后期，换取了早期边界的可解释性。</p>
+<h4 id="双时间尺度">双时间尺度</h4>
+<p>DOS 版允许两个时间尺度：一个用于<strong>消耗 α</strong>（例如日历时间），一个用于<strong>计算协方差</strong>（例如信息时间）。例子：每年查看一次，共 4 年，日历时间 (t=.25)，但此时只发生了预期事件的 16%。第一个尺度告诉软件“该花多少 α”，第二个尺度告诉软件“统计量之间的相关有多强”。这两个尺度可以不同；软件会分别处理。</p>
+<h4 id="增量-α-与标称-α">增量 α 与标称 α</h4>
+<p>DOS 版输出“增量 α”和“累积 α”。增量 α 是“前几次都在界内、这一次越界”的首次越界概率；标称 α 是 (1-\Phi(c))。两者不同。读输出时不要混。</p>
+<h4 id="导出">导出</h4>
+<p>Windows 版可以把输出与图形导出到 Word。这是操作细节，今天用 R 或别的软件也能生成同样的表和图。</p>
+<hr />
+<h2 id="13-10-把两个附录接回主线">13.10 把两个附录接回主线</h2>
+<h3 id="一张表总结">一张表总结</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>统计量</th>
+  <th>权重 (p_i)</th>
+  <th>估计的生存函数</th>
+  <th>是否分离删失</th>
+  <th>能否用布朗运动监测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Logrank</td>
+  <td>1</td>
+  <td>不估计（常数）</td>
+  <td>是</td>
+  <td>可以</td>
+</tr>
+<tr>
+  <td>Wilcoxon（无删失）</td>
+  <td>(N-i+1)</td>
+  <td>(1-F(T_{(i)}))</td>
+  <td>是（无删失）</td>
+  <td>可以</td>
+</tr>
+<tr>
+  <td>Gehan</td>
+  <td>(N_i)</td>
+  <td>(\min(T,C)) 的生存函数</td>
+  <td>否</td>
+  <td>不可以</td>
+</tr>
+<tr>
+  <td>Peto–Prentice</td>
+  <td>(\hat S(T_{(i)}))</td>
+  <td>(T) 的生存函数</td>
+  <td>是</td>
+  <td>可以</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是附录 I 的结论，也是第 6 章监测方法的数学依据。</p>
+<h3 id="两个附录的分工">两个附录的分工</h3>
+<ul>
+<li>附录 I 回答“为什么”：为什么 logrank 可以写成每个死亡时刻的贡献之和；为什么它的权重不依赖删失；为什么 Gehan 不可以。</li>
+<li>附录 II 回答“怎么做”：怎么在试验前算漂移与样本量；怎么在试验中用实际信息分数算边界；怎么在试验后算 p 值、估计与区间；怎么截断边界、处理双时间尺度。</li>
+</ul>
+<p>两者合起来，才是完整的生存监测：<strong>一个可监测的统计量 + 一套可执行的边界与推断。</strong></p>
+<h3 id="一页工作流">一页工作流</h3>
+<p>若你要设计一项生存试验的监测，按顺序问：</p>
+<ol>
+<li><strong>终点与效应形状</strong>：比例风险，还是早期/晚期差异？决定用 logrank、Peto–Prentice 还是加权 logrank。</li>
+<li><strong>信息分数</strong>：用事件数，还是日历时间？计划多少事件？实际事件数落后时怎么办？</li>
+<li><strong>统计量</strong>：权重是否分离删失？若用 Gehan，不能用标准布朗运动边界。</li>
+<li><strong>消耗函数</strong>：线性、Pocock 型、OBF 型，还是其他？上、下边界是否分离？</li>
+<li><strong>查看计划</strong>：几次、何时？实际查看的信息分数是多少？</li>
+<li><strong>停止后推断</strong>：分阶段 p 值、Kim 估计、监测调整的置信区间；查看次数填实际值。</li>
+<li><strong>敏感性</strong>：非信息性删失是否可信？PHM 是否可信？若不可信，结论有多稳健？</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 13.1　寿命表与 Kaplan–Meier</div>
+<p>一项 6 人研究，事件时间（年）为 1、2、3、4、5、6；第 3 个观测在 3 年时删失，其余为死亡。(a) 写出每个事件时刻的风险集与 KM 估计；(b) 求 \(\hat S(3.5)\) 与 \(\hat S(5.5)\)；(c) 若把 3 年的删失误当成死亡，\(\hat S(3.5)\) 会变成多少？</p>
+<details><summary>展开答案</summary>
+<p>(a) \(t=1\)：风险集 6，死亡 1，\(\hat S=5/6\)。\(t=2\)：风险集 5，死亡 1，\(\hat S=(5/6)(4/5)=4/6\)。\(t=3\)：风险集 4，删失，\(\hat S=4/6\)。\(t=4\)：风险集 3，死亡 1，\(\hat S=(4/6)(2/3)=8/18=4/9\)。\(t=5\)：风险集 2，死亡 1，\(\hat S=(4/9)(1/2)=2/9\)。\(t=6\)：风险集 1，死亡 1，\(\hat S=0\)。(b) \(\hat S(3.5)=4/6=.667\)；\(\hat S(5.5)=2/9=.222\)。(c) 若 3 年是死亡：\(t=3\) 风险集 4，死亡 1，\(\hat S=(4/6)(3/4)=1/2\)；之后 \(t=4\) 风险集 3，\(\hat S=(1/2)(2/3)=1/3\)。\(\hat S(3.5)=.5\)，比正确值 .667 低。删失与死亡的区别不是术语问题，它直接改变风险集与曲线。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.2　风险函数与指数分布</div>
+<p>设 \(T\sim\mathrm{Exp}(\lambda=.1)\)（时间以年计）。(a) 写出 \(S(t)\)、\(f(t)\)、\(\lambda(t)\)、\(\Gamma(t)\)；(b) 求中位生存时间；(c) 验证无记忆性：\(\Pr(T>8\mid T>5)=\Pr(T>3)\)；(d) 若另一组的风险是该组的 1.5 倍，写出其生存函数。</p>
+<details><summary>展开答案</summary>
+<p>(a) \(S(t)=e^{-.1t}\)，\(f(t)=.1e^{-.1t}\)，\(\lambda(t)=.1\)，\(\Gamma(t)=.1t\)。(b) 解 \(e^{-.1t}=.5\)，得 \(t=\log2/.1=6.931\) 年。(c) \(\Pr(T>8\mid T>5)=e^{-.1(8-5)}=e^{-.3}=\Pr(T>3)\)。(d) \(S_2(t)=S_1(t)^{1.5}=e^{-.15t}\)，即 \(\mathrm{Exp}(.15)\)。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.3　概率积分变换与比例风险</div>
+<p>设对照组 \(S_C(t)=e^{-0.2t}\)，试验组在 PHM 下 \(R=.6\)。(a) 写出 \(S_E(t)\)；(b) 用 \(G_1^{-1}(w)=-\log(1-w)\) 把 \(T_C\) 与 \(T_E\) 变换为指数变量，写出变换后的参数；(c) 若 \(T_C=5\)，变换后的值是多少？(d) 这个变换为什么保序？</p>
+<details><summary>展开答案</summary>
+<p>(a) \(S_E(t)=S_C(t)^{.6}=e^{-0.12t}\)。(b) \(G_1^{-1}\{F_C(T_C)\}=-\log S_C(T_C)=.2T_C\sim\mathrm{Exp}(1)\)；\(G_1^{-1}\{F_C(T_E)\}=-\log S_C(T_E)=-\log\{S_E(T_E)^{1/.6}\}=.12T_E/.6=.2T_E\sim\mathrm{Exp}(.6)\)。所以对照组参数 1，试验组参数 \(R=.6\)。(c) \(.2\times5=1\)。(d) \(G_1^{-1}\circ F_C\) 是单调递增函数（\(F_C\) 单调增，\(G_1^{-1}\) 单调增），所以不改变次序；秩统计量只依赖次序。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.4　Savage 得分</div>
+<p>\(N=5\)，次序为 1 到 5。(a) 用 \(a^*[N,i]=1/N+1/(N-1)+\cdots+1/(N-i+1)-1\) 算五个 Savage 得分；(b) 验证它们之和为 0；(c) 若女生是第 1、3、5 位，求女生队得分和；(d) 若把第 5 位的得分改成 Wilcoxon 的 +2，女生队和是多少？</p>
+<details><summary>展开答案</summary>
+<p>(a) \(i=1:1/5-1=-.8\)；\(i=2:1/5+1/4-1=-.55\)；\(i=3:1/5+1/4+1/3-1=-.2167\)；\(i=4:\) 再加 \(1/2\)，得 \(.2833\)；\(i=5:\) 再加 \(1\)，得 \(1.2833\)。(b) 和 \(=-.8-.55-.2167+.2833+1.2833=0\)。(c) \(-.8-.2167+1.2833=.2667\)。(d) \(-.8-.2167+2=.9833\)。这说明换得分函数会改变结论；Savage 与 Wilcoxon 不是同一个检验。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.5　无删失的付款</div>
+<p>五人游戏，时间 67、121、254、517、795，女生为第 1、3、5 位。(a) 按 Savage 付款（每个失败者付 1，均分），算五人净收益与女生队和；(b) 按 Wilcoxon 付款（每个失败者给每个幸存者 1），算五人净收益与女生队和；(c) 为什么两个和不同？</p>
+<details><summary>展开答案</summary>
+<p>(a) Savage：Pam \(-0.8\)，Gordon \(-0.55\)，Becky \(-0.2167\)，Bill \(0.2833\)，Mary \(1.2833\)；女生和 \(0.2667\)。(b) Wilcoxon：Pam \(1-5=-4\)，Gordon \(1+1-4=-2\)，Becky \(2+1-3=0\)，Bill \(3+1-2=2\)，Mary \(4+1-1=4\)；女生和 \(-4+0+4=0\)。(c) 付款规则不同：Savage 给晚期事件更大权重（\(-\log(1-w)\)），Wilcoxon 给中间秩更大权重（线性）。同一组数据，不同得分函数对“更好”的定义不同，结论可以不同。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.6　Becky 在 400 秒删失</div>
+<p>把表 13.5 的删失时间从 254 改成 400（仍在 121 与 517 之间）。(a) Savage 得分与女生队和是多少？(b) Wilcoxon/Gehan 得分与女生队和是多少？(c) 与 254 秒的结果比较，说明为什么相同或不同。</p>
+<details><summary>展开答案</summary>
+<p>(a) 254 与 400 都在 Gordon（121）之后、Bill（517）之前，排序相同，Savage 得分不变：Pam \(-0.8\)，Gordon \(-0.55\)，Becky \(0.45\)，Bill \(-0.05\)，Mary \(0.95\)；女生和 \(0.60\)。(b) Wilcoxon 也不变：\(-4,-2,2,1,3\)；女生和 \(1\)。(c) 统计量只依赖次序；在两个事件之间移动删失时间，次序不变，得分不变。只有删失跨过事件时刻（121 或 517）时，风险集改变，统计量才跳变。这就是图 13.1 的阶梯形状。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.7　加权 Mantel–Haenszel</div>
+<p>某死亡时刻，风险集中男生 \(m_i=40\)，女生 \(n_i=60\)，死亡者是男生（\(O_i=1\)）。(a) 算 \(E_i\) 与 \(O_i-E_i\)；(b) 若权重 \(p_i=1\)，贡献是多少？(c) 若权重 \(p_i=N_i=100\)，贡献是多少？(d) 若权重是 Peto–Prentice 的 \(\hat S(T_{(i)})=.5\)，贡献是多少？(e) 哪种权重把删失分布带进来了？</p>
+<details><summary>展开答案</summary>
+<p>(a) \(N_i=100\)，\(E_i=40/100=.4\)，\(O_i-E_i=.6\)。(b) \(1\times.6=.6\)。(c) \(100\times.6=60\)。(d) \(.5\times.6=.3\)。(e) Gehan 的 \(p_i=N_i\)：\(N_i\) 是风险集人数，随删失变化，估计的是 \(\min(T,C)\) 的生存函数。Logrank 的 1 与 Peto–Prentice 的 KM 权重都不直接依赖删失分布。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.8　漂移与样本量</div>
+<p>一项试验，\(\delta=5\)，\(\sigma=12\)，每组 \(N=100\)。(a) 用 (14.1) 算 \(\theta\)；(b) 若监测使所需漂移从 3.24 增加到 3.44，样本量要增加多少百分比？(c) 若想把样本量控制在无监测的 1.1 倍以内，最大允许的漂移是多少？</p>
+<details><summary>展开答案</summary>
+<p>(a) \(\theta=5/\sqrt{2(12)^2/100}=5/\sqrt{2.88}=5/1.697=2.946\)。(b) \((3.44/3.24)^2=1.127\)，增加约 12.7%。(c) \(\theta_{\max}=3.24\sqrt{1.1}=3.398\)。漂移超过这个值，样本量增加就超过 10%。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.9　分阶段 p 值</div>
+<p>假设只有两次查看，\(t_1=.5\)，\(t_2=1\)，边界 \(c_1=2.5\)，\(c_2=2.0\)。观测到 \(Z(.5)=2.6\)，试验在第一次查看停止。(a) 分阶段双侧 p 值的表达式是什么？(b) 它等于 \(2\{1-\Phi(2.6)\}\) 吗？为什么？(c) 若观测到 \(Z(.5)=1.0\)、\(Z(1)=2.1\)，p 值的表达式又是什么？</p>
+<details><summary>展开答案</summary>
+<p>(a) \(\Pr\{|Z(.5)|\ge2.6\}\)。第一次就停止，p 值只需算这一条尾概率；边界 2.5 只决定“停不停”，不充当尾概率的阈值。(b) 等于 \(2\{1-\Phi(2.6)\}\)。停止发生在第一次查看，没有更早的越界路径要并进来，分阶段 p 值退化为普通固定样本 p 值。关键区别是：<strong>停止的那一次用观测值</strong>，之前各次才用边界。(c) \(\Pr\{|Z(.5)|\ge2.5\ \cup\ |Z(1)|\ge2.1\}\)。第一次没有停止（1.0 &lt; 2.5），所以第一次项用边界 2.5；第二次是停止的那次，用观测值 2.1。这是一个二元正态的联合概率，不是两个尾概率的简单相加。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 13.10　停止后估计与区间</div>
+<p>附录 II 的例子：\(Z(.80)=2.66\)，naive 漂移估计 \(2.974\)，Kim 估计 \(2.6655\)，漂移 95% CI \((.2432,4.9763)\)，\(\delta\) 的 CI \((.36,7.42)\)（\(N=100\)/组，\(s=10.54\)）。(a) 为什么 naive 估计偏大？(b) 为什么 Kim 估计更小？(c) 为什么漂移的 CI 不随 N 变，而 \(\delta\) 的 CI 随 N 变？(d) 若 \(N=200\)，\(\delta\) 的 CI 是多少？</p>
+<details><summary>展开答案</summary>
+<p>(a) 试验在 \(Z\) 越过边界时停止，停止规则偏向选择较大的 \(Z\)；naive 把停止时的 \(Z/\sqrt t\) 当固定样本估计，忽略了这种选择，因而偏大。(b) Kim 估计反解“结果至少与观测一样极端”的单侧概率为 .50 的 \(\theta\)，把停止规则放回概率计算，所以比 naive 小。(c) \(\theta\) 是无量纲漂移，CI 只由边界、信息分数与观测 \(Z\) 决定；\(\delta=\theta\sqrt{2\sigma^2/N}\)，N 只在这个换算里出现。N 越大，同样的 \(\theta\) 区间对应的 \(\delta\) 区间越窄。(d) 乘以 \(\sqrt{100/200}=.7071\)：\((0.36\times.7071,\ 7.42\times.7071)=(.25,5.25)\)；用未舍入的漂移区间算是 \((.26,5.25)\)，与书中一致。差异来自先舍入再缩放。</p>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>survival analysis</td>
+  <td>生存分析</td>
+  <td>事件发生前的时间</td>
+</tr>
+<tr>
+  <td>failure</td>
+  <td>失效</td>
+  <td>不一定是死亡</td>
+</tr>
+<tr>
+  <td>censoring</td>
+  <td>删失</td>
+  <td>只知道事件时间至少/至多为某值</td>
+</tr>
+<tr>
+  <td>noninformative censoring</td>
+  <td>非信息性删失</td>
+  <td>删失与预后无关</td>
+</tr>
+<tr>
+  <td>life table</td>
+  <td>寿命表</td>
+  <td>固定区间的条件概率表</td>
+</tr>
+<tr>
+  <td>Kaplan–Meier curve</td>
+  <td>Kaplan–Meier 曲线</td>
+  <td>乘积限估计</td>
+</tr>
+<tr>
+  <td>hazard function</td>
+  <td>风险函数</td>
+  <td>单位时间失败强度</td>
+</tr>
+<tr>
+  <td>cumulative hazard</td>
+  <td>累积风险函数</td>
+  <td>(\Gamma(t)=\int_0^t\lambda)</td>
+</tr>
+<tr>
+  <td>exponential distribution</td>
+  <td>指数分布</td>
+  <td>常数风险</td>
+</tr>
+<tr>
+  <td>memoryless property</td>
+  <td>无记忆性</td>
+  <td>剩余寿命同分布</td>
+</tr>
+<tr>
+  <td>proportional hazards model (PHM)</td>
+  <td>比例风险模型</td>
+  <td>(\lambda_E=R\lambda_C)</td>
+</tr>
+<tr>
+  <td>probability integral transform</td>
+  <td>概率积分变换</td>
+  <td>(G(X)\sim U(0,1))</td>
+</tr>
+<tr>
+  <td>rank statistic</td>
+  <td>秩统计量</td>
+  <td>只依赖次序</td>
+</tr>
+<tr>
+  <td>linear rank statistic</td>
+  <td>线性秩统计量</td>
+  <td>中心化得分之和</td>
+</tr>
+<tr>
+  <td>score function</td>
+  <td>得分函数</td>
+  <td>(\phi(w))</td>
+</tr>
+<tr>
+  <td>exact score</td>
+  <td>精确得分</td>
+  <td>(\mathrm{E}\phi(U[N,i]))</td>
+</tr>
+<tr>
+  <td>approximate score</td>
+  <td>近似得分</td>
+  <td>(\phi(i/(N+1)))</td>
+</tr>
+<tr>
+  <td>centered score</td>
+  <td>中心化得分</td>
+  <td>减去平均</td>
+</tr>
+<tr>
+  <td>Savage score</td>
+  <td>Savage 得分</td>
+  <td>指数次序统计量期望</td>
+</tr>
+<tr>
+  <td>Wilcoxon score</td>
+  <td>Wilcoxon 得分</td>
+  <td>线性秩得分</td>
+</tr>
+<tr>
+  <td>logrank score</td>
+  <td>对数秩得分</td>
+  <td>Savage 的近似得分</td>
+</tr>
+<tr>
+  <td>payment function</td>
+  <td>支付函数</td>
+  <td>(p(t))</td>
+</tr>
+<tr>
+  <td>net gain</td>
+  <td>净收益</td>
+  <td>得分</td>
+</tr>
+<tr>
+  <td>stochastic ordering</td>
+  <td>随机序</td>
+  <td>生存函数逐点比较</td>
+</tr>
+<tr>
+  <td>Lehmann alternative</td>
+  <td>Lehmann 备择</td>
+  <td>(S_Y=S_X^R)</td>
+</tr>
+<tr>
+  <td>location shift</td>
+  <td>位置平移</td>
+  <td>(Y=X+a)</td>
+</tr>
+<tr>
+  <td>U-statistic</td>
+  <td>U 统计量</td>
+  <td>Mann–Whitney</td>
+</tr>
+<tr>
+  <td>Gehan statistic</td>
+  <td>Gehan 统计量</td>
+  <td>删失 Wilcoxon</td>
+</tr>
+<tr>
+  <td>Mantel–Haenszel statistic</td>
+  <td>Mantel–Haenszel 统计量</td>
+  <td>分层 (2\times2) 表合并</td>
+</tr>
+<tr>
+  <td>weighted Mantel–Haenszel</td>
+  <td>加权 Mantel–Haenszel</td>
+  <td>(S=\sum p_i(O_i-E_i))</td>
+</tr>
+<tr>
+  <td>Peto–Prentice statistic</td>
+  <td>Peto–Prentice 统计量</td>
+  <td>KM 权重</td>
+</tr>
+<tr>
+  <td>risk set</td>
+  <td>风险集</td>
+  <td>事件前仍在观察的人</td>
+</tr>
+<tr>
+  <td>at risk</td>
+  <td>处于风险中</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td>information fraction</td>
+  <td>信息分数</td>
+  <td>已观察事件/计划事件</td>
+</tr>
+<tr>
+  <td>drift parameter</td>
+  <td>漂移参数</td>
+  <td>(\theta=\delta/\sqrt{2\sigma^2/N})</td>
+</tr>
+<tr>
+  <td>spending function</td>
+  <td>消耗函数</td>
+  <td>(\alpha^*(t))</td>
+</tr>
+<tr>
+  <td>stagewise ordering</td>
+  <td>分阶段排序</td>
+  <td>停止后推断</td>
+</tr>
+<tr>
+  <td>median-unbiased</td>
+  <td>中位数无偏</td>
+  <td>Kim 估计</td>
+</tr>
+<tr>
+  <td>repeated confidence interval</td>
+  <td>重复置信区间</td>
+  <td>RCI</td>
+</tr>
+<tr>
+  <td>truncation</td>
+  <td>截断</td>
+  <td>边界上限</td>
+</tr>
+<tr>
+  <td>nominal alpha</td>
+  <td>标称 α</td>
+  <td>(1-\Phi(c))</td>
+</tr>
+<tr>
+  <td>cumulative alpha</td>
+  <td>累积 α</td>
+  <td>到某次查看的总Ⅰ 类错误</td>
+</tr>
+<tr>
+  <td>incremental alpha</td>
+  <td>增量 α</td>
+  <td>首次越界概率</td>
+</tr>
+<tr>
+  <td>two time scales</td>
+  <td>双时间尺度</td>
+  <td>消耗 α 与协方差分开</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>删失时刻 KM 曲线下降。</strong> 错。曲线只在死亡时刻下降；删失只移除风险集成员。</li>
+<li><strong>“254+”等于 254 岁死亡。</strong> 错。它表示事件时间至少 254；真实时间未知。</li>
+<li><strong>风险函数是概率。</strong> 错。它是率，可以大于 1；(\lambda(t)\Delta t) 才是近似概率。</li>
+<li><strong>所有分布都有无记忆性。</strong> 错。只有指数分布（离散情形是几何分布）有。</li>
+<li><strong>“降低死亡率”就是比例风险。</strong> 错。比例风险是更强的假设：风险按固定比例降低；一般风险降低不一定满足 PHM。</li>
+<li><strong>Savage 得分就是秩。</strong> 错。Savage 用 (-\log(1-w))，给晚期事件更大权重；Wilcoxon 才是线性秩。</li>
+<li><strong>Wilcoxon 与 logrank 总是一致。</strong> 错。五人游戏就是反例：Savage 判女生赢，Wilcoxon 判平局。</li>
+<li><strong>Gehan 是唯一正确的删失 Wilcoxon。</strong> 错。Gehan 是自然的配对推广，但权重混入删失分布；Peto–Prentice 用 KM 权重修了这一点。</li>
+<li><strong>logrank 对删失时间完全不变。</strong> 错。风险集变，统计量也变；不变的是每个死亡的权重 1。</li>
+<li><strong>加权 Mantel–Haenszel 的分母没有求和。</strong> 错。原书 (13.6) 漏印了求和号；标准形式是 (\sum p_i^2E_i(1-E_i))。</li>
+<li><strong>任何生存统计量都能用布朗运动监测。</strong> 错。只有权重分离删失的统计量可以；Gehan 不行。</li>
+<li><strong>信息分数就是日历时间比例。</strong> 不一定。生存试验通常用事件数比例；日历时间只是其中一个尺度。</li>
+<li><strong>算置信区间时查看次数填计划值。</strong> 错。要填实际发生的次数，因为标准化统计量作用在最后一次实际查看上。</li>
+<li><strong>Kim 估计是 MLE。</strong> 错。它是中位数无偏估计；MLE 在停止后也有偏，且计算不同。</li>
+<li><strong>naive 漂移估计是无偏的。</strong> 错。停止规则使它偏大。</li>
+<li><strong>漂移的 CI 随样本量变窄。</strong> 错。漂移 CI 不依赖 N；变窄的是 (\delta) 的 CI。</li>
+<li><strong>截断边界不改变早期 α。</strong> 错。截断提高早期 α，软件通过提高后期边界把指定时点的累积 α 拉回原值。</li>
+<li><strong>标称 α、累积 α、增量 α 是一回事。</strong> 错。三者定义不同，读软件输出时要看清。</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>| # | 位置 | 问题 | 处理 |
+|---|---|---|---|
+| 1 | 附录 I，印刷页 236（PDF 249），公式 (13.6) | 分母印成 (\sqrt{p_i^2E_i(1-E_i)})，漏了求和号；同页文字与标准形式都有 (\sum) | 教程按带求和号的版本写；这是印刷错误 |
+| 2 | 附录 I，印刷页 228（PDF 241），Result 13.3 证明 | 写“指数分布的无记忆性（Result 13.2）”，但无记忆性是 Result 13.1；Result 13.2 是概率积分变换 | 记录，不替原书改；教程引用 Result 13.1 |
+| 3 | 附录 II，印刷页 241（PDF 254）与 242–243（PDF 255–256） | 14.3 节在 (t=.18) 处给边界 2.6121；14.4 节算 p 值与漂移估计时改用 2.4376。用 2.4376 可复现 .03719 与 2.6655；用 2.6121 得 p=.03227 | 保留两个数并标出；实际设计必须统一 |
+| 4 | 附录 II，印刷页 242（PDF 255），p 值事件表达式 | 印成 (\cdots\ge2.2746|\ \cup\cdots)，多了一个竖线 | 排版错误；教程去掉 |
+| 5 | 附录 I，印刷页 237（PDF 250），13.7 节标题下 | “Maentel-Haenszel”拼写错误，应为 Mantel | 记录；教程统一写 Mantel |
+| 6 | 译本 <code>chapter17.html</code>，表 13.5 | HTML 表格抽取后列错位、数字粘连；Savage/Wilcoxon 得分与付款难以直接读 | 教程按付款规则重算，数值与原书正文的 0.60、1 一致 |
+| 7 | 附录 I，印刷页 222（PDF 235），表 13.1 | 第三行 (\hat S=.882)；用未舍入的 (.912\times.9671) 得 .8820 | 舍入，不是错误；教程同时给 .882 与 .8820 |
+| 8 | 附录 II，印刷页 240（PDF 253），14.2 节 | 漂移 3.4376；用 R 复算 3.4373，样本量比 1.1255 vs 书中 1.126 | 舍入；教程用书中值并注明复算值 |</p>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从 (\lambda(t)) 的定义推出 (\lambda=f/S=-d\log S/dt)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 (S(t)=\exp{-\Gamma(t)})，并解释 (\Gamma) 的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能证明指数分布的无记忆性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 PHM 下 (S_E=S_C^R)，并用概率积分变换把两条曲线变成 (\mathrm{Exp}(1)) 与 (\mathrm{Exp}(R))。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Result 13.3 的两个期望，并解释均匀间隔与指数无记忆性的证明思路。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算寿命表的 (q,p,\hat S)，并解释条件概率连乘。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算含删失的 KM，并说明删失时刻曲线为什么不下降。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出线性秩统计量 (S=\sum c[N,i]I{T_i\in\text{组1}})，并解释中心化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算 (N=5) 的 Savage 得分与 Wilcoxon 得分。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用付款规则复算表 13.4 的 (0.27) 与 (0)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用付款规则复算表 13.5 的 (0.60) 与 (1)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 Savage 付款恒为 1，Wilcoxon 付款为 (N_i)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 (13.5)、(13.6)、(13.7)，并指出 (13.6) 的求和号问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 Gehan 权重 (N_i) 为什么混入删失分布，Peto–Prentice 如何修正。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出生存试验用布朗运动监测的判据。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释信息分数为什么用事件数，以及实际信息分数与计划不一致时怎么办。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算附录 II 的漂移 3.4376、边界 2.4977/2.4071/2.3208/2.2448。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算实际信息分数下的边界 2.6121/2.2746/2.3110。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释分阶段 p 值 .03719 与单点尾概率的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 naive 漂移 2.974 为什么偏大，Kim 估计 2.6655 为什么更小。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把漂移 CI ((.2432,4.9763)) 换算为 (\delta) CI ((.36,7.42))，并解释 N=200 时为什么变成 ((.26,5.25))。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释边界截断如何把 α 从早期挪到后期。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分标称 α、累积 α、增量 α。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 2.6121 与 2.4376 的原书不一致，并知道实际设计要统一。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把附录 I 的权重判据与附录 II 的软件流程接成一条完整的生存监测工作流。</li>
+</ul>
+<hr />
+<h2 id="下一讲">下一讲</h2>
+<p>这是全书 14 讲的最后一讲。附录 I–II 合讲完毕，正文与附录的讲解到此结束。下一步不是“下一章”，而是<strong>收尾</strong>：按 <code>claude tutorial/工作计划.md</code> 第 4 节的六步，检查全部讲次的链接、页码、数值、图表与进度状态；把 <code>progress.json</code> 的 <code>next_chapter_to_generate</code> 置空，把 <code>README.md</code>、<code>index.html</code>、<code>SCAFFOLD.md</code> 的状态统一为 00–13 全部 <code>material_ready</code>；最后清理临时文件与后台浏览器进程。</p>
+<p>在收尾之前，建议先回到本讲的复习清单，任选三条做自测：例如“复算表 13.5 的 0.60”“解释 Gehan 为什么不能用布朗运动”“把漂移 CI 换算成 (\delta) CI”。能讲清楚这三条，附录 I–II 的主线就抓住了。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="12-topics-not-covered.html"><span>上一章</span>12 · 未涵盖的主题</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn disabled"></span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Michael A. Proschan、K.K. Gordon Lan、Janet Turk Wittes，
+      <em>Statistical Monitoring of Clinical Trials: A Unified Approach</em>（Springer，2006）编写。
+      中文讲解、交互图与练习为教学增补。原书是三位作者的专著，全书围绕一条论证线展开：
+      <strong>多数监测方法共享布朗运动这一数学框架</strong>；教程顺着这条线讲，并在原书立场之外明确标注教学补充。
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

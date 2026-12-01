@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ⅰ–Ⅱ 期试验的贝叶斯设计 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Ⅰ–Ⅱ</span>
+    <span class="brand-text">Ⅰ–Ⅱ 期试验的贝叶斯设计<small>Bayesian Designs for Phase I–II Clinical Trials — Yuan · Nguyen · Thall (2016)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Ying Yuan · Hoang Q. Nguyen · Peter F. Thall · Chapman &amp; Hall/CRC Biostatistics Series · 2016</div>
+    <h1>Ⅰ–Ⅱ 期试验的贝叶斯设计<br>交互式学习教程</h1>
+    <p class="subtitle">实验性治疗方案首次用于人体时，怎样在同一个试验里同时看<strong>毒性</strong>与<strong>疗效</strong>，
+      用小型相继队列的贝叶斯后验逐队列选剂量/方案？这本书用 <strong>14 章</strong>把“疗效–毒性权衡”的决策逻辑一路展开：
+      传统 3+3/CRM 的局限、EffTox、迟发结局、效用、个体化剂量、联合试验、靶向药、两周期、剂量–方案、退出，
+      最后落到 tPA 卒中与早产儿镇静两个真实临床问题。共 15 讲，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">15<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">14 <span class="unit">章正文</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">78</div></div>
+    <div class="stat"><div class="label">已生成练习/自检</div><div class="value" id="ex-count">165</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 教学补充 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    这本书不是“再写一本 BOIN”，也不是剂量寻找的综述；它的主线是：<strong>当前数据 → 后验 → 可接受剂量/方案集 → 下一队列决策 → 模拟评估</strong>。
+    读每一章时固定问五个问题：模型是什么？先验怎么来？可接受性标准是什么？决策规则是什么？模拟评估哪些运行特性？</p>
+    <p style="margin-bottom:0">这本书的定位可以压成一句话：
+    <strong>Ⅰ–Ⅱ 期设计不是把 Ⅰ 期和 Ⅱ 期拼在一起，而是把“疗效”和“毒性”放进同一个序贯决策规则</strong>。
+    它的收益是效率与伦理（少让患者接受无效或过毒方案）；代价是先验主观性、模型假设、计算复杂度与监管沟通成本。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem">00–14 讲已全部生成（全书完成）；全书 14 章正文与 00 讲规划共 15 讲，均标为 material_ready。每讲标为 <code>material_ready</code>：资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">15 讲速览、五段结构、核心决策环、14 章地图、页码偏移 +15、19 个译本 HTML ≠ 14 章、空白页与缺索引、无 R 代码与缺包对策；图 0.1「14 章篇幅与五段结构」、图 0.2「印刷页 ↔ PDF 页换算器」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一段 · 基础与动机（第 1–3 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-why-phase-i-ii.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">为什么要开展 Ⅰ–Ⅱ 期试验？</div>
+      <div class="road-desc">传统范式：3+3、MTD、拓展队列；CRM 的改进与仍存的局限；忽略疗效、迟发结局、猜测给药方案、患者异质性为什么会让 Ⅰ 期选出的 MTD 在 Ⅱ 期失效。含 3 个交互图、10 道练习、40 条术语；表 1.1–1.5、图 1.1 全部重画</div></div>
+    </a>
+    <a class="road-row" href="02-phase-i-ii-paradigm.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">Ⅰ–Ⅱ 期范式</div>
+      <div class="road-desc">疗效与毒性同时进入决策：七要素、治疗方案、六类结局、序贯自适应、三种风险–获益策略、黏性与自适应随机化、模拟作为设计工具。表 2.1–2.2 重画，另含 3 个交互图、10 道练习、49 条术语</div></div>
+    </a>
+    <a class="road-row" href="03-establishing-priors.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">设定先验</div>
+      <div class="road-desc">病态先验的两种极端、诱导先验在 0/1 两端堆集、先验有效样本量 ESS、由专家取值反解超均值、最小二乘与伪抽样算法。表 3.1 重画，另含 3 个交互图、10 道练习、39 条术语</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二段 · 疗效–毒性权衡的核心（第 4–6 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="04-efficacy-toxicity-tradeoff.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">基于疗效–毒性权衡的设计</div>
+      <div class="road-desc">EffTox：疗效–毒性概率模型、剂量可接受性标准、权衡等值线、先验校准、设计构造步骤、对目标等值线与 ESS 的敏感性、三分与事件时间结局；AML/MDS 的丙戊酸+伊达比星示例、事件时间的前列腺癌示例；30 页，分两单元。含 5 个交互图、10 道练习、12 条原书问题；表 4.1–4.6 全部重画</div></div>
+    </a>
+    <a class="road-row" href="05-late-onset-outcomes.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">含迟发性结局的设计</div>
+      <div class="road-desc">迟发结局当作缺失数据：评价窗口与入组速率、缺失机制、概率模型、延迟结局填补、急性白血病与多发性骨髓瘤示例。含 5 个交互图、10 道练习、10 条原书问题；Table 5.1–5.2 重画，6 张原书图由 5 张教程图覆盖</div></div>
+    </a>
+    <a class="road-row" href="06-utility-based-designs.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">基于效用的设计</div>
+      <div class="road-desc">把疗效与毒性映射到效用：三水平排序反转、2×2 只提炼两个效用、独立近似权衡等值线、DIPG 16 格效用与二分类信息损失；后验预测平均、可接受性门控、R_select/R_treat、效用敏感性与成本扩展；有序边际模型 + Gaussian copula + 单调重参数 + AR、伪抽样先验、六情景模拟与 UAROET。含 5 个交互图、10 道练习、15 条易错点、16 条原书问题；Table 6.1–6.7 全部重画</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第三段 · 个体化与联合（第 7–8 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="07-personalized-dose-finding.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">个体化剂量探索</div>
+      <div class="road-desc">含协变量的 EffToxCovs：历史数据信息性先验、Gaussian copula、协变量特异可接受性界、PR104 试验（274 例历史、17 例后的停止、6/41 后验）；生物标志物与 CPLS 成分、潜变量有序模型与广义累积 probit、两阶段 BOIN + AR、Table 7.5 的 90% 目标剂量。含 7 个交互图、10 道练习、17 条易错点、14 条原书问题；Table 7.1–7.5 全部重画，Figure 7.1–7.4 由教程图覆盖</div></div>
+    </a>
+    <a class="road-row" href="08-combination-trials.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">药物联合试验</div>
+      <div class="road-desc">二维剂量对与概率等值线、copula 型毒性模型 (8.1)、MRAR 逐个分配与定理 8.1.1、黑色素瘤案例（Table 8.1/8.2）；有序结局的 GCR-GAO、Gaussian/FGM copula、实体瘤 Table 8.3–8.5、mTOR 三药联合与 PDS/GCR-PDS-AO、Table 8.6–8.9、Figure 8.4 的样本量敏感性。含 7 个交互图、10 道练习、20 条易错点、13 条原书问题；Table 8.1–8.9 全部重画，Figure 8.1–8.4 由教程图覆盖</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第四段 · 靶向、周期与方案（第 9–11 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="09-molecularly-targeted-agents.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">分子靶向药物的优化</div>
+      <div class="road-desc">非单调剂量–疗效与 OBD 定义、单一 MTA 的 Beta–二项 + PAVA/双侧保序/局部 logistic、伊马替尼+紫杉醇的有效剂量反解与两阶段区域递增、两种 MTA 的变点毒性 (9.8) 与 g 度邻域探索规则、Table 9.1–9.5 与 Figure 9.1–9.3。含 9 个交互图、12 道练习、22 条易错点、12 条原书问题；表格全部重画，原书图由教程图覆盖</div></div>
+    </a>
+    <a class="road-row" href="10-two-cycle-doses.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">两个周期中的剂量优化</div>
+      <div class="road-desc">多周期动态治疗方案与短视–全局决策、潜变量 probit（周期随机效应 + 诱导相关）、效用锚点与 Bellman 回推、Q2/d2opt/q1、三条可接受性门控与 AR(ε)、Table 10.1–10.4 的八个情景与五种设计（DTM2/3+3a/3+3b/ECRM/ETEOR）。含 5 个交互图、12 道练习、22 条易错点、11 条原书问题；表格全部重画，原书图由教程图覆盖</div></div>
+    </a>
+    <a class="road-row" href="11-dose-and-schedule.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">剂量与给药方案的最优化</div>
+      <div class="road-desc">方案依赖的 MTD（同一核苷类似物三个 MTD、吉西他滨 allo-SCT 事故、方向相反的方案效应）、三分结局设计（(11.1)–(11.5)、自适应截点、Table 11.1/11.2）、事件时间设计（效用曲面 (11.6)、Table 11.3、广义 gamma (11.7)–(11.9)、FGM copula (11.11)、区间删失似然 (11.10)、设计 1/2 (11.12)/(11.13)、半竞争风险、Table 11.4–11.6）。含 6 个交互图、12 道练习、25 条易错点、9 条原书问题；Table 11.1–11.6 全部重画，Figure 11.1 由教程图覆盖</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第五段 · 退出与临床案例（第 12–14 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="12-dropouts.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">处理退出</div>
+      <div class="road-desc">信息性退出与「填 0」的偏差（MIC1/MIC2、沙利度胺、plerixafor AML 五剂量）、毒性模型 (12.1)、共享脆弱性 PH 模型 (12.2)–(12.3)、事件时间疗效 πE(d)、四类删失的单例似然、启动规则与三步算法 (12.4)–(12.5)、Table 12.1 两情景两退出率八行、AFT + log-logistic 敏感性（Figure 12.2/12.3）。含 6 个交互图、12 道练习、25 条易错点、8 条原书问题；Table 12.1 全表照录，Figure 12.1–12.3 由教程图覆盖（12.3 按目测值重画）</div></div>
+    </a>
+    <a class="road-row" href="13-intra-arterial-tpa.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">动脉内 tPA 的优化</div>
+      <div class="road-desc">IA tPA 的 (c,q) 方案空间与 6 小时窗、Y_E 在 0 处的点质量与 15 分钟区间删失、混合模型 (13.1)–(13.3)、条件毒性 (13.4)、连续与区间删失似然 (13.5)、Table 13.1 效用与后验均值目标、可接受性 (13.6)–(13.7) 与不跳级、Table 13.2 的 40 个先验均值与伪抽样三步、六情景 Table 13.3、Figure 13.1–13.3 重画、Weibull 简约模型比较。含 3 个交互图、12 道练习、25 条易错点、10 条原书问题；Table 13.1–13.3 全部重画</div></div>
+    </a>
+    <a class="road-row" href="14-preterm-sedative-dose.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">早产儿镇静剂剂量的优化</div>
+      <div class="road-desc">RDS 与 INSURE、丙泊酚六剂量与标准化、五项有序评估 A1–A5 与 GSS、三分结局 Y=(Y_G,Y_E,Y_H)、分解 (14.1) 与条件边际 (14.2)–(14.3)、FGM copula (14.4)、Beta 潜变量 (14.6)–(14.9)、20 维先验与 ESS .10、Table 14.1 四套效用、Table 14.2 单看 GSS 的反例、可接受性 (14.10)–(14.11)、Table 14.3 三设计×七情景、Figure 14.2–14.5 重画。含 9 个交互图、12 道练习、30 条易错点、11 条原书问题；表格全部重画，原书图由教程图覆盖</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据与图</h2>
+  <p>原书没有受试者级数据，图表多为模拟结果或已发表案例的汇总。教程的数字分三类：<strong>原书数据</strong>（逐格转录并复算，注明印刷页）、
+  <strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、<strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。PDF 物理页 = 印刷页 + 15，全书恒定、章界不跳变；16 个锚点已逐一核实，明细见 <code>progress.json</code>。
+  译本文件头标注的“原书第 A–B 页”是 PDF 物理页，不是印刷页；19 个译本 HTML 中只有 <code>chapter04</code>–<code>chapter17</code> 是正文第 1–14 章。
+  原书目录标 Index 301，但 PDF/译本缺索引页；不为索引单独设讲。本书无 R 代码，EffTox/UAROET/U2OET 为外部程序，本机缺 dfcrm/BOIN/bcrm/crmPack/rstan/rjags，教学实现均为手写并标注。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Ying Yuan、Hoang Q. Nguyen、Peter F. Thall，
+    <em>Bayesian Designs for Phase I–II Clinical Trials</em>（Chapman &amp; Hall/CRC Biostatistics Series，2016）编写。
+    中文讲解、交互图与练习为教学增补。原书讨论实验性治疗方案首次用于人体时的贝叶斯 Ⅰ–Ⅱ 期设计；
+    教程把<strong>作者的建模与决策逻辑、教学补充推导、以及未安装 R 包的自写实现</strong>分开标注；
+    模拟数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("bp12-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("bp12-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

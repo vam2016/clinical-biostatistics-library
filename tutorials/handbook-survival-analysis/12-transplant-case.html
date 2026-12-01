@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章　骨髓移植中的回归模型：案例研究 · 生存分析手册精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/handbook.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/chapters02-04.js"></script>
+<script defer src="assets/chapters05-06.js"></script>
+<script defer src="assets/chapters07-09.js"></script>
+<script defer src="assets/chapters10-12.js"></script>
+<script defer src="assets/chapters13-14.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存分析手册<small>Handbook of Survival Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">II · 竞争风险 · 第 12 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修与本章路线">先修与本章路线</a><a class="toc-l2" href="#12-1-研究问题与终点定义">12.1 研究问题与终点定义</a><a class="toc-l2" href="#12-2-资料审查-916不等于每列都完整">12.2 资料审查：916不等于每列都完整</a><a class="toc-l3" href="#组间不平衡">组间不平衡</a><a class="toc-l3" href="#原书计数与编码的核对">原书计数与编码的核对</a><a class="toc-l3" href="#应先完成的数据检查">应先完成的数据检查</a><a class="toc-l2" href="#12-3-总体生存分析">12.3 总体生存分析</a><a class="toc-l3" href="#12-3-1-cox拟合之前和之后都要看结构">12.3.1 Cox拟合之前和之后都要看结构</a><a class="toc-l3" href="#切点搜索与模型审查">切点搜索与模型审查</a><a class="toc-l3" href="#原书最终hr的合理解释">原书最终HR的合理解释</a><a class="toc-l3" href="#12-3-2-调整曲线-对同一人群平均">12.3.2 调整曲线：对同一人群平均</a><a class="toc-l3" href="#原书的生存曲线与逐点差">原书的生存曲线与逐点差</a><a class="toc-l2" href="#12-4-竞争风险分析">12.4 竞争风险分析</a><a class="toc-l3" href="#12-4-1-同一份资料-不同尺度的模型">12.4.1 同一份资料，不同尺度的模型</a><a class="toc-l3" href="#两条原因别风险一起解释">两条原因别风险一起解释</a><a class="toc-l3" href="#fine-gray与伪值的相似结果-不能证明假设正确">Fine–Gray与伪值的相似结果，不能证明假设正确</a><a class="toc-l3" href="#直接概率模型允许哪些变化">直接概率模型允许哪些变化</a><a class="toc-l3" href="#12-4-2-分层fine-gray与直接标准化cif">12.4.2 分层Fine–Gray与直接标准化CIF</a><a class="toc-l3" href="#原书表12-9-模型误设可改变绝对结论">原书表12.9：模型误设可改变绝对结论</a><a class="toc-l2" href="#完整r实操-构造-诊断-修正-标准化">完整R实操：构造、诊断、修正、标准化</a><a class="toc-l3" href="#资料机制与明确边界">资料机制与明确边界</a><a class="toc-l3" href="#从工作模型识别剩余问题">从工作模型识别剩余问题</a><a class="toc-l3" href="#直接标准化与bootstrap">直接标准化与bootstrap</a><a class="toc-l2" href="#12-5-如何写成可审阅的统计报告">12.5 如何写成可审阅的统计报告</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#练习-8题-附答案">练习（8题，附答案）</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#复习验收">复习验收</a><a class="toc-l2" href="#对照阅读与下一章">对照阅读与下一章</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">II · 竞争风险</div>
+      <h1>第 12 章　骨髓移植中的回归模型：案例研究</h1>
+      <p class="subtitle">沿移植案例完成终点定义、模型诊断、标准化预测和证据解释。</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>本讲沿原书12.1–12.5的案例顺序组织。学习后应能：</p>
+<ol>
+<li>为移植研究区分总体死亡、治疗失败、TRM、复发与状态占据目标。</li>
+<li>在登记资料中审查组间不平衡、缺失、中心聚类与因果解释条件。</li>
+<li>用图、时间交互和区间识别PH问题，区别时变协变量与时变系数。</li>
+<li>选择分层或时间变化模型，并说明分层后仍需检查什么。</li>
+<li>正确展开早/晚风险时间，认识数据驱动切点的选择不确定性。</li>
+<li>计算直接标准化曲线，区别平均预测与平均协变量预测。</li>
+<li>把原因别、Fine–Gray、伪值与直接二项模型放在相同研究问题下比较。</li>
+<li>从分层Fine–Gray合成主要CIF曲线，明确其余约束。</li>
+<li>解释逐点差、整段置信带、晚期少数在险者与外推边界。</li>
+<li>完成一套可复算教学案例，并把原书证据、教学结果和未验证假设分开报告。</li>
+</ol>
+<h2 id="先修与本章路线">先修与本章路线</h2>
+<p>需要 <a href="01-cox.html">第1章</a> 的Cox、Breslow和诊断，<a href="07-causal.html">第7章</a> 的因果识别，<a href="08-competing-risks.html">第8章</a> 的竞争风险，<a href="10-pseudo-values.html">第10章</a> 和 <a href="11-binomial.html">第11章</a> 的直接概率回归。这里不再把每个方法孤立介绍，而按「定义终点→核对资料→检查模型→调整曲线→解释差异」走完整流程。</p>
+<p><strong>短补充</strong>：在移植研究中，一名患者可能先复发、后死亡。复发会终止“TRM与复发”的首事件过程，却不终止总体死亡随访。相同患者可以对应两套不同的观察时间和事件编码，不能把首次复发时间误作其死亡时间。</p>
+<h2 id="12-1-研究问题与终点定义">12.1 研究问题与终点定义</h2>
+<p>原书用历史HSCT登记资料比较异基因与自体移植。这里的治疗比较首先是<strong>观察性关联</strong>；调整曲线要变成因果干预曲线，还需明确适用人群、治疗版本、时间零点、交换性、一致性与支持。异基因可获得性、病情和治疗选择均可能影响组别，不是把协变量放进模型就已经随机化。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>终点</th>
+  <th>事件</th>
+  <th>竞争/后续过程</th>
+  <th>应报告的目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>总体生存OS</td>
+  <td>任何原因死亡</td>
+  <td>复发后仍继续死亡随访</td>
+  <td>$P(T_D&gt;t)$、RMST等</td>
+</tr>
+<tr>
+  <td>无病生存/治疗失败</td>
+  <td>复发、进展或死亡的首次出现</td>
+  <td>复合首事件</td>
+  <td>无复合事件生存</td>
+</tr>
+<tr>
+  <td>TRM（本案例定义）</td>
+  <td>未先出现淋巴瘤进展即死亡</td>
+  <td>复发/进展为竞争事件</td>
+  <td>TRM的CIF</td>
+</tr>
+<tr>
+  <td>复发/进展</td>
+  <td>首次疾病复发/进展</td>
+  <td>未先复发死亡为竞争事件</td>
+  <td>复发的CIF</td>
+</tr>
+<tr>
+  <td>急性GVHD</td>
+  <td>首次急性GVHD</td>
+  <td>GVHD前死亡为竞争事件</td>
+  <td>明确时窗的CIF</td>
+</tr>
+<tr>
+  <td>当前存活伴良好植入</td>
+  <td>正面状态占据</td>
+  <td>可恢复后衰竭或死亡</td>
+  <td>状态占据概率</td>
+</tr>
+</tbody>
+</table></div>
+<p>TRM是该研究按事件顺序定义的结局，并不保证每一例都经因果判定“由治疗导致”；“治疗相关”这一名称不能代替死亡原因归因。把改变后续风险的所有事件都定义成竞争事件，会改变所问的首事件目标；应先说明为何该事件发生后目标不再可能或不再是本次研究关注。</p>
+<p>原书引言的世界移植总数、年例数及软件使用状况属于写作时背景，本讲不把它们作为当前统计或现行治疗建议。</p>
+<h2 id="12-2-资料审查-916不等于每列都完整">12.2 资料审查：916不等于每列都完整</h2>
+<p>原书DLBCL例来自1995–2003年登记研究，916名18–60岁成人、156个中心、17个国家；自体837、异基因79。主要展示总体死亡与TRM，候选变量还包括年龄、KPS、病情、移植年份、供者等。作者为演示只保留前期研究认为重要的一部分因素，不能理解成它们已构成无混杂的充分调整集。</p>
+<h3 id="组间不平衡">组间不平衡</h3>
+<p>化疗耐药者自体128名（约15%），异基因33名（约42%），而耐药与死亡高度相关。未经调整KM同时反映治疗类别与不同病情构成；两条曲线的距离不能自动解释成治疗本身的效果。异基因只有79人，某些晚期分类组合没有事件，交互检验可能很缺乏效能。</p>
+<h3 id="原书计数与编码的核对">原书计数与编码的核对</h3>
+<p>原书年龄组120+468+325=913，化疗敏感/耐药752+161=913，年份174+739=913；KPS560+331=891。它们都不等于916。后续模型明确列出KPS缺失类别；其余差数在本章文字中没有完整交代。不能擅自填补这几人的真实特征、静默更改分析样本或假定每张表使用完全相同的完整病例。</p>
+<p>年龄最高组前段写“50–60”，后续模型写“&gt;50”，前一组又写31–50。实际执行必须以数据字典决定50岁归属，不能保留重叠类别。Missing类别是一项建模选择，不是一般可保证无偏的缺失处理；临床应用需说明缺失机制与相应方法。</p>
+<h3 id="应先完成的数据检查">应先完成的数据检查</h3>
+<p>核对时间单位和零点、首事件顺序、死亡与复发的一致性、末次随访、同日事件约定、缺失与各模型样本数；同时记录中心id。连续协变量先保留原尺度并考虑合理函数，不能只因原书分类就一律切组。模型选择、删失假设和中心相关应进入最终推断说明。</p>
+<h2 id="12-3-总体生存分析">12.3 总体生存分析</h2>
+<h3 id="12-3-1-cox拟合之前和之后都要看结构">12.3.1 Cox拟合之前和之后都要看结构</h3>
+<p>基线Cox为</p>
+<div class="formula">$$
+\lambda(t\mid Z,X)=\lambda_0(t)\exp(\beta Z+\gamma^\top X),
+$$</div>
+<p>其中 $Z=1$ 为异基因，$Z=0$ 为自体。$e^\beta$ 是给定协变量、当前仍存活者中的死亡风险率比，不是死亡概率比。需要检查PH、连续变量函数、影响点及足够事件；诊断不仅是给出一个全局P值。</p>
+<p>原书先加入 $Z\log t$，表12.1的系数为1.46与−.43，故在其月份尺度下</p>
+<div class="formula">$$
+\mathrm{HR}(t)=\exp(1.46-.43\log t),\qquad t&gt;0.
+$$</div>
+<p>$e^{1.46}\approx4.33$ 是在 $t=1$ 月的对比；$e^{-.43}\approx.65$ 是 log时间交互的乘数，不能把它当独立的恒定治疗HR。换时间单位会改变截距系数，整条预测关系应相应转换。不能把 $\log0$ 直接放进模型，早期函数需定义清楚。</p>
+<p>原书对移植类别的时间交互P=.0001，log-log图也显示时间变化。图形、检验和临床过程共同提示一个恒定治疗HR不合适；检验不显著也不等于已证实PH。</p>
+<h4 id="选项一-分层cox">选项一：分层Cox</h4>
+<div class="formula">$$
+\lambda_a(t\mid X)=\lambda_{a0}(t)e^{\gamma^\top X}.
+$$</div>
+<p>治疗组各有基线风险，不再要求治疗类别的PH；也不再估计一个共同治疗HR。仍可以预测两组标准化曲线及差。</p>
+<p><strong>分层不是免检券</strong>：原书说分层后无需再检验比例条件，这只能用于已放开的分层因素。其余共同系数仍有PH、函数形式和跨层共同作用假设。若要放开某个连续协变量，可用时间交互、平滑或合适的分层设计；没有必要把所有连续变量粗切组以符合一种程序。</p>
+<h4 id="选项二-分段恒定的治疗系数">选项二：分段恒定的治疗系数</h4>
+<div class="formula">$$
+\lambda(t\mid Z,X)=\lambda_0(t)\exp\{\beta_E ZI(t\le t_0)+\beta_L ZI(t&gt;t_0)+\gamma^\top X\}.
+$$</div>
+<p>分段恒定的是治疗log HR，<strong>不是整个基线风险</strong>；$\lambda_0(t)$ 仍可非参数变化。这个模型把早期和晚期死亡过程分开解释，同时要求每个阶段内的相应结构适当。</p>
+<p>每人须在切点处分成起止区间，并按该区间所处时间赋 $Z_E,Z_L$。若只按个人最终观察时间判断“早/晚”，一个活到24月的人在前12月的暴露就会被错误编码。一个从0随访到24月的患者应有(0,12]与(12,24]两行，事件只记在实际发生的区间。</p>
+<h3 id="切点搜索与模型审查">切点搜索与模型审查</h3>
+<p>原书比较6、9、12、18、24月，部分对数似然分别为−3007.550、−3007.599、−3005.199、−3006.052、−3006.527，候选中12月最大。这里的“最优”只指这组候选在该样本和模型下的拟合，不是生物学最优治疗时机，也不是经过独立验证的真实变点。</p>
+<p>在同一资料选切点后，普通固定切点置信区间未传播搜索不确定性。应优先预设临床结构；若探索选点，报告候选、选择规则、稳定性，并在相应验证或重抽流程中重做选择。不能仅把切点选好再当作从一开始就已知。</p>
+<p>原书在12月切分后，早期内再加入时间交互仍有P=.01；一个月死亡比例在异基因为12%、自体1%，说明“前12月一个常数HR”仍过于粗糙。作者为演示保留它，本讲也保留这项局限，不能说模型问题已全部消失。</p>
+<h3 id="原书最终hr的合理解释">原书最终HR的合理解释</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>对比</th>
+  <th style="text-align:right">HR</th>
+  <th>95% CI</th>
+  <th>正确解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>异基因 vs 自体，≤12月</td>
+  <td style="text-align:right">2.75</td>
+  <td>2.03–3.72</td>
+  <td>早期工作模型的条件死亡风险率比</td>
+</tr>
+<tr>
+  <td>异基因 vs 自体，&gt;12月</td>
+  <td style="text-align:right">.93</td>
+  <td>.43–1.99</td>
+  <td>晚期仍存活者中的宽区间对比</td>
+</tr>
+<tr>
+  <td>耐药 vs 敏感</td>
+  <td style="text-align:right">2.31</td>
+  <td>1.86–2.86</td>
+  <td>该调整模型的病情关联</td>
+</tr>
+</tbody>
+</table></div>
+<p>晚期P=.8427不是“两治疗等效”的证据；区间仍容许相当大的下降或升高。跨时间风险集由不同幸存者构成，也不能说同一批人在12月后已经消除所有治疗差异。原书八项交互未显示强证据，同样不证明效应在所有亚组完全相同。</p>
+<p><div class="viz" id="c12-late" data-viz><div class="viz-head"><p class="viz-title">交互12.1 · 晚期HR为1，早期损失还在吗？</p><p class="viz-sub">教学模型：参照风险每月.02；比较组前12月HR=2.75，之后由滑块指定。蓝/橙为参照/比较生存。独立于原书患者资料。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c12-latehr">12月后HR <output id="c12-latehr-out">1.00</output></label><input id="c12-latehr" type="range" min="0.3" max="1.5" step="0.05" value="1"></div></div><div id="c12-late-plot"></div><div class="viz-readout" id="c12-late-readout" aria-live="polite"></div></div></div>
+</p>
+<p>若12月之后两组风险相同为 $h(t)$，则两生存曲线都乘相同的后续生存因子：生存<strong>比值</strong>停在12月时水平；绝对差随共同风险缩小，但一般不会立刻归零。因此“晚期未发现风险差”与“从基线累计生存仍有差”完全可以同时成立。</p>
+<h3 id="12-3-2-调整曲线-对同一人群平均">12.3.2 调整曲线：对同一人群平均</h3>
+<p>非随机两组的原始KM各自按本组协变量分布汇总。要把模型预测放在可比的人群上，指定共同目标分布 $Q(X)$：例如原始合并样本、符合支持的子人群或外部人群。</p>
+<p><strong>平均协变量预测</strong>为</p>
+<div class="formula">$$
+\widehat S_a(t\mid\overline X)=\exp\{-\widehat\Lambda_{a0}(t)e^{\widehat\gamma^\top\overline X}\}.
+$$</div>
+<p><strong>直接标准化</strong>为</p>
+<div class="formula">$$
+\widehat S_a^Q(t)=\frac1n\sum_{i=1}^n\exp\{-\widehat\Lambda_{a0}(t)e^{\widehat\gamma^\top X_i}\}.
+$$</div>
+<p>后者对每个目标个体保留其实际协变量组合，只将治疗类别设为 $a$，再平均；两个组使用同一批目标人。不能每组只平均本组患者、然后宣称已经标准化到共同人群。</p>
+<p>平均分类变量可能对应一个不存在的患者；更普遍地，非线性函数的平均不等于在平均值处的函数。例如二元 $X$ 各半、$\Lambda_0=1$、$e^\gamma=4$ 时，平均预测 $(e^{-1}+e^{-4})/2\approx.1931$，在均值处预测 $e^{-2}\approx.1353$。非线性偏差的方向取决于参数和分布，不能用一个方向概括全部设置。</p>
+<p><div class="viz" id="c12-standard" data-viz><div class="viz-head"><p class="viz-title">交互12.2 · 调整的是哪一种人群？</p><p class="viz-sub">教学人群90%参照组、10%比较组，耐药比例分别.15/.42，条件耐药风险乘2.31。治疗前12月HR=2.75，之后.93。切换汇总方法；蓝/橙为参照/比较。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c12-average">曲线汇总</label><select id="c12-average"><option value="0">各组各自构成：未标准化</option><option value="1" selected>共同人群：先预测再平均</option><option value="2">共同平均协变量：单个虚构画像</option></select></div></div><div id="c12-standard-plot"></div><div class="viz-readout" id="c12-standard-readout" aria-live="polite"></div></div></div>
+</p>
+<h3 id="原书的生存曲线与逐点差">原书的生存曲线与逐点差</h3>
+<p><figure class="original-figure"><div class="figure-pair"><img src="assets/figures/ch12-unadjusted-survival.jpg" alt="原书图12.2a：未经调整的总体生存KM"><img src="assets/figures/ch12-adjusted-survival.jpg" alt="原书图12.2b：直接标准化总体生存"></div><figcaption>原书图12.2，PDF文件第263页、印刷第252页。左为各组KM，右为直接调整；病情构成不同使未经调整差更大。两图不能单凭外观代替对共同目标的估计和不确定性分析。</figcaption></figure>
+</p>
+<p>原书24月未调整生存写57.5%与27.5%，相减应为 <strong>30.0个百分点</strong>，正文的30.2%与展示数字不符；本讲不倒推未显示的小数。调整后57.1%与31.9%之差为25.2个百分点，因此按显示值差缩小4.8个百分点。这里是模型和目标变化下的关联描述，不能据此认定已经测尽所有混杂。</p>
+<p>表12.5的调整生存以整百分比显示：24、48、72、96月自体约57%、51%、47%、44%，异基因约32%、29%、27%、27%。异基因相应风险人数20、14、9、4，晚期估计更依赖前面的资料与模型结构。每点区间不是整段置信带；事后在许多时点寻找显著差异还需相应控制。</p>
+<h2 id="12-4-竞争风险分析">12.4 竞争风险分析</h2>
+<h3 id="12-4-1-同一份资料-不同尺度的模型">12.4.1 同一份资料，不同尺度的模型</h3>
+<p>原书首事件中184例TRM、347例复发/进展。把两类事件时间与死亡时间分别保存，不能用“总体死亡指标”直接替换TRM指标。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>建模量</th>
+  <th>预测TRM CIF要什么</th>
+  <th>主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>原因别Cox</td>
+  <td>各原因风险</td>
+  <td>所有原因的风险及积分</td>
+  <td>各模型结构都需适当</td>
+</tr>
+<tr>
+  <td>Fine–Gray</td>
+  <td>TRM亚分布风险</td>
+  <td>主要基线与相关系数</td>
+  <td>固定sHR时的比例性</td>
+</tr>
+<tr>
+  <td>伪观测值回归</td>
+  <td>预定时点TRM CIF均值</td>
+  <td>初始AJ、留一与GEE</td>
+  <td>条件删失、均值及方差理论</td>
+</tr>
+<tr>
+  <td>直接二项回归</td>
+  <td>单点或时间过程CIF均值</td>
+  <td>条件删失权重与均值方程</td>
+  <td>G正确、观察支持及概率约束</td>
+</tr>
+</tbody>
+</table></div>
+<p>原因别关系为</p>
+<div class="formula">$$
+F_{\mathrm{TRM}}(t\mid x)=\int_0^t
+S_0(u-\mid x)\lambda_{\mathrm{TRM}}(u\mid x)du,
+\quad
+S_0(u\mid x)=\exp[-\Lambda_{\mathrm{TRM}}(u\mid x)-\Lambda_R(u\mid x)].
+$$</div>
+<p>这里 $S_0$ 是尚无TRM且未复发的首事件生存，<strong>不是总体OS</strong>。复发后仍存活者已经离开该 $S_0$ 的风险集，但还留在OS随访中。</p>
+<h3 id="两条原因别风险一起解释">两条原因别风险一起解释</h3>
+<p>表12.6原书结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>对比</th>
+  <th>TRM原因别HR</th>
+  <th>复发/进展原因别HR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>异基因vs自体，≤12月</td>
+  <td>4.89（3.22–7.43）</td>
+  <td>1.14（.75–1.74）</td>
+</tr>
+<tr>
+  <td>异基因vs自体，&gt;12月</td>
+  <td>1.09（.34–3.50）</td>
+  <td>.69（.17–2.86）</td>
+</tr>
+<tr>
+  <td>耐药vs敏感</td>
+  <td>1.76（1.22–2.53）</td>
+  <td>2.71（2.10–3.49）</td>
+</tr>
+</tbody>
+</table></div>
+<p>耐药同时增加两种首事件速率：增加TRM的同时，更多人可能先复发、离开TRM的首事件风险状态。因此其TRM的CIF对比不由1.76单独决定。它在原因别模型显著，而在直接CIF模型不显著，并不构成数学矛盾，也不能用P值差异宣称两种参数效应彼此显著不同。</p>
+<h3 id="fine-gray与伪值的相似结果-不能证明假设正确">Fine–Gray与伪值的相似结果，不能证明假设正确</h3>
+<p>原书表12.7中治疗类别sHR：Fine–Gray 3.46（2.26–5.30），cloglog伪值3.50（2.33–5.24）；耐药约1.14与1.13，区间都含1。伪值使用12、24、48、96月。</p>
+<p>这说明两种估计方式在该共同均值结构下给出相近汇总；不是二者有限样本恒等，更不是比例性已被两种方法相互验证。若两者都施加了错误的共同效应结构，它们完全可能相近地误导。</p>
+<p>原书随后用灵活模型发现治疗类别的时变性很强（P&lt;.0001），KPS与年份也有较弱的时间变化证据（.0270、.0192）。这些P值依赖其特定链接、检验和模型；并非任意尺度上的“效应变化”都完全相同。</p>
+<h3 id="直接概率模型允许哪些变化">直接概率模型允许哪些变化</h3>
+<p>用一致的标准记法，比例型灵活均值可写</p>
+<div class="formula">$$
+\log[-\log\{1-F_1(t\mid Z,X)\}]
+=a_0(t)+a_1(t)Z+\gamma^\top X.
+$$</div>
+<p>恒定的 $a_1$ 是通常Fine–Gray均值结构的子模型。相应加法亚分布风险结构可从累计量</p>
+<div class="formula">$$
+-\log\{1-F_1(t\mid X,Z)\}=B(t)^\top X+t\gamma^\top Z
+$$</div>
+<p>出发；对时间求导后得到加法的亚分布风险。组合累计量应非负、随时间不减；不能因为系数函数自由就忽略概率合法性。原书12.3–12.4的链接/符号按其约定解释，本讲用明确的 $-\log(1-F)$ 与 $\log[-\log(1-F)]$ 避免把log生存与累计风险的正负号混淆。</p>
+<p>原书12.4前后文字把图的面板指向写得不一致。实际图12.4有三幅：未调整、恒定治疗效应FG、按治疗分层FG；依据实际图题及表12.9读图，不能把另一个“灵活模型”的文字曲线强行指给错误面板。函数名原文 <code>comp.riks</code> 也是排字问题，现行作者文档为 <a href="https://search.r-project.org/CRAN/refmans/timereg/html/comp.risk.html">comp.risk</a>。本讲未运行timereg。</p>
+<h3 id="12-4-2-分层fine-gray与直接标准化cif">12.4.2 分层Fine–Gray与直接标准化CIF</h3>
+<p>对治疗组 $a$ 指定不同亚分布基线：</p>
+<div class="formula">$$
+\lambda_1^*(t\mid a,X)=\lambda_{10,a}^*(t)e^{\beta^\top X}.\tag{12.7}
+$$</div>
+<p>每个组预测主要CIF，再对同一目标样本平均：</p>
+<div class="formula">$$
+\widehat F_{1a}^Q(t)=\frac1n\sum_i
+\left[1-\exp\{-\widehat\Lambda_{10,a}^*(t)e^{\widehat\beta^\top X_i}\}\right].
+$$</div>
+<p>治疗组基线可以有不同形状，放开治疗类别的恒定sHR；其余共同协变量仍有模型限制。原书已经发现KPS与年份的一些时间变化，为演示仍使用共同系数，不能把这项剩余局限省略。只针对TRM建一个CIF，也没有自动补齐与复发CIF的联合相容结构。</p>
+<p>删失权重的分层与<strong>亚分布基线的分层</strong>是不同选择：一个处理观察过程，一个处理结局模型。可用同一治疗分组分别估计G，也可采用更适当的条件G；不能只写了 <code>strata</code> 就认为两层机制都已解决。</p>
+<p><figure class="original-figure"><div class="figure-pair"><img src="assets/figures/ch12-fg-cif.jpg" alt="原书图12.4b：共同治疗效应Fine-Gray预测"><img src="assets/figures/ch12-stratified-fg-cif.jpg" alt="原书图12.4c：按治疗分层Fine-Gray预测"></div><figcaption>原书图12.4(b)、(c)，PDF文件第269页、印刷第258页。左侧固定治疗sHR使异基因后期CIF继续明显升高，右侧按治疗放开基线形状，更接近原始曲线的平台。图形相近仍不是模型充分验证。</figcaption></figure>
+</p>
+<h3 id="原书表12-9-模型误设可改变绝对结论">原书表12.9：模型误设可改变绝对结论</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>24月自体/异基因TRM</th>
+  <th>96月自体/异基因TRM</th>
+  <th style="text-align:right">原表96月组差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>未调整AJ</td>
+  <td>14% / 42%</td>
+  <td>21% / 45%</td>
+  <td style="text-align:right">24个百分点</td>
+</tr>
+<tr>
+  <td>共同治疗效应FG</td>
+  <td>14% / 40%</td>
+  <td>21% / 54%</td>
+  <td style="text-align:right">33个百分点</td>
+</tr>
+<tr>
+  <td>按治疗分层FG并调整</td>
+  <td>14% / 42%</td>
+  <td>21% / 46%</td>
+  <td style="text-align:right">25个百分点</td>
+</tr>
+</tbody>
+</table></div>
+<p>这三行同时涉及协变量调整和治疗效应形状；不能把全部差异都归因于“调整了混杂”。原书KPS分布P=.41、年份P=.02也不是一套完整的平衡诊断，P值受样本量影响，需看实际分布和支持。</p>
+<p><div class="viz" id="c12-original-cif" data-viz><div class="viz-head"><p class="viz-title">交互12.3 · 同一病例，三种CIF结果</p><p class="viz-sub">原书表12.9报告点与各组95%逐点CI；只连接24、48、72、96月四个报告点，不是患者数据重拟合或连续曲线数字化。蓝自体、橙异基因。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="c12-cif-model">报告方法</label><select id="c12-cif-model"><option value="0">未调整AJ</option><option value="1">共同治疗效应Fine–Gray</option><option value="2" selected>分层Fine–Gray直接调整</option></select></div></div><div id="c12-original-cif-plot"></div><div class="viz-readout" id="c12-original-cif-readout" aria-live="polite"></div></div></div>
+</p>
+<p>各组CI的端点不能相减当成组差CI，两条调整曲线共享参数和目标样本。表格小数取整也可能使显示概率之差与另列的原始差相差1个百分点，应保留原表报告精度并说明，不能默默改成“更精确”的结果。96月异基因仅4人在险，需特别限制晚期精细解释。</p>
+<h2 id="完整r实操-构造-诊断-修正-标准化">完整R实操：构造、诊断、修正、标准化</h2>
+<h3 id="资料机制与明确边界">资料机制与明确边界</h3>
+<p><a href="code/chapter-12.R">完整代码</a>、<a href="code/chapter-12-results.txt">实际运行输出</a>、<a href="data/ch12-transplant-teaching.csv">教学患者资料</a>均可离线复算。环境R4.6.0、survival3.8.6。<strong>本例900名独立模拟患者，不是原书916名CIBMTR病人的重拟合</strong>，没有伪造真实患者级资料。</p>
+<p>模拟过程相互连贯：初始存活无复发→TRM或复发；复发后可死亡。耐药影响治疗选择、首事件和后续死亡；观察机制包括独立失访及96月行政截止。TRM原因风险在12月前后变化，复发风险与复发后死亡另有规定。因而每人有OS与首次事件两套时间和状态。</p>
+<p>实际生成自体828、异基因72；耐药分别139与29，首事件为TRM221、复发541、删失138；总体死亡659。这里人数、时间和事件类型均是教学设定及一次随机实现，没有刻意凑成原书比例。</p>
+<h3 id="从工作模型识别剩余问题">从工作模型识别剩余问题</h3>
+<p>代码按12月拆分风险区间，早/晚治疗HR估计约3.060与.798。另比较候选切点时，18月在本次OS工作模型中部分似然最高，<strong>不等于生成机制的所有临床变点都在18月</strong>：OS综合了未复发死亡、复发和复发后死亡的状态混合，观察终点变点不必等于某条转移风险的变点。</p>
+<p>最初仅按治疗分层、共同耐药系数的OS Cox，耐药PH检验P约.041，提示尚有结构问题。因此最终OS标准化进一步按 <strong>治疗×耐药</strong> 四层建立独立Cox基线，不再要求一个共同耐药HR。这是针对本例仅一个二元调整变量可行的饱和处理，不能泛化成许多连续变量时无限分层；实际需控制稀疏与合理函数结构。</p>
+<p>TRM使用按治疗组分别展开的Fine–Gray资料，再拟合治疗组基线分层、共同耐药系数的加权Cox；按原始id处理同一人的展开行。这里的“Cox”是Fine–Gray特殊数据上的计算方法，估计目标仍是亚分布风险。该TRM模型仍是工作结构，未完成全面时间效应诊断或外部验证。</p>
+<h3 id="直接标准化与bootstrap">直接标准化与bootstrap</h3>
+<p>两组都对900名教学患者的共同耐药分布平均。最终生存来自四层基线，TRM来自分层亚分布模型；不能用各组自己的耐药比例作调整后的平均。199次按患者bootstrap中，重新生成id、重拟合结局与删失权重、重新以抽样目标分布标准化，<strong>199次均成功</strong>。</p>
+<p>24月的实际结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>目标</th>
+  <th style="text-align:right">自体估计</th>
+  <th style="text-align:right">异基因估计</th>
+  <th>指定方向的绝对差及95%百分位区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>OS生存</td>
+  <td style="text-align:right">.69256</td>
+  <td style="text-align:right">.47495</td>
+  <td>自体−异基因 .21761（.06514–.33807）</td>
+</tr>
+<tr>
+  <td>TRM CIF</td>
+  <td style="text-align:right">.16939</td>
+  <td style="text-align:right">.45001</td>
+  <td>异基因−自体 .28062（.16300–.37808）</td>
+</tr>
+</tbody>
+</table></div>
+<p>差在同一个bootstrap重复内成对计算。199次用于方法教学，尾部分位数仍有Monte Carlo误差；区间依赖模型、支持与重抽样设计。本模拟个体独立；真实156中心资料不能未经评估就照用个体独立bootstrap，应根据中心依赖与目标选择聚类推断。</p>
+<p>脚本还给出已知教学过程的状态递推，核对 $P(\text{未复发且存活})+F_{\mathrm{TRM}}+F_{\mathrm{复发}}=1$；总体OS还包括复发后存活者，不能放进这一首事件概率和冒充未发生任何首事件。标准化预测的合法范围也已检查。原书SAS宏、真实CIBMTR个体数据及timereg分析未执行；本讲是独立的教学实现。</p>
+<h2 id="12-5-如何写成可审阅的统计报告">12.5 如何写成可审阅的统计报告</h2>
+<p>先交代目标事件、竞争事件、随访与目标人群；再报告各组人数、基线分布、缺失和中心结构。模型部分写清选择哪些变量、哪项效应随时间变、切点是否预设、分层因素和剩余假设。结果同时给参数尺度与绝对概率，报告风险人数、时间窗、区间类型、模型敏感性和未解决局限。</p>
+<p>原书倡导调整后的生存/CIF曲线，是为了让报告与临床问题接近；曲线本身不能代替识别和诊断。复杂模型并不天然优于简单模型，两个方法结果相近也不保证共同假设正确。下一部分的模型选择与验证将进一步系统讨论这些判断。</p>
+<h2 id="易错点">易错点</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>误解</th>
+  <th>应改为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>复发后死亡属于本次TRM首事件</td>
+  <td>TRM按未先复发死亡定义，复发后死亡属于OS后续过程</td>
+</tr>
+<tr>
+  <td>分层后无需再检验</td>
+  <td>只放开分层变量基线，其余结构仍需检查</td>
+</tr>
+<tr>
+  <td>用个人最终时间生成早/晚变量</td>
+  <td>必须在风险时间中更新、按区间正确展开</td>
+</tr>
+<tr>
+  <td>找到最大似然切点就完成推断</td>
+  <td>选点不确定性和阶段内拟合仍需处理</td>
+</tr>
+<tr>
+  <td>晚期P大说明两治疗等效</td>
+  <td>看宽CI与选择的幸存者，不能等同等效检验</td>
+</tr>
+<tr>
+  <td>平均协变量预测就是平均生存</td>
+  <td>非线性下不相等，应定义共同标准化目标</td>
+</tr>
+<tr>
+  <td>sHR3.46等于TRM概率增至3.46倍</td>
+  <td>在CIF的cloglog尺度解释，并报告具体时点概率</td>
+</tr>
+<tr>
+  <td>原因别显著、CIF不显著互相矛盾</td>
+  <td>风险集和参数尺度不同，竞争路径会改变概率</td>
+</tr>
+<tr>
+  <td>每个时点CI显著就证明整段差异</td>
+  <td>需要预设对比或同时置信带</td>
+</tr>
+<tr>
+  <td>教学代码输出等于临床结论</td>
+  <td>模拟、原书报告和真实再分析必须分开</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="练习-8题-附答案">练习（8题，附答案）</h2>
+<p><div class="exercise"><div class="ex-num">练习12.1 · 两套终点</div><p>患者移植后8月复发，20月死亡，末次信息在20月。OS与TRM/复发首事件数据分别如何记录？</p><details><summary>展开答案</summary><div>OS时间20月、死亡事件1。首事件时间8月、原因复发；20月死亡不是本次TRM，因为已先复发。不能在首事件模型中把同一人的复发和其后死亡都当互斥首事件。</div></details></div>
+<div class="exercise"><div class="ex-num">练习12.2 · 交互系数</div><p>原书log HR(t)=1.46−.43 log(t)，t单位为月。4.33与.65分别解释什么？</p><details><summary>展开答案</summary><div>4.33≈exp(1.46)是t=1月的HR；.65≈exp(−.43)是log时间增加一单位时HR的乘数。总体治疗HR是整条exp(1.46−.43log t)，不是两个独立恒定HR。换时间单位须相应转换系数。</div></details></div>
+<div class="exercise"><div class="ex-num">练习12.3 · 风险时间展开</div><p>患者观察至24月并在24月死亡，切点12月。若按最终时间&gt;12把全程列成晚期，会错在哪里？正确区间怎样写？</p><details><summary>展开答案</summary><div>前12月也被错误计入晚期效应。应建立(0,12]无死亡、(12,24]死亡两行；各行按所处时间生成Z早、Z晚。一个人仍是一个独立患者，区间增加不代表样本量翻倍。</div></details></div>
+<div class="exercise"><div class="ex-num">练习12.4 · 分层与同质性</div><p>按治疗组分层后，耐药变量的PH检验仍显著。是否可以忽略？列两种可考虑的改法。</p><details><summary>展开答案</summary><div>不能忽略。治疗分层只放开治疗基线。可为耐药设置合理的时间变化系数，或在支持充足且变量二元时进一步按治疗×耐药分层；也可考虑合适的灵活参数模型。每种处理都需控制稀疏、验证预测并说明目标。</div></details></div>
+<div class="exercise"><div class="ex-num">练习12.5 · 均值患者</div><p>X为0/1各半，累计基线风险1，相对风险4。比较平均预测与平均X处预测。</p><details><summary>展开答案</summary><div>平均预测=(e^−1+e^−4)/2≈.1931；X均值.5处预测=e^−2≈.1353。非线性变换与平均不交换，后者也对应虚构的二元画像。两组标准化时应使用同一目标协变量分布。</div></details></div>
+<div class="exercise"><div class="ex-num">练习12.6 · 晚期风险相同</div><p>12月后两组风险完全相同，但12月比较组生存更低。两曲线会立即合并吗？</p><details><summary>展开答案</summary><div>不会。两组从12月起乘相同的后续生存因子，生存比保持12月的水平，绝对差可随共同死亡风险缩小但不会瞬间归零。原书晚期HR=.93的宽区间更不能证明完全相同。</div></details></div>
+<div class="exercise"><div class="ex-num">练习12.7 · 不同模型的结果</div><p>耐药使TRM和复发原因风险都升高，而TRM sHR接近1，是否说明原因别模型一定错误？</p><details><summary>展开答案</summary><div>不一定。复发先发生会使患者退出TRM首事件过程；CIF由两条原因风险共同决定。原因别HR与sHR针对不同分母/尺度，应合成或直接预测实际CIF并分别诊断，不能靠两边P值是否显著判断哪边正确。</div></details></div>
+<div class="exercise"><div class="ex-num">练习12.8 · 96月证据</div><p>原书分层FG的96月组差25个百分点，异基因仅4人在险。能否用两组CI端点相减构造组差CI，或宣布整段0–96月都显著？</p><details><summary>展开答案</summary><div>不能。两组曲线共享估计与标准化目标，组差需协方差或成对重抽；逐点区间不等于整段带。晚期在险极少还限制对局部形状与长期外推的解释，应报告风险人数、模型条件和同时推断的适用范围。</div></details></div>
+</p>
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>English</th>
+  <th>中文</th>
+  <th>本章区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>hematopoietic stem cell transplantation</td>
+  <td>造血干细胞移植</td>
+  <td>HSCT</td>
+</tr>
+<tr>
+  <td>allogeneic / autologous</td>
+  <td>异基因 / 自体</td>
+  <td>研究治疗组</td>
+</tr>
+<tr>
+  <td>treatment-related mortality</td>
+  <td>治疗相关死亡</td>
+  <td>本例未先复发/进展死亡</td>
+</tr>
+<tr>
+  <td>overall survival</td>
+  <td>总体生存</td>
+  <td>复发后继续死亡随访</td>
+</tr>
+<tr>
+  <td>time-varying coefficient</td>
+  <td>时变系数</td>
+  <td>基线变量的作用随随访时间变化</td>
+</tr>
+<tr>
+  <td>time-dependent covariate</td>
+  <td>时依协变量</td>
+  <td>变量值本身随时间更新</td>
+</tr>
+<tr>
+  <td>stratified Cox model</td>
+  <td>分层Cox</td>
+  <td>各层不同基线，可有共同其他系数</td>
+</tr>
+<tr>
+  <td>direct adjusted survival</td>
+  <td>直接校正 / 标准化生存</td>
+  <td>对共同人群平均个体预测</td>
+</tr>
+<tr>
+  <td>covariate profile</td>
+  <td>协变量画像</td>
+  <td>单个给定组合，不等于总体分布</td>
+</tr>
+<tr>
+  <td>cut-point selection</td>
+  <td>切点选择</td>
+  <td>搜索属于估计程序的一部分</td>
+</tr>
+<tr>
+  <td>proportional subdistribution hazards</td>
+  <td>比例亚分布风险</td>
+  <td>主要CIF的恒定变换效应</td>
+</tr>
+<tr>
+  <td>pointwise interval / simultaneous band</td>
+  <td>逐点区间 / 同时置信带</td>
+  <td>单时点与整段覆盖</td>
+</tr>
+<tr>
+  <td>common support</td>
+  <td>共同支持</td>
+  <td>两方案在人群中的可比信息</td>
+</tr>
+<tr>
+  <td>registry data</td>
+  <td>登记资料</td>
+  <td>观察性、选择与中心结构重要</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="复习验收">复习验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能分别定义OS、复合首事件、TRM和复发。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能正确编码先复发后死亡的患者。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能审查原书不同变量人数与缺失。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释治疗类别的不平衡与因果限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能把时间交互系数还原为HR(t)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分时依变量与时变系数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明分层后保留的模型假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能正确展开早/晚风险区间。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明分段治疗效应不等于分段常数基线。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释切点搜索及其不确定性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分P大、无证据与等效。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能推导晚期风险相同但生存差保留。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分平均画像与平均预测。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出共同目标的标准化生存与CIF。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释原书24月显示值的算术差异。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明TRM CIF为什么需竞争风险。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能比较四类概率建模路径与假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释两个相近模型结果不能互证正确。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分删失分层与结局基线分层。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能正确读取原书表12.9及晚期在险人数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说明组差区间不能靠端点相减。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释教学案例的诊断、修正与重抽流程。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能区分模拟证据与临床观察性结论。</li>
+</ul>
+<h2 id="对照阅读与下一章">对照阅读与下一章</h2>
+<p>依据 Zhang、Pasquini与Ahn原书第12章，中英对照 <a href="../../books-unavailable.html">chapter21.html</a>，PDF文件第254–273页、印刷第243–262页。已回查分层与时变模型、调整曲线公式、表12.1–12.9及选用原图；关键排字、算术和解释限制在相应处给出依据。原书患者资料和SAS宏未重拟合，R附件为明确标注的教学数据。</p>
+<p>下一讲：<a href="13-model-selection.html">第13章经典模型选择</a>，进入第三部分的模型选择与验证，把建模、选择和最终评价安排在一个可信流程中。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="11-binomial.html"><span>上一章</span>11 · 二项回归模型</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="13-model-selection.html"><span>下一章</span>13 · 经典模型选择</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Klein、van Houwelingen、Ibrahim、Scheike 主编《Handbook of Survival Analysis》(CRC Press, 2014) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

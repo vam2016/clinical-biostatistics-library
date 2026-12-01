@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>临床试验的统计监测 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SM</span>
+    <span class="brand-text">临床试验的统计监测<small>Statistical Monitoring of Clinical Trials: A Unified Approach — Proschan · Lan · Wittes (2006)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Proschan · Lan · Wittes · Springer 2006</div>
+    <h1>临床试验的统计监测<br>交互式学习教程</h1>
+    <p class="subtitle">试验进行到一半，数据在说话：现在停不停？反复看数据会把错误率推到多高？停了之后 p 值和置信区间还能不能按老办法算？
+      全书用一条数学主线——布朗运动——把这些问题串起来。规划 14 讲覆盖 12 章正文与 2 个编号附录，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">14<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">12 <span class="unit">+ 2 附录</span></div></div>
+    <div class="stat"><div class="label">交互图表</div><div class="value" id="viz-count">14</div></div>
+    <div class="stat"><div class="label">练习与自测</div><div class="value" id="ex-count">136</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    第 1 章给三个真实试验的监测故事；第 2 章建布朗运动框架；第 3–7 章在这个框架里做效能、边界、生存监测与停止后推断；第 8–11 章处理框架失效、安全性、贝叶斯与自适应样本量；第 12 章与附录收束。</p>
+    <p style="margin-bottom:0">这本书的定位可以压成一句话：
+    <strong>它不是方法清单，是一条论证线</strong>。一般成组序贯教材按方法组织，本书按数学结构组织——所有方法都是布朗运动框架里的不同选择。
+    读懂这条线，就能判断一个方法在什么条件下成立、什么时候必须换。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem">00–13 讲已全部生成。每讲标为 <code>material_ready</code>：资料可读、可练，掌握状态待你实际作答后再更新。</p>
+
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">十二讲速览、布朗运动主线（S-过程→E-过程→B 值→Z 分数）、三条学习路径、每讲骨架、页码偏移 +13、R 环境与缺包对策，以及图 0.1「反复查看会把错误率推到多高」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">动机与框架</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">引言</div>
+      <div class="road-desc">CAST、MUSTT、WHI 三个真实试验；个体伦理与集体伦理；获益与危害的不对称；单侧上边界与模糊的下边界；从 Wald 到 Pocock 的简史</div></div>
+    </a>
+    <a class="road-row" href="02-general-framework.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">通用框架</div>
+      <div class="road-desc">S-过程、E-过程、B 值与信息分数；连续、二分类与生存结局的统一；信息量；极大似然与混合模型；布朗运动何时不成立</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">效能与边界</h3>
+  <div class="roadmap">
+    <a class="road-row" href="03-power.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">检验效能：条件、无条件与预测</div>
+      <div class="road-desc">无条件效能；用于无效性监测的条件效能；条件效能对「未来趋势」的敏感；预测效能与先验；无效性监测的伦理与统计争论</div></div>
+    </a>
+    <a class="road-row" href="04-historical-boundaries.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">历史监测边界</div>
+      <div class="road-desc">朴素多次检验错在哪；Pocock、Haybittle、O'Brien–Fleming；边界比较；监测对效能的影响；数值积分附录</div></div>
+    </a>
+    <a class="road-row" href="05-spending-functions.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">消耗函数</div>
+      <div class="road-desc">Lan–DeMets 的 α 消耗函数；时间尺度的选择；数据驱动查看的陷阱；上下边界；S-Plus/R 实现</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">生存与推断</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-survival-monitoring.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">实用生存监测</div>
+      <div class="road-desc">交错入组；随机过程表述与线性趋势；非线性趋势；早期终止的考量；生存数据的信息分数</div></div>
+    </a>
+    <a class="road-row" href="07-inference-after-stopping.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">成组序贯试验后的推断</div>
+      <div class="road-desc">似然、充分性与不完备性；四种 p 值排序；分阶段排序；双侧 p 值；置信区间；MLE 偏倚与中位数无偏估计；naive 推断为什么错</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">例外与扩展</h3>
+  <div class="roadmap">
+    <a class="road-row" href="08-brownian-fails.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">布朗运动不成立时的选择</div>
+      <div class="road-desc">小样本与标称 p 值法；反正态法；置换检验（连续与二分类）；Bonferroni 加消耗函数；模拟 t 统计量的分布；非中心超几何分布</div></div>
+    </a>
+    <a class="road-row" href="09-safety.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">安全性监测</div>
+      <div class="road-desc">曲格列酮的单例推断；塞来昔布的多终点分层；安全性数据与 MedDRA；翻转的疗效终点；对称/Pocock/t^1.5 安全边界；5 比 0 与哨兵事件；分层金字塔</div></div>
+    </a>
+    <a class="road-row" href="10-bayesian-monitoring.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">贝叶斯监测</div>
+      <div class="road-desc">B 值的贝叶斯解读；正态先验与后验；怀疑论先验与假想观测；f 校准与表 10.1；贝叶斯、Pocock 与 OBF 边界对照；HRT 例子；先验敏感性与渐近论证的纠正</div></div>
+    </a>
+    <a class="road-row" href="11-adaptive-sample-size.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">自适应样本量方法</div>
+      <div class="road-desc">基于冗余参数的调整（Stein、naive t、限制 t、方差、监测、盲态重估）；二分类情形；基于治疗效应的调整；等权重 z、Bauer–Köhne、条件错误函数；利弊</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">收束与附录</h3>
+  <div class="roadmap">
+    <a class="road-row" href="12-topics-not-covered.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">未涵盖的主题</div>
+      <div class="road-desc">连续序贯边界；上下不分离的代价（1.916 例子）；反向随机截短；多臂试验；等效/非劣效；重复置信区间与终止区间的不匹配</div></div>
+    </a>
+    <a class="road-row" href="13-appendix.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">附录 I–II　对数秩检验与成组序贯软件</div>
+      <div class="road-desc">风险函数；线性秩统计量；支付函数与得分函数；删失数据；U 统计量；对数秩与加权 Mantel–Haenszel；软件在试验前、中、后各算什么</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书没有受试者级数据，也没有统一的配套软件；第 1 章的 CAST 表 1.1、第 2 章的若干数值例子、第 6 章的真实生存试验、第 9 章的不良事件案例是少数可以直接对照的数字。
+  教程的数字分三类：<strong>原书数据</strong>（逐格转录并复算）、<strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、<strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。PDF 物理页 = 印刷页 + 13，全书恒定、章界不跳变；32 个锚点已逐一核实，明细见 <code>progress.json</code>。
+  译本文件头标注的「原书第 A–B 页」是 PDF 物理页，不是印刷页。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Michael A. Proschan、K.K. Gordon Lan、Janet Turk Wittes，
+    <em>Statistical Monitoring of Clinical Trials: A Unified Approach</em>（Springer，2006）编写。
+    中文讲解、交互图与练习为教学增补。原书是三位作者的专著，全书围绕一条论证线展开：
+    <strong>多数监测方法共享布朗运动这一数学框架</strong>；教程顺着这条线讲，并在原书立场之外明确标注教学补充。
+    案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("sm-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("sm-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

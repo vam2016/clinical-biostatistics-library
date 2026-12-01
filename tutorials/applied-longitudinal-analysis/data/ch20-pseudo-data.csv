@@ -1,0 +1,11 @@
+"group","time","pseudoResponse","allocationWeight"
+"active",0,0.3,0.5
+"active",0.5,0.255569775692385,0.5
+"active",1,0.215692148580974,0.5
+"active",1.5,0.18052786439908,0.5
+"active",2,0.15,0.5
+"control",0,0.3,0.5
+"control",0.5,0.3,0.5
+"control",1,0.3,0.5
+"control",1.5,0.3,0.5
+"control",2,0.3,0.5

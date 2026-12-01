@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章 纵向数据线性模型概述 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分 · 连续结局 · 第 3 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#3-1-纵向线性模型-沿用回归-扩展依赖结构">3.1 纵向线性模型：沿用回归，扩展依赖结构</a><a class="toc-l2" href="#3-2-记号与分布假定">3.2 记号与分布假定</a><a class="toc-l3" href="#3-2-1-一个个体就是一个有序数据块">3.2.1 一个个体就是一个有序数据块</a><a class="toc-l3" href="#3-2-2-从一个协变量向量到整个设计矩阵">3.2.2 从一个协变量向量到整个设计矩阵</a><a class="toc-l3" href="#3-2-3-三种等价表示与维度核查">3.2.3 三种等价表示与维度核查</a><a class="toc-l3" href="#3-2-4-原书tlc示例-有意约束共同基线">3.2.4 原书TLC示例：有意约束共同基线</a><a class="toc-l3" href="#3-2-5-缺少某个时点-哪些对象要一起变">3.2.5 缺少某个时点，哪些对象要一起变</a><a class="toc-l3" href="#3-2-6-条件正态-误差与响应只差均值平移">3.2.6 条件正态：误差与响应只差均值平移</a><a class="toc-l3" href="#3-2-7-从单变量密度到多元密度">3.2.7 从单变量密度到多元密度</a><a class="toc-l3" href="#3-2-8-为什么-都偏高-和-一高一低-有不同异常程度">3.2.8 为什么“都偏高”和“一高一低”有不同异常程度</a><a class="toc-l3" href="#3-2-9-如何判断正态假设-如何限定稳健性">3.2.9 如何判断正态假设，如何限定稳健性</a><a class="toc-l2" href="#3-3-正式拟合前的描述性分析">3.3 正式拟合前的描述性分析</a><a class="toc-l3" href="#3-3-1-原始点图-面条图-均值图各回答什么">3.3.1 原始点图、面条图、均值图各回答什么</a><a class="toc-l3" href="#3-3-2-定量协变量的展示分组-不等于分析必须分组">3.3.2 定量协变量的展示分组，不等于分析必须分组</a><a class="toc-l3" href="#3-3-3-不规则时间下-直接平均为什么困难">3.3.3 不规则时间下，直接平均为什么困难</a><a class="toc-l3" href="#3-3-4-移动平均-权重-邻域与边界">3.3.4 移动平均：权重、邻域与边界</a><a class="toc-l3" href="#3-3-5-局部回归-平滑不是一条免费的真相">3.3.5 局部回归：平滑不是一条免费的真相</a><a class="toc-l2" href="#3-4-均值建模-科学目标与简约描述">3.4 均值建模：科学目标与简约描述</a><a class="toc-l3" href="#3-4-1-实质参数和滋扰参数是由问题决定的">3.4.1 实质参数和滋扰参数是由问题决定的</a><a class="toc-l3" href="#3-4-2-反应剖面与曲线两条路线">3.4.2 反应剖面与曲线两条路线</a><a class="toc-l2" href="#3-5-协方差建模-三条路线-不只是选一个相关系数">3.5 协方差建模：三条路线，不只是选一个相关系数</a><a class="toc-l3" href="#3-5-1-无结构协方差">3.5.1 无结构协方差</a><a class="toc-l3" href="#3-5-2-协方差模式模型">3.5.2 协方差模式模型</a><a class="toc-l3" href="#3-5-3-随机效应协方差">3.5.3 随机效应协方差</a><a class="toc-l2" href="#3-6-历史方法-理解它们是哪些模型的特例">3.6 历史方法：理解它们是哪些模型的特例</a><a class="toc-l3" href="#3-6-1-重复测量anova与复合对称">3.6.1 重复测量ANOVA与复合对称</a><a class="toc-l3" href="#3-6-2-manova-先变换出-水平-和-变化">3.6.2 MANOVA：先变换出“水平”和“变化”</a><a class="toc-l3" href="#3-6-3-manova的主要边界">3.6.3 MANOVA的主要边界</a><a class="toc-l3" href="#3-6-4-汇总测量-auc是有问题含义的线性组合">3.6.4 汇总测量：AUC是有问题含义的线性组合</a><a class="toc-l3" href="#3-6-5-每人斜率和两阶段生长模型">3.6.5 每人斜率和两阶段生长模型</a><a class="toc-l2" href="#3-7-延伸阅读与本章连接">3.7 延伸阅读与本章连接</a><a class="toc-l2" href="#综合案例-为tlc搭建一个可审核的分析框架">综合案例：为TLC搭建一个可审核的分析框架</a><a class="toc-l3" href="#目标-设计与图形">目标、设计与图形</a><a class="toc-l3" href="#设计矩阵与对比">设计矩阵与对比</a><a class="toc-l3" href="#选择auc会回答另一个问题">选择AUC会回答另一个问题</a><a class="toc-l3" href="#教学数据的用途">教学数据的用途</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单与验收">复习清单与验收</a><a class="toc-l2" href="#原书对照与附件">原书对照与附件</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分 · 连续结局</div>
+      <h1>第 3 章 纵向数据线性模型概述</h1>
+      <p class="subtitle">把变化写成设计矩阵、均值向量与协方差</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<ol>
+<li>从长表为每名个体构造响应向量、设计矩阵和协方差矩阵，并检查维度。</li>
+<li>区分观测次数$n_i$与实际时间$t_{ij}$，同步处理缺失的行与列。</li>
+<li>将原书标量式(3.1)读成矩阵式(3.3)，解释各项职责。</li>
+<li>根据治疗组与时间编码，推导共同基线与不同斜率模型的参数含义。</li>
+<li>区分均值假设、协方差假设和联合分布假设。</li>
+<li>解释多元正态密度中的行列式与标准化距离，而不把密度当成点概率。</li>
+<li>判断逐时正态检查能排除什么、不能证明什么。</li>
+<li>用原始时间图、均值图、配对图和探索性平滑回答不同问题。</li>
+<li>比较反应剖面、参数曲线及无结构、模式、随机效应协方差。</li>
+<li>理解重复测量ANOVA、MANOVA的转换对比与AUC或斜率汇总的边界。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>需先理解<a href="02-basic-concepts.html">第2章</a>的条件均值、协方差、相关与不平衡。矩阵只需会按行乘列：$X_i$的每行乘参数向量，就得到该次观测的预测均值；转置$A^T$将行列交换。</p>
+<p><strong>最小补充</strong>：$A^{-1}$满足$A^{-1}A=I$，不是把每个元素分别倒数。行列式$|A|$是矩阵的一个标量特征，不是逐项绝对值。正定协方差可求逆，且任意非零方向的方差为正。不熟悉时可按需阅读原书附录A，本章会用具体数字带读。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>原书小节</th>
+  <th>本讲内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>3.1</td>
+  <td>连续纵向结局的建模框架</td>
+</tr>
+<tr>
+  <td>3.2</td>
+  <td>不等长向量、设计矩阵、TLC示例与多元正态</td>
+</tr>
+<tr>
+  <td>3.3</td>
+  <td>时间图、分组均值、平滑与不确定性</td>
+</tr>
+<tr>
+  <td>3.4</td>
+  <td>均值模型与实质参数</td>
+</tr>
+<tr>
+  <td>3.5</td>
+  <td>协方差的三条建模路线</td>
+</tr>
+<tr>
+  <td>3.6</td>
+  <td>ANOVA、MANOVA、汇总测量及其局限</td>
+</tr>
+<tr>
+  <td>3.7</td>
+  <td>延伸阅读方向与本章整合</td>
+</tr>
+</tbody>
+</table></div>
+<p>本章对应纸书第49–87页。作者观点为转述；额外推导和数值演示标为教学补充。原书实例数据与教学构造资料分开使用。</p>
+<hr />
+<h2 id="3-1-纵向线性模型-沿用回归-扩展依赖结构">3.1 纵向线性模型：沿用回归，扩展依赖结构</h2>
+<p><strong>作者观点（转述）</strong>：本书第二部分聚焦连续结局，以多元正态作为推导估计和检验的工作基础。关键推广不是给每个时点孤立地做一次回归，而是联合描述同一个人的响应向量。</p>
+<p>普通回归的直觉仍然有用：协变量决定均值，误差表示围绕均值的波动。但纵向误差向量中的元素可以相关，不同时点方差也可以不同。将所有行放入普通回归后接受默认独立同方差SE，通常没有完成这项推广。</p>
+<p><strong>教学补充：三层设定要分别检查。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>层次</th>
+  <th>要说明什么</th>
+  <th>误设的典型后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>均值</td>
+  <td>谁与谁比较，时间形状，协变量和交互</td>
+  <td>参数回答错问题，残差有系统模式</td>
+</tr>
+<tr>
+  <td>协方差</td>
+  <td>方差是否变化，群内关联怎样组织</td>
+  <td>效率与SE错误；某些缺失情形下也影响点估计</td>
+</tr>
+<tr>
+  <td>联合分布</td>
+  <td>高斯等分布是否适合作为似然依据</td>
+  <td>影响精确分布结论、尾部、缺失下的模型外推</td>
+</tr>
+</tbody>
+</table></div>
+<p>“某些估计不严格依赖正态”不表示不需要任何假设。独立个体、正确均值、合理二阶矩、适当方差估计及对应缺失条件仍需成立。第4章将把这些条件说得更精确。</p>
+<h2 id="3-2-记号与分布假定">3.2 记号与分布假定</h2>
+<h3 id="3-2-1-一个个体就是一个有序数据块">3.2.1 一个个体就是一个有序数据块</h3>
+<p>第$i$人有$n_i$次实际观测，在$t_{i1},\ldots,t_{in_i}$取得：</p>
+<div class="formula">$$Y_i=\begin{pmatrix}Y_{i1}\\\vdots\\Y_{in_i}\end{pmatrix},\qquad i=1,\ldots,N.$$</div>
+<p>不同人的$n_i$可以不同，时间也可不同。通常假定$Y_1,\ldots,Y_N$相互独立，而同一个$Y_i$内的分量不独立。若患者还共享学校、家庭或中心，这项个体间独立假设需要重新评估，必要时采用更高层结构。</p>
+<p>缺失与实际时间错位是两件事。某次本应4周测量却在4.5周完成，应保留实际时间；某次完全未测，观测向量少一个分量。不能为了让矩阵整齐而把缺失值当0。</p>
+<h3 id="3-2-2-从一个协变量向量到整个设计矩阵">3.2.2 从一个协变量向量到整个设计矩阵</h3>
+<p>每次观测对应$p\times1$协变量向量$X_{ij}$；其转置$X_{ij}^T$是设计矩阵的一行：</p>
+<div class="formula">$$X_i=\begin{pmatrix}X_{i1}^T\\X_{i2}^T\\\vdots\\X_{in_i}^T\end{pmatrix},\qquad X_i\text{为 }n_i\times p.$$</div>
+<p>列不一定是原始变量。列可以是截距1、实际时间、时间平方、治疗指示、年龄、治疗与时间的乘积或时间类别指示。参数个数是列数$p$，不是变量名称的个数。</p>
+<p>时间不变协变量如随机化治疗组，在该人的多行中重复；时变协变量如吸烟状态，在不同访视可以改变。将时变协变量纳入回归时还需考虑时间顺序和其与先前结局的关系，第13章将进一步讨论；“能放进矩阵”不等于解释与估计条件已满足。</p>
+<h3 id="3-2-3-三种等价表示与维度核查">3.2.3 三种等价表示与维度核查</h3>
+<p>原书式(3.1)逐项写为：</p>
+<div class="formula">$$Y_{ij}=\beta_1X_{ij1}+\cdots+\beta_pX_{ijp}+e_{ij}.\tag{3.1}$$</div>
+<p>原书式(3.2)将每次测量的同类方程堆叠起来，紧凑表达为$Y_{ij}=X_{ij}^T\beta+e_{ij}$。再堆成向量即：</p>
+<div class="formula">$$Y_i=X_i\beta+e_i.\tag{3.3}$$</div>
+<p>若$E(e_i\mid X_i)=0$，得到原书式(3.4)：</p>
+<div class="formula">$$E(Y_i\mid X_i)=\mu_i=X_i\beta.\tag{3.4}$$</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>对象</th>
+  <th>维度</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$Y_i,e_i,\mu_i$</td>
+  <td>$n_i\times1$</td>
+  <td>同一个人的测量、偏差、均值</td>
+</tr>
+<tr>
+  <td>$X_i$</td>
+  <td>$n_i\times p$</td>
+  <td>每行一次测量，每列一个设计项</td>
+</tr>
+<tr>
+  <td>$\beta$</td>
+  <td>$p\times1$</td>
+  <td>全体共享的固定未知系数</td>
+</tr>
+<tr>
+  <td>$\Sigma_i$</td>
+  <td>$n_i\times n_i$</td>
+  <td>同一个人的方差协方差</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教学补充</strong>：式(3.2)有多条方程，不表示误差彼此独立；“分开写”与“统计独立”不同。$\beta$在这个一般均值模型中由全体人共享；要允许个体系数随机变化，还需增加第8章的随机效应结构。</p>
+<p>计算前核查：$X_i\beta$确实为$n_i\times1$；$X_i^T\Sigma_i^{-1}X_i$为$p\times p$。以后遇到复杂估计式，维度检查常能快速发现转置或缺项。</p>
+<h3 id="3-2-4-原书tlc示例-有意约束共同基线">3.2.4 原书TLC示例：有意约束共同基线</h3>
+<p>原书在本节先用一条简化均值模型说明编码，而非声称它充分拟合TLC先降后升的真实模式：</p>
+<div class="formula">$$\mu_{ij}=\beta_1+\beta_2t_j+\beta_3G_it_j,$$</div>
+<p>其中$G_i=1$表示succimer，$0$表示安慰剂。没有单独的$G_i$主效应，是有意施加两组总体基线相同的约束。</p>
+<div class="formula">$$\mu_P(t)=\beta_1+\beta_2t,\qquad \mu_S(t)=\beta_1+(\beta_2+\beta_3)t.$$</div>
+<p>$\beta_1$是共同基线；$\beta_2$是安慰剂每周斜率；$\beta_2+\beta_3$是治疗组每周斜率；$\beta_3$是斜率差。在这一约束和直线模型内，$H_0:\beta_3=0$使两条均值线重合。</p>
+<p>这与第1章含独立基线组差的四参数模型不同。随机化支持将治疗前总体均值设为相同的设计依据，但不保证有限样本两组基线均值恰好相等。是否约束、是否把基线作为协变量，必须依分析目标和方案决定。</p>
+<p>四次时间为0、1、4、6，设计矩阵分别是：</p>
+<div class="formula">$$X_P=\begin{pmatrix}1&amp;0&amp;0\\1&amp;1&amp;0\\1&amp;4&amp;0\\1&amp;6&amp;0\end{pmatrix},\qquad X_S=\begin{pmatrix}1&amp;0&amp;0\\1&amp;1&amp;1\\1&amp;4&amp;4\\1&amp;6&amp;6\end{pmatrix}.$$</div>
+<p>原书ID79的响应是$(30.8,26.9,25.8,23.8)^T$，配$X_P$；ID8的响应是$(26.5,14.8,19.5,21.0)^T$，配$X_S$。响应是实际数据，设计矩阵由时间和组别决定。</p>
+<p><div class="viz" data-viz id="v3-design"><div class="viz-head"><p class="viz-title">实验3.1：每一行设计怎样生成一次均值？</p><p class="viz-sub">设计方式来自原书TLC示例；系数(26,−0.4,−1.2)为教学设定，未拟合原书资料。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="v3-group">个体组别</label><select id="v3-group"><option value="0">G=0 安慰剂</option><option value="1">G=1 治疗组</option></select></div><div class="ctl"><label for="v3-missing">观测安排</label><select id="v3-missing"><option value="all">0、1、4、6周全部</option><option value="partial">缺第4周</option></select></div></div><pre class="matrix-text"></pre><div class="plot"></div><div class="viz-readout" aria-live="polite"></div></div></div>
+</p>
+<p>教学系数给出P组均值$(26,25.6,24.4,23.6)$与S组$(26,24.4,19.6,16.4)$。第6周组差$6\beta_3=-7.2$，而非$\beta_3=-1.2$本身。</p>
+<p><strong>教学补充</strong>：单个安慰剂人的第三列全0，其$X_i$不满列秩并非错误。估计全体三个参数要求堆叠后的设计具有足够秩；只有安慰剂组则无法识别治疗斜率差。不能对每个个体单独求$(X_i^TX_i)^{-1}$来估计本应共同拟合的全部参数。</p>
+<h3 id="3-2-5-缺少某个时点-哪些对象要一起变">3.2.5 缺少某个时点，哪些对象要一起变</h3>
+<p>若某人的第4周缺失，保留位置$J=(1,2,4)$：</p>
+<div class="formula">$$Y_i^{obs}=Y_i[J],\quad X_i^{obs}=X_i[J,\cdot],\quad \Sigma_i^{obs}=\Sigma_i[J,J].$$</div>
+<p>最后一个要同时取对应行和列；不能只删响应、不删设计，也不能拿4×4完整协方差去乘3维残差。实际时间发生变化时，均值设计和基于时间间隔的协方差都应按相同实际时间生成。</p>
+<p>这只是输入结构的正确处理，还没有说明为什么遗漏机制可忽略；那是第4章的另一层条件。</p>
+<h3 id="3-2-6-条件正态-误差与响应只差均值平移">3.2.6 条件正态：误差与响应只差均值平移</h3>
+<p>若给定$X_i$，$e_i$均值为0、协方差$\Sigma_i$，则$Y_i$均值为$X_i\beta$、协方差仍为$\Sigma_i$。在高斯假设下：</p>
+<div class="formula">$$e_i\mid X_i\sim N_{n_i}(0,\Sigma_i),\qquad Y_i\mid X_i\sim N_{n_i}(X_i\beta,\Sigma_i).$$</div>
+<p>条件分布才是这里的对象。把不同治疗组、不同时间、不同协变量取值的原始数据混在一起做一张直方图，不能直接判断“回归误差是否正态”。</p>
+<p>协方差写为$\Sigma_i$，允许它随$n_i$、实际测量时间及设定的组别等因素改变；若所有人共同访视并假定同一协方差，可简写为$\Sigma$。同一矩阵适用于所有人，不等于矩阵内所有时点方差相同。</p>
+<h3 id="3-2-7-从单变量密度到多元密度">3.2.7 从单变量密度到多元密度</h3>
+<p>单次正态响应的密度为</p>
+<div class="formula">$$f(y)=\frac1{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac12\frac{(y-\mu)^2}{\sigma^2}\right\}.$$</div>
+<p><strong>教学补充</strong>：连续变量恰好取某个数的概率为0；密度表示局部概率质量的强度，区间下的积分才是区间概率。似然中比较的是观测值处的密度作为参数的函数，而不是“参数为真的概率”。</p>
+<p>原书多元正态密度把单次标准化平方偏差换成整个向量的标准化距离：</p>
+<div class="formula">$$f(y_i\mid X_i)=(2\pi)^{-n_i/2}|\Sigma_i|^{-1/2}\exp\left\{-\frac12(y_i-\mu_i)^T\Sigma_i^{-1}(y_i-\mu_i)\right\}.$$</div>
+<p>其中</p>
+<div class="formula">$$D_i^2=(y_i-\mu_i)^T\Sigma_i^{-1}(y_i-\mu_i)$$</div>
+<p>是Mahalanobis距离的平方。$|\Sigma_i|$称为广义方差，概括联合散布的体积尺度；$\Sigma_i^{-1}$则在计量残差距离时，考虑各方向的变异与重叠信息。两部分共同决定密度，不能只把残差压小就任意扩大方差。</p>
+<h3 id="3-2-8-为什么-都偏高-和-一高一低-有不同异常程度">3.2.8 为什么“都偏高”和“一高一低”有不同异常程度</h3>
+<p>对两个边际SD均为1、相关为$\rho$的标准化残差$z_1,z_2$：</p>
+<div class="formula">$$D^2=\frac{z_1^2+z_2^2-2\rho z_1z_2}{1-\rho^2}.$$</div>
+<p>当$\rho=0$时，是两个标准化平方距离之和。若$\rho=0.8$，点$(1,1)$的$D^2=2/1.8=1.1111$；点$(1,-1)$的$D^2=2/0.2=10$。两个点的普通平方距离都是2，但第二种方向更违背“通常同升同降”的关联。</p>
+<p><div class="viz" data-viz id="v3-distance"><div class="viz-head"><p class="viz-title">实验3.2：同样的普通距离，不同的多元距离</p><p class="viz-sub">教学二元正态设定，两个边际SD均为1。蓝/橙轮廓表示D²=2和6；绿点为所选残差方向。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="v3-rho">相关 ρ = <output>0.80</output></label><input id="v3-rho" type="range" min="0" max="0.95" step="0.05" value="0.8"></div><div class="ctl"><label for="v3-direction">残差方向</label><select id="v3-direction"><option value="1">(1,1)：都偏高</option><option value="-1">(1,−1)：一高一低</option></select></div></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div></div></div>
+</p>
+<p>这就是第4章GLS不再最小化各行残差平方的简单总和、而要用协方差逆加权的直觉来源。矩阵“权重”不仅调整单个观测，也调整残差之间的组合方向。</p>
+<h3 id="3-2-9-如何判断正态假设-如何限定稳健性">3.2.9 如何判断正态假设，如何限定稳健性</h3>
+<p><strong>作者观点（转述）</strong>：逐时残差直方图、箱线图和两两残差散点可以识别严重偏态、异常或非线性联合关系；但每个分量都正态，不能证明整个向量联合正态。形式检验也可能对无实质影响的小偏离过于敏感。</p>
+<p><strong>教学补充：一个联合分布反例。</strong> 设$Z\sim N(0,1)$，独立随机符号$S=\pm1$，各概率1/2，令$U=Z,V=SZ$。两者各自都标准正态，协方差为0；联合点却落在两条对角线上，不是非退化二元正态。只检查两个直方图会漏掉这个结构。</p>
+<p>完整数据、正确均值、适当二阶矩及足够独立个体等条件下，许多均值估计和大样本推断可以放松高斯分布形状；精确小样本正态结论、基于错误协方差的SE、或MAR下错误联合分布的外推，没有因此得到保证。稳健性必须逐项说明，不能概括成“线性模型不需要假设”。</p>
+<h2 id="3-3-正式拟合前的描述性分析">3.3 正式拟合前的描述性分析</h2>
+<h3 id="3-3-1-原始点图-面条图-均值图各回答什么">3.3.1 原始点图、面条图、均值图各回答什么</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>图形</th>
+  <th>适合观察</th>
+  <th>不应直接据此推断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>所有原始测量对时间</td>
+  <td>范围、离群、方差是否随时点变化</td>
+  <td>密集重叠下的个体数或均值形状</td>
+</tr>
+<tr>
+  <td>同一个体连线</td>
+  <td>跳变、持续偏高或偏低、轨迹差异</td>
+  <td>随机抽几条线就得到总体相关</td>
+</tr>
+<tr>
+  <td>分组逐时均值</td>
+  <td>总体平均过程、组间形状差</td>
+  <td>每个人都按这条线变化</td>
+</tr>
+<tr>
+  <td>逐时均值加SE条</td>
+  <td>单时点均值精度</td>
+  <td>变化差的SE等于两条误差条直接比较</td>
+</tr>
+<tr>
+  <td>各时点残差配对图</td>
+  <td>同一个体残差关联、异常方向</td>
+  <td>图形无问题就证明联合正态</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书图3.2–3.5用TLC说明：同一时点很多测量会重叠，二分类0/1的原始时间图尤其无法显示频数；连接全部个体又可能变成难读的面条图。平均轨迹更易看出第一周下降与之后回升，但会掩盖个体差异。</p>
+<p><strong>教学补充</strong>：二分类图必须写清$Y=1$代表哪个事件。原书图3.3的正式定义与图注以血铅高于历史示例界值为事件；读图时应依事件编码，不能把“高于”和“低于”互换。本讲关注编码与图形，不将历史界值当作现行临床标准。</p>
+<h3 id="3-3-2-定量协变量的展示分组-不等于分析必须分组">3.3.2 定量协变量的展示分组，不等于分析必须分组</h3>
+<p>作者建议为了显示均值轨迹，可把定量协变量暂分为低、中、高等参照类别，选择有专业意义的界值，或利用分位数。目的是帮助看图，并不要求正式模型放弃连续取值。</p>
+<p><strong>教学补充</strong>：分组会损失信息，界值也有任意性。应说明界值、每组人数、各时点可用人数；不要看过结局后反复寻找最显著切点再当成预先设定。正式模型可保留连续变量，并在具体代表值画预测曲线。</p>
+<h3 id="3-3-3-不规则时间下-直接平均为什么困难">3.3.3 不规则时间下，直接平均为什么困难</h3>
+<p>原书肺功能例子来自300名女孩，每人1–12次年度观测；用年龄而非入组后年份做横轴时，各人在不同年龄被测量。在精确的某个年龄附近，数据可能稀少。</p>
+<p>这时可以借用邻近年龄的观测，获得探索性平滑。它回答“哪里可能出现弯曲或更快变化”，帮助选择后续均值形式，不单独完成群内相关、缺失或因果推断。</p>
+<h3 id="3-3-4-移动平均-权重-邻域与边界">3.3.4 移动平均：权重、邻域与边界</h3>
+<p>对共同、近似等距测量，用离散时间位置$t$，原书写为：</p>
+<div class="formula">$$S_t=\frac1N\sum_{i=1}^{N}\sum_{j=-k}^{k}w_jy_{i,t+j},\qquad \sum_{j=-k}^{k}w_j=1.$$</div>
+<p>等权三点例子为$S_t=N^{-1}\sum_i(y_{i,t-1}+y_{it}+y_{i,t+1})/3$。这里$t$作为离散位置，不能不加转换地用于任意连续实际时间。</p>
+<p><strong>教学补充</strong>：在序列开头不存在$t-1$时，应只使用实际进入窗口的值，并将其权重重新标准化。把不存在的时点当0会制造边界下降。以访视序号取相邻点，也不能保证它们在真实时间上接近。</p>
+<h3 id="3-3-5-局部回归-平滑不是一条免费的真相">3.3.5 局部回归：平滑不是一条免费的真相</h3>
+<p>局部回归在目标时间附近选邻域，对更近的点赋更高权重，拟合局部直线，再取目标时间处预测值。常见方法还可通过迭代降低异常点的影响。邻域常按观测数比例选取，不必始终固定绝对时间宽度。</p>
+<p>带宽较小，曲线更能跟随局部变化，也更易追随噪声；带宽较大，曲线更稳定，却可能抹掉短期下降、转折或尖峰。不存在无需判断的“最佳平滑程度”。</p>
+<p><div class="viz" data-viz id="v3-smooth"><div class="viz-head"><p class="viz-title">实验3.3：局部线性平滑的邻域权衡</p><p class="viz-sub">教学构造25点：20−3t+0.5t²加固定扰动。教学版局部线性拟合，不含稳健迭代；未使用原书肺功能数据。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="v3-span">邻域比例 = <output>0.60</output></label><input id="v3-span" type="range" min="0.2" max="0.9" step="0.1" value="0.6"></div></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div></div></div>
+</p>
+<p><strong>不确定性的边界</strong>：同一人的多次观测相关，按所有行独立推导的置信带可能偏窄；独立单位数量有限时尤其需小心。探索性曲线可以先展示形状，但正式区间要使用承认依赖的模型或重抽样等适当方法。</p>
+<p>后期的曲线还可能受退出者和留下者不同影响。缺失比例不是唯一判断依据，不能把某个经验百分比当作“以下就没有偏差”的安全界线。模型、观测机制与目标人群必须一起考虑。</p>
+<h2 id="3-4-均值建模-科学目标与简约描述">3.4 均值建模：科学目标与简约描述</h2>
+<h3 id="3-4-1-实质参数和滋扰参数是由问题决定的">3.4.1 实质参数和滋扰参数是由问题决定的</h3>
+<p><strong>作者观点（转述）</strong>：通常$\beta$描述平均变化，是实质参数；协方差参数常是滋扰参数，必须处理但并非主研究目标。这种角色由专业问题决定，家族聚集研究的相关或治疗效应异质性的方差，本身就可能是主要目标。</p>
+<p>“滋扰”不等于“无关”。即使不打算在结论里解释协方差数值，也要保证它以合适方式进入估计与SE。一个方法对均值参数在某种协方差误设下仍有稳健性，也要分别检查标准误是否做了相应调整。</p>
+<h3 id="3-4-2-反应剖面与曲线两条路线">3.4.2 反应剖面与曲线两条路线</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>选择</th>
+  <th>反应剖面</th>
+  <th>参数或半参数曲线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>时间表示</td>
+  <td>访视类别</td>
+  <td>实际时间的函数</td>
+</tr>
+<tr>
+  <td>形状约束</td>
+  <td>对共同访视均值较少约束</td>
+  <td>线性、二次、分段或平滑结构</td>
+</tr>
+<tr>
+  <td>常见用途</td>
+  <td>少数共同访视，不想强加趋势</td>
+  <td>时间不规则或需要速率等简约参数</td>
+</tr>
+<tr>
+  <td>参数代价</td>
+  <td>访视或交互多时参数较多</td>
+  <td>通常较少，但依赖形状选择</td>
+</tr>
+<tr>
+  <td>主要风险</td>
+  <td>小样本精度、类别之外无定义</td>
+  <td>形状误设、错误外推</td>
+</tr>
+</tbody>
+</table></div>
+<p>时间类别可以允许0、1、4、6周各有均值；参数曲线则要求这些均值落在所选函数上。两者都可与不同协方差结构结合，不能把“无结构协方差”误认为“时间类别均值”的同义词。</p>
+<p><strong>教学补充</strong>：不完整的共同访视资料仍可在适当似然和缺失假设下使用剖面均值；“共同访视”不是要求每个个体必须无一缺失。真正限制在于需要一个具有可比含义的有限访视网格，而不是将每个任意实际时间都当成独立类别。</p>
+<h2 id="3-5-协方差建模-三条路线-不只是选一个相关系数">3.5 协方差建模：三条路线，不只是选一个相关系数</h2>
+<h3 id="3-5-1-无结构协方差">3.5.1 无结构协方差</h3>
+<p>$n$个共同测量时点，估计$n$个方差和$n(n-1)/2$个协方差，共$n(n+1)/2$个参数。4次是10个；10次是55个。</p>
+<p>“无结构”仍要求对称、正定及所设的跨个体共用性；它并不等于没有假设。时点数相对独立个体数较大时，参数可能不稳定；只有少数人提供某个时点组合，也会使对应协方差很弱。</p>
+<p>它依赖共同访视标签，不能直接用一张固定$n\times n$任意矩阵覆盖每个人完全不同的连续时间。可对共同网格的缺失取子矩阵，和任意不规则时间下定义协方差，是两种不同情形。</p>
+<h3 id="3-5-2-协方差模式模型">3.5.2 协方差模式模型</h3>
+<p>用少量参数描述方差及相关随间隔的规律，例如</p>
+<div class="formula">$$\operatorname{Cov}\{Y_i(t),Y_i(s)\}=\sigma^2e^{-|t-s|/\ell}.$$</div>
+<p>这里使用实际时间差，适用于相应连续时间结构；按访视序号定义的离散AR(1)则不能不加判断地与它互换。某些模式假定方差恒定，若数据方差明显变化，应检查是否需要额外结构。</p>
+<p>原书借用时间序列思想，但常见纵向资料是“许多人、每人较短序列”，时间序列常是“较少序列、每条很长”。共享相关建模工具，不意味着所有估计理论和科学目标都相同。</p>
+<h3 id="3-5-3-随机效应协方差">3.5.3 随机效应协方差</h3>
+<p>随机截距模型</p>
+<div class="formula">$$Y_{ij}=X_{ij}^T\beta+b_i+\epsilon_{ij}$$</div>
+<p>在$b_i$与独立同方差$\epsilon_{ij}$相互独立时，给出$\operatorname{Var}(Y_{ij})=\tau^2+\sigma^2$、$\operatorname{Cov}(Y_{ij},Y_{ik})=\tau^2$。更一般的随机截距与斜率可写为</p>
+<div class="formula">$$\Sigma_i=Z_iDZ_i^T+R_i.$$</div>
+<p>这是教学预览：$Z_i$的列决定哪些系数随人变化，$D$为其协方差；$R_i$表示剩余个体内误差。时间进入$Z_i$后，方差和协方差自然随时间变化。随机效应结构可以在不规则时间生成相应矩阵，第8章会完整推导。</p>
+<p>三类路线都需权衡参数量、时间表示、可识别性和解释。更复杂不自动更可靠；更简单也不能忽略明显的数据模式。</p>
+<h2 id="3-6-历史方法-理解它们是哪些模型的特例">3.6 历史方法：理解它们是哪些模型的特例</h2>
+<h3 id="3-6-1-重复测量anova与复合对称">3.6.1 重复测量ANOVA与复合对称</h3>
+<p>原书的随机截距表示为$Y_{ij}=X_{ij}^T\beta+b_i+\epsilon_{ij}$，假定个体随机效应和个体内误差独立且为正态，误差跨时点独立同方差。于是</p>
+<div class="formula">$$\Sigma_i=\tau^2\mathbf1\mathbf1^T+\sigma^2I,$$</div>
+<div class="formula">$$\operatorname{Corr}(Y_{ij},Y_{ik})=\frac{\tau^2}{\tau^2+\sigma^2}\quad(j\ne k).$$</div>
+<p>每次方差相同，每对协方差和相关也相同，称复合对称。在该随机截距构造中，相关非负；但一般的有效复合对称矩阵可允许一定范围负相关，不能把两者完全混同。</p>
+<p>原书指出，纵向时间无法像某些实验处理顺序那样随机排列，且实际方差和相关常随时间改变，因此不能单凭随机分组就认为时间内复合对称成立。原始ANOVA框架对共同、完整访视和分类因素的依赖也限制其用途。</p>
+<p><strong>教学补充：球形性不等于复合对称。</strong> 某些单变量重复测量总体F检验所需的球形性涉及零和正交对比的协方差；复合对称是它的充分条件，但更强。Greenhouse–Geisser等自由度修正针对相应检验条件，不等于修复所有不规则时间、缺失或均值误设。这里不把经典ANOVA限制简单推广成一切现代混合模型的限制。</p>
+<h3 id="3-6-2-manova-先变换出-水平-和-变化">3.6.2 MANOVA：先变换出“水平”和“变化”</h3>
+<p>对三次测量，原书构造</p>
+<div class="formula">$$V_{i1}=Y_{i1}+Y_{i2}+Y_{i3},\quad V_{i2}=Y_{i2}-Y_{i1},\quad V_{i3}=Y_{i3}-Y_{i1},$$</div>
+<p>即</p>
+<div class="formula">$$V_i=TY_i,\qquad T=\begin{pmatrix}1&amp;1&amp;1\\-1&amp;1&amp;0\\-1&amp;0&amp;1\end{pmatrix}.$$</div>
+<p>第一项表示总水平，与平均仅差固定倍数；后两项表示相对起点的变化。教学向量$(10,12,11)$转化为$(33,2,1)$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>研究问题</th>
+  <th>使用的派生量</th>
+  <th>传统分析思路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>两组变化模式是否相同</td>
+  <td>$(V_{i2},V_{i3})$</td>
+  <td>比较两组变化向量，如两样本Hotelling $T^2$</td>
+</tr>
+<tr>
+  <td>总体均值是否随时间改变</td>
+  <td>变化向量的总体均值</td>
+  <td>检验其是否为0，注意组的加权和交互</td>
+</tr>
+<tr>
+  <td>跨访视平均水平是否有组差</td>
+  <td>$V_{i1}$</td>
+  <td>单变量两组比较或ANOVA</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教学补充</strong>：改变变化对比的满秩基，只要仍张成同一个零和对比空间，相关整体多元检验可保持不变；若只留下某一个对比，则是在改变问题。等距三时点的线性$(-1,0,1)$和二次$(1,-2,1)$对比，不能不加调整地当作不等距实际时间的正交趋势解释。</p>
+<p>原书建议先理解组×时间交互，再解释平均主效应。本讲不把它写成必须先进行一次不显著检验才能研究预先指定对比的强制步骤；存在交互时，跨时间平均差仍可定义，只是不能取代每段或每时点的效应解释。</p>
+<h3 id="3-6-3-manova的主要边界">3.6.3 MANOVA的主要边界</h3>
+<p>经典重复测量MANOVA把不同访视当作固定维数的多元响应，通常需要共同时间安排；传统完整个案实现中，一次缺失会使整个个体被排除。它可以允许较一般的协方差，但仍受到共同维度、样本量、缺失及可比协变量等限制。</p>
+<p>如果完整者不是目标人群的可比子集，删除所有不完整者不仅损失效率，也可能有偏。后续一般似然模型可使用不同维数的观测块，但它的有效性仍需要缺失机制与模型条件，不是因为程序接受NA就自动得到。</p>
+<h3 id="3-6-4-汇总测量-auc是有问题含义的线性组合">3.6.4 汇总测量：AUC是有问题含义的线性组合</h3>
+<p>按梯形法对共同时间$t_1&lt;\cdots&lt;t_n$计算：</p>
+<div class="formula">$$AUC_i=\sum_{j=1}^{n-1}\frac{t_{j+1}-t_j}{2}(Y_{ij}+Y_{i,j+1})=a^TY_i.$$</div>
+<p>单位是“结局单位×时间”。对0、1、4、6周，权重$a=(0.5,2,2.5,1)^T$。它不是四次测量的等权平均；中间时点同时参加两边梯形。</p>
+<p>当每个人使用相同时间和权重时，$\overline{AUC_i}=a^T\bar Y$，因此平均个体AUC等于平均轨迹的AUC。这是线性运算可交换的结果；若观察区间或权重因人不同，就不能据此直接交换。</p>
+<p><div class="viz" data-viz id="v3-auc"><div class="viz-head"><p class="viz-title">实验3.4：同样AUC，可以有完全不同的过程</p><p class="viz-sub">教学构造，三次共同时间0、1、2。蓝色尖峰轨迹，橙色虚线平坦轨迹；梯形面积完全相同。</p></div><div class="viz-body"><div class="viz-controls"><div class="ctl"><label for="v3-peak">尖峰高度 = <output>4</output></label><input id="v3-peak" type="range" min="2" max="8" step="1" value="4"></div></div><div class="plot"></div><div class="viz-readout" aria-live="polite"></div></div></div>
+</p>
+<p>AUC可以很好回答“累积负担”，却丢掉峰值发生、短期恶化与持久作用等信息。若研究真正关注其中某项，AUC相同并不是“疗效一样”的充分依据。</p>
+<p><strong>教学补充</strong>：AUC是$a^TY_i$，方差为$a^T\Sigma_i a$。即使把每个人压成一个数，那个数的精度仍来自原始协方差结构。不同人的时间覆盖、缺失或测量次数不同，会使汇总量的含义和方差不同，不能自动接受等方差两组$t$检验。</p>
+<h3 id="3-6-5-每人斜率和两阶段生长模型">3.6.5 每人斜率和两阶段生长模型</h3>
+<p>原书也讨论逐人拟合$Y_{ij}=b_{1i}+b_{2i}t_{ij}+\epsilon_{ij}$，再分析斜率$b_{2i}$的办法。若直线适合，它提供自然的变化速率汇总；但每个人时间跨度、测量次数和误差不同，斜率估计的精度也不同。</p>
+<p>在独立同方差个体内误差的教学设定下，</p>
+<div class="formula">$$\operatorname{Var}(\hat b_{2i}\mid t_i)=\frac{\sigma^2}{\sum_j(t_{ij}-\bar t_i)^2}.$$</div>
+<p>相同次数并不保证相同精度：时间全挤在一起，斜率很不稳定。若个体内误差相关，方差还要考虑该相关。把所有估计斜率当作同样精确的真实斜率会忽略第一阶段不确定性。</p>
+<p>两阶段生长思想可以在联合混合模型中表达，由全体数据同时估计总体规律和个体差异。小样本时，事先定义且与问题匹配的汇总量仍可有用；不能因为它简单就断言无效，也不能因此忽略其目标和条件。</p>
+<h2 id="3-7-延伸阅读与本章连接">3.7 延伸阅读与本章连接</h2>
+<p>原书将Winer、Hand与Taylor等文献作为经典ANOVA/MANOVA阅读来源，推荐Matthews等与Everitt讨论汇总量，并在文献注记中追溯平滑与生长模型的发展。本讲使用原书内容和独立教学推导，没有声称已精读这些额外文献。</p>
+<p>学完本章，遇到一个新方法时先检查：它规定了怎样的$X_i\beta$？它使用怎样的$\Sigma_i$？它的目标是某个系数、线性对比、个体预测还是协方差本身？第4章将回答如何由数据估计它们以及怎样作推断。</p>
+<h2 id="综合案例-为tlc搭建一个可审核的分析框架">综合案例：为TLC搭建一个可审核的分析框架</h2>
+<h3 id="目标-设计与图形">目标、设计与图形</h3>
+<p><strong>原书汇总，教学分析组织。</strong> 对100人子样本的血铅轨迹，先看第1章表1.2均值：S组第一周下降，随后回升，P组平缓下降。目标如果是“是否改变早期下降及其后回升”，就不能仅用一条直线斜率概括全部过程。</p>
+<p>建立一份分析说明：共同访视为0、1、4、6周；每个儿童为独立块的起点，需另外确认更高层依赖；均值可先按治疗×访视剖面表达；协方差候选可从充分但参数较多的UN与较简约结构比较；基线如何处理与主要对比需明确。</p>
+<h3 id="设计矩阵与对比">设计矩阵与对比</h3>
+<p>为演示矩阵，本章使用原书的共同基线三参数直线示例；它的作用是解释编码，不能因矩阵简单就忽略均值图。若真正拟合剖面，可将非基线访视指示和治疗交互列入设计，保留或约束基线组差时参数数目也会不同。</p>
+<p>对“第6周相对基线变化之差”，剖面模型中应构造相应均值对比；在共同基线直线示例中才简化为$6\beta_3$。两个模型可能产生不同估计，因为一个对轨迹形状施加了更多限制。</p>
+<h3 id="选择auc会回答另一个问题">选择AUC会回答另一个问题</h3>
+<p>用共同时间权重$(0.5,2,2.5,1)$作用于表1.2的已舍入均值：</p>
+<div class="formula">$$AUC_S=99.8,\qquad AUC_P=146.4,\qquad AUC_S-AUC_P=-46.6.$$</div>
+<p>单位为μg/dL×周。除以6周得到平均血铅水平的相应描述，但不能把AUC差−46.6直接解释为第6周差−2.8，也不能从AUC得到具体的短期效果。</p>
+<p>仅凭均值表没有S组完整协方差，所以不能在这里补出AUC组间差的SE。已有P组矩阵也不能当作S组矩阵使用。</p>
+<h3 id="教学数据的用途">教学数据的用途</h3>
+<p>另附<a href="data/teaching-longitudinal.csv">8人×4次教学数据</a>，用于下章演示估计。它完全是构造资料，不是TLC个体数据。用普通回归画探索性均值线可得到系数约$(26.1799,-0.3713,-1.2519)$，但其默认按行独立的SE不作为纵向推断。</p>
+<p><a href="code/chapter-03.R">chapter-03.R</a>已实际运行，复算设计矩阵、多元距离、TLC汇总AUC与教学变换，也执行基础R的探索性lowess而不提供独立行置信带。浏览器平滑采用另行标注的教学局部线性实现，不声称与所有软件默认值完全一致。</p>
+<h2 id="练习">练习</h2>
+<p>以下8题为教学补充练习。</p>
+<div class="exercise"><div class="ex-num">3.1　查矩阵维度</div><p>某人实际观测3次，模型包含截距、时间、时间平方、组别和组×时间共5列。写出Yᵢ、Xᵢ、β、Σᵢ与XᵢᵀΣᵢ⁻¹Xᵢ的维度。是否要求每个人的Xᵢ都满列秩？</p><details><summary>展开答案</summary><p>分别是3×1、3×5、5×1、3×3和5×5。不要求每个个体设计都满列秩；共同参数由所有人联合识别，要求总体设计与加权信息足以识别。单个3×5设计不可能满列秩，但不自动表示总体模型不可估计。</p></details></div>
+
+<div class="exercise"><div class="ex-num">3.2　共同基线模型</div><p>μ=26−0.4t−1.2Gt。写出G=1且t=4的设计行与预测，说明第6周组差，并解释为什么未包含G主效应。</p><details><summary>展开答案</summary><p>设计行为(1,4,4)，预测26−1.6−4.8=19.6；第6周S−P为6×(−1.2)=−7.2。省略G主效应有意约束t=0时组间总体均值相同；不是说样本基线数值恰好相等。若需要自由基线差应扩充模型，参数解释也随之改变。</p></details></div>
+
+<div class="exercise"><div class="ex-num">3.3　删去哪一行与哪一列</div><p>四次共同访视0、1、4、6周，第4周缺失。怎样构造可观测响应、设计与协方差？只删响应中一个数够吗？</p><details><summary>展开答案</summary><p>保留原位置1、2、4：Y取这三个分量，X取这三行，Σ同时取这三个位置的行与列，得到3维响应与3×3协方差。只删响应会造成对应关系和维度错误。这样构造尚未论证缺失可忽略；有效推断还需要机制和模型条件。</p></details></div>
+
+<div class="exercise"><div class="ex-num">3.4　多元距离</div><p>两个标准化残差的相关为0.8。求(1,1)与(1,−1)的Mahalanobis距离平方，并解释为何与欧氏距离判断不同。</p><details><summary>展开答案</summary><p>前者(2−1.6)/(1−0.64)=1.1111，后者(2+1.6)/0.36=10。两者欧氏平方距离都是2；正相关意味着同方向偏离较常见，方向相反的组合更异常。距离平方与距离本身不要混用；单看两个各自残差的大小会漏掉联合方向。</p></details></div>
+
+<div class="exercise"><div class="ex-num">3.5　正态检查的边界</div><p>每个时点残差直方图看起来正态，是否证明联合正态？若有5000行来自20人，能否把5000当作均值推断的大样本依据？</p><details><summary>展开答案</summary><p>不能证明；边际正态不蕴含联合正态，应同时检查残差的联合关系与异常。大量相关行也不等于大量独立个体，经典独立块渐近依赖的是个体或更高层独立群数量及其他条件。不能仅凭行数大就忽略协方差估计和小群数问题。</p></details></div>
+
+<div class="exercise"><div class="ex-num">3.6　无结构与随机截距</div><p>10次共同访视的UN有多少参数？随机截距加独立同方差误差为什么更简约，又牺牲了什么？</p><details><summary>展开答案</summary><p>UN有10×11/2=55个参数。随机截距结构只有个体间方差和误差方差两个参数，但施加每次总方差相同、任意两次协方差相同与非负相关的限制。若实际方差随时间增长或相关随间隔减弱，需考虑更合适结构；参数少不能单独证明正确。</p></details></div>
+
+<div class="exercise"><div class="ex-num">3.7　AUC与过程</div><p>共同时间0、1、2下，轨迹(0,4,0)与(2,2,2)的AUC各是多少？四次时间0、1、4、6的梯形权重是什么？</p><details><summary>展开答案</summary><p>前一轨迹两个梯形各为2，总面积4；后一轨迹面积2×2=4。一个尖峰一个平坦，AUC只反映累积量。四次权重为(0.5,2,2.5,1)，和为6周。不能用等权平均替代不等距梯形AUC，也不能因AUC相同推出所有时间效果相同。</p></details></div>
+
+<div class="exercise"><div class="ex-num">3.8　评审一份分析计划</div><p>一份计划说：“先按原始数据画lowess，接受按全部行独立计算的95%带；再估每人的斜率，不考虑测量次数，用等方差t检验比较两组。”至少指出三项待改进处，并说明什么条件下汇总分析仍有用。</p><details><summary>展开答案</summary><p>探索性平滑不能自动提供承认群内依赖的置信带；每人斜率精度取决于实际时间跨度、次数和误差相关；斜率还假定直线形状适合；缺失或不规则覆盖可能使汇总量不可比，并有选择偏差。若事先定义的汇总量直接对应问题、观察安排可比、独立个体及组间推断条件成立，汇总分析可以有用。应说明目标、异方差和第一阶段不确定性的处理，而非只因方法简单就否定或接受。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计矩阵</td>
+  <td>design matrix</td>
+  <td>每行观测、每列设计项</td>
+</tr>
+<tr>
+  <td>时间不变协变量</td>
+  <td>time-invariant covariate</td>
+  <td>个体内保持不变</td>
+</tr>
+<tr>
+  <td>时变协变量</td>
+  <td>time-varying covariate</td>
+  <td>随观测时间变化</td>
+</tr>
+<tr>
+  <td>固定系数</td>
+  <td>fixed coefficient</td>
+  <td>共同未知参数，不等于值为常数不变的协变量</td>
+</tr>
+<tr>
+  <td>系统成分</td>
+  <td>systematic component</td>
+  <td>条件均值Xβ</td>
+</tr>
+<tr>
+  <td>随机成分</td>
+  <td>random component</td>
+  <td>围绕均值的误差</td>
+</tr>
+<tr>
+  <td>条件分布</td>
+  <td>conditional distribution</td>
+  <td>给定协变量后的响应分布</td>
+</tr>
+<tr>
+  <td>多元正态</td>
+  <td>multivariate normal</td>
+  <td>联合高斯，强于各分量边际正态</td>
+</tr>
+<tr>
+  <td>广义方差</td>
+  <td>generalized variance</td>
+  <td>协方差行列式</td>
+</tr>
+<tr>
+  <td>Mahalanobis距离</td>
+  <td>Mahalanobis distance</td>
+  <td>同时标准化方向和相关</td>
+</tr>
+<tr>
+  <td>面条图</td>
+  <td>spaghetti plot</td>
+  <td>同一人的多次测量连线</td>
+</tr>
+<tr>
+  <td>移动平均</td>
+  <td>moving average</td>
+  <td>邻近位置加权平均</td>
+</tr>
+<tr>
+  <td>局部加权回归</td>
+  <td>locally weighted regression</td>
+  <td>邻域内加权拟合</td>
+</tr>
+<tr>
+  <td>带宽</td>
+  <td>bandwidth</td>
+  <td>平滑邻域大小</td>
+</tr>
+<tr>
+  <td>反应剖面</td>
+  <td>response profile</td>
+  <td>共同访视的均值序列</td>
+</tr>
+<tr>
+  <td>无结构协方差</td>
+  <td>unstructured covariance</td>
+  <td>估计全部不重复二阶矩</td>
+</tr>
+<tr>
+  <td>协方差模式</td>
+  <td>covariance pattern</td>
+  <td>用少数参数描述矩阵</td>
+</tr>
+<tr>
+  <td>复合对称</td>
+  <td>compound symmetry</td>
+  <td>共同方差、共同协方差</td>
+</tr>
+<tr>
+  <td>球形性</td>
+  <td>sphericity</td>
+  <td>零和对比空间的特殊协方差条件</td>
+</tr>
+<tr>
+  <td>派生变量</td>
+  <td>derived variable</td>
+  <td>原始响应的变换或汇总</td>
+</tr>
+<tr>
+  <td>逐例删除</td>
+  <td>listwise deletion</td>
+  <td>排除任一变量不完整的整个个体</td>
+</tr>
+<tr>
+  <td>曲线下面积</td>
+  <td>area under the curve</td>
+  <td>结局×时间的累积汇总</td>
+</tr>
+<tr>
+  <td>梯形法</td>
+  <td>trapezoidal rule</td>
+  <td>用相邻点线性连接积分</td>
+</tr>
+<tr>
+  <td>生长曲线模型</td>
+  <td>growth curve model</td>
+  <td>个体轨迹与群体差异的模型</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>分别写方程就认为误差独立</strong>：方程数量与联合分布不同，Σ仍然连接同一人的测量。</li>
+<li><strong>nᵢ相同就用访视序号替代时间</strong>：同样四次可有不同实际间隔，速率与相关函数都可能被误解。</li>
+<li><strong>随机分组保证样本基线完全一致</strong>：共同总体基线约束与有限样本差异要分开。</li>
+<li><strong>每个个体Xᵢ都必须可逆</strong>：Xᵢ通常不是方阵；共同参数依赖总体信息矩阵。</li>
+<li><strong>各时点正态就证明联合正态</strong>：缺少对联合依赖的检查。</li>
+<li><strong>用密度说成精确取值概率</strong>：连续变量区间概率来自积分。</li>
+<li><strong>把均值模型与协方差选项捆绑</strong>：反应剖面可配不同结构，曲线也可配UN。</li>
+<li><strong>UN就是无假设</strong>：还需共同定义、正定与足够信息。</li>
+<li><strong>随机截距是万能相关模型</strong>：它强加同方差、恒定协方差结构。</li>
+<li><strong>平滑置信带忽略重复依赖</strong>：曲线形状探索与正式精度评估要分开。</li>
+<li><strong>AUC相同表示过程相同</strong>：汇总压缩了形状信息。</li>
+<li><strong>每人一个斜率就没有误差问题</strong>：斜率是精度可能不同的估计量。</li>
+</ul>
+<h2 id="复习清单与验收">复习清单与验收</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用任一人的长表构造Yᵢ与Xᵢ。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释nᵢ、j与tᵢⱼ的不同。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能检查Xᵢβ和信息矩阵的维度。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释式(3.1)到式(3.4)的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出TLC共同基线模型的两组设计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分共同基线约束与样本基线相等。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能同步处理缺失的响应、设计和协方差子矩阵。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明条件响应与误差分布的关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释多元正态密度的两项主要结构。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出同方向与反方向残差的距离。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能构造边际正态但非联合正态的反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能选择与问题匹配的图形而不夸大其结论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释移动平均的边界标准化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明局部回归的带宽权衡。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出平滑置信带需要承认的依赖条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分反应剖面与参数曲线的假设。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算UN参数个数并解释它的限制。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从随机截距推导复合对称。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把MANOVA变换分为水平与变化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能计算不等距梯形AUC并说明其单位。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释斜率汇总的精度为何因人不同。</li>
+</ul>
+<p>建议闭卷完成练习1–4和7，再为自己的项目列出均值与协方差的两组候选。清单操作只是阅读标记，掌握状态需依据实际作答或应用。</p>
+<blockquote>
+<p><strong>下一章</strong>：<a href="04-estimation-inference.html">第4章：估计与统计推断</a>，从多元正态密度推导GLS和ML，再讨论缺失、对比检验与REML。</p>
+</blockquote>
+<h2 id="原书对照与附件">原书对照与附件</h2>
+<p><a href="../../books-unavailable.html">中英对照第3章</a> · <a href="../../books-unavailable.html">英文PDF，第69个物理页起</a>。纸书第49–87页；式(3.1)–(3.4)在第52–56页；多元密度与距离在第59–60页；经典方法在第77–85页。原书公式编号保留，额外模型与推导为教学补充。</p>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="02-basic-concepts.html"><span>上一章</span>2 · 纵向数据：基本概念</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="04-estimation-inference.html"><span>下一章</span>4 · 估计与统计推断</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

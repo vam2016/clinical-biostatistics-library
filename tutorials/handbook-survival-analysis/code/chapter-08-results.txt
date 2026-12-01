@@ -1,0 +1,36 @@
+  t Y d1 d2         S        F1        F2 wrong_1KM
+1 2 6  0  1 0.8333333 0.0000000 0.1666667      0.00
+2 4 4  1  0 0.6250000 0.2083333 0.1666667      0.25
+3 5 3  1  0 0.4166667 0.4166667 0.1666667      0.50
+4 6 2  0  1 0.2083333 0.4166667 0.3750000      0.50
+          model     ratio     lower     upper
+x     CS_target 0.8205661 0.7027859 0.9580851
+x1 CS_competing 0.1878182 0.1684210 0.2094495
+x2    FG_target 2.1740076 1.8718159 2.5249861
+       x        t          S        F1        F2
+x2279  0 4.998551 0.07755697 0.1724997 0.7499433
+x22791 1 4.998551 0.45722766 0.2718165 0.2709559
+Aalen addition maximum error: 2.664535e-15 
+CHECKS PASSED: AJ mass, Cox exponential-transition mass, Aalen addition.
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] survival_3.8-6
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0 Matrix_1.7-5   splines_4.6.0  grid_4.6.0     lattice_0.22-9

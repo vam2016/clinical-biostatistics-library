@@ -1,0 +1,373 @@
+{
+  "book": "临床试验设计的统计方法",
+  "authors": "尹国圣、石昊伦",
+  "edition": "第 1 版",
+  "publisher": "高等教育出版社",
+  "year": 2018,
+  "month": 12,
+  "isbn": "978-7-04-050829-1",
+  "language": "中文原著（非译本）",
+  "real_chapters": 13,
+  "tutorial_lectures": 14,
+  "pdf_pages": 356,
+  "printed_pages": 342,
+  "structure": {
+    "front_matter": "版权页、序、前言、目录；PDF 1–14，不单独成讲",
+    "part_1": "第 1–4 章，统计基础；印刷页 1–96；PDF 15–110",
+    "part_2": "第 5–13 章，临床试验设计与方法；印刷页 97–322；PDF 111–336",
+    "references": "参考文献；印刷页 323–342；PDF 337–356"
+  },
+  "page_offset": {
+    "note": "PDF 物理页 = 印刷页 + 14，全书恒定。原书整理 HTML 的 pagemark p.N 是 PDF 物理页，不是印刷页；引用一律用印刷页。",
+    "verified_on": "2026-11-06",
+    "method": "PyMuPDF 逐页取页眉 '· N ·'；缺页码的页即章首页。13 个章首 + 参考文献首页共 14 个锚点逐一核对，并与原书目录的章首页码交叉核对。",
+    "verified": [
+      {
+        "chapter": 1,
+        "printed": 1,
+        "pdf": 15,
+        "offset": 14,
+        "title": "统计学基础"
+      },
+      {
+        "chapter": 2,
+        "printed": 23,
+        "pdf": 37,
+        "offset": 14,
+        "title": "贝叶斯统计方法"
+      },
+      {
+        "chapter": 3,
+        "printed": 72,
+        "pdf": 86,
+        "offset": 14,
+        "title": "广义线性模型"
+      },
+      {
+        "chapter": 4,
+        "printed": 83,
+        "pdf": 97,
+        "offset": 14,
+        "title": "生存分析"
+      },
+      {
+        "chapter": 5,
+        "printed": 97,
+        "pdf": 111,
+        "offset": 14,
+        "title": "临床试验的简介及相关概念"
+      },
+      {
+        "chapter": 6,
+        "printed": 110,
+        "pdf": 124,
+        "offset": 14,
+        "title": "适应性随机化方法"
+      },
+      {
+        "chapter": 7,
+        "printed": 141,
+        "pdf": 155,
+        "offset": 14,
+        "title": "一期临床试验设计的统计方法"
+      },
+      {
+        "chapter": 8,
+        "printed": 172,
+        "pdf": 186,
+        "offset": 14,
+        "title": "延迟型毒性结果的剂量探寻方法"
+      },
+      {
+        "chapter": 9,
+        "printed": 179,
+        "pdf": 193,
+        "offset": 14,
+        "title": "联合用药的剂量探寻方法"
+      },
+      {
+        "chapter": 10,
+        "printed": 214,
+        "pdf": 228,
+        "offset": 14,
+        "title": "二期临床试验设计的统计方法"
+      },
+      {
+        "chapter": 11,
+        "printed": 252,
+        "pdf": 266,
+        "offset": 14,
+        "title": "三期临床试验的统计方法"
+      },
+      {
+        "chapter": 12,
+        "printed": 277,
+        "pdf": 291,
+        "offset": 14,
+        "title": "成组序贯设计"
+      },
+      {
+        "chapter": 13,
+        "printed": 314,
+        "pdf": 328,
+        "offset": 14,
+        "title": "适应性试验设计"
+      },
+      {
+        "chapter": "refs",
+        "printed": 323,
+        "pdf": 337,
+        "offset": 14,
+        "title": "参考文献"
+      }
+    ]
+  },
+  "source_audit": {
+    "verified_on": "2026-11-06",
+    "format": "中文单语 HTML；行内公式 $...$，独立公式 div.math-display 内 \\[...\\]；插图与表多为 assets/images 下的位图；pagemark p.N 为 PDF 物理页。",
+    "images": 1054,
+    "chapters": [
+      {
+        "lecture": "01",
+        "file": "chapter05.html",
+        "display_math": 104,
+        "figures": 4,
+        "tables": 1
+      },
+      {
+        "lecture": "02",
+        "file": "chapter06.html",
+        "display_math": 150,
+        "figures": 41,
+        "tables": 0
+      },
+      {
+        "lecture": "03",
+        "file": "chapter07.html",
+        "display_math": 46,
+        "figures": 1,
+        "tables": 1
+      },
+      {
+        "lecture": "04",
+        "file": "chapter08.html",
+        "display_math": 54,
+        "figures": 7,
+        "tables": 1
+      },
+      {
+        "lecture": "05",
+        "file": "chapter09.html",
+        "display_math": 0,
+        "figures": 0,
+        "tables": 0
+      },
+      {
+        "lecture": "06",
+        "file": "chapter10.html",
+        "display_math": 75,
+        "figures": 21,
+        "tables": 5
+      },
+      {
+        "lecture": "07",
+        "file": "chapter11.html",
+        "display_math": 47,
+        "figures": 23,
+        "tables": 8
+      },
+      {
+        "lecture": "08",
+        "file": "chapter12.html",
+        "display_math": 8,
+        "figures": 7,
+        "tables": 1
+      },
+      {
+        "lecture": "09",
+        "file": "chapter13.html",
+        "display_math": 60,
+        "figures": 23,
+        "tables": 9
+      },
+      {
+        "lecture": "10",
+        "file": "chapter14.html",
+        "display_math": 86,
+        "figures": 33,
+        "tables": 11
+      },
+      {
+        "lecture": "11",
+        "file": "chapter15.html",
+        "display_math": 108,
+        "figures": 9,
+        "tables": 0
+      },
+      {
+        "lecture": "12",
+        "file": "chapter16.html",
+        "display_math": 95,
+        "figures": 22,
+        "tables": 10
+      },
+      {
+        "lecture": "13",
+        "file": "chapter17.html",
+        "display_math": 28,
+        "figures": 1,
+        "tables": 1
+      }
+    ]
+  },
+  "lectures": [
+    {
+      "num": "00",
+      "title": "学习规划与工作流",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-06",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成 src/00-plan.md 与 00-plan.html；2 张交互图、12 道练习；code/chapter-00.R 已实际运行（R 4.6.0，0.15 s）。"
+    },
+    {
+      "num": "01",
+      "title": "第 1 章　统计学基础",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-01.R；固定骨架、交互图、折叠答案练习、术语表、易错点、原书问题记录与复习清单齐备。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "02",
+      "title": "第 2 章　贝叶斯统计方法",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-02.R；长章分 4 个单元。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "03",
+      "title": "第 3 章　广义线性模型",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-03.R；构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "04",
+      "title": "第 4 章　生存分析",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-04.R；手写 KM / Log-rank / Cox 演示，不用 survival 包。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "05",
+      "title": "第 5 章　临床试验的简介及相关概念",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-05.R；构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "06",
+      "title": "第 6 章　适应性随机化方法",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-06.R；长章分 4 个单元。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "07",
+      "title": "第 7 章　一期临床试验设计的统计方法",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-07.R；长章分 4 个单元。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "08",
+      "title": "第 8 章　延迟型毒性结果的剂量探寻方法",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-08.R；短章不压缩。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "09",
+      "title": "第 9 章　联合用药的剂量探寻方法",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-09.R；长章分 4 个单元。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "10",
+      "title": "第 10 章　二期临床试验设计的统计方法",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-10.R；长章分 4 个单元。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "11",
+      "title": "第 11 章　三期临床试验的统计方法",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-11.R；原书章名不含「设计」二字。长章分 4 个单元。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "12",
+      "title": "第 12 章　成组序贯设计",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-12.R；长章分 3 个单元，公式 (12.1) OCR 问题标待核。构建/R 复现/浏览器验收状态见 README.md。"
+    },
+    {
+      "num": "13",
+      "title": "第 13 章　适应性试验设计",
+      "status": "material_ready",
+      "last_material_generated": "2026-11-07",
+      "studied_on": null,
+      "mastery_evidence": null,
+      "notes": "已生成章源稿与 code/chapter-13.R；收尾章回链首页。构建/R 复现/浏览器验收状态见 README.md。"
+    }
+  ],
+  "next_chapter_to_generate": null,
+  "notes": [
+    "只生成资料时标 material_ready；没有用户作答证据不得标 mastered。",
+    "本书为中文原著，教程不生成中英双语块，术语表附英文。",
+    "长章（02、06、07、09、10、11、12）在同一讲内分学习单元，不擅自拆讲。",
+    "绝不修改 books/ 与 pdf-pipeline/ 下的任何文件。",
+    "2026-11-07：应用户「继续完成剩余全部内容」，一次生成第 1–13 章资料；只标 material_ready，学习状态仍为空。",
+    "2026-11-07：14 页已全部构建，check.py 14/14 通过，14 份 R 脚本全部退出码 0，headless Chrome KaTeX 错误 0；真实 R 输出已回填各讲复现记录。",
+    "2026-11-07：用户要求进一步优化和丰富每一章内容，扩写按真实章序推进；扩写完成后重新构建与验收。",
+    "2026-11-07：内容扩写完成。14 页重新构建，首页 49 图/237 练习；check.py 14/14 OK；headless Chrome 14 页 katex-error 0、重复 id 0、死链 0、答案默认折叠；R 脚本全部退出码 0。",
+    "2026-11-08：全书收尾完成。已加入《工作计划.md》完成状态总表（第 12 本）；`next_chapter_to_generate` 仍为 null，00–13 全部 `material_ready`，无 `mastered`。"
+  ],
+  "enrichment": {
+    "completed_on": "2026-11-07",
+    "chinese_chars_per_lecture_min": 9390,
+    "interactive_figures": 49,
+    "exercises": 237,
+    "glossary_rows_range": "39–50",
+    "pitfalls_range": "15–24",
+    "checklist_range": "20–35",
+    "note": "第 1–13 章按用户要求逐章扩写；正文均≥9000汉字，每讲3–7道原书例题精讲；已重新构建、R复算与浏览器验收。"
+  }
+}

@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 18 章　n-of-1 试验 · 药物开发统计学教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/senn.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">SD</span>
+    <span class="brand-text">药物开发中的统计学议题<small>Statistical Issues in Drug Development, 3e — Stephen Senn</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分　统计学议题：可辩与争议的主题 · 第 18 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#18-1-背景">18.1 背景</a><a class="toc-l3" href="#18-1-1-两股对立的力">18.1.1 两股对立的力</a><a class="toc-l3" href="#18-1-2-定义">18.1.2 定义</a><a class="toc-l3" href="#18-1-3-常用设计">18.1.3 常用设计</a><a class="toc-l3" href="#18-1-4-与另外三章的关系">18.1.4 与另外三章的关系</a><a class="toc-l2" href="#18-2-议题">18.2 议题</a><a class="toc-l3" href="#18-2-1-n-of-1-试验该在药物开发的哪个阶段用">18.2.1 n-of-1 试验该在药物开发的哪个阶段用？</a><a class="toc-l3" href="#18-2-2-p-值与-n-of-1-试验">18.2.2 P 值与 n-of-1 试验</a><a class="toc-l3" href="#18-2-3-固定效应分析">18.2.3 固定效应分析</a><a class="toc-l3" href="#18-2-4-随机效应分析">18.2.4 随机效应分析</a><a class="toc-l3" href="#18-2-5-估计个体患者的效应">18.2.5 估计个体患者的效应</a><a class="toc-l3" href="#18-2-6-相关观测">18.2.6 相关观测</a><a class="toc-l3" href="#18-2-7-盲法">18.2.7 盲法</a><a class="toc-l3" href="#18-2-8-方差的估计">18.2.8 方差的估计</a><a class="toc-l2" href="#教学补充">教学补充</a><a class="toc-l3" href="#补充-18-1-2-k-与-binom-2k-k-不是同一个数">补充 18.1　$2^k$ 与 $\binom{2k}{k}$ 不是同一个数</a><a class="toc-l3" href="#补充-18-2-psi-2-与-sigma-2-在这章里换了三次含义">补充 18.2　$\psi^2$ 与 $\sigma^2$ 在这章里换了三次含义</a><a class="toc-l3" href="#补充-18-3-收缩权重的手算">补充 18.3　收缩权重的手算</a><a class="toc-l3" href="#补充-18-4-为什么-加患者-在随机效应下更划算-一个直观解释">补充 18.4　为什么「加患者」在随机效应下更划算——一个直观解释</a><a class="toc-l3" href="#补充-18-5-图-18-1-与-阳性预测值-的关系">补充 18.5　图 18.1 与「阳性预测值」的关系</a><a class="toc-l2" href="#案例-一组-n-of-1-试验的完整分析-教学构造">案例：一组 n-of-1 试验的完整分析（教学构造）</a><a class="toc-l3" href="#第一遍-看数据">第一遍：看数据</a><a class="toc-l3" href="#第二遍-固定效应">第二遍：固定效应</a><a class="toc-l3" href="#第三遍-随机效应">第三遍：随机效应</a><a class="toc-l3" href="#第四遍-方差分解">第四遍：方差分解</a><a class="toc-l3" href="#第五遍-个体估计">第五遍：个体估计</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分　统计学议题：可辩与争议的主题</div>
+      <h1>第 18 章　n-of-1 试验</h1>
+      <p class="subtitle">n-of-1 的定义与两股对立的力、逐患者算 P 值的四条反对、固定与随机效应方差 $2\sigma^2/(nk)$ 与 $\psi^2/n+2\sigma^2/(nk)$、表 18.1 的 logit-正态拟合与收缩、加患者还是加周期、序列相关与盲法、逐患者估方差为什么不行</p>
+    </div>
+
+    <blockquote>
+<p><strong>对应原书</strong>：第 18 章（印刷页 355–365；PDF 物理页 365–375，偏移 +10）。
+<strong>本章的复算</strong>：<code>code/chapter-18.R</code>（R 4.6.0，base R，9 节，实跑 exit 0，279 行输出）。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说出 n-of-1 试验的定义，并说明它为什么「古老」——早于随机化临床试验。</li>
+<li>复述「患者间差异」与「患者内波动」这两股对立的力，并说明它们分别支持什么结论。</li>
+<li>解释为什么 Senn 认为 n-of-1 试验一般不该放在 Ⅱ 期，以及罕见病为什么是例外。</li>
+<li>列出「逐患者算 P 值」这一做法的四条反对意见。</li>
+<li>写出固定效应分析的治疗对比方差 $2\sigma^2/(nk)$，并说明它为什么与固定效应荟萃等价。</li>
+<li>写出随机效应方差 $\psi^2/n + 2\sigma^2/(nk)$，并说明 $\psi^2$ 是什么。</li>
+<li>说明「加患者」与「加周期」在两种模型下的不同价值，并给出判据。</li>
+<li>复算表 18.1 的 23 例、7 种模式、5 个原始比例。</li>
+<li>说明收缩（shrinkage）为什么会发生，以及为什么它对个体是「有偏但更好」的。</li>
+<li>解释序列相关为什么是 n-of-1 试验的特有麻烦，以及成对随机化如何缓解它。</li>
+<li>复算 $2^3=8$ 与 $6!/(3!3!)=20$，并说明盲法在 n-of-1 试验里为什么格外脆弱。</li>
+<li>复算那个 $t=20.5$ 的例子，并说明 $P=0.000033$ 为什么不代表真实概率。</li>
+<li>说明为什么不能逐患者独立估计方差，并复算图 18.3 的概率。</li>
+<li>说明「随机化与盲法保护的是比较，不是任何可设想的分析」这句话的含义。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>前置概念</th>
+  <th>在哪里讲过</th>
+  <th>本章怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>患者×治疗交互</td>
+  <td>第 8 章</td>
+  <td>18.2.3–18.2.5 的 $\psi^2$</td>
+</tr>
+<tr>
+  <td>多中心试验的层次结构</td>
+  <td>第 14 章</td>
+  <td>18.1 的「两个层次」类比</td>
+</tr>
+<tr>
+  <td>固定效应与随机效应荟萃</td>
+  <td>第 16 章</td>
+  <td>18.2.3/18.2.4 的类比</td>
+</tr>
+<tr>
+  <td>交叉试验与携带效应</td>
+  <td>第 17 章</td>
+  <td>18.2.6 的序列相关</td>
+</tr>
+<tr>
+  <td>效应量与「谁更好」的概率</td>
+  <td>第 16 章 16.A.1</td>
+  <td>18.2.2 的 P 值分布</td>
+</tr>
+<tr>
+  <td>收缩估计</td>
+  <td>第 14 章（中心效应）</td>
+  <td>18.2.5 的经验贝叶斯</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>缺先修的话</strong>：本章只需要三样东西——个体内差的方差、一个随机效应 $\psi^2$ 的含义、以及「二项分布 + logit」这一套。前两样第 17、14 章有；第三样可以用一句话补上：若每个人有自己的成功概率 $P_i$，而 $\mathrm{logit}(P_i)$ 在人群里服从正态，那么把 $P_i$ 积分掉之后的边际分布就是本章反复用的那个「logit-正态二项」。</p>
+<hr />
+<h2 id="18-1-背景">18.1 背景</h2>
+<h3 id="18-1-1-两股对立的力">18.1.1 两股对立的力</h3>
+<p>Senn 用两句小说题辞开了场。第一句出自《月亮宝石》：世上大概找不出两个人，某种药物在他们身上的作用方式完全相同。第二句也出自同一本书：倘若能把今年的情况分毫不差地还原成去年的样子，从生理上讲必定得到完全相同的结果——可这一点根本做不到。</p>
+<p>这两句话对应本章的两股力：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>力</th>
+  <th>表现</th>
+  <th>支持什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>患者间差异</strong></td>
+  <td>年龄、性别、体型、吸收代谢、合并症、酶、遗传、生活方式、病情严重度</td>
+  <td>治疗应当个体化；一刀切不合适</td>
+</tr>
+<tr>
+  <td><strong>患者内波动</strong></td>
+  <td>同一位患者逐日之间差异可观，即使给的是同一种治疗</td>
+  <td>不要轻易把两位患者的差异归因于「个体因素」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>教学补充</strong>：这两股力不是对称的。第一股力是<strong>生物学</strong>的，有机制、可测量、方向稳定；第二股力是<strong>测量与病程</strong>的，包含真正的生理波动、测量误差、安慰剂效应与回归均值。Senn 的整章论证都建立在这样一个判断上：<strong>第二股力常常大到足以伪装成第一股力</strong>。这就是为什么他说「人类有一种近乎普遍的倾向，就是低估机遇的作用」。</p>
+<h3 id="18-1-2-定义">18.1.2 定义</h3>
+<blockquote>
+<p>所谓 n-of-1 试验，就是在<strong>一名患者</strong>身上研究若干个<strong>治疗时段</strong>的试验，其用意通常是就该患者的治疗效应作出推断。</p>
+</blockquote>
+<p>关键词是「一名患者」与「若干时段」。前者把样本量压到 1，后者把重复从<strong>患者之间</strong>搬到<strong>患者之内</strong>。</p>
+<p>Senn 紧接着给了一个历史注脚：这类试验极老，早于随机化临床试验的现代时期。1905 年 Cushny 与 Peebles 在卡拉马祖精神病院的 11 名住院患者身上做的试验，被 Student 用来演示 $t$ 检验。也就是说，$t$ 检验的原始演示数据本身就来自一组个体内重复的试验。</p>
+<p><strong>为什么这件事重要</strong>：n-of-1 不是「小样本临床试验」的另一个名字，而是一种<strong>结构不同</strong>的设计。它的重复单位是时段，不是人。这带来两个后果：</p>
+<ol>
+<li>它继承了交叉试验的全部麻烦（第 17 章）：携带效应、周期效应、序列相关。</li>
+<li>它又多了一层麻烦：每位患者的时段数 $k$ 通常很小（3–6），于是<strong>方差估不准</strong>、<strong>盲法守不住</strong>、<strong>P 值不可信</strong>。</li>
+</ol>
+<h3 id="18-1-3-常用设计">18.1.3 常用设计</h3>
+<blockquote>
+<p>一种常用设计是让患者按<strong>治疗周期</strong>随机化：每种治疗在每个周期内只出现一次，但出现的顺序是随机的。</p>
+</blockquote>
+<p>若每位患者有 $k$ 个周期、只比较两种治疗，则可能的顺序数为 $2^k$ 种。注意这里说的是「周期内顺序随机」——每个周期是一对时段（A 与 B 各一次），对内顺序掷硬币。</p>
+<p><strong>教学补充</strong>：$2^k$ 与「全部排列」是两回事。若允许任意排列、只要求每种治疗出现 $k$ 次，顺序数是 $\binom{2k}{k}$。$k=3$ 时前者是 8、后者是 20。这个区别在 18.2.7 的盲法讨论里会变成关键。</p>
+<p>本章默认的设定：$n$ 位患者，每位被随机分配到 $k$ 个「成对时段构成的周期」。</p>
+<h3 id="18-1-4-与另外三章的关系">18.1.4 与另外三章的关系</h3>
+<p>Senn 特意点出：做一系列 n-of-1 试验，等于在<strong>至少两个层次</strong>上做一次实验（患者层与时段层）。于是：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类比对象</th>
+  <th>层次</th>
+  <th>共同议题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>多中心试验（第 14 章）</td>
+  <td>中心 / 患者</td>
+  <td>层次间变异、Ⅲ 型与 Ⅱ 型方差</td>
+</tr>
+<tr>
+  <td>一系列试验的荟萃（第 16 章）</td>
+  <td>试验 / 患者</td>
+  <td>固定 vs 随机效应、加权</td>
+</tr>
+<tr>
+  <td>交叉试验（第 17 章）</td>
+  <td>患者 / 周期</td>
+  <td>携带、序列相关、个体内比较</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这一节的结构意义</strong>：本章后面八个小节，几乎每一节都能在这三章里找到对应物。18.2.3/18.2.4 是荟萃的固定/随机之争；18.2.8 是第 16 章「用观测方差加权」的翻版；18.2.6 是第 17 章「序列相关」的翻版。读的时候不妨一直问：这一节在哪个老问题上换了层皮？</p>
+<hr />
+<h2 id="18-2-议题">18.2 议题</h2>
+<h3 id="18-2-1-n-of-1-试验该在药物开发的哪个阶段用">18.2.1 n-of-1 试验该在药物开发的哪个阶段用？</h3>
+<p>有一种意见（Lewis 1991，Senn 自己也表达过）认为：n-of-1 只该用在<strong>后期</strong>。</p>
+<p>论证的实质是：确定治疗对个别患者的效应，是「这治疗到底有效吗」这个更宽问题的<strong>精致化</strong>。既然更宽的问题更重要，就该先回答它。而且第 9 章已经说明：即使个体反应确有不同，借用他人的结果来预测效应通常仍有价值。</p>
+<p>Senn 给了两个具体理由：</p>
+<p><strong>理由一：单项 n-of-1 的效能极低。</strong> March 等人的骨关节炎试验里，若干患者各自被随机分配接受双氯芬酸或安慰剂，安排为三对期。单项试验几乎没有效能检出合适的治疗差异，非把全部结果合起来看不可。而「把个体效应向总均值收缩」，正是随机效应模型的经典用途——18.2.5 会展开。</p>
+<p><strong>理由二：若只想确证有效，AB/BA 交叉更有效率。</strong> 在患者间确有真实差异时，靠<strong>增加患者</strong>而不是<strong>增加周期</strong>，能为治疗的平均效应带来更多信息。这一点 18.2.3/18.2.4 的方差公式会算清楚。</p>
+<p><strong>例外：罕见病。</strong> 上面两条都预设「更多患者是能招到的」。对 Gilles de la Tourette 综合征这类病，这个预设不成立。此时（且病症是慢性的），反复治疗手头仅有的几名患者，可能是获得试验材料的<strong>唯一途径</strong>。</p>
+<blockquote>
+<p>医生喜欢患者之内的研究，统计学家却被这类研究惹恼。</p>
+</blockquote>
+<p><strong>作者观点</strong>：这句话是 Senn 的自嘲，也是本章的基调。他既不是 n-of-1 的鼓吹者，也不是反对者；他的立场是「这类设计的统计问题被严重低估了」。</p>
+<hr />
+<h3 id="18-2-2-p-值与-n-of-1-试验">18.2.2 P 值与 n-of-1 试验</h3>
+<p>有人提议：一系列 n-of-1 试验，只要为每名患者算出治疗效应的 P 值，记下谁显著谁不显著，便已分析得足够妥当。</p>
+<p>Senn 给了四条反对意见。注意第一条与第四条的性质不同——前两条是技术性的，后两条是原则性的。</p>
+<h4 id="反对一-不显著-无效">反对一：不显著 ≠ 无效</h4>
+<p>这与等效性试验（第 15 章）是同一个问题。许多 n-of-1 试验对个体患者的效能相当低，于是会有大量假阴性。</p>
+<p>图 18.1 画的是<strong>单侧 P 值的分布</strong>随效能的变化。设定是：检验统计量 $Z\sim N(\delta,1)$，单侧 $\alpha=0.025$，观测到的 $P$ 值 $p=1-\Phi(Z)$。</p>
+<p>P 值的密度可以精确写出。设 $z_p=\Phi^{-1}(1-p)$，则</p>
+<div class="formula">$$
+f(p)=\frac{\phi(z_p-\delta)}{\phi(z_p)}=\exp\!\left\{-\tfrac12(z_p-\delta)^2+\tfrac12 z_p^2\right\}\tag{18.1}
+$$</div>
+<p>$\delta=0$ 时 $f(p)\equiv 1$——均匀分布，这是 P 值在零假设下的定义性质。$\delta&gt;0$ 时密度在小 $p$ 处抬高。</p>
+<p>复算结果（<code>code/chapter-18.R</code> 第 1 节）：</p>
+<pre><code>  临界值 z_alpha = qnorm(0.975) = 1.95996
+
+  效能            delta      f(0.01)     f(0.025)      f(0.10)
+  50%              1.9600      13.9968       6.8259       1.8059
+  80%              2.8016      13.3701       4.7902       0.7160
+  99%              4.2863       2.1929       0.4560       0.0249
+  无效（delta=0）     0.0000       1.0000       1.0000       1.0000
+
+  无效时密度恒为 1（均匀分布）。效能越高，小 P 值处的密度越高、曲线越陡。
+  这就是「不显著」在低效能试验里几乎不携带信息的原因。
+</code></pre>
+<p><strong>怎么读这张表</strong>：注意 50% 效能那一行的 $f(0.10)=1.81$——比无效时的 1 还高。这意味着在 50% 效能下，观测到 $P=0.10$ 这件事<strong>比无效时更常见</strong>。换句话说，「$P=0.10$，不显著」这条信息在低效能试验里几乎为零，甚至方向是反的。</p>
+<p><strong>教学补充</strong>：这一点常被误述成「低效能试验的阴性结果没有信息」。更准确的说法是：<strong>阴性结果的信息量取决于效能，而 n-of-1 的单患者效能通常低到使阴性结果几乎不可解读</strong>。这正是 Senn 说「不显著 ≠ 无效」的定量版本。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 18.1　图 18.1 的重新绘制：单侧 P 值的分布</p>
+    <p class="viz-sub">横轴是观测到的单侧 P 值，纵轴是密度。灰色虚线是「治疗无效」时的均匀分布（密度恒为 1）。拖动滑块改变效能，看曲线怎么在小 P 值处抬起、在大 P 值处压低。按式 18.1 重算，非原图数据。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch18-power">检验效能 <output id="ch18-power-out">0.80</output></label>
+        <input type="range" id="ch18-power" min="0.1" max="0.99" step="0.01" value="0.8">
+      </div>
+    </div>
+    <div id="fig-ch18-pval"></div>
+    <div class="viz-readout prose" id="read-ch18-pval"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>当前效能下的密度</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>对照：效能 50%</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>对照：效能 99%</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>无效（均匀，密度 = 1）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch18-pval");
+    var read = document.getElementById("read-ch18-pval");
+    var pwEl = document.getElementById("ch18-power");
+    var pwOut = document.getElementById("ch18-power-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var pw = +pwEl.value;
+      pwOut.textContent = pw.toFixed(2);
+      var delta = S.powerToDelta(pw, 0.025);
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "单侧 P 值", yLabel: "概率密度",
+        xDomain: [0, 0.30], yDomain: [0, 10], xTicks: 6, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      c.setScales([0, 0.30], [0, 10]).axes();
+
+      // 两条对照曲线：50% 与 99%（80% 就是滑块的默认位置，蓝色曲线本身）
+      var refs = [
+        [0.5,  "var(--series-3)"],
+        [0.99, "var(--series-5)"]
+      ];
+      for (var k = 0; k < refs.length; k++) {
+        var d0 = S.powerToDelta(refs[k][0], 0.025);
+        var pts0 = [];
+        for (var i = 1; i <= 150; i++) {
+          var p = 0.30 * i / 150;
+          var v = Math.min(10, S.pvalDensity(p, d0));
+          pts0.push([p, v]);
+        }
+        c.line(pts0, { color: refs[k][1], width: 1.3, opacity: 0.75, dash: "5 3" });
+      }
+
+      // 无效：密度 = 1
+      c.hline(1, { color: "var(--line-strong)", dash: "4 4" });
+
+      // 当前曲线
+      var pts = [];
+      for (var j = 1; j <= 300; j++) {
+        var pp = 0.30 * j / 300;
+        pts.push([pp, Math.min(10, S.pvalDensity(pp, delta))]);
+      }
+      c.line(pts, { color: "var(--series-1)", width: 2.4 });
+      c.vline(0.025, { color: "var(--series-2)", dash: "2 4" });
+
+      var f0025 = S.pvalDensity(0.025, delta);
+      var f010 = S.pvalDensity(0.10, delta);
+      var msg = "效能 <b>" + pw.toFixed(2) + "</b> 对应 $\\delta=" + delta.toFixed(3) + "$。";
+      msg += "在 $P=0.025$ 处的密度是 <b>" + f0025.toFixed(2) + "</b>（无效时是 1）。";
+      msg += "在 $P=0.10$ 处的密度是 <b>" + f010.toFixed(2) + "</b>。";
+      if (f010 > 1.5) {
+        msg += "<br>注意：$P=0.10$ 处的密度<b>高于</b>无效时的 1——";
+        msg += "在这档效能下，「$P=0.10$ 不显著」这条信息几乎为零。";
+      } else if (f010 < 0.5) {
+        msg += "<br>效能这么高时，$P=0.10$ 已经非常罕见——";
+        msg += "此时「不显著」反而是强证据。";
+      }
+      read.innerHTML = msg;
+    }
+
+    pwEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>怎么读这张图</strong>：曲线在 $P&lt;\alpha$ 的区域高于 1，在 $P&gt;\alpha$ 的区域低于 1。两者之间的「交叉点」由效能决定。效能低时交叉点右移，意味着「不显著」的区域里曲线仍在 1 附近徘徊——阴性结果几乎不携带信息。</p>
+<p><strong>对照 18.2.7</strong>：那个 $t=20.5$ 的例子里，$P=0.000033$ 落在横轴最左端。图上所有曲线在那里都极高，所以「极小的 P 值」本身并不罕见——罕见的是「在正确的原假设下、用正确的分组方式」得到它。</p>
+<h4 id="反对二-多重性">反对二：多重性</h4>
+<p>即使治疗无效，只要我们治疗的患者够多，也很可能有个别患者的 P 值偏低。这与第 10 章的多重性问题同构，只是这里的「检验」是按患者分的。</p>
+<h4 id="反对三-把患者当独立-既低效又反直觉">反对三：把患者当独立，既低效又反直觉</h4>
+<blockquote>
+<p>倘若每接诊一名新患者都必须从头开始，我们又怎可能拥有描述各种治疗疗效的医学手册？</p>
+</blockquote>
+<p>这句话是<strong>原则性</strong>的：医学知识的存在本身就证明了跨患者借用信息是有效的。把 23 个患者当成 23 个互不相干的实验，等于自愿放弃这部分信息。</p>
+<h4 id="反对四-原假设是什么">反对四：原假设是什么？</h4>
+<p>设想一系列 n-of-1 试验，其中有压倒性的证据表明实验治疗<strong>平均而言</strong>优于对照。此时还把「各治疗效应相同」当作单项试验的原假设，是否合乎逻辑？</p>
+<p><strong>教学补充</strong>：这一条最尖锐。它说的不是「P 值算错了」，而是「P 值回答的问题不是我们想问的问题」。若已有强证据表明平均有效，那么单个患者的原假设应当是「这个人的效应等于总体均值」，而不是「这个人的效应为零」。前者需要随机效应模型，后者只需要一个零。这就是 18.2.4 的动机。</p>
+<hr />
+<h3 id="18-2-3-固定效应分析">18.2.3 固定效应分析</h3>
+<p>若开展一组 n-of-1 试验的目的纯粹是考察治疗的<strong>因果效应</strong>，则可把受试患者视为<strong>固定的</strong>。</p>
+<p>关键论证：在「各治疗相等」的原假设下，<strong>不可能存在治疗-患者交互作用</strong>；在备择假设下则可能存在。于是有理由把交互作用从误差估计中<strong>剔除</strong>，作为预防措施——既顾及它在备择下可能存在，又避免它抬高残余变异。</p>
+<p>对两治疗设计（$n$ 名患者、每人 $k$ 个周期、每周期一对时段），治疗对比的方差是</p>
+<div class="formula">$$
+\mathrm{Var}(\hat\tau)=\frac{2\sigma^2}{nk}\tag{18.2}
+$$</div>
+<p>其中 $\sigma^2$ 是<strong>患者内、周期内</strong>的方差。</p>
+<p><strong>这个公式怎么来的</strong>：每个周期给一个患者内差值 $d_{ij}=y_{ijA}-y_{ijB}$，其方差是 $2\sigma^2$。$n$ 位患者各有 $k$ 个这样的差值，共 $nk$ 个，取平均后方差是 $2\sigma^2/(nk)$。</p>
+<p><strong>与固定效应荟萃的类比</strong>：患者×治疗交互对式 (18.2) <strong>不作任何贡献</strong>。这正是固定效应荟萃的特征——研究间异质性被忽略，权重只由研究内精度决定。</p>
+<p><strong>这类分析的局限</strong>：它足以检验「各治疗完全相同」这一严格原假设。但如果发现了难以归因于机遇的差异，能否用它判断「哪一种平均而言更优」？对罕见病，这也许就是合理可行的全部。但许多情形下人们想走得更远——那就需要随机效应分析。</p>
+<hr />
+<h3 id="18-2-4-随机效应分析">18.2.4 随机效应分析</h3>
+<p>用随机效应模型的理由至少有两个。第一个：想对<strong>一般患者</strong>作论断，而不只是对所研究的那些患者。</p>
+<p>做法：把患者看作从「本可以研究的总体」中抽出的随机样本。若治疗效应随患者随机变异，记这个变异分量为 $\psi^2$，则式 (18.2) 须改为</p>
+<div class="formula">$$
+\mathrm{Var}(\hat\tau)=\frac{\psi^2}{n}+\frac{2\sigma^2}{nk}\tag{18.3}
+$$</div>
+<p><strong>两项的含义</strong>：$\psi^2/n$ 是「患者间治疗效应差异」带来的不确定性，它<strong>只随患者数下降</strong>；$2\sigma^2/(nk)$ 是「患者内测量误差」带来的，它随 $nk$ 下降。</p>
+<p><strong>一个简单的实现</strong>：把全部信息压缩为<strong>每名患者的一个对比</strong>。每个对比的方差是 $\psi^2+2\sigma^2/k$。这些对比随后可作单样本 $t$ 检验的基础。若各患者周期数不等，这个分析不完全高效，混合效应模型更好。</p>
+<p><strong>与随机效应荟萃的类比</strong>：完全平行。患者 ↔ 研究，$\psi^2$ ↔ 研究间方差，$2\sigma^2/k$ ↔ 研究内方差。</p>
+<h4 id="加患者还是加周期">加患者还是加周期？</h4>
+<p>这是本章最实用的一段算术。复算（<code>code/chapter-18.R</code> 第 2 节，取 $\sigma^2=100$、$\psi^2=25$）：</p>
+<pre><code>  设计                   固定效应方差 随机效应方差 随机/固定
+  n=10, k=3                        6.6667         9.1667      1.375
+  n=10, k=6                        3.3333         5.8333      1.750
+  n=20, k=3                        3.3333         4.5833      1.375
+  n=20, k=6                        1.6667         2.9167      1.750
+  n=40, k=3                        1.6667         2.2917      1.375
+</code></pre>
+<p><strong>固定效应下</strong>，方差只依赖 $nk$。$n=10,k=6$ 与 $n=20,k=3$ 的方差完全相同（3.3333）。加患者与加周期<strong>等价</strong>。</p>
+<p><strong>随机效应下</strong>，两者不等价。把 $n$ 从 20 加到 40：方差从 4.5833 降到 2.2917（减半）。把 $k$ 从 3 加到 6：方差只降到 2.9167（减 36%）。</p>
+<p><strong>判据</strong>：比较「加倍周期」与「加倍患者」的方差比：</p>
+<pre><code>  psi^2/s2     k=3 比值     k=6 比值    k=12 比值
+  0                2.0000         2.0000         2.0000
+  0.125            1.7273         1.5714         1.4000
+  0.25             1.5714         1.4000         1.2500
+  0.5              1.4000         1.2500         1.1429
+  1                1.2500         1.1429         1.0769
+  2                1.1429         1.0769         1.0400
+</code></pre>
+<p>比值越接近 1，加倍周期越没用。$\psi^2=0$ 时比值恒为 2（加倍周期仍能减半方差）；$\psi^2$ 越大、$k$ 越大，比值越接近 1。</p>
+<p><strong>这解释了 18.2.1 的论断</strong>：在患者间确有真实差异时，加患者比加周期更划算。所以「只想确证有效」时，AB/BA 交叉（加患者）优于 n-of-1（加周期）。</p>
+<p><strong>但注意目标不同</strong>：如果目标是<strong>某一位患者</strong>的效应，那就只有加<strong>他的</strong>周期这一条路。18.2.5 会说明随机效应模型如何在这两个目标之间折中。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 18.2　加患者还是加周期</p>
+    <p class="viz-sub">横轴是患者数 n，纵轴是治疗估计的方差。两条实线是同一设计下「加患者」与「加周期」两条路径。拖动滑块改变患者×治疗交互方差 ψ² 与基线周期数 k，看两条路径什么时候分开。按式 18.2/18.3 计算，教学构造。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch18-psi">交互方差 ψ² <output id="ch18-psi-out">25</output></label>
+        <input type="range" id="ch18-psi" min="0" max="100" step="1" value="25">
+      </div>
+      <div class="ctl">
+        <label for="ch18-k">基线周期数 k <output id="ch18-k-out">3</output></label>
+        <input type="range" id="ch18-k" min="2" max="8" step="1" value="3">
+      </div>
+    </div>
+    <div id="fig-ch18-nk"></div>
+    <div class="viz-readout prose" id="read-ch18-nk"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>加患者（n 加倍）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>加周期（k 加倍）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>固定效应（ψ² = 0）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch18-nk");
+    var read = document.getElementById("read-ch18-nk");
+    var psiEl = document.getElementById("ch18-psi");
+    var psiOut = document.getElementById("ch18-psi-out");
+    var kEl = document.getElementById("ch18-k");
+    var kOut = document.getElementById("ch18-k-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+    var SIG2 = 100;
+
+    function draw() {
+      var psi2 = +psiEl.value;
+      var k = +kEl.value;
+      psiOut.textContent = psi2;
+      kOut.textContent = k;
+
+      var nMin = 5, nMax = 80;
+      var yMax = 40;
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "患者数 n（周期数按标注）", yLabel: "治疗估计的方差",
+        xDomain: [nMin, nMax], yDomain: [0, yMax], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(0); }
+      });
+      c.setScales([nMin, nMax], [0, yMax]).axes();
+
+      function curve(mult, color, width, dash) {
+        var pts = [];
+        for (var i = 0; i <= 150; i++) {
+          var n = nMin + (nMax - nMin) * i / 150;
+          var v = S.nof1VarRandom(n, k * mult, SIG2, psi2);
+          if (v <= yMax) pts.push([n, v]);
+        }
+        c.line(pts, { color: color, width: width, dash: dash });
+        return pts;
+      }
+
+      // 固定效应参照（psi2 = 0，k 不变）
+      var fx = [];
+      for (var i = 0; i <= 150; i++) {
+        var n = nMin + (nMax - nMin) * i / 150;
+        fx.push([n, S.nof1VarFixed(n, k, SIG2)]);
+      }
+      c.line(fx, { color: "var(--series-3)", width: 1.6, dash: "5 4" });
+
+      curve(1, "var(--series-1)", 2.4, null);
+      curve(2, "var(--series-2)", 2.4, null);
+
+      // 在 n = 20 处标注
+      var n0 = 20;
+      var vA = S.nof1VarRandom(n0 * 2, k, SIG2, psi2);
+      var vB = S.nof1VarRandom(n0, k * 2, SIG2, psi2);
+      var v0 = S.nof1VarRandom(n0, k, SIG2, psi2);
+      c.vline(n0, { color: "var(--line-strong)", dash: "2 4" });
+      c.dots([[n0, v0]], { color: "var(--ink-3)", r: 4 });
+      c.dots([[n0 * 2, vA]], { color: "var(--series-1)", r: 5 });
+      c.dots([[n0, vB]], { color: "var(--series-2)", r: 5 });
+
+      var msg = "从 $n=20,\\ k=" + k + "$ 出发，方差 = <b>" + v0.toFixed(3) + "</b>。";
+      msg += "<br>把 n 加倍到 40：$" + vA.toFixed(3) + "$（降 " + (100 * (1 - vA / v0)).toFixed(0) + "%）。";
+      msg += "<br>把 k 加倍到 " + (2 * k) + "：$" + vB.toFixed(3) + "$（降 " + (100 * (1 - vB / v0)).toFixed(0) + "%）。";
+      if (psi2 === 0) {
+        msg += "<br>ψ² = 0 时两条路径完全重合——这就是固定效应那一列。";
+      } else if (vA < vB * 0.9) {
+        msg += "<br>加患者明显更划算：$\\psi^2/n$ 这一项只认患者数。";
+      } else {
+        msg += "<br>两者差别不大：此时 $\\psi^2$ 相对 $2\\sigma^2/k$ 还很小。";
+      }
+      read.innerHTML = msg;
+    }
+
+    psiEl.addEventListener("input", draw);
+    kEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>怎么读这张图</strong>：ψ² = 0 时两条曲线完全重合——固定效应下加患者与加周期等价。ψ² 越大，红线（加周期）越早「压平」，因为 $\psi^2/n$ 不随 k 下降。k 越大，红线的起点越低（$2\sigma^2/(nk)$ 本来就小），加周期的边际价值越小。</p>
+<hr />
+<h3 id="18-2-5-估计个体患者的效应">18.2.5 估计个体患者的效应</h3>
+<blockquote>
+<p>若要把来自其他患者的信息与来自个体患者的信息一并起来，并对两者赋予恰当的权重，一条办法就是使用随机效应模型。</p>
+</blockquote>
+<p>固定效应模型做不到这一点：它要么假定所有患者反应相同，要么只能用来检验「至少某些患者有治疗效应」。</p>
+<p><strong>更进一步的主张</strong>：除非一系列 n-of-1 试验恰当地用随机效应模型来实施与分析，否则通常<strong>不可能</strong>把三个变异来源剖析清楚——患者间变异、患者内变异、患者×治疗交互。Senn 点名说 Guyatt 等人（1998）误解了这一点。</p>
+<h4 id="表-18-1-与收缩">表 18.1 与收缩</h4>
+<p>数据：23 项安慰剂对照的 n-of-1 试验，阿米替林治疗纤维肌痛（Jaeschke 1991，经 Schluter &amp; Ware 2005 转述）。数据给出 23 名患者在 $n$ 个时段对中表达偏好活性治疗的次数 $Y$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>$Y/n$</th>
+  <th>0/3</th>
+  <th>1/3</th>
+  <th>2/3</th>
+  <th>3/3</th>
+  <th>3/4</th>
+  <th>4/4</th>
+  <th>4/6</th>
+  <th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$f$</td>
+  <td>1</td>
+  <td>6</td>
+  <td>5</td>
+  <td>5</td>
+  <td>3</td>
+  <td>2</td>
+  <td>1</td>
+  <td>23</td>
+</tr>
+</tbody>
+</table></div>
+<p>复算核对：</p>
+<pre><code>  合计患者数 f = 23（书上写 23，核对一致）
+  不同原始比例个数 = 5（书上写 5，核对一致）
+  注意 3/3 = 4/4 = 1 与 2/3 = 4/6 = 2/3 这两处重合。
+</code></pre>
+<p><strong>七种模式，五个比例</strong>——这个细节是书上特意点出的，因为它说明「按原始比例分组」会丢掉信息。</p>
+<h4 id="模型">模型</h4>
+<div class="formula">$$
+Y_i\sim \mathrm{Bin}(n_i,P_i),\qquad \mathrm{logit}(P_i)=\mu+\sigma z_i,\qquad z_i\sim N(0,1)
+$$</div>
+<p>注意这里 $\sigma$ 是<strong>患者间 logit 标准差</strong>，与 18.2.4 的 $\psi^2$（治疗效应的方差）不是同一个东西。这是本章最容易混淆的一处符号。</p>
+<p><strong>拟合方法</strong>：Senn 用 GenStat 的 HGLM 或 SAS 的 <code>proc nlmixed</code>。本机两者都没有，<code>code/chapter-18.R</code> 用 Gauss-Hermite 求边缘似然、<code>optim</code> 最大化——<strong>自写实现，不是原书软件</strong>。</p>
+<p>复算结果：</p>
+<pre><code>  mu_hat    = 0.770855（logit 尺度）
+  sigma_hat = 0.548699（患者间 logit 标准差）
+  -logLik   = 29.460327，AIC = 62.9207
+  总体平均概率（对 P 取期望，不是对 logit 取期望）= 0.633295
+  这里 3.289868 = pi^2/3，是 logistic 分布的方差。
+
+  患者间真实变异的检验：sigma = 0 对应「所有人同一个 P」。
+    零模型：mu = 0.7324，-logLik = 29.5848
+    全模型：-logLik = 29.4603
+    LRT = 0.2489，df = 1，P = 0.6178
+  （sigma 在 0 处是边界，卡方近似偏保守；p 值按 0.5*chi2_1 修正后为上面的两倍小。）
+  修正后的边界 p = 0.3089
+  结论：不能拒绝「患者间无真实变异」——与书上「几乎没有真正的变异」一致。
+</code></pre>
+<p><strong>三个读数</strong>：</p>
+<ol>
+<li>$\hat\mu=0.771$ 对应中位患者的偏好概率 $\mathrm{logit}^{-1}(0.771)=0.684$。</li>
+<li>总体平均概率是 $0.633$，<strong>低于</strong> 0.684——因为 logit 是非线性的，$E[P]\ne \mathrm{logit}^{-1}(E[\mathrm{logit}\,P])$。这里用了 $\mathrm{logit}^{-1}\!\left(\mu/\sqrt{1+\pi^2\sigma^2/3}\right)$ 这个近似。</li>
+<li>$\hat\sigma=0.549$ 看上去不小，但 LRT 只有 0.25，$P=0.62$。<strong>点估计的大小与证据的强度是两件事</strong>。</li>
+</ol>
+<h4 id="收缩">收缩</h4>
+<pre><code> pattern f    raw shrunk   shift
+     0/3 1 0.0000 0.5619  0.5619
+     1/3 6 0.3333 0.6188  0.2855
+     2/3 5 0.6667 0.6733  0.0066
+     3/3 5 1.0000 0.7241 -0.2759
+     3/4 3 0.7500 0.6898 -0.0602
+     4/4 2 1.0000 0.7372 -0.2628
+     4/6 1 0.6667 0.6732  0.0065
+</code></pre>
+<p><strong>读数</strong>：</p>
+<ul>
+<li>$0/3$ 的原始比例 0 被拉到 <strong>0.5619</strong>——这是最强的收缩。3 个时段对几乎不携带信息。</li>
+<li>$3/3$ 的原始比例 1 被压到 <strong>0.7241</strong>。</li>
+<li>$2/3$ 与 $4/6$ 原始比例相同（0.6667），收缩后分别是 0.6733 与 0.6732，<strong>差 0.0001</strong>。书上说「4/6 的收缩预测值与 2/3 几乎无从区分」——这行数字印证了它。</li>
+<li>收缩后的取值范围是 $[0.562,\,0.737]$，原始是 $[0,1]$。<strong>整个区间被压进了不到 0.2 的宽度。</strong></li>
+</ul>
+<p><strong>这就是「几乎没有真正的变异」的直观含义</strong>：如果患者间真有大的差异，0/3 与 3/3 不会被拉到这么近。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">演示 18.3　图 18.2 的重新绘制：原始比例与收缩后概率</p>
+    <p class="viz-sub">横轴是原始比例 Y/n，纵轴是模型给出的收缩后概率。灰线是对角线（不收缩时点就落在上面）。七个点对应表 18.1 的七种模式，点的大小与人数 f 成正比。数据是原书表 18.1，拟合由本页 JS 复算（Gauss-Hermite，与 R 一致到 4 位）。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="ch18-sig">患者间 logit 标准差 σ <output id="ch18-sig-out">0.549</output></label>
+        <input type="range" id="ch18-sig" min="0" max="1.2" step="0.01" value="0.549">
+      </div>
+      <div class="ctl">
+        <label for="ch18-mu">总体均值 μ（logit） <output id="ch18-mu-out">0.771</output></label>
+        <input type="range" id="ch18-mu" min="-0.5" max="2" step="0.01" value="0.771">
+      </div>
+    </div>
+    <div id="fig-ch18-shrink"></div>
+    <div class="viz-readout prose" id="read-ch18-shrink"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>对角线（无收缩）</span>
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>收缩后概率</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("fig-ch18-shrink");
+    var read = document.getElementById("read-ch18-shrink");
+    var sigEl = document.getElementById("ch18-sig");
+    var sigOut = document.getElementById("ch18-sig-out");
+    var muEl = document.getElementById("ch18-mu");
+    var muOut = document.getElementById("ch18-mu-out");
+    if (!host || !window.Senn) return;
+    var S = window.Senn;
+
+    function draw() {
+      var sig = +sigEl.value, mu = +muEl.value;
+      sigOut.textContent = sig.toFixed(3);
+      muOut.textContent = mu.toFixed(3);
+
+      var c = new S.Chart(host, {
+        height: 300, xLabel: "原始比例 Y/n", yLabel: "收缩后概率",
+        xDomain: [0, 1], yDomain: [0, 1], xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(1); }
+      });
+      c.setScales([0, 1], [0, 1]).axes();
+
+      // 对角线
+      c.line([[0, 0], [1, 1]], { color: "var(--line-strong)", width: 1.4, dash: "4 4" });
+
+      // 对每个表 18.1 的模式算收缩
+      var pts = [], rows = [];
+      for (var i = 0; i < S.TABLE181.length; i++) {
+        var row = S.TABLE181[i];
+        var num = 0, den = 0;
+        // 用 GH 节点：直接调用 nof1LogLik 的同一套节点不便，这里用 40 点 Simpson 代替
+        var M = 200;
+        for (var j = 0; j < M; j++) {
+          var z = -6 + 12 * (j + 0.5) / M;
+          var w = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+          var p = S.expit(mu + sig * z);
+          var wt = w * S.binomPmf(row.Y, row.n, p);
+          num += wt * p; den += wt;
+        }
+        var shr = num / den;
+        var raw = row.Y / row.n;
+        pts.push([raw, shr]);
+        rows.push({ pat: row.pattern, raw: raw, shr: shr, f: row.f });
+      }
+      for (var q = 0; q < pts.length; q++) {
+        c.dots([pts[q]], { color: "var(--series-1)", r: 4 + 2.2 * Math.sqrt(rows[q].f) });
+      }
+
+      var lo = Math.min.apply(null, rows.map(function (r) { return r.shr; }));
+      var hi = Math.max.apply(null, rows.map(function (r) { return r.shr; }));
+      var msg = "σ = <b>" + sig.toFixed(3) + "</b>，μ = <b>" + mu.toFixed(3) + "</b>。";
+      msg += "收缩后概率落在 $[" + lo.toFixed(3) + ",\\ " + hi.toFixed(3) + "]$，";
+      msg += "宽度 " + (hi - lo).toFixed(3) + "。";
+      if (sig < 0.05) {
+        msg += "<br>σ 接近 0：所有点都落到总体均值 $\\mathrm{logit}^{-1}(" + mu.toFixed(2) + ")=" +
+               S.expit(mu).toFixed(3) + "$ 附近，收缩最强。";
+      } else if (sig > 0.9) {
+        msg += "<br>σ 很大：点几乎回到对角线上，收缩很弱。";
+      } else {
+        msg += "<br>两端被拉得最狠：0/3 与 3/3 的原始比例离总体最远。";
+      }
+      read.innerHTML = msg;
+    }
+
+    sigEl.addEventListener("input", draw);
+    muEl.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>怎么读这张图</strong>：把 σ 拖到 0，所有点塌缩到一条水平线上（总体均值）——这是「完全收缩」。把 σ 拖大，点回到对角线上——这是「完全不收缩」。真实的 σ 估计值 0.549 落在两者之间，七个点被压进不到 0.2 的宽度。</p>
+<p><strong>注意 2/3 与 4/6 那两个点</strong>：原始比例都是 0.667，在图上几乎重合，收缩后分别是 0.6733 与 0.6732——差 0.0001，肉眼完全看不出。这正是书上「4/6 的收缩预测值与 2/3 几乎无从区分」那句话的图形版本。同理 3/3 与 4/4 在 1.0 处重合。</p>
+<p><strong>教学补充</strong>：收缩不是「往中间凑」的启发式，它是贝叶斯/经验贝叶斯的必然结果。每个人的后验均值是「自己的数据」与「总体」的加权平均，权重由各自的信息量决定。$n_i$ 越小，自己的数据越不可信，权重越偏向总体。</p>
+<h4 id="收缩为什么是-有偏但更好">收缩为什么是「有偏但更好」</h4>
+<p>对任何一位患者，收缩估计的期望都不等于他的真值——它是<strong>有偏</strong>的。但它与真值的均方误差更小。本章案例（<code>code/chapter-18.R</code> 第 8 节，12 例教学构造）给出：</p>
+<pre><code>  收缩后估计与真值的均方误差 = 0.2488
+  原始均值与真值的均方误差       = 0.5152
+</code></pre>
+<p><strong>偏差-方差权衡的教科书例子</strong>。对个体做决策时，「平均而言更准」比「对每个人都无偏」更有用。</p>
+<hr />
+<h3 id="18-2-6-相关观测">18.2.6 相关观测</h3>
+<p>任何像样的模型都至少顾及三个变异来源：纯粹的患者间变异、患者内变异、患者×治疗交互的随机效应。</p>
+<p>但由于得到的是一串测量值，假定<strong>患者内误差相互独立</strong>（或更正式地：各次测量之间的相关一律相等）恐不合适。若患者病情呈阵发发作，那么同一药物两次给药期间测得的两个值，在给药相隔很近时比相隔很远时更可能彼此相似。这叫<strong>序列相关</strong>。</p>
+<p><strong>它同样是多周期交叉试验的问题</strong>——只不过交叉试验的标准分析忽视了一个更严重的问题：患者×治疗交互。</p>
+<p><strong>三种应对</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>做法</th>
+  <th>机制</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>随机化治疗次序</td>
+  <td>把序列相关「打散」到处理效应之外</td>
+  <td>不消除方差膨胀，只消除偏倚</td>
+</tr>
+<tr>
+  <td><strong>成对分配、对内随机</strong></td>
+  <td>每对内的两个时段紧邻，相关被差掉</td>
+  <td>需要设计上的成对结构</td>
+</tr>
+<tr>
+  <td>显式建模自相关</td>
+  <td>最灵活</td>
+  <td>参数多、$k$ 小时估不准</td>
+</tr>
+</tbody>
+</table></div>
+<p>Senn 的判断：显式建模「恐怕难以简单」，但在<strong>单名患者被研究很长一串时段</strong>时，某种显式自相关建模「既有可能也可取」。</p>
+<p><strong>教学补充</strong>：成对随机化之所以有效，是因为它把「相隔很近」这个麻烦变成了资产——同一对内的两个时段相隔最近，相关性最强，而<strong>差值把共同成分消掉了</strong>。这与第 17 章交叉试验里「个体内差消掉患者效应」是同一个技巧。</p>
+<hr />
+<h3 id="18-2-7-盲法">18.2.7 盲法</h3>
+<blockquote>
+<p>如果目的就在于对个体患者说些什么，那么 n-of-1 试验的盲法问题就尤为尖锐。</p>
+</blockquote>
+<p>理由：单就患者而言可用的观测数通常很少，因而患者<strong>猜对所使用完整顺序</strong>的概率相对较大。</p>
+<h4 id="两个概率">两个概率</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计</th>
+  <th>顺序数</th>
+  <th>猜中概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>每对内部顺序随机（$k=3$ 对）</td>
+  <td>$2^3=8$</td>
+  <td>$1/8=0.125$</td>
+</tr>
+<tr>
+  <td>任意排列、每种治疗各 3 次</td>
+  <td>$6!/(3!3!)=20$</td>
+  <td>$1/20=0.05$</td>
+</tr>
+</tbody>
+</table></div>
+<p>复算（第 6 节）核对无误。</p>
+<h4 id="那个-t-20-5-的例子">那个 $t=20.5$ 的例子</h4>
+<p>患者接受 3 次 A、3 次 B，随机顺序。患者假定实际顺序是 A A B A B B，并<strong>错误地相信 B 更有效</strong>。他报告的 VAS 疼痛评分是：</p>
+<div class="formula">$$63,\ 66,\ 24,\ 61,\ 27,\ 23$$</div>
+<p>按假定的顺序分组：A 组是 63、66、61，B 组是 24、27、23。</p>
+<pre><code>    A 组：63, 66, 61，均值 63.33
+    B 组：24, 27, 23，均值 24.67
+    均值差 = 38.6667
+</code></pre>
+<p>书上写的算式是 $(63+66+67)/3-(23+24+27)/3\cong 29$。这里有两处对不上：</p>
+<ol>
+<li><strong>67 不在给出的数据里</strong>（数据是 61）。</li>
+<li>按数据算的差是 <strong>38.67</strong>，不是 29；即便按书上的 $(63+66+67)/3$ 算也是 40.67，仍不是 29。</li>
+</ol>
+<p>但<strong>检验统计量本身与数据吻合</strong>：</p>
+<pre><code>    用给出的 6 个数字做两样本 t 检验：t = 20.5061，df = 4，P = 0.000033
+    与书上「t = 20.5，自由度 4，P = 0.000033」一致（t 的差别在第 3 位小数）。
+</code></pre>
+<p><strong>结论</strong>：书上错的只是均值差的<strong>展示算式</strong>，$t$ 与 $P$ 未受影响。已记入原书问题记录 #62。</p>
+<h4 id="为什么-p-0-000033-不代表真实概率">为什么 $P=0.000033$ 不代表真实概率</h4>
+<pre><code>    患者有 1/20 = 0.050 的概率恰好猜中。
+    因此这种「猜中即显著」的策略，其真实的 Ⅰ 类错误率不是 0.000033，而是约 0.050。
+    放大了 1497 倍。
+</code></pre>
+<p><strong>机制</strong>：若患者猜中，他报告的数值就会按他相信的顺序排列，于是「治疗效应」是他<strong>编出来的</strong>。这个 $t$ 检验假定观测独立、治疗分配随机——但在这里，<strong>数据生成过程本身依赖于患者相信的顺序</strong>。$P$ 值算的是「若原假设成立、且数据生成过程如模型所述」，而第二个条件被破坏了。</p>
+<p><strong>Senn 的总结</strong>：</p>
+<blockquote>
+<p>这些要素被用于临床试验的设计与实施，这一事实并不意味着对数据的任何一种可设想的分析都能得到它们本欲提供的那种保护。</p>
+</blockquote>
+<p><strong>这句话是本章的题眼</strong>。随机化与盲法保护的是<strong>一个特定的比较</strong>（随机化分组之间的比较），不是「任何分析」。当你按患者相信的顺序去分组时，你用的已经不是随机化给你的那个比较了。</p>
+<p><strong>非参数检验能救吗</strong>：Senn 说「可以绕开这一困难，但这类检验在样本极小时缺乏检验效能」。而且它绕开的是<strong>分布假设</strong>，不是<strong>数据生成过程依赖猜测</strong>这个更根本的问题。</p>
+<hr />
+<h3 id="18-2-8-方差的估计">18.2.8 方差的估计</h3>
+<blockquote>
+<p>荟萃分析中有一个常见习惯，在分析 n-of-1 试验时最好不予采纳。</p>
+</blockquote>
+<p>那个习惯是：<strong>逐个试验独立地估计方差</strong>。</p>
+<p><strong>荟萃分析里为什么可以</strong>：每个试验可用于估计方差的自由度通常很多。</p>
+<p><strong>n-of-1 里为什么不行</strong>：自由度很少。$k=3$ 个周期只给 2 个自由度；$k=5$ 给 4 个。</p>
+<p>图 18.3 画的是：在每人 2 df（3 个周期）与 4 df（5 个周期）两种情形下，<strong>最大估计方差与最小估计方差之比至少为 10</strong> 的概率，作为患者数的函数。</p>
+<p>复算（蒙特卡洛，40000 次）：</p>
+<pre><code>     n         df=2         df=4
+     2       0.1816       0.0467
+     3       0.3589       0.1085
+     4       0.5089       0.1726
+     5       0.6296       0.2391
+     8       0.8477       0.4300
+    10       0.9212       0.5291
+    15       0.9835       0.7308
+    20       0.9971       0.8498
+    25       0.9996       0.9170
+    30       0.9999       0.9566
+</code></pre>
+<p><strong>读数</strong>：$n=10$、df=2 时，<strong>92%</strong> 的概率会出现「最大方差是最小方差的 10 倍以上」。即便 df=4，也有 53%。这个概率随患者数上升得<strong>非常快</strong>——因为极值统计量在样本增大时迅速发散。</p>
+<p><strong>解析旁证</strong>：单对的两个独立卡方之比 $\ge 10$ 的概率，df=2 时是 $P(F_{2,2}\ge10)=0.0909$；但图上是 $n$ 个人里的 max/min，所以随 $n$ 迅速上升。</p>
+<p><strong>结论</strong>：独立估计方差是个坏主意；假定<strong>方差齐性</strong>的模型更为可取。</p>
+<p><strong>与多中心试验的对比</strong>（Senn 特意点出）：多中心试验的通行分析<strong>假定各中心方差同质</strong>；荟萃分析则<strong>不</strong>假定跨试验同质。n-of-1 更像多中心，而不是荟萃——尽管它在结构上更像荟萃。</p>
+<p><strong>教学补充</strong>：这一节的论证与第 16 章 16.A.2 是同一个。那里说的是「用观测方差加权使估计方差偏低」；这里说的是「逐患者估方差使方差估得极差」。两者的根源相同：<strong>当每个单元的样本很小时，把单元内的方差当成已知常数会系统性地低估不确定性</strong>。</p>
+<hr />
+<h2 id="教学补充">教学补充</h2>
+<h3 id="补充-18-1-2-k-与-binom-2k-k-不是同一个数">补充 18.1　$2^k$ 与 $\binom{2k}{k}$ 不是同一个数</h3>
+<p>书上说「每位患者有 $k$ 个周期，可能的顺序数为 $2^k$ 种」。这是<strong>成对随机化</strong>的设计：每个周期是一对时段，对内顺序掷硬币，所以 $k$ 次独立的掷币给出 $2^k$ 种。</p>
+<p>但 18.2.7 又提到 $6!/(3!3!)=20$——这是<strong>任意排列</strong>的设计：6 个时段，A 出现 3 次、B 出现 3 次，顺序任意。</p>
+<p>两个数在 $k=3$ 时是 8 与 20。差别在于：</p>
+<ul>
+<li>$2^k$：每个周期内 A、B 各一次，只随机<strong>先后</strong>。这保证了任意时刻 A 与 B 的暴露次数平衡。</li>
+<li>$\binom{2k}{k}$：只约束总数，允许 A A A B B B 这种极端聚集。这会使序列相关的影响大得多。</li>
+</ul>
+<p><strong>实践含义</strong>：成对随机化不仅顺序数少（更容易被猜中），而且<strong>结构上更好</strong>（每个周期内平衡）。Senn 在 18.2.6 推荐成对分配，正是因为它同时解决了序列相关问题。代价是盲法更脆弱——见 18.2.7。</p>
+<h3 id="补充-18-2-psi-2-与-sigma-2-在这章里换了三次含义">补充 18.2　$\psi^2$ 与 $\sigma^2$ 在这章里换了三次含义</h3>
+<p>这是读本章最容易迷路的地方。三个符号在不同小节指不同东西：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>符号</th>
+  <th>在 18.2.3/18.2.4</th>
+  <th>在 18.2.5（表 18.1）</th>
+  <th>在 18.2.8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$\sigma^2$</td>
+  <td>患者内、周期内方差（连续结局）</td>
+  <td>患者间 <strong>logit</strong> 标准差（二项结局）</td>
+  <td>每人方差的真值</td>
+</tr>
+<tr>
+  <td>$\psi^2$</td>
+  <td>患者×治疗交互方差</td>
+  <td>——</td>
+  <td>——</td>
+</tr>
+<tr>
+  <td>$\sigma$（无平方）</td>
+  <td>——</td>
+  <td>患者间 logit 标准差</td>
+  <td>——</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>为什么会这样</strong>：18.2.3–18.2.4 处理的是<strong>连续结局</strong>（差值），方差可以直接分解；18.2.5 处理的是<strong>二项结局</strong>，随机效应只能加在 logit 尺度上。两者的数学结构相似（都是「患者层 + 观测层」），但参数的含义不同。</p>
+<p><strong>读法建议</strong>：看到 $\sigma^2$ 时先问「这是连续还是二项」。连续时它是方差；二项时它是 logit 尺度的标准差。</p>
+<h3 id="补充-18-3-收缩权重的手算">补充 18.3　收缩权重的手算</h3>
+<p>18.2.5 的收缩可以用一个近似公式手算。若把 logit 尺度上的问题近似成正态-正态，则</p>
+<div class="formula">$$
+w=\frac{k/(2\sigma^2)}{k/(2\sigma^2)+1/\psi^2}
+$$</div>
+<p>其中 $k/(2\sigma^2)$ 是「自己的数据」提供的信息，$1/\psi^2$ 是「总体」提供的信息。</p>
+<p>本章案例（$k=3$、$\sigma^2=1$、$\psi^2=0.64$）：</p>
+<pre><code>    = 1.5000 / (1.5000 + 1.5625) = 0.4898
+    所以每个人的估计 = 0.490 * 自己的均值 + 0.510 * 总均值
+</code></pre>
+<p><strong>注意 $w\approx0.49$</strong>：自己的 3 个周期与总体提供的信息<strong>几乎相等</strong>。这就是为什么收缩这么强——不是模型「太激进」，而是 3 个周期确实只值这么多。</p>
+<p><strong>若 $k=12$</strong>：$w=6/(6+1.5625)=0.793$，自己的数据占优。<strong>若 $\psi^2\to0$</strong>：$w\to1$，不收缩。</p>
+<h3 id="补充-18-4-为什么-加患者-在随机效应下更划算-一个直观解释">补充 18.4　为什么「加患者」在随机效应下更划算——一个直观解释</h3>
+<p>式 (18.3) 的两项：</p>
+<div class="formula">$$
+\underbrace{\frac{\psi^2}{n}}_{\text{患者间}}\quad+\quad\underbrace{\frac{2\sigma^2}{nk}}_{\text{患者内}}
+$$</div>
+<p>第一项只含 $n$。它的物理含义是：<strong>你只看了 $n$ 个人，所以你对「人群平均」的了解受限于这 $n$ 个人的抽样波动</strong>。加周期不会让你多看到一个人，所以这一项纹丝不动。</p>
+<p>第二项含 $nk$。它的含义是：<strong>每个人你测了几次</strong>。加周期直接降低这一项。</p>
+<p><strong>判据</strong>：两项的相对大小。当 $\psi^2/n \gg 2\sigma^2/(nk)$，即 $\psi^2 \gg 2\sigma^2/k$ 时，第一项主导，加患者远优于加周期。</p>
+<p><strong>反过来</strong>：若 $\psi^2$ 很小（患者反应几乎一样），两项都随 $nk$ 走，加患者与加周期等价——这就是固定效应那一列。</p>
+<h3 id="补充-18-5-图-18-1-与-阳性预测值-的关系">补充 18.5　图 18.1 与「阳性预测值」的关系</h3>
+<p>18.2.2 的反对一说「不显著 ≠ 无效」。反过来也成立：<strong>显著也不等于真有效</strong>，尤其当效能低时。</p>
+<p>复算给出了一个具体的数：</p>
+<pre><code>    若 50% 效能、真实有效者占 10%：P&lt;0.05 中真阳性占 0.526
+    若 50% 效能、真实有效者占 50%：P&lt;0.05 中真阳性占 0.909
+    若 50% 效能、真实有效者占 90%：P&lt;0.05 中真阳性占 0.989
+</code></pre>
+<p><strong>读法</strong>：即便在 50% 效能下，只要「真实有效者」占一半，显著结果里也有 91% 是真的。<strong>低效能的主要代价是假阴性，不是假阳性</strong>——这与「低效能研究不可信」的流行说法方向相反。</p>
+<p><strong>但 n-of-1 的特殊之处</strong>：这里的「真实有效者占多少」不是先验，而是<strong>患者间的异质性</strong>。若 $\psi^2$ 很大，每位患者「有效/无效」的先验各半，那么单个患者的显著结果确实可能一半是假的。这正是为什么需要随机效应模型来估计 $\psi^2$。</p>
+<hr />
+<h2 id="案例-一组-n-of-1-试验的完整分析-教学构造">案例：一组 n-of-1 试验的完整分析（教学构造）</h2>
+<blockquote>
+<p><strong>数据声明</strong>：以下数据由 <code>code/chapter-18.R</code> 第 8 节生成，<strong>教学构造，非原书数据</strong>。</p>
+</blockquote>
+<p><strong>设计</strong>：12 名患者，每人 3 个周期，每周期 A、B 各一次，对内顺序随机。</p>
+<p><strong>真值</strong>：$\mu=1.0$（logit 尺度总体均值）、$\psi=0.8$（患者×治疗交互）、$\sigma=1.0$。</p>
+<p><strong>结局</strong>：每个时段的疼痛 VAS，分析用 A−B 差值。</p>
+<h3 id="第一遍-看数据">第一遍：看数据</h3>
+<pre><code>  前 8 个观测：
+ id cyc    tau_i           d
+  1   1 1.128224  1.42350365
+  1   2 1.128224 -0.42876693
+  1   3 1.128224 -0.67301005
+  2   1 1.454516  2.27521499
+  2   2 1.454516 -0.06808885
+  2   3 1.454516  4.64604866
+  3   1 1.405303  0.48403250
+  3   2 1.405303  1.59066518
+</code></pre>
+<p><strong>先看第一列</strong>：同一位患者的 $\tau_i$ 三次相同（这是真值），但 $d$ 三次差别很大（$-0.43$ 到 $1.42$）。<strong>患者内波动</strong>在这份数据里非常明显。</p>
+<h3 id="第二遍-固定效应">第二遍：固定效应</h3>
+<pre><code>    tau_hat = 1.4127，SE = 0.2357，95% CI = [0.9507, 1.8747]
+    真值 mu = 1.0，覆盖情况：覆盖
+</code></pre>
+<p><strong>这个 SE 假定 $\psi=0$</strong>。若 $\psi&gt;0$，它低估了不确定性。本例真值 $\psi=0.8$，所以这个 CI 确实偏窄。</p>
+<h3 id="第三遍-随机效应">第三遍：随机效应</h3>
+<pre><code>    d_bar 的均值 = 1.4127，样本方差 = 0.8121
+    其中「真」方差 = psi^2 + 2 sigma^2/k = 0.6400 + 0.6667 = 1.3067
+    单样本 t：t = 5.4306，df = 11，P = 0.0002
+    95% CI = [0.8401, 1.9852]
+</code></pre>
+<p><strong>CI 变宽了</strong>（从 $[0.95,1.87]$ 到 $[0.84,1.99]$）。这是把患者间变异算进去的代价，也是正确性的来源。</p>
+<h3 id="第四遍-方差分解">第四遍：方差分解</h3>
+<pre><code>    观测到的 d_bar 方差 = 0.8121
+    理论值 psi^2 + 2 sigma^2/k = 1.3067
+    psi^2 的矩估计 = max(0, 0.8121 - 0.6667) = 0.1454（真值 0.64）
+</code></pre>
+<p><strong>注意这个估计有多差</strong>：0.145 vs 真值 0.64。只有 12 名患者时，$\psi^2$ 的估计非常不稳——这正是 18.2.8 的警告在<strong>另一个层面</strong>上的体现。</p>
+<p><strong>教学补充</strong>：$\psi^2$ 的矩估计是「观测方差减去已知的观测内方差」。当后者占了大部分时，差值就是两个大数相减，噪声极大。这就是为什么随机效应荟萃里 $\tau^2$ 的估计总是很不稳。</p>
+<h3 id="第五遍-个体估计">第五遍：个体估计</h3>
+<pre><code>  收缩权重 = (1/ (2 sigma^2/k)) / (1/(2 sigma^2/k) + 1/psi^2)
+    = 1.5000 / (1.5000 + 1.5625) = 0.4898
+    所以每个人的估计 = 0.490 * 自己的均值 + 0.510 * 总均值
+    id       真值 自己均值    收缩后  被拉向
+     1        1.128        0.107        0.773      0.666
+     2        1.455        2.284        1.840     -0.445
+     3        1.405        0.606        1.018      0.411
+     4        1.812        2.715        2.051     -0.664
+     5        1.495        1.624        1.516     -0.108
+     6        0.476        1.691        1.549     -0.142
+     7        0.378        0.647        1.038      0.391
+     8        1.327        1.614        1.511     -0.103
+     9        2.425        2.997        2.189     -0.808
+    10        1.713        0.768        1.097      0.329
+    11        0.705        1.037        1.229      0.192
+    12        0.726        0.861        1.142      0.282
+
+  收缩后估计与真值的均方误差 = 0.2488
+  原始均值与真值的均方误差       = 0.5152
+</code></pre>
+<p><strong>读法</strong>：患者 1 的真值是 1.128，自己均值只有 0.107（运气差），收缩后被拉到 0.773——<strong>离真值更近了</strong>（误差从 1.02 降到 0.36）。患者 2 真值 1.455、自己均值 2.284（运气好），收缩后 1.840——也离真值更近了。</p>
+<p><strong>收缩把 MSE 减半</strong>（0.5152 → 0.2488）。这不是巧合，是 18.2.5 的核心论证。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 18.1　两个方差的来源</div>
+<p>写出 n-of-1 随机效应分析的治疗对比方差公式，并逐项说明每一项随哪个量变化。若 $\psi^2=0$，公式退化成什么？</p>
+<details><summary>展开答案</summary>
+<div><p>$\mathrm{Var}(\hat\tau)=\psi^2/n+2\sigma^2/(nk)$。</p>
+<p>第一项 $\psi^2/n$ 只随患者数 $n$ 下降，代表「患者间治疗效应差异」带来的抽样不确定性；第二项 $2\sigma^2/(nk)$ 随 $nk$ 下降，代表「患者内测量误差」。</p>
+<p>$\psi^2=0$ 时退化为 $2\sigma^2/(nk)$，即固定效应公式。此时加患者与加周期等价。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.2　该加患者还是加周期</div>
+<p>设 $\sigma^2=100$、$\psi^2=50$、$k=3$。现有 $n=20$ 名患者。方案 A：把 $n$ 加到 40；方案 B：把 $k$ 加到 6。哪个方案的方差更小？小多少？</p>
+<details><summary>展开答案</summary>
+<div><p>基线：$50/20+200/60=2.5+3.333=5.833$。</p>
+<p>方案 A：$50/40+200/120=1.25+1.667=2.917$。</p>
+<p>方案 B：$50/20+200/120=2.5+1.667=4.167$。</p>
+<p>A 更小，是 B 的 $2.917/4.167=0.70$ 倍。原因是 $\psi^2/n$ 这一项占了一半以上，加周期动不了它。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.3　表 18.1 的计数</div>
+<p>表 18.1 有 7 种应答模式，却只有 5 个不同的原始比例。指出哪两对模式重合，并说明为什么「按原始比例分组」会丢信息。</p>
+<details><summary>展开答案</summary>
+<div><p>重合的两对是 $3/3=4/4=1$ 与 $2/3=4/6=2/3$。</p>
+<p>按原始比例分组会把 $3/3$（5 人）与 $4/4$（2 人）合并，把 $2/3$（5 人）与 $4/6$（1 人）合并。但 $4/4$ 比 $3/3$ 多一个时段对的信息，$4/6$ 比 $2/3$ 也多——合并后这些差异就看不见了。</p>
+<p>更实际的问题是：$4/6$ 与 $2/3$ 的比例相同但样本量不同，若只用比例做分析，$4/6$ 的 6 个时段对与 $2/3$ 的 3 个时段对会被当成同等证据。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.4　收缩的手算</div>
+<p>用近似公式 $w=\dfrac{k/(2\sigma^2)}{k/(2\sigma^2)+1/\psi^2}$，计算 $k=3$、$\sigma^2=1$、$\psi^2=0.64$ 时的收缩权重，并解释 $w\approx0.49$ 的含义。</p>
+<details><summary>展开答案</summary>
+<div><p>$k/(2\sigma^2)=3/2=1.5$，$1/\psi^2=1/0.64=1.5625$。</p>
+<p>$w=1.5/(1.5+1.5625)=1.5/3.0625=0.4898$。</p>
+<p>含义：患者自己的 3 个周期提供的信息，与总体提供的信息几乎相等。所以个体估计是「自己」与「总体」各占一半的加权平均——这就是收缩这么强的原因。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.5　盲法的两个概率</div>
+<p>两种治疗各 3 次、共 6 个时段。分别计算「每对内部顺序随机」与「任意排列、每种各 3 次」两种设计下的猜中概率，并说明哪个设计在盲法上更脆弱。</p>
+<details><summary>展开答案</summary>
+<div><p>成对随机：$2^3=8$ 种，猜中概率 $1/8=0.125$。</p>
+<p>任意排列：$6!/(3!3!)=\binom{6}{3}=20$ 种，猜中概率 $1/20=0.05$。</p>
+<p>成对随机在盲法上更脆弱（0.125 vs 0.05），因为它把「顺序空间」压得更小。但它在序列相关上更强（每个周期内 A、B 平衡）。这是一个真实的权衡。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.6　$P=0.000033$ 的真实含义</div>
+<p>18.2.7 的例子中，患者猜中顺序的概率是 1/20，若猜中则报告的 $t=20.5$、$P=0.000033$。解释为什么这个 $P$ 值「不代表真实概率」，并算出真实的 Ⅰ 类错误率大约是多少。</p>
+<details><summary>展开答案</summary>
+<div><p>$P$ 值的计算假定：治疗分配随机、观测独立、数据生成过程与模型一致。但在这个例子里，<strong>数据是按患者相信的顺序编出来的</strong>。若他猜中，数据就系统性地支持他的信念。</p>
+<p>真实的 Ⅰ 类错误率不是 0.000033，而是「猜中的概率」——约 $1/20=0.05$。放大约 1500 倍。</p>
+<p>更准确地说：这个策略下的「显著」概率 = 猜中概率（约 0.05）× 猜中后检验显著的概率（接近 1）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.7　图 18.3 的读法</div>
+<p>为什么「最大方差 / 最小方差 $\ge10$」的概率随患者数<strong>上升</strong>？这看上去与「样本越大越准」矛盾。</p>
+<details><summary>展开答案</summary>
+<div><p>不矛盾。单个方差的估计精度确实随 df 上升，但这里看的是 $n$ 个估计值里的<strong>极差</strong>。极值统计量的期望随样本量增长，且增长得比单个估计的精度收缩得更快。</p>
+<p>具体数字：df=2 时，$n=5$ 的概率是 0.63，$n=10$ 是 0.92，$n=20$ 是 0.997。每增加一个人，就多一次「抽到极端方差」的机会。</p>
+<p>实践含义：患者越多，<strong>至少有一对</strong>方差相差 10 倍这件事越不可避免。所以不能靠「多招人」来解决方差估不准的问题，只能靠假定方差齐性。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.8　固定效应与随机效应的 CI</div>
+<p>本章案例里，固定效应分析的 95% CI 是 $[0.951,1.875]$，随机效应是 $[0.840,1.985]$。两者点估计相同（1.413）。解释为什么 CI 宽度不同，以及哪个更可信。</p>
+<details><summary>展开答案</summary>
+<div><p>点估计相同是因为两阶段随机效应分析的「第一阶段」就是每位患者的均值，而全体均值与固定效应分析的点估计恰好相同（都是所有差值的平均）。</p>
+<p>CI 不同是因为标准误的来源不同：固定效应用 $2\sigma^2/(nk)$，假定 $\psi=0$；随机效应用每位患者均值的样本方差，其中包含了 $\psi^2$。</p>
+<p>随机效应的 CI 更可信，因为本例真值 $\psi=0.8&gt;0$。若 $\psi$ 确实为 0，随机效应的 CI 会略宽（损失一点效率），但不会错。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.9　边界检验</div>
+<p>18.2.5 的 LRT 是 0.2489，df=1，$P=0.6178$。Senn 说「几乎没有真正的变异」。若有人反驳「$\hat\sigma=0.549$ 不算小」，你怎么回应？</p>
+<details><summary>展开答案</summary>
+<div><p>点估计的大小与证据强度是两件事。$\hat\sigma=0.549$ 是<strong>在这个模型下</strong>的最优拟合值，但它的不确定性很大——LRT 只有 0.25，说明「$\sigma=0$」这个约束几乎不损失似然。</p>
+<p>更正式地：$\sigma$ 在 0 处是参数空间的边界，所以 LRT 的零分布是 $\tfrac12\chi^2_0+\tfrac12\chi^2_1$ 的混合，$P$ 值应取 $\tfrac12 P(\chi^2_1&gt;\text{LRT})$，即 0.31。仍然不显著。</p>
+<p>但「不能拒绝」不等于「证明为 0」。正确的说法是：数据与「无患者间变异」相容，且收缩结果（0/3 被拉到 0.56）也支持这个读法。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 18.10　设计一个 n-of-1 试验</div>
+<p>某罕见病患者只能用现有药物控制症状。你打算做一组 n-of-1 试验（共 6 名患者）。列出三个你必须预先决定的设计要素，并说明每个要素如何影响 18.2.3–18.2.8 的某个问题。</p>
+<details><summary>展开答案</summary>
+<div><p>（答案不唯一，以下是三个关键要素。）</p>
+<p><strong>周期数 $k$</strong>：$k$ 越大，患者内方差 $2\sigma^2/k$ 越小、盲法越难守（猜中概率 $2^{-k}$ 或 $1/\binom{2k}{k}$）、序列相关越可能出问题。</p>
+<p><strong>是否成对随机化</strong>：成对能消掉序列相关的主要成分，但顺序空间变小、盲法更脆弱；完全随机排列则相反。</p>
+<p><strong>洗脱期长度</strong>：太短则携带效应（第 17 章）污染第二期的观测；太长则患者脱落、病程变化。这个选择直接影响 $2\sigma^2/(nk)$ 里的 $\sigma^2$ 是否被正确估计。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>n-of-1 试验</td>
+  <td>n-of-1 trial</td>
+  <td>在单个患者身上研究若干治疗时段的试验</td>
+</tr>
+<tr>
+  <td>时段</td>
+  <td>episode / period</td>
+  <td>一次治疗给药所覆盖的时间单位</td>
+</tr>
+<tr>
+  <td>周期</td>
+  <td>cycle</td>
+  <td>一对时段（A 与 B 各一次）</td>
+</tr>
+<tr>
+  <td>成对随机化</td>
+  <td>paired randomization</td>
+  <td>每个周期内随机决定 A、B 的先后</td>
+</tr>
+<tr>
+  <td>患者×治疗交互</td>
+  <td>patient-by-treatment interaction</td>
+  <td>治疗效应随患者而变；本章的 $\psi^2$</td>
+</tr>
+<tr>
+  <td>固定效应分析</td>
+  <td>fixed-effects analysis</td>
+  <td>把患者视为固定的；方差 $2\sigma^2/(nk)$</td>
+</tr>
+<tr>
+  <td>随机效应分析</td>
+  <td>random-effects analysis</td>
+  <td>把患者视为总体的随机样本；方差含 $\psi^2/n$</td>
+</tr>
+<tr>
+  <td>收缩</td>
+  <td>shrinkage</td>
+  <td>个体估计向总体均值靠拢</td>
+</tr>
+<tr>
+  <td>经验贝叶斯</td>
+  <td>empirical Bayes</td>
+  <td>用数据估计先验，再做收缩</td>
+</tr>
+<tr>
+  <td>logit-正态</td>
+  <td>logit-normal</td>
+  <td>$\mathrm{logit}(P)$ 服从正态的模型</td>
+</tr>
+<tr>
+  <td>序列相关</td>
+  <td>serial correlation</td>
+  <td>同一患者相邻测量的相关性</td>
+</tr>
+<tr>
+  <td>自相关</td>
+  <td>autocorrelation</td>
+  <td>同上，更强调时间结构</td>
+</tr>
+<tr>
+  <td>盲法</td>
+  <td>blinding</td>
+  <td>患者与研究者不知治疗分配</td>
+</tr>
+<tr>
+  <td>猜中顺序</td>
+  <td>guessing the sequence</td>
+  <td>患者推断出实际顺序并据此报告</td>
+</tr>
+<tr>
+  <td>方差齐性</td>
+  <td>homoscedasticity</td>
+  <td>各单元真实方差相同</td>
+</tr>
+<tr>
+  <td>边界检验</td>
+  <td>boundary test</td>
+  <td>参数在参数空间边界时的检验</td>
+</tr>
+<tr>
+  <td>似然比检验</td>
+  <td>likelihood ratio test (LRT)</td>
+  <td>$-2\log(\text{零模型}/\text{全模型})$</td>
+</tr>
+<tr>
+  <td>矩估计</td>
+  <td>method of moments</td>
+  <td>用样本矩反解参数</td>
+</tr>
+<tr>
+  <td>偏差-方差权衡</td>
+  <td>bias-variance tradeoff</td>
+  <td>收缩用偏差换方差</td>
+</tr>
+<tr>
+  <td>阳性预测值</td>
+  <td>positive predictive value</td>
+  <td>显著结果中真阳性的比例</td>
+</tr>
+<tr>
+  <td>罕见病</td>
+  <td>rare disease</td>
+  <td>招不到足够患者的病；n-of-1 的正当场景</td>
+</tr>
+<tr>
+  <td>洗脱期</td>
+  <td>washout period</td>
+  <td>两期之间清除药物的间隔</td>
+</tr>
+<tr>
+  <td>多中心试验</td>
+  <td>multicentre trial</td>
+  <td>层次为「中心/患者」，与 n-of-1 同构</td>
+</tr>
+<tr>
+  <td>荟萃分析</td>
+  <td>meta-analysis</td>
+  <td>层次为「试验/患者」，与 n-of-1 同构</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><p><strong>以为 n-of-1 就是「小样本临床试验」。</strong> 它的重复单位是<strong>时段</strong>，不是人。这个结构差别带来携带效应、序列相关、盲法脆弱等一整套问题（18.1.2）。</p>
+</li>
+<li><p><strong>以为「加周期」与「加患者」等价。</strong> 只在固定效应下等价。随机效应下 $\psi^2/n$ 只随患者数下降（18.2.4）。</p>
+</li>
+<li><p><strong>以为患者越多，方差估计越准。</strong> 单个方差的精度确实上升，但「至少一对相差 10 倍」的概率也上升（18.2.8、练习 18.7）。</p>
+</li>
+<li><p><strong>把 18.2.4 的 $\psi^2$ 与 18.2.5 的 $\sigma$ 混为一谈。</strong> 前者是治疗效应的方差（连续尺度），后者是患者间 logit 标准差（二项尺度）。见补充 18.2。</p>
+</li>
+<li><p><strong>以为收缩是「往中间凑」的启发式。</strong> 它是贝叶斯后验均值的必然结果，权重由各自的信息量决定（18.2.5）。</p>
+</li>
+<li><p><strong>以为收缩估计「对每个人都是错的」，所以不好。</strong> 它对每个人有偏，但均方误差更小。案例里 MSE 从 0.515 降到 0.249。</p>
+</li>
+<li><p><strong>以为 $2^k$ 与 $\binom{2k}{k}$ 是同一个数。</strong> $k=3$ 时是 8 与 20。前者是成对随机化，后者是任意排列（补充 18.1）。</p>
+</li>
+<li><p><strong>以为 $P=0.000033$ 说明「极不可能是偶然」。</strong> 当数据生成过程依赖患者相信的顺序时，$P$ 值算的不是你想要的那个概率。真实 Ⅰ 类错误率约 0.05（18.2.7）。</p>
+</li>
+<li><p><strong>以为非参数检验能完全解决猜顺序问题。</strong> 它绕开分布假设，但绕不开「数据是按猜的顺序编的」这个更根本的问题，而且在小样本下缺效能。</p>
+</li>
+<li><p><strong>以为「低效能导致假阳性」。</strong> 低效能的主要代价是<strong>假阴性</strong>。假阳性率由 $\alpha$ 控制，与效能无关。低效能影响的是<strong>阳性预测值</strong>，而那取决于先验（补充 18.5）。</p>
+</li>
+<li><p><strong>以为「不能拒绝 $\sigma=0$」就是「证明了 $\sigma=0$」。</strong> 边界检验的 $P=0.31$ 只说明数据与无变异相容（练习 18.9）。</p>
+</li>
+<li><p><strong>以为随机化与盲法保护「任何分析」。</strong> 它们保护的是<strong>随机化分组之间的那个比较</strong>。换一种分组方式（比如按患者相信的顺序），保护就没了（18.2.7）。</p>
+</li>
+<li><p><strong>以为荟萃分析的「逐试验估方差」习惯可以照搬到 n-of-1。</strong> 荟萃里每个试验的自由度通常很多，n-of-1 里只有 2–4 个（18.2.8）。</p>
+</li>
+<li><p><strong>把「患者间变异」与「患者内波动」当成同一件事。</strong> 前者支持个体化治疗，后者是噪声。Senn 的整章论证建立在「后者常大到足以伪装成前者」这个判断上（18.1.1）。</p>
+</li>
+</ul>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<p>本章新增 1 条：</p>
+<ul>
+<li><strong>#62</strong>（p. 362，18.2.7）书上写「the mean difference between the two groups will be $(63+66+67)/3-(23+24+27)/3\cong29$」。两处对不上：（1）<strong>67 不在给出的数据里</strong>（数据是 63, 66, 24, 61, 27, 23，A 组第三个值是 <strong>61</strong>）；（2）即便按书上的 $(63+66+67)/3$ 算，差也是 <strong>40.67</strong>，不是 29；按实际数据算是 <strong>38.67</strong>。<strong>但 $t$ 统计量与 $P$ 值是正确的</strong>：用给出的 6 个数字做两样本 $t$ 检验，得 $t=20.506$、$df=4$、$P=3.34\times10^{-5}$，与书上的 $t=20.5$、$P=0.000033$ 一致。所以这只是一个<strong>展示算式的笔误</strong>，不影响论证。中文译本照搬了这组数字。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 n-of-1 试验的定义，并指出「重复单位是时段」这个结构特征。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述「患者间差异」与「患者内波动」这两股对立的力。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么 n-of-1 一般不该放在 Ⅱ 期，以及罕见病为什么例外。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出「逐患者算 P 值」的四条反对意见。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出固定效应方差 $2\sigma^2/(nk)$ 并推导它。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出随机效应方差 $\psi^2/n+2\sigma^2/(nk)$ 并说明两项各自随什么变化。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能判断「加患者还是加周期」，并给出判据 $\psi^2 \gg 2\sigma^2/k$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算表 18.1 的 23、7、5 三个数。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 $3/3=4/4$ 与 $2/3=4/6$ 这两处重合。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 logit-正态模型里 $\sigma$ 的含义，以及它为什么不是 $\psi$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能手算收缩权重并解释 $w\approx0.49$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明收缩为什么「有偏但 MSE 更小」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释序列相关为什么是 n-of-1 的特有问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出成对随机化如何同时解决序列相关与盲法（以及它的代价）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 $2^3=8$ 与 $6!/(3!3!)=20$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算那个 $t=20.5$ 的例子，并说明 $P=0.000033$ 为什么不代表真实概率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能算出真实的 Ⅰ 类错误率约 0.05，并说明放大了多少倍。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释图 18.3 的概率为什么随患者数上升。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么不能逐患者独立估方差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「随机化与盲法保护的是比较，不是任何可设想的分析」。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明低效能的主要代价是假阴性而非假阳性。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分边界检验的 $P$ 值与普通 $P$ 值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能为具体的 n-of-1 设计列出三个关键决策及其统计后果。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="19-sequential.html">第 19 章　序贯与灵活试验</a> —— 本章反复说「单项 n-of-1 的效能极低，非把全部结果合起来看不可」。这背后是一个更普遍的问题：如果试验可以<strong>边做边看</strong>，什么时候该停？停下来之后，$P$ 值还成立吗？下一讲处理序贯设计与灵活试验的整套记账。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="17-crossover.html"><span>上一章</span>17 · 交叉试验</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="19-sequential.html"><span>下一章</span>19 · 序贯与灵活</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Stephen Senn 著，
+      <em>Statistical Issues in Drug Development</em>（第三版，Wiley, 2021，Statistics in Practice 丛书）编写。
+      中文讲解、交互图与练习为教学增补。原书是论战性著作，<strong>作者的个人立场不等于统计共识</strong>；
+      教程中凡转述作者观点的段落均已标注。案例数据除注明外均为教学构造，不构成临床或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

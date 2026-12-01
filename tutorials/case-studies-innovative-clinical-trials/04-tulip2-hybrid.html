@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章　TULIP 2 主要终点的适应性调整 · 创新临床试验案例</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/cases.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">CS</span>
+    <span class="brand-text">创新临床试验案例<small>Case Studies in Innovative Clinical Trials — Broglio · Yu (eds., 2024)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">总览与贝叶斯自适应 · 第 04 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#4-1-从-power-到-assurance">4.1　从 power 到 assurance</a><a class="toc-l2" href="#4-2-疾病与终点背景-为什么-sle-难做">4.2　疾病与终点背景：为什么 SLE 难做</a><a class="toc-l2" href="#4-3-三项研究与-tulip-2-的困境">4.3　三项研究与 TULIP 2 的困境</a><a class="toc-l3" href="#4-3-1-ocs-与伴随事件">4.3.1　OCS 与伴随事件</a><a class="toc-l3" href="#4-3-2-tulip-1-失败与重设计窗口">4.3.2　TULIP 1 失败与重设计窗口</a><a class="toc-l2" href="#4-4-七种重新设计方案">4.4　七种重新设计方案</a><a class="toc-l2" href="#4-5-如何比较这些设计-bootstrap-权重-w">4.5　如何比较这些设计：bootstrap + 权重 w</a><a class="toc-l3" href="#4-5-1-先看看两个终点在历史研究中的差异">4.5.1　先看看两个终点在历史研究中的差异</a><a class="toc-l3" href="#4-5-2-权重-w">4.5.2　权重 w</a><a class="toc-l3" href="#4-5-3-bootstrap-保证度">4.5.3　Bootstrap 保证度</a><a class="toc-l3" href="#4-5-4-结果">4.5.4　结果</a><a class="toc-l3" href="#4-5-5-人群-加权保证度">4.5.5　人群：加权保证度</a><a class="toc-l2" href="#4-6-数据驱动选择的偏倚与敏感性分析">4.6　数据驱动选择的偏倚与敏感性分析</a><a class="toc-l2" href="#4-7-tulip-2-的结果与-单试验-vs-两项试验">4.7　TULIP 2 的结果与「单试验 vs 两项试验」</a><a class="toc-l3" href="#4-7-1-两项阳性试验-vs-一项更严的试验">4.7.1　两项阳性试验 vs 一项更严的试验</a><a class="toc-l3" href="#4-7-2-tulip-2-的-p-值位置">4.7.2　TULIP 2 的 p 值位置</a><a class="toc-l3" href="#4-7-3-holm-的细节">4.7.3　Holm 的细节</a><a class="toc-l2" href="#4-8-为什么没有用完全贝叶斯借用">4.8　为什么没有用完全贝叶斯借用</a><a class="toc-l2" href="#4-9-试验完整性-改动可以前瞻-但不能偷看">4.9　试验完整性：改动可以前瞻，但不能偷看</a><a class="toc-l2" href="#图-4-1-assurance-把先验不确定性积分掉">图 4.1　Assurance：把先验不确定性积分掉</a><a class="toc-l2" href="#图-4-2-七种设计的终点-人群组合">图 4.2　七种设计的终点 × 人群组合</a><a class="toc-l2" href="#案例复盘-tulip-2-的决策链">案例复盘：TULIP 2 的决策链</a><a class="toc-l2" href="#教学补充-assurance-与-power-的三个常见误解">教学补充：assurance 与 power 的三个常见误解</a><a class="toc-l3" href="#alpha-算术的补充">Alpha 算术的补充</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a><a class="toc-l2" href="#下一讲">下一讲</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">总览与贝叶斯自适应</div>
+      <h1>第 4 章　TULIP 2 主要终点的适应性调整</h1>
+      <p class="subtitle">TULIP 2：把既往研究信息借入确证性试验；贝叶斯-频率派混合框架下调整主要终点，控制 I 类错误并回应监管关切</p>
+    </div>
+
+    <blockquote>
+<p>这一章的关键词是 <strong>assurance（保证度）</strong>：不是「假定效应为 θ 时有多大概率达到显著」，而是「把 θ 本身的不确定性积分掉之后，试验成功的平均概率」。TULIP 2 在完全盲态、没有任何试验内期中数据的情况下，用 MUSE 与 TULIP 1 的外部信息重新选择了主要终点与人群。它因此成为一个<strong>不需要为改动调整 alpha 的「前瞻性外部信息自适应」</strong>案例；但「数据驱动地挑最好的终点」仍会让申办方高估成功概率，所以作者又做了偏倚敏感性分析。</p>
+<p>作者：Fredrik Öhrn、Anna Berglind、Micki Hultquist（印刷 45–55）。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>学完这一讲，你应该能：</p>
+<ol>
+<li>说出 power 与 assurance 的区别，并写出 assurance 的积分定义；</li>
+<li>解释先验均值、先验不确定性如何改变保证度；</li>
+<li>说出 TULIP 1、TULIP 2、MUSE 三项研究的设计与主要终点；</li>
+<li>说出 SRI-4 与 BICLA 的构造差异，以及为什么 SLE 试验常用复合应答终点；</li>
+<li>说出 OCS 减量在 MUSE 与 TULIP 中的不同策略（复合 vs 治疗政策）；</li>
+<li>说出 TULIP 1 失败后，为什么可以用 MUSE + TULIP 1 的信息重设计 TULIP 2，而不破坏 TULIP 2 的完整性；</li>
+<li>列出七种重新设计方案（终点 × 人群），并说出最终推荐；</li>
+<li>解释 bootstrap 如何为每个设计估计保证度，以及权重 w 的作用；</li>
+<li>解释为什么 BICLA 在任意权重下都优于 SRI-4，以及为什么「BICLA+OCS 略高」仍不推荐；</li>
+<li>解释加权保证度如何支持全人群而非仅 IFN-high 亚组；</li>
+<li>说出数据驱动选择终点/人群的偏倚来源与作者的敏感性分析；</li>
+<li>说出「单试验 vs 两项阳性试验」的 alpha 关系，以及 TULIP 2 的 p 值位置；</li>
+<li>说出为什么本案例的改动不需要 alpha 调整，而试验内自适应通常需要；</li>
+<li>说出完全贝叶斯借用为什么未被采用，以及监管沟通建议。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>一句话回顾</th>
+  <th>本讲用在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单侧/双侧 alpha</td>
+  <td>单侧 0.025 ≈ 双侧 0.05；确证性试验常用单侧 2.5%</td>
+  <td>TULIP 的检验水平</td>
+</tr>
+<tr>
+  <td>Power</td>
+  <td>固定真实效应 θ 时正确拒绝的概率</td>
+  <td>与 assurance 对比</td>
+</tr>
+<tr>
+  <td>先验分布</td>
+  <td>对 θ 不确定性的分布</td>
+  <td>assurance 的积分对象</td>
+</tr>
+<tr>
+  <td>复合应答终点</td>
+  <td>多个临床维度组合成的二分类应答</td>
+  <td>SRI-4、BICLA</td>
+</tr>
+<tr>
+  <td>伴随事件 / intercurrent event</td>
+  <td>影响测量或解释的事件（救援治疗、停药、减量失败）</td>
+  <td>OCS 减量与复合策略</td>
+</tr>
+<tr>
+  <td>Bootstrap</td>
+  <td>有放回重抽样，估计分布或标准误</td>
+  <td>从 MUSE/TULIP1 患者数据构造先验</td>
+</tr>
+<tr>
+  <td>多重检验 / FWER</td>
+  <td>多个假设下控制族错误率</td>
+  <td>TULIP2 独立性与 Holm</td>
+</tr>
+<tr>
+  <td>组合检验</td>
+  <td>把不同阶段的 p 值组合起来的检验</td>
+  <td>把两项 TULIP 视作自适应设计</td>
+</tr>
+<tr>
+  <td>亚组与全人群</td>
+  <td>亚组效应更大不代表亚组策略更优</td>
+  <td>加权保证度</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-1-从-power-到-assurance">4.1　从 power 到 assurance</h2>
+<p>传统频率学派设计：选定一个固定的效应量 $\theta_\delta$，在单侧 $\alpha=0.025$ 下计算 power；确证性研究通常要求 80% 或 90%（印刷 45）。但真实效应 $\theta$ 未知，把它当成一个固定点会忽略不确定性。<strong>Assurance</strong> 把 $\theta$ 的先验分布 $\pi(\theta)$ 引入：</p>
+<div class="formula">$$
+A=\int \operatorname{Power}(\theta)\,\pi(\theta)\,\mathrm{d}\theta.
+$$</div>
+<p>Power 是「假定 θ 为真」的条件概率；assurance 是「在 θ 的先验不确定性下」的平均成功概率。先验可以来自同类化合物历史数据、专家 elicitation，或两者结合（印刷 45）。</p>
+<p><strong>教学要点</strong>：assurance 不是一个比 power 更「高级」的指标；它把设计假设的脆弱性显式化。若先验集中在设计假设 θ=1 附近，assurance 接近 power；若先验悲观或分散，assurance 明显低于 power。图 4.1 会展示这一点。</p>
+<h2 id="4-2-疾病与终点背景-为什么-sle-难做">4.2　疾病与终点背景：为什么 SLE 难做</h2>
+<p>Anifrolumab 是全人源单克隆抗体，阻断 Ⅰ 型干扰素受体；2021 年获 FDA 批准治疗中重度 SLE（印刷 45）。SLE 是高度异质的自身免疫病，几乎可累及所有器官，因此常用<strong>复合二分类应答终点</strong>来跨器官系统评价疾病活动度（印刷 46）。</p>
+<p>两个被监管接受的复合终点：</p>
+<ul>
+<li><strong>SRI-k</strong>（常取 k=4）：基于 SLEDAI 的应答；要求某个症状<strong>完全缓解</strong>才计改善，部分改善/恶化对评分没有影响；对某些器官系统赋更高权重。</li>
+<li><strong>BICLA</strong>：基于 BILAG 的复合评估；能捕捉<strong>部分改善</strong>，对所有器官系统<strong>等权</strong>；要求所有基线活动度为中重度的 BILAG 器官系统均获得改善。</li>
+</ul>
+<p>两者的差异不是「哪个更科学」，而是<strong>哪个对部分改善更敏感、哪个对器官加权更明显</strong>。这为后文「同一试验里 BICLA 与 SRI-4 效应不同」埋下伏笔。</p>
+<h2 id="4-3-三项研究与-tulip-2-的困境">4.3　三项研究与 TULIP 2 的困境</h2>
+<p>TULIP 1 与 TULIP 2 是<strong>孪生 Ⅲ 期</strong>研究，差异主要在地理区域，以及 TULIP 1 多一个低剂量组（印刷 46）。两项都在 Ⅱ 期 MUSE 阳性后启动；设计时假定需要<strong>两项阳性研究</strong>才能获批，但最终决定会基于全部证据与获益-风险。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>研究</th>
+  <th>期别</th>
+  <th>Anifrolumab 300 mg</th>
+  <th>安慰剂</th>
+  <th>主要终点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MUSE</td>
+  <td>Ⅱ</td>
+  <td>102</td>
+  <td>99</td>
+  <td>SRI-4 + OCS 减量</td>
+</tr>
+<tr>
+  <td>TULIP 1</td>
+  <td>Ⅲ</td>
+  <td>180</td>
+  <td>184</td>
+  <td>SRI-4</td>
+</tr>
+<tr>
+  <td>TULIP 2</td>
+  <td>Ⅲ</td>
+  <td>182</td>
+  <td>180</td>
+  <td>SRI-4（后改用 BICLA）</td>
+</tr>
+</tbody>
+</table></div>
+<p>SRI-4 被设为 TULIP 主要终点，依据是监管先例（belimumab Ⅲ 期）与 MUSE 的 SRI-4 结果；BICLA 在三项研究中都是<strong>预先设定的疗效终点</strong>（印刷 46）。</p>
+<h3 id="4-3-1-ocs-与伴随事件">4.3.1　OCS 与伴随事件</h3>
+<p>OCS（口服糖皮质激素）能降低疾病活动度，但有严重副作用；SLE 治疗目标之一是减少高剂量 OCS，因此把 OCS 减量纳入设计（印刷 46–47）。三项研究设计于 ICH E9(R1) 定稿之前，当时还没有「伴随事件」这个术语；但实际存在三类伴随事件：</p>
+<ol>
+<li>使用受限药物/挽救治疗；</li>
+<li>停用研究产品；</li>
+<li>OCS 减量未成功。</li>
+</ol>
+<p>前两类在全部三项研究中采用<strong>复合策略</strong>（视为无应答）；OCS 减量在 MUSE 主要分析中采用复合策略（纳入应答者定义），而 TULIP 设计选择<strong>治疗政策</strong>（treatment policy），即主要终点不要求 OCS 减量成功（印刷 47）。TULIP 2 又重新探索「SRI-4/BICLA + OCS 减量」的复合终点——这是后文七种设计中的四种。</p>
+<h3 id="4-3-2-tulip-1-失败与重设计窗口">4.3.2　TULIP 1 失败与重设计窗口</h3>
+<p>TULIP 1 未达到主要目标：第 52 周 SRI-4 的疾病活动度降低未达统计学显著；但 BICLA 与器官特异性终点提示有临床意义的应答（印刷 47）。于是申办方决定用 MUSE 与 TULIP 1 的<strong>全部可得信息</strong>优化 TULIP 2 的重设计。</p>
+<p>关键条件是（印刷 47）：</p>
+<ul>
+<li>TULIP 2 仍<strong>完全盲态</strong>；</li>
+<li>未做过任何<strong>期中分析</strong>；</li>
+<li>未报告任何结果；</li>
+<li>所有患者已完成 52 周随访；</li>
+<li>因此没有试验实施层面的干扰影响主要结局。</li>
+</ul>
+<p>这些条件保证<strong>没有使用任何 TULIP 2 试验内数据</strong>来支持改动。TULIP 2 因此可以被独立分析，改动不需要 alpha 调整。这是本案例与「试验内自适应」最根本的区别。</p>
+<h2 id="4-4-七种重新设计方案">4.4　七种重新设计方案</h2>
+<p>重设计的两个维度是<strong>终点</strong>与<strong>人群</strong>（印刷 47）：</p>
+<ul>
+<li>终点：SRI-4、BICLA、SRI-4+OCS 减量、BICLA+OCS 减量；</li>
+<li>人群：全部人群、IFN-high 亚组（基线高干扰素基因标签，机制相关，TULIP 1 已预设检验）。</li>
+</ul>
+<p>七种备选加现行设计，共八种组合（表 4.2）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>编号</th>
+  <th>终点</th>
+  <th>人群</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>现行</td>
+  <td>SRI-4</td>
+  <td>全部</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>SRI-4</td>
+  <td>IFN-high</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>BICLA</td>
+  <td>全部</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>BICLA</td>
+  <td>IFN-high</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>SRI-4+OCS</td>
+  <td>全部</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>SRI-4+OCS</td>
+  <td>IFN-high</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>BICLA+OCS</td>
+  <td>全部</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>BICLA+OCS</td>
+  <td>IFN-high</td>
+</tr>
+</tbody>
+</table></div>
+<p>作者把它称为「操作性无缝的自适应设计」：基于<strong>外部信息</strong>调整终点/人群，而不是基于 TULIP 2 的内部数据（印刷 48）。同时强调：定量方法只是决策支持，不是替临床与监管判断写一条数学规则；试验完整性始终优先。</p>
+<h2 id="4-5-如何比较这些设计-bootstrap-权重-w">4.5　如何比较这些设计：bootstrap + 权重 w</h2>
+<h3 id="4-5-1-先看看两个终点在历史研究中的差异">4.5.1　先看看两个终点在历史研究中的差异</h3>
+<p>作者在 MUSE 与 TULIP 1 中，分别对 300 mg 组与安慰剂组的<strong>患者水平数据</strong>做有放回抽样，在每个 bootstrap 样本中计算 BICLA 与 SRI-4 的安慰剂校正治疗效应之差（印刷 48）。结果：</p>
+<ul>
+<li>MUSE 中两个终点的效应差异很小；</li>
+<li>TULIP 1 中差异相当大；</li>
+<li>大量探索性建模未找到明显原因。</li>
+</ul>
+<p>这个事实是后面「BICLA 保证度更高」的直接来源：历史数据里 BICLA 相对 SRI-4 的表现更好，尤其在 TULIP 1。</p>
+<h3 id="4-5-2-权重-w">4.5.2　权重 w</h3>
+<p>设 $w\in[0,1]$ 为赋予 TULIP 1 的相对权重：</p>
+<ul>
+<li>$w=1$：只用 TULIP 1；</li>
+<li>$w=0$：只用 MUSE；</li>
+<li>因 TULIP 1 样本更多，按样本量导出的权重约 $w=364/(364+201)=0.644$。</li>
+</ul>
+<p>作者在图中展示<strong>完整权重范围</strong>，并用虚线标出按样本量导出的权重（印刷 48）。为什么展示完整范围？因为如果某个设计在任意 w 下都更好，项目团队与监管各方更容易达成共识；这比只挑一个权重更有说服力。</p>
+<h3 id="4-5-3-bootstrap-保证度">4.5.3　Bootstrap 保证度</h3>
+<p>对每个设计（终点 × 人群）：</p>
+<ol>
+<li>从 MUSE 与 TULIP 1 的各组患者中有放回抽取 n 个患者（n 为该组原样本量）；</li>
+<li>在 10,000 个 bootstrap 样本中，计算 anifrolumab vs 安慰剂的治疗差异；</li>
+<li>按权重 w 合并两项研究的治疗效应分布；</li>
+<li>对 TULIP 2 给定的每组样本量，计算每个 bootstrap 样本下的 power；</li>
+<li>assurance = 这些 power 的平均值（印刷 48–49）。</li>
+</ol>
+<p>作者还做了 Beta 分布先验的敏感性分析，结果与 bootstrap 几乎完全一致（印刷 49）。</p>
+<h3 id="4-5-4-结果">4.5.4　结果</h3>
+<p>原书 Figure 4.2 的定性结论（印刷 49–50）：</p>
+<ul>
+<li><strong>BICLA 在任意 w、全人群或 IFN-high 中，保证度都高于 SRI-4</strong>；</li>
+<li>原因：MUSE 中两终点差异小，TULIP 1 中差异大；</li>
+<li><strong>BICLA+OCS 减量</strong>会使保证度<strong>略有提高</strong>；</li>
+<li>但 BICLA+OCS 的监管先例较少，这点提升不足以支持它替代单用 BICLA；</li>
+<li>终点推荐不依赖权重；<strong>人群选择则不那么显然</strong>。</li>
+</ul>
+<h3 id="4-5-5-人群-加权保证度">4.5.5　人群：加权保证度</h3>
+<p>作者用<strong>加权保证度</strong>比较人群（印刷 50）：全人群成功可以让全部患者获益；IFN-high 亚组成功只让该亚组获益，因此亚组保证度要按亚组患者比例折减。用公式表达（教学简化）：</p>
+<div class="formula">$$
+A_{\text{weighted}}(\text{亚组})=p_{\text{IFN-high}}\times A_{\text{IFN-high}},
+\qquad
+A_{\text{weighted}}(\text{全人群})=A_{\text{全人群}}.
+$$</div>
+<p>即使 IFN-high 的保证度更高，乘以亚组比例后也往往低于全人群；原书 Figure 4.4 显示全人群的加权保证度更高（印刷 50）。此外，团队倾向于沿用 TULIP 1 的主要分析人群，让所有已入组患者进入主要分析。最终推荐：<strong>全人群 BICLA</strong>。</p>
+<p>作者还提醒：IFN-high 的效应确实更明显，但 IFN-low 在 TULIP 1/MUSE 中也显示获益，后来在 TULIP 2 得到证实（印刷 50–51）。</p>
+<h2 id="4-6-数据驱动选择的偏倚与敏感性分析">4.6　数据驱动选择的偏倚与敏感性分析</h2>
+<p>TULIP 2 本身是独立研究；适当的多重检验程序控制研究内 FWER；改动依据不来自 TULIP 2、也不进入最终分析，因此不会造成估计偏倚（印刷 51）。但<strong>主要终点与人群是数据驱动地挑出来的</strong>，申办方仍可能高估成功概率。为此作者做了偏倚敏感性分析（印刷 51）：</p>
+<ol>
+<li>从先前数据估计八个终点/人群组合的相关矩阵；</li>
+<li>在「所有真实治疗效应相同」的情形下模拟；</li>
+<li>比较「取最大值选出的组合」的平均治疗效应与「保持原设计」的平均效应；</li>
+<li>把差值从推荐设计（全人群 BICLA）的保证度中减去；</li>
+<li>比较调整后 BICLA vs 未调整 SRI-4。</li>
+</ol>
+<p>结果：调整后 BICLA 的保证度仍明显高于 SRI-4 的未调整保证度；调整幅度没有更大，因为候选设计的治疗效应<strong>高度相关</strong>（印刷 52）。作者也承认这个方法可能<strong>高估</strong>偏倚，因为实际决策还会考虑临床与监管因素；它只是有益的敏感性展示，不是精确校正。</p>
+<h2 id="4-7-tulip-2-的结果与-单试验-vs-两项试验">4.7　TULIP 2 的结果与「单试验 vs 两项试验」</h2>
+<p>TULIP 2 结果发表于 Morand et al. (2020)：全人群中 BICLA 相对安慰剂取得阳性差异；BICLA 在各研究间一致，SRI-4 变异更大；两项 TULIP 的 SRI-4 合并效应低于 MUSE——Ⅱ 期到 Ⅲ 期效应缩水并不罕见（印刷 52）。TULIP 2 的阳性读出，加上 TULIP 1/MUSE 的 BICLA 支持信息，构成多区域获批的证据主体。</p>
+<h3 id="4-7-1-两项阳性试验-vs-一项更严的试验">4.7.1　两项阳性试验 vs 一项更严的试验</h3>
+<p>作者引 Senn (2008)：要求<strong>一项</strong>试验达到双侧 $p&lt;2\times0.025^2=0.00125$，通常比要求<strong>两项独立</strong>试验各在双侧 0.05 下显著更有效率（印刷 52–53）。两项试验策略的回顾性评估都是<strong>事后</strong>的；本案例的改设计是<strong>前瞻性</strong>的，且 TULIP 2 独立评价——这是它的优势。</p>
+<h3 id="4-7-2-tulip-2-的-p-值位置">4.7.2　TULIP 2 的 p 值位置</h3>
+<p>原书报告（印刷 53）：</p>
+<ul>
+<li>合并 TULIP 数据的 BICLA 双侧标称 $p&lt;0.001$，满足 $&lt;2\times0.025^2=0.00125$；</li>
+<li>TULIP 2 单独的 BICLA 双侧标称 $p=0.001$，也满足 $&lt;0.00125$；</li>
+<li>因此 BICLA 的疗效已在一项独立试验中得到证实。</li>
+</ul>
+<p>把两项 TULIP 视作一项自适应设计（印刷 53）：在 TULIP 1 后选择终点（第 1 阶段 p 值需多重性调整），TULIP 2 使用所选终点的标称 p 值；可用加权反正态组合检验（Lehmacher &amp; Wassmer 1999）。回顾性应用时，组合检验 p 值以很大裕度显著。FDA 的 CID 试点也强调过「基于期中数据自适应选择终点」的类似方法，允许第 52 周采用优化后的主要终点（FDA 2022）。</p>
+<h3 id="4-7-3-holm-的细节">4.7.3　Holm 的细节</h3>
+<p>若把合并试验设为双主要假设，用经典非加权 Holm：</p>
+<ul>
+<li>第一步每个终点按双侧 $2\times0.025^2/2=0.025^2=0.000625$ 检验；</li>
+<li>原书说 BICLA 的双侧标称 p 值低于 $0.025^2$（数据在档）。</li>
+</ul>
+<p><strong>注意</strong>：TULIP 2 单独的 p=0.001 <strong>不</strong>低于 0.000625；低于 0.000625 的是合并数据的 BICLA p 值（报告为 &lt;0.001，实际值在档）。不要把这两个阈值混在一起。</p>
+<h2 id="4-8-为什么没有用完全贝叶斯借用">4.8　为什么没有用完全贝叶斯借用</h2>
+<p>作者明确说本案例<strong>未考虑</strong>完全贝叶斯分析（在治疗效应尺度上借用先前试验信息）；若要做，建议在 TULIP 2 读出前与监管机构讨论并商定借用幅度；这种正式纳入先前数据的方法很有吸引力，但<strong>会对 I 类错误产生影响</strong>（印刷 53）。这为第 12、14 章的动态借用埋下伏笔。</p>
+<h2 id="4-9-试验完整性-改动可以前瞻-但不能偷看">4.9　试验完整性：改动可以前瞻，但不能偷看</h2>
+<p>作者最后强调（印刷 53–54）：</p>
+<ul>
+<li>设计决策可以在试验前或试验中作出；试验完整性与患者考量始终关键；</li>
+<li>TULIP 2 没有使用任何本试验数据支持改动，因此基于 MUSE/TULIP1 的推荐可在 TULIP2 中独立验证；</li>
+<li>没有非盲疗效期中分析，所有患者进入主要分析；</li>
+<li>基于外部信息调整通常是因为新数据难以忽视；改动可能提高成功机会，但决策过程引入的偏倚难以精确建模；</li>
+<li>对确证性试验的独立分析更直接；<strong>当改动依据外部信息时不需要 alpha 调整</strong>；</li>
+<li>基于试验内部信息的自适应设计效率更高，但期中数据估计不确定；外部信息可以提供更多数据；</li>
+<li>单试验规则有提高效能的潜力；一项有先前证据支持的 Ⅲ 期试验，或带双主要终点的多重检验程序，是稳健选择；中途改终点时，组合检验或 CID 试点方法是合理路径。</li>
+</ul>
+<h2 id="图-4-1-assurance-把先验不确定性积分掉">图 4.1　Assurance：把先验不确定性积分掉</h2>
+<p><div class="viz" data-viz id="viz-04-assurance">
+  <div class="viz-head">
+    <p class="viz-title">图 4.1　Power 与 assurance：先验让「成功概率」不再是单点</p>
+    <p class="viz-sub">教学模型：设计效应 θ=1 时单侧 alpha=0.025、power=80%；power(θ)=Φ(θ/se−z_α)，se=1/(z_α+z_β)。先验 θ~N(m,s)；assurance 是对 power 按先验密度积分。曲线为 power，虚线为先验密度（缩放）。不是 TULIP 2 的 bootstrap 结果。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v4-m">先验均值 m（设计效应=1）</label>
+        <input id="v4-m" type="range" min="0.50" max="1.50" step="0.05" value="1.00">
+        <span class="ctl-val" id="v4-m-val">1.00</span>
+      </div>
+      <div class="ctl">
+        <label for="v4-s">先验 SD s</label>
+        <input id="v4-s" type="range" min="0" max="0.60" step="0.05" value="0.30">
+        <span class="ctl-val" id="v4-s-val">0.30</span>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v4-assurance" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v4-assurance-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>Power(θ)</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>先验密度（缩放）</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("viz-04-assurance");
+    var canvas = document.getElementById("v4-assurance");
+    if (!host || !canvas || !window.Cases) return;
+    var C = window.Cases;
+    var mIn = document.getElementById("v4-m");
+    var sIn = document.getElementById("v4-s");
+    var mVal = document.getElementById("v4-m-val");
+    var sVal = document.getElementById("v4-s-val");
+    var read = document.getElementById("v4-assurance-readout");
+
+    var ZA = 1.959964, ZB = 0.841621;
+    var SE = 1 / (ZA + ZB);
+
+    function normCdf(z) {
+      var t = 1 / (1 + 0.2316419 * Math.abs(z));
+      var d = 0.3989423 * Math.exp(-z * z / 2);
+      var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z > 0 ? 1 - p : p;
+    }
+    function power(th) { return normCdf(th / SE - ZA); }
+    function prior(th, m, s) {
+      if (s <= 0) return 0;
+      return Math.exp(-0.5 * Math.pow((th - m) / s, 2)) / (s * Math.sqrt(2 * Math.PI));
+    }
+    function assurance(m, s) {
+      if (s <= 0) return power(m);
+      var sum = 0, step = 0.005;
+      for (var th = -1.5; th <= 3.5; th += step) sum += power(th) * prior(th, m, s) * step;
+      return sum;
+    }
+
+    function draw() {
+      var m = +mIn.value, s = +sIn.value;
+      mVal.textContent = m.toFixed(2);
+      sVal.textContent = s.toFixed(2);
+      var A = assurance(m, s);
+      var chart = new C.Chart(canvas, {
+        height: 360,
+        margin: { top: 24, right: 24, bottom: 54, left: 66 },
+        xDomain: [0, 2.4], yDomain: [0, 1.05],
+        xTickValues: [0, 0.5, 1.0, 1.5, 2.0],
+        yTicks: 5, xLabel: "真实效应 θ（设计效应 = 1）", yLabel: "概率",
+        yFormat: function (v) { return (v * 100).toFixed(0) + "%"; },
+        xFormat: function (v) { return v.toFixed(1); }
+      });
+      chart.setScales().axes();
+
+      var pts = [];
+      for (var th = 0; th <= 2.4; th += 0.01) pts.push([th, power(th)]);
+      chart.line(pts, { color: "var(--series-1)", width: 2.2 });
+
+      // 先验密度缩放：峰值 0.30
+      var maxP = prior(m, m, s || 0.01);
+      var pts2 = [];
+      for (var th2 = 0; th2 <= 2.4; th2 += 0.01) {
+        var d = s > 0 ? prior(th2, m, s) / maxP * 0.30 : (Math.abs(th2 - m) < 0.03 ? 0.30 : 0);
+        pts2.push([th2, d]);
+      }
+      chart.line(pts2, { color: "var(--series-2)", width: 1.8, dash: "5 4" });
+      chart.vline(m, { color: "var(--accent)", dash: "3 3" });
+      chart.dots([[m, power(m)]], { color: "var(--accent)", r: 5 });
+
+      read.innerHTML =
+        "先验 m=<b>" + m.toFixed(2) + "</b>，s=<b>" + s.toFixed(2) + "</b>；" +
+        "设计 θ=1 时 power=<b>80.0%</b>；assurance=<b>" + (A * 100).toFixed(1) + "%</b>。" +
+        "先验均值对应的 power 为 <b>" + (power(m) * 100).toFixed(1) + "%</b>。" +
+        "<br>" + (A < 0.8 ? "assurance 低于 80%：先验的不确定性/悲观把成功概率拉低。" : A > 0.8 ? "assurance 高于 80%：先验比设计假设更乐观。" : "assurance 恰好等于 80%：先验集中在设计假设。") +
+        "<br>教学模型：正态先验 + 正态近似 power；原书用 bootstrap 从 MUSE/TULIP1 构造治疗效应分布。";
+    }
+
+    mIn.addEventListener("input", draw);
+    sIn.addEventListener("input", draw);
+    document.getElementById("viz-04-assurance").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h2 id="图-4-2-七种设计的终点-人群组合">图 4.2　七种设计的终点 × 人群组合</h2>
+<p><div class="viz" data-viz id="viz-04-designs">
+  <div class="viz-head">
+    <p class="viz-title">图 4.2　TULIP 2 的八种终点/人群组合</p>
+    <p class="viz-sub">点击下拉框切换设计；图会高亮对应组合，并给出原书的定性结论。这里的「推荐」是原书基于 assurance、监管先例、加权保证度与团队偏好得出的，不是本教程的决策规则。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v4-design">设计方案</label>
+        <select id="v4-design">
+          <option value="0">现行：SRI-4 / 全部</option>
+          <option value="1">1：SRI-4 / IFN-high</option>
+          <option value="2">2：BICLA / 全部（推荐）</option>
+          <option value="3">3：BICLA / IFN-high</option>
+          <option value="4">4：SRI-4+OCS / 全部</option>
+          <option value="5">5：SRI-4+OCS / IFN-high</option>
+          <option value="6">6：BICLA+OCS / 全部</option>
+          <option value="7">7：BICLA+OCS / IFN-high</option>
+        </select>
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v4-designs" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v4-designs-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("viz-04-designs");
+    var canvas = document.getElementById("v4-designs");
+    if (!host || !canvas || !window.Cases) return;
+    var C = window.Cases;
+    var sel = document.getElementById("v4-design");
+    var read = document.getElementById("v4-designs-readout");
+
+    var BOXES = [
+      { id: "0", x: 0, y: 1, title: "现行", sub: "SRI-4 · 全部" },
+      { id: "1", x: 1, y: 1, title: "1", sub: "SRI-4 · IFN-high" },
+      { id: "2", x: 2, y: 1, title: "2 ★", sub: "BICLA · 全部" },
+      { id: "3", x: 3, y: 1, title: "3", sub: "BICLA · IFN-high" },
+      { id: "4", x: 0, y: 0, title: "4", sub: "SRI-4+OCS · 全部" },
+      { id: "5", x: 1, y: 0, title: "5", sub: "SRI-4+OCS · IFN-high" },
+      { id: "6", x: 2, y: 0, title: "6", sub: "BICLA+OCS · 全部" },
+      { id: "7", x: 3, y: 0, title: "7", sub: "BICLA+OCS · IFN-high" }
+    ];
+
+    var TEXT = {
+      "0": "现行设计：SRI-4 / 全部。TULIP 1 的 SRI-4 主要终点未达标；这是重设计的基线。",
+      "1": "SRI-4 / IFN-high：机制相关亚组，效应可能更大，但人群窄；加权保证度要乘以亚组比例，通常不如全人群。",
+      "2": "BICLA / 全部：原书推荐。BICLA 在任意权重 w 下保证度高于 SRI-4；全人群让所有患者获益；TULIP 2 最终在此设计上取得阳性 BICLA 结果。",
+      "3": "BICLA / IFN-high：亚组效应更大，但只覆盖部分患者；原书 Figure 4.3/4.4 不支持仅选亚组。",
+      "4": "SRI-4+OCS / 全部：把 OCS 减量纳入应答定义；保证度可能变化，但 SRI-4 本身在 TULIP 1 表现不佳。",
+      "5": "SRI-4+OCS / IFN-high：同时缩小终点与人群，先例与人群覆盖都受限。",
+      "6": "BICLA+OCS / 全部：保证度比单用 BICLA 略高，但 BICLA+OCS 的监管先例少；这点提升不足以支持替代单用 BICLA。",
+      "7": "BICLA+OCS / IFN-high：终点和人群都更窄，先例更少。"
+    };
+
+    function draw() {
+      var key = sel.value;
+      var chart = new C.Chart(canvas, {
+        height: 300, margin: { top: 18, right: 18, bottom: 18, left: 18 },
+        xDomain: [0, 4], yDomain: [0, 2], yGrid: false, xTickValues: [], yTickValues: []
+      });
+      chart.setScales([0, 4], [0, 2]);
+      chart.plotG = C.el("g", {}, chart.svg);
+
+      for (var i = 0; i < BOXES.length; i++) {
+        var b = BOXES[i], on = b.id === key;
+        chart.rect(b.x + 0.04, b.y + 0.12, 0.92, 0.76, {
+          color: on ? "var(--accent-soft)" : "var(--surface-2)",
+          stroke: on ? "var(--accent)" : "var(--line)",
+          strokeWidth: on ? 2 : 1, radius: 6
+        });
+        chart.text(chart.x(b.x + 0.5), chart.y(b.y + 0.58), b.title, {
+          anchor: "middle", size: 13, weight: on ? 700 : 600,
+          color: on ? "var(--accent)" : "var(--ink-2)"
+        });
+        chart.text(chart.x(b.x + 0.5), chart.y(b.y + 0.30), b.sub, {
+          anchor: "middle", size: 9.5, color: on ? "var(--accent)" : "var(--ink-3)"
+        });
+      }
+      read.innerHTML = TEXT[key];
+    }
+
+    sel.addEventListener("change", draw);
+    document.getElementById("viz-04-designs").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<h2 id="案例复盘-tulip-2-的决策链">案例复盘：TULIP 2 的决策链</h2>
+<p>把整章压成一条决策链：</p>
+<ol>
+<li><strong>TULIP 1 失败</strong>（SRI-4 主要终点未达标），但 BICLA 与器官特异性终点提示获益；</li>
+<li><strong>确认 TULIP 2 盲态、无期中、随访完成</strong> → 可以用外部信息重设计，不碰试验内数据；</li>
+<li><strong>列出七种终点/人群组合</strong>；</li>
+<li><strong>用 MUSE + TULIP 1 的患者级 bootstrap 构造治疗效应分布</strong>；</li>
+<li><strong>用 assurance 比较设计</strong>，权重 w 从 0 到 1 全范围展示；BICLA 在任意 w 下优于 SRI-4；</li>
+<li><strong>加 OCS 减量略升 assurance，但先例少</strong> → 不选；</li>
+<li><strong>加权保证度支持全人群</strong> → 选 BICLA / 全部；</li>
+<li><strong>做数据驱动选择的偏倚敏感性分析</strong> → BICLA 仍优于 SRI-4；</li>
+<li><strong>TULIP 2 独立分析，无需 alpha 调整</strong>；最终 BICLA 阳性；</li>
+<li><strong>回顾性把两项 TULIP 视作自适应设计</strong>，p 值以很大裕度满足更严阈值。</li>
+</ol>
+<p><strong>关键区分</strong>：TULIP 2 的改动是<strong>前瞻性外部信息自适应</strong>；它没有使用 TULIP 2 的内部数据，所以独立分析不需要 alpha 调整。若改动基于 TULIP 2 的期中数据，就必须用组合检验/alpha 调整——那是另一类设计（第 5、6 章）。</p>
+<h2 id="教学补充-assurance-与-power-的三个常见误解">教学补充：assurance 与 power 的三个常见误解</h2>
+<ol>
+<li><strong>「assurance 就是 power」</strong>：错。Power 是固定 θ 的条件概率；assurance 对 θ 的先验积分。先验越分散，两者差得越多。</li>
+<li><strong>「assurance 越高，试验越容易成功」</strong>：不完全。Assurance 依赖先验；换一个先验，同一设计的 assurance 会变。它衡量的是「在你对 θ 的信念下」的成功概率，不是客观保证。</li>
+<li><strong>「数据驱动选设计后 assurance 仍然可信」</strong>：不一定。选设计本身引入偏倚；TULIP 2 用敏感性分析量化，但作者承认可能高估偏倚。<strong>数据驱动选择的 assurance 需要打折扣。</strong></li>
+</ol>
+<h3 id="alpha-算术的补充">Alpha 算术的补充</h3>
+<p>作者引 Senn 的结论：要求<strong>一项</strong>试验达到双侧 $p&lt;2\times0.025^2=0.00125$，通常比要求<strong>两项独立</strong>试验各在双侧 0.05 下显著更有效率。这里 0.00125 是作者给出的等价阈值，我们按原书引用，不再另做推导。关键是分清三个数：</p>
+<ul>
+<li><strong>0.00125</strong>：两项试验等价的单试验双侧阈值；</li>
+<li><strong>0.000625</strong>：Holm 第一步每个终点的阈值；</li>
+<li><strong>0.001</strong>：TULIP 2 单独的 BICLA 双侧标称 p 值。</li>
+</ul>
+<p>TULIP 2 的 0.001 低于 0.00125，但不低于 0.000625；低于 0.000625 的是合并数据的 BICLA p 值（报告 &lt;0.001，实际值在档）。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 4.1　Power 与 assurance</div>
+<p>某设计在 θ=1 时 power=80%。若先验为 θ~N(1,0.3)，assurance 大致是多少？为什么不是 80%？若先验为 θ~N(0.8,0)，assurance 是多少？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>θ~N(1,0.3) 时 assurance 约 <b>74.0%</b>（`code/chapter-04.R` 实跑），低于 80%，因为 power 曲线在 θ=1 附近不是常数，先验的分散把一部分概率放到低 power 区域。θ~N(0.8,0) 时 assurance=power(0.8)≈<b>61.1%</b>，因为先验退化成一个点，assurance 退化为该点的 power。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.2　SRI-4 与 BICLA</div>
+<p>从「部分改善」和「器官加权」两个维度，比较 SRI-4 与 BICLA。为什么 SLE 试验需要复合终点？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>SRI-4 基于 SLEDAI：某个症状要完全缓解才计改善，部分改善/恶化对评分无影响；对某些器官系统赋更高权重。BICLA 基于 BILAG：能捕捉部分改善，对所有器官系统等权；要求所有基线中重度 BILAG 器官系统均改善。SLE 可累及多个器官，单一器官指标无法概括疾病活动度，复合终点能跨器官系统评价；两类终点的差异决定它们在同一试验中可能给出不同结果。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.3　OCS 的伴随事件策略</div>
+<p>MUSE 与 TULIP 对 OCS 减量分别采用什么策略？TULIP 2 又探索了什么？为什么这个策略选择会影响终点定义？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>MUSE 主要分析采用<b>复合策略</b>：OCS 减量成功是应答者定义的一部分（SRI-4+OCS 减量）。TULIP 采用<b>治疗政策</b>：主要终点不要求 OCS 减量成功，即使减量失败也按治疗政策处理。TULIP 2 重新探索复合终点（SRI-4/BICLA+OCS 减量）。策略选择改变「应答者」的定义，从而改变终点与效应估计；复合策略把减量失败视为无应答，治疗政策则不因减量失败而判无应答。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.4　为什么可以重设计 TULIP 2</div>
+<p>TULIP 2 重设计时，哪四个条件保证没有使用试验内数据？如果没有这些条件，会怎样？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）TULIP 2 仍完全盲态；（2）未做过任何期中分析；（3）未报告任何结果；（4）所有患者已完成 52 周随访，无实施层面干扰影响主要结局。若没有这些条件，使用 TULIP 2 内部数据挑选终点/人群会引入偏倚，独立分析不再成立，通常需要 alpha 调整与组合检验；试验完整性也会受质疑。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.5　七种设计</div>
+<p>列出终点（SRI-4、BICLA、SRI-4+OCS、BICLA+OCS）与人群（全部、IFN-high）的八种组合；原书推荐哪一种？为什么不是 BICLA+OCS？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>共 8 种：SRI-4/全部（现行）、SRI-4/IFN、BICLA/全部、BICLA/IFN、SRI-4+OCS/全部、SRI-4+OCS/IFN、BICLA+OCS/全部、BICLA+OCS/IFN。推荐 <b>BICLA/全部</b>。BICLA+OCS 的保证度略高，但 BICLA+OCS 的监管先例少，这点提升不足以支持替代单用 BICLA；作者选择更稳的 BICLA。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.6　权重 w</div>
+<p>w 的定义是什么？w=1、w=0 分别代表什么？按样本量导出的 w 是多少？为什么作者要展示完整权重范围？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>w 是赋予 TULIP 1 的相对权重：w=1 只用 TULIP 1，w=0 只用 MUSE。按样本量 w=364/(364+201)=<b>0.644</b>。展示完整范围是为了看「某个设计是否在任意权重下都更好」；若一致更优，项目团队与监管各方更容易达成共识，而不是只在某一个权重下取胜。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.7　Bootstrap 保证度</div>
+<p>用三句话描述 bootstrap 保证度的计算步骤。为什么 Beta 先验的敏感性分析重要？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>（1）从 MUSE 与 TULIP 1 的各组患者中有放回抽取 n 个，重复 10,000 次，计算每次的治疗差异；（2）按权重 w 合并两项研究的治疗效应分布，对 TULIP 2 的样本量计算每个样本的 power；（3）assurance = 10,000 个 power 的平均。Beta 先验敏感性分析用参数分布替代患者级 bootstrap，结果几乎一致，说明保证度结论对先验构造方式不敏感。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.8　加权保证度与人群</div>
+<p>IFN-high 亚组的保证度高于全人群，为什么仍可能选择全人群？用「乘以可获益人群比例」解释。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>若只检验 IFN-high 并成功，只有该亚组患者获益；亚组策略的加权保证度 = 亚组保证度 × 亚组患者比例。全人群成功则全部患者获益。即使亚组保证度更高，乘以比例后也可能低于全人群。原书 Figure 4.4 显示全人群加权保证度更高，且团队希望沿用 TULIP 1 的主要分析人群，让所有已入组患者进入分析。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.9　数据驱动选择的偏倚</div>
+<p>为什么 TULIP 2 独立分析不需要 alpha 调整，但仍要做偏倚敏感性分析？两者分别处理什么问题？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>不需要 alpha 调整，是因为改动只用了外部信息（MUSE/TULIP1），TULIP2 自身独立、没有用其内部数据，研究内 FWER 由适当的多重检验控制。偏倚敏感性分析处理的是另一类问题：终点/人群是数据驱动地挑出来的，申办方可能高估成功概率；作者用相关矩阵模拟、在真实效应相同时比较所选组合与保持原设计的平均效应，把差值从保证度中减去。一个处理「检验有效性」，一个处理「估计/成功概率的乐观偏倚」。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 4.10　单试验 vs 两项试验</div>
+<p>两项独立试验各双侧 0.05，等价于单试验双侧 p 小于多少？TULIP 2 单独的 p=0.001 是否满足？是否满足 Holm 第一步的 0.000625？</p>
+<details><summary>展开答案</summary>
+<div>
+<p>等价于双侧 $2\times0.025^2=0.00125$。TULIP 2 单独 p=0.001 <b>满足</b> 0.00125；但 <b>不满足</b> Holm 第一步的 $0.025^2=0.000625$。原书说「低于 0.025^2（数据在档）」指的是合并数据的 BICLA p 值（报告 <0.001，实际值在档），不是 TULIP 2 单独的 0.001。不要把两个阈值混在一起。</p>
+</div>
+</details>
+</div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>英文</th>
+  <th>中文</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>assurance</td>
+  <td>保证度</td>
+  <td>对先验不确定性积分后的平均成功概率</td>
+</tr>
+<tr>
+  <td>power</td>
+  <td>检验效能</td>
+  <td>固定真实效应下的成功概率</td>
+</tr>
+<tr>
+  <td>prior distribution</td>
+  <td>先验分布</td>
+  <td>对治疗效应的不确定性</td>
+</tr>
+<tr>
+  <td>elicitation</td>
+  <td>专家获取</td>
+  <td>从专家判断构造先验</td>
+</tr>
+<tr>
+  <td>systemic lupus erythematosus (SLE)</td>
+  <td>系统性红斑狼疮</td>
+  <td>高度异质的自身免疫病</td>
+</tr>
+<tr>
+  <td>SRI-4</td>
+  <td>SLE 应答指数 4</td>
+  <td>基于 SLEDAI 的复合应答终点</td>
+</tr>
+<tr>
+  <td>BICLA</td>
+  <td>基于 BILAG 的狼疮复合评估</td>
+  <td>捕捉部分改善、等器官权重的复合终点</td>
+</tr>
+<tr>
+  <td>SLEDAI</td>
+  <td>SLE 疾病活动指数</td>
+  <td>SRI 的基础量表</td>
+</tr>
+<tr>
+  <td>BILAG</td>
+  <td>英国狼疮评估组指数</td>
+  <td>BICLA 的基础量表</td>
+</tr>
+<tr>
+  <td>OCS</td>
+  <td>口服糖皮质激素</td>
+  <td>SLE 标准治疗，需减量</td>
+</tr>
+<tr>
+  <td>intercurrent event</td>
+  <td>伴随事件</td>
+  <td>影响测量/解释的事件</td>
+</tr>
+<tr>
+  <td>composite strategy</td>
+  <td>复合策略</td>
+  <td>把伴随事件纳入应答定义</td>
+</tr>
+<tr>
+  <td>treatment policy</td>
+  <td>治疗政策</td>
+  <td>不因伴随事件改变治疗效应定义</td>
+</tr>
+<tr>
+  <td>bootstrap</td>
+  <td>自助法</td>
+  <td>有放回重抽样估计分布</td>
+</tr>
+<tr>
+  <td>IFN-high</td>
+  <td>高干扰素基因标签</td>
+  <td>机制相关亚组</td>
+</tr>
+<tr>
+  <td>weighted assurance</td>
+  <td>加权保证度</td>
+  <td>按可获益人群比例折减</td>
+</tr>
+<tr>
+  <td>familywise error rate (FWER)</td>
+  <td>族错误率</td>
+  <td>多个假设下至少一次错误的概率</td>
+</tr>
+<tr>
+  <td>Holm procedure</td>
+  <td>Holm 程序</td>
+  <td>逐步多重检验</td>
+</tr>
+<tr>
+  <td>combination test</td>
+  <td>组合检验</td>
+  <td>合并不同阶段 p 值</td>
+</tr>
+<tr>
+  <td>inverse normal method</td>
+  <td>反正态法</td>
+  <td>一种组合检验权重方法</td>
+</tr>
+<tr>
+  <td>data-driven selection</td>
+  <td>数据驱动选择</td>
+  <td>用数据挑终点/人群，可能引入偏倚</td>
+</tr>
+<tr>
+  <td>sensitivity analysis</td>
+  <td>敏感性分析</td>
+  <td>检查结论对假设的稳健性</td>
+</tr>
+<tr>
+  <td>twin studies</td>
+  <td>孪生研究</td>
+  <td>TULIP 1 与 TULIP 2</td>
+</tr>
+<tr>
+  <td>CID pilot</td>
+  <td>复杂创新设计试点</td>
+  <td>FDA 推动创新设计的试点</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 assurance 当 power</strong>。Power 是固定 θ；assurance 对先验积分。先验分散时 assurance 低于 power。</li>
+<li><strong>以为 assurance 越高越好</strong>。它依赖先验；换先验会变，不能当成客观保证。</li>
+<li><strong>把 SRI-4 与 BICLA 当成可互换</strong>。两者对部分改善与器官加权不同，同一试验可能给出不同结果。</li>
+<li><strong>混淆 OCS 的复合策略与治疗政策</strong>。MUSE 复合、TULIP 治疗政策、TULIP2 再探索复合；策略改变应答者定义。</li>
+<li><strong>以为 TULIP 2 用了试验内数据</strong>。它完全盲态、无期中、随访完成；只用外部信息，所以独立分析不需 alpha 调整。</li>
+<li><strong>把「数据驱动选择」当成无偏</strong>。选择本身引入乐观偏倚；作者做敏感性分析，且承认可能高估偏倚。</li>
+<li><strong>把 BICLA+OCS 的略高 assurance 当成推荐理由</strong>。监管先例少，提升不足以替代单用 BICLA。</li>
+<li><strong>把亚组保证度直接比较</strong>。亚组策略要乘以亚组比例；加权保证度可能不如全人群。</li>
+<li><strong>把 0.00125 与 0.000625 混用</strong>。前者是两项试验等价的单试验阈值；后者是 Holm 第一步每终点阈值。</li>
+<li><strong>以为「不需要 alpha 调整」适用于所有自适应</strong>。只适用于基于外部信息、独立分析的改动；试验内自适应通常需要组合检验/alpha 调整。</li>
+<li><strong>忽略试验完整性</strong>。即使外部信息可用，也要确保盲态、无期中、无结果泄露；否则独立分析不成立。</li>
+<li><strong>把完全贝叶斯借用当成免费效率</strong>。它会改变 I 类错误，需事前与监管沟通。</li>
+</ol>
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>译本目录标题未译</strong>：第 4 章在译本目录/索引页仍是英文原题，正文标题为「TULIP 2 主要终点的适应性调整」。本讲用正文中文标题（source_issues #4）。</li>
+<li><strong>译本页码元信息</strong>：本章文件头标「原书第 56–66 页」，是 PDF 物理页；印刷页是 <strong>45–55</strong>（减 11）。</li>
+<li><strong>Table 4.1 的“TULIP 2 主要终点”</strong>：表中写「SRI-4（改用 BICLA）」，是重设计后的最终终点；不要把 TULIP 2 的初始设计与最终设计混为一谈。</li>
+<li><strong>Figure 4.2–4.5 的具体数值</strong>：原书图给出保证度曲线，但正文没有逐一列出数值；本讲只复述定性结论，图 4.1 与图 4.2 是教学重绘，不冒充原图。</li>
+<li><strong>TULIP 2 的 p 值与 Holm 阈值</strong>：原书说 BICLA 的双侧标称 p 值低于 $0.025^2$（数据在档），但 TULIP 2 单独报告的是 p=0.001；本讲明确区分合并数据与单独试验，避免把 0.001 说成低于 0.000625。</li>
+<li><strong>Figure 4.1 的图注写错研究</strong>：原书英文 PDF 与中译本图注都写「separately for MUSE (white) and TULIP 2 (dark)」，但正文与 bootstrap 实际用的是 <strong>TULIP 1</strong>；图注应为 TULIP 1。这是原书错误，不是译本问题；本讲按正文用 TULIP 1（source_issues #10）。</li>
+</ol>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能写出 assurance 的积分定义</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 assurance 与 power 的差别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出先验均值/不确定性对 assurance 的影响</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 MUSE、TULIP 1、TULIP 2 的样本量与主要终点</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能比较 SRI-4 与 BICLA 的构造</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 OCS 在 MUSE/TULIP 的不同策略</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 TULIP 1 失败后的重设计窗口与四个完整性条件</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能列出七种终点/人群组合</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释 bootstrap 保证度的步骤</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释权重 w 与样本量权重 0.644</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 BICLA 为何在任意 w 下优于 SRI-4</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 BICLA+OCS 略高但不推荐的理由</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释加权保证度与全人群选择</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出数据驱动选择的偏倚与敏感性分析</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出 TULIP 2 的 BICLA 结果</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出单试验 0.00125 与 Holm 0.000625 的区别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能解释为什么本案例不需要 alpha 调整</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出完全贝叶斯借用未被采用的原因</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出试验完整性的四个条件</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出两条监管沟通教训</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出本讲与第 5、6 章「试验内自适应」的区别</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>能说出下一讲的主题</li>
+</ul>
+<h2 id="下一讲">下一讲</h2>
+<p>第 5 章 <strong>非盲样本量重新估计：一项案例研究</strong>（印刷 56–67）。TULIP 2 用<strong>外部</strong>信息改终点，不需要 alpha 调整；第 5 章的 SSR 用<strong>试验内</strong>期中数据改样本量，必须用组合检验、信息分数与条件效能守住 I 类错误。下一讲会把「看了期中数据后改样本量」这件事的有效性条件讲清楚。</p>
+<blockquote>
+<p><strong>读法建议</strong>：先把图 4.1 的先验 SD 从 0 拉到 0.5，观察 assurance 从 80% 降到约 69%；再读 4.7.2 的 0.00125 与 0.000625。前者说明「先验不确定性会吃掉成功概率」，后者说明「两项试验的 alpha 账不能只算一半」。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="03-smart-behavioral.html"><span>上一章</span>3 · SMART</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="05-unblinded-ssr.html"><span>下一章</span>5 · 非盲 SSR</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Kristine Broglio、Binbing Yu 主编，
+      <em>Case Studies in Innovative Clinical Trials</em>（Chapman &amp; Hall/CRC Biostatistics Series，2024）编写。
+      中文讲解、交互图与练习为教学增补。原书是两位主编组织的案例集：每一章用一个真实试验或真实开发问题，
+      说明方法在监管、运营与伦理约束下怎样落地。教程把<strong>作者观点、领域共识与监管要求</strong>分开标注；
+      案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

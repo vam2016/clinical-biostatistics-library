@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　绪论 · 成组序贯与自适应方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/sequential.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">GS</span>
+    <span class="brand-text">成组序贯与自适应方法<small>Group Sequential and Adaptive Methods for Clinical Trials — Jennison · Turnbull (2026, 2e)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">基础框架 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-这本书研究什么">1.1 这本书研究什么</a><a class="toc-l3" href="#1-1-1-从一次检验到一串决策">1.1.1 从一次检验到一串决策</a><a class="toc-l3" href="#1-1-2-临床试验的五个阶段">1.1.2 临床试验的五个阶段</a><a class="toc-l3" href="#1-1-3-等效性-非劣效性与-未检出差异">1.1.3 等效性、非劣效性与「未检出差异」</a><a class="toc-l3" href="#1-1-4-终点与右删失">1.1.4 终点与右删失</a><a class="toc-l3" href="#1-1-5-这本书不覆盖什么">1.1.5 这本书不覆盖什么</a><a class="toc-l2" href="#1-2-为什么期中分析-三类理由与一个统计问题">1.2 为什么期中分析：三类理由与一个统计问题</a><a class="toc-l3" href="#1-2-1-伦理-管理与经济">1.2.1 伦理、管理与经济</a><a class="toc-l3" href="#1-2-2-监测-期中分析与停止规则">1.2.2 监测、期中分析与停止规则</a><a class="toc-l3" href="#1-2-3-统计问题-反复查看会推高-i-类错误">1.2.3 统计问题：反复查看会推高 I 类错误</a><a class="toc-l3" href="#1-2-4-查看次数值多少-一个定量预览">1.2.4 查看次数值多少：一个定量预览</a><a class="toc-l3" href="#1-2-5-停止决定不完全是统计决定">1.2.5 停止决定不完全是统计决定</a><a class="toc-l2" href="#1-3-三个时期-序贯-成组序贯-自适应">1.3 三个时期：序贯、成组序贯、自适应</a><a class="toc-l3" href="#1-3-1-序贯方法-1945-1975-sprt-与开放式样本量">1.3.1 序贯方法（1945–1975）：SPRT 与开放式样本量</a><a class="toc-l3" href="#交互演示-图-1-1-sprt-的样本量分布-开放式与截断">交互演示：图 1.1　SPRT 的样本量分布——开放式与截断</a><a class="toc-l3" href="#1-3-2-成组序贯方法-1975-1999-少数几次查看的艺术">1.3.2 成组序贯方法（1975–1999）：少数几次查看的艺术</a><a class="toc-l3" href="#1-3-3-自适应序贯方法-1999-2025-用期中数据改设计">1.3.3 自适应序贯方法（1999–2025）：用期中数据改设计</a><a class="toc-l2" href="#1-4-响应变量的类型-同一套边界-不同的信息">1.4 响应变量的类型：同一套边界，不同的信息</a><a class="toc-l3" href="#1-4-1-七类终点一览">1.4.1 七类终点一览</a><a class="toc-l3" href="#1-4-2-信息不等于样本量">1.4.2 信息不等于样本量</a><a class="toc-l3" href="#1-4-3-右删失与延迟观测">1.4.3 右删失与延迟观测</a><a class="toc-l3" href="#1-4-4-重复事件-纵向与多元">1.4.4 重复事件、纵向与多元</a><a class="toc-l2" href="#1-5-全书路线图-四条主线与六个部分">1.5 全书路线图：四条主线与六个部分</a><a class="toc-l3" href="#1-5-1-六个部分">1.5.1 六个部分</a><a class="toc-l3" href="#1-5-2-三条阅读路径">1.5.2 三条阅读路径</a><a class="toc-l3" href="#1-5-3-计算负担与软件">1.5.3 计算负担与软件</a><a class="toc-l2" href="#1-6-参考文献与注释-这本书的坐标">1.6 参考文献与注释：这本书的坐标</a><a class="toc-l2" href="#案例-评审一份-iii-期方案-教学构造">案例：评审一份 III 期方案（教学构造）</a><a class="toc-l3" href="#方案摘要">方案摘要</a><a class="toc-l3" href="#评审问题">评审问题</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">基础框架</div>
+      <h1>第 1 章　绪论</h1>
+      <p class="subtitle">为什么要在试验中途看数据；序贯、成组序贯、自适应三段历史；六类响应变量与全书路线图</p>
+    </div>
+
+    <blockquote>
+<p>第 1 章不推导任何边界，却决定了后面 30 章的问题意识：为什么要在试验中途看数据？看了以后凭什么还能控制错误率？「序贯」「成组序贯」「自适应」三个词到底差在哪？这一讲把这三个问题拆开，并给出全书路线图。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>用自己的话定义<strong>期中分析</strong>、<strong>成组序贯设计</strong>与<strong>停止边界</strong>，并说明三者之间的关系；</li>
+<li>区分<strong>完全序贯</strong>、<strong>成组序贯</strong>、<strong>自适应设计</strong>与<strong>应答自适应设计</strong>，不被中文里都叫「自适应」的说法混淆；</li>
+<li>列出期中分析的伦理、管理与经济三类理由，并指出每一类理由对应的统计问题；</li>
+<li>写出 SPRT 的继续域与边界 $A,B$，解释 Wald–Wolfowitz 最优性、开放式样本量与截断的代价；</li>
+<li>用「查看次数—最大样本量—期望样本量」的权衡解释：为什么 2–3 次查看能获得多数收益，5–10 次几乎足够；</li>
+<li>复述序贯、成组序贯、自适应三个时期的代表论文、核心问题与遗留问题；</li>
+<li>解释约束性（binding）与非约束性（non-binding）无效边界的区别，以及后者为什么要求更高的有效性边界；</li>
+<li>区分双侧、单侧、内楔、等效性与非劣效性设计的目标，说明「未检出差异」为什么不等于「等效」；</li>
+<li>对七类响应变量说出参数、信息来源、监测难点与对应章节；</li>
+<li>识别一个试验中的多重性来源：多次查看、多个终点、多个治疗组、多个亚组、多个中心；</li>
+<li>解释停止规则为什么在序贯分析中占主导地位，以及重复置信区间、随机截断、贝叶斯方法各自回应了什么；</li>
+<li>用 SPRT 的精确计算说明：开放式设计的样本量分布偏斜，简单截断会改变 I/II 类错误，因此截断必须纳入设计。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲是全书入口，不需要先修；后面 30 章会反复使用下面这些概念。哪一项不熟，先补哪一项，不要硬读第 2 章。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>概念</th>
+  <th>在哪讲过</th>
+  <th>一句话回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>假设检验、p 值、I/II 类错误</td>
+  <td>基础统计</td>
+  <td>原假设为真时错误拒绝的概率控制在 $\alpha$；效能是备择假设为真时正确拒绝的概率</td>
+</tr>
+<tr>
+  <td>正态分布与 z 分数</td>
+  <td>基础统计</td>
+  <td>$z=(\text{估计}-\text{原假设值})/\text{标准误}$；双侧 5% 的临界值约为 1.96</td>
+</tr>
+<tr>
+  <td>似然比</td>
+  <td>基础统计／统计推断</td>
+  <td>两个假设下同一组数据的概率之比；取对数后，独立观测的对数似然比可以逐次相加</td>
+</tr>
+<tr>
+  <td>伯努利分布与二项分布</td>
+  <td>基础统计</td>
+  <td>成功概率 $p$，方差 $p(1-p)$；$n$ 次独立观测的成功数服从二项分布</td>
+</tr>
+<tr>
+  <td>生存数据与右删失</td>
+  <td>《Modelling Survival Data》相关章</td>
+  <td>事件时间可能未观察到，只知道它超过随访时间；删失机制影响信息量</td>
+</tr>
+<tr>
+  <td>R 基础</td>
+  <td>任意 R 入门</td>
+  <td>能写脚本、调用 <code>dnorm</code>/<code>pnorm</code>/<code>uniroot</code>，看懂 <code>data.frame</code> 即可</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-1-这本书研究什么">1.1 这本书研究什么</h2>
+<p>对应原书 §1.1，印刷页 1–3。</p>
+<h3 id="1-1-1-从一次检验到一串决策">1.1.1 从一次检验到一串决策</h3>
+<p>固定样本检验把试验压缩成一个动作：入组预先算好的 $n$ 个受试者，等到数据齐了，算一个检验统计量，和临界值比一次，然后拒绝或不拒绝。这个图像在农业试验里很自然——田里的处理要等到收获才知道结果；但在临床试验里，数据是<strong>陆续</strong>到来的，而且每一个中期结果都可能改变下一步该做什么。</p>
+<p>成组序贯（group sequential）设计把试验切成 $K$ 个阶段，在每个阶段结束时计算一次检验统计量，并与一条预先规定的<strong>停止边界</strong>比较：越界就停止并作出结论，不越界就继续入组。这里的「组」不是治疗组，而是<strong>一批同时分析的数据</strong>；「序贯」指分析按时间顺序进行。原书开篇的定义是：本书讨论在将开展期中分析的研究中，成组序贯设计与分析的统计方法学（印刷页 1）。</p>
+<p>三个词要分开：</p>
+<ul>
+<li><strong>期中分析</strong>（interim analysis）：在试验正式结束前，对累积数据做的任何一次分析，无论正式还是非正式。</li>
+<li><strong>成组序贯设计</strong>：预先规定在哪些信息时点查看、每次看什么统计量、边界在哪里、越界后做什么。</li>
+<li><strong>停止边界</strong>：把「继续」与「停止」分开的那条线；它既可以是有效性边界，也可以是无效性边界，或两者兼有。</li>
+</ul>
+<blockquote>
+<p><strong>作者观点</strong>：本书的主战场是临床试验，但方法适用于任何「可以分阶段实施」或「持续时间足够长、允许定期分析」的研究——动物实验、流行病学队列、工业验收抽样、可靠性寿命试验都算（印刷页 1）。</p>
+</blockquote>
+<h3 id="1-1-2-临床试验的五个阶段">1.1.2 临床试验的五个阶段</h3>
+<p>原书用一小段话交代了 I–IV 期试验的术语（印刷页 1–2）。对序贯方法来说，关键不是记住样本量，而是记住<strong>每个阶段的主要矛盾不同</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>主要目的</th>
+  <th>典型样本</th>
+  <th>主要终点</th>
+  <th>与序贯方法的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>I 期</td>
+  <td>剂量、毒性、临床药理</td>
+  <td>10–50 名健康志愿者</td>
+  <td>不良事件、剂量限制毒性</td>
+  <td>安全性监测；常需要连续或密集查看</td>
+</tr>
+<tr>
+  <td>IIa 期</td>
+  <td>概念验证（proof of concept）</td>
+  <td>100–300 名患者</td>
+  <td>生物标志物、临床活性</td>
+  <td>两阶段筛选设计；无效即停</td>
+</tr>
+<tr>
+  <td>IIb 期</td>
+  <td>剂量选择</td>
+  <td>100–300 名患者</td>
+  <td>疗效与安全性</td>
+  <td>多剂量、多阶段；与 III 期无缝衔接的起点</td>
+</tr>
+<tr>
+  <td>III 期</td>
+  <td>确证性评价</td>
+  <td>常超过 1000 名患者</td>
+  <td>临床终点（死亡、事件、功能）</td>
+  <td>成组序贯方法的主战场</td>
+</tr>
+<tr>
+  <td>IV 期</td>
+  <td>上市后监测</td>
+  <td>不定</td>
+  <td>罕见不良事件、真实世界结局</td>
+  <td>长期监测；信号检测而非确证</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是<strong>教学整理</strong>，原书只给了文字描述；样本量是典型量级，不是监管阈值。II 期与 III 期的边界常常模糊，尤其是无缝设计（seamless design）把两者合并成一个试验（第 26 章）。</p>
+<h3 id="1-1-3-等效性-非劣效性与-未检出差异">1.1.3 等效性、非劣效性与「未检出差异」</h3>
+<p>原书特别提醒：许多试验不是为了证明新治疗<strong>更优</strong>，而是为了证明它与标准治疗「相同」或「至少不更差」（印刷页 2）。这类试验的目标反过来，零假设与备择假设的角色对调，设计也必须反过来。</p>
+<p>必须区分两件事：</p>
+<ol>
+<li><strong>未能找到治疗差异的证据</strong>：可能因为样本太小、效能不足，也可能因为真的没有差异。$p&gt;0.05$ 只说明「没有足够证据拒绝零假设」，不说明「零假设为真」。</li>
+<li><strong>正面证明等效性</strong>：预先规定一个可接受的等效界，构造置信区间，确认整个区间落在等效界之内。这需要按等效性目标来设计，而不是事后把「不显著」解释成「等效」。</li>
+</ol>
+<p>第 7 章专门处理成组序贯的等效性与非劣效性检验。这里先埋一个伏笔：<strong>设计目标决定零假设，零假设决定边界方向，边界方向决定你在期中能说什么</strong>。这三步后面会反复出现。</p>
+<h3 id="1-1-4-终点与右删失">1.1.4 终点与右删失</h3>
+<p>原书把「终点」（endpoint）定义为反应变量，并列出几种类型（印刷页 2–3）。最重要的一点是：<strong>终点不一定是「一个数」</strong>。它可以是二分类、连续、事件时间、重复事件、纵向测量或多元向量。</p>
+<p>事件时间终点有一个特殊结构：每位患者从入组到事件发生有一段经过时间；到分析时，部分患者的事件还没发生，只知道它超过了当前随访时间。这叫<strong>右删失</strong>（right censoring）。删失不是缺失数据——它提供了「至少活到 $t$」的信息；但它也意味着你不能把删失时间当成事件时间。</p>
+<blockquote>
+<p><strong>教学补充</strong>：右删失的独立性假设很重要。若删失与预后有关（例如病情恶化者退出），朴素的对数秩检验会有偏；第 17 章会在 Cox 模型框架下讨论。第 1 章只需要记住：<strong>事件时间试验的信息量主要由事件数决定，而不是入组数</strong>。</p>
+</blockquote>
+<h3 id="1-1-5-这本书不覆盖什么">1.1.5 这本书不覆盖什么</h3>
+<p>原书明确列出不涉及的主题：组织、试验方案、入组合格性、随机化技术、伦理、设盲、安慰剂与数据管理（印刷页 2）。这不是说这些不重要，而是说它们已有大量文献，且与本书的统计方法可以分开讨论。</p>
+<p>读这本书时，不要期待它告诉你「怎么随机化」「怎么做知情同意」「DSMB 章程怎么写」。它假定这些已经就位，只回答：<strong>在数据陆续到来时，如何设计分析规则、如何控制错误率、如何在停止后做推断、如何在不破坏有效性的前提下修改设计</strong>。</p>
+<hr />
+<h2 id="1-2-为什么期中分析-三类理由与一个统计问题">1.2 为什么期中分析：三类理由与一个统计问题</h2>
+<p>对应原书 §1.2，印刷页 3–5。</p>
+<h3 id="1-2-1-伦理-管理与经济">1.2.1 伦理、管理与经济</h3>
+<p>原书把期中分析的理由归为三类（印刷页 3–4）。这三类理由经常被混在一起说，但它们的<strong>行动含义</strong>不同。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类别</th>
+  <th>典型理由</th>
+  <th>典型行动</th>
+  <th>统计含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>伦理</td>
+  <td>受试者不应继续暴露于不安全、劣效或无效的治疗</td>
+  <td>提前停止、修改方案、提前终止</td>
+  <td>安全性监测、无效边界、早期有效性边界</td>
+</tr>
+<tr>
+  <td>管理</td>
+  <td>检查入组是否来自正确总体、方案是否被执行、设计假设是否成立</td>
+  <td>纠偏、培训、调整入组速度、修订样本量</td>
+  <td>依从性、基线率、方差、事件率的监测</td>
+</tr>
+<tr>
+  <td>经济</td>
+  <td>阳性结果尽早上市；阴性结果尽早止损；研发资金重新分配</td>
+  <td>提前终止、继续/停止投资</td>
+  <td>期望样本量、时间、成本的权衡</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书给了几个具体例子：直升机部件加速寿命试验中早期失效暴露出应力校准错误；硒补充预防皮肤癌的 NPC 试验中发现部分患者血浆硒未上升，提示不依从，于是加入导入期；样本量计算依赖的方差、背景发生率或入组率，可能在早期期中分析中被发现估错（印刷页 3–4）。</p>
+<p>这些例子说明：<strong>期中分析不只是「看疗效」，也是「看试验是否按设计在跑」</strong>。后者往往不需要非盲，也不需要正式停止边界；前者才需要统计方法。</p>
+<h3 id="1-2-2-监测-期中分析与停止规则">1.2.2 监测、期中分析与停止规则</h3>
+<p>三个词要分清：</p>
+<ul>
+<li><strong>监测</strong>（monitoring）：持续或定期收集、检查数据的过程，包括安全性、依从性、方案偏离。</li>
+<li><strong>期中分析</strong>（interim analysis）：在某个时点对累积数据做的分析，可能是正式的，也可能是非正式的。</li>
+<li><strong>停止规则</strong>（stopping rule）：预先规定的、把数据映射为「停止/继续」的规则，通常由边界与统计量组成。</li>
+</ul>
+<p>有监测不等于有停止规则；有期中分析也不等于有正式边界。原书引用 FDA 1988 年指南的警告：任何期中分析，无论正式还是非正式，都可能引入偏倚，都应完整描述，即使治疗组尚未揭盲（印刷页 4）。这句话在今天的监管语境下仍然成立：<strong>看了就要记录，不能假装没看</strong>。</p>
+<h3 id="1-2-3-统计问题-反复查看会推高-i-类错误">1.2.3 统计问题：反复查看会推高 I 类错误</h3>
+<p>如果每次期中分析都用固定样本的临界值（双侧 5% 就用 $\pm1.96$），总 I 类错误不是 5%，而是随着查看次数增加而上升。第 00 讲已经算过：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>查看次数 $K$</th>
+  <th>每次都用 $\pm1.96$ 的总 I 类错误</th>
+  <th>是名义水平的几倍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>0.0500</td>
+  <td>1.00</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>0.0831</td>
+  <td>1.66</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>0.1073</td>
+  <td>2.15</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>0.1417</td>
+  <td>2.83</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>0.1934</td>
+  <td>3.87</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>0.2479</td>
+  <td>4.96</td>
+</tr>
+</tbody>
+</table></div>
+<p>（这些数字由 <code>code/chapter-00.R</code> 用首次越界概率递推计算，并用 <code>mvtnorm</code> 交叉核对；见第 00 讲。）</p>
+<p>为什么会这样？因为 $Z_1,\ldots,Z_K$ 不独立：它们来自同一批逐渐累积的数据，相关性由信息分数决定。每一次查看都是一次新的「抽奖」，多次抽奖至少中一次的概率当然大于单次。成组序贯方法的核心任务，就是<strong>调整边界，使这串相关的检验合起来仍然只有 $\alpha$ 的假阳性率</strong>。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这里的「查看」指会影响试验决策的查看。独立的数据安全监查（只看安全性、不看主要疗效）不一定消耗有效性 $\alpha$，但一旦看了主要终点并可能据此停止，就必须纳入错误率预算。实际操作中，这个界限由 DSMB 章程和统计分析计划规定。</p>
+</blockquote>
+<h3 id="1-2-4-查看次数值多少-一个定量预览">1.2.4 查看次数值多少：一个定量预览</h3>
+<p>原书说：连续监测往往不现实；2–3 次查看能获得许多好处，5–10 次几乎能获得全部好处（印刷页 5）。这句话不是精确定理，但可以用一个具体设计量化。</p>
+<p>下面用 <strong>Pocock 设计</strong>（每次查看用同一条水平边界）做一个教学计算：双侧 $\alpha=0.05$，效能 $0.9$，等距查看，最大信息量按设计选择。表中「最大样本量」是相对固定样本设计的倍数；「期望样本量」是试验结束时的期望信息分数乘以最大样本量倍数；「H1」指在备择假设下，「H0」指在原假设下。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>查看次数 $K$</th>
+  <th>Pocock 边界 $c$</th>
+  <th>最大样本量 / 固定样本</th>
+  <th>期望样本量 / 固定样本（H0）</th>
+  <th>期望样本量 / 固定样本（H1）</th>
+  <th>H1 下在末次才停的概率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>1.960</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>1.000</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>2.178</td>
+  <td>1.100</td>
+  <td>1.084</td>
+  <td>0.776</td>
+  <td>0.411</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>2.290</td>
+  <td>1.151</td>
+  <td>1.128</td>
+  <td>0.721</td>
+  <td>0.269</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>2.413</td>
+  <td>1.207</td>
+  <td>1.177</td>
+  <td>0.685</td>
+  <td>0.185</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>2.555</td>
+  <td>1.271</td>
+  <td>1.234</td>
+  <td>0.666</td>
+  <td>0.137</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>2.672</td>
+  <td>1.325</td>
+  <td>1.283</td>
+  <td>0.664</td>
+  <td>0.117</td>
+</tr>
+</tbody>
+</table></div>
+<p>（教学补充；用第 2 章的 Pocock 边界与典型联合分布预先计算，<code>code/chapter-01.R</code> 实跑，并用模拟交叉核对。不是原书表。）</p>
+<p>这张表要读出三件事：</p>
+<ol>
+<li><strong>查看越多，最大样本量越大。</strong> 因为每次查看都要「预留」一些 $\alpha$，边界必须更严，最大样本量随之上升。$K=20$ 时最大样本量比固定样本大 32.5%。</li>
+<li><strong>查看越多，H1 下的期望样本量越小，但收益递减。</strong> 从 $K=1$ 到 $K=5$，期望样本量从 1.000 降到 0.685；从 $K=5$ 到 $K=20$，只从 0.685 降到 0.664。5–10 次确实覆盖了大部分收益。</li>
+<li><strong>H0 下查看越多反而越差。</strong> 因为原假设下早期越界的机会很小，大多数试验仍会走到末次，而最大样本量已经变大；期望样本量从 1.000 升到 1.283。换句话说，<strong>多查看的好处主要来自 H1 下的早期停止，而不是 H0 下的早期接受</strong>（后者需要无效边界，见第 5 章）。</li>
+</ol>
+<p>这解释了为什么实际试验常用 3–5 次查看，而不是连续监测：<strong>边界设计是在「早期停止的机会」与「最大样本量/运营负担」之间做交换</strong>。</p>
+<h3 id="1-2-5-停止决定不完全是统计决定">1.2.5 停止决定不完全是统计决定</h3>
+<p>原书用了一段很重的篇幅讲「停止规则的主导作用」（印刷页 10–11）。核心意思是：所有序贯方法的有效性，都以「监查委员会会遵守停止规则」为前提；但现实中，停止决定还受副作用、成本、患者生活质量、外部新证据、监管沟通等因素影响。Meier 甚至说这个问题是「政治性的，而不是医学、法律或统计学的」。</p>
+<p>这不是否定统计方法，而是提醒你：<strong>边界给出的是「如果只看主要终点，应该何时停」的参考，不是自动决策机</strong>。正因如此，后面才有：</p>
+<ul>
+<li><strong>重复置信区间</strong>（第 10 章）：不依赖停止规则，随时可以报告区间估计；</li>
+<li><strong>随机截断</strong>（第 11 章）：用「最终会显著」的概率辅助非正式监测；</li>
+<li><strong>贝叶斯方法</strong>（第 13 章）：把先验与损失函数显式纳入决策；</li>
+<li><strong>条件错误函数与组合检验</strong>（第 23 章）：在期中修改设计时仍控制错误率。</li>
+</ul>
+<blockquote>
+<p><strong>作者观点</strong>：原书并不认为「不遵守停止规则」是小事；它认为这是序贯分析必须面对的现实，因此需要发展对停止规则不敏感或对设计修改稳健的方法。</p>
+</blockquote>
+<hr />
+<h2 id="1-3-三个时期-序贯-成组序贯-自适应">1.3 三个时期：序贯、成组序贯、自适应</h2>
+<p>对应原书 §1.3，印刷页 5–12。</p>
+<p>原书把这段历史粗略分成三个时期（印刷页 5）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>时期</th>
+  <th>核心问题</th>
+  <th>代表方法</th>
+  <th>错误率怎么控制</th>
+  <th>样本量特征</th>
+  <th>主要遗留问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>序贯（1945–1975）</td>
+  <td>能否每观测一个就决定停不停？</td>
+  <td>SPRT、三角检验、截断 SPRT</td>
+  <td>在 $H_0$ 与 $H_1$ 两个点上指定 $\alpha,\beta$</td>
+  <td>ASN 在两点最优，但无上界、分布偏斜</td>
+  <td>开放式；中间参数下 ASN 可能很大；多假设困难</td>
+</tr>
+<tr>
+  <td>成组序贯（1975–1999）</td>
+  <td>少数几次查看如何控制总错误率？</td>
+  <td>Pocock、O'Brien–Fleming、Lan–DeMets 错误消耗</td>
+  <td>联合分布下的边界；总 $\alpha$ 精确或近似控制</td>
+  <td>最大样本量有限；期望样本量可算</td>
+  <td>停止后推断；非刚性停止规则；信息不可预测</td>
+</tr>
+<tr>
+  <td>自适应（1999–2025）</td>
+  <td>能否用非盲期中数据改设计而不破坏有效性？</td>
+  <td>组合检验、条件错误函数、样本量重评估</td>
+  <td>条件错误函数／组合检验控制 FWER</td>
+  <td>最大样本量可改；效率与灵活性权衡</td>
+  <td>充分性、不变性、运营偏倚、监管可接受性</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是<strong>教学整理</strong>；三个时期的起止年份是原书给的近似值，不是硬边界。下面按原书顺序展开。</p>
+<h3 id="1-3-1-序贯方法-1945-1975-sprt-与开放式样本量">1.3.1 序贯方法（1945–1975）：SPRT 与开放式样本量</h3>
+<h4 id="从验收抽样到-sprt">从验收抽样到 SPRT</h4>
+<p>序贯程序的形式化应用始于 1920 年代末的工业质量控制：Shewhart 的控制图、Dodge–Romig 的两阶段接收抽样，以及二战期间哥伦比亚大学统计研究组发展的多阶段抽样（印刷页 5–6）。这些方法的共同结构是：<strong>先看一小批，如果证据已经足够就停；否则再看下一批</strong>。</p>
+<p>现代序贯分析的理论起点是 Wald（1947）的<strong>序贯概率比检验</strong>（sequential probability ratio test, SPRT）。设观测 $X_1,X_2,\ldots$ 的密度或概率质量函数为 $f(x;\theta)$，检验简单原假设 $H_0:\theta=\theta_0$ 对简单备择 $H_1:\theta=\theta_1$。定义对数似然比</p>
+<div class="formula">$$
+\Lambda_n=\log\frac{\prod_{i=1}^n f(X_i;\theta_1)}{\prod_{i=1}^n f(X_i;\theta_0)}
+=\sum_{i=1}^n \log\frac{f(X_i;\theta_1)}{f(X_i;\theta_0)}. \tag{1.1}
+$$</div>
+<p>SPRT 的规则是：</p>
+<ul>
+<li>若 $\Lambda_n\ge A$，停止并拒绝 $H_0$；</li>
+<li>若 $\Lambda_n\le B$，停止并接受 $H_0$；</li>
+<li>若 $B&lt;\Lambda_n&lt;A$，继续观测。</li>
+</ul>
+<p>Wald 给出的近似边界是</p>
+<div class="formula">$$
+A=\log\frac{1-\beta}{\alpha},\qquad
+B=\log\frac{\beta}{1-\alpha}. \tag{1.2}
+$$</div>
+<p>这里的 $\alpha$ 是 I 类错误（$H_0$ 为真却拒绝），$\beta$ 是 II 类错误（$H_1$ 为真却接受 $H_0$）。</p>
+<blockquote>
+<p><strong>教学补充：边界公式从哪来？</strong> 在 $H_0$ 下，似然比 $\exp(\Lambda_n)$ 是鞅，$E_0[\exp(\Lambda_n)]=1$。若在停止时 $\Lambda_\tau$ 近似只取 $A$ 或 $B$，则 $1\approx \alpha e^A+(1-\alpha)e^B$。在 $H_1$ 下，$\exp(-\Lambda_n)$ 是鞅，同理 $1\approx (1-\beta)e^{-A}+\beta e^{-B}$。两式联立并取对数，就得到 (1.2)。「近似」来自<strong>超调</strong>（overshoot）：停止时 $\Lambda_\tau$ 通常越过边界一点，不一定正好等于 $A$ 或 $B$。</p>
+</blockquote>
+<h4 id="wald-wolfowitz-最优性与开放式缺陷">Wald–Wolfowitz 最优性与开放式缺陷</h4>
+<p>Wald 与 Wolfowitz（1948）证明：在所有 I/II 类错误不超过 $\alpha,\beta$ 的检验中，SPRT 在 $H_0$ 或 $H_1$ 为真时达到最小的<strong>平均样本数</strong>（average sample number, ASN）。这是很强的理论最优性，也是 SPRT 在工业与医学中流行的原因。</p>
+<p>但 SPRT 有一个致命的结构性缺陷：<strong>它是开放式的</strong>。继续域 $(B,A)$ 没有上界，因此样本量没有上界。后果是：</p>
+<ul>
+<li>样本量分布可能严重右偏，方差很大；</li>
+<li>当真实参数 $\theta$ 既不在 $\theta_0$ 也不在 $\theta_1$ 时，ASN 可能很大——因为对数似然比在两点之间「徘徊」，不容易越界；</li>
+<li>试验可能拖很久才结束，运营与伦理上都不可接受。</li>
+</ul>
+<p>解决办法有两类（印刷页 6–7）：</p>
+<ol>
+<li><strong>截断</strong>（truncation）：在某个最大样本量 $N_{\max}$ 处强制停止，按当时的证据作决定；</li>
+<li><strong>闭边界</strong>（closed boundaries）：让边界随累积样本量变化，并在某个 $n^*$ 处相交，例如三角检验（Kiefer–Weiss、Anderson、Lai、Lorden 等）。</li>
+</ol>
+<p>截断看起来简单，但它会改变 I/II 类错误。下面这张图用精确动态规划把这件事算清楚。</p>
+<h3 id="交互演示-图-1-1-sprt-的样本量分布-开放式与截断">交互演示：图 1.1　SPRT 的样本量分布——开放式与截断</h3>
+<p><div class="viz" data-viz id="viz-01-sprt">
+  <div class="viz-head">
+    <p class="viz-title">图 1.1　SPRT 的样本量分布：开放式与截断</p>
+    <p class="viz-sub">教学补充：Bernoulli SPRT，设计点 p₀ = 0.5、p₁ = 0.7，α = 0.05、β = 0.2；精确动态规划，非模拟。固定样本 n = 37 是单侧正态近似对照。橙色柱表示被截断在 N_max 的概率质量。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v1-p">真实成功率 p <output id="v1-p-out">0.60</output></label>
+        <input type="range" id="v1-p" min="0.45" max="0.75" step="0.01" value="0.60">
+      </div>
+      <div class="ctl">
+        <label for="v1-nmax">最大样本量 N_max <output id="v1-nmax-out">50</output></label>
+        <input type="range" id="v1-nmax" min="30" max="150" step="5" value="50">
+      </div>
+    </div>
+    <p class="viz-scroll-hint">窄屏可左右滑动查看完整图</p>
+    <div id="v1-dist" class="chart-scroll"></div>
+    <div class="viz-readout prose" id="v1-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>截断 SPRT 的 P(N = n)</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>N = N_max 的堆积</span>
+      <span class="item"><span class="swatch" style="background:var(--ink-3)"></span>固定样本 n = 37</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v1-dist");
+    if (!host || !window.Sequential) return;
+    var S = window.Sequential;
+    var pEl = document.getElementById("v1-p");
+    var nEl = document.getElementById("v1-nmax");
+    var pOut = document.getElementById("v1-p-out");
+    var nOut = document.getElementById("v1-nmax-out");
+    var read = document.getElementById("v1-readout");
+    var p0 = 0.5, p1 = 0.7, alpha = 0.05, beta = 0.2;
+    var fixedN = S.sprtFixedN(p0, p1, alpha, 0.8);
+
+    function draw() {
+      var p = +pEl.value, Nmax = +nEl.value;
+      pOut.textContent = p.toFixed(2);
+      nOut.textContent = Nmax;
+      var open = S.sprtExact(p0, p1, alpha, beta, p);
+      var tr = S.sprtExact(p0, p1, alpha, beta, p, Nmax);
+      var tr0 = S.sprtExact(p0, p1, alpha, beta, p0, Nmax);
+      var tr1 = S.sprtExact(p0, p1, alpha, beta, p1, Nmax);
+      var open0 = S.sprtExact(p0, p1, alpha, beta, p0);
+      var open1 = S.sprtExact(p0, p1, alpha, beta, p1);
+      var dist = tr.dist;
+      var maxP = 0;
+      for (var i = 0; i < dist.length; i++) if (dist[i] > maxP) maxP = dist[i];
+      var pgt = 0;
+      for (var j = Nmax; j < open.dist.length; j++) pgt += open.dist[j];
+
+      var chart = new S.Chart(host, {
+        height: 340,
+        margin: { top: 18, right: 24, bottom: 58, left: 76 },
+        xLabel: "样本量 n",
+        yLabel: "P(N = n)",
+        xDomain: [0, Nmax],
+        yDomain: [0, Math.max(maxP * 1.16, 1e-3)],
+        xTicks: 5,
+        yTicks: 4,
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function (v) { return v.toFixed(3); },
+      });
+      chart.setScales([0, Nmax], [0, Math.max(maxP * 1.16, 1e-3)]).axes();
+      for (var n = 1; n <= Nmax; n++) {
+        var pr = dist[n - 1] || 0;
+        chart.rect(n - 0.5, 0, 1, pr, {
+          color: n === Nmax ? "var(--series-2)" : "var(--series-1)",
+          opacity: n === Nmax ? 0.95 : 0.82,
+        });
+      }
+      chart.vline(fixedN, { color: "var(--ink-3)", dash: "4 4", label: "固定样本 " + fixedN });
+      if (tr.en <= Nmax) chart.vline(tr.en, { color: "var(--series-2)", dash: "2 3", label: "ASN " + tr.en.toFixed(1) });
+
+      var msg = "p = <b>" + p.toFixed(2) + "</b>，N_max = <b>" + Nmax + "</b>：";
+      msg += "<br>开放式 SPRT：I 类 = <b>" + open0.reject.toFixed(4) + "</b>，II 类 = <b>" + (1 - open1.reject).toFixed(4) + "</b>，ASN(p) = <b>" + open.en.toFixed(1) + "</b>；P(N > N_max) = <b>" + pgt.toFixed(3) + "</b>。";
+      msg += "<br>截断在 N_max：I 类 = <b>" + tr0.reject.toFixed(4) + "</b>，II 类 = <b>" + (1 - tr1.reject).toFixed(4) + "</b>，ASN(p) = <b>" + tr.en.toFixed(1) + "</b>，P(N = N_max) = <b>" + (dist[Nmax - 1] || 0).toFixed(3) + "</b>。";
+      msg += "<br>固定样本（单侧 α = 0.05，power = 0.8）约 <b>" + fixedN + "</b> 例。截断把最大样本量压到 N_max，但 I/II 类错误会变；<strong>截断不是免费的，必须纳入设计</strong>。";
+      read.innerHTML = msg;
+    }
+
+    pEl.addEventListener("input", draw);
+    nEl.addEventListener("input", draw);
+    document.getElementById("viz-01-sprt").__redraw = draw;
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p>这张图要看三件事：</p>
+<ol>
+<li><strong>开放式 SPRT 的样本量分布是偏斜的。</strong> 把 $p$ 调到 0.60，分布会拖出很长的右尾；$p$ 越接近两个设计点的「中间」，越容易长时间不越界。原书说「样本量分布可能偏斜且方差很大」，这就是它的具体形状。</li>
+<li><strong>截断会把右尾堆到 $N_{\max}$。</strong> 橙色柱的高度就是「本来会超过 $N_{\max}$」的概率。$N_{\max}=50$ 时，$p=0.60$ 处约有 17% 的路径被截断；$N_{\max}=150$ 时，这个比例会小很多。</li>
+<li><strong>截断改变 I/II 类错误。</strong> 在默认参数下，开放式 SPRT 的精确 I 类错误约 0.0459、II 类约 0.1586；截断在 50 后变成约 0.0608 与 0.1694。原因是截断时用「$\Lambda_n\ge0$ 就拒绝」的规则，把一些本来会继续、最终接受 $H_0$ 的路径提前判成了拒绝。</li>
+</ol>
+<blockquote>
+<p><strong>作者观点</strong>：原书在讲 SPRT 时强调它的最优性与开放式缺陷，并指出截断、闭边界与数值积分是早期就出现的补救（印刷页 6–7）。这为后来的成组序贯设计埋下伏笔：<strong>与其让边界连续变化、样本量无上界，不如预先规定少数几个查看时点，把最大样本量固定住</strong>。</p>
+</blockquote>
+<h4 id="多假设-老虎机与应答自适应">多假设、老虎机与应答自适应</h4>
+<p>原书还用一段话提到 SPRT 之外的两条线（印刷页 7–8）：</p>
+<ul>
+<li><strong>多假设序贯检验</strong>：从两个以上假设中选一个，经典参考是 Bechhofer–Kiefer–Sobel（1968）；通信理论中的 MSPRT 是推广。</li>
+<li><strong>序贯试验设计</strong>：每一步可以选择取哪种观测，包括双臂/多臂老虎机、Zelen 的「追随胜者」（play-the-winner）规则。ECMO 试验是争议极大的应用。</li>
+</ul>
+<p>这里要特别区分：<strong>应答自适应设计</strong>（response-adaptive design）根据已观测的应答改变治疗分配比例，目的是让更多受试者分到较好的治疗；它和本书第 22–29 章讲的「自适应设计」（根据期中数据修改设计参数）是两回事。原书在第 1.3.1 节末尾专门提醒了这一点（印刷页 8），第 30 章会单独讲应答自适应。</p>
+<h3 id="1-3-2-成组序贯方法-1975-1999-少数几次查看的艺术">1.3.2 成组序贯方法（1975–1999）：少数几次查看的艺术</h3>
+<h4 id="从-每观测一个-到-每批观测一次">从「每观测一个」到「每批观测一次」</h4>
+<p>早期的两阶段、三阶段正态程序（Armitage–Schneiderman、Schneiderman、Dunnett、Roseberry–Gehan）已经使用重复数值积分计算运行特征（印刷页 8）。但真正的转折点是三篇论文：</p>
+<ul>
+<li><strong>Pocock（1977）</strong>：给出满足 I/II 类错误与效能要求的成组序贯设计准则；每次查看用同一条水平边界。</li>
+<li><strong>O'Brien–Fleming（1979）</strong>：提出早期极严、末次接近固定样本的边界；它来自对截断 SPRT 的改造。</li>
+<li><strong>Lan–DeMets（1983）</strong>：把方法推广到组规模不等、甚至不可预测的情形；这是临床试验的常态，工业抽样里反而少见。</li>
+</ul>
+<p>原书还提到 Slud–Wei（1982）与 Kim–DeMets（1987a）的工作，它们为生存数据检验统计量的联合正态近似提供了依据（印刷页 8–9）。这三篇（Pocock、OBF、Lan–DeMets）加上 Armitage 的奠基工作，构成了今天临床试验设计实践的基础。</p>
+<h4 id="成组序贯检验的基本结构">成组序贯检验的基本结构</h4>
+<p>在最简单的两组比较中，成组序贯检验在每个查看时点 $k=1,\ldots,K$ 计算一个概括两组差异的统计量 $Z_k$。若 $|Z_k|$ 超过临界值 $c_k$，停止并拒绝「两组无差异」；若直到末次都在边界内，则接受原假设（印刷页 9）。</p>
+<p>关键点是：<strong>临界值不是固定的 1.96，而是一条随 $k$ 变化的边界</strong>。边界的设计要满足两个约束：</p>
+<ol>
+<li>在 $H_0$ 下，整条路径至少有一次越界的概率等于 $\alpha$；</li>
+<li>在备择假设下，越界（拒绝）的概率达到目标效能 $1-\beta$。</li>
+</ol>
+<p>这就把问题从「一次检验」变成了「一条相关检验序列的联合分布」。第 3 章会用<strong>典型联合分布</strong>把这件事统一起来；第 2 章先在正态、方差已知、等组、等距查看的理想情形下把边界算出来。</p>
+<blockquote>
+<p><strong>预览：Pocock 与 OBF 的形状</strong>。$K=5$、双侧 $\alpha=0.05$ 时，Pocock 的常数边界是 $c=2.413$；OBF 的边界是 $c_k=C/\sqrt{t_k}$，$C=2.040$，首次 $4.562$、末次 $2.040$（第 00 讲图 0.1 已算）。Pocock 早期松、后期紧，最大样本量更大；OBF 早期严、末次接近固定样本，早期停止更难但最大样本量更小。第 2 章会推导这些数字，这里只需要记住形状与代价。</p>
+</blockquote>
+<h4 id="从双侧到单侧-内楔与等效性">从双侧到单侧、内楔与等效性</h4>
+<p>成组序贯方法很快从「双侧、无差异」扩展到更复杂的目标（印刷页 9–10）：</p>
+<ul>
+<li><strong>单侧检验</strong>：零假设是「治疗 A 不优于 B」，备择是「A 优于 B」；上边界是有效性边界，下边界是无效边界，二者在末次重合（第 5 章）。</li>
+<li><strong>内楔</strong>（inner wedge）：在双侧边界中插入一个区域，允许提前停止并<strong>接受</strong> $H_0$；第 2、4 章的双侧检验只允许提前拒绝，不允许提前接受（第 6 章）。</li>
+<li><strong>等效性/非劣效性</strong>：零假设与备择假设对调，目标是证明差异落在可接受区域内（第 7 章）。</li>
+<li><strong>binding 与 non-binding 无效边界</strong>：约束性无效边界一旦越过就必须停；非约束性只提供指引，允许继续。继续会增加假阳性机会，所以上边界必须相应上调（第 5 章）。</li>
+</ul>
+<p>这些扩展看起来是「边界形状的变化」，本质都是<strong>把临床决策问题翻译成对错误率预算的分配</strong>。</p>
+<h4 id="停止后推断与非刚性停止">停止后推断与非刚性停止</h4>
+<p>成组序贯检验在停止时不仅要「拒绝/接受」，还要回答「效应多大」。但停止规则改变了样本空间：不同停止路径对应的样本量不同，MLE 有偏，naive 置信区间覆盖不足。原书列出三类推断问题（印刷页 9–10）：</p>
+<ul>
+<li><strong>区间估计</strong>：Siegmund、Tsiatis–Rosner–Mehta、Kim–DeMets 等；</li>
+<li><strong>P 值</strong>：Fairbanks–Madsen、Madsen–Fairbanks 等；</li>
+<li><strong>点估计</strong>：Whitehead 等。</li>
+</ul>
+<p>由于不同结局的观测数不同，单调似然比性质不适用，样本空间排序有自由度；这导致大量不同的构造方案。第 9 章会系统处理。</p>
+<p>更麻烦的是<strong>非刚性停止</strong>：监查委员会可能因为安全性、成本、外部证据而偏离正式停止规则。原书说，标准序贯分析并不擅长处理这种情形，于是有了：</p>
+<ul>
+<li><strong>重复置信区间</strong>（第 10 章）：在任一阶段构造区间，效度不依赖停止规则；</li>
+<li><strong>随机截断</strong>（第 11 章）：监测「最终固定样本检验会显著」的概率；</li>
+<li><strong>贝叶斯方法</strong>（第 13 章）：用后验与损失函数做决策；</li>
+<li><strong>决策论方法</strong>：Bather、Eales–Jennison 等。</li>
+</ul>
+<blockquote>
+<p><strong>作者观点</strong>：原书并不把「不遵守停止规则」当作统计学家可以忽略的例外；它认为这是序贯分析的核心现实，因此需要发展对停止规则不敏感的方法。这也是为什么第 9–11 章与第 13 章在全书中的位置很重要，而不是「附加话题」。</p>
+</blockquote>
+<h3 id="1-3-3-自适应序贯方法-1999-2025-用期中数据改设计">1.3.3 自适应序贯方法（1999–2025）：用期中数据改设计</h3>
+<h4 id="问题是什么">问题是什么</h4>
+<p>自适应设计要回答：<strong>如何在不损害总体假阳性率的前提下，利用期中获得的非盲结局数据，对试验进行中途重新设计？</strong>（印刷页 10）</p>
+<p>最常见的应用是<strong>样本量重新评估</strong>（sample size re-assessment, SSR）：期中发现效应比预期大或小，于是增加（或减少）计划样本量。其他应用包括：改变目标亚人群（富集）、加入或剔除治疗组（MAMS）、把 II 期与 III 期无缝衔接、改变终点或分析人群。</p>
+<h4 id="三个关键构件">三个关键构件</h4>
+<p>原书把自适应方法的历史压缩成几条线（印刷页 10–12）：</p>
+<ol>
+<li><strong>组合检验</strong>（combination test）：Bauer（1989）、Bauer–Köhne（1994）从荟萃分析借来想法，把自适应改动前后的数据分别做成 P 值，再用一个组合函数合并；只要组合函数与改动规则满足条件，FWER 就能控制。第 23 章。</li>
+<li><strong>条件错误函数</strong>（conditional error function）：Proschan–Hunsberger（1995）独立提出；在期中数据给定后，规定「继续试验最多还能花多少 I 类错误」。Müller–Schäfer 后来把它系统化。第 23 章。</li>
+<li><strong>1999 年的三篇论文</strong>：Fisher（1998）、Cui–Hung–Wang（1999）、Lehmacher–Wassmer（1999）。原书把 1999 年作为「自适应时期」的起点，因为这些工作让方法进入更广泛的讨论。第 22、24 章。</li>
+</ol>
+<h4 id="争议-充分性与不变性">争议：充分性与不变性</h4>
+<p>自适应方法不是「免费的灵活性」。原书指出两个统计原则上的代价（印刷页 11）：</p>
+<ul>
+<li><strong>充分性</strong>（sufficiency）：若期中统计量不是最终充分统计量，自适应规则会损失效率；Jennison–Turnbull（2003）讨论了这种效率损失。</li>
+<li><strong>不变性</strong>（invariance）：观测到达顺序的微小改变可能导致结论大幅变化；Burman–Sonesson（2006）给出了悖论式例子。</li>
+</ul>
+<p>这不是说自适应设计不能用，而是说：<strong>你要为灵活性付出效率、可解释性或运营复杂性的代价</strong>。Maurer（2016）的评论是，早期热情/怀疑/拒绝已经让位于更平衡的看法，关键是看清具体使用场景的利弊。</p>
+<h4 id="监管态度-预先规划是底线">监管态度：预先规划是底线</h4>
+<p>原书引用两份监管文件（印刷页 11–12）：</p>
+<ul>
+<li><strong>FDA（2019）</strong>《Adaptive Designs for Clinical Trials of Drugs and Biologics》：区分<strong>预先计划</strong>的适应性调整与更随意的中途修改；前者显然更受青睐。</li>
+<li><strong>ICH E20（2025 草案）</strong>：提出五项关键原则，第二项是「试验计划的充分性」；要求预先规定期中分析数目与时点、适应性调整类型、期中结果的统计方法、调整决策规则、与估计目标匹配的主要分析方法、维护试验完整性的办法。</li>
+</ul>
+<p>此外，自适应设计的实施通常由<strong>独立数据监查委员会</strong>（IDMC）负责；申办方应与 IDMC 详细讨论调整类型与规则，确保 IDMC 理解并支持（印刷页 12）。</p>
+<blockquote>
+<p><strong>教学补充</strong>：监管要求听起来很严，但它的逻辑很简单：<strong>自适应设计的事后解释空间太大，所以必须把「在什么情况下改、怎么改、改了以后怎么分析」提前写清楚</strong>。否则，试验就变成了「看到结果再决定规则」，FWER 无法控制。</p>
+</blockquote>
+<h4 id="自适应设计的版图">自适应设计的版图</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>应用</th>
+  <th>期中要回答的问题</th>
+  <th>关键方法</th>
+  <th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>样本量重新评估</td>
+  <td>效应是否比预期大/小？要不要增加样本？</td>
+  <td>组合检验、条件错误函数、promising zone</td>
+  <td>22–24</td>
+</tr>
+<tr>
+  <td>富集设计</td>
+  <td>哪些亚组真正获益？</td>
+  <td>闭合检验 + 组合检验、贝叶斯分层</td>
+  <td>25、28</td>
+</tr>
+<tr>
+  <td>无缝 II/III 期</td>
+  <td>选哪个剂量/治疗进入 III 期？</td>
+  <td>组合检验、治疗选择</td>
+  <td>26</td>
+</tr>
+<tr>
+  <td>自适应 MAMS</td>
+  <td>哪些治疗组该保留/剔除？</td>
+  <td>闭合检验、组合检验、动态规划</td>
+  <td>27</td>
+</tr>
+<tr>
+  <td>应答自适应</td>
+  <td>如何让更多受试者分到较好的治疗？</td>
+  <td>应答自适应随机化</td>
+  <td>30</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是<strong>教学整理</strong>，对应原书第 1.5 节路线图与第 22–30 章。注意最后一行：应答自适应虽然也「自适应」，但它改变的是<strong>治疗分配比例</strong>，不是设计参数；它的有效性论证与组合检验不同。</p>
+<hr />
+<h2 id="1-4-响应变量的类型-同一套边界-不同的信息">1.4 响应变量的类型：同一套边界，不同的信息</h2>
+<p>对应原书 §1.4，印刷页 12–15。</p>
+<p>原书把临床试验变量分成两类：<strong>协变量</strong>（基线或随访中收集，可能随时间变化）与<strong>反应变量/终点</strong>（印刷页 12）。用回归的术语，前者是自变量，后者是因变量。这一节按原书顺序列出七类终点，并补上一列「信息从哪来」——这是第 3 章统一表述的伏笔。</p>
+<h3 id="1-4-1-七类终点一览">1.4.1 七类终点一览</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>类型</th>
+  <th>参数</th>
+  <th>信息主要来自</th>
+  <th>原书例子</th>
+  <th>监测难点</th>
+  <th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>即时二元</td>
+  <td>$p_A-p_B$、$p_A/p_B$、对数优势比</td>
+  <td>成功/失败次数；方差 $p(1-p)$</td>
+  <td>TIMI 溶栓再通；米粉饮料 vs ORS 补液</td>
+  <td>小样本离散性；边界需精确计算</td>
+  <td>16</td>
+</tr>
+<tr>
+  <td>分层二元</td>
+  <td>层内共同对数优势比</td>
+  <td>各层事件数与样本量</td>
+  <td>启东硒与肝癌；Ranch Hand II</td>
+  <td>层间异质性；Mantel–Haenszel 方差</td>
+  <td>16</td>
+</tr>
+<tr>
+  <td>正态</td>
+  <td>均值差 $\mu_A-\mu_B$</td>
+  <td>方差 $\sigma^2$ 与样本量</td>
+  <td>胆固醇下降、血压、FEV1</td>
+  <td>方差未知；t 统计量联合分布</td>
+  <td>4、15</td>
+</tr>
+<tr>
+  <td>事件时间</td>
+  <td>风险比、生存概率、分位数</td>
+  <td><strong>事件数</strong>，不是入组数</td>
+  <td>癌症/艾滋病 III 期；弹簧寿命</td>
+  <td>右删失；延迟观测；非比例风险</td>
+  <td>17</td>
+</tr>
+<tr>
+  <td>重复事件</td>
+  <td>事件率、复发强度</td>
+  <td>事件数与随访时间</td>
+  <td>哮喘、癫痫、皮肤癌复发</td>
+  <td>个体内相关；点过程</td>
+  <td>17、30</td>
+</tr>
+<tr>
+  <td>纵向</td>
+  <td>时间趋势、组间差异</td>
+  <td>测量次数、间隔、协方差</td>
+  <td>骨质疏松 SDI；Lung Health Study FEV1</td>
+  <td>不规则测量；缺失；混合模型</td>
+  <td>15、17</td>
+</tr>
+<tr>
+  <td>多元</td>
+  <td>均值向量、共同主要终点</td>
+  <td>协方差矩阵</td>
+  <td>NPC 的约 200 个终点；疗效/安全性双变量</td>
+  <td>多重性；联合边界；共同主要</td>
+  <td>19、20</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是<strong>教学整理</strong>，例子来自原书 §1.4；「信息主要来自」一列是第 3 章的前置解释，不是原书表格。</p>
+<h3 id="1-4-2-信息不等于样本量">1.4.2 信息不等于样本量</h3>
+<p>这是全书最容易错的概念之一。<strong>信息水平</strong>（information level）定义为参数估计方差的倒数：</p>
+<div class="formula">$$
+I(\theta)=\frac{1}{\operatorname{Var}(\hat\theta)}. \tag{1.3}
+$$</div>
+<p>它衡量「数据对参数说了多少话」，不是「入了多少受试者」。几个常见情形：</p>
+<ul>
+<li><strong>两样本正态，等组</strong>：$\operatorname{Var}(\hat\delta)=2\sigma^2/n_{\text{每组}}$，所以 $I=n_{\text{每组}}/(2\sigma^2)$。方差越大，同样样本量提供的信息越少。</li>
+<li><strong>两样本二元</strong>：$\operatorname{Var}(\hat p_A-\hat p_B)=p_A(1-p_A)/n_A+p_B(1-p_B)/n_B$，信息是它的倒数。同样样本量，事件率接近 0.5 时信息最大；接近 0 或 1 时信息很小。</li>
+<li><strong>事件时间，对数风险比</strong>：若两组事件数分别为 $d_A,d_B$，近似 $\operatorname{Var}(\log \widehat{HR})\approx 1/d_A+1/d_B$；等分配时 $I\approx d/4$。<strong>信息由事件数决定，不由入组数决定</strong>。入组很多但事件很少，信息仍然很低。</li>
+<li><strong>纵向/多元</strong>：信息是一个矩阵，取决于协方差结构与测量设计；不是简单的 $n$。</li>
+</ul>
+<p>这就是为什么第 3 章要用信息水平 $I_k$ 而不是样本量 $n_k$ 来写典型联合分布。信息分数 $t_k=I_k/I_K$ 才是「已经看了多少」的正确度量；在生存试验里，$t_k$ 不等于入组比例，也不等于日历时间比例。</p>
+<blockquote>
+<p><strong>教学补充</strong>：信息水平的概念在《Statistical Monitoring of Clinical Trials》里用 B 值与信息分数讲；本书用 $Z$ 统计量与信息水平讲。数学同源、记号不同。若你读过那本，注意 $B(t)=\sqrt{t}Z$ 的换算。</p>
+</blockquote>
+<h3 id="1-4-3-右删失与延迟观测">1.4.3 右删失与延迟观测</h3>
+<p>事件时间终点有两个与序贯监测直接相关的问题：</p>
+<ol>
+<li><strong>右删失</strong>：分析时事件未发生，只知道事件时间超过随访时间。删失本身提供信息，但要求删失机制与事件时间独立（或条件独立）。若病情恶化者退出，删失可能带信息，朴素方法会有偏。</li>
+<li><strong>延迟观测</strong>（delayed response / pipeline）：期中分析时，有些患者已经入组、已经接受治疗，但主要终点还没测到。这些患者处于「管线」中，既不能算作完整信息，也不能忽略。第 14 章专门处理。</li>
+</ol>
+<p>原书在第 1.4.4 节用弹簧寿命试验说明删失：低应力下失效时间更长，许多弹簧在测试结束时尚未失效，形成删失观测（印刷页 14）。这与临床试验的生存终点结构相同。</p>
+<h3 id="1-4-4-重复事件-纵向与多元">1.4.4 重复事件、纵向与多元</h3>
+<p>这三类终点在序贯监测中各有难点：</p>
+<ul>
+<li><strong>重复事件</strong>：同一患者的事件反复发生，观测之间相关；信息来自事件率与随访时间。哮喘发作、癫痫发作、皮肤癌复发都是例子（印刷页 14–15）。</li>
+<li><strong>纵向</strong>：每个患者有一串重复测量，测量间隔不规则、次数不等；信息取决于协方差与测量设计。Lung Health Study 的 FEV1 是原书例子（印刷页 15）。</li>
+<li><strong>多元</strong>：多个终点同时考察；若都是主要终点（co-primary），需要所有终点都显著才能宣布成功，边界要在多维空间里定义；若分主要/次要，需要层级检验或 gatekeeping 控制 FWER（第 19、20 章）。</li>
+</ul>
+<p>原书提到 NPC 试验在每次期中分析时向 DSMB 提供约 200 个终点的信息（印刷页 15）。这不是说 200 个都是主要终点；它说明<strong>多重性不仅是「看几次」，还包括「看多少个终点」</strong>。第 20 章会把「多次查看」与「多个终点」两层多重性叠加起来。</p>
+<hr />
+<h2 id="1-5-全书路线图-四条主线与六个部分">1.5 全书路线图：四条主线与六个部分</h2>
+<p>对应原书 §1.5，印刷页 15–19。</p>
+<p>原书把全书发展主线概括为四条（印刷页 15）：</p>
+<ol>
+<li><strong>成组序贯检验的基本要素</strong>：期中分析的时点与次数；I/II 类错误、效能与样本量；停止后的估计；滋扰参数；无效边界（binding/non-binding）；不可预测的组规模；延迟观测。</li>
+<li><strong>响应分布</strong>：正态、二元、事件时间、泊松、多元等。</li>
+<li><strong>超越两组平行比较</strong>：多终点、MAMS、无缝 II/III 期。</li>
+<li><strong>不破坏统计有效性的期中改设计</strong>：组合检验、条件错误函数、样本量重评估、富集、应答自适应。</li>
+</ol>
+<p>这四条线不是四个独立的模块，而是<strong>同一个典型联合分布在不同问题上的投影</strong>。第 3 章是枢纽：它把 $Z_k$、$\hat\theta^{(k)}$、$S_k$ 与信息水平 $I_k$ 的关系写清楚；后面无论换什么终点、什么边界、什么自适应规则，都在这个框架里算。</p>
+<h3 id="1-5-1-六个部分">1.5.1 六个部分</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>章节</th>
+  <th>核心问题</th>
+  <th>关键方法</th>
+  <th>读前准备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>基础框架</td>
+  <td>2–7</td>
+  <td>少数几次查看如何控制错误率？</td>
+  <td>Pocock、OBF、统一表述、五步法、单侧、内楔、等效性</td>
+  <td>第 1 章 + 基础统计</td>
+</tr>
+<tr>
+  <td>停止与推断</td>
+  <td>8–11</td>
+  <td>信息不可预测、停止后如何推断？</td>
+  <td>错误消耗、停止后分析、重复置信区间、随机截断</td>
+  <td>第 3 章</td>
+</tr>
+<tr>
+  <td>效率与分布理论</td>
+  <td>12–15</td>
+  <td>什么是最优设计？分布从哪来？</td>
+  <td>动态规划、贝叶斯、延迟观测、正态线性模型/GLM</td>
+  <td>第 3、8 章</td>
+</tr>
+<tr>
+  <td>响应类型与多重性</td>
+  <td>16–21</td>
+  <td>二元、生存、滋扰参数、多元、多终点、MAMS 怎么做？</td>
+  <td>精确计算、Cox、内部预试验、闭合检验、Dunnett</td>
+  <td>第 3、4 章</td>
+</tr>
+<tr>
+  <td>自适应设计</td>
+  <td>22–30</td>
+  <td>如何用非盲期中数据改设计？</td>
+  <td>组合检验、条件错误函数、SSR、富集、无缝、MAMS、应答自适应</td>
+  <td>第 8、20、21 章</td>
+</tr>
+<tr>
+  <td>数值计算</td>
+  <td>31</td>
+  <td>这些表和图怎么算出来？</td>
+  <td>迭代积分、递推、动态规划、数值搜索</td>
+  <td>全书</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是<strong>教学整理</strong>；原书的路线图是叙述式的，没有这张六部分表。</p>
+<h3 id="1-5-2-三条阅读路径">1.5.2 三条阅读路径</h3>
+<p>第 00 讲给了三条路径；这里按第 1 章的内容再具体化：</p>
+<ul>
+<li><strong>完整路径（推荐）</strong>：1 → 2 → 3 → 4 → 5 → 8 → 9 → 10 → 22 → 23 → 24 → 其余按兴趣。先把「边界—信息—推断—自适应」的主链走通，再补响应类型与多重性。</li>
+<li><strong>实务最小路径</strong>：1 → 2 → 3 → 8 → 9 → 10 → 22 → 23 → 24。适合需要设计/审阅一个成组序贯试验的人；跳过 12–21 的细节，但保留第 3 章。</li>
+<li><strong>方法学深入</strong>：1 → 2 → 3 → 4 → 5 → 6 → 7 → 8–15 → 16–21 → 22–31。适合做方法研究或需要读原始论文的人。</li>
+</ul>
+<p>无论哪条路径，<strong>不要跳过第 3 章</strong>。第 2 章是理想情形，第 3 章才是全书的工作语言；后面的错误消耗、重复置信区间、组合检验都建立在典型联合分布上。</p>
+<h3 id="1-5-3-计算负担与软件">1.5.3 计算负担与软件</h3>
+<p>原书说：第 2–7 章的程序只需极少计算；第 8 章以后（错误消耗、停止后推断）需要数值积分；第 31 章给出算法细节（印刷页 19–20）。这解释了为什么第 2 章可以手算，而第 8 章以后通常依赖软件。</p>
+<p>原书网站提供了部分 R 程序；当前非商业 R 包包括 <code>seqmon</code>（Schoenfeld–Zheng 2024）、<code>gsDesign</code>（Anderson 2025）、<code>rpact</code>（Wassmer–Pahlke 2025）；商业软件包括 East、Addplan，SAS 有 SEQDESIGN/SEQTEST（印刷页 20）。本教程的环境说明见 <code>README.md</code>：本机未装 <code>gsDesign</code>/<code>rpact</code>/<code>seqmon</code>，因此前几讲用自写递推 + <code>mvtnorm</code> 交叉核对，后续讲到相应方法时再决定是否安装。</p>
+<blockquote>
+<p><strong>教学补充</strong>：不要因为「有软件」就跳过公式。软件输出的边界依赖输入的信息序列、边界类型、单双侧、无效边界是否 binding；这些设定错了，数字再精确也没用。第 2–3 章手算一遍，是为了以后能看懂软件在算什么。</p>
+</blockquote>
+<hr />
+<h2 id="1-6-参考文献与注释-这本书的坐标">1.6 参考文献与注释：这本书的坐标</h2>
+<p>对应原书 §1.6，印刷页 19–20。</p>
+<p>原书在这一节没有给完整文献综述，而是把本书放进几类已有著作与案例资源中。读的时候不必记住所有条目，但要记住<strong>每类资源解决什么问题</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>资源</th>
+  <th>代表</th>
+  <th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>序贯分析经典</td>
+  <td>Armitage (1975)</td>
+  <td>临床试验序贯方法的奠基之作；本书多处回到它</td>
+</tr>
+<tr>
+  <td>三角检验专著</td>
+  <td>Whitehead (1997)</td>
+  <td>第 5.7、6.3 节三角检验的理论与应用</td>
+</tr>
+<tr>
+  <td>成组序贯专著</td>
+  <td>Proschan, Lan &amp; Wittes (2006)</td>
+  <td>与本书第 2–11 章重叠；B 值与信息分数视角</td>
+</tr>
+<tr>
+  <td>成组序贯与自适应</td>
+  <td>Wassmer &amp; Brannath (2016)</td>
+  <td>与本书第 22–30 章重叠；软件与案例视角</td>
+</tr>
+<tr>
+  <td>案例集</td>
+  <td>Peace (1992)；Statistics in Medicine 1993/1994 专刊</td>
+  <td>真实试验的期中监查与提前停止经验</td>
+</tr>
+<tr>
+  <td>综述与讨论</td>
+  <td>Fleming (1992) 及随刊讨论</td>
+  <td>无结构期中监查的风险；过早发布期中结果的危害</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书特别提到 Fleming（1992）的一条教训：<strong>成组序贯方法不仅告诉你何时可以停，也告诉你何时不应该停</strong>（印刷页 20）。这句话值得贴在 DSMB 会议室墙上。统计边界的存在，不是为了鼓励尽早停，而是为了把「停」变成一个可解释、可审计的决定。</p>
+<blockquote>
+<p><strong>教学补充</strong>：本书引用的文献很多是方法学原始论文。读原始论文时，先看它解决什么问题、在什么假设下成立、与本书哪一章对应；不要从公式开始逐行推导。第 00 讲已经给了 31 章地图，这一节只是把「延伸阅读」按类型排好。</p>
+</blockquote>
+<hr />
+<h2 id="案例-评审一份-iii-期方案-教学构造">案例：评审一份 III 期方案（教学构造）</h2>
+<p>下面的方案是<strong>教学构造，不是原书试验，也不是真实试验</strong>。它把第 1 章的概念放进一个具体的方案评审场景；所有数字只用于说明，不构成设计建议。</p>
+<h3 id="方案摘要">方案摘要</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>设定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>设计</td>
+  <td>III 期、多中心、1:1、开放标签（结局判定盲态）</td>
+</tr>
+<tr>
+  <td>试验组</td>
+  <td>新药 + 标准治疗</td>
+</tr>
+<tr>
+  <td>对照组</td>
+  <td>安慰剂 + 标准治疗</td>
+</tr>
+<tr>
+  <td>主要终点</td>
+  <td>总生存期（OS）</td>
+</tr>
+<tr>
+  <td>关键次要终点</td>
+  <td>无进展生存期（PFS）</td>
+</tr>
+<tr>
+  <td>探索性终点</td>
+  <td>生物标志物亚组（PD-L1 高/低）</td>
+</tr>
+<tr>
+  <td>计划样本量</td>
+  <td>600 例</td>
+</tr>
+<tr>
+  <td>最终分析</td>
+  <td>450 例死亡（事件驱动）</td>
+</tr>
+<tr>
+  <td>期中分析</td>
+  <td>150、300、450 例死亡（信息分数约 1/3、2/3、1）</td>
+</tr>
+<tr>
+  <td>错误率</td>
+  <td>双侧 $\alpha=0.05$，效能 0.9（HR=0.75）</td>
+</tr>
+<tr>
+  <td>有效性边界</td>
+  <td>O'Brien–Fleming</td>
+</tr>
+<tr>
+  <td>无效边界</td>
+  <td>第一次期中若 HR $\ge 1.0$，建议停止；<strong>非约束性</strong></td>
+</tr>
+<tr>
+  <td>期中审阅</td>
+  <td>独立数据监查委员会（IDMC）非盲审阅</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="评审问题">评审问题</h3>
+<p><strong>问题 1：这是什么设计？信息分数是多少？</strong></p>
+<p>这是<strong>成组序贯设计</strong>：两次期中 + 一次最终分析，共 $K=3$ 次查看；主要终点是事件时间，信息由死亡事件数决定，因此信息分数是 $150/450=1/3$、$300/450=2/3$、$450/450=1$，不是入组比例（600 例中的 200/400/600）。</p>
+<p>它<strong>不是自适应设计</strong>：方案没有预先规定根据非盲期中疗效数据修改样本量、人群或治疗组。非约束性无效边界是一个停止规则，不是「改设计」；它仍然是成组序贯框架的一部分。</p>
+<p><strong>问题 2：零假设、备择假设与边界是什么？</strong></p>
+<p>零假设是 $H_0:\text{HR}=1$（两组 OS 无差异），备择是双侧 $H_1:\text{HR}\ne1$。若用 OBF，$K=3$、$\alpha=0.05$ 时 Z 尺度边界约为 $3.506$、$2.479$、$2.024$（第 2 章会推导；这里只作为预览）。第一次期中要 $|Z|\ge3.506$ 才拒绝，极严；末次接近固定样本的 $1.96$。如果改用 Pocock，三次边界都是约 $2.290$，早期更容易停，但最大样本量更大。</p>
+<p><strong>问题 3：这个试验有哪些多重性来源？</strong></p>
+<p>至少四层：</p>
+<ol>
+<li><strong>多次查看</strong>：3 次期中/最终分析；</li>
+<li><strong>多个终点</strong>：OS 主要，PFS 关键次要；</li>
+<li><strong>多个亚组</strong>：PD-L1 高/低，探索性；</li>
+<li><strong>多个中心</strong>：多中心试验的中心间差异（通常不是确证性假设，但会影响估计与敏感性分析）。</li>
+</ol>
+<p>评审时要问：PFS 是<strong>关键次要终点</strong>还是<strong>共同主要终点</strong>？如果是共同主要，OS 与 PFS 都要显著才能宣布成功，边界要在二维空间定义（第 19 章）；如果 PFS 是次要，只有在 OS 显著后才按层级顺序检验，否则 FWER 会膨胀（第 20 章）。亚组分析是探索性的，不能用来宣称疗效。</p>
+<p><strong>问题 4：非约束性无效边界意味着什么？</strong></p>
+<p>「非约束性」意味着：即使第一次期中 HR $\ge1.0$，IDMC 仍可以建议继续。这个「可以继续」不是免费的：如果继续，试验仍有 5% 的假阳性机会；而无效边界本来会拦掉一部分路径，现在这些路径继续了，总 I 类错误会上升。因此，<strong>上边界必须相应上调</strong>，才能把总 $\alpha$ 拉回 0.05（第 5 章）。如果无效边界是<strong>约束性</strong>的，越过就必须停，上边界可以按原计划设计。</p>
+<p>评审时要看方案是否明确写了「non-binding」以及上边界是否按此调整；只写「建议停止」而不说明 binding 状态，是常见的方案缺陷。</p>
+<p><strong>问题 5：如果申办方想在第一次期中根据非盲 HR 增加样本量，需要改什么？</strong></p>
+<p>这就从成组序贯变成了<strong>自适应设计</strong>。不能只把 600 改成 900 然后继续用原来的 OBF 边界；样本量改变会改变信息分数与最终临界值，FWER 也可能失控。需要：</p>
+<ul>
+<li>预先规定<strong>适应性调整规则</strong>：在什么条件下增加、增加多少、最大是多少；</li>
+<li>用<strong>组合检验</strong>或<strong>条件错误函数</strong>把改动前后的数据合并，控制 FWER（第 23 章）；</li>
+<li>由 IDMC 执行非盲审阅；申办方不能直接看非盲结果；</li>
+<li>更新统计分析计划与方案，说明主要分析方法、估计目标与敏感性分析。</li>
+</ul>
+<p>如果只是根据<strong>盲态</strong>的总体方差/事件率重估样本量，不涉及非盲疗效比较，那是第 18 章的盲态样本量重估，性质不同；它不消耗 $\alpha$，但也不能根据疗效信号来调整。</p>
+<p><strong>问题 6：期中或最终分析能说什么？</strong></p>
+<ul>
+<li><strong>期中</strong>：不能把 naive 95% CI 当作固定样本 CI 报告；覆盖概率会低于 95%。应使用重复置信区间（第 10 章）或按 alpha spending 构造的区间；同时报告「试验仍在进行」这一事实，避免过度解读。</li>
+<li><strong>最终 $p=0.06$</strong>：不能宣布等效，也不能宣布「没有差异」；只能说「没有足够证据拒绝 $H_0$」。置信区间可能包含临床有意义的获益与损害；需要结合效能、事件数、依从性与后续证据解释。</li>
+<li><strong>早期因疗效停止</strong>：效应估计通常被高估（因为停止时恰好越界），naive CI 过窄；应使用序贯调整后的点估计与区间（第 9、10 章），并注意次要终点与长期安全性数据尚不成熟。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>：这份方案评审清单可以复用到真实方案：先问「设计类型与信息分数」，再问「零假设/边界/错误率」，再问「多重性」，最后问「期中能说什么、不能说什么」。第 2–10 章会把每一问的统计细节补上。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 1.1　SPRT 的边界</div>
+<p>设 $p_0=0.5$、$p_1=0.7$、$\alpha=0.05$、$\beta=0.2$。用 Wald 近似写出 SPRT 的边界 $A,B$（自然对数），并解释：观察到 $\Lambda_n=2.0$ 时应该继续、拒绝还是接受？</p>
+<details><summary>展开答案</summary>
+<div><p>$A=\log((1-\beta)/\alpha)=\log(0.8/0.05)=\log 16=2.7726$；$B=\log(\beta/(1-\alpha))=\log(0.2/0.95)=\log 0.2105=-1.5581$。</p>
+<p>$\Lambda_n=2.0$ 落在 $(B,A)=(-1.5581,2.7726)$ 内，所以继续观测。注意 $A$ 不是 $2.944$：$2.944$ 对应的是 $\log(0.95/0.05)$，把 $1-\alpha$ 误当成了 $1-\beta$，这是常见错误。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.2　SPRT 的 ASN 与固定样本</div>
+<p>继续上题。用 Wald 近似计算 $H_0$ 与 $H_1$ 下的 ASN；再用单侧固定样本公式计算 $\alpha=0.05$、power $=0.8$ 所需的样本量。比较两者，并解释为什么精确动态规划给出的 ASN 会比 Wald 近似略大。</p>
+<details><summary>展开答案</summary>
+<div><p>Wald 近似：$E_0[\log(f_1/f_0)] = 0.5\log(0.7/0.5)+0.5\log(0.3/0.5)=-0.08718$；$E_1[\log(f_1/f_0)] = 0.7\log(1.4)+0.3\log(0.6)=0.08228$。</p>
+<p>$ASN_0\approx(\alpha A+(1-\alpha)B)/E_0 = (0.05\times2.7726+0.95\times(-1.5581))/(-0.08718)=15.39$；$ASN_1\approx((1-\beta)A+\beta B)/E_1=(0.8\times2.7726+0.2\times(-1.5581))/0.08228=23.17$。</p>
+<p>单侧固定样本：$n=[(z_{0.95}\sqrt{0.5\times0.5}+z_{0.8}\sqrt{0.7\times0.3})/0.2]^2=36.49$，向上取整 37。SPRT 在两点上的 ASN 明显小于 37，这是 Wald–Wolfowitz 最优性的体现。</p>
+<p>精确动态规划给出 $ASN_0=18.24$、$ASN_1=26.35$，比 Wald 近似大。原因是<strong>超调</strong>：停止时 $\Lambda_\tau$ 通常越过边界，Wald 公式假设它正好落在 $A$ 或 $B$，低估了所需样本量；此外，精确计算的 I/II 类错误也略低于名义值（约 0.0459 与 0.1586），因为边界更「保守」。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.3　截断的代价</div>
+<p>在练习 1.1 的设计下，把 SPRT 截断在 $N_{\max}=50$：若到 50 次观测仍未越界，就用 $\Lambda_{50}\ge0$ 拒绝 $H_0$，否则接受。精确计算显示 I 类错误约 0.0608、II 类错误约 0.1694；开放式分别为 0.0459 与 0.1586。解释为什么截断会改变错误率，并说明实际设计中应该怎么做。</p>
+<details><summary>展开答案</summary>
+<p>截断把「本来会继续、最终可能接受 $H_0$」的路径提前判定。$\Lambda_{50}\ge0$ 的规则在 $H_0$ 下仍会拒绝一部分路径，于是 I 类错误从 0.0459 升到 0.0608；在 $H_1$ 下，一部分本会拒绝的路径被截断为接受，II 类错误从 0.1586 升到 0.1694。截断还改变了 ASN 与样本量分布，把右尾堆到 50。</p>
+<p>实际设计中不能「先按开放式 SPRT 设计，再随手截断」。要么把截断纳入设计、重新调整边界使错误率达到目标，要么直接使用成组序贯设计（第 2 章）或闭边界三角检验；这些方法在最大样本量有限的前提下重新分配 $\alpha$，而不是事后裁剪。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.4　设计分类</div>
+<p>判断下列五种情形分别属于：完全序贯、成组序贯、自适应设计、应答自适应设计，或「不是序贯设计」。说明理由。</p>
+<ol>
+<li>两臂试验，计划 3 次期中分析，每次用 OBF 边界，不修改样本量。</li>
+<li>两臂试验，2 次期中分析；第一次期中根据非盲 HR 决定是否把样本量从 600 增加到 900。</li>
+<li>四臂试验，每 6 个月删去表现最差的臂，并重新分配样本量。</li>
+<li>两臂试验，每入组一名患者后，根据此前应答调整下一名患者分到试验组的概率。</li>
+<li>两臂试验，第一次期中若 HR $\ge1$ 建议停止，但 IDMC 可以选择继续；上边界按 non-binding 调整。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div><p>1. 成组序贯：预先规定的少数几次查看与边界，没有根据期中数据改设计。</p>
+<p>2. 自适应设计：根据非盲期中疗效数据修改样本量，需要组合检验/条件错误函数控制 FWER。</p>
+<p>3. 自适应 MAMS：根据期中数据删臂/加臂并重新分配样本量；属于自适应设计的多臂扩展。</p>
+<p>4. 应答自适应设计：改变的是治疗分配概率，目的是让更多受试者分到较好的治疗；与第 22–29 章的「自适应设计」不同。</p>
+<p>5. 成组序贯（带 non-binding 无效边界）：无效边界是停止规则，不是改设计；non-binding 只影响上边界的调整，不改变设计类型。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.5　终点类型与信息</div>
+<p>对下列终点，指出类型、主要参数、信息主要来自哪里，以及序贯监测的一个难点：</p>
+<ol>
+<li>总生存期（OS）；</li>
+<li>客观缓解率（ORR）；</li>
+<li>第一秒用力呼气容积（FEV1）从基线到 12 个月的变化；</li>
+<li>癫痫患者的月度发作次数；</li>
+<li>OS 与 PFS 作为共同主要终点；</li>
+<li>疫苗试验中的感染率（事件很少）。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div><p>1. 事件时间；风险比/生存概率；信息来自死亡事件数；难点是右删失、延迟观测、非比例风险。</p>
+<p>2. 二元；风险差/优势比；信息来自成功与失败次数，方差 $p(1-p)$；难点是小样本离散性、边界需精确计算。</p>
+<p>3. 连续（正态，可能纵向）；均值差；信息来自方差、样本量与测量次数；难点是方差未知、缺失与不规则测量。</p>
+<p>4. 重复事件；事件率/复发强度；信息来自事件数与随访时间；难点是个体内相关、点过程建模。</p>
+<p>5. 多元/共同主要；均值向量或风险比向量；信息来自协方差矩阵与各终点事件数；难点是联合边界、所有终点都要显著、多重性控制。</p>
+<p>6. 二元/泊松近似；感染率比；信息来自人时与事件数；难点是事件极少、样本极大、需要精确或泊松方法。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.6　binding 与 non-binding</div>
+<p>某单侧试验设有效性上边界与无效性下边界。若把无效边界从 binding 改为 non-binding，而上边界不变，总 I 类错误会怎样变化？为什么？应该怎样调整？</p>
+<details><summary>展开答案</summary>
+<p>总 I 类错误会<strong>上升</strong>。binding 无效边界一旦越过就必须停，这些路径不会再有机会在后续查看中越过有效性边界；non-binding 允许继续，于是原本会被无效边界拦住的路径仍可能在后来越过有效性边界，增加假阳性。为把总 $\alpha$ 拉回目标，必须<strong>上调有效性上边界</strong>（或等价地减少上边界的 $\alpha$ 消耗）。这也是为什么方案必须明确写 binding/non-binding：它不是一个措辞问题，而是错误率预算的一部分。</p>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.7　「没有显著差异」等于等效吗？</div>
+<p>某非劣效试验最终 $p=0.20$，研究者说「两组没有显著差异，所以新治疗与标准治疗等效」。请指出至少三个问题，并说明正确的设计/分析应该是什么。</p>
+<details><summary>展开答案</summary>
+<div><p>问题一：$p&gt;0.05$ 只是「没有足够证据拒绝 $H_0$」，不等于 $H_0$ 为真；可能是效能不足。</p>
+<p>问题二：没有预先规定非劣效界，也没有证明置信区间落在界内；「等效」需要正面证明。</p>
+<p>问题三：非劣效试验的零假设与备择假设与优效试验相反；必须按非劣效目标设计，样本量、边界与分析人群都要匹配。</p>
+<p>正确做法：预先规定非劣效界 $\Delta$，构造差异的置信区间，确认整个区间在 $(-\Delta,\infty)$ 或相应区域内；若做序贯监测，还要用成组序贯的非劣效边界（第 7 章）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.8　多重性清单</div>
+<p>回到本讲的 TRIAL-1 案例：3 次查看、OS 主要终点、PFS 关键次要终点、PD-L1 高/低亚组、多个中心。列出多重性来源，并给出一个能控制 FWER 的检验层级。若把 PFS 改为共同主要终点，策略要怎么变？</p>
+<details><summary>展开答案</summary>
+<div><p>来源：多次查看（3 次）、多个终点（OS/PFS）、多个亚组（PD-L1 高/低）、多个中心。中心和亚组通常是探索性/敏感性分析，不应随意作为确证性假设；但若要在亚组中宣称疗效，必须纳入多重性控制。</p>
+<p>一个可行的层级：先检验 OS（按成组序贯边界）；只有 OS 显著，才按固定顺序检验 PFS（gatekeeping）；PFS 显著后才考虑关键次要终点；亚组分析保持探索性，不用于确证。这样 FWER 在终点层面被控制，查看层面的 $\alpha$ 由成组序贯边界控制。</p>
+<p>若 PFS 改为共同主要，则 OS 与 PFS 都要显著才能宣布成功；需要在二维联合分布上定义边界（第 19 章），并控制同时拒绝的错误率。此时不能简单把两个终点的 $\alpha$ 各分 0.025 就完事，除非预先规定 Bonferroni 型策略并接受其保守性。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.9　方法与章节匹配</div>
+<p>把下列方法与最相关的章节配对：Pocock 边界、错误消耗、重复置信区间、随机截断、组合检验/条件错误函数、富集设计、MAMS、无缝 II/III 期、数值积分。</p>
+<details><summary>展开答案</summary>
+<div><p>Pocock 边界 → 第 2 章；错误消耗 → 第 8 章；重复置信区间 → 第 10 章；随机截断 → 第 11 章；组合检验/条件错误函数 → 第 23 章；富集设计 → 第 28 章；MAMS → 第 21 章（序贯）与第 27 章（自适应）；无缝 II/III 期 → 第 26 章；数值积分 → 第 31 章。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.10　两句常见话的批评</div>
+<p>批评下面两句话，并给出正确做法：</p>
+<ol>
+<li>「我们用了成组序贯设计，所以可以随时看数据，看到显著就停。」</li>
+<li>「试验在第二次期中因疗效停止，最后用固定样本的 95% 置信区间报告效应。」</li>
+</ol>
+<details><summary>展开答案</summary>
+<div><p>1. 错。成组序贯只允许在<strong>预先规定的信息时点</strong>、按<strong>预先规定的边界</strong>查看；随时看会破坏错误率控制，也会引入运营偏倚。若确实需要更灵活的查看，应使用 error spending（第 8 章）或重复置信区间（第 10 章），并预先规定查看规则。</p>
+<p>2. 错。序贯停止后的 naive 固定样本 CI 覆盖概率低于 95%，因为停止规则改变了样本空间；早期因疗效停止时效应估计还常被高估。应使用序贯调整后的点估计与置信区间（第 9 章），或重复置信区间（第 10 章），并报告停止时的信息分数与调整方法。</p>
+<p>进阶：即使使用了组合检验的自适应设计，也要注意「观测到达顺序改变结论」的不变性悖论（Burman–Sonesson 2006）；这不是操作细节，而是自适应方法固有的代价。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>序贯分析</td>
+  <td>sequential analysis</td>
+  <td>按时间顺序分析累积数据</td>
+</tr>
+<tr>
+  <td>成组序贯设计</td>
+  <td>group sequential design</td>
+  <td>预先规定少数几个查看时点与边界</td>
+</tr>
+<tr>
+  <td>期中分析</td>
+  <td>interim analysis</td>
+  <td>试验结束前对累积数据的分析</td>
+</tr>
+<tr>
+  <td>停止边界</td>
+  <td>stopping boundary</td>
+  <td>把继续与停止分开的临界线</td>
+</tr>
+<tr>
+  <td>有效性边界</td>
+  <td>efficacy boundary</td>
+  <td>越过则拒绝 $H_0$（通常为阳性）</td>
+</tr>
+<tr>
+  <td>无效性边界</td>
+  <td>futility boundary</td>
+  <td>越过则倾向接受 $H_0$（阴性）</td>
+</tr>
+<tr>
+  <td>约束性无效边界</td>
+  <td>binding futility boundary</td>
+  <td>越过必须停止</td>
+</tr>
+<tr>
+  <td>非约束性无效边界</td>
+  <td>non-binding futility boundary</td>
+  <td>越过可继续，但上边界需调整</td>
+</tr>
+<tr>
+  <td>内楔</td>
+  <td>inner wedge</td>
+  <td>允许提前接受 $H_0$ 的区域</td>
+</tr>
+<tr>
+  <td>信息水平</td>
+  <td>information level</td>
+  <td>参数估计方差的倒数</td>
+</tr>
+<tr>
+  <td>信息分数</td>
+  <td>information fraction</td>
+  <td>$t_k=I_k/I_K$</td>
+</tr>
+<tr>
+  <td>典型联合分布</td>
+  <td>canonical joint distribution</td>
+  <td>多元正态，均值 $\theta\sqrt{I_k}$，相关 $\sqrt{I_{k_1}/I_{k_2}}$</td>
+</tr>
+<tr>
+  <td>错误消耗</td>
+  <td>error spending</td>
+  <td>按信息分数分配 $\alpha$ 或 $\beta$</td>
+</tr>
+<tr>
+  <td>重复置信区间</td>
+  <td>repeated confidence interval</td>
+  <td>不依赖停止规则的区间序列</td>
+</tr>
+<tr>
+  <td>重复 P 值</td>
+  <td>repeated P-value</td>
+  <td>与重复置信区间配套的 P 值序列</td>
+</tr>
+<tr>
+  <td>随机截断</td>
+  <td>stochastic curtailment</td>
+  <td>根据最终显著的概率决定是否提前停</td>
+</tr>
+<tr>
+  <td>条件效能</td>
+  <td>conditional power</td>
+  <td>给定当前数据，未来拒绝 $H_0$ 的概率</td>
+</tr>
+<tr>
+  <td>预测效能</td>
+  <td>predictive power</td>
+  <td>对未来数据加权后的条件效能</td>
+</tr>
+<tr>
+  <td>组合检验</td>
+  <td>combination test</td>
+  <td>合并自适应前后数据的 P 值</td>
+</tr>
+<tr>
+  <td>条件错误函数</td>
+  <td>conditional error function</td>
+  <td>给定期中数据后允许的剩余 I 类错误</td>
+</tr>
+<tr>
+  <td>样本量重新评估</td>
+  <td>sample size re-assessment (SSR)</td>
+  <td>根据期中信息修改计划样本量</td>
+</tr>
+<tr>
+  <td>希望区</td>
+  <td>promising zone</td>
+  <td>只在有希望但不够充分时增加样本量</td>
+</tr>
+<tr>
+  <td>富集设计</td>
+  <td>enrichment design</td>
+  <td>把后续入组集中到可能获益的亚组</td>
+</tr>
+<tr>
+  <td>多组多阶段</td>
+  <td>multi-arm multi-stage (MAMS)</td>
+  <td>多治疗组、多阶段的试验</td>
+</tr>
+<tr>
+  <td>无缝 II/III 期</td>
+  <td>seamless Phase II/III</td>
+  <td>把 II 期与 III 期合并为一个试验</td>
+</tr>
+<tr>
+  <td>应答自适应随机化</td>
+  <td>response-adaptive randomization</td>
+  <td>根据应答改变分配概率</td>
+</tr>
+<tr>
+  <td>序贯概率比检验</td>
+  <td>sequential probability ratio test (SPRT)</td>
+  <td>Wald 的经典序贯检验</td>
+</tr>
+<tr>
+  <td>平均样本数</td>
+  <td>average sample number (ASN)</td>
+  <td>样本量的期望</td>
+</tr>
+<tr>
+  <td>运行特征</td>
+  <td>operating characteristic</td>
+  <td>拒绝概率作为参数函数的曲线</td>
+</tr>
+<tr>
+  <td>右删失</td>
+  <td>right censoring</td>
+  <td>事件时间超过观察时间</td>
+</tr>
+<tr>
+  <td>共同主要终点</td>
+  <td>co-primary endpoints</td>
+  <td>所有主要终点都需显著</td>
+</tr>
+<tr>
+  <td>族错误率</td>
+  <td>family-wise error rate (FWER)</td>
+  <td>至少一个假阳性的概率</td>
+</tr>
+<tr>
+  <td>估计目标</td>
+  <td>estimand</td>
+  <td>明确定义的、要估计的临床问题</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把「序贯」等同于「自适应」。</strong> 序贯是「按时间顺序查看」，成组序贯是「少数几次预先规定的查看」，自适应是「根据期中数据改设计」。三者是包含/交叉关系，不是同义词。</li>
+<li><strong>把「应答自适应」当成「自适应设计」。</strong> 前者改变治疗分配比例（第 30 章），后者改变设计参数（第 22–29 章）；统计性质与监管要求不同。</li>
+<li><strong>把「未检出差异」当成「等效」。</strong> $p&gt;0.05$ 可能是效能不足；等效性需要预先规定的界与正面证明（第 7 章）。</li>
+<li><strong>把 non-binding 当成「没有无效边界」。</strong> 它仍然是一条建议边界，只是允许继续；继续会消耗 $\alpha$，上边界必须调整。</li>
+<li><strong>认为查看越多越好。</strong> 查看越多，最大样本量越大、H0 下期望样本量越大、运营负担越重；5–10 次通常已覆盖大部分收益。</li>
+<li><strong>在序贯试验结束后用 naive 固定样本 CI。</strong> 覆盖概率不足；应使用序贯调整后的估计与区间（第 9、10 章）。</li>
+<li><strong>把信息水平当成样本量。</strong> 生存试验的信息由事件数决定；二元试验的信息取决于 $p(1-p)$；纵向/多元试验的信息是矩阵。</li>
+<li><strong>认为「看了但没揭盲」一定不消耗 $\alpha$。</strong> 若看的是主要终点且可能据此停止，即使未揭盲也可能影响试验；是否消耗 $\alpha$ 取决于查看是否影响决策，以及方案如何规定。</li>
+<li><strong>把停止规则当成自动决策机。</strong> DSMB 还会考虑安全性、外部证据、成本与患者利益；统计边界只是输入之一。</li>
+<li><strong>认为 SPRT 截断是免费的。</strong> 截断会改变 I/II 类错误；必须重新设计边界，而不是事后裁剪。</li>
+<li><strong>把「自适应」当成「不用预先规定」。</strong> 监管要求预先规定调整规则、统计方法与估计目标；事后随意改设计无法控制 FWER。</li>
+<li><strong>忽略观测顺序。</strong> 自适应设计的结论可能依赖观测到达顺序（不变性悖论）；这是效率/灵活性之外的另一类代价。</li>
+</ul>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用自己的话定义期中分析、成组序贯设计与停止边界。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分完全序贯、成组序贯、自适应设计与应答自适应设计。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出期中分析的伦理、管理、经济三类理由，并各举一例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么反复使用 $\pm1.96$ 会推高 I 类错误，并说出 $K=5$ 时的数值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 SPRT 的继续域与边界 $A,B$，并解释 Wald 近似从哪来。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明 Wald–Wolfowitz 最优性，以及 SPRT 的开放式缺陷。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释截断为什么会改变 I/II 类错误，以及正确做法。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出三个历史时期的代表论文、核心问题与遗留问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 Pocock 与 OBF 边界形状的差异及其代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 binding 与 non-binding 无效边界的区别，以及上边界为什么要调整。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分双侧、单侧、内楔、等效性/非劣效性设计的目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出七类响应变量，以及每类信息主要来自哪里。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释「信息不等于样本量」，并给出生存试验的例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释右删失与延迟观测的区别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能识别一个试验中的多重性来源，并区分查看、终点、治疗组、亚组、中心。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释重复置信区间与随机截断各自回应什么问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释自适应设计的组合检验/条件错误函数思路。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明自适应设计的充分性/不变性代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 FDA 2019 与 ICH E20 对预先规划的要求。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能批评「随时看数据，显著就停」这句话。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能批评「没有显著差异就是等效」这句话。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么序贯试验后不能用 naive 固定样本 CI。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把 Pocock、OBF、错误消耗、RCI、随机截断、组合检验、富集、MAMS、无缝设计、数值计算匹配到章节。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用图 1.1 解释开放式 SPRT 的偏斜分布与截断的代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用「查看次数—最大样本量—期望样本量」的权衡解释 5–10 次查看的经验法则。</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>下一讲</strong>：<a href="02-two-sided-introduction.html">第 2 章　双侧检验：引言</a> —— 从正态、方差已知、等组、等距查看的理想情形出发，把 Pocock 与 O'Brien–Fleming 边界真正算出来，并回答「最大样本量要放多大」。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>规划与工作流</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-two-sided-introduction.html"><span>下一章</span>2 · 双侧检验入门</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Christopher Jennison、Bruce W. Turnbull，
+      <em>Group Sequential and Adaptive Methods for Clinical Trials</em>（2nd ed., Chapman &amp; Hall/CRC，2026）编写。
+      中文讲解、交互图与练习为教学增补。原书是两位作者围绕成组序贯与自适应设计写成的专著：
+      <strong>先建立 Z 统计量与信息水平的典型联合分布，再在这个地基上讨论边界、推断与期中改设计</strong>。
+      教程顺着这条线讲，并把作者立场、领域共识与教学补充分开标注。案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

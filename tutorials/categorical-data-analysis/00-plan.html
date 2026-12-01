@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习路线与统计师能力地图 · 分类数据分析精读</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/book.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/chart.js"></script>
+<script defer src="assets/categorical.js"></script>
+<script defer src="assets/chapter01.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">π</span>
+    <span class="brand-text">分类数据分析<small>An Introduction to Categorical Data Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">全书导读 · 第 00 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#这本书的定位">这本书的定位</a><a class="toc-l2" href="#最终要形成的六项能力">最终要形成的六项能力</a><a class="toc-l2" href="#原书顺序与全书能力地图">原书顺序与全书能力地图</a><a class="toc-l2" href="#三条学习路径">三条学习路径</a><a class="toc-l3" href="#a-完整统计师路线-推荐">A · 完整统计师路线：推荐</a><a class="toc-l3" href="#b-工作应用优先路线">B · 工作应用优先路线</a><a class="toc-l3" href="#c-方法学深入路线">C · 方法学深入路线</a><a class="toc-l2" href="#每章怎么使用">每章怎么使用</a><a class="toc-l2" href="#交互实验的读法">交互实验的读法</a><a class="toc-l2" href="#关于公式和代码">关于公式和代码</a><a class="toc-l2" href="#学习产出与进度">学习产出与进度</a><a class="toc-l2" href="#建议节奏与阶段验收">建议节奏与阶段验收</a><a class="toc-l2" href="#开始学习">开始学习</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content" id="main-content">
+    <div class="chapter-head">
+      <div class="eyebrow">全书导读</div>
+      <h1>学习路线与统计师能力地图</h1>
+      <p class="subtitle">沿原书顺序建立方法、条件、计算、诊断与解释的完整能力。</p>
+    </div>
+
+    <h2 id="这本书的定位">这本书的定位</h2>
+<p>本课依据 Alan Agresti 的 <strong>An Introduction to Categorical Data Analysis，第三版，Wiley，2019</strong>。它面向需要分析分类反应的应用统计师与研究者，以比例和列联表为起点，重点进入 logistic 回归，并统一到广义线性模型，再处理多分类、计数、相关反应与预测。</p>
+<p>不要把本书与作者另一本技术深度更高的 <strong>Categorical Data Analysis</strong> 混淆。“入门”描述原书的数学门槛，不表示只需记检验名称。本课以统计师能够独立分析、审阅与解释结果为目标：对必要公式补推导，对软件输出讲概率含义，对常见错误给反例。</p>
+<p>基础假设是你学过常用统计推断并接触过回归。无需先熟练掌握矩阵代数或高等微积分；需要的简短先修会在对应章节补充。较深入的推导采用可展开内容，便于按需要阅读。</p>
+<p><strong>作者观点。</strong> 前言将第 1–7 章定位为分类数据分析基础，把 logistic 模型作为重点。第 8–10 章由配对走向聚类相关数据，第 11 章补充分类、平滑和正则化，第 12 章提供历史视角。原书的星号节可在短课中略过；本课完整路线仍将覆盖这些内容。</p>
+<h2 id="最终要形成的六项能力">最终要形成的六项能力</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>能力</th>
+  <th>你应交付的具体产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>界定问题与模型</td>
+  <td>一段研究问题说明：反应尺度、分析单位、目标参数、依赖结构与分析人群</td>
+</tr>
+<tr>
+  <td>解释方法与条件</td>
+  <td>关键公式的符号、来源、条件和失效情景，而非只有一个软件函数</td>
+</tr>
+<tr>
+  <td>选择分析并复算</td>
+  <td>可读取的数据、R 脚本、手算核对点，明确主分析与敏感性分析</td>
+</tr>
+<tr>
+  <td>检查模型</td>
+  <td>诊断、拟合评价、稀疏与分离、过度离散、相关性或预测验证</td>
+</tr>
+<tr>
+  <td>沟通统计证据</td>
+  <td>含效应量、不确定性、概率对象、研究范围与限制的报告</td>
+</tr>
+<tr>
+  <td>审阅他人分析</td>
+  <td>能发现尺度错误、错用分母、独立性误判、因果越界与显著性驱动选法</td>
+</tr>
+</tbody>
+</table></div>
+<p>“会运行”只是其中一部分。最终应能说明：为什么这个模型描述当前问题，结果在什么条件下成立，哪类数据会让它失效，以及另一种合理方法为何可能给出不同结果。</p>
+<h2 id="原书顺序与全书能力地图">原书顺序与全书能力地图</h2>
+<p>下表为全书路线；各章以真实原书章号定位。页码均指印刷页，括号内为 PDF 物理页。章节标题包含章末练习所在页。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>原书章</th>
+  <th>主题与页码</th>
+  <th>统计师要解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>引言，1–24（16–39）</td>
+  <td>二项／多项、MLE、Wald／得分／LR、精确与 mid P、Beta 后验、R</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>列联表分析，25–64（40–79）</td>
+  <td>联合／条件／边际概率，风险差、相对风险、OR，独立性、有序关联、三维表</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>广义线性模型，65–88（80–103）</td>
+  <td>随机成分、线性预测子、连接函数，二元与计数、推断、诊断和拟合</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Logistic 回归，89–122（104–137）</td>
+  <td>系数与 OR、分类解释变量、多变量调整、边际效应、分类表和 ROC</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Logistic 模型建立与应用，123–158（138–173）</td>
+  <td>选择与诊断、无限估计、贝叶斯与惩罚／条件似然、替代连接、样本量</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>多分类 Logit，159–192（174–207）</td>
+  <td>基线类别、有序累积、比例优势假设、扩展连接和类别配对模型</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>对数线性模型，193–226（208–241）</td>
+  <td>列联表计数的联合建模、模型推断、logistic 联系、独立图、可折叠性与有序关联</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>配对数据，227–252（242–267）</td>
+  <td>相关比例、多类别边际比较、边际与个体模型、评价者一致性、偏好比较</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>边际模型，253–272（268–287）</td>
+  <td>群体平均目标、GEE、聚类多项反应、转移模型与缺失</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>随机效应与 GLMM，273–298（288–313）</td>
+  <td>个体条件目标、随机效应、多项扩展、多水平结构和潜在类别</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>分类与平滑，299–324（314–339）</td>
+  <td>判别、树、聚类、GAM、正则化与高维预测</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>历史巡览，325–330（340–345）</td>
+  <td>把检验、似然、模型与计算的发展联系起来，反思各方法的原始问题</td>
+</tr>
+<tr>
+  <td>附录</td>
+  <td>软件，331–348（346–363）</td>
+  <td>R 与 SAS／Stata／SPSS 的方法及输出对照，整合全书分析流程</td>
+</tr>
+</tbody>
+</table></div>
+<p>更细的原书节序在各章讲义中保留。讲解可为教学连贯性增加推导或例子，但不把前言、索引或 PDF 文件编号当成正文章。原文目录的 <code>chapter08.html</code> 才是第 1 章。</p>
+<h2 id="三条学习路径">三条学习路径</h2>
+<h3 id="a-完整统计师路线-推荐">A · 完整统计师路线：推荐</h3>
+<p>按 <strong>1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 软件附录</strong> 学习。每章都完成一个模型说明、一份复算和一段统计报告。</p>
+<p>这条路线覆盖原书所有正文章及软件附录。为达到你要求的全面掌握，不主动跳过星号内容；计算或理论较密的章可分多个学习单元，但仍保留一个完整章节页面。</p>
+<h3 id="b-工作应用优先路线">B · 工作应用优先路线</h3>
+<p>先学 <strong>1 → 2 → 3 → 4 → 5</strong>，建立二元反应主线，再按工作反应类型进入第 6 章（多分类）、第 7 章（计数表）或第 8–10 章（相关反应）。第 11 章解决分类与平滑问题，第 12 章和软件附录用于整合。</p>
+<p>这条路径能尽快服务一个具体项目，但尚未完成的分支仍属于全书学习范围，不应把短路径当作已覆盖全部内容。</p>
+<h3 id="c-方法学深入路线">C · 方法学深入路线</h3>
+<p>保持原书顺序，同时跨章回访同一条原理：</p>
+<ul>
+<li><strong>似然线：</strong> 第 1 章三种推断 → 第 3 章 GLM 推断 → 第 5 章无限估计与惩罚 → 第 7 章对数线性模型 → 第 10 章随机效应。</li>
+<li><strong>概率与目标线：</strong> 第 2 章条件／边际 → 第 4 章调整效应 → 第 7 章可折叠性 → 第 8–10 章群体平均与个体条件模型。</li>
+<li><strong>预测线：</strong> 第 4 章 ROC → 第 5 章模型选择和诊断 → 第 11 章分类、平滑与正则化。</li>
+<li><strong>贝叶斯线：</strong> 第 1 章共轭与先验 → 各章对应贝叶斯扩展 → 随机效应与层次结构。</li>
+</ul>
+<p>每次交叉阅读都回答一个具体问题，例如：“条件 OR 和边际 OR 为什么不同？”不要只给概念画连线而缺少可计算的例子。</p>
+<h2 id="每章怎么使用">每章怎么使用</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>部分</th>
+  <th>学习动作</th>
+  <th>验收方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>学习目标与先修</td>
+  <td>先判断能否解释前置概念</td>
+  <td>不懂的符号在开始计算前补清</td>
+</tr>
+<tr>
+  <td>按节讲解</td>
+  <td>跟随问题、概率机制、公式与反例</td>
+  <td>能用自己的话说明为什么</td>
+</tr>
+<tr>
+  <td>交互实验</td>
+  <td>先预测变化方向，再操作，再解释</td>
+  <td>用小数值手算复核图中一个点</td>
+</tr>
+<tr>
+  <td>完整案例</td>
+  <td>串起模型、结果与研究范围</td>
+  <td>写一段不依赖截图的统计报告</td>
+</tr>
+<tr>
+  <td>折叠答案练习</td>
+  <td>先独立作答，再看推理</td>
+  <td>不只核对末尾数字，还查条件和措辞</td>
+</tr>
+<tr>
+  <td>术语与易错点</td>
+  <td>中英文概念对应并识别误用</td>
+  <td>能解释一处错误为何会改变结论</td>
+</tr>
+<tr>
+  <td>复习清单</td>
+  <td>仅勾选能独立解释的能力</td>
+  <td>下次隔开正文再次说明</td>
+</tr>
+</tbody>
+</table></div>
+<p>练习不是进入下一章的审批。你可以直接继续下一章，也可以提交答案获得逐项反馈；反馈会分别看正确点、遗漏条件和表达改进。</p>
+<h2 id="交互实验的读法">交互实验的读法</h2>
+<p>交互图的价值是把一个难以想象的变化显现出来。例如，第 1 章比较 $\pi=.2,.5,.8$ 的二项形状，观察边界 Wald 区间，或固定真实参数检查覆盖率。</p>
+<p>建议遵循三步：</p>
+<ol>
+<li><strong>先预测。</strong> 固定哪些量，改变哪个量，你预计哪条曲线或读数变化？</li>
+<li><strong>再操作。</strong> 一次只动一个参数，用数值核实方向。</li>
+<li><strong>最后解释。</strong> 变化是来自数据、估计公式、概率约束、抽样分布还是先验？</li>
+</ol>
+<p>交互中的「真实参数」只用于教学构造，不表示真实研究里能知道真值。枚举二项样本空间与随机模拟也不同：前者没有 Monte Carlo 误差，后者还要考虑随机误差和随机种子。</p>
+<p>第 1 章包含七个实验：二项形状、多项概率约束、似然、区间比较、精确与 mid P 尾概率、覆盖率、Beta 后验更新。控件均可用键盘操作，读数随参数更新。</p>
+<h2 id="关于公式和代码">关于公式和代码</h2>
+<p>公式以 LaTeX 记法显示。保留原书已经使用的公式编号，便于对照；为理解而增加的推导标为教学补充，不把新增公式伪装成原书公式。符号若为避免歧义而改写，会先说明对应关系。</p>
+<p>正文区分三类内容：<strong>作者观点</strong>指原书的方法立场；<strong>教学补充</strong>指额外推导、边界与实践解释；<strong>教学构造／玩具数据</strong>指不应当作真实研究证据的例子。历史原书数据会保留历史语境。</p>
+<p>R 是主要复算工具。每章代码应交代模型和数据来源，并明确是否实际执行。本章 <a href="code/chapter-01.R">R 附件</a> 仅依赖自带函数；本章数值已实际运行。这里的计算可检验模型内结果，不能代替对实际数据质量、研究设计与因果识别的审查。</p>
+<p>不要只抄函数名。调用前说清参数与抽样模型，调用后读懂区间、检验、单双侧与默认校正。不同软件实现名称相近时，先检查其具体定义，尤其是离散双侧推断。</p>
+<h2 id="学习产出与进度">学习产出与进度</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>状态</th>
+  <th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>not_started</td>
+  <td>还没有对应章节学习资料</td>
+</tr>
+<tr>
+  <td>material_ready</td>
+  <td>资料已就绪，尚无你的学习完成证据</td>
+</tr>
+<tr>
+  <td>in_progress</td>
+  <td>你正在学习，有相应反馈或作答</td>
+</tr>
+<tr>
+  <td>review_needed</td>
+  <td>实际作答暴露了需要复习的条件或推理</td>
+</tr>
+<tr>
+  <td>mastered</td>
+  <td>你已提供足够的应用或作答证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>学习日期、作答、薄弱点与掌握证据仅依据你的实际反馈记录。页面浏览、展开答案或勾选清单都不会自动把本书标记为掌握。</p>
+<p><strong>个人学习档案建议。</strong> 每章保留自己的问题定义、手算一页、R 复算、一段报告和错误订正。全部学完后，用自己的项目或明确构造的综合数据做贯通分析，才能检验概念是否能迁移。</p>
+<h2 id="建议节奏与阶段验收">建议节奏与阶段验收</h2>
+<p>单章不必一次读完。第 1 章可以安排六个 40–60 分钟单元；时间取决于你已有的概率与推断基础。之后按实际难点调整，不把课时数当掌握证据。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>阶段</th>
+  <th>章节</th>
+  <th>阶段产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>概率与关联</td>
+  <td>1–2</td>
+  <td>单比例报告与列联表分析，能区分条件和边际描述</td>
+</tr>
+<tr>
+  <td>独立反应建模</td>
+  <td>3–7</td>
+  <td>二元、多分类与计数各一份带诊断的分析</td>
+</tr>
+<tr>
+  <td>相关反应</td>
+  <td>8–10</td>
+  <td>说明依赖结构，并比较群体平均与个体条件目标</td>
+</tr>
+<tr>
+  <td>拓展整合</td>
+  <td>11–12、附录</td>
+  <td>预测与解释任务的区别、软件复核与一份综合审阅</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>验收不是背目录。</strong> 给定一个新数据问题，你应能提出合理目标和候选模型，识别不适用的方法，运行分析并核查结果，最后明确哪些结论依赖哪些假设。</p>
+<h2 id="开始学习">开始学习</h2>
+<p>进入 <a href="01-introduction.html">第 1 章：引言、分类数据与比例推断</a>。第一个问题是：为什么同样是 9/10 成功，不同推断方法会给出不同区间与 P 值？</p>
+<p>返回 <a href="index.html">全书目录</a>，或对照 <a href="../../books-unavailable.html">原书目录</a> 与 <a href="../../books-unavailable.html">前言</a>。</p>
+
+
+    <nav class="pager">
+      <span class="pn disabled"></span>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="01-introduction.html"><span>下一章</span>01 · 引言：分类数据与比例推断</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Alan Agresti《An Introduction to Categorical Data Analysis》第三版 (Wiley, 2019) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图的数据来源见各图说明 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

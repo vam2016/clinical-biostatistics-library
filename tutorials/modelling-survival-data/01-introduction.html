@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章　生存分析导论 · 生存数据分析教程</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/survival.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S(t)</span>
+    <span class="brand-text">生存数据分析<small>Modelling Survival Data in Medical Research</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第一部分　基础 · 第 01 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#1-1-生存分析是什么">1.1 生存分析是什么</a><a class="toc-l3" href="#1-1-1-生存分析不只用于医学">1.1.1 生存分析不只用于医学</a><a class="toc-l2" href="#1-2-生存数据为什么特殊">1.2 生存数据为什么特殊</a><a class="toc-l3" href="#原因一-删失-censoring">原因一：删失（censoring）</a><a class="toc-l3" href="#原因二-分布偏态">原因二：分布偏态</a><a class="toc-l3" href="#原因三-时间不是等间隔的">原因三：时间不是等间隔的</a><a class="toc-l2" href="#1-2-1-删失的三种类型">1.2.1 删失的三种类型</a><a class="toc-l3" href="#右删失-right-censoring">右删失（right censoring）</a><a class="toc-l3" href="#左删失-left-censoring">左删失（left censoring）</a><a class="toc-l3" href="#区间删失-interval-censoring">区间删失（interval censoring）</a><a class="toc-l3" href="#三种删失的图示">三种删失的图示</a><a class="toc-l2" href="#1-2-2-独立删失">1.2.2 独立删失</a><a class="toc-l3" href="#什么时候成立">什么时候成立</a><a class="toc-l3" href="#为什么这个假设重要">为什么这个假设重要</a><a class="toc-l3" href="#一个容易忽略的细节">一个容易忽略的细节</a><a class="toc-l2" href="#1-2-3-研究时间与患者时间">1.2.3 研究时间与患者时间</a><a class="toc-l2" href="#1-3-四个贯穿全书的例子">1.3 四个贯穿全书的例子</a><a class="toc-l3" href="#例-1-1-iud-停用时间">例 1.1　IUD 停用时间</a><a class="toc-l3" href="#例-1-2-乳腺癌的-hpa-染色">例 1.2　乳腺癌的 HPA 染色</a><a class="toc-l3" href="#例-1-3-多发性骨髓瘤">例 1.3　多发性骨髓瘤</a><a class="toc-l3" href="#例-1-4-前列腺癌的两种治疗">例 1.4　前列腺癌的两种治疗</a><a class="toc-l2" href="#1-4-三个核心函数">1.4 三个核心函数</a><a class="toc-l3" href="#1-4-1-生存函数">1.4.1 生存函数</a><a class="toc-l3" href="#1-4-2-风险函数">1.4.2 风险函数</a><a class="toc-l3" href="#从定义推出-h-t-f-t-s-t">从定义推出 $h(t) = f(t)/S(t)$</a><a class="toc-l3" href="#1-4-3-累积风险函数">1.4.3 累积风险函数</a><a class="toc-l3" href="#三者的关系图">三者的关系图</a><a class="toc-l3" href="#1-4-4-三个函数知一知三">1.4.4 三个函数知一知三</a><a class="toc-l2" href="#1-5-计算机软件">1.5 计算机软件</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#术语表">术语表</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第一部分　基础</div>
+      <h1>第 1 章　生存分析导论</h1>
+      <p class="subtitle">删失、风险函数与生存数据的三张面孔</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>用一句话说清&quot;生存分析&quot;分析的是什么数据，以及它与普通回归分析的根本区别；</li>
+<li>区分右删失、左删失、区间删失，并判断一个具体研究里出现的是哪一种；</li>
+<li>解释&quot;独立删失&quot;的含义，并说出一个违反它的真实场景；</li>
+<li>区分研究时间（study time）与患者时间（patient time），说明为什么这个区分重要；</li>
+<li>在生存函数 $S(t)$、风险函数 $h(t)$、累积风险函数 $H(t)$ 之间自由换算；</li>
+<li>给定一个风险函数的形状，说出它对应的生存曲线长什么样，反之亦然。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>这一讲需要你熟悉：</p>
+<ul>
+<li><strong>概率密度函数与分布函数</strong>：知道 $f(t)$ 是密度、$F(t)=\int_0^t f(u)\,du$ 是分布函数；</li>
+<li><strong>条件概率</strong>：知道 $\mathrm{P}(A\mid B)=\mathrm{P}(AB)/\mathrm{P}(B)$；</li>
+<li><strong>积分与求导的基本操作</strong>：能看懂 $\int_0^t$ 和 $\mathrm{d}/\mathrm{d}t$ 的含义。</li>
+</ul>
+<p>如果条件概率的生疏，先复习这一条：$\mathrm{P}(A\mid B)$ 是&quot;在 $B$ 已经发生的条件下 $A$ 发生的概率&quot;。整章的风险函数都建立在这个概念上。</p>
+<hr />
+<h2 id="1-1-生存分析是什么">1.1 生存分析是什么</h2>
+<p>生存分析（survival analysis）分析的是一类特殊的数据：<strong>从一个明确定义的时间原点，到某个特定事件发生为止所经历的时间</strong>。</p>
+<p>这个定义里有三个要素，每一个都需要在研究设计阶段确定：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>含义</th>
+  <th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>时间原点</strong></td>
+  <td>随访从哪一刻开始</td>
+  <td>随机化日期、确诊日期、手术日期、开始用药日期</td>
+</tr>
+<tr>
+  <td><strong>事件（终点）</strong></td>
+  <td>什么算&quot;发生了&quot;</td>
+  <td>死亡、复发、疾病进展、停用避孕器</td>
+</tr>
+<tr>
+  <td><strong>时间尺度</strong></td>
+  <td>用什么单位计时</td>
+  <td>天、周、月、年</td>
+</tr>
+</tbody>
+</table></div>
+<p>三者合起来定义了你要分析的变量 $T$。<strong>换一个原点或换一个终点，就是另一个研究问题</strong>——这不是文字游戏，而是实践中最常见的分析错误来源。</p>
+<p>例如，在一项比较两种降压药对心血管事件影响的试验中：</p>
+<ul>
+<li>原点是随机化还是首次服药？两者通常相差几天，但若分析&quot;至首次服药的时间&quot;，原点就必须是随机化，否则会引入 immortal time bias；</li>
+<li>终点是心血管死亡、全因死亡、还是首次发生主要不良心血管事件（MACE）？三个问题的临床含义完全不同；</li>
+<li>时间单位用天还是月？对估计值没有影响，但对数值稳定性有轻微影响。</li>
+</ul>
+<blockquote>
+<p><strong>作者的观点</strong>：Collett 强调，生存分析的方法同样适用于非致死终点。当终点是疼痛缓解、症状复发这类事件时，数据常被称为<strong>事件发生时间数据</strong>（time-to-event data），而本书介绍的方法完全适用。</p>
+</blockquote>
+<h3 id="1-1-1-生存分析不只用于医学">1.1.1 生存分析不只用于医学</h3>
+<p>同一套数学工具在很多领域独立发展，各有各的名字：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>领域</th>
+  <th>名称</th>
+  <th>典型问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>生物医学</td>
+  <td>生存分析</td>
+  <td>患者确诊后存活多久</td>
+</tr>
+<tr>
+  <td>社会学</td>
+  <td>事件史分析（event history analysis）</td>
+  <td>失业持续多久</td>
+</tr>
+<tr>
+  <td>经济学</td>
+  <td>持续时间分析（duration analysis）</td>
+  <td>失业持续多久、贷款多久还清</td>
+</tr>
+<tr>
+  <td>工程</td>
+  <td>可靠性分析（reliability analysis）</td>
+  <td>零件多久失效</td>
+</tr>
+<tr>
+  <td>犯罪学</td>
+  <td>—</td>
+  <td>出狱后多久再犯</td>
+</tr>
+<tr>
+  <td>市场营销</td>
+  <td>—</td>
+  <td>客户多久流失</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书第 1.1 节逐一列举了这些应用。它们的共同结构是：<strong>有一个起始状态，有一个终止事件，观察可能被截断</strong>。只要结构相同，方法就相同。</p>
+<blockquote>
+<p><strong>教学补充</strong>：原书列举这些领域是为了说明方法的普适性。但对医学统计师而言，更实际的意义是：当你在文献中看到&quot;duration model&quot;&quot;hazard model&quot;&quot;failure-time model&quot;时，要知道它们说的是同一件事。</p>
+</blockquote>
+<hr />
+<h2 id="1-2-生存数据为什么特殊">1.2 生存数据为什么特殊</h2>
+<p>在进入公式之前，必须先理解：<strong>为什么不能直接用 $t$ 检验、线性回归或 logistic 回归分析生存时间？</strong></p>
+<p>原因有三个，按重要性排序：</p>
+<h3 id="原因一-删失-censoring">原因一：删失（censoring）</h3>
+<p>这是最根本的原因。你往往<strong>不知道</strong>某些个体的真实生存时间：</p>
+<ul>
+<li>研究结束时还活着的患者，你只知道&quot;至少活了这么久&quot;；</li>
+<li>失访的患者，你只知道&quot;最后一次联系时还活着&quot;；</li>
+<li>死于无关原因的患者，其&quot;至目标事件的时间&quot;也被截断了。</li>
+</ul>
+<p>如果直接丢掉这些个体，会系统性高估风险（因为删失者往往预后较好）；如果把删失时间当作事件时间，会系统性低估生存。<strong>删失信息必须被正确地纳入似然函数</strong>，这正是生存分析方法的全部技术核心。</p>
+<h3 id="原因二-分布偏态">原因二：分布偏态</h3>
+<p>即使没有删失，生存时间也通常<strong>右偏</strong>：多数人活一段时间，少数人活很久。直方图有一个长长的右尾。</p>
+<p>这意味着：</p>
+<ul>
+<li>均值不是好的概括量（会被长尾拉高，且对极端值敏感）；</li>
+<li>基于正态假设的检验不适用；</li>
+<li><strong>中位数和分位数</strong>是更合适的概括量。</li>
+</ul>
+<h3 id="原因三-时间不是等间隔的">原因三：时间不是等间隔的</h3>
+<p>患者在不同日历时间入组，随访长度不同。在比较两组时，若一组的随访时间普遍更长，直接比较&quot;观察到的事件数&quot;或&quot;平均生存时间&quot;会产生偏倚。生存分析的方法通过<strong>风险集</strong>（risk set）的构造自动处理这一点。</p>
+<blockquote>
+<p><strong>关键洞察</strong>：生存分析的所有方法，本质上都是在回答同一个问题——<strong>在时刻 $t$ 仍处于风险中的人里，事件发生的速率是多少？</strong> 这个&quot;条件&quot;结构自动处理了不同随访长度带来的问题。</p>
+</blockquote>
+<hr />
+<h2 id="1-2-1-删失的三种类型">1.2.1 删失的三种类型</h2>
+<h3 id="右删失-right-censoring">右删失（right censoring）</h3>
+<p>最常见。<strong>真实生存时间大于观察到的随访时间</strong>：</p>
+<div class="formula">$$
+T &gt; C
+$$</div>
+<p>其中 $C$ 是删失时间。你观察到的是 $\min(T, C)$ 和一个指示变量 $\delta$（事件发生为 1，删失为 0）。</p>
+<p>产生右删失的典型情形：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>情形</th>
+  <th>说明</th>
+  <th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>行政性删失</strong>（administrative censoring）</td>
+  <td>研究在预定日期结束，仍存活者被删失</td>
+  <td>通常独立，因为结束日期在分析前已定</td>
+</tr>
+<tr>
+  <td><strong>失访</strong>（loss to follow-up）</td>
+  <td>患者迁居、拒绝随访</td>
+  <td>可能依赖，需检查</td>
+</tr>
+<tr>
+  <td><strong>竞争事件</strong></td>
+  <td>死于无关原因</td>
+  <td>视研究问题而定（见第 12 章）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>行政性删失是&quot;好&quot;的删失</strong>：删失机制在查看数据之前就已确定，与患者的预后无关。失访则可能是&quot;坏&quot;的：如果病情恶化的人更容易失访，删失就与生存相关。</p>
+<blockquote>
+<p><strong>原书的例子</strong>：在 IUD 研究中，研究方案要求记录每位女性自入组起两年的出血情况。但实际上无法在整整两年时逐一检查，所以有三个大于 104 周、且为右删失的停用时间。这是典型的行政性删失。</p>
+</blockquote>
+<h3 id="左删失-left-censoring">左删失（left censoring）</h3>
+<p><strong>真实生存时间小于观察到的值</strong>：</p>
+<div class="formula">$$
+T &lt; C
+$$</div>
+<p>你只知道事件在某个检查点之前已经发生，但不知道确切时间。</p>
+<p>原书的例子：一项研究关注肿瘤切除后的复发时间。术后 3 个月检查时，部分患者已被发现复发。对这些患者，真实复发时间小于 3 个月，但具体是哪一天不知道——只知道&quot;在 3 个月之内&quot;。</p>
+<p>左删失在医学研究中比右删失少见得多，本书的重点是右删失。</p>
+<h3 id="区间删失-interval-censoring">区间删失（interval censoring）</h3>
+<p><strong>你知道事件发生在某个区间内，但不知道确切时间</strong>：</p>
+<div class="formula">$$
+L &lt; T \le R
+$$</div>
+<p>还是肿瘤复发的例子：术后 3 个月检查时无病，术后 6 个月检查时发现复发。那么真实复发时间在 3 到 6 个月之间。</p>
+<p>区间删失在以下场景中很常见：</p>
+<ul>
+<li>定期随访的慢性病（糖尿病视网膜病变、HIV 的 CD4 下降）；</li>
+<li>需要实验室检查才能确认的事件（病毒学失败）；</li>
+<li>器械的定期检修。</li>
+</ul>
+<p><strong>左删失可以看作区间删失的特例</strong>：区间是 $(0, C]$。<strong>右删失也是特例</strong>：区间是 $(C, \infty)$。</p>
+<p>第 9 章专门处理区间删失数据。</p>
+<h3 id="三种删失的图示">三种删失的图示</h3>
+<p>下面的交互图把三种删失放在同一条时间轴上。横轴是真实时间，每个点代表一个个体。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1.1　三种删失类型</p>
+    <p class="viz-sub">点击按钮切换三种情形。实线是已知的随访区间，虚线表示真实时间未知，橙色标记是删失点或区间边界。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl" style="flex-direction:row;gap:8px">
+        <button class="btn primary" data-mode="right">右删失</button>
+        <button class="btn" data-mode="left">左删失</button>
+        <button class="btn" data-mode="interval">区间删失</button>
+      </div>
+    </div>
+    <div id="censor-viz"></div>
+    <div class="viz-readout" id="censor-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("censor-viz");
+    var readout = document.getElementById("censor-readout");
+    if (!host) return;
+    var mode = "right";
+
+    var cases = {
+      right: {
+        title: "右删失：只知道至少活了这么久",
+        obs: [ {id:"A", t:4.2, c:null}, {id:"B", t:6.8, c:null}, {id:"C", t:3.1, c:3.1}, {id:"D", t:7.5, c:null}, {id:"E", t:2.4, c:2.4} ],
+        note: "C 和 E 在随访结束时仍存活（或失访）。真实时间 T 未知，但已知 T > C。"
+      },
+      left: {
+        title: "左删失：只知道在检查点之前已经发生",
+        obs: [ {id:"A", t:4.2, c:null}, {id:"B", t:6.8, c:null}, {id:"C", t:1.1, c:1.1}, {id:"D", t:7.5, c:null}, {id:"E", t:0.6, c:0.6} ],
+        note: "C 和 E 在第一次检查（t=1.1）时已发现事件。真实时间 T 未知，但已知 T < 1.1。"
+      },
+      interval: {
+        title: "区间删失：只知道发生在两次检查之间",
+        obs: [ {id:"A", t:4.2, c:null}, {id:"B", t:6.8, c:null}, {id:"C", t:2.6, c:[2.0,3.2]}, {id:"D", t:7.5, c:null}, {id:"E", t:1.5, c:[1.0,2.0]} ],
+        note: "C 和 E 在 t=1.0/2.0 时无病，在下一次检查时发现事件。真实时间在区间内。"
+      }
+    };
+
+    function svgEl(tag, attrs) {
+      var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+
+    function draw() {
+      var d = cases[mode];
+      var W = 800, H = 340, m = { l: 62, r: 34, t: 46, b: 62 };
+      host.innerHTML = "";
+      var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H });
+      svg.style.width = "100%";
+      host.appendChild(svg);
+      var x = function (v) { return m.l + (v / 9) * (W - m.l - m.r); };
+      var rowY = function (i) { return m.t + 26 + i * 42; };
+
+      // 标题
+      var t2 = svgEl("text", { x: m.l, y: 22, fill: "var(--ink)", "font-size": "13.5", "font-weight": "650" });
+      t2.textContent = d.title;
+      svg.appendChild(t2);
+
+      // 网格 + 刻度
+      for (var g = 0; g <= 9; g++) {
+        svg.appendChild(svgEl("line", {
+          x1: x(g), x2: x(g), y1: m.t, y2: H - m.b,
+          stroke: "var(--line)", "stroke-width": 1,
+        }));
+        var tx = svgEl("text", { x: x(g), y: H - m.b + 19, "text-anchor": "middle", fill: "var(--ink-3)", "font-size": "11" });
+        tx.textContent = g;
+        svg.appendChild(tx);
+      }
+      var xl = svgEl("text", { x: (m.l + W - m.r) / 2, y: H - 12, "text-anchor": "middle", class: "axis-title" });
+      xl.textContent = "时间（任意单位）";
+      svg.appendChild(xl);
+
+      d.obs.forEach(function (o, i) {
+        var y = rowY(i);
+        var lab = svgEl("text", {
+          x: m.l - 16, y: y + 4, "text-anchor": "end",
+          fill: "var(--ink-2)", "font-size": "12", "font-weight": "600",
+        });
+        lab.textContent = o.id;
+        svg.appendChild(lab);
+
+        // 已知信息段
+        var line = svgEl("line", {
+          x1: x(0), x2: x(o.t), y1: y, y2: y,
+          stroke: "var(--series-1)", "stroke-width": 2.4,
+          "stroke-dasharray": o.c !== null ? "6 4" : "none",
+        });
+        svg.appendChild(line);
+
+        var dot = svgEl("circle", {
+          cx: x(o.t), cy: y, r: 5,
+          fill: o.c === null ? "var(--series-1)" : "var(--surface-1)",
+          stroke: "var(--series-1)", "stroke-width": 2,
+        });
+        svg.appendChild(dot);
+
+        if (o.c !== null) {
+          if (Array.isArray(o.c)) {
+            var cxp = x(o.c[0]), cxp2 = x(o.c[1]);
+            svg.appendChild(svgEl("rect", {
+              x: cxp, y: y - 11, width: Math.max(3, cxp2 - cxp), height: 22,
+              fill: "var(--series-4)", opacity: .22, rx: 2,
+            }));
+            [cxp, cxp2].forEach(function (px) {
+              svg.appendChild(svgEl("line", {
+                x1: px, x2: px, y1: y - 11, y2: y + 11,
+                stroke: "var(--series-4)", "stroke-width": 2.4,
+              }));
+            });
+            var q = svgEl("text", {
+              x: (cxp + cxp2) / 2, y: y - 16, "text-anchor": "middle",
+              fill: "var(--series-4)", "font-size": "11",
+            });
+            q.textContent = "真实 T 在此区间";
+            svg.appendChild(q);
+          } else {
+            var cxp3 = x(o.c);
+            svg.appendChild(svgEl("line", {
+              x1: cxp3, x2: cxp3, y1: y - 10, y2: y + 10,
+              stroke: "var(--series-4)", "stroke-width": 2.6,
+            }));
+            var q2 = svgEl("text", {
+              x: cxp3, y: y - 16, "text-anchor": "middle",
+              fill: "var(--series-4)", "font-size": "11",
+            });
+            q2.textContent = mode === "right" ? "真实 T > 此点" : "真实 T < 此点";
+            svg.appendChild(q2);
+          }
+        }
+      });
+
+      // 图例
+      var ly = H - 40;
+      var legend = [
+        { c: "var(--series-1)", label: "已知的随访区间", dash: null },
+        { c: "var(--series-4)", label: mode === "interval" ? "区间删失的界限" : "删失点", dash: null },
+      ];
+      legend.forEach(function (item, i) {
+        var lx = m.l + i * 200;
+        svg.appendChild(svgEl("line", {
+          x1: lx, x2: lx + 20, y1: ly, y2: ly, stroke: item.c, "stroke-width": 2.4,
+        }));
+        var lt = svgEl("text", { x: lx + 27, y: ly + 4, fill: "var(--ink-3)", "font-size": "11" });
+        lt.textContent = item.label;
+        svg.appendChild(lt);
+      });
+
+      readout.innerHTML = '<span><span class="k">读法</span>' + d.note + '</span>';
+    }
+
+    document.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mode = b.getAttribute("data-mode");
+        document.querySelectorAll("[data-mode]").forEach(function (x) { x.classList.remove("primary"); });
+        b.classList.add("primary");
+        draw();
+      });
+    });
+    draw();
+    host.closest("[data-viz]").__redraw = draw;
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>易错点</strong>：右删失的时间 $C$ 是一个<strong>下界</strong>（真实时间至少是 $C$），左删失的时间是一个<strong>上界</strong>（真实时间至多是 $C$），区间删失给出的是<strong>上下界</strong>。在写似然函数时，右删失贡献 $S(C)$，左删失贡献 $F(C)$，区间删失贡献 $S(L)-S(R)$。这个区别在第 9 章会详细展开。</p>
+</blockquote>
+<hr />
+<h2 id="1-2-2-独立删失">1.2.2 独立删失</h2>
+<p>所有标准的生存分析方法都依赖一个关键假设：<strong>独立删失</strong>（independent censoring），也叫<strong>非信息性删失</strong>（non-informative censoring）。</p>
+<p>严格地说，假设是：</p>
+<blockquote>
+<p>个体的真实生存时间 $T$ 与其删失时间 $C$ 相互独立。</p>
+</blockquote>
+<p>用条件的形式表达：在给定所有相关预后变量的条件下，</p>
+<div class="formula">$$
+\mathrm{P}(T \mid C, \mathbf{x}) = \mathrm{P}(T \mid \mathbf{x})
+$$</div>
+<p>也就是说，<strong>知道一个人什么时候被删失，不改变你对他生存时间的判断</strong>（在已知协变量的前提下）。</p>
+<h3 id="什么时候成立">什么时候成立</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>场景</th>
+  <th>是否独立</th>
+  <th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>行政性删失（预定日期结束研究）</td>
+  <td>通常成立</td>
+  <td>结束日期在查看数据前已定，与患者预后无关</td>
+</tr>
+<tr>
+  <td>随机失访（迁居等）</td>
+  <td>通常成立</td>
+  <td>删失机制与生存无系统关联</td>
+</tr>
+<tr>
+  <td>因病情恶化退出治疗</td>
+  <td><strong>不成立</strong></td>
+  <td>病情恶化预示更短的生存，退出与 $T$ 相关</td>
+</tr>
+<tr>
+  <td>竞争事件（死于其他原因）</td>
+  <td>取决于问题</td>
+  <td>对&quot;至某原因死亡&quot;是信息性的；对&quot;全因死亡&quot;则不是删失</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="为什么这个假设重要">为什么这个假设重要</h3>
+<p>考虑一个极端例子：假设所有预后差的患者都在第 1 天退出研究。那么剩下的都是预后好的患者，KM 曲线会显示极好的生存——但这个结论是错的，因为它只反映了幸存者。</p>
+<p><strong>独立删失保证：在时刻 $t$ 被删失的人，可以代表同一时刻仍在风险集中的其他人。</strong> 这样，风险集才能无偏地代表&quot;如果没有人删失，本该观察到的人群&quot;。</p>
+<blockquote>
+<p><strong>作者的观点</strong>：Collett 指出，当分析时点是在查看数据之前就预先确定的，仍存活者的预后可以认为与删失无关。但如果是因身体状况恶化而撤除治疗，就不能作这一假设。这类删失称为<strong>依赖删失</strong>（dependent censoring）或<strong>信息性删失</strong>（informative censoring），第 14 章专门讨论。</p>
+</blockquote>
+<h3 id="一个容易忽略的细节">一个容易忽略的细节</h3>
+<p>独立删失是<strong>条件</strong>于协变量的。也就是说，即使删失在边际上依赖于预后（例如病情重的人更容易失访），只要在模型中<strong>纳入了这些预后变量</strong>，删失仍可能是独立的。</p>
+<p>这解释了一个实践中的现象：加入重要的预后协变量后，原本&quot;可疑&quot;的删失可能变得可接受。但反过来，如果模型遗漏了关键的预后变量，独立删失假设就可能被违反。</p>
+<hr />
+<h2 id="1-2-3-研究时间与患者时间">1.2.3 研究时间与患者时间</h2>
+<p>这是原书中一个看似简单、但极易混淆的区分。</p>
+<ul>
+<li><strong>研究时间</strong>（study time）：以<strong>日历时间</strong>计，从研究开始算起。所有患者共用同一条时间轴。</li>
+<li><strong>患者时间</strong>（patient time）：以<strong>患者自己的时间原点</strong>计，从入组算起。每个患者有自己的一条时间轴。</li>
+</ul>
+<p>下图重现了原书图 1.1 和图 1.2 的 8 名患者。点击按钮在两种视角之间切换。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1.2　研究时间与患者时间</p>
+    <p class="viz-sub">依据原书图 1.1、1.2 重绘。D = 死亡，L = 失访，A = 研究结束时仍存活。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl" style="flex-direction:row;gap:8px">
+        <button class="btn primary" data-view="study">研究时间（日历）</button>
+        <button class="btn" data-view="patient">患者时间（各自原点）</button>
+      </div>
+    </div>
+    <div id="timeline-viz"></div>
+    <div class="viz-readout" id="timeline-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("timeline-viz");
+    var readout = document.getElementById("timeline-readout");
+    if (!host) return;
+    // entry, exit, status, 相对研究总时长
+    var pts = [
+      { id: 1, entry: 0.02, exit: 0.63, st: "D" },
+      { id: 2, entry: 0.06, exit: 0.79, st: "L" },
+      { id: 3, entry: 0.13, exit: 1.00, st: "A" },
+      { id: 4, entry: 0.00, exit: 0.94, st: "D" },
+      { id: 5, entry: 0.33, exit: 0.39, st: "D" },
+      { id: 6, entry: 0.29, exit: 1.00, st: "A" },
+      { id: 7, entry: 0.28, exit: 0.36, st: "L" },
+      { id: 8, entry: 0.46, exit: 0.73, st: "D" }
+    ];
+    var view = "study";
+
+    function draw() {
+      var W = 800, H = 360, m = { l: 62, r: 40, t: 34, b: 48 };
+      host.innerHTML = "";
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.style.width = "100%";
+      host.appendChild(svg);
+
+      var total = view === "study" ? 1.0 : 0.8;
+      var x = function (v) { return m.l + (v / total) * (W - m.l - m.r); };
+      var rowY = function (i) { return m.t + 26 + i * 34; };
+
+      // baseline
+      var bl = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      bl.setAttribute("x1", m.l); bl.setAttribute("x2", W - m.r);
+      bl.setAttribute("y1", H - m.b); bl.setAttribute("y2", H - m.b);
+      bl.setAttribute("stroke", "var(--line-strong)"); svg.appendChild(bl);
+
+      // end of recruitment line (study view)
+      if (view === "study") {
+        var eor = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        eor.setAttribute("x1", x(0.48)); eor.setAttribute("x2", x(0.48));
+        eor.setAttribute("y1", m.t); eor.setAttribute("y2", H - m.b);
+        eor.setAttribute("stroke", "var(--line-strong)"); eor.setAttribute("stroke-dasharray", "4 4");
+        svg.appendChild(eor);
+        var et = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        et.setAttribute("x", x(0.48) + 6); et.setAttribute("y", m.t + 10);
+        et.setAttribute("fill", "var(--ink-3)"); et.setAttribute("font-size", "11");
+        et.textContent = "招募结束"; svg.appendChild(et);
+        var eos = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        eos.setAttribute("x", W - m.r); eos.setAttribute("y", m.t + 10);
+        eos.setAttribute("text-anchor", "end");
+        eos.setAttribute("fill", "var(--ink-3)"); eos.setAttribute("font-size", "11");
+        eos.textContent = "研究结束"; svg.appendChild(eos);
+      }
+
+      var xl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      xl.setAttribute("x", (m.l + W - m.r) / 2); xl.setAttribute("y", H - 10);
+      xl.setAttribute("text-anchor", "middle"); xl.setAttribute("class", "axis-title");
+      xl.textContent = view === "study" ? "研究时间（日历）" : "患者时间（自入组起）";
+      svg.appendChild(xl);
+
+      pts.forEach(function (p, i) {
+        var y = rowY(i);
+        var start = view === "study" ? p.entry : 0;
+        var end = view === "study" ? p.exit : (p.exit - p.entry) / 0.48 * 0.48;
+        if (view === "patient") end = (p.exit - p.entry);
+
+        var lab = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lab.setAttribute("x", m.l - 16); lab.setAttribute("y", y + 4);
+        lab.setAttribute("text-anchor", "end"); lab.setAttribute("fill", "var(--ink-2)");
+        lab.setAttribute("font-size", "12"); lab.textContent = p.id;
+        svg.appendChild(lab);
+
+        var ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        ln.setAttribute("x1", x(start)); ln.setAttribute("x2", x(end));
+        ln.setAttribute("y1", y); ln.setAttribute("y2", y);
+        ln.setAttribute("stroke", "var(--series-1)"); ln.setAttribute("stroke-width", 2);
+        svg.appendChild(ln);
+
+        var st = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        st.setAttribute("cx", x(start)); st.setAttribute("cy", y); st.setAttribute("r", 4);
+        st.setAttribute("fill", "var(--series-1)"); svg.appendChild(st);
+
+        var en = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        en.setAttribute("x", x(end) - 4); en.setAttribute("y", y - 4);
+        en.setAttribute("width", 8); en.setAttribute("height", 8);
+        en.setAttribute("fill", p.st === "D" ? "var(--series-2)" : p.st === "L" ? "var(--series-4)" : "var(--series-3)");
+        svg.appendChild(en);
+
+        var tg = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        tg.setAttribute("x", x(end) + 10); tg.setAttribute("y", y + 4);
+        tg.setAttribute("fill", "var(--ink-3)"); tg.setAttribute("font-size", "11");
+        tg.textContent = p.st; svg.appendChild(tg);
+      });
+
+      readout.innerHTML = view === "study"
+        ? '<span><span class="k">研究时间</span>所有患者共用日历轴。入组有先后，随访长度不同——这就是为什么不能直接比较"观察到的生存时间"。</span>'
+        : '<span><span class="k">患者时间</span>把每个人的入组时刻平移到 0。患者 5 和 7 的生存时间很短，患者 3 和 6 在研究结束时仍未发生事件（删失）。</span>';
+    }
+
+    document.querySelectorAll("[data-view]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        view = b.getAttribute("data-view");
+        document.querySelectorAll("[data-view]").forEach(function (x) { x.classList.remove("primary"); });
+        b.classList.add("primary");
+        draw();
+      });
+    });
+    draw();
+    host.closest("[data-viz]").__redraw = draw;
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>为什么这个区分重要？</strong></p>
+<ol>
+<li><strong>生存时间必须用患者时间</strong>。用日历时间会把&quot;入组晚&quot;误当成&quot;生存短&quot;。</li>
+<li><strong>行政性删失发生在研究时间上</strong>，但转化为患者时间后，每个人的删失时间不同（等于研究结束日期减去入组日期）。</li>
+<li><strong>时间依赖的协变量</strong>（第 8 章）必须在研究时间上定义，再映射回患者时间。</li>
+<li><strong>竞争风险中的日历时间趋势</strong>（第 12 章）需要研究时间视角。</li>
+</ol>
+<blockquote>
+<p><strong>作者的观点</strong>：原书强调，实际记录的数据是每个个体的入组日期和死亡/最后已知存活日期，生存时间由两者相减得到。大多数统计软件都能完成这个换算。</p>
+</blockquote>
+<hr />
+<h2 id="1-3-四个贯穿全书的例子">1.3 四个贯穿全书的例子</h2>
+<p>原书用四个数据集贯穿全书。它们的规模都不大（18 到 48 例），这样既便于手工核对计算，也便于把软件输出与书中的表格对照。<strong>这四个数据集在本教程中全部可用，交互图直接使用真实数据。</strong></p>
+<h3 id="例-1-1-iud-停用时间">例 1.1　IUD 停用时间</h3>
+<p><strong>研究问题</strong>：女性从开始使用宫内节育器（Multiload 250）到因月经出血问题停用，需要多久？</p>
+<ul>
+<li><strong>时间原点</strong>：开始使用 IUD 的第一天</li>
+<li><strong>终点</strong>：因出血问题停用</li>
+<li><strong>样本</strong>：18 名女性，18–35 岁，均有两次既往妊娠史</li>
+<li><strong>数据</strong>：表 1.1，单位为周，带星号者为删失</li>
+</ul>
+<pre><code>10  13* 18* 19  23* 30  36  38* 54*
+56* 59  75  93  97  104* 107 107* 107*
+</code></pre>
+<p><strong>为什么有删失</strong>：有些女性停用是因为想怀孕或不再需要避孕，有些失访。研究方案要求记录两年（104 周）的出血情况，但无法在整整两年时逐一检查，所以有三个大于 104 周且右删失的时间。</p>
+<p><strong>分析目标</strong>：估计停用时间的分布，特别是中位停用时间，以及&quot;使用 $t$ 周后仍在使用的概率&quot;。</p>
+<h3 id="例-1-2-乳腺癌的-hpa-染色">例 1.2　乳腺癌的 HPA 染色</h3>
+<p><strong>研究问题</strong>：HPA 染色阳性（提示肿瘤有转移潜能）是否预示更差的生存？</p>
+<ul>
+<li><strong>时间原点</strong>：手术日期</li>
+<li><strong>终点</strong>：死于乳腺癌</li>
+<li><strong>样本</strong>：45 名女性（13 例阴性，32 例阳性），1969–1971 年间接受乳房切除术，II–IV 级肿瘤</li>
+<li><strong>数据</strong>：表 1.2，单位为月</li>
+</ul>
+<p><strong>删失的处理</strong>：1987 年 7 月研究结束时仍存活者、生存状态不详者、以及死于其他原因者，均视为右删失。</p>
+<p><strong>分析目标</strong>：比较两组生存经历是否有差异。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这个数据集是本书中唯一一个两组样本量明显不平衡的例子（13 vs 32）。这在实际研究中很常见，也让 log-rank 检验的方差计算更有教学价值。</p>
+</blockquote>
+<h3 id="例-1-3-多发性骨髓瘤">例 1.3　多发性骨髓瘤</h3>
+<p><strong>研究问题</strong>：哪些危险因素影响骨髓瘤患者的生存？</p>
+<ul>
+<li><strong>时间原点</strong>：确诊日期</li>
+<li><strong>终点</strong>：死于多发性骨髓瘤</li>
+<li><strong>样本</strong>：48 名患者，50–80 岁</li>
+<li><strong>协变量</strong>：年龄、性别、血尿素氮（Bun）、血钙（Ca）、血红蛋白（Hb）、浆细胞百分比（Pcells）、Bence-Jones 蛋白（Protein）</li>
+<li><strong>数据</strong>：表 1.3，单位为月，status = 1 表示死亡，0 表示删失</li>
+</ul>
+<p><strong>分析目标</strong>：考察 Bun、Ca、Hb、Pcells、Protein 对生存的影响，以及这些影响是否随年龄或性别改变。</p>
+<blockquote>
+<p><strong>教学补充</strong>：这是全书使用最频繁的数据集，第 2、3、4、5、7、16 章都会用到。它的 48 例、36 个事件规模适中，Cox 模型能稳定收敛，是学习模型选择的理想数据。</p>
+</blockquote>
+<h3 id="例-1-4-前列腺癌的两种治疗">例 1.4　前列腺癌的两种治疗</h3>
+<p><strong>研究问题</strong>：DES（己烯雌酚）与安慰剂相比，是否延长前列腺癌患者的生存？</p>
+<ul>
+<li><strong>时间原点</strong>：随机化日期</li>
+<li><strong>终点</strong>：死于前列腺癌</li>
+<li><strong>设计</strong>：双盲随机对照试验（VACURG, 1967）</li>
+<li><strong>样本</strong>：38 名 III 期患者，无心血管疾病史，ECG 正常</li>
+<li><strong>协变量</strong>：年龄、血清血红蛋白、肿瘤大小、Gleason 指数</li>
+<li><strong>数据</strong>：表 1.4，单位为月</li>
+</ul>
+<p><strong>分析目标</strong>：确定 DES 组是否比安慰剂组生存更久。</p>
+<blockquote>
+<p><strong>重要提醒</strong>：原书特别指出，即使来自随机化试验，也不应假定两组的预后因素分布相同。如果安慰剂组的肿瘤平均更大，而不校正肿瘤大小，治疗效应会被高估。这是第 3 章要处理的问题。</p>
+</blockquote>
+<hr />
+<h2 id="1-4-三个核心函数">1.4 三个核心函数</h2>
+<p>生存分析的所有内容都围绕三个函数展开。<strong>彻底理解它们之间的关系，是学好后面所有章节的前提。</strong></p>
+<h3 id="1-4-1-生存函数">1.4.1 生存函数</h3>
+<p>设 $T$ 是非负随机变量，表示生存时间。其分布函数为</p>
+<div class="formula">$$
+F(t) = \mathrm{P}(T &lt; t) = \int_0^t f(u)\,\mathrm{d}u \tag{1.1}
+$$</div>
+<p>$F(t)$ 也叫<strong>累积发病率函数</strong>（cumulative incidence function），因为它给出&quot;在 $t$ 之前发生死亡&quot;的累积概率。</p>
+<p><strong>生存函数</strong>定义为生存时间大于或等于 $t$ 的概率：</p>
+<div class="formula">$$
+S(t) = \mathrm{P}(T \geqslant t) = 1 - F(t) \tag{1.2}
+$$</div>
+<p>性质：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>性质</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$S(0) = 1$</td>
+  <td>时间原点时所有人都活着</td>
+</tr>
+<tr>
+  <td>$S(\infty) = 0$</td>
+  <td>最终所有人都经历事件</td>
+</tr>
+<tr>
+  <td>单调不增</td>
+  <td>生存概率只能下降</td>
+</tr>
+<tr>
+  <td>右连续阶梯（经验版本）</td>
+  <td>在观测到的死亡时间处下降</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>注意</strong>：原书用 $T \geqslant t$（大于等于），有些教材用 $T &gt; t$。对连续分布两者相同；对离散的观测时间，这个细节会影响 $S(t)$ 在跳跃点的取值。本书采用 $T \geqslant t$，即 $S(t)$ 在死亡时间处<strong>包含</strong>该时刻的死亡，因此 $S(t)$ 在跳跃点取跳跃后的值。</p>
+</blockquote>
+<h3 id="1-4-2-风险函数">1.4.2 风险函数</h3>
+<p>风险函数（hazard function）是生存分析中<strong>最核心</strong>的概念。它回答的问题是：</p>
+<blockquote>
+<p><strong>已经活到时刻 $t$ 的人，在 $t$ 这一瞬间发生事件的速率是多少？</strong></p>
+</blockquote>
+<p>正式定义：</p>
+<div class="formula">$$
+h(t) = \lim_{\delta t \to 0}\left\{\frac{\mathrm{P}(t \leqslant T &lt; t+\delta t \mid T \geqslant t)}{\delta t}\right\} \tag{1.3}
+$$</div>
+<p>拆解这个定义：</p>
+<ol>
+<li>分子 $\mathrm{P}(t \leqslant T &lt; t+\delta t \mid T \geqslant t)$ 是<strong>条件概率</strong>：在活到 $t$ 的条件下，在接下来 $\delta t$ 时间内死亡的概率；</li>
+<li>除以 $\delta t$ 把它变成<strong>单位时间的速率</strong>；</li>
+<li>取极限得到<strong>瞬时速率</strong>。</li>
+</ol>
+<p>$h(t)$ 的别名很多：风险率、瞬时死亡率、强度率（intensity rate）、死亡力（force of mortality）。在英文文献中，hazard rate、hazard function、instantaneous death rate 是同义词。</p>
+<p><strong>直观理解</strong>：如果时间以天计，$h(t)$ 近似等于&quot;在第 $t$ 天开始时仍存活的人，在这一天内死亡的概率&quot;。更准确地说，$h(t)\,\delta t$ 是&quot;活到 $t$ 的人在 $(t, t+\delta t)$ 内死亡的概率&quot;（当 $\delta t$ 很小时）。</p>
+<p><strong>风险函数不是概率</strong>：它可以大于 1（如果时间单位很小）。例如，若以年为单位 $h(t)=0.5$，换成年为单位的概率约 0.39；但若以月为单位，$h(t)$ 约为 0.0417，概率约 0.0408。<strong>风险函数的数值依赖于时间单位</strong>，这是初学者常犯的错误。</p>
+<h3 id="从定义推出-h-t-f-t-s-t">从定义推出 $h(t) = f(t)/S(t)$</h3>
+<p>利用条件概率公式 $\mathrm{P}(A\mid B) = \mathrm{P}(AB)/\mathrm{P}(B)$：</p>
+<div class="formula">$$
+\mathrm{P}(t \leqslant T &lt; t+\delta t \mid T \geqslant t) = \frac{\mathrm{P}(t \leqslant T &lt; t+\delta t)}{\mathrm{P}(T \geqslant t)} = \frac{F(t+\delta t)-F(t)}{S(t)}
+$$</div>
+<p>于是</p>
+<div class="formula">$$
+h(t) = \lim_{\delta t \to 0}\left\{\frac{F(t+\delta t)-F(t)}{\delta t}\right\}\frac{1}{S(t)} = \frac{f(t)}{S(t)} \tag{1.4}
+$$</div>
+<p>这个式子说明：<strong>风险 = 密度 / 生存概率</strong>。分母 $S(t)$ 起&quot;放大&quot;作用——当存活人数减少时，同样的死亡密度对应更高的个体风险。</p>
+<h3 id="1-4-3-累积风险函数">1.4.3 累积风险函数</h3>
+<p>由 (1.4) 可得</p>
+<div class="formula">$$
+h(t) = -\frac{\mathrm{d}}{\mathrm{d}t}\{\log S(t)\} \tag{1.5}
+$$</div>
+<p>两边从 0 到 $t$ 积分：</p>
+<div class="formula">$$
+S(t) = \exp\{-H(t)\} \tag{1.6}
+$$</div>
+<p>其中</p>
+<div class="formula">$$
+H(t) = \int_0^t h(u)\,\mathrm{d}u \tag{1.7}
+$$</div>
+<p>$H(t)$ 称为<strong>累积风险函数</strong>（cumulative hazard function）或<strong>积分风险函数</strong>。由 (1.6) 还可得到</p>
+<div class="formula">$$
+H(t) = -\log S(t) \tag{1.8}
+$$</div>
+<p><strong>解释</strong>：$H(t)$ 是截至时刻 $t$ 的累积风险。如果事件是死亡，$H(t)$ 概括了&quot;死亡在 $t$ 之前尚未发生&quot;的条件下的累积死亡风险。在<strong>多重事件</strong>的情形下，$H(t)$ 还可以解释为 $(0,t)$ 区间内<strong>期望发生的事件数</strong>。</p>
+<blockquote>
+<p><strong>作者的提醒</strong>：$H(t)$ 可以大于 1。由 (1.8)，$H(t) \geqslant 1$ 当且仅当 $S(t) \leqslant e^{-1} = 0.37$。这意味着&quot;在 $(0,t)$ 内预期发生一个以上的事件&quot;。对死亡而言，这个解释要求&quot;死后立即复活&quot;——所以只有在事件可以重复发生（感染、偏头痛、癫痫发作）时，把 $H(t)$ 解释为期望事件数才合理。第 13 章会给出更严格的数学解释。</p>
+</blockquote>
+<h3 id="三者的关系图">三者的关系图</h3>
+<p>下面的交互图让你同时看到三个函数，并观察改变分布参数时它们如何联动。</p>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 1.3　生存函数、风险函数与累积风险函数</p>
+    <p class="viz-sub">选择分布并拖动参数。三个面板始终显示同一组参数下的 $S(t)$、$h(t)$、$H(t)$。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="dist-select">分布</label>
+        <select id="dist-select">
+          <option value="exponential">指数</option>
+          <option value="weibull" selected>Weibull</option>
+          <option value="loglogistic">对数逻辑</option>
+          <option value="gompertz">Gompertz</option>
+          <option value="lognormal">对数正态</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label for="p1">参数 1 <output id="p1-out"></output></label>
+        <input type="range" id="p1" min="-3" max="1.6" step="0.02" value="-0.7">
+      </div>
+      <div class="ctl">
+        <label for="p2">参数 2 <output id="p2-out"></output></label>
+        <input type="range" id="p2" min="0.3" max="3" step="0.05" value="1.5">
+      </div>
+    </div>
+    <div id="func-viz"></div>
+    <div class="viz-readout" id="func-readout"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("func-viz");
+    if (!host) return;
+    var sel = document.getElementById("dist-select");
+    var p1 = document.getElementById("p1"), p2 = document.getElementById("p2");
+    var o1 = document.getElementById("p1-out"), o2 = document.getElementById("p2-out");
+    var readout = document.getElementById("func-readout");
+
+    function params() {
+      var v1 = parseFloat(p1.value), v2 = parseFloat(p2.value);
+      var d = sel.value;
+      if (d === "exponential") return { d: "exponential", a: Math.exp(v1), b: 1, labels: ["λ = " + Math.exp(v1).toFixed(3), ""] };
+      if (d === "weibull") return { d: "weibull", a: Math.exp(v1), b: v2, labels: ["λ = " + Math.exp(v1).toFixed(3), "γ = " + v2.toFixed(2)] };
+      if (d === "loglogistic") return { d: "loglogistic", a: v1, b: v2, labels: ["θ = " + v1.toFixed(2), "κ = " + v2.toFixed(2)] };
+      if (d === "gompertz") return { d: "gompertz", a: Math.exp(v1), b: v2 * 0.4, labels: ["a = " + Math.exp(v1).toFixed(3), "b = " + (v2 * 0.4).toFixed(2)] };
+      return { d: "lognormal", a: v1, b: v2, labels: ["μ = " + v1.toFixed(2), "σ = " + v2.toFixed(2)] };
+    }
+
+    function draw() {
+      var P = params();
+      o1.textContent = P.labels[0];
+      o2.textContent = P.labels[1];
+      p2.disabled = (sel.value === "exponential");
+
+      var TMAX = 12, N = 200;
+      var D = window.Surv.dist[P.d];
+      var S = [], H = [], hz = [];
+      var smin = 1, hmax = 0, Hmax = 0;
+      for (var i = 0; i <= N; i++) {
+        var t = (i / N) * TMAX;
+        var s = D.S(t, P.a, P.b);
+        var h = D.h(t, P.a, P.b);
+        var Hv = D.H(t, P.a, P.b);
+        S.push([t, s]); H.push([t, Hv]); hz.push([t, Math.min(h, 8)]);
+        smin = Math.min(smin, s); Hmax = Math.max(Hmax, Hv);
+        if (isFinite(h)) hmax = Math.max(hmax, Math.min(h, 8));
+      }
+
+      host.innerHTML = "";
+      var panels = [
+        { data: S, title: "S(t)　生存函数", color: "var(--series-1)", y: [0, 1] },
+        { data: hz, title: "h(t)　风险函数", color: "var(--series-2)", y: [0, Math.max(0.4, hmax * 1.08)] },
+        { data: H, title: "H(t)　累积风险", color: "var(--series-3)", y: [0, Math.max(1, Hmax * 1.08)] },
+      ];
+      var wrap = document.createElement("div");
+      wrap.style.display = "grid";
+      wrap.style.gridTemplateColumns = "1fr";
+      wrap.style.gap = "6px";
+      host.appendChild(wrap);
+
+      panels.forEach(function (pn, k) {
+        var cell = document.createElement("div");
+        cell.style.minWidth = "0";
+        wrap.appendChild(cell);
+        var c = new window.Surv.Chart(cell, {
+          height: 168, margin: { top: 20, right: 14, bottom: 40, left: 46 },
+          xDomain: [0, TMAX], yDomain: pn.y, xTicks: 6, yTicks: 3,
+          xLabel: k === 2 ? "t" : "",
+          xFormat: function (v) { return v.toFixed(0); },
+          yFormat: function (v) { return v >= 10 ? v.toFixed(0) : v.toFixed(2); },
+        });
+        c.setScales([0, TMAX], pn.y).axes();
+        var tx = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        tx.setAttribute("x", 4); tx.setAttribute("y", 13);
+        tx.setAttribute("fill", pn.color); tx.setAttribute("font-size", "12");
+        tx.setAttribute("font-weight", "650"); tx.textContent = pn.title;
+        c.svg.appendChild(tx);
+        c.line(pn.data, { color: pn.color, width: 2 });
+      });
+
+      var med = D.median(P.a, P.b);
+      readout.innerHTML =
+        '<span><span class="k">中位生存时间</span><b>' + (isFinite(med) ? med.toFixed(2) : "—") + '</b></span>' +
+        '<span><span class="k">S(5)</span><b>' + D.S(5, P.a, P.b).toFixed(3) + '</b></span>' +
+        '<span><span class="k">h(5)</span><b>' + D.h(5, P.a, P.b).toFixed(3) + '</b></span>' +
+        '<span><span class="k">H(5)</span><b>' + D.H(5, P.a, P.b).toFixed(3) + '</b></span>';
+    }
+
+    [sel, p1, p2].forEach(function (e) { e.addEventListener("input", draw); });
+    sel.addEventListener("change", draw);
+    draw();
+    host.closest("[data-viz]").__redraw = draw;
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<p><strong>观察要点</strong>：</p>
+<ul>
+<li><strong>指数分布</strong>：$h(t)$ 是水平线，$S(t)$ 是纯指数衰减，$H(t)$ 是直线。这是最简单的基准。</li>
+<li><strong>Weibull 且 $\gamma &gt; 1$</strong>：$h(t)$ 递增，$S(t)$ 下降得越来越快，$H(t)$ 向上弯曲。这描述&quot;老化&quot;过程。</li>
+<li><strong>Weibull 且 $\gamma &lt; 1$</strong>：$h(t)$ 递减（从很高的初始风险迅速下降），$S(t)$ 初期急剧下降然后趋于平缓。这描述&quot;术后早期风险&quot;。</li>
+<li><strong>对数逻辑且 $\kappa &gt; 1$</strong>：$h(t)$ 先升后降（单峰），$S(t)$ 有较长的右尾。这是 Weibull 做不到的。</li>
+<li><strong>对数正态</strong>：$h(t)$ 先升后降，但形状与对数逻辑不同；$S(t)$ 的右尾衰减比对数逻辑更快。</li>
+</ul>
+<blockquote>
+<p><strong>重要关系</strong>：$S(t)$ 的<strong>斜率</strong>与 $h(t)$ 直接相关。由 (1.5)，$\mathrm{d}\log S(t)/\mathrm{d}t = -h(t)$。所以 $h(t)$ 大时 $S(t)$ 下降快。在图上可以验证：$h(t)$ 的峰值对应 $S(t)$ 下降最陡的区间。</p>
+</blockquote>
+<h3 id="1-4-4-三个函数知一知三">1.4.4 三个函数知一知三</h3>
+<p>由 (1.1)、(1.2)、(1.4) 可以看出，$f(t)$、$S(t)$、$h(t)$ 三者中<strong>任意一个都能确定另外两个</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>已知</th>
+  <th>求 $S$</th>
+  <th>求 $h$</th>
+  <th>求 $f$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>$f(t)$</td>
+  <td>$S=1-\int_0^t f$</td>
+  <td>$h=f/S$</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>$S(t)$</td>
+  <td>—</td>
+  <td>$h=-\mathrm{d}\log S/\mathrm{d}t$</td>
+  <td>$f=-\mathrm{d}S/\mathrm{d}t$</td>
+</tr>
+<tr>
+  <td>$h(t)$</td>
+  <td>$S=\exp\{-\int h\}$</td>
+  <td>—</td>
+  <td>$f=h\exp\{-\int h\}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表是后面所有章节的&quot;万能钥匙&quot;：</p>
+<ul>
+<li>第 2 章的非参数方法直接估计 $S(t)$（KM），再由 $S$ 推出 $H$ 和 $h$；</li>
+<li>第 3 章的 Cox 模型对 $h(t)$ 建模，再由 $h$ 推出 $S$；</li>
+<li>第 5 章的参数模型直接假设 $h(t)$ 或 $S(t)$ 的形式；</li>
+<li>第 6 章的灵活参数模型对 $\log H(t)$ 或 $\log h(t)$ 建模。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充</strong>：初学者常问&quot;到底该对哪个函数建模？&quot;答案是：取决于你想让什么具有简单的结构。Cox 模型选择对 $h$ 建模，因为比例风险假设在 $h$ 上最容易表达（$h_1(t)/h_2(t)$ 为常数）。参数模型选择对 $S$ 或 $H$ 建模，因为某些分布在 $S$ 上有简洁形式（如 Weibull 的 $S=e^{-\lambda t^\gamma}$）。</p>
+</blockquote>
+<hr />
+<h2 id="1-5-计算机软件">1.5 计算机软件</h2>
+<p>原书列出的主流软件：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>软件</th>
+  <th>生存分析模块</th>
+  <th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SAS</td>
+  <td><code>PROC LIFETEST</code>、<code>PROC PHREG</code></td>
+  <td>功能最全，制药行业标准</td>
+</tr>
+<tr>
+  <td>Stata</td>
+  <td><code>st*</code> 系列命令</td>
+  <td>语法简洁，文档优秀</td>
+</tr>
+<tr>
+  <td>S-PLUS</td>
+  <td><code>survfit</code>、<code>coxph</code></td>
+  <td>R 的前身</td>
+</tr>
+<tr>
+  <td><strong>R</strong></td>
+  <td><code>survival</code> 等包</td>
+  <td>免费、开源、更新最快</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关于结（ties）的重要提醒</strong>：当数据集中有两个或更多相同的生存时间时，SAS 的 <code>phreg</code> 和 R 的 <code>coxph</code> 默认使用<strong>不同的方法</strong>处理结，导致输出有差异。这不是 bug，而是默认设置不同。第 3 章 3.3.2 节会详细讨论。</p>
+<blockquote>
+<p><strong>作者的观点</strong>：Collett 指出 R 应用广泛且免费，所以第 17 章专门介绍 R 的使用。本书的例子都可以用上述任何一种软件完成。</p>
+</blockquote>
+<hr />
+<h2 id="练习">练习</h2>
+<blockquote>
+<p>先独立作答，再展开答案。答案里会指出常见的错误思路。</p>
+</blockquote>
+<div class="exercise">
+<div class="ex-num">练习 1.1　概念辨析</div>
+<p>以下四种情形分别属于哪种删失？</p>
+<ol>
+<li>研究在 2024 年 12 月 31 日结束，某患者最后一次随访是 2024 年 11 月 1 日，仍存活。</li>
+<li>术后 3 个月复查时发现肿瘤已复发，但不知道具体复发日期。</li>
+<li>术后 3 个月复查无病，6 个月复查发现复发。</li>
+<li>患者因车祸死亡，研究终点是"死于乳腺癌"。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1. 右删失（行政性）。</strong>真实生存时间大于观察到的随访时间。删失机制（研究结束日期）在分析前已确定，通常满足独立删失。</p>
+<p><strong>2. 左删失。</strong>真实复发时间小于 3 个月，但不知道具体时间。注意：这里的"左"指的是真实时间在观察时间的左边。</p>
+<p><strong>3. 区间删失。</strong>真实时间在 (3, 6] 个月内。</p>
+<p><strong>4. 右删失（对"死于乳腺癌"这个终点）。</strong>患者确实死了，但对目标事件而言，其"至乳腺癌死亡的时间"被车祸截断。这属于竞争事件导致的删失。<em>如果研究终点是"全因死亡"，则不是删失，而是事件。</em></p>
+<p><strong>常见错误</strong>：把第 4 种情形说成"没有删失"或"事件"。关键在于<strong>终点是什么</strong>——同一个死亡，对不同终点有不同的含义。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.2　独立删失</div>
+<p>一项研究比较两种降压药对"首次心血管事件"的影响。研究结束时，部分患者失访。以下哪种失访最可能违反独立删失假设？说明理由。</p>
+<ol>
+<li>患者搬到另一个城市，当地没有研究中心。</li>
+<li>患者因为血压控制不佳、频繁就诊而主动退出。</li>
+<li>患者在研究期间更换了保险，无法继续在原中心随访。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>2 最可能违反。</strong>"血压控制不佳"与心血管事件风险直接相关——这类患者既更容易发生事件，又更容易退出。删失时间与真实生存时间通过"疾病严重程度"这个共同原因相关联。</p>
+<p>1 和 3 的失访原因（迁居、换保险）与患者的健康状态没有必然联系，通常可以认为独立。但如果迁居与健康状况相关（例如因病失业而搬迁），则需要进一步检查。</p>
+<p><strong>关键判断</strong>：问自己"删失的原因是否与预后相关？"如果答案是"是"，独立删失就值得怀疑。注意独立删失是<strong>条件于协变量</strong>的——如果模型里纳入了血压控制情况，情形 2 也可能变得可接受。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.3　函数换算</div>
+<p>设某生存时间服从指数分布，风险函数 $h(t)=\lambda=0.05$（单位：月$^{-1}$）。</p>
+<ol>
+<li>写出 $S(t)$ 和 $H(t)$；</li>
+<li>求中位生存时间；</li>
+<li>求 $S(12)$ 和 $S(24)$；</li>
+<li>如果时间单位改成"年"，$h(t)$ 的数值是多少？$S(1\text{ 年})$ 是多少？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $S(t)=e^{-0.05t}$，$H(t)=0.05t$。</p>
+<p><strong>2.</strong> 令 $e^{-0.05t}=0.5$，得 $t=\ln 2/0.05=13.86$ 月。</p>
+<p><strong>3.</strong> $S(12)=e^{-0.6}=0.549$；$S(24)=e^{-1.2}=0.301$。</p>
+<p><strong>4.</strong> 以年为单位时 $\lambda=0.6$ 年$^{-1}$。$S(1)=e^{-0.6}=0.549$，与 $S(12)$ 相同——<strong>概率不依赖时间单位，但风险函数的数值依赖</strong>。这是初学者最容易混淆的地方。</p>
+<p><strong>要点</strong>：$h(t)$ 的单位是"1/时间"。报出风险函数时必须说明时间单位。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.4　由 $h$ 求 $S$</div>
+<p>设风险函数为 $h(t)=\lambda\gamma t^{\gamma-1}$（Weibull）。</p>
+<ol>
+<li>求 $H(t)$ 和 $S(t)$；</li>
+<li>求中位生存时间 $t(50)$；</li>
+<li>当 $\gamma=1$ 时，退化成什么分布？</li>
+<li>当 $\gamma=0.5$ 时，$h(t)$ 随时间如何变化？这描述什么样的临床过程？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> $H(t)=\int_0^t \lambda\gamma u^{\gamma-1}\mathrm{d}u=\lambda t^\gamma$，所以 $S(t)=e^{-\lambda t^\gamma}$。</p>
+<p><strong>2.</strong> 令 $e^{-\lambda t^\gamma}=0.5$，得 $t(50)=\{\ln 2/\lambda\}^{1/\gamma}$。</p>
+<p><strong>3.</strong> $\gamma=1$ 时 $h(t)=\lambda$，退化为指数分布。</p>
+<p><strong>4.</strong> $\gamma=0.5$ 时 $h(t)=\lambda\cdot 0.5\cdot t^{-0.5}$，随时间<strong>递减</strong>。这描述"术后早期风险高、随后逐渐降低"的过程——例如器官移植后的早期排异风险，或手术后的并发症风险。注意 $t=0$ 时 $h$ 发散，这在数学上是奇点，实践中意味着早期风险极高。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.5　研究设计</div>
+<p>一项研究想比较"两种手术方式对患者 5 年生存的影响"。研究者收集了 2015–2020 年的病历，随访到 2023 年底。请指出：</p>
+<ol>
+<li>时间原点应该是什么？有哪些候选？各有什么问题？</li>
+<li>可能有哪些类型的删失？</li>
+<li>如果 2020 年入组的患者随访时间明显短于 2015 年入组的，这会导致什么偏倚？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 候选原点：手术日期（最自然）、确诊日期、住院日期。用确诊日期会把"等待手术的时间"算进生存时间，可能引入领先时间偏倚（lead-time bias）；用住院日期可能因住院安排差异引入偏倚。通常用<strong>手术日期</strong>，因为它是干预真正开始的时刻。</p>
+<p><strong>2.</strong> 右删失（2023 年底仍存活、失访）、可能的竞争事件（死于其他原因）、如果复发时间靠定期复查确认则可能有区间删失。</p>
+<p><strong>3.</strong> 如果直接比较两组的"观察到的生存时间"或"5 年生存率"，晚入组者随访不足，会低估其 5 年生存率。生存分析通过<strong>风险集</strong>和<strong>删失</strong>机制自动处理不同随访长度——但前提是独立删失成立，且随访足够长以观察到足够事件。如果 2020 年入组者的 5 年随访尚未完成，5 年生存率的估计会不稳定（末端风险集很小）。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.6　风险函数的解释</div>
+<p>某研究报告"$h(t)=0.02$/月"。以下哪些解释是正确的？</p>
+<ol>
+<li>每月有 2% 的患者死亡。</li>
+<li>在时刻 $t$ 仍存活的患者，在下一个月内死亡的概率约为 2%。</li>
+<li>患者的平均生存时间是 50 个月。</li>
+<li>如果 $h$ 恒定，则 $S(50)\approx 0.37$。</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>2 和 4 正确。</strong></p>
+<p>1 错误：$h$ 是<strong>条件</strong>速率，分母是"仍存活的人"，不是"全部人"。随着死亡累积，每月死亡的绝对人数会下降。</p>
+<p>2 正确（近似）：$h(t)\cdot 1\text{ 月}=0.02$ 是"活到 $t$ 的人在接下来一个月内死亡"的近似概率。严格地说概率是 $1-e^{-0.02}=0.0198$。</p>
+<p>3 错误：只有在<strong>指数分布</strong>（$h$ 恒定）时，平均生存时间才是 $1/\lambda=50$ 个月。如果 $h$ 随时间变化，均值不是 $1/h(t)$。而且生存时间右偏，均值本身也不是好的概括量。</p>
+<p>4 正确：若 $h$ 恒定为 0.02，则 $H(50)=1$，$S(50)=e^{-1}=0.368$。这正好是原书提到的 $H(t)\geqslant 1 \Leftrightarrow S(t)\leqslant 0.37$ 的例子。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.7　IUD 数据</div>
+<p>回到 IUD 数据（18 名女性，9 个事件）。</p>
+<ol>
+<li>如果不考虑删失，直接用 18 个时间的中位数作为"中位停用时间"，会得到什么？</li>
+<li>这个估计有什么问题？</li>
+<li>你能从数据中直接看出真实的生存函数在 $t=107$ 之后的行为吗？</li>
+</ol>
+<details><summary>展开答案</summary>
+<div>
+<p><strong>1.</strong> 排序后第 9、10 个值为 54 和 56，中位数约 55 周。</p>
+<p><strong>2.</strong> 这把删失时间当成了事件时间。18 个观测中有 9 个是删失的，其中 3 个是 107 周——这些女性在 107 周时<strong>仍在使用</strong> IUD，把 107 当作"停用时间"会严重低估停用时间。正确的中位数（KM 估计）是 93 周。</p>
+<p><strong>3.</strong> 不能。最大的观测 107 是删失的，所以 $t&gt;107$ 时 KM 估计无定义。数据只能告诉我们"在 107 周时仍有约 25% 的人在使用"，不能告诉我们她们之后何时停用。这是右删失的固有限制。</p>
+<p><strong>教学要点</strong>：这就是为什么删失必须被正确建模，而不是简单丢弃或当作事件。</p>
+</div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 1.8　综合</div>
+<p>一位同事说："我的数据没有删失，所以我不需要生存分析方法，直接做线性回归就行。"请指出这个说法的问题。</p>
+<details><summary>展开答案</summary>
+<div>
+<p>至少有三个问题：</p>
+<p><strong>1. 分布假设。</strong>即使没有删失，生存时间通常右偏，不满足线性回归的正态性假设。虽然可以对 $t$ 取对数，但更自然的做法是用生存分析模型（如 AFT 模型，见第 5 章）。</p>
+<p><strong>2. 时间不是等间隔的。</strong>如果所有个体的随访起点不同、随访长度不同，线性回归无法正确处理"在 $t$ 时刻谁还在风险集中"的问题。生存分析的风险集机制自动处理这一点。</p>
+<p><strong>3. 删失可能被隐藏。</strong>同事说"没有删失"，但需要确认：研究结束时仍存活的人怎么处理？失访的人怎么处理？如果这些人都被排除，样本就有选择偏倚；如果都被算作事件，生存时间就被系统性低估。</p>
+<p><strong>4. 截断 vs 删失。</strong>还要区分"删失"和"截断"（truncation）：如果研究只纳入生存超过某时间的人，那是左截断，不是删失，处理方法不同。</p>
+<p>总之，"没有删失"不意味着"不需要生存分析"，只意味着<strong>某些</strong>生存分析方法（如 KM）可以简化。</p>
+</div>
+</details>
+</div>
+
+<hr />
+<h2 id="术语表">术语表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>生存分析</td>
+  <td>survival analysis</td>
+  <td>分析至事件发生时间的数据</td>
+</tr>
+<tr>
+  <td>事件发生时间数据</td>
+  <td>time-to-event data</td>
+  <td>终点非死亡时的同义说法</td>
+</tr>
+<tr>
+  <td>时间原点</td>
+  <td>time origin</td>
+  <td>随访开始时刻</td>
+</tr>
+<tr>
+  <td>生存时间</td>
+  <td>survival time</td>
+  <td>从原点到事件的时间</td>
+</tr>
+<tr>
+  <td>删失</td>
+  <td>censoring</td>
+  <td>真实事件时间未被完全观察到</td>
+</tr>
+<tr>
+  <td>右删失</td>
+  <td>right censoring</td>
+  <td>只知道 $T&gt;C$</td>
+</tr>
+<tr>
+  <td>左删失</td>
+  <td>left censoring</td>
+  <td>只知道 $T&lt;C$</td>
+</tr>
+<tr>
+  <td>区间删失</td>
+  <td>interval censoring</td>
+  <td>只知道 $L&lt;T\le R$</td>
+</tr>
+<tr>
+  <td>行政性删失</td>
+  <td>administrative censoring</td>
+  <td>研究结束时产生的删失</td>
+</tr>
+<tr>
+  <td>独立删失</td>
+  <td>independent censoring</td>
+  <td>$T$ 与 $C$ 独立</td>
+</tr>
+<tr>
+  <td>非信息性删失</td>
+  <td>non-informative censoring</td>
+  <td>同独立删失</td>
+</tr>
+<tr>
+  <td>依赖删失</td>
+  <td>dependent censoring</td>
+  <td>违反独立删失</td>
+</tr>
+<tr>
+  <td>研究时间</td>
+  <td>study time</td>
+  <td>日历时间</td>
+</tr>
+<tr>
+  <td>患者时间</td>
+  <td>patient time</td>
+  <td>自入组起的时间</td>
+</tr>
+<tr>
+  <td>生存函数</td>
+  <td>survivor function</td>
+  <td>$S(t)=\mathrm{P}(T\ge t)$</td>
+</tr>
+<tr>
+  <td>风险函数</td>
+  <td>hazard function</td>
+  <td>瞬时事件发生率</td>
+</tr>
+<tr>
+  <td>累积风险函数</td>
+  <td>cumulative hazard function</td>
+  <td>$H(t)=\int_0^t h(u)\mathrm{d}u$</td>
+</tr>
+<tr>
+  <td>累积发病率函数</td>
+  <td>cumulative incidence function</td>
+  <td>$F(t)=1-S(t)$</td>
+</tr>
+<tr>
+  <td>风险集</td>
+  <td>risk set</td>
+  <td>时刻 $t$ 仍处于风险中的个体集合</td>
+</tr>
+<tr>
+  <td>竞争事件</td>
+  <td>competing event</td>
+  <td>阻止目标事件发生的事件</td>
+</tr>
+<tr>
+  <td>失访</td>
+  <td>loss to follow-up</td>
+  <td>无法继续观察</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<p>合上教程，试着回答以下问题。能全部答出，说明这一讲掌握了。</p>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>生存分析的三个要素是什么？为什么它们必须在设计阶段确定？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>右删失、左删失、区间删失分别给出真实时间的什么信息？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>独立删失的严格表述是什么？为什么它是所有标准方法的前提？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>研究时间和患者时间有什么区别？各自用在什么地方？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>写出 $S(t)$、$h(t)$、$H(t)$ 之间的全部换算关系。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>为什么风险函数不是概率？它的数值为什么依赖时间单位？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>给定 $h(t)$ 的形状，你能画出 $S(t)$ 和 $H(t)$ 吗？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>$H(t)$ 什么时候大于 1？这时&quot;期望事件数&quot;的解释为什么需要小心？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>四个例子数据集各自的时间原点、终点和样本量是什么？</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>一个研究&quot;没有删失&quot;，是否意味着不需要生存分析？为什么？</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>下一讲</strong>：<a href="02-nonparametric.html">第 2 章　非参数方法</a> —— 从数据直接估计 $S(t)$，不假设任何分布。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="00-plan.html"><span>上一章</span>规划与工作流</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="02-nonparametric.html"><span>下一章</span>2 · 非参数方法</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Collett《Modelling Survival Data in Medical Research》(4th ed., CRC Press, 2023) 编写，
+      中文讲解与交互图为教学增补，不代表原书表述。数据示例用于教学，不构成临床建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图基于原书数据集在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

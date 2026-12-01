@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章 均值建模：反应剖面分析 · 纵向数据分析精读课</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/longitudinal.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/inference-data.js"></script>
+<script defer src="assets/chapters-02-04.js"></script>
+<script defer src="assets/chapters-05-07.js"></script>
+<script defer src="assets/chapter-08.js"></script>
+<script defer src="assets/gee-data.js"></script>
+<script defer src="assets/chapters-09-13.js"></script>
+<script defer src="assets/glmm-data.js"></script>
+<script defer src="assets/chapters-14-16.js"></script>
+<script defer src="assets/final-data.js"></script>
+<script defer src="assets/chapters-17-22.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">Yᵢⱼ</span>
+    <span class="brand-text">纵向数据分析<small>Applied Longitudinal Analysis</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第二部分 · 连续结局 · 第 5 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#5-1-什么是反应剖面分析">5.1 什么是反应剖面分析</a><a class="toc-l2" href="#5-2-三种剖面假设分别问什么">5.2 三种剖面假设分别问什么</a><a class="toc-l2" href="#5-3-用一般线性模型表达剖面">5.3 用一般线性模型表达剖面</a><a class="toc-l3" href="#单元均值编码-直接为每个均值设参数">单元均值编码：直接为每个均值设参数</a><a class="toc-l3" href="#参考组编码-把系数变成科学问题">参考组编码：把系数变成科学问题</a><a class="toc-l3" href="#从对比到检验">从对比到检验</a><a class="toc-l2" href="#5-4-tlc案例-总体检验之后还要解释幅度">5.4 TLC案例：总体检验之后还要解释幅度</a><a class="toc-l2" href="#5-5-一自由度检验-把研究目标写成权重">5.5 一自由度检验：把研究目标写成权重</a><a class="toc-l3" href="#平均随访减基线">平均随访减基线</a><a class="toc-l3" href="#从梯形面积推导减基线auc">从梯形面积推导减基线AUC</a><a class="toc-l3" href="#何时比总体交互更敏感">何时比总体交互更敏感</a><a class="toc-l2" href="#5-6-基线调整-变化分值与ancova">5.6 基线调整：变化分值与ANCOVA</a><a class="toc-l3" href="#一个可以独立推导的效率式">一个可以独立推导的效率式</a><a class="toc-l3" href="#lord悖论-两个答案可能都算对-却回答不同问题">Lord悖论：两个答案可能都算对，却回答不同问题</a><a class="toc-l2" href="#5-7-四种基线策略-先确定响应向量">5.7 四种基线策略：先确定响应向量</a><a class="toc-l3" href="#策略2为何可以省去组主效应">策略2为何可以省去组主效应</a><a class="toc-l3" href="#策略1与3的等价要比较同一个量">策略1与3的等价要比较同一个量</a><a class="toc-l3" href="#策略4-把结局减去基线-未必改变组效应">策略4：把结局减去基线，未必改变组效应</a><a class="toc-l2" href="#5-8-优势-限制与统计师的决策顺序">5.8 优势、限制与统计师的决策顺序</a><a class="toc-l2" href="#5-9-计算-从原书sas示例到r复算">5.9 计算：从原书SAS示例到R复算</a><a class="toc-l2" href="#5-10-延伸阅读与案例迁移">5.10 延伸阅读与案例迁移</a><a class="toc-l2" href="#综合案例-一份可审核的tlc结果说明">综合案例：一份可审核的TLC结果说明</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">全书学习路线</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第二部分 · 连续结局</div>
+      <h1>第 5 章 均值建模：反应剖面分析</h1>
+      <p class="subtitle">从总体交互到计划对比，按研究目标选择基线策略</p>
+    </div>
+
+    <h2 id="学习目标">学习目标</h2>
+<p>完成本章后，你应能：</p>
+<ol>
+<li>根据研究问题选择平行、平坦、重合或特定对比的假设。</li>
+<li>为分类时间与分组建立满秩设计矩阵，把交互系数还原成均值变化之差。</li>
+<li>写出总体交互检验的对比矩阵、自由度及Wald统计量。</li>
+<li>区分单个随访差异、相对基线的差异、平均变化及减基线AUC。</li>
+<li>从不等间隔访视推导AUC的权重与单位。</li>
+<li>解释预先指定的一自由度检验为什么可能更敏感，也可能漏掉重要模式。</li>
+<li>按研究设计和目标选择四种基线处理策略，说明各自的检验对象。</li>
+<li>区分变化分值与ANCOVA，解释Lord悖论及基线×访视交互的意义。</li>
+<li>审核缺失访视、缺失基线和无结构协方差的使用条件。</li>
+<li>阅读TLC模型结果，形成包含效应、区间、假设及边界的分析说明。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<p>需要第2章的条件均值与协方差、第3章的设计矩阵及第4章的GLS、ML/REML、线性对比。本文用$N$表示独立受试者数，$n$表示计划访视次数；$G$为组数。先把“人数”和“测量行数”分开。</p>
+<p><strong>补充：线性对比。</strong> 若$\widehat\theta=c'\widehat\beta$，其方差为$c'\widehat Vc$。两项系数相加时，方差还包含两倍协方差。系数表只给各自标准误，通常不足以计算系数和的标准误。</p>
+<p><strong>阅读范围。</strong> 本讲依次覆盖原书5.1–5.10及习题主题，对应纸书105–141页；关键模型、对比与表5.3–5.9已与PDF核对。作者立场用“作者建议”标记；额外推导、反例与决策规则为教学补充。TLC数字是原书报告或注明的汇总复算，构造资料另行标注。</p>
+<p><a href="../../books-unavailable.html">本章中英对照原文</a> · <a href="../../books-unavailable.html">原书PDF</a></p>
+<h2 id="5-1-什么是反应剖面分析">5.1 什么是反应剖面分析</h2>
+<p>一个组在各计划时点的总体均值依次排列，就得到均值反应剖面。分析剖面时，把时间当作分类因素，为每个“组×访视”单元设一个均值。它不强制直线、二次曲线或某种单调趋势。图中把点连起来是便于观察，并没有在访视之间定义连续时间模型。</p>
+<p>这种方法适合共同访视安排、访视次数少、主要分组因素有限，且事先不能用简单曲线概括组间差异的研究。两组四次测量需要8个均值参数；同质的四维无结构协方差另需10个参数。均值与协方差都有弹性，但弹性需要独立受试者提供信息。</p>
+<p>“共同访视安排”不等于每人记录齐全。有人缺第4周时，可在联合高斯模型下使用其余访视，取相应的均值向量、设计矩阵行和协方差子矩阵。需要可忽略缺失机制及正确的联合模型等条件；软件能收下不完整记录，不代表MAR已经得到证明。若每人实际测量日期都不同，为每个日期另设一个独立均值通常不可行，第6章会用时间函数解决。</p>
+<h2 id="5-2-三种剖面假设分别问什么">5.2 三种剖面假设分别问什么</h2>
+<p>令$\mu_j(g)$为第$g$组第$j$次访视的均值，以第$G$组为参照，定义$\Delta_j(g)=\mu_j(g)-\mu_j(G)$。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>数学形式</th>
+  <th>含义与条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>平行 parallel</td>
+  <td>$\Delta_1(g)=\cdots=\Delta_n(g)$，每个$g&lt;G$</td>
+  <td>组间差异是否随访视变化；等价于各组相对基线的均值变化相同</td>
+</tr>
+<tr>
+  <td>平坦 flat</td>
+  <td>各组均值随时间不变</td>
+  <td>在平行模型下可检验共同时间效应，$n-1$自由度</td>
+</tr>
+<tr>
+  <td>重合 coincident</td>
+  <td>两组或多组的整条总体均值剖面相同</td>
+  <td>在平行模型下，组效应为零，$G-1$自由度</td>
+</tr>
+</tbody>
+</table></div>
+<p>平行检验是$(G-1)(n-1)$自由度的总体交互检验。两条水平线可以平行但不重合；两条上升曲线可以平行而不平坦；两条重合的曲线也可以明显随时间变化。这些不是同一个问题。</p>
+<p><strong>作者的分析顺序。</strong> 先判断平行是否合理，再在平行模型中讨论共同的组效应或时间效应。这样做是为了让简化后的“共同效应”有清楚含义。</p>
+<p><strong>教学补充：解释比输出名称更重要。</strong> 含交互时，参考编码下的组主系数仍能解释为参考访视的组差；事先定义的加权平均组差也可以估计。不能把作者关于“共同主效应”的告诫理解为“存在交互就不能估计任何平均效应”。也不应每次依据交互P值临时切换主要研究目标。模型输出的Type III检验与某个参考编码系数的检验可能不同，必须先写出其实际线性假设。</p>
+<p>随机试验更常关心干预后的变化差异，而非“两个治疗合并后是否随时间变化”。共同的自然恢复趋势可能很大，却不能证明试验治疗有效。</p>
+<p><div class="viz" data-viz id="v5-profiles">
+<div class="viz-head"><p class="viz-title">图5.1 平行、平坦与重合</p><p class="viz-sub">教学构造：先预测哪种假设成立，再切换模式。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>剖面模式 <select aria-label="剖面模式"><option value="parallel">平行上升，组差恒定</option><option value="flat">平坦但不重合</option><option value="same">重合但不平坦</option><option value="cross">交叉剖面</option></select></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div><p>实线：参照组；虚线：比较组。线段只连接计划访视均值。</p></div></div>
+</p>
+<h2 id="5-3-用一般线性模型表达剖面">5.3 用一般线性模型表达剖面</h2>
+<h3 id="单元均值编码-直接为每个均值设参数">单元均值编码：直接为每个均值设参数</h3>
+<p>两组各3次访视，令$\beta=(\mu_1(1),\mu_2(1),\mu_3(1),\mu_1(2),\mu_2(2),\mu_3(2))'$。第1组的设计矩阵为$X_i=(I_3,0)$，第2组为$X_i=(0,I_3)$，所以$E(Y_i\mid X_i)=X_i\beta$。缺一个访视就删相应行，参数的总体含义不变。</p>
+<p>平行假设可写成$H_0:L\beta=0$，例如</p>
+<div class="formula">$$
+L=\begin{pmatrix}1&amp;-1&amp;0&amp;-1&amp;1&amp;0\\1&amp;0&amp;-1&amp;-1&amp;0&amp;1\end{pmatrix}.
+$$</div>
+<p>第一行比较“第1组基线与第2次的差”与另一组的相应差，第二行比较基线与第3次。把两行整体乘$-1$不会改变联合检验。重要的是行空间与秩，不是特定符号排列。</p>
+<h3 id="参考组编码-把系数变成科学问题">参考组编码：把系数变成科学问题</h3>
+<p>为便于与TLC结果衔接，令$g_i=1$代表succimer，$0$代表安慰剂；$D_{ijr}=I(j=r)$，基线$j=0$为参照：</p>
+<div class="formula">$$
+\mu_{ij}=\alpha+\gamma g_i+\sum_{r=1}^{n-1}\tau_r D_{ijr}+\sum_{r=1}^{n-1}\delta_r g_iD_{ijr}.
+$$</div>
+<ul>
+<li>$\alpha$：安慰剂基线均值。</li>
+<li>$\gamma$：两组基线均值之差。</li>
+<li>$\tau_r$：安慰剂在访视$r$相对基线的变化。</li>
+<li>$\delta_r$：succimer相对安慰剂的变化之差，即差中差。</li>
+</ul>
+<p>因此，访视$r$的<strong>组间水平差</strong>是$\gamma+\delta_r$，并非仅$\delta_r$；平行假设是所有$\delta_r=0$。这两种参数化表示同一均值空间，拟合均值与相同对比不应因换编码而改变。</p>
+<p>三次访视时，行向量按$(\alpha,\tau_1,\tau_2,\gamma,\delta_1,\delta_2)$排序，对照组为$(1,0,0,0,0,0)$、$(1,1,0,0,0,0)$、$(1,0,1,0,0,0)$；治疗组把相应组列和交互列设为1。纳入截距时不能同时再纳入全部组别哑变量，否则列不满秩。</p>
+<h3 id="从对比到检验">从对比到检验</h3>
+<div class="formula">$$
+W^2=(L\widehat\beta)'(L\widehat VL')^{-1}(L\widehat\beta)\ \dot\sim\ \chi^2_{\operatorname{rank}(L)}.
+$$</div>
+<p>$\widehat V$必须来自保留群内协方差的模型。Wald是大样本近似，并不把所有观测行视为独立样本。LRT比较有无交互的两个均值模型时，需在<strong>相同分析数据、相同协方差模型</strong>下用ML重新拟合。不同固定效应模型的REML值不具有这种比较意义。</p>
+<h2 id="5-4-tlc案例-总体检验之后还要解释幅度">5.4 TLC案例：总体检验之后还要解释幅度</h2>
+<p>原书分析100名儿童，安慰剂与succimer各50名，访视为基线、1、4、6周。这里不把表1.1的10名示例儿童当作100人的完整原始数据。</p>
+<p>表5.3的共同REML无结构协方差为</p>
+<div class="formula">$$
+\widehat\Sigma=\begin{pmatrix}
+25.2&amp;19.1&amp;19.7&amp;22.2\\19.1&amp;44.3&amp;35.5&amp;29.7\\19.7&amp;35.5&amp;47.4&amp;30.6\\22.2&amp;29.7&amp;30.6&amp;58.7
+\end{pmatrix}.
+$$</div>
+<p><a href="data/tlc-table-5-3-covariance.csv">表5.3可下载数据</a>来自两个组的分析，不应与第2章仅安慰剂50人的协方差表混用。无结构允许各时点方差不同、各对协方差不同，仍假设各受试者共享适当的总体协方差模式，并要求正定。</p>
+<p>原书表5.4的组×时间Wald为107.79，3自由度；对应ML LRT为74.2。二者使用不同的统计量，不要求数值相等。它们支持“均值变化模式不同”，不能直接告诉我们哪周差多少。</p>
+<p>表5.5在上述参考编码下报告：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>系数</th>
+  <th style="text-align:right">估计</th>
+  <th style="text-align:right">SE</th>
+  <th>正确解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>截距</td>
+  <td style="text-align:right">26.272</td>
+  <td style="text-align:right">0.710</td>
+  <td>安慰剂基线均值</td>
+</tr>
+<tr>
+  <td>succimer组</td>
+  <td style="text-align:right">0.268</td>
+  <td style="text-align:right">1.005</td>
+  <td>基线水平之差</td>
+</tr>
+<tr>
+  <td>第1周</td>
+  <td style="text-align:right">−1.612</td>
+  <td style="text-align:right">0.792</td>
+  <td>安慰剂基线至1周的变化</td>
+</tr>
+<tr>
+  <td>第4周</td>
+  <td style="text-align:right">−2.202</td>
+  <td style="text-align:right">0.815</td>
+  <td>安慰剂基线至4周的变化</td>
+</tr>
+<tr>
+  <td>第6周</td>
+  <td style="text-align:right">−2.626</td>
+  <td style="text-align:right">0.889</td>
+  <td>安慰剂基线至6周的变化</td>
+</tr>
+<tr>
+  <td>组×第1周</td>
+  <td style="text-align:right">−11.406</td>
+  <td style="text-align:right">1.120</td>
+  <td>1周变化之差</td>
+</tr>
+<tr>
+  <td>组×第4周</td>
+  <td style="text-align:right">−8.824</td>
+  <td style="text-align:right">1.153</td>
+  <td>4周变化之差</td>
+</tr>
+<tr>
+  <td>组×第6周</td>
+  <td style="text-align:right">−3.152</td>
+  <td style="text-align:right">1.257</td>
+  <td>6周变化之差</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，6周succimer的均值为$26.272+0.268-2.626-3.152=20.762$，安慰剂为23.646；该周水平之差为$-2.884$，而变化之差为$-3.152$。后者的渐近95%区间约为$-3.152\pm1.96(1.257)=(-5.616,-0.688)$ μg/dL。区间未作多重比较调整；若声称每周均为确认性结论，需要相应的预先规划与错误率控制。</p>
+<p><strong>基线解读。</strong> 基线组系数的$Z\approx0.27$，并不能证明组别与基线独立。随机化来自设计，而不是来自“不显著”的基线检验；随机化并不强迫本次样本的两个基线均值相等。</p>
+<h2 id="5-5-一自由度检验-把研究目标写成权重">5.5 一自由度检验：把研究目标写成权重</h2>
+<h3 id="平均随访减基线">平均随访减基线</h3>
+<p>对一个组，$c=(-1,1/(n-1),\ldots,1/(n-1))'$，则$c'\mu$是基线后各均值的等权平均减去基线。若把两组均值按“治疗、对照”排列，并统一定义治疗减对照，则$L=(c',-c')$。符号与原书某些以对照减治疗排列的对比相反，双侧检验结果不变。</p>
+<p>$n=4$时$c=(-1,1/3,1/3,1/3)$。每个随访权重相等，虽然1到4周间隔是3周、4到6周间隔是2周。这是在访视层面求平均，并非对时间积分。</p>
+<h3 id="从梯形面积推导减基线auc">从梯形面积推导减基线AUC</h3>
+<p>对时间$t_0&lt;\cdots&lt;t_{n-1}$，先用</p>
+<div class="formula">$$
+\operatorname{AUC}=\sum_{j=0}^{n-2}\frac{t_{j+1}-t_j}{2}(\mu_j+\mu_{j+1})
+$$</div>
+<p>计算面积，再减去$\mu_0(t_{n-1}-t_0)$。因此中间访视权重为$(t_{j+1}-t_{j-1})/2$，末次为$(t_{n-1}-t_{n-2})/2$；基线权重为$(t_1-t_0)/2-(t_{n-1}-t_0)$。</p>
+<p>对0、1、4、6周，原AUC权重为$(0.5,2,2.5,1)$，减基线后为$(-5.5,2,2.5,1)$。权重和为0，所以给整条曲线加同一个常数不改变结果。单位为μg/dL×周；除以6可得到整个0–6周区间的时间平均基线变化。它仍不同于3次随访的等权平均。</p>
+<p>对模型估计的均值作对比，可以在联合模型及缺失假设成立时估计AUC，不要求先为每个不完整个体硬填一条曲线。若实际时间各异，先明确估计的是共同目标时间格点上的均值曲线，还是个体观察窗口面积，不能混为一谈。</p>
+<p><div class="viz" data-viz id="v5-contrast">
+<div class="viz-head"><p class="viz-title">图5.2 同一剖面，不同权重回答不同问题</p><p class="viz-sub">由原书表5.5系数还原均值；操纵“第4周变化之差”后为教学情景。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>第4周变化之差 <output></output><input aria-label="第4周变化之差" type="range" min="-14" max="14" step="0.001" value="-8.824"></label><label>对比 <select aria-label="对比类型"><option value="average">平均随访减基线</option><option value="auc">减基线AUC</option><option value="last">第6周减基线</option></select></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div></div>
+</p>
+</div>
+
+<h3 id="何时比总体交互更敏感">何时比总体交互更敏感</h3>
+<p>如果事先关心持续降低的平均幅度，1自由度检验把信息集中在这一方向；总体交互要同时容纳多种备择方向，代价更大。但如果两组早期差异为负、晚期为正，平均对比可能抵消到0，即使轨迹显然不同。</p>
+<p>原书用已舍入的表5.6均值计算：两组平均随访减基线分别为−9.90与−2.17，治疗减对照约−7.73；减基线AUC分别为−59.20与−11.40，差为−47.8。原书报告相应$|Z|=8.21$和8.97。<strong>精度辨析：</strong> 用表5.5三位小数系数还原的均值及表5.3一位小数协方差复算，差分别为−7.794、−48.024，Wald约108.015。它们与原书基于舍入展示的汇总数字不完全一致；不能把任一组舍入数冒充个体数据精确重拟合。</p>
+<p>对比应由科学目标预先指定。看过所有结果后挑最显著的一组权重，再按“预先指定的一次检验”报P值，会夸大证据。探索性对比可以报告，但需要明确其探索性质和多重性。</p>
+<h2 id="5-6-基线调整-变化分值与ancova">5.6 基线调整：变化分值与ANCOVA</h2>
+<p>对第$i$人定义平均随访$Y_i^*=\sum_{j=1}^{n-1}Y_{ij}/(n-1)$。变化分值法分析$Y_i^*-Y_{i0}$；ANCOVA分析</p>
+<div class="formula">$$
+Y_i^*=\beta_1+\beta_2Y_{i0}+\beta_3g_i+e_i^*. \tag{5.2}
+$$</div>
+<p>变化分值等于把基线回归系数固定为1；ANCOVA估计数据支持的基线预测关系。在随机分组、同样的分析人群及合适的模型下，基线调整可去掉可预测的个体差异，从而提高组比较的精度。</p>
+<h3 id="一个可以独立推导的效率式">一个可以独立推导的效率式</h3>
+<p><strong>教学推导，对应原书式(5.3)。</strong> 若$n$次测量共同方差为$\sigma^2$、任意两次相关为$\rho$，则</p>
+<div class="formula">$$
+\begin{aligned}
+\operatorname{Var}(Y_i^*)&amp;=\sigma^2\frac{1+(n-2)\rho}{n-1},\\
+\operatorname{Var}(Y_i^*-Y_{i0})&amp;=\sigma^2\frac{n(1-\rho)}{n-1},\\
+\operatorname{Var}(Y_i^*\mid Y_{i0})&amp;=\sigma^2\left\{\frac{1+(n-2)\rho}{n-1}-\rho^2\right\}.
+\end{aligned}
+$$</div>
+<p>在联合正态/线性预测的理想比较中，调整后与变化分值的方差比为</p>
+<div class="formula">$$
+R=\frac{1+(n-1)\rho}{n}. \tag{5.3}
+$$</div>
+<p>$n=5,\rho=0.4$时$R=0.52$，即ANCOVA理想方差约为变化分值的52%。不是说每次样本都会使SE严格缩至这个比例；该式不涵盖任意协方差、基线测量误差机制、失访与额外协变量。$\rho\to1$给出极限1，而$\rho=1$时协方差奇异，两种变化方差均退化，不能直接当作普通非退化分析。</p>
+<p><div class="viz" data-viz id="v5-efficiency">
+<div class="viz-head"><p class="viz-title">图5.3 效率优势依赖次数和相关</p><p class="viz-sub">教学推导：等方差、复合对称、完整资料的理想方差比较。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>总访视数 <select aria-label="总访视数"><option>2</option><option selected>5</option><option>10</option></select></label><label>相关ρ <output></output><input aria-label="效率相关" type="range" min="0" max="0.95" step="0.01" value="0.4"></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div></div>
+</p>
+</div>
+
+<h3 id="lord悖论-两个答案可能都算对-却回答不同问题">Lord悖论：两个答案可能都算对，却回答不同问题</h3>
+<p>在观察性队列中，原始变化比较问“两个人群的平均变化是否不同”；基线ANCOVA问“在相同基线水平的人之间，组别与后续结局是否相关”。组别的基线分布不同时，两个问题不必有相同答案。</p>
+<p><strong>教学反例。</strong> 设两组基线均值相差3，随访均值也相差3，因此两组平均变化相同。若基线对随访的回归斜率为0.6，则条件组差为$3-0.6\times3=1.2$。这不是算法矛盾，而是条件化改变了比较人群与目标。把它解释成因果效应还需要混杂、选择及时间顺序的论证。</p>
+<p>原书用婴儿男女体重例子说明该问题，并倾向于在随机试验中使用ANCOVA。<strong>作者观点与补充的边界：</strong> 其告诫针对未经解释的基线条件化；它不构成“观察性研究绝对不能调基线”的普遍定理。观察性研究应先说明目标和因果结构，不能因为一种方法P值更小就选它。</p>
+<p><div class="viz" data-viz id="v5-lord">
+<div class="viz-head"><p class="viz-title">图5.4 相同平均变化，不同条件组差</p><p class="viz-sub">完全为教学构造，非原书婴儿数据；保持边际随访差等于基线差。</p></div>
+<div class="viz-body"><div class="viz-controls"><label>两组基线均值差 <output></output><input aria-label="基线均值差" type="range" min="0" max="6" step="0.1" value="3"></label><label>基线预测斜率 <select aria-label="基线预测斜率"><option>0.3</option><option selected>0.6</option><option>1</option></select></label></div><div class="plot chart"></div><div class="viz-readout" aria-live="polite"></div></div>
+</p>
+</div>
+
+<h2 id="5-7-四种基线策略-先确定响应向量">5.7 四种基线策略：先确定响应向量</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>响应与模型</th>
+  <th>主要比较</th>
+  <th>关键限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1 非约束纵向分析</td>
+  <td>基线及全部随访作为响应；允许基线组差</td>
+  <td>组×访视交互</td>
+  <td>可用于不同基线分布的人群；不自动消除混杂</td>
+</tr>
+<tr>
+  <td>2 约束基线相等的纵向分析</td>
+  <td>基线及随访为响应；总体基线均值组间相等</td>
+  <td>其余随访组差/变化差的联合检验</td>
+  <td>需要设计或实质依据；不是把观测基线改成相同</td>
+</tr>
+<tr>
+  <td>3 原始变化剖面</td>
+  <td>各随访减去同一个人基线</td>
+  <td>组主效应及组×随访的联合检验</td>
+  <td>缺基线会丢掉此人所有变化；变换后协方差也要改变</td>
+</tr>
+<tr>
+  <td>4 基线协变量调整</td>
+  <td>随访水平或变化分值为响应，基线为协变量</td>
+  <td>各随访调整后组差的联合检验</td>
+  <td>基线缺失需额外处理；是否允许各随访不同基线斜率很重要</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="策略2为何可以省去组主效应">策略2为何可以省去组主效应</h3>
+<p>在基线为时间参照的哑变量编码中，删去$\gamma g_i$，保留各$g_iD_{ijr}$，即令总体$\mu_0(1)=\mu_0(0)$。这是一个具有科学约束的模型，属于“保留交互必须保留主效应”经验规则的明确例外。直接依赖某个软件的公式展开可能仍引入组主效应，应实际检查基线两行的设计矩阵。</p>
+<p>原书表5.7共同基线均值26.406，三个变化差为−11.341、−8.765、−3.120，联合Wald111.96，3自由度。与非约束模型的107.79相比，一次样本的统计量更大并不是普遍功效优势的证明；效率论证还依赖正确约束、设计与重复抽样。</p>
+<h3 id="策略1与3的等价要比较同一个量">策略1与3的等价要比较同一个量</h3>
+<p>用$C$把原响应变成相对基线变化，协方差必须变成$C\Sigma C'$。在完整、可比受试者及相容的充分灵活均值/协方差模型下，原响应模型的变化对比与直接变化模型的相应联合检验等价。原书表5.8中，变化模型的组主效应为−11.406，组×第4周为2.582，相加仍得−8.824。</p>
+<p>变化模型只剩$n-1$次访视，它的“交互”只有$(G-1)(n-2)$自由度，只检验变化差是否在随访之间恒定。要检验全部变化差为0，还须加入$G-1$自由度的组效应，总计$(G-1)(n-1)$。缺失模式或采用不同受限协方差时，不能无条件宣称两种拟合都等价。</p>
+<h3 id="策略4-把结局减去基线-未必改变组效应">策略4：把结局减去基线，未必改变组效应</h3>
+<p>若模型已有基线这一列，把所有随访结局$Y_{ij}$换成$Y_{ij}-Y_{i0}$，在相同设计矩阵、样本及相容的误差模型下，只会把基线系数减1，组效应与其他系数不变。因此“分析变化分值”可能指完全不同的方法：不调整基线的策略3，或已经调整基线的策略4。</p>
+<p>原书表5.9在变化响应上纳入中心化基线$Y_{i0}-26.406$，基线系数−0.196，对应水平响应的基线系数为0.804；第1周调整后组差−11.354。其联合Wald111.13与策略2接近，并非完全相同。</p>
+<p>原因之一是该ANCOVA令所有随访共享一条基线预测斜率。联合正态模型下</p>
+<div class="formula">$$
+E(Y_{ij}\mid Y_{i0},g)=\mu_j(g)+\frac{\sigma_{j0}}{\sigma_{00}}\{Y_{i0}-\mu_0(g)\}.
+$$</div>
+<p>共同斜率隐含$\sigma_{j0}/\sigma_{00}$不随访视变化；共同基线方差下即各$\sigma_{j0}$相同。允许基线×访视交互可放开此约束。完整资料、相容的联合高斯与灵活协方差设定下，带访视特异基线斜率的ANCOVA与策略2在目标效应上具有等价关系；有限样本REML尺度、自由度及缺失基线的实现仍应核对。</p>
+<p><strong>缺基线时。</strong> 策略1、2可在联合模型假设下利用此人的后续响应；策略3无法定义其变化，策略4中协变量缺失也不会因结局模型用ML就自动解决。不能用“似然处理缺失”一句话覆盖缺失协变量。</p>
+<h2 id="5-8-优势-限制与统计师的决策顺序">5.8 优势、限制与统计师的决策顺序</h2>
+<p>本章方法最大的优势是对少量访视给出直观、灵活的均值描述，同时可以估计许多事先定义的对比。代价是缺少连续曲线、参数增长快、总体检验解释宽泛，以及高维UN估计不稳定。</p>
+<p>两组10访视需要20个均值和55个协方差参数。总行数看起来多，并不保证55个协方差参数都有足够独立信息。正定失败、极端相关、SE异常、结果对个别人的剧烈依赖，都值得检查，而不是只看是否“成功收敛”。</p>
+<p>实际应用时按以下顺序工作：明确响应及时间零点；写主要目标对比；选择并说明基线策略；检查访视/缺失布局；设定共同或分组协方差；估计目标及区间；进行计划检验和敏感性分析；最后形成包含单位、方向、条件与局限的解释。不要先从显著的输出行倒推研究问题。</p>
+<h2 id="5-9-计算-从原书sas示例到r复算">5.9 计算：从原书SAS示例到R复算</h2>
+<p>原书PROC MIXED示例的职责是：CLASS声明分类访视与分组；MODEL建立均值设计；REPEATED在SUBJECT=id内指定UN协方差，R与RCORR请求输出协方差和相关矩阵。访视编号用于把同一计划时点对齐，缺一条记录不能让后续访视自动前移。这是对原书语句职责的解释，本文没有执行SAS。</p>
+<p><a href="code/chapter-05.R">R脚本</a>与<a href="code/common-05-07.R">共同辅助脚本</a>已在R 4.6.0、nlme 3.1.169实际执行。两者需与本教程目录结构一起保留。脚本分两部分：先用原书舍入汇总量复算，再用<a href="data/teaching-curves.csv">80人教学资料</a>拟合分类时间模型。后者有5个访视0、1、2、4、6，不是原书儿童资料。</p>
+<p>教学资料的组×第6周系数为−2.480626，SE0.673353；含群内UN相关。完整<a href="data/chapter-05-teaching-coefficients.csv">系数表</a>可下载。该构造结果不能用于推断原试验疗效。</p>
+<pre><code class="language-r">library(nlme)
+d &lt;- read.csv(&quot;data/teaching-curves.csv&quot;)
+d$group &lt;- factor(d$group); d$visit &lt;- factor(d$visit)
+f &lt;- gls(y ~ group * visit, data=d,
+         correlation=corSymm(form=~as.numeric(visit)|id),
+         weights=varIdent(form=~1|visit), method=&quot;REML&quot;)
+coef(f); vcov(f)
+</code></pre>
+<p>为验证“ANCOVA响应减基线”的代数，附件另外用同一$X$做了系数等价检查，非基线系数最大差约$3.2\times10^{-14}$，基线系数差为1。那一步普通回归仅作代数验证，没有用其独立行标准误作纵向推断。</p>
+<h2 id="5-10-延伸阅读与案例迁移">5.10 延伸阅读与案例迁移</h2>
+<p>作者推荐进一步阅读反应剖面、重复测量和基线调整相关文献。本章的长期价值是把“模型”翻译成“对什么均值作何种比较”。更深入的曲线见第6章，协方差见第7章，缺失与退出见第17–18章。</p>
+<p>原书习题把框架迁移到胆固醇随访：基线及6、12、20、24个月，比较不同处理，并考虑实验室未测与退出。应先区分随机治疗比较和安全性随时间的描述，明确基线策略，画均值/个体轨迹与缺失表，再指定主要对比。这里未获取该习题完整原始资料，不能给出虚构的原研究数值答案。</p>
+<h2 id="综合案例-一份可审核的tlc结果说明">综合案例：一份可审核的TLC结果说明</h2>
+<p><strong>研究问题：</strong> 在0、1、4、6周内，两组相对各自基线的血铅变化是否相同？<strong>模型：</strong> 原书非约束均值剖面，组×访视交互，共同UN协方差。<strong>总体证据：</strong> 原书Wald107.79，3自由度，支持变化模式不同。</p>
+<p><strong>量化：</strong> 第6周治疗减对照的变化差−3.152 μg/dL，SE1.257，未调整的渐近95%区间约−5.616至−0.688。早期差异更大，提示不能用一个恒定组差描述整个观察期。<strong>边界：</strong> 该变化差与第6周水平差不同；多个访视区间未同时校正；原书报告以血铅为结局，不能由此推断其他未分析的健康结局。随机化支持设计层面的比较，基线检验不承担验证随机化的任务。</p>
+<h2 id="练习">练习</h2>
+<div class="exercise"><div class="ex-num">练习5.1 假设辨析</div><p>两组均值分别为(10,12,14)与(13,15,17)。平行、平坦、重合哪些成立？</p><details><summary>展开答案</summary><p>平行成立，组差恒为3；不平坦，因为均值随访视上升；不重合，因为每次均值不同。平行不等于两组没有差别。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习5.2 从系数到均值</div><p>TLC表5.5中，计算治疗组第4周均值、当周组差及变化差。</p><details><summary>展开答案</summary><p>治疗均值26.272+0.268−2.202−8.824=15.514；安慰剂24.070，所以水平差−8.556；变化差为−8.824。SE不能只把几个SE相加，必须使用系数协方差矩阵。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习5.3 自由度</div><p>3组、5次访视，原响应与4次变化响应的主要联合检验各几自由度？</p><details><summary>展开答案</summary><p>原响应组×时间为(3−1)(5−1)=8。变化响应交互只有(3−1)(4−1)=6，还须把2自由度组效应加入联合检验，才检验全部变化差为0。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习5.4 AUC权重</div><p>0、2、5时测量，推导减基线AUC权重，并给出单位。</p><details><summary>展开答案</summary><p>原梯形权重(1,2.5,1.5)，观察时长5，故减基线后(−4,2.5,1.5)。和为0。若结局为浓度、时间为周，单位为浓度×周。除以5后才是整个时间区间的平均基线变化。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习5.5 抵消的反例</div><p>某组相对参照的变化差为(−6,0,6)。平均变化差的检验足以排除轨迹差异吗？</p><details><summary>展开答案</summary><p>不足。等权平均为0，但早期与晚期方向相反，总体交互可能明显。1自由度检验只检验一个投影，不能排除与它正交的差异。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习5.6 基线检验</div><p>随机试验基线P=0.8，所以决定使用共同基线模型；另一试验P=0.02，所以改用变化分值。该规则有什么问题？</p><details><summary>展开答案</summary><p>随机化的总体基线约束来自设计，而非P值；样本偶然差异不改变随机机制。临时按基线显著性选择分析会改变估计目标及推断流程。应依据设计、目标和预定模型处理基线，并作合适的敏感性分析。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习5.7 共同斜率与缺基线</div><p>基线对第1周的预测斜率0.8、对第6周0.4。共同斜率ANCOVA遗漏什么？一人缺基线但有全部随访时，策略2与4会怎样？</p><details><summary>展开答案</summary><p>共同斜率不能描述访视特异预测关系，应考虑基线×访视。策略2可在联合模型与缺失假设下利用随访；策略4的基线是缺失协变量，需要额外处理，否则通常不能使用此人。不能把结局ML自动扩展到缺失协变量。</p></details></div>
+
+<div class="exercise"><div class="ex-num">练习5.8 Lord悖论</div><p>观察性两组基线差5、随访差5；基线预测斜率0.7。求边际变化差及条件组差，并说明能否直接作因果解释。</p><details><summary>展开答案</summary><p>边际变化差5−5=0；条件组差5−0.7×5=1.5。前者比较总体平均变化，后者比较相同基线的人。二者并不矛盾；没有关于混杂、选择和时间顺序的额外依据，不能仅凭ANCOVA把1.5解释成因果效应。</p></details></div>
+
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>本章含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>反应剖面</td>
+  <td>response profile</td>
+  <td>依访视排列的均值序列</td>
+</tr>
+<tr>
+  <td>平行剖面</td>
+  <td>parallel profiles</td>
+  <td>组差不随访视改变</td>
+</tr>
+<tr>
+  <td>平坦剖面</td>
+  <td>flat profiles</td>
+  <td>均值不随时间改变</td>
+</tr>
+<tr>
+  <td>重合剖面</td>
+  <td>coincident profiles</td>
+  <td>各组剖面处处相同</td>
+</tr>
+<tr>
+  <td>单元均值编码</td>
+  <td>cell-means coding</td>
+  <td>直接参数化每个组×访视均值</td>
+</tr>
+<tr>
+  <td>参考组</td>
+  <td>reference group</td>
+  <td>系数所依据的对照组别</td>
+</tr>
+<tr>
+  <td>饱和均值模型</td>
+  <td>saturated mean model</td>
+  <td>对每个单元单独设均值</td>
+</tr>
+<tr>
+  <td>总体检验</td>
+  <td>omnibus test</td>
+  <td>同时检验多个差异方向</td>
+</tr>
+<tr>
+  <td>变化之差</td>
+  <td>difference in changes</td>
+  <td>两组基线后变化的差</td>
+</tr>
+<tr>
+  <td>线性对比</td>
+  <td>linear contrast</td>
+  <td>对参数或均值加权求和</td>
+</tr>
+<tr>
+  <td>减基线曲线下面积</td>
+  <td>area under the curve minus baseline</td>
+  <td>积分面积减基线矩形</td>
+</tr>
+<tr>
+  <td>原始变化分值</td>
+  <td>raw change score</td>
+  <td>随访值减基线</td>
+</tr>
+<tr>
+  <td>调整后变化分值</td>
+  <td>adjusted change score</td>
+  <td>又对基线作协变量调整的变化</td>
+</tr>
+<tr>
+  <td>协方差分析</td>
+  <td>analysis of covariance / ANCOVA</td>
+  <td>用基线等变量调整组比较</td>
+</tr>
+<tr>
+  <td>约束纵向分析</td>
+  <td>constrained longitudinal analysis</td>
+  <td>施加共同总体基线等约束</td>
+</tr>
+<tr>
+  <td>访视特异斜率</td>
+  <td>visit-specific slope</td>
+  <td>基线预测作用可随访视变化</td>
+</tr>
+<tr>
+  <td>Lord悖论</td>
+  <td>Lord's paradox</td>
+  <td>不同基线处理回答不同问题</td>
+</tr>
+<tr>
+  <td>可忽略缺失</td>
+  <td>ignorable missingness</td>
+  <td>可在指定条件下忽略缺失机制的似然分析</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="易错点">易错点</h2>
+<ul>
+<li><strong>把交互系数当该周组差。</strong> 有非零基线组系数时，水平差还要加上它。</li>
+<li><strong>只报整体P值。</strong> 整体检验不指出幅度、方向和主要发生时段，需同时给科学对比及区间。</li>
+<li><strong>把UN理解为没有假设。</strong> 它仍需正定、可估计性及合适的跨受试者共享方式。</li>
+<li><strong>平均随访和时间平均混用。</strong> 不等间隔时权重不同，单位也可能不同。</li>
+<li><strong>变化模型只看交互。</strong> 这样遗漏第一个随访的共同变化差，应检验组主效应与交互的联合假设。</li>
+<li><strong>对所有随访强制一个基线斜率。</strong> 可能遗漏访视特异关系，不能默认与共同基线纵向模型完全相同。</li>
+<li><strong>因某方法更显著而选它。</strong> 目标量和设计先于功效比较；观察性条件比较尤其要解释比较人群。</li>
+<li><strong>由基线不显著验证随机化。</strong> 设计依据与一次样本的P值是两件事。</li>
+<li><strong>把舍入表复算当个体资料重拟合。</strong> 数值来源和精度必须一起报告。</li>
+</ul>
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用一句话定义均值反应剖面。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分共同访视安排与每人记录完整。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能分别给出平行、平坦、重合的反例。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导$(G-1)(n-1)$自由度。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出两组3时点的单元均值设计矩阵。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把平行假设写成$L\beta=0$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明参考编码下四类系数的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能从TLC系数恢复某周水平差与变化差。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道含交互时计划的加权平均效应仍可定义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出Wald统计量及其近似条件。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我知道改变均值模型比较LRT时要用ML。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能推导不等间隔AUC的权重与单位。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释一自由度对比的功效与盲点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么不能事后挑最佳对比再套单次P值。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分变化分值固定基线斜率1与ANCOVA估计斜率。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算$n=5,\rho=0.4$的0.52方差比。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用具体数值解释Lord悖论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出四种基线策略的响应向量与联合检验。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释基线×访视及缺失基线带来的问题。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分原书报告、舍入汇总复算与教学构造结果。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲：</strong> <a href="06-parametric-curves.html">第6章 参数化曲线</a>——从自由的访视均值转向可解释的斜率、曲率与分段变化。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="04-estimation-inference.html"><span>上一章</span>4 · 估计与统计推断</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="06-parametric-curves.html"><span>下一章</span>6 · 均值建模：参数化曲线</a>
+    </nav>
+
+    <footer class="foot"><p>依据 Fitzmaurice、Laird 与 Ware《Applied Longitudinal Analysis》第二版（Wiley，2011）。作者观点均为转述；教学补充和构造数据在正文中另行标注。</p><p class="muted">离线公式与交互图 · 阅读和清单勾选不代表已掌握</p></footer>
+  </main>
+</div>
+</body>
+</html>

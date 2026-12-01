@@ -1,0 +1,55 @@
+Teaching group counts and resistance:
+   resistant
+A     0   1
+  0 689 139
+  1  43  29
+
+  0   1   2 
+138 221 541 
+Overall deaths: 659 
+                coef exp(coef)   se(coef)         z     Pr(>|z|)
+early      1.1183114 3.0596832 0.19535221  5.724590 1.036836e-08
+late      -0.2261590 0.7975912 0.21054053 -1.074183 2.827407e-01
+resistant  0.4438229 1.5586544 0.09698367  4.576264 4.733528e-06
+  cut    loglik
+1   6 -4008.560
+2   9 -4005.119
+3  12 -4005.306
+4  18 -4004.014
+5  24 -4009.067
+             chisq df          p
+resistant 4.166237  1 0.04123729
+GLOBAL    4.166237  1 0.04123729
+Final standardized S uses fully stratified A x resistance Cox baselines; no common resistance HR assumed.
+Bootstrap success: 199 / 199 
+      quantity  estimate     lower     upper
+S0_24    S0_24 0.6925556 0.6586522 0.7200850
+S1_24    S1_24 0.4749458 0.3559522 0.6137990
+F0_24    F0_24 0.1693865 0.1470177 0.1968795
+F1_24    F1_24 0.4500065 0.3402164 0.5519551
+               quantity  estimate      lower     upper
+S0_minus_S1 S0_minus_S1 0.2176098 0.06514152 0.3380709
+F1_minus_F0 F1_minus_F0 0.2806200 0.16300166 0.3780789
+CHECKS PASSED: coherent multistate probability mass; standardized predictions bounded; bootstrap refits G and outcomes.
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] survival_3.8-6
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0 Matrix_1.7-5   splines_4.6.0  grid_4.6.0     lattice_0.22-9

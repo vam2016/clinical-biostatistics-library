@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>监管科学中的创新统计学 · 交互式学习教程</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">IS</span>
+    <span class="brand-text">监管科学中的创新统计学<small>Innovative Statistics in Regulatory Science — Shein-Chung Chow (2020)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main class="content" style="max-width:900px">
+  <div class="chapter-head">
+    <div class="eyebrow">Shein-Chung Chow · Duke University School of Medicine · Chapman &amp; Hall/CRC Biostatistics Series · 2020</div>
+    <h1>监管科学中的创新统计学<br>交互式学习教程</h1>
+    <p class="subtitle">什么样的证据能被监管机构接受？假设检验与置信区间怎样对应？终点与界值怎么选？
+      缺失、多重性、样本量怎样影响结论？特殊产品走什么监管路径？
+      这本书用 <strong>18 章</strong>把监管统计从概念底座一路讲到证据质量、产品专题与前沿人群。
+      教程共 19 讲，每讲一份可离线阅读的完整讲义。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">讲次</div><div class="value">19<span class="unit"> 讲规划</span></div></div>
+    <div class="stat"><div class="label">原书章节</div><div class="value">18 <span class="unit">章正文</span></div></div>
+    <div class="stat"><div class="label">已生成图表</div><div class="value" id="viz-count">56</div></div>
+    <div class="stat"><div class="label">已生成练习/自检</div><div class="value" id="ex-count">247</div></div>
+  </div>
+
+  <div class="box key">
+    <div class="box-title">怎么用这套教程</div>
+    <p>每讲是一份独立讲义，结构固定：<strong>学习目标 → 先修检查 → 按节讲解 → 教学补充 → 交互演示 → 案例 → 练习（答案折叠）→ 英汉术语 → 易错点 → 原书问题记录 → 复习清单</strong>。
+    这本书不是软件手册，也不是监管法规汇编；它的主线是：
+    <strong>监管问题 → 估计/检验目标 → 终点与边界 → 数据缺陷处理 → 可重复/外推/一致性 → 监管可接受性</strong>。
+    读每一章时固定问五个问题：监管问题是什么？估计或检验的目标是什么？终点与边界怎么定？数据缺陷怎么处理？结论能否外推、能否被监管接受？</p>
+    <p style="margin-bottom:0">这本书的定位可以压成一句话：
+    <strong>监管统计不是把方法做得更复杂，而是让证据在审评中站得住</strong>。
+    它的收益是证据质量与决策确定性；代价是假设的可检验性、数据的完整性、分析的预设定，以及跨区域、跨人群的可解释性。</p>
+  </div>
+
+  <h2>学习路线</h2>
+  <p class="muted" style="font-size:.86rem"><strong>00–18 讲已全部生成并验收（2026-11-17）</strong>；18 章讲义全部完成，可从头复习或按需查阅。每讲标为 <code>material_ready</code>：资料可读、可练，掌握状态待你实际作答后再更新。四条线索是教学编排，不是原书分部。</p>
+
+  <h3 style="margin-top:2em">开始</h3>
+  <div class="roadmap">
+    <a class="road-row" href="00-plan.html">
+      <div class="road-num">00</div>
+      <div><div class="road-title">学习规划与工作流</div>
+      <div class="road-desc">19 讲速览、四条线索、监管统计五问主线、18 章地图、页码偏移 +23、27 个译本 HTML ≠ 18 章、8 张正文章末空白页 + 参考文献末页空白、无 R 代码与教学实现规则；图 0.1「18 章篇幅与四条线索」、图 0.2「印刷页 ↔ PDF 页换算器」</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第一段 · 监管统计的概念底座（第 1–5 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="01-introduction.html">
+      <div class="road-num">01</div>
+      <div><div class="road-title">导论</div>
+      <div class="road-desc">监管统计的定义与三条原则；混杂与交互（ISIS-2）、假设检验与 p 值、单侧/双侧（1/20 vs 1/40）、临床重要性与 assay sensitivity、再现性与可推广性（表 1.6、表 1.7）；自适应设计、n-of-1、主方案、贝叶斯；十二个实际争议问题（证据总体、新药 95% vs 仿制药 90% 区间、终点、期中标准、NI/等效界值、缺失、多重性、样本量、一致性、外推、多组分、顾问委员会、FDA 倡议）；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="02-totality-of-evidence.html">
+      <div class="road-num">02</div>
+      <div><div class="road-title">证据总体</div>
+      <div class="road-desc">21 CFR 314.126 八条标准；阶梯五层与三条 fundamental assumptions（ABP215/MYL-1401O ODAC 案例）；线性模型 (1)–(6)、表 2.3 八情形；生物类似性指数三步、p0 = 80%×P_RR、复现概率与 Owen Q；95%/90% 争议的 size-α 缺口；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="03-hypothesis-testing-vs-ci.html">
+      <div class="road-num">03</div>
+      <div><div class="road-title">假设检验与置信区间</div>
+      <div class="road-desc">点假设 (3.1) 与区间假设 (3.2)–(3.5)；无定论概率 4%；多重参考与同时置信区间（original/integrated/least favorable）；TOST ↔ 90% CI、TST ↔ 95% CI；覆盖率 vs 显著性水平 vs 规模；CI_W/CI_L/CI_E/CI_2α 与包含链条件；(3.10) 排序与模拟；二分类 Adjusted Wald vs Tango；(3.11) 样本量；Appendix 2×2 交叉模型；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="04-endpoint-selection.html">
+      <div class="road-num">04</div>
+      <div><div class="road-title">终点选择</div>
+      <div class="road-desc">表 4.1 十名受试者与表 4.2 样本量；四类派生终点（绝对/相对变化、绝对/相对差应答者）×两类界值 = 表 4.3 的八策略；对数正态模型与六个假设 (4.1)–(4.6)；检验统计量/效能/样本量 (4.7)–(4.19)、界值换算 (4.20)；表 4.4–4.9 数值研究（切换终点的效能从 80% 掉到 40%–60%）；复合终点与表 4.10–4.11（OS/RR/TTP 6213/45/351）；治疗指数 (4.23)–(4.38)、条件概率 p1/p2 与表 4.12；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="05-noninferiority-equivalence-margin.html">
+      <div class="road-num">05</div>
+      <div><div class="road-title">非劣效性/等效性界值</div>
+      <div class="road-desc">非劣效/等效/优效的判定尺与闭合检验；表 5.1 界值-样本量（NI 列可复算、等效列高 9%）；ICH E10 两条标准与 FDA 2010 固定界值法/合成法；保留率 r 与 M=r(C−P)；M1/M2、M3/M4、M5/M6 与表 5.3/5.4 八种界值（M3 28.4 vs 27.7、M4 8.5 vs 21.0、M6 14.1 vs 15.1）；四个风险准则 SSR/RED/RR/TERI；5.5.2 连续终点式 (5.15)–(5.24)；5.5.4 示例的 n=274/SSR=9 复算矛盾；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第二段 · 证据质量（第 6–11 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="06-missing-data.html">
+      <div class="road-num">06</div>
+      <div><div class="road-title">缺失数据</div>
+      <div class="road-desc">MCAR/MAR/MNAR 与 unit/item 无应答者；LOCF 模型 (6.1) 的偏倚-方差与 Shao–Zhong (6.2)/(6.3)；均值/中位数/回归填补 (6.4)；边际 vs 条件热卡、Theorem 6.1 与 X²_W/X²_G/D；独立性检验尺度、分层/跨层填补 Theorem 6.2；MMRM/GEE/MI-GEE 与 ICH E9(R1) estimand；2×3 交叉 (6.5)/(6.9)–(6.13) 与表 6.1 复算（δ=−3.446 vs 书 −3.65）；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="07-multiplicity.html">
+      <div class="road-num">07</div>
+      <div><div class="road-title">多重性</div>
+      <div class="road-desc">CWE/FWER 与 1−(1−α)^k 的独立前提；七类多重性；ICH E9/EMEA/FDA 2017 草案与四个争议问题；Bonferroni (7.1)、Tukey (7.2)/(7.3)、Duncan (7.4)、Dunnett (7.5)/(7.6)；闭合检验的超集方向与剂量探索步骤；Simes/Holm/Hochberg/Hommel/Rom；门控条件 A/B/C 与表 7.1 决策矩阵、表 7.2 临界值（c₂ 随 ρ 变、c₃ 不变）；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="08-sample-size.html">
+      <div class="road-num">08</div>
+      <div><div class="road-title">样本量</div>
+      <div class="road-desc">四种样本量思路（精密度/效能/再现性/概率陈述）与四个类别（估计/重新估计/论证/调整）、七类输入；相等/非劣效/优效/等效四假设与图 8.1 重绘；单样本 (8.1)–(8.3) 与表 8.1 的 12 个公式（连续/二分类/事件发生时间）；派生终点 X/Y/应答率与六假设 (8.4)–(8.9)、(8.10)–(8.22) 的下标/符号问题；多阶段自适应 (8.23)–(8.29) 与两阶段 α=α₁+α₂(β₁−α₁)；方案修正敏感度指数 Δ；多区域 (8.30)–(8.32) 与 0.224 复算；样本量不稳定性与 90% CI 方法；3 幅图（图 8.1 重绘 + 2 幅教学构造）+ 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="09-reproducible-research.html">
+      <div class="road-num">09</div>
+      <div><div class="road-title">可重复性研究</div>
+      <div class="road-desc">显著一次 ≠ 可重复：power 与再现概率的区别、winner's curse；三种定义（估计效能/95% 下置信限/贝叶斯后验均值）；等方差两组 (9.3)–(9.8)、Welch、配对、2×2 交叉、a 组 F；置信限 (9.18)–(9.19) 与贝叶斯 (9.20)–(9.21) 蒙特卡洛；表 9.1–9.3 节选与表 9.5 完整转录；单试验 90% 门槛（|T|≥5.7 或 3.96）；样本量重估 n*/n=(T*/T)²；可推广概率 Δ (9.23) 与精神分裂症例；3 幅教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="10-extrapolation.html">
+      <div class="road-num">10</div>
+      <div><div class="road-title">外推</div>
+      <div class="road-desc">目标患者总体迁移与可推广性；敏感度指数 Δ=(1+ε/μ0)/C 与 80%–120% 准则、掩蔽效应、表 10.1；三种随机情形与定理 10.1–10.3（混合正态、逆伽马混合、正态–逆伽马）、EM 与 Appendix 梯度；log Δ 的渐近正态、z 规则与区间准则的冲突；哮喘试验表 10.2 三情形 Δ̂=1.0791/1.0566/0.4726 的复算矛盾与样本量；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="11-consistency-evaluation.html">
+      <div class="road-num">11</div>
+      <div><div class="road-title">一致性评价</div>
+      <div class="road-desc">MRCT 与多中心、Nevius 四条件、「未拒绝不一致 ≠ 一致」；六类方法：Shih 预测概率 (11.1)、Tse 一致性指数 (11.2)–(11.4)、敏感度指数 80%–120% 三种判据、再现/可推广概率与 RP 比、Chow–Hsiao 贝叶斯混合先验、日本 MHLW 保证概率 ρ≥.5；表 11.1 适用性矩阵；两个模拟设计（80 配对/140 两组、10 区域）与 17 种方法、表 11.4–11.6/11.8–11.10、四类亚组与「假一致」；卒中 NI 实例（HR 界值 1.40、38 国、表 11.11–11.14、间接比较与保留率 85.7%/71.5%）；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第三段 · 产品与设计专题（第 12–15 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="12-multi-component-tcm.html">
+      <div class="road-num">12</div>
+      <div><div class="road-title">多组分药物——中医药开发</div>
+      <div class="road-desc">表 12.1 七个根本差异（单/多组分、固定/灵活剂量、客观/主观诊断、治疗指数、机制、循证/经验、总体/个体）与四诊、三个意图问题；设计（平行/交叉/三臂/析因）与 Hsiao 四组校准/验证、Barthel 与六域终点、匹配安慰剂、150 vs 90 例/组；Tse 质量控制一致性 (12.1)–(12.8) 与表 12.2/12.3（表 12.3 的 p0 不可达）、批次模型与两相关组分；稳定性因子模型 (12.15)–(12.23) 与表 12.4–12.6（27 个月 vs 组分 B 19 个月）；校准五模型、效度/信度/耐用性 (12.24)–(12.28)；疾病指数 (12.29)–(12.37) 与零假设方向纠正；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="13-adaptive-trial-design.html">
+      <div class="road-num">13</div>
+      <div><div class="road-title">自适应试验设计</div>
+      <div class="road-desc">自适应设计的定义（Chow 2005、PhRMA、FDA 2010b/2018 三批评、EMEA flexible design）；三类调整（前瞻性/设计内、同期/权宜、回顾性）与十种设计（自适应随机化、成组序贯、SSRE、弃暗、自适应剂量、生物标志物、治疗转换、假设自适应、无缝 II/III、多重）；Li 2006 七种 I 类错误调整与三个监管问题；方案修正 3–5 与移动目标人群；例 13.1–13.5（TER/STER/CRM 与表 13.1、NHL PFS、MM 弃暗与 Bonferroni 209/1,045、HCV 无缝 120+268 vs 306、靶向 Designs A/B/C）；图 13.1 无缝流程重绘、图 13.2 分类矩阵、图 13.3 MTD 正确率（表 13.1 + 教学模拟）；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="14-dose-selection-criteria.html">
+      <div class="road-num">14</div>
+      <div><div class="road-title">剂量选择标准</div>
+      <div class="road-desc">两阶段无缝自适应设计与 FDA 三个关切（I 类错误、选错剂量、期中偏离）；记号 d_i=D_i−D_0、CI 与合并标准差 S̃ 的 √2 缺口；四个剂量选择标准：条件功效 C1、精密度 p⁺、预测成功概率 p^s、成为最佳概率 p^b 的积分与独立性假设；共同主要终点与 α/2 分配；VMS 示例表 14.1（总体概率=两端点概率之积、表头「标准误」实为 SD、终点方向）；表 14.2–14.6 模拟（N=100/150/200 × 七个 SD，C1 的 33.3% 并列假象、表 14.6 情景 2 与联合最大公式矛盾）；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="15-generics-biosimilars.html">
+      <div class="road-num">15</div>
+      <div><div class="road-title">仿制药与生物类似药</div>
+      <div class="road-desc">表 15.1 七组根本差异（化学合成/活细胞、结构明确/异质、易/难表征、稳定/变异、无/有免疫原性、口服/注射、全科/专科）；ABE 的 90% CI 与两侧 5% TOST 的等价推导；2×2 交叉估不出个体内方差，Balaam/双序列三周期/四序列四周期/重复 2×2/Williams 各能估什么；PBE/IBE (15.2) 与掩蔽效应、2003 年 FDA 不要求；SABE 为 σD²=0 特例（书未写）、SCDI 三步（δ=0 处失败的「近似」、最终判据方向问题、H01/H02 同向）；BPCI Act 与 FDA 三步走、生物类似≠可互换、switching/alternating 与换药设计；复现概率 (15.3)、生物类似性指数、R-R 基线 (15.5)/(15.6)、p₀=80%×P_RR、全局指数、图 15.1；2017/2018/2019 分析相似性指南与 QR 前提；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+  </div>
+
+  <h3 style="margin-top:2em">第四段 · 前沿与特殊人群（第 16–18 章）</h3>
+  <div class="roadmap">
+    <a class="road-row" href="16-precision-medicine.html">
+      <div class="road-num">16</div>
+      <div><div class="road-title">精准医学</div>
+      <div class="road-desc">传统/精准/个体化医学的三层推断单位（表 16.2 的四处矛盾）；NRC 定义与误差链；Herceptin 的 HER2 亚组（表 16.1 九行、18 例缺 FISH、RR 上限 1.00、2+ vs 3++、10% 不一致）；四种富集设计 A–D（图 16.1–16.4）与表 16.3；误分类期望 (16.2) 与偏倚 −(1−γ)(θ−θ−)、PPV 67.86% 的方向错误；朴素 t 检验与覆盖率崩塌；混合模型 (16.3) 的乘积形式错误（积分 0.8825）；完全数据似然 (16.4) 与 EM（γ 可识别性、剖面似然）；参数化自助法与检验 (16.5)；288 组合与「14.6% vs 277」矛盾；表 16.4 四格与 θ1–θ5 的下标/权重错误、δ=πγ1+(1−π)γ2；设计 C/D 与未诊断组；贝叶斯先验与条件后验（θ 后验均值写成和）；文献综述；案例审查；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="17-big-data-analytics.html">
+      <div class="road-num">17</div>
+      <div><div class="road-title">大数据分析</div>
+      <div class="road-desc">大数据分析定义与 BD2K 四领域（压缩、可视化、溯源、整理）；代表性、选择偏倚 μ=rμP+(1−r)μN 与异质性；敏感度指数 (1+ε/μ0)/C 与 80%–120%；Part 11 五条要求与四步合规；缺失数据三层；倾向评分 p(X)=Pr[T=1|X] 与「post-study randomization」批评；logistic 建模、变量选择与 90/10 验证；荟萃分析四类问题与定性/定量交互（英文原文漏 not）；(17.1) 的 μB/μ 混用、r̂ 方向说反、E(r̂)+Δ=r 符号错、(17.2) 的 Δ/ε 两次定义、μ̂N 分母与方差两行不等；表 17.1 十五格；再现概率 (17.3) 与 p≠r 的强假定；EP/CB 两步程序（无公式）与 (17.4) 边界距离；1,000 vs 4,400；表 17.2–17.4 转录与 EP「温和」/CB「过冲」；Figure 17.1/17.2 图题错位；案例审查；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+    <a class="road-row" href="18-rare-disease-drug-development.html">
+      <div class="road-num">18</div>
+      <div><div class="road-title">罕见病药物开发</div>
+      <div class="road-desc">罕见病与孤儿药（200,000 人定义、四项激励、实质性证据）；开发挑战与自然史研究、Grady 伦理、生物标志物富集、再现/可推广概率、样本量替代进路；完全 n-of-1 的 2^p 条序列与 Table 18.1；两阶段无缝自适应、主方案/平台（Table 18.3 无设计名）、贝叶斯借用；模型与 Table 18.4/18.5 的 16×4 对比系数（行序置换 1, 9, 5, 10, 2, 11, 12, 6, 4, 13, 7, 14, 3, 15, 16, 8、1/264 归一化、方差 1/11 与 4/33）；T_k=Σp_i、Table 18.6–18.8 停止边界（含 β1 分支切换）、校正 p 值与 ±20% 样本量；PCI/相对效率/再现概率；有效果 vs 并非无效果、两阶段监管提案与概率监测；3 张教学图 + 10 练习 + 3 自检</div></div>
+    </a>
+  </div>
+
+  <h2>关于这本书的数据</h2>
+  <p>原书没有公开的受试者级数据，正文以公式、汇总表、监管案例与模拟结果为主。
+  教程的数字分三类：<strong>原书数据</strong>（逐格转录并复算，注明印刷页）、<strong>教学构造</strong>（按书中情景模拟，不可引用为证据）、<strong>教学补充</strong>（原书没有的推导或与其他教程的对接）。</p>
+  <p class="muted" style="font-size:.86rem">页码引用一律用<strong>印刷页</strong>。PDF 物理页 = 印刷页 + 23，全书恒定、章界不跳变；18 个章首与参考文献/索引锚点已逐一核实，明细见 <code>progress.json</code>。
+  译本文件头标注的「原书第 A–B 页」是 PDF 物理页，不是印刷页；18 章的 pagemark 连续，但公式、表格、图题仍需回英文 PDF 核对后才引用。
+  译本 18 章共 104 张表、162 个图/图片元素（含公式截图），讲义每讲只挑 2–3 张非画不可的图重画，不拷贝原书图片。</p>
+
+  <footer class="foot">
+    <p>本教程为学习资料，依据 Shein-Chung Chow，
+    <em>Innovative Statistics in Regulatory Science</em>（Chapman &amp; Hall/CRC Biostatistics Series，2020）编写。
+    中文讲解、交互图与练习为教学增补。原书讨论的是监管审评与批准过程中使用的统计方法、证据标准与监管政策；
+    教程把<strong>作者观点、领域共识、监管要求与教学补充</strong>分开标注；模拟数据除注明外均为教学构造，
+    不构成临床、伦理或监管建议。</p>
+    <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+  </footer>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var btn = document.getElementById("theme-toggle");
+  var saved = null; try { saved = localStorage.getItem("irs-theme"); } catch (e) {}
+  var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+  btn.textContent = theme === "dark" ? "☀" : "◐";
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    btn.textContent = next === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("irs-theme", next); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

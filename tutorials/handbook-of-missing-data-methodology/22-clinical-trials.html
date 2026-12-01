@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 22 章　临床试验中的缺失数据 · 缺失数据方法论手册</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/mdm.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">MD</span>
+    <span class="brand-text">缺失数据方法论手册<small>Handbook of Missing Data Methodology — Molenberghs et al. (CRC, 2015)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">第 6 部分　专题 · 第 22 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#22-1-引言-监管情境为什么特殊">22.1 引言：监管情境为什么特殊</a><a class="toc-l3" href="#22-1-1-随机化的平衡-以及缺失数据如何破坏它">22.1.1 随机化的平衡，以及缺失数据如何破坏它</a><a class="toc-l3" href="#22-1-2-监管决策与-可预测性">22.1.2 监管决策与“可预测性”</a><a class="toc-l3" href="#22-1-3-什么算-合理分析-carpenter-kenward-三条件">22.1.3 什么算“合理分析”：Carpenter–Kenward 三条件</a><a class="toc-l2" href="#22-2-预防缺失数据">22.2 预防缺失数据</a><a class="toc-l3" href="#22-2-1-设计选项-能减少哪些退出-不能减少哪些">22.2.1 设计选项：能减少哪些退出，不能减少哪些</a><a class="toc-l3" href="#22-2-2-实施与行为-完成率应获得与入组率同等的关注">22.2.2 实施与行为：完成率应获得与入组率同等的关注</a><a class="toc-l3" href="#22-2-3-失访为什么特别致命-一个抗抑郁药的例子">22.2.3 失访为什么特别致命：一个抗抑郁药的例子</a><a class="toc-l3" href="#22-2-4-预防的限度">22.2.4 预防的限度</a><a class="toc-l2" href="#22-3-估计目标">22.3 估计目标</a><a class="toc-l3" href="#22-3-1-什么是估计目标">22.3.1 什么是估计目标</a><a class="toc-l3" href="#22-3-2-de-jure-与-de-facto">22.3.2 de jure 与 de facto</a><a class="toc-l3" href="#22-3-3-六个示例估计目标">22.3.3 六个示例估计目标</a><a class="toc-l3" href="#交互演示-图-22-1-六个估计目标各自纳入哪段数据">交互演示：图 22.1　六个估计目标各自纳入哪段数据</a><a class="toc-l3" href="#22-3-4-用终点定义消除缺失-成功-失败法与-bocf">22.3.4 用终点定义消除缺失：成功/失败法与 BOCF</a><a class="toc-l2" href="#22-4-分析">22.4 分析</a><a class="toc-l3" href="#22-4-1-主分析-mar-通常是合理默认-但不是-证明">22.4.1 主分析：MAR 通常是合理默认，但不是“证明”</a><a class="toc-l3" href="#22-4-2-模型诊断-关注-影响-不是-是否违背">22.4.2 模型诊断：关注“影响”，不是“是否违背”</a><a class="toc-l3" href="#22-4-3-敏感性分析-比较幅度-不要比较-p-值">22.4.3 敏感性分析：比较幅度，不要比较 p 值</a><a class="toc-l3" href="#交互演示-图-22-2-主分析与敏感性分析的森林图">交互演示：图 22.2　主分析与敏感性分析的森林图</a><a class="toc-l3" href="#交互演示-图-22-3-δ-调整的转折点">交互演示：图 22.3　δ 调整的转折点</a><a class="toc-l2" href="#22-5-示例-两个抗抑郁药数据集">22.5 示例：两个抗抑郁药数据集</a><a class="toc-l3" href="#22-5-1-数据">22.5.1 数据</a><a class="toc-l3" href="#22-5-2-主分析">22.5.2 主分析</a><a class="toc-l3" href="#22-5-3-模型诊断">22.5.3 模型诊断</a><a class="toc-l3" href="#22-5-4-敏感性分析">22.5.4 敏感性分析</a><a class="toc-l3" href="#22-5-5-示例的结论">22.5.5 示例的结论</a><a class="toc-l2" href="#22-6-讨论-本章的六条操作结论">22.6 讨论：本章的六条操作结论</a><a class="toc-l2" href="#教学补充-22-a-mmrm-与-kenward-roger-的直观">教学补充 22.A：MMRM 与 Kenward–Roger 的直观</a><a class="toc-l2" href="#教学补充-22-b-j2r-cr-cir-的平均轨迹-简化">教学补充 22.B：J2R / CR / CIR 的平均轨迹（简化）</a><a class="toc-l2" href="#教学补充-22-c-δ-调整的累积与转折点算术">教学补充 22.C：δ 调整的累积与转折点算术</a><a class="toc-l2" href="#案例-把表-22-10-与-22-11-读成监管结论">案例：把表 22.10 与 22.11 读成监管结论</a><a class="toc-l2" href="#r-复算">R 复算</a><a class="toc-l3" href="#结果解读-五层">结果解读：五层</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">第 6 部分　专题</div>
+      <h1>第 22 章　临床试验中的缺失数据</h1>
+      <p class="subtitle">监管情境与 NRC 三支柱；估计目标与缺失；MMRM 主分析；选择/模式混合/参照基准填补；δ 转折点</p>
+    </div>
+
+    <blockquote>
+<p><strong>本章作者</strong>：Craig Mallinckrodt（Eli Lilly &amp; Company，美国印第安纳波利斯）。原书第 22 章，印刷页 499–524（参考文献 522–524），译本 <code>chapter36.html</code>（236 块、192/192 已译；译本页眉写的是 PDF 物理页 524–549，换算见 README）。</p>
+<p><strong>本章是第 6 部分最长、最“应用”的一章</strong>：它把第 15–20 章的敏感性分析语言搬进监管场景，用一个抗抑郁药试验的 11 张表走完“目标 → 预防 → 主分析 → 诊断 → 敏感性分析 → 结论”的全流程。读的时候要抓住一条主线：<strong>监管要的不是“一个漂亮的 p 值”，而是一个事先说清目标、事先规定主分析、并用敏感性分析覆盖合理偏离的可审计论证</strong>。</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说明监管情境为什么改变了缺失数据的处理方式：可预测性、Ⅰ 类错误率、事先规定主分析与敏感性分析；</li>
+<li>复述 Carpenter 与 Kenward (2007) 的“合理分析”三条件，并解释每一条对应哪种偏倚/方差问题；</li>
+<li>说明缺失数据为什么破坏随机化的平衡，以及为什么增大样本量不能消除偏倚；</li>
+<li>按时间顺序讲出从“计算便利”到 BOCF/LOCF、“保守估计”信念、再到解析证明与实证研究推翻这条历史线；</li>
+<li>列出 NRC 报告的三根支柱，并说明它们与本章 22.2–22.4 的对应关系；</li>
+<li>说出预防缺失的设计选项（目标亚组、富集/导入期、加用设计、灵活给药）各自的适用边界；</li>
+<li>说出预防缺失的实施/行为选项，并解释为什么“完成率应获得与入组率同等的关注”；</li>
+<li>用五个构成要素写出一个纵向试验的估计目标，并区分 de jure（按医嘱）与 de facto（实际服用）；</li>
+<li>复述六个示例估计目标，说明估计目标 1 与 6、3 与 6 的关键差别，以及补救用药为什么使“效果”推断复杂化；</li>
+<li>说明为什么 MAR 主分析通常是合理的，而 CC/单一填补通常不合理；能复述 CHMP 对 LOCF 的有限宽容及其前提；</li>
+<li>描述缺失数据下的模型诊断：残差假定、局部影响、相关结构选择、first-to-converge、三明治估计的代价；</li>
+<li>说出三类 NMAR 分析（选择模型、模式混合模型、共享参数模型）的结构，以及 CCMV/NCMV/ACMV/NFD 四种识别性限制；</li>
+<li>解释受控填补、参照基准填补的三个子族（J2R/CR/CIR）、δ 调整与转折点的逻辑；</li>
+<li>读懂表 22.1–22.11，并用本讲的 R 复算指出书中哪些数字对得上、哪些对不上、哪些是不同分析模型的产物。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>缺失机制与可忽略性</strong>：第 01 讲；MAR/MNAR 的不可检验性：第 15 讲。</li>
+<li><strong>选择模型 / 模式混合 / 共享参数</strong>：第 04 讲；第 16 讲给出敏感性版本。</li>
+<li><strong>多重填补与 Rubin 规则</strong>：第 11–14 讲；δ 调整与模式混合 MI：第 19 讲。</li>
+<li><strong>敏感性分析与专家提炼</strong>：第 15–20 讲；本章是这些工具在监管场景的落地。</li>
+<li><strong>纵向数据的 MMRM / 随机效应模型</strong>：第 03、06 讲；本章会复习模型形式，但不从头推导。</li>
+<li><strong>临床试验基本语汇</strong>：随机化、ITT、退出、补救用药、LOCF/BOCF、SAP、DMC/IRB；第 21 讲已给伦理背景。</li>
+<li><strong>假设检验与标准误</strong>：p 值、置信区间、Ⅰ 类错误；任何统计入门。</li>
+</ul>
+<p>缺先修时，至少回看第 04 讲的三种模型族、第 19 讲的 δ 调整、第 21 讲的“估计目标四要素”。本章的表格很多，但概念骨架只有一句：<strong>先定目标，再定主分析，再用敏感性分析覆盖偏离</strong>。</p>
+<hr />
+<h2 id="22-1-引言-监管情境为什么特殊">22.1 引言：监管情境为什么特殊</h2>
+<h3 id="22-1-1-随机化的平衡-以及缺失数据如何破坏它">22.1.1 随机化的平衡，以及缺失数据如何破坏它</h3>
+<p>原书先回顾临床试验的基本结构：</p>
+<ul>
+<li>证据主要来自<strong>随机化临床试验</strong>；</li>
+<li>许多试验在基线测量，随后在治疗期间反复测量，某些情况下在治疗结束后继续测量；</li>
+<li>肿瘤试验可以把多个基线后评估概括为<strong>事件发生时间</strong>，或“到某个地标时间点为止发生事件的患者百分比”；</li>
+<li>其他试验可以把多次测量用于<strong>纵向重复测量分析</strong>，既可以聚焦某个地标时间点，也可以考察跨时间点的结局（Mallinckrodt 2013a）。</li>
+</ul>
+<p>随机化的作用被原书用一句话说清：它通过<strong>平衡已知与未知因素</strong>，使治疗组与对照组之间的比较公平；其意图是让观察到的组间差异可归因于<strong>治疗本身的因果差异</strong>，而不是其他因素。</p>
+<p>缺失数据破坏的正是这个平衡：</p>
+<blockquote>
+<p>如果退出研究的患者与完成研究的患者在感兴趣结局上存在差异（情况通常如此），随机化所提供的平衡就会丧失。这种失衡会使治疗组间比较产生偏倚。随着缺失数据比例升高，产生更大偏倚的可能性也随之增大。<strong>偏倚无法靠更大的样本量来克服。</strong></p>
+</blockquote>
+<p>最后一句要展开。增大样本量缩小的是<strong>抽样误差</strong>（标准误），不是<strong>系统偏倚</strong>。一个偏倚 0.2 个标准差的估计，在 n=100 时可能不显著，在 n=10000 时会“显著地错”。原书说得更尖锐：大型研究得出的偏倚结果可能更成问题，因为大型研究会让人们对<strong>可能是错误的结果</strong>抱有更足的信心。</p>
+<h3 id="22-1-2-监管决策与-可预测性">22.1.2 监管决策与“可预测性”</h3>
+<p>原书接着解释监管情境的特殊性：监管方做的是<strong>是/否的批准决定</strong>，而不只是描述数据；申办方投入巨资，希望知道“什么样的发现能支持有利决定”，也就是要求<strong>可预测性</strong>；监管方要确保对所有申办方适用共同要求，同样重视可预测性。</p>
+<p>这带来两个后果：</p>
+<ol>
+<li><strong>高标准信心</strong>：监管方通常在断定药物安全有效之前要求高水平的信心；在结果接近或有歧义时，宁可倾向于不予批准。</li>
+<li><strong>事先规定</strong>：为保持 Ⅰ 类错误率并提高决策过程的可预测性，必须在试验开始之前规定<strong>主要分析方法与敏感性分析</strong>（Little et al. 2010）。</li>
+</ol>
+<p>这不是形式主义。若主分析可以在看到数据后挑选，Ⅰ 类错误率就不再受控；若敏感性分析可以在看到结果后增删，报告就变成了“挑选支持结论的分析”。监管语境把这两个操作都堵死。</p>
+<h3 id="22-1-3-什么算-合理分析-carpenter-kenward-三条件">22.1.3 什么算“合理分析”：Carpenter–Kenward 三条件</h3>
+<p>ICH E9 指南指出：尽管存在缺失数据，只要所用的统计方法<strong>合理</strong>（sensible），试验仍可有效。Carpenter 与 Kenward (2007) 把“合理”拆成三条：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>条件</th>
+  <th>统计含义</th>
+  <th>失效时的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1. 随机变异</td>
+  <td>试验估计的干预效应与总体干预效应之间的变异是<strong>随机的</strong></td>
+  <td>系统偏倚；点估计不再围绕真值</td>
+</tr>
+<tr>
+  <td>2. 相合性</td>
+  <td>样本量增大时，试验估计与总体效应的变异越来越小，估计<strong>逼近真值</strong></td>
+  <td>估计不相合；增大样本量也不会收敛到真值</td>
+</tr>
+<tr>
+  <td>3. 标准误正确</td>
+  <td>对试验效应与真效应之间变异（标准误）的估计<strong>正确反映数据中的不确定性</strong></td>
+  <td>置信区间过窄/过宽；p 值失真</td>
+</tr>
+</tbody>
+</table></div>
+<p>三条全部成立，才能在存在缺失数据时作出有效推断。但原书提醒：<strong>满足这三条的分析，可能与数据完整时满足这三条的分析不同</strong>；而且无论用什么方法，数据缺失就意味着信息损失、估计不如完整数据精确。</p>
+<p>原书还把“能从缺失数据中汲取多少信息”分解为三个因素：</p>
+<ol>
+<li><strong>缺失的数量</strong>；</li>
+<li><strong>对缺失原因/机制理解得多好</strong>；</li>
+<li><strong>结论在各个合理机制下有多稳健</strong>。</li>
+</ol>
+<p>机制无法确定，但理解得越深，可能的机制范围就越窄；可以在这些可能性之间比较结果。<strong>其他条件相同时，数据越完整，结果越可解释</strong>。</p>
+<p>这也解释了本章的结构：22.2 讲“减少数量”，22.3 讲“明确目标”，22.4 讲“用主分析 + 敏感性分析覆盖机制的不确定性”。</p>
+<blockquote>
+<p><strong>作者观点</strong>：Mallinckrodt 反复强调“所有处理缺失数据的手段都依赖不可检验假定”（Verbeke and Molenberghs 2000）。这句话不是悲观主义，而是分析计划的起点：既然假定不可检验，就必须<strong>事先</strong>说明假定、<strong>事后</strong>展示偏离假定的后果。</p>
+</blockquote>
+<hr />
+<h2 id="22-2-预防缺失数据">22.2 预防缺失数据</h2>
+<h3 id="22-2-1-设计选项-能减少哪些退出-不能减少哪些">22.2.1 设计选项：能减少哪些退出，不能减少哪些</h3>
+<p>原书先给出一个“元问题”：<strong>用于预防缺失的试验设计与实施要素，其优点难以评估</strong>。因为临床试验不是为考察“影响保留的因素”而设计的，混杂因素可能掩盖或夸大不同试验实施/方法造成的缺失率差异。</p>
+<p>尽管如此，NRC 指南（Little et al. 2010）仍给出了具体建议。设计选项包括：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>设计选项</th>
+  <th>作用机制</th>
+  <th>主要局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>纳入风险–获益更有利的目标亚群体</td>
+  <td>减少因疗效不佳/不良事件退出</td>
+  <td>推断只适用于该亚群体，不能外推全部患者</td>
+</tr>
+<tr>
+  <td>富集设计（enrichment）</td>
+  <td>在试验中识别更可能获益的亚组</td>
+  <td>需要能快速、可靠地识别亚组；推断焦点转向富集亚组</td>
+</tr>
+<tr>
+  <td>导入期设计（run-in）</td>
+  <td>先开放标签筛选能耐受/应答者，再随机</td>
+  <td>只纳入初始应答者；全部患者仍暴露于安全性风险</td>
+</tr>
+<tr>
+  <td>加用设计（add-on）</td>
+  <td>在标准治疗基础上加试验药</td>
+  <td>对照背景不同，外推受限</td>
+</tr>
+<tr>
+  <td>灵活给药（flexible dosing）</td>
+  <td>允许剂量调整，减少因疗效/耐受退出</td>
+  <td>不能用于需要特定剂量推断的试验（如剂量–反应）</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书特别指出两个限制：</p>
+<ol>
+<li>这些设计通常只影响<strong>因疗效不佳或不良事件</strong>发生的退出，而且主要发生在<strong>非安慰剂组</strong>；灵活给药与富集对减少<strong>安慰剂组</strong>退出几乎没有影响。</li>
+<li>疗效不佳与不良事件通常并不构成早期退出的<strong>绝大多数</strong>原因；患者决定、医师决定、方案违背、失访等也占很大比例。</li>
+</ol>
+<p>所以设计选项能减少一部分退出，但不能解决全部问题。</p>
+<h3 id="22-2-2-实施与行为-完成率应获得与入组率同等的关注">22.2.2 实施与行为：完成率应获得与入组率同等的关注</h3>
+<p>原书把另一半希望放在<strong>试验实施与程序</strong>上：鼓励尽可能把患者保留在随机分配的药物上。这可能最有助于减少<strong>不良事件与疗效不佳以外</strong>的退出，例如患者决定、医师决定、方案违背与失访。</p>
+<p>NRC 小组的具体建议包括：</p>
+<ul>
+<li>尽量减少患者负担；</li>
+<li>采用高效的数据采集程序；</li>
+<li>就“完整数据的重要性”开展教育；</li>
+<li>对完整数据进行监测与激励。</li>
+</ul>
+<p>原书有一句很值得记住的判断：</p>
+<blockquote>
+<p>降低退出率既取决于<strong>行为</strong>，也取决于<strong>设计与实施</strong>。倘若完成率能获得与入组率同等的关注，就可能出现相当大的进展。</p>
+</blockquote>
+<p>这句话的含义是：很多缺失不是“统计问题”，而是“运营问题”。入组率被当作试验成败的关键指标，完成率却常常只在分析阶段才被想起。把完成率提到与入组率同等的位置，可能比任何分析方法的改进都更有效。</p>
+<h3 id="22-2-3-失访为什么特别致命-一个抗抑郁药的例子">22.2.3 失访为什么特别致命：一个抗抑郁药的例子</h3>
+<p>原书用缺失数据分类体系说明“失访”的特殊性。它给 NMAR 一个很有用的操作化定义：</p>
+<blockquote>
+<p>若以已观测结局为条件，未观测数据的统计行为（均值、方差等）与这些数据若被观测到时一样，则缺失情况为 <strong>MAR</strong>；否则就是 <strong>NMAR</strong>（Mallinckrodt et al. 2013b）。</p>
+</blockquote>
+<p>例子：一项为期八周的抗抑郁药试验，某患者前六周有有意义的改善；第 6 周症状明显恶化，并退出研究用药。</p>
+<ul>
+<li>若患者<strong>失访</strong>，没有第 6 周的观测值来反映恶化 → 缺失是 <strong>NMAR</strong>；</li>
+<li>若第 6 周的观测值在退出<strong>之前</strong>已获得 → 缺失<strong>可能</strong>是 MAR（以既往结局为条件）。</li>
+</ul>
+<p>差别不在“有没有退出”，而在“退出前的最后一次观测是否捕捉到了恶化”。这就是为什么原书强调：</p>
+<blockquote>
+<p>试验应力求使保留最大化、使失访最少化，并<strong>记录停用研究用药的原因</strong>。患者决定或医师决定并不能解释停药的原因，只说明是谁作出了决定。</p>
+</blockquote>
+<p>“患者决定”是一个<strong>谁</strong>的答案，不是<strong>为什么</strong>的答案。记录“因为症状恶化”“因为不良事件”“因为搬家”才有分析价值。</p>
+<h3 id="22-2-4-预防的限度">22.2.4 预防的限度</h3>
+<p>预防是“最佳方式”，但不是“充分方式”。原书从头到尾没有说“只要预防到位就不需要处理缺失”。正确的理解是：</p>
+<ul>
+<li>预防减少缺失的<strong>数量</strong>，从而降低偏倚的潜在幅度；</li>
+<li>预防改善对缺失<strong>原因</strong>的理解，从而缩小合理机制的范围；</li>
+<li>但即使预防做得很好，仍会有缺失，仍需要主分析 + 敏感性分析。</li>
+</ul>
+<hr />
+<h2 id="22-3-估计目标">22.3 估计目标</h2>
+<h3 id="22-3-1-什么是估计目标">22.3.1 什么是估计目标</h3>
+<p>原书说，关于缺失数据的讨论中一个重要演变是<strong>聚焦目标的清晰界定</strong>；NRC 建议的第一条就是“清晰界定目标”。原因很直接：缺失数据彼此不同（间断缺失 vs 退出缺失），补救用药有或没有，退出后/补救后的评估有或没有——这些差异会造成歧义。</p>
+<p>原书给估计目标一个极简定义：<strong>估计目标无非是所要估计的对象</strong>。对纵向试验，它可包含五个构成要素：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>要素</th>
+  <th>问题</th>
+  <th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>参数</td>
+  <td>估计什么对比？</td>
+  <td>治疗间平均变化的差</td>
+</tr>
+<tr>
+  <td>时间点/暴露时长</td>
+  <td>在哪个时间点？</td>
+  <td>第 8 周</td>
+</tr>
+<tr>
+  <td>结局度量</td>
+  <td>测什么？</td>
+  <td>舒张压 / HAMD17</td>
+</tr>
+<tr>
+  <td>人群</td>
+  <td>对谁？</td>
+  <td>诊断为高血压的患者</td>
+</tr>
+<tr>
+  <td>随访数据</td>
+  <td>退出后/补救后的数据纳入还是排除？</td>
+  <td>纳入 / 排除 / 仅部分</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书强调：在干预措施的研发过程中，主要目标会不断演变，因此主要估计目标也可能演变；<strong>不能主张某一个估计目标在所有场合都最贴切</strong>。需要做的是厘清各估计目标的优势与局限，针对不同情形挑选最合适的一个。</p>
+<h3 id="22-3-2-de-jure-与-de-facto">22.3.2 de jure 与 de facto</h3>
+<p>原书用“疗效 vs 效果”引出术语：</p>
+<ul>
+<li><strong>疗效（efficacy）</strong>：药物<strong>按医嘱服用</strong>时的效应；</li>
+<li><strong>效果（effectiveness）</strong>：药物<strong>实际服用</strong>时的效应。</li>
+</ul>
+<p>但在疗效/效果的对举下谈估计目标，会忽略许多<strong>安全性参数</strong>也需要分析；对安全性结局去检验一个疗效估计目标没有意义。更一般的术语是（Carpenter, Roger, and Kenward 2013）：</p>
+<ul>
+<li><strong>de jure</strong>（按医嘱服用时）假定；</li>
+<li><strong>de facto</strong>（实际服用时）假定。</li>
+</ul>
+<p>这两个词会贯穿本章。读表 22.8–22.11 时，要不断问：这个分析在估计 de jure 还是 de facto？</p>
+<h3 id="22-3-3-六个示例估计目标">22.3.3 六个示例估计目标</h3>
+<p>NRC 指南为连续型纵向终点（抑郁、疼痛、糖尿病等）列出五个示例估计目标；Mallinckrodt (2013a) 增加第六个。原书的六段描述可以压缩成表 22.A（<strong>教学整理，不是原书表格</strong>）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>估计目标</th>
+  <th>人群</th>
+  <th>随访数据</th>
+  <th>补救用药</th>
+  <th>de jure / de facto</th>
+  <th>关键局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>所有随机化参与者在计划终点处结局改善的差异</td>
+  <td>全部随机化</td>
+  <td>纳入</td>
+  <td>允许，但会混杂</td>
+  <td>de facto</td>
+  <td>补救/随访可能掩盖或夸大最初药物的因果效应</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>耐受者中结局改善的差异</td>
+  <td>开放标签导入期后的耐受者</td>
+  <td>通常纳入</td>
+  <td>视设计</td>
+  <td>de jure（偏疗效）</td>
+  <td>只对亚组推断；全部患者仍暴露于安全性风险</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>所有患者均依从时结局改善的差异</td>
+  <td>全部随机化</td>
+  <td>反事实</td>
+  <td>反事实</td>
+  <td>de jure</td>
+  <td>组层面假设性；总有人不依从</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>依从治疗期间结局曲线下面积的差异</td>
+  <td>全部随机化</td>
+  <td>仅依从期</td>
+  <td>不纳入</td>
+  <td>de facto</td>
+  <td>忽略退出后失去的持续获益</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>依从治疗期间结局改善的差异</td>
+  <td>全部随机化</td>
+  <td>仅依从期</td>
+  <td>不纳入</td>
+  <td>de facto</td>
+  <td>同上；可能高估计划终点效果</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>计划终点处所有随机化患者中可归因于最初随机分配用药的改善差异</td>
+  <td>全部随机化</td>
+  <td>纳入，但须排除补救混杂</td>
+  <td>必须排除混杂</td>
+  <td>de facto（偏效果）</td>
+  <td>伦理常要求允许补救，排除混杂困难</td>
+</tr>
+</tbody>
+</table></div>
+<p>几个关键对比：</p>
+<ul>
+<li><strong>估计目标 1 vs 6</strong>：两者都纳入随访数据；但 1 允许补救用药的混杂，6 要求<strong>不受补救用药混杂</strong>。1 是“治疗策略/方案”的效果，6 是“最初随机分配药物”的因果效应。</li>
+<li><strong>估计目标 3 vs 6</strong>：两者都聚焦“最初随机分配药物在所有随机化患者中的因果效应”；3 问“如果所有人都依从会怎样”（反事实，de jure），6 问“实际观测到了什么”（de facto）。</li>
+<li><strong>估计目标 2</strong>：只对耐受者推断；如果想让结论适用于全部患者，不适用。</li>
+<li><strong>估计目标 4/5</strong>：只在依从期间评估，等于假定“退出后没有持续获益”；对慢性病/疾病修饰治疗可能高估。</li>
+</ul>
+<blockquote>
+<p><strong>作者观点</strong>：原书没有说哪个估计目标“最好”。它说的是“不能主张某一个估计目标在所有场合都最贴切”。监管场景常偏向 6（最初药物的因果效应），症状治疗试验常偏向 3 或不纳入随访，早期研发可能偏向 2。<strong>估计目标是场景的函数，不是统计学的常数。</strong></p>
+</blockquote>
+<h3 id="交互演示-图-22-1-六个估计目标各自纳入哪段数据">交互演示：图 22.1　六个估计目标各自纳入哪段数据</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 22.1　六个估计目标与随访/补救数据的纳入关系</p>
+    <p class="viz-sub">选择估计目标，查看它在导入期、治疗期、退出后随访、补救用药后与计划终点五个位置上各纳入什么。教学整理，依据 §22.3 的六段描述；不是原书图。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="f221-est">估计目标</label>
+        <select id="f221-est">
+          <option value="1" selected>1　所有随机化参与者，计划终点</option>
+          <option value="2">2　耐受者</option>
+          <option value="3">3　所有患者均依从</option>
+          <option value="4">4　依从期曲线下面积</option>
+          <option value="5">5　依从期改善</option>
+          <option value="6">6　最初药物的因果效应</option>
+        </select>
+      </div>
+    </div>
+    <div id="f221" style="overflow-x:auto;padding:8px 0"></div>
+    <div class="viz-readout" id="f221-out"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("f221");
+    if (!host) return;
+    var sel = document.getElementById("f221-est");
+    var out = document.getElementById("f221-out");
+
+    var cols = ["导入期/随机化前", "治疗期", "退出后随访", "补救用药后", "计划终点"];
+    var rows = {
+      "1": { name: "1 所有随机化参与者", cells: ["纳入", "纳入", "纳入", "纳入", "纳入"],
+             type: "de facto", note: "比较治疗组与对照组的平均结局，不论实际接受何种治疗；随访与补救数据都纳入，因此可能掩盖或夸大最初药物的效应。" },
+      "2": { name: "2 耐受者", cells: ["筛选", "纳入", "部分", "部分", "纳入"],
+             type: "de jure（偏疗效）", note: "开放标签导入期识别能耐受/应答者，再随机；推断只适用于耐受者，全部患者仍暴露于安全性风险。" },
+      "3": { name: "3 所有患者均依从", cells: ["不适用", "反事实", "反事实", "反事实", "反事实"],
+             type: "de jure", note: "问“如果所有患者都留在研究并按医嘱服药会怎样”；组层面是假设性的，因为总有人不依从。" },
+      "4": { name: "4 依从期曲线下面积", cells: ["不适用", "纳入（仅依从期）", "排除", "排除", "排除"],
+             type: "de facto", note: "只评估依从期间的效应；退出后没有持续获益的假定可能高估计划终点效果。" },
+      "5": { name: "5 依从期改善", cells: ["不适用", "纳入（仅依从期）", "排除", "排除", "排除"],
+             type: "de facto", note: "与 4 类似，只是汇总量从曲线下面积改为依从期改善；同样忽略退出后的持续获益。" },
+      "6": { name: "6 最初药物的因果效应", cells: ["不适用", "纳入", "纳入（须排除混杂）", "排除/去混杂", "纳入"],
+             type: "de facto（偏效果）", note: "聚焦最初随机分配药物在计划终点的因果效应；必须排除补救用药的混杂，但伦理常要求允许补救。" }
+    };
+    var colors = { "纳入": "var(--series-3)", "纳入（仅依从期）": "var(--series-3)",
+                   "纳入（须排除混杂）": "var(--series-2)", "排除": "var(--ink-3)",
+                   "排除/去混杂": "var(--series-2)", "反事实": "var(--series-1)",
+                   "筛选": "var(--series-4)", "部分": "var(--series-4)", "不适用": "var(--ink-3)" };
+
+    function draw() {
+      var r = rows[sel.value];
+      host.innerHTML = "";
+      var table = document.createElement("table");
+      table.style.cssText = "border-collapse:separate;border-spacing:4px;width:100%;font-size:12px";
+      var thead = document.createElement("thead");
+      var tr = document.createElement("tr");
+      var th0 = document.createElement("th");
+      th0.textContent = "估计目标";
+      th0.style.cssText = "text-align:left;padding:4px 8px;color:var(--ink-3);font-weight:600;white-space:nowrap";
+      tr.appendChild(th0);
+      cols.forEach(function (c) {
+        var th = document.createElement("th");
+        th.textContent = c;
+        th.style.cssText = "text-align:center;padding:4px 6px;color:var(--ink-3);font-weight:600;white-space:nowrap";
+        tr.appendChild(th);
+      });
+      thead.appendChild(tr); table.appendChild(thead);
+      var tbody = document.createElement("tbody");
+      Object.keys(rows).forEach(function (k) {
+        var row = rows[k];
+        var tr2 = document.createElement("tr");
+        if (k === sel.value) tr2.style.outline = "2px solid var(--accent)";
+        var td0 = document.createElement("td");
+        td0.textContent = row.name;
+        td0.style.cssText = "padding:6px 8px;font-weight:600;color:var(--ink);white-space:nowrap;background:var(--surface-1);border-radius:6px";
+        tr2.appendChild(td0);
+        row.cells.forEach(function (cell) {
+          var td = document.createElement("td");
+          td.textContent = cell;
+          var c = colors[cell] || "var(--ink-3)";
+          var dim = (k === sel.value) ? "1" : "0.45";
+          td.style.cssText = "padding:6px 6px;text-align:center;color:var(--surface-0);background:" + c + ";opacity:" + dim + ";border-radius:6px;font-size:11.5px;white-space:nowrap";
+          tr2.appendChild(td);
+        });
+        tbody.appendChild(tr2);
+      });
+      table.appendChild(tbody);
+      host.appendChild(table);
+      out.textContent = r.name + "：" + r.note + " 类型：" + r.type + "。";
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>图 22.1 读法</strong>：先选估计目标 1 和 6——两者都“纳入”随访，但 6 把“补救用药后”标成“排除/去混杂”，1 则纳入。再选 3——整行都是“反事实”，提醒你它不是直接可观测的。最后选 4/5——治疗期之后全部“排除”，说明它们把退出后的持续获益排除在目标之外。</p>
+</blockquote>
+<h3 id="22-3-4-用终点定义消除缺失-成功-失败法与-bocf">22.3.4 用终点定义消除缺失：成功/失败法与 BOCF</h3>
+<p>原书给出两条评估 de facto 假定的路线：</p>
+<ol>
+<li><strong>BOCF 填补</strong>：假定最初随机分配的活性药物停用后<strong>不再有作用</strong>（或作用减弱），用基线观测结转填补退出后的数据。历史上常用，但 BOCF 蕴含未必成立的假定，而且低估填补不确定性。</li>
+<li><strong>成功/失败终点</strong>：在定义每位患者的单一终点时<strong>显式利用退出</strong>——例如“症状严重程度较基线改善达到某个绝对/相对量，<strong>并且</strong>完成了计划评估时段”才算应答；所有提前退出者都视为治疗失败。</li>
+</ol>
+<p>成功/失败法的优点是“消除缺失数据”（终点本身包含退出），但它有一个强假定：<strong>医生与患者在试验中关于是否继续治疗的决定，与临床实践中的决定相似</strong>。原书指出这个假定并不总是成立：双盲试验中患者与医生都不知道吃的是药还是安慰剂，试验药物的特性也尚不为人知。</p>
+<p>Fleming (2011) 还警告：<strong>倘若改变主要终点会实质性损害终点的临床相关性，就不应为了减少缺失数据而改变主要终点</strong>。这是对“为了统计方便而改终点”的重要约束。</p>
+<p>原书给成功/失败法一个适用条件：因与药物有因果关联的原因而早期退出的患者比例越高（即多数退出归因于不良事件或疗效不佳），成功/失败法越有意义。</p>
+<hr />
+<h2 id="22-4-分析">22.4 分析</h2>
+<h3 id="22-4-1-主分析-mar-通常是合理默认-但不是-证明">22.4.1 主分析：MAR 通常是合理默认，但不是“证明”</h3>
+<p>原书先把三种机制在纵向试验中的可信度排了个序：</p>
+<ul>
+<li><strong>MCAR 几乎不可能成立</strong>；</li>
+<li><strong>MAR 往往说得通，却永远无法证明</strong>；</li>
+<li><strong>越过 MAR 走向 NMAR，需要无法检验的假定</strong>。</li>
+</ul>
+<p>因此：</p>
+<blockquote>
+<p>任何单一的 NMAR 分析都不可能是决定性的，而基于 MAR 的主要分析往往是合理的——这一共识正在形成。</p>
+</blockquote>
+<p>原书明确说，要求 MCAR 和/或其他限制性假定的<strong>完整病例分析与单一填补方法，一般并不合理</strong>。这包括 CC、BOCF、LOCF 等。</p>
+<p>但原书对 LOCF 给了一个细致的注脚：CHMP 指南对 LOCF 较为宽容，指出尽管其统计性质欠佳，当试验组患者退出得更频繁和/或更早时，LOCF 仍可能给出治疗效应的<strong>保守估计</strong>；抑郁症试验被当作例子。然而，原书马上质疑：<strong>试验者如何才能知道这些条件是否成立？</strong> 尤其在新疗法试验中。</p>
+<p>原书用两项证据说明 LOCF 不能作为默认：</p>
+<ol>
+<li>Mallinckrodt et al. (2004) 汇总某抗抑郁药整套 NDA 中 200 余个结局：在超过 <strong>1/3</strong> 的结局上，LOCF 的 p 值低于相应的 MAR 似然分析 p 值；</li>
+<li>Molenberghs et al. (2004) 证明：除退出比例与时机外，LOCF 的偏倚还受<strong>治疗间真实差异大小</strong>的影响——而真实差异当然未知。</li>
+</ol>
+<p>这两条合起来的意思是：LOCF 的偏倚方向和大小<strong>在试验开始时不可知</strong>，所以“保守”不能作为一般保证。</p>
+<p>MAR 下常用的三类方法：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>核心</th>
+  <th>优点</th>
+  <th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>基于似然（MMRM、随机效应）</td>
+  <td>对观测数据写完全似然，缺失通过条件分布积分</td>
+  <td>在 MAR 下相合、有效；直接利用所有观测</td>
+  <td>依赖分布/相关结构假定；不收敛时需预案</td>
+</tr>
+<tr>
+  <td>多重填补（MI）</td>
+  <td>从填补分布抽多个完整数据集，Rubin 规则合并</td>
+  <td>灵活；可纳入辅助变量；能传播填补不确定性</td>
+  <td>填补模型必须「congenial」（与目标模型相容）；MNAR 需 δ/参照基准扩展</td>
+</tr>
+<tr>
+  <td>加权 GEE（WGEE）</td>
+  <td>对观测概率加权，解决 MAR</td>
+  <td>半参数；相关结构误设时仍相合</td>
+  <td>权重模型误设会偏；效率通常低于似然</td>
+</tr>
+</tbody>
+</table></div>
+<p>原书说，可以依据每种方法的具体特点，使分析贴合眼前情形。这句话很重要：<strong>没有“唯一正确的 MAR 方法”</strong>，只有在给定数据、给定目标下的合理选择。</p>
+<h3 id="22-4-2-模型诊断-关注-影响-不是-是否违背">22.4.2 模型诊断：关注“影响”，不是“是否违背”</h3>
+<p>对连续型结局的回归型分析，重要假定包括<strong>线性、正态性、独立性</strong>（Wonnacott and Wonnacott 1981）。原书强调这些假定针对<strong>残差</strong>，不是观测值本身，因而对缺失数据并无特殊考量；例外是 NMAR 模型中，偏离假定可能造成更多问题。</p>
+<p>原书给了一个很实用的立场：</p>
+<blockquote>
+<p>关注的重点与其说是假定是否遭到违背，不如说是<strong>偏离假定在多大程度上（如果有的话）影响了结果</strong>。</p>
+</blockquote>
+<p>例子：若残差不服从正态，但这种非正态对主要治疗对比的影响微不足道，结果仍然有用——即使严格说并非完全有效——因为推断并不取决于这一假定。</p>
+<p>缺失数据下的诊断有三块：</p>
+<ol>
+<li><strong>局部影响（local influence）</strong>：识别有影响的观测/观测簇对分析各方面（包括缺失机制与治疗效应）的影响。原书提到 Thijs et al. (2000)、Verbeke et al. (2001)、Zhu and Lee (2001)、Molenberghs et al. (2001)、Troxel et al. (2004)、Ma et al. (2005)、Shen et al. (2006) 等；这类方法常与选择模型相联系。原书因为其新且复杂，选择用较简单、标准软件可实现的方法来阐释同样的原则。</li>
+<li><strong>相关结构</strong>：标准做法是用<strong>无结构相关矩阵</strong>建模患者内误差，以避免误设；但无结构不保证有效。若不收敛，需要更简约的模型，但未必正确；也可以考虑比无结构更一般的结构，例如按治疗分别设无结构矩阵。</li>
+<li><strong>不收敛预案</strong>：预先设定一组<strong>依次更简约</strong>的合理相关结构；主分析取“第一个收敛”的结构，或按 AIC 等准则最优的结构。确证性试验更常用 <strong>first-to-converge</strong>，因为它避免在同一数据上既建模型又做检验，并确保使用最一般的合理结构。</li>
+</ol>
+<p>三明治估计的代价，原书讲得很具体：</p>
+<ul>
+<li>用三明治标准误可以在相关结构误设时提供有效推断；</li>
+<li>但在 SAS PROC MIXED 中，三明治估计只能配 <strong>between-within</strong> 分母自由度，而该方法已知有偏，小样本尤甚；</li>
+<li>三明治估计还假定 <strong>MCAR</strong>，这一点很难事先论证。</li>
+</ul>
+<p>所以“默认用三明治”不是无条件的。原书没有给出统一答案，而是要求把这些取舍写进分析计划。</p>
+<h3 id="22-4-3-敏感性分析-比较幅度-不要比较-p-值">22.4.3 敏感性分析：比较幅度，不要比较 p 值</h3>
+<p>原书给敏感性分析一个宽定义：<strong>同时考虑若干个统计模型</strong>，或用诊断度量等专门工具<strong>进一步审视某一模型</strong>（Little et al. 2010）。在临床试验中，MAR 无法证明、NMAR 没有唯一确定分析，所以敏感性分析是自然框架。</p>
+<p>标准做法：</p>
+<ol>
+<li><strong>事先规定</strong>一个合理的主分析；</li>
+<li><strong>事先规定并报告</strong>一组简约而合理的敏感性分析；</li>
+<li>重点比较各敏感性分析与主分析的<strong>主要治疗对比幅度</strong>；</li>
+<li><strong>不要过度强调 p 值</strong>。</li>
+</ol>
+<p>原书用一个例子说明第 4 点：假设 MAR 主分析给出 p=0.049，且 MAR 确实成立；各敏感性分析仍可能给出随机分布在主 p 值周围的 p 值——<strong>半数敏感性分析会不显著</strong>。如果以“p&lt;0.05 才算支持”来读，就会误以为结果不稳健。这不是敏感性分析失败，而是 p 值在多次分析间的随机性。</p>
+<p>三类常见 NMAR 分析：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>族</th>
+  <th>结构</th>
+  <th>关键参数/假定</th>
+  <th>本书对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>选择模型</td>
+  <td>测量模型 + 退出模型；测量模型的因变量是退出模型的自变量</td>
+  <td>当前（可能未观测）结局对退出 logit 的系数 ψ5/ψ6</td>
+  <td>第 04、16 讲</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>按缺失模式分别拟合，再按模式概率加权</td>
+  <td>识别性限制（CCMV/NCMV/ACMV/NFD）</td>
+  <td>第 04、16 讲</td>
+</tr>
+<tr>
+  <td>共享参数模型</td>
+  <td>测量与退出通过潜变量/随机效应联系</td>
+  <td>潜变量结构；ML 或贝叶斯/MCMC</td>
+  <td>第 04、06 讲</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="选择模型">选择模型</h4>
+<p>原书以重复测量的选择模型为例：一个变量是主要疗效结局，第二个是退出的重复二元结局（logistic 回归）。两部分称为<strong>测量模型</strong>与<strong>退出模型</strong>；联系在于测量模型的因变量是退出模型的自变量。</p>
+<p>选择模型可以直接估计“当前可能缺失的疗效结局与退出概率”的关联；但描述“NMAR 部分”的参数<strong>很难令人有信心</strong>，因为它的估计由假定驱动，不由数据驱动。因此，实务上更常见的是：<strong>把 ψ5/ψ6 的合理取值输入并固定</strong>，运行一组选择模型，看主要治疗对比在不同合理 NMAR 模型间的变化。</p>
+<h4 id="模式混合模型">模式混合模型</h4>
+<p>模式混合模型对每个缺失模式拟合各自的应答模型，按模式概率加权，再跨模式导出整体结局。模式常按退出时间界定，也可按退出原因或其他方式界定。</p>
+<p>它按构造就是<strong>欠识别</strong>的。例子：目标是比较终点处治疗差异，使用三个模式——早期退出、晚期退出、完成者。早期与晚期退出组的终点缺失值必须填补；但这些模式里没有终点值，信息必须从其他组<strong>借用</strong>。</p>
+<p>识别性限制把不完全模式中不可估计的参数设为其他模式相应参数的相等（或函数）。三种常见限制：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>限制</th>
+  <th>借信息自</th>
+  <th>机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CCMV（complete case missing values）</td>
+  <td>完成者</td>
+  <td>NMAR</td>
+</tr>
+<tr>
+  <td>NCMV（neighboring case missing values）</td>
+  <td>最邻近的已识别模式</td>
+  <td>NMAR</td>
+</tr>
+<tr>
+  <td>ACMV（available case missing values）</td>
+  <td>所有可获得该信息的模式</td>
+  <td>MAR</td>
+</tr>
+</tbody>
+</table></div>
+<p>另有一个更一般的族：<strong>NFD（non-future dependent missing value restrictions）</strong>。它让每个不完全模式有一个条件分布留作未识别——即“给定先前测量值，‘当前’未观测测量的分布不受约束”。实践中，这可以通过只用截至（并含）待填补时间点的数据来估计填补参数实现。NFD 族经 CCMV 或 NCMV 借信息时是 NMAR；ACMV 假定 MAR。因此，<strong>比较 ACMV 与 NFD CCMV/NCMV 的结果</strong>，就是评估对 MAR 偏离的敏感性。</p>
+<h4 id="受控填补与参照基准填补">受控填补与参照基准填补</h4>
+<p>受控填补（controlled imputation）可视为<strong>基于多重填补的模式混合模型</strong>的特定版本。目标不是“再换一种方法”，而是构造一组<strong>有原则的填补</strong>，让它们呈现对 MAR 的特定偏离。</p>
+<p>最常见的实现：MAR 下对试验药组与安慰剂组分别用各自的填补模型。NMAR 下，<strong>参照基准填补</strong>（reference-based imputation）用参照组（安慰剂/标准治疗）导出的一个填补模型，同时施用于试验药组与安慰剂组；也可以从全部数据建单一模型，用于两组。</p>
+<p>用同一个填补模型通常会<strong>缩小组间差异</strong>。其意图是给出“确有合理依据的保守估计”，即对疗效的<strong>最差合理估计</strong>；若推断仍与 MAR 主结果一致，则结果对合理偏离稳健。也可以把它解释为对<strong>效果</strong>的估计，反映治疗更换或退出。</p>
+<p>三个子族：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>退出后治疗效应</th>
+  <th>适用情形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>J2R（jump to reference）</td>
+  <td>立即消失，患者的填补值立刻呈现参照组属性</td>
+  <td>作用持续时间短的<strong>对症</strong>治疗</td>
+</tr>
+<tr>
+  <td>CR（copy reference）</td>
+  <td>按填补模型的相关结构逐渐衰减</td>
+  <td>作用持续时间较长的<strong>对症</strong>治疗</td>
+</tr>
+<tr>
+  <td>CIR（copy increment from reference）</td>
+  <td>维持治疗效应，让退出后的变化与参照组变化匹配</td>
+  <td>被认为能改变疾病过程的<strong>疾病修饰</strong>治疗</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="δ-调整与转折点">δ 调整与转折点</h4>
+<p>受控填补也可以用来做<strong>渐进压力检验</strong>：反复调整填补值，逐级施加更严苛的偏离，看“对 MAR 的偏离必须极端到什么程度才能推翻主结果”。</p>
+<p>基本做法：先填补缺失值，再从<strong>试验组</strong>的填补值中减去 δ（通常只调整试验组，对照组用 MAR 处理）。有两种实现：</p>
+<ol>
+<li>序贯回归 MI：δ 加到填补值上，并在填补过程中传导到其后各次访视；</li>
+<li>只把 δ 加到当次访视的填补值上。</li>
+</ol>
+<p>把主分析应用于 δ 调整后的数据集，看结论是否被推翻；若没有，增大 δ，重复，直到推翻。若推翻所需的 δ 不构成对 MAR 的<strong>合理</strong>偏离，则主结果对合理偏离稳健。这个 δ 就是<strong>转折点</strong>（tipping point）。</p>
+<h4 id="包容性模型与双重稳健">包容性模型与双重稳健</h4>
+<p>另外两条路线：</p>
+<ul>
+<li><strong>包容性模型（inclusive model）</strong>：限制性模型通常只含设计因素、简约基线协变量及其与时间的交互；包容性模型额外加入<strong>辅助变量</strong>，以改善缺失数据处理流程的表现。最容易的实现是把辅助变量纳入 WGEE 的退出模型或 MI 的填补模型；辅助变量不必进入分析模型。对“既与缺失相关又与治疗相关”的协变量，这能避免其与治疗混杂。</li>
+<li><strong>双重稳健（doubly robust）</strong>：GEE 只在 MCAR 下有效；IPW 在正确设定缺失模型时可校正 MAR；增广 WGEE（augmented WGEE）通过预测分布增广估计方程，提高效率并引入双重稳健性。若实质模型（1）有误，通常所有参数都不相合；但增广 WGEE 的性质是：只要观测概率模型（2）或联合分布模型（3）<strong>有一个</strong>正确（不是两个都错），模型（1）的估计仍相合。原书提醒：双重稳健方法还相当新，严格模拟与真实数据应用都很少。</li>
+</ul>
+<h3 id="交互演示-图-22-2-主分析与敏感性分析的森林图">交互演示：图 22.2　主分析与敏感性分析的森林图</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 22.2　MAR 主分析与参照基准填补的对比</p>
+    <p class="viz-sub">数据取自原书表 22.10（高/低退出数据集的第 8 周对比）。点估计与 95% 置信区间按 estimate ± 1.96×s.e. 重绘；p 值为表中值。高退出 CIR 的表中 p 与 1.83/0.97 不相容，见文末问题记录。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="f222-ds">数据集</label>
+        <select id="f222-ds">
+          <option value="high" selected>高退出（完成 70%/60%）</option>
+          <option value="low">低退出（完成 92%/92%）</option>
+        </select>
+      </div>
+    </div>
+    <div id="f222"></div>
+    <div class="viz-readout" id="f222-out"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>点估计与 95% CI</span>
+      <span class="item"><span class="swatch" style="background:var(--line-strong)"></span>MAR 主分析</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("f222");
+    if (!host || !window.MDM) return;
+    var dsIn = document.getElementById("f222-ds");
+    var out = document.getElementById("f222-out");
+    var data = {
+      high: {
+        label: "高退出",
+        rows: [
+          { name: "MAR", est: 2.29, se: 1.00, p: "0.024" },
+          { name: "CR", est: 1.75, se: 0.98, p: "0.075" },
+          { name: "J2R", est: 1.60, se: 0.99, p: "0.110" },
+          { name: "CIR", est: 1.83, se: 0.97, p: "0.004" }
+        ]
+      },
+      low: {
+        label: "低退出",
+        rows: [
+          { name: "MAR", est: 1.84, se: 0.70, p: "0.009" },
+          { name: "CR", est: 1.72, se: 0.70, p: "0.015" },
+          { name: "J2R", est: 1.71, se: 0.70, p: "0.016" },
+          { name: "CIR", est: 1.72, se: 0.70, p: "0.015" }
+        ]
+      }
+    };
+    function draw() {
+      var D = data[dsIn.value];
+      host.innerHTML = "";
+      var C = new MDM.Chart(host, {
+        height: 300, margin: { top: 24, right: 60, bottom: 46, left: 80 },
+        xDomain: [-0.2, 3.8], yDomain: [0, 4],
+        xTickValues: [0, 1, 2, 3], yTickValues: [0.5, 1.5, 2.5, 3.5],
+        xLabel: "第 8 周治疗对比（HAMD17）", yLabel: "",
+        xFormat: function (v) { return v.toFixed(0); },
+        yFormat: function () { return ""; }
+      });
+      C.setScales([-0.2, 3.8], [0, 4]).axes();
+      C.vline(0, { color: "var(--line-strong)", dash: "4 4", opacity: 0.5 });
+      var mar = D.rows[0].est;
+      C.vline(mar, { color: "var(--line-strong)", dash: "2 4", opacity: 0.35 });
+      for (var i = 0; i < D.rows.length; i++) {
+        var r = D.rows[i];
+        var y = 3.5 - i;
+        var lo = r.est - 1.96 * r.se, hi = r.est + 1.96 * r.se;
+        C.text(C.x(-0.18), C.y(y), r.name, { anchor: "start", size: 12, weight: 600, color: "var(--ink)" });
+        C.line([[Math.max(lo, -0.18), y], [Math.min(hi, 3.75), y]], { color: "var(--series-1)", width: 2.4, opacity: 0.8 });
+        C.dots([[r.est, y]], { color: "var(--series-1)", r: 5 });
+        C.text(C.x(r.est) + 10, C.y(y) - 12, r.est.toFixed(2) + " (p=" + r.p + ")", { anchor: "start", size: 11, color: "var(--ink-2)" });
+      }
+      var cr = D.rows[1], j2r = D.rows[2], cir = D.rows[3];
+      out.textContent = D.label + "：MAR " + mar.toFixed(2) + "；CR " + cr.est.toFixed(2) +
+        "（" + (100 * cr.est / mar).toFixed(0) + "% of MAR）；J2R " + j2r.est.toFixed(2) +
+        "（" + (100 * j2r.est / mar).toFixed(0) + "%）；CIR " + cir.est.toFixed(2) +
+        "（" + (100 * cir.est / mar).toFixed(0) + "%）。J2R < CR < CIR 的方向与书中一致。" +
+        (dsIn.value === "high" ? " 高退出 CIR 的表中 p=0.004 与 z≈1.89 不相容。" : "");
+    }
+    dsIn.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>图 22.2 读法</strong>：先看高退出——MAR 2.29，CR 1.75（76%），J2R 1.60（70%），CIR 1.83（80%）；J2R 最保守，CR 居中，CIR 最接近 MAR。再切到低退出——四种方法几乎重合（1.71–1.84），说明缺失少时“换假定”对结论的影响小得多。这就是 22.5.4 的核心对比。</p>
+</blockquote>
+<h3 id="交互演示-图-22-3-δ-调整的转折点">交互演示：图 22.3　δ 调整的转折点</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 22.3　δ 调整：p 值何时越过 0.05</p>
+    <p class="viz-sub">数据取自原书表 22.11（δ 只施于活性治疗组退出后的所有访视）。横轴为 δ（HAMD17 恶化分数），纵轴为表中 p 值；虚线为 0.05。教学重绘，不是原书图。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="f223-ds">数据集</label>
+        <select id="f223-ds">
+          <option value="high" selected>高退出</option>
+          <option value="low">低退出</option>
+        </select>
+      </div>
+    </div>
+    <div id="f223"></div>
+    <div class="viz-readout" id="f223-out"></div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("f223");
+    if (!host || !window.MDM) return;
+    var dsIn = document.getElementById("f223-ds");
+    var out = document.getElementById("f223-out");
+    var data = {
+      high: { label: "高退出", rows: [
+        { d: 0, est: 2.31, se: 1.02, p: 0.024 },
+        { d: 0.5, est: 2.00, se: 1.03, p: 0.051 }
+      ], tip: 0.5 },
+      low: { label: "低退出", rows: [
+        { d: 0, est: 1.85, se: 0.71, p: 0.009 },
+        { d: 0.5, est: 1.77, se: 0.71, p: 0.013 },
+        { d: 2.0, est: 1.52, se: 0.73, p: 0.037 },
+        { d: 2.5, est: 1.44, se: 0.74, p: 0.051 }
+      ], tip: 2.5 }
+    };
+    function draw() {
+      var D = data[dsIn.value];
+      host.innerHTML = "";
+      var C = new MDM.Chart(host, {
+        height: 300, margin: { top: 24, right: 50, bottom: 46, left: 60 },
+        xDomain: [0, 2.7], yDomain: [0, 0.06],
+        xTickValues: [0, 0.5, 1, 1.5, 2, 2.5], yTickValues: [0, 0.02, 0.04, 0.06],
+        xLabel: "δ（HAMD17 恶化分数）", yLabel: "p 值",
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      C.setScales([0, 2.7], [0, 0.06]).axes();
+      C.hline(0.05, { color: "var(--series-2)", dash: "5 4", opacity: 0.8 });
+      C.text(C.x(0.03), C.y(0.052), "0.05", { anchor: "start", size: 11, color: "var(--series-2)" });
+      C.vline(D.tip, { color: "var(--ink-3)", dash: "3 4", opacity: 0.6 });
+      C.text(C.x(D.tip), C.y(0.0585), "转折点 δ=" + D.tip.toFixed(1), { anchor: dsIn.value === "low" ? "end" : "middle", size: 11, color: "var(--ink-2)" });
+      var pts = D.rows.map(function (r) { return [r.d, r.p]; });
+      C.line(pts, { color: "var(--series-1)", width: 2.2 });
+      for (var i = 0; i < D.rows.length; i++) {
+        var r = D.rows[i];
+        C.dots([[r.d, r.p]], { color: "var(--series-1)", r: 5 });
+        if (i === 0) {
+          C.text(C.x(r.d) + 8, C.y(r.p) + 12, "p=" + r.p.toFixed(3) + "，对比 " + r.est.toFixed(2),
+                 { anchor: "start", size: 10.5, color: "var(--ink-2)" });
+        } else if (i === D.rows.length - 1) {
+          C.text(C.x(r.d) - 8, C.y(r.p) - 12, "p=" + r.p.toFixed(3) + "，对比 " + r.est.toFixed(2),
+                 { anchor: "end", size: 10.5, color: "var(--ink-2)" });
+        } else {
+          C.text(C.x(r.d), C.y(r.p) - 12, "p=" + r.p.toFixed(3) + "，对比 " + r.est.toFixed(2),
+                 { anchor: "middle", size: 10.5, color: "var(--ink-2)" });
+        }
+      }
+      out.textContent = D.label + "：δ=0 时 p=" + D.rows[0].p.toFixed(3) +
+        "；转折点 δ=" + D.tip.toFixed(1) + "，此时 p=" + D.rows[D.rows.length - 1].p.toFixed(3) +
+        "。δ 要大到 " + D.tip.toFixed(1) + " 分 HAMD17 恶化才推翻主结果；这个偏离是否合理，必须由临床经验判断，不能由数据检验。";
+    }
+    dsIn.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>图 22.3 读法</strong>：高退出只需 δ=0.5 就让 p 越过 0.05；低退出要 δ=2.5。<strong>转折点越小，结论越脆弱</strong>；但“0.5 分恶化是否合理”不是统计问题，而是临床问题。这就是原书反复强调“敏感性分析要基于各方法自身性质解读，而不是当作又一种替代方法”的意思。</p>
+</blockquote>
+<hr />
+<h2 id="22-5-示例-两个抗抑郁药数据集">22.5 示例：两个抗抑郁药数据集</h2>
+<h3 id="22-5-1-数据">22.5.1 数据</h3>
+<p>原书用一个<strong>部分人为构造</strong>的示例，以免影射已上市药物，但保留原始数据的关键特征。原始数据来自两项设计几乎相同的抗抑郁药试验（Goldstein et al. 2004；Detke et al. 2004）：</p>
+<ul>
+<li>每项试验四个治疗组，每组约 90 名患者：试验药两个剂量、一种已获批药物、安慰剂；</li>
+<li>基线及第 1、2、4、6、8 周用 <strong>HAMD17</strong> 评估；</li>
+<li>保留原始安慰剂组全部患者；从非安慰剂组随机选 100 名患者组成一个药物组；再随机重选安慰剂患者，使构造的安慰剂组也有 100 人；重选者赋予新 ID 并改动结局；</li>
+<li>两个数据集：<strong>高退出</strong>（药物完成 70%、安慰剂 60%）与<strong>低退出</strong>（两组均 92%）；</li>
+<li>设计差异：低退出来自东欧研究，8 周急性期后有 6 个月延伸治疗期，采用剂量滴定；高退出来自美国研究，无延伸期，固定剂量。</li>
+</ul>
+<p>表 22.1 给出“末次访视所在周”的人数：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数据集</th>
+  <th>组</th>
+  <th>第 1 周</th>
+  <th>第 2 周</th>
+  <th>第 4 周</th>
+  <th>第 6 周</th>
+  <th>第 8 周（完成）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高退出</td>
+  <td>安慰剂</td>
+  <td>8</td>
+  <td>7</td>
+  <td>12</td>
+  <td>13</td>
+  <td>60</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>药物</td>
+  <td>9</td>
+  <td>6</td>
+  <td>10</td>
+  <td>5</td>
+  <td>70</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>安慰剂</td>
+  <td>2</td>
+  <td>0</td>
+  <td>3</td>
+  <td>3</td>
+  <td>92</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>药物</td>
+  <td>2</td>
+  <td>3</td>
+  <td>2</td>
+  <td>1</td>
+  <td>92</td>
+</tr>
+</tbody>
+</table></div>
+<p>R 复算确认：四个臂各 100 人，完成率 60%/70%/92%/92%，与正文一致；退出人数分别为 40/30/8/8。</p>
+<h3 id="22-5-2-主分析">22.5.2 主分析</h3>
+<p>主分析目标：比较药物与安慰剂的<strong>疗效</strong>（按医嘱服用时的获益）。主估计目标：两种治疗之间<strong>自基线至第 8 周的平均基线变化值之差</strong>。</p>
+<p>主分析用 <strong>REML 的重复测量方法</strong>（MMRM）。模型包含：</p>
+<ul>
+<li>固定分类效应：治疗、研究中心、访视、治疗×访视、中心×访视；</li>
+<li>连续固定协变量：基线分值、基线分值×访视；</li>
+<li>患者内误差：跨治疗组共享的<strong>无结构（共）方差矩阵</strong>；</li>
+<li>分母自由度：<strong>Kenward–Roger 近似</strong>，并调整标准误；</li>
+<li>软件：SAS PROC MIXED（SAS 2003）；</li>
+<li>主要比较：第 8 周 LSMEANS 之差。</li>
+</ul>
+<p>主分析对缺失数据的假定是 <strong>MAR</strong>（对应 de jure 疗效估计目标）。敏感性分析包括选择模型、模式混合模型与受控填补；另有一个 de facto 效果估计目标（假定退出后回复安慰剂），用参照基准填补处理。</p>
+<p>表 22.2 给出各访视的 LSMEANS 与对比：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数据集</th>
+  <th>访视</th>
+  <th>安慰剂</th>
+  <th>药物</th>
+  <th>对比¹</th>
+  <th>s.e.</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高退出</td>
+  <td>第 1 周</td>
+  <td>−1.74</td>
+  <td>−1.72</td>
+  <td>−0.02</td>
+  <td>0.64</td>
+  <td>0.966</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>第 2 周</td>
+  <td>−3.72</td>
+  <td>−4.12</td>
+  <td>0.40</td>
+  <td>0.80</td>
+  <td>0.621</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>第 4 周</td>
+  <td>−5.16</td>
+  <td>−6.25</td>
+  <td>1.09</td>
+  <td>0.84</td>
+  <td>0.199</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>第 6 周</td>
+  <td>−5.96</td>
+  <td>−8.00</td>
+  <td>2.04</td>
+  <td>0.89</td>
+  <td>0.024</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>第 8 周</td>
+  <td>−5.91</td>
+  <td>−8.21</td>
+  <td><strong>2.29</strong></td>
+  <td><strong>1.00</strong></td>
+  <td><strong>0.024</strong></td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>第 1 周</td>
+  <td>−2.19</td>
+  <td>−1.74</td>
+  <td>−0.44</td>
+  <td>0.38</td>
+  <td>0.246</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>第 2 周</td>
+  <td>−4.92</td>
+  <td>−4.89</td>
+  <td>−0.03</td>
+  <td>0.56</td>
+  <td>0.955</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>第 4 周</td>
+  <td>−7.78</td>
+  <td>−8.26</td>
+  <td>0.49</td>
+  <td>0.61</td>
+  <td>0.423</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>第 6 周</td>
+  <td>−9.38</td>
+  <td>−10.62</td>
+  <td>1.24</td>
+  <td>0.66</td>
+  <td>0.062</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>第 8 周</td>
+  <td>−10.51</td>
+  <td>−12.32</td>
+  <td><strong>1.82</strong></td>
+  <td><strong>0.70</strong></td>
+  <td><strong>0.010</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ 药物相对安慰剂的优势；负值表示安慰剂占优。</p>
+<p>关键数字：</p>
+<ul>
+<li>高退出第 8 周优势 <strong>2.29</strong>（s.e. 1.00，p=0.024），精密度相当于每组 74 名完成者；</li>
+<li>低退出 <strong>1.82</strong>（s.e. 0.70，p=0.010）；</li>
+<li>高退出第 8 周 LSMEANS 之差的标准误比低退出<strong>大 47%</strong>（原书说法）；</li>
+<li>这部分来自低退出变异度较低（表 22.3）；仅较大的变异度本身会使标准误增大 <strong>32%</strong>；其余来自缺失数据数量的增加。</li>
+</ul>
+<p>R 复算：表 22.3 第 8 周方差 39.55 vs 22.82，比值 1.733，开方 1.316，即 <strong>+31.6%</strong>，与书中 32% 一致。但表 22.2 的 s.e. 1.00/0.70 = 1.429，即 <strong>+42.9%</strong>，不是 47%；47% 可能来自未四舍五入的 s.e.（约 1.03/0.70）。这是“四舍五入后复现不出”的典型例子。</p>
+<h3 id="22-5-3-模型诊断">22.5.3 模型诊断</h3>
+<h4 id="相关与协方差-表-22-3">相关与协方差（表 22.3）</h4>
+<p>主分析用无结构相关矩阵。表 22.3 给出两个数据集 5×5 的协方差与相关矩阵。把协方差换算成相关，可以检验表格内部一致性。R 复算：</p>
+<ul>
+<li>高退出：重算相关与表中相关的最大绝对差 <strong>0.0005</strong>；最小特征值 5.146（正定）；</li>
+<li>低退出：最大绝对差 <strong>0.0005</strong>；最小特征值 2.975（正定）。</li>
+</ul>
+<p>也就是说，表 22.3 的协方差与相关矩阵是自洽的。高退出第 8 周方差 39.55，低退出 22.82；相关系数从第 1–2 周的 0.573 升到第 6–8 周的 0.829（高退出），低退出对应为 0.453 与 0.766。高退出不仅方差大，周间相关也更强——这会影响早期退出对终点均值的影响。</p>
+<h4 id="相关结构-表-22-4">相关结构（表 22.4）</h4>
+<p>表 22.4 比较更一般/更简约的（共）方差结构与三明治标准误。关键结果：</p>
+<ul>
+<li><strong>高退出</strong>：共同无结构矩阵（UN）AIC 最小（4679.82），支持主分析；但不同结构间治疗对比、s.e.、p 值差异较大（例如 CSH GROUP=TRT 的 p=0.070，UN 的 p=0.024）；</li>
+<li><strong>低退出</strong>：按治疗组分设无结构矩阵（UN GROUP=TRT）AIC 最小（4861.70），单 UN 次之（4867.68）；所有结构都给出显著对比。</li>
+</ul>
+<p>原书用这张表说明：<strong>高退出时，相关结构的选择本身就会影响结论</strong>；低退出时影响小。这与“缺失越多，分析选择越重要”一致。</p>
+<h4 id="影响诊断-表-22-5-22-7">影响诊断（表 22.5–22.7）</h4>
+<p>原书用 SAS PROC MIXED 的 influence 选项做影响诊断。关键设定：</p>
+<ul>
+<li>关心中心与患者两个成簇因素；</li>
+<li>由于 influence 类似个案删除，诊断某效应时该效应不能留在固定效应中；评估中心影响时把中心从模型剔除，评估患者影响时不必（患者效应只在相关结构里）；</li>
+<li>没有用固定截断值，而是用 Cook D 统计量升序序列中的<strong>自然间隔</strong>确定截断；</li>
+<li>中心数量少，逐个剔除中心并重复主分析；重点看治疗对比的变化幅度，而不是显著性（剔除后样本量下降，显著性不是好指标）。</li>
+</ul>
+<p>表 22.5（中心影响）关键行：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数据集</th>
+  <th>处理</th>
+  <th>患者数</th>
+  <th>观测数</th>
+  <th>对比</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高退出</td>
+  <td>全部数据</td>
+  <td>200</td>
+  <td>830</td>
+  <td>2.37</td>
+  <td>0.0218</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>剔除 005</td>
+  <td>175</td>
+  <td>723</td>
+  <td>2.96</td>
+  <td>0.0084</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>剔除 001</td>
+  <td>165</td>
+  <td>684</td>
+  <td>2.78</td>
+  <td>0.0130</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>剔除 028</td>
+  <td>159</td>
+  <td>677</td>
+  <td>2.18</td>
+  <td>0.0498</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>剔除 003</td>
+  <td>132</td>
+  <td>536</td>
+  <td>2.27</td>
+  <td>0.0793</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>全部数据</td>
+  <td>200</td>
+  <td>961</td>
+  <td>1.85</td>
+  <td>0.008</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>剔除 121</td>
+  <td>167</td>
+  <td>801</td>
+  <td>1.56</td>
+  <td>0.047</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>剔除 131</td>
+  <td>145</td>
+  <td>694</td>
+  <td>1.82</td>
+  <td>0.028</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>剔除 141</td>
+  <td>147</td>
+  <td>710</td>
+  <td>2.10</td>
+  <td>0.005</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>剔除 101</td>
+  <td>141</td>
+  <td>678</td>
+  <td>1.77</td>
+  <td>0.044</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意表 22.5 的“全部数据”对比 2.37 与主分析 2.29 不同：诊断中心影响时把中心从固定效应中剔除，模型变了；这不是矛盾，而是影响诊断的必要代价（第 22.5.3 节开头已说明）。高退出没有中心对治疗对比产生大影响；低退出剔除中心 121 使对比从 1.85 降到 1.56（约 −16%，原书说“约 20%”）。原书指出这种异质性在原始数据中不存在，归因于人为构造；真实数据中出现这种信号应进一步调查。</p>
+<p>表 22.6（有影响患者）与表 22.7（异常残差）的结构类似：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数据集</th>
+  <th>分析</th>
+  <th>对比</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高退出</td>
+  <td>全部</td>
+  <td>2.29</td>
+  <td>0.024</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>剔除全部有影响患者</td>
+  <td>2.50</td>
+  <td>0.015</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>剔除药物组有影响患者</td>
+  <td>2.59</td>
+  <td>0.010</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>剔除安慰剂组有影响患者</td>
+  <td>2.21</td>
+  <td>0.032</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>全部</td>
+  <td>1.82</td>
+  <td>0.010</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>剔除全部有影响患者</td>
+  <td>1.97</td>
+  <td>0.003</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>剔除药物组有影响患者</td>
+  <td>1.97</td>
+  <td>0.003</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>剔除安慰剂组有影响患者</td>
+  <td>1.80</td>
+  <td>0.011</td>
+</tr>
+</tbody>
+</table></div>
+<p>异常残差（|学生化残差|=2.0）的分析（表 22.7）方向相同：剔除安慰剂组异常残差者使对比减小，剔除药物组或全部异常残差者使对比增大；所有情形显著性都保持。原书结论：<strong>治疗效应不是由一名或少数几名受试者驱动；残差非正态不影响推断</strong>。</p>
+<h3 id="22-5-4-敏感性分析">22.5.4 敏感性分析</h3>
+<h4 id="选择模型-表-22-8">选择模型（表 22.8）</h4>
+<p>选择模型的结构：</p>
+<ul>
+<li>主要结局用主分析的重复测量模型；</li>
+<li>退出概率用 logistic 回归：访视、各治疗组截距（ψ1, ψ2）、既往结局系数（ψ3, ψ4）、当前（可能未观测）结局系数（ψ5, ψ6）；</li>
+<li>测量模型的因变量成为退出模型的自变量；</li>
+<li>两组分别拟合缺失机制模型，允许药物组与安慰剂组以不同方式偏离 MAR。</li>
+</ul>
+<p>ψ5/ψ6 是“NMAR 部分”。原书用既往经验设定合理范围：ψ=0.2 表示 HAMD17 每变化 1 个单位，退出几率变为 1.22 倍。<strong>ψ5 最大与 ψ6 最小（或反之）的组合不合理</strong>，表中注明；ψ5=ψ6=0 是重要验证——此时缺失模型与结局模型独立，退化为 MAR 主分析。</p>
+<p>表 22.8 的 16 行如下（PDF 印刷页 519；p 为原书的 2×Bayes p）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>ψ5</th>
+  <th>ψ6</th>
+  <th>安慰剂 LSMEAN</th>
+  <th>药物 LSMEAN</th>
+  <th>对比</th>
+  <th>s.e.</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.2</td>
+  <td>0.2</td>
+  <td>4.87</td>
+  <td>7.33</td>
+  <td>2.46</td>
+  <td>1.09</td>
+  <td>0.023</td>
+</tr>
+<tr>
+  <td>0.0</td>
+  <td>0.2</td>
+  <td>5.60</td>
+  <td>7.38</td>
+  <td>1.78</td>
+  <td>1.05</td>
+  <td>0.091</td>
+</tr>
+<tr>
+  <td>−0.2</td>
+  <td>0.2</td>
+  <td>6.28</td>
+  <td>7.41</td>
+  <td>1.18</td>
+  <td>1.05</td>
+  <td>0.282</td>
+</tr>
+<tr>
+  <td>−0.42</td>
+  <td>0.22</td>
+  <td>6.76</td>
+  <td>7.42</td>
+  <td>0.66</td>
+  <td>1.06</td>
+  <td>0.527</td>
+</tr>
+<tr>
+  <td>0.2</td>
+  <td>0.0</td>
+  <td>4.94</td>
+  <td>7.97</td>
+  <td>3.03</td>
+  <td>1.07</td>
+  <td>0.005</td>
+</tr>
+<tr>
+  <td>0.03</td>
+  <td>0.0</td>
+  <td>5.63</td>
+  <td>8.00</td>
+  <td>2.37</td>
+  <td>1.04</td>
+  <td>0.022</td>
+</tr>
+<tr>
+  <td>−0.2</td>
+  <td>0.0</td>
+  <td>6.29</td>
+  <td>8.04</td>
+  <td>1.75</td>
+  <td>1.02</td>
+  <td>0.087</td>
+</tr>
+<tr>
+  <td>−0.4</td>
+  <td>0.0</td>
+  <td>6.75</td>
+  <td>8.05</td>
+  <td>1.30</td>
+  <td>1.02</td>
+  <td>0.204</td>
+</tr>
+<tr>
+  <td>0.2</td>
+  <td>−0.2</td>
+  <td>4.97</td>
+  <td>8.57</td>
+  <td>3.60</td>
+  <td>1.06</td>
+  <td>0.001</td>
+</tr>
+<tr>
+  <td>0.0</td>
+  <td>−0.2</td>
+  <td>5.67</td>
+  <td>8.57</td>
+  <td>2.89</td>
+  <td>1.03</td>
+  <td>0.004</td>
+</tr>
+<tr>
+  <td>−0.2</td>
+  <td>−0.2</td>
+  <td>6.31</td>
+  <td>8.59</td>
+  <td>2.29</td>
+  <td>1.01</td>
+  <td>0.024</td>
+</tr>
+<tr>
+  <td>−0.4</td>
+  <td>−0.2</td>
+  <td>6.76</td>
+  <td>8.63</td>
+  <td>1.86</td>
+  <td>1.01</td>
+  <td>0.064</td>
+</tr>
+<tr>
+  <td>0.22</td>
+  <td>−0.42</td>
+  <td>4.97</td>
+  <td>8.97</td>
+  <td>4.01</td>
+  <td>1.07</td>
+  <td>&lt;0.001</td>
+</tr>
+<tr>
+  <td>0.0</td>
+  <td>−0.4</td>
+  <td>5.68</td>
+  <td>8.96</td>
+  <td>3.28</td>
+  <td>1.03</td>
+  <td>0.002</td>
+</tr>
+<tr>
+  <td>−0.2</td>
+  <td>−0.4</td>
+  <td>6.33</td>
+  <td>8.98</td>
+  <td>2.64</td>
+  <td>1.01</td>
+  <td>0.009</td>
+</tr>
+<tr>
+  <td>−0.4</td>
+  <td>−0.4</td>
+  <td>6.78</td>
+  <td>9.01</td>
+  <td>2.22</td>
+  <td>1.01</td>
+  <td>0.027</td>
+</tr>
+</tbody>
+</table></div>
+<p>脚注：① ψ5 与 ψ6 分别是安慰剂组与药物组“当前（可能未观测）疗效评分—退出 logit”的回归系数；② 两个极端组合（ψ5=−0.42、ψ6=0.22 与 ψ5=0.22、ψ6=−0.42）按既往经验不合理，仅为示例完整而列入；③ 这些结果与主分析不同，因为选择模型没有拟合“基线×中心”交互项——这解释了为什么 ψ5=0.03、ψ6=0 的 2.37 与主分析 2.29 不完全相同。</p>
+<p>R 复算把每行 <code>drug − placebo</code> 与表中 contrast 比较：</p>
+<ul>
+<li>15 行最大偏差 0.010（四舍五入）；</li>
+<li>1 行（ψ5=−0.2, ψ6=0.2）为 7.41−6.28=<strong>1.13</strong>，表中写 <strong>1.18</strong>，差 0.05——这是一处转录/排版不一致。</li>
+</ul>
+<p>原书的方向结论：</p>
+<ul>
+<li>ψ5=ψ6=0.2 时对比 2.46；ψ5=0.03、ψ6=0 时 2.37（表中没有 (0,0) 行，正文用它近似 MAR 基准）；ψ5=ψ6=−0.2 时 2.29——负值使对比减小，正值使对比增大；</li>
+<li>ψ6&lt;ψ5（药物组系数更小）时对比大于 MAR；ψ5&lt;ψ6 时对比小于 MAR。</li>
+</ul>
+<p>R 复算：ψ6&lt;ψ5 的 7 行平均对比 <strong>3.12</strong>；ψ6&gt;ψ5 的 6 行平均 <strong>1.42</strong>（另 3 行 ψ5=ψ6，不参与比较）。方向成立。但原书第二句写成“when ψ5 was greater than ψ6 the treatment contrast was smaller”，与第一句是同一个不等式（ψ6&lt;ψ5 ⇔ ψ5&gt;ψ6），应为 <strong>ψ5&lt;ψ6</strong>；这是原书的方向笔误。</p>
+<p>范围：高退出在合理输入值上对比 <strong>1.30–3.60</strong>（围绕 MAR 约 ±1）；低退出 <strong>1.71–2.01</strong>（约 ±0.15）。因此低退出明确支持治疗效应；高退出的支持较弱。</p>
+<h4 id="模式混合模型-表-22-9">模式混合模型（表 22.9）</h4>
+<p>高退出数据集的 PMM 结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>识别性限制</th>
+  <th>对比</th>
+  <th>s.e.</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ACMV（MAR）</td>
+  <td>2.67</td>
+  <td>1.17</td>
+  <td>0.0224</td>
+</tr>
+<tr>
+  <td>CCMV（NMAR）</td>
+  <td>2.51</td>
+  <td>1.05</td>
+  <td>0.0166</td>
+</tr>
+<tr>
+  <td>NCMV（NMAR）</td>
+  <td>2.87</td>
+  <td>1.69</td>
+  <td>0.0895</td>
+</tr>
+</tbody>
+</table></div>
+<p>相对于 ACMV，CCMV 略小、NCMV 略大，与正文一致。但 <strong>NCMV 的 p=0.0895 &gt; 0.05</strong>：在该识别性限制下治疗效应不再显著。原书说这些偏离“无实质意义”，这一解读与 NCMV 的 p 值并不完全一致；至少应说“点估计变化不大，但 NCMV 的区间更宽、显著性丢失”。这是本讲要记录的一处解释张力。</p>
+<p>低退出数据集无法做 PMM：缺失观测太少，治疗效应在若干退出模式下不可估计。高退出则需把中心合并成两组，才能让所有参数在一切模式下可估计。</p>
+<h4 id="参照基准填补-表-22-10">参照基准填补（表 22.10）</h4>
+<p>填补模型：完整多元重复测量模型，含治疗、中心、基线评分及其与周的交互；药物组与安慰剂组的缺失值都用<strong>仅由安慰剂组数据建立</strong>的模型填补；分析模型为第 8 周 ANOVA（治疗、基线、合并中心）。</p>
+<p>表 22.10：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数据集</th>
+  <th>方法</th>
+  <th>对比</th>
+  <th>s.e.</th>
+  <th>p</th>
+  <th>相对 MAR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高退出</td>
+  <td>MAR</td>
+  <td>2.29</td>
+  <td>1.00</td>
+  <td>0.024</td>
+  <td>100%</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>CR</td>
+  <td>1.75</td>
+  <td>0.98</td>
+  <td>0.075</td>
+  <td>76%</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>J2R</td>
+  <td>1.60</td>
+  <td>0.99</td>
+  <td>0.110</td>
+  <td>70%</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>CIR</td>
+  <td>1.83</td>
+  <td>0.97</td>
+  <td>0.004</td>
+  <td>80%</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>MAR</td>
+  <td>1.84</td>
+  <td>0.70</td>
+  <td>0.009</td>
+  <td>100%</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>CR</td>
+  <td>1.72</td>
+  <td>0.70</td>
+  <td>0.015</td>
+  <td>94%</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>J2R</td>
+  <td>1.71</td>
+  <td>0.70</td>
+  <td>0.016</td>
+  <td>93%</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>CIR</td>
+  <td>1.72</td>
+  <td>0.70</td>
+  <td>0.015</td>
+  <td>94%</td>
+</tr>
+</tbody>
+</table></div>
+<p>高退出 CR 为 MAR 的 <strong>76%</strong>（1.75/2.29），p=0.075；低退出 CR 为表中 MAR 的 <strong>93.5%</strong>（1.72/1.84），p=0.015。原书说低退出 CR 为“MAR 估计值（1.82）的 95%”——它用的是表 22.2 的主分析 1.82，而不是表 22.10 的 MAR 1.84；两个 MAR 值来自不同分析模型（MMRM vs 第 8 周 ANOVA），所以百分比略有差异。</p>
+<p>J2R &lt; CR &lt; CIR 的顺序成立（高退出 1.60 &lt; 1.75 &lt; 1.83；低退出 1.71 &lt; 1.72 = 1.72）。J2R 最保守，CR 居中，CIR 最接近 MAR。</p>
+<p><strong>一处严重不一致</strong>：高退出 CIR 的对比 1.83、s.e. 0.97，z=1.89，正态近似 p≈<strong>0.059</strong>；表中却写 <strong>p=0.004</strong>。p=0.004 需要 z≈2.9，即 s.e.≈0.63，与 0.97 不符。这很可能是表格排版错误（p 值串行或对比值少写一位）。读这张表时不能直接用 CIR 的 p 值。</p>
+<h4 id="δ-调整与转折点-表-22-11">δ 调整与转折点（表 22.11）</h4>
+<p>δ 只施于<strong>活性治疗组</strong>退出后的所有访视；填补按访视逐一进行，δ 调整后的填补值会传导到后续访视。对第 2 周退出的药物组受试者，δ 的影响约为</p>
+<div class="formula">$$
+\delta\left(1+\sum_{j=2}^{n}\rho_{2j}\right),
+$$</div>
+<p>其中 $\rho_{2j}$ 是第 2 周与第 j 周及后续访视的相关。原书给出的高退出累积是</p>
+<div class="formula">$$
+\delta\times 1+(0.51+0.63+0.83+1)=2.97\delta.
+$$</div>
+<p>表 22.11：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>数据集</th>
+  <th>δ</th>
+  <th>对比</th>
+  <th>s.e.</th>
+  <th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>高退出</td>
+  <td>0</td>
+  <td>2.31</td>
+  <td>1.02</td>
+  <td>0.024</td>
+</tr>
+<tr>
+  <td>高退出</td>
+  <td>0.5</td>
+  <td>2.00</td>
+  <td>1.03</td>
+  <td>0.051</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>0</td>
+  <td>1.85</td>
+  <td>0.71</td>
+  <td>0.009</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>0.5</td>
+  <td>1.77</td>
+  <td>0.71</td>
+  <td>0.013</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>2.0</td>
+  <td>1.52</td>
+  <td>0.73</td>
+  <td>0.037</td>
+</tr>
+<tr>
+  <td>低退出</td>
+  <td>2.5</td>
+  <td>1.44</td>
+  <td>0.74</td>
+  <td>0.051</td>
+</tr>
+</tbody>
+</table></div>
+<p>高退出：δ=0.5 时对比从 2.31 降到 2.00，平移 <strong>0.31</strong>；p 从 0.024 升到 0.051，刚好越过 0.05——转折点 <strong>0.5</strong>。
+低退出：δ=2.5 时对比从 1.85 降到 1.44，平移 <strong>0.41</strong>；p 从 0.009 升到 0.051——转折点 <strong>2.5</strong>。</p>
+<p>原书用累积近似解释平移：</p>
+<ul>
+<li>高退出：$0.5\times(9\times2.97+6\times2.46+10\times1.83+5\times1)/100=0.32$；</li>
+<li>低退出：$2.5\times(2\times2.66+3\times2.29+2\times1.77+1\times1)/100=0.42$。</li>
+</ul>
+<p>R 复算分别给 <strong>0.324</strong> 与 <strong>0.418</strong>，与书中 0.32/0.42 一致。注意这些累积系数（2.97/2.46/1.83/1）来自 δ 调整填补模型的相关结构，不能直接用表 22.3 的相关系数逐项对上；表 22.3 是主分析的无结构矩阵，两者不是同一个模型。</p>
+<h3 id="22-5-5-示例的结论">22.5.5 示例的结论</h3>
+<p>原书对示例的总结可以压成三句：</p>
+<ol>
+<li><strong>高退出</strong>：敏感性分析大体支持治疗效应，但“可信的偏离 MAR 推翻主结果”虽不常见，却<strong>无法排除</strong>；</li>
+<li><strong>低退出</strong>：主分析推断对<strong>最大合理幅度的偏离 MAR</strong> 都稳健；</li>
+<li><strong>缺失率越低，结论越稳</strong>——不仅敏感性分析变异更小，标准诊断（如相关结构选择）的变异也更小。</li>
+</ol>
+<p>这不是“高退出数据一定错”，而是“高退出数据的结论更依赖假定”。监管决策要的正是这种<strong>依赖程度的可见性</strong>。</p>
+<hr />
+<h2 id="22-6-讨论-本章的六条操作结论">22.6 讨论：本章的六条操作结论</h2>
+<p>原书 22.6 节把全章压成若干操作结论，可以整理为六条：</p>
+<ol>
+<li><strong>随访数据是否纳入主估计目标，要逐例考虑</strong>；由于补救用药的混杂，随访数据在对症治疗试验中的作用通常是次要的。</li>
+<li><strong>MAR 主分析往往是合理的</strong>；似然、MI、WGEE 都是有用的 MAR 方法，可按各自特点定制。</li>
+<li><strong>敏感性分析的重点是偏离 MAR 的影响</strong>；选择模型、模式混合模型、共享参数模型都可考虑。</li>
+<li><strong>既往经验可以指导分析决策</strong>：选择模型的合理输入范围、模式混合模型的识别性限制，都可以从类似数据中学习。</li>
+<li><strong>受控填补在监管场景尤其有用</strong>：若可信且保守的受控填补与主结果一致，可宣布主结果稳健；否则用转折点评估“偏离必须多严重才能推翻结论”。</li>
+<li><strong>缺失率越低，结论越稳</strong>：这是全章示例最想说明的一点。</li>
+</ol>
+<p>原书最后一句在 PDF 中是一个<strong>不完整的句子</strong>：“If implausible departures from MAR.”（若偏离 MAR 并不合理……）。这显然是排版/编辑留下的残句；译本也以“若偏离 MAR 并不可信。”结尾，同样不完整。读到这里应知道：原书没有把这句话写完，不能把它当作完整结论。</p>
+<hr />
+<h2 id="教学补充-22-a-mmrm-与-kenward-roger-的直观">教学补充 22.A：MMRM 与 Kenward–Roger 的直观</h2>
+<p>本章主分析是 MMRM。用教学记号写（<strong>不是原书公式</strong>）：</p>
+<div class="formula">$$
+Y_{ij}=\beta_0+\beta_1\text{trt}_i+\beta_2\text{visit}_j+\beta_3(\text{trt}_i\times\text{visit}_j)+\mathbf{x}_{ij}^\top\boldsymbol\gamma+\varepsilon_{ij},
+$$</div>
+<p>其中 $\varepsilon_i=(\varepsilon_{i1},\dots,\varepsilon_{i5})^\top\sim N(0,\Sigma)$，$\Sigma$ 是无结构 $5\times5$ 协方差矩阵。第 8 周的治疗对比是 $\beta_1+\beta_3$（若 visit 以第 8 周为参照，则直接是 $\beta_1$ 的相应组合）。</p>
+<p>MMRM 在 MAR 下用<strong>所有观测</strong>（包括退出前的部分观测）构造似然；它不要求每个患者都有全部 5 次测量，只要求缺失机制 MAR、协方差结构正确。无结构 $\Sigma$ 有 15 个参数（5 个方差 + 10 个协方差），样本量不足或不收敛时需要更简约的结构。</p>
+<p><strong>Kenward–Roger 近似</strong>用于小样本/不平衡设计下的分母自由度与标准误。它比传统的 Satterthwaite 更保守，尤其在组间样本量不平衡时。本章用 KR 是因为抗抑郁药试验的退出造成不平衡；具体公式不在本章范围，记住“它修正小样本方差低估”即可。</p>
+<blockquote>
+<p><strong>教学提示</strong>：MMRM 不是“万能 MAR 机器”。它的有效性依赖 $\Sigma$ 的正确设定；本章 22.5.3 的表 22.4 正是在检查这一点。无结构不收敛时，first-to-converge 是一种<strong>事先规定</strong>的降级规则，而不是看到结果后挑模型。</p>
+</blockquote>
+<hr />
+<h2 id="教学补充-22-b-j2r-cr-cir-的平均轨迹-简化">教学补充 22.B：J2R / CR / CIR 的平均轨迹（简化）</h2>
+<p>参照基准填补的三个子族，可以用退出后平均轨迹的简化图来理解（<strong>教学构造，不是原书公式</strong>）。设试验组在退出时的治疗优势为 $\Delta$，退出后时间为 $t$，周间相关为 $\rho$：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>方法</th>
+  <th>退出后试验组相对参照组的平均差</th>
+  <th>直观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>J2R</td>
+  <td>$0$</td>
+  <td>立即跳到参照组；优势瞬间消失</td>
+</tr>
+<tr>
+  <td>CR</td>
+  <td>$\Delta\rho^t$</td>
+  <td>按相关结构衰减；$\rho$ 越接近 1，优势维持越久</td>
+</tr>
+<tr>
+  <td>CIR</td>
+  <td>$\Delta+\text{参照组增量}$</td>
+  <td>维持优势，并叠加参照组的变化</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>J2R</strong> 适合作用时间短的对症药：停药后症状很快回到安慰剂水平。</li>
+<li><strong>CR</strong> 适合作用时间较长的对症药：停药后优势逐渐消失。</li>
+<li><strong>CIR</strong> 适合疾病修饰治疗：停药后疾病进程仍因曾经的药物而改变。</li>
+</ul>
+<p>这张表是<strong>简化</strong>：真实的 CR/CIR 由多元填补模型与相关结构决定，不是单一 $\rho^t$。但它能解释为什么表 22.10 里 J2R 最保守、CR 居中、CIR 最接近 MAR：三者对“退出后还剩多少治疗效应”的假定依次更乐观。</p>
+<hr />
+<h2 id="教学补充-22-c-δ-调整的累积与转折点算术">教学补充 22.C：δ 调整的累积与转折点算术</h2>
+<p>表 22.11 的平移可以用“退出人数 × 累积系数”近似。以高退出为例：</p>
+<ul>
+<li>药物组退出人数：第 1 周 9、第 2 周 6、第 4 周 10、第 6 周 5（表 22.1）；</li>
+<li>对应累积系数：2.97、2.46、1.83、1（原书给出；来自 δ 调整填补模型的相关结构）；</li>
+<li>总平移 ≈ $\delta\times(9\times2.97+6\times2.46+10\times1.83+5\times1)/100$；</li>
+<li>δ=0.5 时 ≈ <strong>0.324</strong>，表中实际平移 2.31−2.00=<strong>0.31</strong>。</li>
+</ul>
+<p>低退出：</p>
+<ul>
+<li>药物组退出人数：第 1 周 2、第 2 周 3、第 4 周 2、第 6 周 1；</li>
+<li>累积系数：2.66、2.29、1.77、1；</li>
+<li>δ=2.5 时 ≈ <strong>0.418</strong>，表中实际平移 1.85−1.44=<strong>0.41</strong>。</li>
+</ul>
+<p>这个近似的意义不是“精确预测”，而是说明<strong>转折点由退出人数、退出时机、周间相关共同决定</strong>。早期退出人数多、相关强，δ 的杠杆就大；晚期退出多、相关弱，δ 的杠杆就小。</p>
+<hr />
+<h2 id="案例-把表-22-10-与-22-11-读成监管结论">案例：把表 22.10 与 22.11 读成监管结论</h2>
+<p>假设你是审评者，面对这两个数据集。可以按以下顺序写结论（<strong>教学整理，不是原书结论</strong>）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>问题</th>
+  <th>高退出</th>
+  <th>低退出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>主分析显著吗？</td>
+  <td>2.29（1.00），p=0.024</td>
+  <td>1.82（0.70），p=0.010</td>
+</tr>
+<tr>
+  <td>最保守的合理 NMAR 分析（J2R）</td>
+  <td>1.60（0.99），p=0.110</td>
+  <td>1.71（0.70），p=0.016</td>
+</tr>
+<tr>
+  <td>CR（最贴合本场景）</td>
+  <td>1.75（0.98），p=0.075</td>
+  <td>1.72（0.70），p=0.015</td>
+</tr>
+<tr>
+  <td>δ 转折点</td>
+  <td>0.5 分</td>
+  <td>2.5 分</td>
+</tr>
+<tr>
+  <td>结论</td>
+  <td>支持治疗效应，但不能排除合理偏离推翻主结果</td>
+  <td>对最大合理偏离仍稳健</td>
+</tr>
+</tbody>
+</table></div>
+<p>关键不是“高退出 p=0.024 所以有效”，而是：</p>
+<ol>
+<li>主分析显著；</li>
+<li>但最保守的合理敏感性分析（J2R）不显著；</li>
+<li>转折点只有 0.5 分——一个不算极端的恶化就能推翻；</li>
+<li>因此结论应写成“证据支持治疗效应，但稳健性有限”，而不是“确证有效”。</li>
+</ol>
+<p>低退出则相反：CR/J2R 都显著，转折点 2.5 分，结论可以说“对合理偏离稳健”。<strong>同样的药物、同样的主分析方向，缺失率不同，结论的强度不同。</strong></p>
+<hr />
+<h2 id="r-复算">R 复算</h2>
+<p>以下输出由 <code>Rscript code/chapter-22.R</code> 实际运行得到（R 4.6.0，base R，exit 0）。原书不附受试者级数据，本脚本<strong>不能重新拟合</strong> MMRM、选择模型或模式混合模型；它只对表 22.1–22.11 做内部一致性复算：行和、相关系数、contrast 与 LSMEANS 的差、由 estimate/se 反推的 p 值、δ 调整的累积算术。所有输入按 PDF 转录。</p>
+<pre><code class="language-text">== 1. 表 22.1：末次访视周与完成率 ==
+高退出-安慰剂 合计 100；第 8 周完成  60（60%）；退出  40
+高退出-药物 合计 100；第 8 周完成  70（70%）；退出  30
+低退出-安慰剂 合计 100；第 8 周完成  92（92%）；退出   8
+低退出-药物 合计 100；第 8 周完成  92（92%）；退出   8
+读法：四个臂都是 100 人；高退出完成率 60%/70%，低退出 92%/92%，与正文一致。
+
+== 2. 表 22.3：由协方差矩阵重算相关矩阵 ==
+高退出：重算相关与表中相关的最大绝对差 = 0.0005；最小特征值 = 5.146
+低退出：重算相关与表中相关的最大绝对差 = 0.0005；最小特征值 = 2.975
+高退出相关（下三角）：
+      [,1]  [,2]  [,3]  [,4]  [,5]
+[1,] 1.000 0.573 0.454 0.402 0.408
+[2,] 0.573 1.000 0.638 0.573 0.514
+[3,] 0.454 0.638 1.000 0.753 0.634
+[4,] 0.402 0.573 0.753 1.000 0.829
+[5,] 0.408 0.514 0.634 0.829 1.000
+低退出相关（下三角）：
+      [,1]  [,2]  [,3]  [,4]  [,5]
+[1,] 1.000 0.453 0.339 0.307 0.174
+[2,] 0.453 1.000 0.690 0.558 0.374
+[3,] 0.339 0.690 1.000 0.760 0.528
+[4,] 0.307 0.558 0.760 1.000 0.766
+[5,] 0.174 0.374 0.528 0.766 1.000
+第 8 周方差比 39.55/22.82 = 1.733；开方 = 1.316（+31.6%，书中 32%）
+第 8 周 SE 比 1.00/0.70 = 1.429（+42.9%；书中说 47%，用四舍五入的 SE 复现不出）
+
+== 3. 表 22.8：选择模型的 LSMEANS 与 contrast ==
+最大 |drug - placebo - contrast| = 0.050（行 psi5=-0.2, psi6=0.2：1.13 vs 1.18）
+其余 15 行的最大偏差（不含该行）： 0.010 
+按 psi6 &lt; psi5（药物组系数更小）的行，contrast 均值 =  3.117 
+按 psi6 &gt; psi5 的行，contrast 均值 =  1.422 
+MAR 基准（psi5=psi6=0）在表中没有单列；正文说约 2.37（0.03,0 行）。
+正文的方向句：psi6 &lt; psi5 -&gt; 对比更大；psi5 &lt; psi6 -&gt; 对比更小。表 22.8 支持前者，
+但原文第二句写成 'when ψ5 was greater than ψ6 the treatment contrast was smaller'，
+与第一句是同一个不等式，应为 ψ5 &lt; ψ6；详见原书问题记录。
+
+== 4. 表 22.10：参照基准填补的百分比与 p 值 ==
+ dataset method  est   se     p    z  p_calc   pct
+  高退出    MAR 2.29 1.00 0.024 2.29 0.02202 100.0
+  高退出     CR 1.75 0.98 0.075 1.79 0.07415  76.4
+  高退出    J2R 1.60 0.99 0.110 1.62 0.10606  69.9
+  高退出    CIR 1.83 0.97 0.004 1.89 0.05921  79.9
+  低退出    MAR 1.84 0.70 0.009 2.63 0.00857 100.0
+  低退出     CR 1.72 0.70 0.015 2.46 0.01400  93.5
+  低退出    J2R 1.71 0.70 0.016 2.44 0.01457  92.9
+  低退出    CIR 1.72 0.70 0.015 2.46 0.01400  93.5
+高退出 CIR：z = 1.89，正态近似 p = 0.059，表中 p = 0.004；两者不相容。
+低退出 CR 相对表中 MAR 1.84 为 93.5%；正文说 95% 是相对表 22.2 的 1.82。
+
+== 5. 表 22.11：delta 调整的平移与累积 ==
+高退出：Delta=0 对比 2.31，Delta=0.5 对比 2.00，平移 = 0.31（书中 0.31）
+高退出累积近似：0.5*(9*2.97+6*2.46+10*1.83+5*1)/100 = 0.324（书中 0.32）
+低退出：Delta=0 对比 1.85，Delta=2.5 对比 1.44，平移 = 0.41（书中 0.41）
+低退出累积近似：2.5*(2*2.66+3*2.29+2*1.77+1*1)/100 = 0.418（书中 0.42）
+高退出 Delta=0.5 的 p：z=2.00/1.03=1.94，正态 p=0.052（表中 0.051）
+低退出 Delta=2.5 的 p：z=1.44/0.74=1.95，正态 p=0.052（表中 0.051）
+
+== 6. 表 22.9：模式混合模型的识别性限制 ==
+ restriction  est   se      p    z p_calc
+        ACMV 2.67 1.17 0.0224 2.28 0.0225
+        CCMV 2.51 1.05 0.0166 2.39 0.0168
+        NCMV 2.87 1.69 0.0895 1.70 0.0895
+读法：CCMV 比 ACMV 略小、NCMV 略大，与正文一致；但 NCMV 的 p=0.0895 &gt; 0.05，
+说明该识别性限制下治疗效应不再显著，正文却称偏离「无实质意义」。
+
+== 7. 表 22.2 与 22.4 的模型选择/精度 ==
+表 22.2 高退出 SE 1.00、低退出 0.70；比值 1.429（+42.9%）
+表 22.4 高退出 AIC 最小：UN 4679.82；低退出 AIC 最小：UN GROUP=TRT 4861.70。
+与正文「高退出共同 UN 最佳、低退出分组 UN 最佳」一致。
+
+全部完成。只使用 base R；所有输入来自书中表格，未重新拟合模型。
+</code></pre>
+<h3 id="结果解读-五层">结果解读：五层</h3>
+<ol>
+<li><strong>算术层</strong>：表 22.1 四个臂都合计 100；表 22.3 相关与协方差自洽到 0.0005，两个协方差矩阵正定；表 22.11 的 δ 平移与累积近似对得上（0.31/0.41 与 0.32/0.42）。这些是“表格内部一致”的证据。</li>
+<li><strong>模型层</strong>：表 22.8 的 contrast 基本等于 drug−placebo（15 行 ≤0.01），说明表 22.8 的 LSMEANS 与 contrast 是同一模型的两列；1 行差 0.05，是转录/排版问题。表 22.10 的 CIR p 与 estimate/se 不相容，说明该单元格不能直接引用。</li>
+<li><strong>解释层</strong>：高退出 CIR p=0.004 若照抄，会得出“CIR 比 MAR 更显著”的怪结论；实际 z≈1.89，p≈0.059。表 22.9 的 NCMV p=0.0895 也说明“点估计变化不大”不等于“结论不变”。</li>
+<li><strong>比较层</strong>：低退出 CR 为表中 MAR 的 93.5%，不是正文说的 95%；差异来自正文用表 22.2 的 1.82，而表 22.10 的 MAR 是 1.84（不同分析模型）。读百分比时要看清分母。</li>
+<li><strong>决策层</strong>：高退出转折点 0.5、低退出 2.5；同一个药物，缺失率不同，结论强度不同。这就是本章示例的核心。</li>
+</ol>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 22.1　“合理分析”三条件</div>
+<p>写出 Carpenter 与 Kenward (2007) 的三条件，并各举一个“只有前两条成立、第三条不成立”的例子。</p>
+<details><summary>展开答案</summary>
+<div><p>三条件：① 试验估计与总体效应的变异是随机的（无系统偏倚）；② 样本量增大时估计逼近真值（相合）；③ 标准误正确反映不确定性。例子：一个相合但方差估计偏小的估计（例如忽略填补不确定性的单一填补），点估计围绕真值、随 n 收敛，但置信区间过窄、p 值偏小；前两条成立，第三条不成立。另一个例子：三明治标准误在相关结构误设时点估计相合，但小样本下方差低估。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.2　为什么增大样本量不能消除偏倚</div>
+<p>用“偏倚 + 抽样误差”的分解解释：为什么 n 从 100 增到 10000，偏倚 0.2 个标准差的估计可能从“不显著”变成“显著地错”？</p>
+<details><summary>展开答案</summary>
+<div><p>估计 = 真值 + 偏倚 + 抽样误差。增大 n 只缩小抽样误差（标准误 ∝ 1/√n），偏倚不变。n=100 时标准误大，偏倚 0.2 SD 可能落在置信区间内；n=10000 时标准误缩小 10 倍，同样的偏倚相对标准误变大，p 值变小，结果“显著”但偏离真值。统计显著不等于无偏；大样本能让错误结论更自信。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.3　BOCF / LOCF 的假定与历史</div>
+<p>分别写出 BOCF 与 LOCF 隐含的缺失值假定，并解释为什么“它们给出保守估计”这个信念在什么条件下可能成立、在什么条件下会失败。</p>
+<details><summary>展开答案</summary>
+<div><p>BOCF：退出后假定回到基线（活性药无效）；LOCF：退出后假定维持最后一次观测。两者都把填补值当作观测值，低估填补不确定性。若试验组退出更早/更频繁，且退出者结局更差，LOCF/BOCF 可能把试验组拉低，给出“保守”估计；但偏倚的方向和大小取决于退出比例、时机与真实治疗差异（Molenberghs et al. 2004），这些在试验开始时未知。若退出者结局更好，或两组退出模式不同，它们可能偏向试验组、抬高假阳性率。所以“保守”不是一般保证。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.4　NRC 三根支柱</div>
+<p>列出 NRC 报告的三根支柱，并各举本章一个对应小节。</p>
+<details><summary>展开答案</summary>
+<div><p>① 试验设计与实施要素以提高患者保留 → 22.2；② 准确清晰界定试验目标 → 22.3；③ 选取合理的主分析与敏感性分析并报告，既支持研究问题又评估对缺失假定的稳健性 → 22.4。三根支柱对应“减少数量、明确目标、覆盖不确定性”，缺一不可。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.5　设计 vs 实施</div>
+<p>为什么“富集设计/灵活给药”对减少安慰剂组退出几乎没有影响？这对“用设计减少缺失”的期望意味着什么？</p>
+<details><summary>展开答案</summary>
+<div><p>富集/灵活给药主要影响因疗效不佳或不良事件发生的退出，而且主要发生在非安慰剂组；安慰剂组没有“药物反应”可优化，患者仍可能因无效或不良反应退出。因此设计选项能减少一部分药物组退出，但不能减少安慰剂组退出，也不能覆盖患者决定、医师决定、方案违背、失访等原因。期望应是“设计 + 实施/行为”组合，而不是单靠设计。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.6　估计目标的五要素</div>
+<p>用五个要素写出本章示例的主估计目标，并说明“随访数据是否纳入”这一要素如何改变目标。</p>
+<details><summary>展开答案</summary>
+<div><p>示例：参数 = 药物与安慰剂之间自基线至第 8 周平均变化值之差；时间点 = 第 8 周；结局 = HAMD17；人群 = 随机化的抑郁症患者；随访数据 = 不纳入（de jure 疗效目标，按医嘱服用）。若把随访数据纳入，目标变成 de facto 效果/治疗策略，补救用药与退出后数据会混杂最初药物的因果效应，估计的含义随之改变。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.7　估计目标 1 vs 6</div>
+<p>估计目标 1 与 6 都纳入随访数据，为什么 6 还必须“不受补救用药混杂”？举一个补救用药导致 1 与 6 结论不同的场景。</p>
+<details><summary>展开答案</summary>
+<div><p>1 是 de facto 治疗策略/方案的效果：允许补救，随访数据反映“在允许补救的策略下”的结局；6 是最初随机分配药物的因果效应，要求排除补救的混杂。场景：试验药组更多患者因无效而加用救援药，救援药有效，使试验药组后期结局变好；估计目标 1 会把救援药的获益算进“策略效果”，可能夸大试验药；估计目标 6 要剥离救援药的影响，回答“最初药物本身是否有效”。两者问题不同，不能互相替代。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.8　为什么不能比较敏感性分析的 p 值</div>
+<p>原书说 MAR 主分析 p=0.049 时，半数敏感性分析可能不显著。用“p 值的抽样变异”解释这句话，并说明应该比较什么。</p>
+<details><summary>展开答案</summary>
+<div><p>p 值本身是随机的：即使 MAR 成立，重复试验/不同模型也会给出围绕某个值波动的 p 值。若主分析 p 刚好在 0.05 附近，敏感性分析的 p 值有一半左右会落在 0.05 以上，这不代表结果不稳健。应该比较各分析的治疗对比<strong>幅度</strong>及其与主分析的一致性，而不是把“p<0.05”当作唯一的稳健性标准。原书明确说“不应过分强调 p 值，因为这会造成误导”。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.9　识别性限制</div>
+<p>分别说明 CCMV、NCMV、ACMV 借信息自哪里、对应 MAR 还是 NMAR；为什么 ACMV 与 NFD CCMV/NCMV 的比较可以评估对 MAR 的偏离？</p>
+<details><summary>展开答案</summary>
+<div><p>CCMV 从完成者借信息，NMAR；NCMV 从最邻近的已识别模式借信息，NMAR；ACMV 从所有可获得该信息的模式借信息，MAR。NFD 族让每个不完全模式有一个条件分布不受约束；经 CCMV/NCMV 借信息时是 NMAR，ACMV 是 MAR。因此 ACMV 与 NFD CCMV/NCMV 的差异，就是在“MAR”与“特定 NMAR 偏离”之间的差异，用来评估敏感性。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 22.10　读表 22.10 与 22.11</div>
+<p>高退出 CR=1.75（0.98），J2R=1.60（0.99），CIR=1.83（0.97）；低退出 CR=1.72（0.70），J2R=1.71（0.70），CIR=1.72（0.70）。分别计算 CR 相对 MAR 的百分比（高 MAR=2.29，低 MAR=1.84），并解释为什么低退出三种方法几乎一样。再说明高退出 CIR 的 p=0.004 为什么不能直接用。</p>
+<details><summary>展开答案</summary>
+<div><p>高退出 CR 1.75/2.29=76.4%；低退出 CR 1.72/1.84=93.5%。低退出三种方法几乎一样，因为缺失很少，参照基准填补的“退出后轨迹”只影响少数患者，对第 8 周对比的杠杆小。高退出 CIR 1.83/0.97=1.89，正态 p≈0.059；表中 p=0.004 需要 z≈2.9，与 s.e. 0.97 不相容，不能直接引用（见问题记录）。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>监管申请</td>
+  <td>regulatory application</td>
+  <td>支持药物/器械/生物制品批准的申报</td>
+</tr>
+<tr>
+  <td>可预测性</td>
+  <td>predictability</td>
+  <td>申办方与监管方都希望事先知道何种发现支持何种决定</td>
+</tr>
+<tr>
+  <td>合理分析</td>
+  <td>sensible analysis</td>
+  <td>Carpenter–Kenward 三条件：随机变异、相合、标准误正确</td>
+</tr>
+<tr>
+  <td>完整病例分析</td>
+  <td>complete case analysis</td>
+  <td>只分析所有测量都完整的病例</td>
+</tr>
+<tr>
+  <td>基线观测结转</td>
+  <td>baseline observation carried forward (BOCF)</td>
+  <td>用基线值填补退出后的缺失</td>
+</tr>
+<tr>
+  <td>末次观测结转</td>
+  <td>last observation carried forward (LOCF)</td>
+  <td>用最后一次观测填补后续缺失</td>
+</tr>
+<tr>
+  <td>单一填补</td>
+  <td>single imputation</td>
+  <td>每个缺失值填一个值，不传播填补不确定性</td>
+</tr>
+<tr>
+  <td>缺失数据机制</td>
+  <td>missing data mechanism</td>
+  <td>MCAR / MAR / MNAR</td>
+</tr>
+<tr>
+  <td>国家研究委员会</td>
+  <td>National Research Council (NRC)</td>
+  <td>2010 年报告，提出三根支柱</td>
+</tr>
+<tr>
+  <td>试验实施</td>
+  <td>trial conduct</td>
+  <td>减少患者负担、数据采集、教育、监测等</td>
+</tr>
+<tr>
+  <td>富集设计</td>
+  <td>enrichment design</td>
+  <td>识别更可能获益的亚组</td>
+</tr>
+<tr>
+  <td>导入期</td>
+  <td>run-in</td>
+  <td>开放标签筛选耐受/应答者后再随机</td>
+</tr>
+<tr>
+  <td>加用设计</td>
+  <td>add-on design</td>
+  <td>在标准治疗基础上加试验药</td>
+</tr>
+<tr>
+  <td>灵活给药</td>
+  <td>flexible dosing</td>
+  <td>允许剂量调整</td>
+</tr>
+<tr>
+  <td>估计目标</td>
+  <td>estimand</td>
+  <td>所要估计的对象；五要素</td>
+</tr>
+<tr>
+  <td>伴发事件</td>
+  <td>intercurrent event</td>
+  <td>退出、补救用药等影响结局解释的事件</td>
+</tr>
+<tr>
+  <td>按医嘱假定</td>
+  <td>de jure hypothesis</td>
+  <td>药物按医嘱服用时的效应（疗效）</td>
+</tr>
+<tr>
+  <td>实际服用假定</td>
+  <td>de facto hypothesis</td>
+  <td>药物实际服用时的效应（效果）</td>
+</tr>
+<tr>
+  <td>补救用药</td>
+  <td>rescue medication</td>
+  <td>退出/无效后允许使用的其他治疗</td>
+</tr>
+<tr>
+  <td>耐受者</td>
+  <td>tolerators</td>
+  <td>导入期能耐受治疗的患者</td>
+</tr>
+<tr>
+  <td>依从期</td>
+  <td>adherence period</td>
+  <td>患者实际服药的时段</td>
+</tr>
+<tr>
+  <td>主分析</td>
+  <td>primary analysis</td>
+  <td>事先规定、用于主要推断的分析</td>
+</tr>
+<tr>
+  <td>敏感性分析</td>
+  <td>sensitivity analysis</td>
+  <td>用不同假定重复分析，评估结论稳健性</td>
+</tr>
+<tr>
+  <td>选择模型</td>
+  <td>selection model</td>
+  <td>测量模型 + 退出模型</td>
+</tr>
+<tr>
+  <td>模式混合模型</td>
+  <td>pattern-mixture model</td>
+  <td>按缺失模式分别建模，再加权</td>
+</tr>
+<tr>
+  <td>共享参数模型</td>
+  <td>shared-parameter model</td>
+  <td>通过潜变量/随机效应联系测量与退出</td>
+</tr>
+<tr>
+  <td>识别性限制</td>
+  <td>identifying restriction</td>
+  <td>从不完全模式借信息的规则</td>
+</tr>
+<tr>
+  <td>完整病例缺失值</td>
+  <td>complete case missing values (CCMV)</td>
+  <td>从完成者借信息；NMAR</td>
+</tr>
+<tr>
+  <td>邻近情形缺失值</td>
+  <td>neighboring case missing values (NCMV)</td>
+  <td>从最邻近模式借信息；NMAR</td>
+</tr>
+<tr>
+  <td>可用数据案例缺失值</td>
+  <td>available case missing values (ACMV)</td>
+  <td>从所有可用模式借信息；MAR</td>
+</tr>
+<tr>
+  <td>非未来依赖限制</td>
+  <td>non-future dependent (NFD)</td>
+  <td>当前未观测测量的条件分布不受约束</td>
+</tr>
+<tr>
+  <td>受控填补</td>
+  <td>controlled imputation</td>
+  <td>构造有原则的偏离 MAR 的填补</td>
+</tr>
+<tr>
+  <td>参照基准填补</td>
+  <td>reference-based imputation</td>
+  <td>用参照组模型填补两组</td>
+</tr>
+<tr>
+  <td>跃至参照组</td>
+  <td>jump to reference (J2R)</td>
+  <td>退出后治疗效应立即消失</td>
+</tr>
+<tr>
+  <td>复制参照</td>
+  <td>copy reference (CR)</td>
+  <td>退出后治疗效应按相关结构衰减</td>
+</tr>
+<tr>
+  <td>从参照组复制增量</td>
+  <td>copy increment from reference (CIR)</td>
+  <td>维持治疗效应，匹配参照组变化</td>
+</tr>
+<tr>
+  <td>δ 调整</td>
+  <td>delta adjustment</td>
+  <td>给试验组缺失值加/减 δ</td>
+</tr>
+<tr>
+  <td>转折点</td>
+  <td>tipping point</td>
+  <td>推翻主结果所需的最小 δ</td>
+</tr>
+<tr>
+  <td>包容性模型</td>
+  <td>inclusive model</td>
+  <td>在缺失模型/填补模型中加入辅助变量</td>
+</tr>
+<tr>
+  <td>双重稳健</td>
+  <td>doubly robust</td>
+  <td>两个模型之一正确即相合</td>
+</tr>
+<tr>
+  <td>加权广义估计方程</td>
+  <td>weighted GEE (WGEE)</td>
+  <td>用观测概率加权的 GEE</td>
+</tr>
+<tr>
+  <td>无结构协方差</td>
+  <td>unstructured covariance</td>
+  <td>不约束周间相关/方差</td>
+</tr>
+<tr>
+  <td>首次收敛</td>
+  <td>first-to-converge</td>
+  <td>预先规定、取第一个收敛的简约结构</td>
+</tr>
+<tr>
+  <td>三明治估计</td>
+  <td>sandwich estimator</td>
+  <td>经验标准误；相关结构误设时稳健</td>
+</tr>
+<tr>
+  <td>局部影响</td>
+  <td>local influence</td>
+  <td>识别有影响观测/簇的诊断方法</td>
+</tr>
+<tr>
+  <td>学生化残差</td>
+  <td>studentized residual</td>
+  <td>残差除以其标准误</td>
+</tr>
+<tr>
+  <td>效应量</td>
+  <td>treatment contrast</td>
+  <td>本章指第 8 周药物−安慰剂 LSMEANS 之差</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把“统计显著”当成“无偏”</strong>。大样本可以让偏倚结果更显著；显著性不解决系统偏倚（22.1.1）。</li>
+<li><strong>把 MAR 主分析当成“证明 MAR”</strong>。MAR 永远无法证明；主分析是<strong>假定</strong> MAR，并用敏感性分析覆盖偏离（22.4.1）。</li>
+<li><strong>把 LOCF 当成“保守”的默认</strong>。LOCF 的偏倚方向/大小取决于退出比例、时机与真实治疗差异，试验开始时未知；CHMP 的宽容有前提（22.4.1）。</li>
+<li><strong>把单一填补的方差当成完整方差</strong>。单一填补不传播填补不确定性，标准误偏小；这是“三条件”第三条失效的典型。</li>
+<li><strong>把估计目标当成“换个说法写终点”</strong>。它要把人群、时间、结局、参数、随访/补救纳入方式都说清；伴发事件策略不同，目标不同（22.3）。</li>
+<li><strong>把 de jure 与 de facto 当成“疗效 vs 效果”的同义词</strong>。安全性结局不适合套疗效估计目标；de jure/de facto 是更一般的术语（22.3.2）。</li>
+<li><strong>把估计目标 1 与 6 混为一谈</strong>。两者都纳入随访，但 6 要求排除补救混杂；1 是治疗策略，6 是最初药物的因果效应（22.3.3）。</li>
+<li><strong>为了减少缺失而随意改主要终点</strong>。Fleming (2011) 警告：若损害终点的临床相关性，不应为了统计方便改终点（22.3.4）。</li>
+<li><strong>把“不做敏感性分析”当成“主分析已够”</strong>。MAR 不可证明、NMAR 无唯一解；敏感性分析是标准框架，不是可选项（22.4.3）。</li>
+<li><strong>用 p 值跨敏感性分析比较</strong>。p 值在模型间有抽样变异；应比较治疗对比的幅度与一致性（22.4.3）。</li>
+<li><strong>把选择模型的 ψ5/ψ6 当成“数据估计出来的”</strong>。它们是 NMAR 部分，估计由假定驱动；实务上应输入合理范围并固定（22.4.3）。</li>
+<li><strong>把 PMM 的 ACMV 当成“无假定”</strong>。ACMV 假定 MAR；CCMV/NCMV 才是 NMAR。比较它们才有敏感性含义（22.4.3）。</li>
+<li><strong>把 J2R/CR/CIR 当成“三种软件选项”</strong>。它们对应不同的退出后治疗效应假定：立即消失、逐渐衰减、维持并叠加参照组变化；选哪个要看药物作用机制（22.4.3）。</li>
+<li><strong>把 δ 转折点当成“统计检验”</strong>。转折点依赖缺失人数、时机、相关结构；δ 是否合理是临床判断，不是数据检验（22.5.4）。</li>
+<li><strong>忽略表 22.10/22.9 的内部不一致</strong>。高退出 CIR p=0.004 与 1.83/0.97 不相容；NCMV p=0.0895 &gt; 0.05。照抄表格会得出错误结论（22.5.4）。</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<ol>
+<li><strong>22.5.2 的“SE 大 47%”与表 22.2 的四舍五入值不符</strong>：1.00/0.70=1.429（+42.9%），不是 47%。47% 可能来自未四舍五入的 s.e.（约 1.03/0.70=1.471）。正文没有说明用的是未舍入值。</li>
+<li><strong>表 22.8 第 3 行（ψ5=−0.2, ψ6=0.2）的 contrast 与 LSMEANS 不一致</strong>：7.41−6.28=1.13，表中写 1.18；其余 15 行最大偏差 0.01。可能是排版/转录错误。</li>
+<li><strong>22.5.4 的选择模型方向句有笔误</strong>：“whenever ψ6 &lt; ψ5 ... greater; when ψ5 &gt; ψ6 ... smaller”两句是同一个不等式；第二句应为 ψ5 &lt; ψ6。表 22.8 支持“ψ6&lt;ψ5 → 对比更大，ψ6&gt;ψ5 → 对比更小”。</li>
+<li><strong>表 22.10 高退出 CIR 的 p 值与 estimate/se 不相容</strong>：1.83/0.97=1.89，正态 p≈0.059，表中 p=0.004；p=0.004 需要 z≈2.9。该单元格不能直接引用。</li>
+<li><strong>表 22.10 低退出 MAR 与表 22.2 主分析不一致</strong>：表 22.10 MAR=1.84（第 8 周 ANOVA），表 22.2=1.82（MMRM）；正文说 CR 为“MAR 1.82 的 95%”，但相对表 22.10 的 1.84 是 93.5%。两个分母不同。</li>
+<li><strong>表 22.9 的 NCMV p=0.0895 &gt; 0.05</strong>，正文却说与 MAR 的偏离“无实质意义”。点估计变化不大（2.87 vs 2.67）是事实，但 NCMV 下治疗效应不再显著；应同时报告这一点。</li>
+<li><strong>表 22.5 低退出剔除中心 121 的降幅</strong>：1.85→1.56 是 −15.7%，正文说“约 20%”。若用未舍入值可能接近 20%，但表中数字复现不出。</li>
+<li><strong>22.6 结尾是残句</strong>：PDF 最后一句“If implausible departures from MAR.”没有主语/谓语；译本也以“若偏离 MAR 并不可信。”结束。原书这里明显缺了一段，不能当作完整结论。</li>
+<li><strong>“Little and Yao (1996)”与参考文献“Little and Yau (1996)”拼写不一致</strong>：正文写 Yao，参考文献写 Yau；正确作者是 L. Yau。</li>
+<li><strong>“Ratitich and O'Kelly 2011”拼写错误</strong>：PDF p.510 出现 Ratitich，参考文献与正文其他地方是 Ratitch。</li>
+<li><strong>“The ACMV restriction is assumes MAR”语法错误</strong>（p.510）：应为“assumes MAR”。</li>
+<li><strong>“the he selection model”重复冠词</strong>（p.518）：应为“the selection model”。</li>
+<li><strong>“Cooks D statistic”缺所有格</strong>（p.514）：应为“Cook's D”。</li>
+<li><strong>“This precision is equivalent that of 74 completers per arm”缺介词</strong>（p.513）：应为“equivalent to that of”。</li>
+<li><strong>参考文献 Carpenter, Roger, and Kenward (2013) 的页码是“000–000”</strong>：该文当时可能 in press；2015 年成书时未更新为正式页码。</li>
+<li><strong>表 22.4 的 AIC 与“UN EMPIRICAL”相同</strong>：同一模型不同标准误，AIC 相同是正常的；但表中把 UN 与 UN EMPIRICAL 并列，读者容易误以为是两个模型。应在表注说明。</li>
+<li><strong>表 22.1 的“Week of last visit”对完成者记为第 8 周</strong>：这是“末次访视”而不是“退出周”，读表时要区分；完成者的末次访视就是第 8 周。</li>
+<li><strong>译本问题</strong>：<code>chapter36.html</code> 元信息写“原书第 524–549 页”，这是 PDF 物理页；印刷页是 499–524。译本 192/192 已译，但表格多以 [FIGURE] 占位或文本化，关键数字仍需回查 PDF。</li>
+</ol>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出监管情境的三个特殊约束：可预测性、Ⅰ 类错误率、事先规定主分析/敏感性分析。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 Carpenter–Kenward 三条件，并各举一个失效例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么缺失数据破坏随机化平衡，以及为什么大样本不能消除偏倚。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能按时间线讲出 BOCF/LOCF 的历史：计算便利 → 历史先例/保守信念 → 解析证明 → 实证研究 → 指南转向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能列出 NRC 三根支柱，并对应到 22.2–22.4。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出至少四个预防缺失的设计选项及其局限。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出实施/行为层面的四个建议，并解释“完成率与入组率同等关注”的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能用五要素写出一个估计目标，并说明随访/补救纳入方式如何改变目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 de jure 与 de facto，并说明为什么安全性结局不适合套疗效估计目标。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述六个估计目标，并说清 1 vs 6、3 vs 6 的差别。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释成功/失败终点与 BOCF 各自消除缺失的方式及假定。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明为什么 MAR 主分析通常合理，而 CC/单一填补通常不合理。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 CHMP 对 LOCF 的有限宽容及其前提。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 MAR 下三类方法（似然、MI、WGEE）的优缺点。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能描述缺失数据下模型诊断的三个重点：残差假定、局部影响、相关结构。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 first-to-converge 与 AIC 选择的区别，以及三明治估计的两个代价。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出敏感性分析“比较幅度、不比较 p 值”的理由。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分选择模型、模式混合模型、共享参数模型的结构。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出 CCMV/NCMV/ACMV/NFD 各借信息自哪里、对应 MAR 还是 NMAR。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 J2R/CR/CIR 的退出后治疗效应假定及适用药物类型。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能描述 δ 调整的两种实现与转折点的逻辑。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述示例的主结果：高退出 2.29（1.00），低退出 1.82（0.70）；高退出 SE 大 47%（书中说法）。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能读懂表 22.10：高退出 CR 76%、J2R 70%、CIR 80%；低退出三者约 93–94%。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释表 22.11 的转折点：高退出 0.5、低退出 2.5，以及累积近似 0.32/0.42。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能指出表 22.10 CIR p 与表 22.9 NCMV p 的内部不一致，并说明它们对结论的影响。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能把本章的操作结论压成一句：先定目标，再定 MAR 主分析，再用敏感性分析展示结论对偏离的依赖；缺失越少，结论越稳。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="23-sample-surveys.html">第 23 章　抽样调查中的缺失数据</a> —— Belin 与 Song 把 Part II–IV 的工具搬进有限总体与复杂设计：设计权重、应答权重、校准、方差估计与调查数据的多重填补。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="21-special-topics-overview.html"><span>上一章</span>21 · 专题概述</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <a class="pn next" href="23-sample-surveys.html"><span>下一章</span>23 · 抽样调查</a>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Geert Molenberghs、Garrett Fitzmaurice、Michael G. Kenward、
+      Anastasios Tsiatis、Geert Verbeke 编，
+      <em>Handbook of Missing Data Methodology</em>
+      （Chapman &amp; Hall/CRC，Handbooks of Modern Statistical Methods，2015；
+      ISBN-13 978-1-4398-5462-4）编写。中文讲解、交互图与练习为教学增补。
+      原书是编著型方法手册：24 章、6 个 Part，各章作者不同，符号与术语不完全统一；
+      教程把<strong>作者观点、推导条件与教学补充</strong>分开标注。
+      原书各章示例多来自已发表研究，不带受试者级数据；模拟数据除注明外均为教学构造，
+      不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

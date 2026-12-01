@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章　信息监查：错误消耗进路 · 成组序贯与自适应方法</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/sequential.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">GS</span>
+    <span class="brand-text">成组序贯与自适应方法<small>Group Sequential and Adaptive Methods for Clinical Trials — Jennison · Turnbull (2026, 2e)</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-btn" title="切换明暗主题" aria-label="切换明暗主题">◐</button>
+    <button id="toc-toggle" class="icon-btn" title="目录" aria-label="目录">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-meta">停止与推断 · 第 08 讲</div>
+    <nav class="toc"><a class="toc-l2" href="#学习目标">学习目标</a><a class="toc-l2" href="#先修检查">先修检查</a><a class="toc-l2" href="#8-1-不可预见的信息量序列">8.1 不可预见的信息量序列</a><a class="toc-l3" href="#8-1-1-为什么信息不可预见">8.1.1 为什么信息不可预见</a><a class="toc-l3" href="#8-1-2-一个必须遵守的条件">8.1.2 一个必须遵守的条件</a><a class="toc-l2" href="#8-2-双侧检验">8.2 双侧检验</a><a class="toc-l3" href="#8-2-1-slud-wei-固定-k-的精确消耗">8.2.1 Slud–Wei：固定 $K$ 的精确消耗</a><a class="toc-l3" href="#8-2-2-最大信息量试验">8.2.2 最大信息量试验</a><a class="toc-l3" href="#交互演示-图-8-1-五条错误消耗曲线">交互演示：图 8.1　五条错误消耗曲线</a><a class="toc-l3" href="#8-2-3-检验的性质与例子">8.2.3 检验的性质与例子</a><a class="toc-l3" href="#交互演示-图-8-2-under-running-over-running-对功效的影响">交互演示：图 8.2　under-running / over-running 对功效的影响</a><a class="toc-l3" href="#8-2-4-最长时限试验">8.2.4 最长时限试验</a><a class="toc-l3" href="#8-2-5-关于-信息时间-的说明">8.2.5 关于“信息时间”的说明</a><a class="toc-l3" href="#8-2-6-允许提前接受-h_0-的内楔">8.2.6 允许提前接受 $H_0$ 的内楔</a><a class="toc-l2" href="#8-3-具有约束性无效边界的单侧检验">8.3 具有约束性无效边界的单侧检验</a><a class="toc-l3" href="#8-3-1-错误消耗表述">8.3.1 错误消耗表述</a><a class="toc-l3" href="#8-3-2-rho-族与表-8-6">8.3.2 $\rho$ 族与表 8.6</a><a class="toc-l3" href="#8-3-3-只提前接受-h_0">8.3.3 只提前接受 $H_0$</a><a class="toc-l2" href="#8-4-无无效边界或非约束性无效边界">8.4 无无效边界或非约束性无效边界</a><a class="toc-l3" href="#8-4-1-完全没有无效边界">8.4.1 完全没有无效边界</a><a class="toc-l3" href="#8-4-2-非约束性无效边界">8.4.2 非约束性无效边界</a><a class="toc-l2" href="#8-5-分析的数据依赖时机">8.5 分析的数据依赖时机</a><a class="toc-l2" href="#8-6-用于处理滋扰参数的信息监查">8.6 用于处理滋扰参数的信息监查</a><a class="toc-l3" href="#8-6-1-一般方法">8.6.1 一般方法</a><a class="toc-l3" href="#8-6-2-未知方差的正态应答">8.6.2 未知方差的正态应答</a><a class="toc-l3" href="#8-6-3-二分类应答">8.6.3 二分类应答</a><a class="toc-l3" href="#8-6-4-生存数据">8.6.4 生存数据</a><a class="toc-l2" href="#8-7-错误消耗检验的计算">8.7 错误消耗检验的计算</a><a class="toc-l2" href="#案例-慢入组试验的信息监查-教学构造">案例：慢入组试验的信息监查（教学构造）</a><a class="toc-l3" href="#问题与解答">问题与解答</a><a class="toc-l2" href="#练习">练习</a><a class="toc-l2" href="#英汉术语">英汉术语</a><a class="toc-l2" href="#易错点">易错点</a><a class="toc-l2" href="#原书问题记录">原书问题记录</a><a class="toc-l2" href="#复习清单">复习清单</a></nav>
+    <div class="side-links">
+      <a href="index.html">← 教程首页</a>
+      <a href="00-plan.html">规划与工作流</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="chapter-head">
+      <div class="eyebrow">停止与推断</div>
+      <h1>第 8 章　信息监查：错误消耗进路</h1>
+      <p class="subtitle">信息序列不可预测时怎么办；α 消耗函数、最大信息与最大时长试验、数据驱动查看的陷阱</p>
+    </div>
+
+    <blockquote>
+<p>“固定边界的成组序贯检验假设你知道什么时候会有多少信息。真实试验里，你往往只知道‘又看到了一批数据’，却不知道这批数据值多少信息。错误消耗的答案不是预测信息，而是把错误概率写成已获得信息分数的函数。”——对原书第 8 章论证的转述</p>
+</blockquote>
+<h2 id="学习目标">学习目标</h2>
+<p>读完这一讲，你应该能够：</p>
+<ol>
+<li>说明为什么第 4–7 章的显著性水平进路在信息增量高度不均匀时会失效，以及错误消耗为什么能给出<strong>精确</strong>的 I 类错误。</li>
+<li>写出 Slud–Wei 的固定 $K$ 消耗方程 (8.1)，并解释 $\pi_k$ 与名义显著性水平的区别。</li>
+<li>写出最大信息量试验的 $t_k$、$\pi_k=f(t_k)-f(t_{k-1})$ (8.2)，以及停止条件 $K=\min\{k:\mathcal I_k\ge\mathcal I_{\max}\}$。</li>
+<li>写出 OBF、Pocock、Gamma 与 $\rho$ 族消耗函数 (8.3)–(8.6)，并说明 $\rho=1,2,3$ 分别接近哪种经典边界。</li>
+<li>用表 8.1 的 $R_{LD}(K,\alpha,\beta,\rho)$ 把固定样本信息量膨胀为 $\mathcal I_{\max}$，并解释为什么设计时可以假设等距信息。</li>
+<li>复算 §8.2.2.4 的例子：$\mathcal I_{f,2}=10.51$、$\mathcal I_{\max}=11.30$、每组 91 人；说明 under-running 与 over-running 对功效的影响。</li>
+<li>说明最长时限试验的两种做法：按最终信息估计值消耗 (8.8)，或按日历时间消耗 (8.9)，并复述 BHAT 的边界。</li>
+<li>写出单侧约束性无效边界的四个方程 (8.10)–(8.13)，并用表 8.6 的 $R_{OS}$ 设计。</li>
+<li>区分无无效边界 (8.17) 与非约束性无效边界 (8.19)，并说出 $R_{NoFB}$ 与 $R_{NBF}$ 的差别。</li>
+<li>解释为什么未来分析时点不能依赖当前治疗效应估计，并复述 $|Z_1|&lt;1.2$ 跳过第二次分析使 I 类错误升到 0.0525 的例子。</li>
+<li>描述未知方差、二分类与生存数据的信息监查：估计 $\hat{\mathcal I}_k$、用 $t$ 统计量、按事件数近似 $\mathcal I_k\approx d_k/4$。</li>
+<li>写出子密度方程 (8.28) 与 Armitage 递推，并说明为什么错误消耗边界必须逐次分析计算、不能在设计阶段一次算完。</li>
+</ol>
+<h2 id="先修检查">先修检查</h2>
+<ul>
+<li><strong>第 4 章</strong>：显著性水平进路、信息增量不等、成组序贯 $t$ 检验、对数秩。</li>
+<li><strong>第 5 章</strong>：单侧检验的 $(a_k,b_k)$、binding / non-binding、幂函数族。</li>
+<li><strong>第 6 章</strong>：内楔与双侧停止规则；第 7 章：等效性检验的决策替换。</li>
+<li><strong>第 3 章</strong>：典范联合分布、B 尺度、Armitage 递推。</li>
+<li><strong>基础</strong>：非中心正态、示性函数、分段函数、数值积分。</li>
+</ul>
+<blockquote>
+<p><strong>教学补充：本章的关键词是“分数”，不是“次数”。</strong> 第 2–7 章按“第 $k$ 次查看”分配错误；本章按“已获得信息的比例 $t_k$”分配。前者要求 $K$ 固定、信息等距；后者允许 $K$ 随信息到达速度变化。把 $t_k$ 误当成 $k/K$，是读本章最常见的错误。</p>
+</blockquote>
+<hr />
+<h2 id="8-1-不可预见的信息量序列">8.1 不可预见的信息量序列</h2>
+<h3 id="8-1-1-为什么信息不可预见">8.1.1 为什么信息不可预见</h3>
+<p>第 2–7 章的检验假设 $K$ 个等规模观测组，给出等距信息 $\{\mathcal I_1,\ldots,\mathcal I_K\}$。第 4 章用显著性水平进路处理不相等的信息增量，但它有两个局限：</p>
+<ol>
+<li>信息增量越不均匀，近似越差；</li>
+<li>最大分析次数 $K$ 必须在设计阶段固定。</li>
+</ol>
+<p>真实试验中，信息不可预见的原因很多：</p>
+<ul>
+<li>期中分析按<strong>日历时间</strong>安排，入组率不均匀，两次分析之间的新增观测数会变；</li>
+<li>线性模型中，信息增量取决于新受试者的协变量取值；</li>
+<li>对数秩检验中，$\mathcal I_k$ 约等于累计死亡数的四分之一，而死亡何时发生无法精确预测；</li>
+<li>方差、基线率等<strong>滋扰参数</strong>未知，信息只能边做边估。</li>
+</ul>
+<p>本章的方法对<strong>任何观测到的信息序列</strong>都保证 I 类错误恰好为 $\alpha$，且不要求预先固定最大分析次数。</p>
+<h3 id="8-1-2-一个必须遵守的条件">8.1.2 一个必须遵守的条件</h3>
+<p>设第 $k$ 次分析时 $\theta$ 的估计为 $\hat\theta^{(k)}$，信息为 $\mathcal I_k=\{\widehat{\operatorname{Var}}(\hat\theta^{(k)})\}^{-1}$。在给定 $\{\mathcal I_1,\ldots,\mathcal I_K\}$ 的条件下，标准化统计量 $\{Z_1,\ldots,Z_K\}$ 服从典范联合分布 (3.1)。</p>
+<p>但这里有一个新条件：</p>
+<div class="formula">\[
+\mathcal I_{k+1}\ \text{与}\ \{\hat\theta^{(1)},\ldots,\hat\theta^{(k)}\}
+\ \text{在给定}\ \{\mathcal I_1,\ldots,\mathcal I_k\}\ \text{下条件独立}.
+\]</div>
+<p>实际含义：试验管理委员会在决定后续入组速度或分析时点时，必须对治疗效应估计<strong>保持盲态</strong>。根据观测到的信息量调整分析时点是允许的；根据观测到的疗效调整分析时点则不允许。第 8.5 节会看到，违反这条会使 I 类错误膨胀。</p>
+<blockquote>
+<p><strong>作者观点</strong>：原书把这条假设放在章首，而不是藏在技术附录里。原因是错误消耗的精确性完全依赖它；一旦允许“看到疗效好就增加分析次数”，再漂亮的消耗函数也救不了 I 类错误。</p>
+</blockquote>
+<hr />
+<h2 id="8-2-双侧检验">8.2 双侧检验</h2>
+<h3 id="8-2-1-slud-wei-固定-k-的精确消耗">8.2.1 Slud–Wei：固定 $K$ 的精确消耗</h3>
+<p>先固定最大分析次数 $K$，把 I 类错误分成 $\pi_1,\ldots,\pi_K$，$\sum\pi_k=\alpha$。随着 $\mathcal I_1,\ldots,\mathcal I_K$ 被观测到，依次计算临界值 $c_k$，使得在给定 $\mathcal I_1,\ldots,\mathcal I_k$ 的条件下</p>
+<div class="formula">\[
+\Pr_{\theta=0}\{|Z_1|&lt;c_1,\ldots,|Z_{k-1}|&lt;c_{k-1},\,|Z_k|\ge c_k\}=\pi_k.
+\tag{8.1}
+\]</div>
+<p>检验按停止规则 (4.2) 进行：$|Z_k|\ge c_k$ 时拒绝 $H_0$；到第 $K$ 次仍未拒绝则接受。</p>
+<p>$\pi_k$ 是“在第 $k$ 阶段消耗的错误”，<strong>不是</strong>名义显著性水平 $2\{1-\Phi(c_k)\}$。后者是第 4 章显著性水平进路在第 $k$ 次分析使用的水平；前者是<strong>无条件</strong>的停止概率。由于 $\sum\pi_k=\alpha$，总 I 类错误恰好为 $\alpha$。</p>
+<p>第一次分析：</p>
+<div class="formula">\[
+c_1=\Phi^{-1}(1-\pi_1/2).
+\]</div>
+<p>后续 $c_k$ 需要求解 (8.1)，用到 $\{Z_1,\ldots,Z_k\}$ 的联合分布。第 $k$ 阶段的 $c_k$ 只依赖 $\mathcal I_1,\ldots,\mathcal I_k$，不依赖尚未观测到的 $\mathcal I_{k+1},\ldots$。</p>
+<p>Slud–Wei 的局限：$K$ 固定，难以适应信息积累速度的意外变化。Lan–DeMets 的改进是把 $\pi_k$ 写成<strong>观测信息分数的函数</strong>。</p>
+<h3 id="8-2-2-最大信息量试验">8.2.2 最大信息量试验</h3>
+<h4 id="8-2-2-1-消耗函数与信息分数">8.2.2.1 消耗函数与信息分数</h4>
+<p>选定非递减的<strong>错误消耗函数</strong> $f(t)$，满足 $f(0)=0$、$f(t)=\alpha$（$t\ge1$）。$f(t)$ 表示获得最大预期信息的比例 $t$ 时，累计应消耗的 I 类错误。</p>
+<p>同时指定目标最大信息 $\mathcal I_{\max}$。第 $k$ 次分析的信息分数为</p>
+<div class="formula">\[
+t_k=\frac{\mathcal I_k}{\mathcal I_{\max}},
+\]</div>
+<p>分配给第 $k$ 次分析的 I 类错误为</p>
+<div class="formula">\[
+\pi_1=f(t_1)=f(\mathcal I_1/\mathcal I_{\max}),
+\qquad
+\pi_k=f(t_k)-f(t_{k-1}),
+\quad k=2,3,\ldots.
+\tag{8.2}
+\]</div>
+<p>临界值仍由 (8.1) 依次计算。最大分析次数 $K$ 不再是预先固定的，而是</p>
+<div class="formula">\[
+K=\min\{k:\mathcal I_k\ge\mathcal I_{\max}\}.
+\]</div>
+<p>因为 $f(\mathcal I_K/\mathcal I_{\max})=\alpha$，所以 $\sum\pi_k=\alpha$，总 I 类错误恰好为 $\alpha$。</p>
+<h4 id="8-2-2-2-常用消耗函数">8.2.2.2 常用消耗函数</h4>
+<p><strong>OBF 型</strong>（Lan–DeMets 1983）：</p>
+<div class="formula">\[
+f(t)=\min\left\{4-4\Phi\left(\frac{z_{\alpha/4}}{\sqrt t}\right),\ \alpha\right\},
+\tag{8.3}
+\]</div>
+<p>其中 $z_{\alpha/4}=\Phi^{-1}(1-\alpha/4)$。</p>
+<p><strong>Pocock 型</strong>：</p>
+<div class="formula">\[
+f(t)=\min\left\{\alpha\log[1+(e-1)t],\ \alpha\right\}.
+\tag{8.4}
+\]</div>
+<p><strong>Gamma 族</strong>（Hwang–Shih–De Cani 1990）：</p>
+<div class="formula">\[
+f(t)=
+\begin{cases}
+\alpha(1-e^{-\gamma t})/(1-e^{-\gamma}), &amp; \gamma\ne0,\\
+\alpha t, &amp; \gamma=0,
+\end{cases}
+\tag{8.5}
+\]</div>
+<p>$\gamma$ 可正、可负或为零。</p>
+<p><strong>$\rho$ 族</strong>：</p>
+<div class="formula">\[
+f(t)=\min\{\alpha t^\rho,\alpha\},\qquad \rho&gt;0.
+\tag{8.6}
+\]</div>
+<p>原书主要使用 $\rho$ 族。$\rho=1$ 接近 Pocock，$\rho=3$ 接近 OBF，$\rho=2$ 介于两者之间。图 8.1 把五条累计消耗曲线放在一起。</p>
+<h3 id="交互演示-图-8-1-五条错误消耗曲线">交互演示：图 8.1　五条错误消耗曲线</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 8.1　累计 I 类错误消耗函数（α=0.05）</p>
+    <p class="viz-sub">OBF、Pocock 与 ρ 族（ρ=1,2,3）。拖动 t 看“已获得多少比例的信息、累计花掉多少 α”。曲线越靠下，早期越保守、后期越集中。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v81-t">信息分数 t = <output id="v81-t-out">0.50</output></label>
+        <input type="range" id="v81-t" min="0.05" max="1" step="0.01" value="0.5">
+      </div>
+    </div>
+    <div id="v81-chart"></div>
+    <div class="viz-readout" id="v81-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>OBF</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>Pocock</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>ρ=1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-4)"></span>ρ=2</span>
+      <span class="item"><span class="swatch" style="background:var(--series-5)"></span>ρ=3</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v81-chart");
+    if (!host || !window.Sequential) return;
+    var S = window.Sequential;
+    var alpha = 0.05, z4 = S.qnorm(1 - alpha / 4);
+    var fns = [
+      { name: "OBF", color: "var(--series-1)", f: function (t) { return Math.min(4 - 4 * S.pnorm(z4 / Math.sqrt(t)), alpha); } },
+      { name: "Pocock", color: "var(--series-2)", f: function (t) { return Math.min(alpha * Math.log(1 + (Math.E - 1) * t), alpha); } },
+      { name: "ρ=1", color: "var(--series-3)", f: function (t) { return Math.min(alpha * t, alpha); } },
+      { name: "ρ=2", color: "var(--series-4)", f: function (t) { return Math.min(alpha * t * t, alpha); } },
+      { name: "ρ=3", color: "var(--series-5)", f: function (t) { return Math.min(alpha * t * t * t, alpha); } }
+    ];
+    var slider = document.getElementById("v81-t");
+    var out = document.getElementById("v81-t-out");
+    var read = document.getElementById("v81-readout");
+
+    function draw() {
+      host.innerHTML = "";
+      var chart = new S.Chart(host, {
+        height: 340,
+        margin: { top: 18, right: 28, bottom: 48, left: 78 },
+        xLabel: "信息分数 t = I_k / I_max",
+        yLabel: "累计消耗的 I 类错误",
+        xDomain: [0, 1], yDomain: [0, 0.052],
+        xTicks: 5, yTicks: 5,
+        xFormat: function (v) { return v.toFixed(2); },
+        yFormat: function (v) { return v.toFixed(3); }
+      });
+      chart.setScales([0, 1], [0, 0.052]).axes();
+
+      fns.forEach(function (o) {
+        var pts = [];
+        for (var i = 0; i <= 120; i++) {
+          var t = i / 120;
+          pts.push([t, o.f(t)]);
+        }
+        chart.line(pts, { color: o.color, width: 2.3 });
+      });
+
+      var t = +slider.value;
+      out.textContent = t.toFixed(2);
+      chart.vline(t, { color: "var(--muted)", dash: "4 4" });
+      var rows = [];
+      fns.forEach(function (o) {
+        var v = o.f(t);
+        chart.dots([[t, v]], { color: o.color, r: 3.5 });
+        rows.push(o.name + "：" + (100 * v).toFixed(2) + "%");
+      });
+      read.innerHTML = "<p>在 t=" + t.toFixed(2) + " 时，五条曲线分别累计花掉 " +
+        rows.join("；") + " 的 α。</p>" +
+        "<p>OBF 与 ρ=3 在 t=0.50 分别只花约 0.31% 与 0.63%；ρ=2 约 1.25%；ρ=1 为 2.50%，Pocock 约 3.10%。曲线越靠下，早期越保守、后期越集中。</p>";
+    }
+
+    slider.addEventListener("input", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>读图提示</strong>：OBF 曲线在 $t&lt;0.3$ 几乎贴着 0，说明早期分析几乎不花 $\alpha$，因此早期边界很宽；Pocock 曲线接近线性，早期就花掉可观的一部分；$\rho$ 族按 $t^\rho$ 增长，$\rho=1$ 就是线性。<strong>曲线越靠下，越像 OBF；越靠上，越像 Pocock。</strong></p>
+</blockquote>
+<h4 id="8-2-2-3-膨胀因子-r_-ld">8.2.2.3 膨胀因子 $R_{LD}$</h4>
+<p>在等距信息假设</p>
+<div class="formula">\[
+\mathcal I_k=\frac{k}{K}\mathcal I_{\max},\qquad k=1,\ldots,K
+\tag{8.7}
+\]</div>
+<p>下，为在 $\theta=\pm\delta$ 处达到功效 $1-\beta$ 所需的 $\mathcal I_{\max}$ 与 $1/\delta^2$ 成正比，可写成</p>
+<div class="formula">\[
+\mathcal I_{\max}=R_{LD}(K,\alpha,\beta,\rho)\,\mathcal I_{f,2},
+\]</div>
+<p>其中</p>
+<div class="formula">\[
+\mathcal I_{f,2}=\frac{(z_{\alpha/2}+z_\beta)^2}{\delta^2}
+\]</div>
+<p>是固定样本双侧检验所需的信息。</p>
+<p>表 8.1 给出 $\alpha=0.05$ 的 $R_{LD}$。节选：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$K$</th>
+  <th style="text-align:right">$\rho=1$（功效 .8）</th>
+  <th style="text-align:right">$\rho=2$（.8）</th>
+  <th style="text-align:right">$\rho=3$（.8）</th>
+  <th style="text-align:right">$\rho=1$（.9）</th>
+  <th style="text-align:right">$\rho=2$（.9）</th>
+  <th style="text-align:right">$\rho=3$（.9）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">1.000</td>
+  <td style="text-align:right">1.000</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1.082</td>
+  <td style="text-align:right">1.028</td>
+  <td style="text-align:right">1.010</td>
+  <td style="text-align:right">1.075</td>
+  <td style="text-align:right">1.025</td>
+  <td style="text-align:right">1.009</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1.117</td>
+  <td style="text-align:right">1.045</td>
+  <td style="text-align:right">1.020</td>
+  <td style="text-align:right">1.107</td>
+  <td style="text-align:right">1.041</td>
+  <td style="text-align:right">1.018</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">1.150</td>
+  <td style="text-align:right">1.063</td>
+  <td style="text-align:right">1.032</td>
+  <td style="text-align:right">1.136</td>
+  <td style="text-align:right">1.058</td>
+  <td style="text-align:right">1.030</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">1.178</td>
+  <td style="text-align:right">1.081</td>
+  <td style="text-align:right">1.045</td>
+  <td style="text-align:right">1.162</td>
+  <td style="text-align:right">1.075</td>
+  <td style="text-align:right">1.042</td>
+</tr>
+<tr>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">1.193</td>
+  <td style="text-align:right">1.092</td>
+  <td style="text-align:right">1.054</td>
+  <td style="text-align:right">1.176</td>
+  <td style="text-align:right">1.085</td>
+  <td style="text-align:right">1.050</td>
+</tr>
+</tbody>
+</table></div>
+<p>$\rho=3$ 的膨胀只有 1–5%，$\rho=1$ 则可达 19%。这解释了为什么实际试验偏好 $\rho=2$ 或 3。</p>
+<h3 id="8-2-3-检验的性质与例子">8.2.3 检验的性质与例子</h3>
+<p>表 8.2/8.3 给出最大与期望样本量（以固定样本百分比表示）。节选 $\alpha=0.05$、功效 0.8：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$K$</th>
+  <th>设计</th>
+  <th style="text-align:right">最大</th>
+  <th style="text-align:right">$\theta=0$</th>
+  <th style="text-align:right">$0.5\delta$</th>
+  <th style="text-align:right">$\delta$</th>
+  <th style="text-align:right">$1.5\delta$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>$\rho=1$</td>
+  <td style="text-align:right">108.2</td>
+  <td style="text-align:right">106.9</td>
+  <td style="text-align:right">102.1</td>
+  <td style="text-align:right">85.0</td>
+  <td style="text-align:right">64.8</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td>$\rho=1$</td>
+  <td style="text-align:right">115.0</td>
+  <td style="text-align:right">112.7</td>
+  <td style="text-align:right">104.8</td>
+  <td style="text-align:right">78.5</td>
+  <td style="text-align:right">51.0</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td>$\rho=2$</td>
+  <td style="text-align:right">106.3</td>
+  <td style="text-align:right">105.1</td>
+  <td style="text-align:right">99.3</td>
+  <td style="text-align:right">78.8</td>
+  <td style="text-align:right">55.0</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td>$\rho=3$</td>
+  <td style="text-align:right">103.2</td>
+  <td style="text-align:right">102.4</td>
+  <td style="text-align:right">97.9</td>
+  <td style="text-align:right">80.6</td>
+  <td style="text-align:right">58.8</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td>$\rho=3$</td>
+  <td style="text-align:right">104.5</td>
+  <td style="text-align:right">103.4</td>
+  <td style="text-align:right">97.9</td>
+  <td style="text-align:right">77.8</td>
+  <td style="text-align:right">54.6</td>
+</tr>
+</tbody>
+</table></div>
+<p>与第 2 章表 2.7/2.8 比较：$\rho=1$ 的边界接近 Pocock，但最大样本量更小；$\rho=3$ 接近 OBF，但在 $\theta=1.5\delta$ 处的期望样本量更低。原书因此认为，没有必要使用更复杂的 (8.3)/(8.4) 去“精确模仿” Pocock 或 OBF。</p>
+<h4 id="8-2-3-1-8-2-2-4-的例子">8.2.3.1 §8.2.2.4 的例子</h4>
+<p>两平行组，$\sigma_A^2=\sigma_B^2=4$，检验 $H_0:\mu_A=\mu_B$，$\alpha=0.05$，在 $\mu_A-\mu_B=\pm1$ 处功效 0.9。固定样本信息</p>
+<div class="formula">\[
+\mathcal I_{f,2}=\frac{(1.960+1.282)^2}{1^2}=10.51.
+\]</div>
+<p>每组 85 人可达到。若用 $\rho=2$、$K=10$，表 8.1 给 $R_{LD}(10,0.05,0.1,2)=1.075$，于是</p>
+<div class="formula">\[
+\mathcal I_{\max}=1.075\times10.51=11.30.
+\]</div>
+<p>因为 $\mathcal I=n/8$（每组 $n$ 人），$n=11.30\times8=90.4$，取每组 91 人。若每阶段每组收 10 人，10 组后达到 $\mathcal I_{\max}$。</p>
+<p>若成本把总观测限制在 160（每组 80），最终信息只有</p>
+<div class="formula">\[
+\mathcal I_{10}=\frac{80}{8}=10.0.
+\]</div>
+<p>以 $\mathcal I_{\max}=10.0$ 实施，功效 0.9 对应的 $\delta$ 满足 $\mathcal I_{f,2}=10.0/1.075=9.30$，即 $\delta=1.06$。所以该设计在 $\pm1.06$ 处功效 0.9；在 $\pm1$ 处略低于 0.9。</p>
+<h4 id="8-2-3-2-under-running-与-over-running">8.2.3.2 under-running 与 over-running</h4>
+<p>若外部约束迫使研究在第 $K$ 次分析停止，而 $\mathcal I_K&lt;\mathcal I_{\max}$，称为 <strong>under-running</strong>。此时把剩余 I 类错误全部花在最后一次：</p>
+<div class="formula">\[
+\pi_K=\alpha-f(\mathcal I_{K-1}/\mathcal I_{\max}),
+\]</div>
+<p>再解 (8.1) 得 $c_K$。若 $\mathcal I_K&gt;\mathcal I_{\max}$，称为 <strong>over-running</strong>；由于 $f(t)=\alpha$（$t\ge1$），程序在 $\mathcal I_k\ge\mathcal I_{\max}$ 的分析自动停止，功效通常高于设计值。</p>
+<p>原书例子：若 10 组中每组 8–9 人交替，总数 85/组，$\mathcal I_{10}=10.62$，功效降到 0.89；若每组 12 人，第 8 次分析 $\mathcal I_8=12.0$，功效升到 0.91。</p>
+<h4 id="8-2-3-3-功效对信息序列的稳健性">8.2.3.3 功效对信息序列的稳健性</h4>
+<p>表 8.4 设计假设 $\tilde K$ 个等距信息，实际信息为</p>
+<div class="formula">\[
+\mathcal I_k=\pi(k/\tilde K)^r\mathcal I_{\max}.
+\]</div>
+<p>$\pi$ 控制最终信息是设计值的比例，$r$ 控制间距。主要结论：</p>
+<ul>
+<li>只要 $\pi=1$（最终达到 $\mathcal I_{\max}$），实际功效与 0.9 的偏差不超过 0.002；</li>
+<li>$\pi=0.9$（under-running）时功效低于 0.9，$\pi=1.1$ 时高于 0.9，但偏离比显著性水平进路小；</li>
+<li>一旦分析次数与最终信息固定，$r$ 的影响很小。</li>
+</ul>
+<p>表 8.5 则改变分析次数 $K$ 而保持等距：分析次数少于计划时功效略高，多于计划时略低。原书据此说：<strong>可以按等距信息设计，即使实际信息序列很不相同。</strong></p>
+<h3 id="交互演示-图-8-2-under-running-over-running-对功效的影响">交互演示：图 8.2　under-running / over-running 对功效的影响</h3>
+<p><div class="viz" data-viz>
+  <div class="viz-head">
+    <p class="viz-title">图 8.2　最终信息偏离设计值时的实际功效（ρ=2，K=5，目标 0.9）</p>
+    <p class="viz-sub">横轴 π 是“最终信息 / 设计最大信息”。π=0.9 为 under-running，π=1.1 为 over-running。三条线对应信息间距 r=0.8、1、1.25。数据取自原书表 8.4 的 ρ=2、K=5 列。</p>
+  </div>
+  <div class="viz-body">
+    <div class="viz-controls">
+      <div class="ctl">
+        <label for="v82-r">信息间距 r</label>
+        <select id="v82-r">
+          <option value="all" selected>三条一起</option>
+          <option value="0.8">r = 0.8（前松后紧）</option>
+          <option value="1">r = 1（等距）</option>
+          <option value="1.25">r = 1.25（前紧后松）</option>
+        </select>
+      </div>
+    </div>
+    <div id="v82-chart"></div>
+    <div class="viz-readout" id="v82-readout"></div>
+    <div class="viz-legend">
+      <span class="item"><span class="swatch" style="background:var(--series-1)"></span>r = 0.8</span>
+      <span class="item"><span class="swatch" style="background:var(--series-2)"></span>r = 1</span>
+      <span class="item"><span class="swatch" style="background:var(--series-3)"></span>r = 1.25</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function init() {
+    var host = document.getElementById("v82-chart");
+    if (!host || !window.Sequential) return;
+    var S = window.Sequential;
+    var pi = [0.9, 1.0, 1.1];
+    var data = {
+      "0.8": [0.873, 0.899, 0.922],
+      "1":   [0.874, 0.900, 0.918],
+      "1.25":[0.874, 0.900, 0.921]
+    };
+    var colors = { "0.8": "var(--series-1)", "1": "var(--series-2)", "1.25": "var(--series-3)" };
+    var sel = document.getElementById("v82-r");
+    var read = document.getElementById("v82-readout");
+    var chart = new S.Chart(host, {
+      height: 330,
+      margin: { top: 18, right: 30, bottom: 48, left: 76 },
+      xLabel: "π = 最终信息 / 设计最大信息",
+      yLabel: "实际功效",
+      xDomain: [0.88, 1.12], yDomain: [0.86, 0.93],
+      xTickValues: [0.9, 1.0, 1.1], yTicks: 5,
+      xFormat: function (v) { return v.toFixed(1); },
+      yFormat: function (v) { return v.toFixed(2); }
+    });
+    chart.setScales([0.88, 1.12], [0.86, 0.93]).axes();
+    chart.hline(0.9, { color: "var(--muted)", dash: "5 4" });
+    chart.label(0.885, 0.902, "目标 0.90", { color: "var(--muted)", align: "left" });
+
+    function draw() {
+      // 清空重画：用 chart 的 svg 组清掉除坐标轴外的内容较麻烦，这里直接重建
+      var parent = host;
+      parent.innerHTML = "";
+      chart = new S.Chart(host, {
+        height: 330,
+        margin: { top: 18, right: 30, bottom: 48, left: 76 },
+        xLabel: "π = 最终信息 / 设计最大信息",
+        yLabel: "实际功效",
+        xDomain: [0.88, 1.12], yDomain: [0.86, 0.93],
+        xTickValues: [0.9, 1.0, 1.1], yTicks: 5,
+        xFormat: function (v) { return v.toFixed(1); },
+        yFormat: function (v) { return v.toFixed(2); }
+      });
+      chart.setScales([0.88, 1.12], [0.86, 0.93]).axes();
+      chart.hline(0.9, { color: "var(--muted)", dash: "5 4" });
+      chart.label(0.885, 0.902, "目标 0.90", { color: "var(--muted)", align: "left" });
+
+      var keys = sel.value === "all" ? ["0.8", "1", "1.25"] : [sel.value];
+      keys.forEach(function (k) {
+        var pts = pi.map(function (x, i) { return [x, data[k][i]]; });
+        chart.line(pts, { color: colors[k], width: 2.4 });
+        chart.dots(pts, { color: colors[k], r: 4 });
+      });
+      var v = sel.value === "all" ? "三条线" : "r=" + sel.value;
+      read.innerHTML = "<p><b>" + v + "：</b>π=0.9 时功效约 0.873–0.874（比目标低 0.026–0.027）；π=1.0 时约 0.899–0.900；π=1.1 时约 0.918–0.922（高 0.018–0.022）。</p>" +
+        "<p>I 类错误在所有情况下都恰好是 0.05；变化的只是实际功效。这就是“用功效吸收信息序列的不确定性”的含义。</p>";
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
+  (window.__viz = window.__viz || []).push(init);
+})();
+</script>
+</p>
+<blockquote>
+<p><strong>读图提示</strong>：先看 π=1 的三个点，它们几乎压在 0.90 上；再看 π=0.9 的三个点，全部低于 0.90；π=1.1 全部高于 0.90。三条线的差异（不同 $r$）很小。<strong>最终信息是否达到设计值，比信息如何分布更重要。</strong></p>
+</blockquote>
+<h3 id="8-2-4-最长时限试验">8.2.4 最长时限试验</h3>
+<p>如果最终信息高度不可预测，以 $\mathcal I_{\max}$ 定义设计可能不现实：目标可能永远达不到，也可能很早就被超过。最长时限试验固定试验持续时间 $T_{\max}$，在每次分析 $k$ 时用<strong>当前对最终信息的估计</strong> $\hat{\mathcal I}_K^{(k)}$ 计算累计消耗：</p>
+<div class="formula">\[
+\pi_k=f\left(\frac{\mathcal I_k}{\hat{\mathcal I}_K^{(k)}}\right)
+-f\left(\frac{\mathcal I_{k-1}}{\hat{\mathcal I}_K^{(k-1)}}\right).
+\tag{8.8}
+\]</div>
+<p>Lan–Lachin (1990)、Kim–Boucher–Tsiatis (1995) 把这种方法用于生存研究。</p>
+<p>更简单的替代是<strong>按日历时间消耗</strong>：</p>
+<div class="formula">\[
+\pi_k=f\left(\frac{T_k}{T_{\max}}\right)
+-f\left(\frac{T_{k-1}}{T_{\max}}\right),
+\tag{8.9}
+\]</div>
+<p>其中 $T_k$ 是第 $k$ 次分析距试验开始的时间。只要信息随时间大致均匀积累，这种做法就把 $\alpha$ 按信息增量成比例地花掉。协方差仍由信息比给出；在第 $k$ 次分析时，$\operatorname{Cov}(Z_{k_1},Z_{k_2})=\sqrt{\mathcal I_{k_1}/\mathcal I_{k_2}}$ 对 $k_1&lt;k_2\le k$ 已知，足以解 (8.1)。</p>
+<p><strong>BHAT 例子。</strong> $\beta$-受体阻滞剂心脏病发作试验，计划 48 个月，3837 名患者，六次分析在 11、16、21、28、34、40 个月。取 $f(t)=\alpha\min(t,1)$、$\alpha=0.05$，按日历时间消耗。原书报告边界</p>
+<div class="formula">\[
+(c_1,\ldots,c_6)=(2.53,2.59,2.63,2.50,2.51,2.47),
+\]</div>
+<p>观测的对数秩统计量为 $(1.68,2.24,2.37,2.30,2.34,2.82)$，第六次越过边界，拒绝 $H_0$。边界在 2.47–2.63 之间，接近 Pocock 型，因为线性消耗对应 $\rho=1$。</p>
+<h3 id="8-2-5-关于-信息时间-的说明">8.2.5 关于“信息时间”的说明</h3>
+<p>有些作者把 $t$ 称为“信息时间”，分母可能是：</p>
+<ol>
+<li>设计时指定的目标 $\mathcal I_{\max}$；</li>
+<li>当前对最终信息 $\mathcal I_K$ 的估计 $\hat{\mathcal I}_K^{(k)}$；</li>
+<li>日历时间 $T_k/T_{\max}$。</li>
+</ol>
+<p>这三种含义不同。原书建议直接说“信息分数”，并明确分母是什么，避免“信息时间”一词的歧义。</p>
+<h3 id="8-2-6-允许提前接受-h_0-的内楔">8.2.6 允许提前接受 $H_0$ 的内楔</h3>
+<p>错误消耗也可用于双侧内楔：用 $f(t)$ 消耗 I 类错误，用 $g(t)$ 消耗 II 类错误，$f(0)=g(0)=0$，$f(t)=\alpha$、$g(t)=\beta$（$t\ge1$）。停止规则仍为 (6.1)，$(a_k,b_k)$ 满足</p>
+<div class="formula">\[
+\Pr_{\theta=0}\{|Z_1|&lt;b_1,\ldots,|Z_{k-1}|&lt;b_{k-1},|Z_k|\ge b_k\}=\pi_k,
+\]</div>
+<div class="formula">\[
+\Pr_{\theta=\pm\delta}\{|Z_1|&lt;a_1,\ldots,|Z_{k-1}|&lt;a_{k-1},|Z_k|&lt;a_k\}=\pi_k^{(II)}.
+\]</div>
+<p>若希望前几次分析不宣布等效，可令 $g(t)=0$ 直到 $t&gt;t^*$。极端情形是 Gould (1983) 的“放弃无望之举”：外边界全为无穷大，只在无效时提前停止，即 $f(t)=0$（$0&lt;t&lt;1$）、$f(1)=\alpha$。</p>
+<hr />
+<h2 id="8-3-具有约束性无效边界的单侧检验">8.3 具有约束性无效边界的单侧检验</h2>
+<h3 id="8-3-1-错误消耗表述">8.3.1 错误消耗表述</h3>
+<p>检验 $H_0:\theta\le0$ 对 $H_A:\theta&gt;0$，$\alpha$ 为 I 类错误，在 $\theta=\delta$ 处功效 $1-\beta$。指定 $\mathcal I_{\max}$ 与两个消耗函数 $f,g$，满足 $f(0)=g(0)=0$，$f(t)=\alpha$、$g(t)=\beta$（$t\ge1$）。I 类错误分配：</p>
+<div class="formula">\[
+\pi_{1,1}=f(t_1),\qquad
+\pi_{1,k}=f(t_k)-f(t_{k-1}),
+\tag{8.10}
+\]</div>
+<p>II 类错误分配：</p>
+<div class="formula">\[
+\pi_{2,1}=g(t_1),\qquad
+\pi_{2,k}=g(t_k)-g(t_{k-1}).
+\tag{8.11}
+\]</div>
+<p>边界 $(a_k,b_k)$ 由两个方程定义：</p>
+<div class="formula">\[
+\Pr_{\theta=0}\{a_1&lt;Z_1&lt;b_1,\ldots,a_{k-1}&lt;Z_{k-1}&lt;b_{k-1},\,Z_k\ge b_k\}=\pi_{1,k},
+\tag{8.12}
+\]</div>
+<div class="formula">\[
+\Pr_{\theta=\delta}\{a_1&lt;Z_1&lt;b_1,\ldots,a_{k-1}&lt;Z_{k-1}&lt;b_{k-1},\,Z_k&lt;a_k\}=\pi_{2,k}.
+\tag{8.13}
+\]</div>
+<p>依次从 $a_1,b_1$ 开始解。若到 $\mathcal I_k\ge\mathcal I_{\max}$ 仍未停止，最后一次分析 $K$ 由 (8.12) 解出 $b_K$，并令 $a_K=b_K$。</p>
+<p>若 under-running，最终分析 $K$ 的 I 类错误增量改为</p>
+<div class="formula">\[
+\pi_{1,K}=\alpha-f(\mathcal I_{K-1}/\mathcal I_{\max}),
+\tag{8.14}
+\]</div>
+<p>再解 (8.12)，令 $a_K=b_K$。若在某个 $\mathcal I_k&lt;\mathcal I_{\max}$ 处解出 $a_k&gt;b_k$，也可提前终止：取该 $k$ 为最终分析，令 $a_K=b_K$。</p>
+<h3 id="8-3-2-rho-族与表-8-6">8.3.2 $\rho$ 族与表 8.6</h3>
+<p>取</p>
+<div class="formula">\[
+f(t)=\min\{\alpha t^{\rho_1},\alpha\},
+\qquad
+g(t)=\min\{\beta t^{\rho_2},\beta\}.
+\tag{8.15}
+\]</div>
+<p>通常取 $\rho_1=\rho_2=\rho$。在等距信息下选择 $\mathcal I_{\max}$ 使 $a_K=b_K$，误差恰好为 $\alpha,\beta$。定义</p>
+<div class="formula">\[
+\mathcal I_{\max}=R_{OS}(K,\alpha,\beta,\rho)\,\mathcal I_{f,1},
+\qquad
+\mathcal I_{f,1}=\frac{(z_\alpha+z_\beta)^2}{\delta^2}.
+\]</div>
+<p>表 8.6 节选（$\alpha=0.025$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">$K$</th>
+  <th style="text-align:right">$\rho=2$, 功效 .8</th>
+  <th style="text-align:right">$\rho=3$, 功效 .8</th>
+  <th style="text-align:right">$\rho=2$, 功效 .9</th>
+  <th style="text-align:right">$\rho=3$, 功效 .9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1.043</td>
+  <td style="text-align:right">1.015</td>
+  <td style="text-align:right">1.044</td>
+  <td style="text-align:right">1.016</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1.070</td>
+  <td style="text-align:right">1.029</td>
+  <td style="text-align:right">1.072</td>
+  <td style="text-align:right">1.031</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">1.087</td>
+  <td style="text-align:right">1.039</td>
+  <td style="text-align:right">1.089</td>
+  <td style="text-align:right">1.042</td>
+</tr>
+<tr>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">1.098</td>
+  <td style="text-align:right">1.047</td>
+  <td style="text-align:right">1.100</td>
+  <td style="text-align:right">1.049</td>
+</tr>
+<tr>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">1.124</td>
+  <td style="text-align:right">1.065</td>
+  <td style="text-align:right">1.126</td>
+  <td style="text-align:right">1.068</td>
+</tr>
+<tr>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">1.138</td>
+  <td style="text-align:right">1.076</td>
+  <td style="text-align:right">1.141</td>
+  <td style="text-align:right">1.079</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 $K=5$ 时，$\rho=2$ 约增加 10%，$\rho=3$ 约增加 5%。原书没有列 $\rho=1$，因为它的最大信息量比固定样本高 14%（$K=2$）到 32%（$K=10$），不值得。</p>
+<p>表 8.7–8.9 给出期望样本量。与第 5 章幂函数族比较：在相同最大样本量下，$\rho$ 族的期望样本量在 $\theta=\delta$ 处显著更低，在 $\theta=0,\delta/2$ 处相近或更低。原书认为它接近最优。</p>
+<h3 id="8-3-3-只提前接受-h_0">8.3.3 只提前接受 $H_0$</h3>
+<p>若希望阳性结果也继续到完成，以便收集安全性与亚组信息，可令</p>
+<div class="formula">\[
+f(t)=0\ (0&lt;t&lt;1),\qquad f(t)=\alpha\ (t\ge1).
+\]</div>
+<p>于是 $b_1=\cdots=b_{K-1}=+\infty$，只有下边界可以在期中终止。Gould (1983) 称这种策略为“放弃无望之举”。此时仍要指定 $g(t)$ 来分配 $\beta$。</p>
+<hr />
+<h2 id="8-4-无无效边界或非约束性无效边界">8.4 无无效边界或非约束性无效边界</h2>
+<h3 id="8-4-1-完全没有无效边界">8.4.1 完全没有无效边界</h3>
+<p>若忽略下边界，I 类错误只由上边界控制。指定 $f(t)$，分配</p>
+<div class="formula">\[
+\pi_{1,1}=f(t_1),\qquad
+\pi_{1,k}=f(t_k)-f(t_{k-1}),
+\tag{8.16}
+\]</div>
+<p>上边界由</p>
+<div class="formula">\[
+\Pr_{\theta=0}\{Z_1&lt;b_1,\ldots,Z_{k-1}&lt;b_{k-1},\,Z_k\ge b_k\}=\pi_{1,k}
+\tag{8.17}
+\]</div>
+<p>依次解出。在等距信息下，选择 $\mathcal I_{\max}$ 使</p>
+<div class="formula">\[
+\Pr_{\theta=\delta}\{Z_k&gt;b_k\ \text{对某个}\ k\}=1-\beta.
+\tag{8.18}
+\]</div>
+<p>膨胀因子记为 $R_{NoFB}(K,\alpha,\beta,\rho)$，表 8.10。$\rho=3$、$K=5$、功效 0.9 时为 1.030；比有约束性无效边界的 1.049 小，因为没有无效停止会“浪费”信息。</p>
+<p>但代价是：在 $\theta=0$ 或 $\delta/2$ 处，期望样本量接近固定样本，可能在一项注定阴性的研究上耗尽资源。原书因此不建议完全没有无效边界，而是建议设置<strong>非约束性</strong>无效边界作为指导。</p>
+<h3 id="8-4-2-非约束性无效边界">8.4.2 非约束性无效边界</h3>
+<p>上边界仍由 (8.17) 确定。另指定 II 类错误消耗函数 $g(t)$，下边界 $a_k$ 满足</p>
+<div class="formula">\[
+\Pr_{\theta=\delta}\{a_1&lt;Z_1&lt;b_1,\ldots,a_{k-1}&lt;Z_{k-1}&lt;b_{k-1},\,Z_k\le a_k\}=\pi_{2,k}.
+\tag{8.19}
+\]</div>
+<p>膨胀因子记为 $R_{NBF}(K,\alpha,\beta,\rho)$，表 8.12。$\rho=3$、$K=5$、功效 0.9 时为 1.068，高于 $R_{OS}=1.049$。</p>
+<p>非约束性的含义：即使越过了下边界，试验仍可继续；若最终越过上边界，仍可合法拒绝 $H_0$。代价是：若真的遵守下边界停止，I 类错误会低于 $\alpha$（保守），功效会略低于设计值。原书认为，约束性与非约束性设计的性能差异很小（期望样本量相差 1–2%），因此非约束性没有严重劣势。</p>
+<hr />
+<h2 id="8-5-分析的数据依赖时机">8.5 分析的数据依赖时机</h2>
+<p>错误消耗的灵活性使其看似可以“看着数据决定下次什么时候分析”。但第 8.1 节的条件独立性是精确性的前提。若 $ \mathcal I_k $ 依赖 $Z_1,\ldots,Z_{k-1}$，条件分布不再是 (3.1)，I 类错误可能膨胀。</p>
+<p>原书的三阶段例子：每次一组单位信息，$Z_1\sim N(\theta,1)$、$Z_2\sim N(\theta\sqrt2,1)$、$Z_3\sim N(\theta\sqrt3,1)$。$\alpha=0.05$、$\mathcal I_{\max}=3$、$f(t)=\min(\alpha t,\alpha)$ 的双侧边界为</p>
+<div class="formula">\[
+|Z_1|\ge2.394,\quad |Z_2|\ge2.294,\quad |Z_3|\ge2.200.
+\]</div>
+<p>现在假设研究者规定：若 $|Z_1|&lt;1.2$，跳过第二次分析，把第 2、3 组合并，只做一次分析。此时第三次的临界值变为 2.076（因为只观测到 $Z_1,Z_3$）。完整的检验为：</p>
+<ul>
+<li>$|Z_1|\ge2.394$：拒绝；</li>
+<li>$1.2\le|Z_1|&lt;2.394$：观测 $Z_2$，若 $|Z_2|\ge2.294$ 拒绝，否则观测 $Z_3$；</li>
+<li>$|Z_1|&lt;1.2$：合并第 2、3 组，若 $|Z_3|\ge2.076$ 拒绝。</li>
+</ul>
+<p>数值积分给出 I 类错误 <strong>0.0525</strong>，比 0.05 高。类似的四阶段程序（$|Z_1|&lt;1.2$ 合并 2、3 组，$|Z_2|&lt;1.2$ 合并 3、4 组）为 <strong>0.0522</strong>。影响不大，但确实存在。</p>
+<p>原书引用的其他结论：</p>
+<ul>
+<li>Lan–DeMets (1989b) 用模拟研究“接近边界时增加分析频率”，未发现严重失真，但扰动可能与模拟标准误同量级。</li>
+<li>从成组序贯切换到连续监测不会自动带来有用的提前停止收益；分析次数超过 5–10 后，期望样本量下降很有限。</li>
+<li>Proschan–Follman–Waclawiw (1992)：只要错误作为信息或日历时间的<strong>平滑函数</strong>消耗，I 类错误对偏离方案稳健；用不连续消耗函数或 Slud–Wei 的迂回实施，可能膨胀两倍以上。</li>
+<li>Fleming–DeMets (1993)：方案中必须完整、清楚地预先指定消耗函数。中途改成“当 $|Z_k|$ 首次超过 $z_{\alpha/2}$ 时花完全部 $\alpha$”会使 I 类错误严重膨胀。</li>
+</ul>
+<blockquote>
+<p><strong>作者观点</strong>：最大信息量设计的一个被低估的优点是——<strong>“继续到 $\mathcal I_{\max}$”这条规则在设计阶段就写死了</strong>，因此不会出现“研究进行到一半再改设计”的可信度问题。它和 Fleming–Harrington–O'Brien 的延长研究提议动机相同，但程序上是预先规定的。</p>
+</blockquote>
+<hr />
+<h2 id="8-6-用于处理滋扰参数的信息监查">8.6 用于处理滋扰参数的信息监查</h2>
+<h3 id="8-6-1-一般方法">8.6.1 一般方法</h3>
+<p>当 $\mathcal I_k$ 依赖未知滋扰参数时，在每次分析 $k$ 用累积数据估计 $\hat{\mathcal I}_k$，把 (8.2)、(8.10)–(8.11)、(8.16) 中的 $\mathcal I_k$ 替换为 $\hat{\mathcal I}_k$。目标 $\mathcal I_{\max}$ 仍由设计阶段的错误率、消耗函数与预期信息模式决定，不依赖滋扰参数的真值。</p>
+<p>只要估计的信息量不受治疗效应估计影响，I 类错误仍精确为 $\alpha$；功效会因信息估计误差而围绕设计值波动。这与 Chow–Robbins (1965) 固定宽度置信区间的完全序贯程序精神相同。</p>
+<h3 id="8-6-2-未知方差的正态应答">8.6.2 未知方差的正态应答</h3>
+<h4 id="8-6-2-1-方法">8.6.2.1 方法</h4>
+<p>两平行组，共同方差 $\sigma^2$。效应 $\theta=\mu_A-\mu_B$ 的信息为</p>
+<div class="formula">\[
+\mathcal I=\left(\frac{\sigma^2}{n_A}+\frac{\sigma^2}{n_B}\right)^{-1}.
+\tag{8.20}
+\]</div>
+<p>方差未知时，第 $k$ 次分析用合并方差</p>
+<div class="formula">\[
+s_k^2=\frac{\sum_{i=1}^{n_{Ak}}(X_{Ai}-\bar X_{Ak})^2+\sum_{i=1}^{n_{Bk}}(X_{Bi}-\bar X_{Bk})^2}{n_{Ak}+n_{Bk}-2}.
+\tag{8.21}
+\]</div>
+<p>估计信息</p>
+<div class="formula">\[
+\hat{\mathcal I}_k=\left(\frac{s_k^2}{n_{Ak}}+\frac{s_k^2}{n_{Bk}}\right)^{-1}.
+\]</div>
+<p>把 Z 边界的显著性水平应用到 $t$ 统计量</p>
+<div class="formula">\[
+T_k=\frac{\bar X_{Ak}-\bar X_{Bk}}{s_k\sqrt{n_{Ak}^{-1}+n_{Bk}^{-1}}}.
+\tag{8.22}
+\]</div>
+<p>具体做法：由 (8.1) 得到 Z 边界 $c_k$ 后，把 $c_k$ 转成显著性水平 $2\{1-\Phi(c_k)\}$，再与 $t_{\nu_k}$ 的相应分位数比较。<strong>不要</strong>直接把 $T_k$ 与 $c_k$ 比较；原书模拟发现，在中等样本量下这会膨胀 I 类错误。</p>
+<h4 id="8-6-2-2-例-2-未知方差">8.6.2.2 例 2：未知方差</h4>
+<p>仍用 §8.2.2.4 的设定：$\alpha=0.05$、在 $\pm1$ 处功效 0.9、$\rho=2$、$K=10$、$\mathcal I_{\max}=11.30$。初始 $s_0^2=4.0$，每组目标 $n_{\max}^{(0)}=91$，第一次分析每组 10 人。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">分析</th>
+  <th style="text-align:right">$n_k$</th>
+  <th style="text-align:right">$\hat\theta_k$</th>
+  <th style="text-align:right">$s_k^2$</th>
+  <th style="text-align:right">$\hat{\mathcal I}_k$</th>
+  <th style="text-align:right">$t_k$</th>
+  <th style="text-align:right">$\pi_k$</th>
+  <th style="text-align:right">$c_k$</th>
+  <th style="text-align:right">$T_k$</th>
+  <th style="text-align:right">临界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">1.16</td>
+  <td style="text-align:right">4.5</td>
+  <td style="text-align:right">1.11</td>
+  <td style="text-align:right">.098</td>
+  <td style="text-align:right">.00048</td>
+  <td style="text-align:right">3.49</td>
+  <td style="text-align:right">1.22</td>
+  <td style="text-align:right">4.25</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">21</td>
+  <td style="text-align:right">1.39</td>
+  <td style="text-align:right">4.4</td>
+  <td style="text-align:right">2.39</td>
+  <td style="text-align:right">.211</td>
+  <td style="text-align:right">.00175</td>
+  <td style="text-align:right">3.11</td>
+  <td style="text-align:right">2.15</td>
+  <td style="text-align:right">3.33</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">31</td>
+  <td style="text-align:right">1.48</td>
+  <td style="text-align:right">4.1</td>
+  <td style="text-align:right">3.78</td>
+  <td style="text-align:right">.335</td>
+  <td style="text-align:right">.00337</td>
+  <td style="text-align:right">2.87</td>
+  <td style="text-align:right">2.88</td>
+  <td style="text-align:right">2.97</td>
+</tr>
+<tr>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">40</td>
+  <td style="text-align:right">1.52</td>
+  <td style="text-align:right">4.6</td>
+  <td style="text-align:right">4.35</td>
+  <td style="text-align:right">.385</td>
+  <td style="text-align:right">.00181</td>
+  <td style="text-align:right">2.86</td>
+  <td style="text-align:right">3.17</td>
+  <td style="text-align:right">3.01</td>
+</tr>
+</tbody>
+</table></div>
+<p>第四次 $T_4=3.17&gt;3.01$，拒绝 $H_0$。</p>
+<p>每次分析后按新 $s_k^2$ 重估目标样本量：</p>
+<div class="formula">\[
+\hat n_{\max}^{(k)}=2s_k^2\mathcal I_{\max}.
+\]</div>
+<p>例如 $s_1^2=4.5$ → 101.7，剩余 9 次分析，每组下一组 $m_2=(101.7-10)/9=10.2\to11$。后续 $m_3=10$、$m_4=9$。</p>
+<p><strong>两个警告：</strong></p>
+<ol>
+<li><strong>方差估计的向下偏倚。</strong> 若某次 $s_k^2$ 偏高，后续样本量增大，最终方差估计可能被拉低；若 $s_k^2$ 偏低，后续样本量小，没有机会纠正。最终 $s_K^2$ 向下偏，$t$ 统计量分母偏小，I 类错误可能膨胀。第 18 章与 23.3 节的组合检验可以完全避免这个问题。</li>
+<li><strong>信息估计可能下降。</strong> 由于 $\chi^2$ 方差大，可能出现 $\hat{\mathcal I}_k&lt;\hat{\mathcal I}_{k-1}$。例如 $n_1=10,n_2=20$ 时概率约 0.013。处理：该次分析不分配 I 类错误，自动继续；若最终分析仍下降，用 $\operatorname{Cov}(Z_{K-1},Z_K)=\sqrt{n_{K-1}/n_K}$ 消耗剩余 $\alpha-f(\hat{\mathcal I}_{K-1})$。</li>
+</ol>
+<p>若两组方差不等，可分别用 $s_{Ak}^2,s_{Bk}^2$，信息为</p>
+<div class="formula">\[
+\hat{\mathcal I}_k=\left(\frac{s_{Ak}^2}{n_{Ak}}+\frac{s_{Bk}^2}{n_{Bk}}\right)^{-1},
+\]</div>
+<p>并用 Welch–Satterthwaite 自由度。</p>
+<h3 id="8-6-3-二分类应答">8.6.3 二分类应答</h3>
+<h4 id="8-6-3-1-例-3-优效性">8.6.3.1 例 3：优效性</h4>
+<p>主要终点为 30 天内再入院或死亡。$p_A,p_B$ 为两治疗再入院率，$\theta=p_A-p_B$。检验 $H_0:\theta\le0$ 对 $\theta&gt;0$，$\alpha=0.025$，在 $\theta=\delta=0.05$ 处功效 0.9。固定样本信息</p>
+<div class="formula">\[
+\mathcal I_{f,1}=\frac{(1.960+1.282)^2}{0.05^2}=4203.0.
+\tag{8.23}
+\]</div>
+<p>等样本量 $n_A=n_B=n$ 时</p>
+<div class="formula">\[
+\mathcal I_{f,1}=\left[\frac{p_A(1-p_A)}{n}+\frac{p_B(1-p_B)}{n}\right]^{-1}.
+\tag{8.24}
+\]</div>
+<p>取 $p_A=0.25,p_B=0.20$，得 $n=1461$/组。用 $\rho=3$、$K=5$，表 8.6 给 $R_{OS}=1.049$：</p>
+<div class="formula">\[
+\mathcal I_{\max}=1.049\times4203.0=4409.9.
+\tag{8.25}
+\]</div>
+<p>在 $p_A=.25,p_B=.20$ 下需 $n=1533$/组，分 5 组每组约 307 人。设计边界：</p>
+<div class="formula">\[
+(a_1,\ldots,a_5)=(-1.671,-0.415,0.501,1.275,2.012),
+\]</div>
+<div class="formula">\[
+(b_1,\ldots,b_5)=(3.540,2.974,2.605,2.306,2.012).
+\tag{8.26}
+\]</div>
+<p>实际信息估计：</p>
+<div class="formula">\[
+\hat{\mathcal I}_k=\left[\frac{\hat p_{Ak}(1-\hat p_{Ak})}{n_{Ak}}
++\frac{\hat p_{Bk}(1-\hat p_{Bk})}{n_{Bk}}\right]^{-1}.
+\]</div>
+<p>表 8.15 的三次分析：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th style="text-align:right">分析</th>
+  <th>$n_A,n_B$</th>
+  <th style="text-align:right">$y_A,y_B$</th>
+  <th style="text-align:right">$\hat\theta_k$</th>
+  <th style="text-align:right">$\hat{\mathcal I}_k$</th>
+  <th style="text-align:right">$t_k$</th>
+  <th style="text-align:right">$a_k$</th>
+  <th style="text-align:right">$b_k$</th>
+  <th style="text-align:right">$Z_k$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">1</td>
+  <td>310,306</td>
+  <td style="text-align:right">73,70</td>
+  <td style="text-align:right">.0067</td>
+  <td style="text-align:right">864.1</td>
+  <td style="text-align:right">.196</td>
+  <td style="text-align:right">−1.704</td>
+  <td style="text-align:right">3.556</td>
+  <td style="text-align:right">.198</td>
+</tr>
+<tr>
+  <td style="text-align:right">2</td>
+  <td>612,602</td>
+  <td style="text-align:right">152,147</td>
+  <td style="text-align:right">.0042</td>
+  <td style="text-align:right">1635.0</td>
+  <td style="text-align:right">.371</td>
+  <td style="text-align:right">−0.577</td>
+  <td style="text-align:right">3.048</td>
+  <td style="text-align:right">.169</td>
+</tr>
+<tr>
+  <td style="text-align:right">3</td>
+  <td>955,950</td>
+  <td style="text-align:right">240,232</td>
+  <td style="text-align:right">.0071</td>
+  <td style="text-align:right">2555.6</td>
+  <td style="text-align:right">.580</td>
+  <td style="text-align:right">0.417</td>
+  <td style="text-align:right">2.636</td>
+  <td style="text-align:right">.359</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三次 $Z_3=0.359&lt;0.417$，越过下边界，因无效停止。因为下边界被视为约束性，此后不能再拒绝 $H_0$。</p>
+<p><strong>关于例 3 的注记。</strong> 新治疗可能有一些益处（不良事件少、住院短、成本低），监查委员会可能希望继续。但继续后若越过上边界，不能合法拒绝 $H_0$：I 类错误的计算假设下边界约束性。事后看，申办方应考虑非约束性无效边界（例 4），或直接设计非劣效性试验（例 5）。</p>
+<h4 id="8-6-3-2-例-4-非约束性无效边界">8.6.3.2 例 4：非约束性无效边界</h4>
+<p><strong>完全没有无效边界：</strong> 用 $\rho_1=3$ 消耗 I 类错误，上边界由 (8.17) 解出：</p>
+<div class="formula">\[
+(b_1,\ldots,b_5)=(3.540,2.974,2.605,2.306,2.045).
+\tag{8.27}
+\]</div>
+<p>与 (8.26) 相比，$b_2,b_3,b_4$ 到小数点后三位相同，只有 $b_5$ 从 2.012 变为 2.045。目标信息</p>
+<div class="formula">\[
+\mathcal I_{\max}=R_{NoFB}(5,0.025,0.1,3)\times4203.0
+=1.030\times4203.0=4327.9.
+\]</div>
+<p><strong>非约束性下边界：</strong> 仍用 (8.27) 的上边界，另取 $g(t)=\beta t^3$，由 (8.19) 解下边界。目标信息</p>
+<div class="formula">\[
+\mathcal I_{\max}=R_{NBF}(5,0.025,0.1,3)\times4203.0
+=1.068\times4203.0=4487.3.
+\]</div>
+<p>若实际遵守下边界，功效 0.9；若越过下边界后继续并最终越过上边界，仍可合法拒绝 $H_0$，I 类错误不超过 $\alpha$。</p>
+<h4 id="8-6-3-3-例-5-非劣效性">8.6.3.3 例 5：非劣效性</h4>
+<p>$H_I:p_A-p_B\le-0.05$ 对 $H_E:p_A-p_B&gt;-0.05$，$\alpha=0.025$，在 $\theta=0$ 处功效 0.9。固定样本信息同为 4203.0；在 $p_A=p_B=.25$ 下 $n=1577$/组，高于优效性的 1461。</p>
+<p>用 $\rho=3$、$K=5$、$R_{OS}=1.049$，$\mathcal I_{\max}=4409.9$，$p_A=p_B=.25$ 时需 1654/组，5 组每组 331。检验统计量改为</p>
+<div class="formula">\[
+Z_k=(\hat\theta_k+0.05)\sqrt{\hat{\mathcal I}_k}.
+\]</div>
+<p>用表 8.15 的同一批数据，得到</p>
+<div class="formula">\[
+(Z_1,Z_2,Z_3)=(1.667,2.191,2.886).
+\]</div>
+<p>第三次 $Z_3=2.886&gt;b_3=2.636$，拒绝 $H_I$，接受非劣效。前两次继续。这个例子说明：<strong>同一批数据，用不同假设可以得出不同结论</strong>；非劣效的 $Z$ 加了 0.05 的平移。</p>
+<h3 id="8-6-4-生存数据">8.6.4 生存数据</h3>
+<h4 id="8-6-4-1-对数秩的信息">8.6.4.1 对数秩的信息</h4>
+<p>比例风险模型，标准治疗风险率是新治疗的 $\lambda$ 倍，$\theta=\log\lambda$。检验 $H_0:\lambda\le1$ 对 $\lambda&gt;1$，即 $\theta\le0$ 对 $\theta&gt;0$。对数秩统计量 $S_k$ 的方差近似为信息：</p>
+<div class="formula">\[
+\mathcal I_k\approx d_k/4,
+\]</div>
+<p>$d_k$ 是第 $k$ 次分析时累计事件数。若两组风险人数相近且 $\lambda\approx1$，该近似很准。信息取决于事件数，因此需要根据入组模式与事件率预测分析时点；但<strong>看疗效估计的人不能参与定时</strong>。</p>
+<h4 id="8-6-4-2-例-6-生存试验">8.6.4.2 例 6：生存试验</h4>
+<p>新治疗降低 MACE 风险。对照组风险率 0.0015/月，目标 $\lambda=1.25$（即新治疗风险为对照的 1/1.25=0.8），$\theta=\log1.25=0.223$。$\alpha=0.025$、功效 0.9、$\rho=2$、$K=4$。固定样本信息</p>
+<div class="formula">\[
+\mathcal I_{f,1}=\frac{(1.960+1.282)^2}{0.223^2}=211.0.
+\]</div>
+<p>表 8.6 给 $R_{OS}(4,0.025,0.1,2)=1.089$，故</p>
+<div class="formula">\[
+\mathcal I_{\max}=1.089\times211.0=229.8.
+\]</div>
+<p>需要事件数 $4\times229.8=919$。在平均事件率 $0.00135$/月下，需要 $919/0.00135=681{,}000$ 人月。若每月入组 465 人、入组 36 个月、再随访 24 个月，共 16,740 人，预计在 $\lambda=1.25$ 下约 684,000 人月；第 21、39、50、60 个月的事件数约 230、460、705、925。</p>
+<p>实际入组较慢（400/月）、对照事件率较低（0.0014/月），入组延长到 42 个月，分析在第 22、43、54、64 个月。表 8.16 的数据显示前三次 $Z_k$ 都在继续域，第四次拒绝 $H_0$。注意 $Z_2,Z_3$ 略高于 1.96，但在成组序贯设计中不足以提前停止；若第三次 $Z_3&gt;2.435$，会提前公布结果，尽管入组已完成、样本量不会再减少。</p>
+<hr />
+<h2 id="8-7-错误消耗检验的计算">8.7 错误消耗检验的计算</h2>
+<p>设计阶段的边界可以一次算完；错误消耗边界必须在每次分析、观测到 $\mathcal I_k$ 后计算。核心是子分布函数</p>
+<div class="formula">\[
+G_k(z;\theta)=\Pr_\theta\{T\ge k,\ Z_k\le z\}
+\]</div>
+<p>及其导数 $g_k(z;\theta)$。</p>
+<p>双侧检验：</p>
+<div class="formula">\[
+G_k(z;\theta)=\Pr_\theta\{|Z_1|&lt;c_1,\ldots,|Z_{k-1}|&lt;c_{k-1},\,Z_k\le z\}.
+\]</div>
+<p>依次解</p>
+<div class="formula">\[
+G_k(-c_k;0)=\pi_k/2,\qquad k=1,\ldots,K.
+\tag{8.28}
+\]</div>
+<p>$k=1$ 时 $c_1=\Phi^{-1}(1-\pi_1/2)$。后续用 Armitage–McPherson–Rowe 递推：</p>
+<div class="formula">\[
+\frac{Z_k}{\sqrt{\mathcal I_k}}-\frac{Z_{k-1}}{\sqrt{\mathcal I_{k-1}}}
+\sim N(\theta\Delta_k,\Delta_k),
+\qquad
+\Delta_k=\mathcal I_k-\mathcal I_{k-1}.
+\]</div>
+<p>单侧约束性无效边界：继续域 $C_k=(a_k,b_k)$，子分布为</p>
+<div class="formula">\[
+G_k(z;\theta)=\Pr_\theta\{a_1&lt;Z_1&lt;b_1,\ldots,a_{k-1}&lt;Z_{k-1}&lt;b_{k-1},\,Z_k\le z\},
+\]</div>
+<p>边界由</p>
+<div class="formula">\[
+\int_{b_k}^{\infty}g_k(z;0)\,dz=\pi_{1,k},
+\qquad
+\int_{-\infty}^{a_k}g_k(z;\delta)\,dz=\pi_{2,k}
+\]</div>
+<p>解出。无无效边界时 $\pi_1=\cdots=\pi_{K-1}=0$，故 $b_1=\cdots=b_{K-1}=+\infty$。非约束性无效边界则同时维护两个子密度：一个在 $\theta=0$ 下只截断上边界，一个在 $\theta=\delta$ 下截断上下边界。</p>
+<hr />
+<h2 id="案例-慢入组试验的信息监查-教学构造">案例：慢入组试验的信息监查（教学构造）</h2>
+<blockquote>
+<p>本案例的数据与情景为教学构造，不是原书数据。</p>
+</blockquote>
+<p>某两臂试验，主要终点为连续变量，计划 $\alpha=0.05$（双侧）、在 $\delta=0.4$ 处功效 0.9，$\sigma=1.2$。固定样本信息</p>
+<div class="formula">\[
+\mathcal I_{f,2}=\frac{(1.96+1.282)^2}{0.4^2}=65.72.
+\]</div>
+<p>采用 $\rho=2$、$K=5$ 的错误消耗设计。表 8.1 给 $R_{LD}(5,0.05,0.1,2)=1.058$，故</p>
+<div class="formula">\[
+\mathcal I_{\max}=1.058\times65.72=69.53.
+\]</div>
+<p>每臂样本量 $n=\mathcal I_{\max}\times2\sigma^2=69.53\times2.88=200.2$，取 201/臂。</p>
+<h3 id="问题与解答">问题与解答</h3>
+<p><strong>问题 1：第一次分析时只有 60/臂，信息分数是多少？</strong></p>
+<p>两臂等样本量时 $\mathcal I=n/(2\sigma^2)=60/2.88=20.83$，$t_1=20.83/69.53=0.300$。$\rho=2$ 的累计消耗 $f(t)=0.05\times0.300^2=0.0045$，所以第一次最多花 0.45% 的 $\alpha$。</p>
+<p><strong>问题 2：若第一次实际 $s_1^2=1.6$，估计信息怎么变？</strong></p>
+<p>$\hat{\mathcal I}_1=60/(2\times1.6)=18.75$，$t_1=0.270$，$\pi_1=0.05\times0.270^2=0.00365$。方差比预期大，信息比预期少，第一次消耗更少。</p>
+<p><strong>问题 3：按估计信息，目标样本量应调到多少？</strong></p>
+<p>$\hat n_{\max}^{(1)}=2s_1^2\mathcal I_{\max}=2\times1.6\times69.53=222.5$，取 223/臂。剩余 4 次分析，每组下一次 $m_2=(223-60)/4=40.75$，取 41。</p>
+<p><strong>问题 4：若最终只做到 180/臂，会怎样？</strong></p>
+<p>最终信息 $180/3.2=56.25$，低于 $\mathcal I_{\max}=69.53$，属于 under-running。最终分析把剩余 $\alpha-f(\mathcal I_4/\mathcal I_{\max})$ 全部花掉，I 类错误仍为 0.05，但功效低于 0.9。若实际 $s^2$ 接近 1.44（设计值），功效约 0.84。</p>
+<p><strong>问题 5：能不能因为第一次疗效很好就增加分析次数？</strong></p>
+<p>不能。分析次数可以依赖已观测的信息量，但不能依赖 $\hat\theta$。否则条件分布 (3.1) 不成立，I 类错误可能膨胀（§8.5 的例子是 0.0525）。</p>
+<p><strong>问题 6：若伦理上希望尽早停止无效，应选哪种设计？</strong></p>
+<p>用单侧约束性无效边界（§8.3），或至少非约束性无效边界（§8.4）。前者 I 类错误精确、功效可设计；后者允许越过无效后继续，但 I 类错误保守、最大信息量略高。</p>
+<hr />
+<h2 id="练习">练习</h2>
+<div class="exercise">
+<div class="ex-num">练习 8.1　$\pi_k$ 与名义水平</div>
+<p>为什么 (8.1) 中的 $\pi_k$ 不是第 $k$ 次分析的名义显著性水平？请用“无条件/条件”解释。</p>
+<details><summary>展开答案</summary>
+<div><p>$\pi_k$ 是无条件概率：从试验开始到第 $k$ 次分析、前面所有分析都未停止、且在第 $k$ 次拒绝的概率。名义水平 $2\{1-\Phi(c_k)\}$ 是假设只做这一次分析时的尾概率，不考虑前面已经停止的路径。两者数值不同；只有 $k=1$ 时 $\pi_1=2\{1-\Phi(c_1)\}$。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.2　信息分数</div>
+<p>某试验 $\mathcal I_{\max}=80$，第三次分析 $\mathcal I_3=28$。求 $t_3$。若 $f(t)=0.05t^2$，前两次累计消耗 0.004，第三次应消耗多少？</p>
+<details><summary>展开答案</summary>
+<div><p>$t_3=28/80=0.35$。$f(0.35)=0.05\times0.1225=0.006125$。第三次增量 $=0.006125-0.004=0.002125$。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.3　OBF 消耗函数</div>
+<p>取 $\alpha=0.05$，计算 $f_{OBF}(0.25)$ 与 $f_{OBF}(1)$。它为什么在早期几乎不花 $\alpha$？</p>
+<details><summary>展开答案</summary>
+<div><p>$z_{\alpha/4}=\Phi^{-1}(0.9875)=2.241$。$f(0.25)=4-4\Phi(2.241/0.5)=4-4\Phi(4.482)\approx4-4(0.999996)=0.000015$。$f(1)=4-4\Phi(2.241)=4-4(0.9875)=0.05$。早期 $z_{\alpha/4}/\sqrt t$ 很大，$\Phi$ 接近 1，所以几乎不消耗；这对应很宽的早期边界。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.4　$R_{LD}$ 与样本量</div>
+<p>固定样本 $\mathcal I_{f,2}=12$，取 $K=5$、$\rho=3$、功效 0.9。查表 8.1 求 $\mathcal I_{\max}$，并说明为什么它只比固定样本高约 3%。</p>
+<details><summary>展开答案</summary>
+<div><p>$R_{LD}(5,0.05,0.1,3)=1.030$，$\mathcal I_{\max}=12.36$，高 3.0%。$\rho=3$ 的消耗函数早期极省、后期集中，边界接近 OBF；OBF 的膨胀因子在 $K=5$ 时约 1.026，所以错误消耗版也很小。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.5　under-running</div>
+<p>设计 $\mathcal I_{\max}=50$，实际最终 $\mathcal I_K=45$。已知第 $K-1$ 次累计消耗 $f(t_{K-1})=0.03$。最后一次应分配多少 $\alpha$？</p>
+<details><summary>展开答案</summary>
+<div><p>$\pi_K=\alpha-f(t_{K-1})=0.05-0.03=0.02$。若按原计划 $f(1)-f(t_{K-1})$ 也是 0.02；但如果 $t_{K-1}$ 因 under-running 更小，$\pi_K$ 会更大。这里关键是：剩余 $\alpha$ 必须在最后一次全部花完，否则总 I 类错误小于 0.05，浪费了错误预算。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.6　BHAT 的边界</div>
+<p>BHAT 的六次分析在 11、16、21、28、34、40 个月，$T_{\max}=48$。取 $f(t)=0.05\min(t,1)$。计算前三次的 $\pi_k$。</p>
+<details><summary>展开答案</summary>
+<div><p>$t=(0.229,0.333,0.438)$。$f(t)=0.01146,0.01667,0.02188$。$\pi_1=0.01146$，$\pi_2=0.00521$，$\pi_3=0.00521$。前三次累计 0.02188。原书边界 $c_1=2.53,c_2=2.59,c_3=2.63$ 与这些增量一致。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.7　单侧 binding</div>
+<p>为什么 (8.12) 与 (8.13) 必须联立求解，而不能先解 $b_k$ 再随意选 $a_k$？</p>
+<details><summary>展开答案</summary>
+<div><p>$b_k$ 控制 I 类错误，$a_k$ 控制 II 类错误；两者共同决定继续域 $(a_k,b_k)$，而后续阶段的子密度依赖这两个边界。若随意选 $a_k$，虽然当前阶段的 II 类错误可能对上，但后续阶段的 I/II 类错误分配会被破坏。设计阶段还要选 $\mathcal I_{\max}$ 使 $a_K=b_K$，这要求两个方程一起满足。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.8　非约束性无效</div>
+<p>非约束性无效边界下，若越界后继续并最终拒绝 $H_0$，I 类错误会膨胀吗？为什么？</p>
+<details><summary>展开答案</summary>
+<div><p>不会超过 $\alpha$。上边界是按“忽略下边界”构造的，即 (8.17) 保证即使从不因无效停止，I 类错误也不超过 $\alpha$。下边界只是额外的停止机会；越界后继续相当于回到“忽略下边界”的路径，所以 I 类错误仍受控。实际若遵守下边界，I 类错误更低（保守）。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.9　数据依赖时机</div>
+<p>§8.5 的例子中，若研究者规定 $|Z_1|&lt;1.2$ 时跳过第二次分析，I 类错误从 0.05 升到 0.0525。请解释为什么“跳过”会改变分布。</p>
+<details><summary>展开答案</summary>
+<div><p>是否观测 $Z_2$ 现在依赖 $Z_1$ 的取值。原来 $Z_3$ 的分布是在“观测了 $Z_1,Z_2$”的条件下定义的；跳过 $Z_2$ 后，$Z_3$ 是在“只观测 $Z_1$、把第 2、3 组合并”的条件下定义的，二者的协方差与信息不同。错误消耗的临界值 2.076 是按只观测 $Z_1,Z_3$ 算的，但选择“是否跳过”本身用了 $Z_1$，于是 $Z_1$ 与未来的分析时点相关，条件分布不再是 (3.1)，I 类错误改变。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.10　未知方差</div>
+<p>例 2 中第一次分析 $n=10$、$s_1^2=4.5$、$\mathcal I_{\max}=11.30$。求 $\hat{\mathcal I}_1$、$t_1$、$\pi_1$（$\rho=2$）。</p>
+<details><summary>展开答案</summary>
+<div><p>$\hat{\mathcal I}_1=10/(2\times4.5)=1.111$，$t_1=1.111/11.30=0.0983$，$\pi_1=0.05\times0.0983^2=0.000483$。与原书 0.00048 一致。</p></div>
+</details>
+</div>
+
+<div class="exercise">
+<div class="ex-num">练习 8.11　二分类非劣效</div>
+<p>例 5 中 $\hat\theta_3=0.0071$、$\hat{\mathcal I}_3=2555.6$。求 $Z_3=(\hat\theta_3+0.05)\sqrt{\hat{\mathcal I}_3}$，并与 $b_3=2.636$ 比较。</p>
+<details><summary>展开答案</summary>
+<div><p>$Z_3=0.0571\times50.55=2.886$。$2.886&gt;2.636$，拒绝 $H_I$，接受非劣效。注意同样的数据在优效性检验中 $Z_3=0.359$，远未越过上边界；差异来自 0.05 的平移。</p></div>
+</details>
+</div>
+
+<hr />
+<h2 id="英汉术语">英汉术语</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>中文</th>
+  <th>English</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>错误消耗函数</td>
+  <td>error spending function</td>
+  <td>$f(t)$，累计 I 类错误</td>
+</tr>
+<tr>
+  <td>信息分数</td>
+  <td>information fraction</td>
+  <td>$t=\mathcal I/\mathcal I_{\max}$</td>
+</tr>
+<tr>
+  <td>信息时间</td>
+  <td>information time</td>
+  <td>含义有歧义，原书建议避免</td>
+</tr>
+<tr>
+  <td>最大信息量试验</td>
+  <td>maximum information trial</td>
+  <td>目标是达到 $\mathcal I_{\max}$</td>
+</tr>
+<tr>
+  <td>最长时限试验</td>
+  <td>maximum duration trial</td>
+  <td>固定日历时间</td>
+</tr>
+<tr>
+  <td>膨胀因子</td>
+  <td>inflation factor</td>
+  <td>$R_{LD},R_{OS},R_{NoFB},R_{NBF}$</td>
+</tr>
+<tr>
+  <td>欠量</td>
+  <td>under-running</td>
+  <td>最终信息低于 $\mathcal I_{\max}$</td>
+</tr>
+<tr>
+  <td>超量</td>
+  <td>over-running</td>
+  <td>最终信息高于 $\mathcal I_{\max}$</td>
+</tr>
+<tr>
+  <td>名义显著性水平</td>
+  <td>nominal significance level</td>
+  <td>单次分析的 $\alpha$</td>
+</tr>
+<tr>
+  <td>约束性无效边界</td>
+  <td>binding futility boundary</td>
+  <td>越过即必须停止</td>
+</tr>
+<tr>
+  <td>非约束性无效边界</td>
+  <td>non-binding futility boundary</td>
+  <td>越过可继续</td>
+</tr>
+<tr>
+  <td>子分布函数</td>
+  <td>sub-distribution function</td>
+  <td>$G_k(z;\theta)$</td>
+</tr>
+<tr>
+  <td>子密度</td>
+  <td>sub-density</td>
+  <td>$g_k(z;\theta)$</td>
+</tr>
+<tr>
+  <td>信息监查</td>
+  <td>information monitoring</td>
+  <td>用估计信息实施检验</td>
+</tr>
+<tr>
+  <td>滋扰参数</td>
+  <td>nuisance parameter</td>
+  <td>方差、基线率等</td>
+</tr>
+<tr>
+  <td>合并方差</td>
+  <td>pooled variance</td>
+  <td>$s_k^2$</td>
+</tr>
+<tr>
+  <td>日历时间</td>
+  <td>calendar time</td>
+  <td>$T_k$</td>
+</tr>
+<tr>
+  <td>放弃无望之举</td>
+  <td>abandon a lost cause</td>
+  <td>Gould 的无效停止策略</td>
+</tr>
+<tr>
+  <td>数据依赖时机</td>
+  <td>data-dependent timing</td>
+  <td>分析时点依赖数据，可能膨胀 I 类错误</td>
+</tr>
+<tr>
+  <td>条件独立</td>
+  <td>conditional independence</td>
+  <td>信息与疗效估计</td>
+</tr>
+<tr>
+  <td>对数秩</td>
+  <td>log-rank</td>
+  <td>生存数据检验</td>
+</tr>
+<tr>
+  <td>事件数</td>
+  <td>number of events</td>
+  <td>$d_k\approx4\mathcal I_k$</td>
+</tr>
+<tr>
+  <td>实际达到的功效</td>
+  <td>attained power</td>
+  <td>观测信息序列下的功效</td>
+</tr>
+<tr>
+  <td>逐次分析计算</td>
+  <td>sequential computation</td>
+  <td>边界每次分析重算</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="易错点">易错点</h2>
+<ol>
+<li><strong>把 $\pi_k$ 当成名义显著性水平。</strong> $\pi_k$ 是无条件停止概率；名义水平只看单次尾概率。</li>
+<li><strong>把 $t_k$ 写成 $k/K$。</strong> $t_k=\mathcal I_k/\mathcal I_{\max}$；只有等距信息时才等于 $k/K$。</li>
+<li><strong>以为 $K$ 必须预先固定。</strong> 最大信息量试验的 $K$ 由 $\mathcal I_k\ge\mathcal I_{\max}$ 决定。</li>
+<li><strong>把 $f(t)$ 的累计值与增量混用。</strong> 第 $k$ 次分配的是 $f(t_k)-f(t_{k-1})$，不是 $f(t_k)$。</li>
+<li><strong>在 $t&gt;1$ 时继续消耗。</strong> $f(t)=\alpha$（$t\ge1$），程序应在首次 $\mathcal I_k\ge\mathcal I_{\max}$ 时停止。</li>
+<li><strong>under-running 时忘记花完剩余 $\alpha$。</strong> 最终应取 $\pi_K=\alpha-f(t_{K-1})$。</li>
+<li><strong>以为信息序列变化会破坏 I 类错误。</strong> 只要时点不依赖疗效估计，I 类错误精确为 $\alpha$；变的是功效。</li>
+<li><strong>把 $R_{LD}$ 用于单侧检验。</strong> 单侧要用 $R_{OS}$，固定样本信息是 $\mathcal I_{f,1}=(z_\alpha+z_\beta)^2/\delta^2$。</li>
+<li><strong>把约束性无效边界当成“建议”。</strong> 一旦越过还继续并拒绝 $H_0$，I 类错误会膨胀。</li>
+<li><strong>以为非约束性无效边界会膨胀 I 类错误。</strong> 上边界按“忽略下边界”构造，I 类错误不超过 $\alpha$，通常保守。</li>
+<li><strong>把 $T_k$ 与 $c_k$ 直接比较。</strong> 未知方差时应把 $c_k$ 转成 $t$ 分布显著性水平，再与 $T_k$ 比较。</li>
+<li><strong>用信息估计下降时的分析。</strong> 该次不分配 $\alpha$，继续到下一次；最终下降时用协方差花完剩余。</li>
+<li><strong>让看到疗效的人决定分析时点。</strong> 这违反条件独立，I 类错误可能膨胀。</li>
+<li><strong>把“日历时间消耗”用于信息积累很不均匀的试验。</strong> 它假设信息随时间大致均匀；否则应改用信息分数。</li>
+<li><strong>以为分析次数越多越好。</strong> 超过 5–10 次后，期望样本量下降很有限，操作负担却增加。</li>
+</ol>
+<hr />
+<h2 id="原书问题记录">原书问题记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>位置</th>
+  <th>问题</th>
+  <th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>原书表 8.4 与 §8.2.2.6（印刷页 157–158，PDF 182–183）</td>
+  <td>表 8.4 的 $\pi=0.9$ 功效值在原书排版中与 $\rho$、$\tilde K$、$r$ 的层级容易错位；本讲只引用 $\rho=2,K=5$ 的三个值（0.873/0.899/0.915）</td>
+  <td>这三个值经 R 复算与表 8.1 的 $R_{LD}$ 一致；其余格未逐格转录</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>原书 §8.2.3 BHAT 段（印刷页 155，PDF 180）</td>
+  <td>正文说“以大约六个月的间隔监查”，但六次分析的实际间隔为 5、5、7、6、6 个月；这是叙述性近似，不是错误</td>
+  <td>本讲按实际月份 11、16、21、28、34、40 讲解</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>原书 §8.6.2.1（印刷页 175，PDF 200）</td>
+  <td>式 (8.20) 把 $\hat{\mathcal I}_k$ 写成 $(s_k^2/n_{Ak}+s_k^2/n_{Bk})^{-1}$，但正文先说“信息为方差的倒数”；两处一致，只是 (8.20) 省略了“估计”下标</td>
+  <td>本讲明确写 $\hat{\mathcal I}_k$，避免与真值混淆</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>原书 §8.6.2.2 表 8.14（印刷页 178，PDF 203）</td>
+  <td>表中 $c_4=2.86$ 与第三次 $c_3=2.87$ 几乎相等；这是因为第三次信息分数 .335、第四次 .385，增量很小，不是排版错误</td>
+  <td>保留原书数值；R 复算给出 2.87、2.86</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="复习清单">复习清单</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出显著性水平进路失效的两个原因。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出条件独立假设，并解释它在实践中的含义。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 Slud–Wei 的 (8.1) 与 $c_1$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出 (8.2) 并区分累计消耗与增量消耗。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能画出 OBF、Pocock、$\rho$ 族的消耗曲线。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能由 $R_{LD}$ 计算 $\mathcal I_{\max}$ 与每组样本量。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么设计时可以假设等距信息。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复算 §8.2.2.4 的 10.51、11.30、91。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释 under-running 与 over-running 对功效的方向。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出表 8.4/8.5 的主要结论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出最长时限试验的两种 $\pi_k$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 BHAT 的边界与结论。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出单侧 binding 的 (8.10)–(8.13)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能区分 $R_{OS}$、$R_{NoFB}$、$R_{NBF}$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释非约束性无效边界为什么保守。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能复述 $|Z_1|&lt;1.2$ 导致 0.0525 的例子。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能描述未知方差的信息监查步骤。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出二分类的 $\hat{\mathcal I}_k$ 与 $Z_k$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说明生存数据 $\mathcal I_k\approx d_k/4$。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能写出子密度递推 (8.28)。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能解释为什么错误消耗边界必须逐次计算。</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>我能说出至少三条“不要做”的时点操纵。</li>
+</ul>
+<blockquote>
+<p><strong>下一讲</strong>：<a href="09-analysis-after-sequential.html">第 9 章　序贯检验后的分析</a> —— 停止规则改变了样本空间，朴素的最大似然估计有偏，P 值与置信区间也不再是固定样本的那一套。第 9 章讨论偏差校正、最小方差无偏估计、P 值排序与中位数无偏估计。</p>
+</blockquote>
+
+
+    <nav class="pager">
+      <a class="pn prev" href="07-equivalence-non-inferiority.html"><span>上一章</span>7 · 等效/非劣效</a>
+      <a class="pn home" href="index.html"><span>目录</span>全部章节</a>
+      <span class="pn next disabled"><span>下一章</span>9 · 停止后分析（待生成）</span>
+    </nav>
+
+    <footer class="foot">
+      <p>本教程为学习资料，依据 Christopher Jennison、Bruce W. Turnbull，
+      <em>Group Sequential and Adaptive Methods for Clinical Trials</em>（2nd ed., Chapman &amp; Hall/CRC，2026）编写。
+      中文讲解、交互图与练习为教学增补。原书是两位作者围绕成组序贯与自适应设计写成的专著：
+      <strong>先建立 Z 统计量与信息水平的典型联合分布，再在这个地基上讨论边界、推断与期中改设计</strong>。
+      教程顺着这条线讲，并把作者立场、领域共识与教学补充分开标注。案例数据除注明外均为教学构造，不构成临床、伦理或监管建议。</p>
+      <p class="muted">公式由 KaTeX 离线渲染 · 交互图在浏览器内实时计算 · 无需联网</p>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

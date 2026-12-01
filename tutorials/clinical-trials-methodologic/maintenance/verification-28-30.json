@@ -1,0 +1,966 @@
+{
+  "verified_on": "2026-10-18",
+  "status": "passed",
+  "scope": "新28–30章：三种视宽完整操作；不表示用户学习完成",
+  "browser": {
+    "pages": [
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "labs": 1,
+        "math": 0,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 28
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "labs": 3,
+        "math": 7,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 29
+      },
+      {
+        "width": 1440,
+        "overflow": false,
+        "nav": 30,
+        "labs": 2,
+        "math": 1,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 30
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "labs": 1,
+        "math": 0,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 28
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "labs": 3,
+        "math": 7,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 29
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "nav": 30,
+        "labs": 2,
+        "math": 1,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 30
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "labs": 1,
+        "math": 0,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 28
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "labs": 3,
+        "math": 7,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 29
+      },
+      {
+        "width": 320,
+        "overflow": false,
+        "nav": 30,
+        "labs": 2,
+        "math": 1,
+        "mathErrors": 0,
+        "raw": 0,
+        "badImages": 0,
+        "checks": 3,
+        "chapter": 30
+      }
+    ],
+    "navigation": [
+      {
+        "width": 1440,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/sources-28-30.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/review.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/glossary.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "阅读映射-28-30.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 1440,
+        "file": "course/chapter-27.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/sources-28-30.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/review.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/glossary.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "阅读映射-28-30.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 390,
+        "file": "course/chapter-27.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/sources-28-30.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/review.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/glossary.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "README.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "课程设计.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "阅读映射-28-30.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "../index.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "../学习计划.html",
+        "overflow": false,
+        "mathErrors": 0
+      },
+      {
+        "width": 320,
+        "file": "course/chapter-27.html",
+        "overflow": false,
+        "mathErrors": 0
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "numeric": [
+      {
+        "width": 1440,
+        "key": "ppv",
+        "difference": 5.551115123125783e-17,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "and_se",
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "and_sp",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "or_se",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "or_sp",
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "repeats95",
+        "difference": 3.3306690738754696e-15,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "repeats99",
+        "difference": 2.220446049250313e-15,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "detect",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "veAZ",
+        "difference": 4.440892098500626e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "rd",
+        "difference": 2.7755575615628914e-17,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "se",
+        "difference": 1.734723475976807e-18,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 1440,
+        "key": "sird_S",
+        "difference": 3.2260659281746484e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 1440,
+        "key": "sird_I",
+        "difference": 3.228160056975571e-11,
+        "tolerance": 0.02
+      },
+      {
+        "width": 1440,
+        "key": "sird_R",
+        "difference": 3.064781594730448e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 1440,
+        "key": "sird_D",
+        "difference": 1.6130366020661313e-07,
+        "tolerance": 0.02
+      },
+      {
+        "width": 1440,
+        "key": "sird_peak",
+        "difference": 2.611655872897245e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 390,
+        "key": "ppv",
+        "difference": 5.551115123125783e-17,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "and_se",
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "and_sp",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "or_se",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "or_sp",
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "repeats95",
+        "difference": 3.3306690738754696e-15,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "repeats99",
+        "difference": 2.220446049250313e-15,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "detect",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "veAZ",
+        "difference": 4.440892098500626e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "rd",
+        "difference": 2.7755575615628914e-17,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "se",
+        "difference": 1.734723475976807e-18,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 390,
+        "key": "sird_S",
+        "difference": 3.2260659281746484e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 390,
+        "key": "sird_I",
+        "difference": 3.228160056975571e-11,
+        "tolerance": 0.02
+      },
+      {
+        "width": 390,
+        "key": "sird_R",
+        "difference": 3.064781594730448e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 390,
+        "key": "sird_D",
+        "difference": 1.6130366020661313e-07,
+        "tolerance": 0.02
+      },
+      {
+        "width": 390,
+        "key": "sird_peak",
+        "difference": 2.611655872897245e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 320,
+        "key": "ppv",
+        "difference": 5.551115123125783e-17,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "and_se",
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "and_sp",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "or_se",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "or_sp",
+        "difference": 1.1102230246251565e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "repeats95",
+        "difference": 3.3306690738754696e-15,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "repeats99",
+        "difference": 2.220446049250313e-15,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "detect",
+        "difference": 0,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "veAZ",
+        "difference": 4.440892098500626e-16,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "rd",
+        "difference": 2.7755575615628914e-17,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "se",
+        "difference": 1.734723475976807e-18,
+        "tolerance": 1e-09
+      },
+      {
+        "width": 320,
+        "key": "sird_S",
+        "difference": 3.2260659281746484e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 320,
+        "key": "sird_I",
+        "difference": 3.228160056975571e-11,
+        "tolerance": 0.02
+      },
+      {
+        "width": 320,
+        "key": "sird_R",
+        "difference": 3.064781594730448e-06,
+        "tolerance": 0.02
+      },
+      {
+        "width": 320,
+        "key": "sird_D",
+        "difference": 1.6130366020661313e-07,
+        "tolerance": 0.02
+      },
+      {
+        "width": 320,
+        "key": "sird_peak",
+        "difference": 2.611655872897245e-06,
+        "tolerance": 0.02
+      }
+    ],
+    "interaction": [
+      {
+        "width": 1440,
+        "chapter": 28,
+        "id": "integrity-process",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "chapter": 29,
+        "id": "sird",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "chapter": 29,
+        "id": "diagnostic",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "chapter": 29,
+        "id": "vaccine-risk",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "chapter": 30,
+        "id": "ehr-confounding",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "chapter": 30,
+        "id": "ehr-mapping",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "chapter": 28,
+        "id": "integrity-process",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "chapter": 29,
+        "id": "sird",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "chapter": 29,
+        "id": "diagnostic",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "chapter": 29,
+        "id": "vaccine-risk",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "chapter": 30,
+        "id": "ehr-confounding",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "chapter": 30,
+        "id": "ehr-mapping",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "chapter": 28,
+        "id": "integrity-process",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "chapter": 29,
+        "id": "sird",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "chapter": 29,
+        "id": "diagnostic",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "chapter": 29,
+        "id": "vaccine-risk",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "chapter": 30,
+        "id": "ehr-confounding",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "chapter": 30,
+        "id": "ehr-mapping",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "static": {
+    "passed": true,
+    "issues": [],
+    "preservation": {
+      "protected_checked": 42611,
+      "old_course_restorable": [
+        [
+          16,
+          true
+        ],
+        [
+          20,
+          true
+        ],
+        [
+          21,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          17,
+          true
+        ],
+        [
+          26,
+          true
+        ],
+        [
+          10,
+          true
+        ],
+        [
+          6,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          11,
+          true
+        ],
+        [
+          27,
+          true
+        ],
+        [
+          24,
+          true
+        ],
+        [
+          8,
+          true
+        ],
+        [
+          4,
+          true
+        ],
+        [
+          12,
+          true
+        ],
+        [
+          13,
+          true
+        ],
+        [
+          5,
+          true
+        ],
+        [
+          9,
+          true
+        ],
+        [
+          25,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          14,
+          true
+        ],
+        [
+          22,
+          true
+        ],
+        [
+          18,
+          true
+        ],
+        [
+          19,
+          true
+        ],
+        [
+          23,
+          true
+        ],
+        [
+          15,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ],
+      "protected_changed": [],
+      "other_tutorial_changes": [
+        "tutorial/shared/学习计划.html",
+        "tutorial/shared/index.html",
+        "tutorial/shared/学习计划.md",
+        "tutorial/shared/index.md",
+        "tutorial/clinical-trials-methodologic/课程设计.md",
+        "tutorial/clinical-trials-methodologic/README.html",
+        "tutorial/clinical-trials-methodologic/README.md",
+        "tutorial/clinical-trials-methodologic/课程设计.html",
+        "tutorial/clinical-trials-methodologic/chapters.json",
+        "tutorial/clinical-trials-methodologic/progress.json",
+        "tutorial/clinical-trials-methodologic/course/index.html",
+        "tutorial/clinical-trials-methodologic/course/assets/course.css"
+      ]
+    },
+    "figures": [
+      {
+        "chapter": 28,
+        "file": "page_777_table_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 29,
+        "file": "page_801_chart_0.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 29,
+        "file": "page_803_table_1.jpg",
+        "source_identical": true
+      },
+      {
+        "chapter": 29,
+        "file": "page_804_table_0.jpg",
+        "source_identical": true
+      }
+    ]
+  },
+  "R": {
+    "executed": true,
+    "version": "4.6.0",
+    "program": "assets/verify-28-30.R",
+    "results": "assets/verify-28-30-results.csv",
+    "numerical_method": "JavaScript SIRD RK4 dt=0.1 vs independent R RK4 dt=0.02; other algebraic values tolerance 1e-9",
+    "sird_tolerance_persons": 0.02
+  },
+  "pdf_scope": {
+    "28": {
+      "text": [
+        777,
+        778,
+        795,
+        796
+      ],
+      "visual": [
+        778,
+        795
+      ]
+    },
+    "29": {
+      "text": [
+        801,
+        802,
+        803,
+        804,
+        805,
+        812,
+        822
+      ],
+      "visual": [
+        801,
+        802,
+        803,
+        805,
+        812
+      ]
+    },
+    "30": {
+      "text": [],
+      "visual": []
+    }
+  },
+  "pdf_numbering": "1-based file page order; selected checks only",
+  "final_entries": {
+    "passed": true,
+    "checks": [
+      {
+        "width": 1440,
+        "file": "course/verification-final.html",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "file": "README.html",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "file": "course/review.html",
+        "passed": true
+      },
+      {
+        "width": 1440,
+        "file": "course/glossary.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "course/verification-final.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "README.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "course/review.html",
+        "passed": true
+      },
+      {
+        "width": 390,
+        "file": "course/glossary.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "course/verification-final.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "README.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "course/review.html",
+        "passed": true
+      },
+      {
+        "width": 320,
+        "file": "course/glossary.html",
+        "passed": true
+      }
+    ]
+  }
+}

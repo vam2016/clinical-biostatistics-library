@@ -1,0 +1,670 @@
+{
+  "book": "Applied Longitudinal Analysis",
+  "edition": 2,
+  "year": 2011,
+  "chapters": [
+    {
+      "num": "01",
+      "real_chapter": 1,
+      "file": "01-data-and-design.html",
+      "src": "01-data-and-design.md",
+      "title": "第 1 章 纵向数据与聚类数据",
+      "short": "1 · 纵向数据与聚类数据",
+      "part": "第一部分 · 数据与问题",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter11.html",
+      "pdf_physical_pages": [
+        23,
+        40
+      ],
+      "printed_pages": [
+        1,
+        18
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "02",
+      "real_chapter": 2,
+      "file": "02-basic-concepts.html",
+      "src": "02-basic-concepts.md",
+      "title": "第 2 章 纵向数据：基本概念",
+      "short": "2 · 纵向数据：基本概念",
+      "part": "第一部分 · 数据与问题",
+      "subtitle": "从研究目标、时间与缺失到相关性的来源",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter12.html",
+      "pdf_physical_pages": [
+        41,
+        67
+      ],
+      "printed_pages": [
+        19,
+        45
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "03",
+      "real_chapter": 3,
+      "file": "03-linear-model-overview.html",
+      "src": "03-linear-model-overview.md",
+      "title": "第 3 章 纵向数据线性模型概述",
+      "short": "3 · 纵向数据线性模型概述",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "把变化写成设计矩阵、均值向量与协方差",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter14.html",
+      "pdf_physical_pages": [
+        69,
+        107
+      ],
+      "printed_pages": [
+        49,
+        87
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "04",
+      "real_chapter": 4,
+      "file": "04-estimation-inference.html",
+      "src": "04-estimation-inference.md",
+      "title": "第 4 章 估计与统计推断",
+      "short": "4 · 估计与统计推断",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "从GLS与似然到可信的对比、检验和区间",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter15.html",
+      "pdf_physical_pages": [
+        108,
+        123
+      ],
+      "printed_pages": [
+        89,
+        104
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "05",
+      "real_chapter": 5,
+      "file": "05-response-profiles.html",
+      "src": "05-response-profiles.md",
+      "title": "第 5 章 均值建模：反应剖面分析",
+      "short": "5 · 均值建模：反应剖面分析",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter16.html",
+      "pdf_physical_pages": [
+        124,
+        160
+      ],
+      "printed_pages": [
+        105,
+        141
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "06",
+      "real_chapter": 6,
+      "file": "06-parametric-curves.html",
+      "src": "06-parametric-curves.md",
+      "title": "第 6 章 均值建模：参数化曲线",
+      "short": "6 · 均值建模：参数化曲线",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter17.html",
+      "pdf_physical_pages": [
+        161,
+        182
+      ],
+      "printed_pages": [
+        143,
+        164
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "07",
+      "real_chapter": 7,
+      "file": "07-covariance.html",
+      "src": "07-covariance.md",
+      "title": "第 7 章 协方差建模",
+      "short": "7 · 协方差建模",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter18.html",
+      "pdf_physical_pages": [
+        183,
+        205
+      ],
+      "printed_pages": [
+        165,
+        187
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "08",
+      "real_chapter": 8,
+      "file": "08-linear-mixed-models.html",
+      "src": "08-linear-mixed-models.md",
+      "title": "第 8 章 线性混合效应模型",
+      "short": "8 · 线性混合效应模型",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter19.html",
+      "pdf_physical_pages": [
+        206,
+        257
+      ],
+      "printed_pages": [
+        189,
+        240
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "09",
+      "real_chapter": 9,
+      "file": "09-fixed-versus-random.html",
+      "src": "09-fixed-versus-random.md",
+      "title": "第 9 章 固定效应模型与随机效应模型",
+      "short": "9 · 固定效应模型与随机效应模型",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter20.html",
+      "pdf_physical_pages": [
+        258,
+        281
+      ],
+      "printed_pages": [
+        241,
+        264
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "10",
+      "real_chapter": 10,
+      "file": "10-diagnostics.html",
+      "src": "10-diagnostics.md",
+      "title": "第 10 章 残差分析与诊断",
+      "short": "10 · 残差分析与诊断",
+      "part": "第二部分 · 连续结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter21.html",
+      "pdf_physical_pages": [
+        282,
+        305
+      ],
+      "printed_pages": [
+        265,
+        288
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "11",
+      "real_chapter": 11,
+      "file": "11-glm-review.html",
+      "src": "11-glm-review.md",
+      "title": "第 11 章 广义线性模型回顾",
+      "short": "11 · 广义线性模型回顾",
+      "part": "第三部分 · 离散结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter23.html",
+      "pdf_physical_pages": [
+        307,
+        355
+      ],
+      "printed_pages": [
+        291,
+        339
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "12",
+      "real_chapter": 12,
+      "file": "12-marginal-overview.html",
+      "src": "12-marginal-overview.md",
+      "title": "第 12 章 边际模型：引言与概述",
+      "short": "12 · 边际模型：引言与概述",
+      "part": "第三部分 · 离散结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter24.html",
+      "pdf_physical_pages": [
+        356,
+        367
+      ],
+      "printed_pages": [
+        341,
+        352
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "13",
+      "real_chapter": 13,
+      "file": "13-gee.html",
+      "src": "13-gee.md",
+      "title": "第 13 章 边际模型：广义估计方程（GEE）",
+      "short": "13 · 边际模型：广义估计方程（GEE）",
+      "part": "第三部分 · 离散结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter25.html",
+      "pdf_physical_pages": [
+        368,
+        409
+      ],
+      "printed_pages": [
+        353,
+        394
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "14",
+      "real_chapter": 14,
+      "file": "14-glmm.html",
+      "src": "14-glmm.md",
+      "title": "第 14 章 广义线性混合效应模型",
+      "short": "14 · 广义线性混合效应模型",
+      "part": "第三部分 · 离散结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter26.html",
+      "pdf_physical_pages": [
+        410,
+        454
+      ],
+      "printed_pages": [
+        395,
+        439
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "15",
+      "real_chapter": 15,
+      "file": "15-approximate-estimation.html",
+      "src": "15-approximate-estimation.md",
+      "title": "第 15 章 广义线性混合效应模型：近似估计方法",
+      "short": "15 · 广义线性混合效应模型：近似估计方法",
+      "part": "第三部分 · 离散结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter27.html",
+      "pdf_physical_pages": [
+        455,
+        486
+      ],
+      "printed_pages": [
+        441,
+        472
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "16",
+      "real_chapter": 16,
+      "file": "16-marginal-versus-mixed.html",
+      "src": "16-marginal-versus-mixed.md",
+      "title": "第 16 章 边际模型与混合效应模型的对比",
+      "short": "16 · 边际模型与混合效应模型的对比",
+      "part": "第三部分 · 离散结局",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter28.html",
+      "pdf_physical_pages": [
+        487,
+        500
+      ],
+      "printed_pages": [
+        473,
+        486
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "17",
+      "real_chapter": 17,
+      "file": "17-missing-data.html",
+      "src": "17-missing-data.md",
+      "title": "第 17 章 缺失数据与退出：概念与方法概述",
+      "short": "17 · 缺失数据与退出：概念与方法概述",
+      "part": "第四部分 · 缺失与退出",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter30.html",
+      "pdf_physical_pages": [
+        502,
+        527
+      ],
+      "printed_pages": [
+        489,
+        514
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "18",
+      "real_chapter": 18,
+      "file": "18-imputation-weighting.html",
+      "src": "18-imputation-weighting.md",
+      "title": "第 18 章 缺失数据与退出：多重填补与加权方法",
+      "short": "18 · 缺失数据与退出：多重填补与加权方法",
+      "part": "第四部分 · 缺失与退出",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter31.html",
+      "pdf_physical_pages": [
+        528,
+        563
+      ],
+      "printed_pages": [
+        515,
+        550
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "19",
+      "real_chapter": 19,
+      "file": "19-smoothing.html",
+      "src": "19-smoothing.md",
+      "title": "第 19 章 纵向数据的平滑：半参数回归模型",
+      "short": "19 · 纵向数据的平滑：半参数回归模型",
+      "part": "第五部分 · 进阶专题",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter33.html",
+      "pdf_physical_pages": [
+        565,
+        591
+      ],
+      "printed_pages": [
+        553,
+        579
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "20",
+      "real_chapter": 20,
+      "file": "20-sample-size-power.html",
+      "src": "20-sample-size-power.md",
+      "title": "第 20 章 纵向研究的样本量与检验效能",
+      "short": "20 · 纵向研究的样本量与检验效能",
+      "part": "第五部分 · 进阶专题",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter34.html",
+      "pdf_physical_pages": [
+        592,
+        620
+      ],
+      "printed_pages": [
+        581,
+        609
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "21",
+      "real_chapter": 21,
+      "file": "21-repeated-measures.html",
+      "src": "21-repeated-measures.md",
+      "title": "第 21 章 重复测量及相关设计",
+      "short": "21 · 重复测量及相关设计",
+      "part": "第五部分 · 进阶专题",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter35.html",
+      "pdf_physical_pages": [
+        621,
+        636
+      ],
+      "printed_pages": [
+        611,
+        626
+      ],
+      "page_mapping_verified": true
+    },
+    {
+      "num": "22",
+      "real_chapter": 22,
+      "file": "22-multilevel.html",
+      "src": "22-multilevel.md",
+      "title": "第 22 章 多水平模型",
+      "short": "22 · 多水平模型",
+      "part": "第五部分 · 进阶专题",
+      "subtitle": "理解问题、假设、计算与解释",
+      "kind": "chapter",
+      "source_html": "中文译本/chapter36.html",
+      "pdf_physical_pages": [
+        637,
+        663
+      ],
+      "printed_pages": [
+        627,
+        653
+      ],
+      "page_mapping_verified": true
+    }
+  ],
+  "other_materials": [
+    {
+      "source_html": "中文译本/chapter01.html",
+      "title": "封面",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter02.html",
+      "title": "丛书页（Wiley Series in Probability and Statistics）",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        2,
+        2
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter03.html",
+      "title": "扉页",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter04.html",
+      "title": "版权页",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        4,
+        4
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter05.html",
+      "title": "献辞",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        5,
+        5
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter06.html",
+      "title": "目录",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        6,
+        14
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter07.html",
+      "title": "前言",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        15,
+        17
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter08.html",
+      "title": "第一版序",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        18,
+        20
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter09.html",
+      "title": "致谢",
+      "kind": "front_matter",
+      "pdf_physical_pages": [
+        21,
+        21
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter10.html",
+      "title": "第一部分 纵向数据与聚类数据引论",
+      "kind": "part",
+      "pdf_physical_pages": [
+        22,
+        22
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter13.html",
+      "title": "第二部分 纵向连续数据的线性模型",
+      "kind": "part",
+      "pdf_physical_pages": [
+        68,
+        68
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter22.html",
+      "title": "第三部分 纵向数据的广义线性模型",
+      "kind": "part",
+      "pdf_physical_pages": [
+        306,
+        306
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter29.html",
+      "title": "第四部分 缺失数据与退出",
+      "kind": "part",
+      "pdf_physical_pages": [
+        501,
+        501
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter32.html",
+      "title": "第五部分 纵向数据与聚类数据的进阶主题",
+      "kind": "part",
+      "pdf_physical_pages": [
+        564,
+        564
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter37.html",
+      "title": "附录 A 向量与矩阵入门",
+      "kind": "appendix",
+      "pdf_physical_pages": [
+        664,
+        672
+      ],
+      "printed_pages": [
+        655,
+        663
+      ],
+      "page_mapping_verified": true,
+      "material_file": "appendices.html"
+    },
+    {
+      "source_html": "中文译本/chapter38.html",
+      "title": "附录 B 期望与方差的性质",
+      "kind": "appendix",
+      "pdf_physical_pages": [
+        673,
+        675
+      ],
+      "printed_pages": [
+        665,
+        667
+      ],
+      "page_mapping_verified": true,
+      "material_file": "appendices.html"
+    },
+    {
+      "source_html": "中文译本/chapter39.html",
+      "title": "附录 C\n卡方分布 50:50 混合的临界点",
+      "kind": "appendix",
+      "pdf_physical_pages": [
+        676,
+        677
+      ],
+      "printed_pages": [
+        669,
+        670
+      ],
+      "page_mapping_verified": true,
+      "material_file": "appendices.html"
+    },
+    {
+      "source_html": "中文译本/chapter40.html",
+      "title": "参考文献",
+      "kind": "back_matter",
+      "pdf_physical_pages": [
+        678,
+        700
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter41.html",
+      "title": "索引",
+      "kind": "back_matter",
+      "pdf_physical_pages": [
+        701,
+        707
+      ]
+    },
+    {
+      "source_html": "中文译本/chapter42.html",
+      "title": "已出版书目（Wiley Series in Probability and Statistics）",
+      "kind": "back_matter",
+      "pdf_physical_pages": [
+        708,
+        716
+      ]
+    }
+  ],
+  "note": "译本元数据页号为PDF物理页。纸书页码按章首和章末核对，不采用全书统一偏移。"
+}
